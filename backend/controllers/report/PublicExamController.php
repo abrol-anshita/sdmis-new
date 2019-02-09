@@ -31,44 +31,28 @@ class PublicExamController extends \backend\controllers\AdminController
 
         return parent::beforeAction($action);
     }
-    
+
     public function actionExamFeeReport()
     {
         ini_set("memory_limit", "-1");
         set_time_limit(0);
         $model = new PublicExamSearch;
-        if(!empty($this->regionalCode)){
+        if (!empty($this->regionalCode)) {
             $model->regional_code = $this->regionalCode;
         }
         $dataProvider = $model->searchExamFee(Yii::$app->request->queryParams);
-        
+
         return $this->render('_exam-fee-report', [
                     'model' => $model,
                     'reports' => $dataProvider
         ]);
     }
-    
-    public function actionExamFeeSubjectWise()
+
+    public function actionExamFeeExport()
     {
-        ini_set("memory_limit", "-1");
-        set_time_limit(0);
-        $model = new PublicExamSearch;
-        if(!empty($this->regionalCode)){
-            $model->regional_code = $this->regionalCode;
-        }
-        $dataProvider = $model->searchExamFeeSubjectWise(Yii::$app->request->queryParams);
-        
-        return $this->render('_exam-fee-report-subject', [
-                    'model' => $model,
-                    'reports' => $dataProvider
-        ]);
-    }
-    
-        public function actionExamFeeExport()
-    {
-        try{
+        try {
             $model = new PublicExamSearch;
-            if(!empty($model->regionalCode)){
+            if (!empty($model->regionalCode)) {
                 $model->regional_code = $this->regionalCode;
             }
             $studentData = $model->searchExamFee(Yii::$app->request->queryParams);
@@ -95,16 +79,86 @@ class PublicExamController extends \backend\controllers\AdminController
             $response = Yii::$app->getResponse();
             $response->setDownloadHeaders($filename);
             $response->content = $output;
-        }catch (\Exception $ex) {
+        }
+        catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
     
+    public function actionExamFeeSubjectWise()
+    {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
+        $model = new PublicExamSearch;
+        $model->regional_code = \common\models\Regional::REGION_CODE_HYDERABAD;
+        if(!empty($this->regionalCode)){
+            $model->regional_code = $this->regionalCode;
+        }
+        $dataProvider = $model->searchExamFeeSubjectWise(Yii::$app->request->queryParams);
+        
+        return $this->render('_exam-fee-report-subject', [
+                    'model' => $model,
+                    'reports' => $dataProvider
+        ]);
+    }
+    
+    public function actionExamFeeSubjectWiseExport()
+    {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
+        try {
+            $model = new PublicExamSearch;
+            if (!empty($this->regionalCode)) {
+                $model->regional_code = $this->regionalCode;
+            }
+            $studentData = $model->searchExamFeeSubjectWise(Yii::$app->request->queryParams);
+            $filename = "student_exam_fee_subject_Wise" . time() . '.csv';
+            $output = "";
+            $totalCount = "Total Count";
+            $headerFields = [
+                0 => 'Regional Center',
+                1 => 'State',
+                2 => 'District',
+                3 => 'Study Center',
+            ];
+            for ($f = 0; $f < count($headerFields); $f++) {
+                $output .= '"' . $headerFields[$f] . '",';
+            }
+            foreach ($studentData['subjectHeader'] as $key => $subjectName) {
+                $output .= '"' . $subjectName . '",';
+            }
+            $output .= '"' . $totalCount  . '",';
+            $output .= "\r\n";
+
+            if (!empty($studentData['data'])) {
+                foreach ($studentData['data'] as $student) {
+                    $totalRowCount = 0;
+                    $output .= '"' . $student['regional'] . '",';
+                    $output .= '"' . $student['stateName'] . '",';
+                    $output .= '"' . $student['districtName'] . '",';
+                    $output .= '"' . $student['studyCenterName'] . '",';
+                    foreach ($student['subject'] as $total) {
+                        $output .= '"' . $total . '",';
+                        $totalRowCount += $total;
+                    }
+                    $output .= '"' . $totalRowCount . '",';
+                    $output .= "\r\n";
+                }
+            }
+            $response = Yii::$app->getResponse();
+            $response->setDownloadHeaders($filename);
+            $response->content = $output;
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+
     public function actionRecheckReport()
     {
         $model = new PublicExamSearch;
         $model->load(Yii::$app->request->queryParams);
-        if(!empty($model->regional_code)){
+        if (!empty($model->regional_code)) {
             $this->regionalCode = $model->regional_code;
         }
         $secondary = \common\models\Course::SECONDARY;
@@ -135,12 +189,12 @@ class PublicExamController extends \backend\controllers\AdminController
                     'reports' => $report
         ]);
     }
-    
+
     public function actionReEvalReport()
     {
         $model = new PublicExamSearch;
         $model->load(Yii::$app->request->queryParams);
-        if(!empty($model->regional_code)){
+        if (!empty($model->regional_code)) {
             $this->regionalCode = $model->regional_code;
         }
         $secondary = \common\models\Course::SECONDARY;
@@ -171,11 +225,11 @@ class PublicExamController extends \backend\controllers\AdminController
                     'reports' => $report
         ]);
     }
-    
+
     public function actionTma()
     {
         $model = new PublicExamSearch;
-        if(!empty($this->regionalCode)){
+        if (!empty($this->regionalCode)) {
             $model->regional_code = $this->regionalCode;
         }
         $dataProvider = $model->searchTma(Yii::$app->request->queryParams);
@@ -184,12 +238,12 @@ class PublicExamController extends \backend\controllers\AdminController
                     'reports' => $dataProvider
         ]);
     }
-    
+
     public function actionTmaExport()
     {
-        try{
+        try {
             $model = new PublicExamSearch;
-            if(!empty($model->regionalCode)){
+            if (!empty($model->regionalCode)) {
                 $model->regional_code = $this->regionalCode;
             }
             $studentData = $model->searchTma(Yii::$app->request->queryParams);
@@ -215,47 +269,49 @@ class PublicExamController extends \backend\controllers\AdminController
             $response = Yii::$app->getResponse();
             $response->setDownloadHeaders($filename);
             $response->content = $output;
-        }catch (\Exception $ex) {
+        }
+        catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
-    
+
     public function actionTmaFeeReceipt($enrollmentNo)
     {
         $studentModel = \common\models\Student::findByKeys([
                     'enrollmentNumber' => $enrollmentNo
         ]);
         $tmaSubjects = \common\models\StudentSubject::findByStudentId($studentModel['id'], [
-            'selectCols' => ['student_subject.*', 'subject.name as subjectName'],
-            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
-            'joinWithSubject' => 'innerJoin',
-            'isTma' => \common\models\StudentSubject::IS_TMA_YES,
-            'orderBy' => ['subject.name' => SORT_ASC]
+                    'selectCols' => ['student_subject.*', 'subject.name as subjectName'],
+                    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+                    'joinWithSubject' => 'innerJoin',
+                    'isTma' => \common\models\StudentSubject::IS_TMA_YES,
+                    'orderBy' => ['subject.name' => SORT_ASC]
         ]);
-        if(empty($tmaSubjects)){
+        if (empty($tmaSubjects)) {
             throw new \components\exceptions\AppException("No TMA subjects found");
         }
         $tmaFeeStatusPaid = \common\models\StudentFee::checkStudentFeeStatus([
-            'studentId' => $studentModel['id'],
-            'module' => \common\models\StudentFee::MODULE_TMA_FEE
+                    'studentId' => $studentModel['id'],
+                    'module' => \common\models\StudentFee::MODULE_TMA_FEE
         ]);
-        if(empty($tmaFeeStatusPaid)){
+        if (empty($tmaFeeStatusPaid)) {
             throw new \components\exceptions\AppException("No TMA fee not paid !!");
         }
         $studentTmaFee = \common\models\StudentFee::getStudentTmaFeeByStudentId($studentModel['id']);
-        if(empty($studentTmaFee)){
+        if (empty($studentTmaFee)) {
             throw new \components\exceptions\AppException("No TMA fee not paid !!");
         }
         $transaction = \common\models\Transaction::findByStudentId($studentModel['id'], [
-            'studentFeeId' => $studentTmaFee['id'],
-            'payStatus' => \common\models\Transaction::TYPE_STATUS_PAID,
+                    'studentFeeId' => $studentTmaFee['id'],
+                    'payStatus' => \common\models\Transaction::TYPE_STATUS_PAID,
         ]);
 
         return $this->render('partials/_tma-fee-receipt.php', [
-            'studentModel' => $studentModel,
-            'studentTmaFee' => $studentTmaFee,
-            'tmaSubjects' => $tmaSubjects,
-            'transaction' => $transaction
+                    'studentModel' => $studentModel,
+                    'studentTmaFee' => $studentTmaFee,
+                    'tmaSubjects' => $tmaSubjects,
+                    'transaction' => $transaction
         ]);
     }
+
 }
