@@ -153,7 +153,11 @@ $form = \yii\bootstrap\ActiveForm::begin([
             <?php
                 $link = '#';
                 if(!empty($isExamFee)){
-                    $link = "/report/public-exam/exam-fee-export";
+                    if(!empty($subjectExport)){
+                        $link = "/report/public-exam/exam-fee-subject-wise-export";
+                    }else{
+                        $link = "/report/public-exam/exam-fee-export";
+                    }
                 }elseif (!empty($isTmaFee)) {
                     $link = "/report/public-exam/tma-export";
                 }

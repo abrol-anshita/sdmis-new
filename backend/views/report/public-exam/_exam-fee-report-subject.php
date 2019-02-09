@@ -26,6 +26,7 @@ $this->title = 'Exam Fee Report Subject Wise';
                                     'model' => $model,
                                     'isExamFee' => true,
                                     'isPractical' => true,
+                                    'subjectExport' => true
                                 ])
                                 ?>
                             </div><div class="table-responsive scrolling">

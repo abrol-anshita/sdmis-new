@@ -88,23 +88,6 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/home/index']),
                 'name' => 'Dashboard'
             ],
-            'student' => [
-                'icon' => 'fa fa-graduation-cap',
-                'url' => 'javascript:void()',
-                'name' => 'Student Manager',
-                'children' => [
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/maker']),
-                        'name' => 'Paid',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/maker/approved']),
-                        'name' => 'Approved',
-                    ],
-                ]
-            ],
             'report' => [
                 'icon' => 'fa fa-bar-chart',
                 'url' => 'javascript:void()',
