@@ -17,6 +17,17 @@ $form = \yii\bootstrap\ActiveForm::begin([
         <li>
 
             <?=
+                $form->field($model, 'category', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(common\models\StudyCenter::getStudyCenterCategories(), ['class' => 'chzn-select', 'prompt' => 'Select Category']
+                )->label(false)
+            ?>
+
+        </li>
+        <li>
+
+            <?=
                     $form->field($model, 'country_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])

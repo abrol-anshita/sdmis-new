@@ -93,10 +93,6 @@ trait StudentStudyCenterTrait
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
         
-        $studyCenters = \common\models\StudyCenter::getStudyCenterDropdown([
-                    'districtCode' => $district['code']
-        ]);
-
         $studyCenters = StudyCenterSeat::findAvailableStudyCenters($districtCode, $guid);
         
         //Get Student StudyCenter
