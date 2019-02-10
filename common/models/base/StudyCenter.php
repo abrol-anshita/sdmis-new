@@ -48,7 +48,8 @@ use Yii;
  * @property int $created_on
  * @property int $modified_on
  * @property string $temp
- *
+ * @property Student[] $students
+ * @property StudentStudyCenter[] $studentStudyCenters
  * @property Country $countryCode
  * @property District $districtCode
  * @property Regional $regionalCenterCode
@@ -140,6 +141,22 @@ class StudyCenter extends \yii\db\ActiveRecord
         ];
     }
 
+        /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudents()
+    {
+        return $this->hasMany(Student::className(), ['study_center_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentStudyCenters()
+    {
+        return $this->hasMany(StudentStudyCenter::className(), ['study_center_id' => 'id']);
+    }
+    
     /**
      * @return \yii\db\ActiveQuery
      */
@@ -172,6 +189,47 @@ class StudyCenter extends \yii\db\ActiveRecord
         return $this->hasOne(State::className(), ['code' => 'state_code']);
     }
 
+     /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudyCenterCourses()
+    {
+        return $this->hasMany(StudyCenterCourse::className(), ['study_center_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCourseCodes()
+    {
+        return $this->hasMany(Course::className(), ['code' => 'course_code'])->viaTable('study_center_course', ['study_center_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudyCenterMedia()
+    {
+        return $this->hasMany(StudyCenterMedium::className(), ['study_center_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudyMediumCodes()
+    {
+        return $this->hasMany(Medium::className(), ['code' => 'study_medium_code'])->viaTable('study_center_medium', ['study_center_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudyCenterSeats()
+    {
+        return $this->hasMany(StudyCenterSeat::className(), ['study_center_id' => 'id']);
+    }
+
+    
     /**
      * @return \yii\db\ActiveQuery
      */
