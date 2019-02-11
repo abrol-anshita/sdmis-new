@@ -354,24 +354,20 @@ class StudyCenterController extends StudentController
         try {
             $model = $this->__validatePcpBatchModel(['guid' => $guid], TRUE);
             
-            $params = [];
-            $params['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
-            $params['resultCount'] = ModelCache::RETURN_ONE;
-            $params['greaterDate'] = date('Y-m-d');
-            $pcpCalenderModel = \common\models\PcpCalendar::findByStudyCenterId($model->study_center_id, $params);
+            if($model !== NULL) {
+                
+                \common\models\PcpCalendar::deleteAll(['pcp_batch_id' => $model->id]);
+                \common\models\PcpBatchStudent::deleteAll(['pcp_batch_id' => $model->id]);
+                $model->delete();
             
-            if ($pcpCalenderModel !== NULL) {
-                throw new \Exception("Cannot delete this record!");
+                $this->setSuccessMessage('PCP Batch deleted successfully.');
             }
-
-            $model->delete();
-            
-            $this->setSuccessMessage('PCP Batch deleted successfully.');
-            return $this->redirect(\yii\helpers\Url::toRoute(['modules/study-center/batch']));
         }
-        catch (\Exception $ex) {
+        catch (\bcvException $ex) {
             echo $ex->getMessage();
         }
+        
+        return $this->redirect(\yii\helpers\Url::toRoute(['modules/study-center/batch']));
     }
     
     /**
@@ -492,10 +488,6 @@ class StudyCenterController extends StudentController
         try {
             $model = $this->__validatePcpCalendarModel(['guid' => $guid], TRUE);
             
-            if ($model->date < date('Y-m-d')) {
-                throw new \Exception("Cannot delete this record!");
-            }
-
             $model->delete();
             $this->setSuccessMessage('PCP Calendar deleted successfully.');
         }
