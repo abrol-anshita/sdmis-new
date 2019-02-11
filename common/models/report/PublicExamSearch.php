@@ -3,6 +3,8 @@
 namespace common\models\report;
 
 use Yii;
+use common\models\Student;
+use common\models\StudentFee;
 
 /**
  * Description of PublicExamSearch
@@ -27,6 +29,7 @@ class PublicExamSearch extends \yii\base\Model
 
     const TYPE_EXAM_FEE = 1;
     const TYPE_TMA_FEE = 2;
+    const TYPE_ADMISSION = 3;
 
     /**
      * @inheritdoc
@@ -59,15 +62,15 @@ class PublicExamSearch extends \yii\base\Model
             new \yii\db\Expression("COUNT(DISTINCT student.`id`) totalCount"),
         ];
 
-        $query = \common\models\Student::find()
+        $query = Student::find()
                 ->select($selectParams)
                 ->leftJoin('regional', 'regional.code = student.regional_code')
                 ->leftJoin('study_center', 'study_center.id = student.study_center_id')
                 ->leftJoin('state', 'state.code = study_center.state_code')
                 ->leftJoin('district', 'district.code = study_center.district_code')
                 ->innerJoin('student_fee', 'student_fee.student_id = student.id')
-                ->where('student_fee.module = :module', [':module' => \common\models\StudentFee::MODULE_EXAM_FEE])
-                ->andWhere('student_fee.status = :payStatus', [':payStatus' => \common\models\StudentFee::STATUS_PAID])
+                ->where('student_fee.module = :module', [':module' => StudentFee::MODULE_EXAM_FEE])
+                ->andWhere('student_fee.status = :payStatus', [':payStatus' => StudentFee::STATUS_PAID])
                 ->groupBy([
             new \yii\db\Expression("CONCAT(regional.code,'-',regional.name)"),
             'state.name',
@@ -129,7 +132,7 @@ class PublicExamSearch extends \yii\base\Model
             new \yii\db\Expression("COUNT(DISTINCT student_exam_subject.student_id) total"),
         ];
 
-        $query = \common\models\Student::find()
+        $query = Student::find()
                 ->select($selectParams)
                 ->innerJoin('student_exam_subject', 'student_exam_subject.student_id = student.id')
                 ->innerJoin('subject', 'student_exam_subject.subject_code = subject.code')
@@ -138,8 +141,8 @@ class PublicExamSearch extends \yii\base\Model
                 ->innerJoin('state', 'state.code = study_center.state_code')
                 ->innerJoin('district', 'district.code = study_center.district_code')
                 ->innerJoin('student_fee', 'student_fee.student_id = student.id')
-                ->where('student_fee.module = :module', [':module' => \common\models\StudentFee::MODULE_EXAM_FEE])
-                ->andWhere('student_fee.status = :payStatus', [':payStatus' => \common\models\StudentFee::STATUS_PAID])
+                ->where('student_fee.module = :module', [':module' => StudentFee::MODULE_EXAM_FEE])
+                ->andWhere('student_fee.status = :payStatus', [':payStatus' => StudentFee::STATUS_PAID])
                 ->groupBy([
             new \yii\db\Expression("CONCAT(regional.code,'-',regional.name)"),
             'state.name',
@@ -181,7 +184,7 @@ class PublicExamSearch extends \yii\base\Model
         }
         $data = $query->asArray()->all();
         return self::__buildData($data, self::TYPE_EXAM_FEE, [
-                    'courseCode' => !empty($this->course_code) ? $this->course_code: NULL,
+                    'courseCode' => !empty($this->course_code) ? $this->course_code : NULL,
                     'isPractical' => $this->is_practical !== NULL ? $this->is_practical : NULL,
         ]);
     }
@@ -248,7 +251,7 @@ class PublicExamSearch extends \yii\base\Model
             new \yii\db\Expression("CASE WHEN student.course_code = {$secondary} THEN 'Secondary' WHEN student.course_code = {$srSecondary} THEN 'Senior Secondary' END courseName"),
         ];
 
-        $query = \common\models\Student::find()
+        $query = Student::find()
                 ->select($selectParams)
                 ->innerJoin('regional', 'regional.code = student.regional_code')
                 ->innerJoin('student_subject', 'student_subject.student_id = student.id')
@@ -256,9 +259,9 @@ class PublicExamSearch extends \yii\base\Model
                     WHERE `component_type` = 32 AND module = 'TMA_FEE' AND `status` = 1) sf", 'sf.student_id = student.id'
                 )
                 ->innerJoin('subject', 'student_subject.subject_code = subject.code')
-                ->where('student.pay_status = :payStatus', [':payStatus' => \common\models\Student::PAY_STATUS_PAID])
-                ->andWhere('student_subject.is_tma = :isTma', [':isTma' => \common\models\StudentSubject::IS_TMA_YES])
-                ->andWhere(['IN', 'application_status', [\common\models\Student::APPLICATION_STATUS_APPROVED, \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]])
+                ->where('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_PAID])
+                ->andWhere('student_subject.is_tma = :isTma', [':isTma' => StudentSubject::IS_TMA_YES])
+                ->andWhere(['IN', 'application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]])
                 ->orderBy(['student.regional_code' => SORT_ASC, 'student.course_code' => SORT_ASC]);
         $this->load($params);
         if (empty($this->sort)) {
@@ -314,7 +317,7 @@ class PublicExamSearch extends \yii\base\Model
                 'data' => $list
             ];
         }
-        if ($type == self::TYPE_EXAM_FEE) {
+        if ($type == self::TYPE_EXAM_FEE || $type == self::TYPE_ADMISSION) {
             foreach ($data as $key => $value) {
                 $list[$value['regionalCode'] . $value['stateCode'] . $value['districtCode'] . $value['studyCenterCode']]['regional'] = $value['regional'];
                 $list[$value['regionalCode'] . $value['stateCode'] . $value['districtCode'] . $value['studyCenterCode']]['stateName'] = $value['stateName'];
@@ -337,6 +340,162 @@ class PublicExamSearch extends \yii\base\Model
                 'data' => $list
             ];
         }
+    }
+
+    /**
+     * Creates data provider instance with search query applied
+     *
+     * @param array $params
+     *
+     * @return Array
+     */
+    public function searchAdmissionCourseWise($params)
+    {
+        $secondary = \common\models\Course::SECONDARY;
+        $srSecondary = \common\models\Course::SENIOR_SECONDARY;
+        $selectParams = [
+            'state.name stateName',
+            'district.name districtName',
+            new \yii\db\Expression("CONCAT(regional.code,'-',regional.name) AS regional"),
+            new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name) AS studyCenterName"),
+            new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student.course_code = {$secondary} THEN  student.`id` END) secondary"),
+            new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student.course_code = {$srSecondary} THEN  student.`id` END) seniorSecondary"),
+            new \yii\db\Expression("COUNT(DISTINCT student.`id`) totalCount"),
+        ];
+
+        $query = Student::find()
+                ->select($selectParams)
+                ->leftJoin('regional', 'regional.code = student.regional_code')
+                ->leftJoin('study_center', 'study_center.id = student.study_center_id')
+                ->leftJoin('state', 'state.code = study_center.state_code')
+                ->leftJoin('district', 'district.code = study_center.district_code')
+                ->innerJoin('student_fee', 'student_fee.student_id = student.id')
+                ->where('student_fee.module = :module', [':module' => StudentFee::MODULE_REGISTRATION])
+                ->andWhere('student_fee.status = :payStatus', [':payStatus' => StudentFee::STATUS_PAID])
+                ->andWhere(['IN', 'application_status', [
+                        Student::APPLICATION_STATUS_APPROVED,
+                        Student::APPLICATION_STATUS_PROVISIONAL_APPROVED
+            ]])
+                ->groupBy([
+            new \yii\db\Expression("CONCAT(regional.code,'-',regional.name)"),
+            'state.name',
+            'district.name',
+            new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name)")
+        ]);
+        $this->load($params);
+        if (empty($this->sort)) {
+            $query->orderBy([
+                'student.regional_code' => SORT_ASC,
+                'study_center.state_code' => SORT_ASC,
+                'study_center.district_code' => SORT_ASC,
+                'student.study_center_id' => SORT_ASC,
+                'student.course_code' => SORT_ASC,
+                'totalCount' => SORT_ASC
+            ]);
+        }
+        else {
+            $query->orderBy([$this->sort => $this->sort_type == 4 ? SORT_ASC : SORT_DESC]);
+        }
+        if (!empty($this->regional_code)) {
+            $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regional_code]);
+        }
+        if (!empty($this->state_code)) {
+            $query->andWhere('study_center.state_code = :stateCode', [':stateCode' => $this->state_code]);
+        }
+        if (!empty($this->district_code)) {
+            $query->andWhere('study_center.district_code = :districtCode', [':districtCode' => $this->district_code]);
+        }
+        if (!empty($this->study_center_id)) {
+            $query->andWhere('student.study_center_id = :studyCenterId', [':studyCenterId' => $this->study_center_id]);
+        }
+        if (!empty($this->course_code)) {
+            $query->andWhere('student.course_code = :courseCode', [':courseCode' => $this->course_code]);
+        }
+        return $query->asArray()->all();
+    }
+
+    /**
+     * Creates data provider instance with search query applied
+     *
+     * @param array $params
+     *
+     * @return Array
+     */
+    public function searchAdmissionSubjectWise($params)
+    {
+        $selectParams = [
+            'state.name stateName',
+            'state.code stateCode',
+            'district.name districtName',
+            'district.code districtCode',
+            new \yii\db\Expression("CONCAT(regional.code,'-',regional.name) AS regional"),
+            'regional.code regionalCode',
+            new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name) AS studyCenterName"),
+            'study_center.code studyCenterCode',
+            new \yii\db\Expression("CONCAT(subject.code,'-',subject.name) AS subjectName"),
+            'subject.code subjectCode',
+            new \yii\db\Expression("COUNT(DISTINCT student_subject.student_id) total"),
+        ];
+
+        $query = Student::find()
+                ->select($selectParams)
+                ->innerJoin('student_subject', 'student_subject.student_id = student.id')
+                ->innerJoin('subject', 'student_subject.subject_code = subject.code')
+                ->innerJoin('regional', 'regional.code = student.regional_code')
+                ->innerJoin('study_center', 'study_center.id = student.study_center_id')
+                ->innerJoin('state', 'state.code = study_center.state_code')
+                ->innerJoin('district', 'district.code = study_center.district_code')
+                ->innerJoin('student_fee', 'student_fee.student_id = student.id')
+                ->where('student_fee.module = :module', [':module' => StudentFee::MODULE_REGISTRATION])
+                ->andWhere('student_fee.status = :payStatus', [':payStatus' => StudentFee::STATUS_PAID])
+                ->andWhere(['IN', 'application_status', [
+                        Student::APPLICATION_STATUS_APPROVED,
+                        Student::APPLICATION_STATUS_PROVISIONAL_APPROVED
+            ]])
+                ->groupBy([
+            new \yii\db\Expression("CONCAT(regional.code,'-',regional.name)"),
+            'state.name',
+            'district.name',
+            new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name)"),
+            new \yii\db\Expression("CONCAT(subject.code,'-',subject.name)")
+        ]);
+        $this->load($params);
+        if (empty($this->sort)) {
+            $query->orderBy([
+                'student.regional_code' => SORT_ASC,
+                'study_center.state_code' => SORT_ASC,
+                'study_center.district_code' => SORT_ASC,
+                'student.study_center_id' => SORT_ASC,
+                'subject.code' => SORT_ASC,
+                'total' => SORT_ASC
+            ]);
+        }
+        else {
+            $query->orderBy([$this->sort => $this->sort_type == 4 ? SORT_ASC : SORT_DESC]);
+        }
+        if (!empty($this->regional_code)) {
+            $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regional_code]);
+        }
+        if (!empty($this->state_code)) {
+            $query->andWhere('study_center.state_code = :stateCode', [':stateCode' => $this->state_code]);
+        }
+        if (!empty($this->district_code)) {
+            $query->andWhere('study_center.district_code = :districtCode', [':districtCode' => $this->district_code]);
+        }
+        if (!empty($this->study_center_id)) {
+            $query->andWhere('student.study_center_id = :studyCenterId', [':studyCenterId' => $this->study_center_id]);
+        }
+        if (!empty($this->course_code)) {
+            $query->andWhere('student.course_code = :courseCode', [':courseCode' => $this->course_code]);
+        }
+        if (!empty($this->is_practical)) {
+            $query->andWhere('subject.is_practical = :isPractical', [':isPractical' => $this->is_practical]);
+        }
+        $data = $query->asArray()->all();
+        return self::__buildData($data, self::TYPE_ADMISSION, [
+                    'courseCode' => !empty($this->course_code) ? $this->course_code : NULL,
+                    'isPractical' => $this->is_practical !== NULL ? $this->is_practical : NULL,
+        ]);
     }
 
 }
