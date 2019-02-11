@@ -222,7 +222,18 @@ class StudentEservice extends BaseStudentEservice
             $previousSubject->is_transfer_of_credit = 1;
             $previousSubject->transfer_of_credit_thory_mark = $metaData->previous_theory;
             $previousSubject->transfer_of_credit_practical_mark = $metaData->previous_practical;
+            $previousSubject->transfer_of_credit_status = StudentPreviousSubject::TOC_STATUS_APPLIED;
             $previousSubject->save();
+            
+            $studentSubject =  new \common\models\StudentSubject;
+            $studentSubject->student_id = $studentId;
+            $studentSubject->subject_code = $metaData->previous_subject;
+            $studentSubject->is_transfer_of_credit = 1;
+            $studentSubject->transfer_of_credit_theory_mark = $metaData->previous_theory;
+            $studentSubject->transfer_of_credit_practical_mark = $metaData->previous_practical;
+            $studentSubject->transfer_of_credit_status = StudentSubject::TOC_STATUS_APPLIED;
+            $studentSubject->course_group_id = 0;
+            $studentSubject->save();
         }
     }
 
@@ -617,7 +628,9 @@ class StudentEservice extends BaseStudentEservice
     
     public static function isEligibleForAddSubjectOrToc($studentId,  $eserviceType){
         $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($studentId);
-        $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($studentId);
+        $tocSubjects = \common\models\StudentSubject::findByStudentId($studentId, 
+                                array('isToc' => \common\models\StudentSubject::IS_TOC_YES, 'selectCols' => array('subject_code'),'resultCount' => ModelCache::RETURN_ALL));
+        
         $studentModel = \common\models\Student::findById($studentId, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                     'selectCols' => array('id', 'previous_qualification_id','part_admission', 'course_code', 'previous_board')
@@ -631,9 +644,9 @@ class StudentEservice extends BaseStudentEservice
         }else {
             $courseMaxSubjects = \common\models\Course::getCourseMaximumSubjects($studentModel->course_code);
         }
-        $tocSubjectsCount = count($previousSubjects);
+        $tocSubjectsCount = count($tocSubjects);
         $existingSubjectsCount = count($alreadyRegisteredSubjects);
-        $totalSubjects =  $existingSubjectsCount + $tocSubjectsCount;
+        $totalSubjects =  $existingSubjectsCount ;
         if($totalSubjects >= $courseMaxSubjects){
             throw new \components\exceptions\AppException("Can't be approved as already applied for Maximum subjects !!", 403);
         }

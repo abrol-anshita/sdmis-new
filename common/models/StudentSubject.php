@@ -29,6 +29,12 @@ class StudentSubject extends BaseStudentSubject
     const IS_APPLIED_FOR_CHANGE = 4;
     const IS_ATTEMPTED = 2;
     const IS_FAILED = 3;
+    const IS_TOC_YES = 1;
+    const IS_TOC_NO = 0;
+    
+    const TOC_STATUS_APPLIED = 0; 
+    const TOC_STATUS_APPROVED = 1; 
+    const TOC_STATUS_REJECTED = 2; 
     
     /**
      * @inheritdoc
@@ -157,6 +163,10 @@ class StudentSubject extends BaseStudentSubject
         return true;
     }
     
+    public static function getStudentTOCSubjects($studentId, $params = []){
+          return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
+    }
+    
     /**
      * save record
      * @param type $data
@@ -204,6 +214,7 @@ class StudentSubject extends BaseStudentSubject
         $studentSubject =  self::find()
                 ->select(['COUNT(student_subject.subject_code) AS cnt, course_group_id'])
                 ->where('student_subject.student_id=:studentId', [':studentId' => $studentId])
+                ->andWhere('student_subject.is_transfer_of_credit IS NULL OR student_subject.is_transfer_of_credit=:isToc', [':isToc' => StudentSubject::IS_TOC_NO])
                 ->groupBy(['course_group_id'])        
                 ->asArray()
                 ->all();

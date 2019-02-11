@@ -13,6 +13,8 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 'autocomplete' => 'off'
             ],
         ]);
+
+$tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
 ?>
 <div class="container">
     <div class="row">
@@ -74,6 +76,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                                     <td>TOC</td>
                                                     <td>Theory Marks</td> 
                                                     <td>Practical Marks</td>
+                                                    <td>TOC Status</td>
                                                 </tr>
                                             </thead>
                                             <?php foreach ($previousSubjects as $subject): ?>
@@ -82,6 +85,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                                     <td><?php echo ($subject['is_transfer_of_credit'] == 1) ? 'YES' : 'NO'; ?></td>
                                                     <td><?php echo $subject['transfer_of_credit_thory_mark'] ?></td> 
                                                     <td><?php echo $subject['transfer_of_credit_practical_mark'] ?></td>
+                                                    <td><?php echo $tocStatusList[$subject['transfer_of_credit_status']]; ?></td>
                                                 </tr>
                                             <?php endforeach; ?>
                                             </tbody>
