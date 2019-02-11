@@ -21,6 +21,7 @@ class PcpCalendarSearch extends PcpCalendar
     public $batch;
     public $from_date;
     public $to_date;
+    public $action;
     
     /** @inheritdoc
      */
@@ -28,7 +29,7 @@ class PcpCalendarSearch extends PcpCalendar
     {
         return [
             [['study_center_id', 'academic_year_code', 'block_code', 'medium_code', 'subject_code', 'course_code'], 'integer'],
-            [['batch', 'from_date', 'to_date'], 'safe'],
+            [['batch', 'from_date', 'to_date', 'action'], 'safe'],
         ];
     }
     /**

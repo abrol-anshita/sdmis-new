@@ -49,7 +49,11 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
             </div>
         </div>
         <div class="modal-footer">
-            <?= Html::submitButton('Save', ['class' => 'button blue classSubmitBtn', 'name' => 'class-button']) ?>
+            <?= Html::submitButton('Save', ['class' => 'button blue small classSubmitBtn', 'name' => 'class-button']) ?>
+            <?= Html::resetButton('Reset', ['class' => 'button grey small', 'name' => 'class-button']) ?>
+            <button type="button" class="button grey small has-margin-left-10" data-dismiss="modal" aria-label="Close">
+                Close
+            </button>
         </div>
         <?php ActiveForm::end(); ?>
         <!-- /.modal-content -->

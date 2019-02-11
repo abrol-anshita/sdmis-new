@@ -28,7 +28,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                 <div class="col-md-12 col-sm-12 col-xs-12">
                     <?= $this->render('/layouts/partials/flash-message.php') ?>
                     <section class="widget__wrapper">
-                        <div class="table__structure table__structure-scrollable">
+                        <div class="table__structure">
                             <div class="table__structure__head">
                                 <div class="section-head">
                                     <div class="section-head--title">PCP Calendar</div>
@@ -136,25 +136,14 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 },
                                             ],
                                             [
-                                                'header' => 'ACTION',
-                                                'class' => 'yii\grid\ActionColumn',
-                                                'template' => '{delete}',
-                                                'buttons' => [
-                                                    'delete' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['modules/study-center/pcp-calendar-delete', 'guid' => $model->guid]), [
-                                                            'title' => Yii::t('yii', 'Pcp Batch Delete'),
-                                                            'class' => 'delete deleteRecord'
-                                                        ]);
-                                                    }
-                                                ],
-                                                'headerOptions' => [
-                                                    'width' => '15%',
-                                                    'class' => 'scrolling__element head'
-                                                ],
-                                                'contentOptions' => [
-                                                    'class' => 'scrolling__element'
-                                                ]
-                                            ],
+                                                'attribute' => 'action',
+                                                'filter' => false,
+                                                'format' => 'raw',
+                                                'value'=>function($model){
+                                                    $deleteUrl = yii\helpers\Url::toRoute(['modules/study-center/pcp-calendar-delete', 'guid' => $model->guid]);
+                                                    return '<a class="deleteRecord button blue small has-margin-left-10" href='.$deleteUrl.'>Delete</a>';
+                                                }
+                                            ]
                                         ],
                                     ]);
 
