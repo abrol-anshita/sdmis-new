@@ -261,6 +261,19 @@ class DeletedPaidStudent extends BaseDeletedPaidStudent
             }
         }
         
+        if(!empty($deletedPaidStudentData['student_eservice'])){
+            foreach ($deletedPaidStudentData['student_eservice'] as $value) {
+                $studentEservice = new \common\models\StudentEservice();
+                $studentEservice->setAttributes($value);
+                $studentEservice->id = $value['id'];
+                if($studentEservice->validate()){
+                    $studentEservice->save();
+                }else{
+                    throw new \components\exceptions\AppException(Helper::convertModelErrorsToString($studentEservice->getErrors()));
+                }
+            }
+        }
+        
         return true;
     }
     

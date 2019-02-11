@@ -1495,7 +1495,17 @@ class Student extends BaseStudent implements IdentityInterface
             $data['student_recheck_subject'] = \yii\helpers\ArrayHelper::toArray($studentRecheckSubjects);
             \common\models\StudentRecheckSubject::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
-
+        
+        $studentEservice = \common\models\StudentEservice::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_eservice'] = [];
+        if (!empty($studentEservice)) {
+            $data['student_eservice'] = \yii\helpers\ArrayHelper::toArray($studentEservice);
+            \common\models\StudentEservice::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+        
         return $data;
     }
 
