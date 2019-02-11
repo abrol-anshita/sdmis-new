@@ -4,6 +4,10 @@ namespace backend\controllers\report;
 
 use Yii;
 use common\models\report\PublicExamSearch;
+use common\models\Student;
+use common\models\StudentRecheckSubject;
+use common\models\StudentSubject;
+use common\models\StudentFee;
 
 /**
  * Description of PublicExamController
@@ -169,7 +173,7 @@ class PublicExamController extends \backend\controllers\AdminController
             new \yii\db\Expression("CASE WHEN student.course_code = {$secondary} THEN 'Secondary' WHEN student.course_code = {$srSecondary} THEN 'Senior Secondary' END courseName"),
         ];
 
-        $query = \common\models\Student::find()
+        $query = Student::find()
                 ->select($selectParams)
                 ->innerJoin('regional', 'regional.code = student.regional_code')
                 ->innerJoin('student_recheck_subject', 'student_recheck_subject.student_id = student.id')
@@ -177,8 +181,8 @@ class PublicExamController extends \backend\controllers\AdminController
                     WHERE `component_type` = 3 AND unit_rate = 300 AND module = 'RECHECK_FEE' AND `status` = 1) sf", 'sf.student_id = student.id'
                 )
                 ->innerJoin('subject', 'student_recheck_subject.subject_code = subject.code')
-                ->where('student_recheck_subject.type = :type', [':type' => \common\models\StudentRecheckSubject::TYPE_RECHECK])
-                ->andWhere('student_recheck_subject.exam_type = :examType', [':examType' => \common\models\StudentRecheckSubject::TYPE_PUBLIC_EXAM])
+                ->where('student_recheck_subject.type = :type', [':type' => StudentRecheckSubject::TYPE_RECHECK])
+                ->andWhere('student_recheck_subject.exam_type = :examType', [':examType' => StudentRecheckSubject::TYPE_PUBLIC_EXAM])
                 ->orderBy(['student.regional_code' => SORT_ASC, 'student.course_code' => SORT_ASC]);
         if (!empty($this->regionalCode)) {
             $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regionalCode]);
@@ -205,7 +209,7 @@ class PublicExamController extends \backend\controllers\AdminController
             new \yii\db\Expression("CASE WHEN student.course_code = {$secondary} THEN 'Secondary' WHEN student.course_code = {$srSecondary} THEN 'Senior Secondary' END courseName"),
         ];
 
-        $query = \common\models\Student::find()
+        $query = Student::find()
                 ->select($selectParams)
                 ->innerJoin('regional', 'regional.code = student.regional_code')
                 ->innerJoin('student_recheck_subject', 'student_recheck_subject.student_id = student.id')
@@ -213,8 +217,8 @@ class PublicExamController extends \backend\controllers\AdminController
                     WHERE `component_type` = 4 AND module = 'RECHECK_FEE' AND `status` = 1) sf", 'sf.student_id = student.id'
                 )
                 ->innerJoin('subject', 'student_recheck_subject.subject_code = subject.code')
-                ->where('student_recheck_subject.type = :type', [':type' => \common\models\StudentRecheckSubject::TYPE_REVALUATE])
-                ->andWhere('student_recheck_subject.exam_type = :examType', [':examType' => \common\models\StudentRecheckSubject::TYPE_PUBLIC_EXAM])
+                ->where('student_recheck_subject.type = :type', [':type' => StudentRecheckSubject::TYPE_REVALUATE])
+                ->andWhere('student_recheck_subject.exam_type = :examType', [':examType' => StudentRecheckSubject::TYPE_PUBLIC_EXAM])
                 ->orderBy(['student.regional_code' => SORT_ASC, 'student.course_code' => SORT_ASC]);
         if (!empty($this->regionalCode)) {
             $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regionalCode]);
@@ -277,27 +281,27 @@ class PublicExamController extends \backend\controllers\AdminController
 
     public function actionTmaFeeReceipt($enrollmentNo)
     {
-        $studentModel = \common\models\Student::findByKeys([
+        $studentModel = Student::findByKeys([
                     'enrollmentNumber' => $enrollmentNo
         ]);
-        $tmaSubjects = \common\models\StudentSubject::findByStudentId($studentModel['id'], [
+        $tmaSubjects = StudentSubject::findByStudentId($studentModel['id'], [
                     'selectCols' => ['student_subject.*', 'subject.name as subjectName'],
                     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
                     'joinWithSubject' => 'innerJoin',
-                    'isTma' => \common\models\StudentSubject::IS_TMA_YES,
+                    'isTma' => StudentSubject::IS_TMA_YES,
                     'orderBy' => ['subject.name' => SORT_ASC]
         ]);
         if (empty($tmaSubjects)) {
             throw new \components\exceptions\AppException("No TMA subjects found");
         }
-        $tmaFeeStatusPaid = \common\models\StudentFee::checkStudentFeeStatus([
+        $tmaFeeStatusPaid = StudentFee::checkStudentFeeStatus([
                     'studentId' => $studentModel['id'],
-                    'module' => \common\models\StudentFee::MODULE_TMA_FEE
+                    'module' => StudentFee::MODULE_TMA_FEE
         ]);
         if (empty($tmaFeeStatusPaid)) {
             throw new \components\exceptions\AppException("No TMA fee not paid !!");
         }
-        $studentTmaFee = \common\models\StudentFee::getStudentTmaFeeByStudentId($studentModel['id']);
+        $studentTmaFee = StudentFee::getStudentTmaFeeByStudentId($studentModel['id']);
         if (empty($studentTmaFee)) {
             throw new \components\exceptions\AppException("No TMA fee not paid !!");
         }
@@ -311,6 +315,39 @@ class PublicExamController extends \backend\controllers\AdminController
                     'studentTmaFee' => $studentTmaFee,
                     'tmaSubjects' => $tmaSubjects,
                     'transaction' => $transaction
+        ]);
+    }
+    
+    public function actionAdmissionCourseWise()
+    {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
+        $model = new PublicExamSearch;
+        if (!empty($this->regionalCode)) {
+            $model->regional_code = $this->regionalCode;
+        }
+        $dataProvider = $model->searchAdmissionCourseWise(Yii::$app->request->queryParams);
+
+        return $this->render('_admission-report-course', [
+                    'model' => $model,
+                    'reports' => $dataProvider
+        ]);
+    }
+    
+    public function actionAdmissionSubjectWise()
+    {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
+        $model = new PublicExamSearch;
+        $model->regional_code = \common\models\Regional::REGION_CODE_HYDERABAD;
+        if(!empty($this->regionalCode)){
+            $model->regional_code = $this->regionalCode;
+        }
+        $dataProvider = $model->searchAdmissionSubjectWise(Yii::$app->request->queryParams);
+        
+        return $this->render('_admission-report-subject', [
+                    'model' => $model,
+                    'reports' => $dataProvider
         ]);
     }
 
