@@ -407,8 +407,13 @@ class StudyCenterController extends StudentController
         $studyCenterModel = StudyCenter::findById($this->studyCenterId);
         
         $params = [
+            'studyCenterId' => $pcpBatchModel->study_center_id,
             'studyCenterCode' => $studyCenterModel['code'],
             'regionalCode' => $studyCenterModel['regional_center_code'],
+            'blockCode' => $pcpBatchModel->block_code,
+            'courseCode' => $pcpBatchModel->course_code,
+            'mediumCode' => $pcpBatchModel->medium_code,
+            'subjectCode' => $pcpBatchModel->subject_code
         ];
         
         $model = new \backend\models\PcpBatchStudentForm;
