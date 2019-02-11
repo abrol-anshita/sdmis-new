@@ -29,6 +29,7 @@ class PublicExamSearch extends \yii\base\Model
 
     const TYPE_EXAM_FEE = 1;
     const TYPE_TMA_FEE = 2;
+    const TYPE_ADMISSION = 3;
 
     /**
      * @inheritdoc
@@ -316,7 +317,7 @@ class PublicExamSearch extends \yii\base\Model
                 'data' => $list
             ];
         }
-        if ($type == self::TYPE_EXAM_FEE) {
+        if ($type == self::TYPE_EXAM_FEE || $type == self::TYPE_ADMISSION) {
             foreach ($data as $key => $value) {
                 $list[$value['regionalCode'] . $value['stateCode'] . $value['districtCode'] . $value['studyCenterCode']]['regional'] = $value['regional'];
                 $list[$value['regionalCode'] . $value['stateCode'] . $value['districtCode'] . $value['studyCenterCode']]['stateName'] = $value['stateName'];
@@ -491,7 +492,7 @@ class PublicExamSearch extends \yii\base\Model
             $query->andWhere('subject.is_practical = :isPractical', [':isPractical' => $this->is_practical]);
         }
         $data = $query->asArray()->all();
-        return self::__buildData($data, self::TYPE_EXAM_FEE, [
+        return self::__buildData($data, self::TYPE_ADMISSION, [
                     'courseCode' => !empty($this->course_code) ? $this->course_code : NULL,
                     'isPractical' => $this->is_practical !== NULL ? $this->is_practical : NULL,
         ]);
