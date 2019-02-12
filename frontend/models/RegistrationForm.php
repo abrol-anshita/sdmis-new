@@ -1324,8 +1324,14 @@ class RegistrationForm extends \yii\base\Model {
         ];
         $data = [];
         $studentSubjects = \common\models\StudentSubject::findByStudentId($student['id'], $postParams);
-
+        
         if (!empty($studentSubjects)) {
+            foreach ($studentSubjects as $keyVal => $subject) {
+                if($subject['is_transfer_of_credit'] == \common\models\StudentPreviousSubject::IS_TOC_YES){
+                    unset($studentSubjects[$keyVal]);
+                }
+            }
+            
             foreach ($studentSubjects as $key => $value) {
                 if ($value['course_group_id'] == \common\models\CourseGroupSubject::SECONDARY_COURSE_GROUP_AA) {
                     $data['sCourseAA'][] = $value['subject_code'];
@@ -1432,6 +1438,7 @@ class RegistrationForm extends \yii\base\Model {
                     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
                     'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ];
+            $tocSubjects = [];
             $previousSubject = \common\models\StudentPreviousSubject::findByStudentId($student->id, $params);
             foreach ($previousSubject as  $value) {
                 $value->delete();
@@ -1445,6 +1452,11 @@ class RegistrationForm extends \yii\base\Model {
                 $previousSubject1->transfer_of_credit_thory_mark = $this->previous_theory1;
                 $previousSubject1->transfer_of_credit_practical_mark = $this->previous_practical1;
                 $previousSubject1->save();
+                if($this->previous_toc1 == \common\models\StudentPreviousSubject::IS_TOC_YES){
+                    $tocSubjects[$this->previous_subject1]['theory'] = $this->previous_theory1;
+                    $tocSubjects[$this->previous_subject1]['practical'] = $this->previous_practical1;
+                }
+                
             }
 
             if (!empty($this->previous_subject2)) {
@@ -1456,6 +1468,10 @@ class RegistrationForm extends \yii\base\Model {
                 $previousSubject2->transfer_of_credit_thory_mark = $this->previous_theory2;
                 $previousSubject2->transfer_of_credit_practical_mark = $this->previous_practical2;
                 $previousSubject2->save();
+                if($this->previous_toc2 == \common\models\StudentPreviousSubject::IS_TOC_YES){
+                    $tocSubjects[$this->previous_subject2]['theory'] = $this->previous_theory2;
+                    $tocSubjects[$this->previous_subject2]['practical'] = $this->previous_practical2;
+                }
             }
 
             if (!empty($this->previous_subject3)) {
@@ -1467,6 +1483,10 @@ class RegistrationForm extends \yii\base\Model {
                 $previousSubject3->transfer_of_credit_thory_mark = $this->previous_theory3;
                 $previousSubject3->transfer_of_credit_practical_mark = $this->previous_practical3;
                 $previousSubject3->save();
+                if($this->previous_toc3 == \common\models\StudentPreviousSubject::IS_TOC_YES){
+                    $tocSubjects[$this->previous_subject3]['theory'] = $this->previous_theory3;
+                    $tocSubjects[$this->previous_subject3]['practical'] = $this->previous_practical3;
+                }
             }
 
             if (!empty($this->previous_subject4)) {
@@ -1478,6 +1498,10 @@ class RegistrationForm extends \yii\base\Model {
                 $previousSubject4->transfer_of_credit_thory_mark = $this->previous_theory4;
                 $previousSubject4->transfer_of_credit_practical_mark = $this->previous_practical4;
                 $previousSubject4->save();
+                if($this->previous_toc4 == \common\models\StudentPreviousSubject::IS_TOC_YES){
+                    $tocSubjects[$this->previous_subject4]['theory'] = $this->previous_theory4;
+                    $tocSubjects[$this->previous_subject4]['practical'] = $this->previous_practical4;
+                }
             }
 
             if (!empty($this->previous_subject5)) {
@@ -1489,6 +1513,10 @@ class RegistrationForm extends \yii\base\Model {
                 $previousSubject5->transfer_of_credit_thory_mark = $this->previous_theory5;
                 $previousSubject5->transfer_of_credit_practical_mark = $this->previous_practical5;
                 $previousSubject5->save();
+                if($this->previous_toc5 == \common\models\StudentPreviousSubject::IS_TOC_YES){
+                    $tocSubjects[$this->previous_subject5]['theory'] = $this->previous_theory5;
+                    $tocSubjects[$this->previous_subject5]['practical'] = $this->previous_practical5;
+                }
             }
 
             if (!empty($this->previous_subject6)) {
@@ -1500,6 +1528,10 @@ class RegistrationForm extends \yii\base\Model {
                 $previousSubject6->transfer_of_credit_thory_mark = $this->previous_theory6;
                 $previousSubject6->transfer_of_credit_practical_mark = $this->previous_practical6;
                 $previousSubject6->save();
+                if($this->previous_toc6 == \common\models\StudentPreviousSubject::IS_TOC_YES){
+                    $tocSubjects[$this->previous_subject6]['theory'] = $this->previous_theory6;
+                    $tocSubjects[$this->previous_subject6]['practical'] = $this->previous_practical6;
+                }
             }
 
             if (!empty($this->previous_subject7)) {
@@ -1511,8 +1543,12 @@ class RegistrationForm extends \yii\base\Model {
                 $previousSubject7->transfer_of_credit_thory_mark = $this->previous_theory7;
                 $previousSubject7->transfer_of_credit_practical_mark = $this->previous_practical7;
                 $previousSubject7->save();
+                if($this->previous_toc7 == \common\models\StudentPreviousSubject::IS_TOC_YES){
+                    $tocSubjects[$this->previous_subject7]['theory'] = $this->previous_theory7;
+                    $tocSubjects[$this->previous_subject7]['practical'] = $this->previous_practical7;
+                }
             }
-
+            
             //On demand
             $params = [
                 'resultCount' => ModelCache::RETURN_ALL,
@@ -1782,7 +1818,16 @@ class RegistrationForm extends \yii\base\Model {
                     $studentSubject2->save();
                 }
             }
-            
+            foreach ($tocSubjects as $subjectCode => $value) {
+                $tocSubject = new \common\models\StudentSubject;
+                $tocSubject->student_id = $student->id;
+                $tocSubject->subject_code = $subjectCode;
+                $tocSubject->course_group_id = \common\models\CourseGroupSubject::getCode($subjectCode);
+                $tocSubject->is_transfer_of_credit = \common\models\StudentPreviousSubject::IS_TOC_YES;
+                $tocSubject->transfer_of_credit_theory_mark = $value['theory'];
+                $tocSubject->transfer_of_credit_practical_mark = $value['practical'];
+                $tocSubject->save();
+            }
         }
     }
 
