@@ -21,7 +21,7 @@ if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCe
     <div class="row">
         <div class="col-12">
             <div class="body-content__wrapper">
-                <h1 class="main-title">PCP DETAILS 2018-19(STREM-1,BLOCK-1)</h1>
+                <h1 class="main-title">PCP DETAILS</h1>
                 <div class="filters">
                     <form action="<?= \yii\helpers\Url::toRoute(['auth/pcp-batch']) ?>" method="get" id="pcp-batch-report">
                         <ul>
@@ -36,34 +36,43 @@ if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCe
                             </li>
                             <li>
                                 <div class="form-group">
-                                    <select name="regionalCenterCode" class="form-control">
-                                        <option value="">All Regional</option>
-                                        <?php foreach ($rcList as $code => $rcName): ?>
+                                    <select name="blockCode" class="form-control">
+                                        <option value="<?= Block::STREAM_1BLOCK_1_CODE ?>" <?= (isset($queryParams['blockCode']) && $queryParams['blockCode'] == Block::STREAM_1BLOCK_1_CODE) ? 'selected' : '' ?>>Stream 1 Block 1</option>
+                                        <option value="<?= Block::STREAM_1BLOCK_2_CODE ?>" <?= (isset($queryParams['blockCode']) && $queryParams['blockCode'] == Block::STREAM_1BLOCK_2_CODE) ? 'selected' : '' ?>>Stream 1 Block 2</option>
+                                    </select>                
+                                </div>
+                            </li>
+                            <li>
+                                <div class="form-group">
+                                    <select name="regionalCenterCode" class="form-control regional-center">
+                                        <option value="">All Regional Centres</option>
+                                        <?php foreach ($rcList as $code => $rcName): 
+                                            if($code != 100):
+                                        ?>
                                             <option value="<?= $code ?>" <?= (isset($queryParams['regionalCenterCode']) && $queryParams['regionalCenterCode'] == $code) ? 'selected' : '' ?>><?= $code . '-' . $rcName ?></option>
-                                        <?php endforeach; ?>
+                                        <?php 
+                                            endif;
+                                        endforeach; ?>
                                     </select>                
                                 </div>
                             </li>
                             <li>
                                 <div class="form-group">
                                     <select name="studyCenterId" class="form-control">
-                                        <option value="">All Study Center</option>
+                                        <option value="">All Study Centres</option>
                                         <?php foreach ($scList as $id => $scName): ?>
                                             <option value="<?= $id ?>" <?= (isset($queryParams['studyCenterId']) && $queryParams['studyCenterId'] == $id) ? 'selected' : '' ?>><?= $scName ?></option>
                                         <?php endforeach; ?>
                                     </select>                
                                 </div>
                             </li>
-                            <li>
-                                <div class="form-group">
-                                    <select name="blockCode" class="form-control">
-                                        <option value="">All Stream</option>
-                                        <option value="<?= Block::STREAM_1BLOCK_1_CODE ?>" <?= (isset($queryParams['blockCode']) && $queryParams['blockCode'] == Block::STREAM_1BLOCK_1_CODE) ? 'selected' : '' ?>>Stream 1 Block 1</option>
-                                        <option value="<?= Block::STREAM_1BLOCK_2_CODE ?>" <?= (isset($queryParams['blockCode']) && $queryParams['blockCode'] == Block::STREAM_1BLOCK_2_CODE) ? 'selected' : '' ?>>Stream 1 Block 2</option>
-                                    </select>                
-                                </div>
+                            
+                            <li class="action-btn">
+                                <input type="submit" value="Search" class="btn button" />
                             </li>
-                            <li class="action-btn"><a href="<?= \yii\helpers\Url::toRoute(['auth/pcp-batch']) ?>" class="btn button blue">Reset</a></li>
+                            <li class="action-btn">
+                                <a href="<?= \yii\helpers\Url::toRoute(['auth/pcp-batch']) ?>" class="btn button">Reset</a>
+                            </li>
                             <li><p><?= date('d-M-Y H:i:s') ?></p></li>
                         </ul>
                     </form>
@@ -134,7 +143,7 @@ if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCe
 </div>
 <?php
 $this->registerJs('$(document).ready(function () {
-    $("select").on("change", "", function (e) {
+    $("select.regional-center").on("change", "", function (e) {
         $("#pcp-batch-report").submit();
     });
     

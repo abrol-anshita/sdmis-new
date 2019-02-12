@@ -389,6 +389,10 @@ class Student extends BaseStudent implements IdentityInterface
             if (isset($params['joinSubject'])) {
                 $modelAQ->{$params['joinStudentSubject']}('subject', 'student_subject.subject_code = subject.code');
             }
+            
+            if (isset($params['subjectCode'])) {
+                $modelAQ->andWhere('student_subject.subject_code = :subjectCode', [':subjectCode' => $params['subjectCode']]);
+            }
         }
         if (isset($params['joinMedium'])) {
             $modelAQ->{$params['joinMedium']}('medium', 'medium.code = student.medium_code');
@@ -2077,7 +2081,7 @@ class Student extends BaseStudent implements IdentityInterface
     public static function getStudentsIdsForPcp($params = [])
     {
         $queryParams = [
-            'selectCols' => [new \yii\db\Expression("student.id, student.name ")],
+            'selectCols' => [new \yii\db\Expression("distinct student.id, concat(student.enrollment_no,'-',student.name) as name ")],
             'payStatus' => Student::PAY_STATUS_PAID,
             'isNotNullRefNumber' => TRUE,
             'notExistingLearner' => TRUE,
@@ -2090,8 +2094,7 @@ class Student extends BaseStudent implements IdentityInterface
             'joinSubject' => 'innerJoin',
             'resultCount' => caching\ModelCache::RETURN_ALL,
             'orderBy' => [
-                'student.course_code' => SORT_ASC,
-                'subject.code' => SORT_ASC
+                'student.enrollment_no' => SORT_ASC
             ],
         ];
 
