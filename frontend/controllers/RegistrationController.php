@@ -426,7 +426,9 @@ class RegistrationController extends AppController {
         if ($this->_studentModel->form_step < 5) {
             return $this->redirect(['document-upload']);
         }
-        $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
+        $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId, [
+            'notToc' => 1
+        ]);
         $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($this->studentId, [
                     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ]);
@@ -1218,7 +1220,9 @@ class RegistrationController extends AppController {
             $studentData['applicationRcComment'] = $studentModel['application_status'] == 0 ? 'Verification is in process' : '';
             $studentData['documentComments'] = \common\models\StudentDocument::getStudentDocumentComment($studentModel['id']);
             $studentData['comments'] = \common\models\Notification::getStudentOtherComments($studentModel['id']);
-            $subjects = \common\models\StudentSubject::getStudentSubject($studentModel['id']);
+            $subjects = \common\models\StudentSubject::getStudentSubject($studentModel['id'], [
+                'notToc' => 1
+            ]);
             $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters($studentModel['id']);
             $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($studentModel['id']);
             $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($studentModel['id'], [

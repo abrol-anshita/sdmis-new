@@ -90,6 +90,10 @@ class StudentSubject extends BaseStudentSubject
         if (isset($params['isToc'])) {
             $modelAQ->andWhere($tableName . '.is_transfer_of_credit =:isToc', [':isToc' => $params['isToc']]);
         }
+        
+        if (isset($params['notToc'])) {
+            $modelAQ->andWhere($tableName . '.is_transfer_of_credit =:notToc', [':notToc' => self::IS_TOC_NO]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -108,6 +112,9 @@ class StudentSubject extends BaseStudentSubject
                 ->orderBy(['subject.name' => SORT_ASC]);
         if(!empty($params) && !empty($params['onDemand'])){
             $query->andWhere('subject.on_demand=:onDemand', [':onDemand' => $params['onDemand']]);
+        }        
+        if(!empty($params) && !empty($params['notToc'])){
+            $query->andWhere('student_subject.is_transfer_of_credit=:notToc', [':notToc' => self::IS_TOC_NO]);
         }        
         $studentSubject =  $query->asArray()
                 ->all();
