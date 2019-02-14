@@ -1141,9 +1141,31 @@ class RegistrationForm extends \yii\base\Model {
                 $studentPreviousSubjectModel->is_transfer_of_credit = \common\models\StudentPreviousSubject::IS_TOC_YES;
                 $studentPreviousSubjectModel->transfer_of_credit_thory_mark = $subject['Theory'];
                 $studentPreviousSubjectModel->transfer_of_credit_practical_mark = $subject['Practical'];
+                $studentPreviousSubjectModel->transfer_of_credit_status = \common\models\StudentPreviousSubject::TOC_STATUS_APPROVED;
                 $studentPreviousSubjectModel->modified_by = $studentModel['id'];
                 $studentPreviousSubjectModel->created_by = $studentModel['id'];
                 $studentPreviousSubjectModel->save(true);
+                
+                $studentSubjectExist = \common\models\StudentSubject::findByStudentId($studentModel['id'], [
+                    'subjectCode' => $subjectCode,
+                    'existOnly' => true,
+                ]);
+                if(empty($studentSubjectExist)){
+                    $studentSubjectModel = new \common\models\StudentSubject;
+                    $studentSubjectModel->student_id = $studentModel['id'];
+                    $studentSubjectModel->subject_code = $subjectCode;
+                    $studentSubjectModel->result = \common\models\StudentSubject::IS_ELIGIBLE_FOR_CHANGE;
+                    $studentSubjectModel->course_group_id = \common\models\CourseGroupSubject::getCode($subjectCode);
+                    $studentSubjectModel->created_on = time();
+                    $studentSubjectModel->modified_on = time();
+                    $studentSubjectModel->created_by = $studentModel->id;
+                    $studentSubjectModel->modified_by = $studentModel->id;
+                    $studentSubjectModel->is_transfer_of_credit = \common\models\StudentPreviousSubject::IS_TOC_YES;
+                    $studentSubjectModel->transfer_of_credit_theory_mark = $subject['Theory'];
+                    $studentSubjectModel->transfer_of_credit_practical_mark = $subject['Practical'];
+                    $studentSubjectModel->transfer_of_credit_status = \common\models\StudentPreviousSubject::TOC_STATUS_APPROVED;
+                    $studentSubjectModel->save(true);
+                }
             }
         }
     }
