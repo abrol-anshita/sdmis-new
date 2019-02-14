@@ -1401,4 +1401,66 @@ class EserviceController extends AppController
                     'title' => $title
         ]);
     }
+    
+    public function actionDivyangForm($guid)
+    {
+        $eserviceModel = $this->_validateEservice($guid, array(Eservice::DIVYANG));
+        
+        $title = 'Divyang Form';
+       
+        $model = new \frontend\models\eservices\DivyangForm;
+        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
+            $postParams = Yii::$app->request->post();
+            $metaData = json_encode($postParams['DivyangForm']);
+            $model->photo = UploadedFile::getInstance($model, 'photo');
+            $photo_media_id = $model->uploadPhoto($model);
+            $model->aadhar = UploadedFile::getInstance($model, 'aadhar');
+            $aadhar_media_id = $model->uploadAadhar($model);
+            echo $photo_media_id; echo $aadhar_media_id;exit;
+            if ($photo_media_id > 0 && $aadhar_media_id > 0) {
+                
+                $eserviceId = $eserviceModel['id'];
+                $noOfUnits = 1;
+                $params = [];
+                $studentData = [];
+
+                $studentModel = \common\models\Student::findByKeys($params);
+
+                if (empty($studentModel)) {
+                    throw new \components\exceptions\AppException('No student found with the given details !!', 404);
+                }
+
+                $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+                // Save Student Fee & Student Fee Detail
+                $feesData = array();
+                $feesData = $eserviceFees;
+                $feesData[\common\models\FeeDetail::DIVYANG_FEE] = $eserviceFees['eservice_fee'];
+                unset($feesData['eservice_fee']);
+
+                $temp = array();
+                $temp['eservice_id'] = $eserviceId;
+                $temp['student_id'] = Yii::$app->student->identity->id;
+                $temp['media_id'] = $photo_media_id;
+                $temp['updated_details'] = $metaData;
+                $studentEservices[] = $temp;
+
+                $feesData['otherDetails'] = json_encode($studentEservices);
+                $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+                $params['student_fee_id'] = $studentFeeId;
+                $params['no_of_units'] = $noOfUnits;
+                $params['fees'] = $eserviceFees['totalFees'];
+                $this->setSession($params);
+                $this->redirect('/payment/payu-eservice-payment');
+            }
+            else {
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            }
+        }
+        return $this->render('divyang', [
+                    'model' => $model,
+                    'guid' => $guid,
+                    'title' => $title
+        ]);
+    }
+
 }

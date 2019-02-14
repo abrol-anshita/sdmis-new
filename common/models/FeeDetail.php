@@ -58,6 +58,7 @@ class FeeDetail extends BaseFeeDetail
     const DUPLICATE_IDCARD = 32;
     const CHANGE_PERMANENT_ADDRESS = 33;
     const CHANGE_CORRESPONDENCE_ADDRESS = 34;
+    const DIVYANG_FEE = 35;
     
     const PUBLIC_EXAM_LATE_FEE_PER_SUBJECT = 100;
     const PUBLIC_EXAM_LATE_FEE_CONSOLIDATED = 1500;
@@ -223,7 +224,8 @@ class FeeDetail extends BaseFeeDetail
             self::ADD_TOC => 'Add TOC',
             self::DUPLICATE_IDCARD => 'Duplicate ID Card',
             self::CHANGE_PERMANENT_ADDRESS => 'Change Permanent Address',
-            self::CHANGE_CORRESPONDENCE_ADDRESS => 'Change Correspondence Address'
+            self::CHANGE_CORRESPONDENCE_ADDRESS => 'Change Correspondence Address',
+            self::DIVYANG_FEE => 'Divyang Fee'   
         ];
     }
 }
