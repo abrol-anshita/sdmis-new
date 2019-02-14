@@ -152,5 +152,10 @@ class User extends \yii\web\User
     {
         return ($this->getIdentity()->role_id == Role::ROLE_RC_EXAMINATION) ? TRUE : FALSE;
     }
+    
+    public function hasNodalCenterRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_NODAL_CENTER) ? TRUE : FALSE;
+    }
 
 }

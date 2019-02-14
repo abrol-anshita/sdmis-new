@@ -20,7 +20,7 @@ var UserController = (function ($) {
                     $('.regional').removeClass('hide');
                     $('.studyCenter').addClass('hide');
                     $(".examCenter").val('').trigger("chosen:updated");
-                } else if (roleId == '12' ) {
+                } else if (roleId == '12' || roleId == '24') {
                     $('.studyCenter').removeClass('hide');
                     $('.examCenter, .publicExamCenter').addClass('hide');
                     $('.regional').addClass('hide');                    

@@ -124,7 +124,7 @@ $this->registerJs('CommonStudentController.createUpdate();');
                     <span class="caret"></span>
                 </button>
                 <ul class="dropdown-menu" role="menu" data-guid="<?= $model->guid ?>">
-                    <?php if (!\Yii::$app->user->hasStudyCenterRole()): ?>
+                    <?php if (!\Yii::$app->user->hasStudyCenterRole() && !\Yii::$app->user->hasNodalCenterRole()): ?>
                         <li><a href="javascript:;"  class="rejectApprovedAdmission">Permanently  Reject Admission</a></li>
                         <li><a href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>"  target="_blank">User Activity</a></li>
                     <?php endif; ?> 
@@ -137,7 +137,7 @@ $this->registerJs('CommonStudentController.createUpdate();');
             <div class="clearfix"></div>
             <div class="is__review-section--title has-margin-top-10"><span class="text">Basic Details </span>
                 <?php if ($model->pay_status == \common\models\Student::PAY_STATUS_PAID && $model->existing_learner !== 1):?>
-                    <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()): ?>
+                    <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole() || \Yii::$app->user->hasNodalCenterRole()): ?>
                         <a class="icon" href="<?= \yii\helpers\Url::toRoute(['update', 'guid' => $model->guid]) ?>"><span class="fa fa-pencil"></span></a>
                     <?php endif;?>
                 <?php endif;?>
