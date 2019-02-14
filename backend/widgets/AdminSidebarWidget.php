@@ -77,6 +77,8 @@ class AdminSidebarWidget extends Widget
             $this->studentEserviceVerifierMenu();
         }elseif(Yii::$app->user->hasRcExaminationRole()){
             $this->rcExaminationMenu();
+        }elseif(Yii::$app->user->hasNodalCenterRole()){
+            $this->nodalCenterMenu();
         }
     }
     
@@ -1064,6 +1066,29 @@ class AdminSidebarWidget extends Widget
                 'icon' => 'fa fa-edit',
                 'url' => Url::toRoute(['/modules/study-center/edit-profile']),
                 'name' => 'Edit Profile'
+            ],
+        ];
+    }
+    
+    public function nodalCenterMenu()
+    {
+        $this->menu = [
+            'dashboard' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/home/index']),
+                'name' => 'Dashboard'
+            ],
+            'student' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Student Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/study-center/approved']),
+                        'name' => 'Approved',
+                    ],
+                ]
             ],
         ];
     }

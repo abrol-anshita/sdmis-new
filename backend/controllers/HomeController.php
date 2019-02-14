@@ -19,7 +19,7 @@ class HomeController extends AdminController
         }
 
         $cacheParams = [
-            'forceCache' => TRUE,
+            'forceCache' => false,
             'cacheTime' => 15 * 60 // 15 min
         ];
 
@@ -48,8 +48,7 @@ class HomeController extends AdminController
                 \common\models\Stream::STREAM_4CODE
             ];
         }
-
-        if (Yii::$app->user->hasStudyCenterRole()) {
+        if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasNodalCenterRole()) {
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
             if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
