@@ -1085,7 +1085,7 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/study-center/approved']),
+                        'url' => Url::toRoute(['/modules/nodal-center/approved']),
                         'name' => 'Approved',
                     ],
                 ]

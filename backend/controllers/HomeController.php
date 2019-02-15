@@ -19,7 +19,7 @@ class HomeController extends AdminController
         }
 
         $cacheParams = [
-            'forceCache' => false,
+            'forceCache' => TRUE,
             'cacheTime' => 15 * 60 // 15 min
         ];
 
