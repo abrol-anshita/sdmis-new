@@ -1815,7 +1815,8 @@ class RegistrationForm extends \yii\base\Model {
         }
         
         if($this->is_toc == 1){
-            $diff = date('Y') - $this->previous_passing_year;
+            $academicYear = \common\models\AcademicYear::getActiveAcademicYearCode();
+            $diff = $academicYear - $this->previous_passing_year;
             if ($diff == 0) {
                 $eligibleForToc = true;
             } elseif ($diff < $board['toc_min_year_limit']) {

@@ -1116,7 +1116,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 success: function (data) {
                     if (data.status == "1") {
                         board = data.boardDetail;
-                        var currentYear = new Date().getFullYear();
+                        var currentYear = $('#previous_passing_year').data('academic-year');
                         var passingYear = $('#registrationform-previous_passing_year').val();
                         var diff = currentYear - passingYear;
                         if (diff == "0") {
