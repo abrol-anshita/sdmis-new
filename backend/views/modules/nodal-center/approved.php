@@ -13,6 +13,7 @@ $this->title = 'Approved Student Manager';
                 'url' => 'modules/nodal-center',
                 'actionUrl' => 'modules/nodal-center/view-details',
                 'searchUrl' => 'modules/nodal-center/approved',
+                'isNodal' => TRUE
             ]);
             ?>
         </div>
