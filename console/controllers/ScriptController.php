@@ -193,5 +193,44 @@ class ScriptController extends \yii\console\Controller
 
         return false;
     }
+    
+    public function actionRepairExamSubject()
+    {
+        
+        $studentIds = [97758,168949,175815,200134,320970,387565,389850,428958,465158,515358,577110,597644,604078,605497,608667,
+            616482,638987,693227,693259,708174];
+        
+        $studentFees = \common\models\StudentFee::find()
+                ->where(['module' => 'EXAM_FEE', 'status' => 1])
+                ->andWhere(['IN', 'student_id', $studentIds])
+                ->andWhere('other_details IS NULL')
+                ->asArray()
+                ->all();
+        print"<pre>";var_dump($studentFees);die;
+        foreach ($studentFees as $key => $studentFee) {
+            echo $studentFee['student_id']."," ;
+            
+            if(!empty($studentFee['other_details'])){
+                $otherDetails = \yii\helpers\Json::decode($studentFee['other_details']);
+                if(!empty($otherDetails)){
+                   \common\models\StudentExamSubject::saveData($otherDetails);
+                    $studentModel = Student::findById($studentFee['student_id'], [
+                                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                    ]);
+                    if ($studentModel->is_result == Student::IS_RESULT_PASS) {
+                        $studentModel->is_result = Student::IS_RESULT_PASS_ATTEMPTED;
+                    }
+                    else if ($studentModel->is_result == Student::IS_RESULT_FAIL) {
+                        $studentModel->is_result = Student::IS_RESULT_FAIL_ATTEMPTED;
+                    }
+                    else {
+                        $studentModel->is_result = Student::IS_RESULT_ATTEMPTED;
+                    }
+                    $studentModel->save(true, ['is_result']); 
+                }
+            }
+        }
+        
+    }
 
 }
