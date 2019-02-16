@@ -670,9 +670,9 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                         <tr>
                                                             <td><strong>Secondary:</strong> The minimum age to take admission in the Secondary Course is 14 years as on 31st July 2018 (born on or before 31.07.2004)</td> 
                                                         </tr>
-                                                        <tr>
+<!--                                                        <tr>
                                                             <td>A learner who has passed class VIII and has valid proof of attaining 14 years of age can apply for registration to the Secondary Course.</td> 
-                                                        </tr>
+                                                        </tr>-->
                                                         <tr>
                                                             <td>A learner giving a self-certificate "I have studied enough to be able to pursue secondary course" is also eligible for admission to the Secondary Course.</td> 
                                                         </tr>
