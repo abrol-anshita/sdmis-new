@@ -484,4 +484,23 @@ class Eservice extends BaseEservice {
         return true;
     }
     
+    public static function checkDivyangValidation($studentId){
+        $params['selectCols'] = array('id', 'stream_code', 'block_code', 'disability_id');
+        $studentModel = Student::findById($studentId, $params);
+        
+        if(!in_array($studentModel['disability_id'], Eservice::validDisabilities())){
+            throw new \components\exceptions\AppException('Divyang Eservice not allowed', 403);
+        }
+    }
+    
+    public static function validDisabilities(){
+        return [
+            ListType::DISABIITY_CEREBRAL_PALSY,
+            ListType::DISABILITY_AUTISM,
+            ListType::DISABILITY_MENTALLY_RETARDATION,
+            ListType::DISABILITY_MULTIPLE_DISABILITIES,
+            ListType::DISABILITY_VISUAL_IMPAIRMENT
+        ];
+    }
+    
 }

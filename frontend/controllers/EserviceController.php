@@ -1405,53 +1405,61 @@ class EserviceController extends AppController
     public function actionDivyangForm($guid)
     {
         $eserviceModel = $this->_validateEservice($guid, array(Eservice::DIVYANG));
-        $pendingAddRequests = \common\models\StudentEservice::checkPendingRequests(Yii::$app->student->identity->id, Eservice::DIVYANG);
-       
+        Eservice::checkDivyangValidation( Yii::$app->student->identity->id);
         $title = 'Divyang Form';
-       
         $model = new \frontend\models\eservices\DivyangForm;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
-            if($pendingAddRequests > 0){
-                throw new \components\exceptions\AppException('Request already submitted with the given details !!', 404);
+            $transaction = \Yii::$app->db->beginTransaction();
+
+            try {
+                $pendingRequests = \common\models\StudentEservice::checkPendingRequests(Yii::$app->student->identity->id, Eservice::DIVYANG);
+                if($pendingRequests > 0){
+                    throw new \components\exceptions\AppException('Request already submitted with the given details !!', 404);
+                }
+                $postParams = Yii::$app->request->post();
+                $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
+
+                $model->photo = UploadedFile::getInstance($model, 'photo');
+                $photo_media_id = $model->uploadPhoto($model);
+                $model->aadhar = UploadedFile::getInstance($model, 'aadhar');
+                $aadhar_media_id = $model->uploadAadhar($model);
+                $media_id = Eservice::uploadFile($model);
+                if ($photo_media_id > 0 && $aadhar_media_id > 0 && $media_id > 0) {
+
+                    $eserviceId = $eserviceModel['id'];
+                    $noOfUnits = 1;
+                    $params = [];
+                    $studentData = [];
+                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+                    // Save Student Fee & Student Fee Detail
+                    $feesData = array();
+                    $feesData = $eserviceFees;
+                    $feesData[\common\models\FeeDetail::DIVYANG_FEE] = $eserviceFees['eservice_fee'];
+                    unset($feesData['eservice_fee']);
+                    $postParams['DivyangForm']['photo'] = $photo_media_id;
+                    $postParams['DivyangForm']['aadhar'] = $aadhar_media_id;
+                    $comments = json_encode($postParams['DivyangForm']);
+                    $temp = array();
+                    $temp['eservice_id'] = $eserviceId;
+                    $temp['student_id'] = Yii::$app->student->identity->id;
+                    $temp['media_id'] = $media_id;
+                    $temp['comments'] = $comments;
+                    $feesData['eserviceId'] = $eserviceId;
+                    $feesData['otherDetails'] = json_encode($temp);
+                    $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+                    $temp['studentFeeId'] = $studentFeeId;
+                    \common\models\StudentEservice::saveDiyvangInfo($temp);
+                    $this->setSuccessMessage('Form submitted successfully');
+                    return $this->redirect(\yii\helpers\Url::toRoute(['eservice/divyang-form?guid='.$guid]));
+                }
+                else {
+                    $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+                }
+                $transaction->commit();
             }
-            $postParams = Yii::$app->request->post();
-            $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
-            
-            $model->photo = UploadedFile::getInstance($model, 'photo');
-            $photo_media_id = $model->uploadPhoto($model);
-            $model->aadhar = UploadedFile::getInstance($model, 'aadhar');
-            $aadhar_media_id = $model->uploadAadhar($model);
-            $media_id = Eservice::uploadFile($model);
-            if ($photo_media_id > 0 && $aadhar_media_id > 0 && $media_id > 0) {
-                
-                $eserviceId = $eserviceModel['id'];
-                $noOfUnits = 1;
-                $params = [];
-                $studentData = [];
-                $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
-                // Save Student Fee & Student Fee Detail
-                $feesData = array();
-                $feesData = $eserviceFees;
-                $feesData[\common\models\FeeDetail::DIVYANG_FEE] = $eserviceFees['eservice_fee'];
-                unset($feesData['eservice_fee']);
-                $postParams['DivyangForm']['photo'] = $photo_media_id;
-                $postParams['DivyangForm']['aadhar'] = $aadhar_media_id;
-                $comments = json_encode($postParams['DivyangForm']);
-                $temp = array();
-                $temp['eservice_id'] = $eserviceId;
-                $temp['student_id'] = Yii::$app->student->identity->id;
-                $temp['media_id'] = $media_id;
-                $temp['comments'] = $comments;
-                $feesData['eserviceId'] = $eserviceId;
-                $feesData['otherDetails'] = json_encode($temp);
-                $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
-                $temp['studentFeeId'] = $studentFeeId;
-                \common\models\StudentEservice::saveDiyvangInfo($temp);
-                $this->setSuccessMessage('Form submitted successfully');
-                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/divyang-form?guid='.$guid]));
-            }
-            else {
-                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            catch (\Exception $ex) {
+                $transaction->rollBack();
+                throw new \components\exceptions\AppException($ex->getMessage());
             }
         }
         return $this->render('divyang', [

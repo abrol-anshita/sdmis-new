@@ -43,6 +43,12 @@ class ListType extends BaseListType
     const PREV_QUAL_X = 132;
     const PREV_QUAL_XII = 134;
     const PREV_QUAL_MORE_XII = 135;
+    
+    const DISABILITY_VISUAL_IMPAIRMENT = 34;
+    const DISABILITY_MULTIPLE_DISABILITIES = 39;
+    const DISABIITY_CEREBRAL_PALSY = 40;
+    const DISABILITY_AUTISM = 42;
+    const DISABILITY_MENTALLY_RETARDATION = 37;
 
     /**
      * @inheritdoc
