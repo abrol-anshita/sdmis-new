@@ -97,6 +97,21 @@ class DivyangForm extends Model
         ];
     }
     
+    public static function getWriterQualification($courseCode){
+        $temp = \common\models\ListType::getListTypeDropdown(\common\models\ListType::PREVIOUS_QUAL);
+        if($courseCode == \common\models\Course::SECONDARY){
+            unset($temp[\common\models\ListType::PREV_QUAL_X]);
+            unset($temp[\common\models\ListType::PREV_QUAL_XI]);
+            unset($temp[\common\models\ListType::PREV_QUAL_XII]);
+            unset($temp[\common\models\ListType::PREV_QUAL_MORE_XII]);
+        }
+        if($courseCode == \common\models\Course::SENIOR_SECONDARY){
+            unset($temp[\common\models\ListType::PREV_QUAL_XII]);
+            unset($temp[\common\models\ListType::PREV_QUAL_MORE_XII]);
+        }
+        return $temp;
+    }
+    
     
     
 }

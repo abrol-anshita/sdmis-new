@@ -43,6 +43,7 @@ class ListType extends BaseListType
     const PREV_QUAL_X = 132;
     const PREV_QUAL_XII = 134;
     const PREV_QUAL_MORE_XII = 135;
+    const PREV_QUAL_XI = 133;
     
     const DISABILITY_VISUAL_IMPAIRMENT = 34;
     const DISABILITY_MULTIPLE_DISABILITIES = 39;

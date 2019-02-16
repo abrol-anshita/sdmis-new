@@ -89,7 +89,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'academic_qualification', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList(common\models\ListType::getListTypeDropdown(common\models\ListType::PREVIOUS_QUAL), ['class' => 'chzn-search chznSearchSingle',  'prompt' => 'Please Select'])
+                                                    ->dropDownList(frontend\models\eservices\DivyangForm::getWriterQualification(Yii::$app->student->identity->course_code), ['class' => 'chzn-search chznSearchSingle',  'prompt' => 'Please Select'])
                                                     ->label('<span class="is__form__label--title">Academic Qulaification</span>');
                                             ?>
                                         </div>
