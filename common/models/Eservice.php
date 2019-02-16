@@ -158,10 +158,12 @@ class Eservice extends BaseEservice {
             $totalFees = $totalFees + Eservice::POSTAL_FEE;
         }
         
-        $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['totalFee'] = Eservice::APPLICATION_FEE;
-        $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['unitRate'] = Eservice::APPLICATION_FEE;
-        $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['noOfUnits'] = 1;
-        $totalFees = $totalFees + Eservice::APPLICATION_FEE;
+        if($eserviceId != Eservice::DIVYANG){
+            $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['totalFee'] = Eservice::APPLICATION_FEE;
+            $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['unitRate'] = Eservice::APPLICATION_FEE;
+            $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['noOfUnits'] = 1;
+            $totalFees = $totalFees + Eservice::APPLICATION_FEE;
+        }
         
         $eserviceFeeDetails['totalFees'] = $totalFees;
         return $eserviceFeeDetails;

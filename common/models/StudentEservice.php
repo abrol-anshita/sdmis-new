@@ -165,6 +165,23 @@ class StudentEservice extends BaseStudentEservice
         }
     }
 
+    
+    public static function saveDiyvangInfo($params){
+        $model = new StudentEservice();
+        $model->eservice_id = $params['eservice_id'];
+        $model->student_id = $params['student_id'];
+        $model->media_id = $params['media_id'];
+        $model->comments = $params['comments'];
+        $model->student_fees_id = $params['studentFeeId'];
+        $model->created_by = $params['student_id'];
+        $model->modified_by = $params['student_id'];
+        $model->status = StudentEservice::IS_NOT_PROCESS;
+       if ($model->save()) {
+            $studentEserviceId = $model->id;
+            self::generateRequestId($params['eservice_id'], $studentEserviceId);
+       }
+    }
+    
     public static function addSubjects($subjectCode, $studentId)
     {
         self::isEligibleForAddSubjectOrToc($studentId, Eservice::ADD_SUBJECT);
@@ -664,6 +681,23 @@ class StudentEservice extends BaseStudentEservice
            return $pendingRequests;
         }
         return 0;
+    }
+    
+    public static function addStudentWriter($model){
+        $metaData = json_decode($model->comments);
+        $temp['name'] = $metaData->name;
+        $temp['fatherName'] = $metaData->father_name;
+        $temp['motherName'] = $metaData->mother_name;
+        $temp['studentId'] = $model->student_id;
+        $temp['studentEserviceId'] = $model->id;
+        $temp['dob'] = $metaData->date_of_birth;
+        $temp['academicQualification'] = $metaData->academic_qualification;
+        $temp['gender'] = $metaData->gender;
+        $temp['photo'] = $metaData->photo;
+        $temp['aadharDocument'] = $metaData->aadhar;
+        $sw = new StudentWriter;
+        $sw->saveRecord($temp);
+                 
     }
     
     

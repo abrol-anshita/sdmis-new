@@ -755,6 +755,13 @@ class StudentFee extends BaseStudentFee
         $model->module = self::MODULE_E_SERVICES;
         $model->total_fee = $feesData['totalFees'];
         $model->other_details = $feesData['otherDetails'];
+        
+        if(isset($feesData['eserviceId']) && !empty($feesData['eserviceId'])){
+            if($feesData['eserviceId'] == Eservice::DIVYANG){
+                $model->status = StudentFee::STATUS_PAID;
+            }
+        }
+        
         if ($model->save()) {
             $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,

@@ -388,6 +388,10 @@ class StudentEserviceController extends AdminController
         if ($model->eservice_id == \common\models\Eservice::CHANGE_CORRESPONDENCE_ADDRESS) {
             StudentEservice::changeAddress($model, $model->student_id, \common\models\StudentAddress::TYPE_CORRESPONDENCE);
         }
+        
+        if($model->eservice_id == \common\models\Eservice::DIVYANG){
+            StudentEservice::addStudentWriter($model);
+        }
     }
 
     private function _allocateStudyCenter($model, $studentModel)

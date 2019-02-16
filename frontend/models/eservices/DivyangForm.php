@@ -19,7 +19,11 @@ class DivyangForm extends Model
     public $relation;
     public $aadhar;
     public $photo;
+    public $supporting_document;
     
+    const GENDER_MALE = 1;
+    const GENDER_FEMALE = 2;
+    const GENDER_TRANSGENDER = 3;
 
 
     /**
@@ -28,10 +32,12 @@ class DivyangForm extends Model
     public function rules()
     {
         return [
-            [['name', 'father_name','mother_name','date_of_birth','gender','academic_qualification', 'relation'], 'required'],
+            [['name', 'father_name','mother_name','date_of_birth','gender','academic_qualification'], 'required'],
             [['photo'],
                 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
-             [['aadhar'],
+            [['aadhar'],
+                'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
+            [['supporting_document'],
                 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
             
         ];
@@ -81,6 +87,14 @@ class DivyangForm extends Model
             }
         }
         return 0;
+    }
+    
+    public static function getGender() {
+        return [
+            self::GENDER_MALE => 'Male',
+            self:: GENDER_FEMALE => 'Female',
+            self::GENDER_TRANSGENDER => 'Transgender'
+        ];
     }
     
     
