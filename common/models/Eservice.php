@@ -47,6 +47,7 @@ class Eservice extends BaseEservice {
     const CHANGE_PERMANENT_ADDRESS = 27;
     const CHANGE_CORRESPONDENCE_ADDRESS = 28;
     const X_PASSING_YEAR_CHANGE = 29;
+    const DIVYANG = 30;
     
     const VALIDATION_TYPE_DURATION = 1;
     const VALIDATION_TYPE_CHANGE = 2;
@@ -157,10 +158,12 @@ class Eservice extends BaseEservice {
             $totalFees = $totalFees + Eservice::POSTAL_FEE;
         }
         
-        $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['totalFee'] = Eservice::APPLICATION_FEE;
-        $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['unitRate'] = Eservice::APPLICATION_FEE;
-        $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['noOfUnits'] = 1;
-        $totalFees = $totalFees + Eservice::APPLICATION_FEE;
+        if($eserviceId != Eservice::DIVYANG){
+            $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['totalFee'] = Eservice::APPLICATION_FEE;
+            $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['unitRate'] = Eservice::APPLICATION_FEE;
+            $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['noOfUnits'] = 1;
+            $totalFees = $totalFees + Eservice::APPLICATION_FEE;
+        }
         
         $eserviceFeeDetails['totalFees'] = $totalFees;
         return $eserviceFeeDetails;
@@ -479,6 +482,25 @@ class Eservice extends BaseEservice {
         }
         
         return true;
+    }
+    
+    public static function checkDivyangValidation($studentId){
+        $params['selectCols'] = array('id', 'stream_code', 'block_code', 'disability_id');
+        $studentModel = Student::findById($studentId, $params);
+        
+        if(!in_array($studentModel['disability_id'], Eservice::validDisabilities())){
+            throw new \components\exceptions\AppException('Divyang Eservice not allowed', 403);
+        }
+    }
+    
+    public static function validDisabilities(){
+        return [
+            ListType::DISABIITY_CEREBRAL_PALSY,
+            ListType::DISABILITY_AUTISM,
+            ListType::DISABILITY_MENTALLY_RETARDATION,
+            ListType::DISABILITY_MULTIPLE_DISABILITIES,
+            ListType::DISABILITY_VISUAL_IMPAIRMENT
+        ];
     }
     
 }

@@ -20,7 +20,15 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                 <a class="button blue pull-left small" href="<?= \Yii::$app->session->get('summaryUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
             <?php endif; ?>
             <?= $this->render('partials/_action-btn.php', ['model' => $model, 'actionUrl' => $actionUrl, 'historyUrl' => $historyUrl]) ?>
-        </div>    
+        </div>  
+        <?php $metaData = json_decode($model->comments); 
+            if(isset($metaData->photo)){
+                $writerPhoto = common\models\Media::findById($metaData->photo);
+            }
+            if(isset($metaData->aadhar)){
+                $writerAadhar = common\models\Media::findById($metaData->aadhar);
+            }
+        ?>
         <div class="is__review-section has-margin-top-20">
             <?php if(isset($model->media->cdn_path) && !empty($model->media->cdn_path)): ?>
             <div class="is__review-section--title">
@@ -46,6 +54,22 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                         </figure>
                     </li>
                     <?php endif; ?>
+                     <?php if(isset($metaData->photo) && !empty($metaData->photo)): ?>
+                    <li class="danger">
+                        <figure  data-fancybox="gallery" href="<?= $writerPhoto['cdn_path'] ?>">
+                            <img src="<?= $writerPhoto['cdn_path'] ?>" alt="image">
+                             <figcaption>Writer Photo</figcaption>
+                        </figure>
+                    </li>
+                    <?php endif; ?>
+                    <?php if(isset($metaData->aadhar) && !empty($metaData->aadhar)): ?>
+                    <li class="danger">
+                        <figure  data-fancybox="gallery" href="<?= $writerAadhar['cdn_path'] ?>">
+                            <img src="<?= $writerAadhar['cdn_path'] ?>" alt="image">
+                             <figcaption>Writer Aadhar</figcaption>
+                        </figure>
+                    </li>
+                    <?php endif; ?>
                 </ul>
             <?php endif; ?>
             
@@ -54,6 +78,7 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
             <?= $this->render('partials/_eservice-details', ['model' => $model]) ?>
             <?= $this->render('partials/_eservice-additional-details', ['model' => $model]) ?>
             <?= $this->render('partials/_toc-details', ['model' => $model]) ?>
+            <?= $this->render('partials/_writer-details', ['model' => $model]) ?>
             <?= $this->render('partials/_fee-details', ['model' => $model]) ?>
         </div>
         <div class="clearfix"></div>
