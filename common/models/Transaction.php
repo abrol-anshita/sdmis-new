@@ -39,7 +39,7 @@ class Transaction extends BaseTransaction
     const IS_CONSUMED_YES = 1;
     const IS_CONSUMED_NO = 0;
     
-    const LIMIT = 200;
+    const LIMIT = 600;
 
     public $error;
     
@@ -379,11 +379,17 @@ class Transaction extends BaseTransaction
             }
 
             $transactionData = ArrayHelper::getColumn($transactionModel, 'id');
-            $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob(['transactionData' => $transactionData, 'paymentApi' => $paymentGateway]);
+            
+            $transactionArr = array_chunk($transactionData, 200);
+            if (!empty($transactionArr)) {
+                foreach ($transactionArr as $transaction) {
+                    $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob(['transactionData' => $transaction, 'paymentApi' => $paymentGateway]);
 
-            Transaction::updateAll([
-                'is_processed' => self::IS_READY_TO_PROCESS,
-                'beanstalk_job_id' => $beanstalkJobId], 'id IN(' . implode(',', $transactionData) . ')');
+                    Transaction::updateAll([
+                        'is_processed' => self::IS_READY_TO_PROCESS,
+                        'beanstalk_job_id' => $beanstalkJobId], 'id IN(' . implode(',', $transaction) . ')');
+                }
+            }
         }
         catch (\Exception $ex) {
             \Yii::error('Transaction Scheduler Job Error - ' . $ex->getMessage());
