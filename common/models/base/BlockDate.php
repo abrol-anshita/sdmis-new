@@ -16,6 +16,7 @@ use Yii;
  * @property string $exam_start_date
  * @property string $exam_end_date
  * @property string $exam_extended_date
+ * @property string $exam_data_download_date
  * @property string $last_confirm_date
  * @property int $is_active
  * @property int $is_deleted
@@ -48,6 +49,7 @@ class BlockDate extends \yii\db\ActiveRecord
         return [
             [['stream_code', 'block_code', 'academic_year_code', 'created_by', 'modified_by'], 'required'],
             [['stream_code', 'block_code', 'academic_year_code', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['exam_data_download_date'], 'safe'],
             [['start_date', 'end_date', 'extension_date', 'exam_start_date', 'exam_end_date', 'exam_extended_date', 'last_confirm_date'], 'string', 'max' => 20],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
             [['block_code'], 'exist', 'skipOnError' => true, 'targetClass' => Block::className(), 'targetAttribute' => ['block_code' => 'code']],
@@ -72,6 +74,7 @@ class BlockDate extends \yii\db\ActiveRecord
             'exam_start_date' => 'Exam Start Date',
             'exam_end_date' => 'Exam End Date',
             'exam_extended_date' => 'Exam Extended Date',
+            'exam_data_download_date' => 'Exam Data Download Date',
             'last_confirm_date' => 'Last Confirm Date',
             'is_active' => 'Is Active',
             'is_deleted' => 'Is Deleted',
