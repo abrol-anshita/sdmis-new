@@ -1311,12 +1311,12 @@ class EserviceController extends AppController
             throw new \components\exceptions\AppException('You are not allowed to access this eservice ', 403);
         }
         
-        $existingLearner = Yii::$app->student->identity->existing_learner;
+        /*$existingLearner = Yii::$app->student->identity->existing_learner;
         if ($existingLearner == \common\models\Student::IS_EXISTING_LEARNER_YES && in_array($eserviceId, array(
                                                                     Eservice::ADD_TOC
                                                                     ))) {
             throw new \components\exceptions\AppException('You are not allowed to access this eservice ', 403);
-        }
+        }*/
         
         $params['validUpto'] = $eserviceModel['valid_upto'];
         $params['academicCode'] = Yii::$app->student->identity->academic_year_code;
