@@ -182,9 +182,7 @@ class StudyCenterController extends StudentController
 
         // Send OTP in mobile
         $mobileOtpModel = OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP, $params['mobile']);
-        $smsModel = new \components\Sms();
-        $smsModel->type = \components\Sms::API_SMSBUSINESS;
-        $smsModel->send($params['mobile'], $smsModel->__otpTemplate($mobileOtpModel->otp));
+        \Yii::$app->sms->send($params['mobile'], ['otp' => $mobileOtpModel->otp]);
 
         return [
             'emailOtpId' => !empty($otpLogModel->id) ? $otpLogModel->id : 0,

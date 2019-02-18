@@ -2,6 +2,8 @@
 
 namespace components;
 
+use Yii;
+
 /**
  * Description of SMS
  *
@@ -9,79 +11,65 @@ namespace components;
  */
 class Sms extends \yii\base\Component
 {
-    const API_FOXXGLOVE = 'foxglove';
-    const API_JUSTSMS = 'justsms';
+
     const API_SMSBUSINESS = 'smsbusiness';
-    
-    const SB_GATEWAY_URL = 'http://smsbusiness.in/api/pushsms.php';
-    const SB_PROFILE_ID = '922450';
-    const SB_API_KEY = '010Ev2vg0OprA9lLY63canOT3eYvw';
-    const SB_SENDER_ID = 'NIOSHQ';
-    
-    public $username;
-    public $password;
-    public $apiKey;
-    public $senderId;
-    public $apiUrl;
+    const API_EZYSMS = 'ezysms';
+
     public $type;
+    protected $loadConfig = [];
     public $response = [];
-    public $callbackUrl = 'http://sms.foxxglove.com/api/mt/GetDelivery';
 
-    public function send($mobile, $message)
+    public function send($mobile, $params = [])
     {
-        if ($this->type === self::API_FOXXGLOVE) {
-            $this->foxxGlove($mobile, $message);
+        $message = isset($params['message']) ? $params['message'] : null;
+        if ($message == null && isset($params['otp'])) {
+            $message = $this->__otpTemplate($params['otp']);
         }
-        else if ($this->type == self::API_JUSTSMS) {
-            $this->justSms($mobile, $message);
-        }
-        else if ($this->type == self::API_SMSBUSINESS) {
-            $this->smsBusiness($mobile, $message);
-        }
-    }
-
-    public function foxxGlove($mobile, $message)
-    {
-        $response = \components\Helper::httpGet($this->apiUrl . "?APIKey=$this->apiKey&senderid=$this->senderId&channel=Trans&DCS=0&flashsms=0&number=$mobile&text=$message");
-        $decodeResponse = json_decode($response, TRUE);
-
-        $this->response['success'] = FALSE;
-        $this->response['response'] = $response;
-        $this->response['message'] = 'SEND';
-
-        if ($decodeResponse['ErrorCode'] === '000') {
-            $this->response['success'] = TRUE;
-            $this->response['message'] = 'FAILED';
-        }
-    }
-
-    public function foxxgloveCallbackDetails($jobId, $params = [])
-    {
-        $response = \components\Helper::httpGet($this->deliveryApiUrl . "?APIKey=$this->apiKey&jobid={$jobId}");
-        $this->response = $response;
-    }
-    
-    public function smsBusiness($mobile, $message)
-    {
         $message = str_replace(' ', '%20', trim($message));
+        $mobiles = is_array($mobile) ? implode(',', $mobile) : $mobile;
+        if ($this->type == self::API_SMSBUSINESS) {
+            $this->loadConfig = [
+                'userId' => '922450',
+                'apiKey' => '010Ev2vg0OprA9lLY63canOT3eYvw',
+                'senderId' => 'NIOSHQ'
+            ];
+            return $this->smsBusiness($mobiles, $message);
+        }
 
-        $mobileList = is_array($mobile) ? implode(',', $mobile) : $mobile;
-        $url = self::SB_GATEWAY_URL . '?usr=' . self::SB_PROFILE_ID . '&key=' . self::SB_API_KEY . '&sndr=' . self::SB_SENDER_ID . '&ph=' . $mobileList . '&text=' . $message . '&rpt=1';
+        if ($this->type == self::API_EZYSMS) {
+            $this->loadConfig = [
+                'username' => 'Niosotp',
+                'password' => '808675',
+                'senderId' => 'MOBILE'
+            ];
+            return $this->_sendEzysms($mobiles, $message);
+        }
+        return false;
+    }
+
+    public function smsBusiness($mobiles, $message)
+    {
+        $url = 'http://smsbusiness.in/api/pushsms.php?usr=' . $this->loadConfig['userId'] . '&key=' . $this->loadConfig['apiKey'] . '&sndr=' . $this->loadConfig['senderId'] . '&ph=' . $mobiles . '&text=' . $message . '&rpt=1';
         $response = \components\Helper::httpGet($url);
         $decodeResponse = json_decode($response, TRUE);
-        
-        $this->response['success'] = FALSE;
-        $this->response['response'] = $response;
-        $this->response['message'] = 'SEND';
 
-        if ($decodeResponse['ErrorCode'] === '000') {
-            $this->response['success'] = TRUE;
-            $this->response['message'] = 'FAILED';
+        return ($decodeResponse['ErrorCode'] === '000') ? false : true;
+    }
+
+    protected function _sendEzysms($mobiles, $message)
+    {
+        $url = "http://push.ezysms.in/api.php?username={$this->loadConfig['username']}&password={$this->loadConfig['password']}&sender={$this->loadConfig['senderId']}&sendto=$mobiles&message=$message";
+        $response = \components\Helper::httpGet($url);
+        if (!empty($response)) {
+            $responseArr = explode('=', $response);
+            return (!empty($responseArr[1])) ? true : false;
         }
+        return false;
     }
 
     public function __otpTemplate($otp)
     {
         return 'Dear User, Your generated PIN(OTP) is ' . $otp . ' Please validate through this OTP code. From NIOS HQ';
     }
+
 }

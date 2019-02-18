@@ -112,6 +112,10 @@ return [
         'maintenance' => [
             'class' => 'components\Maintenance'
         ],
+        'sms' => [
+            'class' => 'components\Sms',
+            'type' => components\Sms::API_EZYSMS
+        ],
         'qrcode' => [
             'class' => '\Da\QrCode\Component\QrCodeComponent'
         ],
