@@ -303,8 +303,8 @@ class RegistrationController extends AppController {
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             $model->previous_marksheet = UploadedFile::getInstance($model, 'previous_marksheet');
-            if ($model->validate() && $model->validateSubject()) {
-                $model->postSubjectDetail();
+            if ($model->validate() && $model->validateSubject($this->_studentModel)) {
+                $model->postSubjectDetail($this->studentId);
                 return $this->redirect(['resolve']);
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
