@@ -196,7 +196,6 @@ class Eservice extends BaseEservice {
     public static function getList($params = []){
         $results = self::findByParams([
             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
-            'status' => caching\ModelCache::IS_ACTIVE_YES,
             'resultCount' => caching\ModelCache::RETURN_ALL
         ]);
         
@@ -278,6 +277,7 @@ class Eservice extends BaseEservice {
             self::CHANGE_PERMANENT_ADDRESS , 
             self::GENDER_CHANGE , 
             self::STUDY_MEDIUM_CHANGE,
+            self::DIVYANG
         ];
     }
     
@@ -334,7 +334,8 @@ class Eservice extends BaseEservice {
             self::PHOTOGRAPH_CHANGE => "/eservice/photograph-change?guid=",
             self::DOB_CORRECTION => "/eservice/update-dob?guid=",
             self::DOB_CHANGE => "/eservice/update-dob?guid=",
-            self::X_PASSING_YEAR_CHANGE => "/eservice/other-details-change?guid="
+            self::X_PASSING_YEAR_CHANGE => "/eservice/other-details-change?guid=",
+            self::DIVYANG => "/eservice/divyang-form?guid="
         ];
     }
     
@@ -500,6 +501,32 @@ class Eservice extends BaseEservice {
         
         if(!in_array($studentModel['disability_id'], Eservice::validDisabilities())){
             throw new \components\exceptions\AppException('Divyang Eservice not allowed', 403);
+        }
+        
+        if(!in_array($studentModel['is_result'], array(Student::IS_RESULT_PASS_ATTEMPTED, Student::IS_RESULT_FAIL_ATTEMPTED, Student::IS_RESULT_PASS_ATTEMPTED) )){
+            throw new \components\exceptions\AppException('Divyang Eservice not allowed', 403);
+        }
+    }
+    
+    public static function checkPrevQualificationValidation($newPrevQualificationId, $studentId, $courseCode, $partAdmission){
+       if ((in_array($newPrevQualificationId , array(\common\models\ListType::PREV_QUAL_X,\common\models\ListType::PREV_QUAL_XII,\common\models\ListType::PREV_QUAL_MORE_XII  )) && $courseCode == \common\models\Course::SECONDARY)
+            || (in_array($newPrevQualificationId, array(\common\models\ListType::PREV_QUAL_XII,\common\models\ListType::PREV_QUAL_MORE_XII))&& $courseCode == \common\models\Course::SENIOR_SECONDARY)
+            || $partAdmission == \common\models\ListType::PART_ADMISSION_YES) {
+           
+            $courseMaxSubjects = \common\models\Course::getCoursePartAdmissionMaxSubjects($courseCode);
+            
+            $pendingAddSubjects = StudentEservice::checkPendingRequests($studentId, Eservice::ADD_SUBJECT);
+            $pendingTOCSubjects = StudentEservice::checkPendingRequests($studentId, Eservice::ADD_TOC);
+            $pendingRequestsCount = $pendingAddSubjects + $pendingTOCSubjects;
+
+            $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($studentId);
+            $existingSubjectsCount = count($alreadyRegisteredSubjects);
+
+            $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($studentId);
+            $tocSubjectsCount = count($previousSubjects);
+            if (!empty($courseMaxSubjects) && $existingSubjectsCount + $tocSubjectsCount + $pendingRequestsCount >= $courseMaxSubjects) {
+                throw new \components\exceptions\AppException("Have applied for more than " . $courseMaxSubjects." subjects including TOC subjects ");
+            }
         }
     }
     

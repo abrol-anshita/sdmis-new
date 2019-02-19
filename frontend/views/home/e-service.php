@@ -88,8 +88,12 @@ $urls = common\models\Eservice::getURL();
                                              <ul>
                                                 <?php $relatedEservices =  common\models\Eservice::getOtherDetailsChange2() ?>
                                                 <?php foreach ($relatedEservices as $eservice): ?>
-                                                 <?php if($eservices[$eservice]['is_active'] == \common\models\caching\ModelCache::IS_ACTIVE_YES && $eservices[$eservice]['is_deleted'] == \common\models\caching\ModelCache::IS_DELETED_NO){ ?>
+                                                 <?php if($eservices[$eservice]['is_active'] == \common\models\caching\ModelCache::IS_ACTIVE_YES && $eservices[$eservice]['is_deleted'] == \common\models\caching\ModelCache::IS_DELETED_NO && $eservices[$eservice]['id'] != common\models\Eservice::DIVYANG){ ?>
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="<?php echo $urls[$eservices[$eservice]['id']].$eservices[$eservice]['guid'] ?>"><?php echo $eservices[$eservice]['title'] . " - Rs " .  $eservices[$eservice]['fee']; ?></a></li> 
+                                                 <?php } ?>
+                                                <?php if($eservices[$eservice]['is_active'] == \common\models\caching\ModelCache::IS_ACTIVE_YES && $eservices[$eservice]['is_deleted'] == \common\models\caching\ModelCache::IS_DELETED_NO && $eservices[$eservice]['id'] == common\models\Eservice::DIVYANG 
+                                                        &&  in_array(Yii::$app->student->identity->disability_id, common\models\Eservice::validDisabilities())){ ?>
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="<?php echo $urls[$eservices[$eservice]['id']].$eservices[$eservice]['guid'] ?>"><?php echo $eservices[$eservice]['title'] . " - Free "  ?></a> <span class="new--highlighterV2">New</span></li>
                                                  <?php } ?>
                                                 <?php endforeach; ?>
                                             </ul>
