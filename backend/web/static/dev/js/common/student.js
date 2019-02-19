@@ -58,6 +58,53 @@ var CommonStudentController = (function ($) {
                 });
             });
         },
+        changeBlock: function(){
+            $('.changeBlock').on('click', function (e) {
+                var elem = $(this);
+                var guid = elem.data('guid');
+                var  message = '<div class="form-group has-margin-top-20">'+
+                    '<p class="form-conrol message"> Are you sure you want to change the block from block 1 to block 2 ?</p>'+
+                '</div>';
+                bootbox.confirm({
+                    title: "Change Block",
+                    message: message,
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Change',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            $.ajax({
+                                type: 'POST',
+                                url: baseHttpPath + '/student/change-block',
+                                data: {guid: guid, _csrf: yii.getCsrfToken()},
+                                success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                        window.location = window.location;
+                                    }
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                },
+                                beforeSend: function (jqXHR, settings) {
+                                    $().showScreenLoader();
+                                },
+                                complete: function (jqXHR, textStatus) {
+                                    $().hideScreenLoader();
+                                }
+                            });
+                        }
+                    }
+                });
+            });
+        },
         changeStudyCenter: function () {
             $('.regionalCenter').on('change', function (e) {
                 e.preventDefault();
@@ -997,6 +1044,7 @@ CommonStudentController.CreateUpdate = (function ($) {
         
         CommonStudentController.rejectApprovedAdmission();
         CommonStudentController.changeIsConsumed();
+        CommonStudentController.changeBlock();
 
         $('.reset').on('click', function () {
             $('.chzn-select').val('').trigger('chosen:updated');

@@ -33,6 +33,17 @@ $form = ActiveForm::begin([
 ?>
 
 <div class="row">
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+                $form->field($model, 'category', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        \common\models\StudyCenter::getStudyCenterCategories(), ['class' => 'chzn-select']
+                )->label('Category');
+        ?>
+    </div>
+    
     <div class="col-md-6 col-sm-12 col-xs-12">
         <?=
         $form->field($model, 'name')->textInput([
@@ -42,6 +53,9 @@ $form = ActiveForm::begin([
         ])->label('Study Center Name');
         ?>
     </div>  
+    
+</div>
+<div class="row">
     <div class="col-md-6 col-sm-12 col-xs-12">
         <?=
         $form->field($model, 'seat')->textInput([
@@ -50,7 +64,17 @@ $form = ActiveForm::begin([
             'placeholder' => 'Enter Seats'
         ])->label('Seats');
         ?>
-    </div>   
+    </div> 
+    <div class="col-md-6 col-sm-12 col-xs-12">
+        <?=
+        $form->field($model, 'code')->textInput([
+            'autofocus' => false,
+            'maxlength' => true,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Code'
+        ]);
+        ?>
+    </div>
 </div>
 <div class="row">
     <div class="col-md-6 col-sm-12 col-xs-12">
@@ -78,16 +102,6 @@ $form = ActiveForm::begin([
     </div>  
 </div>
 <div class="row">
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'code')->textInput([
-            'autofocus' => false,
-            'maxlength' => true,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Code'
-        ]);
-        ?>
-    </div>
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'regional_center_code', [
@@ -98,9 +112,25 @@ $form = ActiveForm::begin([
                 )->label('Regional');
         ?>
     </div>
-</div>
+    
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+        $form->field($model, 'head_name')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+        ])->label('Head Name');
+        ?>
+    </div>
+    
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+        $form->field($model, 'designation')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+        ])->label('Designation');
+        ?>
+    </div>
 
-<div class="row">
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
         $form->field($model, 'address1')->textInput([
@@ -193,7 +223,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        [ '1' => 'Type 1', '2' => 'Type 2', '3' => 'Type 3'], ['class' => 'chzn-select']
+                        \common\models\StudyCenter::getStudyCenterSeatTypes(), ['class' => 'chzn-select']
                 )->label('Type');
         ?>
     </div>

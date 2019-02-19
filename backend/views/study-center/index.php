@@ -9,6 +9,7 @@ $this->title = 'Study Center Manager';
 $this->params['breadcrumbs'][] = ['label' => $this->title];
 $genderList = \common\models\StudyCenter::getGenderForList();
 $studyCenterTypes = common\models\StudyCenter::getStudyCenterType();
+$studyCenterCategories = common\models\StudyCenter::getStudyCenterCategories();
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $this->registerJs('StudyCenterController.inactiveSC();');
 
@@ -91,6 +92,15 @@ $this->registerJs('StudyCenterController.inactiveSC();');
                                                     if ($model->id) {
                                                         return Html::a("<span class='badge badge-info'><span class='title'>Seat Detail</span></span>", [yii\helpers\Url::toRoute(['study-center-seat/index', 'studyCenterId' => $model->id])], ['class' => 'FeeDetail', 'title' => 'Seat Detail', 'target' => '_blank']);
                                                     }
+                                                },
+                                            ],
+                                            [
+                                                'attribute' => 'study_center_category',
+                                                'label'=>'Category',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) use($studyCenterCategories) {
+                                                    return isset($studyCenterCategories[$model->category]) ? $studyCenterCategories[$model->category] :'-';
                                                 },
                                             ],
                                             [

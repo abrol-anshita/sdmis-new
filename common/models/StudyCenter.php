@@ -32,7 +32,15 @@ class StudyCenter extends BaseStudyCenter {
     
     const IS_DISABLED_YES = 1;
     const IS_DISABLED_NO = 0;
-
+    
+    const TYPE_1 = '1';
+    const TYPE_2 = '2';
+    const TYPE_3 = '3';
+    
+    const CATEGORY_ACADEMIC = 1;
+    const CATEGORY_OBE = 2;
+    const CATEGORUY_VOCATIONAL = 3;
+    
     public function rules() {
         $baseRules = parent::rules();
         $myRules = [
@@ -116,7 +124,18 @@ class StudyCenter extends BaseStudyCenter {
         if (isset($params['joinWithStudyCenterMedium']) && in_array($params['joinWithStudyCenterMedium'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
             $modelAQ->{$params['joinWithStudyCenterMedium']}('study_center_medium', 'study_center.id = study_center_medium.study_center_id');
         }
-
+        
+        if (isset($params['joinWithPcpBatch']) && in_array($params['joinWithPcpBatch'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+            $modelAQ->{$params['joinWithPcpBatch']}('pcp_batch', 'study_center.id = pcp_batch.study_center_id');
+            
+            if (isset($params['joinWithPcpBatchStudent']) && in_array($params['joinWithPcpBatchStudent'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+                $modelAQ->{$params['joinWithPcpBatchStudent']}('pcp_batch_student', 'pcp_batch.id = pcp_batch_student.pcp_batch_id');
+            }
+            
+            if (isset($params['joinWithPcpCalender']) && in_array($params['joinWithPcpCalender'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+                $modelAQ->{$params['joinWithPcpCalender']}('pcp_calendar', 'pcp_batch.id = pcp_calendar.pcp_batch_id');
+            }
+        }
         
         if (isset($params['medium'])) {
             $modelAQ->andWhere('study_center_medium' . '.study_medium_code =:medium', [':medium' => $params['medium']]);
@@ -197,6 +216,10 @@ class StudyCenter extends BaseStudyCenter {
 
         if (isset($params['isNodalCenter'])) {
             $modelAQ->andWhere(self::tableName() . '.is_nodal =:isNodalCenter', [':isNodalCenter' => $params['isNodalCenter']]);
+        }
+        
+        if (isset($params['studyCenterCategory'])) {
+            $modelAQ->andWhere(self::tableName() . '.category =:studyCenterCategory', [':studyCenterCategory' => $params['studyCenterCategory']]);
         }
 //         var_dump($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
@@ -424,10 +447,8 @@ class StudyCenter extends BaseStudyCenter {
                 $studyCenterMedium->save();
             }
         }
-        if(!empty($this->seat)){
-            $studyCenterSeatModel = new \common\models\StudyCenterSeat;
-            $studyCenterSeatModel->saveStudyCenterSeat($this->id, $this->seat);
-        }
+        $studyCenterSeatModel = new \common\models\StudyCenterSeat;
+        $studyCenterSeatModel->saveStudyCenterSeat($this->id, $this->type, $this->seat);
         
         parent::afterSave($insert, $changedAttributes);
     }
@@ -589,7 +610,9 @@ class StudyCenter extends BaseStudyCenter {
 //            'isJail' => 0,
 //            'isSpqem' => 0,
 //            'isArmy' => $studentModel->is_nepia,
+            'studyCenterType' => 0,
             'isDisabled' => 0,
+            'studyCenterCategory' => self::CATEGORY_ACADEMIC,
             'course' => $studentModel->course_code,
             'medium' => $studentModel->medium_code,
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
@@ -687,6 +710,24 @@ class StudyCenter extends BaseStudyCenter {
             self::TYPE_IS_JAIL => 'JAIL',
             self::TYPE_IS_SPQEM => 'Madarsa',
             self::TYPE_IS_ARMY => 'NEPIA',
+        ];
+    }
+    
+    public static function getStudyCenterSeatTypes()
+    {
+        return [
+            self::TYPE_1 => 'Type A',
+            self::TYPE_2 => 'Type B',
+            self::TYPE_3 => 'Type C',
+        ];
+    }
+    
+    public static function getStudyCenterCategories()
+    {
+        return [
+            self::CATEGORY_ACADEMIC => 'Academic',
+            self::CATEGORY_OBE => 'OBE',
+            self::CATEGORUY_VOCATIONAL => 'Vocational',
         ];
     }
 }

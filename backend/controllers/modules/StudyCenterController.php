@@ -182,9 +182,7 @@ class StudyCenterController extends StudentController
 
         // Send OTP in mobile
         $mobileOtpModel = OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP, $params['mobile']);
-        $smsModel = new \components\Sms();
-        $smsModel->type = \components\Sms::API_SMSBUSINESS;
-        $smsModel->send($params['mobile'], $smsModel->__otpTemplate($mobileOtpModel->otp));
+        \Yii::$app->sms->send($params['mobile'], ['otp' => $mobileOtpModel->otp]);
 
         return [
             'emailOtpId' => !empty($otpLogModel->id) ? $otpLogModel->id : 0,
@@ -354,24 +352,20 @@ class StudyCenterController extends StudentController
         try {
             $model = $this->__validatePcpBatchModel(['guid' => $guid], TRUE);
             
-            $params = [];
-            $params['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
-            $params['resultCount'] = ModelCache::RETURN_ONE;
-            $params['greaterDate'] = date('Y-m-d');
-            $pcpCalenderModel = \common\models\PcpCalendar::findByStudyCenterId($model->study_center_id, $params);
+            if($model !== NULL) {
+                
+                \common\models\PcpCalendar::deleteAll(['pcp_batch_id' => $model->id]);
+                \common\models\PcpBatchStudent::deleteAll(['pcp_batch_id' => $model->id]);
+                $model->delete();
             
-            if ($pcpCalenderModel !== NULL) {
-                throw new \Exception("Cannot delete this record!");
+                $this->setSuccessMessage('PCP Batch deleted successfully.');
             }
-
-            $model->delete();
-            
-            $this->setSuccessMessage('PCP Batch deleted successfully.');
-            return $this->redirect(\yii\helpers\Url::toRoute(['modules/study-center/batch']));
         }
-        catch (\Exception $ex) {
+        catch (\bcvException $ex) {
             echo $ex->getMessage();
         }
+        
+        return $this->redirect(\yii\helpers\Url::toRoute(['modules/study-center/batch']));
     }
     
     /**
@@ -411,8 +405,13 @@ class StudyCenterController extends StudentController
         $studyCenterModel = StudyCenter::findById($this->studyCenterId);
         
         $params = [
+            'studyCenterId' => $pcpBatchModel->study_center_id,
             'studyCenterCode' => $studyCenterModel['code'],
             'regionalCode' => $studyCenterModel['regional_center_code'],
+            'blockCode' => $pcpBatchModel->block_code,
+            'courseCode' => $pcpBatchModel->course_code,
+            'mediumCode' => $pcpBatchModel->medium_code,
+            'subjectCode' => $pcpBatchModel->subject_code
         ];
         
         $model = new \backend\models\PcpBatchStudentForm;
@@ -492,10 +491,6 @@ class StudyCenterController extends StudentController
         try {
             $model = $this->__validatePcpCalendarModel(['guid' => $guid], TRUE);
             
-            if ($model->date < date('Y-m-d')) {
-                throw new \Exception("Cannot delete this record!");
-            }
-
             $model->delete();
             $this->setSuccessMessage('PCP Calendar deleted successfully.');
         }

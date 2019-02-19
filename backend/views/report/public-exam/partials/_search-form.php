@@ -66,6 +66,18 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     )->label(FALSE);
                 ?>
             </li>
+            <?php if(!empty($isPractical)): ?>
+                <li>
+                    <?=
+                        $form->field($model, 'is_practical', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList([1 => 'Yes']
+                                , ['class' => 'chzn-select', 'prompt' => 'Is Practical']
+                        )->label(FALSE);
+                    ?>
+                </li>
+            <?php endif; ?>
         <?php endif; ?>
         <?php if(!empty($isTmaFee)): ?>
             <li>
@@ -141,7 +153,11 @@ $form = \yii\bootstrap\ActiveForm::begin([
             <?php
                 $link = '#';
                 if(!empty($isExamFee)){
-                    $link = "/report/public-exam/exam-fee-export";
+                    if(!empty($subjectExport)){
+                        $link = "/report/public-exam/exam-fee-subject-wise-export";
+                    }else{
+                        $link = "/report/public-exam/exam-fee-export";
+                    }
                 }elseif (!empty($isTmaFee)) {
                     $link = "/report/public-exam/tma-export";
                 }

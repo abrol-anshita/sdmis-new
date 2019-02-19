@@ -68,6 +68,10 @@ class Subject extends BaseSubject
         if(isset($params['onDemand'])){
             $modelAQ->andWhere($tableName.'.on_demand =:onDemand', [':onDemand' => $params['onDemand']]);
         }
+        
+        if(isset($params['isPractical'])){
+            $modelAQ->andWhere($tableName.'.is_practical =:isPractical', [':isPractical' => $params['isPractical']]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -101,10 +105,14 @@ class Subject extends BaseSubject
         if(isset($options['onDemand'])){
             $params['onDemand'] = $options['onDemand'];
         }
+        if(!empty($options['isPractical'])){
+            $params['isPractical'] = $options['isPractical'];
+        }
+
         $subjects = self::findByParams($params);
         $subjectArr = [];
         foreach($subjects as $list) {
-            $subjectArr[$list['code']] = $list['name']. '-'.$list['code'];
+            $subjectArr[$list['code']] = $list['code']. '-'.$list['name'];
         }
         return $subjectArr;
     }

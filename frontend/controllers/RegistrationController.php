@@ -540,9 +540,7 @@ class RegistrationController extends AppController {
 
         // Send OTP in mobile
         $mobileOtpModel = OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP, $params['mobile']);
-        $smsModel = new \components\Sms();
-        $smsModel->type = \components\Sms::API_SMSBUSINESS;
-        $smsModel->send($params['mobile'], $smsModel->__otpTemplate($mobileOtpModel->otp));
+        \Yii::$app->sms->send($params['mobile'], ['otp' => $mobileOtpModel->otp]);
 
         return [
             'emailOtpId' => !empty($otpLogModel->id) ? $otpLogModel->id : 0,
@@ -1064,7 +1062,8 @@ class RegistrationController extends AppController {
         $queryParams['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
         $queryParams['enrollmentIsNotNull'] = TRUE;
         $queryParams['orderBy'] = ['exam_on_demand.proposed_date' => SORT_ASC];
-        $queryParams['proposedFromDate'] = date('Y-m-d');
+        //$queryParams['proposedFromDate'] = date('Y-m-d');
+        $queryParams['blockCode'] = ($this->_studentModel->course_code == \common\models\Course::SECONDARY) ? \common\models\Block::STREAM_3BLOCK_2_CODE : \common\models\Block::STREAM_4BLOCK_2_CODE;
 
         $examOnDemandModel = \common\models\ExamOnDemand::findByStudentId($this->studentId, $queryParams);
 
@@ -1094,6 +1093,17 @@ class RegistrationController extends AppController {
 
         $option['type'] = \common\models\StudentDocument::SIGNATURE;
         $document['signature'] = \common\models\StudentDocument::getStudentPhotoForAttendance($this->studentId, $option);
+        
+        if (!empty($this->_studentModel->existing_learner)) {
+            $studentEserviceModel = \common\models\StudentEservice::findByStudentId($this->studentId, [
+                'requestStatus' => \common\models\StudentEservice::STATUS_APPROVED,
+                'eserviceId' => \common\models\Eservice::IDENTITY_CARD
+            ]);
+            
+            if(empty($studentEserviceModel) || ($document['photo'] == \Yii::$app->params['student.default.photo'])) {
+                throw new \components\exceptions\AppException('Sorry, Selected student is existing learner.');
+            }
+        }
         
         $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
         ksort($subjects);        
@@ -1156,6 +1166,9 @@ class RegistrationController extends AppController {
             $params = [
                 'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
             ];
+            if($model->category){
+                $params['studyCenterCategory'] = $model->category;
+            }
             if($model->country_code){
                 $params['countryCode'] = $model->country_code;
             }
@@ -1223,6 +1236,7 @@ class RegistrationController extends AppController {
             $subjects = \common\models\StudentSubject::getStudentSubject($studentModel['id'], [
                 'notToc' => 1
             ]);
+
             $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters($studentModel['id']);
             $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($studentModel['id']);
             $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($studentModel['id'], [

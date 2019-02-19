@@ -41,7 +41,7 @@ class HomeController extends AppController
                             ],
                             [
                                 'actions' => ['dashboard', 'print-form', 'payment-receipt', 'fees', 'notification'
-                                    , 'view-exam-fee', 'pay-exam-fee'],
+                                    , 'view-exam-fee', 'pay-exam-fee', 'generate-reference-no'],
                                 'allow' => true,
                                 'roles' => ['@'],
                             ],
@@ -115,7 +115,7 @@ class HomeController extends AppController
 
     public function actionNotification()
     {
-        $comments = \common\models\Notification::getStudentOtherComments(Yii::$app->student->identity->id);
+        $comments = \common\models\Notification::getStudentAllOtherComments(Yii::$app->student->identity->id);
         return $this->render('notification', [
                     'comments' => $comments
         ]);
@@ -127,6 +127,16 @@ class HomeController extends AppController
         return $this->render('regional-center', [
                     'regionalCenters' => $regionalCenters
         ]);
+    }
+    
+    public function actionGenerateReferencNo()
+    {
+        if(!empty($this->_studentModel->reference_no)){
+            return false;
+        }
+        Student::generateReferenceNumber($this->studentId);
+        $this->setSuccessMessage('Reference No has been generated successfully.');
+        return $this->redirect(['dashboard']);
     }
 
     public function actionFirst()
@@ -729,5 +739,14 @@ class HomeController extends AppController
                     'result' => $result['data']
         ]);
     }
-
+    
+    public function actionViewPcpDetail()
+    {
+        //$model = \common\models\PcpBatchStudent::findByStudentId(565601, ['resultCount' => ModelCache::RETURN_ALL, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        $model = \common\models\PcpBatchStudent::findByStudentId($this->studentId, ['resultCount' => ModelCache::RETURN_ALL, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        
+        return $this->render('pcp-detail', [
+            'pcpModel' => $model,
+        ]);
+    }
 }

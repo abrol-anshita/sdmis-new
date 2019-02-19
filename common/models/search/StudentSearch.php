@@ -66,6 +66,8 @@ class StudentSearch extends \common\models\Student
     
     const IS_NEPIA = 1;
     const IS_JAIL = 2;
+    const IS_APPLIED_ESERVICE = 3;
+    const IS_UPGRADED = 4;
     
 
     /**
@@ -227,7 +229,16 @@ class StudentSearch extends \common\models\Student
                 $query->innerJoin('student_fee', 'student.id = student_fee.student_id');
                 $query->andWhere('student_fee.status =:examFeeStatus', ['examFeeStatus' => \common\models\StudentFee::STATUS_PAID]);
                 $query->andWhere('student_fee.module =:module', ['module' => \common\models\StudentFee::MODULE_RECHECK_FEE]);
-            }  
+            }
+            if (!empty($this->admission_type) && $this->admission_type == self::IS_APPLIED_ESERVICE) {
+                $query->innerJoin('student_fee', 'student.id = student_fee.student_id');
+                $query->andWhere('student_fee.status =:feeStatus', ['feeStatus' => \common\models\StudentFee::STATUS_PAID]);
+                $query->andWhere('student_fee.module =:module', ['module' => \common\models\StudentFee::MODULE_E_SERVICES]);
+            }
+            if (!empty($this->admission_type) && $this->admission_type == self::IS_UPGRADED) {
+                $query->andWhere('student.course_code = :courseCode', [':courseCode' => \common\models\Course::SECONDARY]);
+                $query->andWhere('student.parent_child_id IS NOT NULL');
+            }
         }
         
         if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
@@ -425,7 +436,7 @@ class StudentSearch extends \common\models\Student
             ['like', 'deleted_paid_student.email', $this->email],
             ['like', 'deleted_paid_student.mobile_no', $this->mobile_no],
         ]);
-
+        
         return $dataProvider;
     }
     
@@ -434,6 +445,8 @@ class StudentSearch extends \common\models\Student
         return [
             self::IS_NEPIA => 'Is Nepia',
             self::IS_JAIL => 'Is Jail',
+            self::IS_APPLIED_ESERVICE => 'Applied E-Service',
+            self::IS_UPGRADED => 'Upgrated 10 to 12',
         ];
     }
 

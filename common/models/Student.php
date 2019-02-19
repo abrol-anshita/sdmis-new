@@ -389,6 +389,10 @@ class Student extends BaseStudent implements IdentityInterface
             if (isset($params['joinSubject'])) {
                 $modelAQ->{$params['joinStudentSubject']}('subject', 'student_subject.subject_code = subject.code');
             }
+            
+            if (isset($params['subjectCode'])) {
+                $modelAQ->andWhere('student_subject.subject_code = :subjectCode', [':subjectCode' => $params['subjectCode']]);
+            }
         }
         if (isset($params['joinMedium'])) {
             $modelAQ->{$params['joinMedium']}('medium', 'medium.code = student.medium_code');
@@ -1187,7 +1191,7 @@ class Student extends BaseStudent implements IdentityInterface
     public static function getStudentFeeGroupByRegion($params = [])
     {
         $queryParams = [
-            'selectCols' => [new \yii\db\Expression("concat(regional.code,'-',regional.name) as regional, SUM(CASE WHEN existing_learner = " . self::IS_EXISTING_LEARNER_YES . " THEN 1 ELSE 0 END) as old_student, SUM(CASE WHEN existing_learner = " . self::IS_EXISTING_LEARNER_NO . " THEN 1 ELSE 0 END) as new_student,  count(student_fee.id) as total, SUM(student_fee.total_fee) as total_fee")],
+            'selectCols' => [new \yii\db\Expression("concat(regional.code,'-',regional.name) as regional, COUNT(DISTINCT CASE WHEN existing_learner = " . self::IS_EXISTING_LEARNER_YES . " THEN student.`id` END) as old_student, COUNT(DISTINCT CASE WHEN existing_learner = " . self::IS_EXISTING_LEARNER_NO . " THEN student.`id` END) as new_student,  COUNT(DISTINCT student.`id`) as total, SUM(student_fee.total_fee) as total_fee")],
             'joinRegional' => 'innerJoin',
             'joinStudentFee' => 'innerJoin',
             'groupBy' => 'regional_code',
@@ -1485,7 +1489,27 @@ class Student extends BaseStudent implements IdentityInterface
             $data['student_exam_subject'] = \yii\helpers\ArrayHelper::toArray($studentExamSubjects);
             \common\models\StudentExamSubject::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
-
+        
+        $studentRecheckSubjects = \common\models\StudentRecheckSubject::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_recheck_subject'] = [];
+        if (!empty($studentRecheckSubjects)) {
+            $data['student_recheck_subject'] = \yii\helpers\ArrayHelper::toArray($studentRecheckSubjects);
+            \common\models\StudentRecheckSubject::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+        
+        $studentEservice = \common\models\StudentEservice::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_eservice'] = [];
+        if (!empty($studentEservice)) {
+            $data['student_eservice'] = \yii\helpers\ArrayHelper::toArray($studentEservice);
+            \common\models\StudentEservice::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+        
         return $data;
     }
 
@@ -2057,7 +2081,7 @@ class Student extends BaseStudent implements IdentityInterface
     public static function getStudentsIdsForPcp($params = [])
     {
         $queryParams = [
-            'selectCols' => [new \yii\db\Expression("student.id, student.name ")],
+            'selectCols' => [new \yii\db\Expression("distinct student.id, concat(student.enrollment_no,'-',student.name) as name ")],
             'payStatus' => Student::PAY_STATUS_PAID,
             'isNotNullRefNumber' => TRUE,
             'notExistingLearner' => TRUE,
@@ -2070,8 +2094,7 @@ class Student extends BaseStudent implements IdentityInterface
             'joinSubject' => 'innerJoin',
             'resultCount' => caching\ModelCache::RETURN_ALL,
             'orderBy' => [
-                'student.course_code' => SORT_ASC,
-                'subject.code' => SORT_ASC
+                'student.enrollment_no' => SORT_ASC
             ],
         ];
 

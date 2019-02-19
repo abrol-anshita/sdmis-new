@@ -62,6 +62,10 @@ class ExamOnDemand extends BaseExamOnDemand {
         if (isset($params['subjectCode'])) {
             $modelAQ->andWhere($tableName . '.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
         }
+        
+        if (isset($params['blockCode'])) {
+            $modelAQ->andWhere($tableName . '.block_code =:blockCode', [':blockCode' => $params['blockCode']]);
+        }
 
         if (isset($params['confirmDate'])) {
             $modelAQ->andWhere($tableName . '.confirm_date =:confirmDate', [':confirmDate' => $params['confirmDate']]);
@@ -259,12 +263,14 @@ class ExamOnDemand extends BaseExamOnDemand {
         return self::findByParams($params);
     }
 
-    public static function getSelectedCenters($studentId, $params = []) {
+    public static function getSelectedCenters($studentId, $params = []) 
+    {
         $data = self::find()
                 ->select('exam_on_demand.*, subject.name as subjectName, exam_center.name, exam_center.address, exam_center.address1, exam_center.address2')
                 ->leftJoin('exam_center', 'exam_on_demand.exam_center_code = exam_center.code')
                 ->leftJoin('subject', 'exam_on_demand.subject_code = subject.code')
                 ->where('exam_on_demand.student_id=:studentId', [':studentId' => $studentId])
+                ->andWhere('subject.on_demand=:onDemand', [':onDemand' => Subject::IS_ON_DEMAND_YES])
                 ->orderBy(['exam_on_demand.proposed_date' => SORT_ASC])
                 ->asArray()
                 ->all();

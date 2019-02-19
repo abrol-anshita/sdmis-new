@@ -15,12 +15,12 @@ var UserController = (function ($) {
                     $('.studyCenter').addClass('hide');
                     $('.examCenter').removeClass('hide');
                     $(".regional").val('').trigger("chosen:updated");
-                } else if (roleId == '4' || roleId == '9' || roleId == '10' ) {
+                } else if (roleId == '4' || roleId == '9' || roleId == '10' || roleId == '23') {
                     $('.examCenter, .publicExamCenter').addClass('hide');
                     $('.regional').removeClass('hide');
                     $('.studyCenter').addClass('hide');
                     $(".examCenter").val('').trigger("chosen:updated");
-                } else if (roleId == '12' ) {
+                } else if (roleId == '12' || roleId == '24') {
                     $('.studyCenter').removeClass('hide');
                     $('.examCenter, .publicExamCenter').addClass('hide');
                     $('.regional').addClass('hide');                    

@@ -69,6 +69,9 @@ class AuthController extends AdminController
             if (Yii::$app->user->hasExamCenterRole()) {
                 return $this->redirect(\yii\helpers\Url::toRoute(['modules/exam-center/index']));
             }
+            if (Yii::$app->user->hasCSCWalletMisRole()) {
+                return $this->redirect(\yii\helpers\Url::toRoute(['modules/csc-wallet/index']));
+            }
             return $this->redirect(\Yii::$app->homeUrl);
         }
 
@@ -269,5 +272,38 @@ class AuthController extends AdminController
         echo "{$successCount} public exam center users added";
         exit();
     }
-
+    
+    /**
+     * student count for pcp screen
+     * @return type
+     */
+    public function actionPcpBatch()
+    {
+        $this->layout = 'public-report';
+        
+        $queryParams = Yii::$app->request->queryParams;
+        
+        $params = $records = [];
+        foreach ($queryParams as $key => $value) {
+            if(!empty($queryParams[$key])) {
+               $params[$key] =  $value;
+            }
+        }        
+        
+        $pcpBatchModel = [];
+        if(isset($params['studyCenterId']) && !empty($params['studyCenterId'])) {
+            if(isset($params['regionalCenterCode'])) {
+                $params['joinStudyCenter'] = 'innerJoin';
+            }
+            if(isset($params['blockCode'])) {
+                $params['joinWithStudent'] = 'innerJoin';
+            }
+            
+            $pcpBatchModel = \common\models\PcpBatch::getStudentsCountForPcpBatch($params);
+        }
+        
+        return $this->render('pcp-batch', [
+            'pcpBatchModel' => $pcpBatchModel
+        ]);
+    }
 }

@@ -5,6 +5,22 @@ use common\models\StudentExamSubject;
 use yii\helpers\Url;
 use common\models\ExamOnDemand;
 
+$icardFlag = true;
+if(!empty(Yii::$app->student->identity->existing_learner)) {
+    $studentEserviceModel = \common\models\StudentEservice::findByStudentId(Yii::$app->student->identity->id, [
+        'requestStatus' => \common\models\StudentEservice::STATUS_APPROVED,
+        'eserviceId' => \common\models\Eservice::IDENTITY_CARD
+    ]);
+    
+    $document = [];
+    $option['type'] = \common\models\StudentDocument::PHOTO;
+    $document['photo'] = \common\models\StudentDocument::getStudentPhotoForAttendance(Yii::$app->student->identity->id, $option);
+    
+    if(empty($studentEserviceModel) || ($document['photo'] == \Yii::$app->params['student.default.photo'])) {
+        $icardFlag = false;
+    }
+}
+
 $this->title = 'Dashboard'
 ?>
 
@@ -35,6 +51,29 @@ $this->title = 'Dashboard'
                                         <?php if(!empty(Yii::$app->student->identity->enrollment_no)): ?>
                                             <span class="enroll-no">Enroll No: <?= Yii::$app->student->identity->enrollment_no ?></span>
                                         <?php endif;?>
+                                    </div>
+                                    <div class="page__head-action">
+                                        <a href="javascript:;" class="btn btn-danger white--color btn-sm" data-toggle="modal" data-target="#myDetail">My Details</a>
+                                    </div>
+                                    <div class="modal__wrapper">
+                                        <!-- The Modal -->
+                                        <div class="modal" id="myDetail">
+                                            <div class="modal-dialog">
+                                                <div class="modal-content"> 
+                                                    <button type="button" class="close" data-dismiss="modal">&times;</button> 
+
+                                                    <!-- Modal body -->
+                                                    <div class="modal-body">
+                                                        <div class="centre__content"> 
+                                                            <h2 class="title">My Details</h2> 
+                                                            <p><strong>Reference No:</strong> <?= Yii::$app->student->identity->reference_no ?></p>
+                                                            <p><strong>Enrollment No:</strong> <?= Yii::$app->student->identity->enrollment_no ?></p> 
+                                                            <p><strong>Study Centre:</strong> <?= !empty(Yii::$app->student->identity->study_center_id) ? \common\models\StudyCenter::getName(Yii::$app->student->identity->study_center_id) : 'Not Allocated'?></p>
+                                                        </div>
+                                                    </div> 
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="counters__wrapper__main">
@@ -89,7 +128,7 @@ $this->title = 'Dashboard'
                                                 <?php if(Yii::$app->student->identity->pay_status === \common\models\Student::PAY_STATUS_PAID && Yii::$app->student->identity->application_status === \common\models\Student::APPLICATION_STATUS_APPROVED && \common\models\StudentPreviousSubject::checkTocSubject()): ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/print-form'])?>" target="_blank">Admission Form</a></li>
                                                 <?php endif;  ?>
-                                                <?php if(in_array(Yii::$app->student->identity->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]) && Yii::$app->student->identity->existing_learner == Student::IS_EXISTING_LEARNER_NO  && \common\models\Student::checkUnpaidShortFee(Yii::$app->student->identity->id)): ?>
+                                                <?php if(in_array(Yii::$app->student->identity->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]) && \common\models\Student::checkUnpaidShortFee(Yii::$app->student->identity->id) && !empty($icardFlag)): ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/registration/id-card'])?>" target="_blank">I Card</a></li>
                                                 <?php endif;  ?>
                                                 <?php if(Student::isHallTicketEligible(Yii::$app->student->identity->id)): ?>
@@ -217,7 +256,9 @@ $this->title = 'Dashboard'
                                             Personal Contract Programme (PCP) Schedule
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
-                                              
+                                            <ul>
+                                                <li><a class="counters__wrapper__main--tile__action--item" target="_blank" href="<?= yii\helpers\Url::toRoute(['/home/view-pcp-detail'])?>"><span class="fa fa-eye"></span>View</a></li> 
+                                            </ul> 
                                         </div>
                                     </div>
                                     <div class="counters__wrapper__main--tile clr10"> 

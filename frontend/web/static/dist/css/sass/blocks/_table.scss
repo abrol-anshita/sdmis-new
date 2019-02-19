@@ -77,3 +77,12 @@
         }
     }
 }
+.child-table {
+    th {
+        @extend .font-bold;
+        @include font-size(12);
+        color: $zblack;
+        border: none;
+        background: #f7f7f7 none repeat scroll 0 0;   
+    } 
+} 

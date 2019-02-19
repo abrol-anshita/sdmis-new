@@ -1690,7 +1690,9 @@ class RegistrationForm extends \yii\base\Model
         }
 
         if ($this->is_toc == Student::IS_TOC_YES) {
-            $diff = date('Y') - $this->previous_passing_year;
+            $academicYear = \common\models\AcademicYear::getActiveAcademicYearCode();
+            $diff = $academicYear - $this->previous_passing_year;
+
             if ($diff == 0) {
                 $eligibleForToc = true;
             }

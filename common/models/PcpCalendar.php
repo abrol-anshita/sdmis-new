@@ -63,9 +63,9 @@ class PcpCalendar extends BasePcpCalendar
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
     
-    public static function findByStudyCenterId($studyCenterId, $params = [])
+    public static function findByPcpBatchId($pcpBatchId, $params = [])
     {
-        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studyCenterId' => $studyCenterId], $params));
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['pcpBatchId' => $pcpBatchId], $params));
     }
     
 }

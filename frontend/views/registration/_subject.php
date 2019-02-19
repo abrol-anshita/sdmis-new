@@ -63,7 +63,7 @@ $form = ActiveForm::begin([
                                                     ->label('<span class="is__form__label--title">Select The Board From Which You Appeared</span>');
                                             ?>
                                         </div>
-                                        <div id="previous_passing_year" class="col-12 col-lg-6 col-md-6">
+                                        <div id="previous_passing_year" class="col-12 col-lg-6 col-md-6" data-academic-year="<?= \common\models\AcademicYear::getActiveAcademicYearCode()?>">
                                             <?=
                                                     $form->field($model, 'previous_passing_year', [
                                                         'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",

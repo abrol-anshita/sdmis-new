@@ -76,7 +76,7 @@ $this->registerJs('StudentEserviceController.toDatePicker();');
                     $form->field($model, 'academic_year_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(\common\models\AcademicYear::getAcademicYearDropdown([
+                    ->dropDownList(\common\models\AcademicYear::getAllAcademicYears([
                         'forceCache' => TRUE,
                         'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
                     ]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']

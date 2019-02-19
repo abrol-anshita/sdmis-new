@@ -56,7 +56,12 @@ $this->registerJs('CommonStudentController.markToc();');
         <?php endif;?>
         <div class="is__review-section has-margin-top-20">
             <?php if(!Yii::$app->user->hasStudyCenterRole()): ?>
-            <div class="is__review-section--title"><span class="text">DOCUMENTS</span></div>
+            <div class="is__review-section--title"><span class="text">DOCUMENTS</span>
+                <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()): ?>
+                    <a class="icon" href="<?= \yii\helpers\Url::toRoute(['document-archive', 'guid' => $model->guid]) ?>">Document Archive <span class="fa fa-archive"></span></a>
+                <?php endif; ?>
+            </div>
+                
                 <?php if (!empty($studentDocuments)): ?>
                     <ul class="is__review-section__img-wrap">
                         <?php foreach ($studentDocuments as $doc): ?>
@@ -125,6 +130,7 @@ $this->registerJs('CommonStudentController.markToc();');
                     <span class="caret"></span>
                 </button>
                 <ul class="dropdown-menu" role="menu" data-guid="<?= $model->guid ?>">
+                    <?php if (!\Yii::$app->user->hasStudyCenterRole() && !\Yii::$app->user->hasNodalCenterRole()): ?>
                         <li><a href="javascript:;"  class="rejectApprovedAdmission">Permanently  Reject Admission</a></li>
                         <li><a href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>"  target="_blank">User Activity</a></li>
                     <?php if (\Yii::$app->user->hasAdminRole() ||  \Yii::$app->user->hasSubAdminRole()): ?>
@@ -138,7 +144,7 @@ $this->registerJs('CommonStudentController.markToc();');
             <div class="clearfix"></div>
             <div class="is__review-section--title has-margin-top-10"><span class="text">Basic Details </span>
                 <?php if ($model->pay_status == \common\models\Student::PAY_STATUS_PAID && $model->existing_learner !== 1):?>
-                    <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()): ?>
+                    <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole() || \Yii::$app->user->hasNodalCenterRole()): ?>
                         <a class="icon" href="<?= \yii\helpers\Url::toRoute(['update', 'guid' => $model->guid]) ?>"><span class="fa fa-pencil"></span></a>
                     <?php endif;?>
                 <?php endif;?>
@@ -161,7 +167,15 @@ $this->registerJs('CommonStudentController.markToc();');
                 </li>
                 <li>
                     <span class="is__review-section__list--field">Stream</span>
-                    <span class="is__review-section__list--detail"><?= $model->streamCode->name. ' - ' .$model->blockCode->name ?></span>
+                    <span class="is__review-section__list--detail">
+                        <?= $model->streamCode->name. ' - ' .$model->blockCode->name ?>
+                        <?php if ($model->pay_status == Student::PAY_STATUS_UNPAID
+                                && $model->stream_code == \common\models\Stream::STREAM_1CODE
+                                && $model->block_code == \common\models\Block::BLOCK_1CODE
+                                && (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole())): ?>
+                            <button data-guid="<?= $model->guid;?>" class="changeBlock btn btn-primary">Change Block <span class="fa fa-exchange"></span></button>
+                        <?php endif;?>
+                    </span>
                 </li>
                 <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
                     <li>

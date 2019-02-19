@@ -31,7 +31,8 @@ class HomeController extends AdminController
         $params = [];
         if (Yii::$app->user->hasRegionalCenterRole() ||
                 Yii::$app->user->hasMakerRole() ||
-                Yii::$app->user->hasVerifierRole()) {
+                Yii::$app->user->hasVerifierRole() || 
+                Yii::$app->user->hasRcExaminationRole()) {
 
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
             if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
@@ -47,8 +48,7 @@ class HomeController extends AdminController
                 \common\models\Stream::STREAM_4CODE
             ];
         }
-
-        if (Yii::$app->user->hasStudyCenterRole()) {
+        if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasNodalCenterRole()) {
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
             if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));

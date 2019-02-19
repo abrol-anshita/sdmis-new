@@ -73,7 +73,10 @@ $this->registerJs('PcpController.manageStudent();');
             </div>
         </div>
         <div class="modal-footer">
-            <?= Html::submitButton('Save', ['class' => 'button blue classSubmitBtn', 'name' => 'class-button']) ?>
+            <?= Html::submitButton('Save', ['class' => 'button blue small classSubmitBtn', 'name' => 'class-button']) ?>
+            <button type="button" class="button grey small has-margin-left-10" data-dismiss="modal" aria-label="Close">
+                Close
+            </button>
         </div>
         <?php ActiveForm::end(); ?>
         <!-- /.modal-content -->

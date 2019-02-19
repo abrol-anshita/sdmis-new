@@ -12,6 +12,7 @@ use common\models\PcpBatch;
  */
 class PcpBatchSearch extends PcpBatch
 {
+    public $action;
     
     /** @inheritdoc
      */
@@ -19,7 +20,7 @@ class PcpBatchSearch extends PcpBatch
     {
         return [
             [['study_center_id', 'academic_year_code', 'block_code', 'course_code', 'medium_code', 'subject_code'], 'integer'],
-            [['name'], 'safe'],
+            [['name', 'action'], 'safe'],
         ];
     }
     /**

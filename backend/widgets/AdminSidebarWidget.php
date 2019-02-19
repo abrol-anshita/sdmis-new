@@ -75,10 +75,47 @@ class AdminSidebarWidget extends Widget
         }
         elseif (Yii::$app->user->hasStudentEserviceVerifierRole()) {
             $this->studentEserviceVerifierMenu();
+        }elseif(Yii::$app->user->hasRcExaminationRole()){
+            $this->rcExaminationMenu();
+        }elseif(Yii::$app->user->hasNodalCenterRole()){
+            $this->nodalCenterMenu();
         }
         elseif (Yii::$app->user->hasTocManagerRole()) {
             $this->tocManagerMenu();
         }
+    }
+    
+    private function rcExaminationMenu()
+    {
+        return $this->menu = [
+             'home' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/home/index']),
+                'name' => 'Dashboard'
+            ],
+            'report' => [
+                'icon' => 'fa fa-bar-chart',
+                'url' => 'javascript:void()',
+                'name' => 'Reports',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/public-exam/recheck-report']),
+                        'name' => 'Recheck/Re-eval Report',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/public-exam/tma']),
+                        'name' => 'TMA Report',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/public-exam/exam-fee-report']),
+                        'name' => 'Exam Fee Report',
+                    ]
+                ]
+            ],
+        ];
     }
     
     public function publicExamCenterMenu()
@@ -267,6 +304,11 @@ class AdminSidebarWidget extends Widget
                     'icon' => 'fa fa-angle-double-right',
                     'url' => Url::toRoute(['/report/public-exam/exam-fee-report']),
                     'name' => 'Exam Fee Report',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/report/public-exam/admission-course-wise']),
+                    'name' => 'Admission Report',
                 ]
             ],
         ];
@@ -780,6 +822,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/report/public-exam/exam-fee-report']),
                         'name' => 'Exam Fee Report',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/public-exam/admission-course-wise']),
+                        'name' => 'Admission Report',
                     ]
                 ]
             ],
@@ -996,16 +1043,16 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/modules/study-center/study-center-list']),
                 'name' => 'Study Center List'
             ],
-            'pcp-schedule-counter' => [
-                'icon' => 'fa fa-star',
-                'url' => Url::toRoute(['/modules/study-center/pcp-schedule-student-count']),
-                'name' => 'PCP Student Counter'
-            ],
             'pcp' => [
                 'icon' => 'fa fa-list',
                 'url' => 'javascript:void()',
                 'name' => 'PCP',
                 'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/study-center/pcp-schedule-student-count']),
+                        'name' => 'Batch Creation',
+                    ],
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/modules/study-center/batch']),
@@ -1022,6 +1069,29 @@ class AdminSidebarWidget extends Widget
                 'icon' => 'fa fa-edit',
                 'url' => Url::toRoute(['/modules/study-center/edit-profile']),
                 'name' => 'Edit Profile'
+            ],
+        ];
+    }
+    
+    public function nodalCenterMenu()
+    {
+        $this->menu = [
+            'dashboard' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/home/index']),
+                'name' => 'Dashboard'
+            ],
+            'student' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Student Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/nodal-center/approved']),
+                        'name' => 'Approved',
+                    ],
+                ]
             ],
         ];
     }

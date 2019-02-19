@@ -87,7 +87,7 @@ $form = ActiveForm::begin([
                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                                                     )
                                                     ->fileInput(['class' => 'd-none upload',])
-                                                    ->label('<span class="is__form__label--title">Supporting Document</span>')
+                                                    ->label("<span class='is__form__label--title'>$documentLabel</span>")
                                             ?>
                                         </div>
                                     </div>  

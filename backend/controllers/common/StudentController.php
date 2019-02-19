@@ -341,8 +341,10 @@ class StudentController extends \backend\controllers\AdminController
     {
 
         if (!\Yii::$app->user->hasAdminRole() 
-                && !\Yii::$app->user->hasSubAdminRole() && !\Yii::$app->user->hasOnDemandMakerRole()
-                && !\Yii::$app->user->hasMakerRole()) {
+                && !\Yii::$app->user->hasSubAdminRole() 
+                && !\Yii::$app->user->hasOnDemandMakerRole()
+                && !\Yii::$app->user->hasMakerRole()
+                && !\Yii::$app->user->hasNodalCenterRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 
@@ -953,7 +955,8 @@ class StudentController extends \backend\controllers\AdminController
         $queryParams['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
         $queryParams['enrollmentIsNotNull'] = TRUE;
         $queryParams['orderBy'] = ['exam_on_demand.proposed_date' => SORT_ASC];
-        $queryParams['proposedFromDate'] = date('Y-m-d');
+        //$queryParams['proposedFromDate'] = date('Y-m-d');
+        $queryParams['blockCode'] = ($model->course_code == \common\models\Course::SECONDARY) ? \common\models\Block::STREAM_3BLOCK_2_CODE : \common\models\Block::STREAM_4BLOCK_2_CODE;
 
         $examOnDemandModel = \common\models\ExamOnDemand::findByStudentId($model->id, $queryParams);
 
@@ -978,16 +981,23 @@ class StudentController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException('Sorry, Student admission not comfirmed yet.');
         }
 
-        if (!empty($model->existing_learner)) {
-            throw new \components\exceptions\AppException('Sorry, Selected student is existing learner.');
-        }
-
         $document = [];
         $option['type'] = \common\models\StudentDocument::PHOTO;
         $document['photo'] = \common\models\StudentDocument::getStudentPhotoForAttendance($model->id, $option);
 
         $option['type'] = \common\models\StudentDocument::SIGNATURE;
         $document['signature'] = \common\models\StudentDocument::getStudentPhotoForAttendance($model->id, $option);
+        
+        if (!empty($model->existing_learner)) {
+            $studentEserviceModel = \common\models\StudentEservice::findByStudentId($model->id, [
+                'requestStatus' => \common\models\StudentEservice::STATUS_APPROVED,
+                'eserviceId' => \common\models\Eservice::IDENTITY_CARD
+            ]);
+            
+            if(empty($studentEserviceModel) || ($document['photo'] == \Yii::$app->params['student.default.photo'])) {
+                throw new \components\exceptions\AppException('Sorry, Selected student is existing learner.');
+            }
+        }
 
         $subjects = \common\models\StudentSubject::getStudentSubject($model->id);
         ksort($subjects);
@@ -1349,6 +1359,55 @@ class StudentController extends \backend\controllers\AdminController
         $htmlTemplate = $this->renderAjax('partials/_book_modal.php', [ 'model' => $studentModel]);
 
         return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);
+    }
+    
+    public function actionDocumentArchive($guid)
+    {
+        if (!\Yii::$app->user->hasAdminRole() 
+                && !\Yii::$app->user->hasSubAdminRole() && !\Yii::$app->user->hasOnDemandMakerRole()
+                && !\Yii::$app->user->hasMakerRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+
+        $studentModel = $this->findByModel($guid);
+        if(empty($studentModel)){
+            throw new \components\exceptions\AppException('invalid guid');
+        }
+        
+        return $this->render('document-archive', [
+            'model' => $studentModel
+        ]);
+    }
+    
+    public function actionChangeBlock()
+    {
+        if (!\Yii::$app->user->hasAdminRole() 
+                && !\Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        $postData = Yii::$app->request->post();
+        
+        if (empty($postData['guid'])) {
+            throw new \components\exceptions\AppException('guid can not be empty');
+        }
+        $studentModel = $this->findByModel($postData['guid']);
+        if(empty($studentModel)){
+            throw new \components\exceptions\AppException('No student found with the guid-'. $postData['guid']);
+        }
+        if($studentModel->stream_code != Stream::STREAM_1CODE){
+            throw new \components\exceptions\AppException('Block change is applicable for stream 1 block 1 unpaid student.');
+        }
+        if($studentModel->block_code != \common\models\Block::BLOCK_1CODE){
+            throw new \components\exceptions\AppException('Block change is applicable for stream 1 block 1 unpaid student.');
+        }
+        if($studentModel->pay_status != Student::PAY_STATUS_UNPAID){
+            throw new \components\exceptions\AppException('Block change is applicable for stream 1 block 1 unpaid student.');
+        }
+        $studentModel->block_code = \common\models\Block::BLOCK_2CODE;
+        if($studentModel->save(true, ['block_code'])){
+            return \components\Helper::outputJsonResponse(['success' => 1]);
+        }
+        return \components\Helper::outputJsonResponse(['success' => 0, 'message' => 'Something went wrong while changing the block  code']);
     }
 
 }

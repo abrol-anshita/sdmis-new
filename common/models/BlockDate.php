@@ -158,10 +158,9 @@ class BlockDate extends BaseBlockDate
     
     public static function checkExamDate()
     {
-        $currentAcademicYear = AcademicYear::getActiveAcademicYearCode();
+        /*$currentAcademicYear = AcademicYear::getActiveAcademicYearCode();
         
         $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
-        
         if($activeBlock == Block::STREAM_1BLOCK_1_CODE){
             $blockCode = Block::STREAM_1BLOCK_2_CODE;
             $academicCode = $currentAcademicYear;
@@ -180,9 +179,41 @@ class BlockDate extends BaseBlockDate
         }
         $examLastDate = empty($blockDateModel['exam_extended_date'])?  $blockDateModel['exam_end_date'] : $blockDateModel['exam_extended_date'];
         $currentDateTime = date('Y-m-d H:i:s');
-        $confirmDateTime = date('Y-m-d 24:00:00', strtotime($examLastDate));
+        $lastDateTime = date('Y-m-d 24:00:00', strtotime($examLastDate));
+         
+        if($currentDateTime < $lastDateTime){
+            return true;
+        }
         
-        if($currentDateTime < $confirmDateTime){
+        return false;*/
+        return true;
+    }
+    
+    public static function checkExamDataDownloadDate()
+    {
+        $currentAcademicYear = AcademicYear::getActiveAcademicYearCode();
+        
+        $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
+        if($activeBlock == Block::STREAM_1BLOCK_1_CODE){
+            $blockCode = Block::STREAM_1BLOCK_2_CODE;
+            $academicCode = $currentAcademicYear;
+        }
+        if($activeBlock == Block::STREAM_1BLOCK_2_CODE){
+            $blockCode = Block::STREAM_1BLOCK_1_CODE;
+            $academicCode = $currentAcademicYear + 1;
+        }
+        
+        $blockDateModel = self::findByStreamCode(Stream::STREAM_1CODE, [
+            'blockCode' => $blockCode,
+            'academicYearCode' => $academicCode,
+        ]);
+        if(empty($blockDateModel) || empty($blockDateModel['exam_data_download_date'])){
+            return false;
+        }
+        $downloadDate = $blockDateModel['exam_data_download_date'];
+        $currentDate = date('Y-m-d');
+        $downloadDate = date('Y-m-d', strtotime($downloadDate));
+        if($currentDate < $downloadDate){
             return true;
         }
         

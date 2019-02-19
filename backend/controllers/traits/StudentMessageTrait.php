@@ -42,9 +42,7 @@ trait StudentMessageTrait
         }
 
         try {
-            $smsObj = new \components\Sms();
-            $smsObj->type = \components\Sms::API_SMSBUSINESS;
-            $smsObj->send($mobiles, $postParams['message']);
+            \Yii::$app->sms->send($mobiles, ['message' => $postParams['message']]);
         }
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException("Server Raise Error:" . $ex->getMessage());

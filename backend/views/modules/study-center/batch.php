@@ -30,7 +30,7 @@ $this->registerJs('PcpController.calendar();');
                 <div class="col-md-12 col-sm-12 col-xs-12">
                     <?= $this->render('/layouts/partials/flash-message.php') ?>
                     <section class="widget__wrapper">
-                        <div class="table__structure table__structure-scrollable">
+                        <div class="table__structure">
                             <div class="table__structure__head">
                                 <div class="section-head">
                                     <div class="section-head--title">PCP Batch</div>
@@ -70,6 +70,19 @@ $this->registerJs('PcpController.calendar();');
                                                 },
                                             ],
                                             [
+                                                'attribute' => 'action',
+                                                'filter' => false,
+                                                'format' => 'raw',
+                                                'value'=>function($model){
+                                                    $calendarUrl = Url::toRoute(['modules/study-center/add-pcp-calendar', 'guid' => $model->guid]);
+                                                    $studentUrl = Url::toRoute(['modules/study-center/add-pcp-student', 'guid' => $model->guid]);
+                                                    $deleteUrl = yii\helpers\Url::toRoute(['modules/study-center/pcp-batch-delete', 'guid' => $model->guid]);
+                                                    return '<a data-url='.$calendarUrl.' class="createCalendarClass button blue small" href="javascript:;">Time Table</a>'
+                                                            . '<a data-url='.$studentUrl.' class="addStudentClass button blue small has-margin-left-10" href="javascript:;">Manage Student</a>'
+                                                            . '<a class="deleteRecord button blue small has-margin-left-10" href='.$deleteUrl.'>Delete</a>';
+                                                }
+                                            ],
+                                            [
                                                 'attribute' => 'academic_year_code',
                                                 'filter' => false
                                             ],
@@ -78,8 +91,7 @@ $this->registerJs('PcpController.calendar();');
                                                 'label'=>'Block',
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value'=>function($model){
-                                                return $model->blockCode->name;
-                                                
+                                                    return $model->blockCode->name;
                                                 }
                                             ],
                                             [
@@ -116,40 +128,6 @@ $this->registerJs('PcpController.calendar();');
                                                 'value' => function ($model) {
                                                     return $model->name;
                                                 },
-                                            ],
-                                            [
-                                                'header' => 'ACTION',
-                                                'class' => 'yii\grid\ActionColumn',
-                                                'template' => '{delete} {add-calendar} {add-student}',
-                                                'buttons' => [
-                                                    'delete' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['modules/study-center/pcp-batch-delete', 'guid' => $model->guid]), [
-                                                            'title' => Yii::t('yii', 'Pcp Batch Delete'),
-                                                            'class' => 'delete deleteRecord'
-                                                        ]);
-                                                    },
-                                                    'add-calendar' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-calendar"></i>', 'javascript:;', [
-                                                            'data-url' => Url::toRoute(['modules/study-center/add-pcp-calendar', 'guid' => $model->guid]),
-                                                            'title' => Yii::t('yii', 'Pcp Add Calendar'),
-                                                            'class' => 'createCalendarClass'
-                                                        ]);
-                                                    },
-                                                    'add-student' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-users"></i>', 'javascript:;', [
-                                                            'data-url' => Url::toRoute(['modules/study-center/add-pcp-student', 'guid' => $model->guid]),
-                                                            'title' => Yii::t('yii', 'Add Student'),
-                                                            'class' => 'addStudentClass'
-                                                        ]);
-                                                    },
-                                                ],
-                                                'headerOptions' => [
-                                                    'width' => '15%',
-                                                    'class' => 'scrolling__element head'
-                                                ],
-                                                'contentOptions' => [
-                                                    'class' => 'scrolling__element'
-                                                ]
                                             ],
                                         ],
                                     ]);

@@ -1870,7 +1870,7 @@ class PaymentController extends HomeController
             
             $message = [
                 'type' => 'error',
-                'message' => 'Payment declined by payu due to cancelation or some error. please try again.'
+                'message' => 'Payment declined by wallet due to cancelation or some error. please try again.'
             ];
             
             $status = Transaction::TYPE_STATUS_FAILED;
@@ -1944,7 +1944,7 @@ class PaymentController extends HomeController
             
             $message = [
                 'type' => 'error',
-                'message' => 'Payment declined by payu due to cancelation or some error. please try again.'
+                'message' => 'Payment declined by wallet due to cancelation or some error. please try again.'
             ];
             
             $status = Transaction::TYPE_STATUS_FAILED;

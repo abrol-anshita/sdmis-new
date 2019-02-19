@@ -47,6 +47,7 @@ class Eservice extends BaseEservice {
     const CHANGE_PERMANENT_ADDRESS = 27;
     const CHANGE_CORRESPONDENCE_ADDRESS = 28;
     const X_PASSING_YEAR_CHANGE = 29;
+    const DIVYANG = 30;
     
     const VALIDATION_TYPE_DURATION = 1;
     const VALIDATION_TYPE_CHANGE = 2;
@@ -157,10 +158,12 @@ class Eservice extends BaseEservice {
             $totalFees = $totalFees + Eservice::POSTAL_FEE;
         }
         
-        $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['totalFee'] = Eservice::APPLICATION_FEE;
-        $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['unitRate'] = Eservice::APPLICATION_FEE;
-        $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['noOfUnits'] = 1;
-        $totalFees = $totalFees + Eservice::APPLICATION_FEE;
+        if($eserviceId != Eservice::DIVYANG){
+            $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['totalFee'] = Eservice::APPLICATION_FEE;
+            $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['unitRate'] = Eservice::APPLICATION_FEE;
+            $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['noOfUnits'] = 1;
+            $totalFees = $totalFees + Eservice::APPLICATION_FEE;
+        }
         
         $eserviceFeeDetails['totalFees'] = $totalFees;
         return $eserviceFeeDetails;
@@ -317,7 +320,7 @@ class Eservice extends BaseEservice {
             self::MOTHER_NAME_CORRECTION => "/eservice/update-details?guid=",
             self::GUARDIAN_NAME_CHANGE => "/eservice/update-details?guid=",
             self::GUARDIAN_NAME_CORRECTION => "/eservice/update-details?guid=",
-            self::RELIGION_CHANGE => "/eservice/other-details-change?guid=",
+            self::RELIGION_CHANGE => "/eservice/other-details?guid=",
             self::PREV_QUALIFICATION_CHANGE => "/eservice/other-details-change?guid=",
             self::SOCIAL_CATEGORY_CHANGE => "/eservice/other-details-change?guid=",
             self::DISABILITY_CHANGE => "/eservice/other-details-change?guid=",
@@ -325,7 +328,7 @@ class Eservice extends BaseEservice {
             self::CHANGE_PERMANENT_ADDRESS => "/eservice/change-address?guid=",
             self:: GENDER_CHANGE => "/eservice/other-details-change?guid=",
             self:: STUDY_CENTER_CHANGE => "/eservice/change-study-center?guid=",
-            self::STUDY_MEDIUM_CHANGE=> "/eservice/other-details-change?guid=",
+            self::STUDY_MEDIUM_CHANGE=> "/eservice/other-details?guid=",
             self:: CHANGE_SUBJECT => "/eservice/change-subject?guid=",
             self:: ADD_TOC => "/eservice/add-toc?guid=",
             self::PHOTOGRAPH_CHANGE => "/eservice/photograph-change?guid=",
@@ -372,30 +375,40 @@ class Eservice extends BaseEservice {
     }
     
     public static function checkChangeValidity($params, $studentId){
+        $isValid = false;
         if(empty($params)){
             throw new \components\exceptions\AppException('Invalid Request!!', 403);
         }
         if(empty($params['academicCode']) || empty($params['streamCode']) || empty($params['blockCode'])){
              throw new \components\exceptions\AppException('Invalid Request!!', 403);
         }
-        
+        $eserviceId = $params['eserviceId'];
         $result = $params['result'];
         $streamCode = $params['streamCode'];
         
-        if($result == Student::IS_RESULT_ATTEMPTED && ($streamCode == Stream::STREAM_1CODE || $streamCode == Stream::STREAM_2CODE)){
+        if($result == Student::IS_RESULT_BLOCKED_NO || empty($result)){
+            $isValid = true;
+        }
+        
+        if(($result == Student::IS_RESULT_PASS ||  $result == Student::IS_RESULT_FAIL) && 
+                in_array($params['eserviceId'], array(Eservice::CHANGE_SUBJECT))){
+           $isValid = true;
+        }
+        
+        if(($result == Student::IS_RESULT_ATTEMPTED)
+                && ($streamCode == Stream::STREAM_1CODE || $streamCode == Stream::STREAM_2CODE)){
             $isValid = BlockDate::checkExamDate();
-            return $isValid;
+        }
+        
+        if(($result == Student::IS_RESULT_ATTEMPTED || $result == Student::IS_RESULT_PASS_ATTEMPTED || $result == Student::IS_RESULT_FAIL_ATTEMPTED)
+                && ($streamCode == Stream::STREAM_1CODE || $streamCode == Stream::STREAM_2CODE)){
+            $isValid = BlockDate::checkExamDataDownloadDate();
         }
         
         if($result == Student::IS_RESULT_ATTEMPTED && ($streamCode == Stream::STREAM_3CODE || $streamCode == Stream::STREAM_4CODE)){
             $isValid = ExamOnDemand::checkEserviceChangeValidity($studentId);
-            return $isValid;
         }
-
-        if($result == Student::IS_RESULT_BLOCKED_NO || empty($result)){
-            return true;
-        }
-        return false;
+        return $isValid;
     }
 
     public static function checkCorrectionValidity($params, $studentId){
@@ -410,26 +423,30 @@ class Eservice extends BaseEservice {
         $result = $params['result'];
         $streamCode = $params['streamCode'];
         
+        $isValid = false;
         if(($result == Student::IS_RESULT_ATTEMPTED || $result == Student::IS_RESULT_PASS_ATTEMPTED || $result == Student::IS_RESULT_FAIL_ATTEMPTED )
             && ($streamCode == Stream::STREAM_1CODE || $streamCode == Stream::STREAM_2CODE)){
             $isValid = BlockDate::checkExamDate();
-            return $isValid;
+        }
+        
+        if(($result == Student::IS_RESULT_ATTEMPTED || $result == Student::IS_RESULT_PASS_ATTEMPTED || $result == Student::IS_RESULT_FAIL_ATTEMPTED)
+                && ($streamCode == Stream::STREAM_1CODE || $streamCode == Stream::STREAM_2CODE)){
+            $isValid = BlockDate::checkExamDataDownloadDate();
         }
         
         if(($result == Student::IS_RESULT_ATTEMPTED || $result == Student::IS_RESULT_PASS_ATTEMPTED || $result == Student::IS_RESULT_FAIL_ATTEMPTED )
             && ($streamCode == Stream::STREAM_3CODE || $streamCode == Stream::STREAM_4CODE)){
             $isValid = ExamOnDemand::checkEserviceCorrectionValidity($studentId, $params);
-            return $isValid;
         }
         
         if($result == Student::IS_RESULT_FAIL || $result == Student::IS_RESULT_PASS){
-            return true;
+            $isValid =  true;
         }
         
         if($result == Student::IS_RESULT_BLOCKED_NO || empty($result)){
-            return true;
+             $isValid =  true;
         }
-        return false;
+        return $isValid;
     }
     
     public static function getValidationType()
@@ -460,7 +477,7 @@ class Eservice extends BaseEservice {
         
         $validationType = $params['validationType'];
         
-        if(!empty($validationType) && $validationType == Eservice::VALIDATION_TYPE_CHANGE){
+        if(!empty($validationType) && $validationType == Eservice::VALIDATION_TYPE_CHANGE ){
             $isChangeValid = Eservice::checkChangeValidity($params, $studentId);
             if(!$isChangeValid){
                 throw new \components\exceptions\AppException('Not Allowed, Change is restricted ', 403);
@@ -475,6 +492,25 @@ class Eservice extends BaseEservice {
         }
         
         return true;
+    }
+    
+    public static function checkDivyangValidation($studentId){
+        $params['selectCols'] = array('id', 'stream_code', 'block_code', 'disability_id');
+        $studentModel = Student::findById($studentId, $params);
+        
+        if(!in_array($studentModel['disability_id'], Eservice::validDisabilities())){
+            throw new \components\exceptions\AppException('Divyang Eservice not allowed', 403);
+        }
+    }
+    
+    public static function validDisabilities(){
+        return [
+            ListType::DISABIITY_CEREBRAL_PALSY,
+            ListType::DISABILITY_AUTISM,
+            ListType::DISABILITY_MENTALLY_RETARDATION,
+            ListType::DISABILITY_MULTIPLE_DISABILITIES,
+            ListType::DISABILITY_VISUAL_IMPAIRMENT
+        ];
     }
     
 }

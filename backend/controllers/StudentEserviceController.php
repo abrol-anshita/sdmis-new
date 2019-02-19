@@ -287,7 +287,7 @@ class StudentEserviceController extends AdminController
         $params['streamCode'] = $studentModel->stream_code;
         $params['result'] = $studentModel->is_result;
         $params['validationType'] = $eserviceModel['validation_type'];
-        
+        $params['eserviceId'] = $model->eservice_id;
         \common\models\Eservice::checkValidation($params, $studentId);
 
         if (in_array($model->eservice_id, array(\common\models\Eservice::NAME_CORRECTION,
@@ -364,7 +364,7 @@ class StudentEserviceController extends AdminController
 
         if ($model->eservice_id == \common\models\Eservice::STUDY_CENTER_CHANGE) {
             $this->_allocateStudyCenter($model, $studentModel);
-            $this->_updateDocument($model, $studentId);
+           // $this->_updateDocument($model, $studentId);
         }
 
         if ($model->eservice_id == \common\models\Eservice::ADD_SUBJECT) {
@@ -387,6 +387,10 @@ class StudentEserviceController extends AdminController
 
         if ($model->eservice_id == \common\models\Eservice::CHANGE_CORRESPONDENCE_ADDRESS) {
             StudentEservice::changeAddress($model, $model->student_id, \common\models\StudentAddress::TYPE_CORRESPONDENCE);
+        }
+        
+        if($model->eservice_id == \common\models\Eservice::DIVYANG){
+            StudentEservice::addStudentWriter($model);
         }
     }
 
