@@ -767,7 +767,9 @@ class RegistrationController extends AppController {
 
     public function actionGetMainSubject() {
         $appliedSubjects = [];
-        $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
+        $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId, [
+            'notToc' => true
+        ]);
         $appliedSubjects = \yii\helpers\ArrayHelper::getColumn(\common\models\ExamOnDemand::findByStudentId($this->studentId, [
                             'resultCount' => 'all'
                         ]), 'subject_code');

@@ -1374,7 +1374,6 @@ class RegistrationForm extends \yii\base\Model
                 }
             }
             foreach ($studentSubjects as $key => $value) {
-                $mainSubjectList[$value['course_group_id']][] = $value['subject_code'];
                 if($student['persuing_pilot_licence'] == Student::IS_PILOT_YES){
                     $pilotSubjects = \common\models\Subject::getSubjectDropdown($student['course_code'], [
                         'isPilot' => Student::IS_PILOT_YES
@@ -1383,8 +1382,12 @@ class RegistrationForm extends \yii\base\Model
                         $data['ssCoursePilot'][] = $value['subject_code'];
                     }
                 }
-                if ($value['course_group_id'] == 0) {
-                    $data['ondemand_subject'][] = $value['subject_code'];
+                if($student['stream_code'] < Stream::STREAM_3CODE){
+                    $mainSubjectList[$value['course_group_id']][] = $value['subject_code'];
+                }else{
+                    if ($value['course_group_id'] == 0) {
+                        $data['ondemand_subject'][] = $value['subject_code'];
+                    }
                 }
             }
         }
