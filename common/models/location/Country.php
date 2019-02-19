@@ -13,6 +13,8 @@ use common\models\base\Country AS BaseCountry;
 class Country extends BaseCountry
 {
 
+    const INDIA_COUNTRY = 91;
+    
     public static function primaryKey()
     {
         return ['code', 'guid'];

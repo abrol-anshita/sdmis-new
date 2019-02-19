@@ -1290,6 +1290,13 @@ class EserviceController extends AppController
         $eserviceId = $eserviceModel['id'];
         $status = $eserviceModel['is_active'];
         $studentId = Yii::$app->student->identity->id;
+        $address = \common\models\StudentAddress::findByStudentId(Yii::$app->student->identity->id, [
+               'addressType' => \common\models\StudentAddress::TYPE_CORRESPONDENCE
+           ]);
+        $country = $address['country_code'];
+        if($country != \common\models\location\Country::INDIA_COUNTRY){
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
         if($status == false || !in_array($eserviceId, $eserviceIds)){
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
@@ -1304,12 +1311,12 @@ class EserviceController extends AppController
             throw new \components\exceptions\AppException('You are not allowed to access this eservice ', 403);
         }
         
-        $existingLearner = Yii::$app->student->identity->existing_learner;
+        /*$existingLearner = Yii::$app->student->identity->existing_learner;
         if ($existingLearner == \common\models\Student::IS_EXISTING_LEARNER_YES && in_array($eserviceId, array(
                                                                     Eservice::ADD_TOC
                                                                     ))) {
             throw new \components\exceptions\AppException('You are not allowed to access this eservice ', 403);
-        }
+        }*/
         
         $params['validUpto'] = $eserviceModel['valid_upto'];
         $params['academicCode'] = Yii::$app->student->identity->academic_year_code;
