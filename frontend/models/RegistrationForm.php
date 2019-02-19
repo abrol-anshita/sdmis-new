@@ -1313,7 +1313,7 @@ class RegistrationForm extends \yii\base\Model
             'resultCount' => 'all'
         ];
         $previousSubjects = \common\models\StudentPreviousSubject::findByStudentId($student['id'], $params);
-        if (!empty($previousSubjects)) {
+        if (!empty($previousSubjects) && $student['persuing_pilot_licence'] == Student::IS_PILOT_NO) {
             foreach ($previousSubjects as $key => $value) {
                 $key = $key + 1;
                 if ($key == 1) {
