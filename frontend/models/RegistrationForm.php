@@ -144,6 +144,7 @@ class RegistrationForm extends \yii\base\Model
     public $ss_group_f;
     public $ss_pilot;
     public $ondemand_subject;
+    public $subjects;
     // Fifth Step
     public $exam_center;
     public $exam_center_country;
@@ -178,7 +179,7 @@ class RegistrationForm extends \yii\base\Model
     public $academic_year;
     public $study_center_id;
     public $is_special_category;
-
+    
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
     const SCENARIO_EXISTING_LEARNER = 'existingLearner';
@@ -470,7 +471,7 @@ class RegistrationForm extends \yii\base\Model
 
         $scenarios[self::SCENARIO_FOURTH_STEP] = ['is_toc', 'not_stream_one', 'course_code', 'previous_board', 'previous_subject1', 'previous_subject2', 'previous_subject3', 'previous_subject4', 'previous_subject5',
             'previous_subject6', 'previous_subject7', 'previous_toc1', 'previous_toc2', 'previous_toc3', 'previous_toc4', 'previous_toc5',
-            'previous_toc6', 'previous_toc7', 'previous_group_aa', 'previous_group_ab', 'previous_group_b', 'previous_passing_year', 'previous_roll_number', 'previous_other_subject1', 'previous_other_subject2', 'previous_other_subject3',
+            'previous_toc6', 'previous_toc7', 'previous_group_aa', 'subjects', 'previous_group_ab', 'previous_group_b', 'previous_passing_year', 'previous_roll_number', 'previous_other_subject1', 'previous_other_subject2', 'previous_other_subject3',
             'previous_other_subject4', 'previous_other_subject5', 'previous_other_subject6', 'previous_other_subject7'
             , 'previous_theory1', 'previous_theory2', 'previous_theory3', 'previous_theory4', 'previous_theory5', 'previous_theory6', 'previous_theory7',
             'previous_practical1', 'previous_practical2', 'previous_practical3', 'previous_practical4', 'previous_practical5', 'previous_practical6', 'previous_practical7',
@@ -1365,7 +1366,7 @@ class RegistrationForm extends \yii\base\Model
         ];
         $data = [];
         $studentSubjects = \common\models\StudentSubject::findByStudentId($student['id'], $postParams);
-
+        $arr = [];
         if (!empty($studentSubjects)) {
             foreach ($studentSubjects as $keyVal => $subject) {
                 if ($subject['is_transfer_of_credit'] == \common\models\StudentPreviousSubject::IS_TOC_YES) {
@@ -1374,6 +1375,7 @@ class RegistrationForm extends \yii\base\Model
             }
 
             foreach ($studentSubjects as $key => $value) {
+                $arr[$value['course_group_id']][] = $value['subject_code'];
                 if ($value['course_group_id'] == \common\models\CourseGroupSubject::SECONDARY_COURSE_GROUP_AA) {
                     $data['sCourseAA'][] = $value['subject_code'];
                 }
@@ -1415,6 +1417,7 @@ class RegistrationForm extends \yii\base\Model
                 }
             }
         }
+        $this->subjects = $arr;
         if (!empty($data['sCourseAA'])) {
             $this->previous_group_aa = $data['sCourseAA'];
         }
@@ -1510,7 +1513,8 @@ class RegistrationForm extends \yii\base\Model
             \common\models\StudentPreviousSubject::saveData($student->id, [
                 'previousSubjects' => $previousSubjects
             ]);
-
+            
+            print"<pre>";var_dump($this->subjects);die;
             //On demand
             $params = [
                 'resultCount' => ModelCache::RETURN_ALL,
@@ -1550,6 +1554,7 @@ class RegistrationForm extends \yii\base\Model
                 $studentSubject2->course_group_id = \common\models\CourseGroupSubject::SECONDARY_COURSE_GROUP_AB;
                 $studentSubject2->save();
             }
+            
             if (!empty($this->previous_group_b)) {
                 foreach ($this->previous_group_b as $value) {
                     $studentSubject3 = new \common\models\StudentSubject;
