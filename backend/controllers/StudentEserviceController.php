@@ -244,6 +244,21 @@ class StudentEserviceController extends AdminController
 
         $transaction = \Yii::$app->db->beginTransaction();
         try {
+            
+            $studentId = $model->student_id;
+            $studentModel = \common\models\Student::findById($studentId, [
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            $eserviceModel = \common\models\Eservice::findById($model->eservice_id);
+            $params['validUpto'] = $eserviceModel['valid_upto'];
+            $params['academicCode'] = $studentModel->academic_year_code;
+            $params['blockCode'] = $studentModel->block_code;
+            $params['streamCode'] = $studentModel->stream_code;
+            $params['result'] = $studentModel->is_result;
+            $params['validationType'] = $eserviceModel['validation_type'];
+            $params['eserviceId'] = $model->eservice_id;
+            \common\models\Eservice::checkValidation($params, $studentId);
+            
             $model->status = StudentEservice::STATUS_VERIFIED;
             if ($model->save(TRUE, ['status'])) {
                 $data = [
@@ -319,6 +334,7 @@ class StudentEserviceController extends AdminController
             $studentModel->save();
         }
         if ($model->eservice_id == \common\models\Eservice::PREV_QUALIFICATION_CHANGE) {
+            \common\models\Eservice::checkPrevQualificationValidation($model->updated_details, $studentId, $studentModel->course_code, $studentModel->part_admission);
             $studentModel->previous_qualification_id = $model->updated_details;
             $studentModel->save();
             $this->_updateDocument($model, $studentId);

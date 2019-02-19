@@ -161,9 +161,9 @@ class EserviceController extends AppController
     
     private  function _checkMaximumSubjectValidation($mainSubjectsCount, $tocSubjectsCount, $pendingRequestsCount) {
         $courseCode = Yii::$app->student->identity->course_code;
-        if ((Yii::$app->student->identity->previous_qualification_id == \common\models\ListType::PREV_QUAL_X && $courseCode == \common\models\Course::SECONDARY)
-                   || (Yii::$app->student->identity->previous_qualification_id == \common\models\ListType::PREV_QUAL_XII && $courseCode == \common\models\Course::SENIOR_SECONDARY)
-                   || (Yii::$app->student->identity->previous_qualification_id == \common\models\ListType::PREV_QUAL_MORE_XII)) {
+        if ((in_array(Yii::$app->student->identity->previous_qualification_id , array(\common\models\ListType::PREV_QUAL_X,\common\models\ListType::PREV_QUAL_XII,\common\models\ListType::PREV_QUAL_MORE_XII  )) && $courseCode == \common\models\Course::SECONDARY)
+            || (in_array($app->student->identity->previous_qualification_id, array(\common\models\ListType::PREV_QUAL_XII,\common\models\ListType::PREV_QUAL_MORE_XII))&& $courseCode == \common\models\Course::SENIOR_SECONDARY)
+        ) {
             $courseMaxSubjects = \common\models\Course::getCoursePartAdmissionMaxSubjects($courseCode);
         } else if(Yii::$app->student->identity->part_admission == \common\models\ListType::PART_ADMISSION_YES) {
             $courseMaxSubjects = \common\models\Course::getCoursePartAdmissionMaxSubjects($courseCode);
@@ -458,6 +458,12 @@ class EserviceController extends AppController
             $model->load(Yii::$app->request->post());
             $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
             
+            // Extra Validation for Previous Qulaification Change
+            if($eserviceModel['id'] == Eservice::PREV_QUALIFICATION_CHANGE){
+                Eservice::checkPrevQualificationValidation($postParams['OtherDetailsChangeForm']['new_details'],
+                                Yii::$app->student->identity->id, Yii::$app->student->identity->course_code,
+                                Yii::$app->student->identity->part_admission);
+            }
             if ($model->validate()) {
                 $media_id = $model->uploadFile();
                 if($media_id > 0){
@@ -1293,6 +1299,12 @@ class EserviceController extends AppController
         $address = \common\models\StudentAddress::findByStudentId(Yii::$app->student->identity->id, [
                'addressType' => \common\models\StudentAddress::TYPE_CORRESPONDENCE
            ]);
+        
+        if(!isset($address) || empty($address)){
+            $address = \common\models\StudentAddress::findByStudentId(Yii::$app->student->identity->id, [
+               'addressType' => \common\models\StudentAddress::TYPE_PERMANENT
+            ]);
+        }
         $country = $address['country_code'];
         if($country != \common\models\location\Country::INDIA_COUNTRY){
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
@@ -1411,6 +1423,12 @@ class EserviceController extends AppController
     
     public function actionDivyangForm($guid)
     {
+        $streamCode = Yii::$app->student->identity->stream_code;
+        
+        if(!in_array($streamCode, array( \common\models\Stream::STREAM_1CODE,  \common\models\Stream::STREAM_2CODE))){
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
+        
         $eserviceModel = $this->_validateEservice($guid, array(Eservice::DIVYANG));
         Eservice::checkDivyangValidation( Yii::$app->student->identity->id);
         $title = 'Divyang Form';
