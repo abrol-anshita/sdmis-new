@@ -414,7 +414,9 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'ss_pilot', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label ']])
-                                                    ->dropDownList([311 => 'Mathematics' . '-311', 312 => 'Physics-312'], ['class' => 'main__subject s__subject_pilot chzn-search', 'multiple' => 'multiple', 'max_selected_options' => 2])
+                                                    ->dropDownList(common\models\Subject::getSubjectDropdown($studentModel->course_code, [
+                                                        'isPilot' => common\models\Subject::IS_PILOT_YES
+                                                    ]), ['class' => 'main__subject s__subject_pilot chzn-search', 'multiple' => 'multiple', 'max_selected_options' => 2])
                                                     ->label('<span class="is__form__label--title">Choose Pilot Subjects</span>');
                                             ?>
                                         </div>
@@ -452,7 +454,10 @@ $form = ActiveForm::begin([
                                                                     $form->field($model, "subjects[$CourseGroupId]", [
                                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                                         'labelOptions' => ['class' => 'is__form__label ']])
-                                                                    ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown($CourseGroupId), $htmlParams)
+                                                                    ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown($CourseGroupId, [
+                                                                        'courseCode' => $studentModel->course_code,
+                                                                        'isPilot' => $studentModel->persuing_pilot_licence
+                                                                    ]), $htmlParams)
                                                                     ->label('<span class="is__form__label--title">Course ' . $courseGroup['name'] . ' - Maximum Subjects ' . $courseGroup['maxLimit'] . '</span>');
                                                             ?>
                                                         </div>

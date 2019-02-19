@@ -179,7 +179,7 @@ class RegistrationForm extends \yii\base\Model
     public $academic_year;
     public $study_center_id;
     public $is_special_category;
-    
+
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
     const SCENARIO_EXISTING_LEARNER = 'existingLearner';
@@ -1366,94 +1366,34 @@ class RegistrationForm extends \yii\base\Model
         ];
         $data = [];
         $studentSubjects = \common\models\StudentSubject::findByStudentId($student['id'], $postParams);
-        $arr = [];
+        $mainSubjectList = [];
         if (!empty($studentSubjects)) {
             foreach ($studentSubjects as $keyVal => $subject) {
                 if ($subject['is_transfer_of_credit'] == \common\models\StudentPreviousSubject::IS_TOC_YES) {
                     unset($studentSubjects[$keyVal]);
                 }
             }
-
             foreach ($studentSubjects as $key => $value) {
-                $arr[$value['course_group_id']][] = $value['subject_code'];
-                if ($value['course_group_id'] == \common\models\CourseGroupSubject::SECONDARY_COURSE_GROUP_AA) {
-                    $data['sCourseAA'][] = $value['subject_code'];
-                }
-                if ($value['course_group_id'] == \common\models\CourseGroupSubject::SECONDARY_COURSE_GROUP_AB) {
-                    $data['sCourseAB'][] = $value['subject_code'];
-                }
-                if ($value['course_group_id'] == \common\models\CourseGroupSubject::SECONDARY_COURSE_GROUP_B) {
-                    $data['sCourseB'][] = $value['subject_code'];
-                }
-                if ($value['course_group_id'] == \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_AA) {
-                    $data['ssCourseAA'][] = $value['subject_code'];
-                }
-                if ($value['course_group_id'] == \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_AB) {
-                    $data['ssCourseAB'][] = $value['subject_code'];
-                }
-                if ($value['course_group_id'] == \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_B) {
-                    $data['ssCourseB'][] = $value['subject_code'];
-                    if ($value['subject_code'] == 311) {
+                $mainSubjectList[$value['course_group_id']][] = $value['subject_code'];
+                if($student['persuing_pilot_licence'] == Student::IS_PILOT_YES){
+                    $pilotSubjects = \common\models\Subject::getSubjectDropdown($student['course_code'], [
+                        'isPilot' => Student::IS_PILOT_YES
+                    ]);
+                    if(array_key_exists($value['subject_code'], $pilotSubjects)){
                         $data['ssCoursePilot'][] = $value['subject_code'];
                     }
-                }
-                if ($value['course_group_id'] == \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_C) {
-                    $data['ssCourseC'][] = $value['subject_code'];
-                    if ($value['subject_code'] == 312) {
-                        $data['ssCoursePilot'][] = $value['subject_code'];
-                    }
-                }
-                if ($value['course_group_id'] == \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_D) {
-                    $data['ssCourseD'][] = $value['subject_code'];
-                }
-                if ($value['course_group_id'] == \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_E) {
-                    $data['ssCourseE'][] = $value['subject_code'];
-                }
-                if ($value['course_group_id'] == \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_F) {
-                    $data['ssCourseF'][] = $value['subject_code'];
                 }
                 if ($value['course_group_id'] == 0) {
                     $data['ondemand_subject'][] = $value['subject_code'];
                 }
             }
         }
-        $this->subjects = $arr;
-        if (!empty($data['sCourseAA'])) {
-            $this->previous_group_aa = $data['sCourseAA'];
-        }
-        if (!empty($data['sCourseAB'])) {
-            $this->previous_group_ab = $data['sCourseAB'][0];
-        }
-        if (!empty($data['sCourseB'])) {
-            $this->previous_group_b = $data['sCourseB'];
-        }
-        if (!empty($data['ssCourseAA'])) {
-            $this->ss_group_aa = $data['ssCourseAA'];
-        }
-        if (!empty($data['ssCourseAB'])) {
-            $this->ss_group_ab = $data['ssCourseAB'][0];
-        }
-        if (!empty($data['ssCourseB'])) {
-            $this->ss_group_b = $data['ssCourseB'];
-        }
-        if (!empty($data['ssCourseC'])) {
-            $this->ss_group_c = $data['ssCourseC'][0];
-        }
-        if (!empty($data['ssCourseD'])) {
-            $this->ss_group_d = $data['ssCourseD'][0];
-        }
-        if (!empty($data['ssCourseE'])) {
-            $this->ss_group_e = $data['ssCourseE'][0];
-        }
-        if (!empty($data['ssCourseF'])) {
-            $this->ss_group_f = $data['ssCourseF'][0];
-        }
-        if (!empty(Yii::$app->student->identity->persuing_pilot_licence)) {
+        $this->subjects = $mainSubjectList;
+        if ($student['persuing_pilot_licence'] == Student::IS_PILOT_YES) {
             if (!empty($data['ssCoursePilot'])) {
                 $this->ss_pilot = $data['ssCoursePilot'];
             }
         }
-
         if (!empty($data['ondemand_subject'])) {
             $this->ondemand_subject = $data['ondemand_subject'];
         }
@@ -1461,200 +1401,112 @@ class RegistrationForm extends \yii\base\Model
 
     public function postSubjectDetail($studentId)
     {
-        $student = \common\models\Student::findById($studentId, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-        ]);
-
-        $student->previous_board = $this->previous_board;
-        $student->previous_year_of_passing = $this->previous_passing_year;
-        $student->previous_roll_number = $this->previous_roll_number;
-        $student->is_toc = $this->is_toc;
-
-        if ($student->form_step < 3) {
-            $student->form_step = 3;
-        }
-        if ($student->save()) {
-            $previousSubjects = [];
-            if (!empty($this->previous_subject1)) {
-                $previousSubjects[$this->previous_subject1]['is_toc'] = $this->previous_toc1;
-                $previousSubjects[$this->previous_subject1]['theory'] = $this->previous_theory1;
-                $previousSubjects[$this->previous_subject1]['practical'] = $this->previous_practical1;
-            }
-            if (!empty($this->previous_subject2)) {
-                $previousSubjects[$this->previous_subject2]['is_toc'] = $this->previous_toc2;
-                $previousSubjects[$this->previous_subject2]['theory'] = $this->previous_theory2;
-                $previousSubjects[$this->previous_subject2]['practical'] = $this->previous_practical2;
-            }
-            if (!empty($this->previous_subject3)) {
-                $previousSubjects[$this->previous_subject3]['is_toc'] = $this->previous_toc3;
-                $previousSubjects[$this->previous_subject3]['theory'] = $this->previous_theory3;
-                $previousSubjects[$this->previous_subject3]['practical'] = $this->previous_practical3;
-            }
-            if (!empty($this->previous_subject4)) {
-                $previousSubjects[$this->previous_subject4]['is_toc'] = $this->previous_toc4;
-                $previousSubjects[$this->previous_subject4]['theory'] = $this->previous_theory4;
-                $previousSubjects[$this->previous_subject4]['practical'] = $this->previous_practical4;
-            }
-            if (!empty($this->previous_subject5)) {
-                $previousSubjects[$this->previous_subject5]['is_toc'] = $this->previous_toc5;
-                $previousSubjects[$this->previous_subject5]['theory'] = $this->previous_theory5;
-                $previousSubjects[$this->previous_subject5]['practical'] = $this->previous_practical5;
-            }
-            if (!empty($this->previous_subject6)) {
-                $previousSubjects[$this->previous_subject6]['is_toc'] = $this->previous_toc6;
-                $previousSubjects[$this->previous_subject6]['theory'] = $this->previous_theory6;
-                $previousSubjects[$this->previous_subject6]['practical'] = $this->previous_practical6;
-            }
-            if (!empty($this->previous_subject7)) {
-                $previousSubjects[$this->previous_subject7]['is_toc'] = $this->previous_toc7;
-                $previousSubjects[$this->previous_subject7]['theory'] = $this->previous_theory7;
-                $previousSubjects[$this->previous_subject7]['practical'] = $this->previous_practical7;
-            }
-            \common\models\StudentPreviousSubject::saveData($student->id, [
-                'previousSubjects' => $previousSubjects
+        $transaction = Yii::$app->db->beginTransaction();
+        try {
+            $student = \common\models\Student::findById($studentId, [
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
-            
-            print"<pre>";var_dump($this->subjects);die;
-            //On demand
-            $params = [
-                'resultCount' => ModelCache::RETURN_ALL,
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ];
-            $studentSubject = \common\models\StudentSubject::findByStudentId($student->id, $params);
-            if (!empty($studentSubject)) {
-                foreach ($studentSubject as $key => $val) {
-                    $val->delete();
+            $student->previous_board = $this->previous_board;
+            $student->previous_year_of_passing = $this->previous_passing_year;
+            $student->previous_roll_number = $this->previous_roll_number;
+            $student->is_toc = $this->is_toc;
+            if ($student->form_step < 3) {
+                $student->form_step = 3;
+            }
+            if ($student->save()) {
+                $previousSubjects = [];
+                $mainSubjects = [];
+                if (!empty($this->previous_subject1)) {
+                    $previousSubjects[$this->previous_subject1]['is_toc'] = $this->previous_toc1;
+                    $previousSubjects[$this->previous_subject1]['theory'] = $this->previous_theory1;
+                    $previousSubjects[$this->previous_subject1]['practical'] = $this->previous_practical1;
                 }
-            }
-            if (!empty($this->ondemand_subject)) {
-                foreach ($this->ondemand_subject as $value) {
-                    $studentSubject1 = new \common\models\StudentSubject;
-                    $studentSubject1->student_id = $student->id;
-                    $studentSubject1->subject_code = $value;
-                    $studentSubject1->course_group_id = 0;
-                    $studentSubject1->save();
+                if (!empty($this->previous_subject2)) {
+                    $previousSubjects[$this->previous_subject2]['is_toc'] = $this->previous_toc2;
+                    $previousSubjects[$this->previous_subject2]['theory'] = $this->previous_theory2;
+                    $previousSubjects[$this->previous_subject2]['practical'] = $this->previous_practical2;
                 }
-            }
-
-            //Secondary Main Subjects
-            if (!empty($this->previous_group_aa)) {
-                foreach ($this->previous_group_aa as $value) {
-                    $studentSubject1 = new \common\models\StudentSubject;
-                    $studentSubject1->student_id = $student->id;
-                    $studentSubject1->subject_code = $value;
-                    $studentSubject1->course_group_id = \common\models\CourseGroupSubject::SECONDARY_COURSE_GROUP_AA;
-                    $studentSubject1->save();
+                if (!empty($this->previous_subject3)) {
+                    $previousSubjects[$this->previous_subject3]['is_toc'] = $this->previous_toc3;
+                    $previousSubjects[$this->previous_subject3]['theory'] = $this->previous_theory3;
+                    $previousSubjects[$this->previous_subject3]['practical'] = $this->previous_practical3;
                 }
-            }
-
-            if (!empty($this->previous_group_ab)) {
-                $studentSubject2 = new \common\models\StudentSubject;
-                $studentSubject2->student_id = $student->id;
-                $studentSubject2->subject_code = $this->previous_group_ab;
-                $studentSubject2->course_group_id = \common\models\CourseGroupSubject::SECONDARY_COURSE_GROUP_AB;
-                $studentSubject2->save();
-            }
-            
-            if (!empty($this->previous_group_b)) {
-                foreach ($this->previous_group_b as $value) {
-                    $studentSubject3 = new \common\models\StudentSubject;
-                    $studentSubject3->student_id = $student->id;
-                    $studentSubject3->subject_code = $value;
-                    $studentSubject3->course_group_id = \common\models\CourseGroupSubject::SECONDARY_COURSE_GROUP_B;
-                    $studentSubject3->save();
+                if (!empty($this->previous_subject4)) {
+                    $previousSubjects[$this->previous_subject4]['is_toc'] = $this->previous_toc4;
+                    $previousSubjects[$this->previous_subject4]['theory'] = $this->previous_theory4;
+                    $previousSubjects[$this->previous_subject4]['practical'] = $this->previous_practical4;
                 }
-            }
-
-            //Senior Secondary Main Subjects
-
-            if (!empty($this->ss_group_aa)) {
-                foreach ($this->ss_group_aa as $value) {
-                    $studentSubject1 = new \common\models\StudentSubject;
-                    $studentSubject1->student_id = $student->id;
-                    $studentSubject1->subject_code = $value;
-                    $studentSubject1->course_group_id = \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_AA;
-                    $studentSubject1->save();
+                if (!empty($this->previous_subject5)) {
+                    $previousSubjects[$this->previous_subject5]['is_toc'] = $this->previous_toc5;
+                    $previousSubjects[$this->previous_subject5]['theory'] = $this->previous_theory5;
+                    $previousSubjects[$this->previous_subject5]['practical'] = $this->previous_practical5;
                 }
-            }
-
-            if (!empty($this->ss_group_ab)) {
-                $studentSubject2 = new \common\models\StudentSubject;
-                $studentSubject2->student_id = $student->id;
-                $studentSubject2->subject_code = $this->ss_group_ab;
-                $studentSubject2->course_group_id = \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_AB;
-                $studentSubject2->save();
-            }
-
-            if (!empty($this->ss_group_b)) {
-                foreach ($this->ss_group_b as $value) {
-                    $studentSubject1 = new \common\models\StudentSubject;
-                    $studentSubject1->student_id = $student->id;
-                    $studentSubject1->subject_code = $value;
-                    $studentSubject1->course_group_id = \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_B;
-                    $studentSubject1->save();
+                if (!empty($this->previous_subject6)) {
+                    $previousSubjects[$this->previous_subject6]['is_toc'] = $this->previous_toc6;
+                    $previousSubjects[$this->previous_subject6]['theory'] = $this->previous_theory6;
+                    $previousSubjects[$this->previous_subject6]['practical'] = $this->previous_practical6;
                 }
-            }
+                if (!empty($this->previous_subject7)) {
+                    $previousSubjects[$this->previous_subject7]['is_toc'] = $this->previous_toc7;
+                    $previousSubjects[$this->previous_subject7]['theory'] = $this->previous_theory7;
+                    $previousSubjects[$this->previous_subject7]['practical'] = $this->previous_practical7;
+                }
+                \common\models\StudentPreviousSubject::saveData($student->id, [
+                    'previousSubjects' => $previousSubjects
+                ]);
 
-            if (!empty($this->ss_group_c)) {
-                $studentSubject2 = new \common\models\StudentSubject;
-                $studentSubject2->student_id = $student->id;
-                $studentSubject2->subject_code = $this->ss_group_c;
-                $studentSubject2->course_group_id = \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_C;
-                $studentSubject2->save();
-            }
-
-            if (!empty($this->ss_group_d)) {
-                $studentSubject2 = new \common\models\StudentSubject;
-                $studentSubject2->student_id = $student->id;
-                $studentSubject2->subject_code = $this->ss_group_d;
-                $studentSubject2->course_group_id = \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_D;
-                $studentSubject2->save();
-            }
-
-            if (!empty($this->ss_group_e)) {
-                $studentSubject2 = new \common\models\StudentSubject;
-                $studentSubject2->student_id = $student->id;
-                $studentSubject2->subject_code = $this->ss_group_e;
-                $studentSubject2->course_group_id = \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_E;
-                $studentSubject2->save();
-            }
-
-            if (!empty($this->ss_group_f)) {
-                $studentSubject2 = new \common\models\StudentSubject;
-                $studentSubject2->student_id = $student->id;
-                $studentSubject2->subject_code = $this->ss_group_f;
-                $studentSubject2->course_group_id = \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_F;
-                $studentSubject2->save();
-            }
-
-            if (!empty($this->ss_pilot)) {
-                foreach ($this->ss_pilot as $key => $value) {
-                    if ($value == 311) {
-                        $courseGroupId = \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_B;
+                if (!empty($this->subjects)) {
+                    foreach ($this->subjects as $subjects) {
+                        if (empty($subjects)) {
+                            continue;
+                        }
+                        if (!is_array($subjects)) {
+                            $mainSubjects[$subjects]['code'] = $subjects;
+                        }
+                        else {
+                            foreach ($subjects as $subjectCode) {
+                                if (!empty($subjectCode)) {
+                                    $mainSubjects[$subjectCode]['code'] = $subjectCode;
+                                }
+                            }
+                        }
                     }
-                    elseif ($value == 312) {
-                        $courseGroupId = \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_C;
+                }
+                if (!empty($this->ondemand_subject)) {
+                    foreach ($this->ondemand_subject as $key => $value) {
+                        $mainSubjects[$value]['code'] = $value;
+                        $mainSubjects[$value]['isOndemand'] = \common\models\Subject::IS_ON_DEMAND_YES;
                     }
-                    $studentSubject2 = new \common\models\StudentSubject;
-                    $studentSubject2->student_id = $student->id;
-                    $studentSubject2->subject_code = $value;
-                    $studentSubject2->course_group_id = $courseGroupId;
-                    $studentSubject2->save();
                 }
-            }
-            foreach ($previousSubjects as $subjectCode => $previousSubject) {
-                if ($previousSubject['is_toc'] == \common\models\StudentPreviousSubject::IS_TOC_YES) {
-                    $tocSubject = new \common\models\StudentSubject;
-                    $tocSubject->student_id = $student->id;
-                    $tocSubject->subject_code = $subjectCode;
-                    $tocSubject->course_group_id = \common\models\CourseGroupSubject::getCode($subjectCode);
-                    $tocSubject->is_transfer_of_credit = \common\models\StudentPreviousSubject::IS_TOC_YES;
-                    $tocSubject->transfer_of_credit_theory_mark = $previousSubject['theory'];
-                    $tocSubject->transfer_of_credit_practical_mark = $previousSubject['practical'];
-                    $tocSubject->save();
+                if ($student->course_code === \common\models\Course::SENIOR_SECONDARY) {
+                    if (!empty($this->ss_pilot)) {
+                        foreach ($this->ss_pilot as $key => $value) {
+                            $mainSubjects[$value]['code'] = $value;
+                        }
+                    }
                 }
+                if(!empty($previousSubjects)){
+                    foreach ($previousSubjects as $subjectCode => $previousSubject) {
+                        if ($previousSubject['is_toc'] == \common\models\StudentPreviousSubject::IS_TOC_YES) {
+                            $mainSubjects[$subjectCode]['code'] = $subjectCode;
+                            $mainSubjects[$subjectCode]['isToc'] = \common\models\StudentPreviousSubject::IS_TOC_YES;
+                            $mainSubjects[$subjectCode]['theory'] = $previousSubject['theory'];
+                            $mainSubjects[$subjectCode]['practical'] = $previousSubject['practical'];
+                        }
+                    }
+                }
+                \common\models\StudentSubject::saveData($student->id, [
+                    'subjects' => $mainSubjects
+                ]);
             }
+            $transaction->commit();
+            return true;
         }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+        return false;
     }
 
     public static function getStudentDetail($guid = NULL)
@@ -1735,58 +1587,30 @@ class RegistrationForm extends \yii\base\Model
             $tocCount[] = $this->previous_subject7;
         }
 
-        if ($studentModel->course_code === \common\models\Course::SECONDARY) {
-            if (!empty($this->previous_group_aa)) {
-                foreach ($this->previous_group_aa as $key => $value) {
-                    $mainSubjectCount[] = $value;
+        if (!empty($this->subjects)) {
+            foreach ($this->subjects as $subjects) {
+                if (empty($subjects)) {
+                    continue;
                 }
-            }
-            if (!empty($this->previous_group_ab)) {
-                $mainSubjectCount[] = $this->previous_group_ab;
-            }
-            if (!empty($this->previous_group_b)) {
-                foreach ($this->previous_group_b as $key => $value) {
-                    $mainSubjectCount[] = $value;
+                if (!is_array($subjects)) {
+                    $mainSubjectCount[] = $subjects;
                 }
-            }
-            if (!empty($this->ondemand_subject)) {
-                foreach ($this->ondemand_subject as $key => $value) {
-                    $mainSubjectCount[] = $value;
+                else {
+                    foreach ($subjects as $subjectCode) {
+                        if (!empty($subjectCode)) {
+                            $mainSubjectCount[] = $subjectCode;
+                        }
+                    }
                 }
             }
         }
-
+        
+        if (!empty($this->ondemand_subject)) {
+            foreach ($this->ondemand_subject as $key => $value) {
+                $mainSubjectCount[] = $value;
+            }
+        }
         if ($studentModel->course_code === \common\models\Course::SENIOR_SECONDARY) {
-            if (!empty($this->ss_group_aa)) {
-                foreach ($this->ss_group_aa as $key => $value) {
-                    $mainSubjectCount[] = $value;
-                }
-            }
-            if (!empty($this->ss_group_ab)) {
-                $mainSubjectCount[] = $this->ss_group_ab;
-            }
-            if (!empty($this->ss_group_b)) {
-                foreach ($this->ss_group_b as $key => $value) {
-                    $mainSubjectCount[] = $value;
-                }
-            }
-            if (!empty($this->ss_group_c)) {
-                $mainSubjectCount[] = $this->ss_group_c;
-            }
-            if (!empty($this->ss_group_d)) {
-                $mainSubjectCount[] = $this->ss_group_d;
-            }
-            if (!empty($this->ss_group_e)) {
-                $mainSubjectCount[] = $this->ss_group_e;
-            }
-            if (!empty($this->ss_group_f)) {
-                $mainSubjectCount[] = $this->ss_group_f;
-            }
-            if (!empty($this->ondemand_subject)) {
-                foreach ($this->ondemand_subject as $key => $value) {
-                    $mainSubjectCount[] = $value;
-                }
-            }
             if (!empty($this->ss_pilot)) {
                 foreach ($this->ss_pilot as $key => $value) {
                     $mainSubjectCount[] = $value;

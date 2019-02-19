@@ -317,4 +317,40 @@ class StudentSubject extends BaseStudentSubject
             $studentSubject->save(true, ['result']);
         }
     }
+    
+    public static function saveData($studentId, $params = [])
+    {
+        $queryParams = [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ];
+        $studentSubjectModels = self::findByStudentId($studentId, $queryParams);
+        foreach ($studentSubjectModels as $studentSubjectModels) {
+            $studentSubjectModels->delete();
+        }
+        $subjects = $params['subjects'];
+        if(empty($subjects)){
+            return;
+        }
+        foreach ($subjects as $key => $subject) {
+            $studentSubject = new \common\models\StudentSubject;
+            $studentSubject->student_id = $studentId;
+            $studentSubject->subject_code = $subject['code'];
+            $studentSubject->course_group_id = \common\models\CourseGroupSubject::getCode($subject['code']);
+            if(!empty($subject['isOndemand']) 
+                    && $subject['isOndemand'] == \common\models\Subject::IS_ON_DEMAND_YES){
+                $studentSubject->course_group_id = 0;
+            }
+            if(!empty($subject['isToc']) 
+                    && $subject['isToc'] == \common\models\StudentPreviousSubject::IS_TOC_YES){
+                $studentSubject->is_transfer_of_credit = \common\models\StudentPreviousSubject::IS_TOC_YES;
+                $studentSubject->transfer_of_credit_theory_mark = $subject['theory'];
+                $studentSubject->transfer_of_credit_practical_mark = $subject['practical'];
+            }
+            if(!$studentSubject->validate()){
+                throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($studentSubject->getErrors()));
+            }
+            $studentSubject->save();
+        }
+    }
 }

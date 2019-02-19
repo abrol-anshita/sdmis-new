@@ -17,6 +17,8 @@ class Subject extends BaseSubject
     const IS_PRACTICAL_YES = 1;
     const IS_ON_DEMAND_NO = 0;
     const IS_ON_DEMAND_YES = 1;
+    const IS_PILOT_YES = 1;
+    const IS_PILOT_NO = 0;
 
     /**
      * @inheritdoc
@@ -72,6 +74,10 @@ class Subject extends BaseSubject
         if(isset($params['isPractical'])){
             $modelAQ->andWhere($tableName.'.is_practical =:isPractical', [':isPractical' => $params['isPractical']]);
         }
+        
+        if(isset($params['isPilot'])){
+            $modelAQ->andWhere($tableName.'.is_pilot =:isPilot', [':isPilot' => $params['isPilot']]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -107,6 +113,9 @@ class Subject extends BaseSubject
         }
         if(!empty($options['isPractical'])){
             $params['isPractical'] = $options['isPractical'];
+        }
+        if(!empty($options['isPilot'])){
+            $params['isPilot'] = $options['isPilot'];
         }
 
         $subjects = self::findByParams($params);
