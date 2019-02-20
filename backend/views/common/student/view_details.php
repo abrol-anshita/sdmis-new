@@ -269,7 +269,7 @@ $this->registerJs('CommonStudentController.createUpdate();');
             <?= $this->render('partials/_previous_qualification.php', ['model' => $model]) ?>
             <?= $this->render('partials/_previous-subjects.php', ['model' => $model]) ?>
             <?= $this->render('partials/_subjects.php', ['model' => $model]) ?>
-            <?php if(yii\helpers\ArrayHelper::isIn($model->stream_code, [common\models\Stream::STREAM_3CODE, common\models\Stream::STREAM_4CODE])):?>
+            <?php if(Student::isOndemandEligible($model->id)): ?>
                 <?= $this->render('partials/_exam-center-details', ['model' => $model]) ?>
             <?php endif;?>
             
