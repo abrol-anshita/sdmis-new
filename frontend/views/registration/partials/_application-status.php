@@ -114,9 +114,15 @@ $eserviceList = \common\models\Eservice::getList();
                             <li>
                                 <span class="is__review-section__list--field">Email</span>
                                 <span class="is__review-section__list--detail">
+                                    <?php if($studentModel['course_code'] == \common\models\Course::SENIOR_SECONDARY 
+                                            && !empty($studentModel['parent_child_id'])): ?>
+                                            <?php $email = $studentModel['alternate_email']; ?>
+                                    <?php else: ?>
+                                        <?php $email = $studentModel['email']; ?>
+                                    <?php endif;?>
                                     <?php
-                                       if (!empty($studentModel['email'])) {
-                                           $emailArr = explode('@', $studentModel['email']);
+                                       if (!empty($email)) {
+                                           $emailArr = explode('@', $email);
                                            $maskData = \components\Helper::mask($emailArr[0], 0, (strlen($emailArr[0]) - 3));
                                            echo $maskData . '@' . $emailArr[1];
                                        }
@@ -126,7 +132,14 @@ $eserviceList = \common\models\Eservice::getList();
                             <li>
                                 <span class="is__review-section__list--field">Mobile No</span>
                                 <span class="is__review-section__list--detail">
-                                    <?= !empty($studentModel['mobile_no'])?  \components\Helper::mask($studentModel['mobile_no'], 0, 7) : '' ?>
+                                    <?php if($studentModel['course_code'] == \common\models\Course::SENIOR_SECONDARY 
+                                            && !empty($studentModel['parent_child_id'])): ?>
+                                            <?php $mobile = $studentModel['alternate_mobile']; ?>
+                                    <?php else: ?>
+                                        <?php $mobile = $studentModel['mobile_no']; ?>
+                                    <?php endif;?>
+                                    
+                                    <?= !empty($mobile)?  \components\Helper::mask($mobile, 0, 7) : '' ?>
                                 </span>
                             </li> 
                             <li>

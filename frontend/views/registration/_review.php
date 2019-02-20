@@ -131,11 +131,26 @@ $form = ActiveForm::begin([
                         <ul class="is__review-section__list">
                             <li class="third">
                                 <span class="is__review-section__list--field">Email</span>
-                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->email; ?></span>
+                                <span class="is__review-section__list--detail">
+                                    <?php if(Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY 
+                                            && !empty(Yii::$app->student->identity->parent_child_id)): ?>
+                                            <?= Yii::$app->student->identity->alternate_email; ?>
+                                    <?php else: ?>
+                                        <?= Yii::$app->student->identity->email; ?>
+                                    <?php endif;?>
+                                </span>
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Mobile No</span>
-                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->mobile_no; ?> </span>
+                                <span class="is__review-section__list--detail">
+                                    <?php if(Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY 
+                                            && !empty(Yii::$app->student->identity->parent_child_id)): ?>
+                                            <?= Yii::$app->student->identity->alternate_mobile; ?> 
+                                    <?php else: ?>
+                                        <?= Yii::$app->student->identity->mobile_no; ?> 
+                                    <?php endif;?>
+                                    
+                                </span>
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Date of Birth</span>
