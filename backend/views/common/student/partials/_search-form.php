@@ -69,7 +69,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                         $form->field($model, 'part_admission', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList(ListType::getListTypeDropdown(ListType::PART_ADMISSION), ['class' => 'chzn-select', 'prompt' => 'Select Part Admission']
+                        ->dropDownList([0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select Part Admission']
                         )->label(FALSE);
                 ?>
             </li>    
