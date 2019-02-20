@@ -63,17 +63,17 @@ $eserviceList = \common\models\Eservice::getList();
                                             <?php $i = 0; foreach($studentData['comments'] as $key => $value): ?>
                                                 <?php
                                                     $class = '';
-                                                    if($value['type'] == 'DOC_REQUIRED'){
-                                                        $class = 'bg__red';
-                                                    }elseif($value['type'] == 'CONFIRM'){
-                                                        $class = 'bg__green';
-                                                    }elseif($value['type'] == 'PROVISIONAL_CONFIRM'){
-                                                        $class = 'bg__green';
-                                                    }elseif($value['type'] == 'REJECT'){
-                                                        $class = 'bg__red';
-                                                    }elseif($value['type'] == 'SHORT_FEE'){
-                                                        $class = 'bg__orange';
-                                                    }
+//                                                    if($value['type'] == 'DOC_REQUIRED'){
+//                                                        $class = 'bg__red';
+//                                                    }elseif($value['type'] == 'CONFIRM'){
+//                                                        $class = 'bg__green';
+//                                                    }elseif($value['type'] == 'PROVISIONAL_CONFIRM'){
+//                                                        $class = 'bg__green';
+//                                                    }elseif($value['type'] == 'REJECT'){
+//                                                        $class = 'bg__red';
+//                                                    }elseif($value['type'] == 'SHORT_FEE'){
+//                                                        $class = 'bg__orange';
+//                                                    }
                                                     $eservice = '';
                                                     if(!empty($value['student_eservice_id'])){
                                                         $eservice = common\models\StudentEservice::findById($value['student_eservice_id']);
