@@ -61,14 +61,28 @@ $this->title = 'Dashboard'
                                             <div class="modal-dialog">
                                                 <div class="modal-content"> 
                                                     <button type="button" class="close" data-dismiss="modal">&times;</button> 
-
+                                    
                                                     <!-- Modal body -->
                                                     <div class="modal-body">
                                                         <div class="centre__content"> 
                                                             <h2 class="title">My Details</h2> 
                                                             <p><strong>Reference No:</strong> <?= Yii::$app->student->identity->reference_no ?></p>
-                                                            <p><strong>Enrollment No:</strong> <?= Yii::$app->student->identity->enrollment_no ?></p> 
-                                                            <p><strong>Study Centre:</strong> <?= !empty(Yii::$app->student->identity->study_center_id) ? \common\models\StudyCenter::getName(Yii::$app->student->identity->study_center_id) : 'Not Allocated'?></p>
+                                                            <p><strong>Enrollment No:</strong> <?= Yii::$app->student->identity->enrollment_no ?></p>
+                                                            <?php $studyCenterModel = \common\models\StudyCenter::findById(Yii::$app->student->identity->study_center_id) ?>
+                                                            <?php if(!empty($studyCenterModel)): ?>
+                                                                <p><strong>Study Centre Name:</strong> <?= $studyCenterModel['name'];?></p>
+                                                                <p>
+                                                                    <strong>Address:</strong> <?= $studyCenterModel['address1'] ?> <?= ' '.$studyCenterModel['address2'] ?> <?= ' '.$studyCenterModel['address3'] ?>
+                                                                        <?= common\models\location\State::getName($studyCenterModel['state_code'])?> 
+                                                                        <?= ' '.common\models\location\District::getName($studyCenterModel['district_code'])?>
+                                                                        <?= ' - '.$studyCenterModel['pincode']?>
+                                                                </p>
+                                                                <p><strong>Phone No:</strong> <?= $studyCenterModel['phone_no'] ?> <?= $studyCenterModel['mobile_no'] ?></p>
+                                                                <p><strong>Email:</strong> <?= $studyCenterModel['email'] ?></p>
+                                                            <?php else: ?>
+                                                                <p><strong>Study Centre:</strong>  Not Allocated</p>
+                                                            <?php endif; ?>
+                                                            
                                                         </div>
                                                     </div> 
                                                 </div>
