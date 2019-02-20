@@ -140,7 +140,7 @@ $this->registerJs('CommonStudentController.markToc();');
                 
             </div>
                  <?php endif; ?> 
-            
+             <?php endif; ?> 
             <div class="clearfix"></div>
             <div class="is__review-section--title has-margin-top-10"><span class="text">Basic Details </span>
                 <?php if ($model->pay_status == \common\models\Student::PAY_STATUS_PAID && $model->existing_learner !== 1):?>
@@ -296,5 +296,5 @@ $this->registerJs('CommonStudentController.markToc();');
 </section>
  <?= $this->render('partials/_previous-subjects-modal.php', [
                     'model' => $model
-        ]) ?>
+        ]); ?>
 
