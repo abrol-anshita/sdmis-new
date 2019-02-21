@@ -205,5 +205,18 @@ trait MigrateStudentTrait
         Yii::$app->student->login($loginModel, 3600 * 60 * 60);
         return $this->redirect(['/home/dashboard']);
     }
+    
+    public function actionChangeDetails()
+    {
+        $result = Student::isChangeAllowed($this->studentId);
+        if($result['status'] === false || !empty($result['message'])){
+            throw new \components\exceptions\AppException($result['message']);
+        }
+        $studentFee = StudentFee::calculateChangeDetailsFee($this->studentId);
+        return $this->render('change-details',[
+            'model' => $this->_studentModel,
+            'studentFee' => $studentFee,
+        ]);
+    }
 
 }

@@ -77,6 +77,33 @@ var RegistrationController = (function ($) {
             } else {
                 return false;
             }
+        },
+        
+        changeDetails: function(){
+            $('.changeDetails').on('click', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                bootbox.confirm({
+                    title: "Confirm",
+                    message: 'Are you sure you want to change your admission block ?',
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Yes',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            window.location = $(elem).attr('href');
+                        }
+                    }
+                });
+            });
         }
     };
 }(jQuery));
@@ -1889,6 +1916,7 @@ RegistrationController.CreateUpdate = (function ($) {
     return {
         init: function () {
             attachEvents();
+            RegistrationController.changeDetails();
         }
     };
 }(jQuery));
