@@ -1058,17 +1058,17 @@ class StudentFee extends BaseStudentFee
         $studentFeeDetail = [];
         $total_fee = 0;
         if ($totalRecheckSubject > 0) {
-            $totalRecheckSubjectfee = $totalRecheckSubject * FeeDetail::PUBLIC_EXAM_RECHECK_FEE_PER_SUBJECT;
+            $totalRecheckSubjectfee = $totalRecheckSubject * FeeDetail::ONDEMAND_RECHECK_FEE_PER_SUBJECT;
             $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_RECHECK]['unit'] = $totalRecheckSubject;
-            $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_RECHECK]['unit_fee'] = FeeDetail::PUBLIC_EXAM_RECHECK_FEE_PER_SUBJECT;
+            $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_RECHECK]['unit_fee'] = FeeDetail::ONDEMAND_RECHECK_FEE_PER_SUBJECT;
             $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_RECHECK]['total_unit_fee'] = $totalRecheckSubjectfee;
             $total_fee += $totalRecheckSubjectfee;
         }
 
         if ($totalRevaluationSubject > 0) {
-            $totalRevaluationSubjectfee = $totalRevaluationSubject * FeeDetail::PUBLIC_EXAM_REVAL_FEE_PER_SUBJECT;
+            $totalRevaluationSubjectfee = $totalRevaluationSubject * FeeDetail::ONDEMAND_EXAM_REVAL_FEE_PER_SUBJECT;
             $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_REVALUATE]['unit'] = $totalRevaluationSubject;
-            $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_REVALUATE]['unit_fee'] = FeeDetail::PUBLIC_EXAM_REVAL_FEE_PER_SUBJECT;
+            $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_REVALUATE]['unit_fee'] = FeeDetail::ONDEMAND_EXAM_REVAL_FEE_PER_SUBJECT;
             $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_REVALUATE]['total_unit_fee'] = $totalRevaluationSubjectfee;
             $total_fee += $totalRevaluationSubjectfee;
         }

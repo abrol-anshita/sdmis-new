@@ -68,10 +68,13 @@ class FeeDetail extends BaseFeeDetail
     const PUBLIC_EXAM_RECHECK_FEE_PER_SUBJECT = 300;
     const PUBLIC_EXAM_REVAL_FEE_PER_SUBJECT = 800;
     
+    const ONDEMAND_RECHECK_FEE_PER_SUBJECT = 300;
+    const ONDEMAND_EXAM_REVAL_FEE_PER_SUBJECT = 1000;
+    
     const TMA_FEE_AMOUNT_PER_SUBJECT = 1500;
     const ONLINE_PROCESSING_FEE = 50;
     
-    const CHANGE_DETAIL_FEE_AMOUNT = 750;
+    const CHANGE_DETAIL_FEE_AMOUNT = 700;
     
     //recheck : 300 : reval - 800
     
