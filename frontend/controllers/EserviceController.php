@@ -47,8 +47,14 @@ class EserviceController extends AppController
         
         $model = new \common\models\Eservice;
         
-        $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
-        
+        $subjectParams = [
+            'orderBy' => ['student_subject.subject_code' => SORT_ASC],
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'notToc' => 1,
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+        ];
+        $registeredSubjects = \common\models\StudentSubject::findByStudentId($this->studentId, $subjectParams);
+        $studentSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
         $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($this->studentId);
         $tocSubjects = [];
         if ($previousSubjects !== NULL) {
@@ -68,7 +74,7 @@ class EserviceController extends AppController
         }
         $newSubjectCount = 0;
         //$tocSubjectsCount = count($previousSubjects);
-        $existingSubjectsCount = count($alreadyRegisteredSubjects);
+        $existingSubjectsCount = count($studentSubjects);
         $pendingAddRequests = \common\models\StudentEservice::checkPendingRequests(Yii::$app->student->identity->id, Eservice::ADD_SUBJECT);
         $pendingTOCRequests = \common\models\StudentEservice::checkPendingRequests(Yii::$app->student->identity->id, Eservice::ADD_TOC);
         $pendingRequestsCount = $pendingAddRequests + $pendingTOCRequests;
@@ -153,11 +159,11 @@ class EserviceController extends AppController
             Yii::$app->session->close();
             $this->redirect('/payment/payu-eservice-payment');
         }
-
         return $this->render('add-subject', [
-                    'subjects' => $alreadyRegisteredSubjects,
                     'previousSubjects' => $previousSubjects,
-                    'tocSubjects' => $tocSubjects
+                    'tocSubjects' => $tocSubjects,
+                    'subjects' => $studentSubjects,
+                    'registeredSubjects' => $registeredSubjects
         ]);
     }
     
@@ -1116,6 +1122,15 @@ class EserviceController extends AppController
         $eserviceModel = $this->_validateEservice($guid, [Eservice::ADD_TOC]);
         $eserviceId = $eserviceModel['id'];
         $model = new \frontend\models\eservices\AddToc;
+        
+        $subjectParams = [
+            'orderBy' => ['student_subject.subject_code' => SORT_ASC],
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'notToc' => 1,
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+        ];
+        $registeredSubjects = \common\models\StudentSubject::findByStudentId($this->studentId, $subjectParams);
+        
         $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
         $tocAppliedSubjects = \common\models\StudentSubject::findByStudentId($this->studentId, 
                                 array('isToc' => \common\models\StudentSubject::IS_TOC_YES, 'selectCols' => array('subject_code', 'is_transfer_of_credit'),'resultCount' => ModelCache::RETURN_ALL));
@@ -1224,7 +1239,8 @@ class EserviceController extends AppController
                     'previousSubjects' => $previousSubjects,
                     'tocSubjects' => $tocSubjects,
                     'model' => $model,
-                    'student' => $student
+                    'student' => $student,
+                    'registeredSubjects' => $registeredSubjects
         ]);
     }
     
@@ -1299,13 +1315,13 @@ class EserviceController extends AppController
         $eserviceId = $eserviceModel['id'];
         $status = $eserviceModel['is_active'];
         $studentId = Yii::$app->student->identity->id;
-        $address = \common\models\StudentAddress::findByStudentId(Yii::$app->student->identity->id, [
-               'addressType' => \common\models\StudentAddress::TYPE_CORRESPONDENCE
-           ]);
-        $country = $address['country_code'];
-        if($country != \common\models\location\Country::INDIA_COUNTRY){
-            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }
+//        $address = \common\models\StudentAddress::findByStudentId(Yii::$app->student->identity->id, [
+//               'addressType' => \common\models\StudentAddress::TYPE_CORRESPONDENCE
+//           ]);
+//        $country = $address['country_code'];
+//        if($country != \common\models\location\Country::INDIA_COUNTRY){
+//            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+//        }
         if($status == false || !in_array($eserviceId, $eserviceIds)){
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }

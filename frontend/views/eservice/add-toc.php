@@ -26,11 +26,11 @@ if (Yii::$app->student->identity->existing_learner == 1) {
                 'onDemand' => 1
     ]);
 }
-$commonSubjects = array_intersect($newSubjects, $subjects);
-$newSubjects = array_diff($newSubjects, $commonSubjects);
-
-$commonSubjects = array_intersect($newSubjects, $tocSubjects);
-$newSubjects = array_diff($newSubjects, $commonSubjects); 
+foreach($subjects as $key => $val){
+    if(isset($newSubjects[$key])){
+        unset($newSubjects[$key]);
+    }
+}
 $disabled = false;
 if($model->is_toc == 1){
     $disabled = 'true';
@@ -61,9 +61,9 @@ if($model->is_toc == 1){
                                     <div class="data--table">
                                         <table class="table table-bordered table-responsive"> 
                                             <tbody>
-                                                <?php foreach ($subjects as $subject): ?>
+                                               <?php foreach ($registeredSubjects as $subject): ?>
                                                     <tr>
-                                                        <td><?php echo $subject; ?></td> 
+                                                        <td><?= $subject->subjectCode->name ?>-<?= $subject->subject_code ?></td> 
                                                     </tr>
                                                 <?php endforeach; ?>
                                             </tbody>

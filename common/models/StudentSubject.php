@@ -242,6 +242,7 @@ class StudentSubject extends BaseStudentSubject
                 ->innerJoin('subject', 'subject.code = student_subject.subject_code')
                 ->where('student_subject.student_id=:studentId', [':studentId' => $studentId])
                 ->andWhere('student_subject.result IS NULL OR student_subject.result = 0 OR student_subject.result = :result', [':result' =>  StudentSubject::IS_FAILED] )
+                ->andWhere('student_subject.is_transfer_of_credit = :isTOC ', [':isTOC' =>  StudentSubject::IS_TOC_NO] )
                 ->asArray()
                 ->all();
         
