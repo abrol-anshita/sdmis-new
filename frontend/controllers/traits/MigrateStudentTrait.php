@@ -13,6 +13,7 @@ use common\models\StudentFee;
 use common\models\StudentExamSubject;
 use common\models\ExamBlockDate;
 use common\models\AcademicYear;
+use common\models\caching\ModelCache;
 
 /**
  * Trait contains all the functions to migrate student from 10th to 12th.
@@ -212,6 +213,18 @@ trait MigrateStudentTrait
         if($result['status'] === false || !empty($result['message'])){
             throw new \components\exceptions\AppException($result['message']);
         }
+        
+        $studentModel = Student::findById($this->studentId, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if($studentModel->pay_status == Student::PAY_STATUS_UNPAID){
+            $studentModel->block_code = \common\models\Block::STREAM_1BLOCK_2_CODE;
+            $studentModel->save(true, ['block_code']);
+            $this->setSuccessMessage('Your application has been successfully moved to Stream 1 Block 2');
+            return $this->redirect(['/home/dashboard']);
+        }
+        
         $studentFee = StudentFee::calculateChangeDetailsFee($this->studentId);
         return $this->render('change-details',[
             'model' => $this->_studentModel,
