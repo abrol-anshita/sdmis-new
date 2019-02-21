@@ -1233,7 +1233,11 @@ class Student extends BaseStudent implements IdentityInterface
         if ($studentModel == NULL) {
             return FALSE;
         }
-
+        
+        if (!empty($studentModel->reference_no)) {
+            return FALSE;
+        }
+        
         $regional = $studentModel->regional_code;
         if (empty($regional)) {
             throw new \components\exceptions\AppException('Sorry, You are unable to generate reference number due to invalid or missing regional center.');
@@ -2150,6 +2154,48 @@ class Student extends BaseStudent implements IdentityInterface
             $data['status'] = true;
         }
         return $data;
+    }
+    
+    public static function isChangeAllowed($studentId)
+    {
+        $studentModel = self::findById($studentId);
+        $data = [
+            'status' => false,
+            'message' => '',
+        ];
+        if ($studentModel['stream_code'] != Stream::STREAM_1CODE || $studentModel['block_code'] != Block::BLOCK_1CODE) {
+            $data['message'] = 'You are not allowed to change block.';
+        }
+        if (in_array($studentModel['application_status'], [
+                    Student::APPLICATION_STATUS_APPROVED,
+                    Student::APPLICATION_STATUS_REJECTED,
+                    Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+            $data['message'] = 'You are not allowed to change block.';
+        }
+        if ($data['status'] == false && empty($data['message'])) {
+            $data['status'] = true;
+        }
+        return $data;
+    }
+    
+    public static function changeStudentData($studentId, $params = [])
+    {
+        $studentModel = self::findById($studentId, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if($params['eserviceId'] == Eservice::CHANGE_BLOCK){
+            $studentModel->block_code = $params['updatedDetails'];
+            if($studentModel->pay_status == self::PAY_STATUS_PAID){
+                $studentModel->reference_no = NULL;
+            }
+            
+            $studentModel->save(true);
+            
+            if($studentModel->pay_status == self::PAY_STATUS_PAID && empty($studentModel->reference_no)){
+                self::generateReferenceNumber($studentId);
+            }
+        }
     }
 
 }

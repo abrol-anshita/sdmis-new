@@ -155,6 +155,12 @@ class StudentEservice extends BaseStudentEservice
                         if ($eserviceId == Eservice::CHANGE_SUBJECT) {
                             StudentSubject::updateResultForChange($val->previous_details, $studentId);
                         }
+                        if ($eserviceId == Eservice::CHANGE_BLOCK) {
+                            Student::changeStudentData($studentId, [
+                                'eserviceId' => $eserviceId,
+                                'updatedDetails' => $val->updated_details
+                            ]);
+                        }
                         self::sendReceiptEmail($studentEserviceId, $eserviceId);
                     }
                 }

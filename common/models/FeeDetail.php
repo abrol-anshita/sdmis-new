@@ -59,6 +59,7 @@ class FeeDetail extends BaseFeeDetail
     const CHANGE_PERMANENT_ADDRESS = 33;
     const CHANGE_CORRESPONDENCE_ADDRESS = 34;
     const DIVYANG_FEE = 35;
+    const CHANGE_DETAIL_FEE = 37;
     
     const PUBLIC_EXAM_LATE_FEE_PER_SUBJECT = 100;
     const PUBLIC_EXAM_LATE_FEE_CONSOLIDATED = 1500;
@@ -69,6 +70,8 @@ class FeeDetail extends BaseFeeDetail
     
     const TMA_FEE_AMOUNT_PER_SUBJECT = 1500;
     const ONLINE_PROCESSING_FEE = 50;
+    
+    const CHANGE_DETAIL_FEE_AMOUNT = 750;
     
     //recheck : 300 : reval - 800
     
@@ -200,7 +203,8 @@ class FeeDetail extends BaseFeeDetail
             self::PUBLIC_EXAM_FEE_PER_SUBJECT => 'Public Exam fees',
             self::PUBLIC_EXAM_PRACTICAL_FEE_PER_SUBJECT => 'Public Exam Practical fees',
             self::PUBLIC_EXAM_LATE_FEE => 'Public Exam Late Fees',
-            self::TMA_FEE_PER_SUBJECT => 'TMA Fee Per SUbject'
+            self::TMA_FEE_PER_SUBJECT => 'TMA Fee Per SUbject',
+            self::CHANGE_DETAIL_FEE => 'Change Detail Fee'
         ];
     }
     
