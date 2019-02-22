@@ -4,17 +4,19 @@ use common\models\StudentFee;
 use common\models\StudentExamSubject;
 use yii\helpers\Url;
 use common\models\ExamOnDemand;
+use common\models\Stream;
 
 $icardFlag = true;
-if(!empty(Yii::$app->student->identity->existing_learner)) {
-    $studentEserviceModel = \common\models\StudentEservice::findByStudentId(Yii::$app->student->identity->id, [
+$studentModel = Yii::$app->student->identity;
+if(!empty($studentModel->existing_learner)) {
+    $studentEserviceModel = \common\models\StudentEservice::findByStudentId($studentModel->id, [
         'requestStatus' => \common\models\StudentEservice::STATUS_APPROVED,
         'eserviceId' => \common\models\Eservice::IDENTITY_CARD
     ]);
     
     $document = [];
     $option['type'] = \common\models\StudentDocument::PHOTO;
-    $document['photo'] = \common\models\StudentDocument::getStudentPhotoForAttendance(Yii::$app->student->identity->id, $option);
+    $document['photo'] = \common\models\StudentDocument::getStudentPhotoForAttendance($studentModel->id, $option);
     
     if(empty($studentEserviceModel) || ($document['photo'] == \Yii::$app->params['student.default.photo'])) {
         $icardFlag = false;
@@ -41,15 +43,15 @@ $this->title = 'Dashboard'
                                         Admission
                                     </div>
                                     <div class="page__head-applied">
-                                        <span class="stream-for">Stream <?= Yii::$app->student->identity->stream_code ?></span>
-                                        <span class="course-for"><?= common\models\Course::getNameByCode(Yii::$app->student->identity->course_code) ?></span>
+                                        <span class="stream-for">Stream <?= $studentModel->stream_code ?></span>
+                                        <span class="course-for"><?= common\models\Course::getNameByCode($studentModel->course_code) ?></span>
                                     </div>
                                     <div class="page__head-details">
-                                        <?php if(!empty(Yii::$app->student->identity->reference_no)): ?>
-                                            <span class="ref-no">Ref No: <?= Yii::$app->student->identity->reference_no ?></span>
+                                        <?php if(!empty($studentModel->reference_no)): ?>
+                                            <span class="ref-no">Ref No: <?= $studentModel->reference_no ?></span>
                                         <?php endif;?>
-                                        <?php if(!empty(Yii::$app->student->identity->enrollment_no)): ?>
-                                            <span class="enroll-no">Enroll No: <?= Yii::$app->student->identity->enrollment_no ?></span>
+                                        <?php if(!empty($studentModel->enrollment_no)): ?>
+                                            <span class="enroll-no">Enroll No: <?= $studentModel->enrollment_no ?></span>
                                         <?php endif;?>
                                     </div>
                                     <div class="page__head-action">
@@ -66,10 +68,12 @@ $this->title = 'Dashboard'
                                                     <div class="modal-body">
                                                         <div class="centre__content"> 
                                                             <h2 class="title">My Details</h2> 
-                                                            <p><strong>Reference No:</strong> <?= Yii::$app->student->identity->reference_no ?></p>
-                                                            <p><strong>Enrollment No:</strong> <?= Yii::$app->student->identity->enrollment_no ?></p>
-                                                            <?php $studyCenterModel = \common\models\StudyCenter::findById(Yii::$app->student->identity->study_center_id) ?>
-                                                            <?php if(!empty($studyCenterModel)): ?>
+                                                            <p><strong>Reference No:</strong> <?= $studentModel->reference_no ?></p>
+                                                            <p><strong>Enrollment No:</strong> <?= $studentModel->enrollment_no ?></p>
+                                                            <?php $studyCenterModel = \common\models\StudyCenter::findById($studentModel->study_center_id) ?>
+                                                            <?php if(in_array($studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]) 
+                                                                    && in_array($studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE])
+                                                                    && !empty($studyCenterModel)): ?>
                                                                 <p><strong>Study Centre Name:</strong> <?= $studyCenterModel['name'];?></p>
                                                                 <p>
                                                                     <strong>Address:</strong> <?= $studyCenterModel['address1'] ?> <?= ' '.$studyCenterModel['address2'] ?> <?= ' '.$studyCenterModel['address3'] ?>
@@ -79,10 +83,7 @@ $this->title = 'Dashboard'
                                                                 </p>
                                                                 <p><strong>Phone No:</strong> <?= $studyCenterModel['phone_no'] ?> <?= $studyCenterModel['mobile_no'] ?></p>
                                                                 <p><strong>Email:</strong> <?= $studyCenterModel['email'] ?></p>
-                                                            <?php else: ?>
-                                                                <p><strong>Study Centre:</strong>  Not Allocated</p>
                                                             <?php endif; ?>
-                                                            
                                                         </div>
                                                     </div> 
                                                 </div>
@@ -98,7 +99,7 @@ $this->title = 'Dashboard'
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-                                                <li>Status : <?= \common\models\Student::getApplicationStatusNameById(Yii::$app->student->identity->application_status); ?></li>
+                                                <li>Status : <?= \common\models\Student::getApplicationStatusNameById($studentModel->application_status); ?></li>
                                             </ul>
                                             <a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/registration/review']) ?>"><span class="fa fa-eye"></span>Review Form</a>
                                         </div>
@@ -110,12 +111,12 @@ $this->title = 'Dashboard'
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-                                                <?php if(StudentFee::checkShortFee(Yii::$app->student->identity->id)): ?>
+                                                <?php if(StudentFee::checkShortFee($studentModel->id)): ?>
                                                     <li><a href="<?= Url::toRoute(['/registration/short-fee'])?>"><strong>Pay Short Fee<span class="new--highlighterV2">New</span></strong></a></li>
                                                 <?php endif; ?>
-                                                <li><?= Student::getPaymentStatus(Yii::$app->student->identity->pay_status) ?></li>
+                                                <li><?= Student::getPaymentStatus($studentModel->pay_status) ?></li>
                                             </ul>
-                                            <?php if(Yii::$app->student->identity->pay_status === 1): ?>
+                                            <?php if($studentModel->pay_status === 1): ?>
                                                 <a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/home/payment-history']); ?>" target="_blank"><span class="fa fa-download"></span>Payment History</a>
                                             <?php endif; ?>
                                         </div>
@@ -127,7 +128,7 @@ $this->title = 'Dashboard'
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul> 
-                                                <li><span class="pending--document"><?= \common\models\StudentDocument::getDocumentCount(Yii::$app->student->identity->id);?></span>Documents Uploaded</li>
+                                                <li><span class="pending--document"><?= \common\models\StudentDocument::getDocumentCount($studentModel->id);?></span>Documents Uploaded</li>
                                             </ul>
                                             <a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/registration/document-upload']) ?>"><span class="fa fa-eye"></span>View Documents</a>
                                         </div>
@@ -139,13 +140,13 @@ $this->title = 'Dashboard'
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-                                                <?php if(Yii::$app->student->identity->pay_status === \common\models\Student::PAY_STATUS_PAID && Yii::$app->student->identity->application_status === \common\models\Student::APPLICATION_STATUS_APPROVED && \common\models\StudentPreviousSubject::checkTocSubject()): ?>
+                                                <?php if($studentModel->pay_status === \common\models\Student::PAY_STATUS_PAID && $studentModel->application_status === \common\models\Student::APPLICATION_STATUS_APPROVED && \common\models\StudentPreviousSubject::checkTocSubject()): ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/print-form'])?>" target="_blank">Admission Form</a></li>
                                                 <?php endif;  ?>
-                                                <?php if(in_array(Yii::$app->student->identity->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]) && \common\models\Student::checkUnpaidShortFee(Yii::$app->student->identity->id) && !empty($icardFlag)): ?>
+                                                <?php if(in_array($studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]) && \common\models\Student::checkUnpaidShortFee($studentModel->id) && !empty($icardFlag)): ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/registration/id-card'])?>" target="_blank">I Card</a></li>
                                                 <?php endif;  ?>
-                                                <?php if(Student::isHallTicketEligible(Yii::$app->student->identity->id)): ?>
+                                                <?php if(Student::isHallTicketEligible($studentModel->id)): ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/registration/hall-ticket'])?>" target="_blank">Hall Ticket</a></li>
                                                 <?php endif;  ?>
 <!--                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/student-eservices'])?>">My E-Service Requests</a></li>-->
@@ -153,8 +154,8 @@ $this->title = 'Dashboard'
 <!--                                            <a class="counters__wrapper__main--tile__action--item" href="javascript:;"><span class="fa fa-eye"></span>View All</a>-->
                                         </div>
                                     </div>
-                                    <?php if(Yii::$app->student->identity->existing_learner == Student::IS_EXISTING_LEARNER_YES 
-                                            || in_array(Yii::$app->student->identity->stream_code, [common\models\Stream::STREAM_1CODE, common\models\Stream::STREAM_2CODE])): ?>
+                                    <?php if($studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES 
+                                            || in_array($studentModel->stream_code, [common\models\Stream::STREAM_1CODE, common\models\Stream::STREAM_2CODE])): ?>
                                         <div class="counters__wrapper__main--tile clr5"> 
                                             <div class="counters__wrapper__main--tile--icon"><span class="fa fa-book"></span></div>
                                             <div class="counters__wrapper__main--tile--title">
@@ -162,22 +163,22 @@ $this->title = 'Dashboard'
                                             </div>
                                             <div class="counters__wrapper__main--tile__action">
                                                 <ul>
-                                                    <?php if(StudentExamSubject::hasPaymentAccess(Yii::$app->student->identity->id) 
-                                                            && StudentExamSubject::checkExamSubjects(Yii::$app->student->identity->id)): ?>
-                                                        <li><a href="<?= Url::toRoute(['/home/pay-exam-fee', 'guid' => Yii::$app->student->identity->guid])?>"><strong>Pay Exam Fee<span class="new--highlighterV2">New</span></strong></a></li>
+                                                    <?php if(StudentExamSubject::hasPaymentAccess($studentModel->id) 
+                                                            && StudentExamSubject::checkExamSubjects($studentModel->id)): ?>
+                                                        <li><a href="<?= Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid])?>"><strong>Pay Exam Fee<span class="new--highlighterV2">New</span></strong></a></li>
                                                     <?php endif; ?>
-                                                        <?php if(common\models\StudentRecheckSubject::checkResult(Yii::$app->student->identity->enrollment_no)): ?>
-                                                        <!--<li><a href="<?php // echo Url::toRoute(['/home/view-recheck-fee', 'guid' => Yii::$app->student->identity->guid])?>"><strong>Recheck/Revaluation<span class="new--highlighterV2">New</span></strong></a></li>-->
+                                                        <?php if(common\models\StudentRecheckSubject::checkResult($studentModel->enrollment_no)): ?>
+                                                        <!--<li><a href="<?php // echo Url::toRoute(['/home/view-recheck-fee', 'guid' => $studentModel->guid])?>"><strong>Recheck/Revaluation<span class="new--highlighterV2">New</span></strong></a></li>-->
                                                     <?php endif; ?>
-                                                    <?php if(common\models\StudentRecheckSubject::checkResult(Yii::$app->student->identity->enrollment_no) 
-                                                            && Student::isTmaEligible(Yii::$app->student->identity->id)): ?>
-                                                        <li><a href="<?= Url::toRoute(['/home/pay-tma-fee', 'guid' => Yii::$app->student->identity->guid])?>"><strong>Apply for TMA<span class="new--highlighterV2">New</span></strong></a></li>
+                                                    <?php if(common\models\StudentRecheckSubject::checkResult($studentModel->enrollment_no) 
+                                                            && Student::isTmaEligible($studentModel->id)): ?>
+                                                        <li><a href="<?= Url::toRoute(['/home/pay-tma-fee', 'guid' => $studentModel->guid])?>"><strong>Apply for TMA<span class="new--highlighterV2">New</span></strong></a></li>
                                                     <?php endif; ?>
                                                 </ul>
                                             </div>
                                         </div>
                                     <?php endif; ?> 
-                                    <?php if(Student::isOndemandEligible(Yii::$app->student->identity->id)): ?>
+                                    <?php if(Student::isOndemandEligible($studentModel->id)): ?>
                                     <div class="counters__wrapper__main--tile clr6"> 
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-book"></span></div>
                                         <div class="counters__wrapper__main--tile--title">
@@ -202,7 +203,7 @@ $this->title = 'Dashboard'
                                             </ul> 
                                         </div>
                                     </div>
-                                    <?php if(Yii::$app->student->identity->pay_status === 1): ?>
+                                    <?php if($studentModel->pay_status === 1): ?>
                                     <div class="counters__wrapper__main--tile clr8">  
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-edit"></span></div>
                                         <div class="counters__wrapper__main--tile--title">
@@ -216,9 +217,9 @@ $this->title = 'Dashboard'
                                         </div>
                                     </div>
                                     <?php endif; ?>
-                                    <?php if(Yii::$app->student->identity->regional_code == common\models\Regional::REGION_CODE_107 
-                                            && Yii::$app->student->identity->stream_code == common\models\Stream::STREAM_1CODE
-                                            && Yii::$app->student->identity->pay_status == common\models\Student::PAY_STATUS_PAID): ?>
+                                    <?php if($studentModel->regional_code == common\models\Regional::REGION_CODE_107 
+                                            && $studentModel->stream_code == common\models\Stream::STREAM_1CODE
+                                            && $studentModel->pay_status == common\models\Student::PAY_STATUS_PAID): ?>
                                         <div class="counters__wrapper__main--tile new--highlighterV3"> 
                                             <div class="counters__wrapper__main--tile--icon"><span class="fa fa-bank"></span></div>
                                             <div class="counters__wrapper__main--tile--title">
@@ -239,7 +240,7 @@ $this->title = 'Dashboard'
                                                         <div class="modal-body">
                                                             <div class="centre__content">
                                                                 <?php 
-                                                                    $nodelStudyCenter = common\models\StudyCenter::getNodalCenterAddress(Yii::$app->student->identity->id); 
+                                                                    $nodelStudyCenter = common\models\StudyCenter::getNodalCenterAddress($studentModel->id); 
                                                                 ?>
                                                                 <?php if(!empty($nodelStudyCenter)): ?>
                                                                 <h2 class="title"><?= $nodelStudyCenter['name'];?></h2>
