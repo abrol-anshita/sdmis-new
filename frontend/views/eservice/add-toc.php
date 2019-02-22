@@ -15,7 +15,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
         ]);
 
 $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code);
-
+$tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
 if (Yii::$app->student->identity->existing_learner == 1) {
     $newSubjects = \common\models\Subject::getExistingLearnerSubject([
                 'courseCode' => Yii::$app->student->identity->course_code,
@@ -26,11 +26,11 @@ if (Yii::$app->student->identity->existing_learner == 1) {
                 'onDemand' => 1
     ]);
 }
-$commonSubjects = array_intersect($newSubjects, $subjects);
-$newSubjects = array_diff($newSubjects, $commonSubjects);
-
-$commonSubjects = array_intersect($newSubjects, $tocSubjects);
-$newSubjects = array_diff($newSubjects, $commonSubjects); 
+foreach($subjects as $key => $val){
+    if(isset($newSubjects[$key])){
+        unset($newSubjects[$key]);
+    }
+}
 $disabled = false;
 if($model->is_toc == 1){
     $disabled = 'true';
@@ -61,9 +61,9 @@ if($model->is_toc == 1){
                                     <div class="data--table">
                                         <table class="table table-bordered table-responsive"> 
                                             <tbody>
-                                                <?php foreach ($subjects as $subject): ?>
+                                               <?php foreach ($registeredSubjects as $subject): ?>
                                                     <tr>
-                                                        <td><?php echo $subject; ?></td> 
+                                                        <td><?= $subject->subjectCode->name ?>-<?= $subject->subject_code ?></td> 
                                                     </tr>
                                                 <?php endforeach; ?>
                                             </tbody>
@@ -96,6 +96,7 @@ if($model->is_toc == 1){
                                                     <td>TOC</td>
                                                     <td>Theory Marks</td> 
                                                     <td>Practical Marks</td>
+                                                    <td>TOC Status</td>
                                                 </tr>
                                             </thead>
                                             <?php foreach ($previousSubjects as $subject): ?>
@@ -104,6 +105,7 @@ if($model->is_toc == 1){
                                                     <td><?php echo ($subject['is_transfer_of_credit'] == 1) ? 'YES' : 'NO'; ?></td>
                                                     <td><?php echo $subject['transfer_of_credit_thory_mark'] ?></td> 
                                                     <td><?php echo $subject['transfer_of_credit_practical_mark'] ?></td>
+                                                    <td><?php echo $tocStatusList[$subject['transfer_of_credit_status']]; ?></td>
                                                 </tr>
                                             <?php endforeach; ?>
                                             </tbody>

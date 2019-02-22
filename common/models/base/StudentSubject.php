@@ -11,11 +11,15 @@ use Yii;
  * @property int $subject_code
  * @property int $result
  * @property int $course_group_id
- * @property int $is_tma
+ * @property int $is_transfer_of_credit
+ * @property double $transfer_of_credit_theory_mark
+ * @property double $transfer_of_credit_practical_mark
+ * @property int $transfer_of_credit_status
  * @property int $created_on
  * @property int $modified_on
  * @property int $created_by
  * @property int $modified_by
+ * @property int $is_tma
  *
  * @property CourseGroup $courseGroup
  * @property Student $student
@@ -38,7 +42,8 @@ class StudentSubject extends \yii\db\ActiveRecord
     {
         return [
             [['student_id', 'subject_code', 'course_group_id'], 'required'],
-            [['student_id', 'subject_code', 'result', 'course_group_id', 'created_on', 'modified_on', 'created_by', 'modified_by', 'is_tma'], 'integer'],
+            [['student_id', 'subject_code', 'result', 'course_group_id', 'is_transfer_of_credit', 'transfer_of_credit_status', 'created_on', 'modified_on', 'created_by', 'modified_by', 'is_tma'], 'integer'],
+            [['transfer_of_credit_theory_mark', 'transfer_of_credit_practical_mark'], 'number'],
             [['student_id', 'subject_code'], 'unique', 'targetAttribute' => ['student_id', 'subject_code']],
             [['course_group_id'], 'exist', 'skipOnError' => true, 'targetClass' => CourseGroup::className(), 'targetAttribute' => ['course_group_id' => 'id']],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
@@ -52,15 +57,19 @@ class StudentSubject extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'student_id' => Yii::t('app', 'Student ID'),
-            'subject_code' => Yii::t('app', 'Subject Code'),
-            'result' => Yii::t('app', 'Result'),
-            'course_group_id' => Yii::t('app', 'Course Group ID'),
-            'is_tma' => Yii::t('app', 'Is Tma'),
-            'created_on' => Yii::t('app', 'Created On'),
-            'modified_on' => Yii::t('app', 'Modified On'),
-            'created_by' => Yii::t('app', 'Created By'),
-            'modified_by' => Yii::t('app', 'Modified By'),
+            'student_id' => 'Student ID',
+            'subject_code' => 'Subject Code',
+            'result' => 'Result',
+            'course_group_id' => 'Course Group ID',
+            'is_transfer_of_credit' => 'Is Transfer Of Credit',
+            'transfer_of_credit_theory_mark' => 'Transfer Of Credit Theory Mark',
+            'transfer_of_credit_practical_mark' => 'Transfer Of Credit Practical Mark',
+            'transfer_of_credit_status' => 'Transfer Of Credit Status',
+            'created_on' => 'Created On',
+            'modified_on' => 'Modified On',
+            'created_by' => 'Created By',
+            'modified_by' => 'Modified By',
+            'is_tma' => 'Is Tma',
         ];
     }
 

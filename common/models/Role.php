@@ -37,6 +37,8 @@ class Role extends BaseRole
     const ROLE_STUDENT_ESERVICE_VERIFIER = 22;
     const ROLE_RC_EXAMINATION = 23;
     const ROLE_NODAL_CENTER = 24;
+    const ROLE_TOC_MANAGER = 25;
+
     
     
     const RESERVED_ROLE = [
@@ -160,6 +162,7 @@ class Role extends BaseRole
             self::ROLE_STUDENT_ESERVICE_VERIFIER => 'Student Eservice Verifier',
             self::ROLE_RC_EXAMINATION => 'RC Examination',
             self::ROLE_NODAL_CENTER => 'Nodal Center',
+            self::ROLE_TOC_MANAGER => 'TOC Manager'
         ];
     }
     

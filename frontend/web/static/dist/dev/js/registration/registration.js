@@ -1308,29 +1308,26 @@ RegistrationController.CreateUpdate = (function ($) {
             $('#previous__subject').addClass('show');
             $('#pilot').addClass('hide');
         }
-        $(".s__subject_aa").chosen({
-            max_selected_options: 2,
-            width: '100%'
-        });
         $(".s__subject_ondemand").chosen({
             max_selected_options: 7,
-            width: '100%'
-        });
-        $(".s__subject_b").chosen({
-            max_selected_options: 4,
             width: '100%'
         });
         $(".s__subject_pilot").chosen({
             max_selected_options: 2,
             width: '100%'
         });
-        $(".prev_subject_aa").chosen({
-            max_selected_options: 2,
-            width: '100%'
+        
+        $('.main__subject').each(function () {
+            $(this).chosen({
+                max_selected_options: $(this).data('maxlimit'),
+                width: '100%'
+            });
         });
-        $(".prev_subject_b").chosen({
-            max_selected_options: 5,
-            width: '100%'
+        $('.main__subject_single').each(function () {
+            $(this).chosen({
+                max_selected_options: $(this).data('maxlimit'),
+                width: '100%'
+            });
         });
         
         $('.prev_toc').on('change', function () {

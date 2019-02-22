@@ -72,9 +72,8 @@ class CourseGroupSubject extends BaseCourseGroupSubject
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['courseGroupId' => $courseGroupId], $params));
     }
     
-    public static function getCourseGroupSubjectDropdown($courseGroup = NULL)
+    public static function getCourseGroupSubjectDropdown($courseGroup = NULL, $params = [])
     {
-        
         $courseGroupSubjectModel =  self::find()
                 ->select('course_group_subject.*, subject.name')
                 ->leftJoin('subject', 'subject.code = course_group_subject.subject_code')
@@ -85,14 +84,16 @@ class CourseGroupSubject extends BaseCourseGroupSubject
         $list = [];
         if ($courseGroupSubjectModel !== NULL) {
             foreach ($courseGroupSubjectModel as $value) {
-                $list[$value['subject_code']] = $value['name']. '-'. $value['subject_code'];
+                $list[$value['subject_code']] = $value['subject_code']. '-'. $value['name'];
             }
         }
-        if(Yii::$app->student->identity->persuing_pilot_licence == 1 && $courseGroup == \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_B){
-            unset($list[311]);
-        }
-        if(Yii::$app->student->identity->persuing_pilot_licence == 1 && $courseGroup == \common\models\CourseGroupSubject::SENIOR_SECONDARY_CG_C){
-            unset($list[312]);
+        if($params['isPilot'] == Student::IS_PILOT_YES){
+            $pilotSubjects = Subject::getSubjectDropdown($params['courseCode'], [
+                'isPilot' => Student::IS_PILOT_YES
+            ]);
+            foreach($pilotSubjects as $pilotSubjectCode =>  $pilotSubject){
+                unset($list[$pilotSubjectCode]);
+            }
         }
         return $list;
        

@@ -3,6 +3,7 @@ $subjectParams = [
     'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
     'orderBy' => ['student_subject.subject_code' => SORT_ASC],
+    'notToc' => 1
 ];
 $studentSubjects = \common\models\StudentSubject::findByStudentId($model->id, $subjectParams);
 ?>

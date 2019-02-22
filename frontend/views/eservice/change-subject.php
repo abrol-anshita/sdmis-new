@@ -15,18 +15,17 @@ $form = \yii\bootstrap\ActiveForm::begin([
         ]);
 
 $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code);
- 
+$tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown(); 
 if(Yii::$app->student->identity->existing_learner == 1 && Yii::$app->student->identity->stream_code >= 3) {
     $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code, [
                 'onDemand' => 1
     ]);
 }
-
-$commonSubjects = array_intersect($newSubjects, $subjects);
-$newSubjects = array_diff($newSubjects, $commonSubjects);
-
-$commonSubjects = array_intersect($newSubjects, $tocSubjects);
-$newSubjects = array_diff($newSubjects, $commonSubjects); 
+foreach($subjects as $key => $val){
+    if(isset($newSubjects[$key])){
+        unset($newSubjects[$key]);
+    }
+}
 ?>
 <div class="container">
     <div class="row">
@@ -88,6 +87,7 @@ $newSubjects = array_diff($newSubjects, $commonSubjects);
                                                 <tr>
                                                     <td>Subject </td> 
                                                     <td>TOC</td>
+                                                    <td>TOC Status</td>
                                                     <td>Theory Marks</td> 
                                                     <td>Practical Marks</td>
                                                 </tr>
@@ -96,6 +96,7 @@ $newSubjects = array_diff($newSubjects, $commonSubjects);
                                                 <tr>
                                                     <td><?php echo $subject['subject_name'] . "-" . $subject['subject_code']; ?></td> 
                                                     <td><?php echo ($subject['is_transfer_of_credit'] == 1) ? 'YES' : 'NO'; ?></td>
+                                                    <td><?php echo $tocStatusList[$subject['transfer_of_credit_status']]; ?></td>
                                                     <td><?php echo $subject['transfer_of_credit_thory_mark'] ?></td> 
                                                     <td><?php echo $subject['transfer_of_credit_practical_mark'] ?></td>
                                                 </tr>

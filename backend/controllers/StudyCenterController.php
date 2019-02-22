@@ -290,6 +290,9 @@ class StudyCenterController extends AdminController
     }
     
     public function actionShiftStudents($studyCenter = null){
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasStudyCenterAccrediationRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \common\models\search\StudyCenterShiftSearch;
         if(isset($studyCenter) && !empty($studyCenter)){
             $model = StudyCenter::findByGuid($studyCenter, [
@@ -306,6 +309,9 @@ class StudyCenterController extends AdminController
     }
     
     public function actionUpdateStudyCenter(){
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasStudyCenterAccrediationRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['students']) || empty($postParams['students'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
@@ -316,11 +322,6 @@ class StudyCenterController extends AdminController
         
         if (!isset($postParams['oldStudyCenter']) || empty($postParams['oldStudyCenter'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
-        }
-
-        if (!Yii::$app->user->hasAdminRole()
-                && !Yii::$app->user->hasSubAdminRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
         $studyCenterModel = \common\models\StudyCenter::findById($postParams['newStudyCenter']);
         $messages = [];

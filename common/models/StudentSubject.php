@@ -29,6 +29,12 @@ class StudentSubject extends BaseStudentSubject
     const IS_APPLIED_FOR_CHANGE = 4;
     const IS_ATTEMPTED = 2;
     const IS_FAILED = 3;
+    const IS_TOC_YES = 1;
+    const IS_TOC_NO = 0;
+    
+    const TOC_STATUS_APPLIED = 0; 
+    const TOC_STATUS_APPROVED = 1; 
+    const TOC_STATUS_REJECTED = 2; 
     
     /**
      * @inheritdoc
@@ -80,6 +86,14 @@ class StudentSubject extends BaseStudentSubject
                 $modelAQ->andWhere('subject.is_practical =:isPractical', [':isPractical' => $params['isPractical']]);
             }
         }
+        
+        if (isset($params['isToc'])) {
+            $modelAQ->andWhere($tableName . '.is_transfer_of_credit =:isToc', [':isToc' => $params['isToc']]);
+        }
+        
+        if (isset($params['notToc'])) {
+            $modelAQ->andWhere($tableName . '.is_transfer_of_credit =:notToc', [':notToc' => self::IS_TOC_NO]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -98,6 +112,9 @@ class StudentSubject extends BaseStudentSubject
                 ->orderBy(['subject.name' => SORT_ASC]);
         if(!empty($params) && !empty($params['onDemand'])){
             $query->andWhere('subject.on_demand=:onDemand', [':onDemand' => $params['onDemand']]);
+        }        
+        if(!empty($params) && !empty($params['notToc'])){
+            $query->andWhere('student_subject.is_transfer_of_credit=:notToc', [':notToc' => self::IS_TOC_NO]);
         }        
         $studentSubject =  $query->asArray()
                 ->all();
@@ -153,6 +170,10 @@ class StudentSubject extends BaseStudentSubject
         return true;
     }
     
+    public static function getStudentTOCSubjects($studentId, $params = []){
+          return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
+    }
+    
     /**
      * save record
      * @param type $data
@@ -200,6 +221,7 @@ class StudentSubject extends BaseStudentSubject
         $studentSubject =  self::find()
                 ->select(['COUNT(student_subject.subject_code) AS cnt, course_group_id'])
                 ->where('student_subject.student_id=:studentId', [':studentId' => $studentId])
+                ->andWhere('student_subject.is_transfer_of_credit IS NULL OR student_subject.is_transfer_of_credit=:isToc', [':isToc' => StudentSubject::IS_TOC_NO])
                 ->groupBy(['course_group_id'])        
                 ->asArray()
                 ->all();
@@ -220,6 +242,7 @@ class StudentSubject extends BaseStudentSubject
                 ->innerJoin('subject', 'subject.code = student_subject.subject_code')
                 ->where('student_subject.student_id=:studentId', [':studentId' => $studentId])
                 ->andWhere('student_subject.result IS NULL OR student_subject.result = 0 OR student_subject.result = :result', [':result' =>  StudentSubject::IS_FAILED] )
+                ->andWhere('student_subject.is_transfer_of_credit = :isTOC ', [':isTOC' =>  StudentSubject::IS_TOC_NO] )
                 ->asArray()
                 ->all();
         
@@ -293,6 +316,42 @@ class StudentSubject extends BaseStudentSubject
         if(!empty($studentSubject) && $studentSubject->result != self::IS_RESULT_PASS){
             $studentSubject->result = StudentSubject::IS_ATTEMPTED;
             $studentSubject->save(true, ['result']);
+        }
+    }
+    
+    public static function saveData($studentId, $params = [])
+    {
+        $queryParams = [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ];
+        $studentSubjectModels = self::findByStudentId($studentId, $queryParams);
+        foreach ($studentSubjectModels as $studentSubjectModels) {
+            $studentSubjectModels->delete();
+        }
+        $subjects = $params['subjects'];
+        if(empty($subjects)){
+            return;
+        }
+        foreach ($subjects as $key => $subject) {
+            $studentSubject = new \common\models\StudentSubject;
+            $studentSubject->student_id = $studentId;
+            $studentSubject->subject_code = $subject['code'];
+            $studentSubject->course_group_id = \common\models\CourseGroupSubject::getCode($subject['code']);
+            if(!empty($subject['isOndemand']) 
+                    && $subject['isOndemand'] == \common\models\Subject::IS_ON_DEMAND_YES){
+                $studentSubject->course_group_id = 0;
+            }
+            if(!empty($subject['isToc']) 
+                    && $subject['isToc'] == \common\models\StudentPreviousSubject::IS_TOC_YES){
+                $studentSubject->is_transfer_of_credit = \common\models\StudentPreviousSubject::IS_TOC_YES;
+                $studentSubject->transfer_of_credit_theory_mark = $subject['theory'];
+                $studentSubject->transfer_of_credit_practical_mark = $subject['practical'];
+            }
+            if(!$studentSubject->validate()){
+                throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($studentSubject->getErrors()));
+            }
+            $studentSubject->save();
         }
     }
 }

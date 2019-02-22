@@ -303,8 +303,8 @@ class RegistrationController extends AppController {
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             $model->previous_marksheet = UploadedFile::getInstance($model, 'previous_marksheet');
-            if ($model->validate() && $model->validateSubject()) {
-                $model->postSubjectDetail();
+            if ($model->validate() && $model->validateSubject($this->_studentModel)) {
+                $model->postSubjectDetail($this->studentId);
                 return $this->redirect(['resolve']);
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
@@ -426,7 +426,9 @@ class RegistrationController extends AppController {
         if ($this->_studentModel->form_step < 5) {
             return $this->redirect(['document-upload']);
         }
-        $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
+        $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId, [
+            'notToc' => 1
+        ]);
         $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($this->studentId, [
                     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ]);
@@ -765,7 +767,9 @@ class RegistrationController extends AppController {
 
     public function actionGetMainSubject() {
         $appliedSubjects = [];
-        $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
+        $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId, [
+            'notToc' => true
+        ]);
         $appliedSubjects = \yii\helpers\ArrayHelper::getColumn(\common\models\ExamOnDemand::findByStudentId($this->studentId, [
                             'resultCount' => 'all'
                         ]), 'subject_code');
@@ -1230,8 +1234,11 @@ class RegistrationController extends AppController {
             $studentData['applicationStatus'] = \common\models\Student::getApplicationStatusNameById($studentModel);
             $studentData['applicationRcComment'] = $studentModel['application_status'] == 0 ? 'Verification is in process' : '';
             $studentData['documentComments'] = \common\models\StudentDocument::getStudentDocumentComment($studentModel['id']);
-            $studentData['comments'] = \common\models\Notification::getStudentAllOtherComments($studentModel['id']);
-            $subjects = \common\models\StudentSubject::getStudentSubject($studentModel['id']);
+            $studentData['comments'] = \common\models\Notification::getStudentOtherComments($studentModel['id']);
+            $subjects = \common\models\StudentSubject::getStudentSubject($studentModel['id'], [
+                'notToc' => 1
+            ]);
+
             $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters($studentModel['id']);
             $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($studentModel['id']);
             $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($studentModel['id'], [
