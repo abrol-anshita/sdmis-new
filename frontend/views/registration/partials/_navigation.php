@@ -127,7 +127,7 @@ use common\models\Student;
                                             <?php if (Yii::$app->student->isGuest): ?>
                                                 <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/exam']); ?>"> 
-                                                        Pay Exam Fee Apr. 2019 
+                                                        Pay Exam Fee (RW Cases Only) Apr. 2019 
                                                     </a> 
                                                 </li>
                                                 <li class="">
