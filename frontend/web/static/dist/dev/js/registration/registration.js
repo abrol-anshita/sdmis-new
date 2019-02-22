@@ -86,7 +86,7 @@ var RegistrationController = (function ($) {
                 bootbox.confirm({
                     title: "Confirm",
                     message: 'Are you sure you want to change from Stream 1 Block 1 to Stream 1 Block 2 (Oct 2019) ?',
-                    className: "modal__wrapper",
+                    className: "modal__wrapperV2",
                     buttons: {
                         confirm: {
                             label: 'Yes',
