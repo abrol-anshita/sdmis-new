@@ -55,7 +55,8 @@ $this->title = 'Dashboard'
                                         <?php endif;?>
                                     </div>
                                     <div class="page__head-action">
-                                        <a href="javascript:;" class="btn btn-danger white--color btn-sm" data-toggle="modal" data-target="#myDetail">My Details</a>
+                                        <a class="btn btn-info white--color btn-sm changeDetails" href="<?= \yii\helpers\Url::toRoute(['/home/change-details']) ?>">Change Block</a>
+                                        <a href="javascript:;" class="btn btn-danger white--color btn-sm" data-toggle="modal" data-target="#myDetail">My Details</a>  
                                     </div>
                                     <div class="modal__wrapper">
                                         <!-- The Modal -->
