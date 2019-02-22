@@ -86,7 +86,7 @@ var RegistrationController = (function ($) {
                 bootbox.confirm({
                     title: "Confirm",
                     message: 'Are you sure you want to change your admission block ?',
-                    className: "modal__wrapper",
+                    className: "modal__wrapperV2",
                     buttons: {
                         confirm: {
                             label: 'Yes',

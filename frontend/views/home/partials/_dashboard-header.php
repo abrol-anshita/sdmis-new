@@ -17,8 +17,6 @@ if($controller === 'home' && $action === 'e-services') {
 }
 
 $studentData = Yii::$app->student->identity;
-$result = Student::isChangeAllowed($studentData->id);
-$this->registerJs("RegistrationController.changeDetails()");
 ?>
 <div class="student-dashboard__content__header">
     <ul class="menu-section">
@@ -49,11 +47,6 @@ $this->registerJs("RegistrationController.changeDetails()");
                 && !empty($studentData->parent_child_id)): ?>
             <li>
                 <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student-login']) ?>"><span class="fa fa-link"></span> Go to Secondary</a>
-            </li>
-        <?php endif; ?>
-        <?php if ($result['status'] === true && empty($result['message'])): ?>
-            <li>
-                <a class="changeDetails" href="<?= \yii\helpers\Url::toRoute(['/home/change-details']) ?>"><span class="fa fa-link"></span> Change Block</a>
             </li>
         <?php endif; ?>
         <li class="menu-icon">
