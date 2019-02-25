@@ -29,6 +29,7 @@ class StudentSubject extends BaseStudentSubject
     const IS_APPLIED_FOR_CHANGE = 4;
     const IS_ATTEMPTED = 2;
     const IS_FAILED = 3;
+    const IS_BLOCKED = 5;
     const IS_TOC_YES = 1;
     const IS_TOC_NO = 0;
     
@@ -94,6 +95,10 @@ class StudentSubject extends BaseStudentSubject
         if (isset($params['notToc'])) {
             $modelAQ->andWhere($tableName . '.is_transfer_of_credit =:notToc', [':notToc' => self::IS_TOC_NO]);
         }
+        
+        if(isset($params['notResultBlocked'])){
+            $modelAQ->andWhere($tableName . '.result!=:notResultBlocked', [':notResultBlocked' => self::IS_BLOCKED]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -115,6 +120,9 @@ class StudentSubject extends BaseStudentSubject
         }        
         if(!empty($params) && !empty($params['notToc'])){
             $query->andWhere('student_subject.is_transfer_of_credit=:notToc', [':notToc' => self::IS_TOC_NO]);
+        }        
+        if(!empty($params) && !empty($params['notResultBlocked'])){
+            $query->andWhere('student_subject.result!=:notResultBlocked', [':notResultBlocked' => self::IS_BLOCKED]);
         }        
         $studentSubject =  $query->asArray()
                 ->all();
