@@ -85,7 +85,7 @@ $form = ActiveForm::begin([
                                                                                         <div class="checkbox pull-left">
                                                                                             <label>
                                                                                                 <?php if(!empty($existingLearnerSubjects)): ?>
-                                                                                                    <?php if(empty($existingLearnerSubjects[$key]) || $existingLearnerSubjects[$key] != 'S'): ?>
+                                                                                                    <?php if((empty($existingLearnerSubjects[$key]) || $existingLearnerSubjects[$key] != 'S') && $existingLearnerSubjects[$key] != 'BA'): ?>
                                                                                                         <input class="checkbox__subject" id="<?= 'checkBoxSubject-' . $key; ?>" value="<?= $key; ?>" type="checkbox" <?= in_array($key, $examSubjects) ? 'checked' : '' ?>>
                                                                                                     <?php endif;?>
                                                                                                 <?php else: ?>
