@@ -1836,8 +1836,9 @@ class Student extends BaseStudent implements IdentityInterface
 
         if ($studentModel->save()) {
             if ($studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES) {
-                \frontend\models\RegistrationForm::AddExamSubject($studentModel);
+                \frontend\models\RegistrationForm::AddExamSubject($studentModel->enrollment_no);
                 \frontend\models\RegistrationForm::AddTocSubject($studentModel->enrollment_no);
+                \frontend\models\RegistrationForm::AddAddress($studentModel->enrollment_no);
             }
             Yii::$app->email->sendRegistrationSuccessEmail($studentModel->id, $password);
             Yii::$app->student->login($studentModel, 3600 * 60 * 60);

@@ -1060,17 +1060,19 @@ class RegistrationForm extends \yii\base\Model
         }
         $result = $student->save();
         if ($result && Yii::$app->student->isGuest) {
-            self::AddExamSubject($student);
+            self::AddExamSubject($student->enrollment_no);
             self::AddTocSubject($student->enrollment_no);
+            self::AddAddress($student->enrollment_no);
             Yii::$app->email->sendRegistrationSuccessEmail($student->id, $password);
             return Yii::$app->student->login($student, 3600 * 60 * 60);
         }
         return true;
     }
 
-    public static function AddExamSubject($studentModel)
-    {
-        $studentData = \common\models\ExistingStudent::findByEnrollmentNo($studentModel->enrollment_no);
+    public static function AddExamSubject($enrollmentNo)
+    {        
+        $studentData = \common\models\ExistingStudent::findByEnrollmentNo($enrollmentNo);
+        $studentModel = Student::findByEnrollment($enrollmentNo);
         if (empty($studentData)) {
             throw new \components\exceptions\AppException('No existing learner recored found!!');
         }
@@ -1099,7 +1101,7 @@ class RegistrationForm extends \yii\base\Model
         if (!empty($subjects)) {
             foreach ($subjects as $subjectCode => $subjectResultStatus) {
                 $studentSubjectModel = new \common\models\StudentSubject;
-                $studentSubjectModel->student_id = $studentModel->id;
+                $studentSubjectModel->student_id = $studentModel['id'];
                 $studentSubjectModel->subject_code = $subjectCode;
                 if ($subjectResultStatus == 'P') {
                     $studentSubjectModel->result = \common\models\StudentSubject::IS_RESULT_PASS;
@@ -1113,8 +1115,8 @@ class RegistrationForm extends \yii\base\Model
                 $studentSubjectModel->course_group_id = \common\models\CourseGroupSubject::getCode($subjectCode);
                 $studentSubjectModel->created_on = time();
                 $studentSubjectModel->modified_on = time();
-                $studentSubjectModel->created_by = $studentModel->id;
-                $studentSubjectModel->modified_by = $studentModel->id;
+                $studentSubjectModel->created_by = $studentModel['id'];
+                $studentSubjectModel->modified_by = $studentModel['id'];
                 $studentSubjectModel->save(true);
             }
         }
@@ -1184,6 +1186,67 @@ class RegistrationForm extends \yii\base\Model
                 }
             }
         }
+    }
+    
+    public static function AddAddress($enrollmentNo)
+    {
+        $studentModel = Student::findByEnrollment($enrollmentNo, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        $studentAddress = StudentAddress::findByStudentId($studentModel->id);
+        if(!empty($studentAddress)){
+            return false;
+        }
+        $studentData = \common\models\ExistingStudent::findByEnrollmentNo($enrollmentNo);
+        if (empty($studentData)) {
+            return;
+        }
+        if (empty($studentData['DTCODE']) || empty($studentData['STCODE'])) {
+            return;
+        }
+        $address = [];
+        if (!empty($studentData['ADD1'])) {
+            $address['house_number'] = $studentData['ADD1'];
+        }
+        if (!empty($studentData['ADD2'])) {
+            $address['street'] = $studentData['ADD2'];
+        }
+        if (!empty($studentData['ADD3'])) {
+            $address['village'] = $studentData['ADD3'];
+        }
+        if (!empty($studentData['DTCODE'])) {
+            $address['district_code'] = $studentData['DTCODE'];
+        }
+        if (!empty($studentData['STCODE'])) {
+            $address['state_code'] = $studentData['STCODE'];
+            $stateModel = State::findByCode($studentData['STCODE']);
+            $address['country_code'] = !empty($stateModel) ? $stateModel['country_code'] : NULL;
+        }
+        if (!empty($studentData['PIN'])) {
+            $address['pincode'] = $studentData['PIN'];
+        }
+        if (!empty($studentData['TELE'])) {
+            $address['telephone'] = $studentData['TELE'];
+        }
+        
+        if(!empty($address)){
+            $studentAddress = new StudentAddress;
+            $studentAddress->student_id = $studentModel->id;
+            $studentAddress->house_number = !empty($address['house_number']) ? $address['house_number'] : NULL;
+            $studentAddress->street = !empty($address['street']) ? $address['street'] : NULL;
+            $studentAddress->village = !empty($address['village']) ? $address['village'] : NULL;
+            $studentAddress->district_code = !empty($address['district_code']) ? $address['district_code'] : NULL;
+            $studentAddress->state_code = !empty($address['state_code']) ? $address['state_code'] : NULL;
+            $studentAddress->country_code = !empty($address['country_code']) ? $address['country_code'] : NULL;
+            $studentAddress->pincode = !empty($address['pincode']) ? $address['pincode'] : NULL;
+            $studentAddress->telephone = !empty($address['telephone']) ? $address['telephone'] : NULL;
+            $studentAddress->address_type = StudentAddress::TYPE_PERMANENT;
+            if($studentAddress->save()){
+                $studentModel->same_as_permanent_address = 1;
+                $studentModel->save(true, ['same_as_permanent_address']);
+            }
+        }
+        
     }
 
     public function postAddressDetails($studentId)
