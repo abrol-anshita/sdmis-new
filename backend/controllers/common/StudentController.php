@@ -998,7 +998,7 @@ class StudentController extends \backend\controllers\AdminController
             }
         }
 
-        $subjects = \common\models\StudentSubject::getStudentSubject($model->id);
+        $subjects = \common\models\StudentSubject::getStudentSubject($model->id, ['notToc' => true]);
         ksort($subjects);
 
         $this->layout = false;
