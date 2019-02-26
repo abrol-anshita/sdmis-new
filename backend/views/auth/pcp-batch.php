@@ -9,8 +9,9 @@ $academicList = common\models\AcademicYear::getAcademicYearDropdown();
 
 $scList = [];
 if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCenterCode'])) {
-    $scList = common\models\StudyCenter::getStudyCenterDropdown(['regionalCenterCode' => $queryParams['regionalCenterCode'], 'joinWithPcpBatch' => 'innerJoin', 'joinWithPcpBatchStudent' => 'innerJoin', 'joinWithPcpCalender' => 'innerJoin']);
+    $scList = common\models\StudyCenter::getStudyCenterDropdown(['regionalCenterCode' => $queryParams['regionalCenterCode'], 'joinWithPcpBatch' => 'innerJoin']);
 }
+
 ?>
 <style type="text/css">
     .table tr:not(.header) {

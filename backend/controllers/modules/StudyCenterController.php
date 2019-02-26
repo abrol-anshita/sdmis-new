@@ -304,6 +304,28 @@ class StudyCenterController extends StudentController
         }
     }
     
+    /**
+     * Update country based on guid
+     * @param type $guid
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionUpdateCalendar($guid)
+    {
+        $model = $this->__validatePcpCalendarModel(['guid' => $guid], true);
+      
+        $success = 1;
+        if (\Yii::$app->request->isPost) {
+            if ($model->load(\Yii::$app->request->post()) && $model->validate() && $model->save()) {
+                return \components\Helper::outputJsonResponse(['success' => 1]);
+            }
+            $errors = $model->errors;
+            return \components\Helper::outputJsonResponse(['success' => 0, 'errors' => $errors]);
+        }
+        $htmlTemplate = $this->renderAjax('partials/_add_calendar_modal.php', [ 'model' => $model]);
+        return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);        
+    }
+    
     public function actionPcpCreateBatch() {
 
         $model = new \backend\models\PcpBatchForm;
@@ -440,16 +462,18 @@ class StudyCenterController extends StudentController
         $batchList = \yii\helpers\ArrayHelper::map($batchStudents, 'student_id', 'pcp_batch_id');
         
         $pendingStudents = $selectedStudents = [];
+        $i = 1;
         foreach ($studentList as $studentId => $studentName) {
             if(\yii\helpers\ArrayHelper::keyExists($studentId, $batchList)) {
                 if($batchList[$studentId] == $pcpBatchModel->id) {
-                    $selectedStudents[$studentId] = $studentName;
+                    $selectedStudents[$studentId] = $i.'. '. $studentName;
                 }
             }
             else {
-                $pendingStudents[$studentId] = $studentName;
+                $pendingStudents[$studentId] = $i.'. '. $studentName;
             }
-        }     
+            $i++;
+        }
         
         $success = 1;
         $htmlTemplate = $this->renderAjax('partials/_add_pcp_batch_student.php', ['model' => $model, 'selectedStudents' => $selectedStudents, 'pendingStudents' => $pendingStudents]);

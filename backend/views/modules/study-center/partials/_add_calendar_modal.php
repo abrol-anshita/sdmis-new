@@ -26,7 +26,7 @@ use yii\widgets\Pjax;
             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                 <span aria-hidden="true">&times;</span>
             </button>
-            <h4 class="modal-title"><i class="fa fa-book"> </i> Add Calendar</h4>
+            <h4 class="modal-title"><i class="fa fa-book"> </i><?= empty($model->id) ? 'Add' : 'Update' ?> Calendar</h4>
         </div>
         <div class="modal-body">
             <div class="row">
@@ -81,7 +81,7 @@ use yii\widgets\Pjax;
             </div>
         </div>
         <div class="modal-footer">
-            <?= Html::submitButton('Save', ['class' => 'button blue small classSubmitBtn', 'name' => 'class-button']) ?>
+            <?= Html::submitButton(empty($model->id) ? 'Add' : 'Update', ['class' => 'button blue small classSubmitBtn', 'name' => 'class-button']) ?>
             <?= Html::resetButton('Reset', ['class' => 'button grey small', 'name' => 'class-button']) ?>
             <button type="button" class="button grey small has-margin-left-10" data-dismiss="modal" aria-label="Close">
                 Close
@@ -94,18 +94,28 @@ use yii\widgets\Pjax;
 </div>
 <!-- /.modal-dialog -->
 <?php 
-$this->registerJs('
-    
-$(".datePicker").datepicker({
-    format: "dd-mm-yyyy",
-    autoclose: true,
-    multidate: true,
-    startDate: "01-10-2018"
-});
 
+$this->registerJs('
 $(".timePicker").datetimepicker({
     format: "LT"
 });
     
 ');
+if(empty($model->id)) {
+   $this->registerJs(' 
+    $(".datePicker").datepicker({
+        format: "dd-mm-yyyy",
+        autoclose: true,
+        multidate: true,
+        startDate: "01-10-2018"
+    });'); 
+}
+else {
+    $this->registerJs(' 
+    $(".datePicker").datepicker({
+        format: "dd-mm-yyyy",
+        autoclose: true,
+        startDate: "01-10-2018"
+    });');
+}
 ?>

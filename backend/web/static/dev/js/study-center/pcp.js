@@ -127,6 +127,46 @@ var PcpController = (function ($) {
                 });
             });
         },
+        updateCalendarClassModal: function () {
+            $('.updateClass').on('click', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var url = elem.data('url');
+                if (typeof url === 'undefined' || url === "") {
+                    return;
+                }
+
+                $.ajax({
+                    url: url,
+                    type: "GET",
+                    dataType: 'json',
+                    success: function (data) {
+                        if (data.success == '1') {
+                            var $modal = $('#ShowModal');
+                            $modal.html(data.template);
+                            $modal.modal('show');
+                            $(".chzn-select").chosen({width: '100%', disable_search: true});
+                            $('#createCalendarForm').unbind().on('submit', function(e){
+                                e.preventDefault();
+                                var message = 'Calendar Updated Successfully!';
+                                sectionAjaxForm($(this), $modal, message);
+                                return false;
+                            });
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        elem.find('.fa').removeClass('fa-spin fa-spinner').addClass('fa-pencil');
+                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    },
+                    beforeSend: function (jqXHR, settings) {
+                        elem.find('.fa').addClass('fa-spin fa-spinner').removeClass('fa-pencil');
+                    },
+                    complete: function (jqXHR, textStatus) {
+                        elem.find('.fa').removeClass('fa-spin fa-spinner').addClass('fa-pencil');
+                    }
+                });
+            });
+        },
         manageStudent: function () {
             
             $('#btnRight').on('click', function (e) {
