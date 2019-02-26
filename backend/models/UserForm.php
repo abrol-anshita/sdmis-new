@@ -144,7 +144,8 @@ class UserForm extends \yii\base\Model
                 (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'public_exam_center_code' => $this->public_exam_center_code]);
             }
 
-            if (($this->role_id == \common\models\Role::ROLE_VERIFIER || $this->role_id == \common\models\Role::ROLE_MAKER || $this->role_id == \common\models\Role::ROLE_RC_EXAMINATION) && !empty($this->regional_code)) {
+            if (($this->role_id == \common\models\Role::ROLE_VERIFIER || $this->role_id == \common\models\Role::ROLE_MAKER 
+                    || $this->role_id == \common\models\Role::ROLE_RC_EXAMINATION || $this->role_id == \common\models\Role::ROLE_STUDENT_ESERVICE_MAKER || $this->role_id == \common\models\Role::ROLE_STUDENT_ESERVICE_VERIFIER) && !empty($this->regional_code)) {
                 //Delete Attach Role Before adding new Role
                 \common\models\UserConnection::deleteAll(['user_id' => $model->id]);
                 (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'regional_code' => $this->regional_code]);

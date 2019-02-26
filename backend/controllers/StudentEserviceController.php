@@ -544,7 +544,8 @@ class StudentEserviceController extends AdminController
         //$params['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
         $studentModel = \common\models\Student::findById($studentId, $params);
         //Validation against regional verifier and maker
-        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()
+                || Yii::$app->user->hasStudentEserviceVerifierRole() || Yii::$app->user->hasStudentEserviceMakerRole()) {
             if ($studentModel['regional_code'] != $this->regionalCode) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }

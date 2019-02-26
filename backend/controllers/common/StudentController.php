@@ -1013,7 +1013,9 @@ class StudentController extends \backend\controllers\AdminController
     private function __validateAccess($model)
     {
         //Validation against regional verifier and maker
-        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() 
+                || Yii::$app->user->hasStudentEserviceMakerRole() 
+                || Yii::$app->user->hasStudentEserviceVerifierRole()) {
             if ((int)$model->regional_code !== (int)$this->regionalCode || $model->pay_status !== \common\models\Student::PAY_STATUS_PAID) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }

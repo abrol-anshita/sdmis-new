@@ -110,7 +110,9 @@ class StudentEserviceSearch extends StudentEservice {
         $query->andFilterWhere(['like', 'student.name', $this->student_name]);
         
         // Verifier Data Restrictions
-        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() 
+                || Yii::$app->user->hasStudentEserviceMakerRole() 
+                || Yii::$app->user->hasStudentEserviceVerifierRole()) {
             $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
             $query->andWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
