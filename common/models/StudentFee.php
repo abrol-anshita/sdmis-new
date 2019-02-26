@@ -195,7 +195,9 @@ class StudentFee extends BaseStudentFee
             throw new \components\exceptions\AppException('Fees Detail data Not found !!');
         }
 
-        $subjects = \common\models\StudentSubject::getStudentSubject($studentModel->id);
+        $subjects = \common\models\StudentSubject::getStudentSubject($studentModel->id, [
+            'notToc' => 1
+        ]);
         $practicalSubjects = \common\models\StudentSubject::getStudentPracticalSubject($studentModel->id);
 
         $previousSubjects = \common\models\StudentPreviousSubject::findByKeys($studentModel->id, [
