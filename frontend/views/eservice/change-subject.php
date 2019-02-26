@@ -96,7 +96,7 @@ foreach($subjects as $key => $val){
                                                 <tr>
                                                     <td><?php echo $subject['subject_name'] . "-" . $subject['subject_code']; ?></td> 
                                                     <td><?php echo ($subject['is_transfer_of_credit'] == 1) ? 'YES' : 'NO'; ?></td>
-                                                    <td><?php echo $tocStatusList[$subject['transfer_of_credit_status']]; ?></td>
+                                                    <td><?php echo $subject['is_transfer_of_credit'] == 1? $tocStatusList[$subject['transfer_of_credit_status']] : '-'; ?></td>
                                                     <td><?php echo $subject['transfer_of_credit_thory_mark'] ?></td> 
                                                     <td><?php echo $subject['transfer_of_credit_practical_mark'] ?></td>
                                                 </tr>

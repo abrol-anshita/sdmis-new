@@ -54,7 +54,7 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
                                                     'id' =>  $subject->subject_code 
                                             ]); ?> </td>
                                         <td><?= isset($subject->subjectCode->name) ? $subject->subjectCode->name : $subject->subject_name ?>-<?= $subject->subject_code ?></td>
-                                        <td><?= $tocStatusList[$subject->transfer_of_credit_status]; ?></td>
+                                        <td><?= $subject->is_transfer_of_credit ? $tocStatusList[$subject->transfer_of_credit_status] : '-'; ?></td>
                                         <td> <?=
                                                 $form->field($model, 'guid', [
                                                     'template' => "{label}\n{input}\n{hint}\n{error}",
