@@ -973,6 +973,9 @@ class StudentController extends \backend\controllers\AdminController
 
     public function actionIdCard($guid)
     {
+        
+        Yii::$app->session->setFlash('error', 'Your Identity Card will be displayed soon. Kindly wait for a while.');
+        return $this->redirect(Yii::$app->request->referrer);
 
         $model = $this->findByModel($guid);
         $this->__validateAccess($model);
