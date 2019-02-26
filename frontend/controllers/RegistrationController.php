@@ -1085,9 +1085,6 @@ class RegistrationController extends AppController {
             return $this->redirect(['/auth/login']);
         }
         
-        Yii::$app->session->setFlash('error', 'Your Identity Card will be displayed soon. Kindly wait for a while.');
-        return $this->redirect(Yii::$app->request->referrer);
-        
         if($this->_studentModel->pay_status !== \common\models\Student::PAY_STATUS_PAID ||
                 !in_array($this->_studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])){
             throw new \components\exceptions\AppException('You are not allowed to perform this action', 401);
@@ -1111,7 +1108,7 @@ class RegistrationController extends AppController {
             }
         }
         
-        $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
+        $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId, ['notToc' => true]);
         ksort($subjects);        
         
         $this->layout = false;
