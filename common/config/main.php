@@ -109,6 +109,9 @@ return [
         'amazonSqs' => [
             'class' => 'components\amazon\AmazonSqs'
         ],
+        'amazonImage' => [
+            'class' => 'common\components\AmazonRekognition'
+        ],
         'maintenance' => [
             'class' => 'components\Maintenance'
         ],
