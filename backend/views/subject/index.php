@@ -62,7 +62,16 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
-                                    
+                                    [
+                                        'attribute' => 'tma_marks',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                    ],
+                                    [
+                                        'attribute' => 'tma_passing_marks',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                    ],
                                     [
                                         'attribute' => 'is_practical',
                                         'label' => 'Practical',

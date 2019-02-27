@@ -20,6 +20,15 @@ class Subject extends BaseSubject
     const IS_PILOT_YES = 1;
     const IS_PILOT_NO = 0;
 
+    public function rules() 
+    {
+        $baseRules = parent::rules();
+        $myRules = [
+            ['tma_passing_marks','validateTMA'],
+        ];
+        return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
+    }
+    
     /**
      * @inheritdoc
      */
@@ -152,5 +161,12 @@ class Subject extends BaseSubject
             return $data['name'];
         }
         return '';
+    }
+    
+    public function validateTMA()
+    {
+        if($this->tma_passing_marks > $this->tma_marks){
+            $this->addError('tma_passing','TMA Passing Marks cannot be greater than TMA Marks');
+        }
     }
 }

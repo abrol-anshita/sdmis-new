@@ -79,7 +79,26 @@ $form = ActiveForm::begin([
     </div>
 </div>
 <div class="row">
-
+  <div class="col-md-6 col-sm-6 col-xs-6">
+        <?=
+        $form->field($model, 'tma_marks')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'TMA Marks'
+        ]);
+        ?>
+    </div>
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+            $form->field($model, 'tma_passing_marks')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'TMA Passing Marks'
+        ]);
+        ?>
+    </div>
+</div>
+<div class="row">
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'is_pilot', [
