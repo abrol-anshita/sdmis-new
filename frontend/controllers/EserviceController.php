@@ -1065,14 +1065,18 @@ class EserviceController extends AppController
             $feesData['totalFees'] = $eserviceFees['totalFees'];
             $feesData[\common\models\FeeDetail::CHANGE_SUBJECT] = $eserviceFees['eservice_fee'];
             // Saving in EserviceDetails in Session
-            
+            $previousSubject = \common\models\StudentSubject::findByStudentId($this->studentId, array('subjectCode' => $previousSubjectCode));
+            if(isset($perviousSubject['result']) && !in_array($previousSubject['result'],[\common\models\StudentSubject::IS_FAILED, \common\models\StudentSubject::IS_ELIGIBLE_FOR_CHANGE]) ){
+                $this->setErrorMessage('Not Eligible for Change');
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject?guid='.$guid]));
+            }
             $arr = array();
             $arr['eservice_id'] = $eserviceId;
             $arr['student_id'] = $this->studentId;
             $arr['updated_details'] = $newSubjectCode;
             $arr['previous_details'] = $previousSubjectCode;
+            $arr['comments'] = $previousSubject['result'];
             $studentEservices[] = $arr;
-            
             
             $feesData['otherDetails'] = json_encode($studentEservices);
             $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
@@ -1120,9 +1124,6 @@ class EserviceController extends AppController
     }
     
     public function actionAddToc($guid){
-//              $params['studentFeeId'] = 718479;
-//      $params['studentId'] = 564077;
-//    \common\models\StudentEservice::processAfterEServicePayment($params);exit;
 
         $streamCode = Yii::$app->student->identity->stream_code;
         $eserviceModel = $this->_validateEservice($guid, [Eservice::ADD_TOC]);

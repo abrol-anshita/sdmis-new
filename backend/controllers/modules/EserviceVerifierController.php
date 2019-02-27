@@ -17,7 +17,7 @@ class EserviceVerifierController extends StudentEserviceController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
-        if(Yii::$app->user->hasVerifierRole()){
+        if(Yii::$app->user->hasVerifierRole()  || Yii::$app->user->hasStudentEserviceVerifierRole()){
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
             if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));

@@ -159,6 +159,24 @@ class StudentEserviceController extends AdminController
             ]);
             $this->_deallocateStudyCenter($model, $studentModel);
         }
+        
+        if ($model->eservice_id == \common\models\Eservice::CHANGE_SUBJECT) {
+            $studentId = $model->student_id;
+            $studentModel = \common\models\Student::findById($studentId, [
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            $params = [
+            'resultCount' => ModelCache::RETURN_ONE,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'subjectCode' => $model->previous_details
+            ];
+            $studentSubject = \common\models\StudentSubject::findByStudentId($studentId, $params);
+            if(!empty($studentSubject)){
+                $studentSubject->result = isset($model->comments)? $model->comments: 0;
+                $studentSubject->modified_by = Yii::$app->user->id;
+                $studentSubject->save();
+            }
+        }
     }
 
     public function actionApproveEservice()
@@ -526,7 +544,8 @@ class StudentEserviceController extends AdminController
         //$params['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
         $studentModel = \common\models\Student::findById($studentId, $params);
         //Validation against regional verifier and maker
-        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()
+                || Yii::$app->user->hasStudentEserviceVerifierRole() || Yii::$app->user->hasStudentEserviceMakerRole()) {
             if ($studentModel['regional_code'] != $this->regionalCode) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
