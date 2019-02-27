@@ -973,7 +973,6 @@ class StudentController extends \backend\controllers\AdminController
 
     public function actionIdCard($guid)
     {
-
         $model = $this->findByModel($guid);
         $this->__validateAccess($model);
 
@@ -999,7 +998,7 @@ class StudentController extends \backend\controllers\AdminController
             }
         }
 
-        $subjects = \common\models\StudentSubject::getStudentSubject($model->id);
+        $subjects = \common\models\StudentSubject::getStudentSubject($model->id, ['notToc' => true]);
         ksort($subjects);
 
         $this->layout = false;
