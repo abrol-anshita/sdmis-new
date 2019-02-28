@@ -164,7 +164,7 @@ module.exports = function (grunt) {
                         "frontend/web/static/dist/css/default.css"
                     ],
                     'result/web/static/dist/deploy/app.min.css': [
-                        "result/web/static/dist/css/vendors.css",
+                        "result/web/static/dist/css/vendor.css",
                         "result/web/static/dist/css/default.css",
                         "result/web/static/dist/vendors/dropzone/css/dropzone.css",
                         "result/web/static/dist/vendors/toaster/toastr.css"
