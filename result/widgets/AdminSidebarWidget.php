@@ -31,15 +31,15 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/home/index']),
                 'name' => 'Dashboard'
             ],
-            'result' => [
-                'icon' => 'fa fa-graduation-cap',
-                'url' => Url::toRoute(['result/index']),
-                'name' => 'Result Manager'
-            ],
             'upload-result' => [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => Url::toRoute(['/home/public-exam-result']),
                 'name' => 'Upload Result'
+            ],
+            'result' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => Url::toRoute(['result/index']),
+                'name' => 'Result Processing'
             ],
             'analytics' => [
                 'icon' => 'fa fa-graduation-cap',

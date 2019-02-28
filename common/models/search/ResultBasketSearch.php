@@ -18,6 +18,7 @@ use yii\data\ActiveDataProvider;
 class ResultBasketSearch extends \yii\base\Model
 {
     public $enrollment;
+    public $search;
     public $result_stats_id;
 
     /**
@@ -26,18 +27,9 @@ class ResultBasketSearch extends \yii\base\Model
     public function rules()
     {
         return [
-            [['result_stats_id'], 'integer', 'required'],
-            [['enrollment'], 'string']
+            [['result_stats_id'], 'integer'],
+            [['enrollment', 'search'], 'string']
         ];
-    }
-
-    /**
-     * @inheritdoc
-     */
-    public function scenarios()
-    {
-        // bypass scenarios() implementation in the parent class
-        return Model::scenarios();
     }
 
     /**
@@ -50,7 +42,7 @@ class ResultBasketSearch extends \yii\base\Model
     public function search($params)
     {
         $query = \common\models\ResultBasket::find();
-        
+
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
@@ -61,10 +53,15 @@ class ResultBasketSearch extends \yii\base\Model
         $this->load($params);
 
         $query->andFilterWhere([
-            'RESULT_STATS_ID' => $this->result_stats_id
+            'result_stats_id' => $this->result_stats_id,
+            'olroll' => $this->enrollment
         ]);
-        
-       $query->andFilterWhere(['like', 'OLROLL', $this->enrollment]);
+
+        $query->andFilterWhere(['or',
+            ['like', 'result_basket.name', $this->search],
+            ['like', 'result_basket.fname', $this->search],
+            ['like', 'result_basket.mname', $this->search]
+        ]);
 
         return $dataProvider;
     }

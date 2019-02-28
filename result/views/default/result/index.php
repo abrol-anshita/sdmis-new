@@ -3,7 +3,7 @@
 use yii\helpers\Html;
 use yii\grid\GridView;
 
-$this->title = 'Result Analytics';
+$this->title = 'Result Processing';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 ?>
 <div class="page-main-content">
@@ -18,10 +18,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 <div class="section-head">
                                     <div class="section-head--title"><?= $this->title?></div>
                                     <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter" style="flex: none;">Search <i class="icon fa fa-angle-down"></i></div>
-<!--                                        <div class="section-head__optionSets--addButton">
-                                            <a class="" href="<?= yii\helpers\Url::toRoute(['academic-year/save']) ?>"><i class="fa fa-plus"></i> New</a>
-                                        </div>-->
+                                        <div class="section-head__optionSets--filter" style="flex: none;">&nbsp;</div>
                                     </div>
                                 </div>
                                  
@@ -52,6 +49,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                     ],
                                     [
                                         'attribute' => 'file_name',
+                                        'label' => 'FILENAME',
                                         'filter' => false,
                                         'format' => 'raw',
                                         'sortLinkOptions' => ['class' => 'sort'],
@@ -59,35 +57,33 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                          return \yii\bootstrap\Html::a($model->file_name, yii\helpers\Url::toRoute(['result/queued', 'guid' => $model->guid]), ['class' => 'link-blue']);
                                         }
                                     ],
-                                   
-                                    [
-                                        'label' => 'Status',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                    ],
                                     [
                                         'attribute' => 'total',
+                                        'label' => 'TOTAL',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
                                         'attribute' => 'success',
+                                        'label' => 'SUCCESS',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
                                         'attribute' => 'processed',
+                                        'label' => 'PROCESSED',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
                                         'attribute' => 'failed',
+                                        'label' => 'FAILED',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
                                         'attribute' => 'created_at',
-                                        'label' => 'Date',
+                                        'label' => 'DATE',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function($model) {
@@ -96,7 +92,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                     ],
                                     [
                                         'attribute' => 'created_at',
-                                        'label' => 'Time',
+                                        'label' => 'TIME',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function($model) {
@@ -104,17 +100,14 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         }
                                     ],
                                     [
-                                        'header' => 'Action',
+                                        'header' => 'ACTION',
                                         'class' => 'yii\grid\ActionColumn',
-                                        'template' => '{delete}',
+                                        'template' => '{view}',
                                         'buttons' => [
-                                            'delete' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['result/delete', 'guid' => $model->guid]), [
-                                                    'title' => Yii::t('yii', 'Delete'),
-                                                    'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
-                                                    'data-method' => 'post',
-                                                    'data-pjax' => '0',
-                                                    'class' => 'delete'
+                                            'view' => function ($url, $model, $key) {
+                                                return Html::a('<i class="fa fa-eye"></i>', yii\helpers\Url::toRoute(['result/queued', 'guid' => $model->guid]), [
+                                                    'title' => Yii::t('yii', 'View Results'),
+                                                    'class' => 'update'
                                                 ]);
                                             },
                                         ],

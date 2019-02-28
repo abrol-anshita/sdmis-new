@@ -35,11 +35,15 @@ class ResultBasket extends BaseResultBasket
         }
 
         if (isset($params['enrollment'])) {
-            $modelAQ->andWhere(self::tableName() . '.OLROLL =:enrollment', [':enrollment' => $params['enrollment']]);
+            $modelAQ->andWhere(self::tableName() . '.olroll =:enrollment', [':enrollment' => $params['enrollment']]);
         }
 
         if (isset($params['isProcessed'])) {
-            $modelAQ->andWhere(self::tableName() . '.IS_PROCESSED =:isProcessed', [':isProcessed' => $params['isProcessed']]);
+            $modelAQ->andWhere(self::tableName() . '.is_processed =:isProcessed', [':isProcessed' => $params['isProcessed']]);
+        }
+        
+        if (isset($params['resultStatsId'])) {
+            $modelAQ->andWhere(self::tableName() . '.result_stats_id =:resultStatsId', [':resultStatsId' => $params['resultStatsId']]);
         }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
@@ -49,12 +53,17 @@ class ResultBasket extends BaseResultBasket
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['enrollment' => $enrollment], $params));
     }
+    
+    public static function findById($id, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+    }
 
     public function createSchedulerJob()
     {
         try {
             $params = [
-                'selectCols' => 'OLROLL',
+                'selectCols' => 'id',
                 'isProcessed' => self::IS_NOT_PROCESS,
                 'limit' => self::LIMIT,
                 'orderBy' => [
@@ -68,15 +77,15 @@ class ResultBasket extends BaseResultBasket
                 return FALSE;
             }
 
-            $resultData = ArrayHelper::getColumn($model, 'OLROLL');
+            $resultData = ArrayHelper::getColumn($model, 'id');
             $beanstalkJobId = \common\models\BeanstalkJob::createResultJob(['resultData' => $resultData]);
 
             //update flag for processing
             foreach ($resultData as $olroll) {
                 self::updateAll([
-                    'IS_PROCESSED' => self::IS_READY_TO_PROCESS,
-                    'BEANSTALK_JOB_ID' => $beanstalkJobId
-                        ], 'OLROLL=:OLROLL', [':OLROLL' => $olroll]);
+                    'is_processed' => self::IS_READY_TO_PROCESS,
+                    'beanstalk_job_id' => $beanstalkJobId
+                        ], 'id=:id', [':id' => $olroll]);
             }
         }
         catch (\Exception $ex) {
@@ -89,7 +98,7 @@ class ResultBasket extends BaseResultBasket
     {
         try {
             $params = [
-                'selectCols' => 'OLROLL',
+                'selectCols' => 'id',
                 'isProcessed' => self::IS_PROCESSED_FAILED,
                 'limit' => self::LIMIT,
                 'orderBy' => [
@@ -103,15 +112,15 @@ class ResultBasket extends BaseResultBasket
                 return FALSE;
             }
 
-            $resultData = ArrayHelper::getColumn($model, 'OLROLL');
+            $resultData = ArrayHelper::getColumn($model, 'id');
             $beanstalkJobId = \common\models\BeanstalkJob::createResultJob(['resultData' => $resultData]);
 
             //update flag for processing
             foreach ($resultData as $olroll) {
                 self::updateAll([
-                    'IS_PROCESSED' => self::IS_READY_TO_PROCESS,
-                    'BEANSTALK_JOB_ID' => $beanstalkJobId
-                        ], 'OLROLL=:OLROLL', [':OLROLL' => $olroll]);
+                    'is_processed' => self::IS_READY_TO_PROCESS,
+                    'beanstalk_job_id' => $beanstalkJobId
+                        ], 'id=:id', [':id' => $olroll]);
             }
         }
         catch (\Exception $ex) {
@@ -145,9 +154,9 @@ class ResultBasket extends BaseResultBasket
         $resultBasketColumns = array_keys($this->attributes);
         $tableColumns = $table->getColumns();
         foreach (array_keys($tableColumns) as $column) {
-            $columns[] = strtoupper($column);
+            $columns[] = strtolower($column);
         }
-               
+            
         $i = 0;
         $list = [];
         while ($record = $table->nextRecord()) {
@@ -157,11 +166,12 @@ class ResultBasket extends BaseResultBasket
                 $list[$i][$cols] = NULL;
             }
 
+            $list[$i]['result_stats_id'] =  $resultStatsId;
             foreach ($columns as $column) {
                 //Avoid extra column in uploaded file
                 if (\yii\helpers\ArrayHelper::isIn($column, $resultBasketColumns)) {
                     $list[$i][$column] = (string) $record->{strtolower($column)};
-                }
+                } 
             }
             $i++;
         }
@@ -174,15 +184,23 @@ class ResultBasket extends BaseResultBasket
                     Yii::$app->db->createCommand()->batchInsert(self::tableName(), $resultBasketColumns, $record)->execute();
                 }
                 catch (\Exception $ex) {
-                    print_r($ex->getMessage());die;
-                    Yii::error('RESULT BASKET ERROR - ' . $ex->getMessage());
+                    print_r($ex->getMessage());
+                    die;
+                    Yii::error('PROCESS RESULT BASKET ERROR - ' . $ex->getMessage());
                 }
             }
 
-            ResultStats::updateAll(['total' => count($records)], 'id=:id', [':id' => $resultStats['id']]);
             $transaction->commit();
+
+            //Find total Record Against this file
+            $totalRecord = ResultBasket::findByParams([
+                        'resultStatsId' => $resultStatsId,
+                        'countOnly' => true
+            ]);
+            
+            ResultStats::updateAll(['total' => $totalRecord], 'id=:id', [':id' => $resultStatsId]);
         }
-        
+
         @unlink($imgAbsoluteLocalPath); // remove file
 
         return true;
@@ -207,14 +225,13 @@ class ResultBasket extends BaseResultBasket
 
         foreach ($resultData as $resultId) {
 
-            $resultBasket = ResultBasket::findByEnrollment($resultId);
+            $resultBasket = ResultBasket::findById($resultId);
             if (empty($resultBasket)) {
-                //Failed Record
                 $this->updateRetryFailedResult($resultId, 'Record not found.');
                 continue;
             }
 
-            if (!ArrayHelper::isIn($resultBasket['OLAI_N'], $studyCenterCodeList)) {
+            if (!ArrayHelper::isIn($resultBasket['aino'], $studyCenterCodeList)) {
                // $this->updateRetryFailedResult($resultId, "Study center({$resultBasket['OLAI_N']}) not found.");
                 //continue;
             }
@@ -224,8 +241,8 @@ class ResultBasket extends BaseResultBasket
             }
 
             $regionalCode = null;
-            if (!empty($resultBasket['REGION'])) {
-                $regional = substr($resultBasket['REGION'], 3);
+            if (!empty($resultBasket['region'])) {
+                $regional = substr($resultBasket['region'], 3);
                 $regionalCode = '1' . $regional;
 
                 if (!ArrayHelper::isIn($regionalCode, $regionalCodeList)) {
@@ -235,9 +252,9 @@ class ResultBasket extends BaseResultBasket
             }
 
             $examYear = null;
-            if (!empty($resultBasket['EX_YR'])) {
-                $examYearArr = explode('-', $resultBasket['EX_YR']);
-                $examYear = $examYearArr[1];
+            if (!empty($resultBasket['ex_yr'])) {
+                $examYearArr = explode('-', $resultBasket['ex_yr']);
+                $examYear = trim($examYearArr[1]);
             }
 
             $examMonth = null;
@@ -246,18 +263,18 @@ class ResultBasket extends BaseResultBasket
             }
 
             $loadData = [
-                'enrollment_no' => $resultBasket['OLROLL'],
-                'student_name' => $resultBasket['NAME'],
-                'father_name' => $resultBasket['FNAME'],
-                'mother_name' => $resultBasket['MNAME'],
+                'enrollment_no' => $resultBasket['olroll'],
+                'student_name' => $resultBasket['name'],
+                'father_name' => $resultBasket['fname'],
+                'mother_name' => $resultBasket['mname'],
                 'date_of_birth' => $resultBasket['BDATE'],
                 'regional_code' => $regionalCode,
                 'exam_center_code' => $resultBasket['OLCENT'],
-                'study_center_code' => $resultBasket['OLAI_N'],
+                'study_center_code' => $resultBasket['aino'],
                 'result' => self::getResultFlag($resultBasket['OLTRES']),
                 'exam_year' => $examYear,
                 'exam_month' => $examMonth,
-                'penalty_tag' => Result::getPenalitytMapping($resultBasket['PTAG']),
+                'penalty_tag' => Result::getPenalitytMapping($resultBasket['oltag']),
                 'is_improvement' => ($resultBasket['OLIND'] === 'I') ? Result::IS_IMPROVEMENT_YES : Result::IS_IMPROVEMENT_NO
             ];
             
@@ -402,21 +419,21 @@ class ResultBasket extends BaseResultBasket
 
     public function updateProcessedResult($id)
     {
-        self::updateAll(['IS_PROCESSED' => self::IS_PROCESSED], 'OLROLL=:OLROLL', [':OLROLL' => $id]);
+        self::updateAll(['is_processed' => self::IS_PROCESSED], 'olroll=:olroll', [':olroll' => $id]);
     }
 
     public function updateFailedResult($id, $message = NULL)
     {
         self::updateAll([
-            'IS_PROCESSED' => self::IS_PROCESSED_FAILED,
-            'PROS_ERROR' => $message], 'OLROLL=:OLROLL', [':OLROLL' => $id]);
+            'is_processed' => self::IS_PROCESSED_FAILED,
+            'pros_error' => $message], 'olroll=:olroll', [':olroll' => $id]);
     }
 
     public function updateRetryFailedResult($id, $message = NULL)
     {
         self::updateAll([
-            'IS_PROCESSED' => self::RETRY_IS_PROCESSED_FAILED,
-            'PROS_ERROR' => $message], 'OLROLL=:OLROLL', [':OLROLL' => $id]);
+            'is_processed' => self::RETRY_IS_PROCESSED_FAILED,
+            'pros_error' => $message], 'olroll=:olroll', [':olroll' => $id]);
     }
     
     public function updateStudentResult($enrollment, $result)

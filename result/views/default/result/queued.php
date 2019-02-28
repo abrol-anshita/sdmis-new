@@ -12,7 +12,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                 <div class="col-md-12 col-sm-12 col-xs-12">
                     <?= $this->render('@frontend/views/layouts/partials/flash-message.php') ?>
                     <section class="widget__wrapper">
-                        <div class="table__structure table__structure-scrollable">
+                        <div class="table__structure">
                             <div class="table__structure__head">
                                 <div class="section-head">
                                     <div class="section-head--title"><?= $this->title?></div>
@@ -20,7 +20,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         <div class="section-head__optionSets--filter" style="flex: none;">Search <i class="icon fa fa-angle-down"></i></div>
                                     </div>
                                 </div>
-                                 
+                                 <?= $this->render('partials/_search-form.php', ['model' => $searchModel]); ?>
                             </div>
                             <?php
                             $gridView = GridView::begin([
@@ -40,35 +40,38 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 'columns' => [
                                     ['class' => 'yii\grid\SerialColumn'],
                                     [
-                                        'attribute' => 'OLROLL',
+                                        'attribute' => 'olroll',
                                         'label' => 'ENROLL',
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
-                                        'attribute' => 'NAME',
+                                        'attribute' => 'name',
                                         'label' => 'NAME',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
-                                        'attribute' => 'IS_PROCESSED',
+                                        'attribute' => 'is_processed',
                                         'label' => 'PROCESSED',
                                         'format' => 'raw',
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($model) {
-                                            if($model->IS_PROCESSED == common\models\ResultBasket::IS_PROCESSED_FAILED) {
-                                                return "<span class='badge badge-danger'><span class='title'>Failed</span></span>";
+                                            if($model->is_processed == common\models\ResultBasket::IS_PROCESSED_FAILED) {
+                                                return "<span class='badge badge-danger'><span class='Failed'>Failed</span></span>";
                                             }
-                                            if($model->IS_PROCESSED == common\models\ResultBasket::IS_READY_TO_PROCESS) {
-                                                return "<span class='badge badge-warning'><span class='title'>Queued</span></span>";
+                                            if($model->is_processed == common\models\ResultBasket::IS_READY_TO_PROCESS) {
+                                                return "<span class='badge badge-warning'><span class='Queued'>Queued</span></span>";
                                             }
-                                            if($model->IS_PROCESSED == common\models\ResultBasket::IS_PROCESSED) {
-                                                return "<span class='badge badge-success'><span class='title'>Success</span></span>";
+                                            if($model->is_processed == common\models\ResultBasket::IS_PROCESSED) {
+                                                return "<span class='badge badge-success'><span class='Success'>Success</span></span>";
+                                            }
+                                            if($model->is_processed == common\models\ResultBasket::IS_NOT_PROCESS) {
+                                                return "<span class='badge badge-info'><span class='Pending'>Pending</span></span>";
                                             }
                                         }
                                     ],
                                     [
-                                        'attribute' => 'PROS_ERROR',
+                                        'attribute' => 'pros_error',
                                         'label' => 'ERROR',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
