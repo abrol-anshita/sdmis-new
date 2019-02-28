@@ -1,0 +1,134 @@
+<?php
+
+use yii\helpers\Html;
+use yii\grid\GridView;
+use \yii\helpers\Url;
+
+$this->title = 'Student TMA Manager';
+$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+$params['selectCols'] = array('id', 'guid');
+$actionUrl = '';
+Yii::$app->session->set('summaryUrl', Url::current([], TRUE));
+Yii::$app->session->set('backUrl', Url::current([], TRUE));
+
+?>
+<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
+<div class="page-main-content">
+    <section class="container" >
+        <div class="content-wrap">
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <?= $this->render('/layouts/partials/flash-message.php') ?>
+                    <section class="widget__wrapper">
+                        <div class="table__structure table__structure-scrollable">
+                            <div class="table__structure__head">
+                                <div class="section-head">
+                                    <div class="section-head--title"><?= $this->title?></div>
+                                    <div class="section-head__optionSets">
+                                        <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
+                                    </div>
+                                </div>
+                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+                            </div>
+                            <?php
+                            $gridView = GridView::begin([
+                                'tableOptions' => [
+                                    'class' => 'table'
+                                ],
+                                'dataProvider' => $dataProvider,
+                                'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
+                                'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                                'filterSelector' => "input[name='ListTypeSearch[name]'],input[name='ListTypeSearch[type]']",
+                                'emptyTextOptions' => ['class' => 'empty text-center'],
+                                'pager' => [
+                                    'prevPageLabel' => 'Previous',
+                                    'nextPageLabel' => 'Next',
+                                ],
+                                'columns' => [
+                                    [
+                                        'class' => 'yii\grid\SerialColumn',
+                                    ],
+                                      
+                                     
+                                    [
+                                        'attribute' => 'course_code',
+                                        'label' => 'Course Code', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($data) {
+                                            return (isset($data->student->courseCode->name)) ? $data->student->courseCode->name : '';
+                                        }
+                                    ],
+                                    [
+                                        'attribute' => 'enrollment_no',
+                                        'label' => 'Enrollment No', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($data) {
+                                            return (isset($data->student->enrollment_no)) ? $data->student->enrollment_no : '';
+                                        }
+                                    ], 
+                                    [
+                                        'attribute' => 'name',
+                                        'label' => 'Student Name', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($data) {
+                                            return (isset($data->student->name)) ? $data->student->name : '';
+                                        }
+                                    ], 
+                                    [
+                                        'attribute' => 'subject_name',
+                                        'label' => 'Subject Name', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($data) {
+                                            return (isset($data->subjectCode->name)) ? $data->subjectCode->name : '';
+                                        }
+                                    ], 
+                                    [
+                                        'attribute' => 'subject_code',
+                                        'label' => 'Subject Code', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($data) {
+                                            return (isset($data->subject_code)) ? $data->subject_code : '';
+                                        }
+                                    ],
+                                    [
+                                        'attribute' => 'marks',
+                                        'format' => 'raw',
+                                        'value' => function ($data) {
+                                            return '<div class="form-group  field-registrationform-name required"> 
+                                                        <input type="text" class="tmaMarks form-control is__form__field text-uppercase" name="" placeholder="Marks" aria-required="true"> 
+                                                    </div>';
+                                        }
+                                    ],
+                                    
+                                    [
+                                        'header' => 'Action',
+                                        'class' => 'yii\grid\ActionColumn',
+                                        'template' => '',
+                                         'buttons' => [
+
+                                        ],
+                                        'headerOptions' => [
+                                            'width' => '15%',
+                                            'class' => 'scrolling__element head'
+                                        ],
+                                        'contentOptions' => [
+                                            'class' => 'scrolling__element'
+                                        ]
+                                    ],
+                                ],
+                            ]);
+
+                            $gridView->end();
+                            ?>
+                        </div>
+                    </section>
+                </div> 
+            </div>
+        </div>
+    </section>
+</div>
