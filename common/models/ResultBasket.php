@@ -286,7 +286,7 @@ class ResultBasket extends BaseResultBasket
         for ($i = 1; $i <= 7; $i++) {
             try {
 
-                $subjectCode = "OLSUB$i";
+                $subjectCode = "olsub$i";
                 $model = ResultSubject::findBySubjectCode($subjectCode, [
                             'resultId' => $resultId
                 ]);
@@ -296,11 +296,11 @@ class ResultBasket extends BaseResultBasket
                 }
 
                 $model->subject_code = $resultBasket[$subjectCode];
-                $model->theory_marks = $resultBasket["TH$i"];
-                $model->practical_marks = $resultBasket["PR$i"];
-                $model->tma_marks = $resultBasket["TMA$i"];
-                $model->total_marks = $resultBasket["OLTOT$i"];
-                $model->is_result = self::subjectResultFlag($resultBasket["OLRES$i"]);
+                $model->theory_marks = $resultBasket["olmr1$i"];
+                $model->tma_marks = $resultBasket["olmr2$i"];
+                $model->practical_marks = $resultBasket["olmr3$i"];
+                $model->total_marks = $resultBasket["oltot$i"];
+                $model->is_result = self::subjectResultFlag($resultBasket["olres$i"]);
                 if (!$model->save(true)) {
                     \Yii::error('Processed Result Subject Error - ' . $model->errors);
                 }
@@ -341,14 +341,14 @@ class ResultBasket extends BaseResultBasket
                 $this->updateRetryFailedResult($resultId, "Study center({$resultBasket['OLAI_N']}) not found.");
                 continue;
             }
-            if (!ArrayHelper::isIn($resultBasket['OLCENT'], $examCenterCodeList)) {
-                $this->updateRetryFailedResult($resultId, "Exam center({$resultBasket['OLCENT']}) not found.");
+            if (!ArrayHelper::isIn($resultBasket['olcent'], $examCenterCodeList)) {
+                $this->updateRetryFailedResult($resultId, "Exam center({$resultBasket['olcent']}) not found.");
                 continue;
             }
 
             $regionalCode = null;
-            if (!empty($resultBasket['REGION'])) {
-                $regional = substr($resultBasket['REGION'], 3);
+            if (!empty($resultBasket['region'])) {
+                $regional = substr($resultBasket['region'], 3);
                 $regionalCode = '1' . $regional;
 
                 if (!ArrayHelper::isIn($regionalCode, $regionalCodeList)) {
