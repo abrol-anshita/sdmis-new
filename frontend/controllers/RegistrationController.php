@@ -14,6 +14,7 @@ use common\models\BlockDate;
 use common\models\StudentFee;
 use common\models\StudentExamSubject;
 use common\models\ExamBlockDate;
+use common\models\StudentSubject;
 
 /**
  * Description of RegistrationController
@@ -836,14 +837,14 @@ class RegistrationController extends AppController {
                 'message' => 'You can not select this date'
             ];
         }
-        $model = new \common\models\ExamOnDemand;
-        $model->exam_center_code = $postData['centerId'];
-        $model->subject_code = $postData['subjectCode'];
-        $model->student_id = $this->studentId;
-        $model->proposed_date = $proposeDate;
-        $model->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode();
-        $model->block_code = \common\models\Block::getActiveBlock($this->_studentModel->stream_code);
-        if ($model->save()) {
+        $params = [
+            'studentId' => $this->studentId,
+            'examCenterCode' => $postData['centerId'],
+            'subjectCode' => $postData['subjectCode'],
+            'proposeDate' => $proposeDate,
+        ];
+        $isSaved = (new \common\models\ExamOnDemand)->saveRecord($params);
+        if ($isSaved) {
             return [
                 'status' => 1,
                 'message' => 'subject saved !!'
@@ -867,7 +868,13 @@ class RegistrationController extends AppController {
                     'studentId' => $this->studentId,
                     'resultFormat' => 'object'
         ]);
+        $studentId = $model->student_id;
+        $params = [
+           'subjectCode' =>  $model->subject_code,
+            'resultStatus' => StudentSubject::IS_ELIGIBLE_FOR_CHANGE
+        ];
         if (!empty($model) && $model->delete()) {
+            StudentSubject::changeResultStatus($studentId, $params);
             return [
                 'status' => 1,
                 'message' => 'subject Removed !!'

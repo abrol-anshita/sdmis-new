@@ -327,6 +327,20 @@ class StudentSubject extends BaseStudentSubject
         }
     }
     
+    public static function changeResultStatus($studentId, $params)
+    {
+        $queryParams = [
+            'resultCount' => ModelCache::RETURN_ONE,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'subjectCode' => $params['subjectCode']
+        ];
+        $studentSubject = \common\models\StudentSubject::findByStudentId($studentId, $queryParams);
+        if(!empty($studentSubject) && $studentSubject->result != self::IS_RESULT_PASS){
+            $studentSubject->result = $params['resultStatus'];
+            $studentSubject->save(true, ['result']);
+        }
+    }
+    
     public static function saveData($studentId, $params = [])
     {
         $queryParams = [
