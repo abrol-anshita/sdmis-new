@@ -166,6 +166,7 @@ $this->title = 'Dashboard'
                                             </div>
                                             <div class="counters__wrapper__main--tile__action">
                                                 <ul>
+                                                    <li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheet_all_over_india_april_2019.pdf" target="_blank"><strong>Date Sheet<span class="new--highlighterV2">New</span></strong></a></li>
                                                     <?php if(StudentExamSubject::hasPaymentAccess($studentModel->id) 
                                                             && StudentExamSubject::checkExamSubjects($studentModel->id)): ?>
                                                         <li><a href="<?= Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid])?>"><strong>Pay Exam Fee<span class="new--highlighterV2">New</span></strong></a></li>
