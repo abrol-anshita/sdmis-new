@@ -509,6 +509,7 @@ class ExamOnDemand extends BaseExamOnDemand {
             if(!$model->save()) {
                 throw new \components\exceptions\AppException(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
+            StudentSubject::updateOnExamFee($model->student_id, $model->subject_code);
         }
         catch (\Exception $ex) {
             throw $ex;
