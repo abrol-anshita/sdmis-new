@@ -256,7 +256,7 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['courseCode'])) {
             $modelAQ->andWhere($tableName . '.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
         }
-        
+
         if (isset($params['parentChildId'])) {
             $modelAQ->andWhere($tableName . '.parent_child_id =:parentChildId', [':parentChildId' => $params['parentChildId']]);
         }
@@ -391,7 +391,7 @@ class Student extends BaseStudent implements IdentityInterface
             if (isset($params['joinSubject'])) {
                 $modelAQ->{$params['joinStudentSubject']}('subject', 'student_subject.subject_code = subject.code');
             }
-            
+
             if (isset($params['subjectCode'])) {
                 $modelAQ->andWhere('student_subject.subject_code = :subjectCode', [':subjectCode' => $params['subjectCode']]);
             }
@@ -416,7 +416,7 @@ class Student extends BaseStudent implements IdentityInterface
     {
         return Student::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
     }
-    
+
     public static function findByParentChildId($parentChildId, $params = [])
     {
         return Student::findByParams(\yii\helpers\ArrayHelper::merge(['parentChildId' => $parentChildId], $params));
@@ -1235,11 +1235,11 @@ class Student extends BaseStudent implements IdentityInterface
         if ($studentModel == NULL) {
             return FALSE;
         }
-        
+
         if (!empty($studentModel->reference_no)) {
             return FALSE;
         }
-        
+
         $regional = $studentModel->regional_code;
         if (empty($regional)) {
             throw new \components\exceptions\AppException('Sorry, You are unable to generate reference number due to invalid or missing regional center.');
@@ -1495,7 +1495,7 @@ class Student extends BaseStudent implements IdentityInterface
             $data['student_exam_subject'] = \yii\helpers\ArrayHelper::toArray($studentExamSubjects);
             \common\models\StudentExamSubject::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
-        
+
         $studentRecheckSubjects = \common\models\StudentRecheckSubject::findByStudentId($model->id, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                     'resultCount' => 'all'
@@ -1505,7 +1505,7 @@ class Student extends BaseStudent implements IdentityInterface
             $data['student_recheck_subject'] = \yii\helpers\ArrayHelper::toArray($studentRecheckSubjects);
             \common\models\StudentRecheckSubject::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
-        
+
         $studentEservice = \common\models\StudentEservice::findByStudentId($model->id, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                     'resultCount' => 'all'
@@ -1515,7 +1515,7 @@ class Student extends BaseStudent implements IdentityInterface
             $data['student_eservice'] = \yii\helpers\ArrayHelper::toArray($studentEservice);
             \common\models\StudentEservice::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
-        
+
         return $data;
     }
 
@@ -2139,8 +2139,8 @@ class Student extends BaseStudent implements IdentityInterface
             $data['message'] = 'You have already registered in senior secondary.';
         }
         $childStudent = self::findByParentChildId($studentId);
-        if(!empty($childStudent)){
-            $data['message'] = 'You have already registered in senior secondary. with student email -'.$childStudent['email'];
+        if (!empty($childStudent)) {
+            $data['message'] = 'You have already registered in senior secondary. with student email -' . $childStudent['email'];
         }
         if (!in_array($studentModel['application_status'], [
                     Student::APPLICATION_STATUS_APPROVED,
@@ -2158,7 +2158,7 @@ class Student extends BaseStudent implements IdentityInterface
         }
         return $data;
     }
-    
+
     public static function isChangeAllowed($studentId)
     {
         $studentModel = self::findById($studentId);
@@ -2167,6 +2167,9 @@ class Student extends BaseStudent implements IdentityInterface
             'message' => '',
         ];
         if ($studentModel['stream_code'] != Stream::STREAM_1CODE || $studentModel['block_code'] != Block::BLOCK_1CODE) {
+            $data['message'] = 'You are not allowed to change block.';
+        }
+        if ($studentModel['existing_learner'] == Student::IS_EXISTING_LEARNER_YES) {
             $data['message'] = 'You are not allowed to change block.';
         }
         if (in_array($studentModel['application_status'], [
@@ -2180,22 +2183,22 @@ class Student extends BaseStudent implements IdentityInterface
         }
         return $data;
     }
-    
+
     public static function changeStudentData($studentId, $params = [])
     {
         $studentModel = self::findById($studentId, [
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-        
-        if($params['eserviceId'] == Eservice::CHANGE_BLOCK){
+
+        if ($params['eserviceId'] == Eservice::CHANGE_BLOCK) {
             $studentModel->block_code = $params['updatedDetails'];
-            if($studentModel->pay_status == self::PAY_STATUS_PAID){
+            if ($studentModel->pay_status == self::PAY_STATUS_PAID) {
                 $studentModel->reference_no = NULL;
             }
-            
+
             $studentModel->save(true);
-            
-            if($studentModel->pay_status == self::PAY_STATUS_PAID && empty($studentModel->reference_no)){
+
+            if ($studentModel->pay_status == self::PAY_STATUS_PAID && empty($studentModel->reference_no)) {
                 self::generateReferenceNumber($studentId);
             }
         }

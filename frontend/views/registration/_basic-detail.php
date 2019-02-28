@@ -220,7 +220,7 @@ $form = ActiveForm::begin([
                                                     <?=
                                                             $form->field($model, 'permanent_state', [
                                                                 'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                                                                'options' => ['class' => 'form-group disabled'],
+                                                                'options' => ['class' => 'form-group'],
                                                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                             ->dropDownList(\common\models\location\State::getStateDropdown([
                                                                         'isPermanent' => 1
