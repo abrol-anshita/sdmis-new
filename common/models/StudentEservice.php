@@ -205,7 +205,20 @@ class StudentEservice extends BaseStudentEservice
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
             'subjectCode' => $model->previous_details
         ];
-        $studentSubject = \common\models\StudentSubject::findByStudentId($studentId, $params);
+        
+        if($model->comments == StudentSubject::IS_RESULT_PASS){
+            throw new \components\exceptions\AppException("Not Eligible, Already passed the subject!!", 403);
+        }
+        
+        if($model->comments == StudentSubject::IS_ATTEMPTED){
+            throw new \components\exceptions\AppException("Not Eligible, Applied for Exam!!", 403);
+        }
+        
+        if($model->comments == StudentSubject::IS_BLOCKED){
+            throw new \components\exceptions\AppException("Not Eligible, Result Withheld!!", 403);
+        }
+        
+        $studentSubject = StudentSubject::findByStudentId($studentId, $params);
         if($studentSubject->result == StudentSubject::IS_RESULT_PASS || $studentSubject->result == StudentSubject::IS_ATTEMPTED){
              throw new \components\exceptions\AppException("Not Eligible for change of Subject!!", 403);
         }
