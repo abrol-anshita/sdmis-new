@@ -232,11 +232,11 @@ class ResultBasket extends BaseResultBasket
             }
 
             if (!ArrayHelper::isIn($resultBasket['aino'], $studyCenterCodeList)) {
-               // $this->updateRetryFailedResult($resultId, "Study center({$resultBasket['OLAI_N']}) not found.");
+               // $this->updateRetryFailedResult($resultId, "Study center({$resultBasket['aino']}) not found.");
                 //continue;
             }
-            if (!ArrayHelper::isIn($resultBasket['OLCENT'], $examCenterCodeList)) {
-                //$this->updateRetryFailedResult($resultId, "Exam center({$resultBasket['OLCENT']}) not found.");
+            if (!ArrayHelper::isIn($resultBasket['olcent'], $examCenterCodeList)) {
+                //$this->updateRetryFailedResult($resultId, "Exam center({$resultBasket['olcent']}) not found.");
                // continue;
             }
 
@@ -258,8 +258,8 @@ class ResultBasket extends BaseResultBasket
             }
 
             $examMonth = null;
-            if (!empty($resultBasket['ODE_MONTH'])) {
-                $examMonth = isset($examMonthCodes[$resultBasket['ODE_MONTH']]) ? $examMonthCodes[$resultBasket['ODE_MONTH']] : null;
+            if (!empty($resultBasket['ode_month'])) {
+                $examMonth = isset($examMonthCodes[$resultBasket['ode_month']]) ? $examMonthCodes[$resultBasket['ode_month']] : null;
             }
 
             $loadData = [
@@ -267,15 +267,15 @@ class ResultBasket extends BaseResultBasket
                 'student_name' => $resultBasket['name'],
                 'father_name' => $resultBasket['fname'],
                 'mother_name' => $resultBasket['mname'],
-                'date_of_birth' => $resultBasket['BDATE'],
+                'date_of_birth' => $resultBasket['bdate'],
                 'regional_code' => $regionalCode,
-                'exam_center_code' => $resultBasket['OLCENT'],
+                'exam_center_code' => $resultBasket['olcent'],
                 'study_center_code' => $resultBasket['aino'],
-                'result' => self::getResultFlag($resultBasket['OLTRES']),
+                'result' => self::getResultFlag($resultBasket['oltres']),
                 'exam_year' => $examYear,
                 'exam_month' => $examMonth,
                 'penalty_tag' => Result::getPenalitytMapping($resultBasket['oltag']),
-                'is_improvement' => ($resultBasket['OLIND'] === 'I') ? Result::IS_IMPROVEMENT_YES : Result::IS_IMPROVEMENT_NO
+                'is_improvement' => ($resultBasket['olind'] === 'I') ? Result::IS_IMPROVEMENT_YES : Result::IS_IMPROVEMENT_NO
             ];
             
             //Pick Record & insert into result table
