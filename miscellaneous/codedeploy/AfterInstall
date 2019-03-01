@@ -52,6 +52,9 @@ mkdir -p \
 mkdir -p \
     result/web/uploads
 
+mkdir -p \
+    result/web/uploads/temp
+
 #Frontend Folder Permissions
 chown apache \
     console/runtime \
@@ -63,7 +66,7 @@ chown apache \
 
 #Result folder permissions
 chown apache \
-    result/runtime result/web/assets result/web/uploads
+    result/runtime result/web/assets result/web/uploads result/web/uploads/temp
 
 echo "END: Create Directories & fix permissions:" `date +'%H:%M:%S'`
 
