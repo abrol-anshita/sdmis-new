@@ -230,12 +230,12 @@ class ResultBasket extends BaseResultBasket
             }
 
             if (!ArrayHelper::isIn($resultBasket['aino'], $studyCenterCodeList)) {
-               // $this->updateRetryFailedResult($resultId, "Study center({$resultBasket['aino']}) not found.");
-                //continue;
+                $this->updateRetryFailedResult($resultId, "Study center({$resultBasket['aino']}) not found.");
+                continue;
             }
             if (!ArrayHelper::isIn($resultBasket['olcent'], $examCenterCodeList)) {
-                //$this->updateRetryFailedResult($resultId, "Exam center({$resultBasket['olcent']}) not found.");
-               // continue;
+                $this->updateRetryFailedResult($resultId, "Exam center({$resultBasket['olcent']}) not found.");
+                continue;
             }
 
             $regionalCode = null;
