@@ -192,6 +192,15 @@ $this->registerJs('CommonStudentController.listing();');
                                     }
                                 ],
                                 [
+                                    'attribute' => 'is_special_category',
+                                    'label' => 'Admission Type',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        return Student::getSpecialCategory($model);
+                                    }
+                                ],
+                                [
                                     'attribute' => 'reference_no',
                                     'label' => 'Reference No',
                                     'filter' => false,
