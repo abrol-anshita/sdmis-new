@@ -39,7 +39,7 @@ class ResultBasket extends BaseResultBasket
         }
 
         if (isset($params['isProcessed'])) {
-            $modelAQ->andWhere(self::tableName() . '.is_processed =:isProcessed', [':isProcessed' => $params['isProcessed']]);
+            $modelAQ->andWhere(self::tableName() . '.is_processed =:isProcessed OR is_processed IS NULL', [':isProcessed' => $params['isProcessed']]);
         }
         
         if (isset($params['resultStatsId'])) {
