@@ -7,90 +7,139 @@ use Yii;
 /**
  * This is the model class for table "result_basket".
  *
- * @property string $OLROLL9
- * @property string $OLROLL
- * @property string $OLSUB1
- * @property string $SUBNAME1
- * @property string $TH1
- * @property string $PR1
- * @property string $TMA1
- * @property string $OLTOT1
- * @property string $OLRES1
- * @property string $OLSUB2
- * @property string $SUBNAME2
- * @property string $TH2
- * @property string $PR2
- * @property string $TMA2
- * @property string $OLTOT2
- * @property string $OLRES2
- * @property string $OLSUB3
- * @property string $SUBNAME3
- * @property string $TH3
- * @property string $PR3
- * @property string $TMA3
- * @property string $OLTOT3
- * @property string $OLRES3
- * @property string $OLSUB4
- * @property string $SUBNAME4
- * @property string $TH4
- * @property string $PR4
- * @property string $TMA4
- * @property string $OLTOT4
- * @property string $OLRES4
- * @property string $OLSUB5
- * @property string $SUBNAME5
- * @property string $TH5
- * @property string $PR5
- * @property string $TMA5
- * @property string $OLTOT5
- * @property string $OLRES5
- * @property string $OLSUB6
- * @property string $SUBNAME6
- * @property string $TH6
- * @property string $PR6
- * @property string $TMA6
- * @property string $OLTOT6
- * @property string $OLRES6
- * @property string $OLSUB7
- * @property string $SUBNAME7
- * @property string $TH7
- * @property string $PR7
- * @property string $TMA7
- * @property string $OLTOT7
- * @property string $OLRES7
- * @property string $OLTRES
- * @property string $OLIND
- * @property string $OL
- * @property string $OLCENT
- * @property string $OLAI
- * @property string $OLAI_N
- * @property string $EX_YR
- * @property string $ODE_MONTH
- * @property string $STNAME
- * @property string $NAME
- * @property string $FNAME
- * @property string $MNAME
- * @property string $REGION
- * @property string $PTAG
- * @property string $R
- * @property string $OLDRES
- * @property string $DSUB1
- * @property string $DSUB2
- * @property string $DSUB3
- * @property string $PENL
- * @property string $OLTAG
- * @property string $TRADE
- * @property string $PEN
- * @property string $BDATE
- * @property string $BDATE1
- * @property string $BDATE2
- * @property int $IS_PROCESSED
- * @property int $BEANSTALK_JOB_ID
- * @property string $PROS_ERROR
- * @property int $RESULT_STATS_ID
+ * @property int $id
+ * @property string $yr
+ * @property string $stream
+ * @property string $olrolo
+ * @property string $olroll11
+ * @property string $olroll
+ * @property string $olsub1
+ * @property string $olach1
+ * @property string $olmr11
+ * @property double $mod11
+ * @property string $olmr21
+ * @property double $mod21
+ * @property string $olmr31
+ * @property double $mod31
+ * @property double $oltot1
+ * @property string $olres1
+ * @property string $od1
+ * @property double $olsub2
+ * @property string $olach2
+ * @property string $olmr12
+ * @property double $mod12
+ * @property string $olmr22
+ * @property double $mod22
+ * @property string $olmr32
+ * @property double $mod32
+ * @property double $oltot2
+ * @property string $olres2
+ * @property string $od2
+ * @property double $olsub3
+ * @property string $olach3
+ * @property string $olmr13
+ * @property double $mod13
+ * @property string $olmr23
+ * @property double $mod23
+ * @property string $olmr33
+ * @property double $mod33
+ * @property double $oltot3
+ * @property string $olres3
+ * @property string $od3
+ * @property double $olsub4
+ * @property string $olach4
+ * @property string $olmr14
+ * @property double $mod14
+ * @property string $olmr24
+ * @property double $mod24
+ * @property string $olmr34
+ * @property double $mod34
+ * @property double $oltot4
+ * @property string $olres4
+ * @property string $od4
+ * @property double $olsub5
+ * @property string $olach5
+ * @property string $olmr15
+ * @property double $mod15
+ * @property string $olmr25
+ * @property double $mod25
+ * @property string $olmr35
+ * @property double $mod35
+ * @property double $oltot5
+ * @property string $olres5
+ * @property string $od5
+ * @property double $olsub6
+ * @property string $olach6
+ * @property string $olmr16
+ * @property string $mod16
+ * @property string $olmr26
+ * @property string $mod26
+ * @property string $olmr36
+ * @property double $mod36
+ * @property double $oltot6
+ * @property string $olres6
+ * @property string $od6
+ * @property double $olsub7
+ * @property string $olach7
+ * @property string $olmr17
+ * @property double $mod17
+ * @property string $olmr27
+ * @property double $mod27
+ * @property string $olmr37
+ * @property double $mod37
+ * @property double $oltot7
+ * @property string $olres7
+ * @property string $od7
+ * @property double $olgrtt
+ * @property string $oltres
+ * @property string $olind
+ * @property string $oltag
+ * @property string $olenrl
+ * @property double $olcent
+ * @property string $ex_yr
+ * @property string $ode_month
+ * @property string $region
+ * @property string $regname
+ * @property string $name
+ * @property string $fname
+ * @property string $mname
+ * @property string $gname
+ * @property string $dtob
+ * @property string $dele
+ * @property string $c1
+ * @property string $c2
+ * @property string $c3
+ * @property string $c4
+ * @property string $c5
+ * @property string $fl_no1
+ * @property string $fl_no2
+ * @property string $cr_type1
+ * @property string $cr_type2
+ * @property string $cr_type3
+ * @property string $cr_type4
+ * @property string $cr_type5
+ * @property string $crno
+ * @property string $aino
+ * @property string $rw
+ * @property string $remarks
+ * @property string $penl
+ * @property string $bdate
+ * @property string $trade
+ * @property string $olmr41
+ * @property string $olmr42
+ * @property string $olmr43
+ * @property string $olmr44
+ * @property string $olmr45
+ * @property string $olmr46
+ * @property string $olmr47
+ * @property string $st_name
+ * @property int $is_processed
+ * @property int $beanstalk_job_id
+ * @property string $pros_error
+ * @property int $result_stats_id
  *
- * @property BeanstalkJob $bEANSTALKJOB
- * @property ResultStats $rESULTSTATS
+ * @property BeanstalkJob $beanstalkJob
+ * @property ResultStats $resultStats
  */
 class ResultBasket extends \yii\db\ActiveRecord
 {
@@ -108,23 +157,26 @@ class ResultBasket extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['IS_PROCESSED', 'BEANSTALK_JOB_ID', 'RESULT_STATS_ID'], 'integer'],
-            [['PROS_ERROR'], 'string'],
-            [['OLROLL9'], 'string', 'max' => 11],
-            [['OLROLL', 'SUBNAME1', 'SUBNAME2', 'SUBNAME3', 'SUBNAME4', 'SUBNAME5', 'SUBNAME6', 'SUBNAME7'], 'string', 'max' => 20],
-            [['OLSUB1', 'TH1', 'PR1', 'TMA1', 'OLTOT1', 'OLSUB2', 'TH2', 'PR2', 'TMA2', 'OLTOT2', 'OLSUB3', 'TH3', 'PR3', 'TMA3', 'OLTOT3', 'OLSUB4', 'TH4', 'PR4', 'TMA4', 'OLTOT4', 'OLSUB5', 'TH5', 'PR5', 'TMA5', 'OLTOT5', 'OLSUB6', 'TH6', 'PR6', 'TMA6', 'OLTOT6', 'OLSUB7', 'TH7', 'PR7', 'TMA7', 'OLTOT7', 'DSUB1', 'DSUB2', 'DSUB3'], 'string', 'max' => 3],
-            [['OLRES1', 'OLRES2', 'OLRES3', 'OLRES4', 'OLRES5', 'OLRES6', 'OLRES7', 'OLTRES', 'OLAI'], 'string', 'max' => 4],
-            [['OLIND'], 'string', 'max' => 1],
-            [['OL', 'EX_YR', 'BDATE'], 'string', 'max' => 10],
-            [['OLCENT', 'REGION'], 'string', 'max' => 5],
-            [['OLAI_N'], 'string', 'max' => 6],
-            [['ODE_MONTH'], 'string', 'max' => 12],
-            [['STNAME', 'NAME', 'FNAME', 'MNAME'], 'string', 'max' => 30],
-            [['PTAG', 'R', 'OLDRES', 'PENL', 'OLTAG'], 'string', 'max' => 2],
-            [['TRADE', 'PEN', 'BDATE2'], 'string', 'max' => 100],
-            [['BDATE1'], 'string', 'max' => 8],
-            [['BEANSTALK_JOB_ID'], 'exist', 'skipOnError' => true, 'targetClass' => BeanstalkJob::className(), 'targetAttribute' => ['BEANSTALK_JOB_ID' => 'id']],
-            [['RESULT_STATS_ID'], 'exist', 'skipOnError' => true, 'targetClass' => ResultStats::className(), 'targetAttribute' => ['RESULT_STATS_ID' => 'id']],
+            [['olsub1', 'mod16', 'mod26', 'pros_error'], 'string'],
+            [['mod11', 'mod21', 'mod31', 'oltot1', 'olsub2', 'mod12', 'mod22', 'mod32', 'oltot2', 'olsub3', 'mod13', 'mod23', 'mod33', 'oltot3', 'olsub4', 'mod14', 'mod24', 'mod34', 'oltot4', 'olsub5', 'mod15', 'mod25', 'mod35', 'oltot5', 'olsub6', 'mod36', 'oltot6', 'olsub7', 'mod17', 'mod27', 'mod37', 'oltot7', 'olgrtt', 'olcent'], 'number'],
+            [['is_processed', 'beanstalk_job_id', 'result_stats_id'], 'integer'],
+            [['yr', 'olenrl'], 'string', 'max' => 10],
+            [['stream', 'st_name'], 'string', 'max' => 20],
+            [['olrolo'], 'string', 'max' => 9],
+            [['olroll11', 'ex_yr'], 'string', 'max' => 11],
+            [['olroll', 'ode_month', 'bdate'], 'string', 'max' => 12],
+            [['olach1', 'od1', 'olach2', 'od2', 'olach3', 'od3', 'olach4', 'od4', 'olach5', 'od5', 'olach6', 'od6', 'olach7', 'od7', 'olind', 'dele', 'c1', 'c2', 'c3', 'c4', 'c5'], 'string', 'max' => 1],
+            [['olmr11', 'olmr21', 'olmr31', 'olmr12', 'olmr22', 'olmr32', 'olmr13', 'olmr23', 'olmr33', 'olmr14', 'olmr24', 'olmr34', 'olmr15', 'olmr25', 'olmr35', 'olmr16', 'olmr26', 'olmr36', 'olmr17', 'olmr27', 'olmr37', 'cr_type1', 'cr_type2', 'cr_type3', 'cr_type4', 'olmr41', 'olmr42', 'olmr43', 'olmr44', 'olmr45', 'olmr46', 'olmr47'], 'string', 'max' => 3],
+            [['olres1', 'olres2', 'olres3', 'olres4', 'olres5', 'olres6', 'olres7', 'oltres', 'oltag', 'regname', 'rw', 'penl'], 'string', 'max' => 2],
+            [['region'], 'string', 'max' => 5],
+            [['name', 'fname'], 'string', 'max' => 35],
+            [['mname', 'gname'], 'string', 'max' => 30],
+            [['dtob', 'crno', 'aino'], 'string', 'max' => 6],
+            [['fl_no1', 'fl_no2', 'cr_type5'], 'string', 'max' => 8],
+            [['remarks'], 'string', 'max' => 45],
+            [['trade'], 'string', 'max' => 100],
+            [['beanstalk_job_id'], 'exist', 'skipOnError' => true, 'targetClass' => BeanstalkJob::className(), 'targetAttribute' => ['beanstalk_job_id' => 'id']],
+            [['result_stats_id'], 'exist', 'skipOnError' => true, 'targetClass' => ResultStats::className(), 'targetAttribute' => ['result_stats_id' => 'id']],
         ];
     }
 
@@ -134,103 +186,152 @@ class ResultBasket extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'OLROLL9' => Yii::t('app', 'Olroll9'),
-            'OLROLL' => Yii::t('app', 'Olroll'),
-            'OLSUB1' => Yii::t('app', 'Olsub1'),
-            'SUBNAME1' => Yii::t('app', 'Subname1'),
-            'TH1' => Yii::t('app', 'Th1'),
-            'PR1' => Yii::t('app', 'Pr1'),
-            'TMA1' => Yii::t('app', 'Tma1'),
-            'OLTOT1' => Yii::t('app', 'Oltot1'),
-            'OLRES1' => Yii::t('app', 'Olres1'),
-            'OLSUB2' => Yii::t('app', 'Olsub2'),
-            'SUBNAME2' => Yii::t('app', 'Subname2'),
-            'TH2' => Yii::t('app', 'Th2'),
-            'PR2' => Yii::t('app', 'Pr2'),
-            'TMA2' => Yii::t('app', 'Tma2'),
-            'OLTOT2' => Yii::t('app', 'Oltot2'),
-            'OLRES2' => Yii::t('app', 'Olres2'),
-            'OLSUB3' => Yii::t('app', 'Olsub3'),
-            'SUBNAME3' => Yii::t('app', 'Subname3'),
-            'TH3' => Yii::t('app', 'Th3'),
-            'PR3' => Yii::t('app', 'Pr3'),
-            'TMA3' => Yii::t('app', 'Tma3'),
-            'OLTOT3' => Yii::t('app', 'Oltot3'),
-            'OLRES3' => Yii::t('app', 'Olres3'),
-            'OLSUB4' => Yii::t('app', 'Olsub4'),
-            'SUBNAME4' => Yii::t('app', 'Subname4'),
-            'TH4' => Yii::t('app', 'Th4'),
-            'PR4' => Yii::t('app', 'Pr4'),
-            'TMA4' => Yii::t('app', 'Tma4'),
-            'OLTOT4' => Yii::t('app', 'Oltot4'),
-            'OLRES4' => Yii::t('app', 'Olres4'),
-            'OLSUB5' => Yii::t('app', 'Olsub5'),
-            'SUBNAME5' => Yii::t('app', 'Subname5'),
-            'TH5' => Yii::t('app', 'Th5'),
-            'PR5' => Yii::t('app', 'Pr5'),
-            'TMA5' => Yii::t('app', 'Tma5'),
-            'OLTOT5' => Yii::t('app', 'Oltot5'),
-            'OLRES5' => Yii::t('app', 'Olres5'),
-            'OLSUB6' => Yii::t('app', 'Olsub6'),
-            'SUBNAME6' => Yii::t('app', 'Subname6'),
-            'TH6' => Yii::t('app', 'Th6'),
-            'PR6' => Yii::t('app', 'Pr6'),
-            'TMA6' => Yii::t('app', 'Tma6'),
-            'OLTOT6' => Yii::t('app', 'Oltot6'),
-            'OLRES6' => Yii::t('app', 'Olres6'),
-            'OLSUB7' => Yii::t('app', 'Olsub7'),
-            'SUBNAME7' => Yii::t('app', 'Subname7'),
-            'TH7' => Yii::t('app', 'Th7'),
-            'PR7' => Yii::t('app', 'Pr7'),
-            'TMA7' => Yii::t('app', 'Tma7'),
-            'OLTOT7' => Yii::t('app', 'Oltot7'),
-            'OLRES7' => Yii::t('app', 'Olres7'),
-            'OLTRES' => Yii::t('app', 'Oltres'),
-            'OLIND' => Yii::t('app', 'Olind'),
-            'OL' => Yii::t('app', 'Ol'),
-            'OLCENT' => Yii::t('app', 'Olcent'),
-            'OLAI' => Yii::t('app', 'Olai'),
-            'OLAI_N' => Yii::t('app', 'Olai  N'),
-            'EX_YR' => Yii::t('app', 'Ex  Yr'),
-            'ODE_MONTH' => Yii::t('app', 'Ode  Month'),
-            'STNAME' => Yii::t('app', 'Stname'),
-            'NAME' => Yii::t('app', 'Name'),
-            'FNAME' => Yii::t('app', 'Fname'),
-            'MNAME' => Yii::t('app', 'Mname'),
-            'REGION' => Yii::t('app', 'Region'),
-            'PTAG' => Yii::t('app', 'Ptag'),
-            'R' => Yii::t('app', 'R'),
-            'OLDRES' => Yii::t('app', 'Oldres'),
-            'DSUB1' => Yii::t('app', 'Dsub1'),
-            'DSUB2' => Yii::t('app', 'Dsub2'),
-            'DSUB3' => Yii::t('app', 'Dsub3'),
-            'PENL' => Yii::t('app', 'Penl'),
-            'OLTAG' => Yii::t('app', 'Oltag'),
-            'TRADE' => Yii::t('app', 'Trade'),
-            'PEN' => Yii::t('app', 'Pen'),
-            'BDATE' => Yii::t('app', 'Bdate'),
-            'BDATE1' => Yii::t('app', 'Bdate1'),
-            'BDATE2' => Yii::t('app', 'Bdate2'),
-            'IS_PROCESSED' => Yii::t('app', 'Is  Processed'),
-            'BEANSTALK_JOB_ID' => Yii::t('app', 'Beanstalk  Job  ID'),
-            'PROS_ERROR' => Yii::t('app', 'Pros  Error'),
-            'RESULT_STATS_ID' => Yii::t('app', 'Result  Stats  ID'),
+            'id' => Yii::t('app', 'ID'),
+            'yr' => Yii::t('app', 'Yr'),
+            'stream' => Yii::t('app', 'Stream'),
+            'olrolo' => Yii::t('app', 'Olrolo'),
+            'olroll11' => Yii::t('app', 'Olroll11'),
+            'olroll' => Yii::t('app', 'Olroll'),
+            'olsub1' => Yii::t('app', 'Olsub1'),
+            'olach1' => Yii::t('app', 'Olach1'),
+            'olmr11' => Yii::t('app', 'Olmr11'),
+            'mod11' => Yii::t('app', 'Mod11'),
+            'olmr21' => Yii::t('app', 'Olmr21'),
+            'mod21' => Yii::t('app', 'Mod21'),
+            'olmr31' => Yii::t('app', 'Olmr31'),
+            'mod31' => Yii::t('app', 'Mod31'),
+            'oltot1' => Yii::t('app', 'Oltot1'),
+            'olres1' => Yii::t('app', 'Olres1'),
+            'od1' => Yii::t('app', 'Od1'),
+            'olsub2' => Yii::t('app', 'Olsub2'),
+            'olach2' => Yii::t('app', 'Olach2'),
+            'olmr12' => Yii::t('app', 'Olmr12'),
+            'mod12' => Yii::t('app', 'Mod12'),
+            'olmr22' => Yii::t('app', 'Olmr22'),
+            'mod22' => Yii::t('app', 'Mod22'),
+            'olmr32' => Yii::t('app', 'Olmr32'),
+            'mod32' => Yii::t('app', 'Mod32'),
+            'oltot2' => Yii::t('app', 'Oltot2'),
+            'olres2' => Yii::t('app', 'Olres2'),
+            'od2' => Yii::t('app', 'Od2'),
+            'olsub3' => Yii::t('app', 'Olsub3'),
+            'olach3' => Yii::t('app', 'Olach3'),
+            'olmr13' => Yii::t('app', 'Olmr13'),
+            'mod13' => Yii::t('app', 'Mod13'),
+            'olmr23' => Yii::t('app', 'Olmr23'),
+            'mod23' => Yii::t('app', 'Mod23'),
+            'olmr33' => Yii::t('app', 'Olmr33'),
+            'mod33' => Yii::t('app', 'Mod33'),
+            'oltot3' => Yii::t('app', 'Oltot3'),
+            'olres3' => Yii::t('app', 'Olres3'),
+            'od3' => Yii::t('app', 'Od3'),
+            'olsub4' => Yii::t('app', 'Olsub4'),
+            'olach4' => Yii::t('app', 'Olach4'),
+            'olmr14' => Yii::t('app', 'Olmr14'),
+            'mod14' => Yii::t('app', 'Mod14'),
+            'olmr24' => Yii::t('app', 'Olmr24'),
+            'mod24' => Yii::t('app', 'Mod24'),
+            'olmr34' => Yii::t('app', 'Olmr34'),
+            'mod34' => Yii::t('app', 'Mod34'),
+            'oltot4' => Yii::t('app', 'Oltot4'),
+            'olres4' => Yii::t('app', 'Olres4'),
+            'od4' => Yii::t('app', 'Od4'),
+            'olsub5' => Yii::t('app', 'Olsub5'),
+            'olach5' => Yii::t('app', 'Olach5'),
+            'olmr15' => Yii::t('app', 'Olmr15'),
+            'mod15' => Yii::t('app', 'Mod15'),
+            'olmr25' => Yii::t('app', 'Olmr25'),
+            'mod25' => Yii::t('app', 'Mod25'),
+            'olmr35' => Yii::t('app', 'Olmr35'),
+            'mod35' => Yii::t('app', 'Mod35'),
+            'oltot5' => Yii::t('app', 'Oltot5'),
+            'olres5' => Yii::t('app', 'Olres5'),
+            'od5' => Yii::t('app', 'Od5'),
+            'olsub6' => Yii::t('app', 'Olsub6'),
+            'olach6' => Yii::t('app', 'Olach6'),
+            'olmr16' => Yii::t('app', 'Olmr16'),
+            'mod16' => Yii::t('app', 'Mod16'),
+            'olmr26' => Yii::t('app', 'Olmr26'),
+            'mod26' => Yii::t('app', 'Mod26'),
+            'olmr36' => Yii::t('app', 'Olmr36'),
+            'mod36' => Yii::t('app', 'Mod36'),
+            'oltot6' => Yii::t('app', 'Oltot6'),
+            'olres6' => Yii::t('app', 'Olres6'),
+            'od6' => Yii::t('app', 'Od6'),
+            'olsub7' => Yii::t('app', 'Olsub7'),
+            'olach7' => Yii::t('app', 'Olach7'),
+            'olmr17' => Yii::t('app', 'Olmr17'),
+            'mod17' => Yii::t('app', 'Mod17'),
+            'olmr27' => Yii::t('app', 'Olmr27'),
+            'mod27' => Yii::t('app', 'Mod27'),
+            'olmr37' => Yii::t('app', 'Olmr37'),
+            'mod37' => Yii::t('app', 'Mod37'),
+            'oltot7' => Yii::t('app', 'Oltot7'),
+            'olres7' => Yii::t('app', 'Olres7'),
+            'od7' => Yii::t('app', 'Od7'),
+            'olgrtt' => Yii::t('app', 'Olgrtt'),
+            'oltres' => Yii::t('app', 'Oltres'),
+            'olind' => Yii::t('app', 'Olind'),
+            'oltag' => Yii::t('app', 'Oltag'),
+            'olenrl' => Yii::t('app', 'Olenrl'),
+            'olcent' => Yii::t('app', 'Olcent'),
+            'ex_yr' => Yii::t('app', 'Ex Yr'),
+            'ode_month' => Yii::t('app', 'Ode Month'),
+            'region' => Yii::t('app', 'Region'),
+            'regname' => Yii::t('app', 'Regname'),
+            'name' => Yii::t('app', 'Name'),
+            'fname' => Yii::t('app', 'Fname'),
+            'mname' => Yii::t('app', 'Mname'),
+            'gname' => Yii::t('app', 'Gname'),
+            'dtob' => Yii::t('app', 'Dtob'),
+            'dele' => Yii::t('app', 'Dele'),
+            'c1' => Yii::t('app', 'C1'),
+            'c2' => Yii::t('app', 'C2'),
+            'c3' => Yii::t('app', 'C3'),
+            'c4' => Yii::t('app', 'C4'),
+            'c5' => Yii::t('app', 'C5'),
+            'fl_no1' => Yii::t('app', 'Fl No1'),
+            'fl_no2' => Yii::t('app', 'Fl No2'),
+            'cr_type1' => Yii::t('app', 'Cr Type1'),
+            'cr_type2' => Yii::t('app', 'Cr Type2'),
+            'cr_type3' => Yii::t('app', 'Cr Type3'),
+            'cr_type4' => Yii::t('app', 'Cr Type4'),
+            'cr_type5' => Yii::t('app', 'Cr Type5'),
+            'crno' => Yii::t('app', 'Crno'),
+            'aino' => Yii::t('app', 'Aino'),
+            'rw' => Yii::t('app', 'Rw'),
+            'remarks' => Yii::t('app', 'Remarks'),
+            'penl' => Yii::t('app', 'Penl'),
+            'bdate' => Yii::t('app', 'Bdate'),
+            'trade' => Yii::t('app', 'Trade'),
+            'olmr41' => Yii::t('app', 'Olmr41'),
+            'olmr42' => Yii::t('app', 'Olmr42'),
+            'olmr43' => Yii::t('app', 'Olmr43'),
+            'olmr44' => Yii::t('app', 'Olmr44'),
+            'olmr45' => Yii::t('app', 'Olmr45'),
+            'olmr46' => Yii::t('app', 'Olmr46'),
+            'olmr47' => Yii::t('app', 'Olmr47'),
+            'st_name' => Yii::t('app', 'St Name'),
+            'is_processed' => Yii::t('app', 'Is Processed'),
+            'beanstalk_job_id' => Yii::t('app', 'Beanstalk Job ID'),
+            'pros_error' => Yii::t('app', 'Pros Error'),
+            'result_stats_id' => Yii::t('app', 'Result Stats ID'),
         ];
     }
 
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getBEANSTALKJOB()
+    public function getBeanstalkJob()
     {
-        return $this->hasOne(BeanstalkJob::className(), ['id' => 'BEANSTALK_JOB_ID']);
+        return $this->hasOne(BeanstalkJob::className(), ['id' => 'beanstalk_job_id']);
     }
 
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getRESULTSTATS()
+    public function getResultStats()
     {
-        return $this->hasOne(ResultStats::className(), ['id' => 'RESULT_STATS_ID']);
+        return $this->hasOne(ResultStats::className(), ['id' => 'result_stats_id']);
     }
 }

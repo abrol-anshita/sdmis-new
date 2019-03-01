@@ -1,16 +1,27 @@
 <?php
 $searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
-    'id' => 'ResultStatsForm',
+    'id' => 'ResultBasketSearchForm',
     'action' => \yii\helpers\Url::toRoute(['result/index']),
     'method' => 'GET',
 ]);
 ?>
-<div class="filters-wrapper" <?= (isset($searchParams['ResultStatsSearch']) && !empty($searchParams['ResultStatsSearch'])) ? "style='display:block;'": "" ?>>
+<div class="filters-wrapper" <?= (isset($searchParams['ResultBasketSearch']) && !empty($searchParams['ResultBasketSearch'])) ? "style='display:block;'": "" ?>>
     <ul>
         <li>
-            <?=
-                $form->field($model, 'search')->textInput()
+           <?=
+            $form->field($model, 'enrollment')->textInput([
+                'placeholder' => 'Enrollment',
+                'autocomplete' => 'off'
+            ])->label(false)
+            ?>
+        </li>
+         <li>
+             <?=
+            $form->field($model, 'search')->textInput([
+                'placeholder' => 'Search by name, father/mother name',
+                'autocomplete' => 'off'
+            ])->label(false)
             ?>
         </li>
         <li class="action-button">
