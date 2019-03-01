@@ -17,6 +17,7 @@
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/vendors/initial/initial.js"></script>
 <!--    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/plugins/jquery.redirect/jquery.redirect.js"></script>-->
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/vendors/highcharts/highcharts.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/vendors/chosen-bootstrap/js/chosen.jquery.min.js"></script>
  
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/js/app.js"></script>
 

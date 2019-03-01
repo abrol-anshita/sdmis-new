@@ -8,7 +8,7 @@ use yii\widgets\Pjax;
 $this->title = 'PCP Manager';
 $this->params['breadcrumbs'][] = ['label' => $this->title];
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
-
+$this->registerJs('PcpController.updateCalendarClassModal();');
 ?>
 <div class="page__bar">
 <div class="container">
@@ -69,6 +69,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                             ],
                                             [
                                                 'attribute' => 'academic_year_code',
+                                                'label'=>'Year',
                                                 'filter' => false,
                                                 'value' => function ($model) {
                                                     return $model->pcpBatch->academic_year_code;
@@ -119,6 +120,11 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 },
                                             ],
                                             [
+                                                'attribute' => 'tutor_name',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort']
+                                            ],
+                                            [
                                                 'attribute' => 'date',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
@@ -141,8 +147,17 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 'format' => 'raw',
                                                 'value'=>function($model){
                                                     $deleteUrl = yii\helpers\Url::toRoute(['modules/study-center/pcp-calendar-delete', 'guid' => $model->guid]);
-                                                    return '<a class="deleteRecord button blue small has-margin-left-10" href='.$deleteUrl.'>Delete</a>';
-                                                }
+                                                    $editUrl = yii\helpers\Url::toRoute(['modules/study-center/update-calendar', 'guid' => $model->guid]);
+                                                    return '<a data-url='.$editUrl.' class="updateClass button blue small has-margin-left-10" href="javascript:;">Edit</a>'
+                                                            . '<a class="deleteRecord button blue small has-margin-left-10" href='.$deleteUrl.'>Delete</a>';
+                                                },
+                                                'headerOptions' => [
+                                                    'width' => '15%',
+                                                    'class' => 'scrolling__element head'
+                                                ],
+                                                'contentOptions' => [
+                                                    'class' => 'scrolling__element'
+                                                ]
                                             ]
                                         ],
                                     ]);
