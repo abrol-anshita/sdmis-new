@@ -21,7 +21,12 @@ $this->title = 'Admission Report Course Wise';
                                         <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search hide"></i>Filters <i class="icon fa fa-search"></i></div>
                                     </div>
                                 </div>
-                                <?= $this->render('partials/_search-form.php', ['model' => $model, 'isExamFee' => true]) ?>
+                                <?= $this->render('partials/_search-form.php', [
+                                    'model' => $model, 
+                                    'isExamFee' => true, 
+                                    'isAdmissionReport' => true
+                                    ]) 
+                                ?>
                             </div><div class="table-responsive scrolling">
                                 <table class="table">
                                     <thead>

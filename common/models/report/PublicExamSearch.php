@@ -26,6 +26,8 @@ class PublicExamSearch extends \yii\base\Model
     public $enrollment_no;
     public $from_date;
     public $to_date;
+    public $academic_year_code;
+    public $stream__block_code;
 
     const TYPE_EXAM_FEE = 1;
     const TYPE_TMA_FEE = 2;
@@ -37,7 +39,7 @@ class PublicExamSearch extends \yii\base\Model
     public function rules()
     {
         return [
-            [['state_code', 'district_code', 'course_code', 'regional_code', 'study_center_id', 'subject_code', 'is_practical'], 'integer'],
+            [['state_code', 'district_code', 'course_code', 'regional_code', 'study_center_id', 'subject_code', 'is_practical', 'academic_year_code', 'stream__block_code'], 'integer'],
             [['sort', 'sort_type', 'enrollment_no', 'from_date', 'to_date'], 'string']
         ];
     }
@@ -411,6 +413,23 @@ class PublicExamSearch extends \yii\base\Model
         if (!empty($this->course_code)) {
             $query->andWhere('student.course_code = :courseCode', [':courseCode' => $this->course_code]);
         }
+        if (!empty($this->academic_year_code)) {
+            $query->andWhere('student.academic_year_code = :academicYearCode', [':academicYearCode' => $this->academic_year_code]);
+        }
+        if (!empty($this->stream__block_code)) {
+            if (strlen($this->stream__block_code) > 1) {
+                $arr = str_split($this->stream__block_code);
+                $streamCode = $arr[0];
+                $blockCode = $arr[1];
+                $query->andFilterWhere([
+                    'student.stream_code' => $streamCode,
+                    'student.block_code' => $this->stream__block_code
+                ]);
+            }
+            else {
+                $query->andFilterWhere(['student.stream_code' => $this->stream_code]);
+            }
+        }
         return $query->asArray()->all();
     }
 
@@ -490,6 +509,23 @@ class PublicExamSearch extends \yii\base\Model
         }
         if (!empty($this->is_practical)) {
             $query->andWhere('subject.is_practical = :isPractical', [':isPractical' => $this->is_practical]);
+        }
+        if (!empty($this->academic_year_code)) {
+            $query->andWhere('student.academic_year_code = :academicYearCode', [':academicYearCode' => $this->academic_year_code]);
+        }
+        if (!empty($this->stream__block_code)) {
+            if (strlen($this->stream__block_code) > 1) {
+                $arr = str_split($this->stream__block_code);
+                $streamCode = $arr[0];
+                $blockCode = $arr[1];
+                $query->andFilterWhere([
+                    'student.stream_code' => $streamCode,
+                    'student.block_code' => $this->stream__block_code
+                ]);
+            }
+            else {
+                $query->andFilterWhere(['student.stream_code' => $this->stream_code]);
+            }
         }
         $data = $query->asArray()->all();
         return self::__buildData($data, self::TYPE_ADMISSION, [
