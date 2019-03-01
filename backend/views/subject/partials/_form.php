@@ -81,16 +81,16 @@ $form = ActiveForm::begin([
 <div class="row">
   <div class="col-md-6 col-sm-6 col-xs-6">
         <?=
-        $form->field($model, 'tma_marks')->textInput([
+        $form->field($model, 'tma_max_marks')->textInput([
             'autofocus' => false,
             'class' => 'c9n-ippt',
-            'placeholder' => 'TMA Marks'
+            'placeholder' => 'TMA Maximum Marks'
         ]);
         ?>
     </div>
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
-            $form->field($model, 'tma_passing_marks')->textInput([
+            $form->field($model, 'tma_min_marks')->textInput([
             'autofocus' => false,
             'class' => 'c9n-ippt',
             'placeholder' => 'TMA Passing Marks'

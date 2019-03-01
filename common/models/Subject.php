@@ -24,7 +24,7 @@ class Subject extends BaseSubject
     {
         $baseRules = parent::rules();
         $myRules = [
-            ['tma_passing_marks','validateTMA'],
+            ['tma_min_marks','validateTMA'],
         ];
         return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
     }
@@ -165,8 +165,8 @@ class Subject extends BaseSubject
     
     public function validateTMA()
     {
-        if($this->tma_passing_marks > $this->tma_marks){
-            $this->addError('tma_passing','TMA Passing Marks cannot be greater than TMA Marks');
+        if($this->tma_min_marks > $this->tma_max_marks){
+            $this->addError('tma_passing','TMA Minimum Marks cannot be greater than TMA Maximum Marks');
         }
     }
 }

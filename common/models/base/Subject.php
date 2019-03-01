@@ -15,8 +15,8 @@ use Yii;
  * @property int $on_demand
  * @property int $is_science
  * @property int $is_pilot
- * @property double $tma_marks
- * @property double $tma_passing_marks
+ * @property int $tma_max_marks
+ * @property int $tma_min_marks
  * @property int $is_active
  * @property int $is_deleted
  * @property int $created_on
@@ -60,8 +60,7 @@ class Subject extends \yii\db\ActiveRecord
     {
         return [
             [['code', 'guid', 'course_code', 'name'], 'required'],
-            [['code', 'course_code', 'is_practical', 'on_demand', 'is_science', 'is_pilot', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
-            [['tma_marks', 'tma_passing_marks'], 'number'],
+            [['code', 'course_code', 'is_practical', 'on_demand', 'is_science', 'is_pilot', 'tma_max_marks', 'tma_min_marks', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['guid'], 'string', 'max' => 40],
             [['name'], 'string', 'max' => 100],
             [['guid'], 'unique'],
@@ -87,8 +86,8 @@ class Subject extends \yii\db\ActiveRecord
             'on_demand' => 'On Demand',
             'is_science' => 'Is Science',
             'is_pilot' => 'Is Pilot',
-            'tma_marks' => 'Tma Marks',
-            'tma_passing_marks' => 'Tma Passing Marks',
+            'tma_max_marks' => 'Tma Max Marks',
+            'tma_min_marks' => 'Tma Min Marks',
             'is_active' => 'Is Active',
             'is_deleted' => 'Is Deleted',
             'created_on' => 'Created On',

@@ -62,6 +62,7 @@
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/report/account.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/study-center/study-center.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/study-center/pcp.js"></script>
+     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/tma/tma.js"></script>
 <?php endif; ?>
     
 <script type="text/javascript">

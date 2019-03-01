@@ -63,12 +63,12 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
-                                        'attribute' => 'tma_marks',
+                                        'attribute' => 'tma_max_marks',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
-                                        'attribute' => 'tma_passing_marks',
+                                        'attribute' => 'tma_min_marks',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],

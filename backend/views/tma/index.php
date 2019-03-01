@@ -10,7 +10,7 @@ $params['selectCols'] = array('id', 'guid');
 $actionUrl = '';
 Yii::$app->session->set('summaryUrl', Url::current([], TRUE));
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
-
+$this->registerJs('TmaController.createUpdate()');
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -100,7 +100,9 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                         'format' => 'raw',
                                         'value' => function ($data) {
                                             return '<div class="form-group  field-registrationform-name required"> 
-                                                        <input type="text" class="tmaMarks form-control is__form__field text-uppercase" name="" placeholder="Marks" aria-required="true"> 
+                                                        <input type="number" class="tmaMarks form-control is__form__field text-uppercase"  
+                                                        value="' . $data->tma_marks . '" name="" data-subject-code="' . $data->subject_code . '" 
+                                                        data-student-id="' . $data->student_id . '" data-max-marks="' . $data->subjectCode->tma_max_marks . '" placeholder="Marks" aria-required="true"> 
                                                     </div>';
                                         }
                                     ],
