@@ -120,10 +120,15 @@ use common\models\Student;
                                         </a>
                                         <ul class="sub-sub-menu"> 
                                             <li class="">
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheet_all_over_india_april_2019.pdf" target="_blank"> 
+                                                    Date Sheet
+                                                </a> 
+                                            </li>
+                                            <li class="">
                                                 <a href="#feeDetailDateProcess" data-toggle="modal"> 
                                                     Fee Details/Dates/Process
                                                 </a> 
-                                            </li>
+                                            </li> 
                                             <?php if (Yii::$app->student->isGuest): ?>
                                                 <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/exam']); ?>"> 

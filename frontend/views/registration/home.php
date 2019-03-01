@@ -14,7 +14,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
     <div class="onload__wrapper--content text-center">
         <span class="fa fa-close close"></span>
         <figure> 
-            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/late_fee_PopupV4.jpg" class="img-fluid"> 
+            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/PopUpLateFee700_updatedV7.jpg" class="img-fluid"> 
         </figure>
         <button type="submit" class="button blue button--small continue2home button--radius">Continue to home</button>
     </div>
@@ -23,6 +23,11 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
     <div class="container">
         <div class="row">
             <div class="col-12">
+                <div class="marquee__wrapper">
+                    <div class="marquee__wrapper-content full--width">
+                        <marquee onMouseOver="this.stop()" onMouseOut="this.start()"><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheet_all_over_india_april_2019.pdf" target="_blank">Date Sheet for Secondary (Class-X)/SR. Secondary (Class-XII) Examinations, March-April - 2019</a></marquee>
+                    </div> 
+                </div>
 <!--                <div class="marquee__wrapper">
                     <div class="marquee__wrapper-content">
                         <marquee onMouseOver="this.stop()" onMouseOut="this.start()"><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/all-india-datesheet-october-2018.pdf" target="_blank">Date Sheet for Secondary (Class-X)/Sr. Secondary (Class-XII) Examinations, October-November - 2018</a></marquee>
@@ -60,12 +65,22 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                     </div>
                     <div class="banner--item">
                         <figure>
-                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-4V2.jpg" class="img-fluid">
+                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-ondemand-exam.jpg" class="img-fluid">
                         </figure>
                     </div>
                     <div class="banner--item">
                         <figure>
                             <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-eservicesV2.jpg" class="img-fluid">
+                        </figure>
+                    </div> 
+                    <div class="banner--item">
+                        <figure>
+                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-our-priority.jpg" class="img-fluid">
+                        </figure>
+                    </div> 
+                    <div class="banner--item">
+                        <figure>
+                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-yoga-teacher.jpg" class="img-fluid">
                         </figure>
                     </div> 
                     
