@@ -124,6 +124,7 @@ module.exports = function (grunt) {
                         "result/web/static/dist/vendors/handlebars-v4.0.5.js",
                         "result/web/static/dist/vendors/toaster/toastr.min.js",
                         "result/web/static/dist/vendors/chosen-bootstrap/js/chosen.jquery.min.js",
+                        "result/web/static/dist/vendors/jquery.nicescroll/js/jquery.nicescroll.min.js",
                         "result/web/static/dist/vendors/initial/initial.js",
                         "result/web/static/dist/vendors/dropzone/dropzone.min.js",
                         "result/web/static/dist/vendors/highcharts/highcharts.js",

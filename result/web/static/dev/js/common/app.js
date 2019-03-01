@@ -166,17 +166,8 @@
    
     $('.profileIcon').initial({charCount: 2, fontSize:40});
     // multi select
-    $('.multiSelect').searchableOptionList({
-        showSelectionBelowList: true,
-        showSelectAll: true,
-        texts: {
-            selectNone: 'Deselect all' 
-        }
-    });
-      $(".selectdatePicker").datepicker({
-        format: 'dd-mm-yyyy'
-    });
-    
+   
+
     $('.deleteRecord').confirmMessage();
     
        // Nice scrolling issue fixed.
@@ -187,13 +178,7 @@
             $(".table__structure-scrollable .scrolling").getNiceScroll().resize().show();
         }, 500);
     });
-    
-    $(".datePicker").datepicker({
-        format: 'dd-mm-yyyy',
-        autoclose: true
-    });
-    
-    
+
     $('.logoutBtn').on('click', function (e) {
         e.preventDefault();
         var elem = $(this);
