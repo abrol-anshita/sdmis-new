@@ -266,7 +266,7 @@ class ExistingStudent extends BaseExistingStudent
         else {
             $message = '';
             if ($student['PREX'] == 'RW' || $student['TOT_RES'] == 'RW') {
-                $message .= 'Your result has been withhold. Please Contact your regional center. <br/>';
+                $message .= 'Your result has been withheld. Please Contact your regional center. <br/>';
             }
             if (!empty($student['PREX'])) {
                 $message .= 'You are not eligible for public examination <br/>';

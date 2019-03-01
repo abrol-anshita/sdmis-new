@@ -23,6 +23,32 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 ?>
             </li>
         <?php endif;?>
+        <?php if(!empty($isAdmissionReport)): ?>
+            <li>
+                <?=
+                    $form->field($model, 'academic_year_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                            common\models\AcademicYear::getAcademicYearDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                    )->label(FALSE);
+                ?>
+            </li>
+            <li>
+                <?=
+                    $form->field($model, 'stream__block_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                    common\models\Stream::getStreamDropdown([
+                        'showBlock' => TRUE,
+                        'forceCache' => TRUE,
+                        'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
+                    ]), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
+                    )->label(FALSE);
+                ?>
+            </li>
+        <?php endif; ?>
         <?php if(!empty($isExamFee)): ?>
             <li>
                 <?=

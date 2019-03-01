@@ -1361,7 +1361,9 @@ class RegistrationController extends AppController {
         $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($this->studentId);
         $existingSubject = $this->_getExistingSubject();
         $studentSubject = \common\models\StudentSubject::getStudentSubject($this->studentId, [
-            'onDemand' => 1
+            'onDemand' => 1,
+            'notToc' => true,
+            'notResultBlocked' => true
         ]);
         // update existingSubject
         foreach ($existingSubject as $code => $text) {

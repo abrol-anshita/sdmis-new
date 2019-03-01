@@ -60,14 +60,14 @@ $this->registerJs("HomeController.srSecondaryDashboard(".$srSecondary['graph']['
                     <div class="col-md-6 col-sm-12 col-xs-12">
                         <div class="chart__wrapper-main">
                             <div class="chart__wrapper-main--chart">
-                                <div id="secondaryGraph" style="min-width: 310px; height: 400px; margin: 0 auto"></div>
+                                <div id="srSecondaryGraph" style="min-width: 310px; height: 400px; margin: 0 auto"></div>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-6 col-sm-12 col-xs-12">
                         <div class="chart__wrapper-main">
                             <div class="chart__wrapper-main--chart">
-                                <div id="srSecondaryGraph" style="min-width: 310px; height: 400px; margin: 0 auto"></div>
+                                <div id="secondaryGraph" style="min-width: 310px; height: 400px; margin: 0 auto"></div>
                             </div>
                         </div>
                     </div>

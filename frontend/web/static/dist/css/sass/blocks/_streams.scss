@@ -617,9 +617,7 @@
 /* marquee wrapper */
 .marquee__wrapper {
     @include flexbox();
-    @include justify-content(space-between);
-    margin-left: -5px;  
-    margin-right: -5px;
+    @include justify-content(space-between); 
     @media #{$media-ipadPortrait} {
         flex-wrap: wrap;
     }
@@ -631,6 +629,9 @@
         width: calc(50% - 5px); 
 
         @media #{$media-tablet} {
+            width: calc(100% - 0px);
+        }
+        &.full--width {
             width: calc(100% - 0px);
         }
     }
