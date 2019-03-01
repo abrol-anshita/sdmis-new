@@ -184,8 +184,6 @@ class ResultBasket extends BaseResultBasket
                     Yii::$app->db->createCommand()->batchInsert(self::tableName(), $resultBasketColumns, $record)->execute();
                 }
                 catch (\Exception $ex) {
-                    print_r($ex->getMessage());
-                    die;
                     Yii::error('PROCESS RESULT BASKET ERROR - ' . $ex->getMessage());
                 }
             }
