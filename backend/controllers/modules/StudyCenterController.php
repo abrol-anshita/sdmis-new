@@ -462,17 +462,16 @@ class StudyCenterController extends StudentController
         $batchList = \yii\helpers\ArrayHelper::map($batchStudents, 'student_id', 'pcp_batch_id');
         
         $pendingStudents = $selectedStudents = [];
-        $i = 1;
+        $i = $j = 1;
         foreach ($studentList as $studentId => $studentName) {
             if(\yii\helpers\ArrayHelper::keyExists($studentId, $batchList)) {
                 if($batchList[$studentId] == $pcpBatchModel->id) {
-                    $selectedStudents[$studentId] = $i.'. '. $studentName;
+                    $selectedStudents[$studentId] = $i++.'. '. $studentName;
                 }
             }
             else {
-                $pendingStudents[$studentId] = $i.'. '. $studentName;
+                $pendingStudents[$studentId] = $j++.'. '. $studentName;
             }
-            $i++;
         }
         
         $success = 1;
