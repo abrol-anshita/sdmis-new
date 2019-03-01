@@ -259,6 +259,12 @@ class StudentEserviceController extends AdminController
         if ($model->status == StudentEservice::STATUS_VERIFIED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already verified. so you can not verify this request.');
         }
+        
+        if($model->eservice_id = \common\models\Eservice::CHANGE_SUBJECT  
+                && isset($model->comments)
+                && !in_array($model->comments, array(\common\models\StudentSubject::IS_ELIGIBLE_FOR_CHANGE, \common\models\StudentSubject::IS_FAILED))){
+            throw new \components\exceptions\AppException('Oops! Not Elegible for change');
+        }
 
         $transaction = \Yii::$app->db->beginTransaction();
         try {
