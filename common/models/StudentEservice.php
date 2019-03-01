@@ -142,6 +142,9 @@ class StudentEservice extends BaseStudentEservice
                     $model->created_by = $studentId;
                     $model->modified_by = $studentId;
                     $model->status = $status;
+                    if ($eserviceId == Eservice::CHANGE_BLOCK) {
+                        $model->status = self::STATUS_APPROVED;
+                    }
                     if ($model->save()) {
                         $studentEserviceId = $model->id;
                         self::generateRequestId($val->eservice_id, $studentEserviceId);

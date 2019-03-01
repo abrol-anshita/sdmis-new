@@ -2204,4 +2204,20 @@ class Student extends BaseStudent implements IdentityInterface
         }
     }
 
+    public static function getSpecialCategory($studentModel)
+    {
+        if (!empty($studentModel->is_special_category) && $studentModel->is_special_category == self::SPECIAL_CATEGORY_SPQEM) {
+            return 'SPQEM';
+        }
+        elseif ($studentModel->is_nepia == self::IS_NEPIA_YES) {
+            return 'NEPIA';
+        }
+        elseif ($studentModel->is_jail == self::IS_JAIL_YES) {
+            return 'JAIL';
+        }
+        else {
+            return 'GENERAL';
+        }
+    }
+
 }

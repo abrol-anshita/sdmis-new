@@ -193,6 +193,7 @@ class RegistrationForm extends \yii\base\Model
     public function rules()
     {
         return [
+            [['email', 'name', 'father_name', 'mother_name'], 'filter', 'filter' => 'trim'],
             [['state_code', 'course_code', 'identity_type', 'stream_code', 'identity_no'], 'required', 'on' => self::SCENARIO_FIRST_STEP],
 //            ['identity_no', 'required', 'when' => function ($model) {
 //                    return $model->identity_type !== 'aadhar';
