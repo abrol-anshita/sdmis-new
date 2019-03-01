@@ -17,6 +17,8 @@ class StudentSearch extends \common\models\Student
 {
 
     public $name;
+    public $father_name;
+    public $mother_name;
     public $email;
     public $mobile_no;
     public $state_code;
@@ -77,7 +79,7 @@ class StudentSearch extends \common\models\Student
     public function rules()
     {
         return [
-            [['name', 'email', 'reference_no', 'enrollment_no', 'mobile_no', 'from_date', 'to_date', 'publisher_download_date', 'exam_from_date', 'exam_to_date', 'aadhaar_number', 'transaction_id', 'transaction_date'], 'string'],
+            [['name', 'father_name', 'mother_name', 'email', 'reference_no', 'enrollment_no', 'mobile_no', 'from_date', 'to_date', 'publisher_download_date', 'exam_from_date', 'exam_to_date', 'aadhaar_number', 'transaction_id', 'transaction_date'], 'string'],
             [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 'previous_board', 'short_fee','part_admission', 'doc_status', 'admission_type', 'academic_year_code'], 'integer']
         ];
     }
@@ -115,7 +117,7 @@ class StudentSearch extends \common\models\Student
             ],
             'sort' => [
                 'attributes' => [
-                    'application_status', 'created_on','reference_no', 'name', 'stream_code', 'course_code', 'medium_code', 'enrollment_no', 'email', 'mobile_no',
+                    'application_status', 'created_on','reference_no', 'name', 'father_name', 'mother_name', 'stream_code', 'course_code', 'medium_code', 'enrollment_no', 'email', 'mobile_no',
                     'state_code' => [
                         'asc' => ['state.name' => SORT_ASC],
                         'desc' => ['state.name' => SORT_DESC],
@@ -386,7 +388,9 @@ class StudentSearch extends \common\models\Student
             ['like', 'student.reference_no', $this->reference_no],
             ['like', 'student.enrollment_no', $this->enrollment_no],
             ['like', 'student.email', $this->email],
-            ['like', 'student.aadhaar_number', $this->aadhaar_number]
+            ['like', 'student.aadhaar_number', $this->aadhaar_number],
+            ['like', 'student.father_name', $this->father_name],
+            ['like', 'student.mother_name', $this->mother_name]
         ]);
 
     

@@ -103,6 +103,24 @@ $form = yii\bootstrap\ActiveForm::begin([
         </li>
         <li>
             <?=
+            $form->field($model, 'father_name')->textInput([
+                'class' => 'c9n-ippt',
+                'placeholder' => 'Father Name',
+                'autocomplete' => 'off'
+            ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'mother_name')->textInput([
+                'class' => 'c9n-ippt',
+                'placeholder' => 'Mother Name',
+                'autocomplete' => 'off'
+            ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
             $form->field($model, 'email')->textInput([
                 'class' => 'c9n-ippt',
                 'placeholder' => 'Email',

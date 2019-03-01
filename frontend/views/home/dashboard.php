@@ -43,7 +43,10 @@ $this->title = 'Dashboard'
                                         Admission
                                     </div>
                                     <div class="page__head-applied">
-                                        <span class="stream-for">Stream <?= $studentModel->stream_code ?></span>
+                                        <span class="stream-for">
+                                            Stream <?= $studentModel->stream_code ?>
+                                            <?= !empty($studentModel->block_code) ? \common\models\Block::getNameByCode($studentModel->block_code) : '' ?>
+                                        </span>
                                         <span class="course-for"><?= common\models\Course::getNameByCode($studentModel->course_code) ?></span>
                                     </div>
                                     <div class="page__head-details">
@@ -71,13 +74,14 @@ $this->title = 'Dashboard'
                                                     <div class="modal-body">
                                                         <div class="centre__content"> 
                                                             <h2 class="title">My Details</h2> 
+                                                            <p><strong>Stream </strong> <?= $studentModel->stream_code ?> <?= !empty($studentModel->block_code) ? \common\models\Block::getNameByCode($studentModel->block_code) : '' ?></p>
                                                             <p><strong>Reference No:</strong> <?= $studentModel->reference_no ?></p>
                                                             <p><strong>Enrollment No:</strong> <?= $studentModel->enrollment_no ?></p>
                                                             <?php $studyCenterModel = \common\models\StudyCenter::findById($studentModel->study_center_id) ?>
                                                             <?php if(in_array($studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]) 
                                                                     && in_array($studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE])
                                                                     && !empty($studyCenterModel)): ?>
-                                                                <p><strong>Study Centre Name:</strong> <?= $studyCenterModel['name'];?></p>
+                                                                <p><strong>Study Centre Name:</strong> <?= $studyCenterModel['code'].'-'.$studyCenterModel['name'];?></p>
                                                                 <p>
                                                                     <strong>Address:</strong> <?= $studyCenterModel['address1'] ?> <?= ' '.$studyCenterModel['address2'] ?> <?= ' '.$studyCenterModel['address3'] ?>
                                                                         <?= common\models\location\State::getName($studyCenterModel['state_code'])?> 
