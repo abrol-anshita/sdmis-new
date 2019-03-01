@@ -7,7 +7,7 @@ var HomeController = (function ($) {
             });
             Highcharts.chart('secondaryGraph', {
                 title: {
-                    text: 'Ten Days Secondary Admission'
+                    text: 'Ten Days Sr Secondary Admission'
                 },
                 xAxis: {
                     categories: labels
@@ -28,7 +28,7 @@ var HomeController = (function ($) {
             });
             Highcharts.chart('srSecondaryGraph', {
                 title: {
-                    text: 'Ten Days Sr Secondary Admission'
+                    text: 'Ten Days Secondary Admission'
                 },
                 xAxis: {
                     categories: labels
