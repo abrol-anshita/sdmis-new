@@ -33,6 +33,10 @@ class ResultBasket extends BaseResultBasket
         else {
             $modelAQ->select(self::tableName() . '.*');
         }
+        
+        if (isset($params['id'])) {
+            $modelAQ->andWhere(self::tableName() . '.id =:id', [':id' => (int)$params['id']]);
+        }
 
         if (isset($params['enrollment'])) {
             $modelAQ->andWhere(self::tableName() . '.olroll =:enrollment', [':enrollment' => $params['enrollment']]);
@@ -318,11 +322,11 @@ class ResultBasket extends BaseResultBasket
                 $model->total_marks = $resultBasket["oltot$i"];
                 $model->is_result = self::subjectResultFlag($resultBasket["olres$i"]);
                 if (!$model->save(true)) {
-                    \Yii::error('Processed Result Subject Error - ' . $model->errors);
+                    throw new \components\exceptions\AppException($model->errors);
                 }
             }
             catch (\Exception $ex) {
-                \Yii::error('Processed Result Subject Error - ' . $ex->getMessage());
+                throw new \components\exceptions\AppException($ex->getMessage());
             }
         }
     }
@@ -418,21 +422,21 @@ class ResultBasket extends BaseResultBasket
 
     public function updateProcessedResult($id)
     {
-        self::updateAll(['is_processed' => self::IS_PROCESSED], 'olroll=:olroll', [':olroll' => $id]);
+        self::updateAll(['is_processed' => self::IS_PROCESSED], 'id=:id', [':id' => $id]);
     }
 
     public function updateFailedResult($id, $message = NULL)
     {
         self::updateAll([
             'is_processed' => self::IS_PROCESSED_FAILED,
-            'pros_error' => $message], 'olroll=:olroll', [':olroll' => $id]);
+            'pros_error' => $message], 'id=:id', [':id' => $id]);
     }
 
     public function updateRetryFailedResult($id, $message = NULL)
     {
         self::updateAll([
             'is_processed' => self::RETRY_IS_PROCESSED_FAILED,
-            'pros_error' => $message], 'olroll=:olroll', [':olroll' => $id]);
+            'pros_error' => $message], 'id=:id', [':id' => $id]);
     }
     
     public function updateStudentResult($enrollment, $result)
