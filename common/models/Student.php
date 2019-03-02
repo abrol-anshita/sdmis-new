@@ -2174,7 +2174,6 @@ class Student extends BaseStudent implements IdentityInterface
         }
         if (in_array($studentModel['application_status'], [
                     Student::APPLICATION_STATUS_APPROVED,
-                    Student::APPLICATION_STATUS_REJECTED,
                     Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
             $data['message'] = 'You are not allowed to change block.';
         }
