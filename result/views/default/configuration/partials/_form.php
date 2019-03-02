@@ -29,7 +29,7 @@ $form = ActiveForm::begin([
             $form->field($model, 'type', [
                 'template' => "{label}\n{input}\n{hint}\n{error}",
             ])
-            ->dropDownList(common\models\ResultType::getTypeArray(), ['class' => 'chzn-select']
+            ->dropDownList(\common\models\ListType::getResultTypeDropdown(), ['class' => 'chzn-select']
             )->label('Select Type')
         ?>
     </div>
@@ -39,7 +39,7 @@ $form = ActiveForm::begin([
         <div class="form-group">
             <div class="grouping equal-button grouping__leftAligned">
                 <?= Html::submitButton((isset($model->guid) && !empty($model->guid)) ? 'Update' : 'Create', ['class' => 'button blue small', 'name' => 'button']) ?>
-                <a href="<?= Url::toRoute(['type/index']) ?>" class="button grey small">Cancel</a>            
+                <a href="<?= Url::toRoute(['configuration/index']) ?>" class="button grey small">Cancel</a>            
             </div>
         </div>
     </div>

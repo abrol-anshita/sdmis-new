@@ -50,6 +50,12 @@ class ListType extends BaseListType
     const DISABIITY_CEREBRAL_PALSY = 40;
     const DISABILITY_AUTISM = 42;
     const DISABILITY_MENTALLY_RETARDATION = 37;
+    
+    
+    const RESULT_TYPE_PASS = 'PASS';
+    const RESULT_TYPE_IMPROVEMENT = 'IMPROVEMENT';
+    const RESULT_TYPE_FAIL = 'FAIL';
+    const RESULT_TYPE_ABSENT = 'ABSENT';
 
     /**
      * @inheritdoc
@@ -215,4 +221,25 @@ class ListType extends BaseListType
        
         return $list;
     }
+    
+    public static function getResultType()
+    {
+        return [
+            self::RESULT_TYPE_PASS,
+            self::RESULT_TYPE_IMPROVEMENT,
+            self::RESULT_TYPE_FAIL
+        ];
+    }
+    
+    public static function getResultTypeDropdown($key = null)
+    {
+        $list =  [
+            self::RESULT_TYPE_PASS => 'Pass',
+            self::RESULT_TYPE_IMPROVEMENT => 'Improvement',
+            self::RESULT_TYPE_FAIL => 'Fail'
+        ];
+        
+        return isset($list[$key]) ? $list[$key] : $list;
+    }
+
 }

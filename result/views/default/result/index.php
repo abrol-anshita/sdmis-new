@@ -3,7 +3,7 @@
 use yii\helpers\Html;
 use yii\grid\GridView;
 
-$this->title = 'Result Processing';
+$this->title = 'Result Master';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 ?>
 <div class="page-main-content">
@@ -48,64 +48,43 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                          }
                                     ],
                                     [
-                                        'attribute' => 'file_name',
-                                        'label' => 'FILENAME',
-                                        'filter' => false,
-                                        'format' => 'raw',
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function($model) {
-                                         return \yii\bootstrap\Html::a($model->file_name, yii\helpers\Url::toRoute(['result/queued', 'guid' => $model->guid]), ['class' => 'link-blue']);
-                                        }
-                                    ],
-                                    [
-                                        'attribute' => 'total',
-                                        'label' => 'TOTAL',
+                                        'attribute' => 'rollno',
+                                        'label' => 'ROLL',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
-                                        'attribute' => 'success',
-                                        'label' => 'SUCCESS',
+                                        'attribute' => 'student_name',
+                                        'label' => 'NAME',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
-                                        'attribute' => 'processed',
-                                        'label' => 'PROCESSED',
+                                        'attribute' => 'fname',
+                                        'label' => 'FNAME',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
-                                        'attribute' => 'failed',
-                                        'label' => 'FAILED',
+                                        'attribute' => 'mname',
+                                        'label' => 'MNAME',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
-                                        'attribute' => 'created_at',
-                                        'label' => 'DATE',
+                                        'attribute' => 'academic_year_code',
+                                        'label' => 'YR',
                                         'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function($model) {
-                                            return \components\Helper::convertNetworkTimeZone($model->created_on, 'd M Y', Yii::$app->timeZone, 'UTC');
-                                        }
+                                        'sortLinkOptions' => ['class' => 'sort']
                                     ],
-                                    [
-                                        'attribute' => 'created_at',
-                                        'label' => 'TIME',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function($model) {
-                                            return \components\Helper::convertNetworkTimeZone($model->created_on, 'h:i A', Yii::$app->timeZone, 'UTC');
-                                        }
-                                    ],
+                                    
                                     [
                                         'header' => 'ACTION',
                                         'class' => 'yii\grid\ActionColumn',
                                         'template' => '{view}',
                                         'buttons' => [
                                             'view' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-eye"></i>', yii\helpers\Url::toRoute(['result/queued', 'guid' => $model->guid]), [
+                                                return Html::a('<i class="fa fa-eye"></i>', yii\helpers\Url::toRoute(['process/queued', 'guid' => $model->guid]), [
                                                     'title' => Yii::t('yii', 'View Results'),
                                                     'class' => 'update'
                                                 ]);

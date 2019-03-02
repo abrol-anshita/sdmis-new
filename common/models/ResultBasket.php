@@ -234,6 +234,7 @@ class ResultBasket extends BaseResultBasket
                     $this->updateRetryFailedResult($resultId, "Study center({$resultBasket['aino']}) not found.");
                     continue;
                 }
+                
                 if (!ArrayHelper::isIn($resultBasket['olcent'], $examCenterCodeList)) {
                     $this->updateRetryFailedResult($resultId, "Exam center({$resultBasket['olcent']}) not found.");
                     continue;
@@ -258,7 +259,8 @@ class ResultBasket extends BaseResultBasket
 
                 $examMonth = null;
                 if (!empty($resultBasket['ode_month'])) {
-                    $examMonth = isset($examMonthCodes[$resultBasket['ode_month']]) ? $examMonthCodes[$resultBasket['ode_month']] : null;
+                    $odeMonth = preg_replace('/\\s/','',trim($resultBasket['ode_month']));
+                    $examMonth = isset($examMonthCodes[$odeMonth]) ? $examMonthCodes[$odeMonth] : null;
                 }
 
                 $loadData = [

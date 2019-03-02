@@ -9,23 +9,21 @@
 namespace result\controllers;
 
 use Yii;
-use common\models\ResultType;
-use common\models\search\ResultTypeSearch;
 
 /**
- * Description of TypeController
+ * Description of ConfigurationController
  *
- * @author Pawan
+ * @author Pawan Kumar
  */
-class TypeController extends AdminController
+class ConfigurationController extends AdminController
 {
 
     protected $adminLayout = true;
 
     public function actionIndex()
     {
-        $searchModel = new ResultTypeSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $searchModel = new \common\models\search\ListTypeSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams, true);
 
         return $this->render('index', [
                     'searchModel' => $searchModel,
@@ -35,10 +33,10 @@ class TypeController extends AdminController
 
     public function actionCreate()
     {
-        $model = new \common\models\ResultType;
+        $model = new \common\models\ListType;
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
-                $this->setSuccessMessage('Result type has been created successfully');
+                $this->setSuccessMessage('Configuration has been created successfully');
                 return $this->redirect(\yii\helpers\Url::toRoute(['index']));
             }
             else {
@@ -56,7 +54,7 @@ class TypeController extends AdminController
         $model = $this->findByModal($guid);
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
-                $this->setSuccessMessage('Result type has been updated successfully');
+                $this->setSuccessMessage('Configuration has been updated successfully');
                 return $this->redirect(\yii\helpers\Url::toRoute(['index']));
             }
             else {
@@ -78,17 +76,17 @@ class TypeController extends AdminController
             $model->save(true, ['is_deleted']);
         }
         catch (\Exception $ex) {
-            throw new \components\exceptions\AppException("Result type has been deleted successfully.");
+            throw new \components\exceptions\AppException("Configuration has been deleted successfully.");
         }
 
-        return $this->redirect(\yii\helpers\Url::toRoute(['type/index']));
+        return $this->redirect(\yii\helpers\Url::toRoute(['configuration/index']));
     }
 
     protected function findByModal($guid)
     {
-        $model = \common\models\ResultType::findByGuid($guid, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
+        $model = \common\models\ListType::findByGuid($guid, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
         if ($model === null) {
-            throw new \components\exceptions\AppException("Oops! No Result type found.");
+            throw new \components\exceptions\AppException("Oops! No Configurations found.");
         }
         return $model;
     }
