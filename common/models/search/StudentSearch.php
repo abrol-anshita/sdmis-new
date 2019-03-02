@@ -233,6 +233,9 @@ class StudentSearch extends \common\models\Student
                 $query->andWhere('student_fee.status =:examFeeStatus', ['examFeeStatus' => \common\models\StudentFee::STATUS_PAID]);
                 $query->andWhere('student_fee.module =:module', ['module' => \common\models\StudentFee::MODULE_RECHECK_FEE]);
             }
+        }
+        
+        if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
             if (!empty($this->admission_type) && $this->admission_type == self::IS_APPLIED_ESERVICE) {
                 $query->innerJoin('student_fee', 'student.id = student_fee.student_id');
                 $query->andWhere('student_fee.status =:feeStatus', ['feeStatus' => \common\models\StudentFee::STATUS_PAID]);
@@ -245,9 +248,6 @@ class StudentSearch extends \common\models\Student
             if (!empty($this->admission_type) && $this->admission_type == self::IS_SPQEM) {
                 $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_SPQEM]);
             }
-        }
-        
-        if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
             if (!empty($this->admission_type) && $this->admission_type == self::IS_NEPIA) {
                 $query->andWhere('student.is_nepia = :isNepia', [':isNepia' => 1]);
             }
