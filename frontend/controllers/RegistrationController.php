@@ -90,6 +90,7 @@ class RegistrationController extends AppController {
         Yii::$app->session->remove('block_code');
         Yii::$app->session->remove('is_nepia');
         Yii::$app->session->remove('is_jail');
+        Yii::$app->session->remove('is_special_category');
         if (Yii::$app->request->post()) {
             $data = Yii::$app->request->post();
             if (!empty($data['stream'])) {

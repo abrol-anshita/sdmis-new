@@ -5,6 +5,9 @@ use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use frontend\models\RegistrationForm;
 use common\models\Student;
+use common\models\Stream;
+use common\models\Block;
+use common\models\Course;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
@@ -35,8 +38,15 @@ $form = ActiveForm::begin([
     <div class="row">
         <div class="col-12">
             <?= $this->render('partials/_tabs.php', ['filled_state' => $filled_state, 'basicDetail' => 1]) ?>
-            <div class="is__section-head">Online Registration Form For Stream <?= $streamCode ?> | 
-            <?= \common\models\Course::getNameByCode($courseCode) ?></div>
+            <div id="consentMessage" class="is__section-head">
+                You are registering for  <?= $model->stream_code <= Stream::STREAM_2CODE ? "Stream {$model->stream_code}" : '' ?>
+                <?= $model->stream_code > Stream::STREAM_2CODE ? 'On Demand' : '' ?>
+                <?= !empty($model->block_code) ? Block::getNameByCode($model->block_code) : '' ?> 
+                <?= !empty($model->is_nepia) ? ' under NEPIA registration programme': ''?>
+                <?= !empty($model->is_jail) ? ' under JAIL inmates registration programme': ''?>
+                <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_SPQEM  ? ' under SPQEM registration programme': ''?>
+                | <?= Course::getNameByCode($courseCode) ?>
+            </div>
             <div class="is__accordion">
                 <div id="accordion">
                     <div class="card">

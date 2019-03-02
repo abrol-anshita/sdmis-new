@@ -255,18 +255,23 @@ RegistrationController.CreateUpdate = (function ($) {
     }
     function checkExistingStudent()
     {
-        $('#StateSelection').on('beforeSubmit', function(e){
+        $('#stateButton').on('click', function(e){
+            e.preventDefault();
+            var form = $(this);
             var existingLearner = $('#registrationform-existing_learner').val();
             var enrollmentNo = $('#registrationform-enrolment_no').val();
             var courseCode = $('#registrationform-course_code').val();
             var result = false;
+            if(!courseCode || !$('#registrationform-identity_no').val()){
+                return false;
+            }
             if(existingLearner == 1){
                 if(enrollmentNo === 'undefined' || enrollmentNo === ''){
-                    alert('Please enter enrollment no.');
+                    bootbox.alert('Please enter enrollment no.');
                     return;
                 }
                 if(courseCode === 'undefined' || courseCode === ''){
-                    alert('Please select a course.');
+                    bootbox.alert('Please select a course.');
                     return;
                 }
                 
@@ -279,16 +284,16 @@ RegistrationController.CreateUpdate = (function ($) {
                             result = true;
                         }
                         if(data.status == 0){
-                            alert(data.message);
+                            bootbox.alert(data.message);
                         }
                         if(data.status == 2){
-                            alert(data.message);
+                            bootbox.alert(data.message);
                         }
                     },
                     async: false
                 });
                 if(result === false){
-                    return false;
+                    return;
                 }
             }
             
@@ -296,19 +301,46 @@ RegistrationController.CreateUpdate = (function ($) {
             if(identityType === 'aadhar'){
                 var uid = $('#registrationform-identity_no').val();
                 if(!uid){
-                    return false;
+                    bootbox.alert('Please enter aadhar number.');
+                    return;
                 }
                 if (uid.length != 12) {
                     bootbox.alert('Aadhaar No- '+ uid +' is not invalid.');
-                    return false;
+                    return;
                 }
                 var result = RegistrationController.validateAadhaar(uid);
                 if(result === false){
                     bootbox.alert('Aadhaar No- '+ uid +' is not invalid.');
                     $('#registrationform-identity_no').val('');
-                    return false;
+                    return;
                 }
-            }    
+            }
+            if ($("#StateSelection").find(".has-error").length) {
+                return false;
+            }
+            var message = $('#consentMessage').html();
+            message += '.';
+            message += '<br> Are you sure you want to continue ?'
+            bootbox.confirm({
+                title: "Confirm",
+                message: message,
+                className: "modal__wrapperV2",
+                buttons: {
+                    confirm: {
+                        label: 'Yes',
+                        className: 'button button--right-res-full button--small button--radius blue'
+                    },
+                    cancel: {
+                        label: 'Cancel',
+                        className: 'button button--right-res-full button--small button--radius grey'
+                    }
+                },
+                callback: function (confirmResult) {
+                    if(confirmResult === true){
+                        form.submit();
+                    }
+                }
+            });
         });
     }
     
