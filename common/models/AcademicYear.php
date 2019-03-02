@@ -85,6 +85,9 @@ class AcademicYear extends BaseAcademicYear
             $modelAQ->andWhere($tableName . '.code <=:currentCode', [':currentCode' => $params['currentCode']]);
         }
         
+        if (isset($params['startCode'])) {
+            $modelAQ->andWhere($tableName . '.code >=:startCode', [':startCode' => $params['startCode']]);
+        }
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -146,5 +149,5 @@ class AcademicYear extends BaseAcademicYear
 
         return $academicYearArr;
     }
-
+    
 }
