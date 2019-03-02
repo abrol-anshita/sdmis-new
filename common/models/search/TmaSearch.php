@@ -23,13 +23,16 @@ class TmaSearch extends StudentSubject
     public $regional_code;
     public $study_center_id;
     public $tma_marks;
+    public $father_name;
+    public $mother_name;
+    public $reference_no;
     /**
      * @inheritdoc
      */
     public function rules()
     {
         return [
-           [['name',  'created_on', 'reference_no', 'enrollment_no', 'subject_name'], 'string'],
+           [['name',  'created_on', 'reference_no', 'enrollment_no', 'subject_name', 'father_name', 'mother_name', 'reference_no'], 'string'],
            [['application_status', 'stream_code', 'course_code', 'subject_code', 'block_code', 'regional_code', 'study_center_id'], 'integer'],
         ];
     }
@@ -53,9 +56,13 @@ class TmaSearch extends StudentSubject
     public function search($params)
     {
         $query = StudentSubject::find()
-                ->select('student_subject.student_id,student.name, student.enrollment_no, student.course_code, subject.name as subject_name, student_subject.subject_code, student_subject.tma_marks, subject.tma_max_marks as tma_max_marks')
+                ->select('student_subject.student_id,student.name, student.father_name, student.mother_name,' 
+                        . ' student.enrollment_no, student.reference_no, student.course_code, '
+                        . 'subject.name as subject_name, student_subject.subject_code, student_subject.tma_marks,'
+                        . ' subject.tma_max_marks as tma_max_marks')
                 ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO])
                 ->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED])
+                ->andWhere('student.academic_year_code >= :code',[':code' => date('Y') - 5])
                 ->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_1CODE])
                 ->andWhere('student_subject.is_transfer_of_credit = :toc', [':toc' => \common\models\StudentSubject::IS_TOC_NO])
                 ->innerJoin('student', 'student.id = student_subject.student_id')
@@ -68,7 +75,8 @@ class TmaSearch extends StudentSubject
             'query' => $query,
             'sort' => [
             'attributes' => [
-                'student_id','name', 'academic_year_code', 'course_code', 'enrollment_no', 'subject_name', 'subject_code',
+                'student_id','name', 'academic_year_code', 'course_code', 'enrollment_no',
+                'reference_no', 'father_name','mother_name','tma_marks','subject_name', 'subject_code',
             ],
             'defaultOrder' => [ 'student_id' => SORT_DESC ],
             ],
@@ -84,6 +92,10 @@ class TmaSearch extends StudentSubject
 
         $query->andFilterWhere(['like', 'student.course_code', $this->course_code])
             ->andFilterWhere(['like', 'student.enrollment_no', $this->enrollment_no])
+            ->andFilterWhere(['like', 'student.reference_no', $this->reference_no])
+            ->andFilterWhere(['like', 'student.name', $this->name])
+            ->andFilterWhere(['like', 'student.father_name', $this->father_name])
+            ->andFilterWhere(['like', 'student.mother_name', $this->mother_name])
             ->andFilterWhere(['student.academic_year_code'=>$this->academic_year_code])
             ->andFilterWhere(['student.block_code'=> $this->block_code])
             ->andFilterWhere(['student_subject.subject_code'=> $this->subject_code])

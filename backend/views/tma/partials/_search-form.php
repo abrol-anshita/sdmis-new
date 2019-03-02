@@ -1,107 +1,136 @@
 <?php
 $searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
-    'id' => 'TmaSearchForm',
-    'action' => (isset($url) && !empty($url)) ? yii\helpers\Url::toRoute([$url]) : '',
-    'method' => 'GET',
-]);
-
+            'id' => 'TmaSearchForm',
+            'action' => (isset($url) && !empty($url)) ? yii\helpers\Url::toRoute([$url]) : '',
+            'method' => 'GET',
+        ]);
 ?>
-<div class="filters-wrapper" <?= (isset($searchParams['StudentEserviceSearch']) && !empty($searchParams['StudentEserviceSearch'])) ? "style='display:block;'": "" ?>>
+<div class="filters-wrapper" <?= (isset($searchParams['StudentEserviceSearch']) && !empty($searchParams['StudentEserviceSearch'])) ? "style='display:block;'" : "" ?>>
     <ul>
         <li>
             <?=
-                    $form->field($model, 'academic_year_code', [
+                $form->field($model, 'academic_year_code', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(\common\models\AcademicYear::getAllAcademicYears([
+                            'forceCache' => TRUE,
+                            'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY,
+                            'startCode' => date('Y') - 5,
+                        ]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                )->label(FALSE);
+            ?>
+        </li> 
+        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
+            <li>
+                <?=
+                    $form->field($model, 'regional_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(\common\models\AcademicYear::getAllAcademicYears([
-                        'forceCache' => TRUE,
-                        'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
-                    ]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                    ->dropDownList(common\models\Regional::getRegionalCenterDropdown([
+                                'forceCache' => TRUE,
+                                'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY]), ['class' => 'chzn-select regionalCenter', 'prompt' => 'Select Regional Center']
                     )->label(FALSE);
-            ?>
-        </li>  
+                ?>
+            </li>
+        <?php endif; ?>
         <li>
             <?=
                 $form->field($model, 'block_code', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                common\models\Block::getBlockStreamDropdown([
-                    'showBlock' => TRUE,
-                    'forceCache' => TRUE,
-                    'streamCode' => common\models\Stream::STREAM_1CODE,
-                    'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
-                ]), ['class' => 'chzn-select', 'prompt' => 'Select Block']
+                        common\models\Block::getBlockStreamDropdown([
+                            'showBlock' => TRUE,
+                            'forceCache' => TRUE,
+                            'streamCode' => common\models\Stream::STREAM_1CODE,
+                            'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
+                        ]), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
                 )->label(FALSE);
             ?>
         </li>
         <li>
             <?=
-                    $form->field($model, 'course_code', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(
-                    common\models\Course::getCourseDropdown([
-                    'forceCache' => TRUE,
-                    'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
-                ]), ['class' => 'chzn-select', 'prompt' => 'Select Course']
-                    )->label(FALSE);
+                $form->field($model, 'course_code', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        common\models\Course::getCourseDropdown([
+                            'forceCache' => TRUE,
+                            'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
+                        ]), ['class' => 'chzn-select course-code', 'prompt' => 'Select Course']
+                )->label(FALSE);
             ?>
         </li>
         <li>
             <?=
-            $form->field($model, 'enrollment_no')->textInput([
-                'class' => 'c9n-ippt',
-                'placeholder' => 'Enrollment Number',
-                'autocomplete' => 'off'
-            ])->label(FALSE);
+                $form->field($model, 'enrollment_no')->textInput([
+                    'class' => 'c9n-ippt',
+                    'placeholder' => 'Enrollment Number',
+                    'autocomplete' => 'off'
+                ])->label(FALSE);
             ?>
         </li>
         <li>
             <?=
-            $form->field($model, 'name')->textInput([
-                'class' => 'c9n-ippt',
-                'placeholder' => 'Student Name',
-                'autocomplete' => 'off'
-            ])->label(FALSE);
+                $form->field($model, 'reference_no')->textInput([
+                    'class' => 'c9n-ippt',
+                    'placeholder' => 'Enrollment Number',
+                    'autocomplete' => 'off'
+                ])->label(FALSE);
             ?>
         </li>
-        <?php if(Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
-            <li>
-                 <?=
-                    $form->field($model, 'regional_code', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(common\models\Regional::getRegionalCenterDropdown([
-                        'forceCache' => TRUE,
-                        'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY]), ['class' => 'chzn-select regionalCenter', 'prompt' => 'Select Regional Center']
-                    )->label(FALSE);
-                ?>
-            </li>
+        <li>
+            <?=
+                $form->field($model, 'name')->textInput([
+                    'class' => 'c9n-ippt',
+                    'placeholder' => 'Student Name',
+                    'autocomplete' => 'off'
+                ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'father_name')->textInput([
+                    'class' => 'c9n-ippt',
+                    'placeholder' => 'Father Name',
+                    'autocomplete' => 'off'
+                ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'mother_name')->textInput([
+                    'class' => 'c9n-ippt',
+                    'placeholder' => 'Mother Name',
+                    'autocomplete' => 'off'
+                ])->label(FALSE);
+            ?>
+        </li>
+        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
             <li>
                 <?=
                     $form->field($model, 'study_center_id', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(common\models\StudyCenter::getStudyCenterDropdown([
-                        'forceCache' => TRUE,
-                        'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
-                    ]), ['class' => 'chzn-select dropdownStudyCenter', 'prompt' => 'Select Study Center']
+                                'forceCache' => TRUE,
+                                'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
+                            ]), ['class' => 'chzn-select dropdownStudyCenter', 'prompt' => 'Select Study Center']
                     )->label(FALSE);
                 ?>
             </li>
         <?php endif; ?>
-            <li>
-                <?=
-                    $form->field($model, 'subject_code', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(common\models\Subject::getSubjectDropdown([
-                    ]), ['class' => 'chzn-select dropdownStudyCenter', 'prompt' => 'Select Subject']
-                    )->label(FALSE);
-                ?>
-            </li>
+        <li>
+            <?=
+                $form->field($model, 'subject_code', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(common\models\Subject::getSubjectDropdown([
+                        ]), ['class' => 'chzn-select dropdownSubject', 'prompt' => 'Select Subject']
+                )->label(FALSE);
+            ?>
+        </li>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>

@@ -69,6 +69,15 @@ $this->registerJs('TmaController.createUpdate()');
                                         }
                                     ], 
                                     [
+                                        'attribute' => 'reference_no',
+                                        'label' => 'Reference No', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($data) {
+                                            return (isset($data->student->reference_no)) ? $data->student->reference_no : '';
+                                        }
+                                    ], 
+                                    [
                                         'attribute' => 'name',
                                         'label' => 'Student Name', 
                                         'filter' => false,
@@ -78,34 +87,63 @@ $this->registerJs('TmaController.createUpdate()');
                                         }
                                     ], 
                                     [
-                                        'attribute' => 'subject_name',
-                                        'label' => 'Subject Name', 
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($data) {
-                                            return (isset($data->subjectCode->name)) ? $data->subjectCode->name : '';
-                                        }
-                                    ], 
-                                    [
                                         'attribute' => 'subject_code',
-                                        'label' => 'Subject Code', 
+                                        'label' => 'Subject', 
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($data) {
-                                            return (isset($data->subject_code)) ? $data->subject_code : '';
+                                            return (isset($data->subject_code)) ? $data->subject_code . "-". $data->subjectCode->name : '';
                                         }
                                     ],
+                                    
                                     [
                                         'attribute' => 'marks',
                                         'format' => 'raw',
                                         'value' => function ($data) {
                                             return '<div class="form-group  field-registrationform-name required"> 
-                                                        <input type="number" class="tmaMarks form-control is__form__field text-uppercase"  
+                                                        <input type="text"  maxlength = 2 style ="width:100px" class="tmaMarks form-control is__form__field text-uppercase"  
                                                         value="' . $data->tma_marks . '" name="" data-subject-code="' . $data->subject_code . '" 
                                                         data-student-id="' . $data->student_id . '" data-max-marks="' . $data->subjectCode->tma_max_marks . '" placeholder="Marks" aria-required="true"> 
                                                     </div>';
                                         }
                                     ],
+                                    [
+                                        'attribute' => 'maximum_marks',
+                                        'label' => 'Max Marks', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($data) {
+                                            return (isset($data->subjectCode->tma_max_marks)) ? $data->subjectCode->tma_max_marks : '';
+                                        }
+                                    ], 
+                                    [
+                                        'attribute' => 'tma_marks',
+                                        'label' => 'Awarded Marks', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($data) {
+                                            return (isset($data->tma_marks)) ? $data->tma_marks : '';
+                                        }
+                                    ], 
+                                    [
+                                        'attribute' => 'father_name',
+                                        'label' => 'Father Name', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($data) {
+                                            return (isset($data->student->father_name)) ? $data->student->father_name : '';
+                                        }
+                                    ], 
+                                            
+                                    [
+                                        'attribute' => 'mother_name',
+                                        'label' => 'Mother Name', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($data) {
+                                            return (isset($data->student->mother_name)) ? $data->student->mother_name : '';
+                                        }
+                                    ], 
                                     
                                     [
                                         'header' => 'Action',
