@@ -206,10 +206,6 @@ class ResultBasket extends BaseResultBasket
 
     public function processResultBasketToLive($resultData = [])
     {
-        if (empty($resultData)) {
-            return false;
-        }
-
         $regionals = Regional::getRegionalCenterDropdown();
         $regionalCodeList = array_keys($regionals);
 
@@ -222,70 +218,75 @@ class ResultBasket extends BaseResultBasket
         $examMonthCodes = self::examMonthCodeList();
 
         foreach ($resultData as $resultId) {
-
-            $resultBasket = ResultBasket::findById($resultId);
-            if (empty($resultBasket)) {
-                $this->updateRetryFailedResult($resultId, 'Record not found.');
-                continue;
-            }
-
-            if (!ArrayHelper::isIn($resultBasket['aino'], $studyCenterCodeList)) {
-                $this->updateRetryFailedResult($resultId, "Study center({$resultBasket['aino']}) not found.");
-                continue;
-            }
-            if (!ArrayHelper::isIn($resultBasket['olcent'], $examCenterCodeList)) {
-                $this->updateRetryFailedResult($resultId, "Exam center({$resultBasket['olcent']}) not found.");
-                continue;
-            }
-
-            $regionalCode = null;
-            if (!empty($resultBasket['region'])) {
-                $regional = substr($resultBasket['region'], 3);
-                $regionalCode = '1' . $regional;
-
-                if (!ArrayHelper::isIn($regionalCode, $regionalCodeList)) {
-                    $this->updateRetryFailedResult($resultId, "Regional center($regionalCode) not found.");
+            try {
+                
+                $resultBasket = ResultBasket::findById($resultId);
+                if (empty($resultBasket)) {
+                    $this->updateRetryFailedResult($resultId, 'Record not found.');
                     continue;
                 }
-            }
 
-            $examYear = null;
-            if (!empty($resultBasket['ex_yr'])) {
-                $examYearArr = explode('-', $resultBasket['ex_yr']);
-                $examYear = trim($examYearArr[1]);
-            }
+                if (!ArrayHelper::isIn($resultBasket['aino'], $studyCenterCodeList)) {
+                    $this->updateRetryFailedResult($resultId, "Study center({$resultBasket['aino']}) not found.");
+                    continue;
+                }
+                if (!ArrayHelper::isIn($resultBasket['olcent'], $examCenterCodeList)) {
+                    $this->updateRetryFailedResult($resultId, "Exam center({$resultBasket['olcent']}) not found.");
+                    continue;
+                }
 
-            $examMonth = null;
-            if (!empty($resultBasket['ode_month'])) {
-                $examMonth = isset($examMonthCodes[$resultBasket['ode_month']]) ? $examMonthCodes[$resultBasket['ode_month']] : null;
-            }
+                $regionalCode = null;
+                if (!empty($resultBasket['region'])) {
+                    $regional = substr($resultBasket['region'], 3);
+                    $regionalCode = '1' . $regional;
 
-            $loadData = [
-                'enrollment_no' => $resultBasket['olroll'],
-                'student_name' => $resultBasket['name'],
-                'father_name' => $resultBasket['fname'],
-                'mother_name' => $resultBasket['mname'],
-                'date_of_birth' => $resultBasket['bdate'],
-                'regional_code' => $regionalCode,
-                'exam_center_code' => $resultBasket['olcent'],
-                'study_center_code' => $resultBasket['aino'],
-                'result' => self::getResultFlag($resultBasket['oltres']),
-                'exam_year' => $examYear,
-                'exam_month' => $examMonth,
-                'penalty_tag' => Result::getPenalitytMapping($resultBasket['oltag']),
-                'is_improvement' => ($resultBasket['olind'] === 'I') ? Result::IS_IMPROVEMENT_YES : Result::IS_IMPROVEMENT_NO
-            ];
-            
-            //Pick Record & insert into result table
-            $model = new Result;
-            if ($model->load(['Result' => $loadData]) && $model->validate() && $model->save()) {
-                $this->captureResultSubject($model->id, $resultBasket);
-                
-                //update flag on student Table
-                $this->updateStudentResult($model->enrollment_no, $model->result);
+                    if (!ArrayHelper::isIn($regionalCode, $regionalCodeList)) {
+                        $this->updateRetryFailedResult($resultId, "Regional center($regionalCode) not found.");
+                        continue;
+                    }
+                }
+
+                $examYear = null;
+                if (!empty($resultBasket['ex_yr'])) {
+                    $examYearArr = explode('-', $resultBasket['ex_yr']);
+                    $examYear = trim($examYearArr[1]);
+                }
+
+                $examMonth = null;
+                if (!empty($resultBasket['ode_month'])) {
+                    $examMonth = isset($examMonthCodes[$resultBasket['ode_month']]) ? $examMonthCodes[$resultBasket['ode_month']] : null;
+                }
+
+                $loadData = [
+                    'enrollment_no' => $resultBasket['olroll'],
+                    'student_name' => $resultBasket['name'],
+                    'father_name' => $resultBasket['fname'],
+                    'mother_name' => $resultBasket['mname'],
+                    'date_of_birth' => $resultBasket['bdate'],
+                    'regional_code' => $regionalCode,
+                    'exam_center_code' => $resultBasket['olcent'],
+                    'study_center_code' => $resultBasket['aino'],
+                    'result' => self::getResultFlag($resultBasket['oltres']),
+                    'exam_year' => $examYear,
+                    'exam_month' => $examMonth,
+                    'penalty_tag' => Result::getPenalitytMapping($resultBasket['oltag']),
+                    'is_improvement' => ($resultBasket['olind'] === 'I') ? Result::IS_IMPROVEMENT_YES : Result::IS_IMPROVEMENT_NO
+                ];
+
+                //Pick Record & insert into result table
+                $model = new Result;
+                if ($model->load(['Result' => $loadData]) && $model->validate() && $model->save()) {
+                    $this->captureResultSubject($model->id, $resultBasket);
+
+                    //update flag on student Table
+                    $this->updateStudentResult($model->enrollment_no, $model->result);
+                }
+                else {
+                    $this->updateFailedResult($resultId, \components\Helper::convertModelErrorsToString($model->errors));
+                }
             }
-            else {
-                $this->updateFailedResult($resultId, \components\Helper::convertModelErrorsToString($model->errors));
+            catch (\Exception $ex) {
+                $this->updateRetryFailedResult($resultId, 'Result Error -'.$ex->getMessage());
             }
         }
 
