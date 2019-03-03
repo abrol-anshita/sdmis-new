@@ -11,7 +11,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
         <div class="content-wrap">
             <div class="row">
                 <div class="col-md-12 col-sm-12 col-xs-12">
-                    <?= $this->render('@frontend/views/layouts/partials/flash-message.php') ?>
+                    <?= $this->render('@result/views/default/layouts/partials/flash-message.php') ?>
                     <section class="widget__wrapper">
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
@@ -52,8 +52,14 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function($model) {
-                                            return ucfirst(strtolower($model->type));
+                                            return \common\models\ListType::getResultTypeDropdown($model->type);
                                         }
+                                    ],
+                                    [
+                                        'attribute' => 'description',
+                                        'label' => 'Message',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
                                         'header' => 'Action',

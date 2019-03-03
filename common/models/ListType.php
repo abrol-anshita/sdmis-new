@@ -52,10 +52,18 @@ class ListType extends BaseListType
     const DISABILITY_MENTALLY_RETARDATION = 37;
     
     
-    const RESULT_TYPE_PASS = 'PASS';
-    const RESULT_TYPE_IMPROVEMENT = 'IMPROVEMENT';
-    const RESULT_TYPE_FAIL = 'FAIL';
-    const RESULT_TYPE_ABSENT = 'ABSENT';
+    const RESULT_SUBJECT_PASS = 'SUB_PASS';
+    const RESULT_SUBJECT_FAIL = 'SUB_FAIL';
+    const RESULT_SUBJECT_ABSENT = 'SUB_ABSENT';
+    
+    const RESULT_PREV_PASSED = 'RES_PREV_PASSED';
+    const RESULT_PENALTY_TAG = 'RES_PENALTY_TAG';
+    
+    const FINAL_RESULT_PASS = 'RES_PASS';
+    const FINAL_RESULT_FAIL = 'RES_FAIL';
+    const FINAL_RESULT_RW_RL = 'RES_RW_RL';
+    const FINAL_RESULT_PASSED_APPREARED = 'RES_PASSED_APPEARED';
+    const FINAL_RESULT_ADD_EXAM = 'RES_ADDITIONAL_EXAM';
 
     /**
      * @inheritdoc
@@ -97,6 +105,10 @@ class ListType extends BaseListType
         if (isset($params['type'])) {
             $modelAQ->andWhere('list_type.type =:type', [':type' => $params['type']]);
         }
+        
+        if (isset($params['inType'])) {
+            $modelAQ->andWhere(['IN', 'list_type.type', $params['inType']]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -114,6 +126,11 @@ class ListType extends BaseListType
     public static function findByListType($type, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['type' => $type], $params));
+    }
+    
+    public static function findByMultiListType($type, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['inType' => $type], $params));
     }
     
     public static function getTypeList()
@@ -225,18 +242,32 @@ class ListType extends BaseListType
     public static function getResultType()
     {
         return [
-            self::RESULT_TYPE_PASS,
-            self::RESULT_TYPE_IMPROVEMENT,
-            self::RESULT_TYPE_FAIL
+            self::RESULT_SUBJECT_PASS,
+            self::RESULT_SUBJECT_FAIL,
+            self::RESULT_SUBJECT_ABSENT,
+            self::RESULT_PREV_PASSED,
+            self::RESULT_PENALTY_TAG,
+            self::FINAL_RESULT_PASS,
+            self::FINAL_RESULT_FAIL,
+            self::FINAL_RESULT_RW_RL,
+            self::FINAL_RESULT_PASSED_APPREARED,
+            self::FINAL_RESULT_ADD_EXAM,
         ];
     }
     
     public static function getResultTypeDropdown($key = null)
     {
         $list =  [
-            self::RESULT_TYPE_PASS => 'Pass',
-            self::RESULT_TYPE_IMPROVEMENT => 'Improvement',
-            self::RESULT_TYPE_FAIL => 'Fail'
+            self::RESULT_SUBJECT_PASS => 'Subject Pass',
+            self::RESULT_SUBJECT_FAIL => 'Subject Fail',
+            self::RESULT_SUBJECT_ABSENT => 'Subject Absent',
+            self::RESULT_PREV_PASSED => 'Prev Passed Subject',
+            self::RESULT_PENALTY_TAG => 'Penalty Tag',
+            self::FINAL_RESULT_PASS => 'Final Result Passed',
+            self::FINAL_RESULT_FAIL => 'Final Result Failed',
+            self::FINAL_RESULT_RW_RL => 'Final Result RW/RL',
+            self::FINAL_RESULT_PASSED_APPREARED => 'Final Result Passed But Appreared',
+            self::FINAL_RESULT_ADD_EXAM => 'Final Result Additional Exam',
         ];
         
         return isset($list[$key]) ? $list[$key] : $list;

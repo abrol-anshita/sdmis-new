@@ -17,7 +17,8 @@ class HomeController extends AdminController
 
     public function actionIndex()
     {
-         $publicExam = ResultStats::getRecentlyUploadedStats(ResultStats::EXAM_TYPE_PUBLIC);
+        
+        $publicExam = ResultStats::getRecentlyUploadedStats(ResultStats::EXAM_TYPE_PUBLIC);
         $onDemandExam = ResultStats::getRecentlyUploadedStats(ResultStats::EXAM_TYPE_ONDEMAND);
 
         return $this->render('index', [

@@ -29,4 +29,19 @@ class ResultController extends AdminController
         ]);
     }
 
+    public function actionView($guid)
+    {
+        $result = $this->findByModel($guid);
+        return $this->render('view', ['result' => $result]);
+    }
+
+    public function findByModel($guid)
+    {
+        $model = \common\models\Result::findByGuid($guid);
+        if ($model === null) {
+            throw new \components\exceptions\AppException("You are trying to access result doesn't exist.");
+        }
+        return $model;
+    }
+
 }

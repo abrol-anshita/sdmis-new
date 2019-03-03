@@ -41,14 +41,14 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 'columns' => [
                                     [
                                         'class' => 'yii\grid\SerialColumn',
-                                        'contentOptions' => function($model) {
-                                            return [
-                                                 'class' => $model->exam_type == common\models\ResultStats::EXAM_TYPE_PUBLIC ? 'course-secondary' : 'course-senior-secondary',
-                                             ];
-                                         }
+//                                        'contentOptions' => function($model) {
+//                                            return [
+//                                                 'class' => $model->result_type == common\models\ResultStats::EXAM_TYPE_PUBLIC ? 'course-secondary' : 'course-senior-secondary',
+//                                             ];
+//                                         }
                                     ],
                                     [
-                                        'attribute' => 'rollno',
+                                        'attribute' => 'enrollment_no',
                                         'label' => 'ROLL',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
@@ -60,13 +60,13 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
-                                        'attribute' => 'fname',
+                                        'attribute' => 'father_name',
                                         'label' => 'FNAME',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
-                                        'attribute' => 'mname',
+                                        'attribute' => 'mother_name',
                                         'label' => 'MNAME',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
@@ -77,14 +77,20 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort']
                                     ],
-                                    
+                                    [
+                                        'attribute' => 'final_result',
+                                        'label' => 'RESULT',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort']
+                                    ],
+               
                                     [
                                         'header' => 'ACTION',
                                         'class' => 'yii\grid\ActionColumn',
                                         'template' => '{view}',
                                         'buttons' => [
                                             'view' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-eye"></i>', yii\helpers\Url::toRoute(['process/queued', 'guid' => $model->guid]), [
+                                                return Html::a('<i class="fa fa-eye"></i>', yii\helpers\Url::toRoute(['result/view', 'guid' => $model->guid]), [
                                                     'title' => Yii::t('yii', 'View Results'),
                                                     'class' => 'update'
                                                 ]);

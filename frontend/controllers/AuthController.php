@@ -207,5 +207,13 @@ class AuthController extends AppController
                     'model' => $model,
         ]);
     }
+    
+    public function actionTest()
+    {
+        $path = Yii::getAlias('@frontend').'/web/4706001176006.jpg';
+        $result = Yii::$app->amazonImage->detectFace($path);
+        print "<pre>";
+        print_r($result);die;
+    }
 
 }
