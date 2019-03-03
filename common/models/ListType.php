@@ -51,7 +51,6 @@ class ListType extends BaseListType
     const DISABILITY_AUTISM = 42;
     const DISABILITY_MENTALLY_RETARDATION = 37;
     
-    
     const RESULT_SUBJECT_PASS = 'SUB_PASS';
     const RESULT_SUBJECT_FAIL = 'SUB_FAIL';
     const RESULT_SUBJECT_ABSENT = 'SUB_ABSENT';

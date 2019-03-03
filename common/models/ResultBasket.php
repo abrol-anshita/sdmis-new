@@ -363,6 +363,102 @@ class ResultBasket extends BaseResultBasket
         return true;
     }
 
+    public function processUpdateResultData($resultData = [])
+    {
+        if (empty($resultData)) {
+            return false;
+        }
+
+        $regionals = Regional::getRegionalCenterDropdown();
+        $regionalCodeList = array_keys($regionals);
+
+        $studyCenters = StudyCenter::getStudyCenterDropdown();
+        $studyCenterCodeList = array_keys($studyCenters);
+
+        $examCenters = ExamCenter::getExamCenterDropdown();
+        $examCenterCodeList = array_keys($examCenters);
+
+        $finalResultMappingConst = Result::getFinalResultMapping();
+
+        foreach ($resultData as $resultId) {
+            $transaction = \Yii::$app->db->beginTransaction();
+            try {
+                $resultBasket = ResultBasket::findByEnrollment($resultId);
+                if (empty($resultBasket)) {
+                    throw new \components\exceptions\AppException('Record not found.');
+                }
+
+                $studyCenterCode = NULL;
+                if (ArrayHelper::isIn($resultBasket['aino'], $studyCenterCodeList)) {
+                    $studyCenterCode = $resultBasket['aino'];
+                }
+
+                $examCenterCode = NULL;
+                if (ArrayHelper::isIn($resultBasket['olcent'], $examCenterCodeList)) {
+                    $examCenterCode = $resultBasket['olcent'];
+                }
+
+                if (empty($resultBasket['region'])) {
+                    throw new \components\exceptions\AppException('Region cannot be empty.');
+                }
+
+                $regionalCode = null;
+                if (!empty($resultBasket['region'])) {
+                    $regional = substr($resultBasket['region'], 3);
+                    $regionalCode = '1' . $regional;
+
+                    if (!ArrayHelper::isIn($regionalCode, $regionalCodeList)) {
+                        throw new \components\exceptions\AppException("Regional center($regionalCode) not found.");
+                    }
+                }
+
+                $finalResult = null;
+                if (!empty($resultBasket['oltres']) && !empty($finalResultMappingConst)) {
+                    foreach ($finalResultMappingConst as $mapping) {
+                        if (trim($resultBasket['oltres']) == $mapping['name']) {
+                            $finalResult = Result::mappListTypeResult($mapping['type']);
+                            break;
+                        }
+                    }
+                }
+
+                $loadData = [
+                    'student_name' => $resultBasket['name'],
+                    'father_name' => $resultBasket['fname'],
+                    'mother_name' => $resultBasket['mname'],
+                    'guardian_name' => $resultBasket['gname'],
+                    'date_of_birth' => $resultBasket['bdate'],
+                    'regional_code' => $regionalCode,
+                    'exam_center_code' => $examCenterCode,
+                    'study_center_code' => $studyCenterCode,
+                    'final_result' => $finalResult,
+                    'penalty_tag' => $resultBasket['oltag'],
+                    'is_improvement' => $resultBasket['olind']
+                ];
+
+                $model = Result::findByEnrollment($resultBasket['olroll'], [
+                            'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
+                ]);
+
+                if ($model->load(['Result' => $loadData]) && $model->validate() && $model->save()) {
+                    $this->captureResultSubject($model->id, $resultBasket, true);
+
+                    //update flag on student Table
+                    $this->updateStudentResult($model->enrollment_no, $model->final_result);
+                }
+                else {
+                    throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($model->errors));
+                }
+                $transaction->commit();
+            }
+            catch (\Exception $ex) {
+                $transaction->rollBack();
+                $this->updateFailedResult($resultId, $ex->getMessage());
+            }
+        }
+        return true;
+    }
+
     public function captureResultSubject($resultId, $resultBasket, $update = false)
     {
         if ($update) {
@@ -384,7 +480,7 @@ class ResultBasket extends BaseResultBasket
                 
                 //validate subject code exist in system or nor
                 $subject = Subject::findByCode($columnData);
-                if(empty($columnData)) {
+                if(empty($subject)) {
                     continue;
                 }
                 
@@ -428,95 +524,6 @@ class ResultBasket extends BaseResultBasket
                 throw new \components\exceptions\AppException($ex->getMessage());
             }
         }
-    }
-
-    public function processUpdateResultData($resultData = [])
-    {
-        if (empty($resultData)) {
-            return false;
-        }
-
-        $regionals = Regional::getRegionalCenterDropdown();
-        $regionalCodeList = array_keys($regionals);
-
-        $studyCenters = StudyCenter::getStudyCenterDropdown();
-        $studyCenterCodeList = array_keys($studyCenters);
-
-        $examCenters = ExamCenter::getExamCenterDropdown();
-        $examCenterCodeList = array_keys($examCenters);
-
-        $examMonthCodes = self::examMonthCodeList();
-
-        foreach ($resultData as $resultId) {
-
-            $resultBasket = ResultBasket::findByEnrollment($resultId);
-            if (empty($resultBasket)) {
-                //Failed Record
-                $this->updateRetryFailedResult($resultId, 'Record not found.');
-                continue;
-            }
-
-            if (!ArrayHelper::isIn($resultBasket['OLAI_N'], $studyCenterCodeList)) {
-                $this->updateRetryFailedResult($resultId, "Study center({$resultBasket['OLAI_N']}) not found.");
-                continue;
-            }
-            if (!ArrayHelper::isIn($resultBasket['olcent'], $examCenterCodeList)) {
-                $this->updateRetryFailedResult($resultId, "Exam center({$resultBasket['olcent']}) not found.");
-                continue;
-            }
-
-            $regionalCode = null;
-            if (!empty($resultBasket['region'])) {
-                $regional = substr($resultBasket['region'], 3);
-                $regionalCode = '1' . $regional;
-
-                if (!ArrayHelper::isIn($regionalCode, $regionalCodeList)) {
-                    $this->updateRetryFailedResult($resultId, "Regional center($regionalCode) not found.");
-                    continue;
-                }
-            }
-
-            $examYear = null;
-            if (!empty($resultBasket['EX_YR'])) {
-                $examYearArr = explode('-', $resultBasket['EX_YR']);
-                $examYear = $examYearArr[1];
-            }
-
-            $examMonth = null;
-            if (!empty($resultBasket['ODE_MONTH'])) {
-                $examMonth = isset($examMonthCodes[$resultBasket['ODE_MONTH']]) ? $examMonthCodes[$resultBasket['ODE_MONTH']] : null;
-            }
-
-            $loadData = [
-                'student_name' => $resultBasket['NAME'],
-                'father_name' => $resultBasket['FNAME'],
-                'mother_name' => $resultBasket['MNAME'],
-                'date_of_birth' => $resultBasket['BDATE'],
-                'regional_code' => $regionalCode,
-                'exam_center_code' => $resultBasket['OLCENT'],
-                'study_center_code' => $resultBasket['OLAI_N'],
-                'result' => self::getResultFlag($resultBasket['OLTRES']),
-                'exam_year' => $examYear,
-                'exam_month' => $examMonth,
-                'penalty_tag' => Result::getPenalitytMapping($resultBasket['PTAG']),
-                'is_improvement' => ($resultBasket['OLIND'] === 'I') ? Result::IS_IMPROVEMENT_YES : Result::IS_IMPROVEMENT_NO
-            ];
-
-            $model = Result::findByEnrollment($resultBasket['OLROLL'], [
-                        'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
-            ]);
-
-            if ($model->load(['Result' => $loadData]) && $model->validate() && $model->save()) {
-                $this->captureResultSubject($model->id, $resultBasket, true);
-                
-                //update flag on student Table
-                $this->updateStudentResult($model->enrollment_no, $model->result);
-            }
-            else {
-                $this->updateRetryFailedResult($resultId, \components\Helper::convertModelErrorsToString($model->errors));
-            }
-        }
-        return true;
     }
 
     public function updateProcessedResult($id)
