@@ -221,7 +221,7 @@ $this->registerJs('CommonStudentController.listing();');
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
-                                        return (isset($model->streamCode->name)) ? $model->streamCode->name : '';
+                                        return (isset($model->streamCode->name)) ? $model->streamCode->name. ' ' . $model->blockCode->name : '';
                                     }
                                 ],
                                 [
