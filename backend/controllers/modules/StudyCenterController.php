@@ -108,17 +108,6 @@ class StudyCenterController extends StudentController
             $params['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
             $model = StudyCenter::findById($userConnection['study_center_id'], $params);
         }
-
-        if (Yii::$app->request->isPost) {
-            $postData = Yii::$app->request->post();
-
-            if ($model->load($postData) && $model->save(false)) {
-                $this->setSuccessMessage('Study center saved successfully.');
-                return $this->redirect(\yii\helpers\Url::toRoute(['modules/study-center/approved']));
-            }
-            
-            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
-        }
         
         return $this->render('edit-profile', ['model' => $model]);
     }
@@ -159,7 +148,7 @@ class StudyCenterController extends StudentController
         }
 
         try {
-            $sendOtp = $this->generateAndSendOtp($postData);
+            //$sendOtp = $this->generateAndSendOtp($postData);
         }
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException("While sending email or otp raise error.");
@@ -196,7 +185,8 @@ class StudyCenterController extends StudentController
             if (empty($postData)) {
                 throw new \components\exceptions\AppException('Invalid Args supplied !!');
             }
-
+            
+            $studyCenterModel = StudyCenter::findByGuid($postData['guid'], ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             $data = [];
             if (!empty($postData['emailOtp'])) {
@@ -208,8 +198,17 @@ class StudyCenterController extends StudentController
                     'isVerified' => \common\models\OtpLogs::NOT_VERIFIED
                 ];
                 $validateOtp = \common\models\OtpLogs::validateOtp($params);
+                
                 if ($validateOtp) {
                     $data['emailValidated'] = 1;
+                    
+                    $otpModel = \common\models\OtpLogs::findByOtpIdAndOtp(['id' => $postData['emailOtpId']]);
+                    
+                    $studyCenterModel->email = $otpModel['sent_to'];
+                    $studyCenterModel->is_email_verified = 1;
+                    $studyCenterModel->modified_on = time();
+                    $studyCenterModel->modified_by = Yii::$app->user->id;
+                    $studyCenterModel->save(TRUE, ['email', 'is_email_verified', 'modified_by', 'modified_on']);
                 } else {
                     $data['emailValidated'] = 0;
                 }
@@ -226,6 +225,13 @@ class StudyCenterController extends StudentController
                 $validateOtp = \common\models\OtpLogs::validateOtp($params);
                 if ($validateOtp) {
                     $data['mobileValidated'] = 1;
+                    
+                    $otpModel = \common\models\OtpLogs::findByOtpIdAndOtp(['id' => $postData['mobileOtpId']]);
+                    $studyCenterModel->mobile_no = $otpModel['sent_to'];
+                    $studyCenterModel->is_mobile_verified = 1;
+                    $studyCenterModel->modified_on = time();
+                    $studyCenterModel->modified_by = Yii::$app->user->id;
+                    $studyCenterModel->save(TRUE, ['mobile_no', 'is_mobile_verified', 'modified_by', 'modified_on']);
                 } else {
                     $data['mobileValidated'] = 0;
                 }

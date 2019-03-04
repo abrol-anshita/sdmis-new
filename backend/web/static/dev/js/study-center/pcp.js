@@ -3,6 +3,12 @@ var PcpController = (function ($) {
         createUpdate: function () {
             PcpController.CreateUpdate.init();
         },
+        batchScreen: function () {
+            PcpController.BatchScreen.init();
+        },
+        calendarScreen: function () {
+            PcpController.CalendarScreen.init();
+        },
         createBatch: function () {
             
             $('.createBatchClass').on('click', function (e) {
@@ -235,6 +241,46 @@ PcpController.CreateUpdate = (function ($) {
     var attachEvents = function () {
         AcademicYearController.fromDatePicker();
         AcademicYearController.toDatePicker();
+    };
+    return {
+        init: function () {
+            attachEvents();
+        }
+    };
+}(jQuery));
+
+PcpController.BatchScreen = (function ($) {
+    var attachEvents = function () {
+        PcpController.batch();
+        PcpController.calendar();
+        
+        $(document).on('pjax:complete', function (event, xhr, textStatus, options) {
+            PcpController.batch();
+            PcpController.calendar();
+        });
+
+        $(document).on('pjax:beforeSend', function (event, xhr, textStatus, options) {
+            //@todo
+        });
+    };
+    return {
+        init: function () {
+            attachEvents();
+        }
+    };
+}(jQuery));
+
+PcpController.CalendarScreen = (function ($) {
+    var attachEvents = function () {
+        PcpController.updateCalendarClassModal();
+        
+        $(document).on('pjax:complete', function (event, xhr, textStatus, options) {
+            PcpController.updateCalendarClassModal();
+        });
+
+        $(document).on('pjax:beforeSend', function (event, xhr, textStatus, options) {
+            //@todo
+        });
     };
     return {
         init: function () {

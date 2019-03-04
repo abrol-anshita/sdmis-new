@@ -8,7 +8,7 @@ use yii\widgets\Pjax;
 $this->title = 'PCP Manager';
 $this->params['breadcrumbs'][] = ['label' => $this->title];
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
-$this->registerJs('PcpController.updateCalendarClassModal();');
+$this->registerJs('PcpController.calendarScreen();');
 ?>
 <div class="page__bar">
 <div class="container">
@@ -28,7 +28,7 @@ $this->registerJs('PcpController.updateCalendarClassModal();');
                 <div class="col-md-12 col-sm-12 col-xs-12">
                     <?= $this->render('/layouts/partials/flash-message.php') ?>
                     <section class="widget__wrapper">
-                        <div class="table__structure">
+                        <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
                                 <div class="section-head">
                                     <div class="section-head--title">PCP Calendar</div>
@@ -142,6 +142,15 @@ $this->registerJs('PcpController.updateCalendarClassModal();');
                                                 },
                                             ],
                                             [
+                                                'attribute' => 'totalstudents',
+                                                'label' => 'Students Count',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return common\models\PcpBatchStudent::getTotalStudent(['pcpBatchId' => $model->pcp_batch_id]);
+                                                },
+                                            ],
+                                            [
                                                 'attribute' => 'action',
                                                 'filter' => false,
                                                 'format' => 'raw',
@@ -149,7 +158,7 @@ $this->registerJs('PcpController.updateCalendarClassModal();');
                                                     $deleteUrl = yii\helpers\Url::toRoute(['modules/study-center/pcp-calendar-delete', 'guid' => $model->guid]);
                                                     $editUrl = yii\helpers\Url::toRoute(['modules/study-center/update-calendar', 'guid' => $model->guid]);
                                                     return '<a data-url='.$editUrl.' class="updateClass button blue small has-margin-left-10" href="javascript:;">Edit</a>'
-                                                            . '<a class="deleteRecord button blue small has-margin-left-10" href='.$deleteUrl.'>Delete</a>';
+                                                            . '<a class="deleteRecord has-margin-left-10" href='.$deleteUrl.'><i class="fa fa-trash"></i></a>';
                                                 },
                                                 'headerOptions' => [
                                                     'width' => '15%',
