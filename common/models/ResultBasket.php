@@ -220,7 +220,8 @@ class ResultBasket extends BaseResultBasket
         $examCenters = ExamCenter::getExamCenterDropdown();
         $examCenterCodeList = array_keys($examCenters);
 
-        $mappingMonthList = self::examMonthCodeList();
+        $mappingPublicExamMonthList = self::publicExamMonthCodeList();
+        $mappingOnDemandMonthList = self::onDemandExamMonthCodeList();
         $finalResultMappingConst = Result::getFinalResultMapping();
 
         foreach ($resultData as $resultId) {
@@ -301,6 +302,17 @@ class ResultBasket extends BaseResultBasket
 
                 //Exam months
                 $mappingExamMonth = strtoupper(trim($examMonth)).'-'.$examYear;
+                
+                $resultExamMonth = null;
+                if ($resultBasket['exam_type'] == ResultStats::EXAM_TYPE_PUBLIC) {
+                    $resultExamMonth = isset($mappingPublicExamMonthList[$mappingExamMonth]) ? (int) $mappingPublicExamMonthList[$mappingExamMonth] : null;
+                }
+                else {
+                    if (!empty($resultBasket['ode_month'])) {
+                        $odeMonth = preg_replace('/\\s/', '', trim($resultBasket['ode_month']));
+                        $resultExamMonth = isset($mappingOnDemandMonthList[$odeMonth]) ? $mappingOnDemandMonthList[$odeMonth] : null;
+                    }
+                }
 
                 $finalResult = null;
                 if (!empty($resultBasket['oltres']) && !empty($finalResultMappingConst)) {
@@ -326,7 +338,7 @@ class ResultBasket extends BaseResultBasket
                     'date_of_birth' => $resultBasket['bdate'],
                     'final_result' => empty($finalResult) ? Result::RESULT_FAILED : $finalResult,
                     'exam_year' => (int) $examYear,
-                    'exam_month' => isset($mappingMonthList[$mappingExamMonth]) ? (int) $mappingMonthList[$mappingExamMonth] : null,
+                    'exam_month' => $resultExamMonth,
                     'penalty_tag' => $resultBasket['oltag'],
                     'is_improvement' => $resultBasket['olind']
                 ];
@@ -547,14 +559,41 @@ class ResultBasket extends BaseResultBasket
         }
     }
 
-    public static function examMonthCodeList()
+    public static function publicExamMonthCodeList()
+    {
+        $currentYear = date('Y');
+        $nextYear = date("Y", strtotime("+1 year"));
+
+        $years = [$currentYear, $nextYear];
+        for ($i = 1; $i <= 19; $i++) {
+            $years[] = date("Y", strtotime("-$i year"));
+        }
+
+        $list = [];
+        foreach ($years as $year) {
+            $list["APRIL-{$year}"] = 104;
+            $list["MAY-{$year}"] = 104;
+            $list["OCTOBER-{$year}"] = 110;
+            $list["NOVEMBER-{$year}"] = 110;
+        }
+
+        return $list;
+    }
+
+    public static function onDemandExamMonthCodeList()
     {
         $currentYear = date('y');
-        $prevYear = date("y", strtotime("-10 year"));
+        
+        $years = [$currentYear];
+        for($i = 1; $i <= 19; $i++) {
+           $years[] =  date("y", strtotime("-$i year"));
+        }
+        
+        //$prevYear = date("y", strtotime("-1 year"));
         $nextYear = date("y", strtotime("+1 year"));
 
         $list = [];
-        $years = [$currentYear, $prevYear, $nextYear];
+        $years[] = $nextYear;
         foreach ($years as $year) {
 
             $list["JAN-{$year}A"] = 101;
@@ -563,16 +602,12 @@ class ResultBasket extends BaseResultBasket
             $list["FEB-{$year}B"] = 202;
             $list["MAR-{$year}A"] = 103;
             $list["MAR-{$year}B"] = 203;
-            $list["APR-{$year}"] = 104;
-            $list["MAY-{$year}"] = 104;
             $list["JUL-{$year}A"] = 107;
             $list["JUL-{$year}B"] = 207;
             $list["AUG-{$year}A"] = 108;
             $list["AUG-{$year}B"] = 208;
             $list["SEP-{$year}A"] = 109;
             $list["SEP-{$year}B"] = 209;
-            $list["OCT-{$year}"] = 110;
-            $list["NOV-{$year}"] = 110;
             $list["DEC-{$year}A"] = 112;
             $list["DEC-{$year}B"] = 212;
         }
