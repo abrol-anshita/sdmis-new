@@ -2203,7 +2203,7 @@ class Student extends BaseStudent implements IdentityInterface
             }
         }
     }
-    
+
     public static function getSpecialCategory($studentModel)
     {
         if (!empty($studentModel->is_special_category) && $studentModel->is_special_category == self::SPECIAL_CATEGORY_SPQEM) {
@@ -2219,20 +2219,31 @@ class Student extends BaseStudent implements IdentityInterface
             return 'GENERAL';
         }
     }
-    
+
     public static function isAppliedForChange($studentId, $params = [])
     {
+        $studentModel = self::findById($studentId);
+
+        if (in_array($studentModel['application_status'], [
+                    self::APPLICATION_STATUS_APPROVED,
+                    self::APPLICATION_STATUS_PROVISIONAL_APPROVED,
+                    self::APPLICATION_STATUS_REJECTED
+                ])) {
+            return false;
+        }
+
         $studentEserviceModels = StudentEservice::findByStudentId($studentId, [
                     'resultCount' => ModelCache::RETURN_ALL
         ]);
-        if(empty($studentEserviceModels)){
+        if (empty($studentEserviceModels)) {
             return false;
         }
         foreach ($studentEserviceModels as $key => $studentEserviceModel) {
-            if($studentEserviceModel['eservice_id'] == Eservice::CHANGE_BLOCK){
+            if ($studentEserviceModel['eservice_id'] == Eservice::CHANGE_BLOCK) {
                 return true;
             }
         }
         return false;
     }
+
 }
