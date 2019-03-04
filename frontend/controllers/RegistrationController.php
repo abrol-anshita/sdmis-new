@@ -73,8 +73,8 @@ class RegistrationController extends AppController {
                 && in_array($action->id, ['basic-detail'])){
             return $this->redirect(['/registration/exam-dates']);
         }
-        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == Student::PAY_STATUS_PAID && !in_array($action->id, ['review', 'hall-ticket', 'id-card', 'document-upload', 'short-fee', 'home', 'locate-study-center',
-                    'check-admission-status', 'resolve', 'exam-dates', 'book-exam-date', 'get-state', 'get-district', 'get-district-for-calendar', 'get-exam-center', 'submit-subject-confirm-date', 'get-exam-center-calendar', 'exam-center-seats'])) {
+        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == Student::PAY_STATUS_PAID && !in_array($action->id, ['basic-detail', 'review', 'hall-ticket', 'id-card', 'document-upload', 'short-fee', 'home', 'locate-study-center',
+                    'check-admission-status', 'resolve', 'exam-dates', 'book-exam-date', 'get-state', 'get-district', 'get-district-for-calendar', 'get-exam-center', 'submit-subject-confirm-date', 'get-exam-center-calendar', 'exam-center-seats', 'get-pincode'])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         
@@ -203,6 +203,10 @@ class RegistrationController extends AppController {
         if (Yii::$app->student->isGuest && empty(Yii::$app->session->get('course_code')) || Yii::$app->student->isGuest && empty(Yii::$app->session->get('state_code'))) {
             return $this->redirect(['index']);
         }
+        if (!Yii::$app->student->isGuest && $this->_studentModel->pay_status == Student::PAY_STATUS_PAID 
+                && !Student::isAppliedForChange($this->_studentModel->id)) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
         
         $model = new \frontend\models\RegistrationForm;
         if (!empty($this->_studentModel->guid)) {
@@ -244,12 +248,16 @@ class RegistrationController extends AppController {
             $model->load(Yii::$app->request->post());
             if ($model->validate() && $model->validateBasicDetail()) {
                 $model->postBasicDetails();
+                if (!Yii::$app->student->isGuest && $this->_studentModel->pay_status == Student::PAY_STATUS_PAID 
+                        && Student::isAppliedForChange($this->_studentModel->id)) {
+                    return $this->redirect(['review']);
+                }
                 if($model->existing_learner == Student::IS_EXISTING_LEARNER_YES){
                     return $this->redirect(['exam-center']);
                 }
                 return $this->redirect(['optional-detail']);
             }
-            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
         }
         return $this->render('_basic-detail', ['model' => $model, 'courseCode' => Yii::$app->session->get('course_code')]);
     }
