@@ -550,7 +550,7 @@ class ResultBasket extends BaseResultBasket
     public static function examMonthCodeList()
     {
         $currentYear = date('y');
-        $prevYear = date("y", strtotime("-1 year"));
+        $prevYear = date("y", strtotime("-10 year"));
         $nextYear = date("y", strtotime("+1 year"));
 
         $list = [];
