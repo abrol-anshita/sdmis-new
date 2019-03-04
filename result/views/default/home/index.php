@@ -4,7 +4,7 @@ $this->title = 'Analytics';
 $this->registerJs('AnalyticsController.dashboard();');
 ?>
 <?= $this->render('/default/layouts/partials/_breadcrumb.php') ?>
-<div class="page-main-content">
+<div class="page-main-content hide">
     <div class="container">
         <div class="content-wrap">
         <div class="row">

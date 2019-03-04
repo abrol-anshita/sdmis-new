@@ -2,7 +2,7 @@
 $searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
     'id' => 'ResultBasketSearchForm',
-    'action' => \yii\helpers\Url::toRoute(['result/index']),
+    'action' => \yii\helpers\Url::toRoute(['process/queued', 'guid' => $resultStats['guid']]),
     'method' => 'GET',
 ]);
 ?>

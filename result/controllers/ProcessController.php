@@ -8,6 +8,7 @@
 
 namespace result\controllers;
 
+use Yii;
 /**
  * Description of ProcessController
  *
@@ -31,15 +32,32 @@ class ProcessController extends AdminController
     public function actionQueued($guid)
     {
         $model = $this->findModel($guid);
-        
+
         $searchModel = new \common\models\search\ResultBasketSearch;
         $searchModel->result_stats_id = $model->id;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
         return $this->render('queued', [
+                    'resultStats' => $model,
                     'searchModel' => $searchModel,
                     'dataProvider' => $dataProvider
         ]);
+    }
+
+    public function actionView($id, $guid)
+    {
+        $resultStats = $this->findModel($guid);
+
+        $result = \common\models\ResultBasket::findById($id);
+        if ($result == null) {
+            throw new \components\exceptions\AppException("You trying to access result doesn't exist or deleted.");
+        }
+
+        Yii::$app->session->set('backResUrl', \yii\helpers\Url::toRoute(['process/queued', 'guid' => $guid]));
+
+        return $this->render('view', [
+            'resultStats' => $resultStats,
+            'result' => $result]);
     }
 
     protected function findModel($guid)
