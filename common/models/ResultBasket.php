@@ -170,6 +170,7 @@ class ResultBasket extends BaseResultBasket
                 $list[$i][$cols] = NULL;
             }
 
+            $list[$i]['exam_type'] =  $resultStats['exam_type'];
             $list[$i]['result_stats_id'] =  $resultStatsId;
             foreach ($columns as $column) {
                 //Avoid extra column in uploaded file
@@ -219,11 +220,8 @@ class ResultBasket extends BaseResultBasket
         $examCenters = ExamCenter::getExamCenterDropdown();
         $examCenterCodeList = array_keys($examCenters);
 
-        $examMonthCodes = self::examMonthCodeList();
-
+        $mappingMonthList = self::examMonthCodeList();
         $finalResultMappingConst = Result::getFinalResultMapping();
-
-        $mappingMonthList = self::getMonthList();
 
         foreach ($resultData as $resultId) {
 
@@ -293,48 +291,42 @@ class ResultBasket extends BaseResultBasket
                     throw new \components\exceptions\AppException("Exam Year cannot be empty.");
                 }
 
+                if (empty($examMonth)) {
+                    throw new \components\exceptions\AppException("Exam Month cannot be empty.");
+                }
+                
                 if (empty($academicYear)) {
                     throw new \components\exceptions\AppException("Academic Year cannot be empty.");
                 }
 
-                $finalOdeMonth = null;
-                if (!empty($resultBasket['ode_month'])) {
-                    $odeMonth = preg_replace('/\\s/', '', trim($resultBasket['ode_month']));
-                    $finalOdeMonth = isset($examMonthCodes[$odeMonth]) ? $examMonthCodes[$odeMonth] : null;
-                }
-
-                if (empty($finalOdeMonth)) {
-                    throw new \components\exceptions\AppException("Ode Month cannot be empty.");
-                }
+                //Exam months
+                $mappingExamMonth = strtoupper(trim($examMonth)).'-'.$examYear;
 
                 $finalResult = null;
                 if (!empty($resultBasket['oltres']) && !empty($finalResultMappingConst)) {
                     foreach ($finalResultMappingConst as $mapping) {
-                        if (trim($resultBasket['oltres']) == $mapping['name']) {
+                        if (trim(strtolower($resultBasket['oltres'])) == trim(strtolower($mapping['name']))) {
                             $finalResult = Result::mappListTypeResult($mapping['type']);
                             break;
                         }
                     }
                 }
 
-                $resultStats = ResultStats::findById($resultBasket['result_stats_id']);
-
                 $loadData = [
-                    'result_type' => $resultStats['exam_type'],
+                    'type' => $resultBasket['exam_type'],
                     'academic_year_code' => $academicYearCode,
+                    'regional_code' => $regionalCode,
+                    'exam_center_code' => $examCenterCode,
+                    'study_center_code' => $studyCenterCode,
                     'enrollment_no' => $resultBasket['olroll'],
                     'student_name' => $resultBasket['name'],
                     'father_name' => $resultBasket['fname'],
                     'mother_name' => $resultBasket['mname'],
                     'guardian_name' => $resultBasket['gname'],
                     'date_of_birth' => $resultBasket['bdate'],
-                    'regional_code' => $regionalCode,
-                    'exam_center_code' => $examCenterCode,
-                    'study_center_code' => $studyCenterCode,
                     'final_result' => empty($finalResult) ? Result::RESULT_FAILED : $finalResult,
-                    'ode_month' => $finalOdeMonth,
-                    'exam_year' => $examYear,
-                    'exam_month' => isset($mappingMonthList[$examMonth]) ? (string) $mappingMonthList[$examMonth] : null,
+                    'exam_year' => (int) $examYear,
+                    'exam_month' => isset($mappingMonthList[$mappingExamMonth]) ? (int) $mappingMonthList[$mappingExamMonth] : null,
                     'penalty_tag' => $resultBasket['oltag'],
                     'is_improvement' => $resultBasket['olind']
                 ];
@@ -342,6 +334,8 @@ class ResultBasket extends BaseResultBasket
                 //Pick Record & insert into result table
                 $model = new Result;
                 if ($model->load(['Result' => $loadData]) && $model->validate() && $model->save()) {
+                    
+                    // Update Result subjects
                     $this->captureResultSubject($model->id, $resultBasket);
 
                     //update flag on student Table
@@ -352,7 +346,7 @@ class ResultBasket extends BaseResultBasket
                 }
                 $transaction->commit();
                 
-                ResultBasket::deleteAll("id=:id", [':id' => $resultId]);
+                //ResultBasket::deleteAll("id=:id", [':id' => $resultId]);
             }
             catch (\Exception $ex) {
                 $transaction->rollBack();
@@ -493,11 +487,11 @@ class ResultBasket extends BaseResultBasket
                     $model->result_id = $resultId;
                 }
 
-                $model->subject_code = $columnData;
-                $model->theory_marks = $resultBasket["olmr1$i"];
-                $model->tma_marks = $resultBasket["olmr2$i"];
-                $model->practical_marks = $resultBasket["olmr3$i"];
-                $model->total_marks = $resultBasket["oltot$i"];
+                $model->subject_code = (int) $columnData;
+                $model->theory_marks = (int) $resultBasket["olmr1$i"];
+                $model->tma_marks = (int) $resultBasket["olmr2$i"];
+                $model->practical_marks = (int) $resultBasket["olmr3$i"];
+                $model->total_marks = (int) $resultBasket["oltot$i"];
 
                 $flag = trim(strtoupper($resultBasket["olres$i"]));
                 if (ArrayHelper::isIn($flag, $passResultFlag)) {
@@ -569,22 +563,16 @@ class ResultBasket extends BaseResultBasket
             $list["FEB-{$year}B"] = 202;
             $list["MAR-{$year}A"] = 103;
             $list["MAR-{$year}B"] = 203;
-            $list["APR-{$year}A"] = 104;
-            $list["APR-{$year}B"] = 104;
-            $list["MAY-{$year}A"] = 104;
-            $list["MAY-{$year}B"] = 104;
-            $list["JUN-{$year}A"] = 104;
-            $list["JUN-{$year}B"] = 104;
+            $list["APR-{$year}"] = 104;
+            $list["MAY-{$year}"] = 104;
             $list["JUL-{$year}A"] = 107;
             $list["JUL-{$year}B"] = 207;
             $list["AUG-{$year}A"] = 108;
             $list["AUG-{$year}B"] = 208;
             $list["SEP-{$year}A"] = 109;
             $list["SEP-{$year}B"] = 209;
-            $list["OCT-{$year}A"] = 110;
-            $list["OCT-{$year}B"] = 110;
-            $list["NOV-{$year}A"] = 110;
-            $list["NOV-{$year}B"] = 110;
+            $list["OCT-{$year}"] = 110;
+            $list["NOV-{$year}"] = 110;
             $list["DEC-{$year}A"] = 112;
             $list["DEC-{$year}B"] = 212;
         }

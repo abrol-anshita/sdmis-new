@@ -8,6 +8,7 @@ use Yii;
  * This is the model class for table "result_basket".
  *
  * @property int $id
+ * @property int $exam_type
  * @property string $yr
  * @property string $stream
  * @property string $olrolo
@@ -157,9 +158,10 @@ class ResultBasket extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
+            [['exam_type'], 'required'],
+            [['exam_type', 'is_processed', 'beanstalk_job_id', 'result_stats_id'], 'integer'],
             [['olsub1', 'mod16', 'mod26', 'pros_error'], 'string'],
             [['mod11', 'mod21', 'mod31', 'oltot1', 'olsub2', 'mod12', 'mod22', 'mod32', 'oltot2', 'olsub3', 'mod13', 'mod23', 'mod33', 'oltot3', 'olsub4', 'mod14', 'mod24', 'mod34', 'oltot4', 'olsub5', 'mod15', 'mod25', 'mod35', 'oltot5', 'olsub6', 'mod36', 'oltot6', 'olsub7', 'mod17', 'mod27', 'mod37', 'oltot7', 'olgrtt', 'olcent'], 'number'],
-            [['is_processed', 'beanstalk_job_id', 'result_stats_id'], 'integer'],
             [['yr', 'olenrl'], 'string', 'max' => 10],
             [['stream', 'st_name'], 'string', 'max' => 20],
             [['olrolo'], 'string', 'max' => 9],
@@ -187,6 +189,7 @@ class ResultBasket extends \yii\db\ActiveRecord
     {
         return [
             'id' => Yii::t('app', 'ID'),
+            'exam_type' => Yii::t('app', 'Exam Type'),
             'yr' => Yii::t('app', 'Yr'),
             'stream' => Yii::t('app', 'Stream'),
             'olrolo' => Yii::t('app', 'Olrolo'),
