@@ -725,6 +725,21 @@ RegistrationController.CreateUpdate = (function ($) {
                 });
             } 
         });
+        $('#registrationform-permanent_state').on('change', function(){
+            var permanentState = $('#registrationform-permanent_state').val();
+            $('#registrationform-permanent_pin_code').val('');
+            if (permanentState) {
+                $.ajax({
+                    url: 'get-district',
+                    method: 'post',
+                    data: {state: permanentState},
+                    success: function (data) {
+                        $("select#registrationform-permanent_district").html(data);
+                        $("#registrationform-permanent_district").trigger("chosen:updated");
+                    }
+                });
+            } 
+        });
         
     }
 
