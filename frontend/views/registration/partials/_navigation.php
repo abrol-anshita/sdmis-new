@@ -77,8 +77,13 @@ use common\models\Student;
                                                 JAIL
                                             </a>
                                             <ul class="sub-sub-menu">
-                                                <li>
+<!--                                                <li>
                                                     <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_jail' => Student::IS_JAIL_YES])?>"> 
+                                                        Jail Inmates - (Oct. 2019)
+                                                    </a>
+                                                </li> -->
+                                                <li>
+                                                    <a href="#JailInmatesModal" data-toggle="modal"> 
                                                         Jail Inmates - (Oct. 2019)
                                                     </a>
                                                 </li> 
@@ -276,3 +281,23 @@ use common\models\Student;
         </div>
     </div>
 </nav>
+
+<div class="modal" id="JailInmatesModal" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">  
+            <div class="modal-header">
+                <h4 class="modal-title">Jail Inmates - (Oct. 2019)</h4>
+                <button type="button" class="close" data-dismiss="modal">×</button>
+            </div>
+
+            <div class="modal-body">
+                <p>No Barriers in Education of Jail Inmates</p>
+                <p>Apart from affiliated schools, NIOS is presently having Study Centres (AAs, AIs, & AVIs ) in Jails of India also. It was observed that more number of jail inmates wanted to join NIOS courses but because of their poor financial
+condition, they were unable to do so. Accordingly, it was felt that if NIOS could offer the courses to jail inmates free of cost, it would enable them join NIOS courses for getting themselves educated. Also, if they are provided quality
+education during their stay  in jails, it would certainly help them in earning their livelihood and bringing them into the mainstream of society after they are released from jails.</p>
+            </div>  
+             
+
+        </div>
+    </div>
+</div>
