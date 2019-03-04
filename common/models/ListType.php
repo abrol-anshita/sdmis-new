@@ -124,7 +124,7 @@ class ListType extends BaseListType
 
     public static function findByListType($type, $params = [])
     {
-        return self::findByParams(\yii\helpers\ArrayHelper::merge(['type' => $type], $params));
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['type' => $type, 'resultCount' => caching\ModelCache::RETURN_ALL], $params));
     }
     
     public static function findByMultiListType($type, $params = [])

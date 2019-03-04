@@ -36,15 +36,15 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/home/public-exam-result']),
                 'name' => 'Upload Result'
             ],
+            'process' => [
+                'icon' => 'fa fa-refresh',
+                'url' => Url::toRoute(['process/index']),
+                'name' => 'Queued Result'
+            ],
             'result' => [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => Url::toRoute(['result/index']),
                 'name' => 'Result Manager'
-            ],
-            'process' => [
-                'icon' => 'fa fa-refresh',
-                'url' => Url::toRoute(['process/index']),
-                'name' => 'Result Processing'
             ],
             'type' => [
                 'icon' => 'fa fa-cog',

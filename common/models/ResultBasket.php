@@ -517,7 +517,7 @@ class ResultBasket extends BaseResultBasket
                 }
                 
                 $isSubExamAttempt = 1;
-                if(!empty($resultBasket["olach$i"]) && ArrayHelper::isIn(trim($resultBasket["olach$i"]), $prevAttempt)) {
+                if(!empty($resultBasket["olach$i"]) && ArrayHelper::isIn(resultBasket["olach$i"], $prevAttempt)) {
                     $isSubExamAttempt = 0;
                 }
                 
