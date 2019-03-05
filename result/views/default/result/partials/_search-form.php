@@ -1,12 +1,12 @@
 <?php
 $searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
-    'id' => 'ResultBasketSearchForm',
+    'id' => 'ResultSearchForm',
     'action' => \yii\helpers\Url::toRoute(['result/index']),
     'method' => 'GET',
 ]);
 ?>
-<div class="filters-wrapper" <?= (isset($searchParams['ResultBasketSearch']) && !empty($searchParams['ResultBasketSearch'])) ? "style='display:block;'": "" ?>>
+<div class="filters-wrapper" <?= (isset($searchParams['ResultSearch']) && !empty($searchParams['ResultSearch'])) ? "style='display:block;'": "" ?>>
     <ul>
         <li>
            <?=

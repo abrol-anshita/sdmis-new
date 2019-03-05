@@ -78,9 +78,9 @@ class ResultSubject extends BaseResultSubject
     public static function getResultOutcome($key)
     {
         $list = [
-            self::PASS,
-            self::ABSENT,
-            self::FAIL
+            self::PASS => 'Pass',
+            self::ABSENT => 'Absent',
+            self::FAIL => 'Fail'
         ];
         return isset($list[$key]) ? $list[$key] : null;
     }

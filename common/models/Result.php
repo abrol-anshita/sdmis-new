@@ -63,6 +63,18 @@ class Result extends BaseResult
         if (isset($params['enrollment'])) {
             $modelAQ->andWhere(self::tableName() . '.enrollment_no =:enrollment', [':enrollment' => $params['enrollment']]);
         }
+        
+        if (isset($params['examYear'])) {
+            $modelAQ->andWhere(self::tableName() . '.exam_year =:examYear', [':examYear' => $params['examYear']]);
+        }
+        
+        if (isset($params['examMonth'])) {
+            $modelAQ->andWhere(self::tableName() . '.exam_month =:examMonth', [':examMonth' => $params['examMonth']]);
+        }
+        
+        if (isset($params['academicYearCode'])) {
+            $modelAQ->andWhere(self::tableName() . '.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
