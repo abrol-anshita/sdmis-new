@@ -17,20 +17,13 @@ class Result extends BaseResult
     
     const RESULT_PASS = 1;
     const RESULT_FAILED = 2;
-    const RESULT_UNFAIR = 3;
-    
-    const PENALITY_FC_MC_FA = 1;
-    const PENALITY_IT = 2;
-    const PENALITY_CN = 3;
-    const PENALITY_OL_AW = 4;
+    const RESULT_RW_RL = 3;
+    const RESULT_PASSED_APPEARED = 4;
+    const RESULT_ADDITIONAL_EXAM = 5;
     
     const IS_IMPROVEMENT_YES = 1;
     const IS_IMPROVEMENT_NO = 0;
     
-    //JUN-18A
-   // const JAN15 = 101; 
-    //const JAN15 = 201; 
-
     /**
      * @inheritdoc
      */
@@ -88,32 +81,48 @@ class Result extends BaseResult
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['enrollment' => $enrollment], $params));
     }
-
-    public static function getPenalitytMapping($key = null)
+    
+    public static function getFinalResultMapping()
     {
-        $list = [
-            'FC' => self::PENALITY_FC_MC_FA,
-            'MC' => self::PENALITY_FC_MC_FA,
-            'FA' => self::PENALITY_FC_MC_FA,
-            'IT' => self::PENALITY_IT,
-            'CN' => self::PENALITY_CN,
-            'OL' => self::PENALITY_OL_AW,
-            'AW' => self::PENALITY_OL_AW
+        $type = [
+            ListType::FINAL_RESULT_PASS,
+            ListType::FINAL_RESULT_FAIL,
+            ListType::FINAL_RESULT_RW_RL,
+            ListType::FINAL_RESULT_PASSED_APPREARED,
+            ListType::FINAL_RESULT_ADD_EXAM
         ];
-
-        return isset($list[$key]) ? $list[$key] : null;
-    }
-
-    public function getPenalityValues($key = null)
-    {
-        $list = [
-            self::PENALITY_FC_MC_FA => 'Result withheld due to involved in Mass Copying/Group copying in the subjects.',
-            self::PENALITY_IT => 'Result withheld due to involved in Copying/use of unfairmeans',
-            self::PENALITY_CN => 'Result withheld due to Admission cancelled',
-            self::PENALITY_OL_AW => 'Result withheld'
-        ];
-
-        return isset($list[$key]) ? $list[$key] : null;
+        
+        $listType = ListType::findByMultiListType($type, ['resultCount' => caching\ModelCache::RETURN_ALL]);
+        if($listType == null) {
+            return [];
+        }
+            
+        return $listType;
     }
     
+    public static function mappListTypeResult($key)
+    {
+        $list = [
+            ListType::FINAL_RESULT_PASS => self::RESULT_PASS,
+            ListType::FINAL_RESULT_FAIL => self::RESULT_FAILED,
+            ListType::FINAL_RESULT_RW_RL => self::RESULT_RW_RL,
+            ListType::FINAL_RESULT_PASSED_APPREARED => self::RESULT_PASSED_APPEARED,
+            ListType::FINAL_RESULT_ADD_EXAM => self::RESULT_ADDITIONAL_EXAM
+        ];
+        
+        return isset($list[$key]) ? $list[$key] : null;
+    } 
+    
+     public static function getFinalResult($key)
+    {
+        $list = [
+            self::RESULT_PASS => "Pass",
+            self::RESULT_FAILED => 'Failed',
+            self::RESULT_RW_RL => 'RW or RL',
+            self::RESULT_PASSED_APPEARED => "Passed but appeared for Improvement",
+            self::RESULT_ADDITIONAL_EXAM => "Additional Exam"
+        ];
+        
+        return isset($list[$key]) ? $list[$key] : null;
+    } 
 }

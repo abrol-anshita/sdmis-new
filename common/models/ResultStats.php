@@ -109,7 +109,8 @@ class ResultStats extends BaseResultStats
     {
         return self::findByParams([
                     'examType' => $resultType,
-                    'orderBy' => ['id' => SORT_DESC]
+                    'orderBy' => ['id' => SORT_DESC],
+                    'limit' => 1
         ]);
     }
 

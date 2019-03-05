@@ -3,6 +3,7 @@
 namespace result\controllers;
 
 use Yii;
+use common\models\ResultStats;
 
 /**
  * Description of HomeController
@@ -16,7 +17,14 @@ class HomeController extends AdminController
 
     public function actionIndex()
     {
-        return $this->render('index');
+        
+        $publicExam = ResultStats::getRecentlyUploadedStats(ResultStats::EXAM_TYPE_PUBLIC);
+        $onDemandExam = ResultStats::getRecentlyUploadedStats(ResultStats::EXAM_TYPE_ONDEMAND);
+
+        return $this->render('index', [
+                    'publicExam' => $publicExam,
+                    'onDemandExam' => $onDemandExam
+        ]);
     }
 
     public function actionPublicExamResult()

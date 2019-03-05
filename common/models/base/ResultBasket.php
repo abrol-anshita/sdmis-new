@@ -8,6 +8,7 @@ use Yii;
  * This is the model class for table "result_basket".
  *
  * @property int $id
+ * @property int $exam_type
  * @property string $yr
  * @property string $stream
  * @property string $olrolo
@@ -16,86 +17,86 @@ use Yii;
  * @property string $olsub1
  * @property string $olach1
  * @property string $olmr11
- * @property double $mod11
+ * @property string $mod11
  * @property string $olmr21
- * @property double $mod21
+ * @property string $mod21
  * @property string $olmr31
- * @property double $mod31
- * @property double $oltot1
+ * @property string $mod31
+ * @property string $oltot1
  * @property string $olres1
  * @property string $od1
- * @property double $olsub2
+ * @property string $olsub2
  * @property string $olach2
  * @property string $olmr12
- * @property double $mod12
+ * @property string $mod12
  * @property string $olmr22
- * @property double $mod22
+ * @property string $mod22
  * @property string $olmr32
- * @property double $mod32
- * @property double $oltot2
+ * @property string $mod32
+ * @property string $oltot2
  * @property string $olres2
  * @property string $od2
- * @property double $olsub3
+ * @property string $olsub3
  * @property string $olach3
  * @property string $olmr13
- * @property double $mod13
+ * @property string $mod13
  * @property string $olmr23
- * @property double $mod23
+ * @property string $mod23
  * @property string $olmr33
- * @property double $mod33
- * @property double $oltot3
+ * @property string $mod33
+ * @property string $oltot3
  * @property string $olres3
  * @property string $od3
- * @property double $olsub4
+ * @property string $olsub4
  * @property string $olach4
  * @property string $olmr14
- * @property double $mod14
+ * @property string $mod14
  * @property string $olmr24
- * @property double $mod24
+ * @property string $mod24
  * @property string $olmr34
- * @property double $mod34
- * @property double $oltot4
+ * @property string $mod34
+ * @property string $oltot4
  * @property string $olres4
  * @property string $od4
- * @property double $olsub5
+ * @property string $olsub5
  * @property string $olach5
  * @property string $olmr15
- * @property double $mod15
+ * @property string $mod15
  * @property string $olmr25
- * @property double $mod25
+ * @property string $mod25
  * @property string $olmr35
- * @property double $mod35
- * @property double $oltot5
+ * @property string $mod35
+ * @property string $oltot5
  * @property string $olres5
  * @property string $od5
- * @property double $olsub6
+ * @property string $olsub6
  * @property string $olach6
  * @property string $olmr16
  * @property string $mod16
  * @property string $olmr26
  * @property string $mod26
  * @property string $olmr36
- * @property double $mod36
- * @property double $oltot6
+ * @property string $mod36
+ * @property string $oltot6
  * @property string $olres6
  * @property string $od6
- * @property double $olsub7
+ * @property string $olsub7
  * @property string $olach7
  * @property string $olmr17
- * @property double $mod17
+ * @property string $mod17
  * @property string $olmr27
- * @property double $mod27
+ * @property string $mod27
  * @property string $olmr37
- * @property double $mod37
- * @property double $oltot7
+ * @property string $mod37
+ * @property string $oltot7
  * @property string $olres7
  * @property string $od7
- * @property double $olgrtt
+ * @property string $olgrtt
  * @property string $oltres
  * @property string $olind
  * @property string $oltag
  * @property string $olenrl
- * @property double $olcent
+ * @property string $olcent
  * @property string $ex_yr
  * @property string $ode_month
  * @property string $region
@@ -157,23 +158,12 @@ class ResultBasket extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['olsub1', 'mod16', 'mod26', 'pros_error'], 'string'],
-            [['mod11', 'mod21', 'mod31', 'oltot1', 'olsub2', 'mod12', 'mod22', 'mod32', 'oltot2', 'olsub3', 'mod13', 'mod23', 'mod33', 'oltot3', 'olsub4', 'mod14', 'mod24', 'mod34', 'oltot4', 'olsub5', 'mod15', 'mod25', 'mod35', 'oltot5', 'olsub6', 'mod36', 'oltot6', 'olsub7', 'mod17', 'mod27', 'mod37', 'oltot7', 'olgrtt', 'olcent'], 'number'],
-            [['is_processed', 'beanstalk_job_id', 'result_stats_id'], 'integer'],
-            [['yr', 'olenrl'], 'string', 'max' => 10],
-            [['stream', 'st_name'], 'string', 'max' => 20],
-            [['olrolo'], 'string', 'max' => 9],
-            [['olroll11', 'ex_yr'], 'string', 'max' => 11],
-            [['olroll', 'ode_month', 'bdate'], 'string', 'max' => 12],
-            [['olach1', 'od1', 'olach2', 'od2', 'olach3', 'od3', 'olach4', 'od4', 'olach5', 'od5', 'olach6', 'od6', 'olach7', 'od7', 'olind', 'dele', 'c1', 'c2', 'c3', 'c4', 'c5'], 'string', 'max' => 1],
-            [['olmr11', 'olmr21', 'olmr31', 'olmr12', 'olmr22', 'olmr32', 'olmr13', 'olmr23', 'olmr33', 'olmr14', 'olmr24', 'olmr34', 'olmr15', 'olmr25', 'olmr35', 'olmr16', 'olmr26', 'olmr36', 'olmr17', 'olmr27', 'olmr37', 'cr_type1', 'cr_type2', 'cr_type3', 'cr_type4', 'olmr41', 'olmr42', 'olmr43', 'olmr44', 'olmr45', 'olmr46', 'olmr47'], 'string', 'max' => 3],
-            [['olres1', 'olres2', 'olres3', 'olres4', 'olres5', 'olres6', 'olres7', 'oltres', 'oltag', 'regname', 'rw', 'penl'], 'string', 'max' => 2],
-            [['region'], 'string', 'max' => 5],
-            [['name', 'fname'], 'string', 'max' => 35],
-            [['mname', 'gname'], 'string', 'max' => 30],
-            [['dtob', 'crno', 'aino'], 'string', 'max' => 6],
-            [['fl_no1', 'fl_no2', 'cr_type5'], 'string', 'max' => 8],
+            [['exam_type'], 'required'],
+            [['exam_type', 'is_processed', 'beanstalk_job_id', 'result_stats_id'], 'integer'],
+            [['pros_error'], 'string'],
+            [['yr', 'stream', 'olrolo', 'olroll11', 'olroll', 'olsub1', 'olach1', 'olmr11', 'mod11', 'olmr21', 'mod21', 'olmr31', 'mod31', 'oltot1', 'olres1', 'od1', 'olsub2', 'olach2', 'olmr12', 'mod12', 'olmr22', 'mod22', 'olmr32', 'mod32', 'oltot2', 'olres2', 'od2', 'olsub3', 'olach3', 'olmr13', 'mod13', 'olmr23', 'mod23', 'olmr33', 'mod33', 'oltot3', 'olres3', 'od3', 'olsub4', 'olach4', 'olmr14', 'mod14', 'olmr24', 'mod24', 'olmr34', 'mod34', 'oltot4', 'olres4', 'od4', 'olsub5', 'olach5', 'olmr15', 'mod15', 'olmr25', 'mod25', 'olmr35', 'mod35', 'oltot5', 'olres5', 'od5', 'olsub6', 'olach6', 'olmr16', 'mod16', 'olmr26', 'mod26', 'olmr36', 'mod36', 'oltot6', 'olres6', 'od6', 'olsub7', 'olach7', 'olmr17', 'mod17', 'olmr27', 'mod27', 'olmr37', 'mod37', 'oltot7', 'olres7', 'od7', 'olgrtt', 'oltres', 'olind', 'oltag', 'olenrl', 'olcent', 'ex_yr', 'ode_month', 'region', 'regname', 'name', 'fname', 'mname', 'gname', 'dtob', 'dele', 'c1', 'c2', 'c3', 'c4', 'c5', 'fl_no1', 'fl_no2', 'cr_type1', 'cr_type2', 'cr_type3', 'cr_type4', 'cr_type5', 'crno', 'aino', 'rw', 'penl', 'olmr41', 'olmr42', 'olmr43', 'olmr44', 'olmr45', 'olmr46', 'olmr47', 'st_name'], 'string', 'max' => 50],
             [['remarks'], 'string', 'max' => 45],
+            [['bdate'], 'string', 'max' => 12],
             [['trade'], 'string', 'max' => 100],
             [['beanstalk_job_id'], 'exist', 'skipOnError' => true, 'targetClass' => BeanstalkJob::className(), 'targetAttribute' => ['beanstalk_job_id' => 'id']],
             [['result_stats_id'], 'exist', 'skipOnError' => true, 'targetClass' => ResultStats::className(), 'targetAttribute' => ['result_stats_id' => 'id']],
@@ -187,6 +177,7 @@ class ResultBasket extends \yii\db\ActiveRecord
     {
         return [
             'id' => Yii::t('app', 'ID'),
+            'exam_type' => Yii::t('app', 'Exam Type'),
             'yr' => Yii::t('app', 'Yr'),
             'stream' => Yii::t('app', 'Stream'),
             'olrolo' => Yii::t('app', 'Olrolo'),

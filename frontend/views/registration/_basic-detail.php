@@ -47,6 +47,8 @@ $form = ActiveForm::begin([
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_SPQEM  ? ' under SPQEM registration programme': ''?>
                 | <?= Course::getNameByCode($courseCode) ?>
             </div>
+            <?= $this->render('/layouts/partials/flash-message.php') ?>
+
             <div class="is__accordion">
                 <div id="accordion">
                     <div class="card">
@@ -154,25 +156,27 @@ $form = ActiveForm::begin([
                                         <?php } ?>
                                         <?= $form->field($model, 'email_verified')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'mobile_verified')->hiddenInput()->label(false); ?>
-                                        <?= $form->field($model, 'stream_code')->hiddenInput()->label(false); ?>
-                                        <?= $form->field($model, 'block_code')->hiddenInput()->label(false); ?>
-                                        <?= $form->field($model, 'regional_code')->hiddenInput()->label(false); ?>
-                                        <?= $form->field($model, 'academic_year')->hiddenInput()->label(false); ?>
-                                        <?= $form->field($model, 'study_center_id')->hiddenInput()->label(false); ?>
-                                        <?= $form->field($model, 'state_code')->hiddenInput()->label(false); ?>
-                                        <?= $form->field($model, 'course_code')->hiddenInput()->label(false); ?>
-                                        <?= $form->field($model, 'existing_learner')->hiddenInput()->label(false); ?>
-                                        <?= $form->field($model, 'enrolment_no')->hiddenInput()->label(false); ?>
-                                        <?= $form->field($model, 'reference_no')->hiddenInput()->label(false); ?>
-                                        <?= $form->field($model, 'identity_type')->hiddenInput()->label(false); ?>
-                                        <?= $form->field($model, 'identity_no')->hiddenInput()->label(false); ?>
-                                        <?= $form->field($model, 'is_nepia')->hiddenInput()->label(false); ?>
-                                        <?= $form->field($model, 'is_special_category')->hiddenInput()->label(false); ?>
-                                        <?= $form->field($model, 'command_id')->hiddenInput()->label(false); ?>
-                                        <?= $form->field($model, 'other_identity_name')->hiddenInput()->label(false); ?>
-                                        <?php if($model->existing_learner == Student::IS_EXISTING_LEARNER_YES): ?>
-                                            <?= $form->field($model, 'permanent_state')->hiddenInput()->label(false); ?>
-                                        <?php endif; ?>
+                                        <?php if(Yii::$app->student->isGuest): ?>
+                                            <?= $form->field($model, 'stream_code')->hiddenInput()->label(false); ?>
+                                            <?= $form->field($model, 'block_code')->hiddenInput()->label(false); ?>
+                                            <?= $form->field($model, 'regional_code')->hiddenInput()->label(false); ?>
+                                            <?= $form->field($model, 'academic_year')->hiddenInput()->label(false); ?>
+                                            <?= $form->field($model, 'study_center_id')->hiddenInput()->label(false); ?>
+                                            <?= $form->field($model, 'state_code')->hiddenInput()->label(false); ?>
+                                            <?= $form->field($model, 'course_code')->hiddenInput()->label(false); ?>
+                                            <?= $form->field($model, 'existing_learner')->hiddenInput()->label(false); ?>
+                                            <?= $form->field($model, 'enrolment_no')->hiddenInput()->label(false); ?>
+                                            <?= $form->field($model, 'reference_no')->hiddenInput()->label(false); ?>
+                                            <?= $form->field($model, 'identity_type')->hiddenInput()->label(false); ?>
+                                            <?= $form->field($model, 'identity_no')->hiddenInput()->label(false); ?>
+                                            <?= $form->field($model, 'is_nepia')->hiddenInput()->label(false); ?>
+                                            <?= $form->field($model, 'is_special_category')->hiddenInput()->label(false); ?>
+                                            <?= $form->field($model, 'command_id')->hiddenInput()->label(false); ?>
+                                            <?= $form->field($model, 'other_identity_name')->hiddenInput()->label(false); ?>
+                                            <?php if($model->existing_learner == Student::IS_EXISTING_LEARNER_YES): ?>
+                                                <?= $form->field($model, 'permanent_state')->hiddenInput()->label(false); ?>
+                                            <?php endif; ?>
+                                        <?php endif;?>
                                         
                                     </div>
 

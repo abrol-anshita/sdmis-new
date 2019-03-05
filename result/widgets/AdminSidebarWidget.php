@@ -13,16 +13,16 @@ use yii\helpers\Url;
  */
 class AdminSidebarWidget extends Widget
 {
+
     private $menu = [];
 
     public function init()
     {
-       
+
         parent::init();
         $this->adminMenu();
-        
     }
-    
+
     public function adminMenu()
     {
         $this->menu = [
@@ -32,24 +32,27 @@ class AdminSidebarWidget extends Widget
                 'name' => 'Dashboard'
             ],
             'upload-result' => [
-                'icon' => 'fa fa-graduation-cap',
+                'icon' => 'fa fa-cloud',
                 'url' => Url::toRoute(['/home/public-exam-result']),
                 'name' => 'Upload Result'
+            ],
+            'process' => [
+                'icon' => 'fa fa-refresh',
+                'url' => Url::toRoute(['process/index']),
+                'name' => 'Queued Result'
             ],
             'result' => [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => Url::toRoute(['result/index']),
-                'name' => 'Result Processing'
+                'name' => 'Result Manager'
             ],
-            'analytics' => [
-                'icon' => 'fa fa-graduation-cap',
-                'url' => Url::toRoute(['analytics/index']),
-                'name' => 'Queued Analytics'
+            'type' => [
+                'icon' => 'fa fa-cog',
+                'url' => Url::toRoute(['configuration/index']),
+                'name' => 'Configurations'
             ],
         ];
     }
-
-    
 
     public function run()
     {

@@ -9,6 +9,7 @@
 namespace common\models;
 
 use Yii;
+use yii\helpers\ArrayHelper;
 use common\models\base\ResultSubject as BaseResultSubject;
 
 
@@ -21,9 +22,14 @@ class ResultSubject extends BaseResultSubject
 {
     const PASS = 1; // PASSED
     const ABSENT = 2;  //ABSENT
-    const SUBJECT_YET_TO_CLEAR = 3; // Subject Yet to Clear
-    const SUBJECT_YET_TO_CLEAR_THEORY = 4; //Subject Yet to Clear in Theory
-    const SUBJECT_YET_TO_CLEAR_PRACTICAL = 5; //Subject Yet to Clear in Practical
+    const FAIL = 3;
+    
+    const EXAM_ATTEMPT_NO = 0;
+    const EXAM_ATTEMPR_YES = 1;
+    const EXAM_ATTEMPT_FOR_REVAL = 2;
+    const EXAM_ATTEMPT_FOR_RECHECK = 3;
+    const EXAM_ATTEMPT_FOR_BOTH = 4; // Recheck & Reval
+    
 
     private static function findByParams($params = [])
     {
@@ -47,6 +53,9 @@ class ResultSubject extends BaseResultSubject
         if (isset($params['subjectCode'])) {
             $modelAQ->andWhere(self::tableName() . '.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
         }
+        if (isset($params['joinSubject'])) {
+            $modelAQ->{$params['joinSubject']}('subject', 'subject.code = result_subject.subject_code');
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -64,5 +73,39 @@ class ResultSubject extends BaseResultSubject
     public static function findBySubjectCode($code, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['subjectCode' => $code], $params));
+    }
+    
+    public static function getResultOutcome($key)
+    {
+        $list = [
+            self::PASS,
+            self::ABSENT,
+            self::FAIL
+        ];
+        return isset($list[$key]) ? $list[$key] : null;
+    }
+
+    public static function getResultPassFlags()
+    {
+        $listType = ListType::findByListType(ListType::RESULT_SUBJECT_PASS);
+        return ArrayHelper::getColumn($listType, 'name');
+    }
+
+    public static function getResultFailFlags()
+    {
+        $listType = ListType::findByListType(ListType::RESULT_SUBJECT_FAIL);
+        return ArrayHelper::getColumn($listType, 'name');
+    }
+
+    public static function getResultAbsentFlags()
+    {
+        $listType = ListType::findByListType(ListType::RESULT_SUBJECT_ABSENT);
+        return ArrayHelper::getColumn($listType, 'name');
+    }
+    
+    public static function getResultPrevAttemptExamFlags()
+    {
+        $listType = ListType::findByListType(ListType::RESULT_PREV_PASSED);
+        return ArrayHelper::getColumn($listType, 'name');
     }
 }

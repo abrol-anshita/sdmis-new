@@ -11,15 +11,16 @@ namespace result\controllers;
 /**
  * Description of ResultController
  *
- * @author Pawan
+ * @author Pawan Kumar
  */
 class ResultController extends AdminController
 {
-     protected $adminLayout = true;
-     
+
+    protected $adminLayout = true;
+
     public function actionIndex()
     {
-        $searchModel = new \common\models\search\ResultStatsSearch;
+        $searchModel = new \common\models\search\ResultSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
         return $this->render('index', [
@@ -27,29 +28,20 @@ class ResultController extends AdminController
                     'dataProvider' => $dataProvider
         ]);
     }
-    
-    public function actionQueued($guid)
-    {
-        $model = $this->findModel($guid);
-        
-        $searchModel = new \common\models\search\ResultBasketSearch;
-        $searchModel->result_stats_id = $model->id;
-        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
-        return $this->render('queued', [
-                    'searchModel' => $searchModel,
-                    'dataProvider' => $dataProvider
-        ]);
+    public function actionView($guid)
+    {
+        $result = $this->findByModel($guid);
+        return $this->render('view', ['result' => $result]);
     }
 
-    protected function findModel($guid)
+    public function findByModel($guid)
     {
-        $model = \common\models\ResultStats::findByGuid($guid, [
-                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
-        ]);
-        if ($model == null) {
-            throw new \components\exceptions\AppException("You trying to access result doesn't exist or deleted.");
+        $model = \common\models\Result::findByGuid($guid);
+        if ($model === null) {
+            throw new \components\exceptions\AppException("You are trying to access result doesn't exist.");
         }
         return $model;
     }
+
 }

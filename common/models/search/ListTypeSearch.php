@@ -43,11 +43,15 @@ class ListTypeSearch extends ListType
      *
      * @return ActiveDataProvider
      */
-    public function search($params)
+    public function search($params = [], $isResultType = false)
     {
         $query = ListType::find()
                 ->where('list_type.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
 
+        if($isResultType) {
+            $query->andWhere(['IN', 'list_type.type', ListType::getResultType()]);
+        }
+        
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
@@ -63,5 +67,5 @@ class ListTypeSearch extends ListType
 
         return $dataProvider;
     }
-
+    
 }

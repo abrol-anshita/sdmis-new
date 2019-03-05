@@ -6,7 +6,60 @@ var TmaController = (function ($) {
         createUpdate: function () {
             TmaController.CreateUpdate.init();
         },
-       
+       changeStudyCenter: function () {
+            $('.regionalCenter').on('change', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var regionalCenterCode = elem.val();
+                $.ajax({
+                    type: 'POST',
+                    url: baseHttpPath + '/api/get-study-center',
+                    dataType: 'json',
+                    data: {regionalCenterCode: regionalCenterCode, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $('.dropdownStudyCenter').html(data.template);
+                            $('.chzn-select').trigger("chosen:updated");
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    }
+                });
+            });
+        },
+        
+        changeSubject: function () {
+            $('.course-code').on('change', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var courseCode = elem.val();
+                $.ajax({
+                    type: 'POST',
+                    url: baseHttpPath + '/api/get-subject',
+                    dataType: 'json',
+                    data: {courseCode: courseCode, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $('.dropdownSubject').html(data.template);
+                            $('.chzn-select').trigger("chosen:updated");
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    }
+                });
+            });
+        },
+        
+        checkNumber: function(){
+             $('.tmaMarks').on('keypress', function(e){
+                  var keycode = e.which;
+                if (!(keycode >= 48 && keycode <= 57)) {
+                    e.preventDefault();
+                }
+             });
+        },
         updateTmaMarks: function() {
           $('.tmaMarks').on('change', function(e) {
               e.preventDefault();
@@ -63,6 +116,9 @@ var TmaController = (function ($) {
 TmaController.CreateUpdate = (function ($) {
     var attachEvents = function () {
         TmaController.updateTmaMarks();
+        TmaController.changeStudyCenter();
+        TmaController.changeSubject();
+        TmaController.checkNumber();
     };
     return {
         init: function () {

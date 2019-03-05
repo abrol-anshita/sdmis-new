@@ -77,4 +77,10 @@ class PcpBatchStudent extends BasePcpBatchStudent
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['pcpCalendarId' => $pcpCalendarId], $params));
     }
+    
+    public static function getTotalStudent($params =[])
+    {
+        $params['countOnly'] = TRUE;
+        return self::findByParams($params);
+    }
 }
