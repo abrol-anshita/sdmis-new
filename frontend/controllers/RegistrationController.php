@@ -244,7 +244,7 @@ class RegistrationController extends AppController {
         } else {
             $model->scenario = RegistrationForm::SCENARIO_SECOND_STEP;
         }
-        
+        $model->form_step = !Yii::$app->student->isGuest ? $this->_studentModel->form_step : 0;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             if ($model->validate() && $model->validateBasicDetail()) {
@@ -545,14 +545,19 @@ class RegistrationController extends AppController {
     private function generateAndSendOtp($params = [])
     {
         //Send OTP in email
-        $otpLogModel = OtpLogs::generateOtp(OtpLogs::EMAIL_OTP, $params['email']);
-        Yii::$app->email->sendRegistrationOtpEmail($params['email'], $params['name'], $otpLogModel->otp);
+        if(!empty($params['email'])){
+            $otpLogModel = OtpLogs::generateOtp(OtpLogs::EMAIL_OTP, $params['email']);
+            Yii::$app->email->sendRegistrationOtpEmail($params['email'], $params['name'], $otpLogModel->otp);
+        }
 
         // Send OTP in mobile
-        $mobileOtpModel = OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP, $params['mobile']);
-        \Yii::$app->sms->send($params['mobile'], ['otp' => $mobileOtpModel->otp]);
-
+        if(!empty($params['mobile'])){
+            $mobileOtpModel = OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP, $params['mobile']);
+            \Yii::$app->sms->send($params['mobile'], ['otp' => $mobileOtpModel->otp]);
+        }
+        
         return [
+            'status' => 1,
             'emailOtpId' => !empty($otpLogModel->id) ? $otpLogModel->id : 0,
             'mobileOtpId' => !empty($mobileOtpModel->id) ? $mobileOtpModel->id : 0
         ];
