@@ -376,7 +376,7 @@ class ResultBasket extends BaseResultBasket
                     throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($model->errors));
                 }
                 $transaction->commit();
-
+                $this->updateProcessedResult($resultId);
                 //ResultBasket::deleteAll("id=:id", [':id' => $resultId]);
             }
             catch (\Exception $ex) {
@@ -561,7 +561,7 @@ class ResultBasket extends BaseResultBasket
                 }
                 $transaction->commit();
 
-                //ResultBasket::deleteAll("id=:id", [':id' => $resultId]);
+                ResultBasket::deleteAll("id=:id", [':id' => $resultId]);
             }
             catch (\Exception $ex) {
                 $transaction->rollBack();
@@ -614,7 +614,6 @@ class ResultBasket extends BaseResultBasket
                 $model->practical_marks = (int) $resultBasket["olmr3$i"];
                 $model->total_marks = (int) $resultBasket["oltot$i"];
 
-                echo $resultBasket["olres$i"] . "\n";
                 $flag = strtoupper(trim($resultBasket["olres$i"]));
                 if (ArrayHelper::isIn($flag, $passResultFlag)) {
                     $model->is_result = ResultSubject::PASS;
@@ -627,12 +626,11 @@ class ResultBasket extends BaseResultBasket
                 }
 
                 $isSubExamAttempt = 1;
-                if (!empty($resultBasket["olach$i"]) && ArrayHelper::isIn(resultBasket["olach$i"], $prevAttempt)) {
+                if (!empty($resultBasket["olach$i"]) && ArrayHelper::isIn($resultBasket["olach$i"], $prevAttempt)) {
                     $isSubExamAttempt = 0;
                 }
 
                 $model->is_sub_exam_attempt = $isSubExamAttempt;
-                ;
                 if (!$model->save(true)) {
                     throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($model->errors));
                 }
