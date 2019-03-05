@@ -123,6 +123,9 @@ $form = \yii\bootstrap\ActiveForm::begin([
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>
+        <li class="action-button">
+            <input type="submit" class="button blue small exportCalendarDetail" value="Export" formaction="/modules/study-center/calendar-export">
+        </li>
     </ul>
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>

@@ -48,11 +48,15 @@ class PcpCalendarSearch extends PcpCalendar
      *
      * @return ActiveDataProvider
      */
-    public function search($params)
+    public function search($params, $isArray = false)
     {
         $query = PcpCalendar::find()
                 ->innerJoin('pcp_batch', 'pcp_calendar.pcp_batch_id = pcp_batch.id');
-
+        
+        if(isset($params['selectCols'])) {
+           $query->select($params['selectCols']);
+        }
+        
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
@@ -79,7 +83,11 @@ class PcpCalendarSearch extends PcpCalendar
 
         if(isset($this->to_date) && !empty($this->to_date)) {
            $query->andWhere('pcp_calendar.date <= :toDate', [':toDate' => date('Y-m-d', strtotime($this->to_date))]);
-         }
+        }
+        
+        if(isset($isArray) && !empty($isArray)) {
+            return $query->asArray()->all();
+        }
 //echo $query->createCommand()->rawSql; die;
         return $dataProvider;
     }
