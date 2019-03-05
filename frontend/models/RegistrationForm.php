@@ -64,6 +64,7 @@ class RegistrationForm extends \yii\base\Model
     public $guardian_name;
     public $study_medium;
     public $previous_qualification;
+    public $previous_qualification_status;
     public $part_admission;
     public $photo;
     public $identity_document;
@@ -278,10 +279,10 @@ class RegistrationForm extends \yii\base\Model
             [['permanent_pin_code', 'correspondence_pin_code',], 'string', 'length' => [6, 6]],
             [['permanent_pin_code', 'correspondence_pin_code',], 'match', 'pattern' => '/^[1-9][0-9]*$/'],
             [['permanent_telephone_no', 'correspondence_telephone_no'], 'match', 'pattern' => '/^\d{5,8}$/'],
-            [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission',
+            [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'previous_qualification_status', 'part_admission',
             'email_verified', 'mobile_verified'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
 //            [['photo', 'identity_document', 'signature', 'x_certificate'], 'required', 'on' => self::SCENARIO_DOCUMENT_UPLOAD],
-            [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission'], 'integer'],
+            [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'previous_qualification_status'], 'integer'],
             [['category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'photo', 'identity_document',
             'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'other_certificate', 'x_certificate'],
                 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
@@ -458,12 +459,12 @@ class RegistrationForm extends \yii\base\Model
         $scenarios[self::SCENARIO_SECOND_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
-            'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
+            'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'previous_qualification_status', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
             'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'is_army_ward', 'guardian_name', 'is_self_certificate', 'enrolment_no'];
         $scenarios[self::SCENARIO_EXISTING_LEARNER] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
-            'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
+            'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'previous_qualification_status', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
             'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'reference_no', 'regional_code', 'academic_year', 'study_center_id'];
 
         $scenarios[self::SCENARIO_THIRD_STEP] = ['disadvanteged_group', 'mother_tongue', 'nationality', 'religion', 'father_qualification'
@@ -520,6 +521,14 @@ class RegistrationForm extends \yii\base\Model
         return [
             0 => 'No',
             1 => 'Yes'
+        ];
+    }
+    
+    public static function getPreviousQualificationStatus()
+    {
+        return [
+            0 => 'Failed/Compartment',
+            1 => 'Passed'
         ];
     }
 
@@ -582,6 +591,7 @@ class RegistrationForm extends \yii\base\Model
         $this->x_board = $studentModel['x_board'];
         $this->pursuing_pilot_licence = $studentModel['persuing_pilot_licence'];
         $this->previous_qualification = $studentModel['previous_qualification_id'];
+        $this->previous_qualification_status = $studentModel['previous_qualification_status'];
         $this->reference_no = $studentModel['reference_no'];
         $this->regional_code = $studentModel['regional_code'];
         $this->is_jail = $studentModel['is_jail'];
@@ -858,6 +868,7 @@ class RegistrationForm extends \yii\base\Model
         $student->x_board = $this->x_board;
         $student->persuing_pilot_licence = $this->pursuing_pilot_licence;
         $student->previous_qualification_id = $this->previous_qualification;
+        $student->previous_qualification_status = $this->previous_qualification_status;
         $student->reference_no = $this->reference_no;
         $student->regional_code = $this->regional_code;
         $student->is_jail = $this->is_jail;

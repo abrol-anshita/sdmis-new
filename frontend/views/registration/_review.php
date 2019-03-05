@@ -197,8 +197,12 @@ $form = ActiveForm::begin([
                                 <span class="is__review-section__list--detail"><?= \common\models\Medium::getName(Yii::$app->student->identity->medium_code); ?></span>
                             </li>
                             <li class="third">
-                                <span class="is__review-section__list--field">Your Previous Qualification</span>
+                                <span class="is__review-section__list--field">Previous Qualification</span>
                                 <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->previous_qualification_id); ?></span>
+                            </li> 
+                            <li class="third">
+                                <span class="is__review-section__list--field">Previous Qualification Status</span>
+                                <span class="is__review-section__list--detail"><?= !empty(Yii::$app->student->identity->previous_qualification_status) ? 'Passed' : 'Failed/Compartment' ; ?></span>
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Are You Applying Under Part Admission or Dual Enrollment</span>

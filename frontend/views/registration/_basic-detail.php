@@ -502,6 +502,15 @@ $form = ActiveForm::begin([
                                                 <?= $form->field($model, 'is_self_certificate')->hiddenInput()->label(false); ?>
                                             </div>
                                         </div>
+                                        <div class="col-12 col-md-6">
+                                            <?=
+                                                    $form->field($model, 'previous_qualification_status', [
+                                                        'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    ->dropDownList(RegistrationForm::getPreviousQualificationStatus(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Previous Qualification Status'])
+                                                    ->label('<span class="is__form__label--title">Your Previous Qualification Status</span>');
+                                            ?>
+                                        </div>
                                         <?php if ($model->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
                                             <div class="col-12 col-md-6">
                                                 <?=
