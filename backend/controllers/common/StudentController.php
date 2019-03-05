@@ -36,6 +36,7 @@ class StudentController extends \backend\controllers\AdminController
     use \backend\controllers\traits\StudentActivityTrait;
     use \backend\controllers\traits\StudentMessageTrait;
     use \backend\controllers\traits\StudentStudyCenterTrait;
+    use \backend\controllers\traits\StudentTmaTrait;
 
     
     public function beforeAction($action)
@@ -43,7 +44,7 @@ class StudentController extends \backend\controllers\AdminController
         //This is use in ajax calls
         $allowActions = [];
         if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole()) {
-            $allowActions = ['load-study-center-modal', 'find-study-center', 'save-study-center', 'delete-study-center'];
+            $allowActions = ['load-study-center-modal', 'find-study-center', 'save-study-center', 'delete-study-center', 'update-tma-marks'];
         }
 
         if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() ) {
@@ -58,12 +59,15 @@ class StudentController extends \backend\controllers\AdminController
         if (Yii::$app->user->hasStudentEserviceMakerRole() || Yii::$app->user->hasStudentEserviceVerifierRole()) {
             $allowActions = ['view-details'];
         }
+        
+        if (Yii::$app->user->hasStudyCenterRole()) {
+            $allowActions = ['update-tma-marks'];
+        }
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
             if (Yii::$app->controller->id == "student" && !\yii\helpers\ArrayHelper::isIn($action->id, $allowActions)) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
         }
-
         return parent::beforeAction($action);
     }
 

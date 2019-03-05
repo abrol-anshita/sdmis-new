@@ -6,7 +6,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
             'method' => 'GET',
         ]);
 ?>
-<div class="filters-wrapper" <?= (isset($searchParams['StudentEserviceSearch']) && !empty($searchParams['StudentEserviceSearch'])) ? "style='display:block;'" : "" ?>>
+<div class="filters-wrapper" <?= (isset($searchParams['TmaSearch']) && !empty($searchParams['TmaSearch'])) ? "style='display:block;'" : "" ?>>
     <ul>
         <li>
             <?=
@@ -75,7 +75,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
             <?=
                 $form->field($model, 'reference_no')->textInput([
                     'class' => 'c9n-ippt',
-                    'placeholder' => 'Enrollment Number',
+                    'placeholder' => 'Reference Number',
                     'autocomplete' => 'off'
                 ])->label(FALSE);
             ?>
