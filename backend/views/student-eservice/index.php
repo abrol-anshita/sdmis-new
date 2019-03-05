@@ -6,11 +6,7 @@ use \yii\helpers\Url;
 
 $this->title = 'Student E-Service Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
-$typeArr = \common\models\Eservice::getList();
-$params['selectCols'] = array('id', 'guid');
-$historyUrl = 'history';
-Yii::$app->session->set('summaryUrl', Url::current([], TRUE));
-Yii::$app->session->set('backUrl', Url::current([], TRUE));
+
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">

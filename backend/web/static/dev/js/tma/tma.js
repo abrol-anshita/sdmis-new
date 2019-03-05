@@ -1,8 +1,6 @@
 var TmaController = (function ($) {
     return {
-        listing: function() {
-            StudyCenterController.Listing.init();
-        },
+        
         createUpdate: function () {
             TmaController.CreateUpdate.init();
         },
@@ -82,7 +80,7 @@ var TmaController = (function ($) {
               if(typeof subjectCode === "undefined" || subjectCode === "") {
                   return;
               }
-              var url = baseHttpPath + '/tma/update-tma-marks';
+              var url = baseHttpPath + '/student/update-tma-marks';
               $.ajax({
                 type: 'POST',
                 url: url,
