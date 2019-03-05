@@ -460,6 +460,15 @@ $form = ActiveForm::begin([
                                             <?php } ?>
                                             <div class="col-12 col-md-6">
                                                 <?=
+                                                        $form->field($model, 'study_medium', [
+                                                            'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                        ->dropDownList(\common\models\CourseMedium::getMediumDropdown($model->course_code), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Study Medium'])
+                                                        ->label('<span class="is__form__label--title">Medium of Study</span>');
+                                                ?>
+                                            </div>
+                                            <div class="col-12 col-md-6">
+                                                <?=
                                                         $form->field($model, 'orphan', [
                                                             'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
@@ -474,15 +483,6 @@ $form = ActiveForm::begin([
                                                         ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Guardian\'s/Institution\'s Name'])
                                                         ->label('<span class="is__form__label--title">Guardian\'s/Institution\'s Name</span>
                                                 <span class="is__form__label--info" data-toggle="tooltip" title="in CAPITAL Letters for Orphan"><i class="fa fa-question-circle-o"></i></span>');
-                                                ?>
-                                            </div>
-                                            <div class="col-12 col-md-6">
-                                                <?=
-                                                        $form->field($model, 'study_medium', [
-                                                            'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                        ->dropDownList(\common\models\CourseMedium::getMediumDropdown($model->course_code), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Study Medium'])
-                                                        ->label('<span class="is__form__label--title">Medium of Study</span>');
                                                 ?>
                                             </div>
                                             <div class="col-12 col-md-6">
