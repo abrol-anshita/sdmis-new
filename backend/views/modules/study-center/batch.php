@@ -9,8 +9,7 @@ $this->title = 'PCP Manager';
 $this->params['breadcrumbs'][] = ['label' => $this->title];
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 
-$this->registerJs('PcpController.batch();');
-$this->registerJs('PcpController.calendar();');
+$this->registerJs('PcpController.batchScreen();');
 ?>
 <div class="page__bar">
 <div class="container">
@@ -84,6 +83,7 @@ $this->registerJs('PcpController.calendar();');
                                             ],
                                             [
                                                 'attribute' => 'academic_year_code',
+                                                'label' => 'Year',
                                                 'filter' => false
                                             ],
                                             [
@@ -127,6 +127,15 @@ $this->registerJs('PcpController.calendar();');
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return $model->name;
+                                                },
+                                            ],
+                                            [
+                                                'attribute' => 'totalstudents',
+                                                'label' => 'Students Count',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return common\models\PcpBatchStudent::getTotalStudent(['pcpBatchId' => $model->id]);
                                                 },
                                             ],
                                         ],

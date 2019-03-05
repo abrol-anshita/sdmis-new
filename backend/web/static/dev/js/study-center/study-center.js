@@ -153,6 +153,52 @@ var StudyCenterController = (function ($) {
             });
           });
         },
+        verifyOtp: function() {
+            $('#ModalSubmit').on('click', function () {
+                var emailOtp = $('#emailOtp').val().trim();
+                var mobileOtp = $('#mobileOtp').val().trim();
+                var emailOtpId = $('#ShowModal').data('email');
+                var mobileOtpId = $('#ShowModal').data('mobile');
+                var guid = $('#ShowModal').data('guid');
+                if (!emailOtp && !mobileOtp) {
+                    return false;
+                }
+                $.ajax({
+                    url: 'validate-otp',
+                    method: 'post',
+                    data: {emailOtp: emailOtp, emailOtpId: emailOtpId, mobileOtp: mobileOtp, mobileOtpId: mobileOtpId, guid:guid},
+                    success: function (data) {
+                        if (data.emailValidated == 1) {
+                            $('#emailOtp').closest('div.form-group').addClass('disabled');
+                            $('#studycenter-email').closest('div.form-group').addClass('disabled');
+                            $('#studycenter-is_email_verified').val(1);
+                            $('#resendEmail').addClass('d-none');
+                        }else{
+                            $('#emailOtp').closest('div.form-group').removeClass('has-success').addClass('has-error');
+                            $('#emailMessage').addClass('help-block-error').html('Email OTP Validated Failed !!');
+                        }
+
+                        if (data.mobileValidated == 1) {
+                            $('#mobileOtp').closest('div.form-group').addClass('disabled');
+                            $('#studycenter-mobile_no').closest('div.form-group').addClass('disabled');
+                            $('#studycenter-is_mobile_verified').val(1);
+                            $('#resendMobile').addClass('d-none');
+                        }else{
+                            $('#mobileOtp').closest('div.form-group').removeClass('has-success').addClass('has-error');
+                            $('#mobileMessage').addClass('help-block-error').html('Mobile OTP Validated Failed !!');
+                        }
+
+                        if ($('#emailOtp').closest('div.form-group').hasClass('disabled') && $('#mobileOtp').closest('div.form-group').hasClass('disabled')) {
+                            $("#otpModal").modal('hide');
+                            $("#GenerateOTP").closest('div.row').addClass('hide');
+                            studentData.emailVerified = $('#studycenter-is_email_verified').val();
+                            studentData.mobileVerified = $('#studycenter-is_mobile_verified').val();
+                        }
+                        $('.form-group.disabled').children('input').attr('readonly', 'true');
+                    }
+                });
+            });
+        }
     };
 }(jQuery));
 
@@ -164,6 +210,15 @@ StudyCenterController.CreateUpdate = (function ($) {
             var name = $('#studycenter-name').val();
             var existStudyCenterEmail, existStudyCenterMobile;
             var mobileCount;
+            
+            if(!mobile){
+                alert('Mobile is required!');
+                return false;
+            }
+            if(!email){
+                alert('Email is required!');
+                return false;
+            }
             
             $.ajax({
                 url: 'check-study-center-data',
@@ -215,50 +270,6 @@ StudyCenterController.CreateUpdate = (function ($) {
                 }
             });
 
-        });
-
-        $('#ShowModal').on('click', '#ModalSubmit', function () {
-            var emailOtp = $('#emailOtp').val().trim();
-            var mobileOtp = $('#mobileOtp').val().trim();
-            var emailOtpId = $('#ShowModal').data('email');
-            var mobileOtpId = $('#ShowModal').data('mobile');
-            if (!emailOtp && !mobileOtp) {
-                return false;
-            }
-            $.ajax({
-                url: 'validate-otp',
-                method: 'post',
-                data: {emailOtp: emailOtp, emailOtpId: emailOtpId, mobileOtp: mobileOtp, mobileOtpId: mobileOtpId},
-                success: function (data) {
-                    if (data.emailValidated == 1) {
-                        $('#emailOtp').closest('div.form-group').addClass('disabled');
-                        $('#studycenter-email').closest('div.form-group').addClass('disabled');
-                        $('#studycenter-is_email_verified').val(1);
-                        $('#resendEmail').addClass('d-none');
-                    }else{
-                        $('#emailOtp').closest('div.form-group').removeClass('has-success').addClass('has-error');
-                        $('#emailMessage').addClass('help-block-error').html('Email OTP Validated Failed !!');
-                    }
-
-                    if (data.mobileValidated == 1) {
-                        $('#mobileOtp').closest('div.form-group').addClass('disabled');
-                        $('#studycenter-mobile_no').closest('div.form-group').addClass('disabled');
-                        $('#studycenter-is_mobile_verified').val(1);
-                        $('#resendMobile').addClass('d-none');
-                    }else{
-                        $('#mobileOtp').closest('div.form-group').removeClass('has-success').addClass('has-error');
-                        $('#mobileMessage').addClass('help-block-error').html('Mobile OTP Validated Failed !!');
-                    }
-                    
-                    if ($('#emailOtp').closest('div.form-group').hasClass('disabled') && $('#mobileOtp').closest('div.form-group').hasClass('disabled')) {
-                        $("#otpModal").modal('hide');
-                        $("#GenerateOTP").closest('div.row').addClass('hide');
-                        studentData.emailVerified = $('#studycenter-is_email_verified').val();
-                        studentData.mobileVerified = $('#studycenter-is_mobile_verified').val();
-                    }
-                    $('.form-group.disabled').children('input').attr('readonly', 'true');
-                }
-            });
         });
 
         $('#ShowModal').on('click', '.resend__otp', function () {

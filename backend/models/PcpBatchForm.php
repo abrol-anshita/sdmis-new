@@ -125,6 +125,6 @@ class PcpBatchForm extends \yii\base\Model
             }
         }
 
-        return  $namePrefix.''.$nameLastStr;
+        return  $namePrefix.''.str_pad($nameLastStr,2,"0",STR_PAD_LEFT);
     }
 }
