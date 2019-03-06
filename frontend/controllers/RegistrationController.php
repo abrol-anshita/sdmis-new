@@ -366,7 +366,7 @@ class RegistrationController extends AppController {
         }
 
         $model = new \frontend\models\RegistrationForm;
-        $model->loadStudyCenter();
+        $model->loadStudyCenter($this->studentId);
         $model->scenario = RegistrationForm::SCENARIO_SIXTH_STEP;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
@@ -1059,6 +1059,13 @@ class RegistrationController extends AppController {
                 return [
                     'status' => 0,
                     'message' => 'Please select all 3 preferences'
+                ];
+            }
+            
+            if($totalStudyCenter < 3 && count($studentStudyCenter) != $totalStudyCenter){
+                return [
+                    'status' => 0,
+                    'message' => 'Please select all the preferences'
                 ];
             }
             return [

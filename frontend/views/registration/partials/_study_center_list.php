@@ -1,9 +1,5 @@
 <?php
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
+$genderList = common\models\StudyCenter::getGenderForList();
 ?>
 <div class="is__preference__list">
     <div class="is__preference__list-view head">
@@ -24,7 +20,7 @@
         <div class="is__preference__list-view">
             <div class="is__preference__list-view--ls">
                 <ul>
-                    <li><?= $value['name'] ?><span class="code"><?= $value['code'] ?></span></li>
+                    <li><?= ++$key. '. '.$value['name'] ?><span class="code"><?= $value['code'] ?>, Gender: <?= $genderList[$value['gender_for']] ?>, Science Available: <?= $value['is_science'] == 'N' ? 'No' : 'Yes' ?></span></li>
                     <li><?= $value['seats_available'] ?></li>
                     <?php $vacantSeats = $value['seats_available'] -  ($value['seats_consumed'] + $value['preference1']); ?>
                     <li><?= $vacantSeats > 0 ? $vacantSeats : 0 ?></li>

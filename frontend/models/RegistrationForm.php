@@ -1792,16 +1792,17 @@ class RegistrationForm extends \yii\base\Model
         return false;
     }
 
-    public function loadStudyCenter()
+    public function loadStudyCenter($studentId)
     {
-        $StudentGuid = Yii::$app->student->identity->guid;
-        if (!empty($StudentGuid)) {
-            $student = \common\models\Student::findByGuid($StudentGuid);
-
-            $this->study_center_country = $student['study_center_country'];
-            $this->study_center_state = $student['study_center_state'];
-            $this->study_center_district = $student['study_center_district'];
+        $studentModel = Student::findById($studentId);
+        $studentAddress = StudentAddress::getStudentAddress($studentId);
+        if(empty($studentAddress)){
+            throw new \components\exceptions\AppException('Please fill the address details');
         }
+        $stateModel = State::findByCode($studentAddress['correspondenceAddress']['state_code']);
+        $this->study_center_country = !empty($stateModel) ? $stateModel['country_code']: NULL;
+        $this->study_center_state = $studentAddress['correspondenceAddress']['state_code'];
+        $this->study_center_district = $studentModel['study_center_district'];
     }
 
     public function postStudyCenter()

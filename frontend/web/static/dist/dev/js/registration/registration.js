@@ -1851,16 +1851,21 @@ RegistrationController.CreateUpdate = (function ($) {
                 $('#registrationform-study_center_district').trigger('chosen:updated');
                 return false;
             }
+            var district = $('#registrationform-study_center_district').val();
             $.ajax({
                 url: 'get-district',
                 method: 'post',
                 data: {state: state},
                 success: function (data) {
                     $('select#registrationform-study_center_district').html(data);
+                    if(district){
+                        $('#registrationform-study_center_district').val(district);
+                    }
                     $('#registrationform-study_center_district').trigger('chosen:updated');
                 }
             });
         });
+        $('#registrationform-study_center_state').trigger('change');
         function getStudyCenter(options) {
             var district = $('#registrationform-study_center_district').val();
             if (!district) {
