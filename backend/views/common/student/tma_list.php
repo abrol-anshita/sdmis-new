@@ -67,15 +67,6 @@ $this->registerJs('TmaController.createUpdate()');
                                         }
                                     ], 
                                     [
-                                        'attribute' => 'reference_no',
-                                        'label' => 'Reference No', 
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($data) {
-                                            return (isset($data->student->reference_no)) ? $data->student->reference_no : '';
-                                        }
-                                    ], 
-                                    [
                                         'attribute' => 'name',
                                         'label' => 'Student Name', 
                                         'filter' => false,
@@ -141,6 +132,15 @@ $this->registerJs('TmaController.createUpdate()');
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($data) {
                                             return (isset($data->tma_revised_marks)) ? $data->tma_revised_marks : '';
+                                        }
+                                    ], 
+                                    [
+                                        'attribute' => 'reference_no',
+                                        'label' => 'Reference No', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($data) {
+                                            return (isset($data->student->reference_no)) ? $data->student->reference_no : '';
                                         }
                                     ], 
                                     [

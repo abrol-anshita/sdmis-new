@@ -55,12 +55,16 @@ class TmaSearch extends StudentSubject
      */
     public function search($params)
     {
+        $current_academic_code = \common\models\AcademicYear::getActiveAcademicYearCode();
+        $current_block = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
         $query = StudentSubject::find()
                 ->select('student_subject.student_id,student.name, student.father_name, student.mother_name,' 
                         . ' student.enrollment_no, student.reference_no, student.course_code, '
                         . 'subject.name as subject_name, student_subject.subject_code, student_subject.tma_marks,student_subject.tma_revised_marks,'
                         . ' subject.tma_max_marks as tma_max_marks')
                 ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO])
+                ->andWhere(new \yii\db\Expression("NOT(student.academic_year_code = 2014 and student.block_code = 11)"))
+                ->andWhere(new \yii\db\Expression("NOT(student.academic_year_code = ".$current_academic_code." and student.block_code = ".$current_block.")"))
                 ->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED])
                 ->andWhere('student.academic_year_code >= :code',[':code' => date('Y') - 5])
                 ->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_1CODE])
@@ -120,7 +124,7 @@ class TmaSearch extends StudentSubject
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE]]);
         }
       
-       // echo $query->createCommand()->rawSql;exit;
+       //echo $query->createCommand()->rawSql;exit;
         return $dataProvider;
     }
 }
