@@ -1703,6 +1703,10 @@ class RegistrationForm extends \yii\base\Model
         if (count($tocCount) + count($mainSubjectCount) > $courseModel['maximum_subjects']) {
             throw new \components\exceptions\AppException('You can\'t  apply more than 7 subjects including TOC subjects');
         }
+        
+        if ($this->is_toc == Student::IS_TOC_YES && count($tocCount) == 0) {
+            throw new \components\exceptions\AppException('Please apply for atleast one TOC subject.');
+        }
 
         if (count($mainSubjectCount) == 0) {
             throw new \components\exceptions\AppException('You have to apply in atleast one subject');

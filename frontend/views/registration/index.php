@@ -92,7 +92,7 @@ $form = ActiveForm::begin([
                                         <div id="existing__learner" class="col-12 col-md-4">
                                             <?=
                                                     $form->field($model, 'existing_learner', [
-                                                        'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                        'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                     ->dropDownList(\frontend\models\RegistrationForm::getYesNo(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select']
                                                     )->label('<span class="is__form__label--title">Are You an Existing NIOS Learner</span>');
@@ -109,7 +109,7 @@ $form = ActiveForm::begin([
                                         <div class="col-12 col-md-4">
                                             <?=
                                                     $form->field($model, 'course_code', [
-                                                        'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                        'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                     ->dropDownList(\common\models\Course::getCourseDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Course']
                                                     )->label('<span class="is__form__label--title">Course Applying For</span>');
@@ -119,7 +119,7 @@ $form = ActiveForm::begin([
                                             <div class="col-12 col-md-4">
                                                 <?=
                                                         $form->field($model, 'command_id', [
-                                                            'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                            'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                         ->dropDownList(\frontend\models\RegistrationForm::getCommandCenter(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Command']
                                                         )->label('<span class="is__form__label--title">Command Name</span>');

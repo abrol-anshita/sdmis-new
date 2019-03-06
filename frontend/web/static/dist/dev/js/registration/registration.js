@@ -1207,14 +1207,14 @@ RegistrationController.CreateUpdate = (function ($) {
                 return false;
             }
             if(isToc == 1 && !boardVal){
-                alert('Select Board');
+                bootbox.alert('Select Board');
                 $('#registrationform-previous_passing_year').val('');
                 $("#registrationform-previous_passing_year").trigger("chosen:updated");
                 return false;
             }
             
             if (isToc == 1 && !boardVal && passingYear) {
-                alert('Select Board');
+                bootbox.alert('Select Board');
                 $('#registrationform-previous_passing_year').val('');
                 $("#registrationform-previous_passing_year").trigger("chosen:updated");
                 return false;
@@ -1272,7 +1272,7 @@ RegistrationController.CreateUpdate = (function ($) {
             var id = $(this).attr('id');
             $('.prev__subject').each(function () {
                 if (id !== $(this).attr('id') && $(this).val() == subjectCode) {
-                    alert('You have already selected this subject');
+                    bootbox.alert('You have already selected this subject');
                     $('#' + id).val('');
                     $('#' + id).trigger("chosen:updated");
                     return false;
@@ -1283,7 +1283,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 var arr = $(this).val();
                 if (arr) {
                     if (typeof arr !== 'undefined' && arr.length > 0 && arr.contains(subjectCode) && $('#registrationform-previous_toc' + id.match(/\d+/)).val() == 1) {
-                        alert('You have already selected this under main subject');
+                        bootbox.alert('You have already selected this under main subject');
                         $('#' + id).val('');
                         $('#' + id).trigger("chosen:updated");
                     }
@@ -1295,7 +1295,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 var arr = $(this).val();
                 if (arr) {
                     if (subjectCode == arr && $('#registrationform-previous_toc' + id.match(/\d+/)).val() == 1) {
-                        alert('You have already selected this under main subject');
+                        bootbox.alert('You have already selected this under main subject');
                         $('#' + id).val('');
                         $('#' + id).trigger("chosen:updated");
                     }
@@ -1319,7 +1319,7 @@ RegistrationController.CreateUpdate = (function ($) {
                     if (subjectCode[i] === $(this).val() && $('#registrationform-previous_toc' + index).val() == 1) {
                         exist = true;
                         subjectCode.splice(i, 1);
-                        alert('You have already selected this subject in TOC');
+                        bootbox.alert('You have already selected this subject in TOC');
                         $('#' + id).val(subjectCode);
                         $('#' + id).trigger("chosen:updated");
                         break;
@@ -1362,7 +1362,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 index = index + 1;
                 if (subjectCode === $(this).val() && $('#registrationform-previous_toc' + index).val() == 1) {
                     exist = true;
-                    alert('You have already selected this subject in TOC');
+                    bootbox.alert('You have already selected this subject in TOC');
                     $('#' + id).val('');
                     $('#' + id).trigger("chosen:updated");
                 }
@@ -1428,7 +1428,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 var arr = $(this).val();
                 if (arr) {
                     if (typeof arr !== 'undefined' && arr.length > 0 && arr.contains(subjectCode)) {
-                        alert('You have already selected this under main subject');
+                        bootbox.alert('You have already selected this under main subject');
                         $('#' + id).val('');
                         $('#' + id).trigger("chosen:updated");
                     }
@@ -1440,7 +1440,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 var arr = $(this).val();
                 if (arr) {
                     if (subjectCode == arr) {
-                        alert('You have already selected this under main subject');
+                        bootbox.alert('You have already selected this under main subject');
                         $('#' + id).val('');
                         $('#' + id).trigger("chosen:updated");
                     }
@@ -1520,10 +1520,11 @@ RegistrationController.CreateUpdate = (function ($) {
             var tocCount = 0;
             var subjectCount = 0;
             var subjectCountsingle = 0;
+            var isToc = $('#registrationform-is_toc').val();
             if (!eligibleForToc) {
                 $('.prev_toc').each(function () {
                     if ($(this).val() == 1) {
-                        alert('You are not eligible for Transfer of credit');
+                        bootbox.alert('You are not eligible for Transfer of credit');
                         return false;
                     }
                 });
@@ -1534,7 +1535,11 @@ RegistrationController.CreateUpdate = (function ($) {
                 }
             });
             if (isToc == 1 && tocCount > board.toc_subjects_limit) {
-                alert('You are eligible for ' + board.toc_subjects_limit + ' Transfer of credit');
+                bootbox.alert('You are eligible for ' + board.toc_subjects_limit + ' Transfer of credit');
+                return false;
+            }
+            if (isToc == 1 && tocCount == 0) {
+                bootbox.alert('Please apply for atleast one TOC subject.');
                 return false;
             }
             var existName = false;
@@ -1544,7 +1549,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 if ($(this).val() == 1) {
                     if (!$('#registrationform-previous_subject' + index).val()) {
                         existName = true;
-                        alert('Please fill the TOC subject name');
+                        bootbox.alert('Please fill the TOC subject name');
                         return false;
                     }
                 }
@@ -1571,7 +1576,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 
                 var result = checkSubject(subjectCode);
                 if(result === true && $('#registrationform-previous_practical' + id.match(/\d+/)).val() == ''){
-                    alert('Please fill practical marks for ' + subjectName);
+                    bootbox.alert('Please fill practical marks for ' + subjectName);
                     isPractical = result;
                 }
                 if (isPractical) {
@@ -1595,21 +1600,21 @@ RegistrationController.CreateUpdate = (function ($) {
             });
 //            console.log(subjectCountsingle);
             if (subjectCountsingle + subjectCount + tocCount > 7) {
-                alert('You can apply in maximum of 7 subjects including TOC subjects');
+                bootbox.alert('You can apply in maximum of 7 subjects including TOC subjects');
                 return false;
             }
 //            console.log(subjectCount + tocCount);
             if (subjectCountsingle + subjectCount === 0) {
-                alert('You have to apply in atleast one subject');
+                bootbox.alert('You have to apply in atleast one subject');
                 return false;
             }
             
             if ((subjectCountsingle + subjectCount) > 4 && $('#part-admission').data('partadmission') == 1) {
-                alert('You can apply in maximum of 4 subjects in Part Admission');
+                bootbox.alert('You can apply in maximum of 4 subjects in Part Admission');
                 return false;
             }
             if (pilot && !$('#registrationform-ss_pilot').val()) {
-                alert('Please Select one pilot subject');
+                bootbox.alert('Please Select one pilot subject');
                 return false;
             }
         });
