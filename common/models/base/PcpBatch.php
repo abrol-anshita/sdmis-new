@@ -15,7 +15,7 @@ use Yii;
  * @property int $course_code
  * @property int $medium_code
  * @property int $subject_code
- * @property int $name
+ * @property string $name
  * @property int $created_by
  * @property int $modified_by
  * @property int $created_on
