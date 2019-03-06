@@ -151,23 +151,34 @@ $this->registerJs('PcpController.calendarScreen();');
                                                 },
                                             ],
                                             [
-                                                'attribute' => 'action',
-                                                'filter' => false,
-                                                'format' => 'raw',
-                                                'value'=>function($model){
-                                                    $deleteUrl = yii\helpers\Url::toRoute(['modules/study-center/pcp-calendar-delete', 'guid' => $model->guid]);
-                                                    $editUrl = yii\helpers\Url::toRoute(['modules/study-center/update-calendar', 'guid' => $model->guid]);
-                                                    return '<a data-url='.$editUrl.' class="updateClass button blue small has-margin-left-10" href="javascript:;">Edit</a>'
-                                                            . '<a class="deleteRecord has-margin-left-10" href='.$deleteUrl.'><i class="fa fa-trash"></i></a>';
-                                                },
+                                                'header' => 'Action',
+                                                'class' => 'yii\grid\ActionColumn',
+                                                'visibleButtons'=>[
+                                                    'edit' => Yii::$app->user->hasStudyCenterRole(),
+                                                    'delete' => Yii::$app->user->hasStudyCenterRole()
+                                                ],
+                                                'template' => '<div class="dropdown scrolling__element--dropdown">'
+                                                . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
+                                                . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
+                                                . '{edit}{delete}'
+                                                . '</ul>'
+                                                . '</div>',
+                                                'buttons' => [
+                                                    'edit' => function ($url, $model, $key) {
+                                                        return '<li><a class="updateClass" href="javascript:;" data-url="'.yii\helpers\Url::toRoute(['modules/study-center/update-calendar', 'guid' => $model->guid]).'"><i class="icon fa fa-pencil"></i> Edit</a></li>';
+                                                    },
+                                                    'delete' => function ($url, $model, $key) {
+                                                        return '<li class="red"><a  href="javascript:;" data-url="' . yii\helpers\Url::toRoute(['modules/study-center/pcp-calendar-delete', 'guid' => $model->guid]) . '" class ="deleteRecord"><i class="icon fa fa-trash"></i> Delete</a></li>';
+                                                    },
+                                                ],
                                                 'headerOptions' => [
                                                     'width' => '15%',
                                                     'class' => 'scrolling__element head'
                                                 ],
                                                 'contentOptions' => [
-                                                    'class' => 'scrolling__element'
+                                                    'class' => 'scrolling__element no-padding'
                                                 ]
-                                            ]
+                                            ],
                                         ],
                                     ]);
 

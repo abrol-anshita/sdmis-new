@@ -1,6 +1,6 @@
 <?php
 $params = [
-    'selectCols' => ['result_subject.*', 'subject.name'],
+    'selectCols' => ['result_subject.*', 'subject.name', 'subject.code'],
     'joinSubject' => 'innerJoin',
     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
 ];
@@ -30,12 +30,12 @@ $resultSubjectModel = \common\models\ResultSubject::findByResultId($result['id']
                         ?> 
                         <tr>
                             <td><?= $i ?></td>
-                            <td><?= $subject['name'] ?></td>
+                            <td><?= $subject['name'] ?> (<?= $subject['code'] ?>)</td>
                             <td><?= $subject['theory_marks'] ?></td>
                             <td><?= $subject['practical_marks'] ?></td>
                             <td><?= $subject['tma_marks'] ?></td>
                             <td><?= $subject['total_marks'] ?></td>
-                            <td><?= \common\models\ResultSubject::getResultOutcome($subject['is_result']) ?></td>
+                            <td><span class="badge <?= ($subject['is_result'] == \common\models\ResultSubject::PASS) ? 'badge-success': 'badge-danger' ?>"><?= \common\models\ResultSubject::getResultOutcome($subject['is_result']) ?></td>
                         </tr>
                         <?php
                         $i++;

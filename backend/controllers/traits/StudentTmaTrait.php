@@ -1,6 +1,12 @@
 <?php
 
-namespace backend\controllers;
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+namespace backend\controllers\traits;
 
 use Yii;
 use common\models\Student;
@@ -9,36 +15,24 @@ use common\models\search\StudentActivitySearch;
 use common\models\caching\ModelCache;
 
 /**
- * Description of TmaController
  *
- * @author Anshita Abrol
+ * @author Anshita
  */
-class TmaController extends AdminController
+trait StudentTmaTrait
 {
-
-    public function beforeAction($action)
-    {
-        if (!Yii::$app->user->hasAdminRole()) {
-            //throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
-        return parent::beforeAction($action);
-    }
-
-    public function actionIndex()
+    public function actionTmaList()
     {
         $searchModel = new \common\models\search\TmaSearch();
+        $searchModel->regional_code = $this->regionalCode;
+        $searchModel->study_center_id = $this->studyCenterId;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
-        return $this->render('index', [
+        return $this->render('tma_list', [
                     'searchModel' => $searchModel,
                     'dataProvider' => $dataProvider
         ]);
     }
 
     public function actionUpdateTmaMarks(){
-        $messages = '';
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['subjectCode']) || empty($postParams['subjectCode'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
@@ -65,11 +59,18 @@ class TmaController extends AdminController
          
         $studentSubject = \common\models\StudentSubject::findByStudentId($studentId, $params);
         if(!empty($studentSubject)){
-            $studentSubject->tma_marks = $tmaMarks;
+           if(Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()){
+                $studentSubject->tma_revised_marks = $tmaMarks;
+                if(!isset($studentSubject->tma_marks) || empty($studentSubject->tma_marks)){
+                    $studentSubject->tma_marks = $tmaMarks;
+                }
+            }
+            else{
+                $studentSubject->tma_marks = $tmaMarks;
+            }
             $studentSubject->modified_by = Yii::$app->user->id;
             $studentSubject->save();
         }
-        return \components\Helper::outputJsonResponse(['success' => 1, 'failedMessages' => $messages]);
+        return \components\Helper::outputJsonResponse(['success' => 1]);
     }
-
 }

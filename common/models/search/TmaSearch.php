@@ -55,12 +55,16 @@ class TmaSearch extends StudentSubject
      */
     public function search($params)
     {
+        $current_academic_code = \common\models\AcademicYear::getActiveAcademicYearCode();
+        $current_block = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
         $query = StudentSubject::find()
                 ->select('student_subject.student_id,student.name, student.father_name, student.mother_name,' 
                         . ' student.enrollment_no, student.reference_no, student.course_code, '
-                        . 'subject.name as subject_name, student_subject.subject_code, student_subject.tma_marks,'
+                        . 'subject.name as subject_name, student_subject.subject_code, student_subject.tma_marks,student_subject.tma_revised_marks,'
                         . ' subject.tma_max_marks as tma_max_marks')
                 ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO])
+                ->andWhere(new \yii\db\Expression("NOT(student.academic_year_code = 2014 and student.block_code = 11)"))
+                ->andWhere(new \yii\db\Expression("NOT(student.academic_year_code = ".$current_academic_code." and student.block_code = ".$current_block.")"))
                 ->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED])
                 ->andWhere('student.academic_year_code >= :code',[':code' => date('Y') - 5])
                 ->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_1CODE])
@@ -76,13 +80,12 @@ class TmaSearch extends StudentSubject
             'sort' => [
             'attributes' => [
                 'student_id','name', 'academic_year_code', 'course_code', 'enrollment_no',
-                'reference_no', 'father_name','mother_name','tma_marks','subject_name', 'subject_code',
+                'reference_no', 'father_name','mother_name','tma_marks','subject_name', 'subject_code','tma_revised_marks', 'maximum_marks'
             ],
             'defaultOrder' => [ 'student_id' => SORT_DESC ],
             ],
             'pagination' => [
-                //'pageSize' => Yii::$app->params['paginationLimit']
-                'pageSize' => 10
+                'pageSize' => Yii::$app->params['paginationLimit']
             ]
         ]);
 
@@ -110,7 +113,17 @@ class TmaSearch extends StudentSubject
             }
         }
         
+         // Verifier Data Restrictions
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
+            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE]]);
+        }
         
+        if (Yii::$app->user->hasStudyCenterRole()) {
+            $query->andWhere('student.study_center_id =:studyCenterId AND student.study_center_id IS NOT NULL', [':studyCenterId' => $this->study_center_id]);
+            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE]]);
+        }
+      
        //echo $query->createCommand()->rawSql;exit;
         return $dataProvider;
     }

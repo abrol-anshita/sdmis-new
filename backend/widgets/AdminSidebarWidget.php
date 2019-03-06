@@ -579,6 +579,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/student/recheck-fee-paid']),
                         'name' => 'Recheck/Re-eval Fee Paid',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student/tma-list']),
+                        'name' => 'TMA List',
                     ]
                 ]
             ],
@@ -918,6 +923,11 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/modules/maker/admission-export']),
                         'name' => 'Export',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/maker/tma-list']),
+                        'name' => 'TMA Marking',
+                    ],
                    
                 ]
             ],
@@ -991,6 +1001,11 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/modules/verifier/approved']),
                         'name' => 'Approved',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/verifier/tma-list']),
+                        'name' => 'TMA Marking',
+                    ],
                    
                 ]
             ],
@@ -1030,6 +1045,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/modules/study-center/approved']),
                         'name' => 'Approved',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/study-center/tma-list']),
+                        'name' => 'TMA Marking',
                     ],
                 ]
             ],

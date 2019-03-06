@@ -195,6 +195,12 @@ var PcpController = (function ($) {
                 e.preventDefault();
             });
         },
+        exportCalendarDetail: function(){
+            $('.exportCalendarDetail').click(function(){
+                var querystring = window.location.search;
+                window.location = $(this).attr('exportCalendarDetail')+querystring;
+            });
+        }
     };
 }(jQuery));
 
@@ -273,9 +279,11 @@ PcpController.BatchScreen = (function ($) {
 PcpController.CalendarScreen = (function ($) {
     var attachEvents = function () {
         PcpController.updateCalendarClassModal();
+        PcpController.exportCalendarDetail();
         
         $(document).on('pjax:complete', function (event, xhr, textStatus, options) {
             PcpController.updateCalendarClassModal();
+            PcpController.exportCalendarDetail();
         });
 
         $(document).on('pjax:beforeSend', function (event, xhr, textStatus, options) {

@@ -311,6 +311,77 @@ class StudyCenterController extends StudentController
     }
     
     /**
+     * Calendar
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionCalendarExport()
+    {
+        try {
+            $model = new \common\models\search\PcpCalendarSearch;
+            $model->study_center_id = $this->studyCenterId;
+            $params = [];
+            $params = \Yii::$app->request->queryParams;
+            $params['selectCols'] = ['pcp_calendar.id', 'pcp_batch.id as pcp_batch_id', 'pcp_batch.academic_year_code', 'pcp_batch.block_code', 'pcp_batch.course_code', 'pcp_batch.medium_code', 'pcp_batch.subject_code', 'pcp_batch.name', 'pcp_calendar.date', 'pcp_calendar.start_time', 'pcp_calendar.end_time', 'pcp_calendar.tutor_name'];
+            $records = $model->search($params, true);
+            
+            //lists
+            $courses = \common\models\Course::getCourseDropdown();
+            $years = \common\models\AcademicYear::getAcademicYearDropdown();
+            $blocks = \common\models\Stream::getStreamDropdown([
+                        'showBlock' => TRUE,
+                        'forceCache' => TRUE,
+                        'cacheTime' => \common\components\caching\base\Cache::CACHE_FOR_1DAY
+                    ]);
+            $mediums = \common\models\Medium::getStudyMediumDropdown();
+            $subjects = \common\models\Subject::getSubjectDropdown();
+            
+            $output = "";
+            $filename = "student_".time().'.csv';
+            $headerFields = ['YEAR','BLOCK','COURSE','MEDIUM','SUBJECT','BATCH','TUTOR NAME','DATE','TIME','STUDENT COUNT'];
+
+            for ($f = 0; $f < count($headerFields); $f++):
+                $output .= '"' . $headerFields[$f] . '",';
+            endfor;
+            $output .="\r\n";
+
+            $i = 1;
+            $ids = '';
+            foreach($records as $data) {
+                
+                $block = isset($blocks[$data['block_code']]) ? $blocks[$data['block_code']] : '';
+                $course = isset($courses[$data['course_code']]) ? $courses[$data['course_code']] : '';
+                $medium = isset($mediums[$data['medium_code']]) ? $mediums[$data['medium_code']] : '';
+                $subject = isset($subjects[$data['subject_code']]) ? $subjects[$data['subject_code']] : '';
+                $studentCount = \common\models\PcpBatchStudent::getTotalStudent(['pcpBatchId' => $data['pcp_batch_id']]);
+                
+                $output .= '"'.$data['academic_year_code'].'",';
+                $output .= '"'.$block.'",';
+                $output .= '"'.$course.'",';
+                $output .= '"'.$medium.'",';
+                $output .= '"'.$subject.'",';
+                $output .= '"'.$data['name'].'",';
+                $output .= '"'.$data['tutor_name'].'",';
+                $output .= '"'.date('d-m-Y', strtotime($data['date'])).'",';
+                $output .= '"'.$data['start_time'].'-'.$data['end_time'].'",';
+                $output .= '"'.$studentCount.'",';
+                
+                $output .= "\r\n";
+                $i++;
+            }
+            
+            $filename = 'pcp_' . time() . '.csv';
+
+            header('Content0-type: text/csv');
+            header('Content-Disposition: attachment; filename='.$filename);
+            echo $output;die;
+        }
+        catch (\Exception $ex) { 
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    
+    /**
      * Update country based on guid
      * @param type $guid
      * @return type

@@ -58,5 +58,14 @@
                 }
             }
         }
+        &--large {
+            .modal-dialog {
+                width: 820px !important;
+                @media #{$media-ipadSmall} {
+                    width: 95%;
+                    margin: 0 auto; 
+                }
+            }
+        }
     }
 }

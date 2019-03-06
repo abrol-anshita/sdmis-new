@@ -1,14 +1,10 @@
 <?php
 
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 
 namespace common\models\search;
 
 use Yii;
+use common\models\Result;
 use yii\data\ActiveDataProvider;
 
 /**
@@ -16,9 +12,9 @@ use yii\data\ActiveDataProvider;
  *
  * @author Pawan Kumar
  */
-class ResultSearch extends \common\models\Result
+class ResultSearch extends \yii\base\Model
 {
-
+    public $enrollment;
     public $search;
 
     /**
@@ -27,17 +23,8 @@ class ResultSearch extends \common\models\Result
     public function rules()
     {
         return [
-            [['search'], 'string']
+            [['search', 'enrollment'], 'string']
         ];
-    }
-
-    /**
-     * @inheritdoc
-     */
-    public function scenarios()
-    {
-        // bypass scenarios() implementation in the parent class
-        return Model::scenarios();
     }
 
     /**
@@ -49,7 +36,7 @@ class ResultSearch extends \common\models\Result
      */
     public function search($params)
     {
-        $query = \common\models\Result::find();
+        $query = Result::find();
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -59,6 +46,17 @@ class ResultSearch extends \common\models\Result
         ]);
 
         $this->load($params);
+        
+        $query->andFilterWhere([
+            'enrollment_no' => $this->enrollment
+        ]);
+
+        $query->andFilterWhere(['or',
+            ['like', 'result.student_name', $this->search],
+            ['like', 'result.father_name', $this->search],
+            ['like', 'result.mother_name', $this->search],
+            ['like', 'result.guardian_name', $this->search]
+        ]);
 
         return $dataProvider;
     }

@@ -12,14 +12,18 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
             <div class="row">
                 <div class="col-md-12 col-sm-12 col-xs-12">
                     <?= $this->render('@frontend/views/layouts/partials/flash-message.php') ?>
+                    
                     <section class="widget__wrapper">
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
-                                <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title?></div>
-                                    <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter" style="flex: none;">&nbsp;</div>
+                                <div class="table__structure__head">
+                                    <div class="section-head">
+                                        <div class="section-head--title"><?= $this->title ?></div>
+                                        <div class="section-head__optionSets">
+                                            <div class="section-head__optionSets--filter" style="flex: none;">Search <i class="icon fa fa-angle-down"></i></div>
+                                        </div>
                                     </div>
+                                    <?= $this->render('partials/_search-form.php', ['model' => $searchModel]); ?>
                                 </div>
                                  
                             </div>
@@ -41,11 +45,6 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 'columns' => [
                                     [
                                         'class' => 'yii\grid\SerialColumn',
-//                                        'contentOptions' => function($model) {
-//                                            return [
-//                                                 'class' => $model->result_type == common\models\ResultStats::EXAM_TYPE_PUBLIC ? 'course-secondary' : 'course-senior-secondary',
-//                                             ];
-//                                         }
                                     ],
                                     [
                                         'attribute' => 'enrollment_no',
@@ -66,12 +65,6 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
-                                        'attribute' => 'mother_name',
-                                        'label' => 'MNAME',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                    ],
-                                    [
                                         'attribute' => 'academic_year_code',
                                         'label' => 'YR',
                                         'filter' => false,
@@ -81,7 +74,24 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'attribute' => 'final_result',
                                         'label' => 'RESULT',
                                         'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort']
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'content' => function($model) {
+                                            if($model->final_result == common\models\Result::RESULT_PASS) {
+                                                return "<span class='badge badge-success'>Pass</span>";
+                                            }
+                                            if($model->final_result == common\models\Result::RESULT_PASSED_APPEARED) {
+                                                return "<span class='badge badge-success'>Pass</span>";
+                                            }
+                                            if($model->final_result == common\models\Result::RESULT_FAILED) {
+                                                return "<span class='badge badge-danger'>Fail</span>";
+                                            }
+                                            if($model->final_result == common\models\Result::RESULT_ADDITIONAL_EXAM) {
+                                                return "<span class='badge badge-info'>Addition Exam</span>";
+                                            }
+                                            if($model->final_result == common\models\Result::RESULT_RW_RL) {
+                                                return "<span class='badge badge-info'>RW/RL</span>";
+                                            }
+                                        }
                                     ],
                
                                     [

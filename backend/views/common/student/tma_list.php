@@ -13,9 +13,7 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
 $this->registerJs('TmaController.createUpdate()');
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<div class="page-main-content">
-    <section class="container" >
-        <div class="content-wrap">
+
             <div class="row">
                 <div class="col-md-12 col-sm-12 col-xs-12">
                     <?= $this->render('/layouts/partials/flash-message.php') ?>
@@ -23,12 +21,12 @@ $this->registerJs('TmaController.createUpdate()');
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
                                 <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title?></div>
+                                    <div class="section-head--title">Note: TMA Marks will be added on Entry itself</div>
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                                     </div>
                                 </div>
-                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+                                <?= $this->render('partials/_tma-search-form.php', ['model' => $searchModel]) ?>
                             </div>
                             <?php
                             $gridView = GridView::begin([
@@ -69,15 +67,6 @@ $this->registerJs('TmaController.createUpdate()');
                                         }
                                     ], 
                                     [
-                                        'attribute' => 'reference_no',
-                                        'label' => 'Reference No', 
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($data) {
-                                            return (isset($data->student->reference_no)) ? $data->student->reference_no : '';
-                                        }
-                                    ], 
-                                    [
                                         'attribute' => 'name',
                                         'label' => 'Student Name', 
                                         'filter' => false,
@@ -95,17 +84,28 @@ $this->registerJs('TmaController.createUpdate()');
                                             return (isset($data->subject_code)) ? $data->subject_code . "-". $data->subjectCode->name : '';
                                         }
                                     ],
-                                    
                                     [
                                         'attribute' => 'marks',
                                         'format' => 'raw',
+                                        'visible' => Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterRole(),
                                         'value' => function ($data) {
+                                            $disabled = '';
+                                            if(Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()){
+                                                $marks = $data->tma_revised_marks;
+                                            }
+                                            if(Yii::$app->user->hasStudyCenterRole()){
+                                                if(isset($data->tma_revised_marks) && !empty($data->tma_revised_marks)){
+                                                    $disabled = "readOnly = 'true'";
+                                                }
+                                                $marks = $data->tma_marks;
+                                            }
                                             return '<div class="form-group  field-registrationform-name required"> 
                                                         <input type="text"  maxlength = 2 style ="width:100px" class="tmaMarks form-control is__form__field text-uppercase"  
-                                                        value="' . $data->tma_marks . '" name="" data-subject-code="' . $data->subject_code . '" 
-                                                        data-student-id="' . $data->student_id . '" data-max-marks="' . $data->subjectCode->tma_max_marks . '" placeholder="Marks" aria-required="true"> 
+                                                        value="' . $marks . '" name="" data-subject-code="' . $data->subject_code . '" 
+                                                        data-student-id="' . $data->student_id . '" data-max-marks="' . $data->subjectCode->tma_max_marks .'" placeholder="Marks" aria-required="true"'.$disabled .'"> 
                                                     </div>';
                                         }
+                                        
                                     ],
                                     [
                                         'attribute' => 'maximum_marks',
@@ -123,6 +123,24 @@ $this->registerJs('TmaController.createUpdate()');
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($data) {
                                             return (isset($data->tma_marks)) ? $data->tma_marks : '';
+                                        }
+                                    ], 
+                                    [
+                                        'attribute' => 'tma_revised_marks',
+                                        'label' => 'Revised Marks', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($data) {
+                                            return (isset($data->tma_revised_marks)) ? $data->tma_revised_marks : '';
+                                        }
+                                    ], 
+                                    [
+                                        'attribute' => 'reference_no',
+                                        'label' => 'Reference No', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($data) {
+                                            return (isset($data->student->reference_no)) ? $data->student->reference_no : '';
                                         }
                                     ], 
                                     [
@@ -169,6 +187,4 @@ $this->registerJs('TmaController.createUpdate()');
                     </section>
                 </div> 
             </div>
-        </div>
-    </section>
-</div>
+

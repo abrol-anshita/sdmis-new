@@ -151,4 +151,4 @@ $this->registerJs('PcpController.batchScreen();');
         </div>
     </section>
 </div>
-<div id="ShowModal" class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="ShowModal"></div>
+<div id="ShowModal" class="modal modal__wrapper modal__wrapper--large fade" tabindex="-1" role="dialog"  aria-labelledby="ShowModal"></div>
