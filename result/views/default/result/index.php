@@ -77,13 +77,13 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'content' => function($model) {
                                             if($model->final_result == common\models\Result::RESULT_PASS) {
-                                                return "<span class='badge badge-success'>Passed</span>";
+                                                return "<span class='badge badge-success'>Pass</span>";
                                             }
                                             if($model->final_result == common\models\Result::RESULT_PASSED_APPEARED) {
-                                                return "<span class='badge badge-success'>Passed Appeared</span>";
+                                                return "<span class='badge badge-success'>Pass</span>";
                                             }
                                             if($model->final_result == common\models\Result::RESULT_FAILED) {
-                                                return "<span class='badge badge-danger'>Failed</span>";
+                                                return "<span class='badge badge-danger'>Fail</span>";
                                             }
                                             if($model->final_result == common\models\Result::RESULT_ADDITIONAL_EXAM) {
                                                 return "<span class='badge badge-info'>Addition Exam</span>";
