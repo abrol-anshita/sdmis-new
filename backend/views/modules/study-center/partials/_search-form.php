@@ -127,6 +127,9 @@ $form = \yii\bootstrap\ActiveForm::begin([
         <li class="action-button">
             <input type="submit" class="button blue small exportCalendarDetail" value="Export" formaction="/modules/study-center/calendar-export">
         </li>
+        <li class="action-button">
+            <input type="print" class="button blue small printCalendarDetail" value="Print" formaction="/modules/study-center/calendar-print">
+        </li>
         <?php endif; ?>
     </ul>
 </div>
