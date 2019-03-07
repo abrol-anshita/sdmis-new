@@ -60,7 +60,7 @@ class StudentController extends \backend\controllers\AdminController
             $allowActions = ['view-details'];
         }
         
-        if (Yii::$app->user->hasStudyCenterRole()) {
+        if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasRcExaminationRole()) {
             $allowActions = ['update-tma-marks'];
         }
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {

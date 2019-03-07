@@ -6,9 +6,9 @@ use Yii;
 use backend\controllers\common\StudentController;
 use common\models\caching\ModelCache;
 /**
- * Description of MakerController
+ * Description of TocManagerController
  *
- * @author Pawan Kumar
+ * @author Anshita
  */
 class TocManagerController extends StudentController
 {
@@ -17,7 +17,15 @@ class TocManagerController extends StudentController
         if (!Yii::$app->user->hasTocManagerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        
+
+        if(Yii::$app->user->hasTocManagerRole()){
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+            $this->regionalCode = $userConnectionModel['regional_code'];
+        }
+       
         return parent::beforeAction($action);
     }
     

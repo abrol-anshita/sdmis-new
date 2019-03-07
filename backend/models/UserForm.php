@@ -145,7 +145,11 @@ class UserForm extends \yii\base\Model
             }
 
             if (($this->role_id == \common\models\Role::ROLE_VERIFIER || $this->role_id == \common\models\Role::ROLE_MAKER 
-                    || $this->role_id == \common\models\Role::ROLE_RC_EXAMINATION || $this->role_id == \common\models\Role::ROLE_STUDENT_ESERVICE_MAKER || $this->role_id == \common\models\Role::ROLE_STUDENT_ESERVICE_VERIFIER) && !empty($this->regional_code)) {
+                    || $this->role_id == \common\models\Role::ROLE_RC_EXAMINATION 
+                    || $this->role_id == \common\models\Role::ROLE_STUDENT_ESERVICE_MAKER 
+                    || $this->role_id == \common\models\Role::ROLE_STUDENT_ESERVICE_VERIFIER
+                    || $this->role_id == \common\models\Role::ROLE_TOC_MANAGER
+                    ) && !empty($this->regional_code)) {
                 //Delete Attach Role Before adding new Role
                 \common\models\UserConnection::deleteAll(['user_id' => $model->id]);
                 (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'regional_code' => $this->regional_code]);
