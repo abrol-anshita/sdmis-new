@@ -33,7 +33,7 @@ class TmaSearch extends StudentSubject
     {
         return [
            [['name',  'created_on', 'reference_no', 'enrollment_no', 'subject_name', 'father_name', 'mother_name', 'reference_no'], 'string'],
-           [['application_status', 'stream_code', 'course_code', 'subject_code', 'block_code', 'regional_code', 'study_center_id'], 'integer'],
+           [['academic_year_code','application_status', 'stream_code', 'course_code', 'subject_code', 'block_code', 'regional_code', 'study_center_id'], 'integer'],
         ];
     }
 
@@ -90,7 +90,6 @@ class TmaSearch extends StudentSubject
         ]);
 
         $this->load($params);
-
         // grid filtering conditions
 
         $query->andFilterWhere(['like', 'student.course_code', $this->course_code])
@@ -99,8 +98,8 @@ class TmaSearch extends StudentSubject
             ->andFilterWhere(['like', 'student.name', $this->name])
             ->andFilterWhere(['like', 'student.father_name', $this->father_name])
             ->andFilterWhere(['like', 'student.mother_name', $this->mother_name])
-            ->andFilterWhere(['student.academic_year_code'=>$this->academic_year_code])
-            ->andFilterWhere(['student.block_code'=> $this->block_code])
+            ->andFilterWhere(['student.academic_year_code' => $this->academic_year_code])
+            ->andFilterWhere(['student.block_code' => $this->block_code])
             ->andFilterWhere(['student_subject.subject_code'=> $this->subject_code])
             ;
         
@@ -114,7 +113,7 @@ class TmaSearch extends StudentSubject
         }
         
          // Verifier Data Restrictions
-        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRcExaminationRole()) {
             $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE]]);
         }
@@ -124,7 +123,7 @@ class TmaSearch extends StudentSubject
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE]]);
         }
       
-       //echo $query->createCommand()->rawSql;exit;
+      // echo $query->createCommand()->rawSql;exit;
         return $dataProvider;
     }
 }

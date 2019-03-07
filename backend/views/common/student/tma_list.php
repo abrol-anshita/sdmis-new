@@ -87,10 +87,10 @@ $this->registerJs('TmaController.createUpdate()');
                                     [
                                         'attribute' => 'marks',
                                         'format' => 'raw',
-                                        'visible' => Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterRole(),
+                                        'visible' => Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasRcExaminationRole(),
                                         'value' => function ($data) {
                                             $disabled = '';
-                                            if(Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()){
+                                            if(Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRcExaminationRole()){
                                                 $marks = $data->tma_revised_marks;
                                             }
                                             if(Yii::$app->user->hasStudyCenterRole()){

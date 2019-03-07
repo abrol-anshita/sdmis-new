@@ -15,7 +15,7 @@ var UserController = (function ($) {
                     $('.studyCenter').addClass('hide');
                     $('.examCenter').removeClass('hide');
                     $(".regional").val('').trigger("chosen:updated");
-                } else if (roleId == '4' || roleId == '9' || roleId == '10' || roleId == '23' || roleId == '21' || roleId == '22') {
+                } else if (roleId == '4' || roleId == '9' || roleId == '10' || roleId == '23' || roleId == '21' || roleId == '22' || roleId == '25') {
                     $('.examCenter, .publicExamCenter').addClass('hide');
                     $('.regional').removeClass('hide');
                     $('.studyCenter').addClass('hide');

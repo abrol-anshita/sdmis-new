@@ -59,7 +59,7 @@ trait StudentTmaTrait
          
         $studentSubject = \common\models\StudentSubject::findByStudentId($studentId, $params);
         if(!empty($studentSubject)){
-           if(Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()){
+           if(Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRcExaminationRole()){
                 $studentSubject->tma_revised_marks = $tmaMarks;
                 if(!isset($studentSubject->tma_marks) || empty($studentSubject->tma_marks)){
                     $studentSubject->tma_marks = $tmaMarks;
