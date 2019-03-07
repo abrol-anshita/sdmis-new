@@ -131,6 +131,15 @@ var RegistrationController = (function ($) {
                 }
                 run_clock('clockdiv',deadline);
             }
+        },
+        previewImage: function(input, targetImage){
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    $('#'+targetImage).attr('src', e.target.result);
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
         }
     };
 }(jQuery));
@@ -815,6 +824,7 @@ RegistrationController.CreateUpdate = (function ($) {
             } else {
                 $("#categoryUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
+            RegistrationController.previewImage(this, 'category-certificate-image');
         });
         $('#registrationform-disability_certificate').on('change', function () {
             var filename = $("#registrationform-disability_certificate").val();
@@ -823,6 +833,7 @@ RegistrationController.CreateUpdate = (function ($) {
             } else {
                 $("#disabilityUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
+            RegistrationController.previewImage(this, 'disability-certificate-image');
         });
         $('#registrationform-ex_serviceman_certificate').on('change', function () {
             var filename = $("#registrationform-ex_serviceman_certificate").val();
@@ -831,6 +842,7 @@ RegistrationController.CreateUpdate = (function ($) {
             } else {
                 $("#ex_servicemanUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
+            RegistrationController.previewImage(this, 'exserviceman-certificate-image');
         });
         $('#registrationform-photo').on('change', function () {
             var filename = $("#registrationform-photo").val();
@@ -839,6 +851,7 @@ RegistrationController.CreateUpdate = (function ($) {
             } else {
                 $("#photoUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
+            RegistrationController.previewImage(this, 'photo-image');
         });
         $('#registrationform-identity_document').on('change', function () {
             var filename = $("#registrationform-identity_document").val();
@@ -847,6 +860,7 @@ RegistrationController.CreateUpdate = (function ($) {
             } else {
                 $("#identityUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
+            RegistrationController.previewImage(this, 'identity-document-image');
         });
         $('#registrationform-signature').on('change', function () {
             var filename = $("#registrationform-signature").val();
@@ -855,6 +869,7 @@ RegistrationController.CreateUpdate = (function ($) {
             } else {
                 $("#signatureUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
+            RegistrationController.previewImage(this, 'signature-image');
         });
         $('#registrationform-birth_certificate').on('change', function () {
             var filename = $("#registrationform-birth_certificate").val();
@@ -863,6 +878,7 @@ RegistrationController.CreateUpdate = (function ($) {
             } else {
                 $("#birthUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
+            RegistrationController.previewImage(this, 'birth-certificate-image');
         });
         $('#registrationform-previous_qualification_certificate').on('change', function () {
             var filename = $("#registrationform-previous_qualification_certificate").val();
@@ -871,6 +887,7 @@ RegistrationController.CreateUpdate = (function ($) {
             } else {
                 $("#previous_qualificationUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
+            RegistrationController.previewImage(this, 'previous-qual-certificate');
         });
         $('#registrationform-correspondence_certificate').on('change', function () {
             var filename = $("#registrationform-correspondence_certificate").val();
@@ -879,6 +896,7 @@ RegistrationController.CreateUpdate = (function ($) {
             } else {
                 $("#correspondenceUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
+            RegistrationController.previewImage(this, 'correspondence-certificate-image');
         });
         $('#registrationform-other_certificate').on('change', function () {
             var filename = $("#registrationform-other_certificate").val();
@@ -887,6 +905,7 @@ RegistrationController.CreateUpdate = (function ($) {
             } else {
                 $("#otherUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
+            RegistrationController.previewImage(this, 'other-certificate-image');
         });
         $('#registrationform-x_certificate').on('change', function () {
             var filename = $("#registrationform-x_certificate").val();
@@ -895,6 +914,7 @@ RegistrationController.CreateUpdate = (function ($) {
             } else {
                 $("#xUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
+            RegistrationController.previewImage(this, 'xcertificate-image');
         });
         $('#registrationform-previous_marksheet').on('change', function () {
             var filename = $("#registrationform-previous_marksheet").val();
@@ -903,6 +923,7 @@ RegistrationController.CreateUpdate = (function ($) {
             } else {
                 $("#previous_marksheet").val(filename.replace("C:\\fakepath\\", ""));
             }
+            RegistrationController.previewImage(this, 'previous-marksheet-image');
         });
         
     };

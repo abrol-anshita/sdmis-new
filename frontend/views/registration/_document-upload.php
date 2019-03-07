@@ -97,6 +97,15 @@ $form = ActiveForm::begin([
                                                         <?= !empty($documentComments[\common\models\StudentDocument::PHOTO]) && $docStatus[\common\models\StudentDocument::PHOTO] == 2 ? $documentComments[\common\models\StudentDocument::PHOTO] : '' ?>
                                                     </div>
                                                 </div>
+                                            <?php }else{ ?>
+                                                <div class="document__data">
+                                                    <div class="document__data--image">
+                                                        <h4>Preview</h4>
+                                                        <figure>
+                                                            <img id="photo-image" src="<?= Yii::$app->params['staticHttpPath'].'/dist/images/avatar.png'?>">
+                                                        </figure>
+                                                    </div>
+                                                </div>
                                             <?php } ?>
                                             <?= $form->field($model, 'isPhotoUpload')->hiddenInput()->label(false); ?>
                                         </div>
@@ -126,6 +135,15 @@ $form = ActiveForm::begin([
                                                         <h4>Comment</h4>
                                                         <?= !empty($documentComments[\common\models\StudentDocument::SIGNATURE]) && $docStatus[\common\models\StudentDocument::SIGNATURE] == 2 ? 
                                                     $documentComments[\common\models\StudentDocument::SIGNATURE] : '' ?>
+                                                    </div>
+                                                </div>
+                                            <?php }else{ ?>
+                                                <div class="document__data">
+                                                    <div class="document__data--image">
+                                                        <h4>Preview</h4>
+                                                        <figure>
+                                                            <img id="signature-image" src="<?= Yii::$app->params['staticHttpPath'].'/dist/images/avatar.png'?>">
+                                                        </figure>
                                                     </div>
                                                 </div>
                                             <?php } ?>
@@ -158,6 +176,15 @@ $form = ActiveForm::begin([
                                                         <?= !empty($documentComments[\common\models\StudentDocument::IDENTITY_DOCUMENT]) && $docStatus[\common\models\StudentDocument::IDENTITY_DOCUMENT] == 2 ? $documentComments[\common\models\StudentDocument::IDENTITY_DOCUMENT] : '' ?>
                                                     </div>
                                                 </div>
+                                            <?php }else{ ?>
+                                                <div class="document__data">
+                                                    <div class="document__data--image">
+                                                        <h4>Preview</h4>
+                                                        <figure>
+                                                            <img id="identity-document-image" src="<?= Yii::$app->params['staticHttpPath'].'/dist/images/avatar.png'?>">
+                                                        </figure>
+                                                    </div>
+                                                </div>
                                             <?php } ?>
                                             <?= $form->field($model, 'isIdentityUpload')->hiddenInput()->label(false); ?>
                                         </div>
@@ -180,7 +207,7 @@ $form = ActiveForm::begin([
                                                     ->label('<span class="is__form__label--title">'. $label . '</span>')
                                             ?>
                                             <?php }else{
-                                                echo '<span class="is__form__label--title">Birth Certificate</span>';
+                                                echo '<span class="is__form__label--title">'. $label .'</span>';
                                             } ?>
                                             <?php if(!empty($studentDocuments[\common\models\StudentDocument::BIRTH_CERTIFICATE])){ ?>
                                                 <div class="document__data">
@@ -194,6 +221,15 @@ $form = ActiveForm::begin([
                                                         <h4>Comment</h4>
                                                         <?= !empty($documentComments[\common\models\StudentDocument::BIRTH_CERTIFICATE]) && $docStatus[\common\models\StudentDocument::BIRTH_CERTIFICATE] == 2 ? 
                                                     $documentComments[\common\models\StudentDocument::BIRTH_CERTIFICATE] : '' ?>
+                                                    </div>
+                                                </div>
+                                            <?php }else{ ?>
+                                                <div class="document__data">
+                                                    <div class="document__data--image">
+                                                        <h4>Preview</h4>
+                                                        <figure>
+                                                            <img id="birth-certificate-image" src="<?= Yii::$app->params['staticHttpPath'].'/dist/images/avatar.png'?>">
+                                                        </figure>
                                                     </div>
                                                 </div>
                                             <?php } ?>
@@ -227,6 +263,15 @@ $form = ActiveForm::begin([
                                                     $documentComments[\common\models\StudentDocument::PREV_CERTIFICATE] : '' ?>
                                                     </div>
                                                 </div>
+                                            <?php }else{ ?>
+                                                <div class="document__data">
+                                                    <div class="document__data--image">
+                                                        <h4>Preview</h4>
+                                                        <figure>
+                                                            <img id="previous-marksheet-image" src="<?= Yii::$app->params['staticHttpPath'].'/dist/images/avatar.png'?>">
+                                                        </figure>
+                                                    </div>
+                                                </div>
                                             <?php } ?>
                                             <?= $form->field($model, 'isPrevMarksheetUpload')->hiddenInput()->label(false); ?>
                                         </div>
@@ -256,6 +301,15 @@ $form = ActiveForm::begin([
                                                         <h4>Comment</h4>
                                                         <?= !empty($documentComments[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE]) && $docStatus[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE] == 2 ? 
                                                     $documentComments[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE] : '' ?>
+                                                    </div>
+                                                </div>
+                                            <?php }else{ ?>
+                                                <div class="document__data">
+                                                    <div class="document__data--image">
+                                                        <h4>Preview</h4>
+                                                        <figure>
+                                                            <img id="previous-qual-certificate" src="<?= Yii::$app->params['staticHttpPath'].'/dist/images/avatar.png'?>">
+                                                        </figure>
                                                     </div>
                                                 </div>
                                             <?php } ?>
@@ -289,6 +343,15 @@ $form = ActiveForm::begin([
                                                     $documentComments[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE] : '' ?>
                                                     </div>
                                                 </div>
+                                            <?php }else{ ?>
+                                                <div class="document__data">
+                                                    <div class="document__data--image">
+                                                        <h4>Preview</h4>
+                                                        <figure>
+                                                            <img id="correspondence-certificate-image" src="<?= Yii::$app->params['staticHttpPath'].'/dist/images/avatar.png'?>">
+                                                        </figure>
+                                                    </div>
+                                                </div>
                                             <?php } ?>
                                             <?= $form->field($model, 'isCorrespondenceCertiUpload')->hiddenInput()->label(false); ?>
                                         </div>
@@ -318,6 +381,15 @@ $form = ActiveForm::begin([
                                                     <div class="document__data--content">
                                                         <h4>Comment</h4>
                                                         <?= !empty($documentComments[\common\models\StudentDocument::CATEGORY_CERTIFICATE]) && $docStatus[\common\models\StudentDocument::CATEGORY_CERTIFICATE] == 2 ? $documentComments[\common\models\StudentDocument::CATEGORY_CERTIFICATE] : '' ?>
+                                                    </div>
+                                                </div>
+                                            <?php }else{ ?>
+                                                <div class="document__data">
+                                                    <div class="document__data--image">
+                                                        <h4>Preview</h4>
+                                                        <figure>
+                                                            <img id="category-certificate-image" src="<?= Yii::$app->params['staticHttpPath'].'/dist/images/avatar.png'?>">
+                                                        </figure>
                                                     </div>
                                                 </div>
                                             <?php } ?>
@@ -350,6 +422,15 @@ $form = ActiveForm::begin([
                                                         <?= !empty($documentComments[\common\models\StudentDocument::DISABILITY_CERTIFICATE]) && $docStatus[\common\models\StudentDocument::DISABILITY_CERTIFICATE] == 2 ? $documentComments[\common\models\StudentDocument::DISABILITY_CERTIFICATE] : '' ?>
                                                     </div>
                                                 </div>
+                                            <?php }else{ ?>
+                                                <div class="document__data">
+                                                    <div class="document__data--image">
+                                                        <h4>Preview</h4>
+                                                        <figure>
+                                                            <img id="disability-certificate-image" src="<?= Yii::$app->params['staticHttpPath'].'/dist/images/avatar.png'?>">
+                                                        </figure>
+                                                    </div>
+                                                </div>
                                             <?php } ?>
                                             <?= $form->field($model, 'isDisabilityUpload')->hiddenInput()->label(false); ?>
                                         </div>
@@ -378,6 +459,15 @@ $form = ActiveForm::begin([
                                                     <div class="document__data--content">
                                                         <h4>Comment</h4>
                                                         <?= !empty($documentComments[\common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE]) && $docStatus[\common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE] == 2 ? $documentComments[\common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE] : '' ?>
+                                                    </div>
+                                                </div>
+                                            <?php }else{ ?>
+                                                <div class="document__data">
+                                                    <div class="document__data--image">
+                                                        <h4>Preview</h4>
+                                                        <figure>
+                                                            <img id="exserviceman-certificate-image" src="<?= Yii::$app->params['staticHttpPath'].'/dist/images/avatar.png'?>">
+                                                        </figure>
                                                     </div>
                                                 </div>
                                             <?php } ?>
@@ -409,6 +499,15 @@ $form = ActiveForm::begin([
                                                         <h4>Comment</h4>
                                                         <?= !empty($documentComments[\common\models\StudentDocument::OTHER_CERTIFICATE]) && $docStatus[\common\models\StudentDocument::OTHER_CERTIFICATE] == 2 ? 
                                                     $documentComments[\common\models\StudentDocument::OTHER_CERTIFICATE] : '' ?>
+                                                    </div>
+                                                </div>
+                                            <?php }else{ ?>
+                                                <div class="document__data">
+                                                    <div class="document__data--image">
+                                                        <h4>Preview</h4>
+                                                        <figure>
+                                                            <img id="other-certificate-image" src="<?= Yii::$app->params['staticHttpPath'].'/dist/images/avatar.png'?>">
+                                                        </figure>
                                                     </div>
                                                 </div>
                                             <?php } ?>
@@ -443,7 +542,16 @@ $form = ActiveForm::begin([
                                                         $documentComments[\common\models\StudentDocument::X_CERTIFICATE] : '' ?>
                                                         </div>
                                                     </div>
-                                                <?php } ?>
+                                                <?php }else{ ?>
+                                                <div class="document__data">
+                                                    <div class="document__data--image">
+                                                        <h4>Preview</h4>
+                                                        <figure>
+                                                            <img id="xcertificate-image" src="<?= Yii::$app->params['staticHttpPath'].'/dist/images/avatar.png'?>">
+                                                        </figure>
+                                                    </div>
+                                                </div>
+                                            <?php } ?>
                                                 <?= $form->field($model, 'isXCertiUpload')->hiddenInput()->label(false); ?>
                                             </div>
                                         <?php } ?>
