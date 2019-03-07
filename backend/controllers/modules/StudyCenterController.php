@@ -382,6 +382,63 @@ class StudyCenterController extends StudentController
     }
     
     /**
+     * Print Calendar
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionCalendarPrint()
+    {
+        $this->layout = 'public-report';
+        
+        try {
+            $model = new \common\models\search\PcpCalendarSearch;
+            $model->study_center_id = $this->studyCenterId;
+            $params = [];
+            $params = \Yii::$app->request->queryParams;
+            $params['selectCols'] = ['pcp_calendar.id', 'pcp_batch.id as pcp_batch_id', 'pcp_batch.academic_year_code', 'pcp_batch.block_code', 'pcp_batch.course_code', 'pcp_batch.medium_code', 'pcp_batch.subject_code', 'pcp_batch.name', 'pcp_calendar.date', 'pcp_calendar.start_time', 'pcp_calendar.end_time', 'pcp_calendar.tutor_name'];
+            $records = $model->search($params, true);
+            
+            //lists
+            $courses = \common\models\Course::getCourseDropdown();
+            $years = \common\models\AcademicYear::getAcademicYearDropdown();
+            $blocks = \common\models\Stream::getStreamDropdown([
+                        'showBlock' => TRUE,
+                        'forceCache' => TRUE,
+                        'cacheTime' => \common\components\caching\base\Cache::CACHE_FOR_1DAY
+                    ]);
+            $mediums = \common\models\Medium::getStudyMediumDropdown();
+            $subjects = \common\models\Subject::getSubjectDropdown();
+            
+            foreach($records as $key => $data) {
+                
+                $block = isset($blocks[$data['block_code']]) ? $blocks[$data['block_code']] : '';
+                $course = isset($courses[$data['course_code']]) ? $courses[$data['course_code']] : '';
+                $medium = isset($mediums[$data['medium_code']]) ? $mediums[$data['medium_code']] : '';
+                $subject = isset($subjects[$data['subject_code']]) ? $subjects[$data['subject_code']] : '';
+                $studentCount = \common\models\PcpBatchStudent::getTotalStudent(['pcpBatchId' => $data['pcp_batch_id']]);
+                
+                $output[$key]['year'] = $data['academic_year_code'];
+                $output[$key]['block'] = $block;
+                $output[$key]['course'] = $course;
+                $output[$key]['medium'] = $medium;
+                $output[$key]['subject'] = $subject;
+                $output[$key]['name'] = $data['name'];
+                $output[$key]['tutor'] = $data['tutor_name'];
+                $output[$key]['date'] = date('d-m-Y', strtotime($data['date']));
+                $output[$key]['time'] = $data['start_time'].'-'.$data['end_time'];
+                $output[$key]['count'] = $studentCount;
+            }
+            
+            return $this->render('calendar-print', [
+                'records' => $output
+            ]);
+        }
+        catch (\Exception $ex) { 
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    
+    /**
      * Update country based on guid
      * @param type $guid
      * @return type
