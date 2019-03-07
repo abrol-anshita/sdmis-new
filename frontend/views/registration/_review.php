@@ -471,7 +471,7 @@ $form = ActiveForm::begin([
                                 <div class="col-12">
                                     <div class="is__form__sub-head bg-warning">
                                         <div class="is__form__sub-head--title">
-                                            Note: You can select multiple banks and multiple mode of payments(Debit Card, Credit Card, Net Banking etc) after selecting from one of these payment gateways.
+                                            Note: These are payment gateways, you can select from multiple banks and multiple mode of payments(Debit Card, Credit Card, Net Banking etc) after selecting one from these payment gateways.
                                         </div>
                                     </div>
                                 </div>

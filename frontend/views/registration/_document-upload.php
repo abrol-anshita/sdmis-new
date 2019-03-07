@@ -54,7 +54,7 @@ $form = ActiveForm::begin([
                             <div class="card-body">
                                 <div class="is__form white--bg">
                                     <div class="row">
-                                        <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::PHOTO]) ? 'document__withdata' : 'col-md-6'?>">
+                                        <div class="col-12 document__withdata">
                                             <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
                                                     in_array($docStatus[\common\models\StudentDocument::PHOTO], $studentDocStatus)){ ?>
                                             <?=
@@ -100,8 +100,7 @@ $form = ActiveForm::begin([
                                             <?php } ?>
                                             <?= $form->field($model, 'isPhotoUpload')->hiddenInput()->label(false); ?>
                                         </div>
-                                        <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::SIGNATURE]) ? 
-                                            'document__withdata' : 'col-md-6'?>">
+                                        <div class="col-12 document__withdata">
                                             <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
                                                     in_array($docStatus[\common\models\StudentDocument::SIGNATURE], $studentDocStatus)){?>
                                             <?=
@@ -132,7 +131,7 @@ $form = ActiveForm::begin([
                                             <?php } ?>
                                             <?= $form->field($model, 'isSignatureUpload')->hiddenInput()->label(false); ?>
                                         </div>
-                                        <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::IDENTITY_DOCUMENT]) ? 'document__withdata' : 'col-md-6'?>">
+                                        <div class="col-12 document__withdata">
                                             <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
                                                     in_array($docStatus[\common\models\StudentDocument::IDENTITY_DOCUMENT], $studentDocStatus)){ ?>
                                             <?=
@@ -162,8 +161,7 @@ $form = ActiveForm::begin([
                                             <?php } ?>
                                             <?= $form->field($model, 'isIdentityUpload')->hiddenInput()->label(false); ?>
                                         </div>
-                                        <div class="col-12  <?= !empty($studentDocuments[\common\models\StudentDocument::BIRTH_CERTIFICATE]) ? 
-                                            'document__withdata' : 'col-md-6'?>">
+                                        <div class="col-12 document__withdata">
                                             <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
                                                     in_array($docStatus[\common\models\StudentDocument::BIRTH_CERTIFICATE], $studentDocStatus)){ ?>
                                             <?php
@@ -201,8 +199,7 @@ $form = ActiveForm::begin([
                                             <?php } ?>
                                             <?= $form->field($model, 'isBirthCertificateUpload')->hiddenInput()->label(false); ?>
                                         </div>
-                                        <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::PREV_CERTIFICATE]) ? 
-                                            'document__withdata' : 'col-md-6'?>">
+                                        <div class="col-12 document__withdata">
                                             <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
                                                     in_array($docStatus[\common\models\StudentDocument::PREV_CERTIFICATE], $studentDocStatus)){ ?>
                                             <?=
@@ -233,8 +230,7 @@ $form = ActiveForm::begin([
                                             <?php } ?>
                                             <?= $form->field($model, 'isPrevMarksheetUpload')->hiddenInput()->label(false); ?>
                                         </div>
-                                        <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE]) ? 
-                                            'document__withdata' : 'col-md-6'?>">
+                                        <div class="col-12 document__withdata">
                                             <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
                                                     in_array($docStatus[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE], $studentDocStatus)){ ?>
                                             <?=
@@ -265,8 +261,7 @@ $form = ActiveForm::begin([
                                             <?php } ?>
                                             <?= $form->field($model, 'isPreviousQualUpload')->hiddenInput()->label(false); ?>
                                         </div>
-                                        <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE]) ? 
-                                            'document__withdata' : 'col-md-6'?>">
+                                        <div class="col-12 document__withdata">
                                             <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
                                                     in_array($docStatus[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE], $studentDocStatus)){ ?>
                                             <?=
@@ -297,7 +292,7 @@ $form = ActiveForm::begin([
                                             <?php } ?>
                                             <?= $form->field($model, 'isCorrespondenceCertiUpload')->hiddenInput()->label(false); ?>
                                         </div>
-                                        <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::CATEGORY_CERTIFICATE]) ? 'document__withdata' : 'col-md-6'?>">
+                                        <div class="col-12 document__withdata">
                                             <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
                                                     in_array($docStatus[\common\models\StudentDocument::CATEGORY_CERTIFICATE], $studentDocStatus)){ ?>
                                                 <?=
@@ -328,7 +323,7 @@ $form = ActiveForm::begin([
                                             <?php } ?>
                                             <?= $form->field($model, 'isCategoryUpload')->hiddenInput()->label(false); ?>
                                         </div>
-                                        <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::DISABILITY_CERTIFICATE]) ? 'document__withdata' : 'col-md-6'?>">
+                                        <div class="col-12 document__withdata">
                                             <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
                                                     in_array($docStatus[\common\models\StudentDocument::DISABILITY_CERTIFICATE], $studentDocStatus)){ ?>
                                             <?=
@@ -358,7 +353,7 @@ $form = ActiveForm::begin([
                                             <?php } ?>
                                             <?= $form->field($model, 'isDisabilityUpload')->hiddenInput()->label(false); ?>
                                         </div>
-                                        <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE]) ? 'document__withdata' : 'col-md-6'?>">
+                                        <div class="col-12 document__withdata">
                                             <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
                                                     in_array($docStatus[\common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE], $studentDocStatus)){ ?>    
                                                 <?=
@@ -388,8 +383,7 @@ $form = ActiveForm::begin([
                                             <?php } ?>
                                             <?= $form->field($model, 'isExServicemanUpload')->hiddenInput()->label(false); ?>
                                         </div>
-                                        <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::OTHER_CERTIFICATE]) ? 
-                                            'document__withdata' : 'col-md-6'?>">
+                                        <div class="col-12 document__withdata">
                                             <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
                                                     in_array($docStatus[\common\models\StudentDocument::OTHER_CERTIFICATE], $studentDocStatus)){ ?>
                                             <?=
@@ -421,8 +415,7 @@ $form = ActiveForm::begin([
                                             <?= $form->field($model, 'isOtherCertiUpload')->hiddenInput()->label(false); ?>
                                         </div>
                                         <?php if (Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
-                                            <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::X_CERTIFICATE]) ? 
-                                            'document__withdata' : 'col-md-6'?>">
+                                            <div class="col-12 document__withdata">
                                                 <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
                                                         in_array($docStatus[\common\models\StudentDocument::X_CERTIFICATE], $studentDocStatus)){ ?>
                                                 <?=
