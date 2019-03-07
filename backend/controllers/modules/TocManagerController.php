@@ -17,7 +17,15 @@ class TocManagerController extends StudentController
         if (!Yii::$app->user->hasTocManagerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        
+
+        if(Yii::$app->user->hasTocManagerRole()){
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+            $this->regionalCode = $userConnectionModel['regional_code'];
+        }
+       
         return parent::beforeAction($action);
     }
     
