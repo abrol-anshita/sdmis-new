@@ -115,6 +115,19 @@ class AdminSidebarWidget extends Widget
                     ]
                 ]
             ],
+            'student' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Student Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/maker/tma-list']),
+                        'name' => 'TMA Marking',
+                    ],
+                   
+                ]
+            ],
         ];
     }
     

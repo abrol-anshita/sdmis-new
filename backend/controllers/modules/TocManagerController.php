@@ -6,9 +6,9 @@ use Yii;
 use backend\controllers\common\StudentController;
 use common\models\caching\ModelCache;
 /**
- * Description of MakerController
+ * Description of TocManagerController
  *
- * @author Pawan Kumar
+ * @author Anshita
  */
 class TocManagerController extends StudentController
 {
