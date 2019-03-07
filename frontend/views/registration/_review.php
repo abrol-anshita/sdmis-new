@@ -39,7 +39,7 @@ $form = ActiveForm::begin([
                             </li>
                             <li>
                                 <span class="is__review-section__list--field">Stream</span>
-                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->stream_code; ?></span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->stream_code. ' '. Yii::$app->student->identity->blockCode->name; ?></span>
                             </li>
                             <li>
                                 <span class="is__review-section__list--field">Father's Name</span>
@@ -466,7 +466,16 @@ $form = ActiveForm::begin([
                     <?php } ?>
                     <?php if (Yii::$app->student->identity->pay_status != 1 && Yii::$app->student->identity->is_jail == Student::IS_JAIL_NO && Yii::$app->student->identity->is_special_category != Student::SPECIAL_CATEGORY_SPQEM) { ?>
                         <div class="is__review-section">
-                            <div class="is__review-section--title"><span class="text">Payment Mode</span></div> 
+                            <div class="is__review-section--title"><span class="text">Payment Gateways</span></div>
+                            <div class="row mt-2">
+                                <div class="col-12">
+                                    <div class="is__form__sub-head bg-warning">
+                                        <div class="is__form__sub-head--title">
+                                            Note: You can select multiple banks and multiple mode of payments(Debit Card, Credit Card, Net Banking etc) after selecting from one of these payment gateways.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                             <ul class="is__review-section__payment-mode">
                                 <li class="is__form is__form__check-inc">
                                     <div class="radio pull-left">

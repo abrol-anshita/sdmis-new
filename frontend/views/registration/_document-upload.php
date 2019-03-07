@@ -162,6 +162,141 @@ $form = ActiveForm::begin([
                                             <?php } ?>
                                             <?= $form->field($model, 'isIdentityUpload')->hiddenInput()->label(false); ?>
                                         </div>
+                                        <div class="col-12  <?= !empty($studentDocuments[\common\models\StudentDocument::BIRTH_CERTIFICATE]) ? 
+                                            'document__withdata' : 'col-md-6'?>">
+                                            <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
+                                                    in_array($docStatus[\common\models\StudentDocument::BIRTH_CERTIFICATE], $studentDocStatus)){ ?>
+                                            <?php
+                                                if(Yii::$app->student->identity->course_code == \common\models\Course::SECONDARY){
+                                                    $label = 'School Transfer Certificate';
+                                                }else{
+                                                    $label = 'Xth Class Certificate';
+                                                }
+                                            ?>
+                                            <?=
+                                                    $form->field($model, 'birth_certificate', [
+                                                    'template' => "{label}\n <div class='custom-upload'><input id='birthUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
+                                                    )
+                                                    ->fileInput(['class' => 'd-none upload',])
+                                                    ->label('<span class="is__form__label--title">'. $label . '</span>')
+                                            ?>
+                                            <?php }else{
+                                                echo '<span class="is__form__label--title">Birth Certificate</span>';
+                                            } ?>
+                                            <?php if(!empty($studentDocuments[\common\models\StudentDocument::BIRTH_CERTIFICATE])){ ?>
+                                                <div class="document__data">
+                                                    <div class="document__data--image">
+                                                        <h4>Document</h4>
+                                                        <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::BIRTH_CERTIFICATE] ?>">
+                                                            <img src="<?= $studentDocuments[\common\models\StudentDocument::BIRTH_CERTIFICATE] ?>">
+                                                        </figure>
+                                                    </div>
+                                                    <div class="document__data--content">
+                                                        <h4>Comment</h4>
+                                                        <?= !empty($documentComments[\common\models\StudentDocument::BIRTH_CERTIFICATE]) && $docStatus[\common\models\StudentDocument::BIRTH_CERTIFICATE] == 2 ? 
+                                                    $documentComments[\common\models\StudentDocument::BIRTH_CERTIFICATE] : '' ?>
+                                                    </div>
+                                                </div>
+                                            <?php } ?>
+                                            <?= $form->field($model, 'isBirthCertificateUpload')->hiddenInput()->label(false); ?>
+                                        </div>
+                                        <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::PREV_CERTIFICATE]) ? 
+                                            'document__withdata' : 'col-md-6'?>">
+                                            <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
+                                                    in_array($docStatus[\common\models\StudentDocument::PREV_CERTIFICATE], $studentDocStatus)){ ?>
+                                            <?=
+                                                    $form->field($model, 'previous_marksheet', [
+                                                    'template' => "{label}\n <div class='custom-upload'><input id='previous_marksheet' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
+                                                    )
+                                                    ->fileInput(['class' => 'd-none upload',])
+                                                    ->label('<span class="is__form__label--title">Upload Failed Marksheet</span>')
+                                            ?>
+                                            <?php }else{
+                                                echo '<span class="is__form__label--title">Upload Failed Marksheet</span>';
+                                            } ?>
+                                            <?php if(!empty($studentDocuments[\common\models\StudentDocument::PREV_CERTIFICATE])){ ?>
+                                                <div class="document__data">
+                                                    <div class="document__data--image">
+                                                        <h4>Document</h4>
+                                                        <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::PREV_CERTIFICATE] ?>">
+                                                            <img src="<?= $studentDocuments[\common\models\StudentDocument::PREV_CERTIFICATE] ?>">
+                                                        </figure>
+                                                    </div>
+                                                    <div class="document__data--content">
+                                                        <h4>Comment</h4>
+                                                        <?= !empty($documentComments[\common\models\StudentDocument::PREV_CERTIFICATE]) && $docStatus[\common\models\StudentDocument::PREV_CERTIFICATE] == 2 ? 
+                                                    $documentComments[\common\models\StudentDocument::PREV_CERTIFICATE] : '' ?>
+                                                    </div>
+                                                </div>
+                                            <?php } ?>
+                                            <?= $form->field($model, 'isPrevMarksheetUpload')->hiddenInput()->label(false); ?>
+                                        </div>
+                                        <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE]) ? 
+                                            'document__withdata' : 'col-md-6'?>">
+                                            <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
+                                                    in_array($docStatus[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE], $studentDocStatus)){ ?>
+                                            <?=
+                                                    $form->field($model, 'previous_qualification_certificate', [
+                                                    'template' => "{label}\n <div class='custom-upload'><input id='previous_qualificationUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
+                                                    )
+                                                    ->fileInput(['class' => 'd-none upload',])
+                                                    ->label('<span class="is__form__label--title">Previous Qualification Certificate</span>')
+                                            ?>
+                                            <?php }else{
+                                                echo '<span class="is__form__label--title">Previous Qualification Certificate</span>';
+                                            } ?>
+                                            <?php if(!empty($studentDocuments[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE])){ ?>
+                                                <div class="document__data">
+                                                    <div class="document__data--image">
+                                                        <h4>Document</h4>
+                                                        <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE] ?>">
+                                                            <img src="<?= $studentDocuments[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE] ?>">
+                                                        </figure>
+                                                    </div>
+                                                    <div class="document__data--content">
+                                                        <h4>Comment</h4>
+                                                        <?= !empty($documentComments[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE]) && $docStatus[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE] == 2 ? 
+                                                    $documentComments[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE] : '' ?>
+                                                    </div>
+                                                </div>
+                                            <?php } ?>
+                                            <?= $form->field($model, 'isPreviousQualUpload')->hiddenInput()->label(false); ?>
+                                        </div>
+                                        <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE]) ? 
+                                            'document__withdata' : 'col-md-6'?>">
+                                            <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
+                                                    in_array($docStatus[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE], $studentDocStatus)){ ?>
+                                            <?=
+                                                    $form->field($model, 'correspondence_certificate', [
+                                                    'template' => "{label}\n <div class='custom-upload'><input id='correspondenceUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
+                                                    )
+                                                    ->fileInput(['class' => 'd-none upload',])
+                                                    ->label('<span class="is__form__label--title">Address Proof</span>')
+                                            ?>
+                                            <?php }else{
+                                                echo '<span class="is__form__label--title">Correspondence Certificate</span>';
+                                            } ?>
+                                            <?php if(!empty($studentDocuments[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE])){ ?>
+                                                <div class="document__data">
+                                                    <div class="document__data--image">
+                                                        <h4>Document</h4>
+                                                        <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE] ?>">
+                                                            <img src="<?= $studentDocuments[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE] ?>">
+                                                        </figure>
+                                                    </div>
+                                                    <div class="document__data--content">
+                                                        <h4>Comment</h4>
+                                                        <?= !empty($documentComments[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE]) && $docStatus[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE] == 2 ? 
+                                                    $documentComments[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE] : '' ?>
+                                                    </div>
+                                                </div>
+                                            <?php } ?>
+                                            <?= $form->field($model, 'isCorrespondenceCertiUpload')->hiddenInput()->label(false); ?>
+                                        </div>
                                         <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::CATEGORY_CERTIFICATE]) ? 'document__withdata' : 'col-md-6'?>">
                                             <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
                                                     in_array($docStatus[\common\models\StudentDocument::CATEGORY_CERTIFICATE], $studentDocStatus)){ ?>
@@ -253,102 +388,6 @@ $form = ActiveForm::begin([
                                             <?php } ?>
                                             <?= $form->field($model, 'isExServicemanUpload')->hiddenInput()->label(false); ?>
                                         </div>
-                                        <div class="col-12  <?= !empty($studentDocuments[\common\models\StudentDocument::BIRTH_CERTIFICATE]) ? 
-                                            'document__withdata' : 'col-md-6'?>">
-                                            <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
-                                                    in_array($docStatus[\common\models\StudentDocument::BIRTH_CERTIFICATE], $studentDocStatus)){ ?>
-                                            <?=
-                                                    $form->field($model, 'birth_certificate', [
-                                                    'template' => "{label}\n <div class='custom-upload'><input id='birthUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
-                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
-                                                    )
-                                                    ->fileInput(['class' => 'd-none upload',])
-                                                    ->label('<span class="is__form__label--title">Birth Certificate</span>')
-                                            ?>
-                                            <?php }else{
-                                                echo '<span class="is__form__label--title">Birth Certificate</span>';
-                                            } ?>
-                                            <?php if(!empty($studentDocuments[\common\models\StudentDocument::BIRTH_CERTIFICATE])){ ?>
-                                                <div class="document__data">
-                                                    <div class="document__data--image">
-                                                        <h4>Document</h4>
-                                                        <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::BIRTH_CERTIFICATE] ?>">
-                                                            <img src="<?= $studentDocuments[\common\models\StudentDocument::BIRTH_CERTIFICATE] ?>">
-                                                        </figure>
-                                                    </div>
-                                                    <div class="document__data--content">
-                                                        <h4>Comment</h4>
-                                                        <?= !empty($documentComments[\common\models\StudentDocument::BIRTH_CERTIFICATE]) && $docStatus[\common\models\StudentDocument::BIRTH_CERTIFICATE] == 2 ? 
-                                                    $documentComments[\common\models\StudentDocument::BIRTH_CERTIFICATE] : '' ?>
-                                                    </div>
-                                                </div>
-                                            <?php } ?>
-                                            <?= $form->field($model, 'isBirthCertificateUpload')->hiddenInput()->label(false); ?>
-                                        </div>
-                                        <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE]) ? 
-                                            'document__withdata' : 'col-md-6'?>">
-                                            <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
-                                                    in_array($docStatus[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE], $studentDocStatus)){ ?>
-                                            <?=
-                                                    $form->field($model, 'previous_qualification_certificate', [
-                                                    'template' => "{label}\n <div class='custom-upload'><input id='previous_qualificationUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
-                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
-                                                    )
-                                                    ->fileInput(['class' => 'd-none upload',])
-                                                    ->label('<span class="is__form__label--title">Previous Qualification Certificate</span>')
-                                            ?>
-                                            <?php }else{
-                                                echo '<span class="is__form__label--title">Previous Qualification Certificate</span>';
-                                            } ?>
-                                            <?php if(!empty($studentDocuments[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE])){ ?>
-                                                <div class="document__data">
-                                                    <div class="document__data--image">
-                                                        <h4>Document</h4>
-                                                        <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE] ?>">
-                                                            <img src="<?= $studentDocuments[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE] ?>">
-                                                        </figure>
-                                                    </div>
-                                                    <div class="document__data--content">
-                                                        <h4>Comment</h4>
-                                                        <?= !empty($documentComments[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE]) && $docStatus[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE] == 2 ? 
-                                                    $documentComments[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE] : '' ?>
-                                                    </div>
-                                                </div>
-                                            <?php } ?>
-                                            <?= $form->field($model, 'isPreviousQualUpload')->hiddenInput()->label(false); ?>
-                                        </div>
-                                        <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE]) ? 
-                                            'document__withdata' : 'col-md-6'?>">
-                                            <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
-                                                    in_array($docStatus[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE], $studentDocStatus)){ ?>
-                                            <?=
-                                                    $form->field($model, 'correspondence_certificate', [
-                                                    'template' => "{label}\n <div class='custom-upload'><input id='correspondenceUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
-                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
-                                                    )
-                                                    ->fileInput(['class' => 'd-none upload',])
-                                                    ->label('<span class="is__form__label--title">Correspondence Certificate</span>')
-                                            ?>
-                                            <?php }else{
-                                                echo '<span class="is__form__label--title">Correspondence Certificate</span>';
-                                            } ?>
-                                            <?php if(!empty($studentDocuments[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE])){ ?>
-                                                <div class="document__data">
-                                                    <div class="document__data--image">
-                                                        <h4>Document</h4>
-                                                        <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE] ?>">
-                                                            <img src="<?= $studentDocuments[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE] ?>">
-                                                        </figure>
-                                                    </div>
-                                                    <div class="document__data--content">
-                                                        <h4>Comment</h4>
-                                                        <?= !empty($documentComments[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE]) && $docStatus[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE] == 2 ? 
-                                                    $documentComments[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE] : '' ?>
-                                                    </div>
-                                                </div>
-                                            <?php } ?>
-                                            <?= $form->field($model, 'isCorrespondenceCertiUpload')->hiddenInput()->label(false); ?>
-                                        </div>
                                         <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::OTHER_CERTIFICATE]) ? 
                                             'document__withdata' : 'col-md-6'?>">
                                             <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
@@ -415,38 +454,6 @@ $form = ActiveForm::begin([
                                                 <?= $form->field($model, 'isXCertiUpload')->hiddenInput()->label(false); ?>
                                             </div>
                                         <?php } ?>
-                                        <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::PREV_CERTIFICATE]) ? 
-                                            'document__withdata' : 'col-md-6'?>">
-                                            <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
-                                                    in_array($docStatus[\common\models\StudentDocument::PREV_CERTIFICATE], $studentDocStatus)){ ?>
-                                            <?=
-                                                    $form->field($model, 'previous_marksheet', [
-                                                    'template' => "{label}\n <div class='custom-upload'><input id='previous_marksheet' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
-                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
-                                                    )
-                                                    ->fileInput(['class' => 'd-none upload',])
-                                                    ->label('<span class="is__form__label--title">Upload Failed Marksheet</span>')
-                                            ?>
-                                            <?php }else{
-                                                echo '<span class="is__form__label--title">Upload Failed Marksheet</span>';
-                                            } ?>
-                                            <?php if(!empty($studentDocuments[\common\models\StudentDocument::PREV_CERTIFICATE])){ ?>
-                                                <div class="document__data">
-                                                    <div class="document__data--image">
-                                                        <h4>Document</h4>
-                                                        <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::PREV_CERTIFICATE] ?>">
-                                                            <img src="<?= $studentDocuments[\common\models\StudentDocument::PREV_CERTIFICATE] ?>">
-                                                        </figure>
-                                                    </div>
-                                                    <div class="document__data--content">
-                                                        <h4>Comment</h4>
-                                                        <?= !empty($documentComments[\common\models\StudentDocument::PREV_CERTIFICATE]) && $docStatus[\common\models\StudentDocument::PREV_CERTIFICATE] == 2 ? 
-                                                    $documentComments[\common\models\StudentDocument::PREV_CERTIFICATE] : '' ?>
-                                                    </div>
-                                                </div>
-                                            <?php } ?>
-                                            <?= $form->field($model, 'isPrevMarksheetUpload')->hiddenInput()->label(false); ?>
-                                        </div>
                                     </div>
                                 </div>
                             </div>
