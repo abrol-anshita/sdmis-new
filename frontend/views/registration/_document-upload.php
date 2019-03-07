@@ -54,6 +54,114 @@ $form = ActiveForm::begin([
                             <div class="card-body">
                                 <div class="is__form white--bg">
                                     <div class="row">
+                                        <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::PHOTO]) ? 'document__withdata' : 'col-md-6'?>">
+                                            <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
+                                                    in_array($docStatus[\common\models\StudentDocument::PHOTO], $studentDocStatus)){ ?>
+                                            <?=
+                                                $form->field($model, 'photo', [
+                                                'template' => "{label}\n <div class='custom-upload'><input id='photoUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                                                'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
+                                                )
+                                                ->fileInput(['class' => 'd-none upload',])
+                                                ->label('<span class="is__form__label--title">Photo</span><span class="is__form__label--info" data-toggle="tooltip" title="
+                                                      1. Candidate should upload Passport size Photo only 
+                                                      2. Photos should be in one of these formats: JPG/JPEG, PNG, BMP. 
+                                                      3. If the image is scanned, upload it in portrait format (No landscape/rotated pictures) 
+                                                      4. Photo should have either white or lightly coloured background. 
+                                                      5. Eyes should be open and clearly visible. 
+                                                      6. Candidate face should be distinctly visible, straight and at the centre. Shoulder tops should be also clear on the photo.
+                                                      7. Nothing should be written over the photo.">
+                                                    <i class="fa fa-question-circle-o"></i></span>')
+                                            ?>
+                                            <?php }else{
+                                                echo '<span class="is__form__label--title">Photo</span><span class="is__form__label--info" data-toggle="tooltip" title="
+                                                      1. Candidate should upload Passport size Photo only 
+                                                      2. Photos should be in one of these formats: JPG/JPEG, PNG, BMP. 
+                                                      3. If the image is scanned, upload it in portrait format (No landscape/rotated pictures) 
+                                                      4. Photo should have either white or lightly coloured background. 
+                                                      5. Eyes should be open and clearly visible. 
+                                                      6. Candidate face should be distinctly visible, straight and at the centre. Shoulder tops should be also clear on the photo.
+                                                      7. Nothing should be written over the photo.">
+                                                    <i class="fa fa-question-circle-o"></i></span>';
+                                            } ?>
+                                            <?php if(!empty($studentDocuments[\common\models\StudentDocument::PHOTO])){ ?>
+                                                <div class="document__data">
+                                                    <div class="document__data--image">
+                                                        <h4>Document</h4>
+                                                        <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::PHOTO] ?>">
+                                                            <img src="<?= $studentDocuments[\common\models\StudentDocument::PHOTO] ?>">
+                                                        </figure>
+                                                    </div>
+                                                    <div class="document__data--content">
+                                                        <h4>Comment</h4>
+                                                        <?= !empty($documentComments[\common\models\StudentDocument::PHOTO]) && $docStatus[\common\models\StudentDocument::PHOTO] == 2 ? $documentComments[\common\models\StudentDocument::PHOTO] : '' ?>
+                                                    </div>
+                                                </div>
+                                            <?php } ?>
+                                            <?= $form->field($model, 'isPhotoUpload')->hiddenInput()->label(false); ?>
+                                        </div>
+                                        <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::SIGNATURE]) ? 
+                                            'document__withdata' : 'col-md-6'?>">
+                                            <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
+                                                    in_array($docStatus[\common\models\StudentDocument::SIGNATURE], $studentDocStatus)){?>
+                                            <?=
+                                                    $form->field($model, 'signature', [
+                                                    'template' => "{label}\n <div class='custom-upload'><input id='signatureUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
+                                                    )
+                                                    ->fileInput(['class' => 'd-none upload',])
+                                                    ->label('<span class="is__form__label--title">Signature Document</span>')
+                                            ?>
+                                            <?php }else{
+                                                echo '<span class="is__form__label--title">Signature Document</span>';
+                                            } ?>
+                                            <?php if(!empty($studentDocuments[\common\models\StudentDocument::SIGNATURE])){ ?>
+                                                <div class="document__data">
+                                                    <div class="document__data--image">
+                                                        <h4>Document</h4>
+                                                        <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::SIGNATURE] ?>">
+                                                            <img src="<?= $studentDocuments[\common\models\StudentDocument::SIGNATURE] ?>">
+                                                        </figure>
+                                                    </div>
+                                                    <div class="document__data--content">
+                                                        <h4>Comment</h4>
+                                                        <?= !empty($documentComments[\common\models\StudentDocument::SIGNATURE]) && $docStatus[\common\models\StudentDocument::SIGNATURE] == 2 ? 
+                                                    $documentComments[\common\models\StudentDocument::SIGNATURE] : '' ?>
+                                                    </div>
+                                                </div>
+                                            <?php } ?>
+                                            <?= $form->field($model, 'isSignatureUpload')->hiddenInput()->label(false); ?>
+                                        </div>
+                                        <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::IDENTITY_DOCUMENT]) ? 'document__withdata' : 'col-md-6'?>">
+                                            <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
+                                                    in_array($docStatus[\common\models\StudentDocument::IDENTITY_DOCUMENT], $studentDocStatus)){ ?>
+                                            <?=
+                                                    $form->field($model, 'identity_document', [
+                                                    'template' => "{label}\n <div class='custom-upload'><input id='identityUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
+                                                    )
+                                                    ->fileInput(['class' => 'd-none upload',])
+                                                    ->label('<span class="is__form__label--title">Identity Document</span>')
+                                            ?>
+                                            <?php  }else{
+                                                echo '<span class="is__form__label--title">Identity Document</span>';
+                                            } ?>
+                                            <?php if(!empty($studentDocuments[\common\models\StudentDocument::IDENTITY_DOCUMENT])){ ?>
+                                                <div class="document__data">
+                                                    <div class="document__data--image">
+                                                        <h4>Document</h4>
+                                                        <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::IDENTITY_DOCUMENT] ?>">
+                                                            <img src="<?= $studentDocuments[\common\models\StudentDocument::IDENTITY_DOCUMENT] ?>">
+                                                        </figure>
+                                                    </div>
+                                                    <div class="document__data--content">
+                                                        <h4>Comment</h4>
+                                                        <?= !empty($documentComments[\common\models\StudentDocument::IDENTITY_DOCUMENT]) && $docStatus[\common\models\StudentDocument::IDENTITY_DOCUMENT] == 2 ? $documentComments[\common\models\StudentDocument::IDENTITY_DOCUMENT] : '' ?>
+                                                    </div>
+                                                </div>
+                                            <?php } ?>
+                                            <?= $form->field($model, 'isIdentityUpload')->hiddenInput()->label(false); ?>
+                                        </div>
                                         <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::CATEGORY_CERTIFICATE]) ? 'document__withdata' : 'col-md-6'?>">
                                             <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
                                                     in_array($docStatus[\common\models\StudentDocument::CATEGORY_CERTIFICATE], $studentDocStatus)){ ?>
@@ -144,114 +252,6 @@ $form = ActiveForm::begin([
                                                 </div>
                                             <?php } ?>
                                             <?= $form->field($model, 'isExServicemanUpload')->hiddenInput()->label(false); ?>
-                                        </div>
-                                        <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::PHOTO]) ? 'document__withdata' : 'col-md-6'?>">
-                                            <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
-                                                    in_array($docStatus[\common\models\StudentDocument::PHOTO], $studentDocStatus)){ ?>
-                                            <?=
-                                                $form->field($model, 'photo', [
-                                                'template' => "{label}\n <div class='custom-upload'><input id='photoUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
-                                                'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
-                                                )
-                                                ->fileInput(['class' => 'd-none upload',])
-                                                ->label('<span class="is__form__label--title">Photo</span><span class="is__form__label--info" data-toggle="tooltip" title="
-                                                      1. Candidate should upload Passport size Photo only 
-                                                      2. Photos should be in one of these formats: JPG/JPEG, PNG, BMP. 
-                                                      3. If the image is scanned, upload it in portrait format (No landscape/rotated pictures) 
-                                                      4. Photo should have either white or lightly coloured background. 
-                                                      5. Eyes should be open and clearly visible. 
-                                                      6. Candidate face should be distinctly visible, straight and at the centre. Shoulder tops should be also clear on the photo.
-                                                      7. Nothing should be written over the photo.">
-                                                    <i class="fa fa-question-circle-o"></i></span>')
-                                            ?>
-                                            <?php }else{
-                                                echo '<span class="is__form__label--title">Photo</span><span class="is__form__label--info" data-toggle="tooltip" title="
-                                                      1. Candidate should upload Passport size Photo only 
-                                                      2. Photos should be in one of these formats: JPG/JPEG, PNG, BMP. 
-                                                      3. If the image is scanned, upload it in portrait format (No landscape/rotated pictures) 
-                                                      4. Photo should have either white or lightly coloured background. 
-                                                      5. Eyes should be open and clearly visible. 
-                                                      6. Candidate face should be distinctly visible, straight and at the centre. Shoulder tops should be also clear on the photo.
-                                                      7. Nothing should be written over the photo.">
-                                                    <i class="fa fa-question-circle-o"></i></span>';
-                                            } ?>
-                                            <?php if(!empty($studentDocuments[\common\models\StudentDocument::PHOTO])){ ?>
-                                                <div class="document__data">
-                                                    <div class="document__data--image">
-                                                        <h4>Document</h4>
-                                                        <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::PHOTO] ?>">
-                                                            <img src="<?= $studentDocuments[\common\models\StudentDocument::PHOTO] ?>">
-                                                        </figure>
-                                                    </div>
-                                                    <div class="document__data--content">
-                                                        <h4>Comment</h4>
-                                                        <?= !empty($documentComments[\common\models\StudentDocument::PHOTO]) && $docStatus[\common\models\StudentDocument::PHOTO] == 2 ? $documentComments[\common\models\StudentDocument::PHOTO] : '' ?>
-                                                    </div>
-                                                </div>
-                                            <?php } ?>
-                                            <?= $form->field($model, 'isPhotoUpload')->hiddenInput()->label(false); ?>
-                                        </div>
-                                        <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::IDENTITY_DOCUMENT]) ? 'document__withdata' : 'col-md-6'?>">
-                                            <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
-                                                    in_array($docStatus[\common\models\StudentDocument::IDENTITY_DOCUMENT], $studentDocStatus)){ ?>
-                                            <?=
-                                                    $form->field($model, 'identity_document', [
-                                                    'template' => "{label}\n <div class='custom-upload'><input id='identityUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
-                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
-                                                    )
-                                                    ->fileInput(['class' => 'd-none upload',])
-                                                    ->label('<span class="is__form__label--title">Identity Document</span>')
-                                            ?>
-                                            <?php  }else{
-                                                echo '<span class="is__form__label--title">Identity Document</span>';
-                                            } ?>
-                                            <?php if(!empty($studentDocuments[\common\models\StudentDocument::IDENTITY_DOCUMENT])){ ?>
-                                                <div class="document__data">
-                                                    <div class="document__data--image">
-                                                        <h4>Document</h4>
-                                                        <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::IDENTITY_DOCUMENT] ?>">
-                                                            <img src="<?= $studentDocuments[\common\models\StudentDocument::IDENTITY_DOCUMENT] ?>">
-                                                        </figure>
-                                                    </div>
-                                                    <div class="document__data--content">
-                                                        <h4>Comment</h4>
-                                                        <?= !empty($documentComments[\common\models\StudentDocument::IDENTITY_DOCUMENT]) && $docStatus[\common\models\StudentDocument::IDENTITY_DOCUMENT] == 2 ? $documentComments[\common\models\StudentDocument::IDENTITY_DOCUMENT] : '' ?>
-                                                    </div>
-                                                </div>
-                                            <?php } ?>
-                                            <?= $form->field($model, 'isIdentityUpload')->hiddenInput()->label(false); ?>
-                                        </div>
-                                        <div class="col-12 <?= !empty($studentDocuments[\common\models\StudentDocument::SIGNATURE]) ? 
-                                            'document__withdata' : 'col-md-6'?>">
-                                            <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
-                                                    in_array($docStatus[\common\models\StudentDocument::SIGNATURE], $studentDocStatus)){?>
-                                            <?=
-                                                    $form->field($model, 'signature', [
-                                                    'template' => "{label}\n <div class='custom-upload'><input id='signatureUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
-                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
-                                                    )
-                                                    ->fileInput(['class' => 'd-none upload',])
-                                                    ->label('<span class="is__form__label--title">Signature Document</span>')
-                                            ?>
-                                            <?php }else{
-                                                echo '<span class="is__form__label--title">Signature Document</span>';
-                                            } ?>
-                                            <?php if(!empty($studentDocuments[\common\models\StudentDocument::SIGNATURE])){ ?>
-                                                <div class="document__data">
-                                                    <div class="document__data--image">
-                                                        <h4>Document</h4>
-                                                        <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::SIGNATURE] ?>">
-                                                            <img src="<?= $studentDocuments[\common\models\StudentDocument::SIGNATURE] ?>">
-                                                        </figure>
-                                                    </div>
-                                                    <div class="document__data--content">
-                                                        <h4>Comment</h4>
-                                                        <?= !empty($documentComments[\common\models\StudentDocument::SIGNATURE]) && $docStatus[\common\models\StudentDocument::SIGNATURE] == 2 ? 
-                                                    $documentComments[\common\models\StudentDocument::SIGNATURE] : '' ?>
-                                                    </div>
-                                                </div>
-                                            <?php } ?>
-                                            <?= $form->field($model, 'isSignatureUpload')->hiddenInput()->label(false); ?>
                                         </div>
                                         <div class="col-12  <?= !empty($studentDocuments[\common\models\StudentDocument::BIRTH_CERTIFICATE]) ? 
                                             'document__withdata' : 'col-md-6'?>">
