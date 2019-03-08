@@ -6,6 +6,7 @@ use yii\helpers\Url;
 use common\models\Stream;
 use common\models\Block;
 use common\models\StudentExamSubject;
+use common\models\Student;
 
 $this->registerJs('RegistrationController.createUpdate();');
 $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
@@ -1119,7 +1120,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                             </div>
                                             <?php $form = ActiveForm::begin([ 'id' => 'nepia' ]); ?>
                                             <input hidden="true" name="stream"  value="1" type="text" />
-                                            <input hidden="true" name="is_nepia"  value="1" type="text" />
+                                            <input hidden="true" name="is_special_category"  value="<?= Student::SPECIAL_CATEGORY_NEPIA;?>" type="text" />
                                             <input hidden="true" name="block" value="<?= \common\models\Block::getActiveBlock(Stream::STREAM_1CODE); ?>" type="text" />
                                             <?= Yii::$app->student->isGuest ? Html::submitButton('Click here to Register', ['class' => 'button blue']) : '' ?>
                                         <?php ActiveForm::end(); ?>

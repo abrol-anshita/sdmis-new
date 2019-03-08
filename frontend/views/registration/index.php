@@ -34,7 +34,7 @@ $form = ActiveForm::begin([
                 You are registering for  <?= $model->stream_code <= Stream::STREAM_2CODE ? "Stream {$model->stream_code}" : '' ?>
                 <?= $model->stream_code > Stream::STREAM_2CODE ? 'On Demand' : '' ?>
                 <?= !empty($model->block_code) ? Block::getNameByCode($model->block_code) : '' ?> 
-                <?= !empty($model->is_nepia) ? ' under NEPIA registration programme' : '' ?>
+                <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_NEPIA ? ' under NEPIA registration programme' : '' ?>
                 <?= !empty($model->is_jail) ? ' under JAIL inmates registration programme' : '' ?>
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_SPQEM ? ' under SPQEM registration programme' : '' ?>
             </div>
@@ -115,7 +115,7 @@ $form = ActiveForm::begin([
                                                     )->label('<span class="is__form__label--title">Course Applying For</span>');
                                             ?>
                                         </div>
-                                        <?php if ($model->is_nepia == 1) { ?>
+                                        <?php if ($model->is_special_category == Student::SPECIAL_CATEGORY_NEPIA) { ?>
                                             <div class="col-12 col-md-4">
                                                 <?=
                                                         $form->field($model, 'command_id', [
@@ -127,7 +127,7 @@ $form = ActiveForm::begin([
                                             </div>
                                         <?php } ?>
                                         <?= $form->field($model, 'stream_code')->hiddenInput()->label(false); ?>
-                                        <?= $form->field($model, 'is_nepia')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'is_special_category')->hiddenInput()->label(false); ?>
                                     </div>
                                     <div class="row">
                                         <div class="col-12"> 

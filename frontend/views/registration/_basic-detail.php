@@ -16,7 +16,7 @@ $disableClassEl = '';
 $disableClass = '';
 $disableClassAddr = '';
 $disableClassEl = $model->existing_learner == Student::IS_EXISTING_LEARNER_YES ? ' disabled' : '';
-if ($model->is_nepia != Student::IS_NEPIA_YES && $model->is_jail != Student::IS_JAIL_YES) {
+if ($model->is_special_category != Student::SPECIAL_CATEGORY_NEPIA && $model->is_jail != Student::IS_JAIL_YES) {
     $disableClass = !empty($model->email_verified) && !empty($model->mobile_verified) ? ' disabled' : '';
 }
 $disableClassAddr = !empty($model->same_as_permanent_address) ? ' disabled' : '';
@@ -43,7 +43,7 @@ $form = ActiveForm::begin([
                 You are registering for  <?= $model->stream_code <= Stream::STREAM_2CODE ? "Stream {$model->stream_code}" : '' ?>
                 <?= $model->stream_code > Stream::STREAM_2CODE ? 'On Demand' : '' ?>
                 <?= !empty($model->block_code) ? Block::getNameByCode($model->block_code) : '' ?> 
-                <?= !empty($model->is_nepia) ? ' under NEPIA registration programme' : '' ?>
+                <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_NEPIA ? ' under NEPIA registration programme' : '' ?>
                 <?= !empty($model->is_jail) ? ' under JAIL inmates registration programme' : '' ?>
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_SPQEM ? ' under SPQEM registration programme' : '' ?>
                 | <?= Course::getNameByCode($courseCode) ?>
@@ -170,7 +170,6 @@ $form = ActiveForm::begin([
                                             <?= $form->field($model, 'reference_no')->hiddenInput()->label(false); ?>
                                             <?= $form->field($model, 'identity_type')->hiddenInput()->label(false); ?>
                                             <?= $form->field($model, 'identity_no')->hiddenInput()->label(false); ?>
-                                            <?= $form->field($model, 'is_nepia')->hiddenInput()->label(false); ?>
                                             <?= $form->field($model, 'is_special_category')->hiddenInput()->label(false); ?>
                                             <?= $form->field($model, 'command_id')->hiddenInput()->label(false); ?>
                                             <?= $form->field($model, 'other_identity_name')->hiddenInput()->label(false); ?>
@@ -289,7 +288,7 @@ $form = ActiveForm::begin([
                                             <div class="col-12 col-md-6">
                                                 <div class="is__form__sub-head">
                                                     <div class="is__form__sub-head--title">Correspondence Address</div>
-                                                    <?php if ($model->is_nepia != Student::IS_NEPIA_YES) { ?>
+                                                    <?php if ($model->is_special_category != Student::SPECIAL_CATEGORY_NEPIA) { ?>
                                                         <div class="is__form__sub-head--optionSet">
                                                             <div class="checkbox pull-left field-RememberMe">
                                                                 <label>
@@ -333,7 +332,7 @@ $form = ActiveForm::begin([
                                                     </div>
                                                     <div class="col-12 col-md-12">
                                                         <?php
-                                                        if ($model->is_nepia == Student::IS_NEPIA_YES) {
+                                                        if ($model->is_special_category == Student::SPECIAL_CATEGORY_NEPIA) {
                                                             $states = \common\models\location\State::getStateDropdown();
                                                         }
                                                         else {
@@ -353,7 +352,7 @@ $form = ActiveForm::begin([
                                                     </div>
                                                     <div class="col-12 col-md-12">
                                                         <?php
-                                                        if ($model->is_nepia == Student::IS_NEPIA_YES) {
+                                                        if ($model->is_special_category == Student::SPECIAL_CATEGORY_NEPIA) {
                                                             $districts = \common\models\location\District::getDistrictDropdown();
                                                         }
                                                         else {
@@ -447,7 +446,7 @@ $form = ActiveForm::begin([
                                                         ->label('<span class="is__form__label--title">Type of Disability (If any)</span>');
                                                 ?>
                                             </div>
-                                            <?php if ($model->is_nepia == Student::IS_NEPIA_NO) { ?>
+                                            <?php if ($model->is_special_category == Student::SPECIAL_CATEGORY_NEPIA) { ?>
                                                 <div class="col-12 col-md-6">
                                                     <?=
                                                             $form->field($model, 'ex_serviceman', [
@@ -534,7 +533,7 @@ $form = ActiveForm::begin([
                                                         ->label('<span class="is__form__label--title">Part Admission or Dual Enrollment</span>');
                                                 ?>
                                             </div>
-                                            <?php if ($model->is_nepia == Student::IS_NEPIA_YES) { ?>
+                                            <?php if ($model->is_special_category == Student::SPECIAL_CATEGORY_NEPIA) { ?>
                                                 <div class="col-12 col-md-6">
                                                     <?=
                                                             $form->field($model, 'is_army_ward', [

@@ -13,7 +13,7 @@ $disableClassEl = '';
 $disableClass = '';
 $disableClassAddr = '';
 $disableClassEl = 'disabled';
-if($model->is_nepia != Student::IS_NEPIA_YES){
+if($model->is_special_category != Student::SPECIAL_CATEGORY_NEPIA){
     $disableClass = !empty($model->email_verified) && !empty($model->mobile_verified) ? 'disabled' : '';
 }
 $disableClassAddr = !empty($model->same_as_permanent_address) ? 'disabled' : '';
@@ -150,7 +150,7 @@ $form = ActiveForm::begin([
                                         <?= $form->field($model, 'enrolment_no')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'identity_type')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'identity_no')->hiddenInput()->label(false); ?>
-                                        <?= $form->field($model, 'is_nepia')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'is_special_category')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'command_id')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'other_identity_name')->hiddenInput()->label(false); ?>
                                         

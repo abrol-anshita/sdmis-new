@@ -116,7 +116,7 @@ class PaymentController extends HomeController
                 throw new AppException('Oops!! Regional Center can\'t be blank, kindly fill the form correctly');
             }
             
-            if ($this->_studentModel->stream_code < Stream::STREAM_3CODE && $this->_studentModel->is_nepia !== Student::IS_NEPIA_YES) {
+            if ($this->_studentModel->stream_code < Stream::STREAM_3CODE && $this->_studentModel->is_special_category !== Student::SPECIAL_CATEGORY_NEPIA) {
                 \common\models\StudentStudyCenter::checkStudyCenterData();
             }
             
@@ -1779,7 +1779,7 @@ class PaymentController extends HomeController
             throw new AppException('Oops!! Regional Center can\'t be blank, kindly fill the form correctly');
         }
 
-        if ($this->_studentModel->stream_code < Stream::STREAM_3CODE && $this->_studentModel->is_nepia !== Student::IS_NEPIA_YES) {
+        if ($this->_studentModel->stream_code < Stream::STREAM_3CODE && $this->_studentModel->is_special_category !== Student::SPECIAL_CATEGORY_NEPIA) {
             \common\models\StudentStudyCenter::checkStudyCenterData();
         }
 
