@@ -7,11 +7,9 @@
                 <button type="button" class="close" data-dismiss="modal">×</button>
             </div>
             <div class="modal-body">
-                <div class="is__form">
-                    <div class="row">
+                    <div class="col-md-12">
                         <?= $guidlines['template']; ?>
                     </div>
-                </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
