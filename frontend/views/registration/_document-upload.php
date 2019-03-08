@@ -114,7 +114,7 @@ $form = ActiveForm::begin([
                                                     in_array($docStatus[\common\models\StudentDocument::SIGNATURE], $studentDocStatus)){?>
                                             <?=
                                                     $form->field($model, 'signature', [
-                                                    'template' => "{label}\n <div class='custom-upload'><input id='signatureUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                                                    'template' => "{label}\n <div class='custom-upload'><input id='signatureUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> <a href='#DocumentGuidlines' data-toggle='modal' class='guidlines'>Guidlines</a> \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                                                     )
                                                     ->fileInput(['class' => 'd-none upload',])
@@ -571,3 +571,24 @@ $form = ActiveForm::begin([
 </div>
 
 <?php ActiveForm::end(); ?>
+
+
+<div class="modal" id="DocumentGuidlines" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">  
+            <div class="modal-header">
+                <h4 class="modal-title">Guidlines</h4>
+                <button type="button" class="close" data-dismiss="modal">×</button>
+            </div>
+
+            <div class="modal-body">
+                <p>No Barriers in Education of Jail Inmates</p>
+                <p>Apart from affiliated schools, NIOS is presently having Study Centres (AAs, AIs, & AVIs ) in Jails of India also. It was observed that more number of jail inmates wanted to join NIOS courses but because of their poor financial
+condition, they were unable to do so. Accordingly, it was felt that if NIOS could offer the courses to jail inmates free of cost, it would enable them join NIOS courses for getting themselves educated. Also, if they are provided quality
+education during their stay  in jails, it would certainly help them in earning their livelihood and bringing them into the mainstream of society after they are released from jails.</p>
+            </div>  
+             
+
+        </div>
+    </div>
+</div>
