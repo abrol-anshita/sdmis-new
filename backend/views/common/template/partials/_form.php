@@ -47,6 +47,20 @@ $form = ActiveForm::begin([
     </div>
 </div>
 <?php endif;?>
+<?php if($model->type == \common\models\MessageTemplate::TEMPLATE_DOC_REASON):?>
+<div class="row">
+    <div class="col-md-6 col-xs-12">
+        <?=
+                $form->field($model, 'service', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                \common\models\MessageTemplate::getServiceName(), ['class' => 'chzn-select', 'prompt' => 'Select Service Type']
+                )->label('Service Type')
+        ?>
+    </div>
+</div>
+<?php endif;?>
 <div class="row hide">
     <div class="col-md-12 col-sm-12 col-xs-12">
         <span>Tags : <?= implode(' || ',array_values(\Yii::$app->params['template']['keywords'])); ?></span>   

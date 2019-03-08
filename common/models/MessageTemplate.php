@@ -76,7 +76,19 @@ class MessageTemplate extends BaseMessageTemplate
             self::SERVICE_SHORT_FEE_TRANSACTION => 'Short Fee Transaction',
             self::SERVICE_DUPLICATE_DOCUMENT => 'Duplicate Document',
             self::CORRECTION_CHANGE_PAYMENT => 'Correction Change Payment',
-            self::SERVICE_GENERAL_TEMPLATE => 'Student Summary Send Email Template' 
+            self::SERVICE_GENERAL_TEMPLATE => 'Student Summary Send Email Template', 
+            self::SERVICE_PHOTO_GUIDLINES => 'Photo guidelines', 
+            self::SERVICE_SIGNATURE_GUIDLINES => 'Signature guidelines', 
+            self::SERVICE_IDENTITY_DOCUMENT_GUIDLINES => 'Identity Document guidelines', 
+            self::SERVICE_BIRTH_CERTIFICATE_GUIDLINES => 'Birth Certificate guidelines', 
+            self::SERVICE_PREV_CERTIFICATE_GUIDLINES => 'Failed Marksheet guidelines', 
+            self::SERVICE_PREVIOUS_QUAL_CERTIFICATE_GUIDLINES => 'Previous Qualification Certificate guidelines', 
+            self::SERVICE_CORRESPONDENCE_CERTIFICATE_GUIDLINES => 'Address Proof guidelines', 
+            self::SERVICE_CATEGORY_CERTIFICATE_GUIDLINES => 'Category Certificate guidelines', 
+            self::SERVICE_DISABILITY_CERTIFICATE_GUIDLINES => 'Disability Certificate guidelines', 
+            self::SERVICE_EX_SERVICEMAN_CERTIFICATE_GUIDLINES => 'Ex-Serviceman Certificate guidelines', 
+            self::SERVICE_OTHER_CERTIFICATE_GUIDLINES => 'Any Other Certificate guidelines', 
+            self::SERVICE_X_CERTIFICATE_GUIDLINES => 'Xth passsing Certificate guidelines', 
         ];
 
         return !empty($key) ? $services[$key] : $services;
@@ -138,5 +150,5 @@ class MessageTemplate extends BaseMessageTemplate
         }
         return $guidlines;
     }
-
+    
 }
