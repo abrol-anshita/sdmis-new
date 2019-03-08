@@ -140,6 +140,28 @@ var RegistrationController = (function ($) {
                 }
                 reader.readAsDataURL(input.files[0]);
             }
+        },
+        getGuidlines: function(){
+            $('.guidlines').on('click', function(e){
+                var elem = $(this);
+                var service = elem.data('service');
+                if(!service){
+                    return;
+                }
+                $.ajax({
+                    url: '/registration/get-guidlines',
+                    method: 'post',
+                    data: {service: service},
+                    success: function (data) {
+                        if(data.status == 1){
+                            $('#ShowGuidelinesModal').html(data.modal);
+                            $("#guidlinesModal").modal();
+                        }else{
+                            bootbox.alert('No guidelines found');
+                        }
+                    }
+                });
+            });
         }
     };
 }(jQuery));
@@ -2028,6 +2050,7 @@ RegistrationController.CreateUpdate = (function ($) {
         init: function () {
             attachEvents();
             RegistrationController.changeDetails();
+            RegistrationController.getGuidlines();
         }
     };
 }(jQuery));

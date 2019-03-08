@@ -28,6 +28,19 @@ class MessageTemplate extends BaseMessageTemplate
     const CORRECTION_CHANGE_PAYMENT = 'CORRECTION_CHANGE_PAYMENT';
     const SERVICE_GENERAL_TEMPLATE = 'GENERAL_TEMPLATE';
     
+    const SERVICE_PHOTO_GUIDLINES = 'PHOTO_GUIDLINES';
+    const SERVICE_SIGNATURE_GUIDLINES = 'SIGNATURE_GUIDLINES';
+    const SERVICE_IDENTITY_DOCUMENT_GUIDLINES = 'IDENTITY_DOCUMENT_GUIDLINES';
+    const SERVICE_BIRTH_CERTIFICATE_GUIDLINES = 'BIRTH_CERTIFICATE_GUIDLINES';
+    const SERVICE_PREV_CERTIFICATE_GUIDLINES = 'PREV_CERTIFICATE_GUIDLINES';
+    const SERVICE_PREVIOUS_QUAL_CERTIFICATE_GUIDLINES = 'PREVIOUS_QUAL_CERTIFICATE_GUIDLINES';
+    const SERVICE_CORRESPONDENCE_CERTIFICATE_GUIDLINES = 'CORRESPONDENCE_CERTIFICATE_GUIDLINES';
+    const SERVICE_CATEGORY_CERTIFICATE_GUIDLINES = 'CATEGORY_CERTIFICATE_GUIDLINES';
+    const SERVICE_DISABILITY_CERTIFICATE_GUIDLINES = 'DISABILITY_CERTIFICATE_GUIDLINES';
+    const SERVICE_EX_SERVICEMAN_CERTIFICATE_GUIDLINES = 'EX_SERVICEMAN_CERTIFICATE_GUIDLINES';
+    const SERVICE_OTHER_CERTIFICATE_GUIDLINES = 'OTHER_CERTIFICATE_GUIDLINES';
+    const SERVICE_X_CERTIFICATE_GUIDLINES = 'X_CERTIFICATE_GUIDLINES';
+    
 
     /**
      * @inheritdoc
@@ -112,6 +125,18 @@ class MessageTemplate extends BaseMessageTemplate
     public static function findByType($type, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['type' => $type], $params));
+    }
+    
+    
+    public static function getDocumentGuidLines($service, $params = [])
+    {
+        $guidlines = self::findByType(self::TEMPLATE_DOC_REASON, [
+            'service' => $service
+        ]);
+        if(empty($guidlines)){
+            return [];
+        }
+        return $guidlines;
     }
 
 }

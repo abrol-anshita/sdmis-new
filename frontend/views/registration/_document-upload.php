@@ -5,6 +5,7 @@ use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use common\models\StudentDocument;
 use common\models\Student;
+use common\models\MessageTemplate;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
@@ -56,10 +57,13 @@ $form = ActiveForm::begin([
                                     <div class="row">
                                         <div class="col-12 document__withdata">
                                             <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
-                                                    in_array($docStatus[\common\models\StudentDocument::PHOTO], $studentDocStatus)){ ?>
+                                                    in_array($docStatus[\common\models\StudentDocument::PHOTO], $studentDocStatus)){ 
+                                                $photoGuidlines = MessageTemplate::SERVICE_PHOTO_GUIDLINES;
+                                                $guideLineTag = "<a data-service={$photoGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
+                                                ?>
                                             <?=
                                                 $form->field($model, 'photo', [
-                                                'template' => "{label}\n <div class='custom-upload'><input id='photoUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                                                'template' => "{label}\n <div class='custom-upload'><input id='photoUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> {$guideLineTag} \n{hint}\n{error}",
                                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                                                 )
                                                 ->fileInput(['class' => 'd-none upload',])
@@ -111,10 +115,13 @@ $form = ActiveForm::begin([
                                         </div>
                                         <div class="col-12 document__withdata">
                                             <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
-                                                    in_array($docStatus[\common\models\StudentDocument::SIGNATURE], $studentDocStatus)){?>
+                                                    in_array($docStatus[\common\models\StudentDocument::SIGNATURE], $studentDocStatus)){
+                                                $signatureGuidlines = MessageTemplate::SERVICE_SIGNATURE_GUIDLINES;
+                                                $guideLineTag = "<a data-service={$signatureGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
+                                                ?>
                                             <?=
                                                     $form->field($model, 'signature', [
-                                                    'template' => "{label}\n <div class='custom-upload'><input id='signatureUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> <a href='#DocumentGuidlines' data-toggle='modal' class='guidlines'>Guidlines</a> \n{hint}\n{error}",
+                                                    'template' => "{label}\n <div class='custom-upload'><input id='signatureUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> {$guideLineTag} \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                                                     )
                                                     ->fileInput(['class' => 'd-none upload',])
@@ -151,10 +158,13 @@ $form = ActiveForm::begin([
                                         </div>
                                         <div class="col-12 document__withdata">
                                             <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
-                                                    in_array($docStatus[\common\models\StudentDocument::IDENTITY_DOCUMENT], $studentDocStatus)){ ?>
+                                                    in_array($docStatus[\common\models\StudentDocument::IDENTITY_DOCUMENT], $studentDocStatus)){ 
+                                                $identityDocGuidlines = MessageTemplate::SERVICE_IDENTITY_DOCUMENT_GUIDLINES;
+                                                $guideLineTag = "<a data-service={$identityDocGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
+                                                ?>
                                             <?=
                                                     $form->field($model, 'identity_document', [
-                                                    'template' => "{label}\n <div class='custom-upload'><input id='identityUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                                                    'template' => "{label}\n <div class='custom-upload'><input id='identityUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> {$guideLineTag} \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                                                     )
                                                     ->fileInput(['class' => 'd-none upload',])
@@ -190,7 +200,10 @@ $form = ActiveForm::begin([
                                         </div>
                                         <div class="col-12 document__withdata">
                                             <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
-                                                    in_array($docStatus[\common\models\StudentDocument::BIRTH_CERTIFICATE], $studentDocStatus)){ ?>
+                                                    in_array($docStatus[\common\models\StudentDocument::BIRTH_CERTIFICATE], $studentDocStatus)){ 
+                                                $birthCertificateGuidlines = MessageTemplate::SERVICE_BIRTH_CERTIFICATE_GUIDLINES;
+                                                $guideLineTag = "<a data-service={$birthCertificateGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
+                                                ?>
                                             <?php
                                                 if(Yii::$app->student->identity->course_code == \common\models\Course::SECONDARY){
                                                     $label = 'School Transfer Certificate';
@@ -200,7 +213,7 @@ $form = ActiveForm::begin([
                                             ?>
                                             <?=
                                                     $form->field($model, 'birth_certificate', [
-                                                    'template' => "{label}\n <div class='custom-upload'><input id='birthUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                                                    'template' => "{label}\n <div class='custom-upload'><input id='birthUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> {$guideLineTag} \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                                                     )
                                                     ->fileInput(['class' => 'd-none upload',])
@@ -237,10 +250,13 @@ $form = ActiveForm::begin([
                                         </div>
                                         <div class="col-12 document__withdata">
                                             <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
-                                                    in_array($docStatus[\common\models\StudentDocument::PREV_CERTIFICATE], $studentDocStatus)){ ?>
+                                                    in_array($docStatus[\common\models\StudentDocument::PREV_CERTIFICATE], $studentDocStatus)){ 
+                                                $prevCertificateGuidlines = MessageTemplate::SERVICE_PREV_CERTIFICATE_GUIDLINES;
+                                                $guideLineTag = "<a data-service={$prevCertificateGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
+                                                ?>
                                             <?=
                                                     $form->field($model, 'previous_marksheet', [
-                                                    'template' => "{label}\n <div class='custom-upload'><input id='previous_marksheet' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                                                    'template' => "{label}\n <div class='custom-upload'><input id='previous_marksheet' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> {$guideLineTag} \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                                                     )
                                                     ->fileInput(['class' => 'd-none upload',])
@@ -277,10 +293,13 @@ $form = ActiveForm::begin([
                                         </div>
                                         <div class="col-12 document__withdata">
                                             <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
-                                                    in_array($docStatus[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE], $studentDocStatus)){ ?>
+                                                    in_array($docStatus[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE], $studentDocStatus)){ 
+                                                $prevQualGuidlines = MessageTemplate::SERVICE_PREVIOUS_QUAL_CERTIFICATE_GUIDLINES;
+                                                $guideLineTag = "<a data-service={$prevQualGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
+                                                ?>
                                             <?=
                                                     $form->field($model, 'previous_qualification_certificate', [
-                                                    'template' => "{label}\n <div class='custom-upload'><input id='previous_qualificationUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                                                    'template' => "{label}\n <div class='custom-upload'><input id='previous_qualificationUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> {$guideLineTag} \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                                                     )
                                                     ->fileInput(['class' => 'd-none upload',])
@@ -317,10 +336,13 @@ $form = ActiveForm::begin([
                                         </div>
                                         <div class="col-12 document__withdata">
                                             <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
-                                                    in_array($docStatus[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE], $studentDocStatus)){ ?>
+                                                    in_array($docStatus[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE], $studentDocStatus)){
+                                                $correspondenceGuidlines = MessageTemplate::SERVICE_CORRESPONDENCE_CERTIFICATE_GUIDLINES;
+                                                $guideLineTag = "<a data-service={$correspondenceGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
+                                                ?>
                                             <?=
                                                     $form->field($model, 'correspondence_certificate', [
-                                                    'template' => "{label}\n <div class='custom-upload'><input id='correspondenceUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                                                    'template' => "{label}\n <div class='custom-upload'><input id='correspondenceUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> {$guideLineTag} \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                                                     )
                                                     ->fileInput(['class' => 'd-none upload',])
@@ -357,10 +379,13 @@ $form = ActiveForm::begin([
                                         </div>
                                         <div class="col-12 document__withdata">
                                             <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
-                                                    in_array($docStatus[\common\models\StudentDocument::CATEGORY_CERTIFICATE], $studentDocStatus)){ ?>
+                                                    in_array($docStatus[\common\models\StudentDocument::CATEGORY_CERTIFICATE], $studentDocStatus)){ 
+                                                $categoryGuidlines = MessageTemplate::SERVICE_CATEGORY_CERTIFICATE_GUIDLINES;
+                                                $guideLineTag = "<a data-service={$categoryGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
+                                                ?>
                                                 <?=
                                                     $form->field($model, 'category_certificate', [
-                                                    'template' => "{label}\n <div class='custom-upload'><input id='categoryUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                                                    'template' => "{label}\n <div class='custom-upload'><input id='categoryUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> {$guideLineTag} \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                                                     )
                                                     ->fileInput(['class' => 'd-none upload',])
@@ -397,10 +422,13 @@ $form = ActiveForm::begin([
                                         </div>
                                         <div class="col-12 document__withdata">
                                             <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
-                                                    in_array($docStatus[\common\models\StudentDocument::DISABILITY_CERTIFICATE], $studentDocStatus)){ ?>
+                                                    in_array($docStatus[\common\models\StudentDocument::DISABILITY_CERTIFICATE], $studentDocStatus)){ 
+                                                $disabilityGuidlines = MessageTemplate::SERVICE_DISABILITY_CERTIFICATE_GUIDLINES;
+                                                $guideLineTag = "<a data-service={$disabilityGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
+                                                ?>
                                             <?=
                                                     $form->field($model, 'disability_certificate', [
-                                                    'template' => "{label}\n <div class='custom-upload'><input id='disabilityUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                                                    'template' => "{label}\n <div class='custom-upload'><input id='disabilityUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> {$guideLineTag} \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                                                     )
                                                     ->fileInput(['class' => 'd-none upload',])
@@ -436,10 +464,13 @@ $form = ActiveForm::begin([
                                         </div>
                                         <div class="col-12 document__withdata">
                                             <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
-                                                    in_array($docStatus[\common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE], $studentDocStatus)){ ?>    
+                                                    in_array($docStatus[\common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE], $studentDocStatus)){ 
+                                                $exservicemanGuidlines = MessageTemplate::SERVICE_EX_SERVICEMAN_CERTIFICATE_GUIDLINES;
+                                                $guideLineTag = "<a data-service={$exservicemanGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
+                                                ?>    
                                                 <?=
                                                         $form->field($model, 'ex_serviceman_certificate', [
-                                                        'template' => "{label}\n <div class='custom-upload'><input id='ex_servicemanUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                                                        'template' => "{label}\n <div class='custom-upload'><input id='ex_servicemanUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> {$guideLineTag} \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                                                         )
                                                         ->fileInput(['class' => 'd-none upload',])
@@ -475,10 +506,13 @@ $form = ActiveForm::begin([
                                         </div>
                                         <div class="col-12 document__withdata">
                                             <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
-                                                    in_array($docStatus[\common\models\StudentDocument::OTHER_CERTIFICATE], $studentDocStatus)){ ?>
+                                                    in_array($docStatus[\common\models\StudentDocument::OTHER_CERTIFICATE], $studentDocStatus)){ 
+                                                $otherCertificateGuidlines = MessageTemplate::SERVICE_OTHER_CERTIFICATE_GUIDLINES;
+                                                $guideLineTag = "<a data-service={$otherCertificateGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
+                                                ?>
                                             <?=
                                                     $form->field($model, 'other_certificate', [
-                                                    'template' => "{label}\n <div class='custom-upload'><input id='otherUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                                                    'template' => "{label}\n <div class='custom-upload'><input id='otherUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> {$guideLineTag} \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                                                     )
                                                     ->fileInput(['class' => 'd-none upload',])
@@ -516,10 +550,13 @@ $form = ActiveForm::begin([
                                         <?php if (Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
                                             <div class="col-12 document__withdata">
                                                 <?php if(!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) && 
-                                                        in_array($docStatus[\common\models\StudentDocument::X_CERTIFICATE], $studentDocStatus)){ ?>
+                                                        in_array($docStatus[\common\models\StudentDocument::X_CERTIFICATE], $studentDocStatus)){ 
+                                                    $xCertificateGuidlines = MessageTemplate::SERVICE_X_CERTIFICATE_GUIDLINES;
+                                                    $guideLineTag = "<a data-service={$xCertificateGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
+                                                    ?>
                                                 <?=
                                                         $form->field($model, 'x_certificate', [
-                                                        'template' => "{label}\n <div class='custom-upload'><input id='xUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                                                        'template' => "{label}\n <div class='custom-upload'><input id='xUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> {$guideLineTag} \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                                                         )
                                                         ->fileInput(['class' => 'd-none upload',])
@@ -572,23 +609,4 @@ $form = ActiveForm::begin([
 
 <?php ActiveForm::end(); ?>
 
-
-<div class="modal" id="DocumentGuidlines" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">  
-            <div class="modal-header">
-                <h4 class="modal-title">Guidlines</h4>
-                <button type="button" class="close" data-dismiss="modal">×</button>
-            </div>
-
-            <div class="modal-body">
-                <p>No Barriers in Education of Jail Inmates</p>
-                <p>Apart from affiliated schools, NIOS is presently having Study Centres (AAs, AIs, & AVIs ) in Jails of India also. It was observed that more number of jail inmates wanted to join NIOS courses but because of their poor financial
-condition, they were unable to do so. Accordingly, it was felt that if NIOS could offer the courses to jail inmates free of cost, it would enable them join NIOS courses for getting themselves educated. Also, if they are provided quality
-education during their stay  in jails, it would certainly help them in earning their livelihood and bringing them into the mainstream of society after they are released from jails.</p>
-            </div>  
-             
-
-        </div>
-    </div>
-</div>
+<div id="ShowGuidelinesModal"></div>
