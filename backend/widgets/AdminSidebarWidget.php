@@ -936,11 +936,11 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/modules/maker/admission-export']),
                         'name' => 'Export',
                     ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/maker/tma-list']),
-                        'name' => 'TMA Marking',
-                    ],
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/modules/maker/tma-list']),
+//                        'name' => 'TMA Marking',
+//                    ],
                    
                 ]
             ],
@@ -1014,11 +1014,11 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/modules/verifier/approved']),
                         'name' => 'Approved',
                     ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/verifier/tma-list']),
-                        'name' => 'TMA Marking',
-                    ],
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/modules/verifier/tma-list']),
+//                        'name' => 'TMA Marking',
+//                    ],
                    
                 ]
             ],

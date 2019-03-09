@@ -82,7 +82,7 @@ class TmaSearch extends StudentSubject
                 'student_id','name', 'academic_year_code', 'course_code', 'enrollment_no',
                 'reference_no', 'father_name','mother_name','tma_marks','subject_name', 'subject_code','tma_revised_marks', 'maximum_marks'
             ],
-            'defaultOrder' => [ 'student_id' => SORT_DESC ],
+            'defaultOrder' => [ 'enrollment_no' => SORT_DESC, 'subject_code' => SORT_ASC ],
             ],
             'pagination' => [
                 'pageSize' => Yii::$app->params['paginationLimit']
