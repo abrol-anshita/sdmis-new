@@ -135,7 +135,7 @@ class FileuploadBehavior extends Behavior
 
             $filePathInfo = pathinfo($options['LocalFilePath']);
             $uniqueFileName = (isset($options['uniqueName'])) ? $options['uniqueName'] : $filePathInfo['basename'];
-            $origLocalAbsFilePath = $this->uploadDir . DIRECTORY_SEPARATOR . 'temp'.DIRECTORY_SEPARATOR . $uniqueFileName;
+            $origLocalAbsFilePath = $this->dirPath . DIRECTORY_SEPARATOR . $uniqueFileName;
 
             //Download File Locally
             \components\Helper::DownloadRemoteFile($options['LocalFilePath'], $origLocalAbsFilePath);

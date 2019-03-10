@@ -46,7 +46,7 @@ class ApiController extends \backend\controllers\AdminController
         if (empty($postParams['mediaId'])) {
             throw new \components\exceptions\AppException("Invalid Request.");
         }
-        
+
         $mediaModel = \common\models\Media::findById($postParams['mediaId']);
         if ($mediaModel == null) {
             throw new \components\exceptions\AppException("Oops! You trying to access media doesn't exist or deleted.");
@@ -57,6 +57,9 @@ class ApiController extends \backend\controllers\AdminController
         $width = (int) round((float) $postParams['width'], 0, PHP_ROUND_HALF_UP);
         $height = (int) round((float) $postParams['height'], 0, PHP_ROUND_HALF_UP);
         $rotate = (int) $postParams['rotate'];
+        
+        $x = $x < 0 ? 0 : $x;
+        $y = $y < 0 ? 0 : $y;
 
         $cropOptions = [
             'width' => $width,
@@ -72,7 +75,13 @@ class ApiController extends \backend\controllers\AdminController
             'oldMediaId' => $mediaModel['id']
         ];
 
-        $mediaIds = $newMediaModel->processRemoteFileAndCreateNewMedia($mediaModel['cdn_path'], $mediaOptions); 
+        $response = ['success' => 0];
+        $mediaIds = $newMediaModel->processRemoteFileAndCreateNewMedia($mediaModel['cdn_path'], $mediaOptions);
+        if (isset($mediaIds['orig']) && !empty($mediaIds['orig'])) {
+            $response = ['success' => 1, 'image' => $mediaIds['cdnPath']];
+        }
+
+        return \components\Helper::outputJsonResponse($response);
     }
 
 }

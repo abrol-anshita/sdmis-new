@@ -86,11 +86,9 @@ CropController.CropImage = (function ($) {
                 dataType: 'json',
                 success: function (data) {
                     btnClicked = false;
-                    if (data.success == 1) {
-
-                    } else {
-                        $().General_ShowNotification({message: 'Successfully cropped'});
-                    }
+                    if (data.success == "1") {
+                        window.location = window.location;
+                    } 
                     $('#ModalCropImage').modal('hide');
                 },
                 error: function (jqXHR, textStatus, errorThrown) {

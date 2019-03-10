@@ -93,16 +93,21 @@ class Media extends BaseMedia
                     $mediaClass = get_class($options['mediaModel']);
                     $mediaModel = new $mediaClass();
                 }
+                elseif (isset($options['oldMediaId']) && $options['oldMediaId'] > 0) {
+                    $mediaModel = Media::findOne($options['oldMediaId']);
+                    if ($mediaModel == null) {
+                        $mediaModel = new Media;
+                        $mediaModel->isNewRecord = TRUE;
+                    }
+                }
                 else {
-                    $mediaModel = new Media();
+                    $mediaModel = new Media;
+                    $mediaModel->isNewRecord = TRUE;
                 }
 
-                $mediaModel->isNewRecord = TRUE;
                 $mediaModel->filename = $image['origFileName'];
                 $mediaModel->filesize = $image['fileSize'];
                 $mediaModel->filetype = is_array($image['imageProperties']) && count($image['imageProperties']) ? image_type_to_mime_type($image['imageProperties'][2]) : $file->type;
-
-
                 if (Yii::$app->params['upload.uploadToS3']) {
                     $mediaModel->cdn_path = $image['s3Result']['ObjectURL'];
                     $mediaModel->cdn_uploaded = 1;
