@@ -51,16 +51,40 @@ class Media extends BaseMedia
         $options["LocalFilePath"] = $localFilePath;
         return $this->uploadAndCreateNewMedia(new \yii\web\UploadedFile(), $options);
     }
-
+    
+    public function processRemoteFileAndCreateNewMedia($localFilePath, $options = [])
+    {
+        $options["ProcessRemoteFile"] = TRUE;
+        $options["LocalFilePath"] = $localFilePath;
+        return $this->uploadAndCreateNewMedia(new \yii\web\UploadedFile(), $options);
+    }
+    
     public function uploadAndCreateNewMedia(\yii\web\UploadedFile $file, $options = array())
     {
         try {
             $mediaIds = [];
-            if (\Yii::$app->params['upload.uploadToS3']) {
-                (isset($options["ProcessLocalFile"]) && $options["ProcessLocalFile"]) ? $this->processLocalFileAndSaveToS3($options["LocalFilePath"], $options) : $this->uploadAndSaveToS3($file, $options);
+            $uploadToS3 = Yii::$app->params['upload.uploadToS3'];
+            if ($uploadToS3) {
+                if (isset($options["ProcessLocalFile"]) && $options["ProcessLocalFile"]) {
+                    $this->processLocalFileAndSaveToS3($options["LocalFilePath"], $options);
+                }
+                if (isset($options["ProcessRemoteFile"]) && $options["ProcessRemoteFile"]) {
+                    $this->processRemoteFileAndSaveToS3($options["LocalFilePath"], $options);
+                }
+                else {
+                    $this->uploadAndSaveToS3($file, $options);
+                }
             }
             else {
-                (isset($options["ProcessLocalFile"]) && $options["ProcessLocalFile"]) ? $this->uploadFile(new \yii\web\UploadedFile(), $options) : $this->uploadFile($file, $options);
+                if (isset($options["ProcessLocalFile"]) && $options["ProcessLocalFile"]) {
+                    $this->uploadFile(new \yii\web\UploadedFile, $options);
+                }
+                if (isset($options["ProcessRemoteFile"]) && $options["ProcessRemoteFile"]) {
+                    $this->processLocalFileAndSaveToS3($options["LocalFilePath"], $options);
+                }
+                else {
+                    $this->uploadFile($file, $options);
+                }
             }
 
             foreach ($this->uploadResponse as $imagePrefix => $image) {

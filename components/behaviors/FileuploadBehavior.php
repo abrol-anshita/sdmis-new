@@ -5,6 +5,8 @@ namespace components\behaviors;
 use yii\base\Behavior;
 use yii\helpers\FileHelper;
 use yii\imagine\Image;
+use \Imagine\Image\Point;
+use \Imagine\Image\Box;
 use components\exceptions\AppException;
 
 /**
@@ -42,6 +44,22 @@ class FileuploadBehavior extends Behavior
             $this->uploadDir = \Yii::$app->params['upload.dir'];
         }
     }
+    
+    public function processLocalFileAndSaveToS3($localFilePath, $options = array())
+    {
+        $options["ProcessLocalFile"] = TRUE;
+        $options["LocalFilePath"] = $localFilePath;
+
+        return $this->uploadAndSaveToS3(new \yii\web\UploadedFile(), $options);
+    }
+    
+    public function processRemoteFileAndSaveToS3($localFilePath, $options = array())
+    {
+        $options["ProcessRemoteFile"] = TRUE;
+        $options["LocalFilePath"] = $localFilePath;
+
+        return $this->uploadAndSaveToS3(new \yii\web\UploadedFile(), $options);
+    }
 
     /**
      * Function to upload file to local storage and also put it to s3 at the same time
@@ -51,13 +69,10 @@ class FileuploadBehavior extends Behavior
     public function uploadAndSaveToS3(\yii\web\UploadedFile $attribute, $options = array())
     {
         if ($this->uploadFile($attribute, $options)) {
-
             foreach ($this->uploadResponse as $imagePrefix => $image) {
-
                 if (isset($options['delete_orig']) && $options['delete_orig'] == 1 && $imagePrefix == 'orig') {
                     continue;
                 }
-
                 //uploading the file to S3 Bucket
                 $s3Result = $this->uploadFiletoS3($image['localAbsFilePath'], $image['localRelativePath']);
                 if ($s3Result !== FALSE) {
@@ -71,17 +86,11 @@ class FileuploadBehavior extends Behavior
 
         return false;
     }
-
-    public function processLocalFileAndSaveToS3($localFilePath, $options = array())
-    {
-        $options["ProcessLocalFile"] = TRUE;
-        $options["LocalFilePath"] = $localFilePath;
-
-        return $this->uploadAndSaveToS3(new \yii\web\UploadedFile(), $options);
-    }
-
+    
+    //https://hotexamples.com/examples/yii.imagine/Image/getImagine/php-image-getimagine-method-examples.html
     public function uploadFile(\yii\web\UploadedFile $attribute, $options = array())
     {
+      
         //lets create the directory structure
         $this->_createDirectoryByLimiter();
 
@@ -95,21 +104,19 @@ class FileuploadBehavior extends Behavior
         if (!is_dir($this->dirPath)) {
             FileHelper::createDirectory($this->dirPath);
         }
-
+  
         $renamePrefix = '';
-        if (!isset($options['ProcessLocalFile'])) {
-
+        if (!isset($options['ProcessLocalFile']) && !isset($options['ProcessRemoteFile'])) {
             $uniqueFileName = $this->generateRandomFileName($this->dirPath, $attribute->extension);
             $origLocalAbsFilePath = $this->dirPath . DIRECTORY_SEPARATOR . $uniqueFileName;
             $origFileName = $attribute->name;
 
             //save file to local server
             if (!$attribute->saveAs($origLocalAbsFilePath)) {
-               throw new AppException("Oops! While saving file occur error");
+                throw new AppException("Oops! While saving file occur error");
             }
         }
-        else if ($options['ProcessLocalFile'] && is_file($options['LocalFilePath'])) {
-
+        else if (isset($options['ProcessLocalFile']) && is_file($options['LocalFilePath'])) {
             $filePathInfo = pathinfo($options['LocalFilePath']);
 
             $renamePrefix = (isset($options['RenamePrefix'])) ? $options['RenamePrefix'] . '_' : '';
@@ -124,7 +131,20 @@ class FileuploadBehavior extends Behavior
                 @unlink($options['LocalFilePath']);
             }
         }
+        else if (isset($options['ProcessRemoteFile']) && $options['ProcessRemoteFile']) {
 
+            $filePathInfo = pathinfo($options['LocalFilePath']);
+            $uniqueFileName = (isset($options['uniqueName'])) ? $options['uniqueName'] : $filePathInfo['basename'];
+            $origLocalAbsFilePath = $this->uploadDir . DIRECTORY_SEPARATOR . 'temp'.DIRECTORY_SEPARATOR . $uniqueFileName;
+
+            //Download File Locally
+            \components\Helper::DownloadRemoteFile($options['LocalFilePath'], $origLocalAbsFilePath);
+            $origFileName = $filePathInfo['basename'];
+        }
+
+        //lets check for EXIF rotation
+        $this->fixImageExifOrientation($origLocalAbsFilePath);
+        
         //local relative path
         $localRelativePath = $this->appendedDir . '/' . $renamePrefix . $uniqueFileName;
 
@@ -150,7 +170,7 @@ class FileuploadBehavior extends Behavior
                 $thumbLocalRelativePath = $this->appendedDir . '/' . $thumbFileName;
 
                 Image::thumbnail($origLocalAbsFilePath, $resizeDimensions['w'], $resizeDimensions['h'])
-                        ->save($thumbLocalAbsFilePath/* , ['quality' => 80] */);
+                        ->save($thumbLocalAbsFilePath);
 
                 $this->uploadResponse[$imagePrefix] = [
                     'origFileName' => $origFileName,
@@ -165,7 +185,23 @@ class FileuploadBehavior extends Behavior
                 ];
             }
         }
+        
+        //lets go through all the resize array and create thumbnails
+        if (is_array($options) && isset($options['croppingOptions']) && is_array($options['croppingOptions'])) {
+            
+            //Croping feature
+            $imageProcessObj = Image::getImagine()->open($origLocalAbsFilePath);
+            if (!empty($options['croppingOptions']['rotate'])) {
+                $imageProcessObj->rotate($options['croppingOptions']['rotate']);
+            }
 
+            $point = new Point($options['croppingOptions']['x'], $options['croppingOptions']['y']);
+            $box = new Box($options['croppingOptions']['width'], $options['croppingOptions']['height']);
+
+            $imageProcessObj->crop($point, $box);
+            $imageProcessObj->save($origLocalAbsFilePath, ['quality' => 80]);
+        }
+        
         foreach ($this->uploadResponse as $imagePrefix => $image) {
             if (($imageProperties = getimagesize($image['localAbsFilePath']))) {
                 $image['isImage'] = 1;
@@ -216,10 +252,8 @@ class FileuploadBehavior extends Behavior
     {
         if ($dirPath != '' && !is_dir($dirPath)) {
             if (!FileHelper::createDirectory($dirPath)) {
-
                 \Yii::error('Error creating directory to upload: ' . $dirPath);
-
-                throw new \Exception('Error creating directory to upload');
+                throw new AppException('Error creating directory to upload');
             }
         }
     }
@@ -231,7 +265,6 @@ class FileuploadBehavior extends Behavior
         while (true)
         {
             $randomString = '';
-
             for ($i = 0; $i < $fileNameLength; $i++) {
                 $randomString .= $characters[mt_rand(0, strlen($characters) - 1)];
             }
@@ -243,6 +276,36 @@ class FileuploadBehavior extends Behavior
 
 
         return $randomString . "." . $extension;
+    }
+    
+    public function fixImageExifOrientation($imagePath)
+    {
+        $exifData = (function_exists('exif_read_data') ? @exif_read_data($imagePath) : FALSE);
+        if (empty($exifData['Orientation'])) {
+            return;
+        }
+
+        //http://www.impulseadventure.com/photo/exif-orientation.html
+        //fix the Orientation if EXIF data exist
+        $rotateImage = 0;
+        switch ($exifData['Orientation']) {
+            case 8:
+                $rotateImage = -90;
+                break;
+            case 3:
+                $rotateImage = 180;
+                break;
+            case 6:
+                $rotateImage = 90;
+                break;
+        }
+
+        if ($rotateImage == 0) {
+            return;
+        }
+
+        $imagine = Image::getImagine();
+        $imagine->open($imagePath)->rotate($rotateImage)->save($imagePath);
     }
 
 }
