@@ -1391,15 +1391,7 @@ class EserviceController extends AppController
                 $paymentType = $postParams['paymentMethod'];
                 $eserviceId = $eserviceModel['id'];
                 $noOfUnits = 1;
-                $params = [];
                 $studentData = [];
-
-                $studentModel = \common\models\Student::findByKeys($params);
-
-                if (empty($studentModel)) {
-                    throw new \components\exceptions\AppException('No student found with the given details !!', 404);
-                }
-
                 $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
                 // Save Student Fee & Student Fee Detail
                 $feesData = array();
