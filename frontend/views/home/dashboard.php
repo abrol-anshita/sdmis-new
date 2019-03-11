@@ -177,7 +177,7 @@ $this->title = 'Dashboard'
                                                                 'module' => StudentFee::MODULE_EXAM_FEE
                                                     ]); ?>
                                                     <?php if($examFeeStatusPaid): ?>
-                                                        <!--<li><a href="<?php //echo \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheet_all_over_india_april_2019.pdf" target="_blank"><strong>Date Sheet<span class="new--highlighterV2">New</span></strong></a></li>-->
+                                                        <li><a href="<?php echo \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet-2019(Aprtil-May)" target="_blank"><strong>Date Sheet<span class="new--highlighterV2">New</span></strong></a></li>
                                                     <?php endif;?>
                                                     <?php if(StudentExamSubject::hasPaymentAccess($studentModel->id) 
                                                             && StudentExamSubject::checkExamSubjects($studentModel->id)): ?>
