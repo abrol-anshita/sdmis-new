@@ -38,5 +38,50 @@ class ApiController extends \backend\controllers\AdminController
         $template = $this->renderPartial('/common/api/_dropdown.php', ['dropdownArr' => $subjects, 'prompt' => 'Select Subject']);
         return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
     }
+    
+    public function actionCropMedia()
+    {
+        $postParams = Yii::$app->request->post();
+
+        if (empty($postParams['mediaId'])) {
+            throw new \components\exceptions\AppException("Invalid Request.");
+        }
+
+        $mediaModel = \common\models\Media::findById($postParams['mediaId']);
+        if ($mediaModel == null) {
+            throw new \components\exceptions\AppException("Oops! You trying to access media doesn't exist or deleted.");
+        }
+
+        $x = (int) round((float) $postParams['x'], 0, PHP_ROUND_HALF_DOWN);
+        $y = (int) round((float) $postParams['y'], 0, PHP_ROUND_HALF_DOWN);
+        $width = (int) round((float) $postParams['width'], 0, PHP_ROUND_HALF_UP);
+        $height = (int) round((float) $postParams['height'], 0, PHP_ROUND_HALF_UP);
+        $rotate = (int) $postParams['rotate'];
+        
+        $x = $x < 0 ? 0 : $x;
+        $y = $y < 0 ? 0 : $y;
+
+        $cropOptions = [
+            'width' => $width,
+            'height' => $height,
+            'x' => $x,
+            'y' => $y,
+            'rotate' => $rotate
+        ];
+
+        $newMediaModel = new \common\models\Media;
+        $mediaOptions = [
+            'croppingOptions' => $cropOptions,
+            'oldMediaId' => $mediaModel['id']
+        ];
+
+        $response = ['success' => 0];
+        $mediaIds = $newMediaModel->processRemoteFileAndCreateNewMedia($mediaModel['cdn_path'], $mediaOptions);
+        if (isset($mediaIds['orig']) && !empty($mediaIds['orig'])) {
+            $response = ['success' => 1, 'image' => $mediaIds['cdnPath']];
+        }
+
+        return \components\Helper::outputJsonResponse($response);
+    }
 
 }

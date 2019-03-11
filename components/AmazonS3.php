@@ -54,7 +54,6 @@ class AmazonS3 extends Component
         try {
             
             $fileContent = file_get_contents($absoluteSourceFilePath);
-            
             $this->result = $this->s3Client->putObject(array(
                 'Bucket' => $this->bucket,
                 'Key'    => $bucketKeyPath,

@@ -3,7 +3,7 @@
 use common\models\Student;
 
 $docParams = [
-    'selectCols' => ['student_document.*', 'media.cdn_path', 'media.created_on'],
+    'selectCols' => ['student_document.*', 'media.cdn_path', 'media.id AS mediaId', 'media.created_on'],
     'joinMedia' => TRUE,
     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
 ];
@@ -46,6 +46,7 @@ $this->registerJs('CommonStudentController.docRequiredAdmission();');
 $this->registerJs('CommonStudentController.rejectAdmission();');
 $this->registerJs('CommonStudentController.createUpdate();');
 $this->registerJs('CommonStudentController.markToc();');
+$this->registerJs('CropController.crop();');
 ?>
 <section class="widget__wrapper">
     <div class="is__review-container">
@@ -72,15 +73,16 @@ $this->registerJs('CommonStudentController.markToc();');
                             }
                             ?>
                         <li class="danger">
-                                <figure  data-fancybox="gallery" href="<?= $doc['cdn_path'] ?>">
+                                <figure data-fancybox="gallery" href="<?= $doc['cdn_path'] ?>">
                                     <img src="<?= $doc['cdn_path'] ?>" alt="image">
+                                    <span class="croppingImages" data-id="<?= $doc['mediaId'] ?>" title="Resize or Crop Media" data-path="<?= $doc['cdn_path'] ?>" style="height: 25px; width: 25px;background-color: #e73c51;border-radius: 50%;display: inline-block;cursor: pointer;position: absolute; right: 10px; top: 5px;"><i class="fa fa-crop" style="color: #fff;left: 5px;top: 3px;position: relative;"></i></span>
                                 </figure>
                                 <div class="content-section">
                                     <?php $date = !empty($doc['modified_date']) ?  $doc['modified_date'] :  $doc['created_on']?>
                                     <div class="content-section--title">
                                         <?= \common\models\StudentDocument::getTypeName($doc['type']) ?>
                                         <small>
-                                            <?= !empty($date) ? '('.date('d-F-Y h:i:s', $date). ')' : ''?>
+                                            <?= !empty($date) ? '('.date('d-F-Y h:i A', $date). ')' : ''?>
                                         </small>
                                     </div>
                                     <?php if ($allowApproveDocument): ?>
@@ -298,3 +300,5 @@ $this->registerJs('CommonStudentController.markToc();');
                     'model' => $model
         ]); ?>
 
+<!-- Load Cropping Modal --> 
+<?= $this->render('partials/_crop-image-modal.php'); ?>

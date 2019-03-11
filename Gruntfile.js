@@ -58,6 +58,7 @@ module.exports = function (grunt) {
                         "backend/web/static/dist/vendors/highcharts/highcharts.js", 
                         "backend/web/static/dist/vendors/codemirror/codemirror.js",
                         "backend/web/static/dist/vendors/multi-select-combo-Box/example/js/jquery.selectlistactions.js",
+                        "backend/web/static/dist/vendors/cropper/dist/cropper.js",
                         "backend/web/static/dist/js/app.js", 
                         "backend/web/static/dev/js/common/home.js", 
                         "backend/web/static/dev/js/common/status.js", 
@@ -71,6 +72,7 @@ module.exports = function (grunt) {
                         "backend/web/static/dev/js/common/uploadfile.js", 
                         "backend/web/static/dev/js/common/student.js", 
                         "backend/web/static/dev/js/common/template.js", 
+                        "backend/web/static/dev/js/common/crop.js", 
                         "backend/web/static/dev/js/location/location.js", 
                         "backend/web/static/dev/js/academic-year/academic-year.js", 
                         "backend/web/static/dev/js/block-date/block-date.js", 
@@ -161,7 +163,8 @@ module.exports = function (grunt) {
                         "backend/web/static/dist/vendors/multiselect-bootstrap/dist/css/bootstrap-select.min.css",
                         "backend/web/static/dist/vendors/fancybox/dist/jquery.fancybox.min.css",
                         "backend/web/static/dist/vendors/codemirror/codemirror.css",
-                        "backend/web/static/dist/vendors/multi-select-combo-Box/example/css/site.css"
+                        "backend/web/static/dist/vendors/multi-select-combo-Box/example/css/site.css",
+                        "backend/web/static/dist/vendors/cropper/dist/cropper.css",
                     ],
                     'frontend/web/static/dist/deploy/app.min.css': [
                         "frontend/web/static/dist/css/vendors.css",
