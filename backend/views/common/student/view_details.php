@@ -8,8 +8,8 @@ $docParams = [
     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
 ];
 $studentDocuments = \common\models\StudentDocument::findByStudentId($model->id, $docParams);
-$isVerifier = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole()|| Yii::$app->user->hasNepiaCheckerRole();
-$isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole()|| Yii::$app->user->hasOnDemandMakerRole()|| Yii::$app->user->hasNepiaMakerRole();
+$isVerifier = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasNepiaCheckerRole();
+$isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasNepiaMakerRole();
 
 $url = '';
 if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
@@ -27,19 +27,16 @@ elseif (Yii::$app->user->hasOnDemandMakerRole()) {
 elseif (Yii::$app->user->hasOnDemandCheckerRole()) {
     $url = 'ondemand/checker';
 }
-elseif(Yii::$app->user->hasNepiaMakerRole()){
+elseif (Yii::$app->user->hasNepiaMakerRole()) {
     $url = 'nepia/maker';
 }
-elseif(Yii::$app->user->hasNepiaCheckerRole()){
+elseif (Yii::$app->user->hasNepiaCheckerRole()) {
     $url = 'nepia/checker';
 }
 
 $allowApproveDocument = TRUE;
-if ($model->application_status == \common\models\Student::APPLICATION_STATUS_APPROVED 
-        || $model->application_status == \common\models\Student::APPLICATION_STATUS_REJECTED
-        || $model->application_status == \common\models\Student::APPLICATION_PERMANENTLY_REJECTED
-        || $model->application_status == \common\models\Student::APPLICATION_STATUS_VERIFIED) {
-$allowApproveDocument = FALSE;   
+if ($model->application_status == \common\models\Student::APPLICATION_STATUS_APPROVED || $model->application_status == \common\models\Student::APPLICATION_STATUS_REJECTED || $model->application_status == \common\models\Student::APPLICATION_PERMANENTLY_REJECTED || $model->application_status == \common\models\Student::APPLICATION_STATUS_VERIFIED) {
+    $allowApproveDocument = FALSE;
 }
 
 $this->registerJs('CommonStudentController.docRequiredAdmission();');
@@ -50,19 +47,19 @@ $this->registerJs('CropController.crop();');
 ?>
 <section class="widget__wrapper">
     <div class="is__review-container">
-        <?php if(!empty(\Yii::$app->session->has('backUrl'))): ?> 
+        <?php if (!empty(\Yii::$app->session->has('backUrl'))): ?> 
             <div class="fullwidth">
                 <a class="button blue pull-right small" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
             </div> 
-        <?php endif;?>
+        <?php endif; ?>
         <div class="is__review-section has-margin-top-20">
-            <?php if(!Yii::$app->user->hasStudyCenterRole()): ?>
-            <div class="is__review-section--title"><span class="text">DOCUMENTS</span>
-                <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()): ?>
-                    <a class="icon" href="<?= \yii\helpers\Url::toRoute(['document-archive', 'guid' => $model->guid]) ?>">Document Archive <span class="fa fa-archive"></span></a>
-                <?php endif; ?>
-            </div>
-                
+            <?php if (!Yii::$app->user->hasStudyCenterRole()): ?>
+                <div class="is__review-section--title"><span class="text">DOCUMENTS</span>
+                    <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()): ?>
+                        <a class="icon" href="<?= \yii\helpers\Url::toRoute(['document-archive', 'guid' => $model->guid]) ?>">Document Archive <span class="fa fa-archive"></span></a>
+                    <?php endif; ?>
+                </div>
+
                 <?php if (!empty($studentDocuments)): ?>
                     <ul class="is__review-section__img-wrap">
                         <?php foreach ($studentDocuments as $doc): ?>
@@ -78,7 +75,7 @@ $this->registerJs('CropController.crop();');
                                     <span class="croppingImages" data-id="<?= $doc['mediaId'] ?>" title="Resize or Crop Media" data-path="<?= $doc['cdn_path'] ?>" style="height: 25px; width: 25px;background-color: #e73c51;border-radius: 50%;display: inline-block;cursor: pointer;position: absolute; right: 10px; top: 5px;"><i class="fa fa-crop" style="color: #fff;left: 5px;top: 3px;position: relative;"></i></span>
                                 </figure>
                                 <div class="content-section">
-                                    <?php $date = !empty($doc['modified_date']) ?  $doc['modified_date'] :  $doc['created_on']?>
+                                    <?php $date = !empty($doc['modified_date']) ? $doc['modified_date'] : $doc['created_on'] ?>
                                     <div class="content-section--title">
                                         <?= \common\models\StudentDocument::getTypeName($doc['type']) ?>
                                         <small>
@@ -91,13 +88,11 @@ $this->registerJs('CropController.crop();');
                                                 <?php if ($doc['is_approved'] && $doc['is_approved'] == \common\models\StudentDocument::IS_APPROVED_YES): ?>
                                                     <a class="approve " href="javascript:;"><i class="fa fa-check"></i>Approved</a>
                                                 <?php elseif ($doc['is_approved'] == \common\models\StudentDocument::IS_REJECTED_YES): ?>
-                                                    <?php if (Yii::$app->user->hasAdminRole() 
-                                                            || Yii::$app->user->hasSubAdminRole()
-                                                            || Yii::$app->user->hasMakerRole()
-                                                            || Yii::$app->user->hasOnDemandMakerRole()
-                                                            || Yii::$app->user->hasNepiaMakerRole()) :?>
+                                                    <?php
+                                                    if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasNepiaMakerRole()) :
+                                                        ?>
                                                         <a class="approve reApproveDoc" href="javascript:;"><i class="fa fa-check"></i>Re Approve</a>
-                                                    <?php endif;?>
+                                                    <?php endif; ?>
                                                     <a class="reject" href="javascript:;"><i class="fa fa-close"></i>Rejected</a>
                                                 <?php else: ?>
                                                     <a class="approve approveDoc" href="javascript:;"><i class="fa fa-check"></i>Approve</a>
@@ -111,48 +106,67 @@ $this->registerJs('CropController.crop();');
                             </li>
                         <?php endforeach; ?>
                     </ul>
-                <?php else:?>
-                <p class="text-center no-data  top-padding" style="padding: 20px;">No Document(s) found.</p>
+                <?php else: ?>
+                    <?php if($model->existing_learner == Student::IS_EXISTING_LEARNER_YES): ?>
+                        <?php
+                        $photo = \common\models\StudentDocument::getStudentPhotoForAttendance($model->id, [
+                                    'type' => \common\models\StudentDocument::PHOTO
+                        ]);
+                        if (components\Helper::isUrlExist($photo)):
+                            ?>
+                            <ul class="is__review-section__img-wrap">
+                                <li class="danger">
+                                    <figure data-fancybox="gallery" href="<?= $photo; ?>">
+                                        <img src="<?= $photo; ?>" alt="image">
+                                    </figure>
+                                </li>
+                            </ul>
+                        <?php else: ?>
+                            <p class="text-center no-data  top-padding" style="padding: 20px;">No Document(s) found.</p>
+                        <?php endif; ?>
+                    <?php else: ?>
+                        <p class="text-center no-data  top-padding" style="padding: 20px;">No Document(s) found.</p>
+                    <?php endif; ?>
                 <?php endif; ?>
-            <?php endif;  ?>
-            
-            
-            <?php if($model->application_status !== common\models\Student::APPLICATION_STATUS_APPROVED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_REJECTED && $model->application_status !== \common\models\Student::APPLICATION_PERMANENTLY_REJECTED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED):?>
+            <?php endif; ?>
+
+
+            <?php if ($model->application_status !== common\models\Student::APPLICATION_STATUS_APPROVED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_REJECTED && $model->application_status !== \common\models\Student::APPLICATION_PERMANENTLY_REJECTED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED): ?>
                 <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
-            <?php endif;?>
-            <?php if(Yii::$app->user->hasTocManagerRole()):?> 
-            <div class="action-btn" data-url="modules/toc-manager">
-                <a href="javascript:void(0);" class="button yellow small pull-right markTOC" data-guid='<?= $model->guid ?>'> Mark TOC</a>
-            </div>
+            <?php endif; ?>
+            <?php if (Yii::$app->user->hasTocManagerRole()): ?> 
+                <div class="action-btn" data-url="modules/toc-manager">
+                    <a href="javascript:void(0);" class="button yellow small pull-right markTOC" data-guid='<?= $model->guid ?>'> Mark TOC</a>
+                </div>
             <?php endif; ?>
             <?php if (!\Yii::$app->user->hasStudyCenterRole() && !\Yii::$app->user->hasTocManagerRole()): ?>
-            <div class="btn-group">
-                <button type="button" class="btn btn-primary">Action</button>
-                <button type="button" class="btn btn-primary blue dropdown-toggle" data-toggle="dropdown">
-                    <span class="caret"></span>
-                </button>
-                <ul class="dropdown-menu" role="menu" data-guid="<?= $model->guid ?>">
-                    <?php if (!\Yii::$app->user->hasStudyCenterRole() && !\Yii::$app->user->hasNodalCenterRole()): ?>
-                        <li><a href="javascript:;"  class="rejectApprovedAdmission">Permanently  Reject Admission</a></li>
-                        <li><a href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>"  target="_blank">User Activity</a></li>
-                    <?php if (\Yii::$app->user->hasAdminRole() ||  \Yii::$app->user->hasSubAdminRole()): ?>
-                        <li><a href="<?= \yii\helpers\Url::toRoute(['student-eservice/history', 'guid' => $model->guid]) ?>">Student Eservices</a></li>
-                    <?php endif; ?> 
-                </ul>
-                
-            </div>
-                 <?php endif; ?> 
-             <?php endif; ?> 
+                <div class="btn-group">
+                    <button type="button" class="btn btn-primary">Action</button>
+                    <button type="button" class="btn btn-primary blue dropdown-toggle" data-toggle="dropdown">
+                        <span class="caret"></span>
+                    </button>
+                    <ul class="dropdown-menu" role="menu" data-guid="<?= $model->guid ?>">
+                        <?php if (!\Yii::$app->user->hasStudyCenterRole() && !\Yii::$app->user->hasNodalCenterRole()): ?>
+                            <li><a href="javascript:;"  class="rejectApprovedAdmission">Permanently  Reject Admission</a></li>
+                            <li><a href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>"  target="_blank">User Activity</a></li>
+                            <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+                                <li><a href="<?= \yii\helpers\Url::toRoute(['student-eservice/history', 'guid' => $model->guid]) ?>">Student Eservices</a></li>
+                            <?php endif; ?> 
+                        </ul>
+
+                    </div>
+                <?php endif; ?> 
+            <?php endif; ?> 
             <div class="clearfix"></div>
             <div class="is__review-section--title has-margin-top-10"><span class="text">Basic Details </span>
-                <?php if ($model->pay_status == \common\models\Student::PAY_STATUS_PAID && $model->existing_learner !== 1):?>
+                <?php if ($model->pay_status == \common\models\Student::PAY_STATUS_PAID && $model->existing_learner !== 1): ?>
                     <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole() || \Yii::$app->user->hasNodalCenterRole()): ?>
                         <a class="icon" href="<?= \yii\helpers\Url::toRoute(['update', 'guid' => $model->guid]) ?>"><span class="fa fa-pencil"></span></a>
-                    <?php endif;?>
-                <?php endif;?>
+                    <?php endif; ?>
+                <?php endif; ?>
                 <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
                     <a class="icon has-margin-right-20" href="<?= \yii\helpers\Url::toRoute(['change-password', 'guid' => $model->guid]) ?>"><span class="fa fa-key"></span></a>
-                <?php endif;?>
+                <?php endif; ?>
             </div> 
             <ul class="is__review-section__list">
                 <li>
@@ -170,13 +184,12 @@ $this->registerJs('CropController.crop();');
                 <li>
                     <span class="is__review-section__list--field">Stream</span>
                     <span class="is__review-section__list--detail">
-                        <?= $model->streamCode->name. ' - ' .$model->blockCode->name ?>
-                        <?php if ($model->pay_status == Student::PAY_STATUS_UNPAID
-                                && $model->stream_code == \common\models\Stream::STREAM_1CODE
-                                && $model->block_code == \common\models\Block::BLOCK_1CODE
-                                && (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole())): ?>
-                            <button data-guid="<?= $model->guid;?>" class="changeBlock btn btn-primary">Change Block <span class="fa fa-exchange"></span></button>
-                        <?php endif;?>
+                        <?= $model->streamCode->name . ' - ' . $model->blockCode->name ?>
+                        <?php
+                        if ($model->pay_status == Student::PAY_STATUS_UNPAID && $model->stream_code == \common\models\Stream::STREAM_1CODE && $model->block_code == \common\models\Block::BLOCK_1CODE && (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole())):
+                            ?>
+                            <button data-guid="<?= $model->guid; ?>" class="changeBlock btn btn-primary">Change Block <span class="fa fa-exchange"></span></button>
+                        <?php endif; ?>
                     </span>
                 </li>
                 <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
@@ -262,43 +275,45 @@ $this->registerJs('CropController.crop();');
                     </ul>    
                 </div>
             <?php } ?>
-            <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() 
-                    || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole() || \Yii::$app->user->hasStudyCenterRole()): ?>
+            <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole() || \Yii::$app->user->hasStudyCenterRole()):
+                ?>
                 <?= $this->render('partials/_optional-details', ['model' => $model]) ?>
-                <?php if(!\Yii::$app->user->hasStudyCenterRole() && !\Yii::$app->user->hasTocManagerRole()): ?>
-                <?= $this->render('partials/_parmanent_address.php', ['model' => $model]) ?>
-                <?= $this->render('partials/_cross_address.php', ['model' => $model]) ?>
+                <?php if (!\Yii::$app->user->hasStudyCenterRole() && !\Yii::$app->user->hasTocManagerRole()): ?>
+                    <?= $this->render('partials/_parmanent_address.php', ['model' => $model]) ?>
+                    <?= $this->render('partials/_cross_address.php', ['model' => $model]) ?>
                 <?php endif; ?>
             <?php endif; ?>
-            
-            
-            <?php if(yii\helpers\ArrayHelper::isIn($model->stream_code, [common\models\Stream::STREAM_1CODE, common\models\Stream::STREAM_2CODE]) 
-                    && !\Yii::$app->user->hasStudyCenterRole() && !\Yii::$app->user->hasTocManagerRole()):?>
+
+
+            <?php if (yii\helpers\ArrayHelper::isIn($model->stream_code, [common\models\Stream::STREAM_1CODE, common\models\Stream::STREAM_2CODE]) && !\Yii::$app->user->hasStudyCenterRole() && !\Yii::$app->user->hasTocManagerRole()):
+                ?>
                 <?= $this->render('partials/_study_center_details.php', ['model' => $model]) ?>
-            <?php endif;?>
+            <?php endif; ?>
             <?= $this->render('partials/_previous_qualification.php', ['model' => $model]) ?>
             <?= $this->render('partials/_previous-subjects.php', ['model' => $model]) ?>
             <?= $this->render('partials/_subjects.php', ['model' => $model]) ?>
-            <?php if(Student::isOndemandEligible($model->id)): ?>
+            <?php if (Student::isOndemandEligible($model->id)): ?>
                 <?= $this->render('partials/_exam-center-details', ['model' => $model]) ?>
-            <?php endif;?>
-            
-            <?php if(!\Yii::$app->user->hasStudyCenterRole()): ?>
+            <?php endif; ?>
+
+            <?php if (!\Yii::$app->user->hasStudyCenterRole()): ?>
                 <?= $this->render('partials/_fee-details', ['model' => $model]) ?>
                 <?= $this->render('partials/_short-fee-details', ['model' => $model]) ?>
                 <?= $this->render('partials/_exam-fee-details', ['model' => $model]) ?>
                 <?= $this->render('partials/_recheck-fee-details', ['model' => $model]) ?>
                 <?= $this->render('partials/_transaction-details', ['model' => $model]) ?>
-           <?php endif; ?>
-            <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole()):?>
-                <a href="<?= yii\helpers\Url::toRoute(['add-short-fee', 'guid' => $model->guid])?>" class="button blue pull-right has-margin-top-20">Add Short Fee</a>
-            <?php endif;?>
+            <?php endif; ?>
+            <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole()): ?>
+                <a href="<?= yii\helpers\Url::toRoute(['add-short-fee', 'guid' => $model->guid]) ?>" class="button blue pull-right has-margin-top-20">Add Short Fee</a>
+            <?php endif; ?>
         </div>
     </div>
 </section>
- <?= $this->render('partials/_previous-subjects-modal.php', [
-                    'model' => $model
-        ]); ?>
+<?=
+$this->render('partials/_previous-subjects-modal.php', [
+    'model' => $model
+]);
+?>
 
 <!-- Load Cropping Modal --> 
 <?= $this->render('partials/_crop-image-modal.php'); ?>
