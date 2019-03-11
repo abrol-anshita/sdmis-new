@@ -177,7 +177,7 @@ $this->title = 'Dashboard'
                                                                 'module' => StudentFee::MODULE_EXAM_FEE
                                                     ]); ?>
                                                     <?php if($examFeeStatusPaid): ?>
-                                                        <li><a href="<?php echo \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet-2019(Aprtil-May)" target="_blank"><strong>Date Sheet<span class="new--highlighterV2">New</span></strong></a></li>
+                                                        <li><a href="<?php echo \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet-2019(Aprtil-May)revised" target="_blank"><strong>Date Sheet<span class="new--highlighterV2">New</span></strong></a></li>
                                                     <?php endif;?>
                                                     <?php if(StudentExamSubject::hasPaymentAccess($studentModel->id) 
                                                             && StudentExamSubject::checkExamSubjects($studentModel->id)): ?>
@@ -194,7 +194,8 @@ $this->title = 'Dashboard'
                                             </div>
                                         </div>
                                     <?php endif; ?> 
-                                    <?php if(Student::isOndemandEligible($studentModel->id)): ?>
+                                    <?php if(Student::isOndemandEligible($studentModel->id) 
+                                            && $studentModel->pay_status == Student::PAY_STATUS_PAID): ?>
                                     <div class="counters__wrapper__main--tile clr6"> 
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-book"></span></div>
                                         <div class="counters__wrapper__main--tile--title">
