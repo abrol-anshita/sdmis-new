@@ -65,10 +65,10 @@ class Media extends BaseMedia
             $mediaIds = [];
             $uploadToS3 = Yii::$app->params['upload.uploadToS3'];
             if ($uploadToS3) {
-                if (isset($options["ProcessLocalFile"]) && $options["ProcessLocalFile"]) {
+                if (isset($options["ProcessLocalFile"]) && $options["ProcessLocalFile"]) { 
                     $this->processLocalFileAndSaveToS3($options["LocalFilePath"], $options);
                 }
-                if (isset($options["ProcessRemoteFile"]) && $options["ProcessRemoteFile"]) {
+                else if (isset($options["ProcessRemoteFile"]) && $options["ProcessRemoteFile"]) {
                     $this->processRemoteFileAndSaveToS3($options["LocalFilePath"], $options);
                 }
                 else {
@@ -149,7 +149,7 @@ class Media extends BaseMedia
             }
         }
         catch (\Exception $e) {
-            //print_r($e->getTrace()); die;
+            //print_r($e->getTraceAsString()); die;
             throw new \Exception($e->getMessage());
         }
 
