@@ -157,6 +157,10 @@ $eserviceList = \common\models\Eservice::getList();
                                 <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($studentModel['previous_qualification_id']); ?> </span>
                             </li> 
                             <li>
+                                <span class="is__review-section__list--field">Previous Qualification Status</span>
+                                <span class="is__review-section__list--detail"><?= !empty($studentModel['previous_qualification_status']) ? 'Passed' : 'Failed/Compartment' ; ?> </span>
+                            </li> 
+                            <li>
                                 <span class="is__review-section__list--field">Medium of Study</span>
                                 <span class="is__review-section__list--detail"><?= \common\models\Medium::getName($studentModel['medium_code']); ?> </span>
                             </li> 

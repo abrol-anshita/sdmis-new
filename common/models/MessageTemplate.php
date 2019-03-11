@@ -28,6 +28,19 @@ class MessageTemplate extends BaseMessageTemplate
     const CORRECTION_CHANGE_PAYMENT = 'CORRECTION_CHANGE_PAYMENT';
     const SERVICE_GENERAL_TEMPLATE = 'GENERAL_TEMPLATE';
     
+    const SERVICE_PHOTO_GUIDLINES = 'PHOTO_GUIDLINES';
+    const SERVICE_SIGNATURE_GUIDLINES = 'SIGNATURE_GUIDLINES';
+    const SERVICE_IDENTITY_DOCUMENT_GUIDLINES = 'IDENTITY_DOCUMENT_GUIDLINES';
+    const SERVICE_BIRTH_CERTIFICATE_GUIDLINES = 'BIRTH_CERTIFICATE_GUIDLINES';
+    const SERVICE_PREV_CERTIFICATE_GUIDLINES = 'PREV_CERTIFICATE_GUIDLINES';
+    const SERVICE_PREVIOUS_QUAL_CERTIFICATE_GUIDLINES = 'PREVIOUS_QUAL_CERTIFICATE_GUIDLINES';
+    const SERVICE_CORRESPONDENCE_CERTIFICATE_GUIDLINES = 'CORRESPONDENCE_CERTIFICATE_GUIDLINES';
+    const SERVICE_CATEGORY_CERTIFICATE_GUIDLINES = 'CATEGORY_CERTIFICATE_GUIDLINES';
+    const SERVICE_DISABILITY_CERTIFICATE_GUIDLINES = 'DISABILITY_CERTIFICATE_GUIDLINES';
+    const SERVICE_EX_SERVICEMAN_CERTIFICATE_GUIDLINES = 'EX_SERVICEMAN_CERTIFICATE_GUIDLINES';
+    const SERVICE_OTHER_CERTIFICATE_GUIDLINES = 'OTHER_CERTIFICATE_GUIDLINES';
+    const SERVICE_X_CERTIFICATE_GUIDLINES = 'X_CERTIFICATE_GUIDLINES';
+    
 
     /**
      * @inheritdoc
@@ -63,7 +76,19 @@ class MessageTemplate extends BaseMessageTemplate
             self::SERVICE_SHORT_FEE_TRANSACTION => 'Short Fee Transaction',
             self::SERVICE_DUPLICATE_DOCUMENT => 'Duplicate Document',
             self::CORRECTION_CHANGE_PAYMENT => 'Correction Change Payment',
-            self::SERVICE_GENERAL_TEMPLATE => 'Student Summary Send Email Template' 
+            self::SERVICE_GENERAL_TEMPLATE => 'Student Summary Send Email Template', 
+            self::SERVICE_PHOTO_GUIDLINES => 'Photo guidelines', 
+            self::SERVICE_SIGNATURE_GUIDLINES => 'Signature guidelines', 
+            self::SERVICE_IDENTITY_DOCUMENT_GUIDLINES => 'Identity Document guidelines', 
+            self::SERVICE_BIRTH_CERTIFICATE_GUIDLINES => 'Birth Certificate guidelines', 
+            self::SERVICE_PREV_CERTIFICATE_GUIDLINES => 'Failed Marksheet guidelines', 
+            self::SERVICE_PREVIOUS_QUAL_CERTIFICATE_GUIDLINES => 'Previous Qualification Certificate guidelines', 
+            self::SERVICE_CORRESPONDENCE_CERTIFICATE_GUIDLINES => 'Address Proof guidelines', 
+            self::SERVICE_CATEGORY_CERTIFICATE_GUIDLINES => 'Category Certificate guidelines', 
+            self::SERVICE_DISABILITY_CERTIFICATE_GUIDLINES => 'Disability Certificate guidelines', 
+            self::SERVICE_EX_SERVICEMAN_CERTIFICATE_GUIDLINES => 'Ex-Serviceman Certificate guidelines', 
+            self::SERVICE_OTHER_CERTIFICATE_GUIDLINES => 'Any Other Certificate guidelines', 
+            self::SERVICE_X_CERTIFICATE_GUIDLINES => 'Xth passsing Certificate guidelines', 
         ];
 
         return !empty($key) ? $services[$key] : $services;
@@ -113,5 +138,17 @@ class MessageTemplate extends BaseMessageTemplate
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['type' => $type], $params));
     }
-
+    
+    
+    public static function getDocumentGuidLines($service, $params = [])
+    {
+        $guidlines = self::findByType(self::TEMPLATE_DOC_REASON, [
+            'service' => $service
+        ]);
+        if(empty($guidlines)){
+            return [];
+        }
+        return $guidlines;
+    }
+    
 }

@@ -64,6 +64,7 @@ class RegistrationForm extends \yii\base\Model
     public $guardian_name;
     public $study_medium;
     public $previous_qualification;
+    public $previous_qualification_status;
     public $part_admission;
     public $photo;
     public $identity_document;
@@ -179,6 +180,8 @@ class RegistrationForm extends \yii\base\Model
     public $academic_year;
     public $study_center_id;
     public $is_special_category;
+    public $declaration;
+    public $form_step;
 
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
@@ -216,9 +219,9 @@ class RegistrationForm extends \yii\base\Model
                 , 'on' => self::SCENARIO_FIRST_STEP
             ],
             ['command_id', 'required', 'when' => function ($model) {
-                    return $model->is_nepia == '1';
+                    return $model->is_special_category == Student::SPECIAL_CATEGORY_NEPIA;
                 }, 'whenClient' => "function (attribute, value) {
-                return $('#registrationform-is_nepia').val() == '1';
+                return $('#registrationform-is_special_category').val() == '2';
                 }"
                 , 'on' => self::SCENARIO_FIRST_STEP
             ],
@@ -278,10 +281,10 @@ class RegistrationForm extends \yii\base\Model
             [['permanent_pin_code', 'correspondence_pin_code',], 'string', 'length' => [6, 6]],
             [['permanent_pin_code', 'correspondence_pin_code',], 'match', 'pattern' => '/^[1-9][0-9]*$/'],
             [['permanent_telephone_no', 'correspondence_telephone_no'], 'match', 'pattern' => '/^\d{5,8}$/'],
-            [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission',
-            'email_verified', 'mobile_verified'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
+            [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'previous_qualification_status', 'part_admission',
+            'email_verified', 'mobile_verified', 'declaration'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
 //            [['photo', 'identity_document', 'signature', 'x_certificate'], 'required', 'on' => self::SCENARIO_DOCUMENT_UPLOAD],
-            [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission'], 'integer'],
+            [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'previous_qualification_status'], 'integer'],
             [['category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'photo', 'identity_document',
             'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'other_certificate', 'x_certificate'],
                 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
@@ -458,12 +461,12 @@ class RegistrationForm extends \yii\base\Model
         $scenarios[self::SCENARIO_SECOND_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
-            'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
-            'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'is_army_ward', 'guardian_name', 'is_self_certificate', 'enrolment_no'];
+            'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'previous_qualification_status', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
+            'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'is_army_ward', 'guardian_name', 'is_self_certificate', 'declaration', 'form_step', 'enrolment_no'];
         $scenarios[self::SCENARIO_EXISTING_LEARNER] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
-            'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
+            'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'previous_qualification_status', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
             'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'reference_no', 'regional_code', 'academic_year', 'study_center_id'];
 
         $scenarios[self::SCENARIO_THIRD_STEP] = ['disadvanteged_group', 'mother_tongue', 'nationality', 'religion', 'father_qualification'
@@ -520,6 +523,14 @@ class RegistrationForm extends \yii\base\Model
         return [
             0 => 'No',
             1 => 'Yes'
+        ];
+    }
+    
+    public static function getPreviousQualificationStatus()
+    {
+        return [
+            0 => 'Failed/Compartment',
+            1 => 'Passed'
         ];
     }
 
@@ -582,10 +593,9 @@ class RegistrationForm extends \yii\base\Model
         $this->x_board = $studentModel['x_board'];
         $this->pursuing_pilot_licence = $studentModel['persuing_pilot_licence'];
         $this->previous_qualification = $studentModel['previous_qualification_id'];
+        $this->previous_qualification_status = $studentModel['previous_qualification_status'];
         $this->reference_no = $studentModel['reference_no'];
         $this->regional_code = $studentModel['regional_code'];
-        $this->is_jail = $studentModel['is_jail'];
-        $this->is_nepia = $studentModel['is_nepia'];
         $this->is_special_category = $studentModel['is_special_category'];
         $this->command_id = $studentModel['command_id'];
         $this->is_army_ward = $studentModel['is_army_ward'];
@@ -858,10 +868,9 @@ class RegistrationForm extends \yii\base\Model
         $student->x_board = $this->x_board;
         $student->persuing_pilot_licence = $this->pursuing_pilot_licence;
         $student->previous_qualification_id = $this->previous_qualification;
+        $student->previous_qualification_status = $this->previous_qualification_status;
         $student->reference_no = $this->reference_no;
         $student->regional_code = $this->regional_code;
-        $student->is_jail = $this->is_jail;
-        $student->is_nepia = $this->is_nepia;
         $student->is_special_category = $this->is_special_category;
         $student->command_id = $this->command_id;
         $student->is_army_ward = $this->is_army_ward;
@@ -881,9 +890,12 @@ class RegistrationForm extends \yii\base\Model
         if (empty($student->regional_code)) {
             $student->regional_code = NULL;
         }
-
+        
         if (empty($student->is_nepia)) {
             $student->is_nepia = 0;
+        }
+        if (empty($student->command_id)) {
+            $student->command_id = 0;
         }
         if (empty($student->is_jail)) {
             $student->is_jail = 0;
@@ -998,9 +1010,11 @@ class RegistrationForm extends \yii\base\Model
         if (empty($student->regional_code)) {
             $student->regional_code = NULL;
         }
-
         if (empty($student->is_nepia)) {
             $student->is_nepia = 0;
+        }
+        if (empty($student->command_id)) {
+            $student->command_id = 0;
         }
         if (empty($student->is_jail)) {
             $student->is_jail = 0;
@@ -1690,6 +1704,10 @@ class RegistrationForm extends \yii\base\Model
         if (count($tocCount) + count($mainSubjectCount) > $courseModel['maximum_subjects']) {
             throw new \components\exceptions\AppException('You can\'t  apply more than 7 subjects including TOC subjects');
         }
+        
+        if ($this->is_toc == Student::IS_TOC_YES && count($tocCount) == 0) {
+            throw new \components\exceptions\AppException('Please apply for atleast one TOC subject.');
+        }
 
         if (count($mainSubjectCount) == 0) {
             throw new \components\exceptions\AppException('You have to apply in atleast one subject');
@@ -1775,16 +1793,17 @@ class RegistrationForm extends \yii\base\Model
         return false;
     }
 
-    public function loadStudyCenter()
+    public function loadStudyCenter($studentId)
     {
-        $StudentGuid = Yii::$app->student->identity->guid;
-        if (!empty($StudentGuid)) {
-            $student = \common\models\Student::findByGuid($StudentGuid);
-
-            $this->study_center_country = $student['study_center_country'];
-            $this->study_center_state = $student['study_center_state'];
-            $this->study_center_district = $student['study_center_district'];
+        $studentModel = Student::findById($studentId);
+        $studentAddress = StudentAddress::getStudentAddress($studentId);
+        if(empty($studentAddress)){
+            throw new \components\exceptions\AppException('Please fill the address details');
         }
+        $stateModel = State::findByCode($studentAddress['correspondenceAddress']['state_code']);
+        $this->study_center_country = !empty($stateModel) ? $stateModel['country_code']: NULL;
+        $this->study_center_state = $studentAddress['correspondenceAddress']['state_code'];
+        $this->study_center_district = $studentModel['study_center_district'];
     }
 
     public function postStudyCenter()

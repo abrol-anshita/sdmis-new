@@ -27,6 +27,11 @@ use common\models\Student;
                                                 <?php $blockCode = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);?>
                                                 <?php $blockName = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode) : '';  ?>
                                                 <li>
+                                                    <a href="#"> 
+                                                        Stream 1 (Block 1)
+                                                    </a>
+                                                </li>
+                                                <li>
                                                     <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode])?>"> 
                                                         Stream 1 (<?= $blockName;?>)
                                                     </a>
@@ -66,7 +71,7 @@ use common\models\Student;
                                             </a>
                                             <ul class="sub-sub-menu">
                                                 <li>
-                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_nepia' => Student::IS_NEPIA_YES])?>"> 
+                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_NEPIA])?>"> 
                                                         Army Personnel - (Oct. 2019)
                                                     </a>
                                                 </li> 
@@ -78,7 +83,7 @@ use common\models\Student;
                                             </a>
                                             <ul class="sub-sub-menu">
 <!--                                                <li>
-                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_jail' => Student::IS_JAIL_YES])?>"> 
+                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_JAIL])?>"> 
                                                         Jail Inmates - (Oct. 2019)
                                                     </a>
                                                 </li> -->

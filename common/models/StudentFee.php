@@ -285,7 +285,7 @@ class StudentFee extends BaseStudentFee
                 return self::addFees($list, $studentModel);
             }
             else {
-                if ($studentModel->is_nepia == Student::IS_NEPIA_YES && $studentModel->is_army_ward == 0) {
+                if ($studentModel->is_special_category == Student::SPECIAL_CATEGORY_NEPIA && $studentModel->is_army_ward == 0) {
                     foreach ($feeDetail as $value) {
                         if ($value['fee_type'] == FeeDetail::EXEMPTED_CATEGORY_FEE) {
                             $list[$value['fee_type']][] = $amount = ($value['amount']);

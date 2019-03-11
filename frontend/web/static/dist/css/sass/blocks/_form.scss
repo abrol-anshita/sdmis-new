@@ -127,6 +127,13 @@
             font-size: 12px;
             color: $grey2;
         }
+        .guidlines {
+            font-size: 14px; 
+            float: right;
+            cursor: pointer;
+            color: $darkBlue2 !important;
+            margin-top: 5px !important;
+        }
         &.has-error {
             .is__form__label {
                 &--title, &--info{

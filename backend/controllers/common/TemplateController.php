@@ -43,6 +43,7 @@ class TemplateController extends \backend\controllers\AdminController
     public function actionCreate()
     {
         $model = new MessageTemplate;
+        $model->type = $this->type;
         if (\Yii::$app->request->isPost) {
             $model->created_by = \Yii::$app->user->id;
             $model->type = $this->type;

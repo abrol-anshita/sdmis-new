@@ -627,7 +627,7 @@ class StudyCenter extends BaseStudyCenter {
             unset($params['isDisabled']);
         }
         
-        if($studentModel->is_jail == Student::IS_JAIL_YES){
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_JAIL){
             $params['studyCenterType'] = self::TYPE_IS_JAIL;
         }
         

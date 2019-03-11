@@ -39,7 +39,7 @@ $form = ActiveForm::begin([
                             </li>
                             <li>
                                 <span class="is__review-section__list--field">Stream</span>
-                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->stream_code; ?></span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->stream_code. ' '. Yii::$app->student->identity->blockCode->name; ?></span>
                             </li>
                             <li>
                                 <span class="is__review-section__list--field">Father's Name</span>
@@ -197,8 +197,12 @@ $form = ActiveForm::begin([
                                 <span class="is__review-section__list--detail"><?= \common\models\Medium::getName(Yii::$app->student->identity->medium_code); ?></span>
                             </li>
                             <li class="third">
-                                <span class="is__review-section__list--field">Your Previous Qualification</span>
+                                <span class="is__review-section__list--field">Previous Qualification</span>
                                 <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->previous_qualification_id); ?></span>
+                            </li> 
+                            <li class="third">
+                                <span class="is__review-section__list--field">Previous Qualification Status</span>
+                                <span class="is__review-section__list--detail"><?= !empty(Yii::$app->student->identity->previous_qualification_status) ? 'Passed' : 'Failed/Compartment' ; ?></span>
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Are You Applying Under Part Admission or Dual Enrollment</span>
@@ -460,9 +464,18 @@ $form = ActiveForm::begin([
                         </ul>
                     </div>
                     <?php } ?>
-                    <?php if (Yii::$app->student->identity->pay_status != 1 && Yii::$app->student->identity->is_jail == Student::IS_JAIL_NO && Yii::$app->student->identity->is_special_category != Student::SPECIAL_CATEGORY_SPQEM) { ?>
+                    <?php if (Yii::$app->student->identity->pay_status == Student::PAY_STATUS_UNPAID && Yii::$app->student->identity->is_special_category != Student::SPECIAL_CATEGORY_JAIL && Yii::$app->student->identity->is_special_category != Student::SPECIAL_CATEGORY_SPQEM) { ?>
                         <div class="is__review-section">
-                            <div class="is__review-section--title"><span class="text">Payment Mode</span></div> 
+                            <div class="is__review-section--title"><span class="text">Payment Gateways</span></div>
+                            <div class="row mt-2">
+                                <div class="col-12">
+                                    <div class="is__form__sub-head bg-warning">
+                                        <div class="is__form__sub-head--title">
+                                            Note: These are payment gateways, you can select from multiple banks and multiple mode of payments(Debit Card, Credit Card, Net Banking etc) after selecting one from these payment gateways.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                             <ul class="is__review-section__payment-mode">
                                 <li class="is__form is__form__check-inc">
                                     <div class="radio pull-left">
@@ -543,8 +556,8 @@ $form = ActiveForm::begin([
                     <?php } ?>
                     <div class="is__review-section">
                         <?php if(empty(Yii::$app->student->identity->reference_no) 
-                            && (Yii::$app->student->identity->is_jail == Student::IS_JAIL_YES 
-                            || Yii::$app->student->identity->is_nepia == Student::IS_NEPIA_YES
+                            && (Yii::$app->student->identity->is_special_category == Student::SPECIAL_CATEGORY_JAIL 
+                            || Yii::$app->student->identity->is_special_category != Student::SPECIAL_CATEGORY_NEPIA
                             || Yii::$app->student->identity->is_special_category == Student::SPECIAL_CATEGORY_SPQEM)):?>
                             <?= Html::a('Final Submit', ['/home/generate-referenc-no'], ['class' => 'button button--right-res-full button--small button--radius blue pull-right']) ?>
                         <?php endif;?>

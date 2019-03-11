@@ -69,5 +69,9 @@ $list = yii\helpers\ArrayHelper::map($listTypeModel, 'id', 'name');
         <span class="is__review-section__list--field">Previous Qualification</span>
         <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($model->previous_qualification_id) ?></span>
     </li>
+    <li>
+        <span class="is__review-section__list--field">Previous Qualification Status</span>
+        <span class="is__review-section__list--detail"><?= !empty($model->previous_qualification_status) ? 'Passed' : 'Failed/Compartment' ?></span>
+    </li>
 
 </ul>
