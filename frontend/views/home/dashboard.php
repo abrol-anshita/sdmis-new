@@ -77,19 +77,21 @@ $this->title = 'Dashboard'
                                                             <p><strong>Stream </strong> <?= $studentModel->stream_code ?> <?= !empty($studentModel->block_code) ? \common\models\Block::getNameByCode($studentModel->block_code) : '' ?></p>
                                                             <p><strong>Reference No:</strong> <?= $studentModel->reference_no ?></p>
                                                             <p><strong>Enrollment No:</strong> <?= $studentModel->enrollment_no ?></p>
-                                                            <?php $studyCenterModel = \common\models\StudyCenter::findById($studentModel->study_center_id) ?>
-                                                            <?php if(in_array($studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]) 
-                                                                    && in_array($studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE])
-                                                                    && !empty($studyCenterModel)): ?>
-                                                                <p><strong>Study Centre Name:</strong> <?= $studyCenterModel['code'].'-'.$studyCenterModel['name'];?></p>
-                                                                <p>
-                                                                    <strong>Address:</strong> <?= $studyCenterModel['address1'] ?> <?= ' '.$studyCenterModel['address2'] ?> <?= ' '.$studyCenterModel['address3'] ?>
-                                                                        <?= common\models\location\State::getName($studyCenterModel['state_code'])?> 
-                                                                        <?= ' '.common\models\location\District::getName($studyCenterModel['district_code'])?>
-                                                                        <?= ' - '.$studyCenterModel['pincode']?>
-                                                                </p>
-                                                                <p><strong>Phone No:</strong> <?= $studyCenterModel['phone_no'] ?> <?= $studyCenterModel['mobile_no'] ?></p>
-                                                                <p><strong>Email:</strong> <?= $studyCenterModel['email'] ?></p>
+                                                            <?php if(!empty($studentModel->study_center_id)): ?>
+                                                                <?php $studyCenterModel = \common\models\StudyCenter::findById($studentModel->study_center_id) ?>
+                                                                <?php if(in_array($studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]) 
+                                                                        && in_array($studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE])
+                                                                        && !empty($studyCenterModel)): ?>
+                                                                    <p><strong>Study Centre Name:</strong> <?= $studyCenterModel['code'].'-'.$studyCenterModel['name'];?></p>
+                                                                    <p>
+                                                                        <strong>Address:</strong> <?= $studyCenterModel['address1'] ?> <?= ' '.$studyCenterModel['address2'] ?> <?= ' '.$studyCenterModel['address3'] ?>
+                                                                            <?= common\models\location\State::getName($studyCenterModel['state_code'])?> 
+                                                                            <?= ' '.common\models\location\District::getName($studyCenterModel['district_code'])?>
+                                                                            <?= ' - '.$studyCenterModel['pincode']?>
+                                                                    </p>
+                                                                    <p><strong>Phone No:</strong> <?= $studyCenterModel['phone_no'] ?> <?= $studyCenterModel['mobile_no'] ?></p>
+                                                                    <p><strong>Email:</strong> <?= $studyCenterModel['email'] ?></p>
+                                                                <?php endif; ?>
                                                             <?php endif; ?>
                                                         </div>
                                                     </div> 
