@@ -596,7 +596,6 @@ class RegistrationForm extends \yii\base\Model
         $this->previous_qualification_status = $studentModel['previous_qualification_status'];
         $this->reference_no = $studentModel['reference_no'];
         $this->regional_code = $studentModel['regional_code'];
-        $this->is_jail = $studentModel['is_jail'];
         $this->is_special_category = $studentModel['is_special_category'];
         $this->command_id = $studentModel['command_id'];
         $this->is_army_ward = $studentModel['is_army_ward'];
@@ -872,7 +871,6 @@ class RegistrationForm extends \yii\base\Model
         $student->previous_qualification_status = $this->previous_qualification_status;
         $student->reference_no = $this->reference_no;
         $student->regional_code = $this->regional_code;
-        $student->is_jail = $this->is_jail;
         $student->is_special_category = $this->is_special_category;
         $student->command_id = $this->command_id;
         $student->is_army_ward = $this->is_army_ward;
@@ -892,7 +890,13 @@ class RegistrationForm extends \yii\base\Model
         if (empty($student->regional_code)) {
             $student->regional_code = NULL;
         }
-
+        
+        if (empty($student->is_nepia)) {
+            $student->is_nepia = 0;
+        }
+        if (empty($student->command_id)) {
+            $student->command_id = 0;
+        }
         if (empty($student->is_jail)) {
             $student->is_jail = 0;
         }
@@ -1006,7 +1010,12 @@ class RegistrationForm extends \yii\base\Model
         if (empty($student->regional_code)) {
             $student->regional_code = NULL;
         }
-        
+        if (empty($student->is_nepia)) {
+            $student->is_nepia = 0;
+        }
+        if (empty($student->command_id)) {
+            $student->command_id = 0;
+        }
         if (empty($student->is_jail)) {
             $student->is_jail = 0;
         }

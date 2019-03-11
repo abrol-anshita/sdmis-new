@@ -35,7 +35,7 @@ $form = ActiveForm::begin([
                 <?= $model->stream_code > Stream::STREAM_2CODE ? 'On Demand' : '' ?>
                 <?= !empty($model->block_code) ? Block::getNameByCode($model->block_code) : '' ?> 
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_NEPIA ? ' under NEPIA registration programme' : '' ?>
-                <?= !empty($model->is_jail) ? ' under JAIL inmates registration programme' : '' ?>
+                <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_JAIL ? ' under JAIL inmates registration programme' : '' ?>
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_SPQEM ? ' under SPQEM registration programme' : '' ?>
             </div>
             <div class="is__accordion">

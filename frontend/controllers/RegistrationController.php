@@ -88,7 +88,6 @@ class RegistrationController extends AppController
     {
         Yii::$app->session->remove('stream_code');
         Yii::$app->session->remove('block_code');
-        Yii::$app->session->remove('is_jail');
         Yii::$app->session->remove('is_special_category');
         if (Yii::$app->request->post()) {
             $data = Yii::$app->request->post();
@@ -100,9 +99,6 @@ class RegistrationController extends AppController
             }
             if (!empty($data['is_special_category'])) {
                 Yii::$app->session->set('is_special_category', $data['is_special_category']);
-            }
-            if (!empty($data['is_jail'])) {
-                Yii::$app->session->set('is_jail', $data['is_jail']);
             }
             return $this->redirect(['index']);
         }
@@ -117,13 +113,9 @@ class RegistrationController extends AppController
         if (!empty(Yii::$app->request->get('block_code'))) {
             Yii::$app->session->set('block_code', Yii::$app->request->get('block_code'));
         }
-        if (!empty(Yii::$app->request->get('is_jail'))) {
-            Yii::$app->session->set('is_jail', Yii::$app->request->get('is_jail'));
-        }
         if (!empty(Yii::$app->request->get('is_special_category'))) {
             Yii::$app->session->set('is_special_category', Yii::$app->request->get('is_special_category'));
         }
-
         if (empty(Yii::$app->session->get('stream_code')) || empty(Yii::$app->session->get('block_code'))) {
             return $this->redirect(['home']);
         }
@@ -134,9 +126,6 @@ class RegistrationController extends AppController
         }
         $model->stream_code = Yii::$app->session->get('stream_code');
         $model->block_code = Yii::$app->session->get('block_code');
-        if (Yii::$app->session->has('is_jail') && !empty(Yii::$app->session->get('is_jail'))) {
-            $model->is_jail = Yii::$app->session->get('is_jail');
-        }
         if (Yii::$app->session->has('is_special_category') && !empty(Yii::$app->session->get('is_special_category'))) {
             $model->is_special_category = Yii::$app->session->get('is_special_category');
         }
@@ -177,7 +166,6 @@ class RegistrationController extends AppController
                 Yii::$app->session->set('existing_learner', $model->existing_learner);
                 Yii::$app->session->set('enrolment_no', $model->enrolment_no);
                 Yii::$app->session->set('filled_state', 1);
-                Yii::$app->session->set('is_jail', $model->is_jail);
                 Yii::$app->session->set('is_special_category', $model->is_special_category);
                 Yii::$app->session->set('command_id', $model->command_id);
                 Yii::$app->session->set('other_identity_name', $model->other_identity_name);
@@ -215,12 +203,11 @@ class RegistrationController extends AppController
             $model->course_code = Yii::$app->session->get('course_code');
             $model->existing_learner = Yii::$app->session->get('existing_learner');
             $model->enrolment_no = Yii::$app->session->get('enrolment_no');
-            $model->is_jail = Yii::$app->session->get('is_jail');
             $model->is_special_category = Yii::$app->session->get('is_special_category');
             $model->command_id = Yii::$app->session->get('command_id');
             $model->other_identity_name = Yii::$app->session->get('other_identity_name');
             $model->academic_year = \common\models\AcademicYear::getActiveAcademicYearCode();
-            if ($model->is_special_category == Student::SPECIAL_CATEGORY_NEPIA || $model->is_jail == Student::IS_JAIL_YES) {
+            if ($model->is_special_category == Student::SPECIAL_CATEGORY_NEPIA || $model->is_special_category == Student::SPECIAL_CATEGORY_JAIL) {
                 $model->email_verified = 1;
                 $model->mobile_verified = 1;
                 $model->ex_serviceman = 0;
@@ -241,7 +228,9 @@ class RegistrationController extends AppController
             $model->load(Yii::$app->request->post());
             if ($model->validate() && $model->validateBasicDetail()) {
                 $model->postBasicDetails();
-                if (!Yii::$app->student->isGuest && $this->_studentModel->pay_status == Student::PAY_STATUS_PAID && Student::isAppliedForChange($this->_studentModel->id)) {
+                if (!Yii::$app->student->isGuest 
+                        && Yii::$app->student->identity->pay_status == Student::PAY_STATUS_PAID 
+                        && Student::isAppliedForChange(Yii::$app->student->identity->id)) {
                     return $this->redirect(['review']);
                 }
                 if ($model->existing_learner == Student::IS_EXISTING_LEARNER_YES) {

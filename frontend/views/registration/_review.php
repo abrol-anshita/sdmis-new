@@ -464,7 +464,7 @@ $form = ActiveForm::begin([
                         </ul>
                     </div>
                     <?php } ?>
-                    <?php if (Yii::$app->student->identity->pay_status != 1 && Yii::$app->student->identity->is_jail == Student::IS_JAIL_NO && Yii::$app->student->identity->is_special_category != Student::SPECIAL_CATEGORY_SPQEM) { ?>
+                    <?php if (Yii::$app->student->identity->pay_status == Student::PAY_STATUS_UNPAID && Yii::$app->student->identity->is_special_category != Student::SPECIAL_CATEGORY_JAIL && Yii::$app->student->identity->is_special_category != Student::SPECIAL_CATEGORY_SPQEM) { ?>
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">Payment Gateways</span></div>
                             <div class="row mt-2">
@@ -556,7 +556,7 @@ $form = ActiveForm::begin([
                     <?php } ?>
                     <div class="is__review-section">
                         <?php if(empty(Yii::$app->student->identity->reference_no) 
-                            && (Yii::$app->student->identity->is_jail == Student::IS_JAIL_YES 
+                            && (Yii::$app->student->identity->is_special_category == Student::SPECIAL_CATEGORY_JAIL 
                             || Yii::$app->student->identity->is_special_category != Student::SPECIAL_CATEGORY_NEPIA
                             || Yii::$app->student->identity->is_special_category == Student::SPECIAL_CATEGORY_SPQEM)):?>
                             <?= Html::a('Final Submit', ['/home/generate-referenc-no'], ['class' => 'button button--right-res-full button--small button--radius blue pull-right']) ?>

@@ -83,7 +83,7 @@ use common\models\Student;
                                             </a>
                                             <ul class="sub-sub-menu">
 <!--                                                <li>
-                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_jail' => Student::IS_JAIL_YES])?>"> 
+                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_JAIL])?>"> 
                                                         Jail Inmates - (Oct. 2019)
                                                     </a>
                                                 </li> -->
