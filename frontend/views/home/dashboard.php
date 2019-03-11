@@ -77,19 +77,21 @@ $this->title = 'Dashboard'
                                                             <p><strong>Stream </strong> <?= $studentModel->stream_code ?> <?= !empty($studentModel->block_code) ? \common\models\Block::getNameByCode($studentModel->block_code) : '' ?></p>
                                                             <p><strong>Reference No:</strong> <?= $studentModel->reference_no ?></p>
                                                             <p><strong>Enrollment No:</strong> <?= $studentModel->enrollment_no ?></p>
-                                                            <?php $studyCenterModel = \common\models\StudyCenter::findById($studentModel->study_center_id) ?>
-                                                            <?php if(in_array($studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]) 
-                                                                    && in_array($studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE])
-                                                                    && !empty($studyCenterModel)): ?>
-                                                                <p><strong>Study Centre Name:</strong> <?= $studyCenterModel['code'].'-'.$studyCenterModel['name'];?></p>
-                                                                <p>
-                                                                    <strong>Address:</strong> <?= $studyCenterModel['address1'] ?> <?= ' '.$studyCenterModel['address2'] ?> <?= ' '.$studyCenterModel['address3'] ?>
-                                                                        <?= common\models\location\State::getName($studyCenterModel['state_code'])?> 
-                                                                        <?= ' '.common\models\location\District::getName($studyCenterModel['district_code'])?>
-                                                                        <?= ' - '.$studyCenterModel['pincode']?>
-                                                                </p>
-                                                                <p><strong>Phone No:</strong> <?= $studyCenterModel['phone_no'] ?> <?= $studyCenterModel['mobile_no'] ?></p>
-                                                                <p><strong>Email:</strong> <?= $studyCenterModel['email'] ?></p>
+                                                            <?php if(!empty($studentModel->study_center_id)): ?>
+                                                                <?php $studyCenterModel = \common\models\StudyCenter::findById($studentModel->study_center_id) ?>
+                                                                <?php if(in_array($studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]) 
+                                                                        && in_array($studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE])
+                                                                        && !empty($studyCenterModel)): ?>
+                                                                    <p><strong>Study Centre Name:</strong> <?= $studyCenterModel['code'].'-'.$studyCenterModel['name'];?></p>
+                                                                    <p>
+                                                                        <strong>Address:</strong> <?= $studyCenterModel['address1'] ?> <?= ' '.$studyCenterModel['address2'] ?> <?= ' '.$studyCenterModel['address3'] ?>
+                                                                            <?= common\models\location\State::getName($studyCenterModel['state_code'])?> 
+                                                                            <?= ' '.common\models\location\District::getName($studyCenterModel['district_code'])?>
+                                                                            <?= ' - '.$studyCenterModel['pincode']?>
+                                                                    </p>
+                                                                    <p><strong>Phone No:</strong> <?= $studyCenterModel['phone_no'] ?> <?= $studyCenterModel['mobile_no'] ?></p>
+                                                                    <p><strong>Email:</strong> <?= $studyCenterModel['email'] ?></p>
+                                                                <?php endif; ?>
                                                             <?php endif; ?>
                                                         </div>
                                                     </div> 
@@ -175,7 +177,7 @@ $this->title = 'Dashboard'
                                                                 'module' => StudentFee::MODULE_EXAM_FEE
                                                     ]); ?>
                                                     <?php if($examFeeStatusPaid): ?>
-                                                        <!--<li><a href="<?php //echo \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheet_all_over_india_april_2019.pdf" target="_blank"><strong>Date Sheet<span class="new--highlighterV2">New</span></strong></a></li>-->
+                                                        <li><a href="<?php echo \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet-2019(Aprtil-May)revised" target="_blank"><strong>Date Sheet<span class="new--highlighterV2">New</span></strong></a></li>
                                                     <?php endif;?>
                                                     <?php if(StudentExamSubject::hasPaymentAccess($studentModel->id) 
                                                             && StudentExamSubject::checkExamSubjects($studentModel->id)): ?>
@@ -192,7 +194,8 @@ $this->title = 'Dashboard'
                                             </div>
                                         </div>
                                     <?php endif; ?> 
-                                    <?php if(Student::isOndemandEligible($studentModel->id)): ?>
+                                    <?php if(Student::isOndemandEligible($studentModel->id) 
+                                            && $studentModel->pay_status == Student::PAY_STATUS_PAID): ?>
                                     <div class="counters__wrapper__main--tile clr6"> 
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-book"></span></div>
                                         <div class="counters__wrapper__main--tile--title">
