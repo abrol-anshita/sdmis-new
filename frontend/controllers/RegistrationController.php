@@ -1109,10 +1109,14 @@ class RegistrationController extends AppController
         $queryParams['blockCode'] = ($this->_studentModel->course_code == \common\models\Course::SECONDARY) ? \common\models\Block::STREAM_3BLOCK_2_CODE : \common\models\Block::STREAM_4BLOCK_2_CODE;
 
         $examOnDemandModel = \common\models\ExamOnDemand::findByStudentId($this->studentId, $queryParams);
-
+        if(empty($examOnDemandModel)){
+            throw new \components\exceptions\AppException('Hall ticket can not be printed as no on-demand exam details found');
+        }
         $option['type'] = \common\models\StudentDocument::PHOTO;
         $photo = \common\models\StudentDocument::getStudentPhotoForAttendance($this->studentId, $option);
-
+        if(!\components\Helper::isUrlExist($photo)){
+            throw new \components\exceptions\AppException('Hall ticket can not be printed as no photo found');
+        }
         return $this->render('hall-ticket', [
                     'examOnDemandModel' => $examOnDemandModel,
                     'photo' => $photo,
