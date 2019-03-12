@@ -450,6 +450,10 @@ class EserviceController extends AppController
     }
     
     public function actionOtherDetailsChange($guid){
+              $params['studentFeeId'] = 718489;
+      $params['studentId'] = 564081;
+    \common\models\StudentEservice::processAfterEServicePayment($params);exit;
+
         $eserviceModel = $this->_validateEservice($guid,[
                                 Eservice::PREV_QUALIFICATION_CHANGE,
                                 Eservice::SOCIAL_CATEGORY_CHANGE,

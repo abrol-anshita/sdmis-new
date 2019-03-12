@@ -158,11 +158,18 @@ class StudentEservice extends BaseStudentEservice
                         if ($eserviceId == Eservice::CHANGE_SUBJECT) {
                             StudentSubject::updateResultForChange($val->previous_details, $studentId);
                         }
+                        
                         if ($eserviceId == Eservice::CHANGE_BLOCK) {
                             Student::changeStudentData($studentId, [
                                 'eserviceId' => $eserviceId,
                                 'updatedDetails' => $val->updated_details
                             ]);
+                        }
+                        
+                        if(in_array($eserviceId, [Eservice::GENDER_CHANGE, Eservice::RELIGION_CHANGE])){
+                            $temp['eserviceId'] = $eserviceId;
+                            $temp['updatedDetails'] = $val->updated_details;
+                            self::autoApproveEservices($studentId, $temp);
                         }
                         self::sendReceiptEmail($studentEserviceId, $eserviceId);
                     }
@@ -735,5 +742,23 @@ class StudentEservice extends BaseStudentEservice
                  
     }
     
+    public function autoApproveEservices($studentId, $params){
+        
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    //'selectCols' => ['id', 'guid']
+        ]);
+   
+        if ($params['eserviceId'] == \common\models\Eservice::GENDER_CHANGE) {
+            $studentModel->gender = $params['updatedDetails'];
+            $studentModel->save();
+        }
+        
+        if ($params['eserviceId'] == \common\models\Eservice::RELIGION_CHANGE) {
+            $studentModel->religion_id = $params['updatedDetails'];
+            $studentModel->save();
+        }
+        
+    }
     
 }
