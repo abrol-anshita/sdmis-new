@@ -14,6 +14,7 @@ use common\models\StudentExamSubject;
 use common\models\ExamBlockDate;
 use common\models\AcademicYear;
 use common\models\caching\ModelCache;
+use common\models\Eservice;
 
 /**
  * Trait contains all the functions to migrate student from 10th to 12th.
@@ -210,10 +211,39 @@ trait MigrateStudentTrait
     public function actionChangeDetails()
     {
         $result = Student::isChangeAllowed($this->studentId);
-        if($result['status'] === false || !empty($result['message'])){
-            throw new \components\exceptions\AppException($result['message']);
+        $resultChangeStream = Student::isStreamChangeAllowed($this->studentId);
+        if($result['status'] == false && $resultChangeStream['status'] == false){
+            throw new \components\exceptions\AppException('You are not allowed to change your details');
+        }
+        $changeList = [];
+        if($result['status'] == true){
+            $changeList[Eservice::CHANGE_BLOCK] = 'Change Block';
+        }
+        if($resultChangeStream['status'] == true){
+            $changeList[Eservice::CHANGE_STREAM] = 'Change Stream';
+        }
+        $model = new \frontend\models\ChangeDetailsForm;
+        if(Yii::$app->request->isPost){
+            $postData = Yii::$app->request->post();
+            $model->load($postData);
+            if($model->change_attribute == Eservice::CHANGE_BLOCK){
+                return $this->redirect(['/home/change-block']);
+            }
+            if($model->change_attribute == Eservice::CHANGE_STREAM){
+                return $this->redirect(['/home/change-stream']);
+            }
         }
         
+        return $this->render('change-details/index', [
+            'model' => $model, 
+            'changeList' => $changeList,
+            'streamCode' => $this->_studentModel->stream_code,
+            'courseCode' => $this->_studentModel->course_code
+        ]);
+    }
+    
+    public function actionChangeBlock()
+    {
         $studentModel = Student::findById($this->studentId, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
@@ -225,8 +255,24 @@ trait MigrateStudentTrait
             return $this->redirect(['/home/dashboard']);
         }
         
-        $studentFee = StudentFee::calculateChangeDetailsFee($this->studentId);
-        return $this->render('change-details',[
+        $studentFee = StudentFee::calculateChangeDetailsFee($this->studentId, [
+            'eserviceType' => \common\models\Eservice::CHANGE_BLOCK
+        ]);
+        return $this->render('change-details/_view-change-details',[
+            'model' => $this->_studentModel,
+            'studentFee' => $studentFee,
+        ]);
+    }
+    
+    public function actionChangeStream()
+    {
+        $studentModel = Student::findById($this->studentId, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        $studentFee = StudentFee::calculateChangeDetailsFee($this->studentId, [
+            'eserviceType' => \common\models\Eservice::CHANGE_STREAM
+        ]);
+        return $this->render('change-details/_view-change-details',[
             'model' => $this->_studentModel,
             'studentFee' => $studentFee,
         ]);

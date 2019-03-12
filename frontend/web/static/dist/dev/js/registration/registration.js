@@ -85,16 +85,16 @@ var RegistrationController = (function ($) {
                 var elem = $(this);
                 bootbox.confirm({
                     title: "Confirm",
-                    message: 'Are you sure you want to change from Stream 1 Block 1 to Stream 1 Block 2 (Oct 2019) ?',
+                    message: 'Are you sure you want to change your application form Details ?',
                     className: "modal__wrapperV2",
                     buttons: {
                         confirm: {
                             label: 'Yes',
-                            className: 'button blue small'
+                            className: 'btn btn-info white--color btn-sm'
                         },
                         cancel: {
                             label: 'Cancel',
-                            className: 'button grey small'
+                            className: 'btn btn-danger white--color btn-sm'
                         }
                     },
                     callback: function (result) {
@@ -103,6 +103,18 @@ var RegistrationController = (function ($) {
                         }
                     }
                 });
+            });
+            
+            $('#streamDetail').addClass('d-none');
+            $('#changedetailsform-change_attribute').on('change', function(){
+                var elem = $(this);
+                if(elem.val() != 33){
+                    $('#streamDetail').addClass('d-none');
+                    $('#changedetailsform-stream_code').val('');
+                    $('#changedetailsform-stream_code').trigger('chosen:updated');
+                }else{
+                    $('#streamDetail').removeClass('d-none');
+                }
             });
         },
         otpClock: function(){

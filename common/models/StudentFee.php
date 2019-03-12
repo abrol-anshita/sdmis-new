@@ -1305,7 +1305,7 @@ class StudentFee extends BaseStudentFee
                 $previousDetails .= ','.$studentModel->reference_no;
             }
             $temp = array();
-            $temp['eservice_id'] = \common\models\Eservice::CHANGE_BLOCK;
+            $temp['eservice_id'] = $params['eserviceType'];
             $temp['student_id'] = $studentModel->id;
             $temp['previous_details'] = $previousDetails;
             $temp['updated_details'] = (string)\common\models\Block::STREAM_1BLOCK_2_CODE;

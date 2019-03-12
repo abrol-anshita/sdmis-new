@@ -2185,6 +2185,28 @@ class Student extends BaseStudent implements IdentityInterface
         }
         return $data;
     }
+    
+    public static function isStreamChangeAllowed($studentId)
+    {
+        $studentModel = self::findById($studentId);
+        $data = [
+            'status' => false,
+            'message' => '',
+        ];
+        if ($studentModel['existing_learner'] == Student::IS_EXISTING_LEARNER_YES) {
+            $data['message'] = 'You are not allowed to change stream.';
+        }
+        if (in_array($studentModel['application_status'], [
+                    Student::APPLICATION_STATUS_APPROVED,
+                    Student::APPLICATION_STATUS_REJECTED,
+                    Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+            $data['message'] = 'You are not allowed to change stream.';
+        }
+        if ($data['status'] == false && empty($data['message'])) {
+            $data['status'] = true;
+        }
+        return $data;
+    }
 
     public static function changeStudentData($studentId, $params = [])
     {

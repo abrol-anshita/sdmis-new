@@ -130,4 +130,39 @@ class Stream extends BaseStream
             return 'D';
         }
     }
+    
+    public static function getActiveStreams($params = [])
+    {
+        $blockDates = BlockDate::find()
+                ->where(['>=','academic_year_code', AcademicYear::ACADEMIC_YEAR_2018])
+                ->all();
+        if(empty($blockDates)){
+            return [];
+        }
+        $streamList = [];
+        foreach ($blockDates as $key => $blockDate) {
+            $currentDate = time();
+            $startDate = strtotime($blockDate['start_date']);
+            $endDate = strtotime($blockDate['extension_date']);
+            if($endDate < $currentDate || $startDate > $currentDate){
+                continue;
+            }
+            $streamList[$blockDate->stream_code] = $blockDate->streamCode->name;
+        }
+        foreach ($streamList as $code => $value) {
+            if ($params['streamCode'] == $code) {
+                unset($streamList[$code]);
+            }
+            if($params['courseCode'] == Course::SECONDARY){
+                unset($streamList[self::STREAM_4CODE]);
+            }
+            if($params['courseCode'] == Course::SENIOR_SECONDARY){
+                unset($streamList[self::STREAM_3CODE]);
+            }
+            if(!empty($streamList[$code]) && $code >= self::STREAM_3CODE){
+                $streamList[$code] = $streamList[$code]. ' (On-demand)';
+            }
+        }
+        return $streamList;
+    }
 }
