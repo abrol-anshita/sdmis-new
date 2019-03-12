@@ -170,7 +170,7 @@ class EserviceController extends AppController
     private  function _checkMaximumSubjectValidation($mainSubjectsCount, $pendingRequestsCount) {
         $courseCode = Yii::$app->student->identity->course_code;
         if ((in_array(Yii::$app->student->identity->previous_qualification_id , array(\common\models\ListType::PREV_QUAL_X,\common\models\ListType::PREV_QUAL_XII,\common\models\ListType::PREV_QUAL_MORE_XII  )) && $courseCode == \common\models\Course::SECONDARY)
-            || (in_array($app->student->identity->previous_qualification_id, array(\common\models\ListType::PREV_QUAL_XII,\common\models\ListType::PREV_QUAL_MORE_XII))&& $courseCode == \common\models\Course::SENIOR_SECONDARY)
+            || (in_array(Yii::$app->student->identity->previous_qualification_id, array(\common\models\ListType::PREV_QUAL_XII,\common\models\ListType::PREV_QUAL_MORE_XII))&& $courseCode == \common\models\Course::SENIOR_SECONDARY)
         ) {
             $courseMaxSubjects = \common\models\Course::getCoursePartAdmissionMaxSubjects($courseCode);
         } else if(Yii::$app->student->identity->part_admission == \common\models\ListType::PART_ADMISSION_YES) {
