@@ -158,11 +158,18 @@ class StudentEservice extends BaseStudentEservice
                         if ($eserviceId == Eservice::CHANGE_SUBJECT) {
                             StudentSubject::updateResultForChange($val->previous_details, $studentId);
                         }
+                        
                         if ($eserviceId == Eservice::CHANGE_BLOCK) {
                             Student::changeStudentData($studentId, [
                                 'eserviceId' => $eserviceId,
                                 'updatedDetails' => $val->updated_details
                             ]);
+                        }
+                        
+                        if(in_array($eserviceId, [Eservice::GENDER_CHANGE, Eservice::RELIGION_CHANGE])){
+                            $temp['eserviceId'] = $eserviceId;
+                            $temp['updatedDetails'] = $val->updated_details;
+                            self::autoApproveEservices($studentId, $temp);
                         }
                         self::sendReceiptEmail($studentEserviceId, $eserviceId);
                     }
@@ -677,10 +684,10 @@ class StudentEservice extends BaseStudentEservice
         
         $studentModel = \common\models\Student::findById($studentId, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-                    'selectCols' => array('id', 'previous_qualification_id','part_admission', 'course_code', 'previous_board')
+                    'selectCols' => array('id', 'previous_qualification_id','part_admission', 'course_code', 'previous_board', 'previous_qualification_status')
         ]);
-        if (($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_X && $studentModel->course_code == \common\models\Course::SECONDARY)
-                   || ($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_XII && $studentModel->course_code == \common\models\Course::SENIOR_SECONDARY)
+        if (($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_X && $studentModel->course_code == \common\models\Course::SECONDARY && $studentModel->previous_qualification_status == Student::PREVIOS_QUAL_STATUS_PASS)
+                   || ($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_XII && $studentModel->course_code == \common\models\Course::SENIOR_SECONDARY && $studentModel->previous_qualification_status == Student::PREVIOS_QUAL_STATUS_PASS)
                    || ($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_MORE_XII)) {
             $courseMaxSubjects = \common\models\Course::getCoursePartAdmissionMaxSubjects($studentModel->course_code);
         } else if($studentModel->part_admission == \common\models\ListType::PART_ADMISSION_YES) {
@@ -735,5 +742,23 @@ class StudentEservice extends BaseStudentEservice
                  
     }
     
+    public function autoApproveEservices($studentId, $params){
+        
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    //'selectCols' => ['id', 'guid']
+        ]);
+   
+        if ($params['eserviceId'] == \common\models\Eservice::GENDER_CHANGE) {
+            $studentModel->gender = $params['updatedDetails'];
+            $studentModel->save();
+        }
+        
+        if ($params['eserviceId'] == \common\models\Eservice::RELIGION_CHANGE) {
+            $studentModel->religion_id = $params['updatedDetails'];
+            $studentModel->save();
+        }
+        
+    }
     
 }
