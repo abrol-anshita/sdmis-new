@@ -638,8 +638,10 @@
     &-action {
         width: calc(50% - 5px);
         text-align: center;
-        background: #f58700 none repeat scroll 0 0;
-        margin: 10px 5px 0px 5px !important;
+        background: #fb4d66 none repeat scroll 0 0;
+        margin: 10px 0px 0px 0px !important;
+        @include flexbox();
+        @include align-items(center);
         @media #{$media-ipadPortrait} {
             width: calc(100% / 2 - 11px);
         }
@@ -649,12 +651,13 @@
         }
         a {
             @include padding(15 0);
-            background: #5bbfeb none repeat scroll 0 0;
+            background: #fb4d66 none repeat scroll 0 0;
             display: block;
             color: $zblack;
             font-weight: bold;
             @include transition(all 0.3s ease-in-out);
             position: relative;
+            width: $viewportSize;
             &:hover, &:focus {
                 background: $blue none repeat scroll 1 0;
                 @include transition(all 0.3s ease-in-out);

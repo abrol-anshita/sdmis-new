@@ -97,11 +97,11 @@ $params = $encrypt->getData();
                 width: 122px;
                 height: 130px;
                 overflow:hidden;
-                -webkit-object-fit: cover;
-                -moz-object-fit: cover;
-                -o-object-fit: cover;
-                -ms-object-fit: cover;
-                object-fit: cover;  
+                -webkit-object-fit: contain;
+                -moz-object-fit: contain;
+                -o-object-fit: contain;
+                -ms-object-fit: contain;
+                object-fit: contain;  
             }
             img.sign {
                 width: 50px;
