@@ -47,7 +47,7 @@ $this->title = 'Hall Ticket';
                 <p>Enter the 12 digit roll number and select hall ticket type then click submit to get the hall ticket.</p> 
             </div>
             <div class="check__element-content-note">
-                <p>Note: Dear learner, your hall ticket will be downloaded only if you have paid exam fee for April 2019 public examination and if your photograph is available with NIOS. In case your hall ticket is not generated due to missing photo, kindly contact your Regional Centre immediately..</p> 
+                <p>Note: Dear learner, your hall ticket will be downloaded only if you have paid exam fee for April 2019 public examination and if your photograph is available with NIOS. In case your hall ticket is not generated due to missing photo, kindly contact your Regional Centre immediately.</p> 
             </div>
         </div>
         <p class="note--msg"><strong class="d-block">Note:</strong> National Institute of Open Schooling is not responsible for any inadvertent error that may have crept in the information being published on NET. The
