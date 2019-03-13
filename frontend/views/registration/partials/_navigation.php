@@ -28,7 +28,7 @@ use common\models\Student;
                                                 <?php $blockName = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode) : '';  ?>
                                                 <li>
                                                     <a href="#"> 
-                                                        Stream 1 (Block 1)
+                                                        Stream 1 (Block 1 Closed) 
                                                     </a>
                                                 </li>
                                                 <li>
@@ -130,7 +130,7 @@ use common\models\Student;
                                         </a>
                                         <ul class="sub-sub-menu"> 
                                             <li class="">
-                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheet_all_over_india_april_2019.pdf" target="_blank"> 
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet-2019(Aprtil-May)revised.pdf" target="_blank"> 
                                                     Date Sheet
                                                 </a> 
                                             </li>
