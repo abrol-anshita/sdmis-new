@@ -2227,6 +2227,19 @@ class Student extends BaseStudent implements IdentityInterface
                 self::generateReferenceNumber($studentId);
             }
         }
+        
+        if ($params['eserviceId'] == Eservice::CHANGE_STREAM) {
+            $studentModel->stream_code = $params['updatedDetails'];
+            $blockCode = \common\models\Block::getActiveBlock($studentModel->stream_code);
+            if(!empty($blockCode)){
+                $studentModel->block_code = $blockCode;
+            }
+            if ($studentModel->pay_status == self::PAY_STATUS_PAID) {
+                $studentModel->reference_no = NULL;
+            }
+
+            $studentModel->save(true);
+        }
     }
 
     public static function getSpecialCategory($studentModel)
