@@ -37,7 +37,7 @@ class SearchController extends AppController
                     }
                 }
                 if (!\components\Helper::isUrlExist($studentPhoto)) {
-                    $this->setErrorMessage("Dear learner, your hall ticket will be downloaded only if you have paid exam fee for April 2019 public examination and if your photograph is available with NIOS. In case your hall ticket is not generated due to missing photo, kindly contact your Regional Centre immediately.");
+                    $this->setErrorMessage("Dear learner, your photograph is not available with NIOS, hence your Hall Ticket will not be generated. kindly contact your Regional Centre immediately.");
                     return $this->refresh();
                 }
                 if (!empty($studentHallTicket)) {

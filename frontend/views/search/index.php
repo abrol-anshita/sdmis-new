@@ -36,15 +36,18 @@ $this->title = 'Hall Ticket';
                         'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                     ->dropDownList([
-                        frontend\models\HallTicketForm::TYPE_THEORY => 'Hall Ticket for Theory Examination',
                         frontend\models\HallTicketForm::TYPE_PRACTICAL => 'Hall Ticket for Practical Examination',
-                            ], ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select']
+                        frontend\models\HallTicketForm::TYPE_THEORY => 'Hall Ticket for Theory Examination',
+                            ], ['class' => 'chzn-search chznSearchSingle']
                     )->label('<span class="is__form__label--title">Hall Ticket Type</span>');
             ?>
 
             <?= Html::submitButton('Submit', ['class' => 'button blue button--small button--block button--radius', 'name' => 'search-button']) ?>
             <div class="check__element-content-note">
                 <p>Enter the 12 digit roll number and select hall ticket type then click submit to get the hall ticket.</p> 
+            </div>
+            <div class="check__element-content-note">
+                <p>Note: Dear learner, your hall ticket will be downloaded only if you have paid exam fee for April 2019 public examination and if your photograph is available with NIOS. In case your hall ticket is not generated due to missing photo, kindly contact your Regional Centre immediately..</p> 
             </div>
         </div>
         <p class="note--msg"><strong class="d-block">Note:</strong> National Institute of Open Schooling is not responsible for any inadvertent error that may have crept in the information being published on NET. The
