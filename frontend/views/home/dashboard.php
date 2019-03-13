@@ -155,9 +155,6 @@ $this->title = 'Dashboard'
                                                 <?php if(in_array($studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]) && \common\models\Student::checkUnpaidShortFee($studentModel->id) && !empty($icardFlag)): ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/registration/id-card'])?>" target="_blank">I Card</a></li>
                                                 <?php endif;  ?>
-                                                <?php if(Student::isHallTicketEligible($studentModel->id)): ?>
-                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/registration/hall-ticket'])?>" target="_blank">Hall Ticket (On Demand)</a></li>
-                                                <?php endif;  ?>
 <!--                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/student-eservices'])?>">My E-Service Requests</a></li>-->
                                             </ul>
 <!--                                            <a class="counters__wrapper__main--tile__action--item" href="javascript:;"><span class="fa fa-eye"></span>View All</a>-->
@@ -172,6 +169,7 @@ $this->title = 'Dashboard'
                                             </div>
                                             <div class="counters__wrapper__main--tile__action">
                                                 <ul>
+                                                    <li><a href="<?= Url::toRoute(['/search']) ?>" target="_blank"><strong>Hall Ticket(Practical Exam)<span class="new--highlighterV2">New</span></strong></a></li>
                                                     <?php $examFeeStatusPaid = StudentFee::checkStudentFeeStatus([
                                                                 'studentId' => $studentModel->id,
                                                                 'module' => StudentFee::MODULE_EXAM_FEE
@@ -181,14 +179,14 @@ $this->title = 'Dashboard'
                                                     <?php endif;?>
                                                     <?php if(StudentExamSubject::hasPaymentAccess($studentModel->id) 
                                                             && StudentExamSubject::checkExamSubjects($studentModel->id)): ?>
-                                                        <li><a href="<?= Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid])?>"><strong>Pay Exam Fee<span class="new--highlighterV2">New</span></strong></a></li>
+                                                        <!--<li><a href="<?php //echo Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid])?>"><strong>Pay Exam Fee<span class="new--highlighterV2">New</span></strong></a></li>-->
                                                     <?php endif; ?>
                                                         <?php if(common\models\StudentRecheckSubject::checkResult($studentModel->enrollment_no)): ?>
                                                         <!--<li><a href="<?php // echo Url::toRoute(['/home/view-recheck-fee', 'guid' => $studentModel->guid])?>"><strong>Recheck/Revaluation<span class="new--highlighterV2">New</span></strong></a></li>-->
                                                     <?php endif; ?>
                                                     <?php if(common\models\StudentRecheckSubject::checkResult($studentModel->enrollment_no) 
                                                             && Student::isTmaEligible($studentModel->id)): ?>
-                                                        <li><a href="<?= Url::toRoute(['/home/pay-tma-fee', 'guid' => $studentModel->guid])?>"><strong>Apply for TMA<span class="new--highlighterV2">New</span></strong></a></li>
+                                                        <!--<li><a href="<?php //echo Url::toRoute(['/home/pay-tma-fee', 'guid' => $studentModel->guid])?>"><strong>Apply for TMA<span class="new--highlighterV2">New</span></strong></a></li>-->
                                                     <?php endif; ?>
                                                 </ul>
                                             </div>
@@ -204,6 +202,9 @@ $this->title = 'Dashboard'
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/registration/exam-dates']) ?>"><span class="fa fa-link"></span>Confirm Dates / Re-Book Seats</a></li> 
+                                                <?php if(Student::isHallTicketEligible($studentModel->id)): ?>
+                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/registration/hall-ticket'])?>" target="_blank"><span class="fa fa-link"></span>Hall Ticket (On Demand)</a></li>
+                                                <?php endif;  ?>
                                             </ul>
                                         </div>
                                     </div>
