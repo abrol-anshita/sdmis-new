@@ -1300,7 +1300,7 @@ class StudentFee extends BaseStudentFee
             $model->stream_code = $studentModel->stream_code;
             $model->module = self::MODULE_E_SERVICES;
             $model->total_fee = $list['totalFees'];
-            $previousDetails = $studentModel->academic_year_code.','.$studentModel->block_code.','.$studentModel->course_code;
+            $previousDetails = $studentModel->academic_year_code.','. $studentModel->stream_code .','.$studentModel->block_code.','.$studentModel->course_code;
             if(!empty($studentModel->reference_no)){
                 $previousDetails .= ','.$studentModel->reference_no;
             }
@@ -1308,7 +1308,7 @@ class StudentFee extends BaseStudentFee
             $temp['eservice_id'] = $params['eserviceType'];
             $temp['student_id'] = $studentModel->id;
             $temp['previous_details'] = $previousDetails;
-            $temp['updated_details'] = (string)\common\models\Block::STREAM_1BLOCK_2_CODE;
+            $temp['updated_details'] = (string)$params['updated_details'];
             $studentEservices[] = $temp;
             $model->other_details = json_encode($studentEservices);
             if ($model->save()) {
