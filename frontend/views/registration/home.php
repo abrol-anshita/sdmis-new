@@ -24,13 +24,13 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
     <div class="container">
         <div class="row">
             <div class="col-12">
-                <div class="marquee__wrapper">
-                    <div class="marquee__wrapper-content full--width">
-                        <marquee onMouseOver="this.stop()" onMouseOut="this.start()"><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet-2019(Aprtil-May)revised.pdf" target="_blank">Date Sheet for Secondary (Class-X)/SR. Secondary (Class-XII) Examinations, March-April - 2019</a></marquee>
-                    </div> 
-                </div>
 <!--                <div class="marquee__wrapper">
-                    <div class="marquee__wrapper-content">
+                    <div class="marquee__wrapper-content full--width">
+                        <marquee onMouseOver="this.stop()" onMouseOut="this.start()"><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet-2019(Aprtil-May)revised.pdf" target="_blank">Date Sheet for Secondary/SR.Secondary Examinations, March-April-2019</a></marquee>
+                    </div> 
+                </div>-->
+                <div class="marquee__wrapper">
+<!--                    <div class="marquee__wrapper-content">
                         <marquee onMouseOver="this.stop()" onMouseOut="this.start()"><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/all-india-datesheet-october-2018.pdf" target="_blank">Date Sheet for Secondary (Class-X)/Sr. Secondary (Class-XII) Examinations, October-November - 2018</a></marquee>
                                                             </div> 
                     <div class="marquee__wrapper-action">
@@ -38,14 +38,15 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                     </div>
                     <div class="marquee__wrapper-action">
                         <a href="http://voc.nios.ac.in/search" target="_blank">Voc. Hall Ticket</a>  
+                    </div>-->
+                    
+                    <div class="marquee__wrapper-action">
+                        <a href="<?= Url::toRoute(['/search'])?>" target="_blank">Public Exam Hall Ticket March-May-2019<br> &nbsp;</a> 
                     </div>
                     <div class="marquee__wrapper-action">
-                        <a href="/registration/exam-center-seats" target="_blank">Seat Availability (On-demand)</a> 
+                        <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet-2019(Aprtil-May)revised.pdf" target="_blank">Date Sheet for Secondary/SR.Secondary Examinations, March-May-2019</a> 
                     </div>
-                    <div class="marquee__wrapper-action">
-                        <a href="/registration/locate-study-center" target="_blank">Locate AI (Study Centres)</a> 
-                    </div>
-                </div>-->
+                </div>
                 
                 <!-- Main Menu Begin -->
                 <!-- Begin Navigation section -->
