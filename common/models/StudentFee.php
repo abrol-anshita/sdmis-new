@@ -11,8 +11,6 @@ use common\models\FeeDetail;
 
 class StudentFee extends BaseStudentFee
 {
-
-    const MODULE_ADMISSION = 'ADMISSION';
     const MODULE_REGISTRATION = 'REGISTRATION';
     const MODULE_SHORT_FEE = 'SHORT_FEE';
     const MODULE_E_SERVICES = 'E_SERVICES';
@@ -1273,6 +1271,10 @@ class StudentFee extends BaseStudentFee
         $studentModel = Student::findById($studentId, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
+        
+        $studentFeeModel = self::findByStudentId($studentId, [
+                    'module' => self::MODULE_REGISTRATION
+        ]);
 
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No Student Found with the given Id', 404);
@@ -1307,6 +1309,11 @@ class StudentFee extends BaseStudentFee
             $temp = array();
             $temp['eservice_id'] = $params['eserviceType'];
             $temp['student_id'] = $studentModel->id;
+            $temp['pay_status'] = $studentModel->pay_status;
+            $temp['total_fee'] = 0;
+            if(!empty($studentFeeModel)){
+                $temp['total_fee'] = $studentFeeModel['total_fee'];
+            }
             $temp['previous_details'] = $previousDetails;
             $temp['updated_details'] = (string)$params['updated_details'];
             $studentEservices[] = $temp;

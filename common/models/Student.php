@@ -2231,6 +2231,7 @@ class Student extends BaseStudent implements IdentityInterface
         
         if ($params['eserviceId'] == Eservice::CHANGE_STREAM) {
             $streamCode = $studentModel->stream_code;
+            $payStatus = $studentModel->pay_status;
             $studentModel->stream_code = $params['updatedDetails'];
             $blockCode = \common\models\Block::getActiveBlock($studentModel->stream_code);
             if(!empty($blockCode)){
@@ -2278,6 +2279,16 @@ class Student extends BaseStudent implements IdentityInterface
             //Delete Exam Center
             if($streamCode >= Stream::STREAM_3CODE){
                 ExamOnDemand::deleteAll('student_id =:studentId', [':studentId' => $studentId]);
+            }
+            if($payStatus == self::PAY_STATUS_PAID){
+                $studentFeeModel = StudentFee::findByStudentId($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'module' => StudentFee::MODULE_REGISTRATION
+                ]);
+                if(!empty($studentFeeModel) && $studentFeeModel->status == StudentFee::STATUS_PAID){
+                    $studentFeeModel->status = 0;
+                    $studentFeeModel->save(true, ['status']);
+                }
             }
             $studentModel->save(true);
             return true;
