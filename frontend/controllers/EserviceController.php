@@ -7,6 +7,7 @@ use common\models\Eservice;
 use yii\helpers\ArrayHelper;
 use yii\web\UploadedFile;
 use common\models\caching\ModelCache;
+use common\models\StudentEservice;
 
 /**
  * Description of EServiceControoler
@@ -216,12 +217,21 @@ class EserviceController extends AppController
 
     public function actionDuplicateDocument($guid)
     {
+//       $params['studentFeeId'] = 718491;
+//       $params['studentId'] = 564084;
+//
+//       \common\models\StudentEservice::processAfterEServicePayment($params);exit;
         $eserviceModel = $this->_validateEservice($guid, [Eservice::IDENTITY_CARD,
             Eservice::PASS_CERTIFICATE,
             Eservice::MIGRATION_CERTIFICATE,
             Eservice::MARK_SHEET,
             Eservice::PROVISIONAL_CERTIFICATE,
         ]);
+        
+        $validity =  StudentEservice::checkDuplicateDocumentValidation(Yii::$app->student->identity->id, $eserviceModel['id'] );
+        if(!$validity){
+            throw new \components\exceptions\AppException('Not Allowed!!', 403);
+        }
         $model = new \frontend\models\DuplicateDocumentForm;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
             $postParams = Yii::$app->request->post();
@@ -451,10 +461,6 @@ class EserviceController extends AppController
     }
     
     public function actionOtherDetailsChange($guid){
-              $params['studentFeeId'] = 718489;
-      $params['studentId'] = 564081;
-    \common\models\StudentEservice::processAfterEServicePayment($params);exit;
-
         $eserviceModel = $this->_validateEservice($guid,[
                                 Eservice::PREV_QUALIFICATION_CHANGE,
                                 Eservice::SOCIAL_CATEGORY_CHANGE,
