@@ -2197,6 +2197,9 @@ class Student extends BaseStudent implements IdentityInterface
         if ($studentModel['existing_learner'] == Student::IS_EXISTING_LEARNER_YES) {
             $data['message'] = 'You are not allowed to change stream.';
         }
+        if (!empty($studentModel['enrollment_no'])) {
+            $data['message'] = 'You are not allowed to change stream.';
+        }
         if (in_array($studentModel['application_status'], [
                     Student::APPLICATION_STATUS_APPROVED,
                     Student::APPLICATION_STATUS_REJECTED,

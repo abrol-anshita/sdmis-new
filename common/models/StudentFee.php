@@ -510,7 +510,28 @@ class StudentFee extends BaseStudentFee
             $model->module = self::MODULE_REGISTRATION;
         }
         $model->total_fee = $feesData['totalFees'];
-
+        
+        $studentEservice = StudentEservice::findByStudentId($studentModel->id, [
+            'eserviceId' => Eservice::CHANGE_STREAM,
+            'orderBy' => ['id' => SORT_DESC]
+        ]);
+        if(!empty($studentEservice)){
+            $studentFeeModel = self::findById($studentEservice['student_fees_id'], [
+                'payStatus' => self::STATUS_PAID
+            ]);
+            if(!empty($studentFeeModel) && !empty($studentFeeModel['other_details'])){
+                $otherDetails = \yii\helpers\Json::decode($studentFeeModel['other_details']);
+                $otherDetails = array_pop($otherDetails);
+                if($otherDetails['pay_status'] == self::STATUS_PAID){
+                    if($otherDetails['total_fee'] < $feesData['totalFees']){
+                        $model->total_fee = $feesData['totalFees'] - $otherDetails['total_fee'];
+                    }else{
+                        $model->status = self::STATUS_PAID;
+                    }
+                }
+            }
+        }
+        
         if ($model->save()) {
             $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
@@ -531,6 +552,13 @@ class StudentFee extends BaseStudentFee
                     $feeDetailsModel->no_of_unit = $value[2];
                     $feeDetailsModel->save();
                 }
+            }
+            if($model->status == self::STATUS_PAID){
+                \common\models\Student::processAfterRegistrationPayment([
+                    'studentId' => $studentModel->id, 
+                    'studentFeeId' => $model->id
+                ]);
+                \common\models\Student::generateReferenceNumber($studentModel->id);
             }
             return true;
         }
