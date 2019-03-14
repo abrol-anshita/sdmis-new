@@ -2206,6 +2206,13 @@ class Student extends BaseStudent implements IdentityInterface
                     Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
             $data['message'] = 'You are not allowed to change stream.';
         }
+        $isAppliedForStreamChange = StudentEservice::findByStudentId($studentId, [
+            'eserviceId' => Eservice::CHANGE_STREAM,
+            'existOnly' => true
+        ]);
+        if($isAppliedForStreamChange){
+            $data['message'] = 'You are not allowed to change stream.';
+        }
         if ($data['status'] == false && empty($data['message'])) {
             $data['status'] = true;
         }
