@@ -19,6 +19,8 @@ class PcpCalendarForm extends \yii\base\Model
     public $guid;
     public $pcp_batch_id;
     public $date;
+    public $from_date;
+    public $to_date;
     public $start_time;
     public $end_time;
     public $tutor_name;
@@ -33,9 +35,9 @@ class PcpCalendarForm extends \yii\base\Model
     public function rules()
     {
         return [
-            [['date', 'start_time', 'end_time', 'tutor_name'], 'required'],
+            [['from_date', 'start_time', 'end_time', 'tutor_name'], 'required'],
             [['pcp_batch_id', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
-            [['date'], 'safe'],
+            [['date', 'from_date', 'to_date'], 'safe'],
             [['start_time', 'end_time'], 'string', 'max' => 10],
             [['tutor_name'], 'string', 'max' => 255],
         ];
@@ -46,20 +48,23 @@ class PcpCalendarForm extends \yii\base\Model
         $transaction = \Yii::$app->db->beginTransaction();
         try {
             
-            $dates = explode(',', $this->date);
-            foreach ($dates as $date) {
+            $fromDate = $this->from_date;
+            $toDate = !empty($this->to_date) ? $this->to_date : $this->from_date;
+            while (strtotime($fromDate) <= strtotime($toDate)) {
                 
                 $model = new PcpCalendar;
                 $model->loadDefaultValues(TRUE);            
 
                 $model->setAttributes($this->attributes);
-                $model->date = date('Y-m-d', strtotime($date));
+                $model->date = date("Y-m-d", strtotime($fromDate));
                 $attributes = $this->getAttributes();
-                
+             
                 $updateAttrs = array_keys($attributes);
                 if (!$model->save(TRUE, $updateAttrs)) {
                     return FALSE;
                 }
+                
+                $fromDate = date("Y-m-d", strtotime("+1 day", strtotime($fromDate)));
             }
 
             $transaction->commit();
