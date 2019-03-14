@@ -99,7 +99,18 @@ class StudentSubject extends BaseStudentSubject
         if(isset($params['notResultBlocked'])){
             $modelAQ->andWhere($tableName . '.result!=:notResultBlocked', [':notResultBlocked' => self::IS_BLOCKED]);
         }
-
+        
+        if(isset($params['resultDeclared'])){
+            $modelAQ->andWhere($tableName . '.result =:pass OR '.$tableName . '.result =:fail', [':pass' => self::IS_RESULT_PASS, ':fail' => self::IS_FAILED]);
+        }
+        
+        if(isset($params['resultStatus'])){
+            $modelAQ->andWhere($tableName . '.result =:resultStatus', [':resultStatus' => $params['resultStatus']]);
+        }
+        
+        if(isset($params['tocStatus'])){
+            $modelAQ->andWhere($tableName . '.transfer_of_credit_status =:tocStatus', [':tocStatus' => $params['tocStatus']]);
+        }
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 

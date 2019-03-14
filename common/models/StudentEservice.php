@@ -5,6 +5,7 @@ namespace common\models;
 use Yii;
 use common\models\base\StudentEservice as BaseStudentEservice;
 use common\models\caching\ModelCache;
+use common\models\Eservice;
 
 class StudentEservice extends BaseStudentEservice
 {
@@ -142,7 +143,7 @@ class StudentEservice extends BaseStudentEservice
                     $model->created_by = $studentId;
                     $model->modified_by = $studentId;
                     $model->status = $status;
-                    if (in_array($eserviceId, [Eservice::CHANGE_BLOCK, Eservice::CHANGE_STREAM])) {
+                    if (in_array($eserviceId , Eservice::autoApprovedEservices())) {
                         $model->status = self::STATUS_APPROVED;
                     }
                     if ($model->save()) {
@@ -166,9 +167,9 @@ class StudentEservice extends BaseStudentEservice
                             ]);
                         }
                         
-                        if(in_array($eserviceId, [Eservice::GENDER_CHANGE, Eservice::RELIGION_CHANGE])){
+                        if(in_array($eserviceId, Eservice::autoApprovedEservices())){
                             $temp['eserviceId'] = $eserviceId;
-                            $temp['updatedDetails'] = $val->updated_details;
+                            $temp['updatedDetails'] = isset($val->updated_details) ? $val->updated_details : '';
                             self::autoApproveEservices($studentId, $temp);
                         }
                         self::sendReceiptEmail($studentEserviceId, $eserviceId);
@@ -749,16 +750,72 @@ class StudentEservice extends BaseStudentEservice
                     //'selectCols' => ['id', 'guid']
         ]);
    
-        if ($params['eserviceId'] == \common\models\Eservice::GENDER_CHANGE) {
+        if ($params['eserviceId'] == Eservice::GENDER_CHANGE) {
             $studentModel->gender = $params['updatedDetails'];
             $studentModel->save();
         }
         
-        if ($params['eserviceId'] == \common\models\Eservice::RELIGION_CHANGE) {
+        if ($params['eserviceId'] == Eservice::RELIGION_CHANGE) {
             $studentModel->religion_id = $params['updatedDetails'];
             $studentModel->save();
         }
         
+        if($params['eserviceId'] == Eservice::ADD_SUBJECT ){
+            self::addSubjects($params['updatedDetails'], $studentId);
+        }
+        
     }
+    
+    public static function checkDuplicateDocumentValidation($studentId, $eserviceId){
+        if($eserviceId == Eservice::MARK_SHEET){
+            $subjectParams = [
+                'orderBy' => ['student_subject.subject_code' => SORT_ASC],
+                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+                'notToc' => 1,
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                'countOnly' => TRUE,
+                'resultDeclared' => TRUE
+            ];
+            $studentSubjects = StudentSubject::findByStudentId($studentId, $subjectParams);
+            if($studentSubjects >= 1){
+                return true;
+            }
+            else{
+                return false;
+            }
+        }
+        
+        if($eserviceId == Eservice::PASS_CERTIFICATE){
+            $subjectParams = [
+                'orderBy' => ['student_subject.subject_code' => SORT_ASC],
+                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+                'notToc' => 1,
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                'countOnly' => TRUE,
+                'resultStatus' => StudentSubject::IS_RESULT_PASS
+            ];
+            $studentSubjects = StudentSubject::findByStudentId($studentId, $subjectParams);
+            
+            $subjectParams = [
+                'orderBy' => ['student_subject.subject_code' => SORT_ASC],
+                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+                'notToc' => 1,
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                'countOnly' => TRUE,
+                'tocStatus' => StudentSubject::TOC_STATUS_APPROVED
+            ];
+            
+            $tocSubjects = StudentSubject::findByStudentId($studentId, $subjectParams);
+            
+            if($studentSubjects + $tocSubjects  >= 5){
+                return true;
+            }else{
+                return false;
+            }
+        }
+        return true;
+    }
+    
+  
     
 }

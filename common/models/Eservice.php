@@ -542,4 +542,15 @@ class Eservice extends BaseEservice {
         ];
     }
     
+    public static function autoApprovedEservices(){
+        return[
+            Eservice::CHANGE_BLOCK,
+            Eservice::CHANGE_STREAM,
+            Eservice::GENDER_CHANGE,
+            Eservice::ADD_SUBJECT,
+            Eservice::RELIGION_CHANGE,
+            Eservice::MARK_SHEET
+        ];
+    }
+    
 }
