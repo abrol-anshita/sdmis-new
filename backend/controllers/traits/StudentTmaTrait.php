@@ -73,4 +73,74 @@ trait StudentTmaTrait
         }
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
+    
+    public function actionBulkFreezeTma()
+    {
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['students']) || empty($postParams['students'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        foreach($postParams['students'] as $student){
+            $temp = json_decode($student);
+            print_r($temp);exit;
+        }
+        $status = Student::APPLICATION_STATUS_APPROVED;
+        if (isset($postParams['type']) && $postParams['type'] == 'provisionalConfirm') {
+            $status = Student::APPLICATION_STATUS_PROVISIONAL_APPROVED;
+        }
+
+        if (!Yii::$app->user->hasAdminRole()
+                && !Yii::$app->user->hasOnDemandMakerRole()
+                && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+
+        $messages = [];
+        foreach ($postParams['students'] as $studentId) {
+            
+            $studentModel = Student::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+            if ($studentModel == NULL) {
+                $messages[] = "Student ID -$studentId doesn't exist.";
+                continue;
+            }
+            
+            if (Yii::$app->user->hasOnDemandMakerRole() && \yii\helpers\ArrayHelper::isIn($studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE])) {
+                $messages[] = "Student :- $studentModel->name can not generate enrollment number due to invalid access.";
+                continue;
+            }
+
+            if (\common\models\StudentDocument::isRejectedDocument($studentModel->id)) {
+                $messages[] = "Student :- $studentModel->name cannot assign enrollment due to rejected documents.";
+                continue;
+            }
+            
+            if (Yii::$app->user->hasOnDemandMakerRole() && $studentModel->application_status !== Student::APPLICATION_STATUS_VERIFIED) {
+                $messages[] = "Student :- $studentModel->name cannot assign enrollment due to unverified admission.";
+                continue;
+            }
+            
+            if (\yii\helpers\ArrayHelper::isIn($studentModel->application_status, [Student::APPLICATION_STATUS_REJECTED, Student::APPLICATION_PERMANENTLY_REJECTED])) {
+                $messages[] = "Student :- $studentModel->name admission has been already rejected.";
+                continue;
+            } 
+
+            if (\yii\helpers\ArrayHelper::isIn($studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+                $messages[] = "Student :- $studentModel->name admission has been already approved.";
+                continue;
+            } 
+            
+            $transaction = \Yii::$app->db->beginTransaction();
+            try {
+                $studentModel->assignEnrollment($status);
+                $transaction->commit();
+            }
+            catch (\Exception $ex) {
+                $transaction->rollBack();
+                $messages[] = "Student :- $studentModel->name raised error:-" . $ex->getMessage();
+                continue;
+            } 
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1, 'failedMessages' => $messages]);
+    }
 }

@@ -11,6 +11,17 @@ $actionUrl = '';
 Yii::$app->session->set('summaryUrl', Url::current([], TRUE));
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 $this->registerJs('TmaController.createUpdate()');
+$this->registerJs('TmaController.listing();');
+$actionDropdown = '';
+$role = '';
+$actionDropdown = "<div class='cog-select'>"
+        . "<select class='chzn-select selectAction' data-role='$role'>"
+        . "<option value=''>Select Action</option>"
+        . "<option value='freeze'>Freeze Marks</option>"
+        . "</select>"
+        . "</div>"
+        . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
+
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 
@@ -35,7 +46,7 @@ $this->registerJs('TmaController.createUpdate()');
                                 ],
                                 'dataProvider' => $dataProvider,
                                 'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                                'layout' => "<div class='table--additionalOptions'><div class='select-section'>$actionDropdown</div></div><div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
                                 'filterSelector' => "input[name='ListTypeSearch[name]'],input[name='ListTypeSearch[type]']",
                                 'emptyTextOptions' => ['class' => 'empty text-center'],
                                 'pager' => [
@@ -46,7 +57,17 @@ $this->registerJs('TmaController.createUpdate()');
                                     [
                                         'class' => 'yii\grid\SerialColumn',
                                     ],
-                                      
+                                    [
+                                        'class' => 'yii\grid\CheckboxColumn',
+                                        'name' => 'id',
+                                        'checkboxOptions' => ['class' => 'checkboxMessages', 'label' => '<span></span>', 'labelOptions' => ['class' => 'custom-checkbox']],
+                                        'visible' => (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()),
+                                        'header' => Html::checkBox('id_all', false, [
+                                            'class' => 'select-on-check-all',
+                                            'label' => '<span></span>',
+                                            'labelOptions' => ['class' => 'custom-checkbox']
+                                        ]),
+                                    ],  
                                      
                                     [
                                         'attribute' => 'course_code',
