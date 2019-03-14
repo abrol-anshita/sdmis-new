@@ -2226,9 +2226,11 @@ class Student extends BaseStudent implements IdentityInterface
             if ($studentModel->pay_status == self::PAY_STATUS_PAID && empty($studentModel->reference_no)) {
                 self::generateReferenceNumber($studentId);
             }
+            return true;
         }
         
         if ($params['eserviceId'] == Eservice::CHANGE_STREAM) {
+            $streamCode = $studentModel->stream_code;
             $studentModel->stream_code = $params['updatedDetails'];
             $blockCode = \common\models\Block::getActiveBlock($studentModel->stream_code);
             if(!empty($blockCode)){
@@ -2237,8 +2239,48 @@ class Student extends BaseStudent implements IdentityInterface
             if ($studentModel->pay_status == self::PAY_STATUS_PAID) {
                 $studentModel->reference_no = NULL;
             }
-
+            //Subject Screen fields
+            $studentModel->is_toc = NULL;
+            $studentModel->previous_board = NULL;
+            $studentModel->previous_year_of_passing = NULL;
+            $studentModel->previous_roll_number = NULL;
+            
+            //Exam Center Screen fields
+            $studentModel->regional_code = NULL;
+            $studentModel->exam_center = NULL;
+            $studentModel->exam_center_country = NULL;
+            $studentModel->exam_center_state = NULL;
+            $studentModel->exam_center_district = NULL;
+            
+            //Study Center Screen fields
+            $studentModel->study_center_country = NULL;
+            $studentModel->study_center_state = NULL;
+            $studentModel->study_center_district = NULL;
+            
+            //Other Fields
+            $studentModel->form_step = 0;
+            $studentModel->application_status = self::APPLICATION_STATUS_PENDING;
+            $studentModel->pay_status = self::PAY_STATUS_UNPAID;
+            $studentModel->registration_date = NULL;
+            $studentModel->command_id = 0;
+            $studentModel->is_army_ward = 0;
+            $studentModel->is_special_category = 0;
+            
+            //Delete Subjects and Previous Subjects
+            StudentSubject::deleteAll('student_id =:studentId', [':studentId' => $studentId]);
+            StudentPreviousSubject::deleteAll('student_id =:studentId', [':studentId' => $studentId]);
+            
+            //Delete Study Center
+            if($streamCode <= Stream::STREAM_2CODE){
+                StudentStudyCenter::deleteAll('student_id =:studentId', [':studentId' => $studentId]);
+            }
+            
+            //Delete Exam Center
+            if($streamCode >= Stream::STREAM_3CODE){
+                ExamOnDemand::deleteAll('student_id =:studentId', [':studentId' => $studentId]);
+            }
             $studentModel->save(true);
+            return true;
         }
     }
 
