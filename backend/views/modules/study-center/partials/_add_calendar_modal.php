@@ -31,17 +31,42 @@ use yii\widgets\Pjax;
         <div class="modal-body">
             <div class="row">
                 <div class="col-md-12 col-xs-12">
-                    <div class="row">
-                        <div class="col-md-12 col-xs-12">
-                            <?=
-                            $form->field($model, 'date')->textInput([
-                                'autofocus' => false,
-                                'class' => 'form-control datePicker',
-                                'placeholder' => 'Date'
-                            ])->label(false)
-                            ?>
+                    <?php if(empty($model->id)): ?>
+                        <div class="row">
+                            <div class="col-md-6 col-xs-12">
+                                <?=
+                                $form->field($model, 'from_date')->textInput([
+                                    'autofocus' => false,
+                                    'class' => 'form-control from__date',
+                                    'placeholder' => 'From Date'
+                                ])->label(false)
+                                ?>
+                            </div>
+
+                            <div class="col-md-6 col-xs-12">
+                                <?=
+                                $form->field($model, 'to_date')->textInput([
+                                    'autofocus' => false,
+                                    'class' => 'form-control to__date',
+                                    'placeholder' => 'To Date'
+                                ])->label(false)
+                                ?>
+                            </div>
                         </div>
-                    </div>
+                    <?php else: ?>
+                        <div class="row">
+                            
+                            <div class="col-md-12 col-xs-12">
+                                <?=
+                                $form->field($model, 'date')->textInput([
+                                    'autofocus' => false,
+                                    'class' => 'form-control datePicker',
+                                    'placeholder' => 'Date'
+                                ])->label(false)
+                                ?>
+                            </div>
+                        </div>
+                    <?php endif; ?>
                     
                     <div class="row">
                         <div class="col-md-6 col-xs-12">
@@ -102,13 +127,7 @@ $(".timePicker").datetimepicker({
     
 ');
 if(empty($model->id)) {
-   $this->registerJs(' 
-    $(".datePicker").datepicker({
-        format: "dd-mm-yyyy",
-        autoclose: true,
-        multidate: true,
-        startDate: "01-10-2018"
-    });'); 
+   $this->registerJs('AcademicYearController.createUpdate();');
 }
 else {
     $this->registerJs(' 
