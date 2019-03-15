@@ -52,6 +52,9 @@ img.code {
 background:#CCC;
 size:portrait;
 }
+.adjust {
+    margin: 15px 0px;
+}
 }
 
 </style>
@@ -66,7 +69,7 @@ size:portrait;
         $icardFlag = true;
     }
 ?>
-<table width="100%"  cellspacing="0" cellpadding="0" style="width:211mm;">
+<table width="100%" class="adjust"  cellspacing="0" cellpadding="0" style="width:211mm;">
 <tr>
 <td align="left" valign="top" style="width:105mm">
 <table  cellspacing="0" cellpadding="0" style="width:105mm;">
@@ -333,6 +336,11 @@ size:portrait;
 </td>
 </tr>
 </table>
+<?php if(($key+1) % 3 == 0): ?>
+<div style="clear:both!important;"/></div>
+<div style="page-break-after:always"></div> 
+<div style="clear:both!important;"/> </div>
+<?php endif; ?>
 <br/>
 <?php endforeach; ?>
 </div>

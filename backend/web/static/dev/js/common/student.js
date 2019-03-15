@@ -749,19 +749,19 @@ var CommonStudentController = (function ($) {
                         mapForm.action = url;
 
                         var mapInput = document.createElement("input");
-                        mapInput.type = "text";
+                        mapInput.type = "hidden";
                         mapInput.name = "students";
                         mapInput.value = students;
                         mapForm.appendChild(mapInput);
                         var mapInput = document.createElement("input");
-                        mapInput.type = "text";
+                        mapInput.type = "hidden";
                         mapInput.name = "_csrf";
                         mapInput.value = yii.getCsrfToken();
                         mapForm.appendChild(mapInput);
 
                         document.body.appendChild(mapForm);
 
-                        map = window.open("", "Map", "status=0,title=0,height=600,width=800,scrollbars=1");
+                        map = window.open("", "Map", "status=0,title=0,height=800,width=1024,scrollbars=1");
                         
                         if (map) {
                             mapForm.submit();

@@ -26,7 +26,7 @@ if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Y
             . "<option value='provisionalConfirm'>Provisional Confirm Admission</option>"
             . "<option value='sendMessage'>Send Message</option>"
             . "<option value='sendEmail'>Send Email</option>"
-            . "<option value='buldIdCard'>Bulk I-Card</option>"
+            . "<option value='buldIdCard'>Bulk Id-Card</option>"
             . "</select>"
             . "</div>"
             . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
