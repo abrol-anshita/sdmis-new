@@ -14,6 +14,7 @@ use common\models\StudentExamSubject;
 use common\models\ExamBlockDate;
 use common\models\AcademicYear;
 use common\models\caching\ModelCache;
+use common\models\Eservice;
 
 /**
  * Trait contains all the functions to migrate student from 10th to 12th.
@@ -210,23 +211,78 @@ trait MigrateStudentTrait
     public function actionChangeDetails()
     {
         $result = Student::isChangeAllowed($this->studentId);
-        if($result['status'] === false || !empty($result['message'])){
-            throw new \components\exceptions\AppException($result['message']);
+        $resultChangeStream = Student::isStreamChangeAllowed($this->studentId);
+        if($result['status'] == false && $resultChangeStream['status'] == false){
+            throw new \components\exceptions\AppException('You are not allowed to change your details');
+        }
+        $changeList = [];
+        if($result['status'] == true){
+            $changeList[Eservice::CHANGE_BLOCK] = 'Change Block';
+        }
+        if($resultChangeStream['status'] == true){
+            $changeList[Eservice::CHANGE_STREAM] = 'Change Stream';
+        }
+        $model = new \frontend\models\ChangeDetailsForm;
+        if(Yii::$app->request->isPost){
+            $postData = Yii::$app->request->post();
+            $model->load($postData);
+            if($model->change_attribute == Eservice::CHANGE_BLOCK){
+                $blockCode = \common\models\Block::getActiveBlock($this->_studentModel->stream_code);
+                return $this->redirect(['/home/change-block', 'updated_details' => Yii::$app->security->hashData($blockCode, Yii::$app->params['hashKey'])]);
+            }
+            if($model->change_attribute == Eservice::CHANGE_STREAM){
+                return $this->redirect(['/home/change-stream', 'updated_details' => Yii::$app->security->hashData($model->stream_code, Yii::$app->params['hashKey'])]);
+            }
         }
         
+        return $this->render('change-details/index', [
+            'model' => $model, 
+            'changeList' => $changeList,
+            'streamCode' => $this->_studentModel->stream_code,
+            'courseCode' => $this->_studentModel->course_code
+        ]);
+    }
+    
+    public function actionChangeBlock($updated_details)
+    {
         $studentModel = Student::findById($this->studentId, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-        
+        $updated_details = Yii::$app->security->validateData($updated_details, Yii::$app->params['hashKey']);
+        if(empty($updated_details)){
+            throw new \components\exceptions\AppException('No details to be updated found');
+        }
         if($studentModel->pay_status == Student::PAY_STATUS_UNPAID){
-            $studentModel->block_code = \common\models\Block::STREAM_1BLOCK_2_CODE;
+            $studentModel->block_code = $updated_details;
             $studentModel->save(true, ['block_code']);
             $this->setSuccessMessage('Your application has been successfully moved to Stream 1 Block 2');
             return $this->redirect(['/home/dashboard']);
         }
         
-        $studentFee = StudentFee::calculateChangeDetailsFee($this->studentId);
-        return $this->render('change-details',[
+        $studentFee = StudentFee::calculateChangeDetailsFee($this->studentId, [
+            'eserviceType' => \common\models\Eservice::CHANGE_BLOCK,
+            'updated_details' => $updated_details
+        ]);
+        return $this->render('change-details/_view-change-details',[
+            'model' => $this->_studentModel,
+            'studentFee' => $studentFee,
+        ]);
+    }
+    
+    public function actionChangeStream($updated_details)
+    {
+        $updated_details = Yii::$app->security->validateData($updated_details, Yii::$app->params['hashKey']);
+        if(empty($updated_details)){
+            throw new \components\exceptions\AppException('No details to be updated found');
+        }
+        $studentModel = Student::findById($this->studentId, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        $studentFee = StudentFee::calculateChangeDetailsFee($this->studentId, [
+            'eserviceType' => \common\models\Eservice::CHANGE_STREAM,
+            'updated_details' => $updated_details
+        ]);
+        return $this->render('change-details/_view-change-details',[
             'model' => $this->_studentModel,
             'studentFee' => $studentFee,
         ]);

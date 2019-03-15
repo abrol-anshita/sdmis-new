@@ -49,6 +49,7 @@ class Eservice extends BaseEservice {
     const X_PASSING_YEAR_CHANGE = 29;
     const DIVYANG = 30;
     const CHANGE_BLOCK = 32;
+    const CHANGE_STREAM = 33;
     
     const VALIDATION_TYPE_DURATION = 1;
     const VALIDATION_TYPE_CHANGE = 2;
@@ -544,6 +545,7 @@ class Eservice extends BaseEservice {
     public static function autoApprovedEservices(){
         return[
             Eservice::CHANGE_BLOCK,
+            Eservice::CHANGE_STREAM,
             Eservice::GENDER_CHANGE,
             Eservice::ADD_SUBJECT,
             Eservice::RELIGION_CHANGE,

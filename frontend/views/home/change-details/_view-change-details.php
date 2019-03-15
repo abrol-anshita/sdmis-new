@@ -76,8 +76,9 @@ $form = ActiveForm::begin([
                         <input type="hidden" id="guid" name="feeId" value="<?= $studentFee['studentFeeId']; ?>">
                         <div class="row">
                             <div class="col-12"> 
-                                <div class="is__button__container is__button__container--right pull-right"> 
-                                    <button type="submit" class="button button--right-res-full button--small button--radius blue" name="button">Make Payment</button>                                            
+                                <div class="is__button__container is__button__container--right pull-right">
+                                    <a href="<?= Yii::$app->request->referrer; ?>" class="button button--right-res-full button--small button--radius grey">Go Back</a>
+                                    <button type="submit" class="button button--right-res-full button--small button--radius blue" name="button">Make Payment</button>                                           
                                 </div>
                             </div>
                         </div>

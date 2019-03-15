@@ -11,8 +11,6 @@ use common\models\FeeDetail;
 
 class StudentFee extends BaseStudentFee
 {
-
-    const MODULE_ADMISSION = 'ADMISSION';
     const MODULE_REGISTRATION = 'REGISTRATION';
     const MODULE_SHORT_FEE = 'SHORT_FEE';
     const MODULE_E_SERVICES = 'E_SERVICES';
@@ -512,7 +510,28 @@ class StudentFee extends BaseStudentFee
             $model->module = self::MODULE_REGISTRATION;
         }
         $model->total_fee = $feesData['totalFees'];
-
+        
+        $studentEservice = StudentEservice::findByStudentId($studentModel->id, [
+            'eserviceId' => Eservice::CHANGE_STREAM,
+            'orderBy' => ['id' => SORT_DESC]
+        ]);
+        if(!empty($studentEservice)){
+            $studentFeeModel = self::findById($studentEservice['student_fees_id'], [
+                'payStatus' => self::STATUS_PAID
+            ]);
+            if(!empty($studentFeeModel) && !empty($studentFeeModel['other_details'])){
+                $otherDetails = \yii\helpers\Json::decode($studentFeeModel['other_details']);
+                $otherDetails = array_pop($otherDetails);
+                if($otherDetails['pay_status'] == self::STATUS_PAID){
+                    if($otherDetails['total_fee'] < $feesData['totalFees']){
+                        $model->total_fee = $feesData['totalFees'] - $otherDetails['total_fee'];
+                    }else{
+                        $model->status = self::STATUS_PAID;
+                    }
+                }
+            }
+        }
+        
         if ($model->save()) {
             $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
@@ -533,6 +552,13 @@ class StudentFee extends BaseStudentFee
                     $feeDetailsModel->no_of_unit = $value[2];
                     $feeDetailsModel->save();
                 }
+            }
+            if($model->status == self::STATUS_PAID){
+                \common\models\Student::processAfterRegistrationPayment([
+                    'studentId' => $studentModel->id, 
+                    'studentFeeId' => $model->id
+                ]);
+                \common\models\Student::generateReferenceNumber($studentModel->id);
             }
             return true;
         }
@@ -1273,6 +1299,10 @@ class StudentFee extends BaseStudentFee
         $studentModel = Student::findById($studentId, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
+        
+        $studentFeeModel = self::findByStudentId($studentId, [
+                    'module' => self::MODULE_REGISTRATION
+        ]);
 
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No Student Found with the given Id', 404);
@@ -1300,15 +1330,20 @@ class StudentFee extends BaseStudentFee
             $model->stream_code = $studentModel->stream_code;
             $model->module = self::MODULE_E_SERVICES;
             $model->total_fee = $list['totalFees'];
-            $previousDetails = $studentModel->academic_year_code.','.$studentModel->block_code.','.$studentModel->course_code;
+            $previousDetails = $studentModel->academic_year_code.','. $studentModel->stream_code .','.$studentModel->block_code.','.$studentModel->course_code;
             if(!empty($studentModel->reference_no)){
                 $previousDetails .= ','.$studentModel->reference_no;
             }
             $temp = array();
-            $temp['eservice_id'] = \common\models\Eservice::CHANGE_BLOCK;
+            $temp['eservice_id'] = $params['eserviceType'];
             $temp['student_id'] = $studentModel->id;
+            $temp['pay_status'] = $studentModel->pay_status;
+            $temp['total_fee'] = 0;
+            if(!empty($studentFeeModel)){
+                $temp['total_fee'] = $studentFeeModel['total_fee'];
+            }
             $temp['previous_details'] = $previousDetails;
-            $temp['updated_details'] = (string)\common\models\Block::STREAM_1BLOCK_2_CODE;
+            $temp['updated_details'] = (string)$params['updated_details'];
             $studentEservices[] = $temp;
             $model->other_details = json_encode($studentEservices);
             if ($model->save()) {

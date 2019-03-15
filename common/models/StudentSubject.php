@@ -359,8 +359,10 @@ class StudentSubject extends BaseStudentSubject
             'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
         ];
         $studentSubjectModels = self::findByStudentId($studentId, $queryParams);
-        foreach ($studentSubjectModels as $studentSubjectModels) {
-            $studentSubjectModels->delete();
+        if(!empty($studentSubjectModels)){
+            foreach ($studentSubjectModels as $studentSubjectModels) {
+                $studentSubjectModels->delete();
+            }
         }
         $subjects = $params['subjects'];
         if(empty($subjects)){

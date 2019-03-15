@@ -160,7 +160,7 @@ class StudentEservice extends BaseStudentEservice
                             StudentSubject::updateResultForChange($val->previous_details, $studentId);
                         }
                         
-                        if ($eserviceId == Eservice::CHANGE_BLOCK) {
+                        if (in_array($eserviceId, [Eservice::CHANGE_BLOCK, Eservice::CHANGE_STREAM])) {
                             Student::changeStudentData($studentId, [
                                 'eserviceId' => $eserviceId,
                                 'updatedDetails' => $val->updated_details
