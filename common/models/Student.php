@@ -2310,10 +2310,10 @@ class Student extends BaseStudent implements IdentityInterface
         if (!empty($studentModel->is_special_category) && $studentModel->is_special_category == self::SPECIAL_CATEGORY_SPQEM) {
             return 'SPQEM';
         }
-        elseif ($studentModel->is_nepia == self::IS_NEPIA_YES) {
+        elseif (!empty($studentModel->is_special_category) && $studentModel->is_special_category == self::SPECIAL_CATEGORY_NEPIA) {
             return 'NEPIA';
         }
-        elseif ($studentModel->is_jail == self::IS_JAIL_YES) {
+        elseif (!empty($studentModel->is_special_category) && $studentModel->is_special_category == self::SPECIAL_CATEGORY_JAIL) {
             return 'JAIL';
         }
         else {
