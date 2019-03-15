@@ -17,6 +17,7 @@ use Yii;
  * @property int $transfer_of_credit_status
  * @property int $tma_marks
  * @property int $tma_revised_marks
+ * @property int $tma_status
  * @property int $created_on
  * @property int $modified_on
  * @property int $created_by
@@ -44,7 +45,7 @@ class StudentSubject extends \yii\db\ActiveRecord
     {
         return [
             [['student_id', 'subject_code', 'course_group_id'], 'required'],
-            [['student_id', 'subject_code', 'result', 'course_group_id', 'is_transfer_of_credit', 'transfer_of_credit_status', 'tma_marks', 'tma_revised_marks', 'created_on', 'modified_on', 'created_by', 'modified_by', 'is_tma'], 'integer'],
+            [['student_id', 'subject_code', 'result', 'course_group_id', 'is_transfer_of_credit', 'transfer_of_credit_status', 'tma_marks', 'tma_revised_marks', 'tma_status', 'created_on', 'modified_on', 'created_by', 'modified_by', 'is_tma'], 'integer'],
             [['transfer_of_credit_theory_mark', 'transfer_of_credit_practical_mark'], 'number'],
             [['student_id', 'subject_code'], 'unique', 'targetAttribute' => ['student_id', 'subject_code']],
             [['course_group_id'], 'exist', 'skipOnError' => true, 'targetClass' => CourseGroup::className(), 'targetAttribute' => ['course_group_id' => 'id']],
@@ -69,6 +70,7 @@ class StudentSubject extends \yii\db\ActiveRecord
             'transfer_of_credit_status' => 'Transfer Of Credit Status',
             'tma_marks' => 'Tma Marks',
             'tma_revised_marks' => 'Tma Revised Marks',
+            'tma_status' => 'Tma Status',
             'created_on' => 'Created On',
             'modified_on' => 'Modified On',
             'created_by' => 'Created By',

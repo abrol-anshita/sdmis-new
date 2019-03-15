@@ -60,13 +60,13 @@ var TmaController = (function ($) {
                                     if (data.failedMessages.length <= 0) {
                                         $.fn.General_ShowErrorMessage({
                                             title: 'Message',
-                                            message: 'Student(s) admission confirmed successfully.',
+                                            message: 'Student(s) TMA Marks freezed successfully.',
                                             eventCallback: function () {
                                                 window.location = window.location;
                                             }
                                         });
                                     } else {
-                                        var messages = 'Some Student(s) admission confirmed successfully.</br> Admission confirmation raise error below. </br>';
+                                        var messages = 'Some Student(s) TMA Marks freezed successfully.</br> TMA Marks freeze raise error below. </br>';
                                         for (var i in data.failedMessages) {
                                             messages += data.failedMessages[i] + '</br>';
                                         }

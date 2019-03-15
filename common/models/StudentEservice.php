@@ -234,6 +234,9 @@ class StudentEservice extends BaseStudentEservice
         }
         if(!empty($studentSubject)){
             $studentSubject->subject_code = $model->updated_details;
+            $studentSubject->tma_marks = '';
+            $studentSubject->tma_revised_marks = '';
+            $studentSubject->tma_status = StudentSubject::TMA_STATUS_PENDING;
             $studentSubject->result = $studentSubject->result == StudentSubject::IS_APPLIED_FOR_CHANGE ? 0 : $studentSubject->result;
             $studentSubject->modified_by = Yii::$app->user->id;
             $studentSubject->save();

@@ -11,6 +11,7 @@ namespace backend\controllers\traits;
 use Yii;
 use common\models\Student;
 use common\models\StudentSubject;
+use common\models\StudentSubjectTmaLog;
 use common\models\search\StudentActivitySearch;
 use common\models\caching\ModelCache;
 
@@ -76,67 +77,87 @@ trait StudentTmaTrait
     
     public function actionBulkFreezeTma()
     {
+        if (!Yii::$app->user->hasAdminRole()
+                && !Yii::$app->user->hasStudyCenterRole()
+                && !Yii::$app->user->hasRcExaminationRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['students']) || empty($postParams['students'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
+        $messages = [];
         foreach($postParams['students'] as $student){
             $temp = json_decode($student);
-            print_r($temp);exit;
-        }
-        $status = Student::APPLICATION_STATUS_APPROVED;
-        if (isset($postParams['type']) && $postParams['type'] == 'provisionalConfirm') {
-            $status = Student::APPLICATION_STATUS_PROVISIONAL_APPROVED;
-        }
-
-        if (!Yii::$app->user->hasAdminRole()
-                && !Yii::$app->user->hasOnDemandMakerRole()
-                && !Yii::$app->user->hasSubAdminRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
-        }
-
-        $messages = [];
-        foreach ($postParams['students'] as $studentId) {
+            $params = [
+                'resultCount' => ModelCache::RETURN_ONE,
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                'subjectCode' => $temp->subject_code
+            ];
             
-            $studentModel = Student::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-            if ($studentModel == NULL) {
-                $messages[] = "Student ID -$studentId doesn't exist.";
+            $studentSubject = StudentSubject::findByStudentId($temp->student_id, $params);
+            if ($studentSubject == NULL) {
+                $messages[] = "Student Subject -$studentId doesn't exist.";
                 continue;
             }
             
-            if (Yii::$app->user->hasOnDemandMakerRole() && \yii\helpers\ArrayHelper::isIn($studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE])) {
-                $messages[] = "Student :- $studentModel->name can not generate enrollment number due to invalid access.";
-                continue;
-            }
-
-            if (\common\models\StudentDocument::isRejectedDocument($studentModel->id)) {
-                $messages[] = "Student :- $studentModel->name cannot assign enrollment due to rejected documents.";
-                continue;
+            $status = StudentSubject::TMA_STATUS_AI_FREEZE;
+            
+            if(Yii::$app->user->hasStudyCenterRole()){
+                if (empty($studentSubject->tma_marks)) {
+                    $messages[] = "Student Subject -$temp->student_id , Subject Code :- $temp->subject_code can't be freezed , marks not provided";
+                    continue;
+                }
+                
+                if($studentSubject ->tma_status != StudentSubject::TMA_STATUS_PENDING){
+                    $messages[] = "Student Subject -$temp->student_id , Subject Code :- $temp->subject_code can't be freezed ,already freezed";
+                    continue;
+                }
+                
+                $status = StudentSubject::TMA_STATUS_AI_FREEZE;
+                $tmaMarks = $studentSubject->tma_marks;
             }
             
-            if (Yii::$app->user->hasOnDemandMakerRole() && $studentModel->application_status !== Student::APPLICATION_STATUS_VERIFIED) {
-                $messages[] = "Student :- $studentModel->name cannot assign enrollment due to unverified admission.";
-                continue;
+            if( Yii::$app->user->hasRcExaminationRole()){
+                if (empty($studentSubject->tma_revised_marks)) {
+                    $messages[] = "Student Id- $temp->student_id, Subject Code :- $temp->subject_code can't be freezed , marks not provided";
+                    continue;
+                }
+                
+                if($studentSubject ->tma_status == StudentSubject::TMA_STATUS_RC_FREEZE){
+                    $messages[] = "Student Id -$temp->student_id , Subject Code :- $temp->subject_code can't be freezed ,already freezed";
+                    continue;
+                }
+                
+                $status = StudentSubject::TMA_STATUS_RC_FREEZE;
+                $tmaMarks = $studentSubject->tma_revised_marks;
             }
-            
-            if (\yii\helpers\ArrayHelper::isIn($studentModel->application_status, [Student::APPLICATION_STATUS_REJECTED, Student::APPLICATION_PERMANENTLY_REJECTED])) {
-                $messages[] = "Student :- $studentModel->name admission has been already rejected.";
-                continue;
-            } 
-
-            if (\yii\helpers\ArrayHelper::isIn($studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
-                $messages[] = "Student :- $studentModel->name admission has been already approved.";
-                continue;
-            } 
             
             $transaction = \Yii::$app->db->beginTransaction();
             try {
-                $studentModel->assignEnrollment($status);
+                
+                //Saving Status in Student Subject Table
+                if(!empty($studentSubject)){
+                    $studentSubject->tma_status = $status;
+                    $studentSubject->modified_by = Yii::$app->user->id;
+                    $studentSubject->save();
+                }
+               
+                // Saving Logs
+                (new StudentSubjectTmaLog)->saveLog([
+                    'student_id' => $temp->student_id,
+                    'subject_code' => $temp->subject_code,
+                    'status' =>  StudentSubjectTmaLog::TMA_STATUS_LOCKED,
+                    'tma_marks' => $tmaMarks,
+                    'role_id' => Yii::$app->user->identity->role_id,
+                    'created_by' => Yii::$app->user->id
+                ]);
                 $transaction->commit();
             }
             catch (\Exception $ex) {
                 $transaction->rollBack();
-                $messages[] = "Student :- $studentModel->name raised error:-" . $ex->getMessage();
+                $messages[] = "Student Id:- $temp->student_id, Subject Code :- $temp->subject_code raised error:-" . $ex->getMessage();
                 continue;
             } 
         }
