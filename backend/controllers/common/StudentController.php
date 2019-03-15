@@ -1393,6 +1393,11 @@ class StudentController extends \backend\controllers\AdminController
         ]);
     }
     
+    /**
+     * bulk id-card
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
     public function actionChangeBlock()
     {
         if (!\Yii::$app->user->hasAdminRole() 
@@ -1423,5 +1428,94 @@ class StudentController extends \backend\controllers\AdminController
         }
         return \components\Helper::outputJsonResponse(['success' => 0, 'message' => 'Something went wrong while changing the block  code']);
     }
+    
+    public function actionBulkIdCard()
+    {
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['students']) || empty($postParams['students'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
 
+        if (!Yii::$app->user->hasAdminRole()
+                && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        $students = explode(',', $postParams['students']);
+        
+        $messages = $records = [];
+        $i = 0;
+        foreach ($students as $key => $studentId) {
+            
+            $model = Student::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+            if ($model == NULL) {
+                $messages[] = "Student ID -$studentId doesn't exist.";
+                continue;
+            }
+
+            if (!\yii\helpers\ArrayHelper::isIn($model->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+                $messages[] = "Student ID -$studentId admission not comfirmed yet.";
+                continue;
+            }
+
+            $option['type'] = \common\models\StudentDocument::PHOTO;
+            $records[$i]['photo'] = \common\models\StudentDocument::getStudentPhotoForAttendance($model->id, $option);
+
+            $option['type'] = \common\models\StudentDocument::SIGNATURE;
+            $records[$i]['signature'] = \common\models\StudentDocument::getStudentPhotoForAttendance($model->id, $option);
+
+            if (!empty($model->existing_learner)) {
+                $studentEserviceModel = \common\models\StudentEservice::findByStudentId($model->id, [
+                    'requestStatus' => \common\models\StudentEservice::STATUS_APPROVED,
+                    'eserviceId' => \common\models\Eservice::IDENTITY_CARD
+                ]);
+
+                if(empty($studentEserviceModel) || ($document['photo'] == \Yii::$app->params['student.default.photo'])) {
+                    $messages[] = "Student ID -$studentId is existing learner.";
+                    continue;
+                }
+            }
+
+            $subjects = \common\models\StudentSubject::getStudentSubject($model->id, ['notToc' => true]);
+            ksort($subjects);
+            
+            $params = [];
+            if(!empty($model->reference_no)){
+                $params ['RollNo'] = $model->reference_no;
+            }
+            if(!empty($model->course_code)){
+                $params ['Course'] = \common\models\Course::getNameByCode($model->course_code);
+            }
+            if(!empty($model->name)){
+                $params ['Name'] = $model->name;
+            }
+            if(!empty($model->father_name)){
+                $params ['FatherName'] = $model->father_name;
+            }
+            if(!empty($model->exam_center)){
+                $params ['ExamCenterCode'] = $model->exam_center;
+            }
+            $params = serialize($params);
+            $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $params);
+            $params = $encrypt->getData();
+            
+            $studentAddress = \common\models\StudentAddress::getStudentAddress($model->id);
+            
+            $records[$i]['subjects'] = $subjects;
+            $records[$i]['qrParams'] = $params;
+            $records[$i]['address'] = $studentAddress;
+            $records[$i]['detail'] = $model->attributes;
+            $records[$i]['studyCenter'] = !empty($model->study_center_id) ? $model->studyCenter->code. ', '. 
+                        $model->studyCenter->name. ', '. 
+                        $model->studyCenter->address1. ' '.
+                        $model->studyCenter->address2. ' '.
+                        $model->studyCenter->pincode : '';
+            $records[$i]['regionalCenter'] = $model->regionalCode->name. ', ' .$model->regionalCode->address;
+            $i++;
+        }
+        
+        $this->layout = false;
+        return $this->render('bulk-id-card', [
+            'records' => $records
+        ]);
+    }
 }

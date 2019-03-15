@@ -724,6 +724,54 @@ var CommonStudentController = (function ($) {
                 }
             });
         },
+        buldIdCard: function (students) {
+            bootbox.confirm({
+                title: "Confirm",
+                message: 'Do you really want to print selected students Id-card?',
+                className: "modal__wrapper",
+                buttons: {
+                    confirm: {
+                        label: 'Yes',
+                        className: 'button blue small'
+                    },
+                    cancel: {
+                        label: 'Cancel',
+                        className: 'button grey small'
+                    }
+                },
+                callback: function (result) {
+                    if (result == true) {
+                        var url = baseHttpPath + '/student/bulk-id-card';
+                        
+                        var mapForm = document.createElement("form");
+                        mapForm.target = "Map";
+                        mapForm.method = "POST"; // or "post" if appropriate
+                        mapForm.action = url;
+
+                        var mapInput = document.createElement("input");
+                        mapInput.type = "hidden";
+                        mapInput.name = "students";
+                        mapInput.value = students;
+                        mapForm.appendChild(mapInput);
+                        var mapInput = document.createElement("input");
+                        mapInput.type = "hidden";
+                        mapInput.name = "_csrf";
+                        mapInput.value = yii.getCsrfToken();
+                        mapForm.appendChild(mapInput);
+
+                        document.body.appendChild(mapForm);
+
+                        map = window.open("", "Map", "status=0,title=0,height=800,width=1024,scrollbars=1");
+                        
+                        if (map) {
+                            mapForm.submit();
+                        } else {
+                            $().General_ShowErrorMessage({message: 'Something wrong!'});
+                        }
+                    }
+                }
+            });
+        },
         getDistrictForStudyCenter: function () { 
             $('.state').on('change', function (e) {
                 e.preventDefault();
@@ -1017,6 +1065,9 @@ CommonStudentController.Listing = (function ($) {
             }
             else if (selected === 'sendEmail') {
                 CommonStudentController.sendEmail(students);
+            }
+            else if (selected === 'buldIdCard') {
+                CommonStudentController.buldIdCard(students);
             }
             
         });
