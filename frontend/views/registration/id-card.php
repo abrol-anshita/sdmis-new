@@ -22,9 +22,23 @@ if(!empty($model->exam_center)){
 $params = serialize($params);
 $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $params);
 $params = $encrypt->getData();
-$studentAddress = common\models\StudentAddress::getStudentAddress($model->id);
+$studentAddressModel = common\models\StudentAddress::getStudentAddress($model->id);
 $academicYearList = common\models\AcademicYear::getAllAcademicYears();
 $blockList = \common\models\Block::getBlockStreamDropdown();
+
+$studentAddress = '';
+if(isset($studentAddressModel['correspondenceAddress'])){
+    $districtCode = $studentAddressModel['correspondenceAddress']['district_code'];
+    $stateCode = $studentAddressModel['correspondenceAddress']['state_code'];
+
+    $pincode = !empty($studentAddressModel['correspondenceAddress']['pincode']) ? ', '. $studentAddressModel['correspondenceAddress']['pincode'] : '';
+    $village = !empty($studentAddressModel['correspondenceAddress']['village']) ? ', '. $studentAddressModel['correspondenceAddress']['village'] : '';
+    $district = !empty($districtCode) ? ', '. common\models\location\District::getName($districtCode) : '';
+    $state = !empty($stateCode) ? ', '. common\models\location\State::getName($stateCode) : '';
+    $studentAddress = $studentAddressModel['correspondenceAddress']['house_number'] . 
+            $studentAddressModel['correspondenceAddress']['street']
+            .$village.$district.$state.$pincode;
+}
 
 $icardFlag = false;
 if(!empty($model->existing_learner)) {
@@ -196,9 +210,7 @@ size:portrait;
                                 <td valign="top" align="left"><div style="width:49px; font-size: 8.5pt; color:#000000;">Address</div></td>
                                 <td valign="top" align="left"><div style="width:10px;">&nbsp;:&nbsp;</div></td>
                                 <td valign="top" colspan="4" align="left"><div style="width:200px; height:46px; overflow: hidden; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;">
-                                            <?php if(isset($studentAddress['correspondenceAddress'])): ?>
-                                                <?= $studentAddress['correspondenceAddress']['house_number'] . $studentAddress['correspondenceAddress']['street']. ', ' . $studentAddress['correspondenceAddress']['village']. ', ' . $studentAddress['correspondenceAddress']['pincode']; ?>
-                                            <?php endif; ?>
+                                            <?= $studentAddress ?>
                                 </strong></div></td>
                               </tr>
                             </table>
@@ -240,7 +252,7 @@ size:portrait;
                 <tr>
                   <td align="center" valign="middle" class="blueColor" style="width:100%; height:30px;  font-size:8pt; color:#fff;">
                   <?php if(!empty($model->study_center_id)): ?>
-                  Study Center : 
+                  Study Centre : 
                     <?= $model->studyCenter->code. ', '. 
                         $model->studyCenter->name. ', '. 
                         $model->studyCenter->address1. ' '.
@@ -275,7 +287,8 @@ size:portrait;
                              <table width="100%" cellspacing="0" cellpadding="0">
                                 <tr>
                                     <td valign="top" style="width:100%; height: 62px; font-size:8.5pt; color:#202070; font-weight: bold; line-height:120%; text-align:center;">
-                                        <?= $model->regionalCode->name. ', ' .$model->regionalCode->address;  ?>
+                                        Regional Centre: <?= $model->regionalCode->name ?><br/>
+                                        <?= $model->regionalCode->address;  ?>
                                     </td>
                                 </tr>
                               </table>

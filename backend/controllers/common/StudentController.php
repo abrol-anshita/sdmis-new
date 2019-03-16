@@ -1509,7 +1509,8 @@ class StudentController extends \backend\controllers\AdminController
                         $model->studyCenter->address1. ' '.
                         $model->studyCenter->address2. ' '.
                         $model->studyCenter->pincode : '';
-            $records[$i]['regionalCenter'] = $model->regionalCode->name. ', ' .$model->regionalCode->address;
+            $records[$i]['regionalCenterName'] = $model->regionalCode->name;
+            $records[$i]['regionalCenterAddress'] = $model->regionalCode->address;
             $i++;
         }
         

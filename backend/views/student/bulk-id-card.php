@@ -68,6 +68,21 @@ size:portrait;
     if(!empty($model['detail']['existing_learner'])) {
         $icardFlag = true;
     }
+    
+    $studentAddress = '';
+    if(isset($model['address']['correspondenceAddress'])){
+        $districtCode = $model['address']['correspondenceAddress']['district_code'];
+        $stateCode = $model['address']['correspondenceAddress']['state_code'];
+        
+        $pincode = !empty($model['address']['correspondenceAddress']['pincode']) ? ', '. $model['address']['correspondenceAddress']['pincode'] : '';
+        $village = !empty($model['address']['correspondenceAddress']['village']) ? ', '. $model['address']['correspondenceAddress']['village'] : '';
+        $district = !empty($districtCode) ? ', '. common\models\location\District::getName($districtCode) : '';
+        $state = !empty($stateCode) ? ', '. common\models\location\State::getName($stateCode) : '';
+        $studentAddress = $model['address']['correspondenceAddress']['house_number'] . 
+                $model['address']['correspondenceAddress']['street']
+                .$village.$district.$state.$pincode;
+    }
+
 ?>
 <table width="100%" class="adjust"  cellspacing="0" cellpadding="0" style="width:211mm;">
 <tr>
@@ -186,9 +201,7 @@ size:portrait;
                                 <td valign="top" align="left"><div style="width:49px; font-size: 8.5pt; color:#000000;">Address</div></td>
                                 <td valign="top" align="left"><div style="width:10px;">&nbsp;:&nbsp;</div></td>
                                 <td valign="top" colspan="4" align="left"><div style="width:200px; height:46px; overflow: hidden; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;">
-                                            <?php if(isset($model['address']['correspondenceAddress'])): ?>
-                                                <?= $model['address']['correspondenceAddress']['house_number'] . $model['address']['correspondenceAddress']['street']. ', ' . $model['address']['correspondenceAddress']['village']. ', ' . $model['address']['correspondenceAddress']['pincode']; ?>
-                                            <?php endif; ?>
+                                          <?= $studentAddress ?>  
                                 </strong></div></td>
                               </tr>
                             </table>
@@ -230,7 +243,7 @@ size:portrait;
                 <tr>
                   <td align="center" valign="middle" class="blueColor" style="width:100%; height:30px;  font-size:8pt; color:#fff;">
                   <?php if(!empty($model['detail']['study_center_id'])): ?>
-                  Study Center : 
+                  Study Centre : 
                     <?= $model['studyCenter']?>
                   <?php endif; ?>
                   </td>
@@ -260,7 +273,8 @@ size:portrait;
                              <table width="100%" cellspacing="0" cellpadding="0">
                                 <tr>
                                     <td valign="top" style="width:100%; height: 62px; font-size:8.5pt; color:#202070; font-weight: bold; line-height:120%; text-align:center;">
-                                        <?= $model['regionalCenter'];  ?>
+                                        Regional Centre: <?= $model['regionalCenterName'];  ?><br/>
+                                        <?= $model['regionalCenterAddress'];  ?>
                                     </td>
                                 </tr>
                               </table>
