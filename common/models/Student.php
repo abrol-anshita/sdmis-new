@@ -263,12 +263,24 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['parentChildId'])) {
             $modelAQ->andWhere($tableName . '.parent_child_id =:parentChildId', [':parentChildId' => $params['parentChildId']]);
         }
+        
+        if (isset($params['joinStudentStudyCenter'])) {
+            $modelAQ->{$params['joinStudentStudyCenter']}('student_study_center', 'student.id = student_study_center.student_id');
+
+            if (isset($params['studentStudyCenterPerference'])) {
+                $modelAQ->andWhere("IFNULL(`student`.`study_center_id`, CASE WHEN student_study_center.perference = {$params['studentStudyCenterPerference']} THEN student_study_center.`study_center_id` END)");
+            }
+        }
 
         if (isset($params['joinStudyCenter'])) {
             $modelAQ->{$params['joinStudyCenter']}('study_center', 'study_center.id = student.study_center_id');
 
             if (isset($params['studyCenterCode'])) {
                 $modelAQ->andWhere('study_center.code =:studyCenterCode', [':studyCenterCode' => $params['studyCenterCode']]);
+            }
+            
+            if (isset($params['studyCenterNodalCenterCode'])) {
+                $modelAQ->andWhere('study_center.nodal_center_code =:studyCenterNodalCenterCode', [':studyCenterNodalCenterCode' => $params['studyCenterNodalCenterCode']]);
             }
         }
 
@@ -411,7 +423,6 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere($tableName . '.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
         }
 
-        //echo $modelAQ->createCommand()->rawSql; die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 

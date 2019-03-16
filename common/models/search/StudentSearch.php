@@ -325,7 +325,7 @@ class StudentSearch extends \common\models\Student
             }
         }
         
-        if (Yii::$app->user->hasStudyCenterRole()) {
+        if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasNodalCenterRole()) {
             $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
             
             // check study-center nodal
@@ -353,7 +353,7 @@ class StudentSearch extends \common\models\Student
             }
         }
         
-        if (!empty($this->study_center_id) && !Yii::$app->user->hasStudyCenterRole()) {
+        if (!empty($this->study_center_id) && (!Yii::$app->user->hasStudyCenterRole() && !Yii::$app->user->hasNodalCenterRole())) {
 
             $studyCenterStudentIds = [];
             $studentStudyCenter = \common\models\StudentStudyCenter::findByStudyCenterId($this->study_center_id);

@@ -33,6 +33,12 @@ class NodalCenterController extends StudentController
     
     public function actionApproved()
     {
+        $studyCenterModel = StudyCenter::findById($this->studyCenterId);
+        if ((!isset($studyCenterModel['is_nodal']) || empty($studyCenterModel['is_nodal']))) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        
+        $this->isNodal = $studyCenterModel['is_nodal'];
         $this->approved = TRUE;
         return parent::actionIndex();
     }
