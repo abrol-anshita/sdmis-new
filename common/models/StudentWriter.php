@@ -74,7 +74,7 @@ class StudentWriter extends BaseStudentWriter
             $model->academic_qualification = $data['academicQualification'];
             $model->photo = $data['photo'];
             $model->aadhar_document = $data['aadharDocument'];
-            $model->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode();
+            $model->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode($streamCode);
             //$model->block_code = \common\models\Block::getActiveBlock($streamCode);
             $model->block_code = 11;
             $model->stream_code = $streamCode;

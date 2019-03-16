@@ -10,7 +10,7 @@ $recheckSubjects = \common\models\StudentRecheckSubject::findByStudentId($model-
     'resultCount' => ModelCache::RETURN_ALL,
     'joinWithSubject' => 'innerJoin',
     'orderBy' => ['subject.name' => SORT_ASC],
-    'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(),
+    'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE),
     'blockCode' => \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE),
     'examType' => \common\models\StudentRecheckSubject::TYPE_PUBLIC_EXAM
 ]);

@@ -939,7 +939,7 @@ class RegistrationForm extends \yii\base\Model
             $password = Yii::$app->security->generateRandomString(8);
             $student->setPassword($password);
             if ($this->existing_learner != Student::IS_EXISTING_LEARNER_YES) {
-                $student->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode(); //Yii::$app->security->generateRandomString(6)
+                $student->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode($student->stream_code); //Yii::$app->security->generateRandomString(6)
             }
         }
         if ($student->form_step < 1) {
@@ -1623,7 +1623,7 @@ class RegistrationForm extends \yii\base\Model
         }
 
         if ($this->is_toc == Student::IS_TOC_YES) {
-            $academicYear = \common\models\AcademicYear::getActiveAcademicYearCode();
+            $academicYear = $studentModel->academic_year_code;
             $diff = $academicYear - $this->previous_passing_year;
 
             if ($diff == 0) {

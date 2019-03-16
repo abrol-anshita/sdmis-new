@@ -1808,7 +1808,7 @@ class Student extends BaseStudent implements IdentityInterface
         $studentModel->form_step = $studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES ? 5 : 0;
         $password = Yii::$app->security->generateRandomString(8);
         $studentModel->setPassword($password);
-        $studentModel->academic_year_code = !empty($studentData['academicYearCode']) ? $studentData['academicYearCode'] : \common\models\AcademicYear::getActiveAcademicYearCode();
+        $studentModel->academic_year_code = !empty($studentData['academicYearCode']) ? $studentData['academicYearCode'] : \common\models\AcademicYear::getActiveAcademicYearCode($studentModel->stream_code);
         $studentModel->study_center_id = !empty($studentData['studyCenterId']) ? $studentData['studyCenterId'] : NULL;
         $studentModel->regional_code = !empty($studentData['regionalCode']) ? $studentData['regionalCode'] : NULL;
         $studentModel->ip_address = \components\Helper::GetUserIp();

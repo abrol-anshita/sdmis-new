@@ -311,7 +311,7 @@ class ExamOnDemand extends BaseExamOnDemand {
                     $examCenterCalendarModel->seats_consume += 1;
                     if ($examCenterCalendarModel->save(TRUE, ['seats_consume'])) {
                         $student->confirm_date = $student->proposed_date;
-                        $student->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode();
+                        $student->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode($streamCode);
                         $student->block_code = \common\models\Block::getActiveBlock($streamCode);
                         $student->save(TRUE, ['confirm_date', 'academic_year_code', 'block_code']);
                     }
@@ -354,7 +354,7 @@ class ExamOnDemand extends BaseExamOnDemand {
                     if ($examCenterCalendarModel->save(TRUE, ['seats_consume'])) {
                         $studentModel->confirm_date = $studentModel->proposed_date = $params['proposeDate'];
                         $studentModel->exam_center_code = $params['examCenterCode'];
-                        $studentModel->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode();
+                        $studentModel->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode($streamCode);
                         $studentModel->block_code = \common\models\Block::getActiveBlock($streamCode);
                         $studentModel->save(TRUE);
                     }
@@ -504,7 +504,7 @@ class ExamOnDemand extends BaseExamOnDemand {
             $model->student_id = $data['studentId'];
             $model->subject_code = $data['subjectCode'];
             $model->proposed_date = $data['proposeDate'];
-            $model->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode();
+            $model->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode($streamCode);
             $model->block_code = \common\models\Block::getActiveBlock($streamCode);
             if(!$model->save()) {
                 throw new \components\exceptions\AppException(\yii\helpers\Html::errorSummary($model, ['header' => '']));
@@ -549,7 +549,7 @@ class ExamOnDemand extends BaseExamOnDemand {
     
     public static function checkEserviceCorrectionValidity($studentId, $params){
         $activeBlock = Block::getActiveBlock($params['streamCode']);
-        $currentAcademicYear = AcademicYear::getActiveAcademicYearCode();
+        $currentAcademicYear = AcademicYear::getActiveAcademicYearCode($params['streamCode']);
         $blockDateModel = BlockDate::findByStreamCode($params['streamCode'], [
             'blockCode' => $activeBlock,
             'academicYearCode' => $currentAcademicYear,

@@ -155,21 +155,21 @@ class StudyCenterSeat extends BaseStudyCenterSeat
                 'blockCode' => Block::STREAM_1BLOCK_1_CODE,
                 'seatsAvailable' => $seats,
                 'seatsConsumed' => 0,
-                'academicYearCode' => AcademicYear::getActiveAcademicYearCode(),
+                'academicYearCode' => AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
             ],
             [
                 'streamCode' => Stream::STREAM_1CODE,
                 'blockCode' => Block::STREAM_1BLOCK_2_CODE,
                 'seatsAvailable' => $seats,
                 'seatsConsumed' => 0,
-                'academicYearCode' => AcademicYear::getActiveAcademicYearCode(),
+                'academicYearCode' => AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
             ],
             [
                 'streamCode' => Stream::STREAM_2CODE,
                 'blockCode' => Block::STREAM_2BLOCK_1_CODE,
                 'seatsAvailable' => $seats,
                 'seatsConsumed' => 0,
-                'academicYearCode' => AcademicYear::getActiveAcademicYearCode(),
+                'academicYearCode' => AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
             ],
         ];
     }
@@ -244,7 +244,7 @@ class StudyCenterSeat extends BaseStudyCenterSeat
     
     public static function changeStatus($studyCenterId, $streamCode, $status){
        $activeBlock = Block::getActiveBlock($streamCode);
-       $activeAcademicYear = AcademicYear::getActiveAcademicYearCode();
+       $activeAcademicYear = AcademicYear::getActiveAcademicYearCode($streamCode);
        if(isset($activeBlock) && !empty($activeBlock)){
             $params['blockCode'] = $activeBlock;
             $params['academicYearCode'] = $activeAcademicYear;
@@ -292,7 +292,7 @@ class StudyCenterSeat extends BaseStudyCenterSeat
     
     public static function checkStudyCenterDeleteEligibility($studyCenterId, $streamCode){
        $activeBlock = Block::getActiveBlock($streamCode);
-       $activeAcademicYear = AcademicYear::getActiveAcademicYearCode();
+       $activeAcademicYear = AcademicYear::getActiveAcademicYearCode($streamCode);
        if(isset($activeBlock) && !empty($activeBlock)){
             $params['blockCode'] = $activeBlock;
             $params['academicYearCode'] = $activeAcademicYear;
