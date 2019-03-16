@@ -1062,7 +1062,7 @@ class StudentFee extends BaseStudentFee
             $streamCode = \common\models\Stream::STREAM_4CODE;
         }
         $recheckSubjects = \common\models\StudentRecheckSubject::findByStudentId($studentId, [
-                    'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(),
+                    'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode($streamCode),
                     'blockCode' => \common\models\Block::getActiveBlock($streamCode),
                     'examType' => \common\models\StudentRecheckSubject::TYPE_ONDEMAND_EXAM,
                     'type' => \common\models\StudentRecheckSubject::TYPE_RECHECK,
@@ -1070,7 +1070,7 @@ class StudentFee extends BaseStudentFee
         ]);
 
         $revaluationSubjects = \common\models\StudentRecheckSubject::findByStudentId($studentId, [
-                    'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(),
+                    'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode($streamCode),
                     'blockCode' => \common\models\Block::getActiveBlock($streamCode),
                     'examType' => \common\models\StudentRecheckSubject::TYPE_ONDEMAND_EXAM,
                     'type' => \common\models\StudentRecheckSubject::TYPE_REVALUATE,
