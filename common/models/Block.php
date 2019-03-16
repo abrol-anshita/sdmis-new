@@ -173,13 +173,9 @@ class Block extends BaseBlock
     
     public static function getActiveBlockDate($streamCode)
     {
-        $params = [
-            'selectCols' => ['block.*', 'block_date.*'],
-            'joinBlockDate' => true,
-            'streamCode' => $streamCode,
+        $blockData = BlockDate::findByStreamCode($streamCode, [
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
-        ];
-        $blockData = self::findByParams($params);
+        ]);
         if(empty($blockData)){
             return false;
         }
@@ -198,7 +194,7 @@ class Block extends BaseBlock
     public static function getActiveBlock($streamCode)
     {
         $blockDate = self::getActiveBlockDate($streamCode);
-        return !empty($blockDate) ? $blockDate['code'] : false;
+        return !empty($blockDate) ? $blockDate['block_code'] : false;
     }
     
     public static function getNameByCode($code)
