@@ -27,13 +27,13 @@ use common\models\Student;
                                                 <?php $blockCode = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);?>
                                                 <?php $blockName = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode) : '';  ?>
                                                 <li>
-                                                    <a href="#"> 
-                                                        Stream 1 (Block 1 Closed) 
+                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode])?>"> 
+                                                        Stream 1 (<?= $blockName;?>) 
                                                     </a>
                                                 </li>
                                                 <li>
-                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode])?>"> 
-                                                        Stream 1 (<?= $blockName;?>)
+                                                    <a href="javascript:;"> 
+                                                        Stream 1 (Block 2 Closed)
                                                     </a>
                                                 </li> 
                                                 <li>
