@@ -26,6 +26,7 @@ class TmaSearch extends StudentSubject
     public $father_name;
     public $mother_name;
     public $reference_no;
+    public $tma_status;
     /**
      * @inheritdoc
      */
@@ -33,7 +34,7 @@ class TmaSearch extends StudentSubject
     {
         return [
            [['name',  'created_on', 'reference_no', 'enrollment_no', 'subject_name', 'father_name', 'mother_name', 'reference_no'], 'string'],
-           [['academic_year_code','application_status', 'stream_code', 'course_code', 'subject_code', 'block_code', 'regional_code', 'study_center_id'], 'integer'],
+           [['academic_year_code','application_status', 'stream_code', 'course_code', 'subject_code', 'block_code', 'regional_code', 'study_center_id', 'tma_status'], 'integer'],
         ];
     }
 
@@ -61,7 +62,7 @@ class TmaSearch extends StudentSubject
                 ->select('student_subject.student_id,student.name, student.father_name, student.mother_name,' 
                         . ' student.enrollment_no, student.reference_no, student.course_code, '
                         . 'subject.name as subject_name, student_subject.subject_code, student_subject.tma_marks,student_subject.tma_revised_marks,'
-                        . ' subject.tma_max_marks as tma_max_marks')
+                        . ' subject.tma_max_marks as tma_max_marks, student_subject.tma_status')
                 ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO])
                 ->andWhere(new \yii\db\Expression("NOT(student.academic_year_code = 2014 and student.block_code = 11)"))
                 ->andWhere(new \yii\db\Expression("NOT(student.academic_year_code = ".$current_academic_code." and student.block_code = ".$current_block.")"))
@@ -80,7 +81,7 @@ class TmaSearch extends StudentSubject
             'sort' => [
             'attributes' => [
                 'student_id','name', 'academic_year_code', 'course_code', 'enrollment_no',
-                'reference_no', 'father_name','mother_name','tma_marks','subject_name', 'subject_code','tma_revised_marks', 'maximum_marks'
+                'reference_no', 'father_name','mother_name','tma_marks','subject_name', 'subject_code','tma_revised_marks', 'maximum_marks', 'tma_status'
             ],
             'defaultOrder' => [ 'enrollment_no' => SORT_DESC, 'subject_code' => SORT_ASC ],
             ],
@@ -101,6 +102,7 @@ class TmaSearch extends StudentSubject
             ->andFilterWhere(['student.academic_year_code' => $this->academic_year_code])
             ->andFilterWhere(['student.block_code' => $this->block_code])
             ->andFilterWhere(['student_subject.subject_code'=> $this->subject_code])
+            ->andFilterWhere(['student_subject.tma_status'=> $this->tma_status])
             ;
         
         if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
@@ -113,7 +115,7 @@ class TmaSearch extends StudentSubject
         }
         
          // Verifier Data Restrictions
-        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRcExaminationRole()) {
+        if ( Yii::$app->user->hasRcExaminationRole()) {
             $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE]]);
         }

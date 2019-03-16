@@ -11,6 +11,7 @@ namespace backend\controllers\traits;
 use Yii;
 use common\models\Student;
 use common\models\StudentSubject;
+use common\models\StudentSubjectTmaLog;
 use common\models\search\StudentActivitySearch;
 use common\models\caching\ModelCache;
 
@@ -72,5 +73,95 @@ trait StudentTmaTrait
             $studentSubject->save();
         }
         return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+    
+    public function actionBulkFreezeTma()
+    {
+        if (!Yii::$app->user->hasAdminRole()
+                && !Yii::$app->user->hasStudyCenterRole()
+                && !Yii::$app->user->hasRcExaminationRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['students']) || empty($postParams['students'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        $messages = [];
+        foreach($postParams['students'] as $student){
+            $temp = json_decode($student);
+            $params = [
+                'resultCount' => ModelCache::RETURN_ONE,
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                'subjectCode' => $temp->subject_code
+            ];
+            
+            $studentSubject = StudentSubject::findByStudentId($temp->student_id, $params);
+            if ($studentSubject == NULL) {
+                $messages[] = "Student Subject -$studentId doesn't exist.";
+                continue;
+            }
+            
+            $status = StudentSubject::TMA_STATUS_AI_FREEZE;
+            
+            if(Yii::$app->user->hasStudyCenterRole()){
+                if (empty($studentSubject->tma_marks)) {
+                    $messages[] = "Student Subject -$temp->student_id , Subject Code :- $temp->subject_code can't be freezed , marks not provided";
+                    continue;
+                }
+                
+                if($studentSubject ->tma_status != StudentSubject::TMA_STATUS_PENDING){
+                    $messages[] = "Student Subject -$temp->student_id , Subject Code :- $temp->subject_code can't be freezed ,already freezed";
+                    continue;
+                }
+                
+                $status = StudentSubject::TMA_STATUS_AI_FREEZE;
+                $tmaMarks = $studentSubject->tma_marks;
+            }
+            
+            if( Yii::$app->user->hasRcExaminationRole()){
+                if (empty($studentSubject->tma_revised_marks)) {
+                    $messages[] = "Student Id- $temp->student_id, Subject Code :- $temp->subject_code can't be freezed , marks not provided";
+                    continue;
+                }
+                
+                if($studentSubject ->tma_status == StudentSubject::TMA_STATUS_RC_FREEZE){
+                    $messages[] = "Student Id -$temp->student_id , Subject Code :- $temp->subject_code can't be freezed ,already freezed";
+                    continue;
+                }
+                
+                $status = StudentSubject::TMA_STATUS_RC_FREEZE;
+                $tmaMarks = $studentSubject->tma_revised_marks;
+            }
+            
+            $transaction = \Yii::$app->db->beginTransaction();
+            try {
+                
+                //Saving Status in Student Subject Table
+                if(!empty($studentSubject)){
+                    $studentSubject->tma_status = $status;
+                    $studentSubject->modified_by = Yii::$app->user->id;
+                    $studentSubject->save();
+                }
+               
+                // Saving Logs
+                (new StudentSubjectTmaLog)->saveLog([
+                    'student_id' => $temp->student_id,
+                    'subject_code' => $temp->subject_code,
+                    'status' =>  StudentSubjectTmaLog::TMA_STATUS_LOCKED,
+                    'tma_marks' => $tmaMarks,
+                    'role_id' => Yii::$app->user->identity->role_id,
+                    'created_by' => Yii::$app->user->id
+                ]);
+                $transaction->commit();
+            }
+            catch (\Exception $ex) {
+                $transaction->rollBack();
+                $messages[] = "Student Id:- $temp->student_id, Subject Code :- $temp->subject_code raised error:-" . $ex->getMessage();
+                continue;
+            } 
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1, 'failedMessages' => $messages]);
     }
 }

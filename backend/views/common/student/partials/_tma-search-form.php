@@ -1,4 +1,5 @@
 <?php
+$tmaStatusList = common\models\StudentSubject::getTmaStatusList();
 $searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
             'id' => 'TmaSearchForm',
@@ -131,6 +132,17 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 )->label(FALSE);
             ?>
         </li>
+        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
+            <li>
+                <?=
+                    $form->field($model, 'tma_status', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList($tmaStatusList, ['class' => 'chzn-select', 'prompt' => 'Select TMA Status']
+                    )->label(FALSE);
+                ?>
+            </li>
+        <?php endif; ?>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>

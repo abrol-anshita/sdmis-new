@@ -7,10 +7,23 @@ use \yii\helpers\Url;
 $this->title = 'Student TMA Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $params['selectCols'] = array('id', 'guid');
+$tmaStatusList = common\models\StudentSubject::getTmaStatusList();
 $actionUrl = '';
 Yii::$app->session->set('summaryUrl', Url::current([], TRUE));
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 $this->registerJs('TmaController.createUpdate()');
+$this->registerJs('TmaController.listing();');
+$actionDropdown = '';
+if(Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasStudyCenterRole()){
+$role = '';
+$actionDropdown = "<div class='cog-select'>"
+        . "<select class='chzn-select selectAction' data-role='$role'>"
+        . "<option value='freeze'>Freeze Marks</option>"
+        . "</select>"
+        . "</div>"
+        . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
+}
+
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 
@@ -35,7 +48,7 @@ $this->registerJs('TmaController.createUpdate()');
                                 ],
                                 'dataProvider' => $dataProvider,
                                 'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                                'layout' => "<div class='table--additionalOptions'><div class='select-section'>$actionDropdown</div></div><div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
                                 'filterSelector' => "input[name='ListTypeSearch[name]'],input[name='ListTypeSearch[type]']",
                                 'emptyTextOptions' => ['class' => 'empty text-center'],
                                 'pager' => [
@@ -46,7 +59,17 @@ $this->registerJs('TmaController.createUpdate()');
                                     [
                                         'class' => 'yii\grid\SerialColumn',
                                     ],
-                                      
+                                    [
+                                        'class' => 'yii\grid\CheckboxColumn',
+                                        'name' => 'id',
+                                        'checkboxOptions' => ['class' => 'checkboxMessages', 'label' => '<span></span>', 'labelOptions' => ['class' => 'custom-checkbox']],
+                                        'visible' => (Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasStudyCenterRole()),
+                                        'header' => Html::checkBox('id_all', false, [
+                                            'class' => 'select-on-check-all',
+                                            'label' => '<span></span>',
+                                            'labelOptions' => ['class' => 'custom-checkbox']
+                                        ]),
+                                    ],  
                                      
                                     [
                                         'attribute' => 'course_code',
@@ -92,9 +115,16 @@ $this->registerJs('TmaController.createUpdate()');
                                             $disabled = '';
                                             if(Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRcExaminationRole()){
                                                 $marks = $data->tma_revised_marks;
+                                                if($data->tma_status == common\models\StudentSubject::TMA_STATUS_RC_FREEZE){
+                                                    $disabled = "readOnly = 'true'";
+                                                }
                                             }
                                             if(Yii::$app->user->hasStudyCenterRole()){
                                                 if(isset($data->tma_revised_marks) && !empty($data->tma_revised_marks)){
+                                                    $disabled = "readOnly = 'true'";
+                                                }
+                                                
+                                                if($data->tma_status != common\models\StudentSubject::TMA_STATUS_PENDING){
                                                     $disabled = "readOnly = 'true'";
                                                 }
                                                 $marks = $data->tma_marks;
@@ -132,6 +162,15 @@ $this->registerJs('TmaController.createUpdate()');
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($data) {
                                             return (isset($data->tma_revised_marks)) ? $data->tma_revised_marks : '';
+                                        }
+                                    ], 
+                                    [
+                                        'attribute' => 'tma_status',
+                                        'label' => 'TMA Status', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($data )use($tmaStatusList) {
+                                            return (isset($data->tma_status)) ? $tmaStatusList[$data->tma_status] : '';
                                         }
                                     ], 
                                     [

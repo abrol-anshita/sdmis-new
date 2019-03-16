@@ -37,6 +37,10 @@ class StudentSubject extends BaseStudentSubject
     const TOC_STATUS_APPROVED = 1; 
     const TOC_STATUS_REJECTED = 2; 
     
+    const TMA_STATUS_PENDING = 0;
+    const TMA_STATUS_AI_FREEZE = 1;
+    const TMA_STATUS_RC_FREEZE = 2;
+    
     /**
      * @inheritdoc
      */
@@ -388,5 +392,14 @@ class StudentSubject extends BaseStudentSubject
             }
             $studentSubject->save();
         }
+    }
+    
+    public static function getTmaStatusList()
+    {
+        return [
+            self::TMA_STATUS_PENDING => 'Pending',
+            self::TMA_STATUS_AI_FREEZE => 'AI Freeze',
+            self::TMA_STATUS_RC_FREEZE => 'RC freeze'
+        ];
     }
 }
