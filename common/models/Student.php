@@ -2247,6 +2247,7 @@ class Student extends BaseStudent implements IdentityInterface
             if(!empty($blockCode)){
                 $studentModel->block_code = $blockCode;
             }
+            $studentModel->academic_year_code = AcademicYear::getActiveAcademicYearCode($studentModel->stream_code);
             if ($studentModel->pay_status == self::PAY_STATUS_PAID) {
                 $studentModel->reference_no = NULL;
             }
