@@ -261,7 +261,7 @@ class StudentDocument extends BaseStudentDocument
         
         if($options['type'] == self::PHOTO) {
         
-            if(!empty($studentModel->existing_learner)) {
+            //if(!empty($studentModel->existing_learner)) {
                 $dir = ($studentModel->course_code == Course::SECONDARY) ? \Yii::$app->params['existing_learner.s3.sec_photo'].'/' : \Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/';
                 $photoUrl =  \Yii::$app->params['existing_learner.s3.uri'] . $dir.trim(strtolower($studentModel->enrollment_no)).'.jpg';
 
@@ -272,7 +272,7 @@ class StudentDocument extends BaseStudentDocument
                 }
 
                 return $photoUrl;
-            }
+            //}
         }
         
         if($options['type'] == self::SIGNATURE) {            
