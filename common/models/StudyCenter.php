@@ -269,12 +269,14 @@ class StudyCenter extends BaseStudyCenter {
         }
         
         if(!empty($params['stream_code'])){
-            $activeBlock = Block::getActiveBlock($params['stream_code']);
+            $streamCode = $params['stream_code'];
+            $activeBlock = Block::getActiveBlock($streamCode);
         }else{
-            $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
+            $streamCode = Stream::STREAM_1CODE;
+            $activeBlock = Block::getActiveBlock($streamCode);
         }
         
-        $activeAcademicYear = AcademicYear::getActiveAcademicYearCode();
+        $activeAcademicYear = AcademicYear::getActiveAcademicYearCode($streamCode);
         foreach ($data as $key => $value) {
         
 //            $seats = \common\models\StudyCenterSeat::findByStudyCenterId($value['id'], [
@@ -651,7 +653,7 @@ class StudyCenter extends BaseStudyCenter {
         }
         
         $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
-        $activeAcademicYear = AcademicYear::getActiveAcademicYearCode();
+        $activeAcademicYear = AcademicYear::getActiveAcademicYearCode($studentModel->stream_code);
           
         if($studentModel->academic_year_code == ($activeAcademicYear - 1))
         {

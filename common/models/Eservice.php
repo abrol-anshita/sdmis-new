@@ -356,7 +356,7 @@ class Eservice extends BaseEservice {
         $queryParams['streamCode'] = $streamCode;
         $block = BlockDate::findByAcademicYearCode($academicCode, $queryParams);
         if(empty($block)){
-            $currentAcademicYear = AcademicYear::getActiveAcademicYearCode();
+            $currentAcademicYear = AcademicYear::getActiveAcademicYearCode($streamCode);
             $validAcademcYear = $academicCode + $validUpto;
             if($validAcademcYear < $academicCode){
                 return false;

@@ -56,7 +56,7 @@ trait MigrateStudentTrait
 
     private function _copyBasicDetails($studentModel, $studentExistingData)
     {
-        $studentModel->academic_year_code = AcademicYear::getActiveAcademicYearCode();
+        $studentModel->academic_year_code = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
         $studentModel->stream_code = Stream::STREAM_1CODE;
         $studentModel->block_code = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);
         $studentModel->course_code = \common\models\Course::SENIOR_SECONDARY;

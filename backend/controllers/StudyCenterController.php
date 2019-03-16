@@ -265,7 +265,7 @@ class StudyCenterController extends AdminController
             }
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
             $activeBlock = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
-            $activeAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode();
+            $activeAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
             $studyCenter['streamCode'] = \common\models\Stream::STREAM_1CODE;
             $studyCenter['studyCenterId'] = $model->id;
             $studyCenter['activeBlock'] = $activeBlock;

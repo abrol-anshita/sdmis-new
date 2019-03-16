@@ -171,7 +171,7 @@ class Block extends BaseBlock
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['streamCode' => $streamCode], $params));
     }
     
-    public static function getActiveBlock($streamCode)
+    public static function getActiveBlockDate($streamCode)
     {
         $params = [
             'selectCols' => ['block.*', 'block_date.*'],
@@ -181,19 +181,24 @@ class Block extends BaseBlock
         ];
         $blockData = self::findByParams($params);
         if(empty($blockData)){
-            return;
+            return false;
         }
         $currentDateTime = date('Y-m-d H:i:s');
-        $blockCode = NULL;
         foreach ($blockData as $key => $value) {
             $startDateTime =  date('Y-m-d 00:00:00', strtotime($value['start_date']));
             $endDateTime = date('Y-m-d 24:00:00', strtotime($value['extension_date']));
             if($currentDateTime > $startDateTime && $currentDateTime < $endDateTime){
-                $blockCode =  $value['code'];
+                return $value;
                 break;
             }
         }
-        return $blockCode;
+        return false;
+    }
+
+    public static function getActiveBlock($streamCode)
+    {
+        $blockDate = self::getActiveBlockDate($streamCode);
+        return !empty($blockDate) ? $blockDate['code'] : false;
     }
     
     public static function getNameByCode($code)

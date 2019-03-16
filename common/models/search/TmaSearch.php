@@ -55,7 +55,7 @@ class TmaSearch extends StudentSubject
      */
     public function search($params)
     {
-        $current_academic_code = \common\models\AcademicYear::getActiveAcademicYearCode();
+        $current_academic_code = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
         $current_block = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
         $query = StudentSubject::find()
                 ->select('student_subject.student_id,student.name, student.father_name, student.mother_name,' 

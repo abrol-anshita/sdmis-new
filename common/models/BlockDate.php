@@ -191,7 +191,7 @@ class BlockDate extends BaseBlockDate
     
     public static function checkExamDataDownloadDate()
     {
-        $currentAcademicYear = AcademicYear::getActiveAcademicYearCode();
+        $currentAcademicYear = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
         
         $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
         if($activeBlock == Block::STREAM_1BLOCK_1_CODE){

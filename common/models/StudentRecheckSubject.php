@@ -161,7 +161,7 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
             $streamCode = \common\models\Stream::STREAM_4CODE;
         }
         $studentRecheckSubjects = self::findByStudentId($studentId, [
-            'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(),
+            'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode($streamCode),
             'blockCode' => \common\models\Block::getActiveBlock($streamCode),
             'examType' => \common\models\StudentRecheckSubject::TYPE_ONDEMAND_EXAM,
             'resultCount' => ModelCache::RETURN_ALL,
@@ -176,7 +176,7 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
         foreach ($submittedSubjects as $subjectCode => $type) {
             $model = new StudentRecheckSubject;
             $model->student_id = $studentId;
-            $model->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode();
+            $model->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode($streamCode);
             $model->block_code = \common\models\Block::getActiveBlock($streamCode);
             $model->subject_code = $subjectCode;
             $model->exam_type = self::TYPE_ONDEMAND_EXAM;

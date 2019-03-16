@@ -513,7 +513,7 @@ class HomeController extends AppController
                     'resultCount' => ModelCache::RETURN_ALL,
                     'joinWithSubject' => 'innerJoin',
                     'orderBy' => ['subject.name' => SORT_ASC],
-                    'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(),
+                    'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode($streamCode),
                     'blockCode' => \common\models\Block::getActiveBlock($streamCode),
                     'examType' => \common\models\StudentRecheckSubject::TYPE_ONDEMAND_EXAM
         ]);
@@ -559,7 +559,7 @@ class HomeController extends AppController
             throw new \components\exceptions\AppException("No exam result found with enrollment no {$studentModel->enrollment_no}!!");
         }
         $recheckSubjects = \common\models\StudentRecheckSubject::findByStudentId($studentId, [
-                    'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(),
+                    'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode($streamCode),
                     'blockCode' => \common\models\Block::getActiveBlock($streamCode),
                     'examType' => \common\models\StudentRecheckSubject::TYPE_ONDEMAND_EXAM,
                     'resultCount' => ModelCache::RETURN_ALL
@@ -617,7 +617,7 @@ class HomeController extends AppController
             ]);
         }
         $recheckSubjects = \common\models\StudentRecheckSubject::findByStudentId($studentId, [
-                    'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(),
+                    'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode($streamCode),
                     'blockCode' => \common\models\Block::getActiveBlock($streamCode),
                     'examType' => \common\models\StudentRecheckSubject::TYPE_ONDEMAND_EXAM,
                     'resultCount' => ModelCache::RETURN_ALL,

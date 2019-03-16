@@ -117,16 +117,10 @@ class AcademicYear extends BaseAcademicYear
         return $academicYearArr;
     }
 
-    public static function getActiveAcademicYearCode()
+    public static function getActiveAcademicYearCode($streamCode)
     {
-        $academicYear = self::findByParams([
-                    'isDeleted' => caching\ModelCache::IS_DELETED_NO,
-                    'status' => caching\ModelCache::IS_ACTIVE_YES
-        ]);
-        if (!empty($academicYear)) {
-            return $academicYear['code'];
-        }
-        return date('Y');
+        $blockDate = Block::getActiveBlockDate($streamCode);
+        return !empty($blockDate) ? $blockDate['academic_year_code'] : date('Y');
     }
 
     public static function findByCode($code, $params = [])

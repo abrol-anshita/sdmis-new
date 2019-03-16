@@ -206,7 +206,7 @@ class RegistrationController extends AppController
             $model->is_special_category = Yii::$app->session->get('is_special_category');
             $model->command_id = Yii::$app->session->get('command_id');
             $model->other_identity_name = Yii::$app->session->get('other_identity_name');
-            $model->academic_year = \common\models\AcademicYear::getActiveAcademicYearCode();
+            $model->academic_year = \common\models\AcademicYear::getActiveAcademicYearCode($model->stream_code);
             if ($model->is_special_category == Student::SPECIAL_CATEGORY_NEPIA || $model->is_special_category == Student::SPECIAL_CATEGORY_JAIL) {
                 $model->email_verified = 1;
                 $model->mobile_verified = 1;
