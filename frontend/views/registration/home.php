@@ -15,7 +15,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
     <div class="onload__wrapper--content text-center">
         <span class="fa fa-close close"></span>
         <figure> 
-            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/PopUpLateFee700_updatedV9.jpg" class="img-fluid"> 
+            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/home_popup_V1.jpg" class="img-fluid"> 
         </figure>
         <button type="submit" class="button blue button--small continue2home button--radius">Continue to home</button>
     </div>
@@ -41,7 +41,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                     </div>-->
                     
                     <div class="marquee__wrapper-action">
-                        <a href="<?= Url::toRoute(['/search'])?>" target="_blank">Public Exam Hall Ticket March-May-2019</a> 
+                        <a href="<?= Url::toRoute(['/search'])?>" target="_blank">Public Exam Hall Ticket(Practical) March-May-2019</a> 
                     </div>
                     <div class="marquee__wrapper-action">
                         <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet-2019(Aprtil-May)revised.pdf" target="_blank">Date Sheet for Secondary/SR.Secondary Examinations, March-May-2019</a> 
@@ -55,11 +55,11 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                 <!-- Main Menu end -->
                 
                 <div class="streams__wrapper-banner"> 
-                    <div class="banner--item">
+<!--                    <div class="banner--item">
                         <figure>
                             <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-2.jpg" class="img-fluid">
                         </figure>
-                    </div>
+                    </div>-->
                     <div class="banner--item">
                         <figure>
                             <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-3.jpg" class="img-fluid">
