@@ -1,5 +1,5 @@
-<div class="modal modal__wrapper fade" id="cropImageModal" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
+
+<div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="modalLabel">Resize Image</h5>
@@ -9,9 +9,9 @@
             </div>
             <div class="modal-body">
                 <div class="img-container">
-                    <img id="cropImageBlock" height="200" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/images/cropper.jpg" class="img-thumbnail">
-                    <input type="hidden" class="cropMediaId" name="cropMediaId" />
-                 </div>
+                    <img id="cropImageBlock" height="200" src="<?= $media['cdn_path'] ?>" class="img-thumbnail">
+                    <input type="hidden" class="cropMediaId" name="cropMediaId" value="<?= $media['id'] ?>"/>
+                </div>
             </div>
             <div class="modal-footer text-center">
                 <button type="button" class="button red rotateReset"  title="Reset">
@@ -27,5 +27,4 @@
             </div>
         </div>
     </div>
-</div>
 

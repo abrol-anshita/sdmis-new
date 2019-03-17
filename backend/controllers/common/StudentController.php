@@ -83,7 +83,16 @@ class StudentController extends \backend\controllers\AdminController
             $model->examFeePaid = $this->examFeePaid;
             $model->isNodal = $this->isNodal;
             $model->recheckFeePaid = $this->recheckFeePaid;
-            $dataProvider = $model->search(\Yii::$app->request->queryParams);
+            
+            $requestParams = \Yii::$app->request->queryParams;
+            if (empty($requestParams['StudentSearch']['academic_year_code'])) {
+                $academicYearModel = \common\models\AcademicYear::findOngoingAcademicYear();
+                if (!empty($academicYearModel)) {
+                    $requestParams['StudentSearch']['academic_year_code'] =  $academicYearModel['code'];
+                }
+            }
+               
+            $dataProvider = $model->search($requestParams);
            
             return $this->render((!$this->approved ? 'index' : 'approved'), [
                         'searchModel' => $model,

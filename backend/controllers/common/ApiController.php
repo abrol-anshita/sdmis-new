@@ -39,6 +39,30 @@ class ApiController extends \backend\controllers\AdminController
         return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
     }
     
+    public function actionCropMediaModal($mediaId, $studentGuid)
+    {
+        if (empty($mediaId) || empty($studentGuid)) {
+            throw new \components\exceptions\AppException("Invalid Request.");
+        }
+
+        $studentModel = \common\models\Student::findByGuid($studentGuid);
+        if (empty($studentModel)) {
+            throw new \components\exceptions\AppException("Invalid Request.");
+        }
+
+        $studentDocuments = \common\models\StudentDocument::findByStudentId($studentModel['id'], ['mediaId' => $mediaId]);
+        if (empty($studentDocuments)) {
+            throw new \components\exceptions\AppException("Invalid Request.");
+        }
+        
+        $mediaModel = \common\models\Media::findById($mediaId);
+        if ($mediaModel == null) {
+            throw new \components\exceptions\AppException("Oops! You trying to access media doesn't exist or deleted.");
+        }
+
+        return $this->renderAjax('/common/student/partials/_crop-image-modal.php', ['media' => $mediaModel]);
+    }
+
     public function actionCropMedia()
     {
         $postParams = Yii::$app->request->post();

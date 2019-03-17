@@ -1096,6 +1096,35 @@ CommonStudentController.CreateUpdate = (function ($) {
         CommonStudentController.rejectApprovedAdmission();
         CommonStudentController.changeIsConsumed();
         CommonStudentController.changeBlock();
+        
+        //Filter Validation
+        $.each($('.studentSummaryFilters > li').not('.action-button'), function (index, obj) {
+            if (index >= 11) {
+                $(obj).hide();
+            }
+        });
+
+        $('.showMoreFilter').on('click', function (e) {
+            e.preventDefault();
+            var elem = $(this);
+            if (elem.hasClass('more')) {
+                $('.studentSummaryFilters > li').show(1000);
+                elem.removeClass('more').addClass('less');
+                elem.html('Less advance filter <i class="fa fa-caret-up"></i>');
+            } else {
+                $.each($('.studentSummaryFilters > li').not('.action-button'), function (index, obj) {
+                    if (index >= 11) {
+                        $(obj).hide(1000);
+                    }
+                });
+                elem.addClass('more').removeClass('less');
+                elem.html('More advance filter <i class="fa fa-caret-down"></i>');
+            }
+            setTimeout(function () {
+                $(".table__structure-scrollable .scrolling").getNiceScroll().resize().show();
+            }, 500);
+        });
+        
 
         $('.reset').on('click', function () {
             $('.chzn-select').val('').trigger('chosen:updated');

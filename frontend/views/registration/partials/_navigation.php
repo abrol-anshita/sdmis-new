@@ -28,7 +28,7 @@ use common\models\Student;
                                                 <?php $blockName = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode) : '';  ?>
                                                 <li>
                                                     <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode])?>"> 
-                                                        Stream 1 (<?= $blockName;?>) 
+                                                        Stream 1 (<?= $blockName;?> Open) 
                                                     </a>
                                                 </li>
                                                 <li>

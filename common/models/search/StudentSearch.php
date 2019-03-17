@@ -397,7 +397,6 @@ class StudentSearch extends \common\models\Student
             ['like', 'student.mother_name', $this->mother_name]
         ]);
 
-    
         if(isset($isArray) && !empty($isArray)) {
             return $query->asArray()->all();
         }

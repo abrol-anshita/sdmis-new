@@ -72,7 +72,7 @@ $this->registerJs('CropController.crop();');
                         <li class="danger">
                                 <figure data-fancybox="gallery" href="<?= $doc['cdn_path'] ?>">
                                     <img src="<?= $doc['cdn_path'] ?>" alt="image">
-                                    <span class="croppingImages" data-id="<?= $doc['mediaId'] ?>" title="Resize or Crop Media" data-path="<?= $doc['cdn_path'] ?>" style="height: 25px; width: 25px;background-color: #e73c51;border-radius: 50%;display: inline-block;cursor: pointer;position: absolute; right: 10px; top: 5px;"><i class="fa fa-crop" style="color: #fff;left: 5px;top: 3px;position: relative;"></i></span>
+                                    <span class="croppingImages" data-id="<?= $doc['mediaId'] ?>" data-studentguid="<?= $model->guid ?>" title="Resize or Crop Media" data-path="<?= $doc['cdn_path'] ?>" style="height: 25px; width: 25px;background-color: #e73c51;border-radius: 50%;display: inline-block;cursor: pointer;position: absolute; right: 10px; top: 5px;"><i class="fa fa-crop" style="color: #fff;left: 5px;top: 3px;position: relative;"></i></span>
                                 </figure>
                                 <div class="content-section">
                                     <?php $date = !empty($doc['modified_date']) ? $doc['modified_date'] : $doc['created_on'] ?>
@@ -139,23 +139,21 @@ $this->registerJs('CropController.crop();');
                     <a href="javascript:void(0);" class="button yellow small pull-right markTOC" data-guid='<?= $model->guid ?>'> Mark TOC</a>
                 </div>
             <?php endif; ?>
-            <?php if (!\Yii::$app->user->hasStudyCenterRole() && !\Yii::$app->user->hasTocManagerRole()): ?>
+            <?php if (!\Yii::$app->user->hasStudyCenterRole() && !\Yii::$app->user->hasTocManagerRole() && !\Yii::$app->user->hasNodalCenterRole()): ?>
                 <div class="btn-group">
                     <button type="button" class="btn btn-primary">Action</button>
                     <button type="button" class="btn btn-primary blue dropdown-toggle" data-toggle="dropdown">
                         <span class="caret"></span>
                     </button>
                     <ul class="dropdown-menu" role="menu" data-guid="<?= $model->guid ?>">
-                        <?php if (!\Yii::$app->user->hasStudyCenterRole() && !\Yii::$app->user->hasNodalCenterRole()): ?>
                             <li><a href="javascript:;"  class="rejectApprovedAdmission">Permanently  Reject Admission</a></li>
                             <li><a href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>"  target="_blank">User Activity</a></li>
                             <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
                                 <li><a href="<?= \yii\helpers\Url::toRoute(['student-eservice/history', 'guid' => $model->guid]) ?>">Student Eservices</a></li>
                             <?php endif; ?> 
                         </ul>
-
                     </div>
-                <?php endif; ?> 
+                
             <?php endif; ?> 
             <div class="clearfix"></div>
             <div class="is__review-section--title has-margin-top-10"><span class="text">Basic Details </span>
@@ -314,6 +312,3 @@ $this->render('partials/_previous-subjects-modal.php', [
     'model' => $model
 ]);
 ?>
-
-<!-- Load Cropping Modal --> 
-<?= $this->render('partials/_crop-image-modal.php'); ?>

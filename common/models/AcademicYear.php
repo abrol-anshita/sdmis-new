@@ -85,6 +85,10 @@ class AcademicYear extends BaseAcademicYear
             $modelAQ->andWhere($tableName . '.code <=:currentCode', [':currentCode' => $params['currentCode']]);
         }
         
+        if (isset($params['isAllowFilter'])) {
+            $modelAQ->andWhere($tableName . '.is_allow_filter =:isAllowFilter', [':isAllowFilter' => $params['isAllowFilter']]);
+        }
+        
         if (isset($params['startCode'])) {
             $modelAQ->andWhere($tableName . '.code >=:startCode', [':startCode' => $params['startCode']]);
         }
@@ -103,9 +107,13 @@ class AcademicYear extends BaseAcademicYear
 
     public static function getAcademicYearDropdown($params = [])
     {
+        
+        if(!isset($params['disallowStatus'])) {
+            $params['status'] = caching\ModelCache::IS_ACTIVE_YES;
+        }
+        
         $academicYearModel = self::findByParams(\yii\helpers\ArrayHelper::merge([
                             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
-                            'status' => caching\ModelCache::IS_ACTIVE_YES,
                             'resultCount' => caching\ModelCache::RETURN_ALL
                                 ], $params));
 
@@ -122,7 +130,13 @@ class AcademicYear extends BaseAcademicYear
         $blockDate = Block::getActiveBlockDate($streamCode);
         return !empty($blockDate) ? $blockDate['academic_year_code'] : date('Y');
     }
-
+    
+    public static function findOngoingAcademicYear()
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['status' => caching\ModelCache::IS_ACTIVE_YES], ['orderBy' => ['code' => SORT_DESC]]));
+    }
+    
+   
     public static function findByCode($code, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
