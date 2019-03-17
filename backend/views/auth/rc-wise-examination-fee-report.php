@@ -150,7 +150,7 @@ $queryParam = Yii::$app->request->queryParams;
             <div class="row">
                 <div class="col-12">
                     <div class="body-content__wrapper">
-                        <h1 class="main-title">Regional center wise examination fee status(March-April-2019)</h1>
+                        <h1 class="main-title">Regional centre wise examination fee status(March-April-2019)</h1>
                         <div class="filters">
                             <form action="<?= \yii\helpers\Url::toRoute(['auth/'.$actionId]) ?>" method="get" id="rc-wise-fee-report">
                             <ul>
@@ -167,7 +167,7 @@ $queryParam = Yii::$app->request->queryParams;
                                     <div class="form-group">
                                         <select name="column" class="form-control">
                                             <option value="">Select Column</option>
-                                            <option value="<?= 'regional' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'regional') ? 'selected' : '' ?>>REGIONAL CENTER</option>
+                                            <option value="<?= 'regional' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'regional') ? 'selected' : '' ?>>REGIONAL CENTRE</option>
                                             <?php if($actionId == 'rc-wise-examination-report'): ?>
                                             <option value="<?= 'old_student' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'old_student') ? 'selected' : '' ?>>OLD STUDENT</option>
                                             <option value="<?= 'new_student' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'new_student') ? 'selected' : '' ?>>NEW STUDENT</option>
@@ -197,7 +197,7 @@ $queryParam = Yii::$app->request->queryParams;
                                 <thead>
                                     <tr>
                                         <th style="text-align:center">SR NO.</th>
-                                        <th style="text-align:center">REGIONAL CENTER</th>
+                                        <th style="text-align:center">REGIONAL CENTRE</th>
                                         <?php if($actionId == 'rc-wise-examination-report'): ?>
                                         <th style="text-align:center">OLD STUDENT</th>
                                         <th style="text-align:center">NEW STUDENT</th>

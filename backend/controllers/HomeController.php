@@ -48,7 +48,7 @@ class HomeController extends AdminController
                 \common\models\Stream::STREAM_4CODE
             ];
         }
-        if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasNodalCenterRole()) {
+        if (Yii::$app->user->hasStudyCenterRole()) {
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
             if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -56,6 +56,28 @@ class HomeController extends AdminController
 
             $params['studyCenterId'] = $userConnectionModel['study_center_id'];
             $params['isNotNullStudyCenter'] = TRUE;
+        }
+        
+        if (Yii::$app->user->hasNodalCenterRole()) {
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+            
+            $studyCenterModel = \common\models\StudyCenter::findById($userConnectionModel['study_center_id']);
+            if ($studyCenterModel == NULL || empty($studyCenterModel['nodal_center_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+            
+            //$params['studyCenterId'] = $userConnectionModel['study_center_id'];
+            $params['joinStudentStudyCenter'] = 'innerJoin';
+            $params['joinStudyCenter'] = 'innerJoin';
+            $params['studentStudyCenterPerference'] = 1;
+            $params['isNotNullRefNumber'] = true;
+            $params['notExistingLearner'] = true;
+            $params['studyCenterNodalCenterCode'] = $studyCenterModel['nodal_center_code'];
+            $params['streamCode'] = \common\models\Stream::STREAM_1CODE;
+            $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
         }
 
         $totalStudents = \common\models\Student::getTotalStudents($params);

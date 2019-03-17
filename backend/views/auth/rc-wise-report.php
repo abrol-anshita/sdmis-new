@@ -150,7 +150,7 @@ $queryParam = Yii::$app->request->queryParams;
             <div class="row">
                 <div class="col-12">
                     <div class="body-content__wrapper">
-                        <h1 class="main-title">Regional center wise admission data status</h1>
+                        <h1 class="main-title">Regional centre wise admission data status</h1>
                         <div class="filters">
                             <form action="<?= \yii\helpers\Url::toRoute(['auth/rc-wise-report']) ?>" method="get" id="rc-wise-report">
                             <ul>
@@ -178,7 +178,7 @@ $queryParam = Yii::$app->request->queryParams;
                                     <div class="form-group">
                                         <select name="column" class="form-control">
                                             <option value="">Select Column</option>
-                                            <option value="<?= 'regional' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'regional') ? 'selected' : '' ?>>REGIONAL CENTER</option>
+                                            <option value="<?= 'regional' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'regional') ? 'selected' : '' ?>>REGIONAL CENTRE</option>
                                             <option value="<?= 'total' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'total') ? 'selected' : '' ?>>TOTAL</option>
                                             <option value="<?= 'paid' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'paid') ? 'selected' : '' ?>>PAID</option>
                                             <option value="<?= 'unpaid' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'unpaid') ? 'selected' : '' ?>>UNPAID</option>
@@ -220,7 +220,7 @@ $queryParam = Yii::$app->request->queryParams;
                                 <thead>
                                     <tr>
                                         <th>SR NO.</th>
-                                        <th>REGIONAL CENTER</th>
+                                        <th>REGIONAL CENTRE</th>
                                         <th>TOTAL</th>
                                         <th>PAID</th>
                                         <th>UNPAID</th>
