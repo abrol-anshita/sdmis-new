@@ -14,12 +14,12 @@ return [
         }     
     },
     'components' => [
-        'cache' => [
-            'class' => 'yii\redis\Connection',
-             'hostname' => 'localhost',
-                'port' => 6379,
-                'database' => 0,
-        ],
+        // 'cache' => [
+        //     'class' => 'yii\redis\Connection',
+        //      'hostname' => 'localhost',
+        //         'port' => 6379,
+        //         'database' => 0,
+        // ],
         'student' => [
             'class' => 'yii\web\User',
             'identityClass' => 'common\models\Student',

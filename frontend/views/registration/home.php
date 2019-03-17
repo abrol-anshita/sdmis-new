@@ -147,7 +147,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                     <table class="table table-bordered table-responsive"> 
                                                         <tbody>
                                                             <tr>
-                                                                <td><strong>Secondary:</strong> The minimum age to take admission in the Secondary Course is 14 years as on 31st July 2018 (born on or before 31.07.2004)</td> 
+                                                                <td><strong>Secondary:</strong> The minimum age to take admission in the Secondary Course is 14 years as on 31st July 2019 (born on or before 31.07.2005)</td> 
                                                             </tr>
                                                             <tr>
                                                                 <td>A learner who has passed class VIII and has valid proof of attaining 14 years of age can apply for registration to the Secondary Course.</td> 
@@ -165,7 +165,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                     <table class="table table-bordered table-responsive"> 
                                                         <tbody>
                                                             <tr>
-                                                                <td><strong>Sr. Secondary</strong>: The minimum age to take admission in the Senior Secondary Course is 15 years. As on 31st July, 2018 (born on or before 31.07.2003)</td> 
+                                                                <td><strong>Sr. Secondary</strong>: The minimum age to take admission in the Senior Secondary Course is 15 years. As on 31st July, 2019 (born on or before 31.07.2004)</td> 
                                                             </tr>
                                                             <tr>
                                                                 <td>In order to take admission in the Senior Secondary course, the learner must have passed the Secondary course from a recognised Board.</td> 
@@ -210,7 +210,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                     </div>
                                     <div class="sub-content--area" id ="sub13C">
                                         <div class="stream__data">  
-                                            <h4>Date of admission block - I</h4>
+                                            <h4>Date of admission (Academic Year 2019-20)</h4>
                                             <div class="data--table">
                                                 <table class="table table-bordered table-responsive"> 
                                                     <tbody>
@@ -221,13 +221,13 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                             <td><strong>Examination in which the students can appear first time </strong></td> 
                                                         </tr> 
                                                         <tr>
-                                                            <td rowspan="4">Block-1</td> 
-                                                            <td>16th March - 31 July 2018</td> 
+                                                            <td rowspan="4">Block-1 (April/May, 2020)</td> 
+                                                            <td>16th March - 31 July</td> 
                                                             <td>Normal Fee</td> 
-                                                            <td rowspan="4">April/May, 2019</td> 
+                                                            <td rowspan="4">April/May, 2020</td> 
                                                         </tr>
                                                         <tr> 
-                                                            <td>1 August - 15th August 2018</td> 
+                                                            <td>1 August - 15th August</td> 
                                                             <td>with late fee of Rs. 200/-</td>  
                                                         </tr>
                                                         <tr> 
@@ -239,7 +239,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                             <td>with late fee of Rs. 700/-</td>  
                                                         </tr>
                                                         <tr>
-                                                            <td rowspan="4">Block-II</td> 
+                                                            <td rowspan="4">Block-II (October/November, 2020)</td> 
                                                             <td>16th Sept. to 31st January</td> 
                                                             <td>Normal Fee</td> 
                                                             <td rowspan="4">October/November, 2019</td> 
@@ -286,41 +286,122 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                         </tr>
                                                         <tr>
                                                             <td>(i) for 5 subjects</td>
-                                                            <td>Rs. 1485/-</td>
-                                                            <td>Rs. 1210/-</td>
-                                                            <td>Rs. 990/-</td>
+                                                            <td>Rs. 1800/-</td>
+                                                            <td>Rs. 1450/-</td>
+                                                            <td>Rs. 1200/-</td>
                                                         </tr>
                                                         <tr>
                                                             <td>(ii) for each additional subject</td>
-                                                            <td>Rs. 600/-</td>
-                                                            <td>Rs. 600/-</td>
-                                                            <td>Rs. 600/-</td>
+                                                            <td>Rs. 720/-</td>
+                                                            <td>Rs. 720/-</td>
+                                                            <td>Rs. 720/-</td>
                                                         </tr>
                                                         <tr>
                                                             <td colspan="4"><strong>Senior Secondary Course</strong></td> 
                                                         </tr>
                                                         <tr>
                                                             <td>(i) for 5 Subjects</td>
+                                                            <td>Rs. 2000/-</td>
                                                             <td>Rs. 1650/-</td>
-                                                            <td>Rs. 1375/-</td>
-                                                            <td>Rs. 1075/-</td>
+                                                            <td>Rs. 1300/-</td>
                                                         </tr>
                                                         <tr>
                                                             <td>(ii) for each additional subject</td>
-                                                            <td>Rs. 600/-</td>
-                                                            <td>Rs. 600/-</td>
-                                                            <td>Rs. 600/-</td>
+                                                            <td>Rs. 720/-</td>
+                                                            <td>Rs. 720/-</td>
+                                                            <td>Rs. 720/-</td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
+                                            </div>
+                                            <p>Fee for Dual Enrolment / Part Admission / TOC (Stream -1)</p>
+                                            <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>S.No</strong></td> 
+                                                            <td><strong>Course</strong></td> 
+                                                            <td><strong>Fees (in rupees)</strong></td> 
+                                                        </tr>
+                                                        <tr>  
+                                                            <td>1</td>
+                                                            <td>Secondary and Sr. Secondary Registration fee (Per subject)</td>
+                                                            <td>Rs. 480/-</td>
+                                                        </tr>
+                                                        <tr>  
+                                                            <td>2</td>
+                                                            <td>Secondary, cost of Course Material for each Subject</td>
+                                                            <td>Rs. 360/-</td>
+                                                        </tr>
+                                                        <tr>  
+                                                            <td>3</td>
+                                                            <td>Senior Secondary, cost of Course Material for each Subject</td>
+                                                            <td>Rs. 400/-</td>
+                                                        </tr> 
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <p>Fee for Streams - 2, 3 and 4</p>
+                                            <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>Registration fee (Stream 2,3 and 4)</strong></td> 
+                                                            <td><strong>Fees (in rupees)</strong></td>  
+                                                        </tr>
+                                                        <tr>  
+                                                            <td>Secondary and Sr. Secondary (per subject) Stream 2,3 and 4 for all categories</td> 
+                                                            <td>Rs. 480/- <strong>(per subject)</strong></td>
+                                                        </tr>
+                                                         
+                                                    </tbody>
+                                                </table>
                                             </div> 
-                                            <h4>Fees for On-line Admission</h4>
+                                            <p>Transfer of Credit (TOC) Fee for all Streams</p>
+                                            <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>TOC Fee for</strong></td> 
+                                                            <td><strong>Fees (in rupees)</strong></td>  
+                                                        </tr>
+                                                        <tr>  
+                                                            <td>Secondary and Sr. Secondary (per subject)</td> 
+                                                            <td>Rs. 180/- <strong>(per subject)</strong></td>
+                                                        </tr>
+                                                         
+                                                    </tbody>
+                                                </table>
+                                            </div> 
+                                            <p>Change of subject / additional subject for All Streams</p>
+                                            <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>S.No</strong></td> 
+                                                            <td><strong>Fees for Change of subject / additional subject</strong></td> 
+                                                            <td><strong>Fees (in rupees)</strong></td>  
+                                                        </tr>
+                                                        <tr>  
+                                                            <td>1</td> 
+                                                            <td>Secondary Courses (per subject)</td> 
+                                                            <td>Rs. 720/-</td>
+                                                        </tr>
+                                                        <tr>  
+                                                            <td>1</td> 
+                                                            <td>Sr. Secondary Courses (per subject)</td> 
+                                                            <td>Rs. 720/-</td>
+                                                        </tr> 
+                                                    </tbody>
+                                                </table>
+                                            </div> 
+                                            <h4>Fee payment mode for Online Admission</h4>
                                             <h5>There will be two options for the payment of fee</h5>
                                             <div class="data--table">
                                                 <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
-                                                            <td><strong>(A)</strong> The fee can be deposited On-line through Credit Card /Debit Card/Net Banking.</td> 
+                                                            <td><strong>(A)</strong> The fee can be deposited Online through Credit Card /Debit Card/Net Banking.</td> 
                                                         </tr> 
                                                         <tr>
                                                             <td><strong>(B)</strong> In case admission is done through Common Services Centres, fee could be paid via Electronic Wallet of CSCs.</td> 
@@ -342,7 +423,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                 <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
-                                                            <td><strong>NOTE: Kindly note that the fee payment is to be made online only. No Bank Draft/Demand Draft/Cash/Cheque or any other mode of fee payment is acceptable. All CSC and NIOS AIs (Study Centres) are authorized for facilitating the learners to take admission online. There are no other Agencies/Cybercafe/any other institutions recognized by NIOS for doing Online Ad- mission.</strong></td> 
+                                                            <td><strong>NOTE: Kindly note that the fee payment is to be made online only. No Bank Draft/Demand Draft/Cash/Cheque or any other mode of fee payment is acceptable. All CSC and NIOS AIs (Study Centres) are authorized for facilitating the learners to take admission online. There are no other Agencies/Cybercafe/any other institutions recognized by NIOS for doing Online Admission.</strong></td> 
                                                         </tr>  
                                                     </tbody>
                                                 </table>
@@ -685,7 +766,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                 <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
-                                                            <td><strong>Secondary:</strong> The minimum age to take admission in the Secondary Course is 14 years as on 31st July 2018 (born on or before 31.07.2004)</td> 
+                                                            <td><strong>Secondary:</strong> The minimum age to take admission in the Secondary Course is 14 years as on 31st July 2019 (born on or before 31.07.2005)</td> 
                                                         </tr>
 <!--                                                        <tr>
                                                             <td>A learner who has passed class VIII and has valid proof of attaining 14 years of age can apply for registration to the Secondary Course.</td> 
@@ -703,7 +784,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                 <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
-                                                            <td><strong>Sr. Secondary</strong>: The minimum age to take admission in the Senior Secondary Course is 15 years. As on 31st July, 2018 (born on or before 31.07.2003)</td> 
+                                                            <td><strong>Sr. Secondary</strong>: The minimum age to take admission in the Senior Secondary Course is 15 years. As on 31st July, 2019 (born on or before 31.07.2004)</td> 
                                                         </tr>
                                                         <tr>
                                                             <td>In order to take admission in the Senior Secondary course, the learner must have passed the Secondary course from a recognised Board.</td> 
@@ -736,38 +817,119 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                         <tr> 
                                                             <td>1</td>
                                                             <td>Secondary/Senior Secondary<br>(under Stream-2) Online admission</td>
-                                                            <td>Rs. 400/-<br>(per subject)</td>
+                                                            <td>Rs. 480/-<br>(per subject)</td>
                                                             <td>Rs. 250/- per subject for Theory.<br>Additional Rs. 120/- for Practical per subject.</td>
-                                                            <td>Rs. 150/-<br>(per subject)</td>
-                                                            <td>Rs. 600/-<br>(per subject)</td>
+                                                            <td>Rs. 180/-<br>(per subject)</td>
+                                                            <td>Rs. 720/-<br>(per subject)</td>
                                                         </tr>
                                                         <tr> 
                                                             <td>2</td>
                                                             <td>Secondary (Under Stream-3)<br>Online admission</td>
-                                                            <td>Rs. 400/-<br>(per subject)</td>
+                                                            <td>Rs. 480/-<br>(per subject)</td>
                                                             <td>Rs. 500/- per subject for Theory.<br>Additional Rs. 200/- for Practical per subject.</td>
-                                                            <td>Rs. 150/-<br>(per subject)</td>
-                                                            <td>Rs. 600/-<br>(per subject)</td> 
+                                                            <td>Rs. 180/-<br>(per subject)</td>
+                                                            <td>Rs. 720/-<br>(per subject)</td> 
                                                         </tr>
                                                         <tr> 
                                                             <td>3</td>
                                                             <td>Secondary (Under Stream-4)<br>Online admission</td>
-                                                            <td>Rs. 400/-<br>(per subject)</td>
+                                                            <td>Rs. 480/-<br>(per subject)</td>
                                                             <td>Rs. 500/- per subject for Theory.<br>Additional Rs. 200/- for Practical per subject.</td>
-                                                            <td>Rs. 150/-<br>(per subject)</td>
-                                                            <td>Rs. 600/-<br>(per subject)</td>
+                                                            <td>Rs. 180/-<br>(per subject)</td>
+                                                            <td>Rs. 720/-<br>(per subject)</td>
                                                         </tr>
 
                                                     </tbody>
                                                 </table>
                                             </div> 
-                                            <h4>Fees for On-line Admission</h4>
+                                            <p>Fee for Dual Enrolment / Part Admission / TOC (Stream -1)</p>
+ <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>S.No</strong></td> 
+                                                            <td><strong>Course</strong></td> 
+                                                            <td><strong>Fees (in rupees)</strong></td> 
+                                                        </tr>
+                                                        <tr>  
+                                                            <td>1</td>
+                                                            <td>Secondary and Sr. Secondary Registration fee (Per subject)</td>
+                                                            <td>Rs. 480/-</td>
+                                                        </tr>
+                                                        <tr>  
+                                                            <td>2</td>
+                                                            <td>Secondary, cost of Course Material for each Subject</td>
+                                                            <td>Rs. 360/-</td>
+                                                        </tr>
+                                                        <tr>  
+                                                            <td>3</td>
+                                                            <td>Senior Secondary, cost of Course Material for each Subject</td>
+                                                            <td>Rs. 400/-</td>
+                                                        </tr> 
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <p>Fee for Streams - 2, 3 and 4</p>
+                                            <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>Registration fee (Stream 2,3 and 4)</strong></td> 
+                                                            <td><strong>Fees (in rupees)</strong></td>  
+                                                        </tr>
+                                                        <tr>  
+                                                            <td>Secondary and Sr. Secondary (per subject) Stream 2,3 and 4 for all categories</td> 
+                                                            <td>Rs. 480/- <strong>(per subject)</strong></td>
+                                                        </tr>
+                                                         
+                                                    </tbody>
+                                                </table>
+                                            </div> 
+                                            <p>Transfer of Credit (TOC) Fee for all Streams</p>
+                                            <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>TOC Fee for</strong></td> 
+                                                            <td><strong>Fees (in rupees)</strong></td>  
+                                                        </tr>
+                                                        <tr>  
+                                                            <td>Secondary and Sr. Secondary (per subject)</td> 
+                                                            <td>Rs. 180/- <strong>(per subject)</strong></td>
+                                                        </tr>
+                                                         
+                                                    </tbody>
+                                                </table>
+                                            </div> 
+                                            <p>Change of subject / additional subject for All Streams</p>
+                                            <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>S.No</strong></td> 
+                                                            <td><strong>Fees for Change of subject / additional subject</strong></td> 
+                                                            <td><strong>Fees (in rupees)</strong></td>  
+                                                        </tr>
+                                                        <tr>  
+                                                            <td>1</td> 
+                                                            <td>Secondary Courses (per subject)</td> 
+                                                            <td>Rs. 720/-</td>
+                                                        </tr>
+                                                        <tr>  
+                                                            <td>1</td> 
+                                                            <td>Sr. Secondary Courses (per subject)</td> 
+                                                            <td>Rs. 720/-</td>
+                                                        </tr> 
+                                                    </tbody>
+                                                </table>
+                                            </div>                                           
+                                            <h4>Fees for Online Admission</h4>
                                             <h5>There will be two options for the payment of fee</h5>
                                              <div class="data--table">
                                                  <table class="table table-bordered table-responsive"> 
                                                      <tbody>
                                                          <tr>
-                                                             <td><strong>(A)</strong> The fee can be deposited On-line through Credit Card /Debit Card/Net Banking.</td> 
+                                                             <td><strong>(A)</strong> The fee can be deposited Online through Credit Card /Debit Card/Net Banking.</td> 
                                                          </tr> 
                                                          <tr>
                                                              <td><strong>(B)</strong> In case admission is done through Common Services Centres, fee could be paid via Electronic Wallet of CSCs.</td> 
@@ -790,7 +952,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                 <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
-                                                            <td><strong>A learner registering under Stream-2, Stream-3, Stream-4 and desires to take different subjects or additional subject from parent boards, will have to pay Rs. 600/- per subject in addition to Admission/Registration Fee, Exam. Fee and TOC fee.</strong></td> 
+                                                            <td><strong>A learner registering under Stream-2, Stream-3, Stream-4 and desires to take different subjects or additional subject from parent boards, will have to pay Rs. 720/- per subject in addition to Admission/Registration Fee, Exam. Fee and TOC fee.</strong></td> 
                                                         </tr>  
                                                     </tbody>
                                                 </table>
@@ -799,7 +961,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                 <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
-                                                            <td><strong>NOTE: Kindly note that the fee payment is to be made online only. No Bank Draft/Demand Draft/Cash/Cheque or any other mode of fee payment is acceptable. All CSC and NIOS AIs (Study Centres) are authorized for facilitating the learners to take admission online. There are no other Agencies/Cybercafe/any other institutions recognized by NIOS for doing Online Ad- mission.</strong></td> 
+                                                            <td><strong>NOTE: Kindly note that the fee payment is to be made online only. No Bank Draft/Demand Draft/Cash/Cheque or any other mode of fee payment is acceptable. All CSC and NIOS AIs (Study Centres) are authorized for facilitating the learners to take admission online. There are no other Agencies/Cybercafe/any other institutions recognized by NIOS for doing Online Admission.</strong></td> 
                                                         </tr>  
                                                     </tbody>
                                                 </table>
