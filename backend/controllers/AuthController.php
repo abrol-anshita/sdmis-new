@@ -127,6 +127,10 @@ class AuthController extends AdminController
             $params['courseCode'] = $queryParams['course'];
         }
         
+        if(isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = $queryParams['academicYearCode'];
+        }
+        
         if(isset($queryParams['existingLearner']) && !empty($queryParams['existingLearner'])) {
             $params['existingLearner'] = ($queryParams['existingLearner'] == 2) ? \common\models\Student::IS_EXISTING_LEARNER_NO : $queryParams['existingLearner'];
         }
@@ -138,9 +142,9 @@ class AuthController extends AdminController
         else {
             $params['orderBy'] = ['approved_percentage' => SORT_ASC];
         }
-            
+        
         $records = \common\models\Student::getStudentGroupByRegion($params);
-        //echo '<pre>'; print_r($records);die;
+        
         unset($params['orderBy']);
         // student count regional not allocated
         $params['isNullRegional'] = TRUE;

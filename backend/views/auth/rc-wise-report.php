@@ -8,6 +8,7 @@ use common\models\Course;
 use common\models\Student;
 
 $queryParam = Yii::$app->request->queryParams;
+$academicList = common\models\AcademicYear::getAcademicYearsForFilter();
 ?>
 <?php $this->beginPage() ?>
 <!doctype html>
@@ -150,10 +151,20 @@ $queryParam = Yii::$app->request->queryParams;
             <div class="row">
                 <div class="col-12">
                     <div class="body-content__wrapper">
-                        <h1 class="main-title">Regional centre wise admission data status</h1>
+                        <h1 class="main-title">Regional centre wise admission data status (<?= date('d-M-Y H:i:s') ?>)</h1>
                         <div class="filters">
                             <form action="<?= \yii\helpers\Url::toRoute(['auth/rc-wise-report']) ?>" method="get" id="rc-wise-report">
                             <ul>
+                                <li>
+                                    <div class="form-group">
+                                        <select name="academicYearCode" class="form-control">
+                                            <option value="">Academic Year</option>
+                                            <?php foreach ($academicList as $year => $text): ?>
+                                                <option value="<?= $year ?>" <?= (isset($queryParam['academicYearCode']) && $queryParam['academicYearCode'] == $year) ? 'selected' : '' ?>><?= $text ?></option>
+                                            <?php endforeach; ?>
+                                        </select>                
+                                    </div>
+                                </li>
                                 <li>
                                     <div class="form-group">
                                         <select name="stream" class="form-control">
@@ -211,7 +222,6 @@ $queryParam = Yii::$app->request->queryParams;
                                     </div>
                                 </li>
                                 <li class="action-btn"><a href="<?= \yii\helpers\Url::toRoute(['auth/rc-wise-report']) ?>" class="btn button blue">Reset</a></li>
-                                <li><p><?= date('d-M-Y H:i:s') ?></p></li>
                             </ul>
                             </form>
                         </div>

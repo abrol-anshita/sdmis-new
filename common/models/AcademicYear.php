@@ -81,6 +81,10 @@ class AcademicYear extends BaseAcademicYear
             $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
         }
 
+        if (isset($params['isAllowFilter'])) {
+            $modelAQ->andWhere($tableName . '.is_allow_filter =:isAllowFilter', [':isAllowFilter' => $params['isAllowFilter']]);
+        }
+        
         if (isset($params['currentCode'])) {
             $modelAQ->andWhere($tableName . '.code <=:currentCode', [':currentCode' => $params['currentCode']]);
         }
@@ -149,6 +153,22 @@ class AcademicYear extends BaseAcademicYear
                             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
                             'resultCount' => caching\ModelCache::RETURN_ALL
                                 ], $params));
+
+        $academicYearArr = [];
+        foreach ($academicYearModel as $academicYear) {
+            $academicYearArr[$academicYear['code']] = $academicYear['name'];
+        }
+
+        return $academicYearArr;
+    }
+    
+    public static function getAcademicYearsForFilter($params = [])
+    {
+        $params['isAllowFilter'] = caching\ModelCache::IS_ACTIVE_YES;
+        $academicYearModel = self::findByParams(\yii\helpers\ArrayHelper::merge([
+                            'isDeleted' => caching\ModelCache::IS_DELETED_NO,
+                            'resultCount' => caching\ModelCache::RETURN_ALL
+                        ], $params));
 
         $academicYearArr = [];
         foreach ($academicYearModel as $academicYear) {
