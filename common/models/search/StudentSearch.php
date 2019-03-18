@@ -129,18 +129,18 @@ class StudentSearch extends \common\models\Student
         
         $this->load($params);
         $query->andFilterWhere([
-            'academic_year_code' => $this->academic_year_code,
-            'course_code' => $this->course_code,
-            'block_code' => $this->block_code,
-            'state_code' => $this->state_code,
-            'medium_code' => $this->medium_code,
-            'existing_learner' => $this->is_existing_learner,
-            'is_books_sent' => $this->is_books_sent,
-            'pay_status' => $this->pay_status,
-            'application_status' => $this->application_status,
-            'mobile_no' => $this->mobile_no,
-            'previous_board' => $this->previous_board,
-            'part_admission' => $this->part_admission,
+            'student.academic_year_code' => $this->academic_year_code,
+            'student.course_code' => $this->course_code,
+            'student.block_code' => $this->block_code,
+            'student.state_code' => $this->state_code,
+            'student.medium_code' => $this->medium_code,
+            'student.existing_learner' => $this->is_existing_learner,
+            'student.is_books_sent' => $this->is_books_sent,
+            'student.pay_status' => $this->pay_status,
+            'student.application_status' => $this->application_status,
+            'student.mobile_no' => $this->mobile_no,
+            'student.previous_board' => $this->previous_board,
+            'student.part_admission' => $this->part_admission,
         ]);
         
         if (!empty($this->stream_code)) {
