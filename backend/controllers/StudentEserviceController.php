@@ -441,7 +441,7 @@ class StudentEserviceController extends AdminController
             $blockCode = $studentModel->block_code;
             $academicYear = $studentModel->academic_year_code;
             $activeBlock = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
-            $activeAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode();
+            $activeAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
             // Updates Study center seats if belong to current block and academic year
             if($activeBlock == \common\models\Block::STREAM_1BLOCK_1_CODE){
                 if(($blockCode == \common\models\Block::STREAM_1BLOCK_1_CODE && $academicYear == $activeAcademicYear)

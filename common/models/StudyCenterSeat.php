@@ -83,7 +83,7 @@ class StudyCenterSeat extends BaseStudyCenterSeat
     {
         try {
             $studyCenterseatExist = \common\models\StudyCenterSeat::findByStudyCenterId($studyCenterId, [
-                'academicYearCode' => AcademicYear::getActiveAcademicYearCode(),
+                'academicYearCode' => AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
                 'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
             ]);
             if(!empty($studyCenterseatExist)){
