@@ -63,7 +63,7 @@ class StudyCenterShiftSearch extends Student
         ]);
         
         if(empty($this->academic_year_code)){
-            $activeAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode();
+            $activeAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
             $this->academic_year_code = $activeAcademicYear;
         }
         
