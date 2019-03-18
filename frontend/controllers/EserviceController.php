@@ -685,6 +685,10 @@ class EserviceController extends AppController
         $eserviceModel = $this->_validateEservice($guid, [Eservice::PHOTOGRAPH_CHANGE]);
         $data = \common\models\StudentDocument::getDocuments(Yii::$app->student->identity->id);
         $studentDocuments = \yii\helpers\ArrayHelper::map($data, 'type', 'cdn_path');
+        $previousApprovedRequest = StudentEservice::checkPhotographRequest(Yii::$app->student->identity->id, Eservice::PHOTOGRAPH_CHANGE);
+        if($previousApprovedRequest >= 1){
+            throw new \components\exceptions\AppException('You have already availed this eservice ', 403);
+        }
         $model = new \frontend\models\eservices\PhotographCorrectionForm;
         $title = 'Photograph Change';
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {

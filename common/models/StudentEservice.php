@@ -819,6 +819,19 @@ class StudentEservice extends BaseStudentEservice
         return true;
     }
     
+    public static function checkPhotographRequest($studentId, $eserviceId){
+        $params['studentId']= $studentId;
+        $params['eserviceId'] = $eserviceId;
+        $params['requestStatus'] = StudentEservice::STATUS_APPROVED;
+        $params['resultCount'] =   ModelCache::RETURN_ALL;
+        $result = self::findByParams($params);
+        if(isset($result) && !empty($result)){
+           $pendingRequests = count($result);
+           return $pendingRequests;
+        }
+        return 0;
+    }
+    
   
     
 }
