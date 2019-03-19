@@ -274,6 +274,19 @@ class DeletedPaidStudent extends BaseDeletedPaidStudent
             }
         }
         
+        if(!empty($deletedPaidStudentData['student_connection'])){
+            foreach ($deletedPaidStudentData['student_connection'] as $value) {
+                $studentConnection = new \common\models\StudentConnection();
+                $studentConnection->setAttributes($value);
+                $studentConnection->id = $value['id'];
+                if($studentConnection->validate()){
+                    $studentConnection->save();
+                }else{
+                    throw new \components\exceptions\AppException(Helper::convertModelErrorsToString($studentConnection->getErrors()));
+                }
+            }
+        }
+        
         return true;
     }
     
