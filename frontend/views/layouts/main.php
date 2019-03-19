@@ -35,6 +35,7 @@ use yii\helpers\Html;
         <?php else: ?>
             <link type="text/css" rel="stylesheet" href="<?= Yii::$app->params['staticHttpPath'] ?>/dist/css/vendors.css" />
             <link type="text/css" rel="stylesheet" href="<?= Yii::$app->params['staticHttpPath'] ?>/dist/css/default.css" media="screen" />
+            <link type="text/css" rel="stylesheet" href="<?= Yii::$app->params['staticHttpPath'] ?>/dist/plugins/cropper/dist/cropper.css" media="screen" />
         <?php endif;?>
         <script type="application/ld+json">
         {

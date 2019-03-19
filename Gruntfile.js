@@ -170,7 +170,8 @@ module.exports = function (grunt) {
                     ],
                     'frontend/web/static/dist/deploy/app.min.css': [
                         "frontend/web/static/dist/css/vendors.css",
-                        "frontend/web/static/dist/css/default.css"
+                        "frontend/web/static/dist/css/default.css",
+                        "frontend/web/static/dist/plugins/cropper/dist/cropper.css"
                     ],
                     'result/web/static/dist/deploy/app.min.css': [
                         "result/web/static/dist/css/vendor.css",
