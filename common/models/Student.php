@@ -1529,6 +1529,16 @@ class Student extends BaseStudent implements IdentityInterface
             $data['student_eservice'] = \yii\helpers\ArrayHelper::toArray($studentEservice);
             \common\models\StudentEservice::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
+        
+        $studentConnection = \common\models\StudentConnection::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_connection'] = [];
+        if (!empty($studentConnection)) {
+            $data['student_connection'] = \yii\helpers\ArrayHelper::toArray($studentConnection);
+            \common\models\StudentConnection::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
 
         return $data;
     }
