@@ -162,6 +162,11 @@ class User extends \yii\web\User
     public function hasTocManagerRole()
     {
         return ($this->getIdentity()->role_id == Role::ROLE_TOC_MANAGER) ? TRUE : FALSE;
-	}
+    }
+    
+    public function hasStudentEserviceViewerRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_STUDENT_ESERVICE_VIEWER) ? TRUE : FALSE;
+    }
 
 }

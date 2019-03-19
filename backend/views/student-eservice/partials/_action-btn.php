@@ -54,6 +54,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
         </ul>
     </div>
 <?php endif; ?>
-
+<?php if (!Yii::$app->user->hasStudentEserviceViewerRole()) : ?>
 <a href="<?php echo isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $studentModel['guid']]) : 'javascript:void(0);'; ?>" class="button blue small pull-right has-margin-right-10" data-guid='<?= $studentModel['guid']?>'> View Student</a>
+<?php endif; ?>
 <a href="<?php echo isset($historyUrl) ? yii\helpers\Url::toRoute([$historyUrl, 'guid' => $studentModel['guid']]) : 'javascript:void(0);'; ?>" class="button yellow small pull-right has-margin-right-10" data-guid='<?= $studentModel['guid']?>'> View Student Eservices</a>
