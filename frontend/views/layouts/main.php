@@ -77,6 +77,7 @@ use yii\helpers\Html;
             <?= $content ?>
         </div>
         <div id="uploadImageModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel"></div>
+        <div class="modal modal__wrapper fade" id="cropImageModal" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true"></div>
         <?= $this->render('partials/_footer.php') ?>
         <?= $this->render('partials/_javascript.php') ?>
         <?php $this->endBody() ?>

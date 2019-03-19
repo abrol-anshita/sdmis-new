@@ -160,7 +160,7 @@ class StudentDocument extends BaseStudentDocument
     public static function getDocuments($studentId, $params = [])
     {
         $queryParams = [
-            'selectCols' => 'student_document.*, media.cdn_path, media.created_on',
+            'selectCols' => 'student_document.*, media.cdn_path, media.id AS mediaId, media.created_on',
             'leftJoinMedia' => TRUE,
             'studentId' => $studentId,
             'resultCount' => caching\ModelCache::RETURN_ALL,
