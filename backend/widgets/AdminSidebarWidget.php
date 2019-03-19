@@ -83,6 +83,9 @@ class AdminSidebarWidget extends Widget
         elseif (Yii::$app->user->hasTocManagerRole()) {
             $this->tocManagerMenu();
         }
+        elseif (Yii::$app->user->hasStudentEserviceViewerRole()) {
+            $this->studentEserviceViewerMenu();
+        }
     }
     
     private function rcExaminationMenu()
@@ -1130,6 +1133,17 @@ class AdminSidebarWidget extends Widget
     }
 
     private function studentEserviceVerifierMenu()
+    {
+        return $this->menu = [
+            'student-eservices' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => Url::toRoute(['/modules/eservice-verifier']),
+                'name' => 'Student E-Services',
+            ],
+        ];
+    }
+    
+    private function studentEserviceViewerMenu()
     {
         return $this->menu = [
             'student-eservices' => [
