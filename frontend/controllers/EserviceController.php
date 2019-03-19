@@ -368,7 +368,12 @@ class EserviceController extends AppController
                             Eservice::GUARDIAN_NAME_CHANGE,
                             Eservice::GUARDIAN_NAME_CORRECTION]);
         
-        
+        if(in_array($eserviceModel['id'], [Eservice::NAME_CHANGE,Eservice::FATHER_NAME_CHANGE,Eservice::MOTHER_NAME_CHANGE])){
+            $previousApprovedRequest = StudentEservice::checkOnceApprovedRequest(Yii::$app->student->identity->id, $eserviceModel['id']);
+            if($previousApprovedRequest >= 1){
+                throw new \components\exceptions\AppException('You have already availed this eservice ', 403);
+            }
+        }
         $previous_name = $this->fetchPreviousDetails($eserviceModel['id']);
         $label = "DOB Cerificate / School TC / Any Other Valid Govt ID proof";
         if(Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY 
@@ -685,7 +690,7 @@ class EserviceController extends AppController
         $eserviceModel = $this->_validateEservice($guid, [Eservice::PHOTOGRAPH_CHANGE]);
         $data = \common\models\StudentDocument::getDocuments(Yii::$app->student->identity->id);
         $studentDocuments = \yii\helpers\ArrayHelper::map($data, 'type', 'cdn_path');
-        $previousApprovedRequest = StudentEservice::checkPhotographRequest(Yii::$app->student->identity->id, Eservice::PHOTOGRAPH_CHANGE);
+        $previousApprovedRequest = StudentEservice::checkOnceApprovedRequest(Yii::$app->student->identity->id, Eservice::PHOTOGRAPH_CHANGE);
         if($previousApprovedRequest >= 1){
             throw new \components\exceptions\AppException('You have already availed this eservice ', 403);
         }
@@ -763,6 +768,10 @@ class EserviceController extends AppController
             $endDate = \common\models\StudentEservice::getMinDOBForBlock($blockCode, $academicYearCode, $courseCode);
             $startDate = '01-01-1900';
             $title = "DOB Change";
+            $previousApprovedRequest = StudentEservice::checkOnceApprovedRequest(Yii::$app->student->identity->id, Eservice::DOB_CHANGE);
+            if($previousApprovedRequest >= 1){
+                throw new \components\exceptions\AppException('You have already availed this eservice ', 403);
+            }
         }
         
         $label = "DOB Cerificate / School TC / Any Other Valid Govt ID proof";
