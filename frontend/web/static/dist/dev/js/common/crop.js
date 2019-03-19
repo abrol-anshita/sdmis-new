@@ -97,7 +97,7 @@ CropController.CropImage = (function ($) {
                         $('#ModalCropImage').modal('hide');
                     },
                     error: function (jqXHR, textStatus, errorThrown) {
-                        $.fn.ShowFlashMessages({type: 'error', message: jqXHR.responseText});
+//                        $.fn.ShowFlashMessages({type: 'error', message: jqXHR.responseText});
                     },
                     beforeSend: function (jqXHR, settings) {
                         $(btnObj).html('<i class="fa fa-spin fa-spinner"></i> Please wait...');
