@@ -19,8 +19,8 @@ $form = yii\bootstrap\ActiveForm::begin([
                     ])
                     ->dropDownList(\common\models\AcademicYear::getAcademicYearDropdown([
                                 'disallowStatus' => true,
-                                'forceCache' => TRUE,
-                                'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY,
+//                                'forceCache' => TRUE,
+//                                'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY,
                                 'isAllowFilter' => 1]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
                     )->label(FALSE);
             ?>
