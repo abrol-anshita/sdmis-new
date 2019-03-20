@@ -105,11 +105,13 @@ module.exports = function (grunt) {
                         "frontend/web/static/dist/plugins/chosen-bootstrap/js/chosen.jquery.min.js",
                         "frontend/web/static/dist/plugins/multi-select/js/multi-select.js",
                         "frontend/web/static/dist/plugins/newsbox/js/jquery.bootstrap.newsbox.min.js",
+                        "frontend/web/static/dist/plugins/cropper/dist/cropper.js",
                         "frontend/web/static/dist/js/app.js",
                         "frontend/web/static/dist/dev/js/common/uploadfile.js",
                         "frontend/web/static/dist/dev/js/registration/registration.js",
                         "frontend/web/static/dist/dev/js/eservice/eservice.js",
                         "frontend/web/static/dist/dev/js/exam/exam.js",
+                        "frontend/web/static/dist/dev/js/common/crop.js",
                         "frontend/web/static/dist/dev/js/common/yii.js", 
                         "frontend/web/static/dist/dev/js/common/yii.gridView.js", 
                         "frontend/web/static/dist/dev/js/common/jquery.pjax.js", 
@@ -168,7 +170,8 @@ module.exports = function (grunt) {
                     ],
                     'frontend/web/static/dist/deploy/app.min.css': [
                         "frontend/web/static/dist/css/vendors.css",
-                        "frontend/web/static/dist/css/default.css"
+                        "frontend/web/static/dist/css/default.css",
+                        "frontend/web/static/dist/plugins/cropper/dist/cropper.css"
                     ],
                     'result/web/static/dist/deploy/app.min.css': [
                         "result/web/static/dist/css/vendor.css",

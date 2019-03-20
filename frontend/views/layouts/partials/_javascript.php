@@ -12,6 +12,7 @@
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/plugins/chosen-bootstrap/js/chosen.jquery.min.js"></script>
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/plugins/multi-select/js/multi-select.js"></script>
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/plugins/newsbox/js/jquery.bootstrap.newsbox.min.js"></script>
+    <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/plugins/cropper/dist/cropper.js"></script>
 
     <!-- End Core Plugins -->
 
@@ -20,6 +21,7 @@
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/js/registration/registration.js"></script>
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/js/eservice/eservice.js"></script>
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/js/exam/exam.js"></script>
+    <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/js/common/crop.js"></script>
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/js/common/yii.js"></script>
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/js/common/yii.validation.js"></script>
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/js/common/yii.activeForm.js"></script>
