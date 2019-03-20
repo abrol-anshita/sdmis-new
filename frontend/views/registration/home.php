@@ -41,7 +41,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                     </div>-->
                     
                     <div class="marquee__wrapper-action">
-                        <a href="<?= Url::toRoute(['/search'])?>" target="_blank">Public Exam Hall Ticket (Practical) March-May-2019</a> 
+                        <a href="<?= Url::toRoute(['/search'])?>" target="_blank">Public Exam Hall Ticket (Theory & Practical) March-May-2019</a> 
                     </div>
                     <div class="marquee__wrapper-action">
                         <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet-2019(Aprtil-May)revised.pdf" target="_blank">Date Sheet for Secondary/SR.Secondary Examinations, March-May-2019</a> 
