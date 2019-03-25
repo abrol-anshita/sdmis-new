@@ -237,7 +237,7 @@ class RegistrationForm extends \yii\base\Model
                 }
                 , 'on' => self::SCENARIO_FIRST_STEP
             ],
-            ['aadhaar_no', 'validateAadharNo', 'params' => $this->aadhaar_no],
+            ['aadhaar_no', 'validateAadharNo'],
 //          // Adhar enrollment validation  
 //            [['identity_no'], 'match', 'pattern' => '/^\d{4}\s\d{5}\s\d{5}$/', 'when' => function($model) {
 //                    return $model->identity_type === 'aadhar_enrollment';
