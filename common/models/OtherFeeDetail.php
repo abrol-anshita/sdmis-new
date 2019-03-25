@@ -1,0 +1,82 @@
+<?php
+
+namespace common\models;
+
+use Yii;
+use common\models\base\OtherFeeDetail as BaseOtherFeeDetail;
+
+class OtherFeeDetail extends BaseOtherFeeDetail
+{
+    const RENEWAL_FEE = 1;
+    const APPLICATION_FORM_FEE = 2;
+    
+    const STUDY_CENTER_RENEWAL_FEES = 15000;
+    const ONLINE_FEES = 50;
+    
+   /**
+     * @inheritdoc
+     */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
+                ],
+            ],
+        ];
+    }
+    
+    private static function findByParams($params = [])
+    {
+        $modelAQ = self::find();
+        $tableName = self::tableName();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        else {
+            $modelAQ->select($tableName.'.*');
+        }
+
+        if (isset($params['otherFeesId'])) {
+            $modelAQ->andWhere($tableName.'.other_fees_id =:otherFeesId', [':otherFeesId' => $params['otherFeesId']]);
+        }
+
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+    
+    public static function findByOtherFeesId($otherFeesId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['otherFeesId' => $otherFeesId], $params));
+    }
+    
+    public static function findByKeys($otherFeesId, $params = [])
+    {
+        $data = self::findByParams(\yii\helpers\ArrayHelper::merge(['otherFeesId' => $otherFeesId], $params));
+        $list = [];
+        if(empty($data)){
+            return $list; 
+        }
+        
+        foreach ($data as $key => $value) {
+            $list[$value['component_type']] = $value['component_amount'];
+        }
+        return $list;
+    }
+    
+    public static function getOtherFeeType()
+    {
+        return [ 
+            self::RENEWAL_FEE => 'Renewal Fee', 
+            self::APPLICATION_FORM_FEE => 'Application form fees',
+        ];
+    }
+    
+    public static function primaryKey()
+    {
+        return ['other_fees_id', 'component_type'];
+    }
+}
