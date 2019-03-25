@@ -1091,35 +1091,12 @@ class RegistrationController extends AppController
         if (empty($this->_studentModel->guid)) {
             return $this->redirect(['/auth/login']);
         }
-        if (!Student::isHallTicketEligible(Yii::$app->student->identity->id)) {
-            throw new \components\exceptions\AppException('You are not allowed to perform this action', 401);
-        }
+        
+        $data = Student::hallTicket($this->_studentModel);
         $this->layout = false;
-        $queryParams = [];
-        $queryParams['resultCount'] = ModelCache::RETURN_ALL;
-        $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
-        $queryParams['joinStudent'] = 'student';
-        $queryParams['joinSubject'] = 'subject';
-        $queryParams['joinCourse'] = 'course';
-        $queryParams['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
-        $queryParams['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
-        $queryParams['enrollmentIsNotNull'] = TRUE;
-        $queryParams['orderBy'] = ['exam_on_demand.proposed_date' => SORT_ASC];
-        //$queryParams['proposedFromDate'] = date('Y-m-d');
-        $queryParams['blockCode'] = ($this->_studentModel->course_code == \common\models\Course::SECONDARY) ? \common\models\Block::STREAM_3BLOCK_2_CODE : \common\models\Block::STREAM_4BLOCK_2_CODE;
-
-        $examOnDemandModel = \common\models\ExamOnDemand::findByStudentId($this->studentId, $queryParams);
-        if(empty($examOnDemandModel)){
-            throw new \components\exceptions\AppException('Hall ticket can not be printed as no on-demand exam details found');
-        }
-        $option['type'] = \common\models\StudentDocument::PHOTO;
-        $photo = \common\models\StudentDocument::getStudentPhotoForAttendance($this->studentId, $option);
-        if(!\components\Helper::isUrlExist($photo)){
-            throw new \components\exceptions\AppException('Hall ticket can not be printed as no photo found');
-        }
         return $this->render('hall-ticket', [
-                    'examOnDemandModel' => $examOnDemandModel,
-                    'photo' => $photo,
+                    'examOnDemandModel' => $data['onDemand'],
+                    'photo' => $data['photo'],
                     'studentModel' => $this->_studentModel,
                     'qrAction' => '/search/qrcode'
         ]);
@@ -1130,37 +1107,13 @@ class RegistrationController extends AppController
         if (empty($this->_studentModel->guid)) {
             return $this->redirect(['/auth/login']);
         }
-
-        if ($this->_studentModel->pay_status !== \common\models\Student::PAY_STATUS_PAID ||
-                !in_array($this->_studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
-            throw new \components\exceptions\AppException('You are not allowed to perform this action', 401);
-        }
-
-        $document = [];
-        $option['type'] = \common\models\StudentDocument::PHOTO;
-        $document['photo'] = \common\models\StudentDocument::getStudentPhotoForAttendance($this->studentId, $option);
-
-        $option['type'] = \common\models\StudentDocument::SIGNATURE;
-        $document['signature'] = \common\models\StudentDocument::getStudentPhotoForAttendance($this->studentId, $option);
-
-        if (!empty($this->_studentModel->existing_learner)) {
-            $studentEserviceModel = \common\models\StudentEservice::findByStudentId($this->studentId, [
-                        'requestStatus' => \common\models\StudentEservice::STATUS_APPROVED,
-                        'eserviceId' => \common\models\Eservice::IDENTITY_CARD
-            ]);
-
-            if (empty($studentEserviceModel) || ($document['photo'] == \Yii::$app->params['student.default.photo'])) {
-                throw new \components\exceptions\AppException('Sorry, Selected student is existing learner.');
-            }
-        }
-
-        $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId, ['notToc' => true]);
-        ksort($subjects);
+        
+        $data = Student::idCard($this->_studentModel);
 
         $this->layout = false;
         return $this->render('id-card', [
-                    'document' => $document,
-                    'subjects' => $subjects,
+                    'document' => $data['document'],
+                    'subjects' => $data['subjects'],
                     'model' => $this->_studentModel,
                     'qrAction' => '/search/qrcode'
         ]);

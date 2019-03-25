@@ -2368,5 +2368,96 @@ class Student extends BaseStudent implements IdentityInterface
         }
         return false;
     }
+    
+    /**
+     * common id-card function
+     * @param type $model
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public static function idCard($model) {
+        
+        if (!$model) {
+            throw new \components\exceptions\AppException('Sorry, Invalid request.');
+        }
+        
+        if ($model->pay_status !== self::PAY_STATUS_PAID ||
+                !in_array($model->application_status, [self::APPLICATION_STATUS_APPROVED, self::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action', 401);
+        }
+        
+        $data = [];
+        $option['type'] = StudentDocument::PHOTO;
+        $data['document']['photo'] = StudentDocument::getStudentPhotoForAttendance($model->id, $option);
 
+        $option['type'] = StudentDocument::SIGNATURE;
+        $data['document']['signature'] = StudentDocument::getStudentPhotoForAttendance($model->id, $option);
+        
+        if (!empty($model->existing_learner)) {
+            $studentEserviceModel = StudentEservice::findByStudentId($model->id, [
+                'requestStatus' => StudentEservice::STATUS_APPROVED,
+                'eserviceId' => Eservice::IDENTITY_CARD
+            ]);
+
+            if (empty($studentEserviceModel) || ($data['document']['photo'] == \Yii::$app->params['student.default.photo'])) {
+                throw new \components\exceptions\AppException('Sorry, Selected student is existing learner.');
+            }
+        }
+
+        $subjects = StudentSubject::getStudentSubject($model->id, ['notToc' => true]);
+        ksort($subjects);
+        $data['subjects'] = $subjects;
+        
+        return $data;
+    }
+    
+    /**
+     * common hall-ticket for all user
+     * @param type $model
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public static function hallTicket($model) {
+        if (!$model) {
+            throw new \components\exceptions\AppException('Sorry, Invalid request.');
+        }
+        
+        if ($model->pay_status !== self::PAY_STATUS_PAID ||
+                !in_array($model->application_status, [self::APPLICATION_STATUS_APPROVED, self::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action', 401);
+        }
+        
+        if (!self::isHallTicketEligible($model->id)) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action', 401);
+        }
+        
+        $option['type'] = StudentDocument::PHOTO;
+        $photo = StudentDocument::getStudentPhotoForAttendance($model->id, $option);
+        if(!\components\Helper::isUrlExist($photo)){
+            throw new \components\exceptions\AppException('Hall ticket can not be printed as no photo found');
+        }
+        
+        $queryParams = [];
+        $queryParams['resultCount'] = ModelCache::RETURN_ALL;
+        $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
+        $queryParams['joinStudent'] = 'student';
+        $queryParams['joinSubject'] = 'subject';
+        $queryParams['joinCourse'] = 'course';
+        $queryParams['payStatus'] = self::PAY_STATUS_PAID;
+        $queryParams['applicationStatus'] = self::APPLICATION_STATUS_APPROVED;
+        $queryParams['enrollmentIsNotNull'] = TRUE;
+        $queryParams['orderBy'] = ['exam_on_demand.proposed_date' => SORT_ASC];
+        //$queryParams['proposedFromDate'] = date('Y-m-d');
+        $queryParams['blockCode'] = ($model->course_code == Course::SECONDARY) ? Block::STREAM_3BLOCK_2_CODE : Block::STREAM_4BLOCK_2_CODE;
+
+        $examOnDemandModel = ExamOnDemand::findByStudentId($model->id, $queryParams);
+        if(empty($examOnDemandModel)){
+            throw new \components\exceptions\AppException('Hall ticket can not be printed as no on-demand exam details found');
+        }
+        
+        return [
+            'photo' => $photo,
+            'onDemand' => $examOnDemandModel
+        ];
+    }
 }
