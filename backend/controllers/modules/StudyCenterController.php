@@ -705,8 +705,8 @@ class StudyCenterController extends StudentController
                 $params['other_fee_id'] = $otherFeeId;
                 $params['no_of_units'] = 1;
                 $params['payment_method'] = $postParams['paymentMethod'];
-                //$params['fees'] = $renewalFees['totalFees'];
-                $params['fees'] = 1;
+                $params['fees'] = $renewalFees['totalFees'];
+                //$params['fees'] = 1;
                 $this->setSession($params);
                 return $this->redirect(['/payment/payu-payment']);
             }else{
