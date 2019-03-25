@@ -1106,6 +1106,12 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/modules/study-center/edit-profile']),
                 'name' => 'Edit Profile'
             ],
+            'renew-fees' => [
+                'icon' => 'fa fa-edit',
+                'url' => Url::toRoute(['/modules/study-center/renewal']),
+                'name' => 'Renew Fees'
+            ],
+            
         ];
     }
     

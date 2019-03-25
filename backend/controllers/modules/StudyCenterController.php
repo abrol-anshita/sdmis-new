@@ -681,4 +681,50 @@ class StudyCenterController extends StudentController
         }
         return $model;
     }
+    
+    public function actionRenewal(){
+        $scParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
+        $studyCenterModel = StudyCenter::findById($this->studyCenterId, $scParams);
+        $isRequired = $studyCenterModel->renewal_required;
+        if(!$isRequired){
+            throw new \components\exceptions\AppException("Oops! You are not eligible for this action");
+        }
+        
+   // \common\models\OtherFee::processAfterSuccessfullPayment();exit;
+        $model = new \backend\models\RenewalForm;
+        
+        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
+            $postParams = Yii::$app->request->post();
+            
+            $model->load(Yii::$app->request->post());
+            if ($model->validate()) {
+                $referenceId = $this->studyCenterId;
+                $params = [];
+                $renewalFees = \common\models\OtherFee::calculateRenewalFees();
+                $otherFeeId = \common\models\OtherFee::addRenewalFees($renewalFees,$this->studyCenterId );
+                $params['other_fee_id'] = $otherFeeId;
+                $params['no_of_units'] = 1;
+                $params['payment_method'] = $postParams['paymentMethod'];
+                //$params['fees'] = $renewalFees['totalFees'];
+                $params['fees'] = 1;
+                $this->setSession($params);
+                return $this->redirect(['/payment/payu-payment']);
+            }else{
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            }
+            
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
+        return $this->render('renewal-form', [
+                    'model' => $model,
+        ]);
+    }
+    
+    private function setSession($params){
+        if (!Yii::$app->session->getIsActive()) {
+            Yii::$app->session->open();
+        }
+        Yii::$app->session['renewalFeeParams'] = $params;
+        Yii::$app->session->close();
+    }
 }
