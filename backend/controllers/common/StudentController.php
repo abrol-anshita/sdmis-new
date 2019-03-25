@@ -989,36 +989,13 @@ class StudentController extends \backend\controllers\AdminController
         $model = $this->findByModel($guid);
         $this->__validateAccess($model);
 
-        if (!\yii\helpers\ArrayHelper::isIn($model->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
-            throw new \components\exceptions\AppException('Sorry, Student admission not comfirmed yet.');
-        }
-
-        $document = [];
-        $option['type'] = \common\models\StudentDocument::PHOTO;
-        $document['photo'] = \common\models\StudentDocument::getStudentPhotoForAttendance($model->id, $option);
-
-        $option['type'] = \common\models\StudentDocument::SIGNATURE;
-        $document['signature'] = \common\models\StudentDocument::getStudentPhotoForAttendance($model->id, $option);
-        
-        if (!empty($model->existing_learner)) {
-            $studentEserviceModel = \common\models\StudentEservice::findByStudentId($model->id, [
-                'requestStatus' => \common\models\StudentEservice::STATUS_APPROVED,
-                'eserviceId' => \common\models\Eservice::IDENTITY_CARD
-            ]);
-            
-            if(empty($studentEserviceModel) || ($document['photo'] == \Yii::$app->params['student.default.photo'])) {
-                throw new \components\exceptions\AppException('Sorry, Selected student is existing learner.');
-            }
-        }
-
-        $subjects = \common\models\StudentSubject::getStudentSubject($model->id, ['notToc' => true]);
-        ksort($subjects);
+        $data = Student::idCard($this->_studentModel);
 
         $this->layout = false;
         return $this->render('id-card', [
-                    'model' => $model,
-                    'document' => $document,
-                    'subjects' => $subjects
+            'model' => $model,
+            'document' => $data['document'],
+            'subjects' => $data['subjects'],
         ]);
     }
 

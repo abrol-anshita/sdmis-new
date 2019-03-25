@@ -2368,5 +2368,40 @@ class Student extends BaseStudent implements IdentityInterface
         }
         return false;
     }
+    
+    public static function idCard($model) {
+        
+        if (!$model) {
+            throw new \components\exceptions\AppException('Sorry, Invalid request.');
+        }
+        
+        if ($model->pay_status !== \common\models\Student::PAY_STATUS_PAID ||
+                !in_array($model->application_status, [self::APPLICATION_STATUS_APPROVED, self::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action', 401);
+        }
+        
+        $data = [];
+        $option['type'] = StudentDocument::PHOTO;
+        $data['document']['photo'] = StudentDocument::getStudentPhotoForAttendance($model->id, $option);
 
+        $option['type'] = StudentDocument::SIGNATURE;
+        $data['document']['signature'] = StudentDocument::getStudentPhotoForAttendance($model->id, $option);
+        
+        if (!empty($model->existing_learner)) {
+            $studentEserviceModel = StudentEservice::findByStudentId($model->id, [
+                'requestStatus' => StudentEservice::STATUS_APPROVED,
+                'eserviceId' => Eservice::IDENTITY_CARD
+            ]);
+
+            if (empty($studentEserviceModel) || ($data['document']['photo'] == \Yii::$app->params['student.default.photo'])) {
+                throw new \components\exceptions\AppException('Sorry, Selected student is existing learner.');
+            }
+        }
+
+        $subjects = StudentSubject::getStudentSubject($model->id, ['notToc' => true]);
+        ksort($subjects);
+        $data['subjects'] = $subjects;
+        
+        return $data;
+    }
 }
