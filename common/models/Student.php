@@ -422,6 +422,10 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['academicYearCode'])) {
             $modelAQ->andWhere($tableName . '.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
         }
+        
+        if (isset($params['aadharNo'])) {
+            $modelAQ->andWhere($tableName . '.aadhaar_number =:aadharNo', [':aadharNo' => $params['aadharNo']]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -459,6 +463,11 @@ class Student extends BaseStudent implements IdentityInterface
     public static function findByMobileNo($mobileNo, $params = [])
     {
         return Student::findByParams(\yii\helpers\ArrayHelper::merge(['mobileNo' => $mobileNo], $params));
+    }
+    
+    public static function findByAadharNo($aadharNo, $params = [])
+    {
+        return Student::findByParams(\yii\helpers\ArrayHelper::merge(['aadharNo' => $aadharNo], $params));
     }
 
     public function assignEnrollment($status, $preview = FALSE)

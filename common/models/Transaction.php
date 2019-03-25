@@ -116,7 +116,11 @@ class Transaction extends BaseTransaction
         }
         
         if (isset($params['payStatus'])) {
-            $modelAQ->andWhere($tableName . '.status =:payStatus', [':payStatus' => $params['payStatus']]);
+            if(is_array($params['payStatus'])){
+                $modelAQ->andWhere(['in', $tableName . '.status', $params['payStatus']]);
+            }else{
+                $modelAQ->andWhere($tableName . '.status =:payStatus', [':payStatus' => $params['payStatus']]);
+            }
         }
         
         if (isset($params['inIds'])) {
@@ -301,7 +305,7 @@ class Transaction extends BaseTransaction
     {
         $queryParams = [
             'selectCols' => ['transaction.*', 'student_fee.module'],
-            'payStatus' => self::TYPE_STATUS_PAID,
+            'payStatus' => [self::TYPE_STATUS_PAID, self::TYPE_STATUS_FAILED],
             'joinStudentFee' => 'leftJoin',
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ];
