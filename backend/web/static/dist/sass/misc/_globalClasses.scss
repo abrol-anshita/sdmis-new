@@ -528,3 +528,76 @@
 .text__black {
     color: $zblack !important;
 }
+
+ 
+.error__theme, .msg__theme {
+    text-align: center;
+    min-height: calc(100vh - 84px);
+    @include flexbox();
+    @include flex-direction(column,vertical);
+    @include justify-content(center);
+    figure {
+        height: 100px;
+        img {
+            margin: 0 auto;
+            height: 100%;
+        }
+    }
+    &__content {
+        h2 {
+            font-size:140px; 
+            line-height: 1 !important;
+            color: #d71f29;
+            margin-top: 25px;
+            font-weight: bold;
+        }
+        p {
+            font-size:20px;
+            color: #d71f29;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+    }
+    &__action {
+        text-align: center;
+        a { 
+            font-size:16px; 
+            color: $white;
+            background: #272b30 none repeat scroll 0 0;
+            @include border-radius(4px); 
+            padding: 10px 12px; 
+            @include transition(all 0.3s ease-in-out); 
+            display: inline-block;
+            margin: 15px 0px 30px 0px;
+            width: $viewportSize;
+            max-width: 200px;
+            &:hover, &:focus {
+                background: #d71f29 none repeat scroll 0 0;
+            }
+        } 
+    }
+    &.success {
+        h2 {
+            color: $success;
+            font-size:90px;
+        }
+        p {
+            color: $zblack;
+        }
+        .msg__theme__action {
+            a { 
+                &:hover, &:focus {
+                    background: $success none repeat scroll 0 0;
+                }
+            }
+        }
+    } 
+    &.thankyou {
+        h2 { 
+            color: $blue;
+        }
+        p {
+            color: $zblack;
+        } 
+    }
+}
