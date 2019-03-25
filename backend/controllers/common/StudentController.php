@@ -953,34 +953,13 @@ class StudentController extends \backend\controllers\AdminController
     {
         $model = $this->findByModel($guid);
         $this->__validateAccess($model);
-
-        if (!\yii\helpers\ArrayHelper::isIn($model->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
-            throw new \components\exceptions\AppException("Oops! This student application not approved yet!");
-        }
         
-        $queryParams = [];
-        $queryParams['resultCount'] = ModelCache::RETURN_ALL;
-        $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
-        $queryParams['joinStudent'] = 'student';
-        $queryParams['joinSubject'] = 'subject';
-        $queryParams['joinCourse'] = 'course';
-        $queryParams['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
-        $queryParams['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
-        $queryParams['enrollmentIsNotNull'] = TRUE;
-        $queryParams['orderBy'] = ['exam_on_demand.proposed_date' => SORT_ASC];
-        //$queryParams['proposedFromDate'] = date('Y-m-d');
-        $queryParams['blockCode'] = ($model->course_code == \common\models\Course::SECONDARY) ? \common\models\Block::STREAM_3BLOCK_2_CODE : \common\models\Block::STREAM_4BLOCK_2_CODE;
-
-        $examOnDemandModel = \common\models\ExamOnDemand::findByStudentId($model->id, $queryParams);
-
-        $option['type'] = \common\models\StudentDocument::PHOTO;
-        $photo = \common\models\StudentDocument::getStudentPhotoForAttendance($model->id, $option);
-
+        $data = Student::hallTicket($model);
         $this->layout = false;
         return $this->render('hall-ticket', [
                     'model' => $model,
-                    'examOnDemandModel' => $examOnDemandModel,
-                    'photo' => $photo
+                    'examOnDemandModel' => $data['onDemand'],
+                    'photo' => $data['photo']
         ]);
     }
 
@@ -989,8 +968,7 @@ class StudentController extends \backend\controllers\AdminController
         $model = $this->findByModel($guid);
         $this->__validateAccess($model);
 
-        $data = Student::idCard($this->_studentModel);
-
+        $data = Student::idCard($model);
         $this->layout = false;
         return $this->render('id-card', [
             'model' => $model,
