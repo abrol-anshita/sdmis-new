@@ -246,7 +246,7 @@ class Transaction extends BaseTransaction
     
     public static function getTransactionsById($transactionId)
     {
-        $data = self::find()->where(['id' => $transactionId, 'status' => self::TYPE_STATUS_PAID])->asArray()->one();
+        $data = self::find()->where(['id' => $transactionId])->asArray()->one();
         if(empty($data)){
             throw new \components\exceptions\AppException('No paid data found !!');
         }

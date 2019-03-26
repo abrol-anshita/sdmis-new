@@ -1954,7 +1954,7 @@ class Student extends BaseStudent implements IdentityInterface
     {
         $StudentPaidFees = Transaction::findByStudentId($studentId, [
                     'resultCount' => ModelCache::RETURN_ALL,
-                    'payStatus' => Transaction::TYPE_STATUS_PAID
+                    'payStatus' => [Transaction::TYPE_STATUS_PAID, Transaction::TYPE_STATUS_FAILED]
         ]);
         return $StudentPaidFees;
     }

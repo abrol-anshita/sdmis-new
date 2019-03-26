@@ -26,7 +26,7 @@ $studentTransaction = Transaction::getAllSuccessfulTransaction($model->id);
                     <tbody>
                         <?php if(!empty($studentTransaction)): ?>
                         <?php foreach($studentTransaction as $key => $value): ?>
-                            <tr>
+                            <tr class="<?= $value['status'] == common\models\Transaction::TYPE_STATUS_PAID ? 'bg-success' : ''?>">
                                 <td><?= ++$key; ?></td>
                                 <td><?= $value['transaction_id']; ?></td>
                                 <td><?= $value['gateway_id']; ?></td>
