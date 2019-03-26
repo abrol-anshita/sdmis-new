@@ -783,6 +783,7 @@ class StudentController extends \backend\controllers\AdminController
             if (!Yii::$app->user->hasAdminRole() 
                     && $model->stream_code == Stream::STREAM_1CODE 
                     && $model->block_code == \common\models\Block::STREAM_1BLOCK_1_CODE
+                    && $model->academic_year_code == \common\models\AcademicYear::ACADEMIC_YEAR_2018
                     && $currentDateTime > Stream::STREAM1_BLOCK1_ENDTIME
                     ) {
                 throw new \components\exceptions\AppException('Student approval is now closed  for stream-1 block-1');
@@ -831,6 +832,7 @@ class StudentController extends \backend\controllers\AdminController
                 if (!Yii::$app->user->hasAdminRole() 
                         && $model->stream_code == Stream::STREAM_1CODE 
                         && $model->block_code == \common\models\Block::STREAM_1BLOCK_1_CODE
+                        && $model->academic_year_code == \common\models\AcademicYear::ACADEMIC_YEAR_2018
                         && $currentDateTime > Stream::STREAM1_BLOCK1_ENDTIME
                         ) {
                     throw new \components\exceptions\AppException('Student verification is now closed  for stream-1 block-1');
