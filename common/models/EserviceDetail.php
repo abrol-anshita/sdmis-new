@@ -50,7 +50,8 @@ class EserviceDetail extends BaseEserviceDetail
         
         if (isset($params['joinEServiceDetail'])) {
             $modelAQ->innerJoin('eservice', 'eservice_detail.eservice_id = eservice.id');
-            $modelAQ->andWhere('eservice_detail.with_effect_date >=:withEffectDate', [':withEffectDate' => date('Y-m-d')]);
+            $modelAQ->andWhere('eservice_detail.with_effect_date <=:withEffectDate', [':withEffectDate' => date('Y-m-d')]);
+            $modelAQ->orderBy('eservice_detail.with_effect_date desc');
         }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);

@@ -101,6 +101,7 @@ class Eservice extends BaseEservice {
             $modelAQ->andWhere('eservice_detail.with_effect_date <=:withEffectDate', [':withEffectDate' => date('Y-m-d')]);
             $modelAQ->andWhere('eservice_detail.is_active =:isActive', [':isActive' => caching\ModelCache::IS_ACTIVE_YES]);
             $modelAQ->andWhere('eservice_detail.is_deleted =:isDeleted', [':isDeleted' => caching\ModelCache::IS_DELETED_NO]);
+            $modelAQ->orderBy('eservice_detail.with_effect_date desc');
         }
 
         //echo $modelAQ->createCommand()->rawSql; die;
@@ -146,7 +147,7 @@ class Eservice extends BaseEservice {
     }
 
     public static function calculateEserviceFees($eserviceId, $noOfUnits, $deliveryType = null) {
-        $feeDetails = EserviceDetail::findByEserviceId($eserviceId);
+        $feeDetails = EserviceDetail::findByEserviceId($eserviceId, ['joinEServiceDetail' => true]);
         $totalFees = $noOfUnits * $feeDetails['fee'];
         $eserviceFeeDetails['eservice_fee']['totalFee'] = $totalFees;
         $eserviceFeeDetails['eservice_fee']['unitRate'] = $feeDetails['fee'];
