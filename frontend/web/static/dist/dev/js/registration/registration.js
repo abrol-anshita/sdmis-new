@@ -338,6 +338,7 @@ RegistrationController.CreateUpdate = (function ($) {
             var courseCode = $('#registrationform-course_code').val();
             var result = false;
             if(!courseCode || !$('#registrationform-identity_no').val()){
+                bootbox.alert('Please fill the details properly.');
                 return false;
             }
             if(existingLearner == 1){
@@ -391,6 +392,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 }
             }
             if ($("#StateSelection").find(".has-error").length) {
+                bootbox.alert('Please fill the details properly.');
                 return false;
             }
             var message = $('#consentMessage').html();
