@@ -40,7 +40,7 @@ class StudentConnection extends BaseStudentConnection
             $modelAQ->andWhere(self::tableName() . '.message_log_id =:messageLogId', [':messageLogId' => $params['messageLogId']]);
         }
 
-        return (new caching\ModelCache)->getOrSetByParams($modelAQ, $params);
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
     public function saveConnection($data)
