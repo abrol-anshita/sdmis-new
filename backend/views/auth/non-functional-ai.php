@@ -17,7 +17,7 @@ $queryParams = Yii::$app->request->queryParams;
                         
                     </form>
                 </div>
-                <div class="table-responsive">
+                <div class="table-responsive withFixHeight">
                     <table class="table-customized table-bordered table table-striped">
                         <thead>
                             <tr>
