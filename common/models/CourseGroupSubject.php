@@ -58,6 +58,10 @@ class CourseGroupSubject extends BaseCourseGroupSubject
         if (isset($params['courseGroupId'])) {
             $modelAQ->andWhere($tableName.'.course_group_id =:courseGroupId', [':courseGroupId' => $params['courseGroupId']]);
         }
+        
+        if(isset($params['joinWithSubject']) && in_array($params['joinWithSubject'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+            $modelAQ->{$params['joinWithSubject']}('subject', 'subject.code = course_group_subject.subject_code');
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -99,7 +103,17 @@ class CourseGroupSubject extends BaseCourseGroupSubject
        
     }
     
-    public static function getCode($subjectCode = NULL)
+    public static function getLanguageSubjects($courseCode, $params = [])
+    {
+        $queryParams = [
+            'selectCols' => ['course_group_subject.*, subject.name'],
+            'joinWithSubject' => 'leftJoin',
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+        ];
+        
+    }
+
+        public static function getCode($subjectCode = NULL)
     {
         $data = self::find()->where(['subject_code' => $subjectCode])->one();
         if(!empty($data)){
