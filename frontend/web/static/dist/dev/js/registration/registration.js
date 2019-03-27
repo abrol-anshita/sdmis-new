@@ -1300,7 +1300,7 @@ RegistrationController.CreateUpdate = (function ($) {
 //                                if ($('#registrationform-previous_toc' + i).closest('div.form-group').hasClass('disabled')) {
                                 $('#registrationform-previous_toc' + i).closest('div.form-group').removeClass('disabled');
 //                                }
-//                                if (i > board.toc_subjects_limit) {
+//                                if (i > tocLimit) {
 //                                    $('#registrationform-previous_toc' + i).closest('div.form-group').addClass('disabled');
 //                                }
                             } else {
@@ -1578,6 +1578,12 @@ RegistrationController.CreateUpdate = (function ($) {
             var subjectCount = 0;
             var subjectCountsingle = 0;
             var isToc = $('#registrationform-is_toc').val();
+            var isIti = $('#iti-admission').data('itiadmission');
+            var tocLimit = board.toc_subjects_limit;
+            if(isIti){
+               tocLimit = 3;
+               eligibleForToc = true; 
+            }
             if (!eligibleForToc) {
                 $('.prev_toc').each(function () {
                     if ($(this).val() == 1) {
@@ -1591,8 +1597,8 @@ RegistrationController.CreateUpdate = (function ($) {
                     tocCount += 1;
                 }
             });
-            if (isToc == 1 && tocCount > board.toc_subjects_limit) {
-                bootbox.alert('You are eligible for ' + board.toc_subjects_limit + ' Transfer of credit');
+            if (isToc == 1 && tocCount > tocLimit) {
+                bootbox.alert('You are eligible for ' + tocLimit + ' Transfer of credit');
                 return false;
             }
             if (isToc == 1 && tocCount == 0) {

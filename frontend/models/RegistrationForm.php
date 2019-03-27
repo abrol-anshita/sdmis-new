@@ -146,6 +146,8 @@ class RegistrationForm extends \yii\base\Model
     public $ss_pilot;
     public $ondemand_subject;
     public $subjects;
+    public $itl_language;
+    public $itl_subject;
     // Fifth Step
     public $exam_center;
     public $exam_center_country;
@@ -182,6 +184,7 @@ class RegistrationForm extends \yii\base\Model
     public $is_special_category;
     public $declaration;
     public $form_step;
+    public $trade_id;
 
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
@@ -265,6 +268,11 @@ class RegistrationForm extends \yii\base\Model
                 }, 'whenClient' => "function (attribute, value) {
                 return $('#registrationform-previous_qualification').val() == '122';
                 }"
+                , 'on' => self::SCENARIO_SECOND_STEP
+            ],
+            ['trade_id', 'required', 'when' => function ($model) {
+                    return $model->is_special_category == Student::SPECIAL_CATEGORY_ITI;
+                }, 'message' => 'Please select one trade'
                 , 'on' => self::SCENARIO_SECOND_STEP
             ],
             [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender'], 'required', 'on' => self::SCENARIO_EXISTING_LEARNER],
@@ -479,12 +487,12 @@ class RegistrationForm extends \yii\base\Model
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'previous_qualification_status', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
-            'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'is_army_ward', 'guardian_name', 'is_self_certificate', 'declaration', 'form_step', 'enrolment_no'];
+            'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'is_army_ward', 'guardian_name', 'is_self_certificate', 'declaration', 'form_step', 'enrolment_no', 'trade_id'];
         $scenarios[self::SCENARIO_EXISTING_LEARNER] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'previous_qualification_status', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
-            'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'reference_no', 'regional_code', 'academic_year', 'study_center_id'];
+            'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'reference_no', 'regional_code', 'academic_year', 'study_center_id', 'trade_id'];
 
         $scenarios[self::SCENARIO_THIRD_STEP] = ['disadvanteged_group', 'mother_tongue', 'nationality', 'religion', 'father_qualification'
             , 'mother_qualification', 'residence_place', 'geographical_area', 'employment', 'extra_curricular',
@@ -496,7 +504,7 @@ class RegistrationForm extends \yii\base\Model
             'previous_other_subject4', 'previous_other_subject5', 'previous_other_subject6', 'previous_other_subject7'
             , 'previous_theory1', 'previous_theory2', 'previous_theory3', 'previous_theory4', 'previous_theory5', 'previous_theory6', 'previous_theory7',
             'previous_practical1', 'previous_practical2', 'previous_practical3', 'previous_practical4', 'previous_practical5', 'previous_practical6', 'previous_practical7',
-            'ss_group_aa', 'ss_group_ab', 'ss_group_b', 'ss_group_c', 'ss_group_d', 'ss_group_e', 'ss_group_f', 'ss_pilot', 'ondemand_subject'];
+            'ss_group_aa', 'ss_group_ab', 'ss_group_b', 'ss_group_c', 'ss_group_d', 'ss_group_e', 'ss_group_f', 'ss_pilot', 'ondemand_subject', 'itl_language', 'itl_subject'];
 
         $scenarios[self::SCENARIO_FIFTH_STEP] = ['exam_center_country', 'exam_center_state', 'exam_center_district', 'exam_center'];
 
@@ -548,6 +556,14 @@ class RegistrationForm extends \yii\base\Model
         return [
             0 => 'Failed/Compartment',
             1 => 'Passed'
+        ];
+    }
+    
+    public static function getPreviousQualificationStatusITI()
+    {
+        return [
+            2 => 'Passed out from ITI',
+            3 => 'Purrsuing at ITI'
         ];
     }
 
@@ -610,6 +626,7 @@ class RegistrationForm extends \yii\base\Model
         $this->x_board = $studentModel['x_board'];
         $this->pursuing_pilot_licence = $studentModel['persuing_pilot_licence'];
         $this->previous_qualification = $studentModel['previous_qualification_id'];
+        $this->trade_id = $studentModel['trade_id'];
         $this->previous_qualification_status = $studentModel['previous_qualification_status'];
         $this->reference_no = $studentModel['reference_no'];
         $this->regional_code = $studentModel['regional_code'];
@@ -895,6 +912,7 @@ class RegistrationForm extends \yii\base\Model
         $student->is_self_certificate = $this->is_self_certificate;
         $student->academic_year_code = $this->academic_year;
         $student->study_center_id = $this->study_center_id;
+        $student->trade_id = $this->trade_id;
         if (empty($student->other_docname)) {
             $student->other_docname = NULL;
         }
@@ -943,6 +961,10 @@ class RegistrationForm extends \yii\base\Model
 
         if (empty($student->is_exserviceman)) {
             $student->is_exserviceman = 0;
+        }
+        
+        if (empty($student->trade_id)) {
+            $student->trade_id = 0;
         }
 
         if (empty($student->guid)) {
@@ -1015,6 +1037,7 @@ class RegistrationForm extends \yii\base\Model
         $student->ip_address = \components\Helper::GetUserIp();
         $student->device_type = \common\models\StudentActivity::getDeviceType();
         $student->form_step = 5;
+        $student->trade_id = $this->trade_id;
         if (empty($student->other_docname)) {
             $student->other_docname = NULL;
         }
@@ -1062,6 +1085,10 @@ class RegistrationForm extends \yii\base\Model
 
         if (empty($student->is_exserviceman)) {
             $student->is_exserviceman = 0;
+        }
+        
+        if (empty($student->trade_id)) {
+            $student->trade_id = 0;
         }
 
         if ($student->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
@@ -1583,6 +1610,13 @@ class RegistrationForm extends \yii\base\Model
                         }
                     }
                 }
+                if(!empty($this->itl_language)){
+                    $mainSubjects[$this->itl_language]['code'] = $subjects;
+                }
+
+                if(!empty($this->itl_subject)){
+                    $mainSubjects[$this->itl_subject]['code'] = $subjects;
+                }
                 if(!empty($previousSubjects)){
                     foreach ($previousSubjects as $subjectCode => $previousSubject) {
                         if ($previousSubject['is_toc'] == \common\models\StudentPreviousSubject::IS_TOC_YES) {
@@ -1635,11 +1669,18 @@ class RegistrationForm extends \yii\base\Model
         $eligibleForToc = false;
         $tocCount = [];
         $mainSubjectCount = [];
-        if ($this->is_toc == Student::IS_TOC_YES && empty($board)) {
+        $maxToc = 0;
+        if(!empty($board)){
+            $maxToc = $board['toc_subjects_limit'];
+        }
+        if ($this->is_toc == Student::IS_TOC_YES 
+                && $studentModel->is_special_category != Student::SPECIAL_CATEGORY_ITI 
+                && empty($board)) {
             throw new \components\exceptions\AppException('Board can\'t be empty');
         }
 
-        if ($this->is_toc == Student::IS_TOC_YES) {
+        if ($this->is_toc == Student::IS_TOC_YES 
+                && $studentModel->is_special_category != Student::SPECIAL_CATEGORY_ITI) {
             $academicYear = $studentModel->academic_year_code;
             $diff = $academicYear - $this->previous_passing_year;
 
@@ -1655,6 +1696,11 @@ class RegistrationForm extends \yii\base\Model
             else {
                 $eligibleForToc = false;
             }
+        }
+        
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI){
+            $eligibleForToc = true;
+            $maxToc = 3;
         }
 
         if (!$eligibleForToc) {
@@ -1703,6 +1749,14 @@ class RegistrationForm extends \yii\base\Model
             }
         }
         
+        if(!empty($this->itl_language)){
+            $mainSubjectCount[] = $this->itl_language;
+        }
+        
+        if(!empty($this->itl_subject)){
+            $mainSubjectCount[] = $this->itl_subject;
+        }
+
         if (!empty($this->ondemand_subject)) {
             foreach ($this->ondemand_subject as $key => $value) {
                 $mainSubjectCount[] = $value;
@@ -1790,7 +1844,7 @@ class RegistrationForm extends \yii\base\Model
             }
         }
         if ($this->is_toc == Student::IS_TOC_YES) {
-            $tocSubjectLimit = $board['toc_subjects_limit'];
+            $tocSubjectLimit = $maxToc;
             if (count($tocCount) > $tocSubjectLimit) {
                 throw new \components\exceptions\AppException("You can not apply in more than {$tocSubjectLimit} TOC subjects.");
             }

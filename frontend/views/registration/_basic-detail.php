@@ -8,6 +8,7 @@ use common\models\Student;
 use common\models\Stream;
 use common\models\Block;
 use common\models\Course;
+use common\models\VocationalTrade;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
@@ -46,6 +47,7 @@ $form = ActiveForm::begin([
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_NEPIA ? ' under NEPIA registration programme' : '' ?>
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_JAIL ? ' under JAIL inmates registration programme' : '' ?>
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_SPQEM ? ' under SPQEM registration programme' : '' ?>
+                <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_ITI ? ' under ITI registration programme' : '' ?>
                 | <?= Course::getNameByCode($courseCode) ?>
             </div>
             <?= $this->render('/layouts/partials/flash-message.php') ?>
@@ -504,12 +506,25 @@ $form = ActiveForm::begin([
                                                     <?= $form->field($model, 'is_self_certificate')->hiddenInput()->label(false); ?>
                                                 </div>
                                             </div>
+                                            <?php $previousQualStatus = RegistrationForm::getPreviousQualificationStatus(); ?>
+                                            <?php if ($model->is_special_category == Student::SPECIAL_CATEGORY_ITI) { ?>
+                                                <div class="col-12 col-md-6">
+                                                    <?=
+                                                            $form->field($model, 'trade_id', [
+                                                                'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                                'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                            ->dropDownList(VocationalTrade::getTradeDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Trade'])
+                                                            ->label('<span class="is__form__label--title">Trade</span>');
+                                                    ?>
+                                                </div>
+                                            <?php $previousQualStatus = RegistrationForm::getPreviousQualificationStatusITI(); ?>
+                                            <?php } ?>
                                             <div class="col-12 col-md-6">
                                                 <?=
                                                         $form->field($model, 'previous_qualification_status', [
                                                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                        ->dropDownList(RegistrationForm::getPreviousQualificationStatus(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Previous Qualification Status'])
+                                                        ->dropDownList($previousQualStatus, ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Previous Qualification Status'])
                                                         ->label('<span class="is__form__label--title">Your Previous Qualification Status</span>');
                                                 ?>
                                             </div>
