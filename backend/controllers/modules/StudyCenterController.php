@@ -28,6 +28,8 @@ class StudyCenterController extends StudentController
         }
 
         $this->studyCenterId = $userConnectionModel['study_center_id'];
+        
+    
         return parent::beforeAction($action);
     }
     
@@ -720,11 +722,4 @@ class StudyCenterController extends StudentController
         ]);
     }
     
-    private function setSession($params){
-        if (!Yii::$app->session->getIsActive()) {
-            Yii::$app->session->open();
-        }
-        Yii::$app->session['renewalFeeParams'] = $params;
-        Yii::$app->session->close();
-    }
 }

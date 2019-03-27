@@ -58,7 +58,7 @@ class PaymentController extends HomeController
         
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
         if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            //throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
         $this->studyCenterId = $userConnectionModel['study_center_id'];
@@ -71,6 +71,11 @@ class PaymentController extends HomeController
     public function actionPayuPayment() {
         if (isset(Yii::$app->session['renewalFeeParams'])) {
             $params = Yii::$app->session['renewalFeeParams'];
+            if(empty($this->studyCenterId)){
+                $this->studyCenterId = $params['study_center_id'];
+                $this->_studyCenterModel = StudyCenter::findById($this->studyCenterId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT ]);
+            }
         } else {
             $params = null;
         }
