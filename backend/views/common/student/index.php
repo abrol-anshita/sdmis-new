@@ -44,6 +44,16 @@ if (Yii::$app->user->hasMakerRole()) {
             . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
 }
 
+if (Yii::$app->user->hasNodalCenterRole()) {
+    $actionDropdown = "<div class='cog-select'>"
+            . "<select class='chzn-select selectAction'>"
+            . "<option value=''>Select Action</option>"
+            . "<option value='buldIdCard'>Bulk Id-Card</option>"
+            . "</select>"
+            . "</div>"
+            . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
+}
+
 $this->registerJs('CommonStudentController.listing();');
 ?>
 <div class="row">
@@ -130,7 +140,7 @@ $this->registerJs('CommonStudentController.listing();');
                                     'class' => 'yii\grid\CheckboxColumn',
                                     'name' => 'id',
                                     'checkboxOptions' => ['class' => 'checkboxMessages', 'label' => '<span></span>', 'labelOptions' => ['class' => 'custom-checkbox']],
-                                    'visible' => (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()),
+                                    'visible' => (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasNodalCenterRole()),
                                     'header' => Html::checkBox('id_all', false, [
                                         'class' => 'select-on-check-all',
                                         'label' => '<span></span>',

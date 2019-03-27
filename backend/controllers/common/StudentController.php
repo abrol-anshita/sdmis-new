@@ -63,6 +63,11 @@ class StudentController extends \backend\controllers\AdminController
         if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasRcExaminationRole()) {
             $allowActions = ['update-tma-marks', 'bulk-freeze-tma'];
         }
+        
+        if (Yii::$app->user->hasNodalCenterRole()) {
+            $allowActions = ['bulk-id-card'];
+        }
+        
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
             if (Yii::$app->controller->id == "student" && !\yii\helpers\ArrayHelper::isIn($action->id, $allowActions)) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -1398,12 +1403,13 @@ class StudentController extends \backend\controllers\AdminController
     public function actionBulkIdCard()
     {
         $postParams = Yii::$app->request->post();
+        
         if (!isset($postParams['students']) || empty($postParams['students'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
 
         if (!Yii::$app->user->hasAdminRole()
-                && !Yii::$app->user->hasSubAdminRole()) {
+                && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasNodalCenterRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
         $students = explode(',', $postParams['students']);
