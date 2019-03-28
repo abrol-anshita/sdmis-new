@@ -1505,6 +1505,22 @@ class RegistrationForm extends \yii\base\Model
                     }
                 }
                 if($student['stream_code'] < Stream::STREAM_3CODE){
+                    if($student['is_special_category'] == Student::SPECIAL_CATEGORY_ITI){
+                        if($student['course_code'] == \common\models\Course::SECONDARY 
+                                && in_array($value['course_group_id'], [\common\models\CourseGroup::SECONDARY_LANGUAGE_GROUP1, \common\models\CourseGroup::SECONDARY_LANGUAGE_GROUP2])){
+                            $this->itl_language = $value['subject_code'];
+                        }else{
+                            $this->itl_subject = $value['subject_code'];
+                        }
+                        
+                        if($student['course_code'] == \common\models\Course::SENIOR_SECONDARY
+                                && in_array($value['course_group_id'], [\common\models\CourseGroup::SR_SECONDARY_LANGUAGE_GROUP1, \common\models\CourseGroup::SR_SECONDARY_LANGUAGE_GROUP2])){
+                            $this->itl_language = $value['subject_code'];
+                        }else{
+                            $this->itl_subject = $value['subject_code'];
+                        }
+                        continue;
+                    }
                     $mainSubjectList[$value['course_group_id']][] = $value['subject_code'];
                 }else{
                     if ($value['course_group_id'] == 0) {
@@ -1611,11 +1627,11 @@ class RegistrationForm extends \yii\base\Model
                     }
                 }
                 if(!empty($this->itl_language)){
-                    $mainSubjects[$this->itl_language]['code'] = $subjects;
+                    $mainSubjects[$this->itl_language]['code'] = $this->itl_language;
                 }
 
                 if(!empty($this->itl_subject)){
-                    $mainSubjects[$this->itl_subject]['code'] = $subjects;
+                    $mainSubjects[$this->itl_subject]['code'] = $this->itl_subject;
                 }
                 if(!empty($previousSubjects)){
                     foreach ($previousSubjects as $subjectCode => $previousSubject) {
@@ -1748,7 +1764,7 @@ class RegistrationForm extends \yii\base\Model
                 }
             }
         }
-        
+
         if(!empty($this->itl_language)){
             $mainSubjectCount[] = $this->itl_language;
         }
@@ -1756,7 +1772,10 @@ class RegistrationForm extends \yii\base\Model
         if(!empty($this->itl_subject)){
             $mainSubjectCount[] = $this->itl_subject;
         }
-
+        
+        if($this->itl_language == $this->itl_subject){
+            throw new \components\exceptions\AppException('language and other subject can not be same.');
+        }
         if (!empty($this->ondemand_subject)) {
             foreach ($this->ondemand_subject as $key => $value) {
                 $mainSubjectCount[] = $value;

@@ -18,6 +18,10 @@ class CourseGroup extends BaseCourseGroup
     
     const SECONDARY_PARENT_GROUP = 1;
     const SR_SECONDARY_PARENT_GROUP = 10;
+    const SECONDARY_LANGUAGE_GROUP1 = 2;
+    const SECONDARY_LANGUAGE_GROUP2 = 3;
+    const SR_SECONDARY_LANGUAGE_GROUP1 = 11;
+    const SR_SECONDARY_LANGUAGE_GROUP2 = 12;
 
     public function rules()
     {

@@ -530,18 +530,20 @@ $form = ActiveForm::begin([
                                             <div class="col-12 col-md-4">
                                                 <?=
                                                         $form->field($model, 'itl_language', [
-                                                            'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                            'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                             'labelOptions' => ['class' => 'is__form__label ']])
-                                                        ->dropDownList(\common\models\Subject::getSubjectDropdown($studentModel->course_code), ['class' => 'main__subject_single chzn-search', 'prompt' => 'Select'])
+                                                        ->dropDownList(\common\models\CourseGroupSubject::getLanguageSubjects($studentModel->course_code), ['class' => 'main__subject_single chzn-search', 'prompt' => 'Select'])
                                                         ->label('<span class="is__form__label--title">Select One Language</span>');
                                                 ?>
                                             </div>
                                             <div class="col-12 col-md-4">
                                                 <?=
                                                         $form->field($model, 'itl_subject', [
-                                                            'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                            'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                             'labelOptions' => ['class' => 'is__form__label ']])
-                                                        ->dropDownList(\common\models\Subject::getSubjectDropdown($studentModel->course_code), ['class' => 'main__subject_single chzn-search', 'prompt' => 'Select'])
+                                                        ->dropDownList(\common\models\CourseGroupSubject::getLanguageSubjects($studentModel->course_code, [
+                                                            'notlanguage' => true
+                                                        ]), ['class' => 'main__subject_single chzn-search', 'prompt' => 'Select'])
                                                         ->label('<span class="is__form__label--title">Select One Subject</span>');
                                                 ?>
                                             </div>
