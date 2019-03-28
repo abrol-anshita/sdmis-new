@@ -308,5 +308,12 @@ class OtherFee extends BaseOtherFee
         $otherFeeDetails['totalFees'] = OtherFeeDetail::STUDY_CENTER_RENEWAL_FEES + OtherFeeDetail::ONLINE_FEES;
         return $otherFeeDetails;
     }
+    
+    public static function getReferenceTypeDropdown()
+    {
+        return [
+            self::STUDY_CENTER_RENEWAL_FEES => 'Renewal Fees',
+        ];
+    }
 
 }

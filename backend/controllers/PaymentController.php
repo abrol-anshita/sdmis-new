@@ -128,7 +128,7 @@ class PaymentController extends HomeController
                 'transaction_id' => $orderId,
                 'type' => $params['payment_method'],
                 'other_fees_id' => $otherFeesId,
-                'reference_type' => 1,
+                'reference_type' => OtherFee::STUDY_CENTER_RENEWAL_FEES,
                 'reference_id' => $this->_studyCenterModel->id,
                 'status' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
                 'amount' => $fees,

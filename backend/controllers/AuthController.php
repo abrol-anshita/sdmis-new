@@ -342,7 +342,6 @@ class AuthController extends AdminController
         
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
             $postParams = Yii::$app->request->post();
-            
             $model->load(Yii::$app->request->post());
             if ($model->validate()) {
                 $referenceId = $studyCenterModel->id;
@@ -352,9 +351,9 @@ class AuthController extends AdminController
                 $params['other_fee_id'] = $otherFeeId;
                 $params['no_of_units'] = 1;
                 $params['payment_method'] = $postParams['paymentMethod'];
-                //$params['fees'] = $renewalFees['totalFees'];
+                $params['fees'] = $renewalFees['totalFees'];
                 $params['study_center_id'] = $studyCenterModel['id'];
-                $params['fees'] = 1;
+                //$params['fees'] = 1;
                 $this->setSession($params);
                 return $this->redirect(['/payment/payu-payment']);
             }else{
