@@ -65,7 +65,7 @@ class StudentController extends \backend\controllers\AdminController
         }
         
         if (Yii::$app->user->hasNodalCenterRole()) {
-            $allowActions = ['bulk-id-card'];
+            $allowActions = ['bulk-id-card', 'qrcode'];
         }
         
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
