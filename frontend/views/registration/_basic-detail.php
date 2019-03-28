@@ -8,7 +8,7 @@ use common\models\Student;
 use common\models\Stream;
 use common\models\Block;
 use common\models\Course;
-use common\models\VocationalTrade;
+use common\models\Trade;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
@@ -513,7 +513,7 @@ $form = ActiveForm::begin([
                                                             $form->field($model, 'trade_id', [
                                                                 'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                            ->dropDownList(VocationalTrade::getTradeDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Trade'])
+                                                            ->dropDownList(Trade::getTradeDropdown($model->course_code), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Trade'])
                                                             ->label('<span class="is__form__label--title">Trade</span>');
                                                     ?>
                                                 </div>
