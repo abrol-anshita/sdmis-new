@@ -4,7 +4,6 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 
-//$this->registerJs('EserviceController.createUpdate();');
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -103,7 +102,7 @@ $form = ActiveForm::begin([
                             <div class="form-group">
                                 <div class="grouping equal-button grouping__leftAligned">
                                     <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full small button--radius blue duplicate-document-submit', 'id' => 'payNow', 'confirm' => 'Are you Sure']) ?>
-                                    <a href="<?= Url::toRoute(['study-center/index']) ?>" class="button grey small">Cancel</a>
+                                    <a href="<?= Url::toRoute(['/auth/non-functional']) ?>" class="button grey small">Cancel</a>
                                 </div>
                             </div>
                         </div>

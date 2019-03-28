@@ -334,7 +334,7 @@ class AuthController extends AdminController
         $studyCenterModel = \common\models\StudyCenter::findByCode($code, $scParams);
         $isRequired = $studyCenterModel->renewal_required;
         if(!$isRequired){
-            //throw new \components\exceptions\AppException("Oops! You are not eligible for this action");
+            throw new \components\exceptions\AppException("Oops! You are not eligible for this action");
         }
         
    // \common\models\OtherFee::processAfterSuccessfullPayment();exit;
@@ -376,4 +376,5 @@ class AuthController extends AdminController
         Yii::$app->session['renewalFeeParams'] = $params;
         Yii::$app->session->close();
     }
+    
 }

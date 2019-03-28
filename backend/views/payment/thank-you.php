@@ -7,13 +7,13 @@
                         <img alt="icon" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/icons/success.svg">
                     </figure>
                     <div class="error__theme__content">
-                        <h2>Payment successfull</h2>
-                        <p>Your transaction number is #<?php echo $transactionId ; ?> </p>
-
+                        <h2>Success</h2>
+                        <p>Your payment is successful</p>
+                        <a href="/payment/payment-receipt?transationId=<?=$transactionId;?>" target="_blank" style="text-align: center;" class="show text__blue has-margin-top-20 text-center;">Click here to see the receipt</a>
                     </div>
-                    <div class="error__theme__action">
+<!--                    <div class="error__theme__action">
                         <a href="javascript:;"><i class="fa fa-home"></i> Home</a>
-                    </div>
+                    </div>-->
                 </div>
             </div>
         </div>

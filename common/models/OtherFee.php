@@ -285,6 +285,14 @@ class OtherFee extends BaseOtherFee
             $otherFeesModel->save(TRUE, ['status']);
         }
         
+        $studyCenterModel = StudyCenter::findById($params['studyCenterId'], [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        if (!empty($studyCenterModel)) {
+            $studyCenterModel->renewal_required = 0;
+            $studyCenterModel->save(TRUE, ['renewal_required']);
+        }
+        
         return TRUE;
     }
     

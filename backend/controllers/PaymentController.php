@@ -61,10 +61,13 @@ class PaymentController extends HomeController
             //throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
-        $this->studyCenterId = $userConnectionModel['study_center_id'];
-        $this->_studyCenterModel = StudyCenter::findById($this->studyCenterId, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-        ]);
+        if(isset($userConnectionModel) && !empty($userConnectionModel['study_center_id'])){
+            $this->studyCenterId = $userConnectionModel['study_center_id'];
+            $this->_studyCenterModel = StudyCenter::findById($this->studyCenterId, [
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+        }
+        
         return $parentAction;
     }
     
@@ -319,5 +322,15 @@ class PaymentController extends HomeController
             return true;
         }
         return false;
+    }
+    
+    public function actionPaymentReceipt($transactionId)
+    {
+//        $transactionId = Yii::$app->security->validateData($transactionId, Yii::$app->params['hashKey']);
+//        if (!$transactionId) {
+//            throw new \components\exceptions\AppException('Invalid payment details');
+//        }
+        $paymentDetails = \common\models\OtherTransaction::getTransactionsById($transactionId);
+        return $this->renderPartial('partials\_payment-receipt', ['paymentDetails' => $paymentDetails]);
     }
 }
