@@ -459,6 +459,33 @@ class StudentController extends \backend\controllers\AdminController
 
                 $studentModel->setAttributes($deletedPaidStudentData['studentData'], false);
                 $studentModel->beanstalk_job_id = NULL;
+                if(empty($studentModel->is_special_category)){
+                    $studentModel->is_special_category = 0;
+                }
+                if (empty($studentModel->command_id)) {
+                    $studentModel->command_id = 0;
+                }
+                if (empty($studentModel->is_self_certificate)) {
+                    $studentModel->is_self_certificate = 0;
+                }
+                if (empty($studentModel->is_army_ward)) {
+                    $studentModel->is_army_ward = 0;
+                }
+                if (empty($studentModel->same_as_permanent_address)) {
+                    $studentModel->same_as_permanent_address = 0;
+                }
+
+                if (empty($studentModel->persuing_pilot_licence)) {
+                    $studentModel->persuing_pilot_licence = 0;
+                }
+
+                if (empty($studentModel->aadhaar_number)) {
+                    $studentModel->aadhaar_number = NULL;
+                }
+
+                if (empty($studentModel->is_exserviceman)) {
+                    $studentModel->is_exserviceman = 0;
+                }
                 if ($studentModel->validate() && $studentModel->save()) {
                     $result = \common\models\DeletedPaidStudent::restoreRelatedData($deletedPaidStudentData);
                     // After restore, the record should be removed from deleted_paid_student table
