@@ -20,7 +20,18 @@ $form = ActiveForm::begin([
         <div class="col-md-12 col-xs-12"> 
             <div class="body-content__wrapper withFixFormHeight">
                 <div class="content-wrap">
-                    <h3 class="main-title text-center has-margin-bottom-20 has-padding-bottom-15"> Renewal Form </h3>
+                    <h3 class="main-title text-center has-margin-bottom-20 has-padding-bottom-15"> Renewal Fee Details </h3>
+                    <div class="row">
+                        <div class="col-md-12 col-sm-6 col-xs-12">
+                            <label>AI Code : <?= $code ?></label> 
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 col-sm-6 col-xs-12">
+                            <label>AI Name : <?= $aiName ?></label>
+                        </div>
+                    </div>
+                        
                     <div class="row">
                         <div class="col-md-4 col-sm-6 col-xs-12">
                             <?=

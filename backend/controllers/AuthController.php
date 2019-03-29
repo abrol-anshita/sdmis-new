@@ -365,6 +365,8 @@ class AuthController extends AdminController
         \Yii::$app->view->params['bodyClass'] = 'login__Class';
         return $this->render('non-functional-renewal-form', [
                     'model' => $model,
+                    'code' => $code,
+                    'aiName' => $studyCenterModel->name
         ]);
     }
     
