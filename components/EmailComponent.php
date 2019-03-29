@@ -16,7 +16,10 @@ class EmailComponent extends \yii\base\Component
     private $fromName = 'NIOS TEAM';
     private $fromEmail = 'admin@nios.ac.in';
     private $apiKey = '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';
-    private $staticPath = 'http://sdmis.nios.ac.in/static';
+    private $staticPath = 'https://sdmis.nios.ac.in/static';
+    
+    const EMAIL_SENDGRID_API = 'sendGrid';
+    const EMAIL_AWS_SES_API = 'awsSes';
 
     public function sendWelcomeStudentEmail($studentId, $password)
     {
@@ -403,7 +406,7 @@ class EmailComponent extends \yii\base\Component
         return $notificationModel;
     }
 
-    private function _buildTemplate($params = [])
+    public function _buildTemplate($params = [])
     {
         $pattern = '{{%s}}';
         foreach ($params as $key => $val) {
@@ -412,19 +415,49 @@ class EmailComponent extends \yii\base\Component
         return strtr($params['content'], $varMap);
     }
 
-    private function __sendEmail($emailParams)
+    public function __sendEmail($emailParams)
     {
         try {
             $emailParams['fromName'] = $this->fromName;
             $emailParams['fromEmail'] = $this->fromEmail;
-            $this->_sendGridEmail($emailParams);
+            if (Yii::$app->params['enabled.email.api'] == self::EMAIL_AWS_SES_API) {
+                $this->_sendSesEmail($emailParams);
+            }
+            else {
+                $this->_sendGridEmail($emailParams);
+            }
         }
         catch (\Exception $ex) {
-            \Yii::error('Send Grid Email Error : ' . $ex->getMessage());
+            \Yii::error('Email Client Error : ' . $ex->getMessage());
             return FALSE;
         }
 
         return TRUE;
+    }
+
+    public function _sendSesEmail($params)
+    {
+        try {
+            $this->initConfig();
+            $emailAQ = Yii::$app->mailer->compose()
+                    ->setFrom([$params['fromEmail'] => $params['fromName']])
+                    ->setTo($params['toEmail'])
+                    ->setHtmlBody($params['template'])
+                    ->setSubject($params['subject']);
+
+            if (isset($params['cc']) && !empty($params['cc'])) {
+                $emailAQ->setCc($params['cc']);
+            }
+            if (isset($params['bccEmail']) && !empty($params['bccEmail'])) {
+                $emailAQ->setBcc($params['bccEmail']);
+            }
+            
+            return $emailAQ->send();
+        }
+        catch (\Exception $ex) {
+           \Yii::error($ex->getMessage());
+        }
+        return false;
     }
 
     private function _sendGridEmail($params)
@@ -659,4 +692,26 @@ class EmailComponent extends \yii\base\Component
 
         return $this->__sendEmail($emailParams);
     }
+    
+    private function initConfig()
+    {
+        if(isset(Yii::$app->params['applicationEnv']) &&  Yii::$app->params['applicationEnv'] !== 'PROD') {
+            return false;
+        }
+
+        \Yii::$app->set('mailer', [
+            'class' => 'yii\swiftmailer\Mailer',
+            'viewPath' => '@common/mail',
+            'useFileTransport' => false,
+            'transport' => [
+                'class' => 'Swift_SmtpTransport',
+                'host' => 'email-smtp.us-east-1.amazonaws.com', // amazon smtp host 
+                'username' => 'AKIAJ4AP5I7TI5DZGUKQ', // ses user username
+                'password' => 'BI25Lkb7+hYyCHY3F+TUgV9a5qJj7tLEMthX+ie7Dw30', // ses user password
+                'port' => '587',
+                'encryption' => 'tls',
+            ]
+        ]);
+    }
+
 }

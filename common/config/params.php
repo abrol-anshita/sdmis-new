@@ -41,6 +41,7 @@ return [
     'amazons3.secret' => 'ys4efy+RpZpMXmU7+3nTTX2Hwl3dj6jrcV4wHqGR',//'qG8MUZt9g3qbjNM0w0DDF5Jbc1gTQXeuryCHIqD5a2',
     'amazons3.bucket' => 'nios-vocational', //'redox-uat',
     'amazons3.region' => 'ap-south-1',
+    'enabled.email.api' => 'awsSes', //sendGrid
 
     'amazons3.sqs.key' => 'AKIAI5FI6G2CGWMA2YVA ',
     'amazons3.sqs.secret' => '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',
