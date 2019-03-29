@@ -285,6 +285,14 @@ class OtherFee extends BaseOtherFee
             $otherFeesModel->save(TRUE, ['status']);
         }
         
+        $studyCenterModel = StudyCenter::findById($params['studyCenterId'], [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        if (!empty($studyCenterModel)) {
+            $studyCenterModel->renewal_required = 0;
+            $studyCenterModel->save(TRUE, ['renewal_required']);
+        }
+        
         return TRUE;
     }
     
@@ -299,6 +307,13 @@ class OtherFee extends BaseOtherFee
                 
         $otherFeeDetails['totalFees'] = OtherFeeDetail::STUDY_CENTER_RENEWAL_FEES + OtherFeeDetail::ONLINE_FEES;
         return $otherFeeDetails;
+    }
+    
+    public static function getReferenceTypeDropdown()
+    {
+        return [
+            self::STUDY_CENTER_RENEWAL_FEES => 'Renewal Fees',
+        ];
     }
 
 }
