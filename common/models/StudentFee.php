@@ -238,6 +238,9 @@ class StudentFee extends BaseStudentFee
         if ($studentModel->stream_code >= Stream::STREAM_3CODE && $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
             $changeSubjectCount = 0;
         }
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI){
+            $changeSubjectCount = 0;
+        }
         if ($studentModel->stream_code == Stream::STREAM_1CODE && $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_NO) {
             if ($studentModel->part_admission == Student::IS_PART_ADMISSION_YES || $mainSubjectsCount < 5) {
                 foreach ($feeDetail as $value) {
