@@ -196,7 +196,9 @@ class StudentFee extends BaseStudentFee
         $subjects = \common\models\StudentSubject::getStudentSubject($studentModel->id, [
             'notToc' => 1
         ]);
-        $practicalSubjects = \common\models\StudentSubject::getStudentPracticalSubject($studentModel->id);
+        $practicalSubjects = \common\models\StudentSubject::getStudentPracticalSubject($studentModel->id, [
+            'notToc' => 1
+        ]);
 
         $previousSubjects = \common\models\StudentPreviousSubject::findByKeys($studentModel->id, [
                     'selectCols' => 'student_previous_subject.subject_code, student_previous_subject.subject_name',
@@ -238,6 +240,9 @@ class StudentFee extends BaseStudentFee
         if ($studentModel->stream_code >= Stream::STREAM_3CODE && $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
             $changeSubjectCount = 0;
         }
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI){
+            $changeSubjectCount = 0;
+        }
         if ($studentModel->stream_code == Stream::STREAM_1CODE && $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_NO) {
             if ($studentModel->part_admission == Student::IS_PART_ADMISSION_YES || $mainSubjectsCount < 5) {
                 foreach ($feeDetail as $value) {
@@ -248,7 +253,8 @@ class StudentFee extends BaseStudentFee
                         $totalFees += $amount;
                     }
 
-                    if ($value['fee_type'] == FeeDetail::COST_OF_COURSE_MATERIAL_PER_SUBJECT) {
+                    if ($value['fee_type'] == FeeDetail::COST_OF_COURSE_MATERIAL_PER_SUBJECT 
+                            && $studentModel->is_special_category !== Student::SPECIAL_CATEGORY_ITI) {
                         $list[$value['fee_type']][] = $amount = ($value['amount'] * $mainSubjectsCount);
                         $list[$value['fee_type']][] = $value['amount'];
                         $list[$value['fee_type']][] = $mainSubjectsCount;
@@ -266,6 +272,22 @@ class StudentFee extends BaseStudentFee
                         $list[$value['fee_type']][] = $amount = $value['amount'];
                         $list[$value['fee_type']][] = $value['amount'];
                         $list[$value['fee_type']][] = 1;
+                        $totalFees += $amount;
+                    }
+                    
+                    if($value['fee_type'] == FeeDetail::PUBLIC_EXAM_FEE_PER_SUBJECT 
+                            && $studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI){
+                        $list[$value['fee_type']][] = $amount = ($value['amount'] * $mainSubjectsCount);
+                        $list[$value['fee_type']][] = $value['amount'];
+                        $list[$value['fee_type']][] = $mainSubjectsCount;
+                        $totalFees += $amount;
+                    }
+                    
+                    if($value['fee_type'] == FeeDetail::PUBLIC_EXAM_PRACTICAL_FEE_PER_SUBJECT && $practicalSubjectsCount > 0
+                            && $studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI){
+                        $list[$value['fee_type']][] = $amount = ($value['amount'] * $practicalSubjectsCount);
+                        $list[$value['fee_type']][] = $value['amount'];
+                        $list[$value['fee_type']][] = $practicalSubjectsCount;
                         $totalFees += $amount;
                     }
 

@@ -37,6 +37,7 @@ $form = ActiveForm::begin([
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_NEPIA ? ' under NEPIA registration programme' : '' ?>
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_JAIL ? ' under JAIL inmates registration programme' : '' ?>
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_SPQEM ? ' under SPQEM registration programme' : '' ?>
+                <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_ITI ? ' under ITI registration programme' : '' ?>
             </div>
             <div class="is__accordion">
                 <div id="accordion">

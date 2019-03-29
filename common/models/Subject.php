@@ -87,7 +87,14 @@ class Subject extends BaseSubject
         if(isset($params['isPilot'])){
             $modelAQ->andWhere($tableName.'.is_pilot =:isPilot', [':isPilot' => $params['isPilot']]);
         }
-
+        
+        if(isset($params['tradeId'])){
+            $modelAQ->andWhere($tableName.'.trade_id =:tradeId', [':tradeId' => $params['tradeId']]);
+        }
+        
+        if(isset($params['isItiToc'])){
+            $modelAQ->andWhere($tableName.'.is_iti_toc =:isItiToc', [':isItiToc' => $params['isItiToc']]);
+        }
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
@@ -125,6 +132,12 @@ class Subject extends BaseSubject
         }
         if(!empty($options['isPilot'])){
             $params['isPilot'] = $options['isPilot'];
+        }
+        if(!empty($options['tradeId'])){
+            $params['tradeId'] = $options['tradeId'];
+        }
+        if(!empty($options['isItiToc'])){
+            $params['isItiToc'] = $options['isItiToc'];
         }
 
         $subjects = self::findByParams($params);

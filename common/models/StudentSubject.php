@@ -151,15 +151,19 @@ class StudentSubject extends BaseStudentSubject
         return $list;
     }
     
-    public static function getStudentPracticalSubject($studentId)
+    public static function getStudentPracticalSubject($studentId, $params = [])
     {
-        $studentSubject =  self::find()
+        $query = self::find()
                 ->select('student_subject.*, subject.name')
                 ->leftJoin('subject', 'subject.code = student_subject.subject_code')
                 ->where('student_subject.student_id=:studentId', [':studentId' => $studentId])
                 ->andWhere('subject.is_practical=:isPractical', [':isPractical' => 1])
-                ->orderBy(['subject.name' => SORT_ASC])
-                ->asArray()
+                ->orderBy(['subject.name' => SORT_ASC]);
+        
+        if(!empty($params) && !empty($params['notToc'])){
+            $query->andWhere('student_subject.is_transfer_of_credit=:notToc', [':notToc' => self::IS_TOC_NO]);
+        }
+        $studentSubject =  $query->asArray()
                 ->all();
         $list = [];
         if ($studentSubject !== NULL) {

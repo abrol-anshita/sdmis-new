@@ -57,6 +57,7 @@ class Student extends BaseStudent implements IdentityInterface
     const SPECIAL_CATEGORY_JAIL = 1;
     const SPECIAL_CATEGORY_NEPIA = 2;
     const SPECIAL_CATEGORY_SPQEM = 3;
+    const SPECIAL_CATEGORY_ITI = 4;
     const IS_TOC_YES = 1;
     const IS_TOC_NO = 0;
     const PREVIOS_QUAL_STATUS_PASS = 1;

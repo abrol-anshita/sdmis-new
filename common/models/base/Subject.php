@@ -10,6 +10,7 @@ use Yii;
  * @property int $code
  * @property string $guid
  * @property int $course_code
+ * @property int $trade_id
  * @property string $name
  * @property int $is_practical
  * @property int $on_demand
@@ -17,6 +18,7 @@ use Yii;
  * @property int $is_pilot
  * @property int $tma_max_marks
  * @property int $tma_min_marks
+ * @property int $is_iti_toc
  * @property int $is_active
  * @property int $is_deleted
  * @property int $created_on
@@ -24,10 +26,8 @@ use Yii;
  * @property int $modified_on
  * @property int $modified_by
  *
- * @property CourseExamGroupSubject[] $courseExamGroupSubjects
- * @property CourseGroup[] $courseGroups
  * @property CourseGroupSubject[] $courseGroupSubjects
- * @property CourseGroup[] $courseGroups0
+ * @property CourseGroup[] $courseGroups
  * @property ExamOnDemand[] $examOnDemands
  * @property ExaminationPaper[] $examinationPapers
  * @property PublicExamDatesheet[] $publicExamDatesheets
@@ -60,7 +60,7 @@ class Subject extends \yii\db\ActiveRecord
     {
         return [
             [['code', 'guid', 'course_code', 'name'], 'required'],
-            [['code', 'course_code', 'is_practical', 'on_demand', 'is_science', 'is_pilot', 'tma_max_marks', 'tma_min_marks', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['code', 'course_code', 'trade_id', 'is_practical', 'on_demand', 'is_science', 'is_pilot', 'tma_max_marks', 'tma_min_marks', 'is_iti_toc', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['guid'], 'string', 'max' => 40],
             [['name'], 'string', 'max' => 100],
             [['guid'], 'unique'],
@@ -78,39 +78,25 @@ class Subject extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'code' => 'Code',
-            'guid' => 'Guid',
-            'course_code' => 'Course Code',
-            'name' => 'Name',
-            'is_practical' => 'Is Practical',
-            'on_demand' => 'On Demand',
-            'is_science' => 'Is Science',
-            'is_pilot' => 'Is Pilot',
-            'tma_max_marks' => 'Tma Max Marks',
-            'tma_min_marks' => 'Tma Min Marks',
-            'is_active' => 'Is Active',
-            'is_deleted' => 'Is Deleted',
-            'created_on' => 'Created On',
-            'created_by' => 'Created By',
-            'modified_on' => 'Modified On',
-            'modified_by' => 'Modified By',
+            'code' => Yii::t('app', 'Code'),
+            'guid' => Yii::t('app', 'Guid'),
+            'course_code' => Yii::t('app', 'Course Code'),
+            'trade_id' => Yii::t('app', 'Trade ID'),
+            'name' => Yii::t('app', 'Name'),
+            'is_practical' => Yii::t('app', 'Is Practical'),
+            'on_demand' => Yii::t('app', 'On Demand'),
+            'is_science' => Yii::t('app', 'Is Science'),
+            'is_pilot' => Yii::t('app', 'Is Pilot'),
+            'tma_max_marks' => Yii::t('app', 'Tma Max Marks'),
+            'tma_min_marks' => Yii::t('app', 'Tma Min Marks'),
+            'is_iti_toc' => Yii::t('app', 'Is Iti Toc'),
+            'is_active' => Yii::t('app', 'Is Active'),
+            'is_deleted' => Yii::t('app', 'Is Deleted'),
+            'created_on' => Yii::t('app', 'Created On'),
+            'created_by' => Yii::t('app', 'Created By'),
+            'modified_on' => Yii::t('app', 'Modified On'),
+            'modified_by' => Yii::t('app', 'Modified By'),
         ];
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getCourseExamGroupSubjects()
-    {
-        return $this->hasMany(CourseExamGroupSubject::className(), ['subject_code' => 'code']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getCourseGroups()
-    {
-        return $this->hasMany(CourseGroup::className(), ['id' => 'course_group_id'])->viaTable('course_exam_group_subject', ['subject_code' => 'code']);
     }
 
     /**
@@ -124,7 +110,7 @@ class Subject extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getCourseGroups0()
+    public function getCourseGroups()
     {
         return $this->hasMany(CourseGroup::className(), ['id' => 'course_group_id'])->viaTable('course_group_subject', ['subject_code' => 'code']);
     }
