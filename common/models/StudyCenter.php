@@ -221,6 +221,11 @@ class StudyCenter extends BaseStudyCenter {
         if (isset($params['studyCenterCategory'])) {
             $modelAQ->andWhere(self::tableName() . '.category =:studyCenterCategory', [':studyCenterCategory' => $params['studyCenterCategory']]);
         }
+        
+        if (isset($params['isRenewalRequired'])) {
+            $modelAQ->andWhere(self::tableName() . '.renewal_required =:isRenewalRequired', [':isRenewalRequired' => $params['isRenewalRequired']]);
+        }
+        
 //         var_dump($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -732,4 +737,17 @@ class StudyCenter extends BaseStudyCenter {
             self::CATEGORUY_VOCATIONAL => 'Vocational',
         ];
     }
+    
+    public static function getNonFunctionalAI()
+    {
+        $params = [
+            'orderBy' => 'study_center.code',
+            'forceCache' => TRUE,
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'isRenewalRequired' => TRUE,
+        ];
+        
+        return self::findByParams($params);
+    }
+    
 }

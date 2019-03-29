@@ -28,6 +28,9 @@
         <!-- Bootstrap CSS -->
         <?php if (isset(\Yii::$app->params['applicationEnv']) && \Yii::$app->params['applicationEnv'] === 'PROD'): ?>
             <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/deploy/app.min.css?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>" />
+        <?php else: ?>
+            <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/css/vendor.css" />
+            <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/css/default.css" media="screen" />  
         <?php endif; ?>
         <style type="text/css">
             body {
@@ -61,6 +64,7 @@
                 color: #023e86;
                 font-size: 22px;
                 line-height: 2.1rem;
+                border-bottom: 1px solid #ddd;
             }
             .body-content__wrapper .table-customized {
                 border: 1px solid #dee2e6;
@@ -106,6 +110,14 @@
                 height: 38px;
                 cursor: pointer;
             }
+            .withFixHeight {
+                height: calc(100vh - 264px);
+                overflow: scroll;
+            }  
+            .withFixFormHeight {
+                height: calc(100vh - 102px);
+                overflow: auto;
+            }  
             @media screen and (max-width: 567px) {
                 .body-content__wrapper .filters ul {
                     -webkit-flex-direction: column;

@@ -1,0 +1,69 @@
+<?php
+/* @var $this \yii\web\View */
+/* @var $content string */
+
+use common\models\Block;
+$queryParams = Yii::$app->request->queryParams;
+
+?>
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="body-content__wrapper">
+                <h1 class="main-title">List of Non Functional AIs</h1>
+                <div class="filters">
+                    <form action="<?= \yii\helpers\Url::toRoute(['auth/pcp-batch']) ?>" method="get" id="pcp-batch-report">
+                        
+                    </form>
+                </div>
+                <div class="table-responsive withFixHeight">
+                    <table class="table-customized table-bordered table table-striped">
+                        <thead>
+                            <tr>
+                                <th>SR NO.</th>
+                                <th>NC Code</th>
+                                <th>Name</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            <?php
+                            if (!empty($nonFunctionalList)):
+                                $count = 1;
+                                foreach ($nonFunctionalList as $key => $record): 
+                                    ?>
+                                    <tr >
+                                        <td align="right"><?= $count++; ?></td>
+                                        <td><?= $record['name']; ?></td>
+                                        <td><?= $record['code'] ?></td>
+                                        <td><a data-code = <?= $record['code'] ?> href="<?= yii\helpers\Url::toRoute('/auth/non-functional-renewal') ."?code=".$record['code'] ?>" class="button  button--small blue">Pay Now</a></td>
+                                    </tr>
+                                    <?php  endforeach; endif;?>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<?php
+$this->registerJs('$(document).ready(function () {
+    $("select.regional-center").on("change", "", function (e) {
+        $("#pcp-batch-report").submit();
+    });
+    
+    //Fixing jQuery Click Events for the iPad
+    var ua = navigator.userAgent,
+    event = (ua.match(/iPad/i)) ? "touchstart" : "click";
+    if ($(".table").length > 0) {
+        $(".table .header").on(event, function() {
+            $(this).find("span.fa").toggleClass("fa-minus", "fa-plus");
+            $(this).toggleClass("active", "").nextUntil(".header").css("display", function(i, v) {
+                return this.style.display === "table-row" ? "none" : "table-row";
+            });
+        });
+    }
+});');
+?>
