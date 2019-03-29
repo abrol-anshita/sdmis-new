@@ -70,7 +70,7 @@ $this->params['breadcrumbs'][] = $this->title;
         <?= Html::submitButton('<i class="fa fa-check"></i>Login', ['class' => 'button blue  button-block  button-medium', 'name' => 'login-button']) ?>
     </div>
     <?php ActiveForm::end(); ?>
-    <a href="/auth/non-functional" target="_blank" style="text-align: center;" class="show text__blue has-margin-top-20 text-center;">Click here to see the list of Non Functional AIs</a>
+    <a href="/auth/non-functional" target="_blank" style="text-align: center;" class="show text__blue has-margin-top-20 text-center;">Click here to see the list of AIs with Renewal Fees due</a>
 </div>
 <!-- //End Login container -->
 
