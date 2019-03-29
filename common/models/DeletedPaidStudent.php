@@ -138,6 +138,9 @@ class DeletedPaidStudent extends BaseDeletedPaidStudent
             foreach ($deletedPaidStudentData['student_subjects'] as $value) {
                 $studentSubject = new \common\models\StudentSubject();
                 $studentSubject->setAttributes($value);
+                if(empty($studentSubject->result)){
+                    $studentSubject->result = StudentSubject::IS_ELIGIBLE_FOR_CHANGE;
+                }
                 if($studentSubject->validate()){
                     $studentSubject->save();
                 }else{
