@@ -71,6 +71,7 @@ class StudentSearch extends \common\models\Student
     const IS_APPLIED_ESERVICE = 3;
     const IS_UPGRADED = 4;
     const IS_SPQEM = 5;
+    const IS_ITI = 6;
     
 
     /**
@@ -249,10 +250,13 @@ class StudentSearch extends \common\models\Student
                 $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_SPQEM]);
             }
             if (!empty($this->admission_type) && $this->admission_type == self::IS_NEPIA) {
-                $query->andWhere('student.is_nepia = :isNepia', [':isNepia' => 1]);
+                $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_NEPIA]);
             }
             if (!empty($this->admission_type) && $this->admission_type == self::IS_JAIL) {
-                $query->andWhere('student.is_jail = :isJail', [':isJail' => 1]);
+                $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_JAIL]);
+            }
+            if (!empty($this->admission_type) && $this->admission_type == self::IS_ITI) {
+                $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_ITI]);
             }
         }
 
@@ -457,6 +461,7 @@ class StudentSearch extends \common\models\Student
             self::IS_NEPIA => 'Is Nepia',
             self::IS_JAIL => 'Is Jail',
             self::IS_SPQEM => 'Is SPQEM',
+            self::IS_ITI => 'Is ITI',
             self::IS_APPLIED_ESERVICE => 'Applied E-Service',
             self::IS_UPGRADED => 'Upgrated 10 to 12',
         ];
