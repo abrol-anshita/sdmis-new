@@ -7,17 +7,19 @@ use Yii;
 /**
  * This is the model class for table "public_sub_exam_center".
  *
- * @property int $CODE
+ * @property int $id
+ * @property string $code
  * @property string $guid
- * @property int $public_exam_center_code
  * @property int $modified_by
  * @property int $created_by
  * @property int $modified_on
  * @property int $created_on
+ * @property int $public_exam_center_id
  *
- * @property PublicExamCenter $publicExamCenterCode
+ * @property PublicExamCenterAttendanceSummary[] $publicExamCenterAttendanceSummaries
  * @property User $createdBy
  * @property User $modifiedBy
+ * @property PublicExamCenter $publicExamCenter
  */
 class PublicSubExamCenter extends \yii\db\ActiveRecord
 {
@@ -35,13 +37,15 @@ class PublicSubExamCenter extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['CODE', 'public_exam_center_code', 'created_by'], 'required'],
-            [['CODE', 'public_exam_center_code', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
+            [['code', 'guid'], 'required'],
+            [['modified_by', 'created_by', 'modified_on', 'created_on', 'public_exam_center_id'], 'integer'],
+            [['code'], 'string', 'max' => 6],
             [['guid'], 'string', 'max' => 40],
-            [['CODE'], 'unique'],
-            [['public_exam_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => PublicExamCenter::className(), 'targetAttribute' => ['public_exam_center_code' => 'code']],
+            [['guid'], 'unique'],
+            [['code', 'public_exam_center_id'], 'unique', 'targetAttribute' => ['code', 'public_exam_center_id']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
+            [['public_exam_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => PublicExamCenter::className(), 'targetAttribute' => ['public_exam_center_id' => 'id']],
         ];
     }
 
@@ -51,22 +55,23 @@ class PublicSubExamCenter extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'CODE' => Yii::t('app', 'Code'),
+            'id' => Yii::t('app', 'ID'),
+            'code' => Yii::t('app', 'Code'),
             'guid' => Yii::t('app', 'Guid'),
-            'public_exam_center_code' => Yii::t('app', 'Public Exam Center Code'),
             'modified_by' => Yii::t('app', 'Modified By'),
             'created_by' => Yii::t('app', 'Created By'),
             'modified_on' => Yii::t('app', 'Modified On'),
             'created_on' => Yii::t('app', 'Created On'),
+            'public_exam_center_id' => Yii::t('app', 'Public Exam Center ID'),
         ];
     }
 
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getPublicExamCenterCode()
+    public function getPublicExamCenterAttendanceSummaries()
     {
-        return $this->hasOne(PublicExamCenter::className(), ['code' => 'public_exam_center_code']);
+        return $this->hasMany(PublicExamCenterAttendanceSummary::className(), ['public_sub_exam_center_id' => 'id']);
     }
 
     /**
@@ -83,5 +88,13 @@ class PublicSubExamCenter extends \yii\db\ActiveRecord
     public function getModifiedBy()
     {
         return $this->hasOne(User::className(), ['id' => 'modified_by']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPublicExamCenter()
+    {
+        return $this->hasOne(PublicExamCenter::className(), ['id' => 'public_exam_center_id']);
     }
 }
