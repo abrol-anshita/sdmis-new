@@ -964,7 +964,7 @@ class RegistrationForm extends \yii\base\Model
         }
         
         if (empty($student->trade_id)) {
-            $student->trade_id = 0;
+            $student->trade_id = NULL;
         }
 
         if (empty($student->guid)) {
@@ -1088,7 +1088,7 @@ class RegistrationForm extends \yii\base\Model
         }
         
         if (empty($student->trade_id)) {
-            $student->trade_id = 0;
+            $student->trade_id = NULL;
         }
 
         if ($student->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
