@@ -1773,7 +1773,7 @@ class RegistrationForm extends \yii\base\Model
             $mainSubjectCount[] = $this->itl_subject;
         }
         
-        if($this->itl_language == $this->itl_subject){
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI && $this->itl_language == $this->itl_subject){
             throw new \components\exceptions\AppException('language and other subject can not be same.');
         }
         if (!empty($this->ondemand_subject)) {
