@@ -210,6 +210,11 @@ class StudyCenterController extends AdminController
         if (empty($guid)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
+        
+        $comments = Yii::$app->request->post('message');
+        if (empty($comments)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
         try {
            
             $model = StudyCenter::findByGuid($guid, [
@@ -225,7 +230,14 @@ class StudyCenterController extends AdminController
             if($result1 && $result2){
                 $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
                 $model->is_active = $status;
-                $model->save(TRUE, ['is_active']);
+                $model->comments = $comments;
+                $model->save(TRUE, ['is_active', 'comments']);
+                $log = new \common\models\StudyCenterLog;
+                $log->comments = $comments;
+                $log->status = $status;
+                $log->study_center_id = $model->id;
+                $log->created_by = Yii::$app->user->id;
+                $log->save();
                 return \components\Helper::outputJsonResponse(['success' => 1]);
             }
             
@@ -380,5 +392,17 @@ class StudyCenterController extends AdminController
         }
 
         return \components\Helper::outputJsonResponse(['success' => 1, 'failedMessages' => $messages]);
+    }
+    
+    public function actionStatusActivity($guid)
+    {
+        $model = StudyCenter::findByGuid($guid);
+        $searchModel = new \common\models\search\StudyCenterStatusActivitySearch;
+        $searchModel->study_center_id = $model['id'];
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        return $this->render('status_log', [
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider
+        ]);
     }
 }

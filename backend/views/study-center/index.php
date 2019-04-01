@@ -12,7 +12,7 @@ $studyCenterTypes = common\models\StudyCenter::getStudyCenterType();
 $studyCenterCategories = common\models\StudyCenter::getStudyCenterCategories();
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $this->registerJs('StudyCenterController.inactiveSC();');
-
+Yii::$app->session->set('backUrl', Url::current([], TRUE));
 ?>
 <div class="page__bar">
 <div class="container">
@@ -182,7 +182,7 @@ $this->registerJs('StudyCenterController.inactiveSC();');
                                             [
                                                 'header' => 'ACTION',
                                                 'class' => 'yii\grid\ActionColumn',
-                                                'template' => '{update}{delete}',
+                                                'template' => '{update}{delete}{logs}',
                                                 'buttons' => [
                                                     'update' => function ($url, $model, $key) {
                                                         return Html::a('<i class="fa fa-pencil"></i>', Url::toRoute(['study-center/save', 'guid' => $model->guid]), [
@@ -197,6 +197,13 @@ $this->registerJs('StudyCenterController.inactiveSC();');
                                                                 'class' => 'delete deleteRecord'
                                                             ]);
                                                         },
+                                                    'logs' => function ($url, $model, $key) {
+                                                        return Html::a('<i class="fa fa-pencil"></i>', Url::toRoute(['study-center/status-activity', 'guid' => $model->guid]), [
+                                                                    'title' => Yii::t('yii', 'Update'),
+                                                                    'data-pjax' => '0',
+                                                                    'class' => 'update'
+                                                        ]);
+                                                    },
                                                         ],
                                                         'headerOptions' => [
                                                             'width' => '15%',
@@ -218,4 +225,26 @@ $this->registerJs('StudyCenterController.inactiveSC();');
             </div>
         </div>
     </section>
+</div>
+<div id="statusModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title"><i class="fa fa-bell"></i>Message</h4>
+            </div>
+            <div class="modal-body">
+                <p class="notyMessage">Choose a reason to change the Status.</p>
+                <div class="form-group">
+                    <textarea class="form-conrol comments" placeholder="Comments..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="button grey small" data-dismiss="modal">Cancel</button>
+                <button type="button" class="button blue small confirmMessage">Confirm</button>
+            </div>
+        </div>
+    </div>
 </div>
