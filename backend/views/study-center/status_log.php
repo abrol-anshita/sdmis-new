@@ -7,15 +7,16 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 ?>
    
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<?php if (!empty(\Yii::$app->session->has('backUrl'))): ?> 
+
+<div class="page-main-content">
+
+    <section class="container" >
+        <div class="content-wrap">
+        <?php if (!empty(\Yii::$app->session->has('backUrl'))): ?> 
          
                 <a class="button blue pull-right small" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
         
         <?php endif; ?>
-<div class="page-main-content">
- 
-    <section class="container" >
-        <div class="content-wrap">
             <div class="row">
                 <div class="col-md-12 col-sm-12 col-xs-12">
                     <?= $this->render('/layouts/partials/flash-message.php') ?>

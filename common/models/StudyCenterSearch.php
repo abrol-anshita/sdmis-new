@@ -28,12 +28,13 @@ class StudyCenterSearch extends StudyCenter
     public $search;
     public $study_center_type;
     public $category;
+    public $status;
 
     public function rules()
     {
         return [
             [['country_code', 'state_code','district_code', 'regional_center_code', 'study_center_type', 'category'], 'integer'],
-            [['search', 'code', 'is_science'], 'string'],
+            [['search', 'code', 'is_science', 'status'], 'string'],
         ];
     }
 
@@ -82,6 +83,7 @@ class StudyCenterSearch extends StudyCenter
             'is_science' => $this->is_science,
             'study_center_type' => $this->study_center_type,
             'category' => $this->category,
+            'study_center.is_active' => $this->status
         ]);
         
         $query->andFilterWhere(['like', 'study_center.code', $this->code]);

@@ -42,6 +42,9 @@ class StudyCenter extends BaseStudyCenter {
     const CATEGORY_OBE = 2;
     const CATEGORUY_VOCATIONAL = 3;
     
+    const STATUS_ACTIVE = 1;
+    const STATUS_INACTIVE = 0;
+    
     public function rules() {
         $baseRules = parent::rules();
         $myRules = [
@@ -753,6 +756,14 @@ class StudyCenter extends BaseStudyCenter {
         ];
         
         return self::findByParams($params);
+    }
+    
+    public static function getStatusDropDown()
+    {
+        return [
+            self::STATUS_ACTIVE => 'Active',
+            self::STATUS_INACTIVE => 'Inactive',
+        ];
     }
     
 }

@@ -198,8 +198,8 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                                             ]);
                                                         },
                                                     'logs' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-pencil"></i>', Url::toRoute(['study-center/status-activity', 'guid' => $model->guid]), [
-                                                                    'title' => Yii::t('yii', 'Update'),
+                                                        return Html::a('<i class="fa fa-eye"></i>', Url::toRoute(['study-center/status-activity', 'guid' => $model->guid]), [
+                                                                    'title' => Yii::t('yii', 'Status Logs'),
                                                                     'data-pjax' => '0',
                                                                     'class' => 'update'
                                                         ]);

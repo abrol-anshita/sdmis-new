@@ -230,8 +230,7 @@ class StudyCenterController extends AdminController
             if($result1 && $result2){
                 $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
                 $model->is_active = $status;
-                $model->comments = $comments;
-                $model->save(TRUE, ['is_active', 'comments']);
+                $model->save(TRUE, ['is_active']);
                 $log = new \common\models\StudyCenterLog;
                 $log->comments = $comments;
                 $log->status = $status;

@@ -122,26 +122,6 @@ var StudyCenterController = (function ($) {
                                 $().hideScreenLoader();
                             }
                         });
-//                    $.ajax({
-//                        type: 'POST',
-//                        url: baseHttpPath + '/' + url + '/approve-eservice',
-//                        dataType: 'json',
-//                        data: {requestGuid: guid, comments: message, _csrf: yii.getCsrfToken()},
-//                        success: function (data, textStatus, jqXHR) {
-//                            if (data.success == "1") {
-//                                window.location = window.location;
-//                            }
-//                        },
-//                        error: function (jqXHR, textStatus, errorThrown) {
-//                            $().General_ShowErrorMessage({message: jqXHR.responseText});
-//                        },
-//                        beforeSend: function (jqXHR, settings) {
-//                            $().showScreenLoader();
-//                        },
-//                        complete: function (jqXHR, textStatus) {
-//                            $().hideScreenLoader();
-//                        }
-//                    });
                 });
             });
         },

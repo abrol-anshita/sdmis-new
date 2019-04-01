@@ -103,6 +103,17 @@ $form = \yii\bootstrap\ActiveForm::begin([
 
         </li>
         <li>
+
+            <?=
+                $form->field($model, 'status', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(common\models\StudyCenter::getStatusDropDown(), ['class' => 'chzn-select', 'prompt' => 'Select Status']
+                )->label(false)
+            ?>
+
+        </li>
+        <li>
             <?=
             $form->field($model, 'code')->textInput([
                 'placeholder' => 'Study Center Code',
