@@ -3,14 +3,14 @@
 namespace common\models;
 
 use Yii;
-use common\models\base\PublicExamDatesheetDetail as BaseAttendanceView;
+use common\models\base\PublicExamCenterAttendanceSummary as BasePublicExamCenterAttendanceSummary;
 
 /**
  * This is the description of AttendanceView
  * 
  * @author Nitish Mallick
  */
-class AttendanceView extends BaseAttendanceView
+class AttendanceView extends BasePublicExamCenterAttendanceSummary
 {
     const ATTENDANCE_FREEZED_YES = 1;
     const ATTENDANCE_FREEZED_NO = 0;

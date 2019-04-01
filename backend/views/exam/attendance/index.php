@@ -6,12 +6,8 @@ use common\models\StudentExamAttendance;
 
 $this->title = 'Student Attendance';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
-$publicExamCenterModel = \common\models\PublicExamCenter::findByCode($publicExamCenterCode);
-if(empty($publicExamCenterModel)){
-    throw new components\exceptions\AppException('Invalid Public exam center code');
-}
-$hasExam = common\models\PublicExamCenterAttendanceSummary::checkTodayExam($publicExamCenterModel['id'], ['existOnly' => TRUE]);
-$hasFreezed = common\models\PublicExamCenterAttendanceSummary::checkFreezedAttendance($publicExamCenterModel['id']);
+$hasExam = common\models\PublicExamCenterAttendanceSummary::checkTodayExam($publicExamCenterId, ['existOnly' => TRUE]);
+$hasFreezed = common\models\PublicExamCenterAttendanceSummary::checkFreezedAttendance($publicExamCenterId);
 
 $messageSentBtn = ''; $freezBtn = '';
 $message = 'Exam Window closed. No exam scheduled on today.';
@@ -58,7 +54,7 @@ $this->registerJs('ExamCenterController.summary()');
                                         <div class="section-head__optionSets--filter" style="flex: none; display: block">Filter <i class="icon fa fa-angle-down"></i></div>
                                     </div>
                                 </div>
-                                    <?= $this->render('_search-form.php', ['model' => $searchModel, 'publicExamCenterId' => $publicExamCenterModel['id']]) ?>
+                                    <?= $this->render('_search-form.php', ['model' => $searchModel, 'publicExamCenterId' => $publicExamCenterId]) ?>
                            
                              </div>
                             <?php

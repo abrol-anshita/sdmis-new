@@ -15,7 +15,8 @@ class AttendanceController extends \backend\controllers\AdminController
 {
 
     private $publicExamCenterCode;
-
+    private $publicExamCenterId;
+    
     public function beforeAction($action)
     {
         if (!Yii::$app->user->hasPublicExamCenterRole() && !Yii::$app->user->hasAdminRole()) {
@@ -27,8 +28,16 @@ class AttendanceController extends \backend\controllers\AdminController
             if ($userConnectionModel == NULL || empty($userConnectionModel['public_exam_center_code'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
-
             $this->publicExamCenterCode = $userConnectionModel['public_exam_center_code'];
+            
+            $publicExamCenterModel = \common\models\PublicExamCenter::findByCode($this->publicExamCenterCode, [
+                'examYear' => Yii::$app->params['examYear']
+            ]);
+            if(empty($publicExamCenterModel)){
+                throw new components\exceptions\AppException('Invalid Public exam center code');
+            }
+            
+            $this->publicExamCenterId = $publicExamCenterModel['id'];
         }
         return parent::beforeAction($action);
     }
@@ -45,7 +54,8 @@ class AttendanceController extends \backend\controllers\AdminController
         return $this->render('index', [
                     'searchModel' => $searchModel,
                     'dataProvider' => $dataProvider,
-                    'publicExamCenterCode' => $this->publicExamCenterCode
+                    'publicExamCenterCode' => $this->publicExamCenterCode,
+                    'publicExamCenterId' => $this->publicExamCenterId,
         ]);
     }
 
@@ -239,6 +249,7 @@ class AttendanceController extends \backend\controllers\AdminController
         
         $result = PublicExamAttendance::FreezeAttendance([
             'publicExamCenterCode' => $this->publicExamCenterCode,
+            'publicExamCenterId' => $this->publicExamCenterId,
             'examDate' => date('Y-m-d')
         ]);
         

@@ -145,35 +145,41 @@ class PublicExamAttendance extends BasePublicExamAttendance
         $publicExamCenterCode = $params['publicExamCenterCode'];
         $examDate = $params['examDate'];
 
-        $query = "SELECT at.public_exam_center_code exam_center_code, at.public_sub_exam_center_code sub_center_code, d.id datesheet_id,
+        $query = "SELECT at.public_exam_center_code exam_center_code, 
+            at.public_sub_exam_center_code sub_center_code, d.id datesheet_id,
             COUNT(at.id) total_students,
             COUNT(CASE WHEN attendance = 'Present' THEN at.id END) total_present,
             COUNT(CASE WHEN attendance = 'Absent' THEN at.id END) total_absent,
             COUNT(CASE WHEN attendance = 'Unfair' THEN at.id END) total_unfair, 
             COUNT(CASE WHEN qr_attendance = 1 THEN at.id END) total_qr 
-            FROM st_exam_attendance `at`, public_exam_datesheet d
+            FROM public_exam_attendance `at`, public_exam_datesheet d
             WHERE d.is_overseas = at.is_overseas
-            AND d.date1 = at.exam_date
+            AND d.theory_exam_date = at.exam_date
             AND d.subject_code = at.subject_code 
             AND at.exam_date = '{$examDate}'
             AND at.public_exam_center_code = {$publicExamCenterCode}
             GROUP BY at.public_exam_center_code, at.public_sub_exam_center_code, d.id";
-
+    
         $data = Yii::$app->db->createCommand($query)->queryAll();
-
+        
         if (empty($data)) {
             return false;
         }
         $transaction = Yii::$app->db->beginTransaction();
-
+        
         try {
             foreach ($data as $value) {
-                $dateSheetDetailModel = PublicExamDatesheetDetail::findByPublicExamCenterCode($value['exam_center_code'], [
-                            'publicSubExamCenterCode' => $value['sub_center_code'],
+                
+                $publicSubExamCenter = PublicSubExamCenter::findByCode($value['sub_center_code'], [
+                    'publicExamCenterId' => $params['publicExamCenterId']
+                ]);
+                
+                $dateSheetDetailModel = PublicExamCenterAttendanceSummary::findByPublicExamCenterId($params['publicExamCenterId'], [
+                            'publicSubExamCenterId' => $publicSubExamCenter['id'],
                             'publicExamDatesheetId' => $value['datesheet_id'],
                             'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
                 ]);
-
+                
                 if (empty($dateSheetDetailModel) || ($dateSheetDetailModel->attendance_flag == PublicExamDatesheetDetail::ATTENDANCE_STATUS_FREEZED_YES)) {
                     continue;
                 }
