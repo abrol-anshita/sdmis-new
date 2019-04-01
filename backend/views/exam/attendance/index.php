@@ -6,9 +6,9 @@ use common\models\StudentExamAttendance;
 
 $this->title = 'Student Attendance';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
-
-$hasExam = common\models\PublicExamDatesheetDetail::checkTodayExam($publicExamCenterCode, ['existOnly' => TRUE]);
-$hasFreezed = common\models\PublicExamCenterAttendanceSummary::checkFreezedAttendance($publicExamCenterCode);
+$publicExamCenterModel = \common\models\PublicExamCenter::findByCode($publicExamCenterCode);
+$hasExam = common\models\PublicExamCenterAttendanceSummary::checkTodayExam($publicExamCenterModel['id'], ['existOnly' => TRUE]);
+$hasFreezed = common\models\PublicExamCenterAttendanceSummary::checkFreezedAttendance($publicExamCenterModel['id']);
 
 $messageSentBtn = ''; $freezBtn = '';
 $message = 'Window closed. No exam scheduled on today.';
@@ -55,7 +55,7 @@ $this->registerJs('ExamCenterController.summary()');
                                         <div class="section-head__optionSets--filter" style="flex: none; display: block">Filter <i class="icon fa fa-angle-down"></i></div>
                                     </div>
                                 </div>
-                                    <?= $this->render('_search-form.php', ['model' => $searchModel, 'publicExamCenterCode' => $publicExamCenterCode]) ?>
+                                    <?= $this->render('_search-form.php', ['model' => $searchModel, 'publicExamCenterId' => $publicExamCenterModel['id']]) ?>
                            
                              </div>
                             <?php
