@@ -44,7 +44,7 @@ class StudentExamAttendanceSearch extends \common\models\StudentExamAttendance
      */
     public function search($params)
     {
-        $query = \common\models\StudentExamAttendance::find();
+        $query = \common\models\PublicExamAttendance::find();
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,

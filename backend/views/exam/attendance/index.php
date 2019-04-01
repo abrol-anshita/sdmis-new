@@ -8,7 +8,7 @@ $this->title = 'Student Attendance';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 
 $hasExam = common\models\PublicExamDatesheetDetail::checkTodayExam($publicExamCenterCode, ['existOnly' => TRUE]);
-$hasFreezed = common\models\PublicExamDatesheetDetail::checkFreezedAttendance($publicExamCenterCode);
+$hasFreezed = common\models\PublicExamCenterAttendanceSummary::checkFreezedAttendance($publicExamCenterCode);
 
 $messageSentBtn = ''; $freezBtn = '';
 $message = 'Window closed. No exam scheduled on today.';

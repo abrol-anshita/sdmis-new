@@ -18,7 +18,7 @@ class PublicSubExamCenterSearch extends PublicSubExamCenter
     public function rules()
     {
         return [
-            [['code', 'public_exam_center_code'], 'integer']
+            [['code', 'public_exam_center_id'], 'integer']
         ];
     }    
     /**
@@ -52,7 +52,7 @@ class PublicSubExamCenterSearch extends PublicSubExamCenter
         
         $query->andFilterWhere([
             'code' => $this->code,
-            'public_exam_center_code' => $this->public_exam_center_code
+            'public_exam_center_id' => $this->public_exam_center_id
         ]);
 
         return $dataProvider;
