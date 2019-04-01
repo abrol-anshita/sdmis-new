@@ -33,12 +33,12 @@ class AttendanceView extends BasePublicExamCenterAttendanceSummary
             $modelAQ->andWhere($tableName.'.regional_code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
         }
 
-        if (isset($params['publicExamCenter'])) {
-            $modelAQ->andWhere($tableName.'.public_exam_center_code =:publicExamCenter', [':publicExamCenter' => $params['publicExamCenter']]);
+        if (isset($params['publicExamCenterId'])) {
+            $modelAQ->andWhere($tableName.'.public_exam_center_id =:publicExamCenterId', [':publicExamCenterId' => $params['publicExamCenterId']]);
         }
         
-        if (isset($params['publicSubExamCenter'])) {
-            $modelAQ->andWhere($tableName.'.public_sub_exam_center_code =:publicSubExamCenter', [':publicSubExamCenter' => $params['publicSubExamCenter']]);
+        if (isset($params['publicSubExamCenterId'])) {
+            $modelAQ->andWhere($tableName.'.public_sub_exam_center_id =:publicSubExamCenterId', [':publicSubExamCenterId' => $params['publicSubExamCenterId']]);
         }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
