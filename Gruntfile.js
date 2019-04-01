@@ -166,7 +166,7 @@ module.exports = function (grunt) {
                         "backend/web/static/dist/vendors/fancybox/dist/jquery.fancybox.min.css",
                         "backend/web/static/dist/vendors/codemirror/codemirror.css",
                         "backend/web/static/dist/vendors/multi-select-combo-Box/example/css/site.css",
-                        "backend/web/static/dist/vendors/cropper/dist/cropper.css",
+                        "backend/web/static/dist/vendors/cropper/dist/cropper.css"
                     ],
                     'frontend/web/static/dist/deploy/app.min.css': [
                         "frontend/web/static/dist/css/vendors.css",

@@ -9,8 +9,8 @@
             </div>
             <div class="modal-body">
                 <div class="img-container">
-                    <img id="cropImageBlock" height="200" src="<?= $media['cdn_path'] ?>" class="img-thumbnail">
-                    <input type="hidden" class="cropMediaId" name="cropMediaId" value="<?= $media['id'] ?>"/>
+                    <img id="cropImageBlock" src="<?= $media['cdn_path'] ?>" class="img-thumbnail" style="max-width: 100%;">
+                    <input type="hidden" id="inputCropMediaId" name="cropMediaId" value="<?= $media['id'] ?>"/>
                 </div>
             </div>
             <div class="modal-footer text-center">
