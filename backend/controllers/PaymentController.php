@@ -331,6 +331,9 @@ class PaymentController extends HomeController
 //            throw new \components\exceptions\AppException('Invalid payment details');
 //        }
         $paymentDetails = \common\models\OtherTransaction::getTransactionsById($transactionId);
-        return $this->renderPartial('partials/_payment-receipt', ['paymentDetails' => $paymentDetails]);
+        $studyCenterDetails = StudyCenter::findById($paymentDetails['reference_id'],
+                ['selectCols' => ['code', 'name']]
+        );
+        return $this->renderPartial('partials/_payment-receipt', ['paymentDetails' => $paymentDetails, 'studyCenterDetails' => $studyCenterDetails]);
     }
 }
