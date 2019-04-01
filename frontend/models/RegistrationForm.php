@@ -964,7 +964,7 @@ class RegistrationForm extends \yii\base\Model
         }
         
         if (empty($student->trade_id)) {
-            $student->trade_id = 0;
+            $student->trade_id = NULL;
         }
 
         if (empty($student->guid)) {
@@ -1088,7 +1088,7 @@ class RegistrationForm extends \yii\base\Model
         }
         
         if (empty($student->trade_id)) {
-            $student->trade_id = 0;
+            $student->trade_id = NULL;
         }
 
         if ($student->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
@@ -1773,7 +1773,7 @@ class RegistrationForm extends \yii\base\Model
             $mainSubjectCount[] = $this->itl_subject;
         }
         
-        if($this->itl_language == $this->itl_subject){
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI && $this->itl_language == $this->itl_subject){
             throw new \components\exceptions\AppException('language and other subject can not be same.');
         }
         if (!empty($this->ondemand_subject)) {
