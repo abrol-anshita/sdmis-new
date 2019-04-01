@@ -3,7 +3,7 @@
 namespace backend\controllers\exam;
 
 use Yii;
-use common\models\StudentExamAttendance;
+use common\models\PublicExamAttendance;
 use common\models\caching\ModelCache;
 
 /**
@@ -228,7 +228,7 @@ class AttendanceController extends \backend\controllers\AdminController
     
     public function actionFreezeAttendance()
     {
-        $notMarkedStudents = StudentExamAttendance::findByExamCenterCode($this->publicExamCenterCode, [
+        $notMarkedStudents = PublicExamAttendance::findByExamCenterCode($this->publicExamCenterCode, [
             'examDate' => date('Y-m-d'),
             'existOnly' => true,
             'attendanceIsNull' => true
@@ -237,7 +237,7 @@ class AttendanceController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException('Please save the attendance of all the student, then freez the attendance.');
         }
         
-        $result = StudentExamAttendance::FreezeAttendance([
+        $result = PublicExamAttendance::FreezeAttendance([
             'publicExamCenterCode' => $this->publicExamCenterCode,
             'examDate' => date('Y-m-d')
         ]);

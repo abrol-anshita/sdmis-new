@@ -7,11 +7,14 @@ use common\models\StudentExamAttendance;
 $this->title = 'Student Attendance';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 $publicExamCenterModel = \common\models\PublicExamCenter::findByCode($publicExamCenterCode);
+if(empty($publicExamCenterModel)){
+    throw new components\exceptions\AppException('Invalid Public exam center code');
+}
 $hasExam = common\models\PublicExamCenterAttendanceSummary::checkTodayExam($publicExamCenterModel['id'], ['existOnly' => TRUE]);
 $hasFreezed = common\models\PublicExamCenterAttendanceSummary::checkFreezedAttendance($publicExamCenterModel['id']);
 
 $messageSentBtn = ''; $freezBtn = '';
-$message = 'Window closed. No exam scheduled on today.';
+$message = 'Exam Window closed. No exam scheduled on today.';
 if ($hasExam && !$hasFreezed) {
     $messageSentBtn = <<<HTML
 <button class="button blue small right  submitAttendance">Save & Continue</button>
