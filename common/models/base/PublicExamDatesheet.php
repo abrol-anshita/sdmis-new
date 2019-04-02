@@ -9,14 +9,21 @@ use Yii;
  *
  * @property int $id
  * @property string $guid
+ * @property int $is_overseas
+ * @property int $exam_year
+ * @property int $exam_month
  * @property int $subject_code
- * @property string $date1
+ * @property string $theory_exam_date
+ * @property string $theory_exam_time
+ * @property string $practical_exam_start_date
+ * @property string $practical_exam_end_date
+ * @property string $practical_exam_time
  * @property int $created_by
  * @property int $created_on
  * @property int $modified_by
  * @property int $modified_on
- * @property int $is_overseas
  *
+ * @property PublicExamCenterAttendanceSummary[] $publicExamCenterAttendanceSummaries
  * @property User $createdBy
  * @property User $modifiedBy
  * @property Subject $subjectCode
@@ -38,11 +45,13 @@ class PublicExamDatesheet extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['guid', 'date1'], 'required'],
-            [['subject_code', 'created_by', 'created_on', 'modified_by', 'modified_on', 'is_overseas'], 'integer'],
-            [['date1'], 'safe'],
+            [['guid', 'exam_year', 'exam_month', 'subject_code', 'theory_exam_date'], 'required'],
+            [['is_overseas', 'exam_year', 'exam_month', 'subject_code', 'created_by', 'created_on', 'modified_by', 'modified_on'], 'integer'],
+            [['theory_exam_date', 'practical_exam_start_date', 'practical_exam_end_date'], 'safe'],
             [['guid'], 'string', 'max' => 40],
+            [['theory_exam_time', 'practical_exam_time'], 'string', 'max' => 50],
             [['guid'], 'unique'],
+            [['exam_year', 'exam_month', 'subject_code', 'is_overseas'], 'unique', 'targetAttribute' => ['exam_year', 'exam_month', 'subject_code', 'is_overseas']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
             [['subject_code'], 'exist', 'skipOnError' => true, 'targetClass' => Subject::className(), 'targetAttribute' => ['subject_code' => 'code']],
@@ -57,14 +66,28 @@ class PublicExamDatesheet extends \yii\db\ActiveRecord
         return [
             'id' => Yii::t('app', 'ID'),
             'guid' => Yii::t('app', 'Guid'),
+            'is_overseas' => Yii::t('app', 'Is Overseas'),
+            'exam_year' => Yii::t('app', 'Exam Year'),
+            'exam_month' => Yii::t('app', 'Exam Month'),
             'subject_code' => Yii::t('app', 'Subject Code'),
-            'date1' => Yii::t('app', 'Date1'),
+            'theory_exam_date' => Yii::t('app', 'Theory Exam Date'),
+            'theory_exam_time' => Yii::t('app', 'Theory Exam Time'),
+            'practical_exam_start_date' => Yii::t('app', 'Practical Exam Start Date'),
+            'practical_exam_end_date' => Yii::t('app', 'Practical Exam End Date'),
+            'practical_exam_time' => Yii::t('app', 'Practical Exam Time'),
             'created_by' => Yii::t('app', 'Created By'),
             'created_on' => Yii::t('app', 'Created On'),
             'modified_by' => Yii::t('app', 'Modified By'),
             'modified_on' => Yii::t('app', 'Modified On'),
-            'is_overseas' => Yii::t('app', 'Is Overseas'),
         ];
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPublicExamCenterAttendanceSummaries()
+    {
+        return $this->hasMany(PublicExamCenterAttendanceSummary::className(), ['public_exam_datesheet_id' => 'id']);
     }
 
     /**

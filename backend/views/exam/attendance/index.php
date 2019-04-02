@@ -6,12 +6,11 @@ use common\models\StudentExamAttendance;
 
 $this->title = 'Student Attendance';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
-
-$hasExam = common\models\PublicExamDatesheetDetail::checkTodayExam($publicExamCenterCode, ['existOnly' => TRUE]);
-$hasFreezed = common\models\PublicExamDatesheetDetail::checkFreezedAttendance($publicExamCenterCode);
+$hasExam = common\models\PublicExamCenterAttendanceSummary::checkTodayExam($publicExamCenterId, ['existOnly' => TRUE]);
+$hasFreezed = common\models\PublicExamCenterAttendanceSummary::checkFreezedAttendance($publicExamCenterId);
 
 $messageSentBtn = ''; $freezBtn = '';
-$message = 'Window closed. No exam scheduled on today.';
+$message = 'Exam Window closed. No exam scheduled on today.';
 if ($hasExam && !$hasFreezed) {
     $messageSentBtn = <<<HTML
 <button class="button blue small right  submitAttendance">Save & Continue</button>
@@ -55,7 +54,7 @@ $this->registerJs('ExamCenterController.summary()');
                                         <div class="section-head__optionSets--filter" style="flex: none; display: block">Filter <i class="icon fa fa-angle-down"></i></div>
                                     </div>
                                 </div>
-                                    <?= $this->render('_search-form.php', ['model' => $searchModel, 'publicExamCenterCode' => $publicExamCenterCode]) ?>
+                                    <?= $this->render('_search-form.php', ['model' => $searchModel, 'publicExamCenterId' => $publicExamCenterId]) ?>
                            
                              </div>
                             <?php

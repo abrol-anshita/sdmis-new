@@ -75,7 +75,9 @@ class ScriptController extends \yii\console\Controller
     public function actionAddPublicExamCenterUser()
     {
         $successCount = 0;
-        $publicExamCenters = \common\models\PublicExamCenter::find()->select('code')->asArray()->all();
+        $publicExamCenters = \common\models\PublicExamCenter::find()->select('code')
+                ->where(['exam_year' => 2019])->asArray()->all();
+//        print"<pre>";var_dump(count($publicExamCenters));die;
         foreach ($publicExamCenters as $key => $examCenter) {
             $userConnectionExist = \common\models\UserConnection::find()
                     ->where(['public_exam_center_code' => $examCenter['code']])
@@ -87,22 +89,22 @@ class ScriptController extends \yii\console\Controller
 
             $model = new \frontend\modules\admin\models\UserForm;
             $model->username = $examCenter['code'];
-            $model->firstname = 'Exam Center';
+            $model->firstname = 'Public Exam Center';
             $model->lastname = 'N/A';
-            $model->email = "exam{$key}@exam.com";
+            $model->email = "public_exam{$key}@nios.ac.in";
             $model->status = \common\models\caching\ModelCache::IS_ACTIVE_YES;
 
             $examOriginal = (new \yii\db\Query())
                     ->select(['cent_login', 'password'])
-                    ->from('center_original')
+                    ->from('cent_a19')
                     ->where(['cent_login' => $examCenter['code']])
                     ->one();
-
+//            print"<pre>";var_dump($examOriginal);die;
             if (!empty($examOriginal)) {
                 $model->password = $examOriginal['password'];
             }
             else {
-                $model->password = $examCenterCode . '@2018';
+                $model->password = $examCenterCode . '@2019';
             }
 
             $model->verifypassword = $model->password;

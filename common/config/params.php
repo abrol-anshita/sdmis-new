@@ -195,6 +195,7 @@ return [
     
     //8 Hours in seconds
     'exam.center.login.time' => 28800,
+    'examYear' => 2019,
     'public.exam' => [
         'qrCode' => [
             'startTime' => '13:00', //13:00

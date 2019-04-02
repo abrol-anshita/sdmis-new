@@ -3,14 +3,14 @@
 namespace common\models;
 
 use Yii;
-use common\models\base\PublicExamDatesheetDetail as BaseAttendanceView;
+use common\models\base\PublicExamCenterAttendanceSummary as BasePublicExamCenterAttendanceSummary;
 
 /**
  * This is the description of AttendanceView
  * 
  * @author Nitish Mallick
  */
-class AttendanceView extends BaseAttendanceView
+class AttendanceView extends BasePublicExamCenterAttendanceSummary
 {
     const ATTENDANCE_FREEZED_YES = 1;
     const ATTENDANCE_FREEZED_NO = 0;
@@ -33,12 +33,12 @@ class AttendanceView extends BaseAttendanceView
             $modelAQ->andWhere($tableName.'.regional_code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
         }
 
-        if (isset($params['publicExamCenter'])) {
-            $modelAQ->andWhere($tableName.'.public_exam_center_code =:publicExamCenter', [':publicExamCenter' => $params['publicExamCenter']]);
+        if (isset($params['publicExamCenterId'])) {
+            $modelAQ->andWhere($tableName.'.public_exam_center_id =:publicExamCenterId', [':publicExamCenterId' => $params['publicExamCenterId']]);
         }
         
-        if (isset($params['publicSubExamCenter'])) {
-            $modelAQ->andWhere($tableName.'.public_sub_exam_center_code =:publicSubExamCenter', [':publicSubExamCenter' => $params['publicSubExamCenter']]);
+        if (isset($params['publicSubExamCenterId'])) {
+            $modelAQ->andWhere($tableName.'.public_sub_exam_center_id =:publicSubExamCenterId', [':publicSubExamCenterId' => $params['publicSubExamCenterId']]);
         }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);

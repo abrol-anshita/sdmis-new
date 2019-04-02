@@ -44,7 +44,7 @@ class StudentExamAttendanceSearch extends \common\models\StudentExamAttendance
      */
     public function search($params)
     {
-        $query = \common\models\StudentExamAttendance::find();
+        $query = \common\models\PublicExamAttendance::find();
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -59,7 +59,7 @@ class StudentExamAttendanceSearch extends \common\models\StudentExamAttendance
         $query->andFilterWhere([
             'public_exam_center_code' => $this->public_exam_center_code,
             'public_sub_exam_center_code' => $this->code,
-            'exam_date' => date('Y-m-d'),
+            'exam_date' => date('Y-m-d')
         ]);
         
        // echo $query->createCommand()->rawSql; die;

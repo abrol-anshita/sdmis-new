@@ -3,7 +3,7 @@
 namespace backend\controllers\exam;
 
 use Yii;
-use common\models\StudentExamAttendance;
+use common\models\PublicExamAttendance;
 use common\models\caching\ModelCache;
 
 /**
@@ -15,7 +15,8 @@ class AttendanceController extends \backend\controllers\AdminController
 {
 
     private $publicExamCenterCode;
-
+    private $publicExamCenterId;
+    
     public function beforeAction($action)
     {
         if (!Yii::$app->user->hasPublicExamCenterRole() && !Yii::$app->user->hasAdminRole()) {
@@ -27,8 +28,16 @@ class AttendanceController extends \backend\controllers\AdminController
             if ($userConnectionModel == NULL || empty($userConnectionModel['public_exam_center_code'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
-
             $this->publicExamCenterCode = $userConnectionModel['public_exam_center_code'];
+            
+            $publicExamCenterModel = \common\models\PublicExamCenter::findByCode($this->publicExamCenterCode, [
+                'examYear' => Yii::$app->params['examYear']
+            ]);
+            if(empty($publicExamCenterModel)){
+                throw new components\exceptions\AppException('Invalid Public exam center code');
+            }
+            
+            $this->publicExamCenterId = $publicExamCenterModel['id'];
         }
         return parent::beforeAction($action);
     }
@@ -45,7 +54,8 @@ class AttendanceController extends \backend\controllers\AdminController
         return $this->render('index', [
                     'searchModel' => $searchModel,
                     'dataProvider' => $dataProvider,
-                    'publicExamCenterCode' => $this->publicExamCenterCode
+                    'publicExamCenterCode' => $this->publicExamCenterCode,
+                    'publicExamCenterId' => $this->publicExamCenterId,
         ]);
     }
 
@@ -108,9 +118,14 @@ class AttendanceController extends \backend\controllers\AdminController
                 ]);
             }
         }
+        
+        $publicExamCenterModel = \common\models\PublicExamCenter::findByCode($this->publicExamCenterCode);
+        if ($publicExamCenterModel == NULL) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
 
         $params = [];
-        $params['publicExamCenterCode'] = $this->publicExamCenterCode;
+        $params['publicExamCenterId'] = $publicExamCenterModel['id'];
         $subExamCenterList = \common\models\PublicSubExamCenter::getExamCenterCodeDropdown($params);
 
         return $this->render('download-filter', [
@@ -152,19 +167,17 @@ class AttendanceController extends \backend\controllers\AdminController
     public function actionAttendanceGetData($page = NULL, $subExamCenter)
     {
         if (Yii::$app->request->isAjax) {
-            $offset = ($page == 0) ? $page : ($page * StudentExamAttendance::ATTENDANCE_RECORD_LIMIT);
+            $offset = ($page == 0) ? $page : ($page * PublicExamAttendance::ATTENDANCE_RECORD_LIMIT);
 
-            $queryParams = [
-                'publicExamCenterCode' => $this->publicExamCenterCode
-            ];
+            $queryParams['publicExamCenterCode'] = $this->publicExamCenterCode;
             $queryParams['resultCount'] = ModelCache::RETURN_ALL;
             $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
             $queryParams['offset'] = $offset;
-            $queryParams['limit'] = StudentExamAttendance::ATTENDANCE_RECORD_LIMIT;
+            $queryParams['limit'] = PublicExamAttendance::ATTENDANCE_RECORD_LIMIT;
             $queryParams['examDate'] = date('Y-m-d');
-            $queryParams['orderBy'] = ['st_exam_attendance.course_code' => SORT_ASC];
+            $queryParams['orderBy'] = ['public_exam_attendance.course_code' => SORT_ASC];
 
-            $attendanceData = \common\models\StudentExamAttendance::findBySubExamCenterCode($subExamCenter, $queryParams);
+            $attendanceData = PublicExamAttendance::findBySubExamCenterCode($subExamCenter, $queryParams);
 
             if (empty($attendanceData) || $attendanceData === NULL) {
                 return \components\Helper::outputJsonResponse(['success' => 0]);
@@ -228,7 +241,7 @@ class AttendanceController extends \backend\controllers\AdminController
     
     public function actionFreezeAttendance()
     {
-        $notMarkedStudents = StudentExamAttendance::findByExamCenterCode($this->publicExamCenterCode, [
+        $notMarkedStudents = PublicExamAttendance::findByExamCenterCode($this->publicExamCenterCode, [
             'examDate' => date('Y-m-d'),
             'existOnly' => true,
             'attendanceIsNull' => true
@@ -237,8 +250,9 @@ class AttendanceController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException('Please save the attendance of all the student, then freez the attendance.');
         }
         
-        $result = StudentExamAttendance::FreezeAttendance([
+        $result = PublicExamAttendance::FreezeAttendance([
             'publicExamCenterCode' => $this->publicExamCenterCode,
+            'publicExamCenterId' => $this->publicExamCenterId,
             'examDate' => date('Y-m-d')
         ]);
         

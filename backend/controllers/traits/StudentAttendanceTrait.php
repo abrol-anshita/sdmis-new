@@ -30,7 +30,14 @@ trait StudentAttendanceTrait
                 if ($userConnectionModel == NULL || empty($userConnectionModel['public_exam_center_code'])) {
                     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
                 }
-                $model->public_exam_center = $userConnectionModel['public_exam_center_code'];   
+                
+                $publicExamCenterModel = \common\models\PublicExamCenter::findByCode($userConnectionModel['public_exam_center_code'], [
+                    'examYear' => Yii::$app->params['examYear']
+                ]);
+                if(empty($publicExamCenterModel)){
+                    throw new components\exceptions\AppException('Invalid Public exam center code');
+                }
+                $model->public_exam_center_id = $publicExamCenterModel['id'];   
             }
             
             $dataProvider = $model->search(\Yii::$app->request->queryParams);

@@ -13,6 +13,7 @@ class PublicExamCenterController extends \backend\controllers\AdminController
 {
 
     private $publicExamCenterCode;
+    private $publicExamCenterId;
 
     use \backend\controllers\traits\StudentAttendanceTrait;
 
@@ -28,16 +29,26 @@ class PublicExamCenterController extends \backend\controllers\AdminController
         }
 
         $this->publicExamCenterCode = $userConnectionModel['public_exam_center_code'];
+        
+        $publicExamCenterModel = \common\models\PublicExamCenter::findByCode($this->publicExamCenterCode, [
+            'examYear' => Yii::$app->params['examYear']
+        ]);
+        if(empty($publicExamCenterModel)){
+            throw new components\exceptions\AppException('Invalid Public exam center code');
+        }
+
+        $this->publicExamCenterId = $publicExamCenterModel['id'];
         return parent::beforeAction($action);
     }
 
     public function actionCalendar()
     {
         $params = [];
-        $params['publicExamCenterCode'] = $this->publicExamCenterCode;
+        $params['publicExamCenterId'] = $this->publicExamCenterId;
         $subExamCenterList = \common\models\PublicSubExamCenter::getExamCenterCodeDropdown($params);
         return $this->render('calendar', [
             'subExamCenterList' => $subExamCenterList,
+            'publicExamCenterId' => $this->publicExamCenterId,
             'publicExamCenterCode' => $this->publicExamCenterCode
         ]);
     }
@@ -51,14 +62,17 @@ class PublicExamCenterController extends \backend\controllers\AdminController
             }
 
             $params = [
-                'publicExamCenterCode' => $postData['publicExamCenterCode']
+                'publicExamCenterId' => $postData['publicExamCenterCode']
             ];
 
             if (!empty($postData['subExamCenterCode'])) {
-                $params['publicSubExamCenterCode'] = $postData['subExamCenterCode'];
+                $publicSubExamCenter = \common\models\PublicSubExamCenter::findByCode($postData['subExamCenterCode'], [
+                    'publicExamCenterId' => $postData['publicExamCenterCode']
+                ]);
+                $params['publicSubExamCenterId'] = $publicSubExamCenter['id'];
             }
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            $dateSheetData = \common\models\PublicExamDatesheetDetail::getExamCenterDatesheet($params);
+            $dateSheetData = \common\models\PublicExamCenterAttendanceSummary::getExamCenterDatesheet($params);
             
             $year = (int) date("Y");
             $month = (int) date("n");

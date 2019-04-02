@@ -44,7 +44,7 @@ $this->registerJs('ExamCenterController.summary()');
                             <?php ActiveForm::end(); ?>
                         </div>
                         <div class="clearfix"></div>
-                        <div class="row has-margin-bottom-20" id="getExamCenterCalendar" data-examcentercode="<?= $publicExamCenterCode ?>"></div>
+                        <div class="row has-margin-bottom-20" id="getExamCenterCalendar" data-examcentercode="<?= $publicExamCenterId ?>"></div>
                     </div>
                     <!-- End calendar view -->
                 </div> 

@@ -32,7 +32,7 @@ $form = yii\bootstrap\ActiveForm::begin([
         <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasMakerRole()): ?> 
                 <li>
                     <?=
-                            $form->field($model, 'public_exam_center', [
+                            $form->field($model, 'public_exam_center_id', [
                                 'template' => "{label}\n{input}\n{hint}\n{error}",
                             ])
                             ->dropDownList(common\models\PublicExamCenter::getExamCenterDropdown([
@@ -57,7 +57,7 @@ $form = yii\bootstrap\ActiveForm::begin([
             </li>
             <li>
                 <?=
-                $form->field($model, 'public_sub_exam_center')->textInput([
+                $form->field($model, 'public_sub_exam_center_id')->textInput([
                     'class' => 'c9n-ippt',
                     'placeholder' => 'Public Sub Exam Center',
                     'autocomplete' => 'off'
