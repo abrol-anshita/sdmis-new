@@ -80,6 +80,12 @@ class PublicSubExamCenter extends BasePublicSubExamCenter
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['publicExamCenterId' => $publicExamCenterId], $params));
     }
     
+    public static function getCountByPublicExamCenterId($publicExamCenterId, $params = [])
+    {
+        $queryParams['countOnly'] = true;
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['publicExamCenterId' => $publicExamCenterId], $params, $queryParams));
+    }
+    
     /**
      * get sub exam-center drop-down
      * @param type $params
