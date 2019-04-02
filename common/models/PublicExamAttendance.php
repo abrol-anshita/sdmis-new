@@ -49,6 +49,14 @@ class PublicExamAttendance extends BasePublicExamAttendance
         if (isset($params['examDate'])) {
             $modelAQ->andWhere($tableName . '.exam_date =:examDate', [':examDate' => $params['examDate']]);
         }
+        
+        if (isset($params['examMonth'])) {
+            $modelAQ->andWhere($tableName . '.exam_month =:examMonth', [':examMonth' => $params['examMonth']]);
+        }
+        
+        if (isset($params['examYear'])) {
+            $modelAQ->andWhere($tableName . '.exam_year =:examYear', [':examYear' => $params['examYear']]);
+        }
 
         //////////////////////// PLEASE DO NOT USE THIS 2 CONDITIONS //////////////////////
 

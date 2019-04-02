@@ -476,6 +476,11 @@ class AdminSidebarWidget extends Widget
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/modules/regional/index']),
                 'name' => 'Summary'
+            ],
+            'public-exam-attendance' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/modules/regional/public-exam-center']),
+                'name' => 'Public Exam Center'
             ]
         ];
     }
