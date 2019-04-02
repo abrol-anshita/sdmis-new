@@ -75,8 +75,11 @@ class ScriptController extends \yii\console\Controller
     public function actionAddPublicExamCenterUser()
     {
         $successCount = 0;
-        $publicExamCenters = \common\models\PublicExamCenter::find()->select('code')
-                ->where(['exam_year' => 2019])->asArray()->all();
+        $publicExamCenters = \common\models\PublicExamCenter::find()
+                ->select('code')
+                ->where(['exam_year' => 2019])
+                ->andWhere(['like', 'code', '121A'])
+                ->asArray()->all();
 //        print"<pre>";var_dump(count($publicExamCenters));die;
         foreach ($publicExamCenters as $key => $examCenter) {
             $userConnectionExist = \common\models\UserConnection::find()
@@ -91,7 +94,7 @@ class ScriptController extends \yii\console\Controller
             $model->username = $examCenter['code'];
             $model->firstname = 'Public Exam Center';
             $model->lastname = 'N/A';
-            $model->email = "public_exam{$key}@nios.ac.in";
+            $model->email = "public_exam{$examCenter['code']}@nios.ac.in";
             $model->status = \common\models\caching\ModelCache::IS_ACTIVE_YES;
 
             $examOriginal = (new \yii\db\Query())
@@ -110,7 +113,12 @@ class ScriptController extends \yii\console\Controller
             $model->verifypassword = $model->password;
             $model->role_id = \common\models\Role::ROLE_PUBLIC_EXAM_CENTER;
             $model->public_exam_center_code = $examCenter['code'];
-
+//            if($model->validate()){
+//                print"<pre>";var_dump($model);die;
+//            }else{
+//                print"<pre>";var_dump($model->getErrors());die;
+//            }
+            
             if ($model->validate() && $model->save()) {
                 $successCount++;
             }

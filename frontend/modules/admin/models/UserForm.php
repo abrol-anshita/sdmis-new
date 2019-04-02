@@ -40,7 +40,7 @@ class UserForm extends \yii\base\Model
         return [
             [['firstname', 'lastname', 'username', 'email', 'status'], 'required'],
             [['password', 'verifypassword','role_id' ], 'required', 'except' => self::SCENARIO_USER_UPDATE],
-            [['id', 'exam_center_code','regional_code', 'role_id', 'study_center_id', 'public_exam_center_code'], 'integer'],
+            [['id', 'exam_center_code','regional_code', 'role_id', 'study_center_id'], 'integer'],
             ['regional_code', 'required', 'when' => function ($model) {
                     return ($model->role_id == '4' 
                             || $model->role_id == '9' 
@@ -75,6 +75,7 @@ class UserForm extends \yii\base\Model
             }",'except' => self::SCENARIO_USER_UPDATE],
                     
             [['guid'], 'string', 'max' => 39],
+            [['public_exam_center_code'], 'string'],
             [['firstname', 'lastname'], 'string', 'max' => 255],
             ['username', 'string', 'min' => 4, 'max' => 50],
             ['username', 'match', 'pattern' => '/^[a-zA-Z0-9_]+$/', 'message' => 'Username can only contain alphabets and numbers.'],
