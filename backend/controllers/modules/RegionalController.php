@@ -15,7 +15,7 @@ class RegionalController extends \backend\controllers\AdminController
 
     public function beforeAction($action)
     {
-        if (Yii::$app->user->hasRegionalCenterRole()) {
+        if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasMakerRole()) {
             $userConnection = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
             if ($userConnection == NULL || empty($userConnection['regional_code'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -92,13 +92,15 @@ class RegionalController extends \backend\controllers\AdminController
     
     public function actionPublicExamCenter() {
         
-        if (!Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+        if (!Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasAdminRole() 
+                && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasMakerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
         $searchModel = new \common\models\search\PublicExamCenterSearch;
         
-        if (!Yii::$app->user->hasRegionalCenterRole()) {
+        if (!Yii::$app->user->hasAdminRole() 
+                && !Yii::$app->user->hasSubAdminRole()) {
             $searchModel->regional_code = $this->regionalCenterCode;
         }
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
@@ -117,7 +119,8 @@ class RegionalController extends \backend\controllers\AdminController
      */
     public function actionSubExamCenter($guid)
     {
-        if (!Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+        if (!Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasAdminRole() 
+                && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasMakerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -155,7 +158,8 @@ class RegionalController extends \backend\controllers\AdminController
      */
     public function actionAttendanceGetData($page = NULL, $publicExamCenter, $subExamCenter)
     {
-        if (!Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+        if (!Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasAdminRole() 
+                && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasMakerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
