@@ -2,10 +2,8 @@
 
 use yii\bootstrap\ActiveForm;
 
-$this->title = 'Download Sheet';
-$this->params['breadcrumbs'][] = ['label' => 'Download Sheet'];
-$roleId = Yii::$app->user->identity->role_id;
-$this->registerJs("AttendanceController.getSubExamCenter()");
+$this->title = 'Sub Exam Centre';
+$this->params['breadcrumbs'][] = ['label' => 'Sub Exam Centre'];
 ?>
 <div class="page__bar">
     <div class="container">
@@ -34,31 +32,14 @@ $this->registerJs("AttendanceController.getSubExamCenter()");
                                             'autocomplete' => 'off'
                             ]]);
                             ?>
-                            <?php if ($roleId == common\models\Role::ROLE_SUPERADMIN): ?>
-                                <div class="col-md-4 col-sm-6 ">
-                                    <select class="chzn-select regional-center" name="regionalCenter" required="required">
-                                        <option value="">Select Regional Center</option>
-                                        <?php foreach (\common\models\Regional::getRegionalCenterDropdown() as $key => $value): ?>
-                                            <option value="<?= $key ?>"><?= $value ?></option>
-                                        <?php endforeach; ?>
-                                    </select>
-                                </div>
-                            
-                                <div class="col-md-4 col-sm-6 ">
-                                    <select class="chzn-select sub-exam-center" name="subExamCenterCode" required="required">
-                                        <option value="">Select Sub Exam Center</option>
-                                    </select>
-                                </div>
-                            <?php else: ?>
-                                <div class="col-md-4 col-sm-6 ">
-                                    <select class="chzn-select" name="subExamCenterCode" required="required">
-                                        <option value="">Select Sub Exam Center</option>
-                                        <?php foreach ($subExamCenterList as $key => $value): ?>
-                                            <option value="<?= $key ?>"><?= $value ?></option>
-                                        <?php endforeach; ?>
-                                    </select>
-                                </div>
-                            <?php endif; ?>
+                            <div class="col-md-4 col-sm-6 ">
+                                <select class="chzn-select" name="subExamCenterCode" required="required">
+                                    <option value="">Select Sub Exam Centre</option>
+                                    <?php foreach ($subExamCenterList as $key => $value): ?>
+                                        <option value="<?= $key ?>"><?= $value ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
                             <div class="col-md-4 col-sm-6 ">
                                 <button type="submit" class="button blue small">Download</button>
                             </div>

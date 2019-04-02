@@ -488,7 +488,9 @@ class HomeController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
-        $publicExamCenterModel = \common\models\PublicExamCenter::findByCode($userConnectionModel['public_exam_center_code']);
+        $publicExamCenterModel = \common\models\PublicExamCenter::findByCode($userConnectionModel['public_exam_center_code'], [
+            'examYear' => Yii::$app->params['examYear']
+        ]);
         $searchModel = new \common\models\search\PublicSubExamCenterSearch;
         $searchModel->public_exam_center_id = $publicExamCenterModel['id'];
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);

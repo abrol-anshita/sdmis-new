@@ -283,6 +283,11 @@ class AdminSidebarWidget extends Widget
                 'name' => 'Student E-Services'
             ];
         //}
+        $this->menu['public-exam-attendance'] = [
+            'icon' => 'fa fa-list',
+            'url' => Url::toRoute(['/modules/regional/public-exam-center']),
+            'name' => 'Public Exam Attendance'
+        ];
         
         $this->menu['report'] = [
             'icon' => 'fa fa-list-alt',
@@ -478,9 +483,9 @@ class AdminSidebarWidget extends Widget
                 'name' => 'Summary'
             ],
             'public-exam-attendance' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fa fa-list',
                 'url' => Url::toRoute(['/modules/regional/public-exam-center']),
-                'name' => 'Public Exam Center'
+                'name' => 'Public Exam Attendance'
             ]
         ];
     }
@@ -624,6 +629,11 @@ class AdminSidebarWidget extends Widget
                         'name' => 'View Attendance',
                     ]
                 ]
+            ],
+            'public-exam-attendance' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/modules/regional/public-exam-center']),
+                'name' => 'Public Exam Attendance'
             ],
             'regional' => [
                 'icon' => 'fa fa-ravelry',

@@ -110,7 +110,7 @@
 
                                 <td style="text-align: center; padding-bottom: 2mm;  width: 100%">
                                     <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/nios-logo-main.png" class="img-fluid" style="margin-bottom:2mm;"><br>
-                                    <span>October - November 2018 Examination</span>
+                                    <span>April-May 2019 Examination</span>
                                 </td>
 
                             </tr>

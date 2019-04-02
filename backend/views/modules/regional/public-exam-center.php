@@ -3,7 +3,7 @@
 use yii\helpers\Html;
 use yii\grid\GridView;
 
-$this->title = 'Public Exam Center Manager';
+$this->title = 'Public Exam Centre Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
@@ -22,6 +22,9 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         <div class="section-head__optionSets--filter" style="flex:none;">Search <i class="icon fa fa-angle-down"></i></div>
                                     </div>
                                 </div>
+                                <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+                                <?= $this->render('partials/_search-form-public-exam-center.php', ['model' => $searchModel]) ?>
+                                <?php endif;?>
                             </div>
                             <?php
                             $gridView = GridView::begin([
@@ -39,8 +42,18 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 ],
                                 'columns' => [
                                     [
+                                        'attribute' => 'regional_code',
+                                        'label' => 'Regional Code',
+                                        'filter' => false,
+                                        'visible' => (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()),
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return $model->regionalCode->name.'('.$model->regional_code.')';
+                                        },
+                                    ],
+                                    [
                                         'attribute' => 'name',
-                                        'label' => 'Public Exam Center',
+                                        'label' => 'Public Exam Centre',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
@@ -53,6 +66,14 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'attribute' => 'email',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
+                                    ],
+                                    [
+                                        'attribute' => 'id',
+                                        'label' => 'No. of Sub Centre',
+                                        'filter' => false,
+                                        'value' => function ($model) {
+                                            return common\models\PublicSubExamCenter::getCountByPublicExamCenterId($model->id);
+                                        },
                                     ],
                                     [
                                         'header' => 'Action',
