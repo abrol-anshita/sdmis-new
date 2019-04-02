@@ -15,21 +15,24 @@ class RegionalController extends \backend\controllers\AdminController
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasRegionalCenterRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        if (Yii::$app->user->hasRegionalCenterRole()) {
+            $userConnection = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            if ($userConnection == NULL || empty($userConnection['regional_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
 
-        $userConnection = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-        if ($userConnection == NULL || empty($userConnection['regional_code'])) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            $this->regionalCenterCode = $userConnection['regional_code'];
         }
-
-        $this->regionalCenterCode = $userConnection['regional_code'];
+        
         return parent::beforeAction($action);
     }
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->hasRegionalCenterRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $list = [];
         $totalStudentModel = \common\models\Student::getStudentGroupByCourse();
         if ($totalStudentModel !== NULL) {
@@ -56,6 +59,10 @@ class RegionalController extends \backend\controllers\AdminController
 
     public function actionStudyCenter($code)
     {
+        if (!Yii::$app->user->hasRegionalCenterRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $courseModel = \common\models\Course::findByCode($code);
         if ($courseModel === NULL) {
             throw new \components\exceptions\AppException("Sorry, You are trying to access course doesn't exists or deleted.");
@@ -85,8 +92,15 @@ class RegionalController extends \backend\controllers\AdminController
     
     public function actionPublicExamCenter() {
         
+        if (!Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $searchModel = new \common\models\search\PublicExamCenterSearch;
-        $searchModel->regional_code = $this->regionalCenterCode;
+        
+        if (!Yii::$app->user->hasRegionalCenterRole()) {
+            $searchModel->regional_code = $this->regionalCenterCode;
+        }
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
         return $this->render('public-exam-center', [
@@ -103,6 +117,9 @@ class RegionalController extends \backend\controllers\AdminController
      */
     public function actionSubExamCenter($guid)
     {
+        if (!Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         
         $model = \common\models\PublicExamCenter::findByGuid($guid, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
         if ($model === NULL) {
@@ -138,6 +155,10 @@ class RegionalController extends \backend\controllers\AdminController
      */
     public function actionAttendanceGetData($page = NULL, $publicExamCenter, $subExamCenter)
     {
+        if (!Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         if (Yii::$app->request->isAjax) {
             $offset = ($page == 0) ? $page : ($page * \common\models\PublicExamAttendance::ATTENDANCE_RECORD_LIMIT);
             
