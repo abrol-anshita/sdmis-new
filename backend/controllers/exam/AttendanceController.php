@@ -119,7 +119,9 @@ class AttendanceController extends \backend\controllers\AdminController
             }
         }
         
-        $publicExamCenterModel = \common\models\PublicExamCenter::findByCode($this->publicExamCenterCode);
+        $publicExamCenterModel = \common\models\PublicExamCenter::findByCode($this->publicExamCenterCode, [
+            'examYear' => Yii::$app->params['examYear']
+        ]);
         if ($publicExamCenterModel == NULL) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
