@@ -968,6 +968,11 @@ class AdminSidebarWidget extends Widget
                    
                 ]
             ],
+            'public-exam-attendance' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/modules/regional/public-exam-center']),
+                'name' => 'Public Exam Attendance'
+            ],
             'student-eservices' => [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => Url::toRoute(['/modules/eservice-maker']),
@@ -1050,6 +1055,11 @@ class AdminSidebarWidget extends Widget
                 'icon' => 'fa fa-graduation-cap',
                 'url' => Url::toRoute(['/modules/eservice-verifier']),
                 'name' => 'Student E-Services',
+            ],
+            'public-exam-attendance' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/modules/regional/public-exam-center']),
+                'name' => 'Public Exam Attendance'
             ],
         ];
     }
