@@ -105,7 +105,7 @@ class PublicSubExamCenter extends BasePublicSubExamCenter
         $list = [];
         if ($examCenterModel !== NULL) {
             foreach ($examCenterModel as $examCenter) {
-                $list[$examCenter['code']] = $examCenter['name'] . ' - ' . $examCenter['code'];
+                $list[$examCenter['code']] = $examCenter['code'] . ' - ' . $examCenter['name'];
             }
         }
         
