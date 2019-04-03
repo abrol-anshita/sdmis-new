@@ -374,7 +374,7 @@
                                                         <?php foreach ($studentPreviousSubjects as $studentPrevSubject): ?>
                                                             <tr>
                                                                 <td><?= $i++; ?></td>
-                                                                <td><?= $studentPrevSubject['subject_name']; ?></td>
+                                                                <td><?= \common\models\Subject::getName($studentPrevSubject['subject_code']); ?></td>
                                                                 <td><?= $studentPrevSubject['is_transfer_of_credit'] == 1 ? 'Yes' : 'No'; ?></td>
                                                                 <td><?= $studentPrevSubject['transfer_of_credit_thory_mark'] ?></td>
                                                                 <td><?= $studentPrevSubject['transfer_of_credit_practical_mark'] ?></td>
