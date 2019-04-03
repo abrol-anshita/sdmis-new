@@ -513,8 +513,8 @@ class HomeController extends AppController
                     'resultCount' => ModelCache::RETURN_ALL,
                     'joinWithSubject' => 'innerJoin',
                     'orderBy' => ['subject.name' => SORT_ASC],
-                    'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode($streamCode),
-                    'blockCode' => \common\models\Block::getActiveBlock($streamCode),
+                    'academicYearCode' => \common\models\AcademicYear::ACADEMIC_YEAR_2018,
+                    'blockCode' => \common\models\Block::STREAM_4BLOCK_2_CODE,
                     'examType' => \common\models\StudentRecheckSubject::TYPE_ONDEMAND_EXAM
         ]);
 
@@ -559,8 +559,8 @@ class HomeController extends AppController
             throw new \components\exceptions\AppException("No exam result found with enrollment no {$studentModel->enrollment_no}!!");
         }
         $recheckSubjects = \common\models\StudentRecheckSubject::findByStudentId($studentId, [
-                    'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode($streamCode),
-                    'blockCode' => \common\models\Block::getActiveBlock($streamCode),
+                    'academicYearCode' => \common\models\AcademicYear::ACADEMIC_YEAR_2018,
+                    'blockCode' => \common\models\Block::STREAM_4BLOCK_2_CODE,
                     'examType' => \common\models\StudentRecheckSubject::TYPE_ONDEMAND_EXAM,
                     'resultCount' => ModelCache::RETURN_ALL
         ]);
@@ -571,7 +571,7 @@ class HomeController extends AppController
             if (empty($submittedSubjects)) {
                 throw new \components\exceptions\AppException('Please select atleast one subject.');
             }
-
+            
             if (!\common\models\StudentRecheckSubject::saveData($submittedSubjects, $studentId)) {
                 throw new \components\exceptions\AppException('Oops!! Some error occured while saving the subject.');
             }
@@ -617,8 +617,8 @@ class HomeController extends AppController
             ]);
         }
         $recheckSubjects = \common\models\StudentRecheckSubject::findByStudentId($studentId, [
-                    'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode($streamCode),
-                    'blockCode' => \common\models\Block::getActiveBlock($streamCode),
+                    'academicYearCode' => \common\models\AcademicYear::ACADEMIC_YEAR_2018,
+                    'blockCode' => \common\models\Block::STREAM_4BLOCK_2_CODE,
                     'examType' => \common\models\StudentRecheckSubject::TYPE_ONDEMAND_EXAM,
                     'resultCount' => ModelCache::RETURN_ALL,
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
