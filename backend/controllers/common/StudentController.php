@@ -1058,7 +1058,9 @@ class StudentController extends \backend\controllers\AdminController
                     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
                     'isToc' => \common\models\StudentPreviousSubject::IS_TOC_YES
         ]);
-        $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($model->id);
+        $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($model->id, [
+            'paidOnly' => true 
+        ]);
         $studentAddress = \common\models\StudentAddress::getStudentAddress($model->id);
         return $this->renderAjax('/common/student/_print-form', [
                     'student' => $model,

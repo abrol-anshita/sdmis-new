@@ -309,7 +309,9 @@ class Transaction extends BaseTransaction
             'joinStudentFee' => 'leftJoin',
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ];
-        
+        if(!empty($params['paidOnly']) && $params['paidOnly'] == true){
+            $queryParams['payStatus'] = self::TYPE_STATUS_PAID;
+        }
         $transactionData = self::findByStudentId($studentId, \yii\helpers\ArrayHelper::merge($queryParams, $params));
         foreach ($transactionData as $key => $value) {
             $responseMode = json_decode($value['response'], true);
