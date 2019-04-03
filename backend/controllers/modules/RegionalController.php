@@ -93,7 +93,7 @@ class RegionalController extends \backend\controllers\AdminController
     public function actionPublicExamCenter() {
         
         if (!Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasAdminRole() 
-                && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasMakerRole()) {
+                && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasRcExaminationRole() && !Yii::$app->user->hasMakerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -120,7 +120,7 @@ class RegionalController extends \backend\controllers\AdminController
     public function actionSubExamCenter($guid)
     {
         if (!Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasAdminRole() 
-                && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasMakerRole()) {
+                && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasRcExaminationRole() && !Yii::$app->user->hasMakerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -159,7 +159,7 @@ class RegionalController extends \backend\controllers\AdminController
     public function actionAttendanceGetData($page = NULL, $publicExamCenter, $subExamCenter)
     {
         if (!Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasAdminRole() 
-                && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasMakerRole()) {
+                && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasRcExaminationRole() && !Yii::$app->user->hasMakerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
