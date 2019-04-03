@@ -251,13 +251,13 @@ RegistrationController.CreateUpdate = (function ($) {
         var blockCode = $(".date_of_birth").data('block');
         var initialDate = '';
         if (blockCode == 11 && courseCode && courseCode == "2") {
-            initialDate = '31-07-2004';
+            initialDate = '31-07-2005';
         }else if (blockCode == 11 && courseCode && courseCode == "3") {
-            initialDate = '31-07-2003';
+            initialDate = '31-07-2004';
         }else if (blockCode == 12 && courseCode && courseCode == "2") {
-            initialDate = '31-01-2005';
+            initialDate = '31-01-2006';
         }else if (blockCode == 12 && courseCode && courseCode == "3") {
-            initialDate = '31-01-2004';
+            initialDate = '31-01-2005';
         }
 
         $(".date_of_birth").datepicker({
