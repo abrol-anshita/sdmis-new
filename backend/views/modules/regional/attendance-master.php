@@ -108,7 +108,7 @@
                                         <tr>
                                             <td valign="top" style="width:15%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:8pt; font-weight:bold;">Exam Centre</td>
                                             <td valign="top"  align="left" style="width:1%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:8pt; font-weight:bold;"> :</td>
-                                            <td valign="top"  style="width:54%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:8pt; line-height:140%;"><span class="center-code">21041</span><span class="center-name"><?= $model->name.', '.$model->address1.', '.$model->address2.', '.$model->address3.', '.$model->address4.', '.$model->pincode ?></span></td>
+                                            <td valign="top"  style="width:54%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:8pt; line-height:140%;"><span class="center-code"><?= $model->name.'-'.$model->code.', '?></span><span class="center-name"><?= $model->address1.', '.$model->address2.', '.$model->address3.', '.$model->address4.', '.$model->pincode ?></span></td>
                                             <td valign="top" align="right" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:8pt; line-height:140%;"><span class="loading" style="background:#FFFF00;"></span><?= date('d F, Y') ?> :<span><?= date('h:i A') ?></span></td>
                                         </tr>
                                     </table></td>
