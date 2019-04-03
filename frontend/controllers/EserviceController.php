@@ -838,7 +838,13 @@ class EserviceController extends AppController
 
         $enrollmentNo = Yii::$app->student->identity->enrollment_no;
         $streamCode = Yii::$app->student->identity->stream_code;
-        
+          // Send OTP in mobile
+        //$mobileOtpModel = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP, Yii::$app->student->identity->mobile_no);
+        //\Yii::$app->sms->send(Yii::$app->student->identity->mobile_no, ['otp' => $mobileOtpModel->otp]);
+       // $mobileOtp = $mobileOtpModel->otp;
+        //$otpTime = $mobileOtpModel->created_on;
+        //$mobileOtpId = !empty($mobileOtpModel->id) ? $mobileOtpModel->id : 0;
+         
         if(!in_array($streamCode, array( \common\models\Stream::STREAM_1CODE,  \common\models\Stream::STREAM_2CODE))){
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
@@ -1529,6 +1535,85 @@ class EserviceController extends AppController
                     'guid' => $guid,
                     'title' => $title
         ]);
+    }
+    
+    public function actionSendOtp()
+    {
+        try {
+            $sendOtp = $this->generateAndSendOtp(Yii::$app->student->identity->mobile_no);
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException("While sending email or otp raise error.");
+        }
+
+        return \components\Helper::outputJsonResponse([
+                    'status' => 1,
+                    'modal' => $this->renderAjax('partials/_otp_modal'),
+                    'mobileOtpId' => $sendOtp['mobileOtpId'],
+                    'message' => 'Otp Send successfully to Mobile: ' . Yii::$app->student->identity->mobile_no 
+        ]);
+    }
+
+    private function generateAndSendOtp($mobile)
+    {
+        // Send OTP in mobile
+        if ($mobile) {
+            $mobileOtpModel = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP, $mobile);
+            \Yii::$app->sms->send($mobile, ['otp' => $mobileOtpModel->otp]);
+        }
+
+        return [
+            'status' => 1,
+            'mobileOtpId' => !empty($mobileOtpModel->id) ? $mobileOtpModel->id : 0
+        ];
+    }
+
+    public function actionValidateOtp()
+    {
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+            if (empty($postData)) {
+                throw new \components\exceptions\AppException('Invalid Args supplied !!');
+            }
+
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            $data = [];
+            if (!empty($postData['emailOtp'])) {
+                $params = [
+                    'id' => $postData['emailOtpId'],
+                    'otp' => $postData['emailOtp'],
+                    'type' => \common\models\OtpLogs::EMAIL_OTP,
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'isVerified' => \common\models\OtpLogs::NOT_VERIFIED
+                ];
+                $validateOtp = \common\models\OtpLogs::validateOtp($params);
+                if ($validateOtp) {
+                    $data['emailValidated'] = 1;
+                }
+                else {
+                    $data['emailValidated'] = 0;
+                }
+            }
+
+            if (!empty($postData['mobileOtp'])) {
+                $params = [
+                    'id' => $postData['mobileOtpId'],
+                    'otp' => $postData['mobileOtp'],
+                    'type' => \common\models\OtpLogs::MOBILE_OTP,
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'isVerified' => \common\models\OtpLogs::NOT_VERIFIED
+                ];
+                $validateOtp = \common\models\OtpLogs::validateOtp($params);
+                if ($validateOtp) {
+                    $data['mobileValidated'] = 1;
+                }
+                else {
+                    $data['mobileValidated'] = 0;
+                }
+            }
+
+            return $data;
+        }
     }
     
     
