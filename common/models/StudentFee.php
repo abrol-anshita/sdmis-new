@@ -1084,16 +1084,16 @@ class StudentFee extends BaseStudentFee
             $streamCode = \common\models\Stream::STREAM_4CODE;
         }
         $recheckSubjects = \common\models\StudentRecheckSubject::findByStudentId($studentId, [
-                    'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode($streamCode),
-                    'blockCode' => \common\models\Block::getActiveBlock($streamCode),
+                    'academicYearCode' => \common\models\AcademicYear::ACADEMIC_YEAR_2018,
+                    'blockCode' => \common\models\Block::STREAM_4BLOCK_2_CODE,
                     'examType' => \common\models\StudentRecheckSubject::TYPE_ONDEMAND_EXAM,
                     'type' => \common\models\StudentRecheckSubject::TYPE_RECHECK,
                     'resultCount' => ModelCache::RETURN_ALL
         ]);
 
         $revaluationSubjects = \common\models\StudentRecheckSubject::findByStudentId($studentId, [
-                    'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode($streamCode),
-                    'blockCode' => \common\models\Block::getActiveBlock($streamCode),
+                    'academicYearCode' => \common\models\AcademicYear::ACADEMIC_YEAR_2018,
+                    'blockCode' => \common\models\Block::STREAM_4BLOCK_2_CODE,
                     'examType' => \common\models\StudentRecheckSubject::TYPE_ONDEMAND_EXAM,
                     'type' => \common\models\StudentRecheckSubject::TYPE_REVALUATE,
                     'resultCount' => ModelCache::RETURN_ALL
