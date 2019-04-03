@@ -1049,15 +1049,18 @@ class StudentController extends \backend\controllers\AdminController
         $model = $this->findByModel($guid);
         $this->__validateAccess($model);
 
-        $subjects = \common\models\StudentSubject::getStudentSubject($model->id);
+        $subjects = \common\models\StudentSubject::getStudentSubject($model->id, ['notToc' => true]);
         $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters($model->id);
         $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($model->id);
         $studentDocuments = \yii\helpers\ArrayHelper::map(\common\models\StudentDocument::getDocuments($model->id), 'type', 'cdn_path');
         $studentFees = \common\models\StudentFee::getStudentFeesByStudentId($model->id);
         $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($model->id, [
-                    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+                    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+                    'isToc' => \common\models\StudentPreviousSubject::IS_TOC_YES
         ]);
-        $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($model->id);
+        $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($model->id, [
+            'paidOnly' => true 
+        ]);
         $studentAddress = \common\models\StudentAddress::getStudentAddress($model->id);
         return $this->renderAjax('/common/student/_print-form', [
                     'student' => $model,
