@@ -56,6 +56,9 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'label' => 'Public Exam Centre',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return $model->code.'-'.$model->name;
+                                        },
                                     ],
                                     [
                                         'attribute' => 'mobile',
