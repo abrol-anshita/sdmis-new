@@ -838,6 +838,7 @@ class EserviceController extends AppController
 
         $enrollmentNo = Yii::$app->student->identity->enrollment_no;
         $streamCode = Yii::$app->student->identity->stream_code;
+        $mobile_no = Yii::$app->student->identity->mobile_no;
           // Send OTP in mobile
         //$mobileOtpModel = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP, Yii::$app->student->identity->mobile_no);
         //\Yii::$app->sms->send(Yii::$app->student->identity->mobile_no, ['otp' => $mobileOtpModel->otp]);
@@ -904,6 +905,7 @@ class EserviceController extends AppController
                     'model' => $model,
                     'guid' => $guid, 
                     'title' => $title,
+                    'mobile_no' => $mobile_no
         ]);
     }
     
