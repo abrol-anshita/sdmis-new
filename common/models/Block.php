@@ -206,4 +206,13 @@ class Block extends BaseBlock
         
         return $model['name'];
     }
+    
+    public static function getStreamReferenceCode($blockCode, $params = [])
+    {
+        $blockModel = self::findByCode($blockCode, $params);
+        if(empty($blockModel)){
+            return NULL;
+        }
+        return $blockModel['reference_code'];
+    }
 }
