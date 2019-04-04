@@ -22,9 +22,48 @@ $form = ActiveForm::begin([
             
             <div class="is__section-head">Online Registration Form For Stream <?= Yii::$app->student->identity->stream_code ?> | 
             <?= \common\models\Course::getNameByCode(Yii::$app->student->identity->course_code) ?></div>
+            
             <div class="is__accordion">
                 <div id="accordion">
                     <div class="card">
+                        <div class="card-header is__accordion__header" id="headingThree">
+                            <h5 class="mb-0">
+                                <button class="btn btn-link" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" aria-controls="collapseThree">
+                                    <span class="is__accordion__header--icon"><i class="fa fa-map-marker"></i></span>
+                                    <span class="is__accordion__header--title">OTP Details</span>
+                                </button>
+                            </h5>
+                        </div>
+                         <div id="collapseThree" class="collapse show" aria-labelledby="headingThree" data-parent="#accordion">
+                            <div class="card-body">
+                                <div class="is__form white--bg">
+                                    
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <div class="is__form__sub-head">
+                                                <div class="is__form__sub-head--title">Click on Generate OTP</div>
+                                            </div>
+                                            <div class="clearfix"></div>
+                                            <?=
+                                                $form->field($model, 'mobile_no', [
+                                                    'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required',]])
+                                                ->textInput(['autofocus' => true, 'placeholder' => 'Enter Mobile No', 'class' => 'form-control is__form__field', 'value' => '7837181500', 'readOnly' => true])
+                                                ->label('<label class="is__form__label">Registered Mobile No</label>');
+                                            ?>
+                                             <?= $form->field($model, 'mobile_verified')->hiddenInput()->label(false); ?>
+                                        </div>
+                                         <div class="row vocalBtnAdjust">
+                                                <div class="col-12">
+                                                    <?= Html::button('Generate OTP', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'GenerateOTP']) ?>
+                                                    <div class="clearfix"></div> 
+                                                </div>
+                                            </div>  
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
                         <div class="card-header is__accordion__header" id="headingOne">
                             <h5 class="mb-0">
                                 <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
@@ -54,7 +93,7 @@ $form = ActiveForm::begin([
                                             </div>
                                         </div>
                                         
-                                        <div class="row">
+                                        <div class="row hide scLocation">
                                             <div class="col-12 col-md-4">
                                                 <?=
                                                         $form->field($model, 'study_center_country', [
@@ -103,7 +142,7 @@ $form = ActiveForm::begin([
                                 </div>
                             </div>
                         </div>
-                        <div class="card-header is__accordion__header" id="headingFour">
+                        <div class="card-header is__accordion__header " id="headingFour">
                             <h5 class="mb-0">
                                 <button class="btn btn-link" data-toggle="collapse" data-target="#collapseFour" aria-expanded="true" aria-controls="collapseFour">
                                     <span class="is__accordion__header--icon"><i class="fa fa-map-marker"></i></span>
@@ -111,7 +150,7 @@ $form = ActiveForm::begin([
                                 </button>
                             </h5>
                         </div>
-                         <div id="collapseFour" class="collapse show" aria-labelledby="headingFour" data-parent="#accordion">
+                         <div id="collapseFour" class="collapse show " aria-labelledby="headingFour" data-parent="#accordion">
                             <div class="card-body">
                                 <div class="is__form white--bg">
                                     <ul class="is__review-section__payment-mode">
@@ -152,4 +191,5 @@ $form = ActiveForm::begin([
         </div>
     </div>
 </div>
+<div id="ShowModal" data-email="" data-mobile=""></div>
 <?php ActiveForm::end(); ?>
