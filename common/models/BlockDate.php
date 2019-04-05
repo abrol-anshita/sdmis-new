@@ -107,7 +107,6 @@ class BlockDate extends BaseBlockDate
         if (isset($params['academicYearCode'])) {
             $modelAQ->andWhere($tableName.'.academic_year_code =:academic_year_code', [':academic_year_code' => $params['academicYearCode']]);
         }
-
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
@@ -174,10 +173,10 @@ class BlockDate extends BaseBlockDate
             'blockCode' => $blockCode,
             'academicYearCode' => $academicCode,
         ]);
-        if(empty($blockDateModel) || empty($blockDateModel['exam_end_date'])){
+        if(empty($blockDateModel) || empty($blockDateModel['exam_fee_end_date'])){
             return false;
         }
-        $examLastDate = empty($blockDateModel['exam_extended_date'])?  $blockDateModel['exam_end_date'] : $blockDateModel['exam_extended_date'];
+        $examLastDate = empty($blockDateModel['exam_fee_extended_date'])?  $blockDateModel['exam_fee_end_date'] : $blockDateModel['exam_fee_extended_date'];
         $currentDateTime = date('Y-m-d H:i:s');
         $lastDateTime = date('Y-m-d 24:00:00', strtotime($examLastDate));
          

@@ -553,9 +553,8 @@ class ExamOnDemand extends BaseExamOnDemand {
         $blockDateModel = BlockDate::findByStreamCode($params['streamCode'], [
             'blockCode' => $activeBlock,
             'academicYearCode' => $currentAcademicYear,
-            'selectCols' => array('id', 'start_date')
+            'selectCols' => array( 'start_date', 'end_date')
         ]);
-        
         $startDate = $blockDateModel['start_date'];
         $currentDate = date('Y-m-d');
         $examDateModels = self::findByStudentId($studentId, [
