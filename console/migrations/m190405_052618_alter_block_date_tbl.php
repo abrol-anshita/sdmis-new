@@ -13,7 +13,7 @@ class m190405_052618_alter_block_date_tbl extends Migration
     public function safeUp()
     {
         Yii::$app->db->createCommand("ALTER TABLE `block_date`   
-            CHANGE `academic_year_code` `academic_year_code` SMALLINT(4) NOT NULL.
+            CHANGE `academic_year_code` `academic_year_code` SMALLINT(4) NOT NULL,
             CHANGE `stream_code` `stream_code` TINYINT(1) NOT NULL,
             CHANGE `block_code` `block_code` SMALLINT(2) NOT NULL,
             CHANGE `start_date` `start_date` DATE NOT NULL,
