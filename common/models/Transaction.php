@@ -314,6 +314,10 @@ class Transaction extends BaseTransaction
         }
         $transactionData = self::findByStudentId($studentId, \yii\helpers\ArrayHelper::merge($queryParams, $params));
         foreach ($transactionData as $key => $value) {
+            $studentFeeModel = StudentFee::findById($value['student_fees_id']);
+            if(!empty($studentFeeModel)){
+                $transactionData[$key]['module'] = $studentFeeModel['module'];
+            }
             $responseMode = json_decode($value['response'], true);
             if (!empty($responseMode['mode'])) {
                 $transactionData[$key]['payment_mode'] = self::getPaymentModeName($responseMode['mode']);

@@ -20,8 +20,9 @@ $this->title = 'Payment History';
                                                             <?php if(!empty($paymentDetails)): ?>
                                                                 <?php foreach($paymentDetails as $paymentDetail): ?>
                                                                     <tr>
-                                                                        <td class="highlight" colspan="2">Ref. No. <strong><?= $paymentDetail['transaction_id'] ?></strong></td>
-                                                                        <td class="bg__skyblue" colspan="1">
+                                                                        <td class="highlight">Ref. No. <strong><?= $paymentDetail['transaction_id'] ?></strong></td>
+                                                                        <td class="highlight">Module:  <strong><?= $paymentDetail['module'] ?></strong></td>
+                                                                        <td class="bg-info" colspan="1">
                                                                             <a href="<?= \yii\helpers\Url::toRoute(['/home/payment-receipt', 'transactionId' => Yii::$app->security->hashData($paymentDetail['id'], Yii::$app->params['hashKey'])])?>" target="_blank">
                                                                                 <span class="fa fa-print mr-1"></span>Print
                                                                             </a>
