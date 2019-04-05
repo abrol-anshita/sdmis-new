@@ -528,6 +528,8 @@ $form = ActiveForm::begin([
                                             <tr>
                                                 <th>#</th>
                                                 <th>Transaction ID</th>
+                                                <th>PayU ID</th>
+                                                <th>Module</th>
                                                 <th>Bank</th>
                                                 <th>Amount</th>
                                                 <th>Mode</th>
@@ -541,6 +543,8 @@ $form = ActiveForm::begin([
                                             <tr class="<?= $value['status'] == common\models\Transaction::TYPE_STATUS_PAID ? 'bg-success' : ''?>">
                                                     <td><?= ++$key; ?></td>
                                                     <td><?= $value['transaction_id']; ?></td>
+                                                    <td><?= $value['gateway_id']; ?></td>
+                                                    <td><?= $value['module']; ?></td>
                                                     <td><?= $value['type'] ?></td>
                                                     <td><?= $value['amount'] ?></td>
                                                     <td><?= $value['payment_mode'] ?></td>

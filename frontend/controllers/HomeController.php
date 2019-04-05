@@ -304,7 +304,7 @@ class HomeController extends AppController
 
     public function actionPaymentHistory()
     {
-        $paymentDetails = \common\models\Student::getAllTransactions($this->_studentModel->id);
+        $paymentDetails = \common\models\Transaction::getAllSuccessfulTransaction($this->_studentModel->id);
         return $this->render('payment-history', [
                     'paymentDetails' => $paymentDetails,
                     'studentModel' => $this->_studentModel
