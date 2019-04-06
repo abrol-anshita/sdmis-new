@@ -30,6 +30,7 @@ use Yii;
  * @property string $email
  * @property string $head_name
  * @property string $head_desig
+ * @property int $public_exam_center_type
  * @property int $is_active
  * @property int $is_deleted
  * @property int $modified_by
@@ -37,6 +38,7 @@ use Yii;
  * @property int $modified_on
  * @property int $created_on
  *
+ * @property PublicExamAttendance[] $publicExamAttendances
  * @property User $createdBy
  * @property User $modifiedBy
  * @property Regional $regionalCode
@@ -60,7 +62,7 @@ class PublicExamCenter extends \yii\db\ActiveRecord
     {
         return [
             [['code', 'guid', 'regional_code', 'type', 'exam_year', 'exam_month', 'name', 'address1', 'address2', 'pincode'], 'required'],
-            [['regional_code', 'type', 'exam_year', 'exam_month', 'pincode', 'std_code', 'phone_office', 'phone_res', 'pp_office', 'pp_res', 'is_active', 'is_deleted', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
+            [['regional_code', 'type', 'exam_year', 'exam_month', 'pincode', 'std_code', 'phone_office', 'phone_res', 'pp_office', 'pp_res', 'public_exam_center_type', 'is_active', 'is_deleted', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
             [['code', 'fax', 'mobile'], 'string', 'max' => 10],
             [['guid'], 'string', 'max' => 40],
             [['name'], 'string', 'max' => 100],
@@ -102,6 +104,7 @@ class PublicExamCenter extends \yii\db\ActiveRecord
             'email' => Yii::t('app', 'Email'),
             'head_name' => Yii::t('app', 'Head Name'),
             'head_desig' => Yii::t('app', 'Head Desig'),
+            'public_exam_center_type' => Yii::t('app', 'Public Exam Center Type'),
             'is_active' => Yii::t('app', 'Is Active'),
             'is_deleted' => Yii::t('app', 'Is Deleted'),
             'modified_by' => Yii::t('app', 'Modified By'),
@@ -109,6 +112,14 @@ class PublicExamCenter extends \yii\db\ActiveRecord
             'modified_on' => Yii::t('app', 'Modified On'),
             'created_on' => Yii::t('app', 'Created On'),
         ];
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPublicExamAttendances()
+    {
+        return $this->hasMany(PublicExamAttendance::className(), ['public_exam_center_code' => 'code']);
     }
 
     /**
