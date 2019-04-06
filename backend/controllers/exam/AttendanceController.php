@@ -114,7 +114,8 @@ class AttendanceController extends \backend\controllers\AdminController
             $postParams = Yii::$app->request->post();
             if (!empty($postParams['subExamCenterCode'])) {
                 return $this->render('download', [
-                            'subExamCenterCode' => $postParams['subExamCenterCode']
+                    'subExamCenterCode' => $postParams['subExamCenterCode'],
+                    'gender' => isset($postParams['gender']) ? $postParams['gender'] : ''
                 ]);
             }
         }
@@ -131,7 +132,8 @@ class AttendanceController extends \backend\controllers\AdminController
         $subExamCenterList = \common\models\PublicSubExamCenter::getExamCenterCodeDropdown($params);
 
         return $this->render('download-filter', [
-                    'subExamCenterList' => $subExamCenterList
+            'subExamCenterList' => $subExamCenterList,
+            'publicExamCenterModel' => $publicExamCenterModel
         ]);
     }
 
@@ -166,7 +168,7 @@ class AttendanceController extends \backend\controllers\AdminController
      * @param type $subExamCenter
      * @return type
      */
-    public function actionAttendanceGetData($page = NULL, $subExamCenter)
+    public function actionAttendanceGetData($page = NULL, $subExamCenter, $gender = NULL)
     {
         if (Yii::$app->request->isAjax) {
             $offset = ($page == 0) ? $page : ($page * PublicExamAttendance::ATTENDANCE_RECORD_LIMIT);
@@ -178,7 +180,18 @@ class AttendanceController extends \backend\controllers\AdminController
             $queryParams['limit'] = PublicExamAttendance::ATTENDANCE_RECORD_LIMIT;
             $queryParams['examDate'] = date('Y-m-d');
             $queryParams['orderBy'] = ['public_exam_attendance.course_code' => SORT_ASC];
-
+            
+            $publicExamCenterModel = \common\models\PublicExamCenter::findByCode($this->publicExamCenterCode, [
+                'examYear' => Yii::$app->params['examYear']
+            ]);
+            
+            if(isset($publicExamCenterModel['public_exam_center_type']) 
+                    && !empty($publicExamCenterModel['public_exam_center_type'])
+                    && !empty($gender)) {
+                $queryParams['joinStudent'] = 'innerJoin';
+                $queryParams['gender'] = ($gender == \common\models\Student::GENDER_MALE) ? [\common\models\Student::GENDER_MALE, \common\models\Student::GENDER_TRANSGENDER] : $gender;
+            }
+            
             $attendanceData = PublicExamAttendance::findBySubExamCenterCode($subExamCenter, $queryParams);
 
             if (empty($attendanceData) || $attendanceData === NULL) {
