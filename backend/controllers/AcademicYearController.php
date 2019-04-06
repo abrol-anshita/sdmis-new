@@ -62,7 +62,7 @@ class AcademicYearController extends AdminController
             if($guid !== NULL) {
                 $postParms['AcademicYear']['code'] = $code;
             }
-            if ($model->load($postParms) && $model->validate() && $model->save()) {
+            if ($model->load($postParms) && $model->validate() && $model->saveAcademicYear($postParms)) {
                 $this->setSuccessMessage('Academic Year saved successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['academic-year/index']));
             }

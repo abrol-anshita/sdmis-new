@@ -776,6 +776,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/medium']),
                         'name' => 'Medium'
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/block-date']),
+                        'name' => 'Block Date'
                     ]
                 ]
             ],
