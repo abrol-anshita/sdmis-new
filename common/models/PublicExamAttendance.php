@@ -33,6 +33,14 @@ class PublicExamAttendance extends BasePublicExamAttendance
         else {
             $modelAQ->select($tableName . '.*');
         }
+        
+        if (isset($params['joinStudent'])) {
+            $modelAQ->{$params['joinStudent']}('student', 'student.enrollment_no = public_exam_attendance.enrollment_no');
+
+            if (isset($params['gender'])) {
+                $modelAQ->andWhere(['IN', 'student.gender', $params['gender']]);
+            }
+        }
 
         if (isset($params['id'])) {
             $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
