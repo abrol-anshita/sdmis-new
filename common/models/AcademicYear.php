@@ -176,42 +176,5 @@ class AcademicYear extends BaseAcademicYear
         }
 
         return $academicYearArr;
-    }
-    
-    /**
-     * Assign passed attributes & save user record
-     * @param array $attributes
-     * @return boolean
-     */
-    public function saveAcademicYear($attributes)
-    {
-        $transaction = Yii::$app->db->beginTransaction();
-        try {
-            if(empty($attributes)) {
-                return FALSE;
-            }
-
-            //new user
-            if(!isset($attributes['id']) || (int)$attributes['id'] <= 0) {
-                $this->loadDefaultValues(TRUE);
-                $this->attributes = $attributes;
-            }
-            //existing user
-            else if((int)$attributes['id'] > 0){
-
-                $this->attributes = $attributes;
-            }
-
-            if(!$this->save()) {
-                throw new \components\exceptions\AppException('Academic Year not save.');
-            }
-            $transaction->commit();
-            return true;
-        }
-        catch (Exception $ex) {
-            $transaction->rollBack();
-            return false;
-        }
-    }
-    
+    }    
 }

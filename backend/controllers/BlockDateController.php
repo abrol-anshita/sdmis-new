@@ -50,7 +50,7 @@ class BlockDateController extends AdminController
         
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
-                $this->setSuccessMessage('BLock Date saved successfully.');
+                $this->setSuccessMessage('Block Date saved successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['block-date/index']));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));

@@ -43,6 +43,8 @@ class BlockDate extends BaseBlockDate
         $myRules = [
             ['start_date','validateDates'],
             ['extension_date','validateExtensionDate'],
+            ['exam_fee_start_date','validateExamDates'],
+            ['exam_fee_extended_date','validateExamFeeExtensionDate'],
             [['stream_code', 'block_code', 'academic_year_code'], 'unique', 'targetAttribute' => ['stream_code', 'block_code', 
                 'academic_year_code'], 'comboNotUnique' => 'The combination of Stream Code, Block Code and Academic Year Code has already been taken.'],
         ];
@@ -65,6 +67,26 @@ class BlockDate extends BaseBlockDate
         $endDate = new \DateTime($this->end_date);
         if($endDate > $extensionDate){
             $this->addError('extension_date','Please give correct End and Extension dates');
+        }
+    }
+    
+    public function validateExamDates()
+    {
+        $examFreeStartDate = new \DateTime($this->exam_fee_start_date);
+        $examFreeEndDate = new \DateTime($this->exam_fee_end_date);
+        if($examFreeStartDate > $examFreeEndDate){
+            $this->addError('exam_fee_start_date','Please give correct Start and End dates');
+            $this->addError('exam_fee_end_date','Please give correct Start and End dates');
+        }
+    }
+    
+    public function validateExamFeeExtensionDate()
+    {
+        $examFeeExtensionDate = new \DateTime($this->exam_fee_extended_date);
+        $examFeeEndDate = new \DateTime($this->exam_fee_end_date);
+        
+        if($examFeeEndDate > $examFeeExtensionDate){
+            $this->addError('exam_fee_extended_date','Please give correct End and Extension dates');
         }
     }
     
