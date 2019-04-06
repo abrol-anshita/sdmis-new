@@ -86,18 +86,12 @@ class StudentExamSubject extends BaseStudentExamSubject
 
     public static function hasPaymentAccess($studentId)
     {
-        $activeExamBlock = ExamBlockDate::getActiveExamBlock();
+        $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
 
         if (empty($activeExamBlock)) {
             throw new \components\exceptions\AppException('Oops!! No active exam block found');
         }
-        $currentDateTime = date('Y-m-d H:i:s');
-        $startDateTime = date('Y-m-d 10:00:00', strtotime($activeExamBlock['start_date']));
-        $endDateTime = date('Y-m-d 24:00:00', strtotime($activeExamBlock['extension_date']));
-
-        if ($startDateTime > $currentDateTime || $endDateTime < $currentDateTime) {
-            return false;
-        }
+        
         $studentModel = Student::findById($studentId);
         
         if ($studentModel['stream_code'] == Stream::STREAM_1CODE) {
@@ -166,16 +160,16 @@ class StudentExamSubject extends BaseStudentExamSubject
         foreach ($params['selectedSubjects'] as $key => $selectedSubject) {
             $examSubjects = self::findByParams([
                 'studentId' => $params['studentId'],
-                'academicYearCode' => $params['activeExamBlock']['academic_year_code'],
-                'blockCode' => $params['activeExamBlock']['block_code'],
+                'academicYearCode' => $params['activeExamBlock']['academicYearCode'],
+                'blockCode' => $params['activeExamBlock']['blockCode'],
                 'subjectCode' => $selectedSubject,
             ]);
             if(empty($examSubjects)){
                 $studentExamSubjectModel = new StudentExamSubject;
                 $studentExamSubjectModel->student_id = $params['studentId'];
                 $studentExamSubjectModel->subject_code = $selectedSubject;
-                $studentExamSubjectModel->academic_year_code = $params['activeExamBlock']['academic_year_code'];
-                $studentExamSubjectModel->block_code = $params['activeExamBlock']['block_code'];
+                $studentExamSubjectModel->academic_year_code = $params['activeExamBlock']['academicYearCode'];
+                $studentExamSubjectModel->block_code = $params['activeExamBlock']['blockCode'];
                 if($studentExamSubjectModel->save()){
                     StudentSubject::updateOnExamFee($studentExamSubjectModel->student_id, $selectedSubject);
                 }
@@ -186,14 +180,14 @@ class StudentExamSubject extends BaseStudentExamSubject
     
     public static function checkExamSubjects($studentId)
     {
-        $activeExamBlock = ExamBlockDate::getActiveExamBlock();
+        $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
         if (empty($activeExamBlock)) {
             throw new \components\exceptions\AppException('Oops!! No active exam block found');
         }
         $examSubjects = self::findByParams([
             'studentId' => $studentId,
-            'academicYearCode' => $activeExamBlock['academic_year_code'],
-            'blockCode' => $activeExamBlock['block_code'],
+            'academicYearCode' => $activeExamBlock['academicYearCode'],
+            'blockCode' => $activeExamBlock['blockCode'],
             'resultCount' => ModelCache::RETURN_ALL
         ]);
         $subjects = StudentSubject::findByStudentId($studentId, [

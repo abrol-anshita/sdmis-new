@@ -219,4 +219,33 @@ class BlockDate extends BaseBlockDate
         return false;
     }
     
+    public static function getActiveExamBlock($streamCode, $params = [])
+    {
+        $activeBlock = Block::getActiveBlockDate($streamCode);
+        if (empty($activeBlock)) {
+            throw new \components\exceptions\AppException('Oops!! No active exam block found');
+        }
+        
+        if (empty($activeBlock['exam_start_date'] 
+                || empty($activeBlock['exam_extended_date'])) 
+                || empty($activeBlock['exam_extended_date'])) {
+            throw new \components\exceptions\AppException('Oops!! No exam dates found');
+        }
+        
+        $currentDateTime = date('Y-m-d H:i:s');
+        $startDateTime = date('Y-m-d 10:00:00', strtotime($activeBlock['exam_start_date']));
+        $endDateTime = date('Y-m-d 24:00:00', strtotime($activeBlock['exam_extended_date']));
+
+        if ($startDateTime > $currentDateTime || $endDateTime < $currentDateTime) {
+            throw new \components\exceptions\AppException('Exam Fee has been closed !!');
+        }
+        return [
+            'academicYearCode' => $activeBlock['academic_year_code'],
+            'blockCode' => $activeBlock['block_code'],
+            'examStartDate' => $activeBlock['exam_start_date'],
+            'examEndDate' => $activeBlock['exam_end_date'],
+            'examExtensionDate' => $activeBlock['exam_extended_date'],
+        ];
+    }
+    
 }

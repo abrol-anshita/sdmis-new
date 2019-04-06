@@ -339,7 +339,7 @@ class HomeController extends AppController
         if (!StudentExamSubject::hasPaymentAccess($studentId)) {
             throw new \components\exceptions\AppException('Oops!! You are not authorised to perform this action');
         }
-        $activeExamBlock = ExamBlockDate::getActiveExamBlock();
+        $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
 
         if (empty($activeExamBlock)) {
             throw new \components\exceptions\AppException('Oops!! No active exam block found');
@@ -366,19 +366,12 @@ class HomeController extends AppController
 
     public function actionPayExamFee($guid)
     {
-        $activeExamBlock = \common\models\ExamBlockDate::getActiveExamBlock();
+        $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
 
         if (empty($activeExamBlock)) {
             throw new \components\exceptions\AppException('Oops!! No active exam block found');
         }
-        $currentDateTime = date('Y-m-d H:i:s');
-        $startDateTime = date('Y-m-d 10:00:00', strtotime($activeExamBlock['start_date']));
-        $endDateTime = date('Y-m-d 24:00:00', strtotime($activeExamBlock['extension_date']));
-
-        if ($startDateTime > $currentDateTime || $endDateTime < $currentDateTime) {
-            throw new \components\exceptions\AppException('Exam Fee has been closed !!');
-        }
-
+        
         $studentModel = Student::findByGuid($guid, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
@@ -397,15 +390,10 @@ class HomeController extends AppController
         if (!StudentExamSubject::hasPaymentAccess($studentId)) {
             throw new \components\exceptions\AppException('Oops!! You are not authorised to perform this action');
         }
-        $activeExamBlock = ExamBlockDate::getActiveExamBlock();
-
-        if (empty($activeExamBlock)) {
-            throw new \components\exceptions\AppException('Oops!! No active exam block found');
-        }
 
         $examSubjects = StudentExamSubject::findByStudentId($studentId, [
-                    'academicYearCode' => $activeExamBlock['academic_year_code'],
-                    'blockCode' => $activeExamBlock['block_code'],
+                    'academicYearCode' => $activeExamBlock['academicYearCode'],
+                    'blockCode' => $activeExamBlock['blockCode'],
                     'resultCount' => ModelCache::RETURN_ALL,
         ]);
         $existingLearnerSubjects = [];
