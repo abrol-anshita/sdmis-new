@@ -180,7 +180,7 @@
 <script type="text/javascript">
 $(document).ready(function(){
 
-  var subExamCenter = parseInt($('tbody.data').data('sub_exam_center'));
+  var subExamCenter = $('tbody.data').data('sub_exam_center');
   var gender = $('tbody.data').data('gender');
   
     $('.print').on('click', function() {
