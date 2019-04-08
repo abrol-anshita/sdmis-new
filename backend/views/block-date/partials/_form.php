@@ -11,10 +11,10 @@ $this->registerJs('BlockDateController.createUpdate();');
 
 $month = $year = [];
 for ($i=1; $i<=12; $i++){
-    $month[str_pad($i,2,"0",STR_PAD_LEFT)] = str_pad($i,2,"0",STR_PAD_LEFT);
+    $month[$i] = str_pad($i,2,"0",STR_PAD_LEFT);
 }
 
-for ($i=2016; $i<=2026; $i++){
+for ($i=2010; $i<=2026; $i++){
     $year[$i] = $i;
 }
 ?>
@@ -94,6 +94,27 @@ $form = ActiveForm::begin([
 <div class="row">
     <div class="col-md-4 col-sm-4 col-xs-12">
         <?=
+        $form->field($model, 'last_confirm_date')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt from__date',
+            'placeholder' => 'Last Confirm Date'
+        ]);
+        ?>
+    </div>
+    <div class="col-md-4 col-sm-4 col-xs-12">
+        <?=
+        $form->field($model, 'last_payment_date')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt to__date',
+            'placeholder' => 'Last Payment Date'
+        ]);
+        ?>
+    </div>
+    
+</div>
+<div class="row">
+    <div class="col-md-4 col-sm-4 col-xs-12">
+        <?=
         $form->field($model, 'exam_fee_start_date')->textInput([
             'autofocus' => false,
             'class' => 'c9n-ippt exam_from__date',
@@ -152,29 +173,20 @@ $form = ActiveForm::begin([
 <div class="row">
     <div class="col-md-4 col-sm-4 col-xs-12">
         <?=
-            $form->field($model, 'exam_valid_upto_month', [
-                'template' => "{label}\n{input}\n{hint}\n{error}",
-            ])
-            ->dropDownList($month, ['class' => 'chzn-select', 'prompt' => 'Select Month']
-            )->label('Exam Valid Upto');
+        $form->field($model, 'exam_valid_from')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt from__date',
+            'placeholder' => 'Exam Valid From'
+        ]);
         ?>
     </div>
     <div class="col-md-4 col-sm-4 col-xs-12">
         <?=
-            $form->field($model, 'exam_valid_upto_year', [
-                'template' => "{label}\n{input}\n{hint}\n{error}",
-            ])
-            ->dropDownList($year, ['class' => 'chzn-select', 'prompt' => 'Select Year']
-            )->label('Exam Valid Upto');
-        ?>
-    </div>
-    <div class="col-md-4 col-sm-4 col-xs-12">
-        <?=
-            $form->field($model, 'last_confirm_date')->textInput([
-                'autofocus' => false,
-                'class' => 'c9n-ippt extension__date',
-                'placeholder' => 'From Date'
-            ]);
+        $form->field($model, 'exam_valid_upto')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt to__date',
+            'placeholder' => 'Exam Valid Upto'
+        ]);
         ?>
     </div>
 </div>

@@ -60,7 +60,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($data) {
-                                            return (isset($data->streamCode->name)) ? $data->streamCode->name : '';
+                                            return isset($data->blockCode->streamCode->name) ? $data->blockCode->streamCode->name : '';
                                         }
                                     ],
                                     [
