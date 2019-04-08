@@ -119,7 +119,7 @@ class StudyCenterSeat extends BaseStudyCenterSeat
         return FALSE;
     }
     
-    public static function calculateSeats($studentId, $streamCode, $blockCode)
+    public static function calculateSeats($studentId, $streamCode, $blockCode, $academicYearCode)
     {
         try {
             $studyCenterId = \common\models\StudentStudyCenter::getStudentStudyCenter($studentId);
@@ -130,7 +130,8 @@ class StudyCenterSeat extends BaseStudyCenterSeat
             $seatModel = self::findByStudyCenterId($studyCenterId, [
                         'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT,
                         'streamCode' => $streamCode,
-                        'blockCode' => $blockCode
+                        'blockCode' => $blockCode,
+                        'academicYearCode' => $academicYearCode
             ]);
 
             if (empty($seatModel)) {

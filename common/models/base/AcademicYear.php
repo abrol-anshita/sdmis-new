@@ -26,10 +26,13 @@ use Yii;
  * @property ExamBlockDate[] $examBlockDates
  * @property ExamOnDemand[] $examOnDemands
  * @property Fee[] $fees
- * @property StExamAttendance[] $stExamAttendances
+ * @property PcpBatch[] $pcpBatches
+ * @property PublicExamAttendance[] $publicExamAttendances
+ * @property Result[] $results
  * @property Student[] $students
  * @property StudentExamSubject[] $studentExamSubjects
  * @property StudentRecheckSubject[] $studentRecheckSubjects
+ * @property StudentWriter[] $studentWriters
  * @property StudyCenterSeat[] $studyCenterSeats
  */
 class AcademicYear extends \yii\db\ActiveRecord
@@ -133,9 +136,25 @@ class AcademicYear extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getStExamAttendances()
+    public function getPcpBatches()
     {
-        return $this->hasMany(StExamAttendance::className(), ['academic_year_code' => 'code']);
+        return $this->hasMany(PcpBatch::className(), ['academic_year_code' => 'code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPublicExamAttendances()
+    {
+        return $this->hasMany(PublicExamAttendance::className(), ['academic_year_code' => 'code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getResults()
+    {
+        return $this->hasMany(Result::className(), ['academic_year_code' => 'code']);
     }
 
     /**
@@ -160,6 +179,14 @@ class AcademicYear extends \yii\db\ActiveRecord
     public function getStudentRecheckSubjects()
     {
         return $this->hasMany(StudentRecheckSubject::className(), ['academic_year_code' => 'code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentWriters()
+    {
+        return $this->hasMany(StudentWriter::className(), ['academic_year_code' => 'code']);
     }
 
     /**

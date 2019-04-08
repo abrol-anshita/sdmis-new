@@ -1615,19 +1615,10 @@ class RegistrationController extends AppController
 
     public function actionExam()
     {
-        $activeExamBlock = \common\models\ExamBlockDate::getActiveExamBlock();
-
+        $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
         if (empty($activeExamBlock)) {
             throw new \components\exceptions\AppException('Oops!! No active exam block found');
         }
-        $currentDateTime = date('Y-m-d H:i:s');
-        $startDateTime = date('Y-m-d 10:00:00', strtotime($activeExamBlock['start_date']));
-        $endDateTime = date('Y-m-d 24:00:00', strtotime($activeExamBlock['extension_date']));
-
-        if ($startDateTime > $currentDateTime || $endDateTime < $currentDateTime) {
-            throw new \components\exceptions\AppException('Exam Fee has been closed !!');
-        }
-
         $model = new \frontend\models\RegistrationForm;
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         Yii::$app->session->remove('enrollmentNo');
@@ -1688,7 +1679,7 @@ class RegistrationController extends AppController
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
-            $activeExamBlock = ExamBlockDate::getActiveExamBlock();
+            $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
             if (empty($activeExamBlock)) {
                 throw new \components\exceptions\AppException('Oops!! No active exam block found');
             }
@@ -1704,8 +1695,8 @@ class RegistrationController extends AppController
                         'resultCount' => ModelCache::RETURN_ALL,
                         'joinWithSubject' => 'innerJoin',
                         'orderBy' => ['subject.name' => SORT_ASC],
-                        'academicYearCode' => $activeExamBlock['academic_year_code'],
-                        'blockCode' => $activeExamBlock['block_code']
+                        'academicYearCode' => $activeExamBlock['academicYearCode'],
+                        'blockCode' => $activeExamBlock['blockCode']
             ]);
             if (empty($examSubjects)) {
                 $this->setErrorMessage('You have not submitted the exam subjects.');

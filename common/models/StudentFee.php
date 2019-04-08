@@ -850,14 +850,14 @@ class StudentFee extends BaseStudentFee
     public static function _calculateExamFeeLateDays()
     {
         $days = 0;
-        $activeExamBlock = ExamBlockDate::getActiveExamBlock();
+        $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
 
         if (empty($activeExamBlock)) {
             throw new \components\exceptions\AppException('Oops!! No active exam block found');
         }
 
         $currentDateTimestamp = time();
-        $endDateTimestamp = strtotime($activeExamBlock['end_date']);
+        $endDateTimestamp = strtotime($activeExamBlock['examEndDate']);
         $endDate = date('Y-m-d H:i:s', $endDateTimestamp);
         $currentDate = date('Y-m-d H:i:s', $currentDateTimestamp);
         $earlier = new \DateTime($endDate);
@@ -981,7 +981,10 @@ class StudentFee extends BaseStudentFee
         $model->other_details = \yii\helpers\Json::encode([
                     'studentId' => $studentModel->id,
                     'selectedSubjects' => $params['selectedSubjects'],
-                    'activeExamBlock' => $params['activeExamBlock']
+                    'activeExamBlock' => [
+                        $params['activeExamBlock']['academicYearCode'], 
+                        $params['activeExamBlock']['blockCode']
+                    ]
         ]);
         if ($model->save()) {
             foreach ($feesData as $key => $value) {

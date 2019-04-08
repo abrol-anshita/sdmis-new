@@ -176,6 +176,5 @@ class AcademicYear extends BaseAcademicYear
         }
 
         return $academicYearArr;
-    }
-    
+    }    
 }

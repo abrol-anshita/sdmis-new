@@ -94,7 +94,7 @@ class StudentStudyCenter extends BaseStudentStudyCenter
         return [];
     }
     
-    public static function checkStudyCenterSeats($studentId = NULL, $streamCode = NULL, $blockCode = NULL)
+    public static function checkStudyCenterSeats($studentId = NULL, $streamCode = NULL, $blockCode = NULL, $academicYearCode = NULL)
     {
         $model = self::findByStudentId($studentId, [
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
@@ -109,7 +109,8 @@ class StudentStudyCenter extends BaseStudentStudyCenter
             if($value['perference'] == 1){
                 $studyCenterSeat = \common\models\StudyCenterSeat::findByStudyCenterId($value['study_center_id'],[
                     'streamCode' => $streamCode,
-                    'blockCode' => $blockCode
+                    'blockCode' => $blockCode,
+                    'academicYearCode' => $academicYearCode
                 ]);
                 if(empty($studyCenterSeat)){
                     throw new \components\exceptions\AppException("No study center seat found for Study Center- {$value['study_center_id']} for stream -{$streamCode} and block - {$blockCode}");

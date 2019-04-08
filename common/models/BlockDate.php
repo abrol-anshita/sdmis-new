@@ -43,6 +43,8 @@ class BlockDate extends BaseBlockDate
         $myRules = [
             ['start_date','validateDates'],
             ['extension_date','validateExtensionDate'],
+            ['exam_fee_start_date','validateExamDates'],
+            ['exam_fee_extended_date','validateExamFeeExtensionDate'],
             [['stream_code', 'block_code', 'academic_year_code'], 'unique', 'targetAttribute' => ['stream_code', 'block_code', 
                 'academic_year_code'], 'comboNotUnique' => 'The combination of Stream Code, Block Code and Academic Year Code has already been taken.'],
         ];
@@ -65,6 +67,26 @@ class BlockDate extends BaseBlockDate
         $endDate = new \DateTime($this->end_date);
         if($endDate > $extensionDate){
             $this->addError('extension_date','Please give correct End and Extension dates');
+        }
+    }
+    
+    public function validateExamDates()
+    {
+        $examFreeStartDate = new \DateTime($this->exam_fee_start_date);
+        $examFreeEndDate = new \DateTime($this->exam_fee_end_date);
+        if($examFreeStartDate > $examFreeEndDate){
+            $this->addError('exam_fee_start_date','Please give correct Start and End dates');
+            $this->addError('exam_fee_end_date','Please give correct Start and End dates');
+        }
+    }
+    
+    public function validateExamFeeExtensionDate()
+    {
+        $examFeeExtensionDate = new \DateTime($this->exam_fee_extended_date);
+        $examFeeEndDate = new \DateTime($this->exam_fee_end_date);
+        
+        if($examFeeEndDate > $examFeeExtensionDate){
+            $this->addError('exam_fee_extended_date','Please give correct End and Extension dates');
         }
     }
     
@@ -107,7 +129,6 @@ class BlockDate extends BaseBlockDate
         if (isset($params['academicYearCode'])) {
             $modelAQ->andWhere($tableName.'.academic_year_code =:academic_year_code', [':academic_year_code' => $params['academicYearCode']]);
         }
-
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
@@ -174,10 +195,10 @@ class BlockDate extends BaseBlockDate
             'blockCode' => $blockCode,
             'academicYearCode' => $academicCode,
         ]);
-        if(empty($blockDateModel) || empty($blockDateModel['exam_end_date'])){
+        if(empty($blockDateModel) || empty($blockDateModel['exam_fee_end_date'])){
             return false;
         }
-        $examLastDate = empty($blockDateModel['exam_extended_date'])?  $blockDateModel['exam_end_date'] : $blockDateModel['exam_extended_date'];
+        $examLastDate = empty($blockDateModel['exam_fee_extended_date'])?  $blockDateModel['exam_fee_end_date'] : $blockDateModel['exam_fee_extended_date'];
         $currentDateTime = date('Y-m-d H:i:s');
         $lastDateTime = date('Y-m-d 24:00:00', strtotime($examLastDate));
          
@@ -218,6 +239,35 @@ class BlockDate extends BaseBlockDate
         }
         
         return false;
+    }
+    
+    public static function getActiveExamBlock($streamCode, $params = [])
+    {
+        $activeBlock = Block::getActiveBlockDate($streamCode);
+        if (empty($activeBlock)) {
+            throw new \components\exceptions\AppException('Oops!! No active exam block found');
+        }
+
+        if (empty($activeBlock['exam_fee_start_date'] 
+                || empty($activeBlock['exam_fee_end_date'])) 
+                || empty($activeBlock['exam_fee_extended_date'])) {
+            throw new \components\exceptions\AppException('Oops!! No exam dates found');
+        }
+        
+        $currentDateTime = date('Y-m-d H:i:s');
+        $startDateTime = date('Y-m-d 10:00:00', strtotime($activeBlock['exam_fee_start_date']));
+        $endDateTime = date('Y-m-d 24:00:00', strtotime($activeBlock['exam_fee_extended_date']));
+
+        if ($startDateTime > $currentDateTime || $endDateTime < $currentDateTime) {
+            throw new \components\exceptions\AppException('Exam Fee has been closed !!');
+        }
+        return [
+            'academicYearCode' => $activeBlock['academic_year_code'],
+            'blockCode' => $activeBlock['block_code'],
+            'examStartDate' => $activeBlock['exam_fee_start_date'],
+            'examEndDate' => $activeBlock['exam_fee_end_date'],
+            'examExtensionDate' => $activeBlock['exam_fee_extended_date'],
+        ];
     }
     
 }

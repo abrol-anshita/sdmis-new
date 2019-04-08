@@ -1272,7 +1272,10 @@ class Student extends BaseStudent implements IdentityInterface
         }
 
         $regionalCode = substr($studentModel->regional_code, -2);
-        $stream = Stream::getStreamReference($studentModel);
+        $stream = Block::getStreamReferenceCode($studentModel->block_code, [
+            'streamCode' => $studentModel->stream_code,
+            'forceCache' => true
+        ]);
         if (empty($stream)) {
             throw new \components\exceptions\AppException('Sorry, You are unable to generate reference number due to invalid or missing stream.');
         }
@@ -1591,7 +1594,7 @@ class Student extends BaseStudent implements IdentityInterface
         }
 
         if ($studentModel->stream_code < Stream::STREAM_3CODE) {
-            StudyCenterSeat::calculateSeats($studentModel->id, $studentModel->stream_code, $studentModel->block_code);
+            StudyCenterSeat::calculateSeats($studentModel->id, $studentModel->stream_code, $studentModel->block_code, $studentModel->academic_year_code);
         }
         else {
             ExamOnDemand::calculateSeats($studentModel->id);
