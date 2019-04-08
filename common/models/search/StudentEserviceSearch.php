@@ -125,6 +125,14 @@ class StudentEserviceSearch extends StudentEservice {
             $query->andWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
         }
         
+        
+         // Verifier Data Restrictions
+        if (  Yii::$app->user->hasStudentEserviceApproverRole() && !empty($this->regional_code)) {
+            $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
+            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
+            $query->andWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
+        }
+        
         //On Demand Data Restrictions
         if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE]]);
