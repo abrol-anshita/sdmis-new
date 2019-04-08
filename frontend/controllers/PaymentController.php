@@ -105,7 +105,7 @@ class PaymentController extends HomeController
                 return $this->redirect(['/home/dashboard']);
             }
             if($this->_studentModel->stream_code < Stream::STREAM_3CODE){
-                \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId, $this->_studentModel->stream_code, $this->_studentModel->block_code);
+                \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId, $this->_studentModel->stream_code, $this->_studentModel->block_code , $this->_studentModel->academic_year_code);
             }
             
             if($this->_studentModel->stream_code >= Stream::STREAM_3CODE){
