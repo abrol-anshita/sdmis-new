@@ -20,7 +20,7 @@ $genderList = common\models\StudyCenter::getGenderForList();
         <div class="is__preference__list-view">
             <div class="is__preference__list-view--ls">
                 <ul>
-                    <li><?= ++$key. '. '.$value['name'] ?><span class="code"><?= $value['code'] ?>, Gender: <?= $genderList[$value['gender_for']] ?>, Science Available: <?= $value['is_science'] == 'N' ? 'No' : 'Yes' ?></span></li>
+                    <li><?= ++$key. '. '.$value['name'] ?><span class="code"><?= $value['code'] ?>, Gender: <?= !empty($genderList[$value['gender_for']]) ? $genderList[$value['gender_for']] : 'BOTH' ?>, Science Available: <?= $value['is_science'] == 'N' ? 'No' : 'Yes' ?></span></li>
                     <li><?= $value['seats_available'] ?></li>
                     <?php $vacantSeats = $value['seats_available'] -  ($value['seats_consumed'] + $value['preference1']); ?>
                     <li><?= $vacantSeats > 0 ? $vacantSeats : 0 ?></li>
