@@ -137,7 +137,7 @@ class StudentStudyCenter extends BaseStudentStudyCenter
         
         foreach ($model as $key => $value) {
             $studyCenterSeat = \common\models\StudyCenterSeat::findByStudyCenterId($value['study_center_id'], [
-                'blockCode' => $studentModel['block_code'],
+                'blockCode' => $studentModel['block_code'], 
                 'academicYearCode' => $studentModel['academic_year_code']
             ]);
             
