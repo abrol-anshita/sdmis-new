@@ -51,6 +51,9 @@ class UserConnection extends BaseUserConnection
             $modelAQ->andWhere($tableName . '.exam_center_code IS NULL');
         }
 
+        if (isset($params['studyCenterId'])) {
+            $modelAQ->andWhere($tableName . '.study_center_id =:studyCenterId', [':studyCenterId' => $params['studyCenterId']]);
+        }
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -73,5 +76,10 @@ class UserConnection extends BaseUserConnection
     public static function findByUserId($userId, $params=[])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['userId' => $userId], $params));
+    }
+    
+    public static function findByStudyCenterId($studyCenterId, $params=[])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studyCenterId' => $studyCenterId], $params));
     }
 }

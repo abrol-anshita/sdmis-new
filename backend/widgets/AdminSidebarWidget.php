@@ -1000,6 +1000,18 @@ class AdminSidebarWidget extends Widget
                     ]
                 ]
             ],
+            'study-center' => [
+                'icon' => 'fa fa-snowflake-o',
+                'url' => 'javascript:void(0);',
+                'name' => 'Study Center Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/study-center/index']),
+                        'name' => 'Summary',
+                    ],
+                ]
+            ],
              'report' => [
                 'icon' => 'fa fa-bar-chart',
                 'url' => 'javascript:void()',

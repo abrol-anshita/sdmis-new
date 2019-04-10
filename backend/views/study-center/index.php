@@ -38,9 +38,11 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                     <div class="section-head--title"><?= $this->title; ?></div>
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
+                                        <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) : ?>
                                         <div class="section-head__optionSets--addButton">
                                             <a class="" href="<?= yii\helpers\Url::toRoute(['study-center/save']) ?>"><i class="fa fa-plus"></i> New</a>
                                         </div>
+                                         <?php endif; ?>
 <!--                                        <div class="section-head__optionSets--addButton">
                                             <a class="" href="<?= yii\helpers\Url::toRoute(['study-center/import']) ?>">Import</a>
                                         </div>-->
@@ -73,6 +75,7 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                                 'label' => 'Status',
                                                 'format' => 'raw',
                                                 'filter' => false,
+                                                 'visible' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() ,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     if ($model->is_active) {
@@ -82,12 +85,29 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                                         return Html::a("<span class='badge badge-danger'><span class='title'>Inactive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive','data-guid' => $model->guid]);
                                                     }
                                                 },
-                                            ],    
+                                            ],
+                                            [
+                                                'attribute' => 'is_active',
+                                                'label' => 'Status',
+                                                'format' => 'raw',
+                                                'filter' => false,
+                                                'visible' => Yii::$app->user->hasMakerRole() ,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    if ($model->is_active) {
+                                                        return "<span class='badge badge-success' ><span class='title'>Active</span> <i class='fa fa-spin fa-spinner spinner'></i></span>";
+                                                    }
+                                                    else {
+                                                        return "<span class='badge badge-danger'><span class='title'>Inactive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>";
+                                                    }
+                                                },
+                                            ],  
                                             [
                                                 'attribute' => 'seat',
                                                 'header' => 'Seat Details',
                                                 'format' => 'raw',
                                                 'filter' => false,
+                                                'visible' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() ,
                                                 'value' => function ($model) {
                                                     if ($model->id) {
                                                         return Html::a("<span class='badge badge-info'><span class='title'>Seat Detail</span></span>", [yii\helpers\Url::toRoute(['study-center-seat/index', 'studyCenterId' => $model->id])], ['class' => 'FeeDetail', 'title' => 'Seat Detail', 'target' => '_blank']);
@@ -182,7 +202,8 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                             [
                                                 'header' => 'ACTION',
                                                 'class' => 'yii\grid\ActionColumn',
-                                                'template' => '{update}{delete}{logs}',
+                                                'template' => '{update}{delete}{logs}{password}',
+                                                'visible' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() ,
                                                 'buttons' => [
                                                     'update' => function ($url, $model, $key) {
                                                         return Html::a('<i class="fa fa-pencil"></i>', Url::toRoute(['study-center/save', 'guid' => $model->guid]), [
@@ -213,7 +234,31 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                                             'class' => 'scrolling__element'
                                                         ]
                                                     ],
+                                                            
+                                                    [
+                                                'header' => 'ACTION',
+                                                'class' => 'yii\grid\ActionColumn',
+                                                'template' => '{password}',
+                                                'visible' => Yii::$app->user->hasMakerRole() ,
+                                                'buttons' => [
+                                                    'password' => function ($url, $model, $key) {
+                                                        return Html::a('<i class="fa fa-key"></i>', yii\helpers\Url::toRoute(['study-center/change-password', 'guid' => $model->guid]), [
+                                                            'title' => Yii::t('yii', 'Change Password'),
+                                                        ]);
+                                                    },
+                                                        ],
+                                                        'headerOptions' => [
+                                                            'width' => '15%',
+                                                            'class' => 'scrolling__element head'
+                                                        ],
+                                                        'contentOptions' => [
+                                                            'class' => 'scrolling__element'
+                                                        ]
+                                                    ],
                                                 ],
+                                                            
+                                                
+                                                
                                     ]);
 
                                     $gridView->end();

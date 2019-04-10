@@ -58,6 +58,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
             ?>
 
         </li>
+         <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) : ?>
         <li>
 
             <?=
@@ -69,6 +70,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
             ?>
 
         </li>
+        <?php endif; ?>
         <li>
 
             <?=

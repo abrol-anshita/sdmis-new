@@ -16,9 +16,25 @@ use backend\controllers\AdminController;
 class StudyCenterController extends AdminController
 {
 
+    protected $regionalCode = NULL;
+    public function beforeAction($action)
+    {
+        if (Yii::$app->user->hasMakerRole()){
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+
+            $this->regionalCode = $userConnectionModel['regional_code'];
+        }
+       
+        return parent::beforeAction($action);
+    }
+    
     public function actionIndex()
     {
         $searchModel = new \common\models\StudyCenterSearch;
+        $searchModel->regional_center_code = $this->regionalCode;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('index', [
                     'searchModel' => $searchModel,
@@ -32,6 +48,9 @@ class StudyCenterController extends AdminController
      */
     public function actionImport()
     {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasStudyCenterAccrediationRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         ini_set("memory_limit", "-1");
         set_time_limit(0);
         $results = [];
@@ -50,6 +69,9 @@ class StudyCenterController extends AdminController
 
     public function actionSave($guid = NULL)
     {
+        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
         if ($guid !== NULL) {
             $model = $this->findByModel($guid);
             $model->modified_by = Yii::$app->user->id;
@@ -402,6 +424,47 @@ class StudyCenterController extends AdminController
         return $this->render('status_log', [
                     'searchModel' => $searchModel,
                     'dataProvider' => $dataProvider
+        ]);
+    }
+    
+    public function actionChangePassword($guid)
+    {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasMakerRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
+        $studyCenter = $this->findByModel($guid);
+        if (empty($studyCenter)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        
+        $userConnectionModel = \common\models\UserConnection::findByStudyCenterId($studyCenter->id, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        if (empty($userConnectionModel)) {
+             throw new \components\exceptions\AppException("Oops! You trying to access user model doesn't exist.");
+        }
+        
+        $userModel = \common\models\User::findById( $userConnectionModel->user_id, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        if ($userModel === NULL) {
+            throw new \components\exceptions\AppException("Oops! You trying to access user model doesn't exist.");
+        }
+        
+        $model = new \backend\models\StudyCenterChangePassword();
+        if (Yii::$app->request->isPost) {
+            $model->load(Yii::$app->request->post());
+            if ($model->validate()) {
+                $userModel->setPassword($model->new_password);
+                if($userModel->save()){
+                    Yii::$app->session->setFlash('success', 'Password has been changed successfully.');
+                }else{
+                    Yii::$app->session->setFlash('error', \yii\helpers\Html::errorSummary($model, ['header' => '']));
+                }
+              
+                return $this->redirect(['index']);
+            }
+        }
+        return $this->render('change_password', [
+                    'model' => $model,
+                    'guid' => $guid
         ]);
     }
 }

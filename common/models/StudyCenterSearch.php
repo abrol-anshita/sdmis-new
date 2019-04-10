@@ -79,7 +79,7 @@ class StudyCenterSearch extends StudyCenter
             'country_code' => $this->country_code,
             'state_code' => $this->state_code,
             'district_code' => $this->district_code,
-            'regional_center_code' => $this->regional_center_code,
+            //'regional_center_code' => $this->regional_center_code,
             'is_science' => $this->is_science,
             'study_center_type' => $this->study_center_type,
             'category' => $this->category,
@@ -96,6 +96,15 @@ class StudyCenterSearch extends StudyCenter
             ['like', 'study_center.town_name', $this->search]
         ]);
         
+        if (Yii::$app->user->hasMakerRole()) {
+            $query->andWhere('study_center.regional_center_code =:regionalCode AND study_center.regional_center_code IS NOT NULL', [':regionalCode' => $this->regional_center_code]);
+        }
+       
+        if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() && Yii::$app->user->hasStudyCenterAccrediationRole()) {
+            if (!empty($this->regional_code)) {
+                $query->andWhere('study_center.regional_center_code =:regionalCode', [':regionalCode' => $this->regional_center_code]);
+            }
+        }
        
         return $dataProvider;
     }
