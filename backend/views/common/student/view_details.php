@@ -139,7 +139,7 @@ $this->registerJs('CropController.crop();');
                     <a href="javascript:void(0);" class="button yellow small pull-right markTOC" data-guid='<?= $model->guid ?>'> Mark TOC</a>
                 </div>
             <?php endif; ?>
-            <?php if (!\Yii::$app->user->hasStudyCenterRole() && !\Yii::$app->user->hasTocManagerRole() && !\Yii::$app->user->hasNodalCenterRole()): ?>
+            <?php if (!\Yii::$app->user->hasStudyCenterRole() && !\Yii::$app->user->hasTocManagerRole() && !\Yii::$app->user->hasNodalCenterRole() && !\Yii::$app->user->hasStudentEserviceApproverRole()): ?>
                 <div class="btn-group">
                     <button type="button" class="btn btn-primary">Action</button>
                     <button type="button" class="btn btn-primary blue dropdown-toggle" data-toggle="dropdown">

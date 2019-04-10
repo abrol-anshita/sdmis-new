@@ -102,7 +102,11 @@ class StudentEserviceController extends AdminController
             throw new \components\exceptions\AppException("Eservice reject request reason can not be empty.");
         }
         
-        if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandCheckerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceVerifierRole()) {
+        if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasOnDemandMakerRole() 
+                && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole()
+                && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandCheckerRole() 
+                && !Yii::$app->user->hasStudentEserviceMakerRole() 
+                && !Yii::$app->user->hasStudentEserviceVerifierRole()  && !Yii::$app->user->hasStudentEserviceApproverRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 
@@ -186,7 +190,9 @@ class StudentEserviceController extends AdminController
             throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
         }
 
-        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasStudentEserviceMakerRole()) {
+        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() 
+                && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasStudentEserviceMakerRole()
+                && !Yii::$app->user->hasStudentEserviceApproverRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 
@@ -242,7 +248,11 @@ class StudentEserviceController extends AdminController
             throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
         }
 
-        if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandCheckerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceVerifierRole()) {
+        if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasOnDemandMakerRole()
+                && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole()
+                && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandCheckerRole()
+                && !Yii::$app->user->hasStudentEserviceMakerRole() 
+                && !Yii::$app->user->hasStudentEserviceVerifierRole && !Yii::$app->user->hasStudentEserviceApproverRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 

@@ -56,7 +56,7 @@ class StudentController extends \backend\controllers\AdminController
             $allowActions[] = 'send-message';
         }
         
-        if (Yii::$app->user->hasStudentEserviceMakerRole() || Yii::$app->user->hasStudentEserviceVerifierRole()) {
+        if (Yii::$app->user->hasStudentEserviceMakerRole() || Yii::$app->user->hasStudentEserviceVerifierRole() || Yii::$app->user->hasStudentEserviceApproverRole()) {
             $allowActions = ['view-details'];
         }
         
