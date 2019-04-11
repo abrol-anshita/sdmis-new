@@ -40,6 +40,9 @@ class ObeStudentSearch extends ObeStudent
     public $from_date;
     public $to_date;
     public $nodal_center;
+    public $approved;
+    public $pay_status;
+    
     /**
      * @inheritdoc
      */
@@ -98,7 +101,10 @@ class ObeStudentSearch extends ObeStudent
         ]);
         
         if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasNodalCenterRole()) {
-            $query->andFilterWhere(['obe_student.pay_status' => Student::PAY_STATUS_PAID]);
+            if(!empty($this->pay_status)){
+                $query->andFilterWhere(['obe_student.pay_status' => $this->pay_status]);
+            }
+            
             $query->andFilterWhere(['obe_student.study_center_id' => $this->study_center_id]);
 
             if ($this->approved) {
