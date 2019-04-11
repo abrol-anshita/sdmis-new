@@ -24,6 +24,8 @@ use Yii;
  * @property int $social_class_id
  * @property int $religion_id
  * @property string $previous_qualification
+ * @property int $pay_status
+ * @property int $application_status
  * @property int $is_active
  * @property int $is_deleted
  * @property int $modified_by
@@ -38,6 +40,8 @@ use Yii;
  * @property ListType $religion
  * @property ListType $socialClass
  * @property StudyCenter $studyCenter
+ * @property ObeStudentAddress[] $obeStudentAddresses
+ * @property ObeStudentSubject[] $obeStudentSubjects
  */
 class ObeStudent extends \yii\db\ActiveRecord
 {
@@ -56,7 +60,7 @@ class ObeStudent extends \yii\db\ActiveRecord
     {
         return [
             [['guid', 'academic_year_code', 'level', 'regional_code', 'study_center_id', 'enrollment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'gender', 'modified_by', 'created_by'], 'required'],
-            [['academic_year_code', 'regional_code', 'study_center_id', 'aadhaar_number', 'social_class_id', 'religion_id', 'is_active', 'is_deleted', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
+            [['academic_year_code', 'regional_code', 'study_center_id', 'aadhaar_number', 'social_class_id', 'religion_id', 'pay_status', 'application_status', 'is_active', 'is_deleted', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
             [['date_of_birth'], 'safe'],
             [['gender'], 'string'],
             [['guid'], 'string', 'max' => 40],
@@ -98,6 +102,8 @@ class ObeStudent extends \yii\db\ActiveRecord
             'social_class_id' => Yii::t('app', 'Social Class ID'),
             'religion_id' => Yii::t('app', 'Religion ID'),
             'previous_qualification' => Yii::t('app', 'Previous Qualification'),
+            'pay_status' => Yii::t('app', 'Pay Status'),
+            'application_status' => Yii::t('app', 'Application Status'),
             'is_active' => Yii::t('app', 'Is Active'),
             'is_deleted' => Yii::t('app', 'Is Deleted'),
             'modified_by' => Yii::t('app', 'Modified By'),
@@ -161,5 +167,21 @@ class ObeStudent extends \yii\db\ActiveRecord
     public function getStudyCenter()
     {
         return $this->hasOne(StudyCenter::className(), ['id' => 'study_center_id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getObeStudentAddresses()
+    {
+        return $this->hasMany(ObeStudentAddress::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getObeStudentSubjects()
+    {
+        return $this->hasMany(ObeStudentSubject::className(), ['student_id' => 'id']);
     }
 }
