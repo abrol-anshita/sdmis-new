@@ -16,6 +16,7 @@ use common\models\StudyCenter;
 class ObeController extends \backend\controllers\AdminController
 {
     public $studyCenterId;
+    public $approved;
 
     public function beforeAction($action)
     {
