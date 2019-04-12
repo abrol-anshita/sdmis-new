@@ -14,6 +14,7 @@ class Course extends BaseCourse
 {
     const SECONDARY = 2;
     const SENIOR_SECONDARY = 3;
+    const CATEGORY_OBE = 2;
 
     /**
      * @inheritdoc
@@ -51,6 +52,10 @@ class Course extends BaseCourse
         if (isset($params['guid'])) {
             $modelAQ->andWhere($tableName.'.guid =:guid', [':guid' => $params['guid']]);
         }
+        
+        if (isset($params['category'])) {
+            $modelAQ->andWhere($tableName.'.category =:category', [':category' => $params['category']]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -70,6 +75,21 @@ class Course extends BaseCourse
         $courses = self::findByParams([
             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
             'status' => caching\ModelCache::IS_ACTIVE_YES,
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ]);
+        
+        $course = [];
+        foreach($courses as $list) {
+            $course[$list['code']] = $list['name'];
+        }
+        
+        return $course;
+    }
+    
+    public static function getObeCourseDropdown($params = [])
+    {
+        $courses = self::findByParams([
+            'category' => self::CATEGORY_OBE,
             'resultCount' => caching\ModelCache::RETURN_ALL
         ]);
         

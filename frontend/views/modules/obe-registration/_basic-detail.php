@@ -52,6 +52,7 @@ $form = ActiveForm::begin([
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_JAIL ? ' under JAIL inmates registration programme' : '' ?>
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_SPQEM ? ' under SPQEM registration programme' : '' ?>
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_ITI ? ' under ITI registration programme' : '' ?>
+                <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_OBE ? ' under OBE registration programme' : '' ?>
                 | <?= Course::getNameByCode($courseCode) ?>
             </div>
             <?= $this->render('/layouts/partials/flash-message.php') ?>
@@ -471,6 +472,15 @@ $form = ActiveForm::begin([
                                                     </div>
                                                     <?= $form->field($model, 'is_self_certificate')->hiddenInput()->label(false); ?>
                                                 </div>
+                                            </div>
+                                            <div class="col-12 col-md-6">
+                                                <?=
+                                                        $form->field($model, 'study_medium', [
+                                                            'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                        ->dropDownList(\common\models\CourseMedium::getMediumDropdown($model->course_code), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Study Medium'])
+                                                        ->label('<span class="is__form__label--title">Medium of Study</span>');
+                                                ?>
                                             </div>
                                         </div>
                                     </div>

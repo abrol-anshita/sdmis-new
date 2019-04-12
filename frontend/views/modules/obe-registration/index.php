@@ -38,6 +38,7 @@ $form = ActiveForm::begin([
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_JAIL ? ' under JAIL inmates registration programme' : '' ?>
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_SPQEM ? ' under SPQEM registration programme' : '' ?>
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_ITI ? ' under ITI registration programme' : '' ?>
+                <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_OBE ? ' under OBE registration programme' : '' ?>
             </div>
             <div class="is__accordion">
                 <div id="accordion">
@@ -112,8 +113,8 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'course_code', [
                                                         'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList(\common\models\Course::getCourseDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Course']
-                                                    )->label('<span class="is__form__label--title">Course Applying For</span>');
+                                                    ->dropDownList(\common\models\Course::getObeCourseDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Level']
+                                                    )->label('<span class="is__form__label--title">Level Applying For</span>');
                                             ?>
                                         </div>
                                         <?php if ($model->is_special_category == Student::SPECIAL_CATEGORY_NEPIA) { ?>

@@ -30,21 +30,6 @@ $isExistingLearner = !Yii::$app->student->isGuest && Yii::$app->student->identit
             </a>
         </li>
         <?php
-        $optionalClass = '';
-        if (!empty($optionalDetail)) {
-            $optionalClass = 'selected';
-        } elseif (!Yii::$app->student->isGuest && Yii::$app->student->identity->form_step >= 2) {
-            $optionalClass = 'completed';
-        }
-        ?>
-        <li class="<?= $optionalClass; ?> <?= $isExistingLearner == true ? 'd-none' : ''?>">
-            <a>
-                <span class="is__steps--icon"><i class="fa fa-columns"></i></span>
-                <span class="is__steps--title">Optional Details</span>
-                <span class="is__steps--abbr">OD</span>
-            </a>
-        </li>
-        <?php
         $subjectClass = '';
         if (!empty($subject)) {
             $subjectClass = 'selected';

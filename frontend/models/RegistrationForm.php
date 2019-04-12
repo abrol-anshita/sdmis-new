@@ -195,6 +195,8 @@ class RegistrationForm extends \yii\base\Model
     const SCENARIO_SIXTH_STEP = 'sixthStep';
     const SCENARIO_DOCUMENT_UPLOAD = 'documentUpload';
     const SCENARIO_EXAM_REGISTRATION = 'examRegistration';
+    const SCENARIO_OBE_REGISTRATION = 'obeRegistration';
+    const SCENARIO_OBE_SUBJECT = 'obeSubjact';
 
     public function rules()
     {
@@ -263,6 +265,9 @@ class RegistrationForm extends \yii\base\Model
             [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender',
             'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code',
             'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
+            [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender',
+            'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code',
+            'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code'], 'required', 'on' => self::SCENARIO_OBE_REGISTRATION],
             ['is_self_certificate', 'required', 'when' => function ($model) {
                     return $model->previous_qualification == 122;
                 }, 'whenClient' => "function (attribute, value) {
@@ -297,6 +302,8 @@ class RegistrationForm extends \yii\base\Model
             [['permanent_telephone_no', 'correspondence_telephone_no'], 'match', 'pattern' => '/^\d{5,8}$/'],
             [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'previous_qualification_status', 'part_admission',
             'email_verified', 'mobile_verified', 'declaration'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
+                        
+            [['category', 'previous_qualification', 'email_verified', 'mobile_verified', 'declaration', 'study_medium'], 'required', 'on' => self::SCENARIO_OBE_REGISTRATION],
 //            [['photo', 'identity_document', 'signature', 'x_certificate'], 'required', 'on' => self::SCENARIO_DOCUMENT_UPLOAD],
             [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'previous_qualification_status'], 'integer'],
             [['category_certificate', 'disability_certificate', 'ex_serviceman_certificate', 'photo', 'identity_document',
@@ -505,6 +512,8 @@ class RegistrationForm extends \yii\base\Model
             , 'previous_theory1', 'previous_theory2', 'previous_theory3', 'previous_theory4', 'previous_theory5', 'previous_theory6', 'previous_theory7',
             'previous_practical1', 'previous_practical2', 'previous_practical3', 'previous_practical4', 'previous_practical5', 'previous_practical6', 'previous_practical7',
             'ss_group_aa', 'ss_group_ab', 'ss_group_b', 'ss_group_c', 'ss_group_d', 'ss_group_e', 'ss_group_f', 'ss_pilot', 'ondemand_subject', 'itl_language', 'itl_subject'];
+        
+        $scenarios[self::SCENARIO_OBE_SUBJECT] = ['is_toc', 'not_stream_one', 'course_code', 'subjects'];
 
         $scenarios[self::SCENARIO_FIFTH_STEP] = ['exam_center_country', 'exam_center_state', 'exam_center_district', 'exam_center'];
 
@@ -517,7 +526,13 @@ class RegistrationForm extends \yii\base\Model
             'isOtherCertiUpload', 'isXCertiUpload', 'isPrevMarksheetUpload'];
 
         $scenarios[self::SCENARIO_EXAM_REGISTRATION] = ['enrolment_no'];
-
+        
+        $scenarios[self::SCENARIO_OBE_REGISTRATION] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
+            'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
+            'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
+            'category', 'previous_qualification', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
+            'guardian_name', 'is_self_certificate', 'declaration', 'form_step', 'enrolment_no', 'study_medium'];
+        
         return $scenarios;
     }
 

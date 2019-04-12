@@ -197,22 +197,14 @@ class ObeRegistrationController extends AppController
             $model->scenario = RegistrationForm::SCENARIO_EXISTING_LEARNER;
         }
         else {
-            $model->scenario = RegistrationForm::SCENARIO_SECOND_STEP;
+            $model->scenario = RegistrationForm::SCENARIO_OBE_REGISTRATION;
         }
         $model->form_step = !Yii::$app->student->isGuest ? $this->_studentModel->form_step : 0;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             if ($model->validate() && $model->validateBasicDetail()) {
                 $model->postBasicDetails();
-                if (!Yii::$app->student->isGuest 
-                        && Yii::$app->student->identity->pay_status == Student::PAY_STATUS_PAID 
-                        && Student::isAppliedForChange(Yii::$app->student->identity->id)) {
-                    return $this->redirect(['review']);
-                }
-                if ($model->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
-                    return $this->redirect(['exam-center']);
-                }
-                return $this->redirect(['optional-detail']);
+                return $this->redirect(['subject']);
             }
             $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
         }
@@ -221,14 +213,11 @@ class ObeRegistrationController extends AppController
     
     public function actionSubject()
     {
-        if ($this->_studentModel->form_step < 2) {
-            return $this->redirect(['optional-detail']);
-        }
         $StudentGuid = $this->_studentModel->guid;
         if (empty($StudentGuid)) {
             return $this->redirect(['optional-detail']);
         }
-        $model = new \frontend\models\ObeRegistrationForm;
+        $model = new \frontend\models\RegistrationForm;
         if (!empty($StudentGuid)) {
             $model->loadSubjectDetail($StudentGuid);
         }
@@ -238,7 +227,8 @@ class ObeRegistrationController extends AppController
         else {
             $model->not_stream_one = 0;
         }
-        $model->scenario = RegistrationForm::SCENARIO_FOURTH_STEP;
+        $model->scenario = RegistrationForm::SCENARIO_OBE_SUBJECT;
+        $model->is_toc = 0;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             $model->previous_marksheet = UploadedFile::getInstance($model, 'previous_marksheet');
@@ -545,6 +535,200 @@ class ObeRegistrationController extends AppController
             return [
                 'status' => 0,
                 'message' => 'Oops!! can\'t sent OTP right now. Please try after sometimes'
+            ];
+        }
+    }
+    
+    public function actionAddStudent()
+    {
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+            if (empty($postData)) {
+                throw new \components\exceptions\AppException('Invalid Args !!');
+            }
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            $result = Student::registerStudent($postData);
+            if ($result == 0) {
+                return [
+                    'status' => $result,
+                    'message' => 'Something Went wrong while saving the data'
+                ];
+            }
+            if ($result == 1) {
+                return [
+                    'status' => $result,
+                    'message' => 'This email is already registered. Please register by using a different email address'
+                ];
+            }
+            if ($result == 2) {
+                return [
+                    'status' => $result,
+                    'message' => ''
+                ];
+            }
+
+            if ($result == 3) {
+                return [
+                    'status' => $result,
+                    'message' => 'Student Unique check failed. There is already a student exists with same Name, Father\'s Name, Mother\'s Name, Date of birth and Gender.'
+                ];
+            }
+        }
+    }
+    
+    public function actionGetPincode()
+    {
+        if (Yii::$app->request->isAjax) {
+            $postParams = Yii::$app->request->post();
+            if (empty($postParams['stateCode'])) {
+                throw new \components\exceptions\AppException('Invalid Args !!');
+            }
+            $stateModel = \common\models\location\State::findByCode($postParams['stateCode']);
+            if (!empty($stateModel)) {
+                return $stateModel['pincode'];
+            }
+            return '';
+        }
+    }
+    
+    public function actionGetStudyCenter()
+    {
+        if (Yii::$app->request->isAjax) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            $postData = Yii::$app->request->post();
+            if (empty($postData) && empty($postData['district'])) {
+                throw new \components\exceptions\AppException('Invalid Args supplied !!');
+            }
+            $studyCenters = \common\models\StudyCenter::findByDistrictCode($postData['district']);
+            if (!empty($studyCenters)) {
+                return [
+                    'status' => 1,
+                    'studyCenterlist' => $this->renderPartial('partials/_study_center_list', ['studyCenters' => $studyCenters])
+                ];
+            }
+            return [
+                'status' => 0,
+                'message' => 'No study centers found for this district'
+            ];
+        }
+    }
+    
+    public function actionSubmitStudyCenter()
+    {
+        if (Yii::$app->request->isAjax) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            $postData = Yii::$app->request->post();
+            if (empty($postData) && empty($postData['code']) && empty($postData['pref'])) {
+                throw new \components\exceptions\AppException('Invalid Args supplied !!');
+            }
+            $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId($this->studentId, [
+                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                        'studyCenterId' => $postData['code']
+            ]);
+            $studyCenterSeat = \common\models\StudyCenterSeat::find()->where([
+                        'study_center_id' => $postData['code'],
+                        'stream_code' => $this->_studentModel->stream_code,
+                        'block_code' => $this->_studentModel->block_code
+                    ])->one();
+            if (empty($studyCenterSeat)) {
+                return [
+                    'status' => 0,
+                    'message' => 'No Seats are available in this Study Center !!'
+                ];
+            }
+            $newPreference = 0;
+            if (!empty($studentStudyCenter)) {
+                $studentStudyCenter->perference = $postData['pref'];
+                $newPreference = 0;
+            }
+            else {
+                $studentStudyCenter = new \common\models\StudentStudyCenter;
+                $studentStudyCenter->student_id = $this->studentId;
+                $studentStudyCenter->study_center_id = $postData['code'];
+                $studentStudyCenter->perference = $postData['pref'];
+                $newPreference = 1;
+            }
+            if ($newPreference == 1) {
+                $count = \common\models\StudentStudyCenter::findByStudentId($this->studentId, [
+                            'countOnly' => true,
+                ]);
+                if ($count == 3) {
+                    return [
+                        'status' => 0,
+                        'message' => 'You can apply in maximum of 3 Study Centers!!'
+                    ];
+                }
+            }
+            if ($studentStudyCenter->save()) {
+                return [
+                    'status' => 1,
+                    'message' => 'Preference saved successfully'
+                ];
+            }
+            return [
+                'status' => 0,
+                'message' => 'Something went wrong while saving the preference !!'
+            ];
+        }
+    }
+
+    public function actionRemoveStudyCenter()
+    {
+        if (Yii::$app->request->isAjax) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            $postData = Yii::$app->request->post();
+            if (empty($postData) && empty($postData['code']) && empty($postData['pref'])) {
+                throw new \components\exceptions\AppException('Invalid Args supplied !!');
+            }
+            $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId($this->studentId, [
+                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                        'studyCenterId' => $postData['code']
+            ]);
+            if (!empty($studentStudyCenter)) {
+                if ($studentStudyCenter->delete()) {
+                    return [
+                        'status' => 1,
+                        'message' => 'Preference deleted successfully'
+                    ];
+                }
+            }
+            return [
+                'status' => 0,
+                'message' => 'Something went wrong while deleting the preference !!'
+            ];
+        }
+    }
+
+    public function actionCheckStudyCenterStatus()
+    {
+        if (Yii::$app->request->isAjax) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            $postData = Yii::$app->request->post();
+            $totalStudyCenter = $postData['totalAi'];
+            $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId($this->studentId, [
+                        'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+            ]);
+            if (empty($studentStudyCenter)) {
+                return [
+                    'status' => 0,
+                    'message' => 'Please select all 3 preferences'
+                ];
+            }
+            if ($totalStudyCenter >= 3 && count($studentStudyCenter) < 3) {
+                return [
+                    'status' => 0,
+                    'message' => 'Please select all 3 preferences'
+                ];
+            }
+
+            if ($totalStudyCenter < 3 && count($studentStudyCenter) != $totalStudyCenter) {
+                return [
+                    'status' => 0,
+                    'message' => 'Please select all the preferences'
+                ];
+            }
+            return [
+                'status' => 1
             ];
         }
     }

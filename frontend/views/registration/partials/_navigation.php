@@ -118,6 +118,18 @@ use common\models\Student;
                                                 </li> 
                                             </ul>
                                         </li>  
+                                        <li class="dropdown">
+                                            <a href="javascript:;"> 
+                                                OBE Registrations
+                                            </a>
+                                            <ul class="sub-sub-menu">
+                                                <li>
+                                                    <a href="<?= Url::toRoute(['modules/obe-registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_OBE])?>"> 
+                                                        Apply for OBE Registration
+                                                    </a>
+                                                </li> 
+                                            </ul>
+                                        </li>  
                                     </ul>
                                 </li>
                             <?php endif;?> 
