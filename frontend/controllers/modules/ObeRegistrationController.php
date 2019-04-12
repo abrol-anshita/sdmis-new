@@ -270,11 +270,7 @@ class ObeRegistrationController extends AppController
     public function actionDocumentUpload()
     {
         if ($this->_studentModel->form_step < 4) {
-            return $this->redirect(['resolve']);
-        }
-
-        if ($this->_studentModel->existing_learner == 1) {
-            return $this->redirect(['exam-center']);
+            return $this->redirect(['study-center']);
         }
 
         $model = new \frontend\models\RegistrationForm;
