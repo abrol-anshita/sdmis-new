@@ -57,7 +57,7 @@ $form = ActiveForm::begin([
             $form->field($model, 'academic_year_code', [
                 'template' => "{label}\n{input}\n{hint}\n{error}",
             ])
-            ->dropDownList(common\models\AcademicYear::getAcademicYearDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+            ->dropDownList(common\models\AcademicYear::getAcademicYearDropdown(['disallowStatus' => true]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
             )->label('Academic Year');
         ?>
     </div>
@@ -190,6 +190,7 @@ $form = ActiveForm::begin([
         ?>
     </div>
 </div>
+<?php if(!empty($model->academic_year_code) && $model->academic_year_code >= date('Y')): ?>
 <div class="row">
     
     <div class="col-md-12 col-sm-12 col-xs-12">
@@ -213,4 +214,5 @@ $form = ActiveForm::begin([
         </div>
     </div>
 </div>
+<?php endif; ?>
 <?php ActiveForm::end(); ?>
