@@ -117,14 +117,15 @@ use common\models\Student;
                                                     </a>
                                                 </li> 
                                             </ul>
-                                        </li>  
+                                        </li>
+                                        <?php $obeBlockCode = \common\models\Block::getActiveBlock(Stream::STREAM_5CODE);?>
                                         <li class="dropdown">
                                             <a href="javascript:;"> 
                                                 OBE Registrations
                                             </a>
                                             <ul class="sub-sub-menu">
                                                 <li>
-                                                    <a href="<?= Url::toRoute(['modules/obe-registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_OBE])?>"> 
+                                                    <a href="<?= Url::toRoute(['modules/obe-registration/index', 'stream_code' => Stream::STREAM_5CODE, 'block_code' => $obeBlockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_OBE])?>"> 
                                                         Apply for OBE Registration
                                                     </a>
                                                 </li> 

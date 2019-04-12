@@ -14,12 +14,12 @@ $courseGroups = CourseGroup::getCourseGroupDropDown($studentModel->course_code);
 $yesNo = frontend\models\RegistrationForm::getYesNO();
 $courseList = \common\models\Subject::getSubjectDropdown($studentModel->course_code);
 $itiLabel = '';
-if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI){
+if ($studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI) {
     $itiLabel = 'ITI';
     unset($yesNo[0]);
     $courseList = \common\models\Subject::getSubjectDropdown($studentModel->course_code, [
-        'tradeId' => $studentModel->trade_id,
-        'isItiToc' => 1
+                'tradeId' => $studentModel->trade_id,
+                'isItiToc' => 1
     ]);
 }
 ?>
@@ -78,7 +78,7 @@ $form = ActiveForm::begin([
                                     </div>
                                     <div id="iti-admission" data-itiadmission="<?= $studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI ? 1 : 0 ?>"> 
                                     </div>
-                                    <?php if ($studentModel->stream_code < Stream::STREAM_3CODE && $studentModel->is_special_category !== Student::SPECIAL_CATEGORY_ITI) { ?>
+                                    <?php if ($studentModel->stream_code == Stream::STREAM_5CODE && $studentModel->is_special_category == Student::SPECIAL_CATEGORY_OBE) { ?>
                                         <div class="row">
                                             <?php
                                             if (!empty($courseGroups)) {
@@ -103,9 +103,9 @@ $form = ActiveForm::begin([
                                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                                         'labelOptions' => ['class' => 'is__form__label ']])
                                                                     ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown($CourseGroupId, [
-                                                                        'courseCode' => $studentModel->course_code,
-                                                                        'isPilot' => $studentModel->persuing_pilot_licence
-                                                                    ]), $htmlParams)
+                                                                                'courseCode' => $studentModel->course_code,
+                                                                                'isPilot' => $studentModel->persuing_pilot_licence
+                                                                            ]), $htmlParams)
                                                                     ->label('<span class="is__form__label--title">' . $courseGroup['name'] . ' - Maximum Subjects ' . $courseGroup['maxLimit'] . '</span>');
                                                             ?>
                                                         </div>
@@ -114,58 +114,6 @@ $form = ActiveForm::begin([
                                                 }
                                             }
                                             ?>
-                                        </div>
-                                        <?php
-                                    }
-                                    elseif($studentModel->stream_code >= Stream::STREAM_3CODE && $studentModel->is_special_category !== Student::SPECIAL_CATEGORY_ITI) {
-                                        ?>
-                                        <?php
-                                        if ($studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
-                                            $subjects = \common\models\Subject::getExistingLearnerSubject([
-                                                        'courseCode' => $studentModel->course_code,
-                                                        'enrollmentNo' => $studentModel->enrollment_no,
-                                                        'studentId' => $studentModel->id
-                                            ]);
-                                        }
-                                        else {
-                                            $subjects = \common\models\Subject::getSubjectDropdown($studentModel->course_code, [
-                                                        'onDemand' => 1
-                                            ]);
-                                        }
-                                        ?>
-                                        <div class="row">
-                                            <div class="col-12 col-md-4">
-                                                <?=
-                                                        $form->field($model, 'ondemand_subject', [
-                                                            'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                                                            'labelOptions' => ['class' => 'is__form__label ']])
-                                                        ->dropDownList($subjects, ['class' => 'main__subject s__subject_ondemand chzn-search', 'multiple' => 'multiple'])
-                                                        ->label('<span class="is__form__label--title">Subject (Maximum Subject 7)</span>');
-                                                ?>
-                                            </div>
-                                        </div>
-                                    <?php }else{ ?>
-                                        <div class="row">
-                                            <div class="col-12 col-md-4">
-                                                <?=
-                                                        $form->field($model, 'itl_language', [
-                                                            'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                                                            'labelOptions' => ['class' => 'is__form__label ']])
-                                                        ->dropDownList(\common\models\CourseGroupSubject::getLanguageSubjects($studentModel->course_code), ['class' => 'main__subject_single chzn-search', 'prompt' => 'Select'])
-                                                        ->label('<span class="is__form__label--title">Select One Language</span>');
-                                                ?>
-                                            </div>
-                                            <div class="col-12 col-md-4">
-                                                <?=
-                                                        $form->field($model, 'itl_subject', [
-                                                            'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                                                            'labelOptions' => ['class' => 'is__form__label ']])
-                                                        ->dropDownList(\common\models\CourseGroupSubject::getLanguageSubjects($studentModel->course_code, [
-                                                            'notlanguage' => true
-                                                        ]), ['class' => 'main__subject_single chzn-search', 'prompt' => 'Select'])
-                                                        ->label('<span class="is__form__label--title">Select One Subject</span>');
-                                                ?>
-                                            </div>
                                         </div>
                                     <?php } ?>
                                 </div>	 

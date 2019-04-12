@@ -44,7 +44,7 @@ $isExistingLearner = !Yii::$app->student->isGuest && Yii::$app->student->identit
                 <span class="is__steps--abbr">SUB</span>
             </a>
         </li>
-        <?php if(!Yii::$app->student->isGuest && Yii::$app->student->identity->stream_code < 3) {?>
+        <?php if(!Yii::$app->student->isGuest && Yii::$app->student->identity->stream_code == \common\models\Stream::STREAM_5CODE) {?>
             <?php
                 $studyCenterClass = '';
                 if (!empty($studyCenter)) {
@@ -58,23 +58,6 @@ $isExistingLearner = !Yii::$app->student->isGuest && Yii::$app->student->identit
                     <span class="is__steps--icon"><i class="fa fa-bank"></i></span>
                     <span class="is__steps--title">Study Centers</span>
                     <span class="is__steps--abbr">SC</span>
-                </a>
-            </li>
-        <?php } ?>
-        <?php if(!Yii::$app->student->isGuest && Student::isOndemandEligible(Yii::$app->student->identity->id)) { ?>
-            <?php
-                $examClass = '';
-                if (!empty($examCenter)) {
-                    $examClass = 'selected';
-                } elseif (!Yii::$app->student->isGuest && Yii::$app->student->identity->form_step >= 4) {
-                    $examClass = 'completed';
-                }
-            ?>
-            <li class="<?= $examClass; ?>">
-                <a>
-                    <span class="is__steps--icon"><i class="fa fa-bank"></i></span>
-                    <span class="is__steps--title">Exam Centers</span>
-                    <span class="is__steps--abbr">EC</span>
                 </a>
             </li>
         <?php } ?>

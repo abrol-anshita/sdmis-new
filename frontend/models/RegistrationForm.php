@@ -1540,6 +1540,8 @@ class RegistrationForm extends \yii\base\Model
                 }else{
                     if ($value['course_group_id'] == 0) {
                         $data['ondemand_subject'][] = $value['subject_code'];
+                    }else{
+                        $mainSubjectList[$value['course_group_id']][] = $value['subject_code'];
                     }
                 }
             }

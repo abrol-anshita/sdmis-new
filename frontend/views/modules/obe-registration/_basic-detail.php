@@ -46,7 +46,7 @@ $form = ActiveForm::begin([
             <?= $this->render('partials/_tabs.php', ['filled_state' => $filled_state, 'basicDetail' => 1]) ?>
             <div id="consentMessage" class="is__section-head">
                 You are registering for  <?= $model->stream_code <= Stream::STREAM_2CODE ? "Stream {$model->stream_code}" : '' ?>
-                <?= $model->stream_code > Stream::STREAM_2CODE ? 'On Demand' : '' ?>
+                <?= $model->stream_code > Stream::STREAM_2CODE ? 'Stream 5' : '' ?>
                 <?= !empty($model->block_code) ? Block::getNameByCode($model->block_code) : '' ?> 
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_NEPIA ? ' under NEPIA registration programme' : '' ?>
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_JAIL ? ' under JAIL inmates registration programme' : '' ?>
@@ -172,7 +172,7 @@ $form = ActiveForm::begin([
                                             <?= $form->field($model, 'study_center_id')->hiddenInput()->label(false); ?>
                                             <?= $form->field($model, 'state_code')->hiddenInput()->label(false); ?>
                                             <?= $form->field($model, 'course_code')->hiddenInput()->label(false); ?>
-                                            <?= $form->field($model, 'existing_learner')->hiddenInput()->label(false); ?>
+                                            <?= $form->field($model, 'existing_learner')->hiddenInput(['value' => 0])->label(false); ?>
                                             <?= $form->field($model, 'enrolment_no')->hiddenInput()->label(false); ?>
                                             <?= $form->field($model, 'reference_no')->hiddenInput()->label(false); ?>
                                             <?= $form->field($model, 'identity_type')->hiddenInput()->label(false); ?>

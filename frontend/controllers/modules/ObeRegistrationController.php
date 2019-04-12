@@ -234,28 +234,15 @@ class ObeRegistrationController extends AppController
             $model->previous_marksheet = UploadedFile::getInstance($model, 'previous_marksheet');
             if ($model->validate() && $model->validateSubject($this->_studentModel)) {
                 $model->postSubjectDetail($this->studentId);
-                return $this->redirect(['resolve']);
+                return $this->redirect(['study-center']);
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
         return $this->render('_subject', ['model' => $model]);
     }
 
-    public function actionResolve()
-    {
-        if ($this->_studentModel->stream_code >= 3) {
-            return $this->redirect(['exam-center']);
-        }
-        else {
-            return $this->redirect(['study-center']);
-        }
-    }
-
     public function actionStudyCenter()
     {
-        if ($this->_studentModel->stream_code > 2) {
-            throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
-        }
         if ($this->_studentModel->form_step < 3) {
             return $this->redirect(['subject']);
         }
