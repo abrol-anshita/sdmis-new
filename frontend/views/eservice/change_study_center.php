@@ -48,10 +48,10 @@ $form = ActiveForm::begin([
                                                 $form->field($model, 'mobile_no', [
                                                     'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required',]])
-                                                ->textInput(['autofocus' => true, 'placeholder' => 'Enter Mobile No', 'class' => 'form-control is__form__field', 'value' => $mobile_no, 'readOnly' => true])
+                                                ->textInput(['autofocus' => true, 'placeholder' => 'Enter Mobile No', 'class' => 'form-control is__form__field mobile-field', 'value' => $mobile_no, 'readOnly' => true])
                                                 ->label('<label class="is__form__label">Registered Mobile No</label>');
                                             ?>
-                                             <?= $form->field($model, 'mobile_verified')->hiddenInput()->label(false); ?>
+                                             <?= $form->field($model, 'mobile_verified')->hiddenInput(['class' => 'mobile-verified'])->label(false); ?>
                                         </div>
                                          <div class="row vocalBtnAdjust">
                                                 <div class="col-12">

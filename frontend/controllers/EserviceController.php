@@ -376,6 +376,7 @@ class EserviceController extends AppController
             }
         }
         $previous_name = $this->fetchPreviousDetails($eserviceModel['id']);
+        $mobile_no = Yii::$app->student->identity->mobile_no;
         $label = "DOB Cerificate / School TC / Any Other Valid Govt ID proof";
         if(Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY 
                 && $eserviceModel['id'] != Eservice::GUARDIAN_NAME_CHANGE 
@@ -423,6 +424,7 @@ class EserviceController extends AppController
                 }
                 
             }
+            
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
         return $this->render('correction', [
@@ -430,7 +432,9 @@ class EserviceController extends AppController
                     'guid' => $guid, 
                     'title' => $eserviceModel['title'],
                     'previous_name' => $previous_name,
-                    'documentLabel' => $label
+                    'documentLabel' => $label,
+                    'mobile_no' => $mobile_no,
+                    
         ]);
     }
     
