@@ -45,6 +45,8 @@ class EserviceController extends AppController
 //        if ($streamCode == \common\models\Stream::STREAM_2CODE) {
 //            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
 //        }
+       
+        $mobileNo = Yii::$app->student->identity->mobile_no;
         $eserviceModel = $this->_validateEservice($guid, [Eservice::ADD_SUBJECT]);
         
         $model = new \common\models\Eservice;
@@ -165,7 +167,8 @@ class EserviceController extends AppController
                     'previousSubjects' => $previousSubjects,
                     'tocSubjects' => $tocSubjects,
                     'subjects' => $studentSubjects,
-                    'registeredSubjects' => $registeredSubjects
+                    'registeredSubjects' => $registeredSubjects,
+                    'mobile_no' => $mobileNo
         ]);
     }
     
@@ -1047,6 +1050,7 @@ class EserviceController extends AppController
     }
     
     public function actionChangeSubject($guid){
+        $mobileNo = Yii::$app->student->identity->mobile_no;
         $streamCode = Yii::$app->student->identity->stream_code;
         $payStatus = Yii::$app->student->identity->pay_status;
         $eserviceModel = $this->_validateEservice($guid, [Eservice::CHANGE_SUBJECT]);
@@ -1134,6 +1138,7 @@ class EserviceController extends AppController
                     'tocSubjects' => $tocSubjects,
                     'eligibleSubjects' => $eligibleSubjects,
                     'model' => $model,
+                    'mobile_no' => $mobileNo
         ]);
     }
     
@@ -1163,6 +1168,7 @@ class EserviceController extends AppController
     public function actionAddToc($guid){
 
         $streamCode = Yii::$app->student->identity->stream_code;
+        $mobileNo = Yii::$app->student->identity->mobile_no;
         $eserviceModel = $this->_validateEservice($guid, [Eservice::ADD_TOC]);
         $eserviceId = $eserviceModel['id'];
         $model = new \frontend\models\eservices\AddToc;
@@ -1284,7 +1290,8 @@ class EserviceController extends AppController
                     'tocSubjects' => $tocSubjects,
                     'model' => $model,
                     'student' => $student,
-                    'registeredSubjects' => $registeredSubjects
+                    'registeredSubjects' => $registeredSubjects,
+                    'mobile_no' => $mobileNo
         ]);
     }
     

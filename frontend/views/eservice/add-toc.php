@@ -2,7 +2,7 @@
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
-
+$this->registerJs('EserviceController.createUpdate();');
 $this->title = 'Eservice - Add TOC';
 ?>
 <?php
@@ -19,7 +19,8 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
 if (Yii::$app->student->identity->existing_learner == 1) {
     $newSubjects = \common\models\Subject::getExistingLearnerSubject([
                 'courseCode' => Yii::$app->student->identity->course_code,
-                'enrollmentNo' => Yii::$app->student->identity->enrollment_no
+                'enrollmentNo' => Yii::$app->student->identity->enrollment_no,
+                'studentId' => Yii::$app->student->identity->id
     ]);
 } else if(Yii::$app->student->identity->existing_learner == 1 && Yii::$app->student->identity->stream_code >= 3) {
     $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code, [
@@ -44,6 +45,56 @@ if($model->is_toc == 1){
             <?= $this->render('/layouts/partials/flash-message.php') ?>
             <div class="is__accordion">
                 <div id="accordion">
+                     <div class="card-header is__accordion__header" id="headingThree">
+                            <h5 class="mb-0">
+                                <button class="btn btn-link" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" aria-controls="collapseOne">
+                                    <span class="is__accordion__header--icon"><i class="fa fa-files-o"></i></span>
+                                    <span class="is__accordion__header--title"> Generate OTP</span>
+                                </button>
+                            </h5>
+                        </div>
+                          <div id="collapseThree" class="collapse show" aria-labelledby="headingThree" data-parent="#accordion">
+                            <div class="card-body">
+                                <div class="is__form white--bg">
+                                    
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <div class="is__form__sub-head">
+                                                <div class="is__form__sub-head--title">Click on Generate OTP</div>
+                                            </div>
+                                            <div class="clearfix"></div>
+                                            <div class="col-12 col-md-4">
+                                                <div class="form-group">
+                                                <?= Html::label('Registered Mobile No', 'mobile_no') ?>
+                                                <?=
+                                                    Html::textInput('mobile_no', $mobile_no,[
+                                                        'autofocus' => true, 'placeholder' => 'Enter Mobile No', 'class' => 'form-control is__form__field mobile-field',  'readOnly' => true])
+                                                    ;
+                                                ?>
+                                                 <?=
+                                                   Html::hiddenInput("mobile_verified", '0', [
+                                                        'autofocus' => false,
+                                                        'class' => 'c9n-ippt mobile-verified']);
+                                                    ?>
+                                               </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-4">
+                                            <div class="form-group">
+                                                <div class="row vocalBtnAdjust">
+                                                       <div class="col-12">
+                                                           <?= Html::button('Generate OTP', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'GenerateOTP']) ?>
+                                                           <div class="clearfix"></div> 
+                                                       </div>
+                                                </div> 
+                                            </div>
+                                        </div>  
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    <div class ="scLocation hide">
                     <div class="card">
                         <div class="card-header is__accordion__header" id="headingOne">
                             <h5 class="mb-0">
@@ -266,8 +317,10 @@ if($model->is_toc == 1){
                             </div>
                         </div>
                     </div>
+                    </div>
                 </div>
             </div>
+            <div class ="scLocation hide">     
             <div class="row" style='margin-top:10px'>
                 <div class="col-12">
                     <div class="is__form white--bg">
@@ -275,6 +328,8 @@ if($model->is_toc == 1){
                     </div>
                 </div>
             </div>
+            </div>
         </div>
     </div></div>
+<div id="ShowModal" data-email="" data-mobile=""></div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>

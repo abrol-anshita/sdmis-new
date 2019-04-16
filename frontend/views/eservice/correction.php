@@ -23,7 +23,6 @@ $form = ActiveForm::begin([
             <div class="is__accordion">
                 <div id="accordion">
                     <div class="card">
-                        
                          <div class="card-header is__accordion__header" id="headingThree">
                             <h5 class="mb-0">
                                 <button class="btn btn-link" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" aria-controls="collapseOne">
