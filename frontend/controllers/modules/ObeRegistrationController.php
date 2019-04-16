@@ -328,7 +328,7 @@ class ObeRegistrationController extends AppController
         $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($this->studentId);
         $studentAddress = \common\models\StudentAddress::getStudentAddress($this->studentId);
         if ($this->_studentModel->pay_status != 1) {
-            $fees = \common\models\StudentFee::calculateStudentFees($this->studentId);
+            $fees = \common\models\StudentFee::calculateObeFee($this->studentId);
         }
         $studentFees = \common\models\StudentFee::getStudentFees($this->studentId);
         return $this->render('_review', [

@@ -1390,5 +1390,45 @@ class StudentFee extends BaseStudentFee
             }
         }
     }
+    
+    public static function calculateObeFee($studentId)
+    {
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if (empty($studentModel)) {
+            throw new \components\exceptions\AppException('No Student Found with the given Id', 404);
+        }
+
+        
+        $totalFees = 0;
+        $list = [];
+        $feeAmount = 300;
+        if($studentModel->course_code == Course::OBE_LEVEL_A){
+            $feeAmount = FeeDetail::LEVEL_A_FEE_AMOUNT;
+        }
+        if($studentModel->course_code == Course::OBE_LEVEL_B){
+            $feeAmount = FeeDetail::LEVEL_B_FEE_AMOUNT;
+        }
+        if($studentModel->course_code == Course::OBE_LEVEL_C){
+            $feeAmount = FeeDetail::LEVEL_C_FEE_AMOUNT;
+        }
+
+        $list[FeeDetail::REGISTRATION_FEE_PER_SUBJECT][] = $amount = $feeAmount;
+        $list[FeeDetail::REGISTRATION_FEE_PER_SUBJECT][] = FeeDetail::CHANGE_DETAIL_FEE_AMOUNT;
+        $list[FeeDetail::REGISTRATION_FEE_PER_SUBJECT][] = 1;
+        $totalFees += $amount;
+
+
+        $list[FeeDetail::APPLICATION_FORM_FEE][] = $amount = FeeDetail::ONLINE_PROCESSING_FEE;
+        $list[FeeDetail::APPLICATION_FORM_FEE][] = FeeDetail::ONLINE_PROCESSING_FEE;
+        $list[FeeDetail::APPLICATION_FORM_FEE][] = 1;
+        $totalFees += $amount;
+
+        $list['totalFees'] = $totalFees;
+        
+        return self::addFees($list, $studentModel);
+    }
 
 }
