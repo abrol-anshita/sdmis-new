@@ -653,6 +653,9 @@ class StudyCenter extends BaseStudyCenter {
         if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI){
             $params['studyCenterType'] = self::TYPE_IS_ITI;
         }
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_OBE){
+            $params['studyCenterCategory'] = self::CATEGORY_OBE;
+        }
         
         if($studentModel->gender == 'male'){
             $params['genderFor'] = StudyCenter::GENDER_FOR_GIRL;
