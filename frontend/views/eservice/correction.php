@@ -59,7 +59,7 @@ $form = ActiveForm::begin([
                             </div>
                         </div>
                                             
-                        <div class ="scLocation hide1">
+                        <div class ="scLocation hide">
                         <div class="card-header is__accordion__header" id="headingOne">
                             <h5 class="mb-0">
                                 <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">

@@ -762,7 +762,7 @@ class EserviceController extends AppController
         $eserviceId = $eserviceModel['id'];
         //Fetching Previous Details
         $previous_dob = $this->fetchPreviousDetails($eserviceId);
-        
+        $mobileNo = Yii::$app->student->identity->mobile_no;
         if($eserviceId == Eservice::DOB_CORRECTION){
             $startDate =  date("01-m-Y", strtotime($previous_dob));
             $endDate =  date("t-m-Y", strtotime($previous_dob));
@@ -837,7 +837,8 @@ class EserviceController extends AppController
                     'previous_dob' => $previous_dob,
                     'startDate' => $startDate,
                     'endDate' => $endDate,
-                    'documentLabel' => $label
+                    'documentLabel' => $label,
+                    'mobile_no' => $mobileNo
         ]);
     }
     
