@@ -23,24 +23,20 @@ $form = ActiveForm::begin([
             <div class="is__accordion">
                 <div id="accordion">
                     <div class="card">
-                         <div class="card-header is__accordion__header" id="headingThree">
+                         <div class="card-header is__accordion__header" id="headingZero">
                             <h5 class="mb-0">
-                                <button class="btn btn-link" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" aria-controls="collapseOne">
-                                    <span class="is__accordion__header--icon"><i class="fa fa-files-o"></i></span>
+                                <button class="btn btn-link" data-toggle="collapse" data-target="#collapseZero" aria-expanded="true" aria-controls="collapseZero">
+                                    <span class="is__accordion__header--icon"><i class="fa fa-mobile"></i></span>
                                     <span class="is__accordion__header--title"> Generate OTP</span>
                                 </button>
                             </h5>
                         </div>
-                          <div id="collapseThree" class="collapse show" aria-labelledby="headingThree" data-parent="#accordion">
+                          <div id="collapseZero" class="collapse show" aria-labelledby="headingZero" data-parent="#accordion">
                             <div class="card-body">
                                 <div class="is__form white--bg">
                                     
                                     <div class="row">
                                         <div class="col-12">
-                                            <div class="is__form__sub-head">
-                                                <div class="is__form__sub-head--title">Click on Generate OTP</div>
-                                            </div>
-                                            <div class="clearfix"></div>
                                             <?=
                                                 $form->field($model, 'mobile_no', [
                                                     'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
@@ -63,7 +59,7 @@ $form = ActiveForm::begin([
                             </div>
                         </div>
                                             
-                        <div class ="scLocation hide">
+                        <div class ="scLocation hide1">
                         <div class="card-header is__accordion__header" id="headingOne">
                             <h5 class="mb-0">
                                 <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
@@ -121,7 +117,7 @@ $form = ActiveForm::begin([
                          <div class="card-header is__accordion__header" id="headingFour">
                             <h5 class="mb-0">
                                 <button class="btn btn-link" data-toggle="collapse" data-target="#collapseFour" aria-expanded="true" aria-controls="collapseFour">
-                                    <span class="is__accordion__header--icon"><i class="fa fa-map-marker"></i></span>
+                                    <span class="is__accordion__header--icon"><i class="fa fa-money"></i></span>
                                     <span class="is__accordion__header--title">Payment Mode</span>
                                 </button>
                             </h5>
