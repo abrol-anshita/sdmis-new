@@ -315,7 +315,7 @@ if($model->is_toc == 1){
                     </div>
                 </div>
             </div>
-            <div class ="scLocation hide1">     
+            <div class ="scLocation hide">     
             <div class="row" style='margin:10px'>
                 <div class="col-12">
                     <div class="is__form white--bg">
