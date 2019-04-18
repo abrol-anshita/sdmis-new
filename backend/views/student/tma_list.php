@@ -1,7 +1,5 @@
 <?php
 $this->title = 'TMA Listing';
-
-$this->registerJs('TmaController.createUpdate();');
 ?>
 <div class="page-main-content">
     <section class="container" >

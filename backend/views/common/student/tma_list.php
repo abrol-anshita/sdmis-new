@@ -3,7 +3,8 @@
 use yii\helpers\Html;
 use yii\grid\GridView;
 use \yii\helpers\Url;
-
+$this->registerJs('TmaController.createUpdate()');
+$this->registerJs('TmaController.listing();');
 $this->title = 'Student TMA Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $params['selectCols'] = array('id', 'guid');
@@ -11,8 +12,6 @@ $tmaStatusList = common\models\StudentSubject::getTmaStatusList();
 $actionUrl = '';
 Yii::$app->session->set('summaryUrl', Url::current([], TRUE));
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
-$this->registerJs('TmaController.createUpdate()');
-$this->registerJs('TmaController.listing();');
 $actionDropdown = '';
 if(Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasStudyCenterRole()){
 $role = '';

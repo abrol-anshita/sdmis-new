@@ -6,6 +6,7 @@ var TmaController = (function ($) {
         createUpdate: function () {
             TmaController.CreateUpdate.init();
         },
+        
        changeStudyCenter: function () {
             $('.regionalCenter').on('change', function (e) {
                 e.preventDefault();
@@ -127,6 +128,15 @@ var TmaController = (function ($) {
                 }
              });
         },
+        
+        exportReport: function(){
+            $('.tma_export').click(function (e) {
+               e.preventDefault();
+               var querystring = window.location.search;
+               window.location =  baseHttpPath + '/student/export-tma' + querystring;
+            });
+        },
+        
         updateTmaMarks: function() {
           $('.tmaMarks').on('change', function(e) {
               e.preventDefault();
@@ -224,6 +234,7 @@ TmaController.CreateUpdate = (function ($) {
         TmaController.changeStudyCenter();
         TmaController.changeSubject();
         TmaController.checkNumber();
+        TmaController.exportReport();
     };
     return {
         init: function () {

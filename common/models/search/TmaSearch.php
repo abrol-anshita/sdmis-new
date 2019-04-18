@@ -54,13 +54,13 @@ class TmaSearch extends StudentSubject
      *
      * @return ActiveDataProvider
      */
-    public function search($params)
+    public function search($params, $options = [], $dataArr = false)
     {
         $current_academic_code = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
         $current_block = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
         $query = StudentSubject::find()
                 ->select('student_subject.student_id,student.name, student.father_name, student.mother_name,' 
-                        . ' student.enrollment_no, student.reference_no, student.course_code, '
+                        . ' student.enrollment_no, student.reference_no, student.course_code, course.name as course_name,'
                         . 'subject.name as subject_name, student_subject.subject_code, student_subject.tma_marks,student_subject.tma_revised_marks,'
                         . ' subject.tma_max_marks as tma_max_marks, student_subject.tma_status')
                 ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO])
@@ -72,8 +72,14 @@ class TmaSearch extends StudentSubject
                 ->andWhere('student_subject.is_transfer_of_credit = :toc', [':toc' => \common\models\StudentSubject::IS_TOC_NO])
                 ->innerJoin('student', 'student.id = student_subject.student_id')
                 ->innerJoin('subject', 'subject.code = student_subject.subject_code')
+                ->innerJoin('course', 'course.code = student.course_code')
                 ;
 
+        if($dataArr){
+            $query->select('course.name as course_name, student.enrollment_no, student.name, subject.name as subject_name, '
+                    . 'subject.tma_max_marks as tma_max_marks,student_subject.tma_marks,student_subject.tma_revised_marks, '
+                    . 'CASE WHEN(student_subject.tma_status = 1) THEN "AI Freeze" WHEN(student_subject.tma_status = 2) THEN "RC Freeze" ELSE "Pending" END');
+        }
         // add conditions that should always apply here
 
         $dataProvider = new ActiveDataProvider([
@@ -125,6 +131,9 @@ class TmaSearch extends StudentSubject
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE]]);
         }
       
+        if($dataArr) {
+            return $query->asArray()->all();
+        }
       // echo $query->createCommand()->rawSql;exit;
         return $dataProvider;
     }
