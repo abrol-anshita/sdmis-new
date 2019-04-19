@@ -2,7 +2,7 @@
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
-
+$this->registerJs('EserviceController.createUpdate();');
 $this->title = 'Eservice - Add Subject';
 ?>
 <?php
@@ -24,11 +24,57 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
             <?= $this->render('/layouts/partials/flash-message.php') ?>
             <div class="is__accordion">
                 <div id="accordion">
-                    <div class="card">
+                     <div class="card">
+                     <div class="card-header is__accordion__header" id="headingZero">
+                            <h5 class="mb-0">
+                                <button class="btn btn-link" data-toggle="collapse" data-target="#collapseZero" aria-expanded="true" aria-controls="collapseZero">
+                                    <span class="is__accordion__header--icon"><i class="fa fa-mobile"></i></span>
+                                    <span class="is__accordion__header--title"> Generate OTP</span>
+                                </button>
+                            </h5>
+                        </div>
+                          <div id="collapseZero" class="collapse show" aria-labelledby="headingZero" data-parent="#accordion">
+                            <div class="card-body">
+                                <div class="is__form white--bg">
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <div class="clearfix"></div>
+                                            <div class="col-12 col-md-4">
+                                                <div class="form-group">
+                                                <?= Html::label('Registered Mobile No', 'mobile_no') ?>
+                                                <?=
+                                                    Html::textInput('mobile_no', $mobile_no,[
+                                                        'autofocus' => true, 'placeholder' => 'Enter Mobile No', 'class' => 'form-control is__form__field mobile-field',  'readOnly' => true])
+                                                    ;
+                                                ?>
+                                                 <?=
+                                                   Html::hiddenInput("mobile_verified", '0', [
+                                                        'autofocus' => false,
+                                                        'class' => 'c9n-ippt mobile-verified']);
+                                                    ?>
+                                               </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-4">
+                                            <div class="form-group">
+                                                <div class="row vocalBtnAdjust">
+                                                       <div class="col-12">
+                                                           <?= Html::button('Generate OTP', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'GenerateOTP']) ?>
+                                                           <div class="clearfix"></div> 
+                                                       </div>
+                                                </div> 
+                                            </div>
+                                        </div>  
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    <div class ="scLocation hide">
                         <div class="card-header is__accordion__header" id="headingOne">
                             <h5 class="mb-0">
                                 <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                                    <span class="is__accordion__header--icon"><i class="fa fa-map-marker"></i></span>
+                                    <span class="is__accordion__header--icon"><i class="fa fa-bars"></i></span>
                                     <span class="is__accordion__header--title">Already Registered Subjects</span>
                                 </button>
                             </h5>
@@ -58,7 +104,7 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
                         <div class="card-header is__accordion__header" id="headingTwo">
                             <h5 class="mb-0">
                                 <button class="btn btn-link" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" aria-controls="collapseOne">
-                                    <span class="is__accordion__header--icon"><i class="fa fa-map-marker"></i></span>
+                                    <span class="is__accordion__header--icon"><i class="fa fa-bars"></i></span>
                                     <span class="is__accordion__header--title">Previous TOC Subjects</span>
                                 </button>
                             </h5>
@@ -98,7 +144,7 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
                         <div class="card-header is__accordion__header" id="headingThree">
                             <h5 class="mb-0">
                                 <button class="btn btn-link" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" aria-controls="collapseThree">
-                                    <span class="is__accordion__header--icon"><i class="fa fa-map-marker"></i></span>
+                                    <span class="is__accordion__header--icon"><i class="fa fa-plus"></i></span>
                                     <span class="is__accordion__header--title">Choose Subjects to Add</span>
                                 </button>
                             </h5>
@@ -159,7 +205,7 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
                         <div class="card-header is__accordion__header" id="headingFour">
                             <h5 class="mb-0">
                                 <button class="btn btn-link" data-toggle="collapse" data-target="#collapseFour" aria-expanded="true" aria-controls="collapseFour">
-                                    <span class="is__accordion__header--icon"><i class="fa fa-map-marker"></i></span>
+                                    <span class="is__accordion__header--icon"><i class="fa fa-money"></i></span>
                                     <span class="is__accordion__header--title">Payment Mode</span>
                                 </button>
                             </h5>
@@ -202,15 +248,18 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
-            <div class="row" style='margin-top:10px'>
-                <div class="col-12">
-                    <div class="is__form white--bg">
-                        <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow', 'confirm'=> 'Are you Sure']) ?>
-                    </div>
-                </div>
             </div>
         </div>
-    </div></div>
+    </div>
+             <div class="row scLocation hide" style='margin:10px'>
+                    <div class="col-12">
+                        <div class="is__form white--bg">
+                            <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow', 'confirm'=> 'Are you Sure']) ?>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+</div>
+<div id="ShowModal" data-email="" data-mobile=""></div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>

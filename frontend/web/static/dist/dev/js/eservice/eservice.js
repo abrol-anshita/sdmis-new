@@ -70,6 +70,16 @@ EserviceController.CreateUpdate = (function ($) {
             } 
         });
         
+        $('.upload').on('change', function () {
+            var filename = $(".upload").val();
+            if (/^\s*$/.test(filename)) {
+                $("#supportDocument").val('No files selected !!');
+            } else {
+                $("#supportDocument").val(filename.replace("C:\\fakepath\\", ""));
+            }
+            //RegistrationController.previewImage(this, 'identity-document-image');
+        });
+        
         $('#changeaddress-pincode').on('change', function(){
             var  stateCode = $('#changeaddress-state').val();
             var elem = $(this);
@@ -299,8 +309,8 @@ EserviceController.CreateUpdate = (function ($) {
                 success: function (data) {
                     if (data.mobileValidated == 1) {
                         $('#mobileOtp').closest('div.form-group').addClass('disabled');
-                        $('#registrationform-mobile_no').closest('div.form-group').addClass('disabled');
-                        $('#changestudycenter--mobile_verified').val(1);
+                        $('.mobile-field').closest('div.form-group').addClass('disabled');
+                        $('.mobile-verified').val(1);
                         $(".scLocation").removeClass('hide');
                         $('#resendMobile').addClass('d-none');
                     }else{
