@@ -462,7 +462,7 @@ class Eservice extends BaseEservice {
         ];
     }
     
-    public static function checkValidation($params, $studentId){
+    public static function checkValidation($params, $studentId, $checkChange = TRUE){
         if(empty($params)){
            throw new \components\exceptions\AppException('Invalid Request!! ', 403);
         }
@@ -480,15 +480,16 @@ class Eservice extends BaseEservice {
         }
         
         $validationType = $params['validationType'];
+       
         
-        if(!empty($validationType) && $validationType == Eservice::VALIDATION_TYPE_CHANGE ){
+        if(!empty($validationType) && $validationType == Eservice::VALIDATION_TYPE_CHANGE && $checkChange){
             $isChangeValid = Eservice::checkChangeValidity($params, $studentId);
             if(!$isChangeValid){
                 throw new \components\exceptions\AppException('Not Allowed, Change is restricted ', 403);
             }
         }
         
-        if(!empty($validationType) && $validationType == Eservice::VALIDATION_TYPE_CORRECTION){
+        if(!empty($validationType) && $validationType == Eservice::VALIDATION_TYPE_CORRECTION && $checkChange){
             $isCorrectionValid = Eservice::checkCorrectionValidity($params, $studentId);
             if(!$isCorrectionValid){
                 throw new \components\exceptions\AppException('Not Allowed, Correction is restricted', 403);
