@@ -204,4 +204,24 @@ trait StudentTmaTrait
 		fpassthru($fileObj);
 		exit();
     }
+    
+    
+     
+      /**
+    * Provides TMA report
+    */
+    public function actionTmaReport()
+    {
+        $this->layout = false;
+        ini_set('memory_limit', '-1');
+        set_time_limit(-1);
+        $searchModel = new \common\models\search\TmaSearch();
+        $searchModel->regional_code = $this->regionalCode;
+        $searchModel->study_center_id = $this->studyCenterId;
+        
+        $data = $searchModel->search(\Yii::$app->request->queryParams, [], true);
+        return $this->render('tma_report', [
+                    'data' => $data,
+        ]);
+    }
 }
