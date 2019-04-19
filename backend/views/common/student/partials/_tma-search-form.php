@@ -146,8 +146,12 @@ $form = \yii\bootstrap\ActiveForm::begin([
     <ul>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
-        </li> <li class="action-button">
+        </li> 
+        <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Export', ['class' => 'button blue small tma_export']) ?>
+        </li>
+         <li class="action-button">
+            <?= \yii\helpers\Html::submitButton('Print', ['class' => 'button blue small tma_report']) ?>
         </li>
     </ul>
 </div>

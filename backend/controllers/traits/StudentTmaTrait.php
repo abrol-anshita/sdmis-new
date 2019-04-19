@@ -220,6 +220,8 @@ trait StudentTmaTrait
         $searchModel->study_center_id = $this->studyCenterId;
         
         $data = $searchModel->search(\Yii::$app->request->queryParams, [], true);
+        //echo "<pre>";
+        //print_r($data);exit;
         return $this->render('tma_report', [
                     'data' => $data,
         ]);

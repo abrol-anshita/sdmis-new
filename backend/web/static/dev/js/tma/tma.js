@@ -137,6 +137,16 @@ var TmaController = (function ($) {
             });
         },
         
+         printReport: function(){
+            $('.tma_report').click(function (e) {
+               e.preventDefault();
+               var querystring = window.location.search;
+               var url = baseHttpPath + '/student/tma-report' + querystring;
+               window.open(url,'_blank');
+               //window.location =  baseHttpPath + '/student/tma-report' + querystring;
+            });
+        },
+        
         updateTmaMarks: function() {
           $('.tmaMarks').on('change', function(e) {
               e.preventDefault();
@@ -235,6 +245,7 @@ TmaController.CreateUpdate = (function ($) {
         TmaController.changeSubject();
         TmaController.checkNumber();
         TmaController.exportReport();
+        TmaController.printReport();
     };
     return {
         init: function () {
