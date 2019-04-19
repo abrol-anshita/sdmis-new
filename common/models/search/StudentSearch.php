@@ -72,6 +72,7 @@ class StudentSearch extends \common\models\Student
     const IS_UPGRADED = 4;
     const IS_SPQEM = 5;
     const IS_ITI = 6;
+    const IS_OBE = 7;
     
 
     /**
@@ -257,6 +258,9 @@ class StudentSearch extends \common\models\Student
             }
             if (!empty($this->admission_type) && $this->admission_type == self::IS_ITI) {
                 $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_ITI]);
+            }
+            if (!empty($this->admission_type) && $this->admission_type == self::IS_OBE) {
+                $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_OBE]);
             }
         }
 
@@ -462,6 +466,7 @@ class StudentSearch extends \common\models\Student
             self::IS_JAIL => 'Is Jail',
             self::IS_SPQEM => 'Is SPQEM',
             self::IS_ITI => 'Is ITI',
+            self::IS_OBE => 'Is OBE',
             self::IS_APPLIED_ESERVICE => 'Applied E-Service',
             self::IS_UPGRADED => 'Upgrated 10 to 12',
         ];
