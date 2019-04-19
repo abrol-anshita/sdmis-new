@@ -164,4 +164,66 @@ trait StudentTmaTrait
 
         return \components\Helper::outputJsonResponse(['success' => 1, 'failedMessages' => $messages]);
     }
+    
+      /**
+    * Exports csv file
+    */
+    public function actionExportTma()
+    {
+        ini_set('memory_limit', '-1');
+        set_time_limit(-1);
+        $searchModel = new \common\models\search\TmaSearch();
+        $searchModel->regional_code = $this->regionalCode;
+        $searchModel->study_center_id = $this->studyCenterId;
+        
+        $exportData = $searchModel->search(\Yii::$app->request->queryParams, [], true);
+        $headerFields = ['S.No.','Course Code','Enrollment No','Student Name', 'Subject', 'Max Marks', 'Awarded Marks',
+            'Revised Marks', 'TMA Status'
+            ];
+       		
+		$delimiter = ",";
+		$filename = "tma_report_" . time() . ".csv";
+		
+    
+		//create a file pointer
+		$fileObj = fopen('php://memory', 'w');
+		fputcsv($fileObj, $headerFields, $delimiter);
+        
+        $i = 1;
+        foreach($exportData as $data) {
+			array_unshift($data, $i);
+			fputcsv($fileObj, $data, $delimiter);
+            $i++;
+        }
+		
+		fseek($fileObj, 0);
+		header('Content-Type: text/csv');
+		header('Content-Disposition: attachment; filename="' . $filename . '";');
+		
+		//output all remaining data on a file pointer
+		fpassthru($fileObj);
+		exit();
+    }
+    
+    
+     
+      /**
+    * Provides TMA report
+    */
+    public function actionTmaReport()
+    {
+        $this->layout = false;
+        ini_set('memory_limit', '-1');
+        set_time_limit(-1);
+        $searchModel = new \common\models\search\TmaSearch();
+        $searchModel->regional_code = $this->regionalCode;
+        $searchModel->study_center_id = $this->studyCenterId;
+        
+        $data = $searchModel->search(\Yii::$app->request->queryParams, [], true);
+        //echo "<pre>";
+        //print_r($data);exit;
+        return $this->render('tma_report', [
+                    'data' => $data,
+        ]);
+    }
 }
