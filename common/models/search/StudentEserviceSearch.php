@@ -100,11 +100,26 @@ class StudentEserviceSearch extends StudentEservice {
             'delivery_mode' => $this->delivery_mode,
             'student.enrollment_no' => $this->enrollment_no,
             'student.reference_no' => $this->reference_no,
-            'student.stream_code' => $this->stream_code,
+            //'student.stream_code' => $this->stream_code,
             'eservice_id' => $this->eservice_id,
             'student_id' => $this->student_id,
             
         ]);
+        
+        if (!empty($this->stream_code)) {
+            if (strlen($this->stream_code) > 1) {
+                $arr = str_split($this->stream_code);
+                $streamCode = $arr[0];
+                $blockCode = $arr[1];
+                $query->andFilterWhere([
+                    'student.stream_code' => $streamCode,
+                    'student.block_code' => $this->stream_code
+                ]);
+            }
+            else {
+                $query->andFilterWhere(['student.stream_code' => $this->stream_code]);
+            }
+        }
         
         $query->andFilterWhere(['like', 'student_eservice.request_id', $this->request_id]);
         $query->andFilterWhere(['like', 'student.name', $this->student_name]);
