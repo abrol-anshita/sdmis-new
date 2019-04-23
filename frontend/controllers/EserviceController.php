@@ -372,7 +372,7 @@ class EserviceController extends AppController
                             Eservice::GUARDIAN_NAME_CHANGE,
                             Eservice::GUARDIAN_NAME_CORRECTION]);
         
-        if(in_array($eserviceModel['id'], [Eservice::NAME_CHANGE,Eservice::FATHER_NAME_CHANGE,Eservice::MOTHER_NAME_CHANGE])){
+        if(!in_array($eserviceModel['id'], [Eservice::GUARDIAN_NAME_CHANGE,Eservice::GUARDIAN_NAME_CORRECTION])){
             $previousApprovedRequest = StudentEservice::checkOnceApprovedRequest(Yii::$app->student->identity->id, $eserviceModel['id']);
             if($previousApprovedRequest >= 1){
                 throw new \components\exceptions\AppException('You have already availed this eservice ', 403);

@@ -40,6 +40,19 @@ $this->registerJs('StudentEserviceController.toDatePicker();');
                     )->label(FALSE);
             ?>
         </li>
+        <?php if(Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
+            <li>
+                 <?=
+                    $form->field($model, 'result_status', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(common\models\Student::getExamAppearedDropdown([
+                        'forceCache' => TRUE,
+                        'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY]), ['class' => 'chzn-select', 'prompt' => 'Select Exam Status']
+                    )->label(FALSE);
+                ?>
+            </li>
+        <?php endif; ?>
 <?php if(Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
             <li>
                  <?=

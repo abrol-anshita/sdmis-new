@@ -788,7 +788,7 @@ class StudentEservice extends BaseStudentEservice
             }
         }
         
-        if($eserviceId == Eservice::PASS_CERTIFICATE){
+       /* if($eserviceId == Eservice::PASS_CERTIFICATE){
             $subjectParams = [
                 'orderBy' => ['student_subject.subject_code' => SORT_ASC],
                 'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
@@ -815,6 +815,16 @@ class StudentEservice extends BaseStudentEservice
             }else{
                 return false;
             }
+        }*/
+        if($eserviceId == Eservice::MIGRATION_CERTIFICATE || $eserviceId == Eservice::PASS_CERTIFICATE || $eserviceId == Eservice::PROVISIONAL_CERTIFICATE){
+           $studentModel = Student::findById($studentId, [
+                       'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                       //'selectCols' => ['id', 'guid']
+           ]);
+           
+           if($studentModel->is_result != Student::IS_RESULT_PASS){
+               return false;
+           }
         }
         return true;
     }

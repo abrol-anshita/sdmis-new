@@ -248,7 +248,7 @@ foreach($subjects as $key => $val){
                     </div>
              </div>
             </div>
-            <div class="row sclocation hide" style='margin:10px'>
+            <div class="row scLocation hide" style='margin:10px'>
                 <div class="col-12">
                     <div class="is__form white--bg">
                         <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow', 'confirm'=> 'Are you Sure']) ?>
@@ -256,6 +256,7 @@ foreach($subjects as $key => $val){
                 </div>
             </div>
         </div>
+    </div>
     </div>
         <div id="ShowModal" data-email="" data-mobile=""></div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>
