@@ -1,5 +1,7 @@
 <?php
+
 use common\models\report\PublicExamSearch;
+use common\models\StudentRecheckSubject;
 
 $this->registerJs('CommonStudentController.createUpdate();');
 $searchParams = Yii::$app->request->queryParams;
@@ -11,117 +13,117 @@ $form = \yii\bootstrap\ActiveForm::begin([
 ?>
 <div class="filters-wrapper" <?= (isset($searchParams['AccountSearchForm']) && !empty($searchParams['AccountSearchForm'])) ? "style='display:block;'" : "" ?>>
     <ul>
-        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()):?>
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
             <li>
                 <?=
-                    $form->field($model, 'regional_code', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(
-                            common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
-                    )->label(FALSE);
-                ?>
-            </li>
-        <?php endif;?>
-        <?php if(!empty($isAdmissionReport)): ?>
-            <li>
-                <?=
-                    $form->field($model, 'academic_year_code', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(
-                            common\models\AcademicYear::getAcademicYearDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
-                    )->label(FALSE);
-                ?>
-            </li>
-            <li>
-                <?=
-                    $form->field($model, 'stream__block_code', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(
-                    common\models\Stream::getStreamDropdown([
-                        'showBlock' => TRUE,
-                        'forceCache' => TRUE,
-                        'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
-                    ]), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
-                    )->label(FALSE);
-                ?>
-            </li>
-        <?php endif; ?>
-        <?php if(!empty($isExamFee)): ?>
-            <li>
-                <?=
-                    $form->field($model, 'state_code', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(
-                            common\models\location\State::getStateDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select State']
-                    )->label(FALSE);
-                ?>
-            </li>
-            <li>
-                <?=
-                    $form->field($model, 'district_code', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(
-                            common\models\location\District::getDistrictDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select District']
-                    )->label(FALSE);
-                ?>
-            </li>
-            <li>
-                <?=
-                    $form->field($model, 'study_center_id', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(
-                            common\models\StudyCenter::getStudyCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Study Centre']
-                    )->label(FALSE);
-                ?>
-            </li>
-        <?php endif; ?>
-        <?php if(!empty($isExamFee) || !empty($isTmaFee)): ?>
-            <li>
-                <?=
-                    $form->field($model, 'course_code', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(
-                            common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
-                    )->label(FALSE);
-                ?>
-            </li>
-            <?php if(!empty($isPractical)): ?>
-                <li>
-                    <?=
-                        $form->field($model, 'is_practical', [
+                        $form->field($model, 'regional_code', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList([1 => 'Yes']
-                                , ['class' => 'chzn-select', 'prompt' => 'Is Practical']
+                        ->dropDownList(
+                                common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
                         )->label(FALSE);
+                ?>
+            </li>
+        <?php endif; ?>
+        <?php if (!empty($isAdmissionReport)): ?>
+            <li>
+                <?=
+                        $form->field($model, 'academic_year_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                                common\models\AcademicYear::getAcademicYearDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                        )->label(FALSE);
+                ?>
+            </li>
+            <li>
+                <?=
+                        $form->field($model, 'stream__block_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                                common\models\Stream::getStreamDropdown([
+                                    'showBlock' => TRUE,
+                                    'forceCache' => TRUE,
+                                    'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
+                                ]), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
+                        )->label(FALSE);
+                ?>
+            </li>
+        <?php endif; ?>
+        <?php if (!empty($isExamFee)): ?>
+            <li>
+                <?=
+                        $form->field($model, 'state_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                                common\models\location\State::getStateDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select State']
+                        )->label(FALSE);
+                ?>
+            </li>
+            <li>
+                <?=
+                        $form->field($model, 'district_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                                common\models\location\District::getDistrictDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select District']
+                        )->label(FALSE);
+                ?>
+            </li>
+            <li>
+                <?=
+                        $form->field($model, 'study_center_id', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                                common\models\StudyCenter::getStudyCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Study Centre']
+                        )->label(FALSE);
+                ?>
+            </li>
+        <?php endif; ?>
+        <?php if (!empty($isExamFee) || !empty($isTmaFee)): ?>
+            <li>
+                <?=
+                        $form->field($model, 'course_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                                common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
+                        )->label(FALSE);
+                ?>
+            </li>
+            <?php if (!empty($isPractical)): ?>
+                <li>
+                    <?=
+                            $form->field($model, 'is_practical', [
+                                'template' => "{label}\n{input}\n{hint}\n{error}",
+                            ])
+                            ->dropDownList([1 => 'Yes']
+                                    , ['class' => 'chzn-select', 'prompt' => 'Is Practical']
+                            )->label(FALSE);
                     ?>
                 </li>
             <?php endif; ?>
         <?php endif; ?>
-        <?php if(!empty($isTmaFee)): ?>
+        <?php if (!empty($isTmaFee)): ?>
             <li>
                 <?=
-                    $form->field($model, 'subject_code', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(
-                            common\models\Subject::getSubjectDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Subject']
-                    )->label(FALSE);
+                        $form->field($model, 'subject_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                                common\models\Subject::getSubjectDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Subject']
+                        )->label(FALSE);
                 ?>
             </li>
             <li>
                 <?=
-                    $form->field($model, 'enrollment_no', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->textInput(['placeholder' => 'Enrollment No'])->label(FALSE);
+                        $form->field($model, 'enrollment_no', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->textInput(['placeholder' => 'Enrollment No'])->label(FALSE);
                 ?>
             </li>
             <li>
@@ -143,56 +145,74 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 ?>
             </li>
         <?php endif; ?>
-        <?php if(!empty($isExamFee) || !empty($isTmaFee)): ?>
+        <?php if (!empty($isExamFee) || !empty($isTmaFee)): ?>
             <?php
-                $list = [];
-                if(!empty($isExamFee)){
-                    $list = PublicExamSearch::getSortDropDown(PublicExamSearch::TYPE_EXAM_FEE);
-                }elseif (!empty($isTmaFee)) {
-                    $list = PublicExamSearch::getSortDropDown(PublicExamSearch::TYPE_TMA_FEE);
-                }
+            $list = [];
+            if (!empty($isExamFee)) {
+                $list = PublicExamSearch::getSortDropDown(PublicExamSearch::TYPE_EXAM_FEE);
+            }
+            elseif (!empty($isTmaFee)) {
+                $list = PublicExamSearch::getSortDropDown(PublicExamSearch::TYPE_TMA_FEE);
+            }
             ?>
             <li>
                 <?=
-                    $form->field($model, 'sort', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList($list
-                            , ['class' => 'chzn-select', 'prompt' => 'Sort']
-                    )->label(FALSE);
+                        $form->field($model, 'sort', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList($list
+                                , ['class' => 'chzn-select', 'prompt' => 'Sort']
+                        )->label(FALSE);
                 ?>
             </li>
             <li>
                 <?=
-                    $form->field($model, 'sort_type', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList([4 => 'SORT_ASC', 3 => 'SORT_DESC']
-                    )->label(FALSE);
+                        $form->field($model, 'sort_type', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList([4 => 'SORT_ASC', 3 => 'SORT_DESC']
+                        )->label(FALSE);
+                ?>
+            </li>
+        <?php endif; ?>
+        <?php if (!empty($isRecheckReval)): ?>
+            <li>
+                <?=
+                        $form->field($model, 'exam_type', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList([
+                            StudentRecheckSubject::TYPE_ONDEMAND_EXAM => 'On Demand',
+                            StudentRecheckSubject::TYPE_PUBLIC_EXAM => 'Public Exam',
+                                ]
+                                , ['class' => 'chzn-select', 'prompt' => 'Exam Type']
+                        )->label(FALSE);
                 ?>
             </li>
         <?php endif; ?>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>
-        <?php if(!empty($isExamFee) || !empty($isTmaFee)): ?>
+        <?php if (!empty($isExamFee) || !empty($isTmaFee)): ?>
             <?php
-                $link = '#';
-                if(!empty($isExamFee)){
-                    if(!empty($subjectExport)){
-                        $link = "/report/public-exam/exam-fee-subject-wise-export";
-                    }else{
-                        $link = "/report/public-exam/exam-fee-export";
-                    }
-                }elseif (!empty($isTmaFee)) {
-                    $link = "/report/public-exam/tma-export";
+            $link = '#';
+            if (!empty($isExamFee)) {
+                if (!empty($subjectExport)) {
+                    $link = "/report/public-exam/exam-fee-subject-wise-export";
                 }
+                else {
+                    $link = "/report/public-exam/exam-fee-export";
+                }
+            }
+            elseif (!empty($isTmaFee)) {
+                $link = "/report/public-exam/tma-export";
+            }
             ?>
             <li class="action-button">
                 <input type="submit" class="button blue small exportStudent" value="Export" formaction="<?= $link; ?>">
             </li>
         <?php endif; ?>
-        
+
     </ul>
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>

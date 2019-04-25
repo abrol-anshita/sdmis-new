@@ -181,9 +181,12 @@ class PublicExamController extends \backend\controllers\AdminController
                     WHERE `component_type` = 3 AND unit_rate = 300 AND module = 'RECHECK_FEE' AND `status` = 1) sf", 'sf.student_id = student.id'
                 )
                 ->innerJoin('subject', 'student_recheck_subject.subject_code = subject.code')
-                ->where('student_recheck_subject.type = :type', [':type' => StudentRecheckSubject::TYPE_RECHECK])
-                ->andWhere('student_recheck_subject.exam_type = :examType', [':examType' => StudentRecheckSubject::TYPE_PUBLIC_EXAM])
-                ->orderBy(['student.regional_code' => SORT_ASC, 'student.course_code' => SORT_ASC]);
+                ->where('student_recheck_subject.type = :type', [':type' => StudentRecheckSubject::TYPE_RECHECK]);
+                if(!empty($model->exam_type)){
+                    $query->andWhere('student_recheck_subject.exam_type = :examType', [':examType' => $model->exam_type]);
+                }
+                
+                $query->orderBy(['student.regional_code' => SORT_ASC, 'student.course_code' => SORT_ASC]);
         if (!empty($this->regionalCode)) {
             $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regionalCode]);
         }
@@ -217,9 +220,11 @@ class PublicExamController extends \backend\controllers\AdminController
                     WHERE `component_type` = 4 AND module = 'RECHECK_FEE' AND `status` = 1) sf", 'sf.student_id = student.id'
                 )
                 ->innerJoin('subject', 'student_recheck_subject.subject_code = subject.code')
-                ->where('student_recheck_subject.type = :type', [':type' => StudentRecheckSubject::TYPE_REVALUATE])
-                ->andWhere('student_recheck_subject.exam_type = :examType', [':examType' => StudentRecheckSubject::TYPE_PUBLIC_EXAM])
-                ->orderBy(['student.regional_code' => SORT_ASC, 'student.course_code' => SORT_ASC]);
+                ->where('student_recheck_subject.type = :type', [':type' => StudentRecheckSubject::TYPE_REVALUATE]);
+                if(!empty($model->exam_type)){
+                    $query->andWhere('student_recheck_subject.exam_type = :examType', [':examType' => $model->exam_type]);
+                }
+                $query->orderBy(['student.regional_code' => SORT_ASC, 'student.course_code' => SORT_ASC]);
         if (!empty($this->regionalCode)) {
             $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regionalCode]);
         }

@@ -28,6 +28,7 @@ class PublicExamSearch extends \yii\base\Model
     public $to_date;
     public $academic_year_code;
     public $stream__block_code;
+    public $exam_type;
 
     const TYPE_EXAM_FEE = 1;
     const TYPE_TMA_FEE = 2;
@@ -39,7 +40,8 @@ class PublicExamSearch extends \yii\base\Model
     public function rules()
     {
         return [
-            [['state_code', 'district_code', 'course_code', 'regional_code', 'study_center_id', 'subject_code', 'is_practical', 'academic_year_code', 'stream__block_code'], 'integer'],
+            [['state_code', 'district_code', 'course_code', 'regional_code', 'study_center_id', 'subject_code', 'is_practical', 
+                'academic_year_code', 'stream__block_code', 'exam_type'], 'integer'],
             [['sort', 'sort_type', 'enrollment_no', 'from_date', 'to_date'], 'string']
         ];
     }

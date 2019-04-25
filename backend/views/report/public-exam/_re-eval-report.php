@@ -8,7 +8,7 @@ $this->title = 'Re-evaluation Report';
             <div class="row">
                 <div class="col-md-12 col-sm-12 col-xs-12 flash_message-ajax">
                     <?= $this->render('/layouts/partials/flash-message.php') ?>
-                   <ul class="nav nav-tabs" style="background: #ddd;">
+                    <ul class="nav nav-tabs" style="background: #ddd;">
                         <li><a href="<?= \yii\helpers\Url::toRoute(['report/public-exam/recheck-report']) ?>">Recheck Report</a></li>
                         <li class="active"><a href="<?= \yii\helpers\Url::toRoute(['report/public-exam/re-eval-report']) ?>">Re-evaluation Report</a></li>
                     </ul>
@@ -21,7 +21,12 @@ $this->title = 'Re-evaluation Report';
                                         <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search hide"></i>Filters <i class="icon fa fa-search"></i></div>
                                     </div>
                                 </div>
-                                <?= $this->render('partials/_search-form.php', ['model' => $model]) ?>
+                                <?=
+                                $this->render('partials/_search-form.php', [
+                                    'model' => $model,
+                                    'isRecheckReval' => 1,
+                                ])
+                                ?>
                             </div><div class="table-responsive scrolling">
                                 <table class="table">
                                     <thead>
@@ -34,19 +39,23 @@ $this->title = 'Re-evaluation Report';
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <?php if(!empty($reports)):?> 
-                                        <?php $i = 1; $total = 0; foreach($reports as $report):?> 
-                                        <tr>
+                                        <?php if (!empty($reports)): ?> 
+                                            <?php
+                                            $i = 1;
+                                            $total = 0;
+                                            foreach ($reports as $report):
+                                                ?> 
+                                                <tr>
                                                     <td><?= $i++; ?></td>
                                                     <td><?= $report['regional'] ?></td>
                                                     <td><?= $report['courseName'] ?></td>
                                                     <td><?= $report['name'] ?></td>
                                                     <td><?= $report['enrollment_no'] ?></td>
                                                 </tr>
-                                        <?php endforeach; ?>
-                                        <?php else:?>
+                                            <?php endforeach; ?>
+                                        <?php else: ?>
                                             <tr><td colspan="5"><p class="no-data text-center">No data found.</p></td></tr>
-                                        <?php endif;?>
+                                        <?php endif; ?>
                                     </tbody>
                                 </table>
                             </div>
