@@ -5,6 +5,7 @@ namespace common\models\report;
 use Yii;
 use common\models\Student;
 use common\models\StudentFee;
+use common\models\StudentRecheckSubject;
 
 /**
  * Description of PublicExamSearch
@@ -33,6 +34,8 @@ class PublicExamSearch extends \yii\base\Model
     const TYPE_EXAM_FEE = 1;
     const TYPE_TMA_FEE = 2;
     const TYPE_ADMISSION = 3;
+    const TYPE_RECHECK_FEE = 4;
+    const TYPE_REEVAL_FEE = 5;
 
     /**
      * @inheritdoc
@@ -40,10 +43,73 @@ class PublicExamSearch extends \yii\base\Model
     public function rules()
     {
         return [
-            [['state_code', 'district_code', 'course_code', 'regional_code', 'study_center_id', 'subject_code', 'is_practical', 
-                'academic_year_code', 'stream__block_code', 'exam_type'], 'integer'],
+            [['state_code', 'district_code', 'course_code', 'regional_code', 'study_center_id', 'subject_code', 'is_practical',
+            'academic_year_code', 'stream__block_code', 'exam_type'], 'integer'],
             [['sort', 'sort_type', 'enrollment_no', 'from_date', 'to_date'], 'string']
         ];
+    }
+
+    public function searchRecheckFee($params)
+    {
+        $secondary = \common\models\Course::SECONDARY;
+        $srSecondary = \common\models\Course::SENIOR_SECONDARY;
+        $selectParams = [
+            'subject.name', 'student.enrollment_no',
+            new \yii\db\Expression("CONCAT(regional.code,'-',regional.name) AS regional"),
+            new \yii\db\Expression("CASE WHEN student.course_code = {$secondary} THEN 'Secondary' WHEN student.course_code = {$srSecondary} THEN 'Senior Secondary' END courseName"),
+        ];
+
+        $query = Student::find()
+                ->select($selectParams)
+                ->innerJoin('regional', 'regional.code = student.regional_code')
+                ->innerJoin('student_recheck_subject', 'student_recheck_subject.student_id = student.id')
+                ->innerJoin("(SELECT student_fee.id fees_id, student_id FROM student_fee JOIN student_fee_detail  ON (student_fee.id = student_fee_detail.student_fees_id )
+                    WHERE `component_type` = 3 AND unit_rate = 300 AND module = 'RECHECK_FEE' AND `status` = 1) sf", 'sf.student_id = student.id'
+                )
+                ->innerJoin('subject', 'student_recheck_subject.subject_code = subject.code')
+                ->where('student_recheck_subject.type = :type', [':type' => StudentRecheckSubject::TYPE_RECHECK]);
+
+        $this->load($params);
+        $query->orderBy(['student.regional_code' => SORT_ASC, 'student.course_code' => SORT_ASC]);
+        if (!empty($this->regional_code)) {
+            $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regional_code]);
+        }
+        if (!empty($this->exam_type)) {
+            $query->andWhere('student_recheck_subject.exam_type = :examType', [':examType' => $this->exam_type]);
+        }
+
+        return $report = $query->asArray()->all();
+    }
+
+    public function searchReevalFee($params)
+    {
+        $secondary = \common\models\Course::SECONDARY;
+        $srSecondary = \common\models\Course::SENIOR_SECONDARY;
+        $selectParams = [
+            'subject.name', 'student.enrollment_no',
+            new \yii\db\Expression("CONCAT(regional.code,'-',regional.name) AS regional"),
+            new \yii\db\Expression("CASE WHEN student.course_code = {$secondary} THEN 'Secondary' WHEN student.course_code = {$srSecondary} THEN 'Senior Secondary' END courseName"),
+        ];
+
+        $query = Student::find()
+                ->select($selectParams)
+                ->innerJoin('regional', 'regional.code = student.regional_code')
+                ->innerJoin('student_recheck_subject', 'student_recheck_subject.student_id = student.id')
+                ->innerJoin("(SELECT student_fee.id fees_id, student_id FROM student_fee JOIN student_fee_detail  ON (student_fee.id = student_fee_detail.student_fees_id )
+                    WHERE `component_type` = 4 AND module = 'RECHECK_FEE' AND `status` = 1) sf", 'sf.student_id = student.id'
+                )
+                ->innerJoin('subject', 'student_recheck_subject.subject_code = subject.code')
+                ->where('student_recheck_subject.type = :type', [':type' => StudentRecheckSubject::TYPE_REVALUATE]);
+
+        $query->orderBy(['student.regional_code' => SORT_ASC, 'student.course_code' => SORT_ASC]);
+        $this->load($params);
+        if (!empty($this->regional_code)) {
+            $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regional_code]);
+        }
+        if (!empty($this->exam_type)) {
+            $query->andWhere('student_recheck_subject.exam_type = :examType', [':examType' => $this->exam_type]);
+        }
+        return $report = $query->asArray()->all();
     }
 
     /**
@@ -233,6 +299,22 @@ class PublicExamSearch extends \yii\base\Model
                 3 => 'Enrollment No',
                 4 => 'Fee Date',
                 5 => 'Total Fee',
+            ];
+        }
+        if ($type == self::TYPE_RECHECK_FEE) {
+            return [
+                0 => 'Regional Center',
+                1 => 'Course Name',
+                2 => 'Subject Name',
+                3 => 'Enrollment No',
+            ];
+        }
+        if ($type == self::TYPE_REEVAL_FEE) {
+            return [
+                0 => 'Regional Center',
+                1 => 'Course Name',
+                2 => 'Subject Name',
+                3 => 'Enrollment No',
             ];
         }
     }
