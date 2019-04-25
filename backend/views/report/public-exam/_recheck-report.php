@@ -23,7 +23,7 @@ $this->title = 'Recheck Report';
                                 </div>
                                 <?= $this->render('partials/_search-form.php', [
                                     'model' => $model, 
-                                    'isRecheckReval' => 1, 
+                                    'isRecheckReval' => \common\models\StudentRecheckSubject::TYPE_RECHECK, 
                                 ]) ?>
                             </div><div class="table-responsive scrolling">
                                 <table class="table">

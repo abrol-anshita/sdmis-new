@@ -161,36 +161,10 @@ class PublicExamController extends \backend\controllers\AdminController
     public function actionRecheckReport()
     {
         $model = new PublicExamSearch;
-        $model->load(Yii::$app->request->queryParams);
-        if (!empty($model->regional_code)) {
-            $this->regionalCode = $model->regional_code;
-        }
-        $secondary = \common\models\Course::SECONDARY;
-        $srSecondary = \common\models\Course::SENIOR_SECONDARY;
-        $selectParams = [
-            'subject.name', 'student.enrollment_no',
-            new \yii\db\Expression("CONCAT(regional.code,'-',regional.name) AS regional"),
-            new \yii\db\Expression("CASE WHEN student.course_code = {$secondary} THEN 'Secondary' WHEN student.course_code = {$srSecondary} THEN 'Senior Secondary' END courseName"),
-        ];
-
-        $query = Student::find()
-                ->select($selectParams)
-                ->innerJoin('regional', 'regional.code = student.regional_code')
-                ->innerJoin('student_recheck_subject', 'student_recheck_subject.student_id = student.id')
-                ->innerJoin("(SELECT student_fee.id fees_id, student_id FROM student_fee JOIN student_fee_detail  ON (student_fee.id = student_fee_detail.student_fees_id )
-                    WHERE `component_type` = 3 AND unit_rate = 300 AND module = 'RECHECK_FEE' AND `status` = 1) sf", 'sf.student_id = student.id'
-                )
-                ->innerJoin('subject', 'student_recheck_subject.subject_code = subject.code')
-                ->where('student_recheck_subject.type = :type', [':type' => StudentRecheckSubject::TYPE_RECHECK]);
-                if(!empty($model->exam_type)){
-                    $query->andWhere('student_recheck_subject.exam_type = :examType', [':examType' => $model->exam_type]);
-                }
-                
-                $query->orderBy(['student.regional_code' => SORT_ASC, 'student.course_code' => SORT_ASC]);
         if (!empty($this->regionalCode)) {
-            $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regionalCode]);
+            $model->regional_code = $this->regionalCode;
         }
-        $report = $query->asArray()->all();
+        $report = $model->searchRecheckFee(Yii::$app->request->queryParams);
         return $this->render('_recheck-report', [
                     'model' => $model,
                     'reports' => $report
@@ -200,39 +174,82 @@ class PublicExamController extends \backend\controllers\AdminController
     public function actionReEvalReport()
     {
         $model = new PublicExamSearch;
-        $model->load(Yii::$app->request->queryParams);
-        if (!empty($model->regional_code)) {
-            $this->regionalCode = $model->regional_code;
-        }
-        $secondary = \common\models\Course::SECONDARY;
-        $srSecondary = \common\models\Course::SENIOR_SECONDARY;
-        $selectParams = [
-            'subject.name', 'student.enrollment_no',
-            new \yii\db\Expression("CONCAT(regional.code,'-',regional.name) AS regional"),
-            new \yii\db\Expression("CASE WHEN student.course_code = {$secondary} THEN 'Secondary' WHEN student.course_code = {$srSecondary} THEN 'Senior Secondary' END courseName"),
-        ];
-
-        $query = Student::find()
-                ->select($selectParams)
-                ->innerJoin('regional', 'regional.code = student.regional_code')
-                ->innerJoin('student_recheck_subject', 'student_recheck_subject.student_id = student.id')
-                ->innerJoin("(SELECT student_fee.id fees_id, student_id FROM student_fee JOIN student_fee_detail  ON (student_fee.id = student_fee_detail.student_fees_id )
-                    WHERE `component_type` = 4 AND module = 'RECHECK_FEE' AND `status` = 1) sf", 'sf.student_id = student.id'
-                )
-                ->innerJoin('subject', 'student_recheck_subject.subject_code = subject.code')
-                ->where('student_recheck_subject.type = :type', [':type' => StudentRecheckSubject::TYPE_REVALUATE]);
-                if(!empty($model->exam_type)){
-                    $query->andWhere('student_recheck_subject.exam_type = :examType', [':examType' => $model->exam_type]);
-                }
-                $query->orderBy(['student.regional_code' => SORT_ASC, 'student.course_code' => SORT_ASC]);
         if (!empty($this->regionalCode)) {
-            $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regionalCode]);
+            $model->regional_code = $this->regionalCode;
         }
-        $report = $query->asArray()->all();
+        $report = $model->searchReevalFee(Yii::$app->request->queryParams);
         return $this->render('_re-eval-report', [
                     'model' => $model,
                     'reports' => $report
         ]);
+    }
+    
+    public function actionRecheckFeeExport()
+    {
+        try {
+            $model = new PublicExamSearch;
+            if (!empty($model->regionalCode)) {
+                $model->regional_code = $this->regionalCode;
+            }
+            $studentData = $model->searchRecheckFee(Yii::$app->request->queryParams);
+            $filename = "student_recheck_fee" . time() . '.csv';
+            $headerFields = PublicExamSearch::getExamFeeHeader(PublicExamSearch::TYPE_RECHECK_FEE);
+            $output = "";
+            for ($f = 0; $f < count($headerFields); $f++) {
+                $output .= '"' . $headerFields[$f] . '",';
+            }
+            $output .= "\r\n";
+
+            if (!empty($studentData)) {
+                foreach ($studentData as $student) {
+                    $output .= '"' . $student['regional'] . '",';
+                    $output .= '"' . $student['courseName'] . '",';
+                    $output .= '"' . $student['name'] . '",';
+                    $output .= '"' . $student['enrollment_no'] . '",';
+                    $output .= "\r\n";
+                }
+            }
+            $response = Yii::$app->getResponse();
+            $response->setDownloadHeaders($filename);
+            $response->content = $output;
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    
+    public function actionReEvalFeeExport()
+    {
+        try {
+            $model = new PublicExamSearch;
+            if (!empty($model->regionalCode)) {
+                $model->regional_code = $this->regionalCode;
+            }
+            $studentData = $model->searchReevalFee(Yii::$app->request->queryParams);
+            $filename = "student_re-eval_fee" . time() . '.csv';
+            $headerFields = PublicExamSearch::getExamFeeHeader(PublicExamSearch::TYPE_REEVAL_FEE);
+            $output = "";
+            for ($f = 0; $f < count($headerFields); $f++) {
+                $output .= '"' . $headerFields[$f] . '",';
+            }
+            $output .= "\r\n";
+
+            if (!empty($studentData)) {
+                foreach ($studentData as $student) {
+                    $output .= '"' . $student['regional'] . '",';
+                    $output .= '"' . $student['courseName'] . '",';
+                    $output .= '"' . $student['name'] . '",';
+                    $output .= '"' . $student['enrollment_no'] . '",';
+                    $output .= "\r\n";
+                }
+            }
+            $response = Yii::$app->getResponse();
+            $response->setDownloadHeaders($filename);
+            $response->content = $output;
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
     }
 
     public function actionTma()

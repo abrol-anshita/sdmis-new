@@ -193,7 +193,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>
-        <?php if (!empty($isExamFee) || !empty($isTmaFee)): ?>
+        <?php if (!empty($isExamFee) || !empty($isTmaFee) || $isRecheckReval): ?>
             <?php
             $link = '#';
             if (!empty($isExamFee)) {
@@ -206,6 +206,12 @@ $form = \yii\bootstrap\ActiveForm::begin([
             }
             elseif (!empty($isTmaFee)) {
                 $link = "/report/public-exam/tma-export";
+            }elseif ($isRecheckReval) {
+                if($isRecheckReval == \common\models\StudentRecheckSubject::TYPE_RECHECK){
+                    $link = "/report/public-exam/recheck-fee-export";
+                }else{
+                    $link = "/report/public-exam/re-eval-fee-export";
+                }
             }
             ?>
             <li class="action-button">
