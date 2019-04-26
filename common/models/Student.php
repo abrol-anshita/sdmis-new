@@ -2482,4 +2482,13 @@ class Student extends BaseStudent implements IdentityInterface
             'onDemand' => $examOnDemandModel
         ];
     }
+    
+    public static function getExamAppearedDropdown()
+    {
+        return [
+            self::IS_RESULT_PASS => 'Not Appeared',
+            self::IS_RESULT_ATTEMPTED => 'Appeared',
+           
+        ];
+    }
 }
