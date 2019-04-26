@@ -24,7 +24,7 @@ $genderList = common\models\StudyCenter::getGenderForList();
             <span class="ai-course"><strong>Course</strong> <?= $value['course'] ?></span>
             <span class="ai-gender"><strong>Study Medium</strong> <?= $value['medium'] ?></span> 
             <span class="ai-gender"><strong>Gender</strong> <?= isset($genderList[$value['gender_for']])? $genderList[$value['gender_for']]: '-' ?></span> 
-            <span class="ai-science-only"><strong>Science Available</strong> <?= $value['is_science'] == 'N' ? 'No' : 'Yes' ?></span> 
+            <span class="ai-science-only"><strong>Science Available</strong> <?= $value['is_science'] == 1 ? 'Yes' : 'No' ?></span> 
         </div>
     </div>                   
 <?php endforeach;?>
