@@ -90,6 +90,26 @@ $form = ActiveForm::begin([
 <div class="row">
     <div class="col-md-6 col-sm-12 col-xs-12">
         <?=
+        $form->field($model, 'STRM')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'STRM'
+        ])->label('STRM');
+        ?>
+    </div>  
+    <div class="col-md-6 col-sm-12 col-xs-12">
+        <?=
+        $form->field($model, 'YEAR')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'YEAR'
+        ])->label('YEAR');
+        ?>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6 col-sm-12 col-xs-12">
+        <?=
         $form->field($model, 'BDATE')->textInput([
             'autofocus' => false,
             'class' => 'c9n-ippt',
@@ -364,6 +384,26 @@ $form = ActiveForm::begin([
             'class' => 'c9n-ippt',
             'placeholder' => 'PREX'
         ])->label('PREX');
+        ?>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6 col-sm-12 col-xs-12">
+        <?=
+        $form->field($model, 'ODESValidUpto')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'ODESValidUpto'
+        ])->label('ODESValidUpto');
+        ?>
+    </div>  
+    <div class="col-md-6 col-sm-12 col-xs-12">
+        <?=
+        $form->field($model, 'ExamValidUpto')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'ExamValidUpto'
+        ])->label('ExamValidUpto');
         ?>
     </div>
 </div>

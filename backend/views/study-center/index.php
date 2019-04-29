@@ -38,7 +38,7 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                     <div class="section-head--title"><?= $this->title; ?></div>
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
-                                        <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) : ?>
+                                        <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudyCenterAccrediationRole()) : ?>
                                         <div class="section-head__optionSets--addButton">
                                             <a class="" href="<?= yii\helpers\Url::toRoute(['study-center/save']) ?>"><i class="fa fa-plus"></i> New</a>
                                         </div>
@@ -102,6 +102,15 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                                     }
                                                 },
                                             ],  
+                                            [
+                                                'attribute' => 'created_on',
+                                                'label' => 'Date',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return \components\Helper::convertNetworkTimeZone($model->created_on, 'd-m-Y', Yii::$app->timeZone, 'UTC');
+                                                }
+                                            ],            
                                             [
                                                 'attribute' => 'seat',
                                                 'header' => 'Seat Details',
@@ -193,12 +202,7 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                             [
                                                 'attribute' => 'address1'
                                             ],
-                                            [
-                                                'attribute' => 'address2'
-                                            ],
-                                            [
-                                                'attribute' => 'address3'
-                                            ],
+                                            
                                             [
                                                 'header' => 'ACTION',
                                                 'class' => 'yii\grid\ActionColumn',

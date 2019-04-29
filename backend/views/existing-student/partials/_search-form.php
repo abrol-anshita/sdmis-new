@@ -22,6 +22,20 @@ $form = \yii\bootstrap\ActiveForm::begin([
             ])->label(FALSE)
             ?>
         </li>
+         <li>
+            <?=
+            $form->field($model, 'fname')->textInput([
+                'placeholder' => 'Search By Father Name'
+            ])->label(FALSE)
+            ?>
+        </li>
+         <li>
+            <?=
+            $form->field($model, 'mname')->textInput([
+                'placeholder' => 'Search By Mother Name'
+            ])->label(FALSE)
+            ?>
+        </li>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>

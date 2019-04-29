@@ -69,7 +69,7 @@ class StudyCenterController extends AdminController
 
     public function actionSave($guid = NULL)
     {
-        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole()) {
+        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasStudyCenterAccrediationRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
         if ($guid !== NULL) {
@@ -80,9 +80,11 @@ class StudyCenterController extends AdminController
             $model = new StudyCenter;
             $model->created_by = Yii::$app->user->id;
             $model->modified_by = Yii::$app->user->id;
+           
         }
 
         if (Yii::$app->request->isPost) {
+            $model->school = $model->name;
             $postData = Yii::$app->request->post();
             if ($model->load($postData) && $model->validate()) {
                 $model->command_id = empty($model->command_id) ? 0 : $model->command_id;
