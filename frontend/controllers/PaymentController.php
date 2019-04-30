@@ -104,11 +104,11 @@ class PaymentController extends HomeController
                     . 'if your payment does not get updated within 30 minutes. Then reinitiate the payment process again');
                 return $this->redirect(['/home/dashboard']);
             }
-            if($this->_studentModel->stream_code < Stream::STREAM_3CODE){
+            if(in_array($this->_studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])){
                 \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId, $this->_studentModel->stream_code, $this->_studentModel->block_code , $this->_studentModel->academic_year_code);
             }
             
-            if($this->_studentModel->stream_code >= Stream::STREAM_3CODE){
+            if(in_array($this->_studentModel->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])){
                 \common\models\ExamOnDemand::checkStudentExamSubjects($this->studentId);
             }
             
@@ -116,7 +116,8 @@ class PaymentController extends HomeController
                 throw new AppException('Oops!! Regional Center can\'t be blank, kindly fill the form correctly');
             }
             
-            if ($this->_studentModel->stream_code < Stream::STREAM_3CODE && $this->_studentModel->is_special_category !== Student::SPECIAL_CATEGORY_NEPIA) {
+            if (in_array($this->_studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])
+                    && $this->_studentModel->is_special_category !== Student::SPECIAL_CATEGORY_NEPIA) {
                 \common\models\StudentStudyCenter::checkStudyCenterData();
             }
             
