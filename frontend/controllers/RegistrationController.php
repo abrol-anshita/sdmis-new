@@ -1354,6 +1354,10 @@ class RegistrationController extends AppController
                 || $this->_studentModel->pay_status != Student::PAY_STATUS_PAID) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
+        
+        if (!Student::isEligibleForExam(Yii::$app->student->identity->id)) {
+            throw new \components\exceptions\AppException('You are not eligible for On Demand Examination!!');
+        }
 
         $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($this->studentId);
         $existingSubject = $this->_getExistingSubject();
@@ -1397,6 +1401,9 @@ class RegistrationController extends AppController
     {
         if (!Student::isOndemandEligible(Yii::$app->student->identity->id)) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
+        }
+        if (!Student::isEligibleForExam(Yii::$app->student->identity->id)) {
+            throw new \components\exceptions\AppException('You are not eligible for On Demand Examination!!');
         }
 
         $examOnDemandData = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
