@@ -2491,4 +2491,22 @@ class Student extends BaseStudent implements IdentityInterface
            
         ];
     }
+    
+    public static function isEligibleForExam($studentId)
+    {
+        $studentModel = self::findById($studentId);
+        $blockDateModel = BlockDate::findByStreamCode($studentModel['stream_code'], [
+            'blockCode' => $studentModel['block_code'],
+            'academicYearCode' => $studentModel['academic_year_code'],
+        ]);
+        if(empty($blockDateModel)){
+            throw new \components\exceptions\AppException('Block date not found');
+        }
+        $currentDate = date('Y-m-d');
+        $examDate = date('Y-m-d', strtotime($blockDateModel['exam_valid_upto']));
+        if($examDate >= $currentDate){
+            return true;
+        }
+        return false;
+    }
 }

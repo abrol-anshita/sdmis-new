@@ -320,6 +320,9 @@ class RegistrationController extends AppController
         if (!Student::isOndemandEligible($this->studentId)) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
+        if (!Student::isEligibleForExam(Yii::$app->student->identity->id)) {
+            throw new \components\exceptions\AppException('You are not eligible for On Demand Examination !!');
+        }
         if ($this->_studentModel->form_step < 3) {
             return $this->redirect(['subject']);
         }
@@ -697,6 +700,15 @@ class RegistrationController extends AppController
                 'districtCode' => $postData['district']
             ];
             $examCenters = \common\models\ExamCenter::getExamCenterDropdown($params);
+            $districtModel = \common\models\location\District::findByCode($postData['district']);
+            if($districtModel['state_code'] == \common\models\location\State::TELANGANA_STATE){
+                $studentAddress = \common\models\StudentAddress::findByStudentId($this->studentId, [
+                    'addressType' => \common\models\StudentAddress::TYPE_PERMANENT
+                ]);
+                if(!empty($studentAddress) && $studentAddress['state_code'] != \common\models\location\State::TELANGANA_STATE){
+                    $examCenters = [];
+                }
+            }
             $str = '';
             if (!empty($examCenters)) {
                 $str .= "<option value=''>Select Exam Center</option>";
@@ -1354,6 +1366,10 @@ class RegistrationController extends AppController
                 || $this->_studentModel->pay_status != Student::PAY_STATUS_PAID) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
+        
+        if (!Student::isEligibleForExam(Yii::$app->student->identity->id)) {
+            throw new \components\exceptions\AppException('You are not eligible for On Demand Examination!!');
+        }
 
         $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($this->studentId);
         $existingSubject = $this->_getExistingSubject();
@@ -1397,6 +1413,9 @@ class RegistrationController extends AppController
     {
         if (!Student::isOndemandEligible(Yii::$app->student->identity->id)) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
+        }
+        if (!Student::isEligibleForExam(Yii::$app->student->identity->id)) {
+            throw new \components\exceptions\AppException('You are not eligible for On Demand Examination!!');
         }
 
         $examOnDemandData = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
