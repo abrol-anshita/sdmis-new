@@ -700,6 +700,15 @@ class RegistrationController extends AppController
                 'districtCode' => $postData['district']
             ];
             $examCenters = \common\models\ExamCenter::getExamCenterDropdown($params);
+            $districtModel = \common\models\location\District::findByCode($postData['district']);
+            if($districtModel['state_code'] == \common\models\location\State::TELANGANA_STATE){
+                $studentAddress = \common\models\StudentAddress::findByStudentId($this->studentId, [
+                    'addressType' => \common\models\StudentAddress::TYPE_PERMANENT
+                ]);
+                if(!empty($studentAddress) && $studentAddress['state_code'] != \common\models\location\State::TELANGANA_STATE){
+                    $examCenters = [];
+                }
+            }
             $str = '';
             if (!empty($examCenters)) {
                 $str .= "<option value=''>Select Exam Center</option>";

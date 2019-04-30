@@ -16,6 +16,7 @@ class State extends BaseState
     const APO_STATE = 9137;
     const KERALA_STATE = 9132;
     const DELHI_STATE = 9107;
+    const TELANGANA_STATE = 9136;
 
     public static function primaryKey()
     {
