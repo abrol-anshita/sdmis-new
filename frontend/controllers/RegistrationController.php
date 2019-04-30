@@ -320,6 +320,9 @@ class RegistrationController extends AppController
         if (!Student::isOndemandEligible($this->studentId)) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
+        if (!Student::isEligibleForExam(Yii::$app->student->identity->id)) {
+            throw new \components\exceptions\AppException('You are not eligible for On Demand Examination !!');
+        }
         if ($this->_studentModel->form_step < 3) {
             return $this->redirect(['subject']);
         }
