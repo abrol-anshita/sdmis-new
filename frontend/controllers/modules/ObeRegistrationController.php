@@ -275,6 +275,7 @@ class ObeRegistrationController extends AppController
 
         $model = new \frontend\models\RegistrationForm;
         $model->loadUploads();
+        $model->isDisabilityUpload = 1;
         $model->scenario = \frontend\models\RegistrationForm::SCENARIO_DOCUMENT_UPLOAD;
         $data = \common\models\StudentDocument::getDocuments($this->studentId);
         $studentDocuments = \yii\helpers\ArrayHelper::map($data, 'type', 'cdn_path');
@@ -284,6 +285,7 @@ class ObeRegistrationController extends AppController
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             $model->loadUploads();
+            $model->isDisabilityUpload = 1;
             $model->category_certificate = UploadedFile::getInstance($model, 'category_certificate');
             $model->disability_certificate = UploadedFile::getInstance($model, 'disability_certificate');
             $model->ex_serviceman_certificate = UploadedFile::getInstance($model, 'ex_serviceman_certificate');
