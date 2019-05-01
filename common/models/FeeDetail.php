@@ -77,7 +77,7 @@ class FeeDetail extends BaseFeeDetail
     const CHANGE_DETAIL_FEE_AMOUNT = 700;
     const LEVEL_A_FEE_AMOUNT = 300;
     const LEVEL_B_FEE_AMOUNT = 500;
-    const LEVEL_C_FEE_AMOUNT = 700;
+    const LEVEL_C_FEE_AMOUNT = 800;
     
     //recheck : 300 : reval - 800
     
