@@ -187,6 +187,9 @@ class ExamOnDemand extends BaseExamOnDemand {
         if (isset($params['confirmIsNull'])) {
             $modelAQ->andWhere([$tableName . '.confirm_date' => null]);
         }
+        if (isset($params['confirmDateIsNotNull'])) {
+            $modelAQ->andWhere($tableName . '.confirm_date IS NOT NULL');
+        }
 
         if (isset($params['groupBy'])) {
             $modelAQ->groupBy($params['groupBy']);

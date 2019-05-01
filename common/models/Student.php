@@ -2061,28 +2061,13 @@ class Student extends BaseStudent implements IdentityInterface
 
     public static function isHallTicketEligible($studentId)
     {
-        $studentModel = self::findById($studentId);
-
-        if ($studentModel['existing_learner'] == self::IS_EXISTING_LEARNER_YES) {
-            if ($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES) {
-                return false;
-            }
+        $isExamOnDemand = ExamOnDemand::findByStudentId($studentId, [
+            'resultCount' => ModelCache::RETURN_ALL,
+            'confirmDateIsNotNull' => true,
+            'existOnly' => true
+        ]);
+        if($isExamOnDemand){
             return true;
-        }
-        if ($studentModel['stream_code'] == Stream::STREAM_1CODE) {
-            return false;
-        }
-        elseif ($studentModel['stream_code'] == Stream::STREAM_2CODE) {
-            if ($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES) {
-                return false;
-            }
-            return true;
-        }
-        elseif (\yii\helpers\ArrayHelper::isIn($studentModel['stream_code'], [Stream::STREAM_3CODE, Stream::STREAM_4CODE])) {
-            if ($studentModel['application_status'] == self::APPLICATION_STATUS_APPROVED) {
-                return true;
-            }
-            return false;
         }
         return false;
     }
@@ -2469,7 +2454,7 @@ class Student extends BaseStudent implements IdentityInterface
         $queryParams['enrollmentIsNotNull'] = TRUE;
         $queryParams['orderBy'] = ['exam_on_demand.proposed_date' => SORT_ASC];
         //$queryParams['proposedFromDate'] = date('Y-m-d');
-        $queryParams['blockCode'] = ($model->course_code == Course::SECONDARY) ? Block::STREAM_3BLOCK_2_CODE : Block::STREAM_4BLOCK_2_CODE;
+        $queryParams['blockCode'] = ($model->course_code == Course::SECONDARY) ? Block::STREAM_3BLOCK_1_CODE : Block::STREAM_4BLOCK_1_CODE;
 
         $examOnDemandModel = ExamOnDemand::findByStudentId($model->id, $queryParams);
         if (empty($examOnDemandModel)) {
