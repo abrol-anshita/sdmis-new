@@ -35,6 +35,13 @@ use common\models\Student;
                                                     <a href="javascript:;"> 
                                                         Stream 1 (Block 2 Closed)
                                                     </a>
+                                                </li>
+                                                <?php $blockCode2 = \common\models\Block::getActiveBlock(Stream::STREAM_2CODE);?>
+                                                <?php $blockName2 = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode2) : '';  ?>
+                                                <li>
+                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_2CODE, 'block_code' => $blockCode2])?>"> 
+                                                        Stream 2 (<?= $blockName2;?> Open) 
+                                                    </a>
                                                 </li> 
                                                 <li>
                                                     <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-1/block-1-nios-admission.pdf" target="_blank">
