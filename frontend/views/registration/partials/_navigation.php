@@ -50,7 +50,7 @@ use common\models\Student;
                                             <ul class="sub-sub-menu">
                                                 <li>
                                                     <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_3CODE, 'block_code' => 1])?>"> 
-                                                        Dec. 2018 - Mar. 2019
+                                                        June to Sept. 2019
                                                     </a>
                                                 </li> 
                                                 <li>
