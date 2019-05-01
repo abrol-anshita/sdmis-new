@@ -267,7 +267,7 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['parentChildId'])) {
             $modelAQ->andWhere($tableName . '.parent_child_id =:parentChildId', [':parentChildId' => $params['parentChildId']]);
         }
-        
+
         if (isset($params['joinStudentStudyCenter'])) {
             $modelAQ->{$params['joinStudentStudyCenter']}('student_study_center', 'student.id = student_study_center.student_id');
 
@@ -282,7 +282,7 @@ class Student extends BaseStudent implements IdentityInterface
             if (isset($params['studyCenterCode'])) {
                 $modelAQ->andWhere('study_center.code =:studyCenterCode', [':studyCenterCode' => $params['studyCenterCode']]);
             }
-            
+
             if (isset($params['studyCenterNodalCenterCode'])) {
                 $modelAQ->andWhere('study_center.nodal_center_code =:studyCenterNodalCenterCode', [':studyCenterNodalCenterCode' => $params['studyCenterNodalCenterCode']]);
             }
@@ -426,7 +426,7 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['academicYearCode'])) {
             $modelAQ->andWhere($tableName . '.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
         }
-        
+
         if (isset($params['aadharNo'])) {
             $modelAQ->andWhere($tableName . '.aadhaar_number =:aadharNo', [':aadharNo' => $params['aadharNo']]);
         }
@@ -468,7 +468,7 @@ class Student extends BaseStudent implements IdentityInterface
     {
         return Student::findByParams(\yii\helpers\ArrayHelper::merge(['mobileNo' => $mobileNo], $params));
     }
-    
+
     public static function findByAadharNo($aadharNo, $params = [])
     {
         return Student::findByParams(\yii\helpers\ArrayHelper::merge(['aadharNo' => $aadharNo], $params));
@@ -1274,8 +1274,8 @@ class Student extends BaseStudent implements IdentityInterface
 
         $regionalCode = substr($studentModel->regional_code, -2);
         $stream = Block::getStreamReferenceCode($studentModel->block_code, [
-            'streamCode' => $studentModel->stream_code,
-            'forceCache' => true
+                    'streamCode' => $studentModel->stream_code,
+                    'forceCache' => true
         ]);
         if (empty($stream)) {
             throw new \components\exceptions\AppException('Sorry, You are unable to generate reference number due to invalid or missing stream.');
@@ -1545,7 +1545,7 @@ class Student extends BaseStudent implements IdentityInterface
             $data['student_eservice'] = \yii\helpers\ArrayHelper::toArray($studentEservice);
             \common\models\StudentEservice::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
-        
+
         $studentConnection = \common\models\StudentConnection::findByStudentId($model->id, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                     'resultCount' => 'all'
@@ -2044,19 +2044,16 @@ class Student extends BaseStudent implements IdentityInterface
     public static function isOndemandEligible($studentId)
     {
         $studentModel = self::findById($studentId);
-        if ($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES) {
+        if ($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES || $studentModel['is_result'] == Student::IS_RESULT_ATTEMPTED) {
             return false;
         }
         if ($studentModel['existing_learner'] == self::IS_EXISTING_LEARNER_YES) {
             return true;
         }
-        if ($studentModel['stream_code'] == Stream::STREAM_1CODE) {
-            return false;
-        }
-        elseif ($studentModel['stream_code'] == Stream::STREAM_2CODE) {
+        if (\yii\helpers\ArrayHelper::isIn($studentModel['stream_code'], [Stream::STREAM_3CODE, Stream::STREAM_4CODE])) {
             return true;
         }
-        elseif (\yii\helpers\ArrayHelper::isIn($studentModel['stream_code'], [Stream::STREAM_3CODE, Stream::STREAM_4CODE])) {
+        elseif (self::isEligibleForExam($studentId)) {
             return true;
         }
         return false;
@@ -2223,7 +2220,7 @@ class Student extends BaseStudent implements IdentityInterface
         }
         return $data;
     }
-    
+
     public static function isStreamChangeAllowed($studentId)
     {
         $studentModel = self::findById($studentId);
@@ -2244,10 +2241,10 @@ class Student extends BaseStudent implements IdentityInterface
             $data['message'] = 'You are not allowed to change stream.';
         }
         $isAppliedForStreamChange = StudentEservice::findByStudentId($studentId, [
-            'eserviceId' => Eservice::CHANGE_STREAM,
-            'existOnly' => true
+                    'eserviceId' => Eservice::CHANGE_STREAM,
+                    'existOnly' => true
         ]);
-        if($isAppliedForStreamChange){
+        if ($isAppliedForStreamChange) {
             $data['message'] = 'You are not allowed to change stream.';
         }
         if ($data['status'] == false && empty($data['message'])) {
@@ -2275,13 +2272,13 @@ class Student extends BaseStudent implements IdentityInterface
             }
             return true;
         }
-        
+
         if ($params['eserviceId'] == Eservice::CHANGE_STREAM) {
             $streamCode = $studentModel->stream_code;
             $payStatus = $studentModel->pay_status;
             $studentModel->stream_code = $params['updatedDetails'];
             $blockCode = \common\models\Block::getActiveBlock($studentModel->stream_code);
-            if(!empty($blockCode)){
+            if (!empty($blockCode)) {
                 $studentModel->block_code = $blockCode;
             }
             $studentModel->academic_year_code = AcademicYear::getActiveAcademicYearCode($studentModel->stream_code);
@@ -2293,19 +2290,19 @@ class Student extends BaseStudent implements IdentityInterface
             $studentModel->previous_board = NULL;
             $studentModel->previous_year_of_passing = NULL;
             $studentModel->previous_roll_number = NULL;
-            
+
             //Exam Center Screen fields
             $studentModel->regional_code = NULL;
             $studentModel->exam_center = NULL;
             $studentModel->exam_center_country = NULL;
             $studentModel->exam_center_state = NULL;
             $studentModel->exam_center_district = NULL;
-            
+
             //Study Center Screen fields
             $studentModel->study_center_country = NULL;
             $studentModel->study_center_state = NULL;
             $studentModel->study_center_district = NULL;
-            
+
             //Other Fields
             $studentModel->form_step = 0;
             $studentModel->application_status = self::APPLICATION_STATUS_PENDING;
@@ -2314,26 +2311,26 @@ class Student extends BaseStudent implements IdentityInterface
             $studentModel->command_id = 0;
             $studentModel->is_army_ward = 0;
             $studentModel->is_special_category = 0;
-            
+
             //Delete Subjects and Previous Subjects
             StudentSubject::deleteAll('student_id =:studentId', [':studentId' => $studentId]);
             StudentPreviousSubject::deleteAll('student_id =:studentId', [':studentId' => $studentId]);
-            
+
             //Delete Study Center
-            if($streamCode <= Stream::STREAM_2CODE){
+            if ($streamCode <= Stream::STREAM_2CODE) {
                 StudentStudyCenter::deleteAll('student_id =:studentId', [':studentId' => $studentId]);
             }
-            
+
             //Delete Exam Center
-            if($streamCode >= Stream::STREAM_3CODE){
+            if ($streamCode >= Stream::STREAM_3CODE) {
                 ExamOnDemand::deleteAll('student_id =:studentId', [':studentId' => $studentId]);
             }
-            if($payStatus == self::PAY_STATUS_PAID){
+            if ($payStatus == self::PAY_STATUS_PAID) {
                 $studentFeeModel = StudentFee::findByStudentId($studentId, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-                    'module' => StudentFee::MODULE_REGISTRATION
+                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                            'module' => StudentFee::MODULE_REGISTRATION
                 ]);
-                if(!empty($studentFeeModel) && $studentFeeModel->status == StudentFee::STATUS_PAID){
+                if (!empty($studentFeeModel) && $studentFeeModel->status == StudentFee::STATUS_PAID) {
                     $studentFeeModel->status = 0;
                     $studentFeeModel->save(true, ['status']);
                 }
@@ -2390,35 +2387,36 @@ class Student extends BaseStudent implements IdentityInterface
         }
         return false;
     }
-    
+
     /**
      * common id-card function
      * @param type $model
      * @return type
      * @throws \components\exceptions\AppException
      */
-    public static function idCard($model) {
-        
+    public static function idCard($model)
+    {
+
         if (!$model) {
             throw new \components\exceptions\AppException('Sorry, Invalid request.');
         }
-        
+
         if ($model->pay_status !== self::PAY_STATUS_PAID ||
                 !in_array($model->application_status, [self::APPLICATION_STATUS_APPROVED, self::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action', 401);
         }
-        
+
         $data = [];
         $option['type'] = StudentDocument::PHOTO;
         $data['document']['photo'] = StudentDocument::getStudentPhotoForAttendance($model->id, $option);
 
         $option['type'] = StudentDocument::SIGNATURE;
         $data['document']['signature'] = StudentDocument::getStudentPhotoForAttendance($model->id, $option);
-        
+
         if (!empty($model->existing_learner)) {
             $studentEserviceModel = StudentEservice::findByStudentId($model->id, [
-                'requestStatus' => StudentEservice::STATUS_APPROVED,
-                'eserviceId' => Eservice::IDENTITY_CARD
+                        'requestStatus' => StudentEservice::STATUS_APPROVED,
+                        'eserviceId' => Eservice::IDENTITY_CARD
             ]);
 
             if (empty($studentEserviceModel) || ($data['document']['photo'] == \Yii::$app->params['student.default.photo'])) {
@@ -2429,36 +2427,37 @@ class Student extends BaseStudent implements IdentityInterface
         $subjects = StudentSubject::getStudentSubject($model->id, ['notToc' => true]);
         ksort($subjects);
         $data['subjects'] = $subjects;
-        
+
         return $data;
     }
-    
+
     /**
      * common hall-ticket for all user
      * @param type $model
      * @return type
      * @throws \components\exceptions\AppException
      */
-    public static function hallTicket($model) {
+    public static function hallTicket($model)
+    {
         if (!$model) {
             throw new \components\exceptions\AppException('Sorry, Invalid request.');
         }
-        
+
         if ($model->pay_status !== self::PAY_STATUS_PAID ||
                 !in_array($model->application_status, [self::APPLICATION_STATUS_APPROVED, self::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action', 401);
         }
-        
+
         if (!self::isHallTicketEligible($model->id)) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action', 401);
         }
-        
+
         $option['type'] = StudentDocument::PHOTO;
         $photo = StudentDocument::getStudentPhotoForAttendance($model->id, $option);
-        if(!\components\Helper::isUrlExist($photo)){
+        if (!\components\Helper::isUrlExist($photo)) {
             throw new \components\exceptions\AppException('Hall ticket can not be printed as no photo found');
         }
-        
+
         $queryParams = [];
         $queryParams['resultCount'] = ModelCache::RETURN_ALL;
         $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
@@ -2473,40 +2472,40 @@ class Student extends BaseStudent implements IdentityInterface
         $queryParams['blockCode'] = ($model->course_code == Course::SECONDARY) ? Block::STREAM_3BLOCK_2_CODE : Block::STREAM_4BLOCK_2_CODE;
 
         $examOnDemandModel = ExamOnDemand::findByStudentId($model->id, $queryParams);
-        if(empty($examOnDemandModel)){
+        if (empty($examOnDemandModel)) {
             throw new \components\exceptions\AppException('Hall ticket can not be printed as no on-demand exam details found');
         }
-        
+
         return [
             'photo' => $photo,
             'onDemand' => $examOnDemandModel
         ];
     }
-    
+
     public static function getExamAppearedDropdown()
     {
         return [
             self::IS_RESULT_PASS => 'Not Appeared',
             self::IS_RESULT_ATTEMPTED => 'Appeared',
-           
         ];
     }
-    
+
     public static function isEligibleForExam($studentId)
     {
         $studentModel = self::findById($studentId);
         $blockDateModel = BlockDate::findByStreamCode($studentModel['stream_code'], [
-            'blockCode' => $studentModel['block_code'],
-            'academicYearCode' => $studentModel['academic_year_code'],
+                    'blockCode' => $studentModel['block_code'],
+                    'academicYearCode' => $studentModel['academic_year_code'],
         ]);
-        if(empty($blockDateModel)){
-            throw new \components\exceptions\AppException('Block date not found');
+        if (empty($blockDateModel)) {
+            return false;
         }
         $currentDate = date('Y-m-d');
         $examDate = date('Y-m-d', strtotime($blockDateModel['exam_valid_upto']));
-        if($examDate >= $currentDate){
+        if ($examDate >= $currentDate) {
             return true;
         }
         return false;
     }
+
 }
