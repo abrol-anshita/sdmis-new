@@ -261,7 +261,7 @@ class AuthController extends AdminController
             $model->lastname = 'N/A';
             $model->email = 'ai'.$studyCenter['code'].'@nios.ac.in';
             $model->status = \common\models\caching\ModelCache::IS_ACTIVE_YES;
-            $model->password = $studyCenter['code'].'@2019';
+            $model->password = 'OB'. $studyCenter['id'].'@2019';
             $model->verifypassword = $model->password;
             $model->role_id = \common\models\Role::ROLE_STUDYCENTER;
             $model->study_center_id = $studyCenter['id'];
