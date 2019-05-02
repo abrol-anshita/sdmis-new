@@ -243,9 +243,8 @@ class AuthController extends AdminController
     public function actionAddStudyCenterUser()
     {
         $successCount = 0;
-        $query = "select * from study_center where id not in(select study_center_id from user_connection inner join user on user.id = user_connection.user_id where role_id = 12);";
+        $query = "select id, code, name   from study_center where category = 2 and is_deleted = 0 and id not in(select study_center_id from user_connection inner join user on user.id = user_connection.user_id where role_id = 12);";
         $studyCenters = Yii::$app->db->createCommand($query)->queryAll();
-        
         foreach ($studyCenters as $key => $studyCenter) {
             $userConnectionExist = \common\models\UserConnection::find()
                     ->where(['study_center_id' => $studyCenter['id']])
@@ -262,7 +261,7 @@ class AuthController extends AdminController
             $model->lastname = 'N/A';
             $model->email = 'ai'.$studyCenter['code'].'@nios.ac.in';
             $model->status = \common\models\caching\ModelCache::IS_ACTIVE_YES;
-            $model->password = $studyCenter['code'].$studyCenter['id'].'@2018';
+            $model->password = 'OB'. $studyCenter['id'].'@2019';
             $model->verifypassword = $model->password;
             $model->role_id = \common\models\Role::ROLE_STUDYCENTER;
             $model->study_center_id = $studyCenter['id'];
@@ -274,7 +273,7 @@ class AuthController extends AdminController
                 echo '<pre>'; print_r($model->errors);die;
             }
         }
-        echo "{$successCount} public exam center users added";
+        echo "{$successCount} public study center users added";
         exit();
     }
     
