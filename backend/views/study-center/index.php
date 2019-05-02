@@ -13,6 +13,15 @@ $studyCenterCategories = common\models\StudyCenter::getStudyCenterCategories();
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $this->registerJs('StudyCenterController.inactiveSC();');
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
+
+$actions = '';
+if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()){
+    $actions = '{update}{delete}{logs}{password}';
+}
+if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediationRole()){
+    $actions = '{update}';
+}
+
 ?>
 <div class="page__bar">
 <div class="container">
@@ -91,7 +100,7 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                                 'label' => 'Status',
                                                 'format' => 'raw',
                                                 'filter' => false,
-                                                'visible' => Yii::$app->user->hasMakerRole() ,
+                                                'visible' => Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediationRole(),
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     if ($model->is_active) {
@@ -206,8 +215,8 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                             [
                                                 'header' => 'ACTION',
                                                 'class' => 'yii\grid\ActionColumn',
-                                                'template' => '{update}{delete}{logs}{password}',
-                                                'visible' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() ,
+                                                'template' => $actions,
+                                                'visible' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudyCenterAccrediationRole()  ,
                                                 'buttons' => [
                                                     'update' => function ($url, $model, $key) {
                                                         return Html::a('<i class="fa fa-pencil"></i>', Url::toRoute(['study-center/save', 'guid' => $model->guid]), [

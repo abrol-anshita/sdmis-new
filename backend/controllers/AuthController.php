@@ -243,7 +243,7 @@ class AuthController extends AdminController
     public function actionAddStudyCenterUser()
     {
         $successCount = 0;
-        $query = "select * from study_center where id not in(select study_center_id from user_connection inner join user on user.id = user_connection.user_id where role_id = 12);";
+        $query = "select * from study_center where category = 2 and id not in(select study_center_id from user_connection inner join user on user.id = user_connection.user_id where role_id = 12);";
         $studyCenters = Yii::$app->db->createCommand($query)->queryAll();
         
         foreach ($studyCenters as $key => $studyCenter) {
