@@ -242,7 +242,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                             <td rowspan="4">Block-II (October/November, 2020)</td> 
                                                             <td>16th Sept. to 31st January</td> 
                                                             <td>Normal Fee</td> 
-                                                            <td rowspan="4">October/November, 2019</td> 
+                                                            <td rowspan="4">October/November, 2020</td> 
                                                         </tr>
                                                         <tr> 
                                                             <td>1st February to 15th February</td> 
