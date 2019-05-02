@@ -92,6 +92,10 @@ class Subject extends BaseSubject
             $modelAQ->andWhere($tableName.'.trade_id =:tradeId', [':tradeId' => $params['tradeId']]);
         }
         
+        if(isset($params['tradeIsNull'])){
+            $modelAQ->andWhere($tableName.'.trade_id IS NULL');
+        }
+        
         if(isset($params['isItiToc'])){
             $modelAQ->andWhere($tableName.'.is_iti_toc =:isItiToc', [':isItiToc' => $params['isItiToc']]);
         }
@@ -138,6 +142,9 @@ class Subject extends BaseSubject
         }
         if(!empty($options['isItiToc'])){
             $params['isItiToc'] = $options['isItiToc'];
+        }
+        if(!empty($options['tradeIsNull'])){
+            $params['tradeIsNull'] = 1;
         }
 
         $subjects = self::findByParams($params);

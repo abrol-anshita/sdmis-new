@@ -12,7 +12,9 @@ $this->registerJs('RegistrationController.createUpdate();');
 $studentModel = Yii::$app->student->identity;
 $courseGroups = CourseGroup::getCourseGroupDropDown($studentModel->course_code);
 $yesNo = frontend\models\RegistrationForm::getYesNO();
-$courseList = \common\models\Subject::getSubjectDropdown($studentModel->course_code);
+$courseList = \common\models\Subject::getSubjectDropdown($studentModel->course_code, [
+    'tradeIsNull' => 1
+]);
 $itiLabel = '';
 if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI){
     $itiLabel = 'ITI';
