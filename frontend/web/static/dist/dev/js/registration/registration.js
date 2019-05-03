@@ -193,6 +193,7 @@ RegistrationController.CreateUpdate = (function ($) {
         checkAdmissionStatus();
         locateStudyCenter();
         updateReviewFormUrl();
+        updateOnDemandFormUrl();
 
         var studentData;
         $('#registrationform-previous_qualification').on('change', function(){
@@ -2062,6 +2063,20 @@ RegistrationController.CreateUpdate = (function ($) {
             }
             else {
                 $('#ReviewDetailForm').attr('action', '/payment/payu-payment');
+                $('.info-csc-wallet').addClass('hide');
+            }
+        });
+    };
+    function updateOnDemandFormUrl() {
+        $('#selectDatePaymentMethod').on('click', ".is__review-section__payment-mode input[name='paymentMethod']", function () {
+            
+            var querystring = window.location.search;
+            if($('input:radio[name=paymentMethod]:checked').val() == "CSC"){
+                $('#ExamCenterForm').attr('action', '/payment/csc-connect'+querystring);
+                $('.info-csc-wallet').removeClass('hide');
+            }
+            else {
+                $('#ExamCenterForm').attr('action', '/payment/payu-re-appear-payment'+querystring);
                 $('.info-csc-wallet').addClass('hide');
             }
         });
