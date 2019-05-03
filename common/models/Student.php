@@ -2492,5 +2492,25 @@ class Student extends BaseStudent implements IdentityInterface
         }
         return false;
     }
+    
+    /**
+     * processAfterReappearPayment
+     * @param type $params
+     * @return type
+     */
+    public static function processAfterReappearPayment($params = [])
+    {
+        $studentFeesModel = StudentFee::findById($params['studentFeeId'], [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
 
+        if (!empty($studentFeesModel)) {
+            $studentFeesModel->status = StudentFee::STATUS_PAID;
+            $studentFeesModel->save(TRUE, ['status']);
+        }
+        
+        ExamOnDemand::addReappearRecord($params['studentId'], $params['onDemandData']);
+        Yii::$app->email->sendTransactionSuccessEmail($transactionModel->id);
+        return true;
+    }
 }
