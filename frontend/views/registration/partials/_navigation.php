@@ -40,7 +40,7 @@ use common\models\Student;
                                                 <?php $blockName2 = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode2) : '';  ?>
                                                 <li>
                                                     <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_2CODE, 'block_code' => $blockCode2])?>"> 
-                                                        Stream 2 (<?= $blockName2;?> Open) 
+                                                        Stream 2 (Open) 
                                                     </a>
                                                 </li> 
                                                 <li>

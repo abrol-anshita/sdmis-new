@@ -51,7 +51,9 @@ class StudentController extends \backend\controllers\AdminController
             array_push($allowActions, 'queue-reference');
         }
         
-        if (Yii::$app->user->hasMakerRole()) {
+        if (Yii::$app->user->hasMakerRole() 
+                || Yii::$app->user->hasOnDemandMakerRole() 
+                || Yii::$app->user->hasVerifierRole()) {
             $allowActions[] = 'send-email';
             $allowActions[] = 'send-message';
         }
