@@ -221,6 +221,11 @@ use common\models\Student;
                                     E-Services
                                 </a>
                             </li>
+							<li>
+                                <a href="<?= Url::toRoute(['/registration/locate-study-center']); ?>" target="_blank">
+                                    Study Centres
+                                </a>
+                            </li>
                             <li class="dropdown">
                                 <a href="javascript:;">Contact Us</a>
                                 <ul class="sub-menu"> 
@@ -232,16 +237,16 @@ use common\models\Student;
                                     <li class="">
                                         <a href="<?= Url::toRoute(['/home/regional-center']); ?>">Regional Centres</a> 
                                     </li> 
-                                    <li class="dropdown">
+                                    <!--<li class="dropdown">
                                         <a href="javascript:;">Study Centres</a>
                                         <ul class="sub-sub-menu"> 
                                             <li class="">
-                                                <a href="<?= Url::toRoute(['/registration/locate-study-center']); ?>" target="_blank"> 
+                                                <a href="javascript:;" target="_blank"> 
                                                     Search
                                                 </a> 
                                             </li>
                                         </ul>
-                                    </li>
+                                    </li>-->
                                     <li class="">
                                         <a href="<?= Url::toRoute(['/home/query-related']); ?>" target="_blank"> 
                                             For Books / Study Material
