@@ -58,6 +58,10 @@
                         @include transition(all 0.3s ease-in-out);
                         background: $blue none repeat scroll 0 0;
                         color: $zblack;
+
+                        @media #{$media-desktop} {
+                            padding: 13px 25px;
+                        }
                     }
                     &.dropdown {
                         @include transition(all 0.3s ease);
