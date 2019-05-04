@@ -46,20 +46,27 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                     <div class="marquee__wrapper-action">
                         <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet-2019(Aprtil-May)revised.pdf" target="_blank">Date Sheet for Secondary/SR.Secondary Examinations, March-May-2019</a> 
                     </div> -->
-                    <div class="quick__links">
-                        <div class="quick__links-items item--caption">
-                            Admissions open for
+                    <?php if(Yii::$app->student->isGuest): ?>
+                        <div class="quick__links">
+                            <div class="quick__links-items item--caption">
+                                Admissions open for
+                            </div>
+                            <div class="quick__links-items item--main">
+                                <?php $blockCode = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);?>
+                                <?php $blockName = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode) : '';  ?>
+                                <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode])?>">Stream 1 <?= $blockName; ?> (Apr. 2020)</a>
+                            </div>
+                            <div class="quick__links-items item--main">
+                                <?php $blockCode2 = \common\models\Block::getActiveBlock(Stream::STREAM_2CODE);?>
+                                <?php $blockName2 = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode) : '';  ?>
+                                <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_2CODE, 'block_code' => $blockCode2])?>">Stream 2 (Oct. 2020)</a>
+                            </div>
+                            <div class="quick__links-items item--main">
+                                <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_3CODE, 'block_code' => 1])?>">On-Demand ( Jun.-Sep. 2019)</a>
+                            </div>
                         </div>
-                        <div class="quick__links-items item--main">
-                            <a href="javascript:;">Stream 1 Block 1 (Apr. 2020)</a>
-                        </div>
-                        <div class="quick__links-items item--main">
-                            <a href="javascript:;">Stream 2 (Oct. 2020)</a>
-                        </div>
-                        <div class="quick__links-items item--main">
-                            <a href="javascript:;">On-Demand ( Jun.-Sep. 2019)</a>
-                        </div>
-                    </div>
+                    <?php endif; ?>
+                    
                 </div>
 
                 <!-- Main Menu Begin -->
