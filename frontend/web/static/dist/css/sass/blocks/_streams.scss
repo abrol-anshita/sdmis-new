@@ -1,167 +1,188 @@
 /* Begin Streams 
-   ================================ */  
-.stream-wrapper { 
+   ================================ */
+.stream-wrapper {
     background: $white none repeat scroll 0 0;
     @include padding-top(30);
     @include margin(-20 0);
-    
+
     &__main {
         background: $white none repeat scroll 0 0;
-        @include box-shadow (0px 0px 47px -8px rgba(0,0,0,0.10));
-        @include flexbox(); 
-        flex-wrap:wrap;
+        @include box-shadow (0px 0px 47px -8px rgba(0, 0, 0, 0.10));
+        @include flexbox();
+        flex-wrap: wrap;
         @include margin-bottom(30);
         position: relative;
-        
+
         &--tile {
-            @include flexbox(); 
+            @include flexbox();
             @include justify-content(space-between);
-            flex: 0 0 calc(#{$viewportSize} / 3 - 0px);  
+            flex: 0 0 calc(#{$viewportSize} / 3 - 0px);
             border-right: 2px solid $grey;
             @include padding(30);
             max-width: 374px;
-            
+
             @media #{$media-desktop} {
-                max-width: 313px; 
+                max-width: 313px;
             }
+
             @media #{$media-ipadPortrait} {
                 max-width: 700px;
             }
-             
+
             &:nth-child(3) {
                 border-right: 0 !important;
-                @media #{$media-ipadPortrait} { 
-                    width: $viewportSize;   
+
+                @media #{$media-ipadPortrait} {
+                    width: $viewportSize;
                 }
             }
+
             @media #{$media-ipadPortrait} {
-               flex: 0 0 calc(#{$viewportSize} - 0px);
-               border-bottom: 2px solid $grey;
-               border-right: 0; 
-               &:last-child {  
-                    border-bottom: 0; 
+                flex: 0 0 calc(#{$viewportSize} - 0px);
+                border-bottom: 2px solid $grey;
+                border-right: 0;
+
+                &:last-child {
+                    border-bottom: 0;
                 }
             }
-            &--content { 
+
+            &--content {
                 height: $viewportSize;
                 width: $viewportSize;
-                
+
                 h4 {
                     @include font-size(14);
                     @extend .font-exBold;
                     color: $zblack;
                     @include margin-bottom(8)
                 }
+
                 p {
-                    @include font-size(13); 
-                    @extend .font-regular;  
+                    @include font-size(13);
+                    @extend .font-regular;
                     letter-spacing: 0.1px;
                 }
+
                 table {
                     tr {
                         td {
-                            @include font-size(13); 
-                            @extend .font-regular;  
-                            letter-spacing: 0.1px; 
+                            @include font-size(13);
+                            @extend .font-regular;
+                            letter-spacing: 0.1px;
                             line-height: 1.5;
                         }
                     }
                 }
-                
-            } 
-        } 
+
+            }
+        }
+
         &--fullcontent {
-            display: none; 
-            
+            display: none;
+
             .stream__subcontent {
                 visibility: visible;
                 opacity: 1;
                 display: block;
                 max-width: 720px;
+
                 @media #{$media-desktop} {
-                    max-width: 540px; 
+                    max-width: 540px;
                 }
+
                 @media #{$media-ipadPortrait} {
                     max-width: 700px;
                 }
-                
-                .is__button--left a + a {
+
+                .is__button--left a+a {
                     margin-top: 15px;
+                }
             }
-            }
+
             .stream-wrapper__main--tile--content {
                 @include flexbox();
-                
-                @media #{$media-ipadPortrait} { 
-                   @include flex-direction(column,vertical); 
+
+                @media #{$media-ipadPortrait} {
+                    @include flex-direction(column, vertical);
                 }
-                
+
                 .stream {
                     max-width: 310px;
                     @include margin-right(30);
-                    
-                    @media #{$media-ipadPortrait} { 
-                        width: $viewportSize !important; 
+
+                    @media #{$media-ipadPortrait} {
+                        width: $viewportSize !important;
                         max-width: 100%;
-                        @include margin-bottom(30); 
+                        @include margin-bottom(30);
                     }
+
                     a {
                         &.readmore {
-                            display: none; 
+                            display: none;
                         }
                     }
                 }
             }
-            .streamTileOne--full, .streamTileTwo--full, .streamTileThree--full { 
+
+            .streamTileOne--full,
+            .streamTileTwo--full,
+            .streamTileThree--full {
                 @include padding(30);
 
                 @media #{$media-ipadPortrait} {
                     max-width: 699px;
                 }
+
                 @media #{$media-ipadSmall} {
                     max-width: 520px;
                 }
+
                 @media #{$media-tablet} {
-                    max-width: calc(100vw - 20px); 
+                    max-width: calc(100vw - 20px);
                 }
             }
+
             .data--table {
-                max-width: 720px; 
+                max-width: 720px;
             }
         }
     }
+
     &__other {
         background: $blue none repeat scroll 0 0;
-        @include padding(30);  
-        
+        @include padding(30);
+
         .is__accordion {
             .card {
                 border: none;
-                @include box-shadow (0px 15px 17px 0px rgba(0,0,0,0.12));
+                @include box-shadow (0px 15px 17px 0px rgba(0, 0, 0, 0.12));
                 @include margin-bottom(15);
-                
+
                 &:nth-child(2n) {
                     .btn-link {
-                        &:after { 
+                        &:after {
                             background: $clrs-2 none repeat scroll 0 0;
                         }
                     }
-                } 
+                }
+
                 .card-body {
                     border-top: 1px solid #e8e8e8;
                 }
             }
+
             &__header {
                 background: $white none repeat scroll 0 0;
                 border: 0;
-                
+
                 h5 {
                     .btn-link {
                         color: $darkBlue2;
                         @include font-size(16);
                         line-height: 1.5;
                         border: 0;
-                        
+
                         &:after {
                             right: -1px;
                             @include padding(9 18);
@@ -169,28 +190,30 @@
                             height: $viewportSize;
                             @include flexbox();
                             @include justify-content(center);
-                            @include align-items(center); 
-                            color: $white !important; 
+                            @include align-items(center);
+                            color: $white !important;
                         }
                     }
                 }
+
                 &--title {
                     white-space: normal;
                 }
             }
         }
     }
-    
+
     &__links {
         @include margin(0 -15 30 -15);
-        @include flexbox(); 
-        @include justify-content(center); 
+        @include flexbox();
+        @include justify-content(center);
         flex-wrap: wrap;
-        @media #{$media-tablet} { 
-            @include flex-direction(column,vertical); 
+
+        @media #{$media-tablet} {
+            @include flex-direction(column, vertical);
             @include margin(0 0 30 0);
         }
-        
+
         a {
             color: $white;
             @include font-size(20);
@@ -199,23 +222,24 @@
             @include margin(0 15);
             background: $clrs-2 none repeat scroll 0 0;
             text-align: center;
-            @include padding(15);    
-            @include margin-bottom(30);    
-            
+            @include padding(15);
+            @include margin-bottom(30);
+
             &:nth-child(2n) {
                 background: $clrs-1 none repeat scroll 0 0;
             }
- 
-            @media #{$media-ipadPortrait} {  
-                width: calc(100% / 2 - 30px); 
+
+            @media #{$media-ipadPortrait} {
+                width: calc(100% / 2 - 30px);
                 @include margin-bottom(30);
             }
-            @media #{$media-tablet} {  
+
+            @media #{$media-tablet} {
                 @include margin(7 0);
-                width: 100%;   
+                width: 100%;
             }
-            
-/*            span {
+
+            /*            span {
                 display: block;
             }*/
         }
@@ -224,12 +248,12 @@
 
 .stream {
     @include flexbox();
-    @include flex-direction(column,vertical);
+    @include flex-direction(column, vertical);
     @include justify-content(flex-start);
     height: $viewportSize;
     max-width: 311px;
-    
-    @media #{$media-ipadPortrait} {   
+
+    @media #{$media-ipadPortrait} {
         max-width: 640px;
     }
 
@@ -239,9 +263,10 @@
         color: $zblack;
         text-align: center;
         @include padding(8);
-        @include box-shadow (0px 0px 47px -8px rgba(0,0,0,0.15));
+        @include box-shadow (0px 0px 47px -8px rgba(0, 0, 0, 0.15));
         @include margin-bottom(15);
     }
+
     &__content {
         h4 {
             @include font-size(22);
@@ -249,17 +274,19 @@
             color: $zblack;
             @include margin-bottom(15);
         }
+
         p {
-            @include font-size(13); 
-            @extend .font-regular;  
+            @include font-size(13);
+            @extend .font-regular;
             letter-spacing: 0.1px;
         }
+
         table {
             tr {
                 td {
-                    @include font-size(13); 
-                    @extend .font-regular;  
-                    letter-spacing: 0.1px; 
+                    @include font-size(13);
+                    @extend .font-regular;
+                    letter-spacing: 0.1px;
                     line-height: 1.5;
                 }
             }
@@ -269,54 +296,61 @@
     &__action {
         @include flexbox();
         height: $viewportSize;
-        @include align-items(flex-end); 
-        @include flex-direction(column,vertical);
-        @include justify-content(flex-end); 
+        @include align-items(flex-end);
+        @include flex-direction(column, vertical);
+        @include justify-content(flex-end);
 
         a {
             display: block;
             text-align: center;
             width: $viewportSize;
 
-            + a {
+            +a {
                 @include margin-top(15);
             }
+
             &.readmore {
                 @include font-size(16);
                 @extend .font-exBold;
                 color: $zblack;
-                &:hover, &:focus {
+
+                &:hover,
+                &:focus {
                     color: $blue;
                 }
             }
+
             &.btn-register {
                 @include font-size(22);
                 @extend .font-exBold;
                 color: $white;
                 background: #272b30 none repeat scroll 0 0;
-                @include border-radius(5px); 
-                @include padding(10); 
+                @include border-radius(5px);
+                @include padding(10);
                 @include transition(all 0.3s ease-in-out);
                 border: 0;
                 width: $viewportSize;
                 cursor: pointer;
-                
-                &:hover, &:focus {
+
+                &:hover,
+                &:focus {
                     background: $blue none repeat scroll 0 0;
                 }
             }
         }
+
         form {
             width: $viewportSize;
         }
     }
 }
+
 .stream__subcontent {
     visibility: hidden;
     opacity: 0;
     display: none;
     position: relative;
-    
+
     a {
         &.strm--back {
             position: absolute;
@@ -327,32 +361,34 @@
             @include font-size(14);
             @extend .font-exBold;
             @include padding(8 12);
-            @include border-radius(5px); 
+            @include border-radius(5px);
             opacity: 0.5;
             @include transition(all 0.3s ease-in-out);
         }
-        
+
         &:hover {
-           &.strm--back {
-               opacity: 1;
-           }
+            &.strm--back {
+                opacity: 1;
+            }
         }
     }
-} 
+}
+
 .btn-register {
     @include font-size(22);
     @extend .font-exBold;
     color: $white;
     background: #272b30 none repeat scroll 0 0;
-    @include border-radius(5px); 
-    @include padding(10); 
+    @include border-radius(5px);
+    @include padding(10);
     @include transition(all 0.3s ease-in-out);
     border: 0;
     width: $viewportSize;
     cursor: pointer;
     @include margin-top(15);
 
-    &:hover, &:focus {
+    &:hover,
+    &:focus {
         background: $blue none repeat scroll 0 0;
     }
 }
@@ -360,82 +396,86 @@
 
 /* New Design Start */
 .streams__wrapper {
-    background: $white none repeat scroll 0 0; 
+    background: $white none repeat scroll 0 0;
     @include margin(-20 0);
     min-height: calc(100vh - 180.5px);
-    
+
     &-banner {
         @include margin(10 0);
         max-height: 373px;
         overflow: hidden;
-        
+
         .slick-dots {
             bottom: 15px;
-            
+
             li {
                 width: 20px;
                 height: 20px;
-                border-radius: 100%;  
-                background: rgba(255,255,255,0.3) none repeat scroll 0 0;
-                
+                border-radius: 100%;
+                background: rgba(255, 255, 255, 0.3) none repeat scroll 0 0;
+
                 &:hover {
-                    background: rgba(251,77,102,0.6) none repeat scroll 0 0;
+                    background: rgba(251, 77, 102, 0.6) none repeat scroll 0 0;
                 }
-                
+
                 &.slick-active {
-                    background: rgba(251,77,102,0.9) none repeat scroll 0 0;
+                    background: rgba(251, 77, 102, 0.9) none repeat scroll 0 0;
                 }
             }
         }
     }
-    
+
     &-stream {
         .main--tabs {
             margin-left: -6px;
             margin-right: -6px;
             border-bottom: 0px;
-            
+
             li {
-                width: calc(100% / 4 - 12px); 
+                width: calc(100% / 4 - 12px);
                 color: $zblack;
                 @include font-size(16);
-                @extend .font-regular; 
-                text-align: center;  
-                @include margin(6); 
+                @extend .font-regular;
+                text-align: center;
+                @include margin(6);
                 position: relative;
                 border: 0;
                 font-weight: bold;
                 @include flexbox();
 
-                @media #{$media-ipadSmall} {   
-                    width: calc(100% / 2 - 12px); 
+                @media #{$media-ipadSmall} {
+                    width: calc(100% / 2 - 12px);
                 }
-                @media #{$media-ipadPortrait} {   
-                    @include font-size(13); 
+
+                @media #{$media-ipadPortrait} {
+                    @include font-size(13);
                 }
+
                 @media screen and (max-width: 335px) {
-                  @include font-size(12);  
+                    @include font-size(12);
                 }
+
                 a {
                     width: $viewportSize;
                     @include padding(15);
                     display: block;
-                    background: lighten($blue,1%) none repeat scroll 0 0;
+                    background: lighten($blue, 1%) none repeat scroll 0 0;
                     border: 0;
                     border-radius: 0;
                     @include transition(all 0.3 ease-in-out);
-                    
-                    &:focus, &:hover {
-                        background: darken($blue,12%) none repeat scroll 0 0;
+
+                    &:focus,
+                    &:hover {
+                        background: darken($blue, 12%) none repeat scroll 0 0;
                         transition: none !important;
                     }
 
                     &.active {
                         background: #fb4d66 none repeat scroll 0 0 !important;
                         color: $white !important;
-                         
+
                         &:after {
-                            content:'';
+                            content: '';
                             display: block;
                             width: 0;
                             height: 0;
@@ -446,195 +486,214 @@
                             bottom: -30px;
                             left: 50%;
                             margin-left: -100px;
-                            
-                            @media #{$media-ipadPortrait} {   
+
+                            @media #{$media-ipadPortrait} {
                                 border-width: 20px 50px 0 50px;
                                 bottom: -19px;
                                 margin-left: -50px;
                             }
 
-                            @media #{$media-ipadSmall} {   
+                            @media #{$media-ipadSmall} {
                                 display: none;
                             }
                         }
-                        @media #{$media-ipadSmall} {   
-                            background: darken($blue,18%) none repeat scroll 0 0 !important;
+
+                        @media #{$media-ipadSmall} {
+                            background: darken($blue, 18%) none repeat scroll 0 0 !important;
                         }
                     }
                 }
-                
+
                 &.active {
-                     background: darken($blue,12%) none repeat scroll 0 0 !important;
-                     color: $white !important;
+                    background: darken($blue, 12%) none repeat scroll 0 0 !important;
+                    color: $white !important;
                 }
             }
         }
+
         .main--content {
             @include margin-top(30);
             @include margin-bottom(30);
         }
     }
-} 
+}
+
 .stream__content {
-    @include flexbox(); 
-    @media #{$media-ipadSmall} {   
+    @include flexbox();
+
+    @media #{$media-ipadSmall} {
         flex-wrap: wrap;
     }
-    
+
     .sub-tabs {
-        width: 271px; 
-        @media #{$media-ipadPortrait} {   
+        width: 271px;
+
+        @media #{$media-ipadPortrait} {
             width: 200px;
         }
-        @media #{$media-ipadSmall} {   
+
+        @media #{$media-ipadSmall} {
             width: $viewportSize;
             @include margin-bottom(15);
         }
+
         li {
             width: $viewportSize;
             color: $white;
             @include font-size(16);
-            @extend .font-regular; 
+            @extend .font-regular;
             text-align: left;
 
-            @media #{$media-ipadPortrait} {   
-                @include font-size(13); 
+            @media #{$media-ipadPortrait} {
+                @include font-size(13);
             }
 
-            a { 
+            a {
                 display: block;
-                @include padding(15); 
-                background: lighten($blue,1%) none repeat scroll 0 0;
+                @include padding(15);
+                background: lighten($blue, 1%) none repeat scroll 0 0;
                 border: 0;
-                border-radius: 0; 
+                border-radius: 0;
                 position: relative;
                 color: $zblack;
-                
-                @media #{$media-ipadSmall} {   
+
+                @media #{$media-ipadSmall} {
                     background: $black2 none repeat scroll 0 0;
                     @include margin-bottom(3);
-                    color: $white;  
+                    color: $white;
                 }
- 
-                &:focus, &:hover {
+
+                &:focus,
+                &:hover {
                     background: #f58700 none repeat scroll 0 0;
                 }
 
                 &.selected {
                     background: #f58700 none repeat scroll 0 0 !important;
                     color: $white !important;
-                    
-                    &:after {
-                       content: '';
-                       display: block;
-                       width: 0;
-                       height: 0;
-                       border-style: solid;
-                       border-width: 10px 0 10px 10px;
-                       border-color: transparent transparent transparent #f58700;
-                       position: absolute;
-                       top: 50%;
-                       right: -10px;
-                       @include transform(translate(0%, -50%));
 
-                       @media #{$media-ipadSmall} {   
-                           display: none;
-                       }
+                    &:after {
+                        content: '';
+                        display: block;
+                        width: 0;
+                        height: 0;
+                        border-style: solid;
+                        border-width: 10px 0 10px 10px;
+                        border-color: transparent transparent transparent #f58700;
+                        position: absolute;
+                        top: 50%;
+                        right: -10px;
+                        @include transform(translate(0%, -50%));
+
+                        @media #{$media-ipadSmall} {
+                            display: none;
+                        }
                     }
                 }
-                @media #{$media-ipadSmall} {   
+
+                @media #{$media-ipadSmall} {
                     display: inline-block;
                     @include margin-bottom(3px);
                 }
             }
-            &.selected, &:first-child {
+
+            &.selected,
+            &:first-child {
                 background: #f58700 none repeat scroll 0 0 !important;
                 color: $white !important;
-                
-                @media #{$media-ipadSmall} {   
+
+                @media #{$media-ipadSmall} {
                     background: transparent none repeat scroll 0 0 !important;
                 }
             }
         }
     }
-     
+
     .sub-content {
         width: calc(100% - 300px);
         @include padding-left(40);
-        
-        @media #{$media-ipadPortrait} {   
+
+        @media #{$media-ipadPortrait} {
             width: calc(100% - 200px);
         }
-        @media #{$media-ipadSmall} {   
-           width: calc(100% - 0px);
-           @include padding-left(0);
+
+        @media #{$media-ipadSmall} {
+            width: calc(100% - 0px);
+            @include padding-left(0);
         }
     }
 }
 
-.stream__data { 
+.stream__data {
     height: $viewportSize;
     width: $viewportSize;
 
     h4 {
         @include font-size(20);
         font-family: $primary-fonts-regular !important;
-        color: $zblack; 
-        @include margin-bottom(10); 
+        color: $zblack;
+        @include margin-bottom(10);
     }
+
     p {
-        @include font-size(13); 
-        @extend .font-regular;  
-        
+        @include font-size(13);
+        @extend .font-regular;
+
         letter-spacing: 0.1px;
     }
-    table { 
+
+    table {
         tr {
             td {
-                @include font-size(13); 
-                @extend .font-regular;  
-                letter-spacing: 0.1px; 
+                @include font-size(13);
+                @extend .font-regular;
+                letter-spacing: 0.1px;
                 line-height: 1.5;
             }
         }
     }
 
 }
+
 .table__design {
     table {
         tr {
             td {
-                @include font-size(13); 
-                @extend .font-regular;  
-                letter-spacing: 0.1px; 
+                @include font-size(13);
+                @extend .font-regular;
+                letter-spacing: 0.1px;
                 line-height: 1.5;
             }
         }
-    }  
+    }
 }
 
 
 /* marquee wrapper */
 .marquee__wrapper {
     @include flexbox();
-    @include justify-content(space-between); 
+    @include justify-content(space-between);
+
     @media #{$media-ipadPortrait} {
         flex-wrap: wrap;
     }
+
     &-content {
         background: #fb4d66 none repeat scroll 0 0;
         @include padding(12 20);
         @include margin-top(10);
         color: $white !important;
-        width: calc(50% - 5px); 
+        width: calc(50% - 5px);
 
         @media #{$media-tablet} {
             width: calc(100% - 0px);
         }
+
         &.full--width {
             width: calc(100% - 0px);
         }
     }
+
     &-action {
         width: calc(50% - 5px);
         text-align: center;
@@ -642,6 +701,7 @@
         margin: 10px 0px 0px 0px !important;
         @include flexbox();
         @include align-items(center);
+
         @media #{$media-ipadPortrait} {
             width: calc(100% / 2 - 11px);
         }
@@ -649,6 +709,7 @@
         @media #{$media-tablet} {
             width: calc(100% - 0px);
         }
+
         a {
             @include padding(15 0);
             background: #fb4d66 none repeat scroll 0 0;
@@ -658,53 +719,85 @@
             @include transition(all 0.3s ease-in-out);
             position: relative;
             width: $viewportSize;
-            &:hover, &:focus {
+
+            &:hover,
+            &:focus {
                 background: $blue none repeat scroll 1 0;
                 @include transition(all 0.3s ease-in-out);
             }
 
-            span { 
+            span {
                 background: $white;
                 position: absolute;
                 padding: 1px 9px;
                 border-radius: 6px;
                 left: auto;
-                top: 4px;  
+                top: 4px;
                 color: #000000;
                 @include font-size(12);
                 text-transform: none;
-                margin-left: 5px; 
+                margin-left: 5px;
 
                 &.new--highlighter {
-                    -webkit-animation-name: newHighlighter;  
-                    -webkit-animation-duration: 2.5s;  
+                    -webkit-animation-name: newHighlighter;
+                    -webkit-animation-duration: 2.5s;
                     animation-name: newHighlighter;
                     animation-duration: 2.5s;
-                    animation-iteration-count: infinite; 
+                    animation-iteration-count: infinite;
 
                     @-webkit-keyframes newHighlighter {
-                        0%   {background-color:red;}
-                        25%  {background-color:yellow;}
-                        50%  {background-color:orange; }
-                        75%  {background-color:pink;}
-                        100% {background-color:red;}
+                        0% {
+                            background-color: red;
+                        }
+
+                        25% {
+                            background-color: yellow;
+                        }
+
+                        50% {
+                            background-color: orange;
+                        }
+
+                        75% {
+                            background-color: pink;
+                        }
+
+                        100% {
+                            background-color: red;
+                        }
                     }
 
                     @keyframes newHighlighter {
-                        0%   {background-color:red;}
-                        25%  {background-color:yellow;}
-                        50%  {background-color:orange;}
-                        75%  {background-color:pink;}
-                        100% {background-color:red;}
+                        0% {
+                            background-color: red;
+                        }
+
+                        25% {
+                            background-color: yellow;
+                        }
+
+                        50% {
+                            background-color: orange;
+                        }
+
+                        75% {
+                            background-color: pink;
+                        }
+
+                        100% {
+                            background-color: red;
+                        }
                     }
                 }
             }
         }
     }
+
     a {
         color: $white !important;
         text-transform: uppercase;
         @include font-size(14);
+
         @media #{$media-desktop} {
             font-size: 13px;
         }
@@ -712,150 +805,255 @@
     }
 }
 
+/* Quick Links section begin */
+.quick__links {
+    @include flexbox();
+    @include align-items(center);
+    width: $viewportSize;
+    @include margin-top(10);
+    background: #fb4d66 none repeat scroll 0 0 !important;
+
+    @media #{$media-ipadPortrait} {
+        flex-wrap: wrap;
+    }
+
+    &-items {
+        @include padding(12 30);
+        display: block;
+
+        &.item--caption {
+            background: $darkBlue2 none repeat scroll 0 0 !important;
+            position: relative;
+            @include margin-right(15);
+            color: $white;
+
+            &:after {
+                content: '';
+                display: block;
+                width: 0;
+                height: 0;
+                border-style: solid;
+                border-width: 23px 0px 23px 20px;
+                border-color: transparent transparent transparent $darkBlue2;
+                position: absolute;
+                top: 50%;
+                right: -20px;
+                @include translate(0%, -50%);
+            }
+        }
+
+        &.item--main {
+            border-right: 1px solid $white !important;
+
+            &:last-child {
+                border-right: 0px  !important;
+            }
+
+            a {
+                color: $white !important;
+                font-weight: bold;
+
+                @include transition(all 0.3s ease-in-out);
+
+                &:hover,
+                &:focus {
+                    // color: $blue  !important;
+                    @include transition(all 0.3s ease-in-out);
+                }
+            }
+        }
+    }
+}
+
+/* Quick Links section end */
 /* Top Links wrapper */
 .top__links {
     @include flexbox();
     @include justify-content(space-between);
-    margin-left: -5px;  
+    margin-left: -5px;
     margin-right: -5px;
+
     @media #{$media-ipadPortrait} {
         flex-wrap: wrap;
     }
+
     &-content {
         background: #fb4d66 none repeat scroll 0 0;
         @include padding(12 20);
         @include margin-top(10);
         color: $white !important;
-        width: calc(50% - 5px); 
+        width: calc(50% - 5px);
 
         @media #{$media-tablet} {
             width: calc(100% - 0px);
         }
     }
+
     &-actions {
         width: calc(50% - 5px);
         text-align: center;
         background: #5bbfeb none repeat scroll 0 0;
         margin: 10px 5px 0px 5px !important;
+
         @media #{$media-ipadPortrait} {
             width: calc(100% / 2 - 11px);
         }
- 
+
         @media #{$media-tablet} {
             width: calc(100% - 0px);
         }
+
         a {
             @include padding(16 0);
             background: #5bbfeb none repeat scroll 0 0;
             display: block;
-            color: $zblack !important;  
+            color: $zblack !important;
             @include transition(all 0.3s ease-in-out);
             position: relative;
-            &:hover, &:focus {
+
+            &:hover,
+            &:focus {
                 background: $blue none repeat scroll 1 0;
                 @include transition(all 0.3s ease-in-out);
             }
 
-            span { 
+            span {
                 background: $white;
                 position: absolute;
                 padding: 1px 9px;
                 border-radius: 6px;
                 left: auto;
-                top: 4px;  
+                top: 4px;
                 color: #000000;
                 @include font-size(12);
                 text-transform: none;
-                margin-left: 5px; 
+                margin-left: 5px;
 
                 &.new--highlighter {
-                    -webkit-animation-name: newHighlighter;  
-                    -webkit-animation-duration: 2.5s;  
+                    -webkit-animation-name: newHighlighter;
+                    -webkit-animation-duration: 2.5s;
                     animation-name: newHighlighter;
                     animation-duration: 2.5s;
-                    animation-iteration-count: infinite; 
+                    animation-iteration-count: infinite;
 
                     @-webkit-keyframes newHighlighter {
-                        0%   {background-color:red;}
-                        25%  {background-color:yellow;}
-                        50%  {background-color:orange; }
-                        75%  {background-color:pink;}
-                        100% {background-color:red;}
+                        0% {
+                            background-color: red;
+                        }
+
+                        25% {
+                            background-color: yellow;
+                        }
+
+                        50% {
+                            background-color: orange;
+                        }
+
+                        75% {
+                            background-color: pink;
+                        }
+
+                        100% {
+                            background-color: red;
+                        }
                     }
 
                     @keyframes newHighlighter {
-                        0%   {background-color:red;}
-                        25%  {background-color:yellow;}
-                        50%  {background-color:orange;}
-                        75%  {background-color:pink;}
-                        100% {background-color:red;}
+                        0% {
+                            background-color: red;
+                        }
+
+                        25% {
+                            background-color: yellow;
+                        }
+
+                        50% {
+                            background-color: orange;
+                        }
+
+                        75% {
+                            background-color: pink;
+                        }
+
+                        100% {
+                            background-color: red;
+                        }
                     }
                 }
             }
         }
+
         .dropdown {
             button {
                 @include padding(17);
-                background: #5bbfeb none repeat scroll 0 0; 
+                background: #5bbfeb none repeat scroll 0 0;
                 display: block;
-                color: $zblack !important; 
+                color: $zblack !important;
                 @include transition(all 0.3s ease-in-out);
                 position: relative;
                 width: $viewportSize;
                 @include border-radius(0px);
-                border: 0; 
+                border: 0;
                 cursor: pointer;
                 border: 0;
                 font-weight: normal !important;
-                &:hover, &:focus {
-                    background: #fb4d66 none repeat scroll 0 0 !important; 
+
+                &:hover,
+                &:focus {
+                    background: #fb4d66 none repeat scroll 0 0 !important;
                     color: $white !important;
                     border: 0 !important;
                 }
-                 
+
             }
+
             &.show {
-                .btn-primary.dropdown-toggle { 
-                    background: #fb4d66 none repeat scroll 0 0 !important; 
+                .btn-primary.dropdown-toggle {
+                    background: #fb4d66 none repeat scroll 0 0 !important;
                     color: $white !important;
                     border: 0 !important;
                 }
             }
-            .dropdown-menu { 
+
+            .dropdown-menu {
                 background: #fb4d66 none repeat scroll 0 0 !important;
                 padding: 0px !important;
-                @include border-radius(0px !important); 
-/*                top: 48px !important;*/
+                @include border-radius(0px !important);
+                /*                top: 48px !important;*/
                 border: 0;
                 @include margin(0);
-                 
+
 
                 a {
                     display: block;
                     @include padding(15);
-                    
-                    &:hover, &:focus {
+
+                    &:hover,
+                    &:focus {
                         background: #20a8e3 none repeat scroll 0 0;
                     }
-                    
-                    + a {
+
+                    +a {
                         border-top: 2px solid #20a8e3;
                     }
-                } 
+                }
             }
+
             &:hover {
-                .dropdown-menu { 
+                .dropdown-menu {
                     display: block;
+
                     @media #{$media-ipadPortrait} {
-                        display: static; 
+                        display: static;
                     }
-                    
+
                 }
             }
         }
     }
-     
+
 }
+
 #feeDetailDateProcess {
     .modal-dialog {
         max-width: 800px;
