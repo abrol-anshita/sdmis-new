@@ -132,7 +132,7 @@ class Stream extends BaseStream
             if($endDate < $currentDate || $startDate > $currentDate){
                 continue;
             }
-            $streamList[$blockDate->stream_code] = $blockDate->streamCode->name;
+            $streamList[$blockDate->stream_code] = Stream::getStreamName($blockDate->stream_code);
         }
         foreach ($streamList as $code => $value) {
             if ($params['streamCode'] == $code) {
