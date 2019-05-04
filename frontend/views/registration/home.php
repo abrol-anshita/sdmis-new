@@ -49,7 +49,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                     <?php if(Yii::$app->student->isGuest): ?>
                         <div class="quick__links">
                             <div class="quick__links-items item--caption">
-                                Admissions open for
+                                <span>Admissions open for</span>
                             </div>
                             <div class="quick__links-items item--main">
                                 <?php $blockCode = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);?>

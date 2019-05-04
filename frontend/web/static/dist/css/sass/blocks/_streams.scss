@@ -818,7 +818,23 @@
     }
 
     &-items {
-        @include padding(12 30);
+
+        a,
+        span {
+            @include padding(12 30);
+            display: block;  
+
+            @media #{$media-desktop} {
+                @include padding(12 20);
+            }
+            @media #{$media-ipadPortrait} {
+                @include padding(15 7);
+                @include font-size(13);
+                text-transform: none;
+                font-weight: normal !important;
+            }
+        }
+
         display: block;
 
         &.item--caption {
@@ -846,7 +862,7 @@
             border-right: 1px solid $white !important;
 
             &:last-child {
-                border-right: 0px  !important;
+                border-right: 0px !important;
             }
 
             a {
