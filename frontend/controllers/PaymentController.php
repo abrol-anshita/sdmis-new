@@ -98,6 +98,11 @@ class PaymentController extends HomeController
             }
             
             $this->_setPayuConfig($postParams['paymentMethod']);
+            
+            // chack last payment date
+            if(!\common\models\BlockDate::isEligibleForPayment($this->studentId)){
+                throw new AppException('Payment for '.$this->_studentModel->stream_code. ' has been closed !!');
+            }
             $existingDataResponse = $this->_checkExistingRegistrationPayment();
             if($existingDataResponse == true){
                 $this->setSuccessMessage('You have already initiated Payment and your payment is under process. '
