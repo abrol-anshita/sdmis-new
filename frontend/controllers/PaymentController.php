@@ -121,9 +121,9 @@ class PaymentController extends HomeController
                 \common\models\StudentStudyCenter::checkStudyCenterData();
             }
             
-            if ($this->_studentModel->stream_code == Stream::STREAM_2CODE) {
-                throw new AppException('Sorry, Payment for stream 2 is now closed.');
-            }
+//            if ($this->_studentModel->stream_code == Stream::STREAM_2CODE) {
+//                throw new AppException('Sorry, Payment for stream 2 is now closed.');
+//            }
             
             $currentDateTime = date('Y-m-d H:i:s');
             if ($this->_studentModel->stream_code == Stream::STREAM_1CODE 
@@ -1802,9 +1802,9 @@ class PaymentController extends HomeController
                 \common\models\StudentStudyCenter::checkStudyCenterData();
             }
 
-            if ($this->_studentModel->stream_code == Stream::STREAM_2CODE) {
-                throw new AppException('Sorry, Payment for stream 2 is now closed.');
-            }
+//            if ($this->_studentModel->stream_code == Stream::STREAM_2CODE) {
+//                throw new AppException('Sorry, Payment for stream 2 is now closed.');
+//            }
         }        
         
         if(empty($fees) || empty($fees)){
