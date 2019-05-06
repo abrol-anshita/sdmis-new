@@ -1,5 +1,6 @@
 <?php
 use common\models\Student;
+use common\models\Stream;
 
 $isExistingLearner = !Yii::$app->student->isGuest && Yii::$app->student->identity->existing_learner == Student::IS_EXISTING_LEARNER_YES ? true : false;
 ?>
@@ -76,7 +77,7 @@ $isExistingLearner = !Yii::$app->student->isGuest && Yii::$app->student->identit
                 </a>
             </li>
         <?php } ?>
-        <?php if(!Yii::$app->student->isGuest && Student::isOndemandEligible(Yii::$app->student->identity->id)) { ?>
+        <?php if(!Yii::$app->student->isGuest && in_array(Yii::$app->student->identity->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])) { ?>
             <?php
                 $examClass = '';
                 if (!empty($examCenter)) {
