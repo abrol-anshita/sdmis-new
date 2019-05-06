@@ -230,6 +230,8 @@ class EserviceController extends AppController
             Eservice::MIGRATION_CERTIFICATE,
             Eservice::MARK_SHEET,
             Eservice::PROVISIONAL_CERTIFICATE,
+            Eservice::ORIGINAL_MARKSHEET_PART_ADMISSION
+         
         ]);
         
         $validity =  StudentEservice::checkDuplicateDocumentValidation(Yii::$app->student->identity->id, $eserviceModel['id'] );
@@ -288,28 +290,39 @@ class EserviceController extends AppController
     {
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
+            
+            $address = \common\models\StudentAddress::findByStudentId(Yii::$app->student->identity->id, [
+                'addressType' => \common\models\StudentAddress::TYPE_CORRESPONDENCE,
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+            ]);
+
+            if(empty($address)){
+                 $address = \common\models\StudentAddress::findByStudentId(Yii::$app->student->identity->id, [
+                    'addressType' => \common\models\StudentAddress::TYPE_PERMANENT,
+                     'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                ]);
+            }
+            
+          
             if (empty($postData['enrollmentNo'])) {
                 throw new \components\exceptions\AppException('Invalid Args !!');
             }
-            $student = \common\models\Student::findByEnrollment($postData['enrollmentNo'], [
-                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
-            ]);
             $data = [];
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            if (empty($student)) {
+            if (empty($address)) {
                 $data = [
                     'existEnrollment' => 0,
                 ];
                 return $data;
             }
-            if (!empty($student)) {
-                $address = $student->cros_house_number . ', ' .
-                        $student->cros_street . ', ' .
-                        $student->cros_village . ', ' .
-                        $student->crosDistrictCode->name . ', ' .
-                        $student->crosStateCode->name . ', ' .
-                        $student->crosCountryCode->name . ', ' .
-                        $student->cros_pincode . ', ';
+            if (!empty($address)) {
+                $address = $address->house_number . ', ' .
+                        $address->street . ', ' .
+                        $address->village . ', ' .
+                        $address->districtCode->name . ', ' .
+                        $address->stateCode->name . ', ' .
+                        $address->countryCode->name . ', ' .
+                        $address->pincode . ', ';
                 $data = [
                     'existEnrollment' => 1,
                     'address' => $address
@@ -690,6 +703,12 @@ class EserviceController extends AppController
         }
         if($eserviceId == \common\models\Eservice::X_PASSING_YEAR_CHANGE){
            $previous_detail = Yii::$app->student->identity->x_passing_year;
+        }
+         if($eserviceId == \common\models\Eservice::X_PASSING_YEAR_CHANGE){
+           $previous_detail = Yii::$app->student->identity->x_passing_year;
+        }
+        if($eserviceId == \common\models\Eservice::CHANGE_BOARD){
+           $previous_detail = Yii::$app->student->identity->previous_board;
         }
         return $previous_detail;
     }
@@ -1630,6 +1649,78 @@ class EserviceController extends AppController
         }
     }
     
-    
+    public function actionBoardChange($guid){
+        
+//       $params['studentFeeId'] = 718500;
+//       $params['studentId'] = 564081;
+//
+//       \common\models\StudentEservice::processAfterEServicePayment($params);exit;
+        
+        $eserviceModel = $this->_validateEservice($guid,[
+                                Eservice::CHANGE_BOARD,
+                            ] );
+        //Fetching Previous Details
+        $previous_detail = $this->fetchPreviousOtherDetails($eserviceModel['id']);
+        
+        $model = new \frontend\models\eservices\BoardChangeForm();
+        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
+            $postParams = Yii::$app->request->post();
+            $model->load(Yii::$app->request->post());
+            $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
+            
+            // Extra Validation for Previous Qulaification Change
+            if($eserviceModel['id'] == Eservice::CHANGE_BOARD){
+            }
+            if ($model->validate()) {
+                $media_id = $model->uploadFile();
+                if($media_id > 0){
+                    $eserviceId = Eservice::CHANGE_BOARD;
+                    $noOfUnits = 1;
+                    $params = [];
+                    $studentData = [];
+                    if(!StudentEservice::checkBoardChange(Yii::$app->student->identity->id, $postParams['BoardChangeForm']['new_details'])){
+                        throw new \components\exceptions\AppException('Not Eligible for chosen board !!', 404);
+                    }
+                    $eserviceFees = Eservice::calculateEserviceFees($eserviceModel['id'], $noOfUnits);
+                    
+                    // Save Student Fee & Student Fee Detail
+                    $feesData = array();
+                    $feesData = $eserviceFees;
+                    $feesData[\common\models\FeeDetail::CHANGE_FEE] = $eserviceFees['eservice_fee'];
+                    unset($feesData['eservice_fee']);
+                    
+                    $temp = array();
+                    $temp['eservice_id'] = $eserviceModel['id'];
+                    $temp['student_id'] = Yii::$app->student->identity->id;
+                    $temp['media_id'] = $media_id;
+                    $temp['previous_details'] = $postParams['BoardChangeForm']['previous_details'];
+                    $temp['updated_details'] = $postParams['BoardChangeForm']['new_details'];
+                    $studentEservices[] = $temp;
+                    $feesData['otherDetails'] = json_encode($studentEservices);
+                    $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+                    $params['student_fee_id'] = $studentFeeId;
+                    $params['no_of_units'] = $noOfUnits;
+                    $params['payment_method'] = $postParams['paymentMethod'];
+                    $params['fees'] = $eserviceFees['totalFees'];
+                    $this->setSession($params);
+                    $this->redirect('/payment/payu-eservice-payment');
+                }else{
+                    $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+                }
+                
+            }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
+        
+        $type = Eservice::CHANGE_BOARD;
+        
+        return $this->render('change-board', [
+                    'model' => $model,
+                    'guid' => $guid, 
+                    'title' => $eserviceModel['title'],
+                    'previous_detail' => $previous_detail,
+                    'type' => $type
+        ]);
+    }
 
 }

@@ -442,6 +442,11 @@ class StudentEserviceController extends AdminController
         if($model->eservice_id == \common\models\Eservice::DIVYANG){
             StudentEservice::addStudentWriter($model);
         }
+        
+        if ($model->eservice_id == \common\models\Eservice::CHANGE_BOARD) {
+            $studentModel->previous_board = $model->updated_details;
+            $studentModel->save();
+        }
     }
 
     private function _allocateStudyCenter($model, $studentModel)

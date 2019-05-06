@@ -50,6 +50,8 @@ class Eservice extends BaseEservice {
     const DIVYANG = 30;
     const CHANGE_BLOCK = 32;
     const CHANGE_STREAM = 33;
+    const CHANGE_BOARD = 34;
+    const ORIGINAL_MARKSHEET_PART_ADMISSION = 35;
     
     const VALIDATION_TYPE_DURATION = 1;
     const VALIDATION_TYPE_CHANGE = 2;
@@ -178,7 +180,8 @@ class Eservice extends BaseEservice {
             self::PROVISIONAL_CERTIFICATE => 'Duplicate Provisional Certificate',
             self::MIGRATION_CERTIFICATE => 'Duplicate Migration Certificate',
             self::MARK_SHEET => 'Duplicate Mark Sheet',
-            self::IDENTITY_CARD => 'Duplicate Identity Card'
+            self::IDENTITY_CARD => 'Duplicate Identity Card',
+            self::ORIGINAL_MARKSHEET_PART_ADMISSION => 'Original Marksheet for Part Admission'
         ];
     }
 
@@ -280,7 +283,8 @@ class Eservice extends BaseEservice {
             self::CHANGE_PERMANENT_ADDRESS , 
             self::GENDER_CHANGE , 
             self::STUDY_MEDIUM_CHANGE,
-            self::DIVYANG
+            self::DIVYANG,
+            self::CHANGE_BOARD
         ];
     }
     
@@ -302,7 +306,8 @@ class Eservice extends BaseEservice {
             self::MIGRATION_CERTIFICATE , 
             self::IDENTITY_CARD,
             self::MARK_SHEET,
-            self::PROVISIONAL_CERTIFICATE
+            self::PROVISIONAL_CERTIFICATE,
+            self::ORIGINAL_MARKSHEET_PART_ADMISSION
         ];
     }
     
@@ -338,7 +343,9 @@ class Eservice extends BaseEservice {
             self::DOB_CORRECTION => "/eservice/update-dob?guid=",
             self::DOB_CHANGE => "/eservice/update-dob?guid=",
             self::X_PASSING_YEAR_CHANGE => "/eservice/other-details-change?guid=",
-            self::DIVYANG => "/eservice/divyang-form?guid="
+            self::DIVYANG => "/eservice/divyang-form?guid=",
+            self::ORIGINAL_MARKSHEET_PART_ADMISSION => "/eservice/duplicate-document?guid=" ,
+            self::CHANGE_BOARD => "/eservice/board-change?guid=",
         ];
     }
     
