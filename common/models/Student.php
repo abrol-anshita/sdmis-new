@@ -2047,6 +2047,10 @@ class Student extends BaseStudent implements IdentityInterface
         if ($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES || $studentModel['is_result'] == Student::IS_RESULT_ATTEMPTED) {
             return false;
         }
+        if ($studentModel['application_status'] == self::APPLICATION_PERMANENTLY_REJECTED 
+                || $studentModel['application_status'] == self::APPLICATION_STATUS_REJECTED) {
+            return false;
+        }
         if ($studentModel['existing_learner'] == self::IS_EXISTING_LEARNER_YES) {
             return true;
         }
