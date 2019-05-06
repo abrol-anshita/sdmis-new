@@ -53,7 +53,7 @@ $isExistingLearner = !Yii::$app->student->isGuest && Yii::$app->student->identit
             $subjectClass = 'completed';
         }
         ?>
-        <li class="<?= $subjectClass; ?> <?= $isExistingLearner == true ? 'd-none' : ''?>">
+        <li class="<?= $subjectClass; ?><?= $isExistingLearner == true ? 'd-none' : ''?>">
             <a>
                 <span class="is__steps--icon"><i class="fa fa-book"></i></span>
                 <span class="is__steps--title">Subjects</span>
