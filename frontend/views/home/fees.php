@@ -35,7 +35,7 @@ $this->title = 'Fee';
                                                             <td>Rs.1800</td>
                                                             <td>Rs.1450</td>
                                                             <td>Rs.1200</td>
-                                                            <td>Rs. 150/- per subject</td>
+                                                            <td>Rs. 180/- per subject</td>
                                                         </tr>
                                                         <tr>
                                                             <td>(ii) for an additional Subject</td>
@@ -52,7 +52,7 @@ $this->title = 'Fee';
                                                             <td>Rs.2000</td>
                                                             <td>Rs.1650</td>
                                                             <td>Rs.1300</td>
-                                                            <td>Rs.150/- per subject</td>
+                                                            <td>Rs.180/- per subject</td>
                                                         </tr>
                                                         <tr>
                                                             <td>(ii) for an additional Subject </td>
