@@ -26,7 +26,7 @@ $result = Student::isChangeAllowed($studentModel->id);
 $resultChangeStream = Student::isStreamChangeAllowed($studentModel->id);
 $this->registerJs("RegistrationController.changeDetails()");
 
-$this->title = 'Dashboard'
+$this->title = 'Dashboard';
 ?>
 <div class="student-dashboard">
     <div class="container">
