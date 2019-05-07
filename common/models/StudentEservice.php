@@ -167,6 +167,10 @@ class StudentEservice extends BaseStudentEservice
                             ]);
                         }
                         
+                        if ($eserviceId == Eservice::CHANGE_BOARD) {
+                            self::checkBoardChange($studentId, $val->updated_details);
+                        }
+                        
                         if(in_array($eserviceId, Eservice::autoApprovedEservices())){
                             $temp['eserviceId'] = $eserviceId;
                             $temp['updatedDetails'] = isset($val->updated_details) ? $val->updated_details : '';
@@ -826,6 +830,34 @@ class StudentEservice extends BaseStudentEservice
                return false;
            }
         }
+        
+        if($eserviceId == Eservice::ORIGINAL_MARKSHEET_PART_ADMISSION){
+             $subjectParams = [
+                'orderBy' => ['student_subject.subject_code' => SORT_ASC],
+                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+                'isToc' => StudentSubject::IS_TOC_YES,
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                'countOnly' => TRUE,
+            ];
+            $tocSubjects = StudentSubject::findByStudentId($studentId, $subjectParams);
+            if($tocSubjects >= 1){
+                return false;
+            }
+            $subjectParams = [
+                'orderBy' => ['student_subject.subject_code' => SORT_ASC],
+                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+                'isToc' => StudentSubject::IS_TOC_NO,
+            ];
+            $mainSubjects = StudentSubject::findByStudentId($studentId, $subjectParams);
+            if(count($mainSubjects) >= 5){
+                //return false;
+            }
+            foreach($mainSubjects as $key => $subject){
+                if($subject['result'] != StudentSubject::IS_RESULT_PASS){
+                   // return false;
+                }
+            }
+        }
         return true;
     }
     
@@ -839,6 +871,15 @@ class StudentEservice extends BaseStudentEservice
         return $result;
     }
     
-  
+    public static function checkBoardChange($studentId, $boardCode){
+        $tocSubjects = \common\models\StudentSubject::findByStudentId($studentId, 
+                                array('isToc' => \common\models\StudentSubject::IS_TOC_YES, 'selectCols' => array('subject_code'),'resultCount' => ModelCache::RETURN_ALL));
+        $board = \common\models\Board::findByCode($boardCode);
+        $maxToc = $board['toc_subjects_limit'];
+        if(count($tocSubjects) > $maxToc){
+            return FALSE;
+        }
+        return TRUE;
+    }
     
 }

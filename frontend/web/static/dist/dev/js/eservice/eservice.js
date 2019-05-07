@@ -133,7 +133,7 @@ EserviceController.CreateUpdate = (function ($) {
         
     function checkEnrollmentNo()
     {
-        $('#duplicatedocumentform-enrollment_no').on('change', function(e){
+        $('#duplicatedocumentform-delivery_type').on('change', function(e){
             var enrollmentNo = $('#duplicatedocumentform-enrollment_no').val();
            
                 if(enrollmentNo === 'undefined' || enrollmentNo === ''){

@@ -136,7 +136,7 @@ $form = ActiveForm::begin([
                         <div class="card-header is__accordion__header" id="headingFour">
                             <h5 class="mb-0">
                                 <button class="btn btn-link" data-toggle="collapse" data-target="#collapseFour" aria-expanded="true" aria-controls="collapseFour">
-                                    <span class="is__accordion__header--icon"><i class="fa fa-map-marker"></i></span>
+                                    <span class="is__accordion__header--icon"><i class="fa fa-money"></i></span>
                                     <span class="is__accordion__header--title">Payment Mode</span>
                                 </button>
                             </h5>
