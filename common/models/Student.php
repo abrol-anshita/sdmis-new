@@ -2051,6 +2051,13 @@ class Student extends BaseStudent implements IdentityInterface
                 || $studentModel['application_status'] == self::APPLICATION_STATUS_REJECTED) {
             return false;
         }
+        $blockCode = Block::getActiveBlock(Stream::STREAM_1CODE);
+        $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
+        if ($studentModel['stream_code'] == Stream::STREAM_1CODE
+                && $studentModel['block_code'] == $blockCode
+                && $studentModel['academic_year_code'] == $academicYearCode) {
+            return false;
+        }
         if ($studentModel['existing_learner'] == self::IS_EXISTING_LEARNER_YES) {
             return true;
         }
