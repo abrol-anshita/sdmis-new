@@ -147,6 +147,9 @@ class Stream extends BaseStream
             if(!empty($streamList[$code]) && $code >= self::STREAM_3CODE){
                 $streamList[$code] = $streamList[$code]. ' (On-demand)';
             }
+            if ($code == self::STREAM_5CODE) {
+                unset($streamList[$code]);
+            }
         }
         return $streamList;
     }
