@@ -2490,8 +2490,9 @@ class Student extends BaseStudent implements IdentityInterface
             return false;
         }
         $currentDate = date('Y-m-d');
-        $examDate = date('Y-m-d', strtotime($blockDateModel['exam_valid_upto']));
-        if ($examDate >= $currentDate) {
+        $examValidFrom = date('Y-m-d', strtotime($blockDateModel['exam_valid_from']));
+        $examValidUpto = date('Y-m-d', strtotime($blockDateModel['exam_valid_upto']));
+        if ($currentDate >= $examValidFrom && $currentDate <= $examValidUpto) {
             return true;
         }
         return false;
