@@ -15,6 +15,7 @@ use common\models\StudentFee;
 use common\models\StudentExamSubject;
 use common\models\ExamBlockDate;
 use common\models\StudentSubject;
+use common\models\StudentAddress;
 
 /**
  * Description of RegistrationController
@@ -356,6 +357,10 @@ class RegistrationController extends AppController
         }
 
         $model = new \frontend\models\RegistrationForm;
+        $studentAddress = StudentAddress::getStudentAddress($this->studentId);
+        if(empty($studentAddress)){
+            return $this->redirect(['basic-detail']);
+        }
         $model->loadStudyCenter($this->studentId);
         $model->scenario = RegistrationForm::SCENARIO_SIXTH_STEP;
         if (Yii::$app->request->isPost) {
