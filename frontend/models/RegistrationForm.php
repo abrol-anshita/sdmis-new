@@ -185,6 +185,7 @@ class RegistrationForm extends \yii\base\Model
     public $declaration;
     public $form_step;
     public $trade_id;
+    public $parent_child_id;
 
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
@@ -479,7 +480,7 @@ class RegistrationForm extends \yii\base\Model
         if (!$this->hasErrors()) {
             $aadharNo = !empty($this->aadhaar_no) ? $this->aadhaar_no : $this->identity_no;
             $studentModel = Student::findByAadharNo($aadharNo);
-            if (!empty($studentModel)) {
+            if (!empty($studentModel) && empty($this->parent_child_id)) {
                 $this->addError($attribute, 'This Aadhar No is already Registered');   
             }
         }
@@ -494,7 +495,7 @@ class RegistrationForm extends \yii\base\Model
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'previous_qualification_status', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
-            'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'is_army_ward', 'guardian_name', 'is_self_certificate', 'declaration', 'form_step', 'enrolment_no', 'trade_id'];
+            'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'is_army_ward', 'guardian_name', 'is_self_certificate', 'declaration', 'form_step', 'enrolment_no', 'trade_id', 'parent_child_id'];
         $scenarios[self::SCENARIO_EXISTING_LEARNER] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
@@ -652,6 +653,7 @@ class RegistrationForm extends \yii\base\Model
         $this->is_self_certificate = $studentModel['is_self_certificate'];
         $this->academic_year = $studentModel['academic_year_code'];
         $this->study_center_id = $studentModel['study_center_id'];
+        $this->parent_child_id = $studentModel['parent_child_id'];
     }
 
     public function loadAddressDetails($studentId)
