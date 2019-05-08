@@ -101,7 +101,7 @@ class PaymentController extends HomeController
             
             // chack last payment date
             if(!\common\models\BlockDate::isEligibleForPayment($this->studentId)){
-                throw new AppException('Payment for Stream-'.$this->_studentModel->stream_code. ', Block -'. substr($this->_studentModel->block_code, -1) . ' and Academic Year -'. $this->_studentModel->academic_year_code .' has been closed !!');
+                throw new AppException('Payment for Stream-'.$this->_studentModel->stream_code. ', Block-'. substr($this->_studentModel->block_code, -1) . ' and Academic Year-'. $this->_studentModel->academic_year_code .' has been closed !!');
             }
             $existingDataResponse = $this->_checkExistingRegistrationPayment();
             if($existingDataResponse == true){
