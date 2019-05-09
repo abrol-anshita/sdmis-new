@@ -2047,8 +2047,7 @@ class Student extends BaseStudent implements IdentityInterface
         if ($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES || $studentModel['is_result'] == Student::IS_RESULT_ATTEMPTED) {
             return false;
         }
-        if ($studentModel['application_status'] == self::APPLICATION_PERMANENTLY_REJECTED 
-                || $studentModel['application_status'] == self::APPLICATION_STATUS_REJECTED) {
+        if ($studentModel['application_status'] == self::APPLICATION_PERMANENTLY_REJECTED || $studentModel['application_status'] == self::APPLICATION_STATUS_REJECTED) {
             return false;
         }
         if ($studentModel['existing_learner'] == self::IS_EXISTING_LEARNER_YES) {
@@ -2066,11 +2065,11 @@ class Student extends BaseStudent implements IdentityInterface
     public static function isHallTicketEligible($studentId)
     {
         $isExamOnDemand = ExamOnDemand::findByStudentId($studentId, [
-            'resultCount' => ModelCache::RETURN_ALL,
-            'confirmDateIsNotNull' => true,
-            'existOnly' => true
+                    'resultCount' => ModelCache::RETURN_ALL,
+                    'confirmDateIsNotNull' => true,
+                    'existOnly' => true
         ]);
-        if($isExamOnDemand){
+        if ($isExamOnDemand) {
             return true;
         }
         return false;
@@ -2192,7 +2191,15 @@ class Student extends BaseStudent implements IdentityInterface
             'status' => false,
             'message' => '',
         ];
-        if ($studentModel['stream_code'] != Stream::STREAM_1CODE || $studentModel['block_code'] != Block::BLOCK_1CODE) {
+        if ($studentModel['stream_code'] == Stream::STREAM_2CODE) {
+            return $data;
+        }
+        $activeAcademicYear = AcademicYear::getActiveAcademicYearCode($studentModel['stream_code']);
+        $activeBlock = Block::getActiveBlock($studentModel['stream_code']);
+        if (empty($activeAcademicYear) || empty($activeBlock)) {
+            return $data;
+        }
+        if ($studentModel['academic_year_code'] == $activeAcademicYear && $studentModel['block_code'] == $activeBlock) {
             $data['message'] = 'You are not allowed to change block.';
         }
         if ($studentModel['existing_learner'] == Student::IS_EXISTING_LEARNER_YES) {
@@ -2229,13 +2236,13 @@ class Student extends BaseStudent implements IdentityInterface
                     Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
             $data['message'] = 'You are not allowed to change stream.';
         }
-        $isAppliedForStreamChange = StudentEservice::findByStudentId($studentId, [
-                    'eserviceId' => Eservice::CHANGE_STREAM,
-                    'existOnly' => true
-        ]);
-        if ($isAppliedForStreamChange) {
-            $data['message'] = 'You are not allowed to change stream.';
-        }
+//        $isAppliedForStreamChange = StudentEservice::findByStudentId($studentId, [
+//                    'eserviceId' => Eservice::CHANGE_STREAM,
+//                    'existOnly' => true
+//        ]);
+//        if ($isAppliedForStreamChange) {
+//            $data['message'] = 'You are not allowed to change stream.';
+//        }
         if ($data['status'] == false && empty($data['message'])) {
             $data['status'] = true;
         }
@@ -2250,6 +2257,12 @@ class Student extends BaseStudent implements IdentityInterface
 
         if ($params['eserviceId'] == Eservice::CHANGE_BLOCK) {
             $studentModel->block_code = $params['updatedDetails'];
+            $activeAcademicYear = AcademicYear::getActiveAcademicYearCode($studentModel->stream_code);
+            if(!empty($activeAcademicYear) && $activeAcademicYear != $studentModel->academic_year_code){
+                $studentModel->academic_year_code = $activeAcademicYear;
+                $studentModel->reference_no = NULL;
+            }
+            
             if ($studentModel->pay_status == self::PAY_STATUS_PAID) {
                 $studentModel->reference_no = NULL;
             }
@@ -2497,7 +2510,7 @@ class Student extends BaseStudent implements IdentityInterface
         }
         return false;
     }
-    
+
     /**
      * processAfterReappearPayment
      * @param type $params
@@ -2513,9 +2526,10 @@ class Student extends BaseStudent implements IdentityInterface
             $studentFeesModel->status = StudentFee::STATUS_PAID;
             $studentFeesModel->save(TRUE, ['status']);
         }
-        
+
         ExamOnDemand::addReappearRecord($params['studentId'], $params['onDemandData']);
         Yii::$app->email->sendTransactionSuccessEmail($transactionModel->id);
         return true;
     }
+
 }

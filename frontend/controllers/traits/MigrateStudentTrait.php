@@ -217,7 +217,7 @@ trait MigrateStudentTrait
         }
         $changeList = [];
         if($result['status'] == true){
-//            $changeList[Eservice::CHANGE_BLOCK] = 'Change Block';
+            $changeList[Eservice::CHANGE_BLOCK] = 'Change Block';
         }
         if($resultChangeStream['status'] == true){
             $changeList[Eservice::CHANGE_STREAM] = 'Change Stream';
