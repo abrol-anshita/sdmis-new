@@ -335,6 +335,31 @@ class EserviceController extends AppController
         }
     }
    
+     private function _getPostalAddress()
+    {
+        $address = \common\models\StudentAddress::findByStudentId(Yii::$app->student->identity->id, [
+            'addressType' => \common\models\StudentAddress::TYPE_CORRESPONDENCE,
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+        ]);
+
+        if(empty($address)){
+             $address = \common\models\StudentAddress::findByStudentId(Yii::$app->student->identity->id, [
+                'addressType' => \common\models\StudentAddress::TYPE_PERMANENT,
+                 'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+            ]);
+        }
+
+        if (!empty($address)) {
+            $address = $address->house_number . ', ' .
+                    $address->street . ', ' .
+                    $address->village . ', ' .
+                    $address->districtCode->name . ', ' .
+                    $address->stateCode->name . ', ' .
+                    $address->countryCode->name . ', ' .
+                    $address->pincode . ', ';
+            return $address;
+        }
+    }
     
      public function actionChangeFees()
     {
@@ -1686,7 +1711,7 @@ class EserviceController extends AppController
                     // Save Student Fee & Student Fee Detail
                     $feesData = array();
                     $feesData = $eserviceFees;
-                    $feesData[\common\models\FeeDetail::CHANGE_FEE] = $eserviceFees['eservice_fee'];
+                    $feesData[\common\models\FeeDetail::CHANGE_BOARD_FEE] = $eserviceFees['eservice_fee'];
                     unset($feesData['eservice_fee']);
                     
                     $temp = array();
@@ -1722,5 +1747,72 @@ class EserviceController extends AppController
                     'type' => $type
         ]);
     }
+    
+    public function actionApplyTranscript($guid){
+        
+        $eserviceModel = $this->_validateEservice($guid, [Eservice::APPLY_TRANSCRIPT]);
+        $previousApprovedRequest = StudentEservice::checkOnceApprovedRequest(Yii::$app->student->identity->id, Eservice::APPLY_TRANSCRIPT);
+        if($previousApprovedRequest >= 1){
+            throw new \components\exceptions\AppException('You have already availed this eservice ', 403);
+        }
+        $correspondenceAddress = $this->_getPostalAddress();
+        $model = new \frontend\models\eservices\TranscriptForm;
+        $title = 'Apply for Transacript';
+        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
+            $postParams = Yii::$app->request->post();
+            $model->load(Yii::$app->request->post());
+            $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
+            $model->address_proof = UploadedFile::getInstance($model, 'address_proof');
+            
+            if ($model->validate()) {
+                $media_id = $model->uploadFile();
+                $address_id = $model->uploadAddressProof();
+                if($media_id > 0 && $address_id > 0){
+                    $eserviceId = $model->correction_type;
+                    $noOfUnits = 1;
+                    $params = [];
+                    $studentData = [];
+                    $deliveryType = $postParams['TranscriptForm']['delivery_type'];
+                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, $deliveryType);
+                    // Save Student Fee & Student Fee Detail
+                    $feesData = array();
+                    $feesData = $eserviceFees;
+                    $feesData[\common\models\FeeDetail::TRANSCRIPT_FEE] = $eserviceFees['eservice_fee'];
+                    unset($feesData['eservice_fee']);
+                    $postParams['TranscriptForm']['address_proof'] = $address_id;
+                    $postParams['TanscriptForm']['passing_certificate'] = $media_id;
+                    $comments = json_encode($postParams['TranscriptForm']);
+                    $temp = array();
+                    $temp['eservice_id'] = $eserviceId;
+                    $temp['student_id'] = Yii::$app->student->identity->id;
+                    $temp['media_id'] = $media_id;
+                    $temp['comments'] = $comments;
+                    $temp['delivery_mode'] = $deliveryType;
+                    $temp['previous_details'] = $postParams['TranscriptForm']['postal_address'];
+                    $temp['updated_details'] = isset($postParams['TranscriptForm']['changed_address']) && !empty($postParams['TranscriptForm']['changed_address'])? $postParams['TranscriptForm']['changed_address'] : "";
+                    $studentEservices[] = $temp;
+                    
+                    $feesData['otherDetails'] = json_encode($studentEservices);
+                    $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+                    $params['student_fee_id'] = $studentFeeId;
+                    $params['no_of_units'] = $noOfUnits;
+                    $params['payment_method'] = $postParams['paymentMethod'];
+                    $params['fees'] = $eserviceFees['totalFees'];
+                    $this->setSession($params);
+                    $this->redirect('/payment/payu-eservice-payment');
+                }else{
+                    $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+                }
+                
+            }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
+        return $this->render('apply-transcript', [
+                    'model' => $model,
+                    'guid' => $guid, 
+                    'title' => $title,
+                    'address' => $correspondenceAddress
+        ]);
+    } 
 
 }

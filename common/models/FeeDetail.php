@@ -60,7 +60,9 @@ class FeeDetail extends BaseFeeDetail
     const CHANGE_CORRESPONDENCE_ADDRESS = 34;
     const DIVYANG_FEE = 35;
     const CHANGE_DETAIL_FEE = 37;
-    
+    const CHANGE_BOARD_FEE = 38;
+     const TRANSCRIPT_FEE = 39;
+     
     const PUBLIC_EXAM_LATE_FEE_PER_SUBJECT = 100;
     const PUBLIC_EXAM_LATE_FEE_CONSOLIDATED = 1500;
     const PUBLIC_EXAM_LATE_FEE_DAYS = 7;
@@ -210,7 +212,9 @@ class FeeDetail extends BaseFeeDetail
             self::PUBLIC_EXAM_PRACTICAL_FEE_PER_SUBJECT => 'Public Exam Practical fees',
             self::PUBLIC_EXAM_LATE_FEE => 'Public Exam Late Fees',
             self::TMA_FEE_PER_SUBJECT => 'TMA Fee Per SUbject',
-            self::CHANGE_DETAIL_FEE => 'Change Detail Fee'
+            self::CHANGE_DETAIL_FEE => 'Change Detail Fee',
+            self::CHANGE_BOARD_FEE => 'Change Board Fee',
+            self::TRANSCRIPT_FEE => 'Transript Fee'
         ];
     }
     
@@ -235,7 +239,10 @@ class FeeDetail extends BaseFeeDetail
             self::DUPLICATE_IDCARD => 'Duplicate ID Card',
             self::CHANGE_PERMANENT_ADDRESS => 'Change Permanent Address',
             self::CHANGE_CORRESPONDENCE_ADDRESS => 'Change Correspondence Address',
-            self::DIVYANG_FEE => 'Divyang Fee'   
+            self::DIVYANG_FEE => 'Divyang Fee'  ,
+            self::CHANGE_BOARD_FEE => 'Change Board Fee',
+            self::TRANSCRIPT_FEE => 'Apply Trascript Fee'
+                 
         ];
     }
 }

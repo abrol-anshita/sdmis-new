@@ -1,4 +1,6 @@
- <?php $studentFee = common\models\StudentFee::findById($model->student_fees_id);
+ <?php 
+ $studentFee = common\models\StudentFee::findById($model->student_fees_id);
+ $deliveryTypeArr = \common\models\Eservice::getDeliveryType();
  ?>
 <div class="clearfix"></div>
 <div class="is__review-section--title has-margin-top-10"><span class="text">Eservice Details </span></div> 

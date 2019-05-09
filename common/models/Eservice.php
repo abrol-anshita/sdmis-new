@@ -23,6 +23,7 @@ class Eservice extends BaseEservice {
     const DELIVERY_BY_HAND = 1;
     const DELIVERY_BY_POST = 2;
     const POSTAL_FEE = 50;
+    const TRANSCRIPT_POSTAL_FEE = 1250;
     const APPLICATION_FEE = 50;
     const NAME_CORRECTION = 7;
     const NAME_CHANGE = 8;
@@ -52,6 +53,7 @@ class Eservice extends BaseEservice {
     const CHANGE_STREAM = 33;
     const CHANGE_BOARD = 34;
     const ORIGINAL_MARKSHEET_PART_ADMISSION = 35;
+    const APPLY_TRANSCRIPT = 36;
     
     const VALIDATION_TYPE_DURATION = 1;
     const VALIDATION_TYPE_CHANGE = 2;
@@ -161,6 +163,14 @@ class Eservice extends BaseEservice {
             $eserviceFeeDetails[FeeDetail::POSTAL_FEE]['unitRate'] = Eservice::POSTAL_FEE;
             $eserviceFeeDetails[FeeDetail::POSTAL_FEE]['noOfUnits'] = 1;
             $totalFees = $totalFees + Eservice::POSTAL_FEE;
+        }
+        
+        // Transcript Postal Fee
+        if($deliveryType == Eservice::DELIVERY_BY_POST && $eserviceId == Eservice::APPLY_TRANSCRIPT){
+            $eserviceFeeDetails[FeeDetail::POSTAL_FEE]['totalFee'] = Eservice::TRANSCRIPT_POSTAL_FEE;
+            $eserviceFeeDetails[FeeDetail::POSTAL_FEE]['unitRate'] = Eservice::TRANSCRIPT_POSTAL_FEE;
+            $eserviceFeeDetails[FeeDetail::POSTAL_FEE]['noOfUnits'] = 1;
+            $totalFees = $totalFees + Eservice::TRANSCRIPT_POSTAL_FEE;
         }
         
         if($eserviceId != Eservice::DIVYANG){
@@ -284,7 +294,8 @@ class Eservice extends BaseEservice {
             self::GENDER_CHANGE , 
             self::STUDY_MEDIUM_CHANGE,
             self::DIVYANG,
-            self::CHANGE_BOARD
+            self::CHANGE_BOARD,
+            self:: APPLY_TRANSCRIPT
         ];
     }
     
@@ -346,6 +357,7 @@ class Eservice extends BaseEservice {
             self::DIVYANG => "/eservice/divyang-form?guid=",
             self::ORIGINAL_MARKSHEET_PART_ADMISSION => "/eservice/duplicate-document?guid=" ,
             self::CHANGE_BOARD => "/eservice/board-change?guid=",
+            self::APPLY_TRANSCRIPT => "/eservice/apply-transcript?guid="
         ];
     }
     
@@ -401,11 +413,15 @@ class Eservice extends BaseEservice {
             $isValid = true;
         }
         
-        if(($result == Student::IS_RESULT_PASS ||  $result == Student::IS_RESULT_FAIL) && 
-                in_array($params['eserviceId'], array(Eservice::CHANGE_SUBJECT))){
+//        if(($result == Student::IS_RESULT_PASS ||  $result == Student::IS_RESULT_FAIL) && 
+//                in_array($params['eserviceId'], array(Eservice::CHANGE_SUBJECT))){
+//           $isValid = true;
+//        }
+        
+        if(($result == Student::IS_RESULT_PASS ||  $result == Student::IS_RESULT_FAIL)){
            $isValid = true;
         }
-        
+                
         if(($result == Student::IS_RESULT_ATTEMPTED)
                 && ($streamCode == Stream::STREAM_1CODE || $streamCode == Stream::STREAM_2CODE)){
             $isValid = BlockDate::checkExamDate();
