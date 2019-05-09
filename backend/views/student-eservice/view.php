@@ -28,6 +28,10 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
             if(isset($metaData->aadhar)){
                 $writerAadhar = common\models\Media::findById($metaData->aadhar);
             }
+            if(isset($metaData->address_proof)){
+                $addressProof = common\models\Media::findById($metaData->address_proof);
+            }
+            
         ?>
         <div class="is__review-section has-margin-top-20">
             <?php if(isset($model->media->cdn_path) && !empty($model->media->cdn_path)): ?>
@@ -67,6 +71,14 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                         <figure  data-fancybox="gallery" href="<?= $writerAadhar['cdn_path'] ?>">
                             <img src="<?= $writerAadhar['cdn_path'] ?>" alt="image">
                              <figcaption>Writer Aadhar</figcaption>
+                        </figure>
+                    </li>
+                    <?php endif; ?>
+                     <?php if(isset($metaData->address_proof) && !empty($metaData->address_proof)): ?>
+                    <li class="danger">
+                        <figure  data-fancybox="gallery" href="<?= $addressProof['cdn_path'] ?>">
+                            <img src="<?= $addressProof['cdn_path'] ?>" alt="image">
+                             <figcaption>Address Proof</figcaption>
                         </figure>
                     </li>
                     <?php endif; ?>

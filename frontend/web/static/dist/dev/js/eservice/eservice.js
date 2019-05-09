@@ -42,6 +42,7 @@ EserviceController.CreateUpdate = (function ($) {
         locateStudyCenter();
         checkSubject();
         getSendOtp();
+        showAddress();
         $("#changeaddress-state").trigger("change");
         prev_dob = $(".previous_dob").val();
         start_date = $(".start_date").val();
@@ -76,6 +77,16 @@ EserviceController.CreateUpdate = (function ($) {
                 $("#supportDocument").val('No files selected !!');
             } else {
                 $("#supportDocument").val(filename.replace("C:\\fakepath\\", ""));
+            }
+            //RegistrationController.previewImage(this, 'identity-document-image');
+        });
+        
+        $('.address-proof').on('change', function () {
+            var filename = $(".address-proof").val();
+            if (/^\s*$/.test(filename)) {
+                $("#addressProof").val('No files selected !!');
+            } else {
+                $("#addressProof").val(filename.replace("C:\\fakepath\\", ""));
             }
             //RegistrationController.previewImage(this, 'identity-document-image');
         });
@@ -163,7 +174,18 @@ EserviceController.CreateUpdate = (function ($) {
         });
     }
     
-    
+    function showAddress(){
+        $('.delivery_type').on('change', function(e){
+            var delivery_type = $(".delivery_type").val();
+            if(delivery_type == 2){
+                $(".postal-address").show();
+                $(".changed-address").show();
+            }else{
+                 $(".postal-address").hide();
+                 $(".changed-address").hide();
+            }
+        });
+    }
     function checkFeeChange()
     {
         $('#otherdetailschangeform-new_details').on('change', function(e){
