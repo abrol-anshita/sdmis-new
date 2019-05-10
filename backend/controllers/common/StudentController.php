@@ -63,7 +63,7 @@ class StudentController extends \backend\controllers\AdminController
         }
         
         if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasRcExaminationRole()) {
-            $allowActions = ['update-tma-marks', 'bulk-freeze-tma'];
+            $allowActions = ['update-tma-marks', 'bulk-freeze-tma', 'tma-report', 'export-tma'];
         }
         
         if (Yii::$app->user->hasNodalCenterRole()) {

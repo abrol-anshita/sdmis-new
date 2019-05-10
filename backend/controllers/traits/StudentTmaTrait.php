@@ -170,6 +170,13 @@ trait StudentTmaTrait
     */
     public function actionExportTma()
     {
+          if (!Yii::$app->user->hasAdminRole()
+                && !Yii::$app->user->hasStudyCenterRole()
+                && !Yii::$app->user->hasRcExaminationRole()
+                && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        
         ini_set('memory_limit', '-1');
         set_time_limit(-1);
         $searchModel = new \common\models\search\TmaSearch();
@@ -212,6 +219,12 @@ trait StudentTmaTrait
     */
     public function actionTmaReport()
     {
+        if (!Yii::$app->user->hasAdminRole()
+                && !Yii::$app->user->hasStudyCenterRole()
+                && !Yii::$app->user->hasRcExaminationRole()
+                && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
         $this->layout = false;
         ini_set('memory_limit', '-1');
         set_time_limit(-1);
