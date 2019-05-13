@@ -446,6 +446,15 @@ $form = ActiveForm::begin([
                                             </div>
                                             <div class="col-12 col-md-6">
                                                 <?=
+                                                        $form->field($model, 'disability', [
+                                                            'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                        ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::DISABILITY), ['class' => 'chzn-search chznSearchSingle'])
+                                                        ->label('<span class="is__form__label--title">Type of Disability (If any)</span>');
+                                                ?>
+                                            </div>
+                                            <div class="col-12 col-md-6">
+                                                <?=
                                                         $form->field($model, 'guardian_name', [
                                                             'labelOptions' => ['class' => 'is__form__label is__form__label__with-info']])
                                                         ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Guardian\'s/Institution\'s Name'])

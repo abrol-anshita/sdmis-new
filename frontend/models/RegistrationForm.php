@@ -532,7 +532,7 @@ class RegistrationForm extends \yii\base\Model
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'previous_qualification', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
-            'guardian_name', 'is_self_certificate', 'declaration', 'form_step', 'enrolment_no', 'study_medium'];
+            'guardian_name', 'is_self_certificate', 'declaration', 'form_step', 'enrolment_no', 'study_medium', 'disability'];
         
         return $scenarios;
     }
