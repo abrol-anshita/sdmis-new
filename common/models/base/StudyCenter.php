@@ -52,18 +52,11 @@ use Yii;
  * @property string $temp
  *
  * @property PcpBatch[] $pcpBatches
- * @property Result[] $results
- * @property Student[] $students
- * @property StudentStudyCenter[] $studentStudyCenters
  * @property Country $countryCode
  * @property District $districtCode
  * @property Regional $regionalCenterCode
  * @property State $stateCode
- * @property StudyCenterCourse[] $studyCenterCourses
- * @property Course[] $courseCodes
  * @property StudyCenterLog[] $studyCenterLogs
- * @property StudyCenterMedium[] $studyCenterMedia
- * @property Medium[] $studyMediumCodes
  * @property StudyCenterSeat[] $studyCenterSeats
  * @property UserConnection[] $userConnections
  */
@@ -93,9 +86,10 @@ class StudyCenter extends \yii\db\ActiveRecord
             [['address1', 'address2', 'address3'], 'string', 'max' => 255],
             [['phone_no', 'std_code', 'email', 'head_name', 'designation'], 'string', 'max' => 50],
             [['mobile_no'], 'string', 'max' => 10],
+            [['code'], 'unique'],
             [['guid'], 'unique'],
+            [['code', 'country_code', 'state_code', 'district_code'], 'unique', 'targetAttribute' => ['code', 'country_code', 'state_code', 'district_code']],
             [['ai_code'], 'unique'],
-            [['ai_code', 'country_code', 'state_code', 'district_code'], 'unique', 'targetAttribute' => ['ai_code', 'country_code', 'state_code', 'district_code']],
             [['country_code'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['country_code' => 'code']],
             [['district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['district_code' => 'code']],
             [['regional_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::className(), 'targetAttribute' => ['regional_center_code' => 'code']],
@@ -109,49 +103,49 @@ class StudyCenter extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => Yii::t('app', 'ID'),
-            'code' => Yii::t('app', 'Code'),
-            'ai_code' => Yii::t('app', 'Ai Code'),
-            'guid' => Yii::t('app', 'Guid'),
-            'category' => Yii::t('app', 'Category'),
-            'regional_center_code' => Yii::t('app', 'Regional Center Code'),
-            'country_code' => Yii::t('app', 'Country Code'),
-            'state_code' => Yii::t('app', 'State Code'),
-            'district_code' => Yii::t('app', 'District Code'),
-            'is_nodal' => Yii::t('app', 'Is Nodal'),
-            'nodal_center_code' => Yii::t('app', 'Nodal Center Code'),
-            'name' => Yii::t('app', 'Name'),
-            'is_science' => Yii::t('app', 'Is Science'),
-            'jail' => Yii::t('app', 'Jail'),
-            'type' => Yii::t('app', 'Type'),
-            'school' => Yii::t('app', 'School'),
-            'address1' => Yii::t('app', 'Address1'),
-            'address2' => Yii::t('app', 'Address2'),
-            'address3' => Yii::t('app', 'Address3'),
-            'pincode' => Yii::t('app', 'Pincode'),
-            'phone_no' => Yii::t('app', 'Phone No'),
-            'mobile_no' => Yii::t('app', 'Mobile No'),
-            'std_code' => Yii::t('app', 'Std Code'),
-            'email' => Yii::t('app', 'Email'),
-            'head_name' => Yii::t('app', 'Head Name'),
-            'designation' => Yii::t('app', 'Designation'),
-            'gender_for' => Yii::t('app', 'Gender For'),
-            'town_name' => Yii::t('app', 'Town Name'),
-            'is_disabled' => Yii::t('app', 'Is Disabled'),
-            'is_army' => Yii::t('app', 'Is Army'),
-            'command_id' => Yii::t('app', 'Command ID'),
-            'is_email_verified' => Yii::t('app', 'Is Email Verified'),
-            'is_mobile_verified' => Yii::t('app', 'Is Mobile Verified'),
-            'is_active' => Yii::t('app', 'Is Active'),
-            'is_deleted' => Yii::t('app', 'Is Deleted'),
-            'is_spqem' => Yii::t('app', 'Is Spqem'),
-            'study_center_type' => Yii::t('app', 'Study Center Type'),
-            'renewal_required' => Yii::t('app', 'Renewal Required'),
-            'created_by' => Yii::t('app', 'Created By'),
-            'modified_by' => Yii::t('app', 'Modified By'),
-            'created_on' => Yii::t('app', 'Created On'),
-            'modified_on' => Yii::t('app', 'Modified On'),
-            'temp' => Yii::t('app', 'Temp'),
+            'id' => 'ID',
+            'code' => 'Code',
+            'ai_code' => 'Ai Code',
+            'guid' => 'Guid',
+            'category' => 'Category',
+            'regional_center_code' => 'Regional Center Code',
+            'country_code' => 'Country Code',
+            'state_code' => 'State Code',
+            'district_code' => 'District Code',
+            'is_nodal' => 'Is Nodal',
+            'nodal_center_code' => 'Nodal Center Code',
+            'name' => 'Name',
+            'is_science' => 'Is Science',
+            'jail' => 'Jail',
+            'type' => 'Type',
+            'school' => 'School',
+            'address1' => 'Address1',
+            'address2' => 'Address2',
+            'address3' => 'Address3',
+            'pincode' => 'Pincode',
+            'phone_no' => 'Phone No',
+            'mobile_no' => 'Mobile No',
+            'std_code' => 'Std Code',
+            'email' => 'Email',
+            'head_name' => 'Head Name',
+            'designation' => 'Designation',
+            'gender_for' => 'Gender For',
+            'town_name' => 'Town Name',
+            'is_disabled' => 'Is Disabled',
+            'is_army' => 'Is Army',
+            'command_id' => 'Command ID',
+            'is_email_verified' => 'Is Email Verified',
+            'is_mobile_verified' => 'Is Mobile Verified',
+            'is_active' => 'Is Active',
+            'is_deleted' => 'Is Deleted',
+            'is_spqem' => 'Is Spqem',
+            'study_center_type' => 'Study Center Type',
+            'renewal_required' => 'Renewal Required',
+            'created_by' => 'Created By',
+            'modified_by' => 'Modified By',
+            'created_on' => 'Created On',
+            'modified_on' => 'Modified On',
+            'temp' => 'Temp',
         ];
     }
 
