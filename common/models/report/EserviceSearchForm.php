@@ -46,8 +46,13 @@ class EserviceSearchForm extends \yii\base\Model
 
         $query = \common\models\Eservice::find()
                 ->innerJoin('student_eservice se', 'se.eservice_id = eservice.id')
-                ->innerJoin('student_fee sf', 'se.student_fees_id = sf.id')
-                ->innerJoin('student', 'se.student_id = student.id');
+                ->innerJoin('student', 'se.student_id = student.id')
+                ->innerJoin('student_fee sf', 'sf.student_id = student.id')
+                ->innerJoin('transaction', 'transaction.student_id = sf.student_id AND sf.id = transaction.student_fees_id')
+                ->where("transaction.status = 'PAID'")
+                ->andWhere('student.pay_status = :payStatus', [':payStatus' => \common\models\Student::PAY_STATUS_PAID])
+                ->andWhere('sf.status = :status', [':status' => \common\models\StudentFee::STATUS_PAID])
+                ->andWhere(['IN', 'student.application_status', [\common\models\Student::APPLICATION_STATUS_APPROVED, \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
 
         $this->load($params);
 

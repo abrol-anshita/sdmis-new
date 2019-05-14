@@ -80,8 +80,10 @@ class AccountSearchForm extends \yii\base\Model
 
         $query = \common\models\Student::find()
                 ->innerJoin('student_fee', 'student_fee.student_id = student.id')
-                ->innerJoin('transaction', 'transaction.student_id = student.id')
-                ->where("transaction.status = 'PAID'");
+                ->innerJoin('transaction', 'transaction.student_id = student_fee.student_id AND student_fee.id = transaction.student_fees_id')
+                ->where("transaction.status = 'PAID'")
+                ->andWhere('student_fee.status = :status', [':status' => \common\models\StudentFee::STATUS_PAID])
+                ->andWhere('student.pay_status = :payStatus', [':payStatus' => \common\models\Student::PAY_STATUS_PAID]);
 
         $this->load($params);
 
