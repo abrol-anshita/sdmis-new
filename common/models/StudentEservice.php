@@ -324,7 +324,7 @@ class StudentEservice extends BaseStudentEservice
     public static function getTransactionDetails($guid)
     {
         $params = [
-            'selectCols' => array('student.enrollment_no', 'student.reference_no', 'student_eservice.updated_details', 'student_eservice.previous_details', 'student_eservice.id', 'student_eservice.request_id', 'student_eservice.delivery_mode', 'transaction.amount', 'transaction.created_on'
+            'selectCols' => array('student.name','student.enrollment_no', 'student.reference_no', 'student_eservice.updated_details', 'student_eservice.previous_details', 'student_eservice.id', 'student_eservice.request_id', 'student_eservice.delivery_mode', 'transaction.amount', 'transaction.created_on'
                 , 'transaction.transaction_id', 'student_eservice.eservice_id'),
             'guid' => $guid,
             'joinStudent' => TRUE,
@@ -850,11 +850,11 @@ class StudentEservice extends BaseStudentEservice
             ];
             $mainSubjects = StudentSubject::findByStudentId($studentId, $subjectParams);
             if(count($mainSubjects) >= 5){
-                //return false;
+                return false;
             }
             foreach($mainSubjects as $key => $subject){
                 if($subject['result'] != StudentSubject::IS_RESULT_PASS){
-                   // return false;
+                   return false;
                 }
             }
         }
