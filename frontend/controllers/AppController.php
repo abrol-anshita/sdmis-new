@@ -27,14 +27,14 @@ class AppController extends \yii\web\Controller
         ];
     }
     
-    public function beforeAction($action)
-    {
-        $url = Yii::$app->controller->id.'/'.$action->id;
-        if($url !== 'registration/home') {
-            return $this->redirect(\yii\helpers\Url::toRoute('registration/home'));
-        }
-        return parent::beforeAction($action);
-    }
+//    public function beforeAction($action)
+//    {
+//        $url = Yii::$app->controller->id.'/'.$action->id;
+//        if($url !== 'registration/home') {
+//            return $this->redirect(\yii\helpers\Url::toRoute('registration/home'));
+//        }
+//        return parent::beforeAction($action);
+//    }
 
     public function setSuccessMessage($message)
     {
