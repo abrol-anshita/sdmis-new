@@ -39,7 +39,7 @@ class Transaction extends BaseTransaction
     const IS_CONSUMED_YES = 1;
     const IS_CONSUMED_NO = 0;
     
-    const LIMIT = 600;
+    const LIMIT = 200;
 
     public $error;
     
@@ -354,6 +354,60 @@ class Transaction extends BaseTransaction
         return $transactionData;
     }
     
+//    public function createSchedulerJob($paymentGateway)
+//    {
+//        try {
+//            $params = [
+//                'selectCols' => 'transaction.id',
+//                'isProcessed' => self::IS_NOT_PROCESS,
+//                'inPayStatus' => [
+//                    self::TYPE_STATUS_FOR_CREATED,
+//                    self::TYPE_STATUS_PENDING,
+//                    self::TYPE_STATUS_FAILED,
+//                    self::TYPE_STATUS_FOR_APPROVAL
+//                ],
+//                'type' => $paymentGateway,
+//                'joinStudentFee' => 'innerJoin',
+//                'inModule' => [
+//                    StudentFee::MODULE_REGISTRATION,
+//                    StudentFee::MODULE_SHORT_FEE,
+//                    StudentFee::MODULE_RE_APPEAR,
+//                    StudentFee::MODULE_EXAM_FEE,
+//                    StudentFee::MODULE_RECHECK_FEE
+//                ],
+//                'limit' => self::LIMIT,
+//                'orderBy' => [
+//                    'id' => SORT_DESC
+//                ],
+//                'lessCreatedOn' => (time()- 1800),
+//                'resultCount' => caching\ModelCache::RETURN_ALL
+//            ];
+//
+//            $transactionModel = self::findByParams($params);
+//            if ($transactionModel == NULL) {
+//                return FALSE;
+//            }
+//
+//            $transactionData = ArrayHelper::getColumn($transactionModel, 'id');
+//            
+//            $transactionArr = array_chunk($transactionData, 200);
+//            if (!empty($transactionArr)) {
+//                foreach ($transactionArr as $transaction) {
+//                    $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob(['transactionData' => $transaction, 'paymentApi' => $paymentGateway]);
+//
+//                    Transaction::updateAll([
+//                        'is_processed' => self::IS_READY_TO_PROCESS,
+//                        'beanstalk_job_id' => $beanstalkJobId], 'id IN(' . implode(',', $transaction) . ')');
+//                }
+//            }
+//        }
+//        catch (\Exception $ex) {
+//            \Yii::error('Transaction Scheduler Job Error - ' . $ex->getMessage());
+//        }
+//        return TRUE;
+//    }
+    
+    
     public function createSchedulerJob($paymentGateway)
     {
         try {
@@ -379,7 +433,7 @@ class Transaction extends BaseTransaction
                 'orderBy' => [
                     'id' => SORT_DESC
                 ],
-                'lessCreatedOn' => (time()- 1800),
+                'lessCreatedOn' => (time() - 1800),
                 'resultCount' => caching\ModelCache::RETURN_ALL
             ];
 
@@ -388,17 +442,13 @@ class Transaction extends BaseTransaction
                 return FALSE;
             }
 
-            $transactionData = ArrayHelper::getColumn($transactionModel, 'id');
-            
-            $transactionArr = array_chunk($transactionData, 200);
-            if (!empty($transactionArr)) {
-                foreach ($transactionArr as $transaction) {
-                    $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob(['transactionData' => $transaction, 'paymentApi' => $paymentGateway]);
+            foreach ($transactionModel as $transaction) {
 
-                    Transaction::updateAll([
-                        'is_processed' => self::IS_READY_TO_PROCESS,
-                        'beanstalk_job_id' => $beanstalkJobId], 'id IN(' . implode(',', $transaction) . ')');
-                }
+                $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob(['transactionData' => $transaction['id'], 'paymentApi' => $paymentGateway]);
+                Transaction::updateAll([
+                    'is_processed' => self::IS_READY_TO_PROCESS,
+                    'beanstalk_job_id' => $beanstalkJobId
+                ], 'id=:id', [':id' => $transaction['id']]);
             }
         }
         catch (\Exception $ex) {
@@ -418,7 +468,8 @@ class Transaction extends BaseTransaction
         }
         catch (\Exception $ex) {
             $this->schedulerJobError = 'Transaction Error - ' . $ex->getMessage();
-            Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id IN(' . implode(',', $transactionIds) . ')');
+           // Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id IN(' . implode(',', $transactionIds) . ')');
+            Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED],'id=:id', [':id' => $transactionIds]);
             return FALSE;
         }
 
@@ -439,7 +490,8 @@ class Transaction extends BaseTransaction
                     'selectCols' => [
                         'transaction.id', 'transaction.transaction_id'
                     ],
-                    'inIds' => $transactionIds,
+                    //'inIds' => $transactionIds,
+                    'id' => $transactionIds,
                     'resultCount' => caching\ModelCache::RETURN_ALL
         ]);
 
