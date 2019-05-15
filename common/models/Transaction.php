@@ -616,7 +616,16 @@ class Transaction extends BaseTransaction
                 }
             }
         }
-        
+        elseif ($studentFeeModel->module == StudentFee::MODULE_E_SERVICES) {
+            $transactionModel = Transaction::findById($transactionId);
+            if ($transactionModel !== NULL) {
+                \common\models\StudentEservice::processAfterEServicePayment([
+                    'studentId' => $transactionModel['student_id'],
+                    'studentFeeId' => $transactionModel['student_fees_id']
+                ]);
+            }
+        }
+
         return TRUE;
     }
     

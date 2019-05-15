@@ -299,7 +299,12 @@ class StudentEservice extends BaseStudentEservice
     private static function sendReceiptEmail($studentEserviceId, $eserviceId)
     {
         if (in_array($eserviceId, array(Eservice::PASS_CERTIFICATE, Eservice::PROVISIONAL_CERTIFICATE, Eservice::MARK_SHEET, Eservice::MIGRATION_CERTIFICATE, Eservice::IDENTITY_CARD))) {
-            Yii::$app->email->sendDuplicateDocumentSuccessEmail($studentEserviceId);
+            if (\Yii::$app->id == "app-frontend") {
+                Yii::$app->email->sendDuplicateDocumentSuccessEmail($studentEserviceId);
+            }
+            else {
+                (new \components\EmailComponent)->sendDuplicateDocumentSuccessEmail($studentEserviceId);
+            }
         }
         if (in_array($eserviceId, array(Eservice::NAME_CORRECTION,
                     Eservice::NAME_CHANGE,
@@ -317,7 +322,12 @@ class StudentEservice extends BaseStudentEservice
                     Eservice::DOB_CHANGE,
                     Eservice::SOCIAL_CATEGORY_CHANGE,
                     Eservice::DISABILITY_CHANGE))) {
-            Yii::$app->email->sendCorrectionChangeSuccessEmail($studentEserviceId);
+            if (\Yii::$app->id == "app-frontend") {
+                Yii::$app->email->sendCorrectionChangeSuccessEmail($studentEserviceId);
+            }
+            else {
+                (new \components\EmailComponent)->sendCorrectionChangeSuccessEmail($studentEserviceId);
+            } 
         }
     }
 
