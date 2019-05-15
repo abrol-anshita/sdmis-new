@@ -22,13 +22,12 @@ use Yii;
  * @property int $created_on
  * @property int $modified_on
  *
- * @property Subject $subjectCode
  * @property AcademicYear $academicYearCode
  * @property Block $blockCode
- * @property ExamCenterCalendar $confirmDate
  * @property ExamCenter $examCenterCode
  * @property ExamCenterCalendar $proposedDate
  * @property Student $student
+ * @property Subject $subjectCode
  */
 class ExamOnDemand extends \yii\db\ActiveRecord
 {
@@ -51,13 +50,12 @@ class ExamOnDemand extends \yii\db\ActiveRecord
             [['proposed_date', 'confirm_date'], 'safe'],
             [['attendance'], 'string'],
             [['remarks'], 'string', 'max' => 255],
-            [['subject_code'], 'exist', 'skipOnError' => true, 'targetClass' => Subject::className(), 'targetAttribute' => ['subject_code' => 'code']],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
             [['block_code'], 'exist', 'skipOnError' => true, 'targetClass' => Block::className(), 'targetAttribute' => ['block_code' => 'code']],
-            [['confirm_date', 'exam_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => ExamCenterCalendar::className(), 'targetAttribute' => ['confirm_date' => 'date', 'exam_center_code' => 'exam_center_code']],
             [['exam_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => ExamCenter::className(), 'targetAttribute' => ['exam_center_code' => 'code']],
             [['proposed_date', 'exam_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => ExamCenterCalendar::className(), 'targetAttribute' => ['proposed_date' => 'date', 'exam_center_code' => 'exam_center_code']],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
+            [['subject_code'], 'exist', 'skipOnError' => true, 'targetClass' => Subject::className(), 'targetAttribute' => ['subject_code' => 'code']],
         ];
     }
 
@@ -87,14 +85,6 @@ class ExamOnDemand extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getSubjectCode()
-    {
-        return $this->hasOne(Subject::className(), ['code' => 'subject_code']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
     public function getAcademicYearCode()
     {
         return $this->hasOne(AcademicYear::className(), ['code' => 'academic_year_code']);
@@ -106,14 +96,6 @@ class ExamOnDemand extends \yii\db\ActiveRecord
     public function getBlockCode()
     {
         return $this->hasOne(Block::className(), ['code' => 'block_code']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getConfirmDate()
-    {
-        return $this->hasOne(ExamCenterCalendar::className(), ['date' => 'confirm_date', 'exam_center_code' => 'exam_center_code']);
     }
 
     /**
@@ -138,5 +120,13 @@ class ExamOnDemand extends \yii\db\ActiveRecord
     public function getStudent()
     {
         return $this->hasOne(Student::className(), ['id' => 'student_id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjectCode()
+    {
+        return $this->hasOne(Subject::className(), ['code' => 'subject_code']);
     }
 }
