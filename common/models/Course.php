@@ -89,6 +89,21 @@ class Course extends BaseCourse
         return $course;
     }
     
+    public static function getAllCourseDropdown($params = [])
+    {
+        $courses = self::findByParams([
+            'isDeleted' => caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ]);
+        
+        $course = [];
+        foreach($courses as $list) {
+            $course[$list['code']] = $list['name'];
+        }
+        //print_r($course);exit;
+        return $course;
+    }
+    
     public static function getObeCourseDropdown($params = [])
     {
         $courses = self::findByParams([

@@ -89,6 +89,7 @@ class StudyCenterController extends AdminController
             if ($model->load($postData) && $model->validate()) {
                 $model->command_id = empty($model->command_id) ? 0 : $model->command_id;
                 $model->is_disabled = empty($model->is_disabled) ? 0 : $model->is_disabled;
+                $model->study_center_type = empty($model->study_center_type) ? 0 : $model->study_center_type;
                 if($model->save()){
                     $this->setSuccessMessage('Study center saved successfully.');
                     return $this->redirect(\yii\helpers\Url::toRoute(['study-center/index']));
@@ -166,7 +167,7 @@ class StudyCenterController extends AdminController
         $params = [
             'resultCount' => 'all'
         ];
-        $courses = \common\models\Course::getCourseDropdown();
+        $courses = \common\models\Course::getAllCourseDropdown();
         if (!empty($studyCenterId)) {
             $selectedCourses = \common\models\StudyCenterCourse::findByStudyCenterId($studyCenterId, $params);
             if(!empty($selectedCourses)){

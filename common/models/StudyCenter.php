@@ -284,8 +284,9 @@ class StudyCenter extends BaseStudyCenter {
             $streamCode = Stream::STREAM_1CODE;
             $activeBlock = Block::getActiveBlock($streamCode);
         }
-        
+       //print_r($params);exit;
         $activeAcademicYear = AcademicYear::getActiveAcademicYearCode($streamCode);
+        
         foreach ($data as $key => $value) {
         
 //            $seats = \common\models\StudyCenterSeat::findByStudyCenterId($value['id'], [
@@ -294,7 +295,12 @@ class StudyCenter extends BaseStudyCenter {
 //                        'blockCode' => !empty($params['block_code']) ? $params['block_code'] : \common\models\Block::STREAM_1BLOCK_1_CODE
 //                        
 //            ]);
-            
+            //print_r($value);exit;
+            if(!empty($value['category']) && $value['category'] == StudyCenter::CATEGORY_OBE){
+                $params['stream_code'] = $streamCode = Stream::STREAM_5CODE;
+                $params['block_code'] = $activeBlock = Block::STREAM_5BLOCK_1_CODE;
+            }
+            //print_r($params);exit;
             $seats = \common\models\StudyCenterSeat::findByStudyCenterId($value['id'], [
                         'forceCache' => TRUE,
                         'streamCode' => !empty($params['stream_code']) ? $params['stream_code'] : \common\models\Stream::STREAM_1CODE,
@@ -302,7 +308,6 @@ class StudyCenter extends BaseStudyCenter {
                         'academicYearCode' => $activeAcademicYear
                         
             ]);
-            
             $mediums = \common\models\StudyCenterMedium::findByStudyCenterId($value['id'], [
                         'forceCache' => TRUE,
                         'resultCount' => caching\ModelCache::RETURN_ALL,
@@ -459,7 +464,7 @@ class StudyCenter extends BaseStudyCenter {
             }
         }
         $studyCenterSeatModel = new \common\models\StudyCenterSeat;
-        $studyCenterSeatModel->saveStudyCenterSeat($this->id, $this->type, $this->seat);
+        $studyCenterSeatModel->saveStudyCenterSeat($this->id, $this->type, $this->seat, $this->category);
         
         parent::afterSave($insert, $changedAttributes);
     }
