@@ -760,7 +760,7 @@ class StudentEservice extends BaseStudentEservice
                  
     }
     
-    public function autoApproveEservices($studentId, $params){
+    public static function autoApproveEservices($studentId, $params){
         
         $studentModel = Student::findById($studentId, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
