@@ -79,7 +79,7 @@ class StudyCenterSeat extends BaseStudyCenterSeat
      * @return boolean
      * @throws \Exception
      */
-    public function saveStudyCenterSeat($studyCenterId, $type, $seats)
+    public function saveStudyCenterSeat($studyCenterId, $type, $seats, $category)
     {
         try {
             $studyCenterseatExist = \common\models\StudyCenterSeat::findByStudyCenterId($studyCenterId, [
@@ -94,7 +94,7 @@ class StudyCenterSeat extends BaseStudyCenterSeat
                 $seats = self::getStudyCenterSeats($type);
             }
             
-            $seatArr = self::getSeatsArray($seats);
+            $seatArr = self::getSeatsArray($seats, $category);
             
             if(empty($seatArr)){
                 return false;
@@ -147,8 +147,21 @@ class StudyCenterSeat extends BaseStudyCenterSeat
         return TRUE;
     }
     
-    public static function getSeatsArray($seats)
+    public static function getSeatsArray($seats, $category)
     {
+        if($category == StudyCenter::CATEGORY_OBE){
+            return [
+            
+                [
+                    'streamCode' => Stream::STREAM_5CODE,
+                    'blockCode' => Block::STREAM_5BLOCK_1_CODE,
+                    'seatsAvailable' => $seats,
+                    'seatsConsumed' => 0,
+                    'academicYearCode' => AcademicYear::getActiveAcademicYearCode(Stream::STREAM_5CODE),
+                ],
+               
+            ];
+        }
         return [
             
             [

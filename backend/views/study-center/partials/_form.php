@@ -19,7 +19,7 @@ foreach ($mediums as $medium) {
   $medium_groups_array[$medium->study_medium_code] = array("selected"=>true);
 }
 
-$all_course_array = \common\models\Course::getCourseDropdown();
+$all_course_array = \common\models\Course::getAllCourseDropdown();
 $all_medium_array = \common\models\Medium::getStudyMediumDropdown();
 ?>
 <?php
@@ -78,7 +78,7 @@ $form = ActiveForm::begin([
             $form->field($model, 'course_code', [
                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label ']])
-                ->dropDownList(\common\models\Course::getCourseDropdown(), [
+                ->dropDownList(\common\models\Course::getAllCourseDropdown(), [
                     'class' => 'chzn-multi chzn-search', 
                     'multiple' => 'multiple',
                     'data-id' => !empty($model->id) ? $model->id : ''

@@ -86,9 +86,9 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
             <?php endif; ?>
             
             <div class="clearfix"></div>
-            <?= $this->render('partials/_student-details', ['model' => $model]) ?>
-            <?= $this->render('partials/_eservice-details', ['model' => $model]) ?>
             <?= $this->render('partials/_eservice-additional-details', ['model' => $model]) ?>
+            <?= $this->render('partials/_eservice-details', ['model' => $model]) ?>
+            <?= $this->render('partials/_student-details', ['model' => $model]) ?>
             <?= $this->render('partials/_toc-details', ['model' => $model]) ?>
             <?= $this->render('partials/_writer-details', ['model' => $model]) ?>
             <?= $this->render('partials/_fee-details', ['model' => $model]) ?>
