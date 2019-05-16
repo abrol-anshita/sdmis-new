@@ -109,7 +109,7 @@ $form = ActiveForm::begin([
                                                     <div class="is__form__sub-head bg-warning">
                                                         <div class="is__form__sub-head--title">
                                                             <?php if($studentModel->stream_code < Stream::STREAM_3CODE): ?>
-                                                                The learners who had applied for Transfer of Credit (TOC) have to send original failed marksheet mentioning the Reference Number on the back of Mark Sheet to the concerned Regional Centre.
+                                                                The learners who had applied for Transfer of Credit (TOC) have to send original failed marksheet along with the admission form to the concerned Regional Centre.
                                                             <?php else: ?>
                                                                 The learners who had applied for Transfer of Credit (TOC) have to send original failed marksheet mentioning the Reference Number on the back of Mark Sheet to Online Cell, NIOS, Room No. 408, A-24-25, Institutional Area, Sector-62, NOIDA-201309, Uttar Pradesh.
                                                             <?php endif;?>
