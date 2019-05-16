@@ -626,6 +626,11 @@ class EserviceController extends AppController
                     $studentData = [];
                     $eserviceFees = Eservice::calculateEserviceFees($eserviceModel['id'], $noOfUnits);
                     
+                    if($eserviceId == Eservice::STUDY_MEDIUM_CHANGE){
+                        if(!StudentEservice::checkStudyMediumChange(Yii::$app->student->identity->id, $postParams['OtherDetailsForm']['new_details'])){
+                            throw new \components\exceptions\AppException('Study Center not allow selected medium!!', 404);
+                        }
+                    }
 //                    if(in_array($eserviceModel['id'], array(Eservice::DISABILITY_CHANGE, Eservice::GENDER_CHANGE))){
 //                       $this->_getChangeFees($eserviceId, $eserviceFees,$postParams['OtherDetailsForm']['new_details'] ) ;
 //                    }
@@ -917,6 +922,11 @@ class EserviceController extends AppController
                     if(!isset($postParams['study_center_id'])){
                         throw new \components\exceptions\AppException('Need to choose one study center', 403);
                     }
+                    
+                    if(!StudentEservice::checkStudyCenterChange(Yii::$app->student->identity->id, $postParams['study_center_id'])){
+                        throw new \components\exceptions\AppException('Choosen Study Center not allow your medium!!', 404);
+                    }
+                    
                     //$model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
                     //$media_id = Eservice::uploadFile($model);
                     //if($media_id > 0){
