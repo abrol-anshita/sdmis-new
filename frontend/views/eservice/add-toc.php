@@ -16,13 +16,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
 
 $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code);
 $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
-if (Yii::$app->student->identity->existing_learner == 1) {
-    $newSubjects = \common\models\Subject::getExistingLearnerSubject([
-                'courseCode' => Yii::$app->student->identity->course_code,
-                'enrollmentNo' => Yii::$app->student->identity->enrollment_no,
-                'studentId' => Yii::$app->student->identity->id
-    ]);
-} else if(Yii::$app->student->identity->existing_learner == 1 && Yii::$app->student->identity->stream_code >= 3) {
+if(Yii::$app->student->identity->existing_learner == 1 && Yii::$app->student->identity->stream_code >= 3) {
     $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code, [
                 'onDemand' => 1
     ]);
