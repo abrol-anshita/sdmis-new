@@ -892,4 +892,41 @@ class StudentEservice extends BaseStudentEservice
         return TRUE;
     }
     
+    public static function checkStudyMediumChange($studentId, $studyMediumId){
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'selectCols' => ['id', 'guid','study_center_id']
+        ]);
+        
+        $studyCenterId = $studentModel->study_center_id;
+        $studyMediums = StudyCenterMedium::findByStudyCenterId($studyCenterId, ['resultCount' => caching\ModelCache::RETURN_ALL]);
+        foreach($studyMediums as $key => $val){
+            $list[] = $val['study_medium_code'];
+        }
+        if(in_array($studyMediumId, $list)){
+            return TRUE;
+        }
+        return FALSE;
+    }
+    
+    
+     public static function checkStudyCenterChange($studentId, $studyCenterId){
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'selectCols' => ['id', 'guid', 'medium_code']
+        ]);
+        
+        $studyMediumId = $studentModel->medium_code;
+        $studyMediums = StudyCenterMedium::findByStudyCenterId($studyCenterId, ['resultCount' => caching\ModelCache::RETURN_ALL]);
+        foreach($studyMediums as $key => $val){
+            $list[] = $val['study_medium_code'];
+        }
+        if(!isset($studyMediumId)){
+            return TRUE;
+        }
+        if(in_array($studyMediumId, $list)){
+            return TRUE;
+        }
+        return FALSE;
+    }
 }
