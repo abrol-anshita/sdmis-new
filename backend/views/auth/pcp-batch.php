@@ -5,7 +5,7 @@
 use common\models\Block;
 $queryParams = Yii::$app->request->queryParams;
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
-$academicList = common\models\AcademicYear::getAcademicYearDropdown();
+$academicList = [2018 => '2018-19', 2019 => '2019-20'];
 
 $scList = [];
 if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCenterCode'])) {
