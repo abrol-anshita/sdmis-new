@@ -260,6 +260,9 @@ class BlockDate extends BaseBlockDate
                 break;
             }
         }
+        if(empty($activeBlock)){
+            return false;
+        }
         return [
             'academicYearCode' => $activeBlock['academic_year_code'],
             'blockCode' => $activeBlock['block_code'],

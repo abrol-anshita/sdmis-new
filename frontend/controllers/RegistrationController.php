@@ -1641,7 +1641,7 @@ class RegistrationController extends AppController
     {
         $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
         if (empty($activeExamBlock)) {
-            throw new \components\exceptions\AppException('Oops!! No active exam block found');
+            throw new \components\exceptions\AppException('Oops!! Exam Fee is closed');
         }
         $model = new \frontend\models\RegistrationForm;
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
