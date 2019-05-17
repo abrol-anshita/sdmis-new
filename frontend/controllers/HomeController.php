@@ -332,14 +332,14 @@ class HomeController extends AppController
         }
 
         $studentId = $studentModel->id;
-        $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
-        if (empty($result['data'])) {
-            throw new \components\exceptions\AppException("No Public Exam Result found with enrollment no {$studentModel->enrollment_no}!!");
-        }
+//        $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
+//        if (empty($result['data'])) {
+//            throw new \components\exceptions\AppException("No Public Exam Result found with enrollment no {$studentModel->enrollment_no}!!");
+//        }
         if (!StudentExamSubject::hasPaymentAccess($studentId)) {
             throw new \components\exceptions\AppException('Oops!! You are not authorised to perform this action');
         }
-        $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
+        $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
 
         if (empty($activeExamBlock)) {
             throw new \components\exceptions\AppException('Oops!! No active exam block found');
@@ -366,7 +366,7 @@ class HomeController extends AppController
 
     public function actionPayExamFee($guid)
     {
-        $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
+        $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
 
         if (empty($activeExamBlock)) {
             throw new \components\exceptions\AppException('Oops!! No active exam block found');
@@ -382,10 +382,10 @@ class HomeController extends AppController
 
         $studentId = $studentModel->id;
         
-        $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
-        if (empty($result['data'])) {
-            throw new \components\exceptions\AppException("No Public Exam Result found with enrollment no {$studentModel->enrollment_no}!!");
-        }
+//        $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
+//        if (empty($result['data'])) {
+//            throw new \components\exceptions\AppException("No Public Exam Result found with enrollment no {$studentModel->enrollment_no}!!");
+//        }
 
         if (!StudentExamSubject::hasPaymentAccess($studentId)) {
             throw new \components\exceptions\AppException('Oops!! You are not authorised to perform this action');

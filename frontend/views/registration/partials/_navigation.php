@@ -162,7 +162,7 @@ use common\models\Student;
                                             <?php if (Yii::$app->student->isGuest): ?>
                                                 <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/exam']); ?>"> 
-                                                        Pay Exam Fee (RW Cases Only) Apr. 2019 
+                                                        Pay Exam Fee Oct-Nov 2019
                                                     </a> 
                                                 </li>
                                                 <li class="">
@@ -171,18 +171,18 @@ use common\models\Student;
                                                     </a> 
                                                 </li>
                                             <?php endif; ?>
-                                            <?php //if (!Yii::$app->student->isGuest && StudentExamSubject::hasPaymentAccess(Yii::$app->student->identity->id)): ?>
-<!--                                                <li class="">
-                                                    <a href="<?php //echo Url::toRoute(['/home/pay-exam-fee', 'guid' => Yii::$app->student->identity->guid]) ?>"> 
-                                                        Pay Exam Fee Apr. 2019 
+                                            <?php if (!Yii::$app->student->isGuest && StudentExamSubject::hasPaymentAccess(Yii::$app->student->identity->id)): ?>
+                                                <li class="">
+                                                    <a href="<?php echo Url::toRoute(['/home/pay-exam-fee', 'guid' => Yii::$app->student->identity->guid]) ?>"> 
+                                                        Pay Exam Fee Oct-Nov 2019
                                                     </a> 
                                                 </li>
                                                 <li class="">
-                                                    <a href="<?php //echo Url::toRoute(['/home/payment-history']) ?>"> 
+                                                    <a href="<?php echo Url::toRoute(['/home/payment-history']) ?>"> 
                                                         Download Receipt
                                                     </a> 
-                                                </li>-->
-                                            <?php //endif; ?>
+                                                </li>
+                                            <?php endif; ?>
                                         </ul>
                                     </li>
                                     <li class="dropdown">
