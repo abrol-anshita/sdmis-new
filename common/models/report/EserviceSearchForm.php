@@ -64,15 +64,14 @@ class EserviceSearchForm extends \yii\base\Model
         
         if (!empty($this->type) || !empty($this->group_by_payment) || !empty($this->from_date) || !empty($this->to_date)) {
             $selectParams[] = 'transaction.type AS payee_bank';
-            $query->innerJoin('transaction', 'transaction.student_id = student.id');
         }
         
         if (!empty($this->from_date)) {
-            $query->andWhere('transaction.modified_on >= :fromTimestamp', [':fromTimestamp' => strtotime($this->from_date)]);
+            $query->andWhere('transaction.created_on >= :fromTimestamp', [':fromTimestamp' => strtotime($this->from_date)]);
         }
 
         if (!empty($this->to_date)) {
-            $query->andWhere('transaction.modified_on <= :toTimestamp', [':toTimestamp' => strtotime($this->to_date)]);
+            $query->andWhere('transaction.created_on <= :toTimestamp', [':toTimestamp' => strtotime($this->to_date)]);
         }
         
         $groupBy = $orderBy = [];

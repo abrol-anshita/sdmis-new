@@ -65,7 +65,6 @@ class RegistrationSearchForm extends \yii\base\Model
         
         if (!empty($this->type) || !empty($this->group_by_payment)) {
             $selectParams[] = 'transaction.type AS payee_bank';
-            $query->innerJoin('transaction', 'transaction.student_id = student.id');
         }
 
         //is_toc
