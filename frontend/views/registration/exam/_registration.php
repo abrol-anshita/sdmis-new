@@ -5,7 +5,7 @@ use yii\bootstrap\ActiveForm;
 use common\models\Student;
 
 if ($type == Student::EXAM_REGISRTATION) {
-    $this->title = !empty($receipt) ? 'Download Fee Receipt' : 'Registration for March-April 2019 Examination <br>(For RW Cases Only last date  13-03-2019)';
+    $this->title = !empty($receipt) ? 'Download Fee Receipt' : 'Registration for Oct-Nov 2019 Examination';
 }
 
 if ($type == Student::RECHECK_REGISRTATION) {
@@ -79,22 +79,22 @@ $form = ActiveForm::begin([
                                                         </tr> 
                                                         <tr>
                                                             <td>For fresh and unsuccessful learners of previous Examination</td>
-                                                            <td>20th Nov. to 31st Dec. 2018 </td>
+                                                            <td>20th May to 31st June 2019 </td>
                                                             <td>Without Late fees</td> 
                                                         </tr> 
                                                         <tr>
                                                             <td>For learners who have been unsuccessful in the preceding examination i.e. October 2018 Examination</td> 
-                                                            <td>16th Dec. to 31st Dec. 2018</td>
+                                                            <td>16th June to 31st June 2019</td>
                                                             <td>Without Late fees</td>
                                                         </tr> 
                                                         <tr>
                                                             <td>For all learners</td> 
-                                                            <td>01st Jan. to 07th Jan. 2019</td> 
+                                                            <td>01st July to 07th July 2019</td> 
                                                             <td>with late fee of Rs. 100/- per subject</td> 
                                                         </tr> 
                                                         <tr>
                                                             <td>For all learners</td> 
-                                                            <td>08th Jan. to 15th Jan. 2019</td> 
+                                                            <td>08th July to 15th July 2019</td> 
                                                             <td>with consolidated late fee of Rs. 1500/-</td> 
                                                         </tr> 
                                                     </tbody>

@@ -244,21 +244,21 @@ class BlockDate extends BaseBlockDate
 
     public static function getActiveExamBlock($streamCode, $params = [])
     {
-        $activeBlock = Block::getActiveBlockDate($streamCode);
-        if (empty($activeBlock)) {
-            throw new \components\exceptions\AppException('Oops!! No active exam block found');
+        $blockData = BlockDate::findByStreamCode($streamCode, [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ]);
+        if(empty($blockData)){
+            return false;
         }
-
-        if (empty($activeBlock['exam_fee_start_date'] || empty($activeBlock['exam_fee_end_date'])) || empty($activeBlock['exam_fee_extended_date'])) {
-            throw new \components\exceptions\AppException('Oops!! No exam dates found');
-        }
-
         $currentDateTime = date('Y-m-d H:i:s');
-        $startDateTime = date('Y-m-d 10:00:00', strtotime($activeBlock['exam_fee_start_date']));
-        $endDateTime = date('Y-m-d 24:00:00', strtotime($activeBlock['exam_fee_extended_date']));
-
-        if ($startDateTime > $currentDateTime || $endDateTime < $currentDateTime) {
-            throw new \components\exceptions\AppException('Exam Fee has been closed !!');
+        $activeBlock = [];
+        foreach ($blockData as $key => $value) {
+            $startDateTime =  date('Y-m-d 00:00:00', strtotime($value['exam_fee_start_date']));
+            $endDateTime = date('Y-m-d 24:00:00', strtotime($value['exam_fee_extended_date']));
+            if($currentDateTime > $startDateTime && $currentDateTime < $endDateTime){
+                $activeBlock = $value;
+                break;
+            }
         }
         return [
             'academicYearCode' => $activeBlock['academic_year_code'],
