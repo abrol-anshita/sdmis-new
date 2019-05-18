@@ -155,18 +155,18 @@ class AccountSearchForm extends \yii\base\Model
         }
 
         if (!empty($this->from_date)) {
-            $query->andWhere('transaction.modified_on >= :fromTimestamp', [':fromTimestamp' => strtotime($this->from_date)]);
+            $query->andWhere('transaction.created_on >= :fromTimestamp', [':fromTimestamp' => strtotime($this->from_date)]);
         }
 
         if (!empty($this->to_date)) {
-            $query->andWhere('transaction.modified_on <= :toTimestamp', [':toTimestamp' => strtotime($this->to_date)]);
+            $query->andWhere('transaction.created_on <= :toTimestamp', [':toTimestamp' => strtotime($this->to_date)]);
         }
 
         $groupBy = $orderBy = [];
         if (!empty($this->group_by_month)) {
-            $selectParams[] = new \yii\db\Expression("MONTHNAME(CONVERT_TZ(FROM_UNIXTIME(transaction.modified_on),'+00:00','+05:30')) AS month");
-            $groupBy[] = new \yii\db\Expression("MONTHNAME(CONVERT_TZ(FROM_UNIXTIME(transaction.modified_on),'+00:00','+05:30'))");
-            $orderBy['transaction.modified_on'] = SORT_ASC;
+            $selectParams[] = new \yii\db\Expression("MONTHNAME(CONVERT_TZ(FROM_UNIXTIME(transaction.created_on),'+00:00','+05:30')) AS month");
+            $groupBy[] = new \yii\db\Expression("MONTHNAME(CONVERT_TZ(FROM_UNIXTIME(transaction.created_on),'+00:00','+05:30'))");
+            $orderBy['transaction.created_on'] = SORT_ASC;
         }
 
         if (!empty($this->group_by_course)) {

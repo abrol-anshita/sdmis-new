@@ -35,6 +35,13 @@ class StudyCenterController extends StudentController
     
     public function actionApproved()
     {
+        $studyCenterModel = StudyCenter::findById($this->studyCenterId);
+        
+        if(empty($studyCenterModel['is_nodal']) && $studyCenterModel['study_center_type'] == StudyCenter::TYPE_IS_ARMY)
+        {
+            $this->isNodal = $studyCenterModel['is_nodal'];
+        }
+        
         $this->approved = TRUE;
         return parent::actionIndex();
     }
