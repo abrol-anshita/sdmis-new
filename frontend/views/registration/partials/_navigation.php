@@ -149,11 +149,11 @@ use common\models\Student;
                                             Examination
                                         </a>
                                         <ul class="sub-sub-menu"> 
-                                            <li class="">
+                                            <!-- <li class="">
                                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet-2019(Aprtil-May)revised.pdf" target="_blank"> 
                                                     Date Sheet
                                                 </a> 
-                                            </li>
+                                            </li> -->
                                             <li class="">
                                                 <a href="#feeDetailDateProcess" data-toggle="modal"> 
                                                     Fee Details/Dates/Process

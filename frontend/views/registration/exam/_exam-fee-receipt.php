@@ -45,7 +45,7 @@ $this->title = 'Exam Fee Receipt';
                                         </figure>
                                         <p>A 24/25,INSTITUTIONAL AREA, SECTOR-62,NOIDA-201309,(U.P)</p>
                                     </div>
-                                    <div class="inner__wrapper__head text-center">Exam Fees Receipt for March-April 2019</div>
+                                    <div class="inner__wrapper__head text-center">Exam Fees Receipt for October-November 2019</div>
                                     <div class="inner__wrapper__main">
                                         <div class="page__head m-0 mb-4"> 
                                             <div class="page__head-applied">
