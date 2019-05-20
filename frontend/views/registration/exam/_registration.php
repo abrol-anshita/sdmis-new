@@ -94,12 +94,7 @@ $form = ActiveForm::begin([
                                                         </tr> 
                                                     </tbody>
                                                 </table>
-                                            </div>
-                                            <div class="page__head m-0 mb-4"> 
-                                                <div class="page__head-detail text-center">
-                                                    <span>All the Regional Directors should note for compliance and also directed to intimate to the concerned AIs for issuing instructions to the learners for submitting examination fee of Secondary and Senior Secondary Examination <strong>within the stipulated time only through online (hundred percent) mode. The Regional Directors are directed to upload the notification on Regional Centre website and also issue Press Release in local dailies. For details about examination fee, please visit NIOS website <a href="https://nios.ac.in/" target="_blank">(www.nios.ac.in)</a>.</span> 
-                                                </div> 
-                                            </div>  
+                                            </div> 
                                         <?php endif; ?>
                                         <?php if ($type == Student::RECHECK_REGISRTATION): ?>
                                             <div class="page__head m-0 mb-4"> 
