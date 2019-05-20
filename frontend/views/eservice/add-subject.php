@@ -163,6 +163,7 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
                                         <?php 
                                         if (Yii::$app->student->identity->stream_code < 3) { ?>
                                             <?php   $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code, [
+                                                'tradeIsNull' => TRUE
                                             ]);
                                         }
 //                                        if (Yii::$app->student->identity->existing_learner == 1 && Yii::$app->student->identity->stream_code >= 3) {
@@ -173,7 +174,8 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
 //                                        }
                                         else {
                                             $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code, [
-                                                        'onDemand' => 1
+                                                        'onDemand' => 1,
+                                                        'tradeIsNull' => TRUE
                                             ]);
                                         }
                                         

@@ -14,11 +14,14 @@ $form = \yii\bootstrap\ActiveForm::begin([
             ],
         ]);
 
-$newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code);
+$newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code,[
+                'tradeIsNull' => TRUE
+    ]);
 $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown(); 
 if(Yii::$app->student->identity->existing_learner == 1 && Yii::$app->student->identity->stream_code >= 3) {
     $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code, [
-                'onDemand' => 1
+                'onDemand' => 1,
+                'tradeIsNull' => TRUE
     ]);
 }
 foreach($subjects as $key => $val){
