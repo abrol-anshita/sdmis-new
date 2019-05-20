@@ -66,59 +66,40 @@ $form = ActiveForm::begin([
                                         <?php if ($type == Student::EXAM_REGISRTATION): ?>
                                             <div class="page__head m-0 mb-4"> 
                                                 <div class="page__head-detail">
-                                                    <span>The schedule for registration and payment of examination fee for Secondary and Senior Secondary examination to be conducted during March-April 2019 is as under:</span> 
+                                                    <span>The schedule for registration and payment of examination fee for Secondary and Senior Secondary examination to be conducted during October-November 2019 is as under:</span> 
                                                 </div> 
                                             </div> 
                                             <div class="data--table">
                                                 <table class="table table-bordered table-responsive"> 
-                                                    <tbody>
+                                                    <tbody>  
                                                         <tr>
-                                                            <td align="center"><strong>Eligibility</strong></td> 
-                                                            <td><strong>Fee</strong></td>  
-                                                            <td><strong>Late fee</strong></td> 
-                                                        </tr> 
+                                                            <td>(1)</td> 
+                                                            <td>For fresh and unsuccessful learners of previous Examination</td> 
+                                                            <td><strong>21st May, 2019 to 26th June, 2019 (without late fee)</strong></td>  
+                                                        </tr>
                                                         <tr>
-                                                            <td>For fresh and unsuccessful learners of previous Examination</td>
-                                                            <td>20th May to 31st June 2019 </td>
-                                                            <td>Without Late fees</td> 
-                                                        </tr> 
+                                                            <td>(2)</td> 
+                                                            <td>For learners who have been unsucessful in the preceding examination i.e April-May, 2019 Examination</td> 
+                                                            <td><strong>07th June, 2019 to 26th June, 2019 (without late fee).</strong></td>  
+                                                        </tr>
                                                         <tr>
-                                                            <td>For learners who have been unsuccessful in the preceding examination i.e. October 2018 Examination</td> 
-                                                            <td>16th June to 31st June 2019</td>
-                                                            <td>Without Late fees</td>
-                                                        </tr> 
+                                                            <td>(3)</td> 
+                                                            <td>For all learners with late fee of Rs. 100/- per subject</td> 
+                                                            <td><strong>27th June, 2019 to 06th July, 2019 (with late fee).</strong></td>  
+                                                        </tr>
                                                         <tr>
-                                                            <td>For all learners</td> 
-                                                            <td>01st July to 07th July 2019</td> 
-                                                            <td>with late fee of Rs. 100/- per subject</td> 
-                                                        </tr> 
-                                                        <tr>
-                                                            <td>For all learners</td> 
-                                                            <td>08th July to 15th July 2019</td> 
-                                                            <td>with consolidated late fee of Rs. 1500/-</td> 
+                                                            <td>(4)</td> 
+                                                            <td>For all learners with consolidated late fee of Rs. 1500/- per learner</td> 
+                                                            <td><strong>07th July, 2019 to 16th July, 2019 (with consolidated late fee).</strong></td>  
                                                         </tr> 
                                                     </tbody>
                                                 </table>
                                             </div>
                                             <div class="page__head m-0 mb-4"> 
                                                 <div class="page__head-detail text-center">
-                                                    <span><strong>Examination Fee details</strong></span> 
+                                                    <span>All the Regional Directors should note for compliance and also directed to intimate to the concerned AIs for issuing instructions to the learners for submitting examination fee of Secondary and Senior Secondary Examination <strong>within the stipulated time only through online (hundred percent) mode. The Regional Directors are directed to upload the notification on Regional Centre website and also issue Press Release in local dailies. For details about examination fee, please visit NIOS website <a href="https://nios.ac.in/" target="_blank">(www.nios.ac.in)</a>.</span> 
                                                 </div> 
-                                            </div> 
-                                            <div class="data--table">
-                                                <table class="table table-bordered table-responsive"> 
-                                                    <tbody> 
-                                                        <tr>
-                                                            <td><strong>Fee per Subject for Theory</strong></td> 
-                                                            <td><strong>Fee per Subject for Practical</strong></td>
-                                                        </tr> 
-                                                        <tr>
-                                                            <td>Rs. 250/-</td>
-                                                            <td>Rs. 120/-</td>
-                                                        </tr> 
-                                                    </tbody>
-                                                </table>
-                                            </div>
+                                            </div>  
                                         <?php endif; ?>
                                         <?php if ($type == Student::RECHECK_REGISRTATION): ?>
                                             <div class="page__head m-0 mb-4"> 
