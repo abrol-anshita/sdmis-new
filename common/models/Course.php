@@ -15,9 +15,9 @@ class Course extends BaseCourse
     const SECONDARY = 2;
     const SENIOR_SECONDARY = 3;
     const CATEGORY_OBE = 2;
-    const OBE_LEVEL_A = 5;
-    const OBE_LEVEL_B = 6;
-    const OBE_LEVEL_C = 7;
+    const OBE_LEVEL_A = 11;
+    const OBE_LEVEL_B = 21;
+    const OBE_LEVEL_C = 31;
 
     /**
      * @inheritdoc

@@ -167,6 +167,7 @@ class ListType extends BaseListType
             'type' => $type,
             'forceCache' => TRUE,
             'resultCount' => caching\ModelCache::RETURN_ALL,
+            'orderBy' => ['list_type.display_order' => SORT_ASC]
         ];
         $listModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         $list = \yii\helpers\ArrayHelper::map($listModel, 'id', 'name');
@@ -176,7 +177,6 @@ class ListType extends BaseListType
                 unset($list[133]);
                 unset($list[134]);
             }
-            krsort($list);
         }
         return $list;
     }
