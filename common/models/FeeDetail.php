@@ -61,7 +61,8 @@ class FeeDetail extends BaseFeeDetail
     const DIVYANG_FEE = 35;
     const CHANGE_DETAIL_FEE = 37;
     const CHANGE_BOARD_FEE = 38;
-     const TRANSCRIPT_FEE = 39;
+    const TRANSCRIPT_FEE = 39;
+    const ALTERNATE_MOBILE = 40;
      
     const PUBLIC_EXAM_LATE_FEE_PER_SUBJECT = 100;
     const PUBLIC_EXAM_LATE_FEE_CONSOLIDATED = 1500;

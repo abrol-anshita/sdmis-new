@@ -43,6 +43,7 @@ EserviceController.CreateUpdate = (function ($) {
         checkSubject();
         getSendOtp();
         showAddress();
+        checkNumber();
         $("#changeaddress-state").trigger("change");
         prev_dob = $(".previous_dob").val();
         start_date = $(".start_date").val();
@@ -141,6 +142,15 @@ EserviceController.CreateUpdate = (function ($) {
             });
         });
    }
+    
+     function checkNumber(){
+        $('.new-mobile').on('keypress', function(e){
+             var keycode = e.which;
+           if (!(keycode >= 48 && keycode <= 57)) {
+               e.preventDefault();
+           }
+        });
+    }
         
     function checkEnrollmentNo()
     {
@@ -291,6 +301,35 @@ EserviceController.CreateUpdate = (function ($) {
     }
     
     function getSendOtp() {
+         $('#sendOTP').on('click', function () {
+            var mobile = $(".new-mobile").val();
+            $.ajax({
+                url: 'send-otp',
+                method: 'post',
+                data: {'mobile' : mobile},
+                success: function (data) {
+                    if (data.status == 1) {
+                        $('#globalLoader').addClass('hide');
+                        $('#ShowModal').html(data.modal);
+                        $('#ShowModal').data('mobile', data.mobileOtpId);
+                        $("#otpModal").modal();
+                        var time_in_minutes = $('#collapseOne').data('time');
+                        var time_in_miliseconds = time_in_minutes*60*1000;
+                        setTimeout(function() {
+                            $("#resendMobile").removeClass('d-none');
+                        }, time_in_miliseconds);
+                        EserviceController.otpClock();
+                    }
+
+                    if (data.status == 0) {
+                        alert(data.message);
+                    }
+                }
+            });
+
+        });
+
+        
         $('#GenerateOTP').on('click', function () {
             $.ajax({
                 url: 'send-otp',
@@ -335,6 +374,7 @@ EserviceController.CreateUpdate = (function ($) {
                         $('.mobile-verified').val(1);
                         $(".scLocation").removeClass('hide');
                         $('#resendMobile').addClass('d-none');
+                        $("#sendOTP").addClass('hide');
                     }else{
                         $('#mobileOtp').closest('div.form-group').removeClass('has-success').addClass('has-error');
                         $('#mobileMessage').addClass('help-block-error').html('Mobile OTP Validated Failed !!');
@@ -355,6 +395,8 @@ EserviceController.CreateUpdate = (function ($) {
                     if ($('#mobileOtp').closest('div.form-group').hasClass('disabled')) {
                         $("#otpModal").modal('hide');
                         $("#GenerateOTP").closest('div.row').addClass('hide');
+                        $("#sendOTP").closest('div.row').addClass('hide');
+                        $("#sendOTP").hide();
                     }
                     $('.form-group.disabled').children('input').attr('readonly', 'true');
                 }
@@ -403,6 +445,7 @@ EserviceController.CreateUpdate = (function ($) {
 
         });
     }
+    
     return {
         init: function () {
             attachEvents();
