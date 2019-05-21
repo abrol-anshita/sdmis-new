@@ -65,12 +65,18 @@ class EserviceSearchForm extends \yii\base\Model
         if (!empty($this->type) || !empty($this->group_by_payment) || !empty($this->from_date) || !empty($this->to_date)) {
             $selectParams[] = 'transaction.type AS payee_bank';
         }
-        
-        if (!empty($this->from_date)) {
-            $query->andWhere('transaction.created_on >= :fromTimestamp', [':fromTimestamp' => strtotime($this->from_date)]);
+
+        if (!empty($this->from_date) && !empty($this->to_date)) {
+            $fromDate = date('Y-m-d', strtotime($this->from_date));
+            $toDate = date('Y-m-d', strtotime($this->to_date));
+            $query->andWhere("DATE(FROM_UNIXTIME(transaction.`created_on`)) BETWEEN '{$fromDate}' AND '{$toDate}'");
         }
 
-        if (!empty($this->to_date)) {
+        if (!empty($this->from_date) && empty($this->to_date)) {
+            $query->andWhere('transaction.created_on >= :fromTimestamp', [':fromTimestamp' => strtotime($this->from_date)]);
+        }
+        
+        if (empty($this->from_date) && !empty($this->to_date)) {
             $query->andWhere('transaction.created_on <= :toTimestamp', [':toTimestamp' => strtotime($this->to_date)]);
         }
         

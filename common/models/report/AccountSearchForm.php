@@ -75,7 +75,7 @@ class AccountSearchForm extends \yii\base\Model
             'student.stream_code', 'student.block_code', 'student.course_code', 'student.gender', 'student.social_class_id',
             'transaction.type AS payee_bank',
             'student_fee.module AS account_head',
-            new \yii\db\Expression("SUM(transaction.amount) AS amount")
+            new \yii\db\Expression("SUM(student_fee.total_fee) AS amount")
         ];
 
         $query = \common\models\Student::find()
@@ -154,11 +154,17 @@ class AccountSearchForm extends \yii\base\Model
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
         }
 
-        if (!empty($this->from_date)) {
-            $query->andWhere('transaction.created_on >= :fromTimestamp', [':fromTimestamp' => strtotime($this->from_date)]);
+        if (!empty($this->from_date) && !empty($this->to_date)) {
+            $fromDate = date('Y-m-d', strtotime($this->from_date));
+            $toDate = date('Y-m-d', strtotime($this->to_date));
+            $query->andWhere("DATE(FROM_UNIXTIME(transaction.`created_on`)) BETWEEN '{$fromDate}' AND '{$toDate}'");
         }
 
-        if (!empty($this->to_date)) {
+        if (!empty($this->from_date) && empty($this->to_date)) {
+            $query->andWhere('transaction.created_on >= :fromTimestamp', [':fromTimestamp' => strtotime($this->from_date)]);
+        }
+        
+        if (empty($this->from_date) && !empty($this->to_date)) {
             $query->andWhere('transaction.created_on <= :toTimestamp', [':toTimestamp' => strtotime($this->to_date)]);
         }
 
