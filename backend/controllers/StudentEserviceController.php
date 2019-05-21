@@ -385,6 +385,22 @@ class StudentEserviceController extends AdminController
             $studentModel->medium_code = $model->updated_details;
             $studentModel->save();
         }
+        
+        if ($model->eservice_id == \common\models\Eservice::ALTERNATE_MOBILE) {
+            $mobileType = $model->comments;
+            StudentEservice::checkMobileValidation($model->updated_details, $mobileType);
+
+            if($mobileType == \common\models\Eservice::MOBILE_TYPE_PRIMARY){
+                $oldMobile = $studentModel->mobile_no;
+                $newMobile = $model->updated_details;
+                $studentModel->mobile_no = $newMobile;
+                $studentModel->alternate_mobile = $oldMobile;
+                $studentModel->save();
+            }else{
+                $studentModel->alternate_mobile = $model->updated_details;
+                $studentModel->save();
+            }
+        }
 
         if ($model->eservice_id == \common\models\Eservice::SOCIAL_CATEGORY_CHANGE) {
             $studentModel->social_class_id = $model->updated_details;

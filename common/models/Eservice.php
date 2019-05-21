@@ -54,10 +54,13 @@ class Eservice extends BaseEservice {
     const CHANGE_BOARD = 34;
     const ORIGINAL_MARKSHEET_PART_ADMISSION = 35;
     const APPLY_TRANSCRIPT = 36;
+    const ALTERNATE_MOBILE = 37;
     
     const VALIDATION_TYPE_DURATION = 1;
     const VALIDATION_TYPE_CHANGE = 2;
     const VALIDATION_TYPE_CORRECTION = 3;
+    const MOBILE_TYPE_PRIMARY = 1;
+    const MOBILE_TYPE_OTHER = 2;
 
     /**
      * @inheritdoc
@@ -295,7 +298,8 @@ class Eservice extends BaseEservice {
             self::STUDY_MEDIUM_CHANGE,
             self::DIVYANG,
             self::CHANGE_BOARD,
-            self:: APPLY_TRANSCRIPT
+            self:: APPLY_TRANSCRIPT,
+            self::ALTERNATE_MOBILE
         ];
     }
     
@@ -357,7 +361,8 @@ class Eservice extends BaseEservice {
             self::DIVYANG => "/eservice/divyang-form?guid=",
             self::ORIGINAL_MARKSHEET_PART_ADMISSION => "/eservice/duplicate-document?guid=" ,
             self::CHANGE_BOARD => "/eservice/board-change?guid=",
-            self::APPLY_TRANSCRIPT => "/eservice/apply-transcript?guid="
+            self::APPLY_TRANSCRIPT => "/eservice/apply-transcript?guid=",
+            self::ALTERNATE_MOBILE => "/eservice/alternate-mobile?guid="
         ];
     }
     

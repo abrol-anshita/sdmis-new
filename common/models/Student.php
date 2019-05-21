@@ -228,6 +228,10 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['mobileNo'])) {
             $modelAQ->andWhere($tableName . '.mobile_no =:mobileNo', [':mobileNo' => $params['mobileNo']]);
         }
+        
+        if (isset($params['alternateMobile'])) {
+            $modelAQ->andWhere($tableName . '.alternate_mobile =:mobileNo', [':mobileNo' => $params['alternateMobile']]);
+        }
 
         if (isset($params['otpToken'])) {
             $modelAQ->andWhere($tableName . '.otp_token =:otpToken', [':otpToken' => $params['otpToken']]);
@@ -470,6 +474,11 @@ class Student extends BaseStudent implements IdentityInterface
         return Student::findByParams(\yii\helpers\ArrayHelper::merge(['mobileNo' => $mobileNo], $params));
     }
 
+    public static function findByAlernateMobile($mobileNo, $params = [])
+    {
+        return Student::findByParams(\yii\helpers\ArrayHelper::merge(['alternateMobile' => $mobileNo], $params));
+    }
+    
     public static function findByAadharNo($aadharNo, $params = [])
     {
         return Student::findByParams(\yii\helpers\ArrayHelper::merge(['aadharNo' => $aadharNo], $params));

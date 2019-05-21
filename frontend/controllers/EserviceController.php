@@ -1608,7 +1608,12 @@ class EserviceController extends AppController
     public function actionSendOtp()
     {
         try {
-            $sendOtp = $this->generateAndSendOtp(Yii::$app->student->identity->mobile_no);
+            if(isset($_POST['mobile']) && !empty($_POST['mobile'])){
+                 $sendOtp = $this->generateAndSendOtp($_POST['mobile']);
+            }else{
+                $sendOtp = $this->generateAndSendOtp(Yii::$app->student->identity->mobile_no);
+           }
+            
         }
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException("While sending email or otp raise error.");
@@ -1823,6 +1828,83 @@ class EserviceController extends AppController
                     'title' => $title,
                     'address' => $correspondenceAddress
         ]);
-    } 
+    }
+    
+    public function actionAlternateMobile($guid)
+    {
+//       $params['studentFeeId'] = 718511;
+//       $params['studentId'] = 564081;
+//
+//       \common\models\StudentEservice::processAfterEServicePayment($params);exit;
+        
+        $mobileNo = Yii::$app->student->identity->mobile_no;
+        $eserviceModel = $this->_validateEservice($guid, [Eservice::ALTERNATE_MOBILE]);
+        
+        // Check if availed this eservice before
+        $previousApprovedRequest = StudentEservice::checkOnceApprovedRequest(Yii::$app->student->identity->id, $eserviceModel['id']);
+        if($previousApprovedRequest >= 1){
+           // throw new \components\exceptions\AppException('You have already availed this eservice ', 403);
+        }
+        
+        $model = new \common\models\Eservice;
+       
+        $temp = array();
+        if (Yii::$app->request->isPost) {
+            
+            $postParams = Yii::$app->request->post();
+            $newMobileNo = $postParams['mobile_no'];
+            $mobileType = $postParams['mobile_type'];
+            StudentEservice::checkMobileValidation($newMobileNo,$mobileType );
+               
+            $eserviceId = Eservice::ALTERNATE_MOBILE;
+            if (empty($postParams['paymentMethod'])) {
+                $this->setErrorMessage('Before payment please select a payment method.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/alternate-mobile?guid='.$guid]));
+            }
+            
+            if (empty($postParams['mobile_no'])) {
+                $this->setErrorMessage('Mobile No cannot be empty');
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/alternate-mobile?guid='.$guid]));
+            }
+            
+            if (empty($postParams['mobile_type'])) {
+                $this->setErrorMessage('Mobile No Type cannot be empty');
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/alternate-mobile?guid='.$guid]));
+            }
+           
+            $noOfUnits = 1;
+
+            $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+                      
+            // Save Student Fee & Student Fee Detail
+            $feesData = array();
+            $feesData['totalFees'] = $eserviceFees['totalFees'];
+            $feesData[\common\models\FeeDetail::ALTERNATE_MOBILE] = $eserviceFees['eservice_fee'];
+            // Saving in EserviceDetails in Session
+            $temp = array();
+            $temp['eservice_id'] = $eserviceId;
+            $temp['student_id'] = Yii::$app->student->identity->id;
+            $temp['updated_details'] = $newMobileNo;
+            $temp['previous_details'] = $mobileNo;
+            $temp['comments'] =  $mobileType;
+            $studentEservices[] = $temp;
+            $feesData['otherDetails'] = json_encode($studentEservices);
+            $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+            $params['student_fee_id'] = $studentFeeId;
+            $params['no_of_units'] = $noOfUnits;
+            $params['payment_method'] = $postParams['paymentMethod'];
+            $params['fees'] = $eserviceFees['totalFees'];
+            if (!Yii::$app->session->getIsActive()) {
+                Yii::$app->session->open();
+            }
+            Yii::$app->session['eserviceParams'] = $params;
+            Yii::$app->session->close();
+            $this->redirect('/payment/payu-eservice-payment');
+        }
+        return $this->render('alternate-mobile', [
+                    'mobile_no' => $mobileNo
+        ]);
+    }
+    
 
 }
