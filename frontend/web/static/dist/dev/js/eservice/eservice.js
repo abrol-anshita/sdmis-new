@@ -72,6 +72,16 @@ EserviceController.CreateUpdate = (function ($) {
             } 
         });
         
+        $('.photoUpload').on('change', function () {
+            var filename = $(".photoUpload").val();
+            if (/^\s*$/.test(filename)) {
+                $("#newPhotograph").val('No files selected !!');
+            } else {
+                $("#newPhotograph").val(filename.replace("C:\\fakepath\\", ""));
+            }
+            //RegistrationController.previewImage(this, 'identity-document-image');
+        });
+        
         $('.upload').on('change', function () {
             var filename = $(".upload").val();
             if (/^\s*$/.test(filename)) {

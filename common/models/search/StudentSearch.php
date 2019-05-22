@@ -310,7 +310,7 @@ class StudentSearch extends \common\models\Student
             }  
         }
     
-        if (Yii::$app->user->hasTocManagerRole()) {
+        if (Yii::$app->user->hasTocManagerRole() && !empty($this->regional_code)) {
             $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
         }
         
