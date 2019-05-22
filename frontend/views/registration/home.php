@@ -24,11 +24,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
     <div class="container">
         <div class="row">
             <div class="col-12">
-                <!--                <div class="marquee__wrapper">
-                    <div class="marquee__wrapper-content full--width">
-                        <marquee onMouseOver="this.stop()" onMouseOut="this.start()"><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet-2019(Aprtil-May)revised.pdf" target="_blank">Date Sheet for Secondary/SR.Secondary Examinations, March-April-2019</a></marquee>
-                    </div> 
-                </div>-->
+                
                 <div class="marquee__wrapper">
                     <!--                    <div class="marquee__wrapper-content">
                         <marquee onMouseOver="this.stop()" onMouseOut="this.start()"><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/all-india-datesheet-october-2018.pdf" target="_blank">Date Sheet for Secondary (Class-X)/Sr. Secondary (Class-XII) Examinations, October-November - 2018</a></marquee>
@@ -68,7 +64,11 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                     <?php endif; ?>
                     
                 </div>
-
+                <div class="marquee__wrapper">
+                    <div class="marquee__wrapper-content full--width">
+                        <marquee onMouseOver="this.stop()" onMouseOut="this.start()"><a href="/registration/exam">Pay Exam Fee for Oct-Nov 2019 Examination </a></marquee>
+                    </div> 
+                </div>
                 <!-- Main Menu Begin -->
                 <!-- Begin Navigation section -->
                 <?= $this->render('partials/_navigation.php') ?>
