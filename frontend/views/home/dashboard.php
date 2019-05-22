@@ -183,17 +183,17 @@ $this->title = 'Dashboard';
                                                     <?php if($examFeeStatusPaid): ?>
                                                         <li><a href="<?php echo \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet-2019(Aprtil-May)revised.pdf" target="_blank"><strong>Date Sheet<span class="new--highlighterV2">New</span></strong></a></li>
                                                     <?php endif;?>
-                                                    <?php //if(StudentExamSubject::hasPaymentAccess($studentModel->id) 
-                                                            //&& StudentExamSubject::checkExamSubjects($studentModel->id)): ?>
-                                                        <!--<li><a href="<?php //echo Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid])?>"><strong>Pay Exam Fee<span class="new--highlighterV2">New</span></strong></a></li>-->
-                                                    <?php //endif; ?>
-                                                        <?php if(common\models\StudentRecheckSubject::checkResult($studentModel->enrollment_no)): ?>
+                                                    <?php if(StudentExamSubject::hasPaymentAccess($studentModel->id) 
+                                                            && StudentExamSubject::checkExamSubjects($studentModel->id)): ?>
+                                                        <li><a href="<?php echo Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid])?>"><strong>Pay Public Exam Fee Oct. 2019<span class="new--highlighterV2">New</span></strong></a></li>
+                                                    <?php endif; ?>
+                                                        <?php // if(common\models\StudentRecheckSubject::checkResult($studentModel->enrollment_no)): ?>
                                                         <!--<li><a href="<?php // echo Url::toRoute(['/home/view-recheck-fee', 'guid' => $studentModel->guid])?>"><strong>Recheck/Revaluation<span class="new--highlighterV2">New</span></strong></a></li>-->
-                                                    <?php endif; ?>
-                                                    <?php if(common\models\StudentRecheckSubject::checkResult($studentModel->enrollment_no) 
-                                                            && Student::isTmaEligible($studentModel->id)): ?>
+                                                    <?php // endif; ?>
+                                                    <?php // if(common\models\StudentRecheckSubject::checkResult($studentModel->enrollment_no) 
+//                                                            && Student::isTmaEligible($studentModel->id)): ?>
                                                         <!--<li><a href="<?php //echo Url::toRoute(['/home/pay-tma-fee', 'guid' => $studentModel->guid])?>"><strong>Apply for TMA<span class="new--highlighterV2">New</span></strong></a></li>-->
-                                                    <?php endif; ?>
+                                                    <?php // endif; ?>
                                                 </ul>
                                             </div>
                                         </div>
