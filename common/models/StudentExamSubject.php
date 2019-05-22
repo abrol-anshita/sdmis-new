@@ -155,7 +155,7 @@ class StudentExamSubject extends BaseStudentExamSubject
     {
         $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
         if (empty($activeExamBlock)) {
-            throw new \components\exceptions\AppException('Oops!! No active exam block found');
+            return false;
         }
         $examSubjects = self::findByParams([
                     'studentId' => $studentId,
