@@ -9,7 +9,7 @@ namespace sdk;
 /**
  * Description of Result
  *
- * @author Pawan
+ * @author Pawan Kumar
  */
 class Result extends \sdk\base\Result
 {

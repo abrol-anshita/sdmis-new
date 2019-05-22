@@ -1,13 +1,13 @@
 <?php
 
-namespace result\models;
+namespace result\models\form;
 
 use Yii;
 
 /**
  * Description of UploadForm
  *
- * @author Pawan
+ * @author Pawan Kumar
  */
 class UploadForm extends \yii\base\Model
 {

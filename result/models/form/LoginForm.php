@@ -1,5 +1,5 @@
 <?php
-namespace result\models;
+namespace result\models\form;
 
 use Yii;
 use yii\base\Model;
