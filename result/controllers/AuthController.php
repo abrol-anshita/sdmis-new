@@ -3,7 +3,7 @@
 namespace result\controllers;
 
 use Yii;
-use result\models\LoginForm;
+use result\models\form\LoginForm;
 
 /**
  * Description of AuthController

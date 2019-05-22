@@ -62,19 +62,19 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'format' => 'raw',
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($model) {
-                                            if($model->is_processed == common\models\ResultBasket::IS_PROCESSED_FAILED) {
+                                            if($model->is_processed == result\models\ResultBasket::IS_PROCESSED_FAILED) {
                                                 return "<span class='badge badge-danger'><span class='Failed'>Failed</span></span>";
                                             }
-                                            if($model->is_processed == common\models\ResultBasket::IS_READY_TO_PROCESS) {
+                                            if($model->is_processed == result\models\ResultBasket::IS_READY_TO_PROCESS) {
                                                 return "<span class='badge badge-warning'><span class='Queued'>Queued</span></span>";
                                             }
-                                            if($model->is_processed == common\models\ResultBasket::IS_PROCESSED) {
+                                            if($model->is_processed == result\models\ResultBasket::IS_PROCESSED) {
                                                 return "<span class='badge badge-success'><span class='Success'>Success</span></span>";
                                             }
-                                            if($model->is_processed == common\models\ResultBasket::RETRY_IS_PROCESSED_FAILED) {
+                                            if($model->is_processed == result\models\ResultBasket::RETRY_IS_PROCESSED_FAILED) {
                                                 return "<span class='badge badge-warning'><span class='Success'>Retry Pending</span></span>";
                                             }
-                                            if($model->is_processed == common\models\ResultBasket::IS_NOT_PROCESS) {
+                                            if($model->is_processed == result\models\ResultBasket::IS_NOT_PROCESS) {
                                                 return "<span class='badge badge-info'><span class='Pending'>Pending</span></span>";
                                             }
                                         }

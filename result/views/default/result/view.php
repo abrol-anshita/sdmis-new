@@ -33,7 +33,7 @@ $this->title = 'Result Details';
                 </li>
                 <li>
                     <span class="is__review-section__list--field">Final Result</span>
-                    <span class="is__review-section__list--detail"><?= \common\models\Result::getFinalResult($result['final_result']) ?></span>
+                    <span class="is__review-section__list--detail"><?= \result\models\Result::getFinalResult($result['final_result']) ?></span>
                 </li>
             </ul>
             <?= $this->render('partials/_result-subject', ['result' => $result]) ?>

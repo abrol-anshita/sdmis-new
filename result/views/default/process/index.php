@@ -43,7 +43,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'class' => 'yii\grid\SerialColumn',
                                         'contentOptions' => function($model) {
                                             return [
-                                                 'class' => $model->exam_type == common\models\ResultStats::EXAM_TYPE_PUBLIC ? 'course-secondary' : 'course-senior-secondary',
+                                                 'class' => $model->exam_type == result\models\ResultStats::EXAM_TYPE_PUBLIC ? 'course-secondary' : 'course-senior-secondary',
                                              ];
                                          }
                                     ],

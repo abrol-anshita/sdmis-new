@@ -8,6 +8,9 @@
 
 namespace result\controllers;
 
+use Yii;
+use result\models\Result;
+use result\models\search\ResultSearch;
 /**
  * Description of ResultController
  *
@@ -20,7 +23,7 @@ class ResultController extends AdminController
 
     public function actionIndex()
     {
-        $searchModel = new \common\models\search\ResultSearch;
+        $searchModel = new ResultSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
         return $this->render('index', [
@@ -37,7 +40,7 @@ class ResultController extends AdminController
 
     public function findByModel($guid)
     {
-        $model = \common\models\Result::findByGuid($guid);
+        $model = Result::findByGuid($guid);
         if ($model === null) {
             throw new \components\exceptions\AppException("You are trying to access result doesn't exist.");
         }

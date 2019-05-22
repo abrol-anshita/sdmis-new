@@ -4,7 +4,7 @@ $params = [
     'joinSubject' => 'innerJoin',
     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
 ];
-$resultSubjectModel = \common\models\ResultSubject::findByResultId($result['id'], $params);
+$resultSubjectModel = \result\models\ResultSubject::findByResultId($result['id'], $params);
 ?>
 
 <div class="is__review-section--title"><span class="text">Subject(s)</span></div> 
@@ -35,7 +35,7 @@ $resultSubjectModel = \common\models\ResultSubject::findByResultId($result['id']
                             <td><?= $subject['practical_marks'] ?></td>
                             <td><?= $subject['tma_marks'] ?></td>
                             <td><?= $subject['total_marks'] ?></td>
-                            <td><span class="badge <?= ($subject['is_result'] == \common\models\ResultSubject::PASS) ? 'badge-success': 'badge-danger' ?>"><?= \common\models\ResultSubject::getResultOutcome($subject['is_result']) ?></td>
+                            <td><span class="badge <?= ($subject['is_result'] == \result\models\ResultSubject::PASS) ? 'badge-success': 'badge-danger' ?>"><?= \result\models\ResultSubject::getResultOutcome($subject['is_result']) ?></td>
                         </tr>
                         <?php
                         $i++;
