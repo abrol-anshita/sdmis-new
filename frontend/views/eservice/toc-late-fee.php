@@ -19,7 +19,7 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
 <div class="container">
     <div class="row">
         <div class="col-12">
-            <div class="is__section-head">Add TOC Late Fee Form For Stream <?= Yii::$app->student->identity->stream_code ?> | 
+            <div class="is__section-head">Pay TOC Late Fee For Stream <?= Yii::$app->student->identity->stream_code ?> | 
                 <?= \common\models\Course::getNameByCode(Yii::$app->student->identity->course_code) ?></div>
             <?= $this->render('/layouts/partials/flash-message.php') ?>
             <div class="is__accordion">
@@ -29,7 +29,7 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
                             <h5 class="mb-0">
                                 <button class="btn btn-link" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" aria-controls="collapseThree">
                                     <span class="is__accordion__header--icon"><i class="fa fa-plus"></i></span>
-                                    <span class="is__accordion__header--title">Choose Subjects to Pay TOC Fee</span>
+                                    <span class="is__accordion__header--title">Choose Subject to Pay TOC Late Fee</span>
                                 </button>
                             </h5>
                         </div>
