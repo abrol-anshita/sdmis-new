@@ -66,7 +66,7 @@ $form = ActiveForm::begin([
                                                     'template' => "{label}\n <div class='custom-upload'><input id='newPhotograph' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                                                     )
-                                                    ->fileInput(['class' => 'd-none upload',])
+                                                    ->fileInput(['class' => 'd-none photoUpload',])
                                                     ->label('<span class="is__form__label--title">New Photograph</span>')
                                             ?>
                                         </div>
