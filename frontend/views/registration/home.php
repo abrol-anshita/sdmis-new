@@ -46,27 +46,27 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                     <div class="marquee__wrapper-action">
                         <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet-2019(Aprtil-May)revised.pdf" target="_blank">Date Sheet for Secondary/SR.Secondary Examinations, March-May-2019</a> 
                     </div> -->
-                    <?php if(Yii::$app->student->isGuest): ?>
+                    <?php if (Yii::$app->student->isGuest) : ?>
                         <div class="quick__links">
                             <div class="quick__links-items item--caption">
                                 <span>Admissions open for</span>
                             </div>
                             <div class="quick__links-items item--main">
-                                <?php $blockCode = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);?>
+                                <?php $blockCode = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE); ?>
                                 <?php $blockName = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode) : '';  ?>
-                                <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode])?>">Stream 1 <?= $blockName; ?> (Apr. 2020)</a>
+                                <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode]) ?>">Stream 1 <?= $blockName; ?> (Apr. 2020)</a>
                             </div>
                             <div class="quick__links-items item--main">
-                                <?php $blockCode2 = \common\models\Block::getActiveBlock(Stream::STREAM_2CODE);?>
+                                <?php $blockCode2 = \common\models\Block::getActiveBlock(Stream::STREAM_2CODE); ?>
                                 <?php $blockName2 = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode) : '';  ?>
-                                <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_2CODE, 'block_code' => $blockCode2])?>">Stream 2 (Oct. 2019)</a>
+                                <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_2CODE, 'block_code' => $blockCode2]) ?>">Stream 2 (Oct. 2019)</a>
                             </div>
                             <div class="quick__links-items item--main">
-                                <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_3CODE, 'block_code' => 1])?>">On-Demand ( Jun.-Sep. 2019)</a>
+                                <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_3CODE, 'block_code' => 1]) ?>">On-Demand ( Jun.-Sep. 2019)</a>
                             </div>
                         </div>
                     <?php endif; ?>
-                    
+
                 </div>
 
                 <!-- Main Menu Begin -->
@@ -81,6 +81,14 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                             <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-2.jpg" class="img-fluid">
                         </figure>
                     </div>-->
+                    <div class="banner--item">
+                        <a href="/home/fake-website-lists">
+                            <figure>
+                                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/fake-website-banner.jpg" class="img-fluid">
+                            </figure>
+                        </a>
+
+                    </div>
                     <div class="banner--item">
                         <figure>
                             <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-3.jpg" class="img-fluid">
@@ -171,8 +179,8 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                                 <td><strong>Secondary:</strong> The minimum age to take admission in the Secondary Course is 14 years as on 31st July 2019 (born on or before 31.07.2005)</td>
                                                             </tr>
                                                             <!--<tr>
-                                                                    <td>A learner who has passed class VIII and has valid proof of attaining 14 years of age can apply for registration to the Secondary Course.</td> 
-                                                                </tr>-->
+                                                                        <td>A learner who has passed class VIII and has valid proof of attaining 14 years of age can apply for registration to the Secondary Course.</td> 
+                                                                    </tr>-->
                                                             <tr>
                                                                 <td>A learner giving a self-certificate "I have studied enough to be able to pursue secondary course" is also eligible for admission to the Secondary Course.</td>
                                                             </tr>
