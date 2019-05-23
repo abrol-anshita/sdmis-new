@@ -63,6 +63,7 @@ class FeeDetail extends BaseFeeDetail
     const CHANGE_BOARD_FEE = 38;
     const TRANSCRIPT_FEE = 39;
     const ALTERNATE_MOBILE = 40;
+    const TOC_LATE_FEE = 41;
      
     const PUBLIC_EXAM_LATE_FEE_PER_SUBJECT = 100;
     const PUBLIC_EXAM_LATE_FEE_CONSOLIDATED = 1500;
@@ -215,7 +216,9 @@ class FeeDetail extends BaseFeeDetail
             self::TMA_FEE_PER_SUBJECT => 'TMA Fee Per SUbject',
             self::CHANGE_DETAIL_FEE => 'Change Detail Fee',
             self::CHANGE_BOARD_FEE => 'Change Board Fee',
-            self::TRANSCRIPT_FEE => 'Transript Fee'
+            self::TRANSCRIPT_FEE => 'Transript Fee',
+            self::TOC_LATE_FEE => 'TOC Late Fee'
+                
         ];
     }
     
@@ -242,8 +245,8 @@ class FeeDetail extends BaseFeeDetail
             self::CHANGE_CORRESPONDENCE_ADDRESS => 'Change Correspondence Address',
             self::DIVYANG_FEE => 'Divyang Fee'  ,
             self::CHANGE_BOARD_FEE => 'Change Board Fee',
-            self::TRANSCRIPT_FEE => 'Apply Trascript Fee'
-                 
+            self::TRANSCRIPT_FEE => 'Apply Trascript Fee',
+            self::TOC_LATE_FEE => 'TOC Late Fee'     
         ];
     }
 }

@@ -17,6 +17,7 @@ class StudyCenterLog extends BaseStudyCenterLog
     
     const STATUS_ACTIVE = 1;
     const STATUS_INACTIVE = 0;
+    const STATUS_DISACCREDIATED = 2;
     
     public function behaviors()
     {

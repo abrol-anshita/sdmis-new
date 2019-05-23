@@ -1832,11 +1832,6 @@ class EserviceController extends AppController
     
     public function actionAlternateMobile($guid)
     {
-//       $params['studentFeeId'] = 718511;
-//       $params['studentId'] = 564081;
-//
-//       \common\models\StudentEservice::processAfterEServicePayment($params);exit;
-        
         $mobileNo = Yii::$app->student->identity->mobile_no;
         $eserviceModel = $this->_validateEservice($guid, [Eservice::ALTERNATE_MOBILE]);
         
@@ -1906,5 +1901,90 @@ class EserviceController extends AppController
         ]);
     }
     
+    public function actionTocLateFee($guid){
+//        $params['studentFeeId'] = 718518;
+//       $params['studentId'] = 564081;
+//
+//       \common\models\StudentEservice::processAfterEServicePayment($params);exit;
+        $streamCode = Yii::$app->student->identity->stream_code;
+        $mobileNo = Yii::$app->student->identity->mobile_no;
+        $eserviceModel = $this->_validateEservice($guid, [Eservice::TOC_LATE_FEE]);
+        $eserviceId = $eserviceModel['id'];
+        $model = new \frontend\models\eservices\TocLateFee;
+        
+        $tocAppliedSubjects = \common\models\StudentSubject::findByStudentId($this->studentId, 
+                                array('isToc' => \common\models\StudentSubject::IS_TOC_YES, 'selectCols' => array('subject_code','subject.name', 'is_transfer_of_credit'),
+                                    'resultCount' => ModelCache::RETURN_ALL,
+                                    'joinWithSubject' => 'innerJoin'));
+        
+        $tocSubjects = [];
+        if ($tocAppliedSubjects !== NULL) {
+            foreach ($tocAppliedSubjects as $value) {
+                $tocSubjects[$value['subject_code']] = $value['name']. '-'. $value['subject_code'];
+            }
+        }
+        
+        $student = \common\models\Student::findById(Yii::$app->student->identity->id);
+
+        if (empty($student)) {
+            throw new \components\exceptions\AppException('No student found with the given details !!', 404);
+        }
+        
+        if (Yii::$app->request->isPost) {
+            $model->load(Yii::$app->request->post());
+            $postParams = Yii::$app->request->post();
+            if ($model->validate()) {
+                $previousSubjectCode = $postParams['TocLateFee']['previous_subject'];
+
+                $eserviceId = Eservice::TOC_LATE_FEE;
+                if (empty($postParams['paymentMethod'])) {
+                    $this->setErrorMessage('Before payment please select a payment method.');
+                    return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-toc?guid='.$guid]));
+                }
+
+                if (empty($previousSubjectCode) || $previousSubjectCode == '') {
+                    $this->setErrorMessage('Please choose TOC Subject');
+                    return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-toc?guid='.$guid]));
+                }
+               
+                $noOfUnits = 1;
+                $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+
+                // Save Student Fee & Student Fee Detail
+                $feesData = array();
+                $feesData['totalFees'] = $eserviceFees['totalFees'];
+                $feesData[\common\models\FeeDetail::TOC_LATE_FEE] = $eserviceFees['eservice_fee'];
+                // Saving in EserviceDetails in Session
+
+                $arr = array();
+                $arr['eservice_id'] = $eserviceId;
+                $arr['student_id'] = $this->studentId;
+                $arr['updated_details'] = $previousSubjectCode;
+                $studentEservices[] = $arr;
+
+                $feesData['otherDetails'] = json_encode($studentEservices);
+                $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+                $params['student_fee_id'] = $studentFeeId;
+                $params['no_of_units'] = $noOfUnits;
+                $params['payment_method'] = $postParams['paymentMethod'];
+                $params['fees'] = $eserviceFees['totalFees'];
+                if (!Yii::$app->session->getIsActive()) {
+                    Yii::$app->session->open();
+                }
+                Yii::$app->session['eserviceParams'] = $params;
+                Yii::$app->session->close();
+                $this->redirect('/payment/payu-eservice-payment');
+                
+            }else{
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            }
+        }
+        return $this->render('toc-late-fee', [
+                    'tocSubjects' => $tocSubjects,
+                    'model' => $model,
+                    'student' => $student,
+                    'mobile_no' => $mobileNo
+        ]);
+    }
 
 }

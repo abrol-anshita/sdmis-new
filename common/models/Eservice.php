@@ -55,6 +55,7 @@ class Eservice extends BaseEservice {
     const ORIGINAL_MARKSHEET_PART_ADMISSION = 35;
     const APPLY_TRANSCRIPT = 36;
     const ALTERNATE_MOBILE = 37;
+    const TOC_LATE_FEE = 38;
     
     const VALIDATION_TYPE_DURATION = 1;
     const VALIDATION_TYPE_CHANGE = 2;
@@ -310,6 +311,7 @@ class Eservice extends BaseEservice {
             self::ADD_SUBJECT , 
             self::ADD_TOC , 
             self::STUDY_CENTER_CHANGE,
+            self::TOC_LATE_FEE
         ];
     }
     
@@ -362,7 +364,8 @@ class Eservice extends BaseEservice {
             self::ORIGINAL_MARKSHEET_PART_ADMISSION => "/eservice/duplicate-document?guid=" ,
             self::CHANGE_BOARD => "/eservice/board-change?guid=",
             self::APPLY_TRANSCRIPT => "/eservice/apply-transcript?guid=",
-            self::ALTERNATE_MOBILE => "/eservice/alternate-mobile?guid="
+            self::ALTERNATE_MOBILE => "/eservice/alternate-mobile?guid=",
+            self::TOC_LATE_FEE => "/eservice/toc-late-fee?guid="
         ];
     }
     
