@@ -435,6 +435,30 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['aadharNo'])) {
             $modelAQ->andWhere($tableName . '.aadhaar_number =:aadharNo', [':aadharNo' => $params['aadharNo']]);
         }
+        
+        if (isset($params['joinStudentExamSubject'])) {
+            $modelAQ->{$params['joinStudentExamSubject']}('student_exam_subject', 'student_exam_subject.student_id = student.id');
+            
+            if (isset($params['studentExamSubjectYear'])) {
+                $modelAQ->andWhere('student_exam_subject.academic_year_code =:studentExamSubjectYear', [':studentExamSubjectYear' => $params['studentExamSubjectYear']]);
+            }
+            
+            if (isset($params['studentExamSubjectBlock'])) {
+                $modelAQ->andWhere('student_exam_subject.block_code =:studentExamSubjectBlock', [':studentExamSubjectBlock' => $params['studentExamSubjectBlock']]);
+            }
+        }
+        
+        if (isset($params['joinStudentExamSubjectArchieve'])) {
+            $modelAQ->{$params['joinStudentExamSubjectArchieve']}('student_exam_subject_archieve', 'student_exam_subject_archieve.student_id = student.id');
+            
+            if (isset($params['studentExamSubjectYear'])) {
+                $modelAQ->andWhere('student_exam_subject_archieve.academic_year_code =:studentExamSubjectYear', [':studentExamSubjectYear' => $params['studentExamSubjectYear']]);
+            }
+            
+            if (isset($params['studentExamSubjectBlock'])) {
+                $modelAQ->andWhere('student_exam_subject_archieve.block_code =:studentExamSubjectBlock', [':studentExamSubjectBlock' => $params['studentExamSubjectBlock']]);
+            }
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -1230,12 +1254,22 @@ class Student extends BaseStudent implements IdentityInterface
     public static function getStudentFeeGroupByRegion($params = [])
     {
         $queryParams = [
-            'selectCols' => [new \yii\db\Expression("concat(regional.code,'-',regional.name) as regional, COUNT(DISTINCT CASE WHEN existing_learner = " . self::IS_EXISTING_LEARNER_YES . " THEN student.`id` END) as old_student, COUNT(DISTINCT CASE WHEN existing_learner = " . self::IS_EXISTING_LEARNER_NO . " THEN student.`id` END) as new_student,  COUNT(DISTINCT student.`id`) as total, SUM(student_fee.total_fee) as total_fee")],
+            'selectCols' => [new \yii\db\Expression("CONCAT(regional.code,'-',regional.name) AS regional, COUNT(DISTINCT CASE WHEN existing_learner = " . self::IS_EXISTING_LEARNER_YES . " THEN student.`id` END) AS old_student, COUNT(DISTINCT CASE WHEN existing_learner = " . self::IS_EXISTING_LEARNER_NO . " THEN student.`id` END) AS new_student, COUNT(DISTINCT student.`id`) AS total, SUM(student_fee.total_fee) AS total_fee")],
             'joinRegional' => 'innerJoin',
             'joinStudentFee' => 'innerJoin',
             'groupBy' => 'regional_code',
             'resultCount' => caching\ModelCache::RETURN_ALL
         ];
+        
+        if(isset($params['type']) && $params['type'] == 'archieve') 
+        {
+            $queryParams['joinStudentExamSubjectArchieve'] = 'innerJoin';
+        }
+        else {
+            $queryParams['joinStudentExamSubject'] = 'innerJoin';
+        }
+        
+        unset($params['type']);
 
         return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
     }

@@ -8,6 +8,7 @@ use common\models\Course;
 
 $actionId = $this->context->action->id;
 $queryParam = Yii::$app->request->queryParams;
+$this->title = $actionId;
 ?>
 <?php $this->beginPage() ?>
 <!doctype html>
@@ -156,6 +157,36 @@ $queryParam = Yii::$app->request->queryParams;
                             <ul>
                                 <li>
                                     <div class="form-group">
+                                        <select name="type" class="form-control">
+                                            <option value="current" <?= (isset($queryParam['type']) && $queryParam['type'] == 'current') ? 'selected' : '' ?>>Current Session</option>
+                                            <option value="archieve" <?= (isset($queryParam['type']) && $queryParam['type'] == 'archieve') ? 'selected' : '' ?>>Archieve Session</option>
+                                        </select>                
+                                    </div>
+                                </li>
+                                <?php if(isset($queryParam['type']) && $queryParam['type'] == 'archieve'): ?>
+                                <li>
+                                    <div class="form-group">
+                                        <select name="academicYear" class="form-control">
+                                            <option value="">Select Year</option>
+                                            <?php foreach (\common\models\AcademicYear::getAllAcademicYears() as $code => $name): ?>
+                                                <option value="<?= $code ?>" <?= (isset($queryParam['academicYear']) && $queryParam['academicYear'] == $code) ? 'selected' : '' ?>><?= $name ?></option>
+                                            <?php endforeach; ?>
+                                            
+                                        </select>                
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="form-group">
+                                        <select name="blockCode" class="form-control">
+                                            <option value="">Select Block</option>
+                                            <option value="<?= common\models\Block::BLOCK_1CODE ?>" <?= (isset($queryParam['blockCode']) && $queryParam['blockCode'] == common\models\Block::BLOCK_1CODE) ? 'selected' : '' ?>>April/May</option>
+                                            <option value="<?= common\models\Block::BLOCK_2CODE ?>" <?= (isset($queryParam['blockCode']) && $queryParam['blockCode'] == common\models\Block::BLOCK_2CODE) ? 'selected' : '' ?>>Oct/Nov</option>
+                                        </select>                
+                                    </div>
+                                </li>
+                                <?php endif; ?>
+                                <li>
+                                    <div class="form-group">
                                         <select name="course" class="form-control">
                                             <option value="">Select Course</option>
                                             <option value="<?= Course::SECONDARY ?>" <?= (isset($queryParam['course']) && $queryParam['course'] == Course::SECONDARY) ? 'selected' : '' ?>>Secondary</option>
@@ -235,8 +266,7 @@ $queryParam = Yii::$app->request->queryParams;
                                         <?php endif; ?>
                                     </tr>
                                     <?php 
-                                        endforeach; 
-                                        endif;
+                                        endforeach;
                                     ?>
                                     <tr class="total-highlight">
                                         <td align="center" colspan="2">TOTAL</td>
@@ -249,6 +279,15 @@ $queryParam = Yii::$app->request->queryParams;
                                             <td align="right"><?= $grandTotal['totalFee'].'.00'; ?></td>
                                         <?php endif; ?>
                                     </tr>
+                                    <?php else: ?>
+                                        <tr>
+                                            <?php if($actionId == 'rc-wise-examination-report'): ?>
+                                                <td colspan="5">No record found!</td>
+                                            <?php else: ?>
+                                                <td colspan="4">No record found!</td>
+                                            <?php endif; ?>
+                                        </tr>
+                                    <?php endif; ?>
                                 </tbody>
                             </table>
                         </div>
