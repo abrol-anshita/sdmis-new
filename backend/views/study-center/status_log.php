@@ -75,7 +75,9 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                              elseif ($model->status === StudyCenterLog::STATUS_INACTIVE) {
                                                  return '<div class="check-status red__color">Inactive</div>';
                                              }
-
+                                             elseif ($model->status === StudyCenterLog::STATUS_DISACCREDIATED) {
+                                                 return '<div class="check-status red__color">Disaccrediated</div>';
+                                             }
                                              return '-';
                                          },
                                     ],

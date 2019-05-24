@@ -13,7 +13,7 @@ $studyCenterCategories = common\models\StudyCenter::getStudyCenterCategories();
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $this->registerJs('StudyCenterController.inactiveSC();');
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
-
+$statusList = ['1' => 'Active', '0' =>'Inactive', '2' => 'Disaccrediated'];
 $actions = '';
 if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()){
     $actions = '{update}{delete}{logs}{password}';
@@ -81,18 +81,21 @@ if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediatio
                                             ],
                                             [
                                                 'attribute' => 'is_active',
-                                                'label' => 'Status',
+                                                'label' => 'Change Status',
                                                 'format' => 'raw',
                                                 'filter' => false,
                                                  'visible' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() ,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    if ($model->is_active) {
-                                                        return Html::a("<span class='badge badge-success' ><span class='title'>Active</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active','data-guid' => $model->guid]);
-                                                    }
-                                                    else {
-                                                        return Html::a("<span class='badge badge-danger'><span class='title'>Inactive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive','data-guid' => $model->guid]);
-                                                    }
+                                                    //if ($model->is_active == 1) {
+                                                        return Html::a("<span class='badge badge' ><span class='title'>Change Status</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active','data-guid' => $model->guid, 'data-status' => $model->is_active]);
+//                                                    }
+//                                                    elseif($model->is_active == 0) {
+//                                                        return Html::a("<span class='badge badge-danger'><span class='title'>Inactive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive','data-guid' => $model->guid]);
+//                                                    }
+//                                                    else{
+//                                                        return Html::a("<span class='badge badge-danger'><span class='title'>Disaccred</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive','data-guid' => $model->guid]);
+//                                                    }
                                                 },
                                             ],
                                             [
@@ -100,14 +103,17 @@ if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediatio
                                                 'label' => 'Status',
                                                 'format' => 'raw',
                                                 'filter' => false,
-                                                'visible' => Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediationRole(),
+                                                //'visible' => Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediationRole(),
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    if ($model->is_active) {
+                                                    if ($model->is_active == 1) {
                                                         return "<span class='badge badge-success' ><span class='title'>Active</span> <i class='fa fa-spin fa-spinner spinner'></i></span>";
                                                     }
-                                                    else {
+                                                    elseif($model->is_active == 0) {
                                                         return "<span class='badge badge-danger'><span class='title'>Inactive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>";
+                                                    }
+                                                    else{
+                                                        return "<span class='badge badge-danger'><span class='title'>Disaccrediated</span> <i class='fa fa-spin fa-spinner spinner'></i></span>";
                                                     }
                                                 },
                                             ],  
@@ -294,6 +300,18 @@ if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediatio
                 <h4 class="modal-title"><i class="fa fa-bell"></i>Message</h4>
             </div>
             <div class="modal-body">
+                <p class="notyMessage">Choose the Status</p>
+                <div class="form-group">
+                    <select class="chzn-select sc-status">
+                        <option value="">Select Status</option>
+                        <?php if(!empty($statusList)): ?>
+                            <?php foreach ($statusList as $key => $val): ?>
+                               
+                                <option value="<?= $key ?>"><?= $val ?></option>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </select>
+                </div>
                 <p class="notyMessage">Choose a reason to change the Status.</p>
                 <div class="form-group">
                     <textarea class="form-conrol comments" placeholder="Comments..."></textarea>

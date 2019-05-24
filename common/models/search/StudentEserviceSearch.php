@@ -30,6 +30,7 @@ class StudentEserviceSearch extends StudentEservice {
     public $student_id;
     public $request_year;
     public $result_status;
+    public $application_status;
     
     
     public $approved = FALSE;
@@ -38,7 +39,7 @@ class StudentEserviceSearch extends StudentEservice {
      */
     public function rules() {
         return [
-            [['eservice_id', 'status', 'delivery_mode', 'academic_year_code', 'stream_code', 'block_code', 'course_code', 'request_year', 'regional_code', 'result_status'], 'integer'],
+            [['eservice_id', 'status', 'delivery_mode', 'academic_year_code', 'stream_code', 'block_code', 'course_code', 'request_year', 'regional_code', 'result_status', 'application_status'], 'integer'],
             [['created_on', 'request_id','from_date', 'to_date'], 'safe'],
             [['reference_no', 'enrollment_no', 'student_name'], 'string'],
         ];
@@ -109,7 +110,7 @@ class StudentEserviceSearch extends StudentEservice {
             'delivery_mode' => $this->delivery_mode,
             'student.enrollment_no' => $this->enrollment_no,
             'student.reference_no' => $this->reference_no,
-            //'student.stream_code' => $this->stream_code,
+            'student.application_status' => $this->application_status,
             'eservice_id' => $this->eservice_id,
             'student_id' => $this->student_id,
             

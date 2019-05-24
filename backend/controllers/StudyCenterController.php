@@ -235,11 +235,12 @@ class StudyCenterController extends AdminController
         if (empty($guid)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
-        
         $comments = Yii::$app->request->post('message');
         if (empty($comments)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
+        
+        $status = Yii::$app->request->post('sc_status');
         try {
            
             $model = StudyCenter::findByGuid($guid, [
@@ -249,11 +250,11 @@ class StudyCenterController extends AdminController
             if ($model === NULL) {
                 throw new  \components\exceptions\AppException("Invalid Study Center!");
             }
-            $result1 = \common\models\StudyCenterSeat::changeStatus($model->id, \common\models\Stream::STREAM_1CODE, $model->is_active);
-            $result2 = \common\models\StudyCenterSeat::changeStatus($model->id, \common\models\Stream::STREAM_2CODE, $model->is_active);
+            $result1 = \common\models\StudyCenterSeat::changeStatus($model->id, \common\models\Stream::STREAM_1CODE, $model->is_active, $status);
+            $result2 = \common\models\StudyCenterSeat::changeStatus($model->id, \common\models\Stream::STREAM_2CODE, $model->is_active, $status);
             
             if($result1 && $result2){
-                $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
+                //$status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
                 $model->is_active = $status;
                 $model->save(TRUE, ['is_active']);
                 $log = new \common\models\StudyCenterLog;

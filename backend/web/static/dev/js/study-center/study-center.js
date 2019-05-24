@@ -56,6 +56,7 @@ var StudyCenterController = (function ($) {
 
                 var elem = $(this);
                 var guid = elem.data('guid');
+                var status = elem.data('status');
                 if(typeof guid === "undefined" || guid === "") {
                     return;
                 }
@@ -68,6 +69,24 @@ var StudyCenterController = (function ($) {
                // $('.comments').val('Student E-Service approved');
                 $('.confirmMessage').off().on('click', function () {
                     var message = $('.comments').val();
+                    var sc_status = $('.sc-status').val();
+                    
+                    if (sc_status === "") {
+                        $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
+                                '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
+                                '<p>Oops! Please choose status.</p>' +
+                                '</div>');
+                        return;
+                    }
+                    
+                    if (sc_status == status ) {
+                        $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
+                                '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
+                                '<p>Oops! Please choose different status.</p>' +
+                                '</div>');
+                        return;
+                    }
+                    
                     if (message === "undefined" || message === "") {
                         $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
                                 '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
@@ -75,12 +94,13 @@ var StudyCenterController = (function ($) {
                                 '</div>');
                         return;
                     }
+                    
                       var url = baseHttpPath + '/study-center/status';
                         $.ajax({
                             type: 'POST',
                             url: url,
                             dataType: 'json',
-                            data: {guid: guid, message : message, _csrf: yii.getCsrfToken()},
+                            data: {guid: guid, message : message,sc_status:sc_status, _csrf: yii.getCsrfToken()},
                             success: function (data, textStatus, jqXHR) {
                                     if (data.success == "1") {
                                         window.location.reload();

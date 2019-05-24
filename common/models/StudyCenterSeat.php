@@ -256,7 +256,7 @@ class StudyCenterSeat extends BaseStudyCenterSeat
         return $studyCenterArr;
     }
     
-    public static function changeStatus($studyCenterId, $streamCode, $status){
+    public static function changeStatus($studyCenterId, $streamCode, $status, $newStatus){
        $activeBlock = Block::getActiveBlock($streamCode);
        $activeAcademicYear = AcademicYear::getActiveAcademicYearCode($streamCode);
        if(isset($activeBlock) && !empty($activeBlock)){
@@ -273,12 +273,12 @@ class StudyCenterSeat extends BaseStudyCenterSeat
                 if($studyCenterSeat->seats_consumed > 0 || $studyCenterSeat->preference1 > 0){
                     return false;
                 }else{
-                    $temp['status'] = ModelCache::IS_ACTIVE_NO;
+                    $temp['status'] = $newStatus;
                     StudyCenterSeat::changeAllStatus($temp);
                     return true;
                 } 
             }else{
-                $temp['status'] = ModelCache::IS_ACTIVE_YES;
+                $temp['status'] = $newStatus;
                 StudyCenterSeat::changeAllStatus($temp);
                 return true;
             }

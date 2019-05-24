@@ -123,6 +123,22 @@ $this->registerJs('StudentEserviceController.toDatePicker();');
                     )->label(FALSE);
             ?>
         </li>
+        <li data-index='5'>
+            <?php
+            $statusArr = common\models\Student::getStatusDropdown();
+            if (\Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasOnDemandCheckerRole() || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole()) {
+                $statusArr = common\models\Student::getOnDemandStatusDropdown();
+            }
+            ?>
+            <?=
+                    $form->field($model, 'application_status', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                            $statusArr, ['class' => 'chzn-select', 'prompt' => 'Select Application Status']
+                    )->label(FALSE);
+            ?>
+        </li>
         <li>
             <?=
             $form->field($model, 'student_name')->textInput([
