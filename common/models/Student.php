@@ -56,6 +56,7 @@ class Student extends BaseStudent implements IdentityInterface
     const RECHECK_REGISRTATION = 2;
     const TMA_REGISRTATION = 3;
     const TMA_END_DATE = '2019-01-31';
+    const SPECIAL_CATEGORY_GENERAL = 0;
     const SPECIAL_CATEGORY_JAIL = 1;
     const SPECIAL_CATEGORY_NEPIA = 2;
     const SPECIAL_CATEGORY_SPQEM = 3;
@@ -2363,7 +2364,24 @@ class Student extends BaseStudent implements IdentityInterface
         else {
             return 'GENERAL';
         }
+        
+        
     }
+    
+    public static function getSpecialCategoryDropDown()
+    {
+        return [
+            self::SPECIAL_CATEGORY_GENERAL=>'GENERAL',
+            self::SPECIAL_CATEGORY_JAIL =>'Jail',
+            self::SPECIAL_CATEGORY_NEPIA=>'NEPIA',
+            self::SPECIAL_CATEGORY_SPQEM=>'SPQEM',
+            self::SPECIAL_CATEGORY_ITI=>'ITI' ,
+            self::SPECIAL_CATEGORY_OBE=>'OBE'
+           
+             
+        ];
+    }
+    
 
     public static function isAppliedForChange($studentId, $params = [])
     {

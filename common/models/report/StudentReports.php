@@ -38,16 +38,19 @@ class StudentReports extends yii\base\Model {
     public $exam_type;
     public $social_class_id;
     public $disability_id;
+    public $is_special_category;
+    public $pagination;
 
     public function rules() {
         return [
             [['state_code', 'district_code', 'course_code', 'regional_code', 'study_center_id', 'subject_code', 'is_practical',
-            'academic_year_code', 'stream__block_code', 'exam_type'], 'integer'],
+            'academic_year_code', 'stream__block_code', 'exam_type', 'is_special_category'], 'integer'],
             [['sort', 'sort_type', 'enrollment_no', 'from_date', 'to_date', 'religion_id', 'social_class_id', 'disability_id'], 'string']
         ];
     }
 
     public function searchAdmissionCourseWise($params) {
+
         $secondary = \common\models\Course::SECONDARY;
         $srSecondary = \common\models\Course::SENIOR_SECONDARY;
         $selectParams = [
@@ -56,6 +59,8 @@ class StudentReports extends yii\base\Model {
             'religion.name AS ReligionName',
             'social.name AS SocialName',
             'disability.name AS disabilityName',
+            'subject.name AS SubjectName',
+            'student.is_special_category',
             new \yii\db\Expression("CONCAT(regional.code,'-',regional.name) AS regional"),
             new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name) AS studyCenterName"),
             new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student.course_code = {$secondary} THEN  student.`id` END) secondary"),
@@ -72,6 +77,8 @@ class StudentReports extends yii\base\Model {
                 ->leftJoin('list_type AS religion', 'religion.id = student.religion_id')
                 ->leftJoin('list_type AS social', 'social.id = student.social_class_id')
                 ->leftJoin('list_type AS disability', 'disability.id = student.disability_id')
+                ->leftJoin('student_subject', 'student_subject.student_id = student.id')
+                ->leftJoin('subject', 'subject.code = student_subject.subject_code')
                 ->innerJoin('student_fee', 'student_fee.student_id = student.id')
                 ->where('student_fee.module = :module', [':module' => StudentFee::MODULE_REGISTRATION])
                 ->andWhere('student_fee.status = :payStatus', [':payStatus' => StudentFee::STATUS_PAID])
@@ -85,7 +92,17 @@ class StudentReports extends yii\base\Model {
             'district.name',
             new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name)")
         ]);
-        $this->load($params);
+        if ($params != intval(1)) {
+
+            $this->load($params);
+            $countQuery = clone $query;
+            $pages = new \yii\data\Pagination(['totalCount' => $countQuery->count()]);
+            $records = $query->offset($pages->offset)
+                    ->limit($pages->limit);
+
+            $this->pagination = $pages;
+        }
+
         if (empty($this->sort)) {
             $query->orderBy([
                 'student.regional_code' => SORT_ASC,
@@ -95,6 +112,7 @@ class StudentReports extends yii\base\Model {
                 'student.course_code' => SORT_ASC,
                 'totalCount' => SORT_ASC
             ]);
+            //echo $query->createCommand()->getRawSql();die;
         } else {
             $query->orderBy([$this->sort => $this->sort_type == 4 ? SORT_ASC : SORT_DESC]);
         }
@@ -125,6 +143,12 @@ class StudentReports extends yii\base\Model {
         if (!empty($this->disability_id)) {
             $query->andWhere('student.disability_id = :disabilityType', [':disabilityType' => $this->disability_id]);
         }
+        if (!empty($this->subject_code)) {
+            $query->andWhere('student_subject.subject_code = :subjectName', [':subjectName' => $this->subject_code]);
+        }
+        if (!empty($this->is_special_category)) {
+            $query->andWhere('student.is_special_category = :specialcategory', [':specialcategory' => $this->is_special_category]);
+        }
         if (!empty($this->stream__block_code)) {
             if (strlen($this->stream__block_code) > 1) {
                 $arr = str_split($this->stream__block_code);
@@ -138,7 +162,6 @@ class StudentReports extends yii\base\Model {
                 $query->andFilterWhere(['student.stream_code' => $this->stream_code]);
             }
         }
-
         return $query->asArray()->all();
     }
 

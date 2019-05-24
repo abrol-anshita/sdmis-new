@@ -8,6 +8,7 @@ use common\models\StudentRecheckSubject;
 use common\models\StudentSubject;
 use common\models\StudentFee;
 use common\models\report\StudentReports;
+use yii\data\Pagination;
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -31,10 +32,12 @@ class StudentReportsController extends \backend\controllers\AdminController
             $model->regional_code = $this->regionalCode;
         }
         $dataProvider = $model->searchAdmissionCourseWise(Yii::$app->request->queryParams);
-
+         
         return $this->render('regional-center-wise', [
                     'model' => $model,
-                    'reports' => $dataProvider
+                    'reports' => $dataProvider,
+            'pagination'=>$model->pagination
+         
         ]);
           
     }
@@ -48,18 +51,23 @@ class StudentReportsController extends \backend\controllers\AdminController
             $model->regional_code = $this->regionalCode;
         }
           
-            $studentData = $model->searchAdmissionCourseWise(Yii::$app->request->queryParams);
+            $studentData = $model->searchAdmissionCourseWise(1);
             $filename = "RegionalCenter" . time() . '.csv';
             $headerFields = [
-                0 => 'stateName',
-                1 => 'districtName',
-                2 => 'ReligionName',
-                3 => 'SocialName',
-                4=> 'disabilityName',
-                5=>'regional',
-                6=>'studyCenterName',
-                7=>'secondary',
-                8=>'seniorSecondary'
+                0=>'Regional',
+                1=>'StudyCenterName',
+                2=>'Secondary',
+                3=>'SeniorSecondary',
+                4=>'TotalCount'
+//                2 => 'StateName',
+//                3 => 'DistrictName',
+//                4 => 'ReligionName',
+//                5 => 'SocialName',
+//                6=> 'DisabilityName',
+         
+//                8=>'SubjectName',
+               
+                
                 
             ];
 
@@ -74,14 +82,14 @@ class StudentReportsController extends \backend\controllers\AdminController
             if (!empty($studentData)) {
                 foreach ($studentData as $student) 
                 {
-                    $output .= '"' . $student['stateName'] . '",';
-                    $output .= '"' . $student['districtName'] . '",';
-                    $output .= '"' . $student['ReligionName'] . '",';
-                    $output .= '"' . $student['SocialName'] . '",';
-                    $output .= '"' . $student['disabilityName'] . '",';
+                    $output .= '"' . $student['regional'] . '",';
                     $output .= '"' . $student['studyCenterName'] . '",';
                     $output .= '"' . $student['secondary'] . '",';
                     $output .= '"' . $student['seniorSecondary'] . '",';
+                    $output .= '"' . $student['totalCount'] . '",';
+                   
+                   
+                   
                    
                     $output .= "\r\n";
                 }
