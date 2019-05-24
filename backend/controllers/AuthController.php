@@ -219,8 +219,17 @@ class AuthController extends AdminController
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
         
+        $params['type'] = isset($queryParams['type']) ? $queryParams['type'] : 'current';
         if(isset($queryParams['course']) && !empty($queryParams['course'])) {
             $params['courseCode'] = $queryParams['course'];
+        }
+        
+        if(isset($queryParams['academicYear']) && !empty($queryParams['academicYear'])) {
+            $params['studentExamSubjectYear'] = $queryParams['academicYear'];
+        }
+        
+        if(isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+            $params['studentExamSubjectBlock'] = $queryParams['blockCode'];
         }
         
         if(isset($queryParams['column']) && !empty($queryParams['column'])) {
