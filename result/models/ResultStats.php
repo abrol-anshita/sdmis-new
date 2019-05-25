@@ -36,7 +36,7 @@ class ResultStats extends BaseResultStats
     public function afterSave($insert, $changedAttributes)
     {
         if ($insert) {
-            BeanstalkJob::createUploadResultJob([
+            \common\models\BeanstalkJob::createUploadResultJob([
                 'resultData' => [
                     'id' => $this->id
                 ]

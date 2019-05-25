@@ -41,15 +41,10 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 'columns' => [
                                     [
                                         'class' => 'yii\grid\SerialColumn',
-                                        'contentOptions' => function($model) {
-                                            return [
-                                                 'class' => $model->exam_type == result\models\ResultStats::EXAM_TYPE_PUBLIC ? 'course-secondary' : 'course-senior-secondary',
-                                             ];
-                                         }
                                     ],
                                     [
                                         'attribute' => 'file_name',
-                                        'label' => 'FILENAME',
+                                        'label' => 'Filename',
                                         'filter' => false,
                                         'format' => 'raw',
                                         'sortLinkOptions' => ['class' => 'sort'],
@@ -59,48 +54,41 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                     ],
                                     [
                                         'attribute' => 'total',
-                                        'label' => 'TOTAL',
+                                        'label' => 'Total',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
                                         'attribute' => 'success',
-                                        'label' => 'SUCCESS',
+                                        'label' => 'Success',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
                                         'attribute' => 'processed',
-                                        'label' => 'PROCESSED',
+                                        'label' => 'Processed',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
                                         'attribute' => 'failed',
-                                        'label' => 'FAILED',
+                                        'label' => 'Failed',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
-                                        'attribute' => 'created_at',
-                                        'label' => 'DATE',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function($model) {
-                                            return \components\Helper::convertNetworkTimeZone($model->created_on, 'd M Y', Yii::$app->timeZone, 'UTC');
-                                        }
-                                    ],
-                                    [
-                                        'attribute' => 'created_at',
-                                        'label' => 'TIME',
+                                        'label' => 'Result Date',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function($model) {
-                                            return \components\Helper::convertNetworkTimeZone($model->created_on, 'h:i A', Yii::$app->timeZone, 'UTC');
-                                        }
+                                                if ($model->media->uploaded_date) {
+                                                    return \components\Helper::convertNetworkTimeZone(strtotime($model->media->uploaded_date), 'd M Y', Yii::$app->timeZone, 'UTC');
+                                                }
+                                                return '-';
+                                            }
                                     ],
                                     [
-                                        'header' => 'ACTION',
+                                        'header' => 'Action',
                                         'class' => 'yii\grid\ActionColumn',
                                         'template' => '{view}',
                                         'buttons' => [

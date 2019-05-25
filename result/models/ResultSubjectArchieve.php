@@ -29,7 +29,7 @@ class ResultSubjectArchieve extends BaseResultSubjectArchieve
     const EXAM_ATTEMPT_FOR_REVAL = 2;
     const EXAM_ATTEMPT_FOR_RECHECK = 3;
     const EXAM_ATTEMPT_FOR_BOTH = 4; // Recheck & Reval
-
+    
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();

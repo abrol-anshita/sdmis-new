@@ -1,5 +1,5 @@
 <?php
-$this->title = 'Public Exam Result';
+$this->title = 'Upload Exam Result';
 
 $this->registerJs('HomeController.uploadResult();');
 ?>
@@ -13,13 +13,14 @@ $this->registerJs('HomeController.uploadResult();');
                     <section class="widget__wrapper">
                         <div class="tabbable__custom">
                             <ul class="nav nav-tabs">
-                                <li class="active"><a href="<?= yii\helpers\Url::toRoute(['home/public-exam-result']) ?>">PUBLIC EXAM</a></li>
-                                <li ><a href="<?= yii\helpers\Url::toRoute(['home/on-demand-result']) ?>">ON DEMAND EXAM</a></li>
+                                <li class="active"><a href="javascript:void(0);">UPLOAD EXAM</a></li>
                             </ul>
                             <div class="tab-content">
+                                <div class="form-group field-listtype-name has-success">
+                                    <input type="text" id="result_date" class="c9n-ippt datepicker" name="result_date"  data-date-format="dd-mm-yyyy" placeholder="Result Declared Date">
+                                </div>
                                 <div id="publicExamResult" class="tab-pane fade in active">
                                     <form action="javascript:void(0);" id="uploadPublicExam"  class="dropzone">
-                                        <input type="hidden" name="exam_type"  value="<?= \common\models\ResultStats::EXAM_TYPE_PUBLIC ?>" />
                                         <input type="hidden" name="_csrf" value="<?= \Yii::$app->request->getCsrfToken() ?>" />
                                     </form>
                                 </div>

@@ -30,6 +30,15 @@ class ResultSubject extends BaseResultSubject
     const EXAM_ATTEMPT_FOR_RECHECK = 3;
     const EXAM_ATTEMPT_FOR_BOTH = 4; // Recheck & Reval
     
+    public function afterSave($insert, $changedAttributes)
+    {
+        if ($insert) {
+            $model = new ResultSubjectArchieve;
+            $model->attributes = $this->attributes;
+            $model->save();
+        }
+        return parent::afterSave($insert, $changedAttributes);
+    }
 
     private static function findByParams($params = [])
     {

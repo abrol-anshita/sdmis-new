@@ -12,9 +12,6 @@ use result\models\base\Result as BaseResult;
  */
 class Result extends BaseResult
 {
-    const EXAM_TYPE_PUBLIC = 1;
-    const EXAM_TYPE_ONDEMAND = 2;
-    
     const RESULT_PASS = 1;
     const RESULT_FAILED = 2;
     const RESULT_RW_RL = 3;
@@ -77,6 +74,16 @@ class Result extends BaseResult
         }
 
         return (new \common\models\caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+    
+    public function afterSave($insert, $changedAttributes)
+    {
+        if($insert) {
+            $model = new ResultArchieve;
+            $model->attributes = $this->attributes;
+            $model->save();
+        }
+        return parent::afterSave($insert, $changedAttributes);
     }
 
     public static function findById($id, $params = [])

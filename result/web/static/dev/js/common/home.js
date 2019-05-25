@@ -1,23 +1,29 @@
 var HomeController = (function ($) {
     return {
         uploadResult: function () {
+            $('.datepicker').datepicker();
             $('#uploadPublicExam').uploadFile({
+                beforeSend: function (file, xhr, formData) {
+                    
+                    var resultDate = $('#result_date').val();
+                    if (typeof resultDate === "undefined" || resultDate === "") {
+                        $.fn.ShowFlashMessages({
+                            type: 'error',
+                            message: 'Result declared date can not be blank.'
+                        });
+                        throw 'Result declared date can not be blank.';
+                    }
+                    
+                    formData.append('date', resultDate);
+                },
                 onComplete: function () {
                     $.fn.ShowFlashMessages({
                         type: 'success',
-                        message: 'Thank you for uploading your Public exam result file. It will process in the background and you will be notified once the process completes.'
+                        message: 'Thank you for uploading your exam result file. It will process in the background and you will be notified once the process completes.'
                     });
                 }
             });
 
-            $('#onDemandPublicExam').uploadFile({
-                onComplete: function () {
-                    $.fn.ShowFlashMessages({
-                        type: 'success',
-                        message: 'Thank you for uploading your Public exam result file. It will process in the background and you will be notified once the process completes.'
-                    });
-                }
-            });
         },
         dashboard: function () {
             HomeController.Dashboard.init();

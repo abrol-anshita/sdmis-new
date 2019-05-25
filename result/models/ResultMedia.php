@@ -52,9 +52,6 @@ class ResultMedia extends BaseResultMedia
                 if (isset($options["ProcessLocalFile"]) && $options["ProcessLocalFile"]) {
                     $this->processLocalFileAndSaveToS3($options["LocalFilePath"], $options);
                 }
-                else if (isset($options["ProcessRemoteFile"]) && $options["ProcessRemoteFile"]) {
-                    $this->processRemoteFileAndSaveToS3($options["LocalFilePath"], $options);
-                }
                 else {
                     $this->uploadAndSaveToS3($file, $options);
                 }
@@ -63,9 +60,6 @@ class ResultMedia extends BaseResultMedia
                 if (isset($options["ProcessLocalFile"]) && $options["ProcessLocalFile"]) {
                     $this->uploadFile(new \yii\web\UploadedFile, $options);
                 }
-                if (isset($options["ProcessRemoteFile"]) && $options["ProcessRemoteFile"]) {
-                    $this->processLocalFileAndSaveToS3($options["LocalFilePath"], $options);
-                }
                 else {
                     $this->uploadFile($file, $options);
                 }
@@ -73,42 +67,41 @@ class ResultMedia extends BaseResultMedia
 
             foreach ($this->uploadResponse as $imagePrefix => $image) {
 
-                if (isset($options['mediaModel']) && $options['mediaModel'] instanceof Media) {
-                    $mediaClass = get_class($options['mediaModel']);
-                    $mediaModel = new $mediaClass();
+                if (isset($options['resultMediaModel']) && $options['resultMediaModel'] instanceof ResultMedia) {
+                    $resultMediaClass = get_class($options['resultMediaModel']);
+                    $model = new $resultMediaClass();
                 }
                 elseif (isset($options['oldMediaId']) && $options['oldMediaId'] > 0) {
-                    $mediaModel = Media::findOne($options['oldMediaId']);
-                    if ($mediaModel == null) {
-                        $mediaModel = new Media;
-                        $mediaModel->isNewRecord = TRUE;
+                    $model = ResultMedia::findOne($options['oldMediaId']);
+                    if ($model == null) {
+                        $model = new ResultMedia;
+                        $model->isNewRecord = TRUE;
                     }
                 }
                 else {
-                    $mediaModel = new Media;
-                    $mediaModel->isNewRecord = TRUE;
+                    $model = new ResultMedia;
+                    $model->isNewRecord = TRUE;
                 }
 
-                $mediaModel->filename = $image['origFileName'];
-                $mediaModel->filesize = $image['fileSize'];
-                $mediaModel->filetype = is_array($image['imageProperties']) && count($image['imageProperties']) ? image_type_to_mime_type($image['imageProperties'][2]) : $file->type;
+                $model->filename = $image['origFileName'];
+                $model->filesize = $image['fileSize'];
+                $model->cdn_path = \Yii::$app->params['upload.baseHttpPath'] . '/' . $image['localRelativePath'];
+                $model->filepath = $image['localRelativePath'];
                 if (Yii::$app->params['upload.uploadToS3']) {
-                    $mediaModel->cdn_path = $image['s3Result']['ObjectURL'];
-                    $mediaModel->cdn_uploaded = 1;
+                    $model->cdn_path = $image['s3Result']['ObjectURL'];
                 }
-                else {
-                    $mediaModel->cdn_path = \Yii::$app->params['upload.baseHttpPath'] . '/' . $image['localRelativePath'];
-                    $mediaModel->cdn_uploaded = 0;
+                if (!empty($options['uploadedDate'])) {
+                    $model->uploaded_date = $options['uploadedDate'];
                 }
 
-                $mediaModel->filepath = $image['localRelativePath'];
-                if (!$mediaModel->save()) {
-                    throw new \Exception('Error creating Media record.');
+
+                if (!$model->save()) {
+                    throw new \Exception('Error creating Result Media record.');
                 }
 
-                $mediaIds[$imagePrefix] = $mediaModel->id;
+                $mediaIds[$imagePrefix] = $model->id;
                 $mediaIds['uniqueName'] = $image['uniqueFileName'];
-                $mediaIds['cdnPath'] = $mediaModel->cdn_path;
+                $mediaIds['cdnPath'] = $model->cdn_path;
             }
             // lets delete the source files if we are uploading it to CDN
             if (\Yii::$app->params['upload.deletelocalfile.afterUploadToS3'] && Yii::$app->params['upload.uploadToS3']) {
@@ -120,7 +113,6 @@ class ResultMedia extends BaseResultMedia
             }
         }
         catch (\Exception $e) {
-            //print_r($e->getTraceAsString()); die;
             throw new \Exception($e->getMessage());
         }
 
@@ -135,7 +127,7 @@ class ResultMedia extends BaseResultMedia
     private static function findByParams($params = [])
     {
 
-        $modelAQ = Media::find();
+        $modelAQ = ResultMedia::find();
 
         if (isset($params['selectCols']) && !empty($params['selectCols'])) {
             $modelAQ->select($params['selectCols']);
@@ -148,9 +140,6 @@ class ResultMedia extends BaseResultMedia
             $modelAQ->andWhere('media.id =:id', [':id' => $params['id']]);
         }
 
-        if (isset($params['search']) && !empty($params['search'])) {
-            $modelAQ->andFilterWhere(['LIKE', 'caption', $params['search']]);
-        }
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -162,7 +151,7 @@ class ResultMedia extends BaseResultMedia
         ];
         $filePath = \Yii::getAlias('@webroot') . \Yii::$app->params['upload.baseHttpPath.relative'] . '/' . \Yii::$app->params['upload.dir.tempFolderName'] . '/' . $fileName;
 
-        $model = new \common\models\Media;
+        $model = new ResultMedia;
         $awsResponse = $model->processLocalFileAndCreateNewMedia($filePath, $options);
         return $response = ['success' => 1, 'extension' => $extension, 'fileName' => $fileName, 'media' => $awsResponse];
     }

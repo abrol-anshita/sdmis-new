@@ -21,14 +21,14 @@
     };
 
     $.fn.upload = function (elem, opts) {
-       var id = elem.attr('id');
+        var id = elem.attr('id');
         new Dropzone('#'+id, {
             //  maxFiles: opts.maxImage,
             paramName: "file",
             // addRemoveLinks: opts.addRemoveLinks,
             //  maxFilesize: opts.maxFilesize,
             //  uploadMultiple: opts.uploadMultiple,
-            acceptedFiles: '.DBF,.dbf',
+            //acceptedFiles: '.DBF,.dbf',
             url: baseHttpPath + "/upload-file/upload",
             init: function () {
                 this.on("addedfile", function (file) {

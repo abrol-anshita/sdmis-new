@@ -13,7 +13,6 @@ use result\models\base\ResultBasket as BaseResultBasket;
  */
 class ResultBasket extends BaseResultBasket
 {
-
     const IS_NOT_PROCESS = 0;
     const IS_PROCESSED = 1;
     const IS_READY_TO_PROCESS = 2;
@@ -49,9 +48,7 @@ class ResultBasket extends BaseResultBasket
         if (isset($params['failedRecord'])) {
             $modelAQ->andWhere(self::tableName() . '.is_processed =:isProcessed', [':isProcessed' => self::IS_PROCESSED_FAILED]);
         }
-        if (isset($params['retryRecord'])) {
-            $modelAQ->andWhere(self::tableName() . '.is_processed =:retryRecord', [':retryRecord' => self::RETRY_IS_PROCESSED_FAILED]);
-        }
+      
         if (isset($params['processingRecord'])) {
             $modelAQ->andWhere(self::tableName() . '.is_processed =:processingRecord', [':processingRecord' => self::IS_READY_TO_PROCESS]);
         }
@@ -83,41 +80,6 @@ class ResultBasket extends BaseResultBasket
             $params = [
                 'selectCols' => 'id',
                 'isProcessed' => self::IS_NOT_PROCESS,
-                'limit' => self::LIMIT,
-                'orderBy' => [
-                    'id' => SORT_ASC
-                ],
-                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
-            ];
-
-            $model = self::findByParams($params);
-            if ($model == NULL) {
-                return FALSE;
-            }
-
-            $resultData = ArrayHelper::getColumn($model, 'id');
-            $beanstalkJobId = \common\models\BeanstalkJob::createResultJob(['resultData' => $resultData]);
-
-            //update flag for processing
-            foreach ($resultData as $olroll) {
-                self::updateAll([
-                    'is_processed' => self::IS_READY_TO_PROCESS,
-                    'beanstalk_job_id' => $beanstalkJobId
-                        ], 'id=:id', [':id' => $olroll]);
-            }
-        }
-        catch (\Exception $ex) {
-            \Yii::error('Result Basket Job Error - ' . $ex->getMessage());
-        }
-        return TRUE;
-    }
-
-    public function createRetrySchedulerJob()
-    {
-        try {
-            $params = [
-                'selectCols' => 'id',
-                'isProcessed' => self::IS_PROCESSED_FAILED,
                 'limit' => self::LIMIT,
                 'orderBy' => [
                     'id' => SORT_ASC
@@ -184,7 +146,6 @@ class ResultBasket extends BaseResultBasket
                 $list[$i][$cols] = NULL;
             }
 
-            $list[$i]['exam_type'] = $resultStats['exam_type'];
             $list[$i]['result_stats_id'] = $resultStatsId;
             foreach ($columns as $column) {
                 //Avoid extra column in uploaded file
@@ -523,7 +484,7 @@ class ResultBasket extends BaseResultBasket
                 }
 
                 $loadData = [
-                    'type' => $resultBasket['exam_type'],
+                    //'type' => $resultBasket['exam_type'],
                     'regional_code' => $regionalCode,
                     'exam_center_code' => $examCenterCode,
                     'study_center_code' => $studyCenterCode,
@@ -549,7 +510,7 @@ class ResultBasket extends BaseResultBasket
                 }
                 
                 if ($model->load(['Result' => $loadData]) && $model->validate() && $model->save()) {
-
+                    
                     // Update Result subjects
                     $this->captureResultSubject($model->id, $resultBasket, TRUE);
 
