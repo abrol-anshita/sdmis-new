@@ -117,7 +117,7 @@ class ResultBasket extends BaseResultBasket
             return false;
         }
 
-        $media = Media::findById($resultStats['media_id']);
+        $media = ResultMedia::findById($resultStats['media_id']);
         if (empty($media)) {
             return false;
         }
@@ -186,13 +186,13 @@ class ResultBasket extends BaseResultBasket
 
     public function processResultBasketToLive($resultData = [])
     {
-        $regionals = Regional::getRegionalCenterDropdown();
+        $regionals = \common\models\Regional::getRegionalCenterDropdown();
         $regionalCodeList = array_keys($regionals);
 
-        $studyCenters = StudyCenter::getStudyCenterDropdown();
+        $studyCenters = \common\models\StudyCenter::getStudyCenterDropdown();
         $studyCenterCodeList = array_keys($studyCenters);
 
-        $examCenters = ExamCenter::getExamCenterDropdown();
+        $examCenters = \common\models\ExamCenter::getExamCenterDropdown();
         $examCenterCodeList = array_keys($examCenters);
 
         $mappingPublicExamMonthList = self::publicExamMonthCodeList();
@@ -257,7 +257,7 @@ class ResultBasket extends BaseResultBasket
                         $mappingStartYr = $examYear;
                         $mappingEndYr = ($examYear + 1);
 
-                        $academicYear = AcademicYear::find()
+                        $academicYear = \common\models\AcademicYear::find()
                                 ->where("from_date LIKE '%-$mappingStartYr'")
                                 ->andWhere("to_date LIKE '%-$mappingEndYr'")
                                 ->asArray()
@@ -284,15 +284,14 @@ class ResultBasket extends BaseResultBasket
                 $mappingExamMonth = strtoupper(trim($examMonth)) . '-' . $examYear;
 
                 $resultExamMonth = null;
-                if ($resultBasket['exam_type'] == ResultStats::EXAM_TYPE_PUBLIC) {
-                    $resultExamMonth = isset($mappingPublicExamMonthList[$mappingExamMonth]) ? (int) $mappingPublicExamMonthList[$mappingExamMonth] : null;
+                if (!empty($resultBasket['ode_month'])) {
+                    $odeMonth = preg_replace('/\\s/', '', trim($resultBasket['ode_month']));
+                    $resultExamMonth = isset($mappingOnDemandMonthList[$odeMonth]) ? $mappingOnDemandMonthList[$odeMonth] : null;
                 }
                 else {
-                    if (!empty($resultBasket['ode_month'])) {
-                        $odeMonth = preg_replace('/\\s/', '', trim($resultBasket['ode_month']));
-                        $resultExamMonth = isset($mappingOnDemandMonthList[$odeMonth]) ? $mappingOnDemandMonthList[$odeMonth] : null;
-                    }
+                    $resultExamMonth = isset($mappingPublicExamMonthList[$mappingExamMonth]) ? (int) $mappingPublicExamMonthList[$mappingExamMonth] : null;
                 }
+
 
                 $finalResult = null;
                 if (!empty($resultBasket['oltres']) && !empty($finalResultMappingConst)) {
@@ -305,7 +304,6 @@ class ResultBasket extends BaseResultBasket
                 }
 
                 $loadData = [
-                    'type' => $resultBasket['exam_type'],
                     'academic_year_code' => $academicYearCode,
                     'regional_code' => $regionalCode,
                     'exam_center_code' => $examCenterCode,
@@ -555,7 +553,7 @@ class ResultBasket extends BaseResultBasket
                 }
 
                 //validate subject code exist in system or nor
-                $subject = Subject::findByCode($columnData);
+                $subject = \common\models\Subject::findByCode($columnData);
                 if (empty($subject)) {
                     continue;
                 }

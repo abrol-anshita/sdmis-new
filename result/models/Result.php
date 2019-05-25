@@ -56,26 +56,54 @@ class Result extends BaseResult
         if (isset($params['guid'])) {
             $modelAQ->andWhere(self::tableName() . '.guid =:guid', [':guid' => $params['guid']]);
         }
-        
+
         if (isset($params['enrollment'])) {
             $modelAQ->andWhere(self::tableName() . '.enrollment_no =:enrollment', [':enrollment' => $params['enrollment']]);
         }
-        
+
         if (isset($params['examYear'])) {
             $modelAQ->andWhere(self::tableName() . '.exam_year =:examYear', [':examYear' => $params['examYear']]);
         }
-        
+
         if (isset($params['examMonth'])) {
             $modelAQ->andWhere(self::tableName() . '.exam_month =:examMonth', [':examMonth' => $params['examMonth']]);
         }
-        
+
         if (isset($params['academicYearCode'])) {
             $modelAQ->andWhere(self::tableName() . '.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
         }
 
+        if (isset($params['regionalCode'])) {
+            $modelAQ->andWhere(self::tableName() . '.regional_code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
+        }
+
+        if (isset($params['examCenterCode'])) {
+            $modelAQ->andWhere(self::tableName() . '.exam_center_code =:examCenterCode', [':examCenterCode' => $params['examCenterCode']]);
+        }
+
+        if (isset($params['studyCenterCode'])) {
+            $modelAQ->andWhere(self::tableName() . '.study_center_code =:studyCenterCode', [':studyCenterCode' => $params['studyCenterCode']]);
+        }
+
+        if (isset($params['joinResultSubject'])) {
+            $modelAQ->{$params['joinResultSubject']}('result_subject', 'result_subject.result_id = result.id');
+        }
+
+        if (isset($params['joinRegionalCenter'])) {
+            $modelAQ->{$params['joinRegionalCenter']}('regional', 'regional.code = result.regional_code');
+        }
+
+        if (isset($params['joinExamCenter'])) {
+            $modelAQ->{$params['joinExamCenter']}('exam_center', 'exam_center.code = result.exam_center_code');
+        }
+
+        if (isset($params['joinStudyCenter'])) {
+            $modelAQ->{$params['joinStudyCenter']}('study_center', 'study_center.code = result.study_center_code');
+        }
+
         return (new \common\models\caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
-    
+
     public function afterSave($insert, $changedAttributes)
     {
         if($insert) {
@@ -84,6 +112,11 @@ class Result extends BaseResult
             $model->save();
         }
         return parent::afterSave($insert, $changedAttributes);
+    }
+    
+    public static function findResultData($params = [])
+    {
+        return self::findByParams($params);
     }
 
     public static function findById($id, $params = [])
