@@ -34,6 +34,7 @@
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/common/home.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/common/uploadfile.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/common/result-analytics.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/common/result.js"></script>
     
 <?php endif; ?>
     

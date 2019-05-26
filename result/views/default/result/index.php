@@ -6,6 +6,7 @@ use result\models\Result;
 
 $this->title = 'Result Master';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+$this->registerJs('ResultController.summary();');
 ?>
 <div class="page-main-content">
     <section class="container" >
@@ -52,6 +53,12 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'label' => 'ROLL',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
+                                        'contentOptions' => function($data) { 
+                                            return [
+                                                'data-guid' => $data->guid,
+                                                'class' => 'viewResult link-blue cursor-pointer'
+                                            ];
+                                        } 
                                     ],
                                     [
                                         'attribute' => 'student_name',

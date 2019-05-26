@@ -37,6 +37,14 @@ class ResultController extends AdminController
         $result = $this->findByModel($guid);
         return $this->render('view', ['result' => $result]);
     }
+    
+    public function actionLoadModal($guid)
+    {
+        $result = $this->findByModel($guid);
+        return $this->renderAjax('@result/views/default/result/partials/_view-result-modal.php', [
+            'result' => $result
+        ]);
+    }
 
     public function findByModel($guid)
     {

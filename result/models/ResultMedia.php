@@ -133,11 +133,11 @@ class ResultMedia extends BaseResultMedia
             $modelAQ->select($params['selectCols']);
         }
         else {
-            $modelAQ->select('media.*');
+            $modelAQ->select('result_media.*');
         }
 
         if (isset($params['id'])) {
-            $modelAQ->andWhere('media.id =:id', [':id' => $params['id']]);
+            $modelAQ->andWhere('result_media.id =:id', [':id' => $params['id']]);
         }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);

@@ -13,13 +13,12 @@ $resultSubjectModel = \result\models\ResultSubject::findByResultId($result['id']
         <table class="table">
             <thead>
                 <tr>
-                    <th>#</th>
-                    <th>Subject</th>
-                    <th>Theory Marks</th>
-                    <th>Practical Marks</th>
-                    <th>Tma Marks</th>
-                    <th>Total Marks</th>
-                    <th>Final Result</th>
+                    <th>SUBJECT</th>
+                    <th>TM</th>
+                    <th>PM</th>
+                    <th>TMA</th>
+                    <th>TOT</th>
+                    <th>FINAL</th>
                 </tr>
             </thead>
             <tbody>
@@ -29,7 +28,7 @@ $resultSubjectModel = \result\models\ResultSubject::findByResultId($result['id']
                     foreach ($resultSubjectModel as $subject):
                         ?> 
                         <tr>
-                            <td><?= $i ?></td>
+                            
                             <td><?= $subject['name'] ?> (<?= $subject['code'] ?>)</td>
                             <td><?= $subject['theory_marks'] ?></td>
                             <td><?= $subject['practical_marks'] ?></td>

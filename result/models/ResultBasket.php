@@ -320,6 +320,18 @@ class ResultBasket extends BaseResultBasket
                     'penalty_tag' => $resultBasket['oltag'],
                     'is_improvement' => $resultBasket['olind']
                 ];
+                
+                //Check Enrollment number is exist or not
+                $resultModel = Result::findByEnrollment($resultBasket['olroll'], ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
+                if (!empty($resultModel)) {
+
+                    //Update Student Table Result flag
+                    \common\models\Student::updateAll(['final_result' => NULL], 'enrollment_no =:enrollment', [':enrollment' => $resultModel->enrollment_no]);
+
+                    // delete Result Subject
+                    ResultSubject::deleteAll(['result_id' => $resultModel->id]);
+                }
+
 
                 //Pick Record & insert into result table
                 $model = new Result;
