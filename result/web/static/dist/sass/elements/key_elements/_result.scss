@@ -1,0 +1,173 @@
+/* Result section
+================================ */
+.exam-wrapper {
+    @include padding(80px 0); 
+    width: $viewportSize;
+    min-height: calc(100vh - 148px);
+    &__container {
+        background: $white none repeat scroll 0 0;
+        border: 1px solid $border;
+        @include border-radius(6px);
+        @include padding(30px); 
+    }
+    &--heading {
+        color: $vilot;
+        font-family: $montserrat_regular;
+        text-transform: uppercase;
+        font-size:($baseFontSize * 1) + 2; 
+        text-align: center;
+        margin-bottom: 25px;
+        span {
+            text-transform: capitalize;
+            display: block;
+            font-size:($baseFontSize * 1) + 1;
+        }
+        .logo {
+            img {
+                margin: 0 auto;
+                max-width: 300px;
+            }
+        }
+    }
+    .form-group {
+        label {
+            color: $black;
+            font-family: $montserrat_regular;
+        }
+        input {
+            color: $grey !important;
+        }
+        input[type="text"]::placeholder, input[type="password"]::placeholder, input[type="tel"]::placeholder, input[type="email"]::placeholder, input[type="search"]::placeholder, input[type="url"]::placeholder, input[type="number"]::placeholder, select::placeholder, textarea::placeholder {
+            color: $grey !important;
+            opacity: 1; /* Firefox */
+            font-weight: normal !important;
+        }
+    }
+    &__details {
+        &--personal-info {
+            ul {
+                overflow: hidden;
+                li {
+                    width: $viewportSize;
+                    margin-bottom: 15px;
+                    .title {
+                        font-family: $montserrat_regular;
+                        float: left;
+                        min-width: 150px;
+                        position: relative;
+                        font-size:($baseFontSize * 1) - 1;
+                        @media #{$media-tablet2} {
+                            min-width: $viewportSize;
+                            display: block;
+                            margin-bottom: 5px; 
+                        }
+                        &:after {
+                            content: ':';
+                            position: absolute;
+                            right: 0;
+                            top: 50%;
+                            @include translate(0,-50%);
+                            @media #{$media-tablet2} {
+                                display: none;
+                            }
+                        }
+                    }
+                    .info {
+                        @include padding-left(20px);
+                        font-family: $montserrat_regular;
+                        color: $zblack;
+                        @media #{$media-tablet2} {
+                            @include padding-left(0px);
+                        }
+                    }
+                    &:first-child {
+                        .info {
+                            color: $blue;
+                            text-decoration: underline;
+                        }
+                    }
+                }
+            }
+        }
+        &--result {
+            .table {
+                th {
+                    font-family: $montserrat_regular;
+                    vertical-align: middle;
+                }
+                tfoot {
+                    td {
+                        font-family: $montserrat_regular;
+                        background: darken($defaultbg,10%) none repeat scroll 0 0;
+                        font-size: ($baseFontSize * 1) + 2;
+                        color: $zblack;
+                        text-align: center;
+                    }
+                }
+            }
+            &--optionSet {
+                @include flexbox();
+                @include justify-content(flex-end);
+                .button {
+                    color: $black;
+                    background: none repeat scroll 0 0;
+                    outline: none;
+                    border: none;
+                    @include padding(1px 6px);
+                    span {
+                        margin-right: 8px;
+                        color: $grey4;
+                        @include transition(all 0.3s ease);
+                    }
+                    &:not(.hide) {
+                        + .button {
+                            border-left: 1px solid $border;
+                            margin-left: 8px;
+                            @include padding-left(8px);
+                        }
+                    } 
+                    &:hover,&:focus {
+                        color: $blue;
+                        span {
+                            color: $blue;
+                        }
+                    }
+                }
+            }
+            &--check-another {
+                text-align: center;
+                margin: 15px 0;
+                a {
+                    font-size: ($baseFontSize * 1) + 2;
+                    text-decoration: underline;
+                    color: $vilot;
+                    font-family: $montserrat_regular;
+                }
+            }
+            &--disclaimer {
+                @include flexbox();
+                .title {
+                    font-family: $montserrat_regular;
+                    font-size: ($baseFontSize * 1) - 1;
+                    color: $zblack;
+                }
+                .text {
+                    font-size: ($baseFontSize * 1) - 2;
+                    margin-left: 10px;
+                }
+            }
+            &--abbrivation {
+                text-align: center;
+                margin-bottom: 15px;
+                &--title {
+                    font-size: ($baseFontSize * 1) + 2;
+                    color: $zblack;
+                    font-family: $montserrat_regular;
+                }
+                &--list {
+                    font-size: ($baseFontSize * 1) + 1;
+                }
+            }
+        }
+    }
+}

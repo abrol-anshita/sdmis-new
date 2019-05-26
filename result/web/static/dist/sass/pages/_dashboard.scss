@@ -3,14 +3,8 @@
 
 .dashboard__wrapper {
     &-content {
-        .school-logo {
-            margin: 50px 0 60px; 
-            img {
-                margin: 0 auto;
-            }
-        }
         @include padding (0 5px);
-        .quick__links {
+        .quick__links, .school__info {
             background: $white none repeat scroll 0 0;
             overflow: hidden;
             margin-bottom: 30px;
@@ -33,10 +27,27 @@
                         span {
                             text-transform: uppercase;
                             display: block;
+                            font-family: $montserrat_regular;
                         }
                     }
                     + li {
                         border-left: 1px solid $border;
+                    }
+                    @media #{$media-ipadSmall} {
+                        width: calc(#{$viewportSize} / 2);
+                        &:nth-child(3) {
+                            border-left: none;
+                        }
+                    }
+                    @media #{$media-tablet} {
+                        width: $viewportSize;
+                        border-left: none;
+                        border-top: 1px solid $border;
+                        margin: 0;
+                        @include padding(20px 0); 
+                        &:first-child {
+                            border-top: none;
+                        }
                     }
                 }
             }
@@ -57,22 +68,53 @@
                     }
                 }
             }
-            &.single {
-                ul {
-                    li {
+        }
+        .school__info {
+            figure {
+                width: 200px;
+                margin: 20px auto; 
+                img {
+                    @include size($viewportSize);
+                    object-fit: cover;
+                }
+            }
+            ul {
+                display: table;
+                width: $viewportSize;
+                margin: 20px 0;
+                li {
+                     width: 33.333%;
+                     @include padding(0 20px);
+                     float: none;
+                     display: table-cell;
+                     
+                     @media #{$media-ipadSmall} {
+                         &:nth-child(3) {
+                            border-left: 1px solid $border;
+                         }
+                     }
+                     @media #{$media-tablet} {
                         width: $viewportSize;
                         border-left: none;
-                        @media #{$media-tablet} {
-                            &:first-child {
-                                border-top: none;
-                            }
-                        }
-                        a {
-                            display: inline-block;
+                        border-top: 1px solid $border;
+                        margin: 0;
+                        display: block;
+                        @include padding(20px); 
+                        &:first-child {
+                            border-top: none;
                         }
                     }
+                    h3 {
+                        margin: 8px 0; 
+                    }
+                    i {
+                        @include text-md($font-multiplier: 1.7145);
+                    }
                 }
-            } 
+                @media #{$media-tablet} {
+                    margin: 0;
+                }
+            }
         }
     }
 }

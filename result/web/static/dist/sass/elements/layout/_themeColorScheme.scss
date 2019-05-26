@@ -1,0 +1,134 @@
+/* Base Theme color scheme
+   =================================== */
+
+/* Begin Yellow color theme */
+
+@include themeSection(yellowBase, #f0c527, #1c733e, #1c733e, $white, #f0c527);
+
+.yellowBase {
+    .header .bottomHead__wrapper {
+        .marquee__content {
+            .fade-text {
+                background: linear-gradient(to right, rgba(#1c733e, 0.08) 30%, #1c733e 100%) repeat scroll 0 0;
+            }
+        }
+    }
+    .accordian__view .panel-heading .option__wrapper .user-details ul li {
+        color: $black; 
+    }
+    .section__head-content .dateTime__wrapper, .section__head-content .optionSets , .header .bottomHead__wrapper-profile {
+        background: lighten(#1c733e, 8%) none repeat scroll 0 0;
+    }
+    .header .bottomHead__wrapper-profile .profile-wrapper .action-buttons ul li a:hover, .header .bottomHead__wrapper-profile .profile-wrapper .action-buttons ul li a:focus {
+        color: lighten(#f0c527, 12%);
+    }
+    .responsive-standalone .standalone-menu {
+        .navigation__menu {
+            li {
+                border-color: darken(#f0c527, 8%); 
+            }
+            + .navigation__menu {
+                li {
+                    &:first-child {
+                        border-color: darken(#f0c527, 8%); 
+                    }
+                }
+            }
+        }
+    }
+}
+/* End Yellow color theme */
+
+
+/* Begin Birla color theme */
+
+@include themeSection(birla__theme, #fedc00, #e74f21, #e74f21, $white, #fedc00); 
+
+.birla__theme {
+    .header .bottomHead__wrapper {
+        .marquee__content {
+            .fade-text {
+                background: linear-gradient(to right, rgba(#e74f21, 0.08) 30%, #e74f21 100%) repeat scroll 0 0;
+            }
+        }
+    } 
+    .accordian__view .panel-heading .option__wrapper .user-details ul li {
+        color: $black; 
+    }
+    .section__head-content .dateTime__wrapper, .section__head-content .optionSets, .header .bottomHead__wrapper-profile {
+        background: lighten(#e74f21, 8%) none repeat scroll 0 0;
+    }
+    .header .bottomHead__wrapper-profile .profile-wrapper .action-buttons ul li a:hover, .header .bottomHead__wrapper-profile .profile-wrapper .action-buttons ul li a:focus {
+        color: lighten(#f0c527, 12%);
+    }
+    .responsive-standalone .standalone-menu {
+        .navigation__menu {
+            li {
+                border-color: darken(#fedc00, 8%); 
+            } 
+            + .navigation__menu {
+                li {
+                    &:first-child {
+                        border-color: darken(#fedc00, 8%); 
+                    }
+                }
+            }
+        }
+    }
+}
+/* End Birla color theme */
+
+/* Begin Redox color theme */
+
+@include themeSection(redox__theme, #fedc00, #e9960a, #e9960a, $white, #fedc00); 
+
+.redox__theme {
+    .header .bottomHead__wrapper {
+        .marquee__content {
+            .fade-text {
+                background: linear-gradient(to right, rgba(#e9960a, 0.08) 30%, #e9960a 100%) repeat scroll 0 0;
+            }
+        }
+    }
+    .accordian__view .panel-heading .option__wrapper .user-details ul li {
+        color: $black; 
+    }
+    .section__head-content .dateTime__wrapper, .section__head-content .optionSets, .header .bottomHead__wrapper-profile {
+        background: lighten(#e9960a, 8%) none repeat scroll 0 0;
+    }
+    .header .bottomHead__wrapper-profile .profile-wrapper .action-buttons ul li a:hover, .header .bottomHead__wrapper-profile .profile-wrapper .action-buttons ul li a:focus {
+        color: lighten(#f0c527, 12%);
+    }
+    .responsive-standalone .standalone-menu {
+        .navigation__menu {
+            li {
+                border-color: darken(#fedc00, 8%); 
+                a {
+                    span {
+                        color: $white !important;  
+                    }
+                }
+            }
+            + .navigation__menu {
+                li {
+                    &:first-child {
+                        border-color: darken(#fedc00, 8%); 
+                    }
+                }
+            }
+        }
+    }
+     .navigation__menu {
+            li {
+                
+                a {
+                    span {
+                        color: $white !important;  
+                        margin-right: 5px !important;   
+                    }
+                }
+            }
+             
+        }
+}
+/* End Redox color theme */

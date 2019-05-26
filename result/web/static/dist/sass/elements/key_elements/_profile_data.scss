@@ -1,0 +1,70 @@
+/* Profile grid section
+================================ */
+
+.profile__wrapper {
+    @include padding(0 5px);
+    &-content {  
+        background: $white none repeat scroll 0 0;
+        @include padding(30px);
+        min-height: 500px;
+        margin-bottom: 20px;
+        h3 {
+            font-family: $montserrat_light;
+            @include text-md($font-multiplier: 1.1429, $line-height: 1);
+            font-weight: 400 !important;
+            color: $baseColor; 
+            border-bottom: 2px solid $border;
+            @include padding-bottom(15px);
+        }
+    }
+    &-grid {
+        margin-top: 30px;
+        li {
+            @include text-md($font-multiplier: 1.1429); 
+            width: $viewportSize;
+            overflow: hidden;
+            .title {
+                max-width: 280px;
+                width: 35%;
+                float: left;
+                text-align: right;
+                color: $blueColor;
+                position: relative;
+                @include padding-right(20px);
+                &:after {
+                    content:':';
+                    position: absolute;
+                    top: 0;
+                    right: 0; 
+                }
+                @media #{$media-ipadSmall} {
+                    text-align: left;
+                    width: 100%;
+                    max-width: 100%;
+                    &:after {
+                        display: none;
+                    }
+                }
+            }
+            .description {
+                max-width: 350px;
+                width: 65%;
+                float: left;
+                @include padding-left(20px);
+                @media #{$media-ipadSmall} {
+                    width: 100%;
+                    max-width: 100%;
+                    @include padding-left(0px);
+                    margin-top: 8px; 
+                }
+            }
+            + li {
+                margin-top: 20px;
+                @media #{$media-ipadSmall} {
+                    border-top: 1px dotted $border;
+                    @include padding-top(20px);
+                }
+            }
+        }
+    }
+}

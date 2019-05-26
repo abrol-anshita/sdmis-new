@@ -1,148 +1,530 @@
-/* Page Header section
+/* Page header section
 ================================ */
 
-.pageHeader {
-    width: $viewportSize;
-    height: 40px;
-    padding: 0px;
-    color: $white;
-    margin: 0px auto;
-    left: 0;
-    right: 0;
-    top: 0;
-    z-index: 10;
-    @include transition(all 0.2s ease-out);
-    @include transition(margin 0.3s ease 0s);
-    /* background-image: url("../images/header_Bg.svg"); */
-    background-color: $white;
-    @include background-size(cover);
-    position: relative;
-    z-index: 99;
-    border-bottom: 1px solid $borderlight;
-    &__inner {
-        height: $viewportSize;
-        @include padding(10px 30px 10px 70px);
-        @media #{$media-ipadPortrait} {
-            @include padding(10px 20px 10px 60px);
-        }
-        
-        &-logo {
-            float: left;
-            max-width: 300px;
-            margin-left: 0px;
-            margin-top: 0px;
-            margin-bottom: 0px;
-            @include transition(all 0.2s ease-out);
-            position: absolute;
-            top: 50%;
-            @include translate(0,-50%);
-            a {
-                float: left;
-                @include text-md($color: $themePurple, $line-height: 1, $font-multiplier: 1.14, $letter-spacing: normal);
-                text-overflow: ellipsis;
-                overflow: hidden;
-                white-space: nowrap;
-                font-family: $primarysmBold; 
-                > img {
-                    max-width: $viewportSize;
+.header {
+     
+    /* Begin top head style */
+    .topHead {
+        &__wrapper {
+            width: $viewportSize; 
+            @include padding(15px 0px);
+            color: $white; 
+            @include linear-gradient(#1c79b4,#44a5cf);
+            
+            &-content {
+                display: table;
+                width: $viewportSize;
+                
+                &-leftSection, &-rightSection {
+                    vertical-align: middle;
+                    display: table-cell;
+                    width: $viewportSize;
                     display: block;
+                    
+                    @media #{$media-phone} {
+                        text-align: center !important;
+                         
+                    }
+                }
+                &-leftSection {
+                    text-align: left;
+                    
+                    p {
+                        margin-bottom: 0;
+                        font-family: $montserrat_regular;   
+                        font-size: 14px; 
+                        line-height: 3.2; 
+                        letter-spacing: 0;
+                        color: $white;
+                    }
+                }
+                &-rightSection { 
+                    text-align: right;
+                    
+                    @media #{$media-phone} {
+                        margin-top: 15px;
+                         
+                    }
                 }
             }
-            .icon  {
-                float: left;
-                @include opacity(0);
-                visibility: hidden;
-                color: $themePurple;
-                margin-left: 8px;
-                @include transition(all 0.3s ease-in-out);
-                font-size: ($baseFontSize * 1) + 2;
-                cursor: pointer;
-            }
-            @media #{$media-iPad} {
-                max-width: 280px;
-            }
-            @media #{$media-phone} {
-                max-width: 120px;
-            }
-            &:hover, &:focus {
-                .icon  {
-                    @include opacity(1);
-                    visibility: visible;
+        }
+/*        &__content {
+            display: table;
+            width: $viewportSize; 
+            &-logo {
+                display: table-cell;
+                vertical-align: middle;
+                ul {
+                    li {
+                        width: calc(#{$viewportSize} / 2 - 3px);  
+                        position: relative; 
+                        display: inline-block;
+                        vertical-align: middle;
+                        @media #{$media-ipadSmall} { 
+                            width: $viewportSize;     
+                            text-align: center !important; 
+                        }
+                        a {
+                            display: inline-block;
+                            height: 80px; 
+                            @include padding(10px 0px);
+                             @media #{$media-tablet} { 
+                                 height: 50px;
+                             }
+                            img {
+                                object-fit: cover;
+                                object-position: 50% 50%;
+                                height: $viewportSize;
+                            }
+                            span {
+                                display: none;
+                                @include text-md($color: $white, $font-multiplier: 1.143, $line-height: 1);
+                                font-family: $montserrat_regular;
+                            }
+                        }
+                        &.center {
+                            @media #{$media-tablet} { 
+                                display: none;
+                            }
+                        }
+                        &:first-child {
+                            text-align: left !important; 
+                            @media #{$media-ipadSmall} {    
+                                text-align: center !important; 
+                            }
+                        }
+                        &:last-child {
+                            text-align: right;
+                             &:before {
+                                content:'';
+                                position: absolute;
+                                right: -20px;
+                                background: $white none repeat scroll 0 0;
+                                height: $viewportSize;
+                                top: 0; 
+                                width: 20px;
+
+                            }
+                            a {
+                                background: $white none repeat scroll 0 0;
+                                @include padding-left(20px);
+                            } 
+                            
+                            a {
+                                height: auto;
+                                color: $orange;
+                            }
+                        } 
+                         
+                    }
+                }
+                &.dual {
+                    ul {
+                        li {
+                            width: calc(#{$viewportSize} / 2);
+                        }
+                    }
+                }
+                &.single {
+                    ul {
+                        li {
+                            width: $viewportSize;
+                            &:last-child {
+                                text-align: left;  
+                            }
+                        }
+                    }
                 }
             }
-            .desktop {
-                @media #{$media-ipadSmall} {
+        }*/
+    }
+    /* End top head style */
+    
+    .mainHead {
+        background: $white none repeat scroll 0 0;
+        @include padding(0);
+        border-bottom: 4px solid $blue;
+        @include box-shadow( 0px 5px 12px 0px rgba(0,0,0,0.17));
+        position: relative;
+        z-index: 9;
+        background: $white; 
+        @include transition(all 0.3s ease);
+        
+        &__wrapper {
+            display: table;
+            width: $viewportSize;  
+            
+            @media #{$media-ipadSmall} {
+                display: block;
+                padding: 15px 0;
+            }
+            
+            &-logo, &-navigation { 
+                display: table-cell;
+                vertical-align: middle; 
+                height: 100px;
+                @include transition(all 0.3s ease);
+                
+                @media #{$media-ipadSmall}{  
+                    height: auto; 
+                }
+                
+/*                @media #{$media-ipadLandscape}{  
+                    display: block;
+                    width: $viewportSize;
+                    padding: 20px 0;
+                    height: auto; 
+                } 
+                @media #{$media-smallDevices} {
+                    display: block;
+                    width: $viewportSize;
+                    padding: 20px 0;
+                    height: auto; 
+                }*/
+              
+                
+                 
+            }
+            
+            &-logo {
+                @media #{$media-ipadSmall}{  
+                    display: inline-block;
+                }
+                @media #{$media-phone}{
+                    width: 80%;  
+                    figure {
+                        display: inline-block;  
+                    }
+                }
+                
+                
+            }
+             
+            &-navigation {
+                @media #{$media-ipadPortrait}{  
                     display: none;
                 }
             }
-            .responsive {
-                display: none;
-                @media #{$media-ipadSmall} {
-                    display: block;
+            &-toggle {
+                display: inline-block;
+                float: right;
+                
+                @media #{$media-ipadSmall}{  
+                    margin-top: 13px;
+                }
+            } 
+        } 
+    }
+
+    
+
+    /* End bottom head style */
+} 
+
+/* With Background Section Begin */
+    .withbackground {
+        @include padding(15px 0);   
+        &__marquee {
+            background: $blue;
+            @include padding(15px);
+            color: $white; 
+            @include box-shadow( 0px 5px 12px 0px rgba(0,0,0,0.17));
+        }
+
+        &__banner {
+            @include padding(50px 50px 30px 50px);    
+            
+            &-main {
+                text-align: cetner;
+                @include padding(0 25px);
+                
+                .item {
+                    text-align: center;
+                }
+                
+                h2 {
+                    font-size: 50px;  
+                    color: $white;  
+                    font-family: $montserrat_bold; 
+                    
+                    @media #{$media-ipadPortrait}{  
+                       font-size: 40px;
+                    }
+                    @media #{$media-ipadSmall}{  
+                       font-size: 35px;
+                    }
+                    @media #{$media-tablet}{  
+                       font-size: 30px; 
+                    }
                 }
             }
         }
-        &-top-menu {
-           float: right;
-           li {
-               display: inline-block;
-               position: relative;
-               float: left;
-               a {
-                   display: block;
-                   /* @include padding(10px 0); */
-                   @include text-md($color: $themePurple, $font-multiplier: 1.4286, $line-height: 1);
-                   overflow: hidden;
-               }
-               + li {
-                   margin-left: 20px;
-               }
-               .profile {
-                   &__wrapper {
-                       position: relative;
-                       &-icon {
-                           @include size(22px);
-                           float: left;
-                           @include border-radius(50%);
-                           margin-right: 10px;
-                           @media #{$media-phone} {
-                               margin-right: 5px;
-                           }
-                       }
-                       &-name {
-                           float: left;
-                           @include text-md($color: $black, $line-height: 22px); 
-                           margin-right: 8px;
-                           cursor: pointer;
-                           @media #{$media-phone} {
-                               display: none;
-                           }
-                       }
-                       .dropdown-menu {
-                           right: 0;
-                           left: auto;
-                           top: 30px; 
-                           @include border-radius(0px);
-                           li {
-                               width: $viewportSize;
-                               a {
-                                   width: $viewportSize;
-                                   @include text-md($line-height: 1);
-                                   @include padding(12px 20px);
-                                   i {
-                                       @include padding-right(10px);
-                                       color: $blue;
-                                   }
-                               }
-                               + li {
-                                   border-top: 1px solid $defaultbg;
-                                   margin-left: 0px;
-                               }
-                           }
-                       }
-                   }
-               }
-           }
+        
+        &__animate {
+            text-align: center;
+             
+            a {
+                width: 57px;
+                height: 57px;
+                border-radius: 100%;
+                background: $blue;
+                display: inline-block; 
+                margin: 5px auto; 
+                line-height: 3;
+                position: relative;
+                
+                &:before {
+                    width:80px;
+                    height: 80px;
+                    background: rgba(28,121,180,0.3);  
+                    border-radius: 100%;
+                    content:'';
+                    display: block;
+                    position: absolute;
+                    top: -12px;
+                    left: -12px;
+                }
+                i {
+                    color: $white;
+                    font-size: 20px;
+                    -moz-transform: translate(0,50%);
+                    -webkit-transform: translate(0,50%);
+                    transform: translate(0,50%); 
+                }
+            }
+        }
+        
+        &__logins {
+            margin: 80px auto;
+            max-width: 400px;
+            width: 100%;
+            background: $white;
+            @include box-shadow( 0px 5px 12px 0px rgba(0,0,0,0.17));
+            @include padding(20px); 
+            
+            @media #{$media-tablet} {
+                max-width: 100%; 
+                width: 90%;
+            } 
+            
+            h1 {
+                text-align: center;
+                color: $black;
+                font-size: 20px;
+                font-family: $montserrat_regular; 
+            }
+            
+            .form__wrapper {
+                .form-group {
+                    label {
+                        color: $black;
+                        
+                        
+                    }
+                    input {
+                        color: $black;
+                        &::placeholder, &::-moz-placeholder, &::-webkit-input-placeholder, &:-ms-input-placeholder, &:-moz-placeholder {
+                            color: $black;
+                        }
+                    }
+
+                    &.active {
+                        label {
+                            color: $blue;
+                        }
+                        input {
+                            color: $blue;
+                            border-color: $blue;
+                            
+                            &::placeholder {
+                                color: $blue;
+                            }
+                        }
+                    }
+                }
+                .button-form {
+                    min-width: 130px;
+                }
+            }
         }
     }
-}
+    /* With Background Section End */
+    
+    /* Registration Section Start */
+    .registrationOption {
+        .register__wrapper, .withbackground__logins {
+            margin: 80px auto;
+            max-width: 400px;
+            width: 100%;
+            background: $white;
+            @include box-shadow( 0px 5px 12px 0px rgba(0,0,0,0.17));
+            @include padding(20px); 
+            display: inline-block;
+            float: left;
+            min-height: 418px;
+            height: 100%;
+            
+            @media #{$media-desktop} {
+                display: block;
+                float: none;
+                min-height: auto;
+            } 
+        }
+        .withbackground__logins {
+             
+            @media #{$media-desktop} {
+                margin: 20px auto;
+            } 
+        } 
+        .main__loginwrap {
+            max-width: 1170px;
+            width: 100%;
+            margin: 0 auto;
+            
+            .register__wrapper {
+                margin-right: 15px;
+                margin-left: 176px;  
+
+                @media #{$media-desktop} {
+                    margin: 0 auto; 
+                } 
+                
+                h1 {
+                    text-align: center;
+                    color: $black;
+                    font-size: 20px;
+                    font-family: $montserrat_regular; 
+                }
+
+                .form__wrapper {
+                    .form-group {
+                        label {
+                            color: $black;
+                        }
+                        input {
+                            color: $black;
+                            &::placeholder, &::-moz-placeholder, &::-webkit-input-placeholder, &:-ms-input-placeholder, &:-moz-placeholder {
+                                color: $black;
+                            }
+                        }
+
+                        &.active {
+                            label {
+                                color: $blue;
+                            }
+                            input {
+                                color: $blue;
+                                border-color: $blue;
+
+                                &::placeholder, &::-moz-placeholder, &::-webkit-input-placeholder, &:-ms-input-placeholder, &:-moz-placeholder {
+                                    color: $blue;
+                                }
+                            }
+                        }
+                    }
+                    .button-form {
+                        min-width: 130px;
+                    }
+                }
+                &-content {
+                   -webkit-transform: translate(0,-50%);
+                    -moz-transform: translate(0,-50%);
+                    -ms-transform: translate(0,-50%);
+                    -o-transform: translate(0,-50%);
+                    transform: translate(0,-50%);
+                    margin-top: 50%;
+                    
+                    @media #{$media-desktop} {
+                        margin-top: 0;
+                        transform: none;
+                    }
+                }
+            }
+        }
+    }
+    
+    /* Registration Section End */
+    
+    
+    /* Color Shade Options for main screen start */
+    .coloSade1 {
+        a {
+
+            background: rgba(251,224,137,1);
+            background: -moz-linear-gradient(-45deg, rgba(251,224,137,1) 0%, rgba(245,137,130,1) 100%) !important;
+            background: -webkit-gradient(left top, right bottom, color-stop(0%, rgba(251,224,137,1)), color-stop(100%, rgba(245,137,130,1))) !important;
+            background: -webkit-linear-gradient(-45deg, rgba(251,224,137,1) 0%, rgba(245,137,130,1) 100%) !important;
+            background: -o-linear-gradient(-45deg, rgba(251,224,137,1) 0%, rgba(245,137,130,1) 100%) !important;
+            background: -ms-linear-gradient(-45deg, rgba(251,224,137,1) 0%, rgba(245,137,130,1) 100%) !important;
+            background: linear-gradient(135deg, rgba(251,224,137,1) 0%, rgba(245,137,130,1) 100%) !important;
+            filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fbe089', endColorstr='#f58982', GradientType=1 ) !important;
+            color: #0e0c0d !important;
+
+        }
+    }
+    .coloSade2 {
+        a {
+
+            background: rgba(25,229,219,1);
+            background: -moz-linear-gradient(-45deg, rgba(25,229,219,1) 0%, rgba(94,124,234,1) 100%) !important;
+            background: -webkit-gradient(left top, right bottom, color-stop(0%, rgba(25,229,219,1)), color-stop(100%, rgba(94,124,234,1))) !important;
+            background: -webkit-linear-gradient(-45deg, rgba(25,229,219,1) 0%, rgba(94,124,234,1) 100%) !important;
+            background: -o-linear-gradient(-45deg, rgba(25,229,219,1) 0%, rgba(94,124,234,1) 100%) !important;
+            background: -ms-linear-gradient(-45deg, rgba(25,229,219,1) 0%, rgba(94,124,234,1) 100%) !important;
+            background: linear-gradient(135deg, rgba(25,229,219,1) 0%, rgba(94,124,234,1) 100%) !important;
+            filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#19e5db', endColorstr='#5e7cea', GradientType=1 )  !important;
+
+            color: #0e0c0d  !important; 
+        }
+    }
+    .coloSade3 {
+        a {
+
+            background: rgba(255,117,119,1);
+            background: -moz-linear-gradient(-45deg, rgba(255,117,119,1) 0%, rgba(246,80,163,1) 100%) !important;
+            background: -webkit-gradient(left top, right bottom, color-stop(0%, rgba(255,117,119,1)), color-stop(100%, rgba(246,80,163,1))) !important;
+            background: -webkit-linear-gradient(-45deg, rgba(255,117,119,1) 0%, rgba(246,80,163,1) 100%) !important;
+            background: -o-linear-gradient(-45deg, rgba(255,117,119,1) 0%, rgba(246,80,163,1) 100%) !important;
+            background: -ms-linear-gradient(-45deg, rgba(255,117,119,1) 0%, rgba(246,80,163,1) 100%) !important;
+            background: linear-gradient(135deg, rgba(255,117,119,1) 0%, rgba(246,80,163,1) 100%) !important;
+            filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ff7577', endColorstr='#f650a3', GradientType=1 ) !important;
+
+            color: #0e0c0d !important;
+        }
+    }
+    .coloSade4 {
+        a {
+
+            background: rgba(67,228,153,1) !important;
+            background: -moz-linear-gradient(-45deg, rgba(67,228,153,1) 0%, rgba(60,179,183,1) 100%) !important;
+            background: -webkit-gradient(left top, right bottom, color-stop(0%, rgba(67,228,153,1)), color-stop(100%, rgba(60,179,183,1))) !important;
+            background: -webkit-linear-gradient(-45deg, rgba(67,228,153,1) 0%, rgba(60,179,183,1) 100%) !important;
+            background: -o-linear-gradient(-45deg, rgba(67,228,153,1) 0%, rgba(60,179,183,1) 100%) !important;
+            background: -ms-linear-gradient(-45deg, rgba(67,228,153,1) 0%, rgba(60,179,183,1) 100%) !important;
+            background: linear-gradient(135deg, rgba(67,228,153,1) 0%, rgba(60,179,183,1) 100%) !important;
+            filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#43e499', endColorstr='#3cb3b7', GradientType=1 ) !important;
+
+            color: #0e0c0d !important;
+        }
+    }
+    /* Color Shade Options for main screen end */
+    
+    .form__wrapper .form-group label a {
+        display: inline-block !important;
+        margin-left: 5px  !important;   
+        font-size: 14px  !important;
+        color: #ccc !important;
+        cursor: default;
+    }
+    .form__wrapper .form-group label a i {
+        color: $red;
+    }
+    .form__wrapper .form-group label {
+        cursor: default !important;
+    }
+    .form__wrapper .form-group .chosen-container-single .chosen-single span {
+        font-weight: bold !important;
+    }
+    .withbackground__logins h1 {
+        margin-top: 10px !important;
+    }

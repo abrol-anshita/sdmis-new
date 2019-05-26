@@ -23,10 +23,10 @@
     -moz-user-select: none;
     -ms-user-select: none;
     user-select: none;
-    font-family: $montserratlight;
+    font-family: $montserrat_light;
     border: 2px solid rgba($black,0.3);
     position: relative;
-    @include border-radius(2px);
+    @include border-radius(0px);
     @include box-shadow(none);
     @include transition(all 0.3s);
     &.active.focus {
@@ -54,8 +54,7 @@
     }
     &.small {
         @include text-md($font-multiplier: 0.86);
-        @include padding(6px 20px);
-        line-height: 1.5;
+        @include padding(6px 25px);
     }
     &.medium {
         @include text-md($font-multiplier: 0.86);
@@ -73,7 +72,7 @@
         border:1px solid rgba(172,179,190,1);
         background: $white repeat scroll 0 0 transparent;
         &:hover, &:focus, &.focus, &.disabled, &[disabled] {
-            border:1px solid $themeActive;
+            border:1px solid $blue;
             background: $white repeat scroll 0 0 transparent;
         }
     }
@@ -86,7 +85,7 @@
         padding: 0;
         width: 24px;
         height: 24px;
-        border-radius:0;
+        @include border-radius(0);
         border:0px solid rgba(0,0,0,0);
         background: none repeat scroll 0 0 transparent;
     }
@@ -112,10 +111,28 @@
         width: 100%;
         display: block;
     }
+    &-theme {
+        border-radius: 5px;
+        color: $white;
+        font-size: 16px;
+        font-family: $montserrat_semibold !important; 
+        padding: 12px 22px; 
+        font-weight: 600;
+        border: 0;
+    }
+ &-orange {
+        background: $orange;
+        color: $white; 
+        
+        &:hover, &:focus, &.active {
+            background: $orange !important;
+            color: $white !important;  
+        }
+    }
     /* multiple buttons in a line */
     &-group {
         > .button {
-            margin-left: 0px;
+            margin-left: 0px; 
             + .button {
                 margin-left: 15px;
             }
@@ -182,52 +199,26 @@
     /* Button ? Blue */
     &.blue {
         color: $white;
-        border-color: $themeActive;
-        background: none repeat scroll 0 0 $themeActive;
+        border-color: $blue;
+        background: none repeat scroll 0 0 $blue;
         &:hover, &:focus, &.focus, &.disabled, &[disabled], &.button-selected {
-            color: $themeActive;
-            border-color: $themeActive;
+            color: $blue;
+            border-color: $blue;
             background: none repeat scroll 0 0 $transparent;
         }
         &.bordered {
-            color: $themeActive;
-            border-color: $themeActive;
+            color: $blue;
+            border-color: $blue;
             background: none repeat scroll 0 0 transparent;
             &:hover, &:focus, &.focus, &.disabled, &[disabled], &.button-selected {
-                color: $themeActive;
-                border-color: $themeActive;
+                color: $blue;
+                border-color: $blue;
                 background: none repeat scroll 0 0 $transparent;
             }
             &:hover, &:focus, &.focus, &.disabled, &[disabled], &.button-selected {
                 color: $white;
-                border-color: $themeActive;
-                background: none repeat scroll 0 0 $themeActive;
-            }
-        }
-    }
-    /* Button ? Orange */
-    &.peach {
-        color: $white;
-        border-color: $themePeach2;
-        background: none repeat scroll 0 0 $themePeach2;
-        &:hover, &:focus, &.focus, &.disabled, &[disabled], &.button-selected {
-            color: $themePeach2;
-            border-color: $themePeach2;
-            background: none repeat scroll 0 0 $transparent;
-        }
-        &.bordered {
-            color: $themePeach2;
-            border-color: $themePeach2;
-            background: none repeat scroll 0 0 transparent;
-            &:hover, &:focus, &.focus, &.disabled, &[disabled], &.button-selected {
-                color: $themePeach2;
-                border-color: $themePeach2;
-                background: none repeat scroll 0 0 $transparent;
-            }
-            &:hover, &:focus, &.focus, &.disabled, &[disabled], &.button-selected {
-                color: $white;
-                border-color: $themePeach2;
-                background: none repeat scroll 0 0 $themePeach2;
+                border-color: $blue;
+                background: none repeat scroll 0 0 $blue;
             }
         }
     }
@@ -246,8 +237,8 @@
             border-color: $white;
             background: none repeat scroll 0 0 transparent;
             &:hover, &:focus, &.focus, &.disabled, &[disabled], &.button-selected {
-                color: $themeActive;
-                border-color: $themeActive;
+                color: $blue;
+                border-color: $blue;
                 background: none repeat scroll 0 0 $transparent;
             }
             &:hover, &:focus, &.focus, &.disabled, &[disabled], &.button-selected {
@@ -283,32 +274,6 @@
             }
         }
     }
-    /* Button ? Purple */
-    &.purple {
-        color: $white;
-        border-color: $purple;
-        background: none repeat scroll 0 0 $purple;
-        &:hover, &:focus, &.focus, &.disabled, &[disabled], &.button-selected {
-            color: $purple;
-            border-color: $purple;
-            background: none repeat scroll 0 0 $transparent;
-        }
-        &.bordered {
-            color: $purple;
-            border-color: $purple;
-            background: none repeat scroll 0 0 transparent;
-            &:hover, &:focus, &.focus, &.disabled, &[disabled], &.button-selected {
-                color: $purple;
-                border-color: $purple;
-                background: none repeat scroll 0 0 transparent;
-            }
-            &:hover, &:focus, &.focus, &.disabled, &[disabled], &.button-selected {
-                color: $white;
-                border-color: $purple;
-                background: none repeat scroll 0 0 $purple;
-            }
-        }
-    }
     /* Button ? Black */
     &.black {
         color: $white;
@@ -335,55 +300,29 @@
             }
         }
     }
-    /* Button ? Yellow */
-    &.yellow {
-        color: $white;
-        border-color: $yellow;
-        background: none repeat scroll 0 0 $yellow;
-        &:hover, &:focus, &.focus, &.disabled, &[disabled], &.button-selected {
-            color: $yellow;
-            border-color: $yellow;
-            background: none repeat scroll 0 0 $transparent;
-        }
-        &.bordered {
-            color: $yellow;
-            border-color: $yellow;
-            background: none repeat scroll 0 0 $transparent;
-            &:hover, &:focus, &.focus, &.disabled, &[disabled], &.button-selected {
-                color: $yellow;
-                border-color: $yellow;
-                background: none repeat scroll 0 0 $transparent;
-            }
-            &:hover, &:focus, &.focus, &.disabled, &[disabled], &.button-selected {
-                color: $white;
-                border-color: $yellow;
-                background: none repeat scroll 0 0 $yellow;
-            }
-        }
-    }
     /* Button ? Red */
     &.red {
         color: $white;
-        border-color: $error;
-        background: none repeat scroll 0 0 $error;
+        border-color: $red;
+        background: none repeat scroll 0 0 $red;
         &:hover, &:focus, &.focus, &.disabled, &[disabled], &.button-selected {
-            color: $error;
-            border-color: $error;
+            color: $red;
+            border-color: $red;
             background: none repeat scroll 0 0 $transparent;
         }
         &.bordered {
-            color: $error;
-            border-color: $error;
+            color: $red;
+            border-color: $red;
             background: none repeat scroll 0 0 transparent;
             &:hover, &:focus, &.focus, &.disabled, &[disabled], &.button-selected {
-                color: $error;
-                border-color: $error;
+                color: $red;
+                border-color: $red;
                 background: none repeat scroll 0 0 transparent;
             }
             &:hover, &:focus, &.focus, &.disabled, &[disabled], &.button-selected {
                 color: $white;
-                border-color: $error;
-                background: none repeat scroll 0 0 $error;
+                border-color: $red;
+                background: none repeat scroll 0 0 $red;
             }
         }
     }
@@ -395,6 +334,25 @@
         &.right-icon {
             margin-right: 0px;
             margin-left: 10px;
+        }
+    }
+    &-form {
+        min-width: 170px; 
+        background: $grey2;
+        border: 1px solid $grey;
+        font-size: 15px; 
+        
+        &-submit {
+            background: $orange2;
+            border-color: darken($orange2, 3%); 
+        }
+        &-cancel {
+            background: $red;
+            border-color: darken($red, 3%);  
+        }
+        
+        &:hover {
+            color: $white !important; 
         }
     }
 }
@@ -409,9 +367,9 @@ fieldset[disabled] .button {
 
 /* Text Button ? Blue */
 a.link-blue {
-    color: $themeActive;
+    color: $blue;
     &:hover, &:focus, &.focus, &.disabled, &[disabled] {
-        color: $themeActive;
+        color: $blue;
     }
     .fa {
         padding-right:6px;
@@ -427,18 +385,9 @@ a.link-white {
     }
 }
 a.link-red {
-    color: $error;
+    color: $red;
     &:hover, &:focus, &.focus, &.disabled, &[disabled] {
-        color: $error;
-    }
-    .fa {
-        padding-right:6px;
-    }
-}
-a.link-purple {
-    color: $purple;
-    &:hover, &:focus, &.focus, &.disabled, &[disabled] {
-        color: $purple;
+        color: $red;
     }
     .fa {
         padding-right:6px;
@@ -457,15 +406,6 @@ a.link-black {
     color: $black;
     &:hover, &:focus, &.focus, &.disabled, &[disabled] {
         color: $black;
-    }
-    .fa {
-        padding-right:6px;
-    }
-}
-a.link-greyish {
-    color: $greyish;
-    &:hover, &:focus, &.focus, &.disabled, &[disabled] {
-        color: $greyish;
     }
     .fa {
         padding-right:6px;
