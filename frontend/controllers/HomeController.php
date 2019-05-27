@@ -406,7 +406,8 @@ class HomeController extends AppController
             $existingLearnerSubjects = ExistingStudent::getValidSubjects($studentModel->enrollment_no);
         }
         $studentSubjects = StudentSubject::getStudentSubject($studentId, [
-            'notResultBlocked' => true
+            'notResultBlocked' => true,
+            'notToc' => true
         ]);
         $examSubjects = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
         $examFeeStatusPaid = StudentFee::checkStudentFeeStatus([
