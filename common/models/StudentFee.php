@@ -78,6 +78,10 @@ class StudentFee extends BaseStudentFee
         if (isset($params['payStatus'])) {
             $modelAQ->andWhere($tableName . '.status =:payStatus', [':payStatus' => $params['payStatus']]);
         }
+        
+        if (isset($params['createdOn'])) {
+            $modelAQ->andWhere(['>=', $tableName . '.created_on', $params['createdOn']]);
+        }
 
 //        echo $modelAQ->createCommand()->rawSql; die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
@@ -1029,14 +1033,16 @@ class StudentFee extends BaseStudentFee
         return $list;
     }
 
-    public static function getStudentExamFeeByStudentId($studentId)
+    public static function getStudentExamFeeByStudentId($studentId, $params = [])
     {
         $list = [];
-        $studentFeeModels = self::findByStudentId($studentId, [
-                    'module' => self::MODULE_EXAM_FEE,
-                    'payStatus' => self::STATUS_PAID,
-                    'resultCount' => ModelCache::RETURN_ALL,
-        ]);
+        $queryParams = [
+            'module' => self::MODULE_EXAM_FEE,
+            'payStatus' => self::STATUS_PAID,
+            'resultCount' => ModelCache::RETURN_ALL,
+        ];
+        $queryParams = \yii\helpers\ArrayHelper::merge($queryParams, $params);
+        $studentFeeModels = self::findByStudentId($studentId, $queryParams);
         if (empty($studentFeeModels)) {
             return $list;
         }
