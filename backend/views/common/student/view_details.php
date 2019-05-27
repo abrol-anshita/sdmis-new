@@ -43,6 +43,7 @@ $this->registerJs('CommonStudentController.docRequiredAdmission();');
 $this->registerJs('CommonStudentController.rejectAdmission();');
 $this->registerJs('CommonStudentController.createUpdate();');
 $this->registerJs('CommonStudentController.markToc();');
+$this->registerJs('CommonStudentController.markTocFee();');
 $this->registerJs('CropController.crop();');
 ?>
 <section class="widget__wrapper">
@@ -134,9 +135,17 @@ $this->registerJs('CropController.crop();');
             <?php if ($model->application_status !== common\models\Student::APPLICATION_STATUS_APPROVED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_REJECTED && $model->application_status !== \common\models\Student::APPLICATION_PERMANENTLY_REJECTED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED): ?>
                 <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
             <?php endif; ?>
-            <?php if (Yii::$app->user->hasTocManagerRole()): ?> 
+            <?php if ((Yii::$app->user->hasTocManagerRole()|| Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole())
+                        && $model->is_toc == 1 ):?>
+                     
                 <div class="action-btn" data-url="modules/toc-manager">
-                    <a href="javascript:void(0);" class="button yellow small pull-right markTOC" data-guid='<?= $model->guid ?>'> Mark TOC</a>
+                    <a href="javascript:void(0);" class="button yellow small pull-right has-margin-right-10 markTOC" data-guid='<?= $model->guid ?>'> Mark TOC</a>
+                </div>
+            <?php endif; ?>
+            <?php if ((Yii::$app->user->hasTocManagerRole()|| Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole())
+                    && $model->is_toc == 1 && $model->is_toc_fee_due == 0):?> 
+                <div class="action-btn" data-url="modules/toc-manager">
+                    <a href="javascript:void(0);" class="button green small pull-right has-margin-right-10 markTocFee" data-guid='<?= $model->guid ?>'> Mark TOC Late Fee</a>
                 </div>
             <?php endif; ?>
             <?php if (!\Yii::$app->user->hasStudyCenterRole() && !\Yii::$app->user->hasTocManagerRole() && !\Yii::$app->user->hasNodalCenterRole() && !\Yii::$app->user->hasStudentEserviceApproverRole()): ?>
@@ -308,6 +317,7 @@ $this->registerJs('CropController.crop();');
     </div>
 </section>
 <?=
+         
 $this->render('partials/_previous-subjects-modal.php', [
     'model' => $model
 ]);

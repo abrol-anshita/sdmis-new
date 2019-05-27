@@ -129,8 +129,12 @@ $this->title = 'Dashboard';
                                                 <?php if(StudentFee::checkShortFee($studentModel->id)): ?>
                                                     <li><a href="<?= Url::toRoute(['/registration/short-fee'])?>"><strong>Pay Short Fee<span class="new--highlighterV2">New</span></strong></a></li>
                                                 <?php endif; ?>
+                                                <?php if($studentModel->is_toc_fee_due == Student::TOC_FEE_DUE): ?>
+                                                    <li><a href="<?= Url::toRoute(['eservice/toc-late-fee?guid=416a13a1-641c-4640-8a56-e4ea6be0d5cf'])?>"><strong>Pay TOC Late Fee<span class="new--highlighterV2">New</span></strong></a></li>
+                                                <?php endif; ?>
                                                 <li><?= Student::getPaymentStatus($studentModel->pay_status) ?></li>
                                             </ul>
+                                            
                                             <?php if($studentModel->pay_status === 1): ?>
                                                 <a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/home/payment-history']); ?>" target="_blank"><span class="fa fa-download"></span>Payment History</a>
                                             <?php endif; ?>

@@ -463,6 +463,7 @@ var CommonStudentController = (function ($) {
         },
         markToc: function () {
             $('.markTOC').on('click', function (e) {
+                //alert("click");
                 e.preventDefault();
                 var elem = $(this);
                 var guid = $(elem).data('guid');
@@ -516,6 +517,47 @@ var CommonStudentController = (function ($) {
                 });
             });
         },
+        
+        markTocFee: function () {
+         $('.markTocFee').on('click', function (e) {
+             e.preventDefault();
+             var elem = $(this);
+             var guid = $(elem).data('guid');
+             if (typeof guid === 'undefined' || guid === '') {
+                 return;
+             }
+             var url = $(elem).closest('.action-btn').data('url');
+
+             if (typeof url === 'undefined' || url === '') {
+                 return;
+             }
+             $('#MarkTOCFeeModal').modal('show');
+
+             $('.markTocLateFee').off().on('click', function () {
+                 $.ajax({
+                     type: 'POST',
+                     url: baseHttpPath + '/' + url + '/mark-toc-fee',
+                     dataType: 'json',
+                     data: {studentGuid: guid, _csrf: yii.getCsrfToken()},
+                     success: function (data, textStatus, jqXHR) {
+                         if (data.success == "1") {
+                             window.location = window.location;
+                         }
+                     },
+                     error: function (jqXHR, textStatus, errorThrown) {
+                         $().General_ShowErrorMessage({message: jqXHR.responseText});
+                     },
+                     beforeSend: function (jqXHR, settings) {
+                         $().showScreenLoader();
+                     },
+                     complete: function (jqXHR, textStatus) {
+                         $().hideScreenLoader();
+                     }
+                 });
+             });
+         });
+     },
+        
         bulkConfirmAdmission: function (students, type, isMakerRole) {
             bootbox.confirm({
                 title: "Confirm",

@@ -25,18 +25,29 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
             <div class="is__accordion">
                 <div id="accordion">
                      <div class="card">
-                        <div class="card-header is__accordion__header" id="headingThree">
+                        <div class="card-header is__accordion__header" id="headingTwo">
                             <h5 class="mb-0">
-                                <button class="btn btn-link" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" aria-controls="collapseThree">
+                                <button class="btn btn-link" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo">
                                     <span class="is__accordion__header--icon"><i class="fa fa-plus"></i></span>
-                                    <span class="is__accordion__header--title">Choose Subject to Pay TOC Late Fee</span>
+                                    <span class="is__accordion__header--title">TOC Subjects</span>
                                 </button>
                             </h5>
                         </div>
 
-                        <div id="collapseThree" class="collapse show" aria-labelledby="headingThree" data-parent="#accordion">
+                        <div id="collapseTwo" class="collapse show" aria-labelledby="headingTwo" data-parent="#accordion">
                             <div class="card-body">
                                 <div class="is__form white--bg">
+                                    <div class="data--table">
+                                        <table class="table table-bordered table-responsive"> 
+                                            <tbody>
+                                               <?php foreach ($tocSubjects as $subject): ?>
+                                                    <tr>
+                                                        <td><?= $subject; ?></td> 
+                                                    </tr>
+                                                <?php endforeach; ?>
+                                            </tbody>
+                                        </table>
+                                    </div>
                                     <div class="row">
                                         <?php $i = 1; ?>
                                         <?=
@@ -45,20 +56,47 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
                                             'class' => 'c9n-ippt',]);
                                         ?>
                                      
-                                        <div class="col-12 col-md-4">
-                                            <div class="form-group">
-                                                <div class="chsn-noSearch">
-                                                    <?=
-                                                      $form->field($model, 'previous_subject', [
-                                                        'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList($tocSubjects, ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select TOC Subject'])
-                                                    ->label('<span class="is__form__label--title">TOC Subject</span>');
-                                                    ?>
-                                                </div>
-                                            </div>
-                                        </div>
                                     </div>	 
+                                </div>
+                            </div>
+                        </div>
+                         <div class="card-header is__accordion__header" id="headingThree">
+                            <h5 class="mb-0">
+                                <button class="btn btn-link" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" aria-controls="collapseThree">
+                                    <span class="is__accordion__header--icon"><i class="fa fa-plus"></i></span>
+                                    <span class="is__accordion__header--title">Fee Details</span>
+                                </button>
+                            </h5>
+                        </div>
+
+                        <div id="collapseThree" class="collapse show" aria-labelledby="headingThree" data-parent="#accordion">
+                            <div class="card-body">
+                                <div class="is__form white--bg">
+                                    <div class="data--table">
+                                        <table class="table table-bordered table-responsive"> 
+                                            <tbody>
+                                               <?php foreach ($eserviceFees as $key => $fee):
+                                                  // print_r($eserviceFees);exit;
+                                                   if($key == 'eservice_fee'): 
+                                                   ?>
+                                                    <tr>
+                                                        <td>No of Subjects</td>
+                                                        <td><?= $fee['noOfUnits']?></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Fee Per Subject</td>
+                                                        <td><?= $fee['unitRate']?></td>
+                                                    </tr>
+                                                     <?php endif; ?>
+                                                    <?php if($key == 'totalFees'):?> 
+                                                     <tr>
+                                                        <td>Total Fee</td>
+                                                        <td><?= $fee ;?></td>
+                                                    </tr>
+                                                <?php endif;endforeach; ?>
+                                            </tbody>
+                                        </table>
+                                    </div>
                                 </div>
                             </div>
                         </div>
