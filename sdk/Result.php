@@ -34,10 +34,10 @@ class Result extends \sdk\base\Result
      * @param array $params
      * @return array
      */
-    public function get($params = [], $throwExceptionIfNotFound = true)
+    public function get($enrollment, $params = [], $throwExceptionIfNotFound = true)
     {
 
-        $result = parent::get($params);
+        $result = parent::get(\yii\helpers\ArrayHelper::merge(['enrollment' => $enrollment], $params));
 
         if (isset($result['id']) && $result['id'] > 0) {
             return $this->buildArray($result);
