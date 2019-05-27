@@ -900,7 +900,7 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/report/student-reports/rc-wise-students']),
                         'name' => 'Regional Centre wise number of students',
-                        'target' => '_blank',
+//                        'target' => '_blank',
                     ],
                     
                 ]

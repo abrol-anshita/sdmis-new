@@ -1,10 +1,10 @@
-<?php
+<?php //
 
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\data\Pagination;
 
-$this->title = 'Regional Centre And Study Center Wise';
+$this->title = 'Regional Center And Study Center Wise';
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -29,6 +29,7 @@ $this->title = 'Regional Centre And Study Center Wise';
                                 <?=
                                 $this->render('partials/_search-form.php', [
                                     'model' => $model,
+                                    'target' => 'regional-center-wise',
                                     'export' => '/report/student-reports/regional-center-wise-export'])
                                 ?>
                             </div><div class="table-responsive scrolling">

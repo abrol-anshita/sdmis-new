@@ -31,7 +31,7 @@ class StudentReportsController extends \backend\controllers\AdminController
         if (!empty($this->regionalCode)) {
             $model->regional_code = $this->regionalCode;
         }
-        $dataProvider = $model->searchAdmissionCourseWise(Yii::$app->request->queryParams);
+        $dataProvider = $model->searchRegionalCenterWise(Yii::$app->request->queryParams);
          
         return $this->render('regional-center-wise', [
                     'model' => $model,
@@ -51,7 +51,7 @@ class StudentReportsController extends \backend\controllers\AdminController
             $model->regional_code = $this->regionalCode;
         }
           
-            $studentData = $model->searchAdmissionCourseWise(1);
+            $studentData = $model->searchRegionalCenterWise(1);
             $filename = "RegionalCenter" . time() . '.csv';
             $headerFields = [
                 0=>'Regional',
@@ -59,16 +59,7 @@ class StudentReportsController extends \backend\controllers\AdminController
                 2=>'Secondary',
                 3=>'SeniorSecondary',
                 4=>'TotalCount'
-//                2 => 'StateName',
-//                3 => 'DistrictName',
-//                4 => 'ReligionName',
-//                5 => 'SocialName',
-//                6=> 'DisabilityName',
-         
-//                8=>'SubjectName',
-               
-                
-                
+
             ];
 
             $output = "";
@@ -87,10 +78,7 @@ class StudentReportsController extends \backend\controllers\AdminController
                     $output .= '"' . $student['secondary'] . '",';
                     $output .= '"' . $student['seniorSecondary'] . '",';
                     $output .= '"' . $student['totalCount'] . '",';
-                   
-                   
-                   
-                   
+                
                     $output .= "\r\n";
                 }
             }
@@ -104,6 +92,71 @@ class StudentReportsController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
-    
-    
+     public function actionRcWiseStudents()
+    {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
+        $model = new \common\models\report\StudentReports;
+        if (!empty($this->regionalCode)) {
+            $model->regional_code = $this->regionalCode;
+        }
+        $dataProvider = $model->searchRcWiseStudents(Yii::$app->request->queryParams);
+         
+        return $this->render('rc-wise-students', [
+                    'model' => $model,
+                    'reports' => $dataProvider,
+            'pagination'=>$model->pagination
+         
+        ]);
+          
+    }
+    public function actionRcWiseStudentsExport() 
+    {
+        try 
+        {
+             $model = new \common\models\report\StudentReports;
+           
+             if (!empty($this->regionalCode)) {
+            $model->regional_code = $this->regionalCode;
+        }
+          
+            $studentData = $model->searchRcWiseStudents(1);
+            $filename = "RegionalCenter" . time() . '.csv';
+            $headerFields = [
+                0=>'Regional',
+                1=>'Secondary',
+                2=>'SeniorSecondary',
+                3=>'TotalCount'
+
+            ];
+
+            $output = "";
+            for ($f = 0; $f < count($headerFields); $f++) 
+            {
+                $output .= '"' . $headerFields[$f] . '",';
+            }
+
+            $output .= "\r\n";
+
+            if (!empty($studentData)) {
+                foreach ($studentData as $student) 
+                {
+                    $output .= '"' . $student['regional'] . '",';
+                    $output .= '"' . $student['secondary'] . '",';
+                    $output .= '"' . $student['seniorSecondary'] . '",';
+                    $output .= '"' . $student['totalCount'] . '",';
+                
+                    $output .= "\r\n";
+                }
+            }
+            
+            $response = Yii::$app->getResponse();
+            $response->setDownloadHeaders($filename);
+            $response->content = $output;
+        }
+        catch (Exception $ex) 
+        {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
 }

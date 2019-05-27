@@ -1,5 +1,4 @@
-<?php
-
+<?php 
 use yii\bootstrap\ActiveForm;
 use yii\helpers\Url;
 
@@ -138,7 +137,9 @@ $form = \yii\bootstrap\ActiveForm::begin([
         <li class="action-button">
             <input type="submit" class="button blue small exportStudent" value="Export" formaction="<?= Url::to([$export]); ?>">
         </li>
-
+        <li class="action-button">
+            <?= \yii\helpers\Html::a('Reset', $target, ['class' => 'button blue small resetForm', 'type' => 'reset']) ?>
+        </li>
 
     </ul>
 </div>
