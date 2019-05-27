@@ -19,8 +19,8 @@ class TocLateFee extends Model
     public function rules()
     {
         return [
-            [['previous_subject'], 'integer'],
-            [['previous_subject'], 'required'],
+            //[['previous_subject'], 'integer'],
+            //[['previous_subject'], 'required'],
             
         ];
     }

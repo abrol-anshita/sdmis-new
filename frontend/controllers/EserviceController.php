@@ -1902,7 +1902,7 @@ class EserviceController extends AppController
     }
     
     public function actionTocLateFee($guid){
-//        $params['studentFeeId'] = 718518;
+//        $params['studentFeeId'] = 718521;
 //       $params['studentId'] = 564081;
 //
 //       \common\models\StudentEservice::processAfterEServicePayment($params);exit;
@@ -1918,38 +1918,31 @@ class EserviceController extends AppController
                                     'joinWithSubject' => 'innerJoin'));
         
         $tocSubjects = [];
+        $tocString = '';
         if ($tocAppliedSubjects !== NULL) {
             foreach ($tocAppliedSubjects as $value) {
                 $tocSubjects[$value['subject_code']] = $value['name']. '-'. $value['subject_code'];
+                $tocString = $tocString .", ". $value['name']. '-'. $value['subject_code'];
             }
         }
-        
+        $tocString = trim($tocString, ", ");
         $student = \common\models\Student::findById(Yii::$app->student->identity->id);
-
+        $noOfUnits = count($tocSubjects);
+        $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+       
         if (empty($student)) {
             throw new \components\exceptions\AppException('No student found with the given details !!', 404);
         }
-        
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             $postParams = Yii::$app->request->post();
             if ($model->validate()) {
-                $previousSubjectCode = $postParams['TocLateFee']['previous_subject'];
-
                 $eserviceId = Eservice::TOC_LATE_FEE;
                 if (empty($postParams['paymentMethod'])) {
                     $this->setErrorMessage('Before payment please select a payment method.');
                     return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-toc?guid='.$guid]));
                 }
-
-                if (empty($previousSubjectCode) || $previousSubjectCode == '') {
-                    $this->setErrorMessage('Please choose TOC Subject');
-                    return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-toc?guid='.$guid]));
-                }
-               
-                $noOfUnits = 1;
-                $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
-
+                
                 // Save Student Fee & Student Fee Detail
                 $feesData = array();
                 $feesData['totalFees'] = $eserviceFees['totalFees'];
@@ -1959,7 +1952,7 @@ class EserviceController extends AppController
                 $arr = array();
                 $arr['eservice_id'] = $eserviceId;
                 $arr['student_id'] = $this->studentId;
-                $arr['updated_details'] = $previousSubjectCode;
+                $arr['updated_details'] = $tocString;
                 $studentEservices[] = $arr;
 
                 $feesData['otherDetails'] = json_encode($studentEservices);
@@ -1983,7 +1976,8 @@ class EserviceController extends AppController
                     'tocSubjects' => $tocSubjects,
                     'model' => $model,
                     'student' => $student,
-                    'mobile_no' => $mobileNo
+                    'mobile_no' => $mobileNo,
+                    'eserviceFees' => $eserviceFees
         ]);
     }
 

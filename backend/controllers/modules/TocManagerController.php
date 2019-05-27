@@ -14,11 +14,13 @@ class TocManagerController extends StudentController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasTocManagerRole()) {
+         if (!Yii::$app->user->hasTocManagerRole() && !Yii::$app->user->hasAdminRole() 
+            && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasMakerRole() 
+            && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandMakerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
-        if(Yii::$app->user->hasTocManagerRole()){
+        if(Yii::$app->user->hasTocManagerRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() ){
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id); 
             if (isset($userConnectionModel)  && !empty($userConnectionModel)) {
                 if(empty($userConnectionModel['regional_code'])){
@@ -26,13 +28,8 @@ class TocManagerController extends StudentController
                 }
                 $this->regionalCode = $userConnectionModel['regional_code'];
             }
-//            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-//            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
-//                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-//            }
-//            $this->regionalCode = $userConnectionModel['regional_code'];
         }
-       
+
         return parent::beforeAction($action);
     }
     
@@ -43,10 +40,6 @@ class TocManagerController extends StudentController
     }
     
     public function actionMarkToc(){
-        
-        if (!Yii::$app->user->hasTocManagerRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }        
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
             $studentGuid = $postData['studentGuid'];
@@ -91,6 +84,24 @@ class TocManagerController extends StudentController
             }
             catch (\Exception $ex) {
                 $transaction->rollBack();
+                throw new \components\exceptions\AppException($ex->getMessage());
+            }
+            return \components\Helper::outputJsonResponse(['success' => 1]);
+        }
+    }
+    
+    public function actionMarkTocFee(){
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+            $studentGuid = $postData['studentGuid'];
+            $studentParams[ 'resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
+            try {
+                $student = \common\models\Student::findByGuid($studentGuid, $studentParams);
+                $student->is_toc_fee_due = \common\models\Student::TOC_FEE_DUE;
+                $student->modified_by = Yii::$app->user->id;
+                $student->save();
+            }
+            catch (\Exception $ex) {
                 throw new \components\exceptions\AppException($ex->getMessage());
             }
             return \components\Helper::outputJsonResponse(['success' => 1]);
