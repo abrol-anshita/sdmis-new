@@ -1377,6 +1377,7 @@ class Student extends BaseStudent implements IdentityInterface
                 }
                 $number = (int) substr($newReferenceNo, -5);
                 $number += 1;
+                $number = sprintf("%05s", $number);
                 $newReferenceNo = "$buildStr$number";
             }
             $studentModel->reference_no = $newReferenceNo;
