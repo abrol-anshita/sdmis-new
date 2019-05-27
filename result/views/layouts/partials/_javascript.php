@@ -11,6 +11,10 @@
 
 <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath']?>/dist/js/app.js"></script>
 <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath']?>/dev/js/result.js"></script>
+<script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath']?>/dev/js/yii.activeForm.js"></script>
+<script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath']?>/dev/js/yii.gridView.js"></script>
+<script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath']?>/dev/js/yii.js"></script>
+<script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath']?>/dev/js/yii.validation.js"></script>
 <?php endif;?>
 <script type="text/javascript">
     var baseHttpPath = '<?= \yii\helpers\Url::base(\Yii::$app->params['httpProtocol']) ?>';

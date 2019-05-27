@@ -1,0 +1,204 @@
+<?php
+
+use yii\helpers\Html;
+use yii\bootstrap\ActiveForm;
+
+$photo = \result\models\SearchModel::getPhoto($result['enrollment_no']);
+?>
+<style>
+    img.icone {
+        width: 122px;
+        height: 157px;
+        overflow: hidden;
+    }
+</style>
+<div class="col-md-10 col-xs-12 col-centered">
+    <div style="width:710px; padding:10px; background: #ffffff;  margin:auto; margin-top:5mm; border:1px #000 solid; " id="exam-wrapper__container" data-rollnumber="<?= $result['enrollment_no'] ?>">
+        <table style="width:100%" width="100%" cellspacing="0" cellpadding="0">
+            <tbody>
+                <tr>
+                    <td width="100%" valign="top" align="left">
+                        <table style="width:100%;" cellspacing="0" cellpadding="0">
+                            <tbody>
+                                <tr>
+                                    <td style="width:20%;" valign="middle" align="left"></td>
+                                    <td style="width:80%;" valign="middle" align="left"><img src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/images/logo.png" style="margin-left:10mm;" align="middle"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding-top:15px; padding-bottom:22px;" width="100%" valign="top" align="left">
+                        <table style="width:100%;" cellspacing="0" cellpadding="0">
+                            <tbody><tr>
+                                    <td style="width:100%; text-align:center; color:#ffffff; font-size:11pt; padding: 10px 0px; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle">Result Heading</td>
+
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <table style="width:100%;" cellspacing="0" cellpadding="0">
+                            <tbody>
+                                <tr>
+                                    <td style="width:55%; float: left; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left"><table width="100%" cellspacing="0" cellpadding="0" border="0">
+                                            <tbody>
+                                                <tr>
+                                                    <td style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;" valign="top">Enrolment No</td>
+                                                    <td style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;" valign="top" align="left"> :</td>
+                                                    <td style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; font-weight:bold;" valign="top"><?= Html::encode($result['enrollment_no']) ?></td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="3" valign="top"><div style="height:3mm"></div></td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;" valign="top">Course</td>
+                                                    <td style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;" valign="top" align="left"> :</td>
+                                                    <td style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; font-weight:bold;" valign="top"><?php
+                                                        $code = $result['enrollment_no'][0] . '' . $result['enrollment_no'][1];
+                                                        if ($code == '92' || $code == '93') {
+                                                            echo $result['enrollment_no'][6] == 3 ? 'Senior Secondary' : 'Secondary';
+                                                        }
+                                                        else {
+                                                            echo $result['enrollment_no'][8] == 3 ? 'Senior Secondary' : 'Secondary';
+                                                        }
+                                                        ?></td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="3" valign="top"><div style="height:3mm"></div></td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;" valign="top">Candidate Name</td>
+                                                    <td style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;" valign="top" align="left"> :</td>
+                                                    <td style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;" valign="top"><?= Html::encode($result['student_name']) ?></td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="3" valign="top"><div style="height:3mm"></div></td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;" valign="top">DOB</td>
+                                                    <td style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;" valign="top" align="left"> :</td>
+                                                    <?php
+                                                    $code = $result['enrollment_no'][0] . '' . $result['enrollment_no'][1];
+                                                    if ($code == '92' || $code == '93') {
+                                                        if ($result['enrollment_no'][6] !== 3 && !empty($result['date_of_birth'])) {
+                                                            $date = \DateTime::createFromFormat('d/m/Y', $result['date_of_birth']);
+                                                            ?>
+                                                            <td style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;" valign="top"><?= !empty($date) ? $date->format("d-m-Y") : $result['date_of_birth'] ?></td> 
+                                                            <?php
+                                                        }
+                                                    }
+                                                    else {
+                                                        if ($result['enrollment_no'][8] !== 3 && !empty($result['date_of_birth'])) {
+                                                            ?>
+                                                            <td style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;" valign="top"><?= $result['date_of_birth']?></td> 
+
+                                                            <?php
+                                                        }
+                                                    }
+                                                    ?>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="3" valign="top"><div style="height:3mm"></div></td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;" valign="top">Mother's Name</td>
+                                                    <td style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;" valign="top" align="left"> :</td>
+                                                    <td style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;" valign="top"><?= ucwords($result['mother_name']) ?></td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="3" valign="top"><div style="height:3mm"></div></td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;" valign="top">Father's Name</td>
+                                                    <td style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;" valign="top" align="left"> :</td>
+                                                    <td style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;" valign="top"><?= ucwords($result['father_name']) ?></td>
+                                                </tr>
+
+                                                <tr>
+                                                    <td colspan="3" valign="top"><div style="height:3mm"></div></td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;" valign="top">Examination Year</td>
+                                                    <td style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;" valign="top" align="left"> :</td>
+                                                    <td style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;" valign="top">2333</td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="3" valign="top"><div style="height:3mm"></div></td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;" valign="top">Examination Month/ Block </td>
+                                                    <td style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;" valign="top" align="left"> :</td>
+                                                    <td style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;" valign="top">
+                                                        
+                                                      
+                                                    </td>
+                                                </tr> 
+                                            </tbody>
+                                        </table>
+                                    </td> 
+                                    <td style="width:18%; float: right; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; color:#000;" valign="top" align="center">
+                                        <table width="100%" cellspacing="0" cellpadding="0" border="0">
+                                            <tbody>
+                                                <tr>
+                                                    <td style="text-align:center;" width="100%" align="center">
+                                                        <img src="<?= $photo; ?>" class="icone"></td>
+                                                </tr> 
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding-top:5mm; padding-bottom:4mm">
+                        <table style="width:100%;  border: solid 0.264583333mm #000000;" cellspacing="0">
+                            <tbody>
+
+                                <tr> 
+                                    <td style="width:20%; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold; text-align:left;">Subject Code</td>
+                                    <td style="width:40%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold; text-align:left;">Subject Name</td>
+                                    <td style="width:8%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold; text-align:left;">Theory</td>
+                                    <td style="width:8%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold; text-align:left;">Practical</td>
+                                    <td style="width:8%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold; text-align:left;">TMA</td>
+                                    <td style="width:8%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold; text-align:left;">Total</td>
+                                    <td style="width:8%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold; text-align:left;">Result</td>
+                                </tr>
+                                <?php foreach ($resultSubjects as $subject): ?>
+
+                                    <tr> 
+                                        <td style="width:20%; font-size:9pt; border-top: solid 0.264583333mm #000000;  padding:2mm; font-weight:bold; text-align:left;"><?= $subject['subject_code'] ?></td>
+                                        <td style="width:40%; border-top: solid 0.264583333mm #000000;  border-left: solid 0.264583333mm #000000; font-size:9pt; padding:2mm; font-weight:bold; text-align:left;" align="center"><?= $subject['subjectName'] ?></td>
+                                        <td style="width:8%; border-top: solid 0.264583333mm #000000;  border-left: solid 0.264583333mm #000000; font-size:9pt; padding:2mm; font-weight:bold; text-align:right;" align="right"><?= $subject['theory_marks'] ?></td>
+                                        <td style="width:8%; border-top: solid 0.264583333mm #000000;  border-left: solid 0.264583333mm #000000; font-size:9pt; padding:2mm; font-weight:bold; text-align:right;" align="right"><?= $subject['practical_marks'] ?></td>
+                                        <td style="width:8%; border-top: solid 0.264583333mm #000000;  border-left: solid 0.264583333mm #000000; font-size:9pt; padding:2mm; font-weight:bold; text-align:right;" align="right"><?= $subject['tma_marks'] ?></td>
+                                        <td style="width:8%; border-top: solid 0.264583333mm #000000;  border-left: solid 0.264583333mm #000000; font-size:9pt; padding:2mm; font-weight:bold; text-align:right;" align="right"><?= $subject['total_marks'] ?></td>
+                                        <td style="width:8%; border-top: solid 0.264583333mm #000000;  border-left: solid 0.264583333mm #000000; font-size:9pt; padding:2mm; font-weight:bold; text-align:left;" align="center"><?= \result\models\ResultSubject::getResultOutcome($subject['is_result']) ?></td>
+                                    </tr>
+                                <?php endforeach; ?>
+                                <tr> 
+                                    <td colspan="7" style="width:20%; font-size:9pt; border-top: solid 0.264583333mm #000000; background: #efefef;  padding:2mm; font-weight:bold; text-align:center;">Result: <span><?= $result['final_result'] ?></span></td>
+                                </tr>
+                                <?php if (!empty($penaltyType) && !empty($penaltyType->name)): ?>
+                                    <tr> 
+                                        <td colspan="7" style="width:20%; font-size:9pt; border-top: solid 0.264583333mm #000000; background: #efefef;  padding:2mm; font-weight:bold; text-align:center;">Note: <span><?= !empty($penaltyType->name) ? $penaltyType->name : '' ?></span></td>
+                                    </tr>
+                                <?php endif; ?>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr> 
+            </tbody>
+        </table>
+
+
+    </div>
+    <div class="buttonSection hidden-print" style="width:100%; text-align:center;">
+        <a onclick="window.print();" href="javascript:;" class="print">Print</a>
+    </div>
+</div>

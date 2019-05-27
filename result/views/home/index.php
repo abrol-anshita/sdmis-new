@@ -1,67 +1,57 @@
 <?php
 
-use yii\helpers\Url;
-$this->title = 'Home';
-?>
+use yii\bootstrap\ActiveForm;
 
-<div class="result-wrapper">
+$this->title = 'Result';
+$this->registerJs('ResultController.createUpdate();')
+?>
+<div class="exam-wrapper">
     <div class="container">
-        <div class="row">
-            <div class="col-md-12 col-sm-12 col-xs-12 col-centered">
-                <div class="result-wrapper__container">
-                    <div class="result__tile tClr1 layoutOne">
-                        <div class="result__tile-top">
-                            <div class="result__tile-top-title">
-                                <h2>Public Examination <span>Result</span></h2>
-                                <p>Secondary and Senior Secondary</p>
-                            </div>
-                            <div class="result__tile-top-session">
-                                <span>Oct. - Nov.</span>
-                                <p>2018</p>
-                            </div>
-                        </div>
-                        <div class="result__tile-bottom">
-                            <span class="newHighlighterV2">New</span>
-                            <a href="<?= Url::toRoute(['/home/on-demand', 'type' => 2]) ?>" class="check-result">Check Result</a>
-                            <a href="<?= Url::toRoute(['/home/public-exam']) ?>" class="check-result">Check Result(RW Cases Only)</a>
-                            <a href="https://sdmis.nios.ac.in/registration/exam" class="recheck-re-evaluation" target="_blank">Exam Fee(RW Cases Only)</a>
-                            <!--<a href="<?php //echo Url::toRoute(['/home/rw-letter']) ?>" class="rw-cases">Letter for RW  Cases</a>-->
-                            <a href="https://sdmis.nios.ac.in/registration/tma" class="tma-fee" target="_blank">TMA Fee Submission</a>
-                        </div>
+        <div class="row result__form">
+            <div class="col-md-6 col-xs-10 col-centered">
+                <div class="exam-wrapper__container">
+                    <div class="exam-wrapper--heading">
+                        <span class="logo">
+                            <img src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/images/logo.png" alt="NIOS logo" class="img-responsive" />
+                        </span>
+                        ACADEMIC EXAMINATION RESULT
+
                     </div>
-                    <div class="result__tile tClr2 layoutOne">
-                        <div class="result__tile-top">
-                            <div class="result__tile-top-title">
-                                <h2>On-Demand Examination <span>Result</span></h2>
-                                <p>Secondary and Senior Secondary</p>
-                            </div>
-                            <div class="result__tile-top-session">
-                                <span><!-- blank --></span>
-                                <p>2018</p>
-                            </div>
+                    <div class="exam-wrapper__view">
+                        <div class="messages"></div>
+                        <?php
+                        $form = ActiveForm::begin([
+                                    'id' => 'resultSearchForm',
+                                    'enableAjaxValidation' => true,
+                                    'validationUrl' => yii\helpers\Url::toRoute(['home/validate']),
+                        ]);
+                        ?>
+                        <?=
+                                $form->field($model, 'roll_number')
+                                ->textInput(['maxlength' => TRUE, 'autofocus' => FALSE, 'autocomplete' => 'off'])
+                                ->label('Enrollment Number')
+                        ?>
+                        <p style="margin-bottom:10px;">Enter your 12 digit enrollment number to view the result</p>
+                        <?=
+                        $form->field($model, 'captcha', [
+                            'labelOptions' => ['class' => 'is__form__label fullwidth']
+                        ])->widget(yii\captcha\Captcha::className(), [
+                            'captchaAction' => yii\helpers\Url::toRoute(['home/captcha']),
+                            'template' => '{image}{input}<button type="button" id="refresh-captcha" class="refresh-captcha"><i class="fa fa-refresh"></i></button>',
+                            'options' => [
+                                'class' => 'form-control is__form__field'
+                            ],
+                            'imageOptions' => [
+                                'id' => 'captcha-image'
+                            ]
+                        ])->label(FALSE)
+                        ?>
+                        <?=  \yii\bootstrap\Html::hiddenInput('robottoken', null); ?>
+                        <div class="button-set">
+                            <button id="submitButton" type="submit" class="button small blue">Submit</button>
+                            <button onclick="location.reload();" type="reset" class="button small grey">Reset</button>
                         </div>
-                        <div class="result__tile-bottom">
-                            <span class="newHighlighterV2">New</span>
-                            <a href="<?= Url::toRoute(['/home/on-demand', 'type' => 1]) ?>" class="check-result">Current Result</a>
-                            <a href="https://sdmis.nios.ac.in/registration/recheck-reval" class="recheck-re-evaluation" target="_blank">Recheck/Re-evaluation</a>
-                        </div>
-                    </div>
-                    <div class="result__tile tClr3">
-                        <a href="<?= Url::toRoute(['/home/on-demand', 'type' => 2]) ?>">
-                            <div class="result__tile-top">
-                                <div class="result__tile-top-title">
-                                    <h2>Previous Examination <span>Result</span></h2>
-                                    <p>Secondary and Senior Secondary</p> 									
-                                </div>
-                                <div class="result__tile-top-session">
-                                    <span><!-- blank --></span>									
-                                    <p>2008-18</p>
-                                </div>
-                            </div>
-                            <div class="result__tile-bottom"> 
-                                <p class="current-result">Previous Result</p>
-                            </div>
-                        </a>
+                        <?php ActiveForm::end(); ?>
                     </div>
                 </div>
             </div>

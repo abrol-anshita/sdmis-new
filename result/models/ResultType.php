@@ -6,7 +6,7 @@
  * and open the template in the editor.
  */
 
-namespace common\models;
+namespace result\models;
 
 use Yii;
 use common\models\base\ResultType as BaseResultType;
