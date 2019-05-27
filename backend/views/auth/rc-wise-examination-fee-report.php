@@ -9,6 +9,15 @@ use common\models\Course;
 $actionId = $this->context->action->id;
 $queryParam = Yii::$app->request->queryParams;
 $this->title = $actionId;
+
+$queryParam['academicYear'] = (isset($queryParam['academicYear']) && !empty($queryParam['academicYear'])) ? $queryParam['academicYear'] : date('Y');
+$currentSession = 'Oct-Nov-'. $queryParam['academicYear'];
+if(isset($queryParam['blockCode']) && $queryParam['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE) {
+    $currentSession = 'April-May-'.$queryParam['academicYear'];
+}
+elseif(isset($queryParam['blockCode']) && $queryParam['blockCode'] == \common\models\Block::STREAM_1BLOCK_2_CODE) {
+    $currentSession = 'Oct-Nov-'.$queryParam['academicYear'];
+}
 ?>
 <?php $this->beginPage() ?>
 <!doctype html>
@@ -151,7 +160,9 @@ $this->title = $actionId;
             <div class="row">
                 <div class="col-12">
                     <div class="body-content__wrapper">
-                        <h1 class="main-title">Regional centre wise examination fee status(March-April-2019)</h1>
+                        <h1 class="main-title">
+                            <?= ($actionId == 'rc-wise-examination-report') ? 'Regional centre wise examination status('.$currentSession.')' : 'Regional centre wise examination fee status('.$currentSession.')' ?>
+                        </h1>
                         <div class="filters">
                             <form action="<?= \yii\helpers\Url::toRoute(['auth/'.$actionId]) ?>" method="get" id="rc-wise-fee-report">
                             <ul>
@@ -163,12 +174,11 @@ $this->title = $actionId;
                                         </select>                
                                     </div>
                                 </li>
-                                <?php if(isset($queryParam['type']) && $queryParam['type'] == 'archieve'): ?>
                                 <li>
                                     <div class="form-group">
                                         <select name="academicYear" class="form-control">
                                             <option value="">Select Year</option>
-                                            <?php foreach (\common\models\AcademicYear::getAllAcademicYears() as $code => $name): ?>
+                                            <?php foreach (\common\models\AcademicYear::getAcademicYearsForFilter() as $code => $name): ?>
                                                 <option value="<?= $code ?>" <?= (isset($queryParam['academicYear']) && $queryParam['academicYear'] == $code) ? 'selected' : '' ?>><?= $name ?></option>
                                             <?php endforeach; ?>
                                             
@@ -178,13 +188,11 @@ $this->title = $actionId;
                                 <li>
                                     <div class="form-group">
                                         <select name="blockCode" class="form-control">
-                                            <option value="">Select Block</option>
-                                            <option value="<?= common\models\Block::BLOCK_1CODE ?>" <?= (isset($queryParam['blockCode']) && $queryParam['blockCode'] == common\models\Block::BLOCK_1CODE) ? 'selected' : '' ?>>April/May</option>
                                             <option value="<?= common\models\Block::BLOCK_2CODE ?>" <?= (isset($queryParam['blockCode']) && $queryParam['blockCode'] == common\models\Block::BLOCK_2CODE) ? 'selected' : '' ?>>Oct/Nov</option>
+                                            <option value="<?= common\models\Block::BLOCK_1CODE ?>" <?= (isset($queryParam['blockCode']) && $queryParam['blockCode'] == common\models\Block::BLOCK_1CODE) ? 'selected' : '' ?>>April/May</option>
                                         </select>                
                                     </div>
                                 </li>
-                                <?php endif; ?>
                                 <li>
                                     <div class="form-group">
                                         <select name="course" class="form-control">
@@ -217,6 +225,9 @@ $this->title = $actionId;
                                             <option value="<?= 'SORT_DESC' ?>" <?= (isset($queryParam['order']) && $queryParam['order'] == 'SORT_DESC') ? 'selected' : '' ?>>SORT_DESC</option>
                                         </select>                
                                     </div>
+                                </li>
+                                <li class="action-btn">
+                                    <input type="submit" value="Search" class="btn button" />
                                 </li>
                                 <li class="action-btn"><a href="<?= \yii\helpers\Url::toRoute(['auth/'.$actionId]) ?>" class="btn button blue">Reset</a></li>
                                 <li><p><?= date('d-M-Y H:i:s') ?></p></li>
@@ -308,7 +319,7 @@ $this->title = $actionId;
         <script>
             $(document).ready(function(){
                 $('select').on('change', '', function(e){
-                    $('#rc-wise-fee-report').submit();
+                    //$('#rc-wise-fee-report').submit();
                 });
             })
         </script>
