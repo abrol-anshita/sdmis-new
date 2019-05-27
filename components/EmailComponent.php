@@ -322,6 +322,10 @@ class EmailComponent extends \yii\base\Component
         if ($model === FALSE) {
             return FALSE;
         }
+        
+        if($model['status'] != \common\models\Transaction::TYPE_STATUS_PAID){
+            return FALSE;
+        }
 
         $studentModel = $this->findStudentModel($model['student_id']);
         if ($studentModel === FALSE) {
