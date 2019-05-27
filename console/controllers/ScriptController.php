@@ -38,16 +38,7 @@ class ScriptController extends \yii\console\Controller
 
     public function actionGenerateSingleReferenceNo($id)
     {
-        $student = Student::find()
-                        ->select('id')
-                        ->where(['pay_status' => 1, 'existing_learner' => 0, 'id' => $id])
-                        ->andWhere('regional_code is NOT NULL')
-                        ->andWhere('reference_no IS NULL')->asArray()->one();
-        var_dump(count($student));
-        die;
-        if (!empty($student['id'])) {
-            Student::generateReferenceNumber($student['id']);
-        }
+        Student::generateReferenceNumber($id);
     }
 
     public function actionCopyCountryName()
@@ -76,10 +67,10 @@ class ScriptController extends \yii\console\Controller
     {
         $successCount = 0;
         $publicExamCenters = \common\models\PublicExamCenter::find()
-                ->select('code')
-                ->where(['exam_year' => 2019])
-                ->andWhere(['like', 'code', '121A'])
-                ->asArray()->all();
+                        ->select('code')
+                        ->where(['exam_year' => 2019])
+                        ->andWhere(['like', 'code', '121A'])
+                        ->asArray()->all();
 //        print"<pre>";var_dump(count($publicExamCenters));die;
         foreach ($publicExamCenters as $key => $examCenter) {
             $userConnectionExist = \common\models\UserConnection::find()
@@ -118,7 +109,7 @@ class ScriptController extends \yii\console\Controller
 //            }else{
 //                print"<pre>";var_dump($model->getErrors());die;
 //            }
-            
+
             if ($model->validate() && $model->save()) {
                 $successCount++;
             }
