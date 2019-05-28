@@ -47,9 +47,10 @@ $this->title = 'Regional Center Wise';
                                         <?php if (!empty($reports)): ?> 
                                             <?php
 //                                            echo "<pre>";print_r(Yii::$app->request->get('page'));exit;
-                                            if(is_null(Yii::$app->request->get('page')) || Yii::$app->request->get('page') == intval(1) || empty(Yii::$app->request->get('page'))){
-                                              $i = 1;  
-                                            }else{
+                                            if (is_null(Yii::$app->request->get('page')) || Yii::$app->request->get('page') == intval(1) || empty(Yii::$app->request->get('page'))) {
+                                                $i = 1;
+                                            }
+                                            else {
                                                 $a = Yii::$app->request->get('page') * intval(10);
                                                 $b = $a - intval(19);
                                                 $i = $a + $b;
@@ -84,7 +85,7 @@ $this->title = 'Regional Center Wise';
                                                     <?= $total; ?>
                                                 </td>
                                             </tr>
-                                            <?= \yii\widgets\LinkPager::widget(['pagination'=>$pagination]) ?> 
+                                            <?= \yii\widgets\LinkPager::widget(['pagination' => $pagination]) ?> 
                                         <?php else: ?>
                                             <tr><td colspan="5"><p class="no-data text-center">No data found.</p></td></tr>
                                         <?php endif; ?>

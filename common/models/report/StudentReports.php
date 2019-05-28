@@ -18,7 +18,8 @@ use common\models\StudentFee;
  *
  * @author Pankaj Pathak
  */
-class StudentReports extends yii\base\Model {
+class StudentReports extends yii\base\Model
+{
 
     public $regional_code;
     public $state_code;
@@ -41,7 +42,8 @@ class StudentReports extends yii\base\Model {
     public $is_special_category;
     public $pagination;
 
-    public function rules() {
+    public function rules()
+    {
         return [
             [['state_code', 'district_code', 'course_code', 'regional_code', 'study_center_id', 'subject_code', 'is_practical',
             'academic_year_code', 'stream__block_code', 'exam_type', 'is_special_category'], 'integer'],
@@ -49,7 +51,8 @@ class StudentReports extends yii\base\Model {
         ];
     }
 
-    public function searchRegionalCenterWise($params) {
+    public function searchRegionalCenterWise($params)
+    {
 
         $secondary = \common\models\Course::SECONDARY;
         $srSecondary = \common\models\Course::SENIOR_SECONDARY;
@@ -113,7 +116,8 @@ class StudentReports extends yii\base\Model {
                 'totalCount' => SORT_ASC
             ]);
             //echo $query->createCommand()->getRawSql();die;
-        } else {
+        }
+        else {
             $query->orderBy([$this->sort => $this->sort_type == 4 ? SORT_ASC : SORT_DESC]);
         }
         if (!empty($this->regional_code)) {
@@ -124,7 +128,6 @@ class StudentReports extends yii\base\Model {
         }
         if (!empty($this->district_code)) {
             $query->andWhere('study_center.district_code = :districtCode', [':districtCode' => $this->district_code]);
-          
         }
         if (!empty($this->study_center_id)) {
             $query->andWhere('student.study_center_id = :studyCenterId', [':studyCenterId' => $this->study_center_id]);
@@ -159,14 +162,16 @@ class StudentReports extends yii\base\Model {
                     'student.stream_code' => $streamCode,
                     'student.block_code' => $this->stream__block_code
                 ]);
-            } else {
+            }
+            else {
                 $query->andFilterWhere(['student.stream_code' => $this->stream_code]);
             }
         }
         return $query->asArray()->all();
     }
- public function searchRcWiseStudents($params) {
 
+    public function searchRcWiseStudents($params)
+    {
         $secondary = \common\models\Course::SECONDARY;
         $srSecondary = \common\models\Course::SENIOR_SECONDARY;
         $selectParams = [
@@ -178,7 +183,7 @@ class StudentReports extends yii\base\Model {
             'subject.name AS SubjectName',
             'student.is_special_category',
             new \yii\db\Expression("CONCAT(regional.code,'-',regional.name) AS regional"),
-           // new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name) AS studyCenterName"),
+            // new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name) AS studyCenterName"),
             new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student.course_code = {$secondary} THEN  student.`id` END) secondary"),
             new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student.course_code = {$srSecondary} THEN  student.`id` END) seniorSecondary"),
             new \yii\db\Expression("COUNT(DISTINCT student.`id`) totalCount"),
@@ -206,7 +211,7 @@ class StudentReports extends yii\base\Model {
             new \yii\db\Expression("CONCAT(regional.code,'-',regional.name)")//,
 //            'state.name',
 //            'district.name',
-           // new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name)")
+                // new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name)")
         ]);
         if ($params != intval(1)) {
 
@@ -228,8 +233,9 @@ class StudentReports extends yii\base\Model {
                 'student.course_code' => SORT_ASC,
                 'totalCount' => SORT_ASC
             ]);
-          // echo $query->createCommand()->getRawSql();die;
-        } else {
+            // echo $query->createCommand()->getRawSql();die;
+        }
+        else {
             $query->orderBy([$this->sort => $this->sort_type == 4 ? SORT_ASC : SORT_DESC]);
         }
         if (!empty($this->regional_code)) {
@@ -240,7 +246,6 @@ class StudentReports extends yii\base\Model {
         }
         if (!empty($this->district_code)) {
             $query->andWhere('study_center.district_code = :districtCode', [':districtCode' => $this->district_code]);
-              
         }
         if (!empty($this->study_center_id)) {
             $query->andWhere('student.study_center_id = :studyCenterId', [':studyCenterId' => $this->study_center_id]);
@@ -275,10 +280,12 @@ class StudentReports extends yii\base\Model {
                     'student.stream_code' => $streamCode,
                     'student.block_code' => $this->stream__block_code
                 ]);
-            } else {
+            }
+            else {
                 $query->andFilterWhere(['student.stream_code' => $this->stream_code]);
             }
         }
         return $query->asArray()->all();
     }
+
 }
