@@ -161,11 +161,11 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                     <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-1/block-1-nios-admission.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
                                                 </div>
                                             </div>
-                                            <?php $form = ActiveForm::begin(['id' => 'SelectStreamForm']); ?>
-                                            <input hidden="true" name="stream" value="1" type="text" />
-                                            <input hidden="true" name="block" value="<?= $blockCode; ?>" type="text" />
-                                            <?= Yii::$app->student->isGuest ? Html::submitButton('Click here to Register', ['class' => 'button blue']) : '' ?>
-                                            <?php ActiveForm::end(); ?>
+                                            <?php //$form = ActiveForm::begin(['id' => 'SelectStreamForm']); ?>
+<!--                                            <input hidden="true" name="stream" value="1" type="text" />
+                                            <input hidden="true" name="block" value="<?php //echo $blockCode; ?>" type="text" />-->
+                                            <?php //echo Yii::$app->student->isGuest ? Html::submitButton('Click here to Register', ['class' => 'button blue']) : '' ?>
+                                            <?php //ActiveForm::end(); ?>
                                         </div>
                                     <?php endif; ?>
                                     <div class="sub-content--area <?= !Yii::$app->student->isGuest ? 'first' : '' ?>" id="sub12C">
@@ -781,11 +781,11 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                     <a href="/registration/exam-center-seats" target="_blank" class="button orange"><span>Click here to</span> View Seat Availability</a>
                                                 </div>
                                             </div>
-                                            <?php $form = ActiveForm::begin(['id' => 'ondemand']); ?>
-                                            <input hidden="true" name="stream" value="3" type="text" />
-                                            <input hidden="true" name="block" value="1" type="text" />
-                                            <?php echo Yii::$app->student->isGuest ? Html::submitButton('Click here to Register', ['class' => 'button blue']) : '' ?>
-                                            <?php ActiveForm::end(); ?>
+                                            <?php // $form = ActiveForm::begin(['id' => 'ondemand']); ?>
+<!--                                            <input hidden="true" name="stream" value="3" type="text" />
+                                            <input hidden="true" name="block" value="1" type="text" />-->
+                                            <?php // echo Yii::$app->student->isGuest ? Html::submitButton('Click here to Register', ['class' => 'button blue']) : '' ?>
+                                            <?php // ActiveForm::end(); ?>
                                         </div>
                                     <?php endif; ?>
                                     <div class="sub-content--area <?= !Yii::$app->student->isGuest ? 'first' : '' ?>" id="sub22C">
@@ -1310,12 +1310,12 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                     <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/nepia/Process Flow - NEPIA.pdf" target="_blank" class="button orange">Process Flow - NEPIA</a>
                                                 </div>
                                             </div>
-                                            <?php $form = ActiveForm::begin(['id' => 'nepia']); ?>
-                                            <input hidden="true" name="stream" value="1" type="text" />
-                                            <input hidden="true" name="is_special_category" value="<?= Student::SPECIAL_CATEGORY_NEPIA; ?>" type="text" />
-                                            <input hidden="true" name="block" value="<?= \common\models\Block::getActiveBlock(Stream::STREAM_1CODE); ?>" type="text" />
-                                            <?= Yii::$app->student->isGuest ? Html::submitButton('Click here to Register', ['class' => 'button blue']) : '' ?>
-                                            <?php ActiveForm::end(); ?>
+                                            <?php // $form = ActiveForm::begin(['id' => 'nepia']); ?>
+<!--                                            <input hidden="true" name="stream" value="1" type="text" />
+                                            <input hidden="true" name="is_special_category" value="<?php //echo Student::SPECIAL_CATEGORY_NEPIA; ?>" type="text" />
+                                            <input hidden="true" name="block" value="<?php //echo \common\models\Block::getActiveBlock(Stream::STREAM_1CODE); ?>" type="text" />-->
+                                            <?php //echo Yii::$app->student->isGuest ? Html::submitButton('Click here to Register', ['class' => 'button blue']) : '' ?>
+                                            <?php // ActiveForm::end(); ?>
                                         </div>
                                     <?php endif; ?>
                                     <div class="sub-content--area <?= !Yii::$app->student->isGuest ? 'first' : '' ?>" id="sub32C">
@@ -1488,12 +1488,13 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                             <a href="/home/fees" target="_blank">Fees at a Glance</a>
                                             <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS-Admission.pdf" target="_blank">Procedure for Online Admission</a>
                                             <a href="<?= Url::toRoute(['/home/regional-center']) ?>" target="_blank">List of Regional Centre</a>
-                                            <?php $form = ActiveForm::begin(['id' => 'jail']); ?>
-                                            <input hidden="true" name="stream" value="1" type="text" />
-                                            <input hidden="true" name="is_special_category" value="<?= Student::SPECIAL_CATEGORY_JAIL; ?>" type="text" />
-                                            <input hidden="true" name="block" value="<?= \common\models\Block::getActiveBlock(Stream::STREAM_1CODE); ?>" type="text" />
-                                            <?= Yii::$app->student->isGuest ? Html::submitButton('Click here to Register jail learners', ['class' => 'button blue']) : '' ?>
-                                            <?php ActiveForm::end(); ?>
+                                            
+                                            <?php // $form = ActiveForm::begin(['id' => 'jail']); ?>
+<!--                                            <input hidden="true" name="stream" value="1" type="text" />
+                                            <input hidden="true" name="is_special_category" value="<?php //echo Student::SPECIAL_CATEGORY_JAIL; ?>" type="text" />
+                                            <input hidden="true" name="block" value="<?php //echo \common\models\Block::getActiveBlock(Stream::STREAM_1CODE); ?>" type="text" />-->
+                                            <?php //echo Yii::$app->student->isGuest ? Html::submitButton('Click here to Register jail learners', ['class' => 'button blue']) : '' ?>
+                                            <?php //ActiveForm::end(); ?>
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id="sub42C">
