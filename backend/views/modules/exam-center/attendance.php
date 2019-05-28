@@ -1,3 +1,4 @@
+<link rel="stylesheet" type="text/css"  href="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/print.css"  />
 <style type="text/css">
 * {
   margin: 0px;
