@@ -1501,6 +1501,16 @@ class Student extends BaseStudent implements IdentityInterface
             $data['student_subjects'] = \yii\helpers\ArrayHelper::toArray($studentSubjects);
             \common\models\StudentSubject::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
+        
+        $studentEservice = \common\models\StudentEservice::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_eservice'] = [];
+        if (!empty($studentEservice)) {
+            $data['student_eservice'] = \yii\helpers\ArrayHelper::toArray($studentEservice);
+            \common\models\StudentEservice::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
 
         $studentTransactions = \common\models\Transaction::findByStudentId($model->id, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
@@ -1581,16 +1591,6 @@ class Student extends BaseStudent implements IdentityInterface
         if (!empty($studentRecheckSubjects)) {
             $data['student_recheck_subject'] = \yii\helpers\ArrayHelper::toArray($studentRecheckSubjects);
             \common\models\StudentRecheckSubject::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
-        }
-
-        $studentEservice = \common\models\StudentEservice::findByStudentId($model->id, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-                    'resultCount' => 'all'
-        ]);
-        $data['student_eservice'] = [];
-        if (!empty($studentEservice)) {
-            $data['student_eservice'] = \yii\helpers\ArrayHelper::toArray($studentEservice);
-            \common\models\StudentEservice::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
 
         $studentConnection = \common\models\StudentConnection::findByStudentId($model->id, [
