@@ -46,7 +46,7 @@ use common\models\Student;
                                                     </table>
                                                     <table width="100%" cellpadding="0" cellspacing="0" class="detailTable">
                                                         <tr>
-                                                            <td><strong>Name of Candidate</strong> <span>: <?= Yii::$app->student->identity->name; ?> </span></td>
+                                                            <td><strong>Name of Candidate</strong> <span>: <?= strtoupper(Yii::$app->student->identity->name); ?> </span></td>
                                                         </tr>
                                                         <tr>
                                                             <td><strong>Stream</strong> <span>: <?= Yii::$app->student->identity->stream_code; ?> </span></td>
@@ -63,10 +63,10 @@ use common\models\Student;
                                                             <td><strong>Email</strong> <span>: <?= Yii::$app->student->identity->email; ?> </span></td>
                                                         </tr>
                                                         <tr>
-                                                            <td><strong>Father's Name</strong> <span>: <?= Yii::$app->student->identity->father_name; ?> </span></td>
+                                                            <td><strong>Father's Name</strong> <span>: <?= strtoupper(Yii::$app->student->identity->father_name); ?> </span></td>
                                                         </tr>
                                                         <tr>
-                                                            <td><strong>Mother's Name</strong> <span>: <?= Yii::$app->student->identity->mother_name; ?></span></td>
+                                                            <td><strong>Mother's Name</strong> <span>: <?= strtoupper(Yii::$app->student->identity->mother_name); ?></span></td>
                                                         </tr>
                                                         <?php if (Yii::$app->student->identity->orphan_id != 117) { ?>
                                                             <tr>

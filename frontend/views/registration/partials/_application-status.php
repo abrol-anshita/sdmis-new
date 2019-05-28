@@ -97,7 +97,7 @@ $eserviceList = \common\models\Eservice::getList();
                         <ul class="is__review-section__list">
                             <li>
                                 <span class="is__review-section__list--field">Name of Candidate</span>
-                                <span class="is__review-section__list--detail"><?= $studentModel['name']; ?></span>
+                                <span class="is__review-section__list--detail"><?= strtoupper($studentModel['name']); ?></span>
                             </li>
 <!--                            <li>
                                 <span class="is__review-section__list--field">Date of Birth</span>
@@ -105,11 +105,11 @@ $eserviceList = \common\models\Eservice::getList();
                             </li>-->
                             <li>
                                 <span class="is__review-section__list--field">Father's Name</span>
-                                <span class="is__review-section__list--detail"><?= $studentModel['father_name']; ?></span>
+                                <span class="is__review-section__list--detail"><?= strtoupper($studentModel['father_name']); ?></span>
                             </li>
                             <li>
                                 <span class="is__review-section__list--field">Mother's Name</span>
-                                <span class="is__review-section__list--detail"><?= $studentModel['mother_name']; ?></span>
+                                <span class="is__review-section__list--detail"><?= strtoupper($studentModel['mother_name']); ?></span>
                             </li>
                             <li>
                                 <span class="is__review-section__list--field">Email</span>
@@ -233,7 +233,7 @@ $eserviceList = \common\models\Eservice::getList();
 
                         </div>
                     <?php } ?>
-                    <?php if ($studentModel['stream_code'] <= 2 && !empty($studentStudyCentes)) { ?>
+                    <?php if (yii\helpers\ArrayHelper::isIn($studentModel['stream_code'], [common\models\Stream::STREAM_1CODE, common\models\Stream::STREAM_2CODE, common\models\Stream::STREAM_5CODE]) && !empty($studentStudyCentes)) { ?>
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">Study Centers</span></div>
                                 <?php foreach ($studentStudyCentes as $studyCenter): ?>

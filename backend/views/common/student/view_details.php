@@ -237,15 +237,15 @@ $this->registerJs('CropController.crop();');
                 <?php endif; ?>
                 <li>
                     <span class="is__review-section__list--field">Name Of Candidate</span>
-                    <span class="is__review-section__list--detail"><?= $model->name ?></span>
+                    <span class="is__review-section__list--detail"><?= strtoupper($model->name) ?></span>
                 </li>
                 <li>
                     <span class="is__review-section__list--field">Father's Name</span>
-                    <span class="is__review-section__list--detail"><?= $model->father_name ?></span>
+                    <span class="is__review-section__list--detail"><?= strtoupper($model->father_name); ?></span>
                 </li>
                 <li>
                     <span class="is__review-section__list--field">Mother's Name</span>
-                    <span class="is__review-section__list--detail"><?= $model->mother_name ?></span>
+                    <span class="is__review-section__list--detail"><?= strtoupper($model->mother_name); ?></span>
                 </li>
                 <?php if (!\Yii::$app->user->hasStudyCenterRole()): ?>
                     <li>
@@ -296,7 +296,7 @@ $this->registerJs('CropController.crop();');
             <?php endif; ?>
 
 
-            <?php if (yii\helpers\ArrayHelper::isIn($model->stream_code, [common\models\Stream::STREAM_1CODE, common\models\Stream::STREAM_2CODE]) && !\Yii::$app->user->hasStudyCenterRole() && !\Yii::$app->user->hasTocManagerRole()):
+            <?php if (yii\helpers\ArrayHelper::isIn($model->stream_code, [common\models\Stream::STREAM_1CODE, common\models\Stream::STREAM_2CODE, common\models\Stream::STREAM_5CODE]) && !\Yii::$app->user->hasStudyCenterRole() && !\Yii::$app->user->hasTocManagerRole()):
                 ?>
                 <?= $this->render('partials/_study_center_details.php', ['model' => $model]) ?>
             <?php endif; ?>
