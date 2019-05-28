@@ -63,9 +63,9 @@ class StudentReports extends yii\base\Model {
             'student.is_special_category',
             new \yii\db\Expression("CONCAT(regional.code,'-',regional.name) AS regional"),
             new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name) AS studyCenterName"),
-            new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student.course_code = {$secondary} THEN  student.`id` END) secondary"),
-            new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student.course_code = {$srSecondary} THEN  student.`id` END) seniorSecondary"),
-            new \yii\db\Expression("COUNT(DISTINCT student.`id`) totalCount"),
+            new \yii\db\Expression("COUNT(CASE WHEN student.course_code = {$secondary} THEN  student.`id` END) secondary"),
+            new \yii\db\Expression("COUNT(CASE WHEN student.course_code = {$srSecondary} THEN  student.`id` END) seniorSecondary"),
+            new \yii\db\Expression("COUNT(student.`id`) totalCount"),
         ];
 
         $query = Student::find()
@@ -179,9 +179,9 @@ class StudentReports extends yii\base\Model {
             'student.is_special_category',
             new \yii\db\Expression("CONCAT(regional.code,'-',regional.name) AS regional"),
            // new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name) AS studyCenterName"),
-            new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student.course_code = {$secondary} THEN  student.`id` END) secondary"),
-            new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student.course_code = {$srSecondary} THEN  student.`id` END) seniorSecondary"),
-            new \yii\db\Expression("COUNT(DISTINCT student.`id`) totalCount"),
+            new \yii\db\Expression("COUNT(CASE WHEN student.course_code = {$secondary} THEN  student.`id` END) secondary"),
+            new \yii\db\Expression("COUNT(CASE WHEN student.course_code = {$srSecondary} THEN  student.`id` END) seniorSecondary"),
+            new \yii\db\Expression("COUNT(student.`id`) totalCount"),
         ];
 
         $query = Student::find()
