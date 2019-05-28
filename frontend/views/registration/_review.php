@@ -33,7 +33,7 @@ $form = ActiveForm::begin([
                         <ul class="is__review-section__list">
                             <li>
                                 <span class="is__review-section__list--field">Name of Candidate</span>
-                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->name; ?></span>
+                                <span class="is__review-section__list--detail"><?= strtoupper(Yii::$app->student->identity->name); ?></span>
                             </li>
                             <li>
                                 <span class="is__review-section__list--field">Reference No</span>
@@ -45,11 +45,11 @@ $form = ActiveForm::begin([
                             </li>
                             <li>
                                 <span class="is__review-section__list--field">Father's Name</span>
-                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->father_name; ?></span>
+                                <span class="is__review-section__list--detail"><?= strtoupper(Yii::$app->student->identity->father_name); ?></span>
                             </li>
                             <li>
                                 <span class="is__review-section__list--field">Mother's Name</span>
-                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->mother_name; ?></span>
+                                <span class="is__review-section__list--detail"><?= strtoupper(Yii::$app->student->identity->mother_name); ?></span>
                             </li>
                             <?php if(Yii::$app->student->identity->orphan_id != 117) { ?>
                                 <li>
