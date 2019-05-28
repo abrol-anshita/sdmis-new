@@ -582,7 +582,8 @@ class Eservice extends BaseEservice {
             Eservice::GENDER_CHANGE,
             Eservice::ADD_SUBJECT,
             Eservice::RELIGION_CHANGE,
-            Eservice::MARK_SHEET
+            Eservice::MARK_SHEET,
+            Eservice::ALTERNATE_MOBILE
         ];
     }
     

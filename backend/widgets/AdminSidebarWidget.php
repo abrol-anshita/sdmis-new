@@ -253,6 +253,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/student/recheck-fee-paid']),
                         'name' => 'Recheck/Re-eval Fee Paid',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student/tma-list']),
+                        'name' => 'TMA List',
                     ]
                 ]
             ];
