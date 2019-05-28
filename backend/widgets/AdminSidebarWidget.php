@@ -886,6 +886,25 @@ class AdminSidebarWidget extends Widget
                     ]
                 ]
             ],
+            'studentreports' => [
+                'icon' => 'fa fa-bar-chart',
+                'url' => 'javascript:void()',
+                'name' => 'Student Reports',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/student-reports/regional-center-wise']),
+                        'name' => 'Regional Centre And Study Center Wise',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/student-reports/rc-wise-students']),
+                        'name' => 'Regional Centre wise number of students',
+//                        'target' => '_blank',
+                    ],
+                    
+                ]
+            ],
         ];
     }
 

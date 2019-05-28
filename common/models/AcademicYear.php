@@ -125,8 +125,9 @@ class AcademicYear extends BaseAcademicYear
         foreach ($academicYearModel as $academicYear) {
             $academicYearArr[$academicYear['code']] = $academicYear['name'];
         }
-
+      
         return $academicYearArr;
+        
     }
 
     public static function getActiveAcademicYearCode($streamCode)
