@@ -229,9 +229,7 @@ class RegistrationController extends AppController
             $model->load(Yii::$app->request->post());
             if ($model->validate() && $model->validateBasicDetail()) {
                 $model->postBasicDetails();
-                if (!Yii::$app->student->isGuest 
-                        && Yii::$app->student->identity->pay_status == Student::PAY_STATUS_PAID 
-                        && Student::isAppliedForChange(Yii::$app->student->identity->id)) {
+                if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == Student::PAY_STATUS_PAID && Student::isAppliedForChange(Yii::$app->student->identity->id)) {
                     return $this->redirect(['review']);
                 }
                 if ($model->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
@@ -358,7 +356,7 @@ class RegistrationController extends AppController
 
         $model = new \frontend\models\RegistrationForm;
         $studentAddress = StudentAddress::getStudentAddress($this->studentId);
-        if(empty($studentAddress)){
+        if (empty($studentAddress)) {
             return $this->redirect(['basic-detail']);
         }
         $model->loadStudyCenter($this->studentId);
@@ -398,9 +396,15 @@ class RegistrationController extends AppController
         $docStatus = \common\models\StudentDocument::getDocumentStatus($this->studentId);
 //        print"<pre>";var_dump($docStatus);die;
         $documentComments = \common\models\StudentDocument::getStudentDocumentComment($this->studentId);
+        if ($this->_studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI) {
+            $model->isPrevMarksheetUpload = 1;
+        }
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             $model->loadUploads();
+            if ($this->_studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI) {
+                $model->isPrevMarksheetUpload = 1;
+            }
             $model->category_certificate = UploadedFile::getInstance($model, 'category_certificate');
             $model->disability_certificate = UploadedFile::getInstance($model, 'disability_certificate');
             $model->ex_serviceman_certificate = UploadedFile::getInstance($model, 'ex_serviceman_certificate');
@@ -706,11 +710,11 @@ class RegistrationController extends AppController
             ];
             $examCenters = \common\models\ExamCenter::getExamCenterDropdown($params);
             $districtModel = \common\models\location\District::findByCode($postData['district']);
-            if($districtModel['state_code'] == \common\models\location\State::TELANGANA_STATE){
+            if ($districtModel['state_code'] == \common\models\location\State::TELANGANA_STATE) {
                 $studentAddress = \common\models\StudentAddress::findByStudentId($this->studentId, [
-                    'addressType' => \common\models\StudentAddress::TYPE_PERMANENT
+                            'addressType' => \common\models\StudentAddress::TYPE_PERMANENT
                 ]);
-                if(!empty($studentAddress) && $studentAddress['state_code'] != \common\models\location\State::TELANGANA_STATE){
+                if (!empty($studentAddress) && $studentAddress['state_code'] != \common\models\location\State::TELANGANA_STATE) {
                     $examCenters = [];
                 }
             }
@@ -1108,7 +1112,7 @@ class RegistrationController extends AppController
         if (empty($this->_studentModel->guid)) {
             return $this->redirect(['/auth/login']);
         }
-        
+
         $data = Student::hallTicket($this->_studentModel);
         $this->layout = false;
         return $this->render('hall-ticket', [
@@ -1124,7 +1128,7 @@ class RegistrationController extends AppController
         if (empty($this->_studentModel->guid)) {
             return $this->redirect(['/auth/login']);
         }
-        
+
         $data = Student::idCard($this->_studentModel);
 
         $this->layout = false;
@@ -1367,11 +1371,10 @@ class RegistrationController extends AppController
             return $this->redirect(['home']);
         }
 
-        if (!Student::isOndemandEligible(Yii::$app->student->identity->id) 
-                || $this->_studentModel->pay_status != Student::PAY_STATUS_PAID) {
+        if (!Student::isOndemandEligible(Yii::$app->student->identity->id) || $this->_studentModel->pay_status != Student::PAY_STATUS_PAID) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
-        
+
         if (!Student::isEligibleForExam(Yii::$app->student->identity->id)) {
             throw new \components\exceptions\AppException('You are not eligible for On Demand Examination!!');
         }
@@ -1732,7 +1735,7 @@ class RegistrationController extends AppController
                 return $this->refresh();
             }
             $studentExamFee = StudentFee::getStudentExamFeeByStudentId($studentModel['id'], [
-                'createdOn' => strtotime($activeExamBlock['examStartDate'])
+                        'createdOn' => strtotime($activeExamBlock['examStartDate'])
             ]);
             if (empty($studentExamFee)) {
                 $this->setErrorMessage('No exam fee found.');
