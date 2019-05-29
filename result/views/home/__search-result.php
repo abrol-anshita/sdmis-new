@@ -4,6 +4,7 @@ use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 
 $photo = \result\models\SearchModel::getPhoto($result['enrollment_no']);
+$resultPenaltyTags = \common\models\ListType::findByListType(\common\models\ListType::RESULT_PENALTY_TAG);
 ?>
 <style>
     img.icone {
@@ -32,7 +33,7 @@ $photo = \result\models\SearchModel::getPhoto($result['enrollment_no']);
                     <td style="padding-top:15px; padding-bottom:22px;" width="100%" valign="top" align="left">
                         <table style="width:100%;" cellspacing="0" cellpadding="0">
                             <tbody><tr>
-                                    <td style="width:100%; text-align:center; color:#ffffff; font-size:11pt; padding: 10px 0px; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle">Result Heading</td>
+                                    <td style="width:100%; text-align:center; color:#ffffff; font-size:11pt; padding: 10px 0px; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle">Examination Result</td>
 
                                 </tr>
                             </tbody>
@@ -49,7 +50,7 @@ $photo = \result\models\SearchModel::getPhoto($result['enrollment_no']);
                                                 <tr>
                                                     <td style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;" valign="top">Enrolment No</td>
                                                     <td style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;" valign="top" align="left"> :</td>
-                                                    <td style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; font-weight:bold;" valign="top"><?= Html::encode($result['enrollment_no']) ?></td>
+                                                    <td style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; font-weight:bold;" valign="top"><?= $result['enrollment_no'] ?></td>
                                                 </tr>
                                                 <tr>
                                                     <td colspan="3" valign="top"><div style="height:3mm"></div></td>
@@ -94,7 +95,7 @@ $photo = \result\models\SearchModel::getPhoto($result['enrollment_no']);
                                                     else {
                                                         if ($result['enrollment_no'][8] !== 3 && !empty($result['date_of_birth'])) {
                                                             ?>
-                                                            <td style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;" valign="top"><?= $result['date_of_birth']?></td> 
+                                                            <td style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;" valign="top"><?= $result['date_of_birth'] ?></td> 
 
                                                             <?php
                                                         }
@@ -124,7 +125,7 @@ $photo = \result\models\SearchModel::getPhoto($result['enrollment_no']);
                                                 <tr>
                                                     <td style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;" valign="top">Examination Year</td>
                                                     <td style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;" valign="top" align="left"> :</td>
-                                                    <td style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;" valign="top">2333</td>
+                                                    <td style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;" valign="top"><?= $result['exam_year'] ?></td>
                                                 </tr>
                                                 <tr>
                                                     <td colspan="3" valign="top"><div style="height:3mm"></div></td>
@@ -133,8 +134,14 @@ $photo = \result\models\SearchModel::getPhoto($result['enrollment_no']);
                                                     <td style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;" valign="top">Examination Month/ Block </td>
                                                     <td style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;" valign="top" align="left"> :</td>
                                                     <td style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;" valign="top">
-                                                        
-                                                      
+                                                        <?php
+                                                        $publicExamCode = \result\models\ResultBasket::publicExamMonthCodeList($result['exam_month']);
+                                                        if (empty($publicExamCode)) {
+                                                            $publicExamCode = \result\models\ResultBasket::onDemandExamMonthCodeList($result['exam_month']);
+                                                        }
+                                                        echo $publicExamCode;
+                                                        ?>
+
                                                     </td>
                                                 </tr> 
                                             </tbody>
@@ -182,7 +189,7 @@ $photo = \result\models\SearchModel::getPhoto($result['enrollment_no']);
                                     </tr>
                                 <?php endforeach; ?>
                                 <tr> 
-                                    <td colspan="7" style="width:20%; font-size:9pt; border-top: solid 0.264583333mm #000000; background: #efefef;  padding:2mm; font-weight:bold; text-align:center;">Result: <span><?= $result['final_result'] ?></span></td>
+                                    <td colspan="7" style="width:20%; font-size:9pt; border-top: solid 0.264583333mm #000000; background: #efefef;  padding:2mm; font-weight:bold; text-align:center;">Result: <span><?= result\models\Result::getFinalResult($result['final_result']) ?></span></td>
                                 </tr>
                                 <?php if (!empty($penaltyType) && !empty($penaltyType->name)): ?>
                                     <tr> 
@@ -195,10 +202,57 @@ $photo = \result\models\SearchModel::getPhoto($result['enrollment_no']);
                 </tr> 
             </tbody>
         </table>
+        <div class="data--wrap">
+            <table style="width:100%;" cellspacing="0" cellpadding="0">
+                <?php
+                $message = null;
+                if (!empty($result['penalty_tag'])) {
+                    foreach ($resultPenaltyTags as $tags) {
+                        if ($result['penalty_tag'] == $tags['name']) {
+                            $message = $tags['description'];
+                        }
+                    }
+                }
+                ?>
+                <?php if (!empty($message)): ?>
+                    <tr>
+                        <td colspan="2" style="text-align: center; font-size: 10pt; ">
+                            <strong><?= $message; ?></strong>
+                        </td>
+                    </tr>
+                <?php endif; ?>
+                <tr>
+                    <td colspan="2" style="text-align: center; font-size: 10pt; ">
+                        <a onclick="location.reload();" style="cursor: pointer;"><strong> Check Another Result </strong></a>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="text-align: center; font-size: 10pt; ">
+                        <strong>Note: Abbreviations used against Result:</strong>
+                    </td>
 
+                </tr>
+                <tr><td colspan="2"  height="10px"></td></tr>
+                <tr>
+                    <td colspan="2"  style="text-align: center; font-size: 9pt; color: #000000;">
+                        P -- Passed, AB -- Absent, SYC -- Subject Yet to be Cleared, SYCT -- Subject Yet to be Cleared in Theory, SYCP -- Subject Yet to be Cleared in Practical, TMA -- Tutor Marked Assignments 
+                    </td>
+                </tr>
+                <tr><td colspan="2"  height="10px"></td></tr>
+                <tr>
+                    <td style="font-size: 10pt; font-weight: bold;" valign="top">Disclaimer</td>
+                    <td style="text-align: center; font-size: 9pt; color: #000000;">
+                        The Result published on the NET is provisional and subject to confirmation by National Institute of Open Schooling (NIOS).NIOS is not responsible for any inadvertent error that may have cept in the Result being published onNET. The details published on NET are for immediate information to the Learners.
+                    </td>
+                </tr>
 
+            </table>
+            <p></p>
+        </div>
     </div>
-    <div class="buttonSection hidden-print" style="width:100%; text-align:center;">
-        <a onclick="window.print();" href="javascript:;" class="print">Print</a>
-    </div>
+
+</div>
+<div class="buttonSection hidden-print" style="width:100%; text-align:center;">
+    <a onclick="window.print();" href="javascript:;" class="print">Print</a>
+</div>
 </div>

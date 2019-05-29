@@ -47,10 +47,10 @@ var ResultController = (function ($) {
                         $('.messages').append(message);
                     },
                     beforeSend: function (jqXHR, settings) {
-                        $(elem).prop('disabled', true).html('Please Wait...')
+                        $('#submitButton').prop('disabled', true).html('Please Wait...')
                     },
                     complete: function (jqXHR, textStatus) {
-                        $(elem).prop('disabled', false).html('Submit')
+                       $('#submitButton').prop('disabled', false).html('Submit')
                     }
                 });
 				

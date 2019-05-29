@@ -14,8 +14,7 @@ $this->registerJs('ResultController.createUpdate();')
                         <span class="logo">
                             <img src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/images/logo.png" alt="NIOS logo" class="img-responsive" />
                         </span>
-                        ACADEMIC EXAMINATION RESULT
-
+                        PUBLIC / ON-DEMAND EXAMINATION RESULT
                     </div>
                     <div class="exam-wrapper__view">
                         <div class="messages"></div>
@@ -32,7 +31,7 @@ $this->registerJs('ResultController.createUpdate();')
                                 ->label('Enrollment Number')
                         ?>
                         <p style="margin-bottom:10px;">Enter your 12 digit enrollment number to view the result</p>
-                        <?=
+                        <?php /**
                         $form->field($model, 'captcha', [
                             'labelOptions' => ['class' => 'is__form__label fullwidth']
                         ])->widget(yii\captcha\Captcha::className(), [
@@ -44,7 +43,7 @@ $this->registerJs('ResultController.createUpdate();')
                             'imageOptions' => [
                                 'id' => 'captcha-image'
                             ]
-                        ])->label(FALSE)
+                        ])->label(FALSE) **/
                         ?>
                         <?=  \yii\bootstrap\Html::hiddenInput('robottoken', null); ?>
                         <div class="button-set">

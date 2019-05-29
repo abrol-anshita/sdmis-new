@@ -639,7 +639,7 @@ class ResultBasket extends BaseResultBasket
         }
     }
 
-    public static function publicExamMonthCodeList()
+    public static function publicExamMonthCodeList($value = null)
     {
         $currentYear = date('Y');
         $nextYear = date("Y", strtotime("+1 year"));
@@ -659,11 +659,15 @@ class ResultBasket extends BaseResultBasket
             $list["NOVEMBER-{$year}"] = 110;
             $list["NOV-{$year}"] = 110;
         }
-
+        
+        if(!empty($value)) {
+            return (ArrayHelper::isIn($value, $list)) ? array_search($value, $list) : null;
+        }
+        
         return $list;
     }
 
-    public static function onDemandExamMonthCodeList()
+    public static function onDemandExamMonthCodeList($value = null)
     {
         $currentYear = date('y');
 
@@ -693,6 +697,10 @@ class ResultBasket extends BaseResultBasket
             $list["SEP-{$year}B"] = 209;
             $list["DEC-{$year}A"] = 112;
             $list["DEC-{$year}B"] = 212;
+        }
+        
+        if(!empty($value)) {
+            return (ArrayHelper::isIn($value, $list)) ? array_search($value, $list) : null;
         }
 
         return $list;
