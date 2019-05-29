@@ -263,7 +263,7 @@ class RegistrationForm extends \yii\base\Model
                     return $('#registrationform-identity_type').val() === 'aadhar';
                 }"],
             // Second Step validation 'permanent_house_no', 'permanent_street', 'correspondence_house_no', 'correspondence_street', 
-            [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender',
+            [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender', 'course_code',
             'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code',
             'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
             [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender',
@@ -877,6 +877,7 @@ class RegistrationForm extends \yii\base\Model
             $student = new \common\models\Student;
             $student->isNewRecord = TRUE;
         }
+        $isCourseChanged = $this->course_code != $student->course_code ? true : false;
         $student->stream_code = $this->stream_code;
         $student->block_code = $this->block_code;
         $student->course_code = $this->course_code;
@@ -1010,7 +1011,22 @@ class RegistrationForm extends \yii\base\Model
         if (date('Y-m-d H:i:s') < Stream::STREAM1_BLOCK1_ENDTIME_KERALA && $student->state_code == State::KERALA_STATE && $student->cros_state_code == State::KERALA_STATE && $student->stream_code == Stream::STREAM_1CODE && $student->block_code == 2) {
             $student->block_code = 1;
         }
-
+        
+        if($isCourseChanged){
+            $student->form_step = 2;
+            $student->is_toc = 0;
+            if(in_array($student->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])){
+                $student->stream_code = $this->course_code == \common\models\Course::SECONDARY ? Stream::STREAM_3CODE : Stream::STREAM_4CODE;
+                $student->block_code = Block::getActiveBlock($student->stream_code);
+            }
+            if($student->course_code == \common\models\Course::SECONDARY){
+                $student->x_passing_year = NULL;
+                $student->x_roll_number = NULL;
+                $student->x_board = NULL;
+            }
+            \common\models\Student::UpdateOnCourseChange($student->id);
+        }
+               
         $result = $student->save();
         if ($result) {
             $this->postAddressDetails($student->id);
