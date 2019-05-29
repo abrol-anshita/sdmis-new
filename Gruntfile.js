@@ -145,7 +145,19 @@ module.exports = function (grunt) {
                         "result/web/static/default/dev/js/common/yii.validation.js", 
                         "result/web/static/default/dev/js/common/yii.activeForm.js",
                         "result/web/static/default/dev/js/common/result.js"
-                    ] 
+                    ] ,
+                    'result/web/static/dist/deploy/app.min.js': [
+                        "result/web/static/dist/vendors/jquery/js/jquery.min.js",
+                        "result/web/static/dist/vendors/jquery-migrate-1.2.1.min.js",
+                        "result/web/static/dist/vendors/bootstrap/js/bootstrap.min.js", 
+                        "result/web/static/dist/vendors/bootstrap-datepicker/js/bootstrap-datepicker.js",
+                        "result/web/static/dist/js/app.js",
+                        "result/web/static/dev/js/result.js",
+                        "result/web/static/dev/js/yii.activeForm.js",
+                        "result/web/static/dev/js/yii.gridView.js",
+                        "result/web/static/dev/js/yii.js",
+                        "result/web/static/dev/js/yii.validation.js",
+                     ]
                 }
             }
         },
@@ -174,11 +186,16 @@ module.exports = function (grunt) {
                         "frontend/web/static/dist/css/default.css",
                         "frontend/web/static/dist/plugins/cropper/dist/cropper.css"
                     ],
+                    'result/web/static/default/dist/deploy/app.min.css': [
+                        "result/web/static/default/dist/css/vendor.css",
+                        "result/web/static/default/dist/css/default.css",
+                        "result/web/static/default/dist/vendors/dropzone/css/dropzone.css",
+                        "result/web/static/default/dist/vendors/toaster/toastr.css"
+                    ],
                     'result/web/static/dist/deploy/app.min.css': [
-                        "result/web/static/dist/css/vendor.css",
+                       "result/web/static/dist/css/vendor.css",
                         "result/web/static/dist/css/default.css",
-                        "result/web/static/dist/vendors/dropzone/css/dropzone.css",
-                        "result/web/static/dist/vendors/toaster/toastr.css"
+                        "result/web/static/dist/css/dependency.css"
                     ]
                 }
             }
