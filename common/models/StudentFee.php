@@ -718,7 +718,7 @@ class StudentFee extends BaseStudentFee
             $uniqueExamCenters = array_unique($examcenters);
             $countExamCenterChange = \yii\helpers\ArrayHelper::isIn($postExamCenter, $uniqueExamCenters) ? 0 : 1;
         }
-        $countExamCenterChange = 0;
+//        $countExamCenterChange = 0;
         foreach ($feeDetail as $value) {
             if ($value['fee_type'] == FeeDetail::EXAM_FEE_PER_SUBJECT) {
                 $list[$value['fee_type']][] = $amount = $value['amount'];
