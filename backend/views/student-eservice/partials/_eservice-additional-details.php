@@ -125,6 +125,12 @@
                           ?>
                       </td>
                   </tr>
+                  <?php if($model->eservice_id == common\models\Eservice::PREV_QUALIFICATION_CHANGE): $comments = json_decode($model->comments); $prevStatusList = common\models\Student::getPrevQualificationStatus();?>
+                  <tr>
+                      <td><?= isset($prevStatusList[$comments->previous_status])  ? $prevStatusList[$comments->previous_status] : '' ?></td>
+                      <td><?= isset($prevStatusList[$comments->new_status]) ? $prevStatusList[$comments->new_status] : '' ?></td>
+                  </tr>
+                  <?php endif; ?>
               </tbody>
           </table>
           <?php endif; ?>

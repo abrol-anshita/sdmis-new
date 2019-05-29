@@ -521,7 +521,7 @@ class EserviceController extends AppController
                             ] );
         //Fetching Previous Details
         $previous_detail = $this->fetchPreviousOtherDetails($eserviceModel['id']);
-        
+        $previous_qualification_status = Yii::$app->student->identity->previous_qualification_status;
         $model = new \frontend\models\eservices\OtherDetailsChangeForm;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
             $postParams = Yii::$app->request->post();
@@ -557,8 +557,15 @@ class EserviceController extends AppController
                     $temp['eservice_id'] = $eserviceModel['id'];
                     $temp['student_id'] = Yii::$app->student->identity->id;
                     $temp['media_id'] = $media_id;
+                    if(isset($postParams['OtherDetailsChangeForm']['previous_qualification_status'])){
+                        $prevQualStatus['previous_status'] = $previous_qualification_status;
+                        $prevQualStatus['new_status'] = $postParams['OtherDetailsChangeForm']['previous_qualification_status']; 
+                        $comments =  json_encode($prevQualStatus);
+                        $temp['comments'] = $comments;
+                    }
                     $temp['previous_details'] = $postParams['OtherDetailsChangeForm']['previous_details'];
                     $temp['updated_details'] = $postParams['OtherDetailsChangeForm']['new_details'];
+                    
                     $studentEservices[] = $temp;
                     $feesData['otherDetails'] = json_encode($studentEservices);
                     $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
@@ -603,6 +610,7 @@ class EserviceController extends AppController
                     'guid' => $guid, 
                     'title' => $eserviceModel['title'],
                     'previous_detail' => $previous_detail,
+                    'prev_qual_status' => $previous_qualification_status,
                     'type' => $type
         ]);
     }
@@ -1691,11 +1699,6 @@ class EserviceController extends AppController
     
     public function actionBoardChange($guid){
         
-//       $params['studentFeeId'] = 718500;
-//       $params['studentId'] = 564081;
-//
-//       \common\models\StudentEservice::processAfterEServicePayment($params);exit;
-        
         $eserviceModel = $this->_validateEservice($guid,[
                                 Eservice::CHANGE_BOARD,
                             ] );
@@ -1902,12 +1905,6 @@ class EserviceController extends AppController
     }
     
     public function actionTocLateFee($guid){
-//        $params['studentFeeId'] = 718521;
-//       $params['studentId'] = 564081;
-//
-//       \common\models\StudentEservice::processAfterEServicePayment($params);exit;
-        $streamCode = Yii::$app->student->identity->stream_code;
-        $mobileNo = Yii::$app->student->identity->mobile_no;
         $eserviceModel = $this->_validateEservice($guid, [Eservice::TOC_LATE_FEE]);
         $eserviceId = $eserviceModel['id'];
         $model = new \frontend\models\eservices\TocLateFee;
@@ -1947,8 +1944,8 @@ class EserviceController extends AppController
                 $feesData = array();
                 $feesData['totalFees'] = $eserviceFees['totalFees'];
                 $feesData[\common\models\FeeDetail::TOC_LATE_FEE] = $eserviceFees['eservice_fee'];
+                
                 // Saving in EserviceDetails in Session
-
                 $arr = array();
                 $arr['eservice_id'] = $eserviceId;
                 $arr['student_id'] = $this->studentId;
@@ -1976,7 +1973,6 @@ class EserviceController extends AppController
                     'tocSubjects' => $tocSubjects,
                     'model' => $model,
                     'student' => $student,
-                    'mobile_no' => $mobileNo,
                     'eserviceFees' => $eserviceFees
         ]);
     }

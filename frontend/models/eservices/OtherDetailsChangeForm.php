@@ -16,6 +16,7 @@ class OtherDetailsChangeForm extends Model
     public $new_details;
     public $supporting_document;
     public $is_name_correction;
+    public $previous_qualification_status;
     /**
      * @var \common\models\User
      */

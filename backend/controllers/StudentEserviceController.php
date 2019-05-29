@@ -375,6 +375,10 @@ class StudentEserviceController extends AdminController
         if ($model->eservice_id == \common\models\Eservice::PREV_QUALIFICATION_CHANGE) {
             \common\models\Eservice::checkPrevQualificationValidation($model->updated_details, $studentId, $studentModel->course_code, $studentModel->part_admission);
             $studentModel->previous_qualification_id = $model->updated_details;
+            $comments = json_decode($model->comments);
+            if($comments->previous_status != $comments->new_status){
+                $studentModel->previous_qualification_status = $comments->new_status;
+            }
             $studentModel->modified_by = Yii::$app->user->id;
             $studentModel->save();
             $this->_updateDocument($model, $studentId);
