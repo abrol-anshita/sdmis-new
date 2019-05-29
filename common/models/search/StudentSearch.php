@@ -396,9 +396,12 @@ class StudentSearch extends \common\models\Student
             ['like', 'student.name', $this->name],
         ]);
         
+        if(isset($this->enrollment_no) && !empty($this->enrollment_no)) {
+           $query->andWhere('student.enrollment_no = :enrollmentNo', [':enrollmentNo' => $this->enrollment_no]);
+        }
+        
         $query->andFilterWhere(['or',
             ['like', 'student.reference_no', $this->reference_no],
-            ['like', 'student.enrollment_no', $this->enrollment_no],
             ['like', 'student.email', $this->email],
             ['like', 'student.aadhaar_number', $this->aadhaar_number],
             ['like', 'student.father_name', $this->father_name],

@@ -37,9 +37,9 @@ class StudyCenterController extends StudentController
     {
         $studyCenterModel = StudyCenter::findById($this->studyCenterId);
         
-        if(empty($studyCenterModel['is_nodal']) && $studyCenterModel['study_center_type'] == StudyCenter::TYPE_IS_ARMY)
+        if(!empty($studyCenterModel['is_nodal']))
         {
-            $this->isNodal = $studyCenterModel['is_nodal'];
+            $this->isNodal = TRUE;
         }
         
         $this->approved = TRUE;

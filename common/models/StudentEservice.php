@@ -174,6 +174,7 @@ class StudentEservice extends BaseStudentEservice
                         if(in_array($eserviceId, Eservice::autoApprovedEservices())){
                             $temp['eserviceId'] = $eserviceId;
                             $temp['updatedDetails'] = isset($val->updated_details) ? $val->updated_details : '';
+                            $temp['comments'] = isset($val->comments) ? $val->comments : '';
                             self::autoApproveEservices($studentId, $temp);
                         }
                         self::sendReceiptEmail($studentEserviceId, $eserviceId);
@@ -769,11 +770,13 @@ class StudentEservice extends BaseStudentEservice
    
         if ($params['eserviceId'] == Eservice::GENDER_CHANGE) {
             $studentModel->gender = $params['updatedDetails'];
+            $studentModel->modified_by = Yii::$app->user->id;
             $studentModel->save();
         }
         
         if ($params['eserviceId'] == Eservice::RELIGION_CHANGE) {
             $studentModel->religion_id = $params['updatedDetails'];
+            $studentModel->modified_by = Yii::$app->user->id;
             $studentModel->save();
         }
         
@@ -781,6 +784,23 @@ class StudentEservice extends BaseStudentEservice
             self::addSubjects($params['updatedDetails'], $studentId);
         }
         
+        if ($params['eserviceId'] == Eservice::ALTERNATE_MOBILE) {
+            $mobileType = $params['comments'];
+            StudentEservice::checkMobileValidation($params['updatedDetails'], $mobileType);
+
+            if($mobileType == \common\models\Eservice::MOBILE_TYPE_PRIMARY){
+                $oldMobile = $studentModel->mobile_no;
+                $newMobile = $params['updatedDetails'];
+                $studentModel->mobile_no = $newMobile;
+                $studentModel->alternate_mobile = $oldMobile;
+                $studentModel->modified_by = Yii::$app->user->id;
+                $studentModel->save();
+            }else{
+                $studentModel->alternate_mobile = $params['updatedDetails'];
+                $studentModel->modified_by = Yii::$app->user->id;
+                $studentModel->save();
+            }
+        }
     }
     
     public static function checkDuplicateDocumentValidation($studentId, $eserviceId){
