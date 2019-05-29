@@ -180,21 +180,21 @@
 
 <body class="A4">
     <page orientation="portrait" format="A4" backtop="0mm" backbottom="0mm">
-        <table class="report-container avoid--pagebreak">
-            <thead class="report-header avoid--pagebreak">
+        <table class="report-container">
+            <thead class="report-header">
                 <tr>
                     <th class="report-header-cell">
-                        <div class="header-info">
+                        <div class="header-info avoid--pagebreak">
                             <table style="width: 100%;">
                                 <tr>
                                     <td style="text-align: center;  width: 100%"><img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-logo-hall-ticket.png" /></td>
                                 </tr>
                             </table>
-                            <table width="100%" cellspacing="0" cellpadding="0" style="width:100%" class="avoid--pagebreak">
+                            <table width="100%" cellspacing="0" cellpadding="0" style="width:100%" class="">
                                 <tbody>
                                     <tr>
                                         <td width="100%" valign="top" align="left" style="padding-top:10px; padding-bottom:10px;">
-                                            <table style="width:100%;" cellspacing="0" cellpadding="0" class="avoid--pagebreak">
+                                            <table style="width:100%;" cellspacing="0" cellpadding="0" class="">
                                                 <tr>
                                                     <td style="width:60%; padding:3mm; background:#bbbbbb;" valign="top" align="left">
                                                         <table width="100%" border="0" cellspacing="0" cellpadding="0">
@@ -215,7 +215,7 @@
                                     </tr>
                                 </tbody>
                             </table>
-                            <table width="100%" cellspacing="0" cellpadding="0" style="width:100%" class="avoid--pagebreak" style="border: 1px solid #000;">
+                            <table width="100%" cellspacing="0" cellpadding="0" style="width:100%" class="" style="border: 1px solid #000;">
                                 <tr>
                                     <td style="text-align: center; font-size:9pt; width: 100%">NIOS Examination</td>
                                     <!-- <td style="text-align: left; font-size:9pt; width: 20%"><span class="loading" style="background:#FFFF00;"></span></td>
@@ -226,11 +226,11 @@
                     </th>
                 </tr>
             </thead>
-            <tfoot class="report-footer avoid--pagebreak">
+            <tfoot class="report-footer">
                 <tr>
                     <td class="report-footer-cell">
-                        <div class="footer-info">
-                            <table style="width: 100%; border: solid 1px black;" class="avoid--pagebreak">
+                        <div class="footer-info avoid--pagebreak">
+                            <table style="width: 100%; border: solid 1px black;" class="">
                                 <tr>
                                     <td valign="bottom" style="text-align: left; font-size:9pt; width: 33%; height: 80px; font-weight: bold;">Signature of Invigilator</td>
                                     <td valign="bottom" style="text-align: center; font-size:9pt; width: 33%; height: 80px; font-weight: bold;">Signature of ODE In-Charge</td>
@@ -241,11 +241,11 @@
                     </td>
                 </tr>
             </tfoot>
-            <tbody class="report-content avoid--pagebreak">
+            <tbody class="report-content">
                 <tr>
                     <td class="report-content-cell">
-                        <div class="main">
-                            <table cellspacing="0" cellpadding="0" style="width: 100%; border: solid 0.264583333mm #000000;" align="center" class="data avoid--pagebreak" data-practical="<?= isset($isPractical) ? $isPractical : '' ?>" data-start="<?= isset($startDate) ? $startDate : '' ?>" data-to="<?= isset($toDate) ? $toDate : '' ?>">
+                        <div class="main avoid--pagebreak">
+                            <table cellspacing="0" cellpadding="0" style="width: 100%; border: solid 0.264583333mm #000000;" align="center" class="data" data-practical="<?= isset($isPractical) ? $isPractical : '' ?>" data-start="<?= isset($startDate) ? $startDate : '' ?>" data-to="<?= isset($toDate) ? $toDate : '' ?>">
                                 <tbody>
                                     <tr>
                                         <td valign="middle" align="center" style="width:5%; font-size:9.2pt; font-weight:bold; padding:2mm; text-align:center;">S No</td>
