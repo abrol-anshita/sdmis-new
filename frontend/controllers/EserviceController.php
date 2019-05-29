@@ -904,12 +904,6 @@ class EserviceController extends AppController
         $enrollmentNo = Yii::$app->student->identity->enrollment_no;
         $streamCode = Yii::$app->student->identity->stream_code;
         $mobile_no = Yii::$app->student->identity->mobile_no;
-          // Send OTP in mobile
-        //$mobileOtpModel = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP, Yii::$app->student->identity->mobile_no);
-        //\Yii::$app->sms->send(Yii::$app->student->identity->mobile_no, ['otp' => $mobileOtpModel->otp]);
-       // $mobileOtp = $mobileOtpModel->otp;
-        //$otpTime = $mobileOtpModel->created_on;
-        //$mobileOtpId = !empty($mobileOtpModel->id) ? $mobileOtpModel->id : 0;
          
         if(!in_array($streamCode, array( \common\models\Stream::STREAM_1CODE,  \common\models\Stream::STREAM_2CODE))){
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
@@ -932,12 +926,9 @@ class EserviceController extends AppController
                     }
                     
                     if(!StudentEservice::checkStudyCenterChange(Yii::$app->student->identity->id, $postParams['study_center_id'])){
-                        throw new \components\exceptions\AppException('Choosen Study Center not allow your medium!!', 404);
+                        throw new \components\exceptions\AppException('YOU ARE NOT ALLOWED TO PERFORM THIS ACTION!!', 404);
                     }
                     
-                    //$model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
-                    //$media_id = Eservice::uploadFile($model);
-                    //if($media_id > 0){
                     $eserviceId = $model->correction_type;
                     $noOfUnits = 1;
                     $params = [];
@@ -954,7 +945,6 @@ class EserviceController extends AppController
                     $temp['student_id'] = Yii::$app->student->identity->id;
                     $temp['previous_details'] = (string)Yii::$app->student->identity->study_center_id;
                     $temp['updated_details'] = $postParams['study_center_id'];
-                    //$temp['media_id'] = $media_id;
                     $studentEservices[] = $temp;
                     
                     $feesData['otherDetails'] = json_encode($studentEservices);
@@ -968,7 +958,6 @@ class EserviceController extends AppController
                  }else{
                      $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
                 }
-            //}
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
         return $this->render('change_study_center', [
