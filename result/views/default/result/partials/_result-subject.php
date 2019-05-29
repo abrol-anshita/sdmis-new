@@ -4,7 +4,7 @@ $params = [
     'joinSubject' => 'innerJoin',
     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
 ];
-$resultSubjectModel = \common\models\ResultSubject::findByResultId($result['id'], $params);
+$resultSubjectModel = \result\models\ResultSubject::findByResultId($result['id'], $params);
 ?>
 
 <div class="is__review-section--title"><span class="text">Subject(s)</span></div> 
@@ -13,13 +13,12 @@ $resultSubjectModel = \common\models\ResultSubject::findByResultId($result['id']
         <table class="table">
             <thead>
                 <tr>
-                    <th>#</th>
-                    <th>Subject</th>
-                    <th>Theory Marks</th>
-                    <th>Practical Marks</th>
-                    <th>Tma Marks</th>
-                    <th>Total Marks</th>
-                    <th>Final Result</th>
+                    <th>SUBJECT</th>
+                    <th>TM</th>
+                    <th>PM</th>
+                    <th>TMA</th>
+                    <th>TOT</th>
+                    <th>FINAL</th>
                 </tr>
             </thead>
             <tbody>
@@ -29,13 +28,13 @@ $resultSubjectModel = \common\models\ResultSubject::findByResultId($result['id']
                     foreach ($resultSubjectModel as $subject):
                         ?> 
                         <tr>
-                            <td><?= $i ?></td>
+                            
                             <td><?= $subject['name'] ?> (<?= $subject['code'] ?>)</td>
                             <td><?= $subject['theory_marks'] ?></td>
                             <td><?= $subject['practical_marks'] ?></td>
                             <td><?= $subject['tma_marks'] ?></td>
                             <td><?= $subject['total_marks'] ?></td>
-                            <td><span class="badge <?= ($subject['is_result'] == \common\models\ResultSubject::PASS) ? 'badge-success': 'badge-danger' ?>"><?= \common\models\ResultSubject::getResultOutcome($subject['is_result']) ?></td>
+                            <td><span class="badge <?= ($subject['is_result'] == \result\models\ResultSubject::PASS) ? 'badge-success': 'badge-danger' ?>"><?= \result\models\ResultSubject::getResultOutcome($subject['is_result']) ?></td>
                         </tr>
                         <?php
                         $i++;

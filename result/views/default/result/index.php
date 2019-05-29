@@ -2,9 +2,11 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
+use result\models\Result;
 
 $this->title = 'Result Master';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+$this->registerJs('ResultController.summary();');
 ?>
 <div class="page-main-content">
     <section class="container" >
@@ -51,6 +53,12 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'label' => 'ROLL',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
+                                        'contentOptions' => function($data) { 
+                                            return [
+                                                'data-guid' => $data->guid,
+                                                'class' => 'viewResult link-blue cursor-pointer'
+                                            ];
+                                        } 
                                     ],
                                     [
                                         'attribute' => 'student_name',
@@ -76,19 +84,19 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'content' => function($model) {
-                                            if($model->final_result == common\models\Result::RESULT_PASS) {
+                                            if($model->final_result == Result::RESULT_PASS) {
                                                 return "<span class='badge badge-success'>Pass</span>";
                                             }
-                                            if($model->final_result == common\models\Result::RESULT_PASSED_APPEARED) {
+                                            if($model->final_result == Result::RESULT_PASSED_APPEARED) {
                                                 return "<span class='badge badge-success'>Pass</span>";
                                             }
-                                            if($model->final_result == common\models\Result::RESULT_FAILED) {
+                                            if($model->final_result == Result::RESULT_FAILED) {
                                                 return "<span class='badge badge-danger'>Fail</span>";
                                             }
-                                            if($model->final_result == common\models\Result::RESULT_ADDITIONAL_EXAM) {
+                                            if($model->final_result == Result::RESULT_ADDITIONAL_EXAM) {
                                                 return "<span class='badge badge-info'>Addition Exam</span>";
                                             }
-                                            if($model->final_result == common\models\Result::RESULT_RW_RL) {
+                                            if($model->final_result == Result::RESULT_RW_RL) {
                                                 return "<span class='badge badge-info'>RW/RL</span>";
                                             }
                                         }

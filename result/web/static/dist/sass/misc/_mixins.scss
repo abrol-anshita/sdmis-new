@@ -88,11 +88,11 @@
 
 /* Transition */
 @mixin transition($transition) {
-    transition: $transition;
-    -moz-transition: $transition;
-    -o-transition: $transition;
-    -webkit-transition: $transition;
-    -ms-transition: $transition;
+    transition: all 0.3s ease-in;
+    -moz-transition: all 0.3s ease-in;
+    -o-transition: all 0.3s ease-in;
+    -webkit-transition: all 0.3s ease-in;
+    -ms-transition: all 0.3s ease-in;
 }
 
 /* Sizes */
@@ -126,6 +126,12 @@
 }
 
 /* Gradient Mixin */
+/// Mixin printing a linear-gradient
+/// as well as a plain color fallback
+/// and the `-webkit-` prefixed declaration
+/// @access public
+/// @param {Keyword | Angle} $direction - Linear gradient direction
+/// @param {Arglist} $color-stops - List of color-stops composing the gradient
 @mixin linear-gradient($direction, $color-stops...) {
     background:nth(nth($color-stops, 1), 1); /* Old browsers */
     background:-moz-linear-gradient(legacy-direction($direction), $color-stops); /* FF3.6-15 */
@@ -143,7 +149,7 @@
 }
 
 
-/* Image Cover Size */
+// Image Cover Size
 @mixin background-size($background-size) {
     -webkit-background-size:$background-size; /* Chrome, Safari, Opera */
     -moz-background-size:$background-size; /* Mozilla Firefox */
@@ -153,7 +159,7 @@
 }
 
 
-/* Transform */
+// Transform
 @mixin transform($transforms) {
     -webkit-transform:$transforms; /* Chrome, Safari, Opera */
     -moz-transform:$transforms; /* Mozilla Firefox */
@@ -161,24 +167,24 @@
     -ms-transform:$transforms; /* IE 9 */
     transform:$transforms;
 }
-/* rotate */
+// rotate
 @mixin rotate ($deg) {
     @include transform(rotate(#{$deg}deg));
 }
 
-/* scale */
+// scale
 @mixin scale($scale) {
     @include transform(scale($scale));
 }
-/* translate */
+// translate
 @mixin translate ($x, $y) {
     @include transform(translate($x, $y));
 }
-/* skew */
+// skew
 @mixin skew ($x, $y) {
     @include transform(skew(#{$x}deg, #{$y}deg));
 }
-/* transform origin */
+//transform origin
 @mixin transform-origin ($origin) {
     -webkit-transform-origin:$origin; /* Chrome, Safari, Opera */
     -moz-transform-origin:$origin; /* Mozilla Firefox */
@@ -186,29 +192,36 @@
     -ms-transform-origin:$origin; /* IE 9 */
     transform-origin:$origin;
 }
-/* Font Mixin */
-@mixin text-sm($letter-spacing: 0px, $color: $blk50, $font-weight: 600, $line-height: 1.38, $font-multiplier: 0.72) {
-	font-size: ($baseFontSize * $font-multiplier);
-	font-weight: $font-weight;
-	line-height: $line-height;
-	letter-spacing: $letter-spacing;
-	color: $color;
+
+// fonts
+@mixin text-md($letter-spacing: inherit, $color: inherit, $font-weight: 400, $line-height: 1.46, $font-multiplier: 1) {
+    font-size: ($baseFontSize * $font-multiplier);
+    font-weight: $font-weight;
+    line-height: $line-height;
+    letter-spacing: $letter-spacing;
+    color: $color;
+}
+@mixin fontSize($font-multiplier: 1) {
+    font-size: ($baseFontSize * $font-multiplier);
 }
 
-/* Lovely mixins for making all your font needs delightful */
-@mixin text-md($letter-spacing: -0.0135em, $color: $blk50, $font-weight: 400, $line-height: 1.46, $font-multiplier: 1) {
-	font-size: ($baseFontSize * $font-multiplier);
-	font-weight: $font-weight;
-	line-height: $line-height;
-	letter-spacing: $letter-spacing;
-	color: $color;
+// Flexbox
+@mixin flexbox {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: -moz-flex;
+	display: -ms-flexbox;
+	display: flex;
 }
-@mixin flexbox() {
-  display: -webkit-box;
-  display: -moz-box;
-  display: -ms-flexbox;
-  display: -webkit-flex;
-  display: flex;
+@mixin flex-direction($direction, $orient) {
+    -webkit-flex-direction: $direction;
+    -moz-flex-direction: $direction;
+    -ms-flex-direction: $direction;	
+    flex-direction: $direction;
+    -webkit-box-orient: $orient;
+    -moz-box-orient: $orient;
+    -ms-box-orient: $orient;
+    box-orient: $orient;
 }
 @mixin justify-content($justify) {
   -webkit-justify-content: $justify;
@@ -223,36 +236,64 @@
       -ms-align-items: $align;
           align-items: $align;
 }
-@mixin align-self($align) {
-  -webkit-align-self: $align;
-     -moz-align-self: $align;
-      -ms-align-self: $align;
-          align-self: $align;
+@mixin align-self($value: auto) {
+	// No Webkit Box Fallback.
+	-webkit-align-self: $value;
+	-moz-align-self: $value;
+	@if $value == flex-start {
+		-ms-flex-item-align: start;
+	} @else if $value == flex-end {
+		-ms-flex-item-align: end;
+	} @else {
+		-ms-flex-item-align: $value;
+	}
+	align-self: $value;
 }
-@mixin flex-direction($direction, $orient) {
-    -webkit-flex-direction: $direction;
-    -moz-flex-direction: $direction;
-    -ms-flex-direction: $direction;	
-    flex-direction: $direction;
-    -webkit-box-orient: $orient;
-    -moz-box-orient: $orient;
-    -ms-box-orient: $orient;
-    box-orient: $orient;
+
+// Keyframes Animation
+@mixin keyframes($name) {
+    @-webkit-keyframes #{$name} {
+        @content; 
+    }
+    @-moz-keyframes #{$name} {
+        @content;
+    }
+    @-ms-keyframes #{$name} {
+        @content;
+    }
+    @keyframes #{$name} {
+        @content;
+    } 
 }
-@mixin placeholder {
-    &::-webkit-input-placeholder {
-        @content;
+// sibling count
+@mixin space-out($min, $max) {
+  @for $i from $min through $max {
+    &:first-child:nth-last-child(#{$i}),
+    &:first-child:nth-last-child(#{$i}) ~ li {
+      width: 1 / $i * 100%;
     }
+  }
+} 
 
-    &:-moz-placeholder { /* Firefox 18- */
-        @content;
-    }
 
-    &::-moz-placeholder {  /* Firefox 19+ */
-        @content;
-    }
+// Color change
 
-    &:-ms-input-placeholder {
-        @content;
+@mixin themeSection($name, $background, $color, $background2, $color2, $color3) {
+  .#{$name} {
+    .navigation__menu li:hover, .navigation__menu li:focus, .navigation__menu li:hover, .navigation__menu li.active, .responsive-standalone, .responsive-standalone .standalone-menu .navigation__menu li, .backTo__top {
+      background: $background;
     }
+    .navigation__menu li a span, .accordian__view .panel-heading .option__wrapper .arrowIcon i, .accordian__view .panel-heading .option__wrapper .user-details ul li i, .backTo__top, .loading__wrapper.theme2 .loading__spinner .loader .text, .profile__wrapper-content h3, .dashboard__wrapper-content .school__info ul li i, .dashboard__wrapper-content .quick__links ul li span, .mobile__wrapper-content .form-area .head span, .mobile__wrapper-content .steps:before, .mobile__wrapper-content .steps:after {
+      color: $color;
+    }
+    .header .bottomHead__wrapper, .section__head, .header .bottomHead__wrapper-profile .profile-wrapper .action-buttons ul li + li:before, .accordian__view .panel-heading .option__wrapper .user-details ul li.subject_counter span, .descriptionSection__subjects ul li span {
+        background: $background2;
+    }
+    .header .bottomHead__wrapper .marquee__content, .section__head-content h2 {
+        color: $color2;  
+    }
+    .header .bottomHead__wrapper-profile .profile-wrapper .action-buttons ul li a, .header .bottomHead__wrapper-profile .profile-wrapper .action-buttons ul li.notify a span, .header .bottomHead__wrapper-profile .profile-wrapper-content .caret, .section__head-content .optionSets a {
+         color: $color3; 
+    } 
+  }
 }

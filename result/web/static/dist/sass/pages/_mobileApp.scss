@@ -1,0 +1,157 @@
+/* Dashboard section
+================================ */
+.mobile__wrapper {
+    &-section {
+        @include padding(0 5px);
+    }
+    &-content {
+        background: $white none repeat scroll 0 0;
+        @include padding(15px);
+        .form-area {
+            @include padding(15px 0);
+            .head {
+                text-align: center;
+                margin-bottom: 20px;
+                span {
+                    display: block;
+                    @include text-md($font-multiplier: 1.5);
+                    margin-bottom: 8px;
+                }  
+            }
+        } 
+        .accordian__view {
+            background: darken($defaultbg, 6.5%) none repeat scroll 0 0;
+            @include padding(15px);
+            .panel-group {
+                margin-bottom: 0px;
+            }
+        }
+        .steps {
+            text-align: center;
+            font-family: $montserrat_regular;
+            margin-bottom: 20px;
+            @include text-md($font-multiplier: 1.5);
+            &:before, &:after {
+                content: '\f103';
+                font-family: $iconFontAwesome;
+                margin-right: 15px;
+            }
+            &:after {
+                margin-left: 15px;
+                margin-right: 0px;
+            }
+            @media #{$media-ipadSmall} {
+                @include text-md($font-multiplier: 1);
+                &:before, &:after {
+                    display: none;
+                }
+            }
+        }
+        .dashboard__wrapper-content {
+            &.inactive {
+                position: relative;
+                .quick__links {
+                    &:before {
+                        content: '';
+                        @include size(#{$viewportSize});
+                        left: 0;
+                        top: 0;
+                        background: rgba($white,0.7);
+                        position: absolute;
+                        z-index: 10;
+                    }
+                    ul li a {
+                        cursor: default;
+                    }
+                }
+            }
+        }
+    }
+    &-accordianContent {
+        overflow: hidden;
+        .image-section {
+            float: right;
+            @media #{$media-ipadSmall} {
+                float: none;
+            }
+            figure {
+                width: 200px;
+                @media #{$media-ipadPortrait} {
+                    width: 150px;
+                }
+                @media #{$media-ipadSmall} {
+                    margin: 0 auto;
+                }
+            }
+        }
+        &.image-left {
+            .image-section {
+                float: left;
+                margin-right: 70px;
+                @media #{$media-ipadSmall} {
+                    float: none;
+                    margin: 0 auto;
+                }
+            }
+            &.multi {
+                .image-section {
+                    &.second {
+                        margin-right: 0px;
+                        float: right;
+                        @media #{$media-ipadSmall} {
+                            float: none;
+                            margin: 0 auto;
+                        }
+                    }
+                }
+                .content-section {
+                    width: calc(#{$viewportSize} - 580px);
+                    @media #{$media-ipadPortrait} {
+                        width: calc(#{$viewportSize} - 470px); 
+                    }
+                    @media #{$media-ipadSmall} {
+                         width: calc(#{$viewportSize} - 20px);
+                    }
+                }
+            }
+        }
+        .content-section {
+            display: inline-block;
+            width: calc(#{$viewportSize} - 300px);
+            @include box-shadow(0 3px 11px 0 rgba($zblack, 0.15));
+            @include padding(60px 25px 20px 30px);
+            position: relative;
+            margin: 50px 0 50px 15px;
+            font-family: $montserrat_regular;
+            @media #{$media-ipadSmall} {
+                width: calc(#{$viewportSize} - 20px);
+                margin: 25px 10px;
+                @include padding(50px 10px 20px);
+            }
+            .head {
+                @include size(102px);
+                position: absolute;
+                left: 30px;
+                top: -50px;
+                background: #e9960c none repeat scroll 0 0;
+                text-align: center;
+                @include text-md($color: $white, $font-multiplier: 3, $line-height: 102px); 
+                @media #{$media-ipadSmall} {
+                    @include size(50px);
+                    left: 0px;
+                    top: 0px;
+                    @include text-md($color: $white, $font-multiplier: 1.5, $line-height: 50px);
+                }
+            }
+            .data {
+                @include padding-top(20px);
+                p {
+                    @include text-md($font-multiplier: 1.1429);
+                    @media #{$media-ipadSmall} {
+                        @include text-md($font-multiplier: 1);
+                    }
+                }
+            }
+        }
+    }
+}

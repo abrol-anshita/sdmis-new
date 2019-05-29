@@ -1,0 +1,195 @@
+/* accordion section
+================================ */
+.accordian {
+    &__view {
+        @include padding(0px 5px);
+
+        .panel-group .panel {
+            @include border-radius(0px);
+            border-color: darken($white, 5%);
+        }
+        .panel-heading {
+            position: relative;
+            background: $white none repeat scroll 0 0;
+            @include border-radius(0px);
+            @include padding(0px);
+            width: $viewportSize;
+            position: relative;
+            .panel-title {
+                @include text-md($font-multiplier:1, $line-height: 1); 
+                > a {
+                    display: inline-block;
+                    @include padding(10px 15px);
+                    text-decoration: none;
+                    clear: both;
+                    width: $viewportSize;
+                }
+                &.extra-icons {
+                    .title__section {
+                        width: calc(100% - 400px);
+                        @media #{$media-tablet} {
+                            width: calc(100% - 50px);
+                        }
+                    }
+                }
+                &.singleArrow {
+                    .title__section {
+                        width: calc(100% - 50px);
+                        @media #{$media-tablet} {
+                            width: calc(100% - 50px);
+                        }
+                    }
+                    .option__wrapper {
+                        @include padding-left(20px);
+                    }
+                } 
+            }
+            .title__section {
+                float: left;
+                width: calc(100% - 370px);
+                @media #{$media-tablet} {
+                    width: calc(100% - 50px);
+                }
+                &-content {
+                    display: block;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    word-break: break-all; 
+                    word-wrap: break-word;
+                    @include text-md($font-multiplier: 1);
+                }
+            }
+            .option__wrapper {
+                position: absolute;
+                right: 0;
+                height: $viewportSize;
+                background: darken($white, 2%) none repeat scroll 0 0;
+                top: 0;
+                @media #{$media-tablet} {
+                    position: static;
+                    background: none;
+                }
+                .user-details {
+                    position: relative;
+                    top: 50%;
+                    @include translate(0, -50%);
+                    margin-right: 20px;
+                    display: inline-block;
+                    
+                    @media #{$media-tablet} {
+                        width: $viewportSize;
+                        top: 0;
+                        @include translate(0, 0%);
+                        margin-top: 8px; 
+                    }
+                    ul li {
+                        float: left;
+                        @include padding-left(15px);
+                        @include text-md($font-multiplier: 0.9286 ,$letter-spacing: normal, $color: $baseColor);
+                        position: relative; 
+                        @media #{$media-tablet} {
+                            @include padding-left(0px);
+                            + li {
+                                @include padding-left(15px);
+                            }
+                        }
+                        @media #{$media-phone} {
+                            width: $viewportSize;
+                            + li {
+                                @include padding-left(0px);
+                                @include padding-top(8px);
+                            }
+                        }
+                        i {
+                            margin-right: 8px;
+                            color: $lightBlue;
+                        }
+                        &.subject_counter {
+                            span {
+                                @include border-radius(50%);
+                                @include size(20px);
+                                margin-left: 5px;
+                                line-height: 20px;
+                                @include fontSize(0.8572);
+                                text-align: center;
+                                font-weight: 700;
+                                color: $white;
+                                display: inline-block;
+                            }
+                        }
+                        &.download {
+                            i {
+                                margin-right: 14px;
+                            }
+                            span {
+                                display: none;
+                            }
+                            &:after {
+                                content: '';
+                                right: 0;
+                                height: $viewportSize;
+                                position: absolute;
+                                top: 0;
+                                width: 1px;
+                                background: darken($white, 20%) none repeat scroll 0 0;
+                            }
+                            
+                            @media #{$media-tablet} {
+                                i {
+                                    margin-right: 8px;
+                                }
+                                span {
+                                    display: inline-block;
+                                    margin-right: 14px;
+                                }
+                            }
+                            @media #{$media-phone} {
+                                &:after {
+                                    display: none;
+                                }
+                            }
+                        }
+                    }
+                }
+                .arrowIcon {
+                    display: inline-block;
+                    position: relative;
+                    top: 50%;
+                    @include translate(0, -50%);
+                    overflow: hidden; 
+                    border: 1px solid $baseColor; 
+                    @include border-radius(50%);
+                    @include size(25px);
+                    float: right;
+                    text-align: center;
+                    margin-right: 20px;
+                    @media #{$media-tablet} {
+                        position: absolute;
+                        right: 0; 
+                    }
+                    i {
+                        @include text-md($letter-spacing: normal, $color: $lightBlue, $line-height: 25px);
+                    }
+                }
+            }
+        }
+        .descriptionSection {
+            &__subjects {
+                ul {
+                    margin: 0 -5px;
+                    li {
+                        float: left;
+                        @include padding(0 5px);
+                        margin-top: 10px;
+                        span {
+                            @include border-radius(15px);
+                            @include padding(3px 11px);
+                            @include text-md($color: $white, $font-multiplier: 0.8572); 
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

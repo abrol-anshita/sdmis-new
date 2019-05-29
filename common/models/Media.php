@@ -125,12 +125,6 @@ class Media extends BaseMedia
                     $mediaModel->height = $image['imageProperties'][1]; // height
                 }
                 
-                if (isset($options['isResult'])) {
-                    $mediaModel->is_result = self::IS_RESULT_YES;
-                    $mediaModel->is_hidden = self::IS_HIDDEN_YES;
-                }
-
-
                 if (!$mediaModel->save()) {
                     throw new \Exception('Error creating Media record.');
                 }

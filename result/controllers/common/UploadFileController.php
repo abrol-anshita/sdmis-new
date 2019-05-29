@@ -3,7 +3,7 @@
 namespace result\controllers\common;
 
 use Yii;
-use common\models\Media;
+use result\models\ResultMedia;
 
 /**
  * Description of UploadFileController
@@ -38,10 +38,10 @@ class UploadFileController extends \result\controllers\AdminController
 
     public function actionUpload()
     {
-        $examType = Yii::$app->request->post('exam_type', 0);
+        $resultDate = Yii::$app->request->post('date', NULL);
         $file = \yii\web\UploadedFile::getInstanceByName('file');
 
-        $uploadDir = Media::getMediaUploadDirectory();
+        $uploadDir = ResultMedia::getMediaUploadDirectory();
         $fileName = $file->name;
         $filePath = $uploadDir . '/' . $fileName;
 
@@ -52,19 +52,18 @@ class UploadFileController extends \result\controllers\AdminController
         //Upload file on aws s3 bucket
         $options = [
             'ProcessLocalFile' => true,
-            'RenameFile' => true,
-            'isResult' => true
+            'uploadedDate' => date('Y-m-d', strtotime($resultDate)),
+            'RenameFile' => false,
         ];
 
-        $model = new Media;
-        $filePath = Media::getMediaRelatedPath($fileName);
+        $model = new ResultMedia;
+        $filePath = ResultMedia::getMediaRelatedPath($fileName);
         $mediaResponse = $model->processLocalFileAndCreateNewMedia($filePath, $options);
 
         if (!empty($mediaResponse["orig"])) {
-            (new \common\models\ResultStats)->saveResult([
+            (new \result\models\ResultStats)->saveResult([
                 'file_name' => $file->name,
                 'media_id' => $mediaResponse["orig"],
-                'exam_type' => $examType
             ]);
         }
         
