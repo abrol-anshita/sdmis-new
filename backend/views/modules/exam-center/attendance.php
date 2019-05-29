@@ -1,3 +1,22 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>ODE Attendance Sheet</title>
+
+<link rel="apple-touch-icon" sizes="57x57" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="<?= \Yii::$app->params['staticHttpPath'] ?>admin//dist/images/favicon/apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/favicon/favicon-16x16.png">      
 <link rel="stylesheet" type="text/css" href="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/print.css" />
 <style type="text/css">
     * {
@@ -125,7 +144,7 @@
 
     @media print {
         @page {
-            margin: 2mm !important;
+            margin: 0mm !important;
             size: A4 portrait;
         }
 
@@ -270,57 +289,58 @@
         </div>
         <div class="loading__spinner-overlay" style="z-index:999 !important;"></div>
     </div>
-</body>
 
-<?php if (isset(\Yii::$app->params['applicationEnv']) && \Yii::$app->params['applicationEnv'] === 'PROD') : ?>
-    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/deploy/app.min.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
-<?php else : ?>
-    <!-- Begin Core Plugins -->
-    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/js/jquery.min.js"></script>
-<?php endif; ?>
+    <?php if (isset(\Yii::$app->params['applicationEnv']) && \Yii::$app->params['applicationEnv'] === 'PROD') : ?>
+        <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/deploy/app.min.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
+    <?php else : ?>
+        <!-- Begin Core Plugins -->
+        <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/js/jquery.min.js"></script>
+    <?php endif; ?>
 
-<script type="text/javascript">
-    var baseHttpPath = '<?= \yii\helpers\Url::base(TRUE) ?>';
-    var staticPath = '<?= \Yii::$app->params['staticHttpPath'] ?>';
-</script>
-<script type="text/javascript">
-    $(document).ready(function() {
+    <script type="text/javascript">
+        var baseHttpPath = '<?= \yii\helpers\Url::base(TRUE) ?>';
+        var staticPath = '<?= \Yii::$app->params['staticHttpPath'] ?>';
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function() {
 
-        var practical = parseInt($('table.data').data('practical'));
-        var startDate = $('table.data').data('start');
-        var toDate = $('table.data').data('to');
+            var practical = parseInt($('table.data').data('practical'));
+            var startDate = $('table.data').data('start');
+            var toDate = $('table.data').data('to');
 
-        $('.print').on('click', function() {
-            window.print();
-        });
-
-        loading(0, practical, startDate, toDate);
-
-        function loading(count = 0, practical = 0, startDate = 0, toDate = 0) {
-            $.ajax({
-                url: '/modules/exam-center/attendance-get-data?page=' + count + '&practical=' + practical + '&startDate=' + startDate + '&toDate=' + toDate,
-                type: "GET",
-                dataType: 'html',
-                success: function(data) {
-                    var obj = $.parseJSON(data);
-                    if (obj.success == '1') {
-                        $("table.data").append(obj.template);
-                        loading(count + 1, practical, startDate, toDate);
-                    } else {
-                        $.fn.hideScreenLoader();
-                    }
-                },
-                error: function(jqXHR, textStatus, errorThrown) {
-                    $.fn.ShowFlashMessages({
-                        type: 'error',
-                        message: jqXHR.responseText
-                    });
-                },
-                beforeSend: function(jqXHR, settings) {
-                    $.fn.showScreenLoader();
-                },
-                complete: function(jqXHR, textStatus) {}
+            $('.print').on('click', function() {
+                window.print();
             });
-        }
-    })
-</script>
+
+            loading(0, practical, startDate, toDate);
+
+            function loading(count = 0, practical = 0, startDate = 0, toDate = 0) {
+                $.ajax({
+                    url: '/modules/exam-center/attendance-get-data?page=' + count + '&practical=' + practical + '&startDate=' + startDate + '&toDate=' + toDate,
+                    type: "GET",
+                    dataType: 'html',
+                    success: function(data) {
+                        var obj = $.parseJSON(data);
+                        if (obj.success == '1') {
+                            $("table.data").append(obj.template);
+                            loading(count + 1, practical, startDate, toDate);
+                        } else {
+                            $.fn.hideScreenLoader();
+                        }
+                    },
+                    error: function(jqXHR, textStatus, errorThrown) {
+                        $.fn.ShowFlashMessages({
+                            type: 'error',
+                            message: jqXHR.responseText
+                        });
+                    },
+                    beforeSend: function(jqXHR, settings) {
+                        $.fn.showScreenLoader();
+                    },
+                    complete: function(jqXHR, textStatus) {}
+                });
+            }
+        })
+    </script>
+    </body>
+</html>
