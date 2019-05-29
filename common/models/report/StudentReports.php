@@ -89,7 +89,7 @@ class StudentReports extends yii\base\Model {
                         Student::APPLICATION_STATUS_APPROVED,
                         Student::APPLICATION_STATUS_PROVISIONAL_APPROVED
             ]])
-               ->andWhere(['IN', 'Student.stream_code', [
+               ->andWhere(['IN', 'student.stream_code', [
                         \common\models\Stream::STREAM_1CODE,
                         \common\models\Stream::STREAM_2CODE
             ]])
@@ -209,7 +209,7 @@ class StudentReports extends yii\base\Model {
                         Student::APPLICATION_STATUS_APPROVED,
                         Student::APPLICATION_STATUS_PROVISIONAL_APPROVED
             ]])
-                 ->andWhere(['IN', 'Student.stream_code', [
+                 ->andWhere(['IN', 'student.stream_code', [
                         \common\models\Stream::STREAM_1CODE,
                         \common\models\Stream::STREAM_2CODE
             ]])
@@ -289,7 +289,7 @@ class StudentReports extends yii\base\Model {
          if(!empty($this->stream_code) && $this->stream_code == 'c'){
             $query->andWhere('Student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_2CODE]);
         }
-        //echo $query->createCommand()->getRawSql();die;
+       // echo $query->createCommand()->getRawSql();die;
         return $query->asArray()->all();
     }
 }
