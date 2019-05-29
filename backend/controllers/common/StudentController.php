@@ -1281,10 +1281,13 @@ class StudentController extends \backend\controllers\AdminController
             'resultCount' => ModelCache::RETURN_ALL
         ];
         $transactionModel = \common\models\Transaction::findByStudentId($model->id, $transParams);
+        
+//        print "<pre>";
+//        print_r($transactionModel);die;
         if (!empty($transactionModel)) {
             foreach ($transactionModel as $transaction) {
                 try {
-                    $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob(['transactionData' => [$transaction['id']], 'paymentApi' => $transaction['type']]);
+                    $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob(['transactionData' => $transaction['id'], 'paymentApi' => $transaction['type']]);
 
                     \common\models\Transaction::updateAll([
                         'is_processed' => \common\models\Transaction::IS_READY_TO_PROCESS,
