@@ -21,6 +21,8 @@ class Result extends BaseResult
     const IS_IMPROVEMENT_YES = 1;
     const IS_IMPROVEMENT_NO = 0;
     
+    public $mediaId = null;
+
     /**
      * @inheritdoc
      */
@@ -114,6 +116,14 @@ class Result extends BaseResult
         return parent::afterSave($insert, $changedAttributes);
     }
     
+    public function afterDelete()
+    {
+        //Update Student Table Result flag
+        \common\models\Student::updateAll(['final_result' => NULL], 'enrollment_no =:enrollment', [':enrollment' => $this->enrollment_no]);
+        ResultSubject::deleteAll(['result_id' => $this->id]);
+        return parent::afterDelete();
+    }
+
     public static function findResultData($params = [])
     {
         return self::findByParams($params);

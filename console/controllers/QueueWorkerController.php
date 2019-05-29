@@ -91,9 +91,6 @@ class QueueWorkerController extends \yii\console\Controller
                             case BeanstalkJob::RESULT_SCHEDULER:
                                 self::processResultBasketToLive($body, $messageId);
                                 break;
-                            case BeanstalkJob::RESULT_RETRY_SCHEDULER:
-                                self::processResultRetry($body, $messageId);
-                                break;
                             default:
                                 throw new \components\exceptions\LogException("Invalid SQS Queue Message Tube Name : " . $tube);
                         }
@@ -229,7 +226,7 @@ class QueueWorkerController extends \yii\console\Controller
         $beanstalkJobId = isset($data['beanstalkJobId']) ? $data['beanstalkJobId'] : NULL;
         try {
 
-            $resultModel = new \common\models\ResultBasket;
+            $resultModel = new \result\models\ResultBasket;
             if (!$resultModel->processResultBasketToLive($data['resultData'])) {
                 BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
                 BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $resultModel->schedulerJobError);
@@ -245,37 +242,5 @@ class QueueWorkerController extends \yii\console\Controller
 
         return self::JOB_SUCCESS;
     }
-    
-     private static function processResultRetry($data, $jobId)
-    {
-        if (empty($data) || empty($jobId)) {
-            return self::JOB_ERROR;
-        }
-
-        if (!isset($data['resultData']) || empty($data['resultData'])) {
-            return self::JOB_ERROR;
-        }
-
-        $beanstalkJobId = isset($data['beanstalkJobId']) ? $data['beanstalkJobId'] : NULL;
-        try {
-
-            $resultModel = new \common\models\ResultBasket;
-            if (!$resultModel->processUpdateResultData($data['resultData'])) {
-                BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
-                BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $resultModel->schedulerJobError);
-                return self::JOB_ERROR;
-            }
-            BeanstalkJob::setJobAsCompleted($jobId, $beanstalkJobId);
-        }
-        catch (\Exception $ex) {
-            BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $ex->getMessage());
-            BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
-            return self::JOB_ERROR;
-        }
-
-        return self::JOB_SUCCESS;
-    }
-    
-    
-
+   
 }
