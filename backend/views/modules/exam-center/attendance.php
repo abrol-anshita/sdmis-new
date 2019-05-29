@@ -1,5 +1,4 @@
 <link rel="stylesheet" type="text/css" href="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/print.css" />
-<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/common/flash-message.js"></script>
 <style type="text/css">
     * {
         margin: auto;
