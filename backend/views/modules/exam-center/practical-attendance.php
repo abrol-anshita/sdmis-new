@@ -30,14 +30,14 @@ $this->registerJs('ExamCenterController.attendance();');
                     <div class="is__calendar examcenter">
                         <div class="row has-margin-bottom-20">
                             <form id="practicalAttendanceForm" action="<?= \yii\helpers\Url::toRoute(['modules/exam-center/practical-attendance']) ?>">
-                                <div class="col-md-4 col-sm-6 ">
+                                <div class="col-md-4 col-sm-6 has-margin-bottom-15">
                                     <input type="hidden" name="pdf" value="1" />
-                                    <input type="text" name="start" value="" class="start__date" required="required" placeholder="FROM DATE" />
+                                    <input type="text" name="start" value="" class="start__date" required="required" placeholder="FROM DATE" autocomplete ="off" />
                                 </div>
-                                <div class="col-md-4 col-sm-6 ">
-                                    <input type="text" name="end" value="" class="end__date" required="required" placeholder="TO DATE" />
+                                <div class="col-md-4 col-sm-6 has-margin-bottom-15">
+                                    <input type="text" name="end" value="" class="end__date" required="required" placeholder="TO DATE" autocomplete ="off"  />
                                 </div>
-                                <div class="col-md-4 col-sm-6 ">
+                                <div class="col-md-4 col-sm-6 has-margin-bottom-15">
                                     <button type="submit" class="button blue small">EXPORT PDF</button>
                                     <button class="button blue small export-csv">EXPORT CSV</button>
                                 </div>
