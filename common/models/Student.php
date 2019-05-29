@@ -65,6 +65,9 @@ class Student extends BaseStudent implements IdentityInterface
     const IS_TOC_YES = 1;
     const IS_TOC_NO = 0;
     const PREVIOS_QUAL_STATUS_PASS = 1;
+    const PREV_QUAL_STATUS_PASSED_ITI = 2;
+    const PREV_QUAL_STATUS_PERSUING_ITI = 3;
+    const PREV_QUAL_STATUS_FAIL_COMP = 0;
     const TELANGANA_REGISTRATION = '2019-05-20';
     const TOC_FEE_DUE = 1;
     
@@ -2588,6 +2591,16 @@ class Student extends BaseStudent implements IdentityInterface
         ExamOnDemand::addReappearRecord($params['studentId'], $params['onDemandData']);
         Yii::$app->email->sendTransactionSuccessEmail($transactionModel->id);
         return true;
+    }
+    
+    public static function getPrevQualificationStatus()
+    {
+        return [
+            self::PREVIOS_QUAL_STATUS_PASS=>'Passed',
+            self::PREV_QUAL_STATUS_FAIL_COMP =>'Failed/Compartment',
+            self::PREV_QUAL_STATUS_PASSED_ITI=>'Passed out from ITI',
+            self::PREV_QUAL_STATUS_PERSUING_ITI=>'Purrsuing at ITI',
+        ];
     }
 
     public static function UpdateOnCourseChange($studentId, $params = [])
