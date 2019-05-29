@@ -153,6 +153,18 @@ $form = ActiveForm::begin([
                                                 <span class="is__form__label--info" data-toggle="tooltip" title="Email should be a valid email and unique. It would be used for further updates"><i class="fa fa-question-circle-o"></i></span>');
                                             ?>
                                         </div>
+                                        <?php if (!Yii::$app->student->isGuest): ?>
+                                            <div class="col-12 col-md-4">
+                                                <?=
+                                                    $form->field($model, 'course_code', [
+                                                        'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                        'options' => ['class' => 'form-group'],
+                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    ->dropDownList(\common\models\Course::getCourseDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Course'])
+                                                    ->label('<span class="is__form__label--title">Course</span>');
+                                                ?>
+                                            </div>
+                                        <?php endif; ?>
                                         <?php if (!$model->email_verified || !$model->mobile_verified) { ?>
                                             <div class="row vocalBtnAdjust">
                                                 <div class="col-12">
@@ -609,7 +621,6 @@ $form = ActiveForm::begin([
                                                     ?>
                                                 </div>
                                             </div>
-                                            <?= $form->field($model, 'course_code')->hiddenInput()->label(FALSE); ?>
                                         </div>
                                     </div>
                                 </div>

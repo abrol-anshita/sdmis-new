@@ -230,7 +230,7 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['mobileNo'])) {
             $modelAQ->andWhere($tableName . '.mobile_no =:mobileNo', [':mobileNo' => $params['mobileNo']]);
         }
-        
+
         if (isset($params['alternateMobile'])) {
             $modelAQ->andWhere($tableName . '.alternate_mobile =:mobileNo', [':mobileNo' => $params['alternateMobile']]);
         }
@@ -437,26 +437,26 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['aadharNo'])) {
             $modelAQ->andWhere($tableName . '.aadhaar_number =:aadharNo', [':aadharNo' => $params['aadharNo']]);
         }
-        
+
         if (isset($params['joinStudentExamSubject'])) {
             $modelAQ->{$params['joinStudentExamSubject']}('student_exam_subject', 'student_exam_subject.student_id = student.id');
-            
+
             if (isset($params['studentExamSubjectYear'])) {
                 $modelAQ->andWhere('student_exam_subject.academic_year_code =:studentExamSubjectYear', [':studentExamSubjectYear' => $params['studentExamSubjectYear']]);
             }
-            
+
             if (isset($params['studentExamSubjectBlock'])) {
                 $modelAQ->andWhere('student_exam_subject.block_code =:studentExamSubjectBlock', [':studentExamSubjectBlock' => $params['studentExamSubjectBlock']]);
             }
         }
-        
+
         if (isset($params['joinStudentExamSubjectArchieve'])) {
             $modelAQ->{$params['joinStudentExamSubjectArchieve']}('student_exam_subject_archieve', 'student_exam_subject_archieve.student_id = student.id');
-            
+
             if (isset($params['studentExamSubjectYear'])) {
                 $modelAQ->andWhere('student_exam_subject_archieve.academic_year_code =:studentExamSubjectYear', [':studentExamSubjectYear' => $params['studentExamSubjectYear']]);
             }
-            
+
             if (isset($params['studentExamSubjectBlock'])) {
                 $modelAQ->andWhere('student_exam_subject_archieve.block_code =:studentExamSubjectBlock', [':studentExamSubjectBlock' => $params['studentExamSubjectBlock']]);
             }
@@ -504,7 +504,7 @@ class Student extends BaseStudent implements IdentityInterface
     {
         return Student::findByParams(\yii\helpers\ArrayHelper::merge(['alternateMobile' => $mobileNo], $params));
     }
-    
+
     public static function findByAadharNo($aadharNo, $params = [])
     {
         return Student::findByParams(\yii\helpers\ArrayHelper::merge(['aadharNo' => $aadharNo], $params));
@@ -1262,15 +1262,14 @@ class Student extends BaseStudent implements IdentityInterface
             'groupBy' => 'regional_code',
             'resultCount' => caching\ModelCache::RETURN_ALL
         ];
-        
-        if(isset($params['type']) && $params['type'] == 'archieve') 
-        {
+
+        if (isset($params['type']) && $params['type'] == 'archieve') {
             $queryParams['joinStudentExamSubjectArchieve'] = 'innerJoin';
         }
         else {
             $queryParams['joinStudentExamSubject'] = 'innerJoin';
         }
-        
+
         unset($params['type']);
 
         return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
@@ -1501,7 +1500,7 @@ class Student extends BaseStudent implements IdentityInterface
             $data['student_subjects'] = \yii\helpers\ArrayHelper::toArray($studentSubjects);
             \common\models\StudentSubject::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
-        
+
         $studentEservice = \common\models\StudentEservice::findByStudentId($model->id, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                     'resultCount' => 'all'
@@ -2305,11 +2304,11 @@ class Student extends BaseStudent implements IdentityInterface
         if ($params['eserviceId'] == Eservice::CHANGE_BLOCK) {
             $studentModel->block_code = $params['updatedDetails'];
             $activeAcademicYear = AcademicYear::getActiveAcademicYearCode($studentModel->stream_code);
-            if(!empty($activeAcademicYear) && $activeAcademicYear != $studentModel->academic_year_code){
+            if (!empty($activeAcademicYear) && $activeAcademicYear != $studentModel->academic_year_code) {
                 $studentModel->academic_year_code = $activeAcademicYear;
                 $studentModel->reference_no = NULL;
             }
-            
+
             if ($studentModel->pay_status == self::PAY_STATUS_PAID) {
                 $studentModel->reference_no = NULL;
             }
@@ -2409,24 +2408,19 @@ class Student extends BaseStudent implements IdentityInterface
         else {
             return 'GENERAL';
         }
-        
-        
     }
-    
+
     public static function getSpecialCategoryDropDown()
     {
         return [
-            self::SPECIAL_CATEGORY_GENERAL=>'GENERAL',
-            self::SPECIAL_CATEGORY_JAIL =>'Jail',
-            self::SPECIAL_CATEGORY_NEPIA=>'NEPIA',
-            self::SPECIAL_CATEGORY_SPQEM=>'SPQEM',
-            self::SPECIAL_CATEGORY_ITI=>'ITI' ,
-            self::SPECIAL_CATEGORY_OBE=>'OBE'
-           
-             
+            self::SPECIAL_CATEGORY_GENERAL => 'GENERAL',
+            self::SPECIAL_CATEGORY_JAIL => 'Jail',
+            self::SPECIAL_CATEGORY_NEPIA => 'NEPIA',
+            self::SPECIAL_CATEGORY_SPQEM => 'SPQEM',
+            self::SPECIAL_CATEGORY_ITI => 'ITI',
+            self::SPECIAL_CATEGORY_OBE => 'OBE'
         ];
     }
-    
 
     public static function isAppliedForChange($studentId, $params = [])
     {
@@ -2593,6 +2587,27 @@ class Student extends BaseStudent implements IdentityInterface
 
         ExamOnDemand::addReappearRecord($params['studentId'], $params['onDemandData']);
         Yii::$app->email->sendTransactionSuccessEmail($transactionModel->id);
+        return true;
+    }
+
+    public static function UpdateOnCourseChange($studentId, $params = [])
+    {
+        $studentModel = self::findById($studentId);
+        
+        //Delete Subjects and Previous Subjects
+        StudentSubject::deleteAll('student_id =:studentId', [':studentId' => $studentId]);
+        StudentPreviousSubject::deleteAll('student_id =:studentId', [':studentId' => $studentId]);
+
+        //Delete Study Center
+        if (in_array($studentModel['stream_code'], [Stream::STREAM_1CODE, Stream::STREAM_2CODE])) {
+            StudentStudyCenter::deleteAll('student_id =:studentId', [':studentId' => $studentId]);
+        }
+
+        //Delete Exam Center
+        if (in_array($studentModel['stream_code'], [Stream::STREAM_3CODE, Stream::STREAM_4CODE])) {
+            ExamOnDemand::deleteAll('student_id =:studentId', [':studentId' => $studentId]);
+        }
+        
         return true;
     }
 
