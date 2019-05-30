@@ -23,6 +23,18 @@ use yii\data\Pagination;
  */
 class StudentReportsController extends \backend\controllers\AdminController
 {
+    
+
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        return parent::beforeAction($action);
+    }
+
+    
    public function actionRegionalCenterWise()
     {
         ini_set("memory_limit", "-1");
@@ -146,6 +158,67 @@ class StudentReportsController extends \backend\controllers\AdminController
                     $output .= '"' . $student['seniorSecondary'] . '",';
                     $output .= '"' . $student['totalCount'] . '",';
                 
+                    $output .= "\r\n";
+                }
+            }
+            
+            $response = Yii::$app->getResponse();
+            $response->setDownloadHeaders($filename);
+            $response->content = $output;
+        }
+        catch (Exception $ex) 
+        {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    public function actionSubjectWiseExamfee()
+    {
+         $model = new \common\models\report\StudentReports;
+        if (!empty($this->regionalCode)) {
+            $model->regional_code = $this->regionalCode;
+        }
+        $dataProvider = $model->searchSubjectWiseExamfee(Yii::$app->request->queryParams);
+         
+        return $this->render('subject-wise-examfee', [
+                    'model' => $model,
+                    'reports' => $dataProvider,
+            'pagination'=>$model->pagination
+         
+        ]);
+      
+    }
+    public function actionSubjectWiseExamfeeExport() 
+    {
+        try 
+        {
+             $model = new \common\models\report\StudentReports;
+           
+             if (!empty($this->regionalCode)) {
+            $model->regional_code = $this->regionalCode;
+        }
+          
+            $studentData = $model->searchSubjectWiseExamfee(1);
+            $filename = "SubjectWiseExamfee" . time() . '.csv';
+            $headerFields = [
+                0=>'Student Name',
+                1=>'Enrollment No',
+                2=>'Subject Name' 
+            ];
+
+            $output = "";
+            for ($f = 0; $f < count($headerFields); $f++) 
+            {
+                $output .= '"' . $headerFields[$f] . '",';
+            }
+
+            $output .= "\r\n";
+
+            if (!empty($studentData)) {
+                foreach ($studentData as $student) 
+                {
+                    $output .= '"' . $student['studentname'] . '",';
+                    $output .= '"' . $student['enrollmentno'] . '",';
+                    $output .= '"' . $student['subjectname'] . '",';
                     $output .= "\r\n";
                 }
             }

@@ -43,6 +43,7 @@ class StudentReports extends yii\base\Model {
     public $pagination;
     public $stream_code;
     public $block_code;
+ 
 
     public function rules() {
         return [
@@ -290,6 +291,51 @@ class StudentReports extends yii\base\Model {
             $query->andWhere('Student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_2CODE]);
         }
        // echo $query->createCommand()->getRawSql();die;
+        return $query->asArray()->all();
+    }
+     public function searchSubjectWiseExamfee($params) {
+
+        $selectParams = [
+            'student.name AS studentname','student.enrollment_no AS enrollmentno','subject.name AS subjectname',
+            ];
+
+        $query = Student::find()
+                ->select($selectParams)
+                ->innerJoin('student_exam_subject','student_exam_subject.student_id = student.id')
+                ->innerJoin('student_fee','student_fee.student_id = student.id')
+                ->innerJoin('regional','regional.code = student.regional_code')
+                ->innerJoin('study_center','study_center.id = student.study_center_id')
+                ->innerJoin('state','state.code = study_center.state_code')
+                ->innerJoin('district','district.code = study_center.district_code')
+                ->innerJoin('subject','subject.code = student_exam_subject.subject_code')
+                ->where('student_fee.module = :module', [':module' => StudentFee::MODULE_EXAM_FEE])
+                ->andWhere('student_fee.status = :payStatus', [':payStatus' => StudentFee::STATUS_PAID])
+                ->andWhere(['IN', 'application_status', [
+                        Student::APPLICATION_STATUS_APPROVED,
+                        Student::APPLICATION_STATUS_PROVISIONAL_APPROVED
+            ]])
+                 ->andWhere(['IN', 'student.stream_code', [
+                        \common\models\Stream::STREAM_1CODE,
+                        \common\models\Stream::STREAM_2CODE
+            ]])
+                   ->groupBy([
+            new \yii\db\Expression('subject.name') 
+ 
+        ]);
+        
+        if (empty($this->sort)) {
+            $query->orderBy([
+                'student.name' => SORT_ASC,
+             
+            ]);
+          // echo $query->createCommand()->getRawSql();die;
+        } else {
+            $query->orderBy([$this->sort => $this->sort_type == 4 ? SORT_ASC : SORT_DESC]);
+        }
+        if (!empty($this->regional_code)) {
+            $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regional_code]);
+        }
+       
         return $query->asArray()->all();
     }
 }
