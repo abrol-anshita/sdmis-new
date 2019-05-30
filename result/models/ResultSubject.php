@@ -96,25 +96,25 @@ class ResultSubject extends BaseResultSubject
 
     public static function getResultPassFlags()
     {
-        $listType = ListType::findByListType(ListType::RESULT_SUBJECT_PASS);
+        $listType = \common\models\ListType::findByListType(\common\models\ListType::RESULT_SUBJECT_PASS);
         return ArrayHelper::getColumn($listType, 'name');
     }
 
     public static function getResultFailFlags()
     {
-        $listType = ListType::findByListType(ListType::RESULT_SUBJECT_FAIL);
+        $listType = \common\models\ListType::findByListType(\common\models\ListType::RESULT_SUBJECT_FAIL);
         return ArrayHelper::getColumn($listType, 'name');
     }
 
     public static function getResultAbsentFlags()
     {
-        $listType = ListType::findByListType(ListType::RESULT_SUBJECT_ABSENT);
+        $listType = \common\models\ListType::findByListType(\common\models\ListType::RESULT_SUBJECT_ABSENT);
         return ArrayHelper::getColumn($listType, 'name');
     }
     
     public static function getResultPrevAttemptExamFlags()
     {
-        $listType = ListType::findByListType(ListType::RESULT_PREV_PASSED);
+        $listType = \common\models\ListType::findByListType(\common\models\ListType::RESULT_PREV_PASSED);
         return ArrayHelper::getColumn($listType, 'name');
     }
 }
