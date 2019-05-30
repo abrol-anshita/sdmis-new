@@ -196,7 +196,7 @@ class QueueWorkerController extends \yii\console\Controller
         $beanstalkJobId = isset($data['beanstalkJobId']) ? $data['beanstalkJobId'] : NULL;
         try {
 
-            $resultModel = new \common\models\ResultBasket;
+            $resultModel = new \result\models\ResultBasket;
             if (!$resultModel->downloadAndProcessResultFile($data['resultData']['id'])) {
                 BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
                 BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $resultModel->schedulerJobError);

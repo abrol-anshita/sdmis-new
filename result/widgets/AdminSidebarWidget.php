@@ -28,12 +28,12 @@ class AdminSidebarWidget extends Widget
         $this->menu = [
             'home' => [
                 'icon' => 'fa fa-tachometer',
-                'url' => Url::toRoute(['/home/index']),
+                'url' => Url::toRoute(['/dashboard/index']),
                 'name' => 'Dashboard'
             ],
             'upload-result' => [
                 'icon' => 'fa fa-cloud',
-                'url' => Url::toRoute(['/home/public-exam-result']),
+                'url' => Url::toRoute(['/upload-result/index']),
                 'name' => 'Upload Result'
             ],
             'process' => [
