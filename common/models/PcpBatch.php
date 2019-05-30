@@ -60,6 +60,10 @@ class PcpBatch extends BasePcpBatch
         if (isset($params['joinStudyCenter'])) {
             $modelAQ->{$params['joinStudyCenter']}('study_center', 'study_center.id = pcp_batch.study_center_id');
             
+            if (isset($params['joinRegional'])) {
+                $modelAQ->{$params['joinRegional']}('regional', 'regional.code = study_center.regional_center_code');
+            }
+            
             if (isset($params['regionalCenterCode'])) {
                 $modelAQ->andWhere('study_center.regional_center_code =:regionalCenterCode', [':regionalCenterCode' => $params['regionalCenterCode']]);
             }
@@ -120,8 +124,7 @@ class PcpBatch extends BasePcpBatch
     {
         $queryParams = [
             'selectCols' => [new \yii\db\Expression("pcp_batch.id, pcp_batch.course_code, pcp_batch.subject_code, pcp_batch.name, pcp_batch.modified_on, COUNT(pcp_batch_student.student_id) totalstudents ")],
-            'joinPcpCalendar' => 'innerJoin',
-            'joinPcpBatchStudent' => 'innerJoin',
+            'joinPcpBatchStudent' => 'leftJoin',
             'joinSubject' => 'innerJoin',
             'groupBy' => "pcp_batch.id",
             'resultCount' => caching\ModelCache::RETURN_ALL,
@@ -134,5 +137,35 @@ class PcpBatch extends BasePcpBatch
         ];
 
         return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+    }
+    
+    
+    /**
+     * Get regional center dropdown
+     * @param type $params
+     * @return type
+     */
+    public static function getRegionalCenterDropdown($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'regional.code', 'regional.name'
+            ],
+            'regional.status' => caching\ModelCache::IS_ACTIVE_YES,
+            'joinStudyCenter' => 'innerJoin',
+            'joinRegional' => 'innerJoin',
+            'orderBy' => [
+                'regional.code' => SORT_ASC
+            ],
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+        ];
+        $regionalCenterModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = [];
+        if ($regionalCenterModel !== NULL) {
+            foreach ($regionalCenterModel as $regionalCenter) {
+                $list[$regionalCenter['code']] = $regionalCenter['name'].'('.$regionalCenter['code'].')';
+            }
+        }
+        return $list;
     }
 }
