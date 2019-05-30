@@ -162,7 +162,8 @@ class BlockDate extends BaseBlockDate
             return false;
         }
         $blockDateModel = self::findByStreamCode($params['streamCode'], [
-                    'blockCode' => $params['blockCode']
+                    'blockCode' => $params['blockCode'],
+                    'academicYearCode' => $params['academicYearCode'],
         ]);
 
         if (empty($blockDateModel) || empty($blockDateModel['last_confirm_date'])) {
@@ -172,10 +173,10 @@ class BlockDate extends BaseBlockDate
         $currentDateTime = date('Y-m-d H:i:s');
         $confirmDateTime = date('Y-m-d 24:00:00', strtotime($blockDateModel['last_confirm_date']));
         if ($currentDateTime > $confirmDateTime) {
-            return true;
+            return false;
         }
 
-        return false;
+        return true;
     }
 
     public static function checkExamDate()

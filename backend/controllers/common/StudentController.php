@@ -803,14 +803,14 @@ class StudentController extends \backend\controllers\AdminController
                 || Yii::$app->user->hasAdminRole()
                 || Yii::$app->user->hasNepiaMakerRole()) {
             
-            if(!Yii::$app->user->hasAdminRole() && $model->stream_code == Stream::STREAM_2CODE){
-                $checkConfirmDate = \common\models\BlockDate::checkConfirmDate([
-                    'streamCode' => $model->stream_code,
-                    'blockCode' => $model->block_code
-                ]);
-                if($checkConfirmDate){
-                    throw new \components\exceptions\AppException('Student approval is now closed  for stream -'.$model->stream_code);
-                }
+            $checkConfirmDate = \common\models\BlockDate::checkConfirmDate([
+                'streamCode' => $model->stream_code,
+                'blockCode' => $model->block_code,
+                'academicYearCode' => $model->academic_year_code
+            ]);
+            
+            if(!$checkConfirmDate){
+                throw new \components\exceptions\AppException('Student approval is now closed  for stream-'.$model->stream_code. ' Block-'. substr($model->block_code, -1). ' and Academic Year-'. $model->academic_year_code);
             }
             
             $currentDateTime = date('Y-m-d H:i:s');
