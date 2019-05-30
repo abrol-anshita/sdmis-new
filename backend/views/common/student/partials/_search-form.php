@@ -376,9 +376,11 @@ $form = yii\bootstrap\ActiveForm::begin([
         <li class="action-button">
             <a href="<?= yii\helpers\Url::toRoute(['/' . Yii::$app->request->getPathInfo()]) ?>" class="button grey small has-margin-left-10">Reset</a>
         </li>
-        <li class="action-button">
-            <input type="submit" class="button blue small exportStudent" value="Export" formaction="/student/export-student">
-        </li>
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+            <li class="action-button">
+                <input type="submit" class="button blue small exportStudent" value="Export" formaction="/student/export-student">
+            </li>
+        <?php endif; ?>
     </ul>
     <span class="pull-right has-margin-bottom-10"><a href="javascript:;" class="link-blue showMoreFilter more">More advance filter <i class="fa fa-caret-down"></i></a></span>
     <div class="clearfix"></div>
