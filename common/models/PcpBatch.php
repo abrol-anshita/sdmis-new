@@ -168,39 +168,4 @@ class PcpBatch extends BasePcpBatch
         }
         return $list;
     }
-    
-    /**
-     * Get study center dropdown
-     * @param type $params
-     * @return type
-     */
-    public static function getStudyCenterDropdown($params = [])
-    {
-        $queryParams = [
-            'selectCols' => [
-                'study_center.id', 'study_center.name', 'study_center.code'
-            ],
-            'joinStudyCenter' => 'innerJoin',
-            'orderBy' => [
-                'study_center.code' => SORT_ASC
-            ],
-            'study_center.status' => caching\ModelCache::IS_ACTIVE_YES,
-            'isDeleted' => caching\ModelCache::IS_DELETED_NO,
-            'resultCount' => caching\ModelCache::RETURN_ALL,
-        ];
-        $studyCenterModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
-        $list = [];
-        if ($studyCenterModel !== NULL) {
-            foreach ($studyCenterModel as $studyCenter) {
-                if (isset($params['groupByCode'])) {
-                    $list[$studyCenter['id']] = isset($studyCenter['code']) ? $studyCenter['code'] : '';
-                }
-                else {
-                    $list[$studyCenter['id']] = $studyCenter['code'].'-'.$studyCenter['name'];
-                }
-            }
-        }
-
-        return $list;
-    }
 }
