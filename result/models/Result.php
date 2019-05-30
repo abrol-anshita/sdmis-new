@@ -147,14 +147,14 @@ class Result extends BaseResult
     public static function getFinalResultMapping()
     {
         $type = [
-            ListType::FINAL_RESULT_PASS,
-            ListType::FINAL_RESULT_FAIL,
-            ListType::FINAL_RESULT_RW_RL,
-            ListType::FINAL_RESULT_PASSED_APPREARED,
-            ListType::FINAL_RESULT_ADD_EXAM
+            \common\models\ListType::FINAL_RESULT_PASS,
+            \common\models\ListType::FINAL_RESULT_FAIL,
+            \common\models\ListType::FINAL_RESULT_RW_RL,
+            \common\models\ListType::FINAL_RESULT_PASSED_APPREARED,
+            \common\models\ListType::FINAL_RESULT_ADD_EXAM
         ];
         
-        $listType = ListType::findByMultiListType($type, ['resultCount' => caching\ModelCache::RETURN_ALL]);
+        $listType = \common\models\ListType::findByMultiListType($type, ['resultCount' => \common\models\caching\ModelCache::RETURN_ALL]);
         if($listType == null) {
             return [];
         }
@@ -165,11 +165,11 @@ class Result extends BaseResult
     public static function mappListTypeResult($key)
     {
         $list = [
-            ListType::FINAL_RESULT_PASS => self::RESULT_PASS,
-            ListType::FINAL_RESULT_FAIL => self::RESULT_FAILED,
-            ListType::FINAL_RESULT_RW_RL => self::RESULT_RW_RL,
-            ListType::FINAL_RESULT_PASSED_APPREARED => self::RESULT_PASSED_APPEARED,
-            ListType::FINAL_RESULT_ADD_EXAM => self::RESULT_ADDITIONAL_EXAM
+            \common\models\ListType::FINAL_RESULT_PASS => self::RESULT_PASS,
+            \common\models\ListType::FINAL_RESULT_FAIL => self::RESULT_FAILED,
+            \common\models\ListType::FINAL_RESULT_RW_RL => self::RESULT_RW_RL,
+            \common\models\ListType::FINAL_RESULT_PASSED_APPREARED => self::RESULT_PASSED_APPEARED,
+            \common\models\ListType::FINAL_RESULT_ADD_EXAM => self::RESULT_ADDITIONAL_EXAM
         ];
         
         return isset($list[$key]) ? $list[$key] : null;

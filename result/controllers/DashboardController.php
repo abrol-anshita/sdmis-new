@@ -17,7 +17,7 @@ class DashboardController extends AdminController
 {
 
     public function actionIndex()
-    {
+    {(new \result\models\ResultBasket)->createSchedulerJob();
         return $this->render('index');
     }
 
