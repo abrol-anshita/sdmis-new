@@ -99,6 +99,11 @@ use common\models\Student;
                                                         Jail Inmates - (Apr. 2020)
                                                     </a>
                                                 </li> 
+                                                <li>
+                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_JAIL])?>"> 
+                                                        Register Inmates (Apr. 2020)
+                                                    </a>
+                                                </li> 
                                             </ul>
                                         </li>
                                         <li class="dropdown">
