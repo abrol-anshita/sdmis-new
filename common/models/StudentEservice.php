@@ -177,6 +177,10 @@ class StudentEservice extends BaseStudentEservice
                             $temp['comments'] = isset($val->comments) ? $val->comments : '';
                             self::autoApproveEservices($studentId, $temp);
                         }
+                        
+                        if($eserviceId == Eservice::STUDY_CENTER_CHANGE){
+                            self::allocateStudyCenter($val, $studentId);
+                        }
                         self::sendReceiptEmail($studentEserviceId, $eserviceId);
                     }
                 }
@@ -1011,4 +1015,39 @@ class StudentEservice extends BaseStudentEservice
         }
     }
     
+    
+    public static function allocateStudyCenter($model, $studentId)
+    {
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if ($studentModel->stream_code == \common\models\Stream::STREAM_1CODE) {
+            $streamCode = $studentModel->stream_code;
+            $blockCode = $studentModel->block_code;
+            $academicYear = $studentModel->academic_year_code;
+            $activeBlock = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
+            $activeAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
+            // Updates Study center seats if belong to current block and academic year
+            if($activeBlock == \common\models\Block::STREAM_1BLOCK_1_CODE){
+                if(($blockCode == \common\models\Block::STREAM_1BLOCK_1_CODE && $academicYear == $activeAcademicYear)
+                        || ($blockCode == \common\models\Block::STREAM_1BLOCK_2_CODE && $academicYear == ($activeAcademicYear - 1))){
+                    StudentEservice::updateStudyCenter($model, $streamCode, $blockCode,$academicYear, true);
+                }
+            }
+            
+            if($activeBlock == \common\models\Block::STREAM_1BLOCK_2_CODE){
+                if(($blockCode == \common\models\Block::STREAM_1BLOCK_1_CODE && $academicYear == $activeAcademicYear)
+                        || ($blockCode == \common\models\Block::STREAM_1BLOCK_2_CODE && $academicYear == $activeAcademicYear)){
+                    StudentEservice::updateStudyCenter($model, $streamCode, $blockCode,$academicYear, true);
+                }
+            }
+            
+        }
+        $params['selectCols'] = array('id', 'regional_center_code');
+        $studyCenterModel = \common\models\StudyCenter::findById($model->updated_details, $params);
+        $studentModel->regional_code = $studyCenterModel['regional_center_code'];
+        $studentModel->study_center_id = $model->updated_details;
+        $studentModel->save();
+    }
 }

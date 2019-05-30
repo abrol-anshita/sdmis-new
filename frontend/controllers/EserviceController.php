@@ -900,7 +900,10 @@ class EserviceController extends AppController
     }
     
     public function actionChangeStudyCenter($guid){
+     $params['studentFeeId'] = 718525;
+      $params['studentId'] = 564081;
 
+       \common\models\StudentEservice::processAfterEServicePayment($params);exit;
         $enrollmentNo = Yii::$app->student->identity->enrollment_no;
         $streamCode = Yii::$app->student->identity->stream_code;
         $mobile_no = Yii::$app->student->identity->mobile_no;
