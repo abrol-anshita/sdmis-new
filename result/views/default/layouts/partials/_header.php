@@ -17,7 +17,7 @@
                 <span class="desktop"><?= strtoupper(Yii::$app->params['brand']) ?></span>
                 <span class="responsive">NIOS</span>
                 <?php if (\Yii::$app->user->isGuest): ?>
-                    <span class="logo"><img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/nios-logo.png" alt="National institute of open learning" class="img-responsive" /></span>
+                    <span class="logo"><img src="<?= \Yii::$app->params['staticHttpPath'] ?>/default/dist/images/nios-logo.png" alt="National institute of open learning" class="img-responsive" /></span>
                 <?php endif; ?>
             </a>
         </div>
