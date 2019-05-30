@@ -97,6 +97,11 @@ img.sign {
                         </tr>
                         
                         <tr>
+                          <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Gateway Id</td>
+                          <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= $paymentDetails['gateway_id']; ?></td>
+                        </tr>
+                        
+                        <tr>
                           <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Transaction Date</td>
                           <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= date('d-m-Y H:i:s', $paymentDetails['created_on']); ?></td>
                         </tr>
@@ -169,18 +174,6 @@ img.sign {
           <tr>
             <td width="100%" style="height:3mm;"></td>
           </tr>
-          
-          
-          <tr>
-          <td align="left" style="width:100%; font-size:11pt; color:#333; line-height:140%; ">Please do not reply to this message. Replies to this message are routed to an unmonitored mailbox.
-</td>
-          </tr>
-          
-          
-           <tr>
-            <td width="100%" style="height:3mm;"></td>
-          </tr>
-          
           
           <tr>
           <td align="left" style="width:100%; font-size:11pt; color:#333; line-height:140%; ">For further assistance. call 1800-180-9393 for general queries.
