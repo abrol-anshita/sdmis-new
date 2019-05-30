@@ -13,7 +13,7 @@ class ResultController extends \api\controllers\cron\CronController
 {
     public function actionIndex()
     {
-        (new \common\models\ResultBasket)->createSchedulerJob();
+        (new \result\models\ResultBasket)->createSchedulerJob();
         return "success";
     }
 }

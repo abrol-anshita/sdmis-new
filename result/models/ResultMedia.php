@@ -140,7 +140,7 @@ class ResultMedia extends BaseResultMedia
             $modelAQ->andWhere('result_media.id =:id', [':id' => $params['id']]);
         }
 
-        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+        return (new \common\models\caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
     public static function saveOnS3($fileName, $extension)
