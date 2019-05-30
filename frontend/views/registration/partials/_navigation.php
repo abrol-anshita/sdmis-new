@@ -271,18 +271,28 @@ use common\models\Student;
                                         <a href="javascript:;">Academic Prospectus</a>
                                         <ul class="sub-sub-menu"> 
                                             <li class="">
-                                                <a href="javascript:;"> 
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/AcademicProspectus-2019_2020.pdf" target="_blank"> 
+                                                   2019-20
+                                                </a> 
+                                            </li>
+                                            <li class="">
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/AcademicProspectus-2018_2019.pdf" target="_blank"> 
                                                    2018-19
                                                 </a> 
                                             </li>
                                             <li class="">
-                                                <a href="javascript:;"> 
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/AcademicProspectus-2017_2018.pdf" target="_blank"> 
                                                    2017-18
                                                 </a> 
                                             </li>
                                             <li class="">
-                                                <a href="javascript:;"> 
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/AcademicProspectus-2016_2017.pdf" target="_blank"> 
                                                    2016-17
+                                                </a> 
+                                            </li>
+                                            <li class="">
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/AcademicProspectus-2015_2016.pdf" target="_blank"> 
+                                                   2015-16
                                                 </a> 
                                             </li>
                                         </ul>
