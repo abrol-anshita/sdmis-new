@@ -4,7 +4,7 @@
 
 use common\models\Block;
 $queryParams = Yii::$app->request->queryParams;
-$rcList = \common\models\Regional::getRegionalCenterDropdown();
+$rcList = \common\models\PcpBatch::getRegionalCenterDropdown();
 $academicList = [2018 => '2018-19', 2019 => '2019-20'];
 
 $scList = [];
@@ -12,6 +12,7 @@ if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCe
     $scList = common\models\StudyCenter::getStudyCenterDropdown(['regionalCenterCode' => $queryParams['regionalCenterCode'], 'joinWithPcpBatch' => 'innerJoin']);
 }
 
+$this->title = 'PCP Batch';
 ?>
 <style type="text/css">
     .table tr:not(.header) {
@@ -22,7 +23,7 @@ if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCe
     <div class="row">
         <div class="col-12">
             <div class="body-content__wrapper">
-                <h1 class="main-title">PCP DETAILS</h1>
+                <h1 class="main-title has-margin-bottom-15">PCP DETAILS (<?= date('d-M-Y H:i:s') ?>)</h1>
                 <div class="filters">
                     <form action="<?= \yii\helpers\Url::toRoute(['auth/pcp-batch']) ?>" method="get" id="pcp-batch-report">
                         <ul>
@@ -74,7 +75,6 @@ if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCe
                             <li class="action-btn">
                                 <a href="<?= \yii\helpers\Url::toRoute(['auth/pcp-batch']) ?>" class="btn button">Reset</a>
                             </li>
-                            <li><p><?= date('d-M-Y H:i:s') ?></p></li>
                         </ul>
                     </form>
                 </div>
@@ -115,14 +115,20 @@ if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCe
                                         <th>TUTOR NAME</th>
                                         <th>LAST UPDATE</th>
                                     </tr>
-                                    <?php foreach ($record->pcpCalendars as $calendar): ?>
-                                        <tr class="child-table">
-                                            <td><?= $calendar->date ?></td>
-                                            <td><?= $calendar->start_time.'-'.$calendar->end_time ?></td>
-                                            <td><?= $calendar->tutor_name ?></td>
-                                            <td><?= date('d-m-Y h:i', $calendar->modified_on) ?></td>
-                                        </tr>
-                                    <?php endforeach; ?>
+                                    <?php if(!empty($record->pcpCalendars)): ?>
+                                        <?php foreach ($record->pcpCalendars as $calendar): ?>
+                                            <tr class="child-table">
+                                                <td><?= $calendar->date ?></td>
+                                                <td><?= $calendar->start_time.'-'.$calendar->end_time ?></td>
+                                                <td><?= $calendar->tutor_name ?></td>
+                                                <td><?= date('d-m-Y h:i', $calendar->modified_on) ?></td>
+                                            </tr>
+                                        <?php endforeach; ?>
+                                    <?php else: ?>
+                                            <tr class="child-table">
+                                                <td colspan="4">No calendar found!</td>
+                                            </tr>
+                                    <?php endif; ?>
                                     <?php
                                 endforeach;
                                 ?>
