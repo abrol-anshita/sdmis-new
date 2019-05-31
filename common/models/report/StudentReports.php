@@ -92,14 +92,8 @@ class StudentReports extends yii\base\Model
                         Student::APPLICATION_STATUS_APPROVED,
                         Student::APPLICATION_STATUS_PROVISIONAL_APPROVED
             ]])
-               ->andWhere(['IN', 'student.stream_code', [
-                        \common\models\Stream::STREAM_1CODE,
-                        \common\models\Stream::STREAM_2CODE
-            ]])
-                ->groupBy([
+            ->groupBy([
             new \yii\db\Expression("CONCAT(regional.code,'-',regional.name)"),
-//            'state.name',
-//            'district.name',
             new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name)")
         ]);
         if ($params != intval(1)) {
@@ -112,7 +106,6 @@ class StudentReports extends yii\base\Model
 
             $this->pagination = $pages;
         }
-
         if (empty($this->sort)) {
             $query->orderBy([
                 'student.regional_code' => SORT_ASC,
@@ -161,15 +154,23 @@ class StudentReports extends yii\base\Model
             $query->andWhere('student.is_special_category = :specialcategory', [':specialcategory' => $this->is_special_category]);
         }
         if(!empty($this->stream_code) && $this->stream_code == 'a'){
-            $query->andWhere('Student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_1CODE]);
-            $query->andWhere('Student.block_code = :blockcode', [':blockcode' => \common\models\Block::STREAM_1BLOCK_1_CODE]);
+            $query->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_1CODE]);
+            $query->andWhere('student.block_code = :blockcode', [':blockcode' => \common\models\Block::STREAM_1BLOCK_1_CODE]);
         }
-        if(!empty($this->stream_code) && $this->stream_code == 'b'){
-            $query->andWhere('Student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_1CODE]);
-            $query->andWhere('Student.block_code = :blockcode', [':blockcode' => \common\models\Block::STREAM_1BLOCK_2_CODE]);
+        elseif(!empty($this->stream_code) && $this->stream_code == 'b'){
+            $query->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_1CODE]);
+            $query->andWhere('student.block_code = :blockcode', [':blockcode' => \common\models\Block::STREAM_1BLOCK_2_CODE]);
         }
-         if(!empty($this->stream_code) && $this->stream_code == 'c'){
-            $query->andWhere('Student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_2CODE]);
+         elseif(!empty($this->stream_code) && $this->stream_code == 'c'){
+            $query->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_2CODE]);
+        }
+        else
+        {
+              $query->andWhere(['IN', 'student.stream_code', [
+                        \common\models\Stream::STREAM_1CODE,
+                        \common\models\Stream::STREAM_2CODE
+            ]]);
+            
         }
 
         return $query->asArray()->all();
@@ -213,16 +214,8 @@ class StudentReports extends yii\base\Model
                         Student::APPLICATION_STATUS_APPROVED,
                         Student::APPLICATION_STATUS_PROVISIONAL_APPROVED
             ]])
-                 ->andWhere(['IN', 'student.stream_code', [
-                        \common\models\Stream::STREAM_1CODE,
-                        \common\models\Stream::STREAM_2CODE
-            ]])
-                
-                ->groupBy([
+            ->groupBy([
             new \yii\db\Expression("CONCAT(regional.code,'-',regional.name)")//,
-//            'state.name',
-//            'district.name',
-                // new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name)")
         ]);
         if ($params != intval(1)) {
 
@@ -284,17 +277,26 @@ class StudentReports extends yii\base\Model
         }
 
         if(!empty($this->stream_code) && $this->stream_code == 'a'){
-            $query->andWhere('Student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_1CODE]);
-            $query->andWhere('Student.block_code = :blockcode', [':blockcode' => \common\models\Block::STREAM_1BLOCK_1_CODE]);
+            $query->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_1CODE]);
+            $query->andWhere('student.block_code = :blockcode', [':blockcode' => \common\models\Block::STREAM_1BLOCK_1_CODE]);
         }
-        if(!empty($this->stream_code) && $this->stream_code == 'b'){
-            $query->andWhere('Student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_1CODE]);
-            $query->andWhere('Student.block_code = :blockcode', [':blockcode' => \common\models\Block::STREAM_1BLOCK_2_CODE]);
+        
+        elseif(!empty($this->stream_code) && $this->stream_code == 'b'){
+            $query->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_1CODE]);
+            $query->andWhere('student.block_code = :blockcode', [':blockcode' => \common\models\Block::STREAM_1BLOCK_2_CODE]);
         }
-         if(!empty($this->stream_code) && $this->stream_code == 'c'){
-            $query->andWhere('Student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_2CODE]);
+         elseif(!empty($this->stream_code) && $this->stream_code == 'c'){
+            $query->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_2CODE]);
         }
-       // echo $query->createCommand()->getRawSql();die;
+        else
+        {
+              $query->andWhere(['IN', 'student.stream_code', [
+                        \common\models\Stream::STREAM_1CODE,
+                        \common\models\Stream::STREAM_2CODE
+            ]]);
+            
+        }
+        // echo $query->createCommand()->getRawSql();die;
         return $query->asArray()->all();
     }
      public function searchSubjectWiseExamfee($params) {
@@ -302,7 +304,6 @@ class StudentReports extends yii\base\Model
         $selectParams = [
             'student.name AS studentname','student.enrollment_no AS enrollmentno','subject.name AS subjectname',
             ];
-
         $query = Student::find()
                 ->select($selectParams)
                 ->innerJoin('student_exam_subject','student_exam_subject.student_id = student.id')
@@ -326,7 +327,7 @@ class StudentReports extends yii\base\Model
             new \yii\db\Expression('subject.name') 
  
         ]);
-        
+           $this->load($params);
         if (empty($this->sort)) {
             $query->orderBy([
                 'student.name' => SORT_ASC,
@@ -339,7 +340,7 @@ class StudentReports extends yii\base\Model
         if (!empty($this->regional_code)) {
             $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regional_code]);
         }
-       
+        //echo $query->createCommand()->getRawSql();die;
         return $query->asArray()->all();
     }
 
