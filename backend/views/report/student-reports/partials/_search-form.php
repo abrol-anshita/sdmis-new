@@ -46,18 +46,15 @@ $form = \yii\bootstrap\ActiveForm::begin([
 
         <li>
             <?=
-                    $form->field($model, 'stream__block_code', [
+                    $form->field($model, 'stream_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
-                            common\models\Stream::getStreamDropdown([
-                                'showBlock' => TRUE,
-                                'forceCache' => TRUE,
-                                'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
-                            ]), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
+                            ['a'=>'Stream 1 Block 1','b'=>'Stream 1 Block 2', 'c'=>'Stream 2'], ['class' => 'chzn-select', 'prompt' => 'Select Stream']
                     )->label(FALSE);
             ?>
         </li>
+
         <li>
             <?=
                     $form->field($model, 'state_code', [

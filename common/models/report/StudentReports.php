@@ -41,13 +41,16 @@ class StudentReports extends yii\base\Model
     public $disability_id;
     public $is_special_category;
     public $pagination;
+    public $stream_code;
+    public $block_code;
+ 
 
     public function rules()
     {
         return [
             [['state_code', 'district_code', 'course_code', 'regional_code', 'study_center_id', 'subject_code', 'is_practical',
-            'academic_year_code', 'stream__block_code', 'exam_type', 'is_special_category'], 'integer'],
-            [['sort', 'sort_type', 'enrollment_no', 'from_date', 'to_date', 'religion_id', 'social_class_id', 'disability_id'], 'string']
+            'academic_year_code', 'stream__block_code', 'exam_type', 'is_special_category','block_code', 'religion_id', 'social_class_id', 'disability_id'], 'integer'],
+            [['sort', 'sort_type', 'enrollment_no', 'from_date', 'to_date','stream_code'], 'string']
         ];
     }
 
@@ -66,28 +69,32 @@ class StudentReports extends yii\base\Model
             'student.is_special_category',
             new \yii\db\Expression("CONCAT(regional.code,'-',regional.name) AS regional"),
             new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name) AS studyCenterName"),
-            new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student.course_code = {$secondary} THEN  student.`id` END) secondary"),
-            new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student.course_code = {$srSecondary} THEN  student.`id` END) seniorSecondary"),
-            new \yii\db\Expression("COUNT(DISTINCT student.`id`) totalCount"),
+            new \yii\db\Expression("COUNT(CASE WHEN student.course_code = {$secondary} THEN  student.`id` END) secondary"),
+            new \yii\db\Expression("COUNT(CASE WHEN student.course_code = {$srSecondary} THEN  student.`id` END) seniorSecondary"),
+            new \yii\db\Expression("COUNT(student.`id`) totalCount"),
         ];
 
         $query = Student::find()
                 ->select($selectParams)
-                ->leftJoin('regional', 'regional.code = student.regional_code')
-                ->leftJoin('study_center', 'study_center.id = student.study_center_id')
-                ->leftJoin('state', 'state.code = study_center.state_code')
-                ->leftJoin('district', 'district.code = study_center.district_code')
-                ->leftJoin('list_type AS religion', 'religion.id = student.religion_id')
-                ->leftJoin('list_type AS social', 'social.id = student.social_class_id')
-                ->leftJoin('list_type AS disability', 'disability.id = student.disability_id')
-                ->leftJoin('student_subject', 'student_subject.student_id = student.id')
-                ->leftJoin('subject', 'subject.code = student_subject.subject_code')
+                ->innerJoin('regional', 'regional.code = student.regional_code')
+                ->innerJoin('study_center', 'study_center.id = student.study_center_id')
+                ->innerJoin('state', 'state.code = study_center.state_code')
+                ->innerJoin('district', 'district.code = study_center.district_code')
+                ->innerJoin('list_type AS religion', 'religion.id = student.religion_id')
+                ->innerJoin('list_type AS social', 'social.id = student.social_class_id')
+                ->innerJoin('list_type AS disability', 'disability.id = student.disability_id')
+                ->innerJoin('student_subject', 'student_subject.student_id = student.id')
+                ->innerJoin('subject', 'subject.code = student_subject.subject_code')
                 ->innerJoin('student_fee', 'student_fee.student_id = student.id')
                 ->where('student_fee.module = :module', [':module' => StudentFee::MODULE_REGISTRATION])
                 ->andWhere('student_fee.status = :payStatus', [':payStatus' => StudentFee::STATUS_PAID])
                 ->andWhere(['IN', 'application_status', [
                         Student::APPLICATION_STATUS_APPROVED,
                         Student::APPLICATION_STATUS_PROVISIONAL_APPROVED
+            ]])
+               ->andWhere(['IN', 'student.stream_code', [
+                        \common\models\Stream::STREAM_1CODE,
+                        \common\models\Stream::STREAM_2CODE
             ]])
                 ->groupBy([
             new \yii\db\Expression("CONCAT(regional.code,'-',regional.name)"),
@@ -153,20 +160,18 @@ class StudentReports extends yii\base\Model
         if (!empty($this->is_special_category)) {
             $query->andWhere('student.is_special_category = :specialcategory', [':specialcategory' => $this->is_special_category]);
         }
-        if (!empty($this->stream__block_code)) {
-            if (strlen($this->stream__block_code) > 1) {
-                $arr = str_split($this->stream__block_code);
-                $streamCode = $arr[0];
-                $blockCode = $arr[1];
-                $query->andFilterWhere([
-                    'student.stream_code' => $streamCode,
-                    'student.block_code' => $this->stream__block_code
-                ]);
-            }
-            else {
-                $query->andFilterWhere(['student.stream_code' => $this->stream_code]);
-            }
+        if(!empty($this->stream_code) && $this->stream_code == 'a'){
+            $query->andWhere('Student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_1CODE]);
+            $query->andWhere('Student.block_code = :blockcode', [':blockcode' => \common\models\Block::STREAM_1BLOCK_1_CODE]);
         }
+        if(!empty($this->stream_code) && $this->stream_code == 'b'){
+            $query->andWhere('Student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_1CODE]);
+            $query->andWhere('Student.block_code = :blockcode', [':blockcode' => \common\models\Block::STREAM_1BLOCK_2_CODE]);
+        }
+         if(!empty($this->stream_code) && $this->stream_code == 'c'){
+            $query->andWhere('Student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_2CODE]);
+        }
+
         return $query->asArray()->all();
     }
 
@@ -183,23 +188,24 @@ class StudentReports extends yii\base\Model
             'subject.name AS SubjectName',
             'student.is_special_category',
             new \yii\db\Expression("CONCAT(regional.code,'-',regional.name) AS regional"),
-            // new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name) AS studyCenterName"),
-            new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student.course_code = {$secondary} THEN  student.`id` END) secondary"),
-            new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student.course_code = {$srSecondary} THEN  student.`id` END) seniorSecondary"),
-            new \yii\db\Expression("COUNT(DISTINCT student.`id`) totalCount"),
+
+           // new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name) AS studyCenterName"),
+            new \yii\db\Expression("COUNT(CASE WHEN student.course_code = {$secondary} THEN  student.`id` END) secondary"),
+            new \yii\db\Expression("COUNT(CASE WHEN student.course_code = {$srSecondary} THEN  student.`id` END) seniorSecondary"),
+            new \yii\db\Expression("COUNT(student.`id`) totalCount"),
         ];
 
         $query = Student::find()
                 ->select($selectParams)
-                ->leftJoin('regional', 'regional.code = student.regional_code')
-                ->leftJoin('study_center', 'study_center.id = student.study_center_id')
-                ->leftJoin('state', 'state.code = study_center.state_code')
-                ->leftJoin('district', 'district.code = study_center.district_code')
-                ->leftJoin('list_type AS religion', 'religion.id = student.religion_id')
-                ->leftJoin('list_type AS social', 'social.id = student.social_class_id')
-                ->leftJoin('list_type AS disability', 'disability.id = student.disability_id')
-                ->leftJoin('student_subject', 'student_subject.student_id = student.id')
-                ->leftJoin('subject', 'subject.code = student_subject.subject_code')
+                ->innerJoin('regional', 'regional.code = student.regional_code')
+                ->innerJoin('study_center', 'study_center.id = student.study_center_id')
+                ->innerJoin('state', 'state.code = study_center.state_code')
+                ->innerJoin('district', 'district.code = study_center.district_code')
+                ->innerJoin('list_type AS religion', 'religion.id = student.religion_id')
+                ->innerJoin('list_type AS social', 'social.id = student.social_class_id')
+                ->innerJoin('list_type AS disability', 'disability.id = student.disability_id')
+                ->innerJoin('student_subject', 'student_subject.student_id = student.id')
+                ->innerJoin('subject', 'subject.code = student_subject.subject_code')
                 ->innerJoin('student_fee', 'student_fee.student_id = student.id')
                 ->where('student_fee.module = :module', [':module' => StudentFee::MODULE_REGISTRATION])
                 ->andWhere('student_fee.status = :payStatus', [':payStatus' => StudentFee::STATUS_PAID])
@@ -207,6 +213,11 @@ class StudentReports extends yii\base\Model
                         Student::APPLICATION_STATUS_APPROVED,
                         Student::APPLICATION_STATUS_PROVISIONAL_APPROVED
             ]])
+                 ->andWhere(['IN', 'student.stream_code', [
+                        \common\models\Stream::STREAM_1CODE,
+                        \common\models\Stream::STREAM_2CODE
+            ]])
+                
                 ->groupBy([
             new \yii\db\Expression("CONCAT(regional.code,'-',regional.name)")//,
 //            'state.name',
@@ -271,20 +282,64 @@ class StudentReports extends yii\base\Model
         if (!empty($this->is_special_category)) {
             $query->andWhere('student.is_special_category = :specialcategory', [':specialcategory' => $this->is_special_category]);
         }
-        if (!empty($this->stream__block_code)) {
-            if (strlen($this->stream__block_code) > 1) {
-                $arr = str_split($this->stream__block_code);
-                $streamCode = $arr[0];
-                $blockCode = $arr[1];
-                $query->andFilterWhere([
-                    'student.stream_code' => $streamCode,
-                    'student.block_code' => $this->stream__block_code
-                ]);
-            }
-            else {
-                $query->andFilterWhere(['student.stream_code' => $this->stream_code]);
-            }
+
+        if(!empty($this->stream_code) && $this->stream_code == 'a'){
+            $query->andWhere('Student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_1CODE]);
+            $query->andWhere('Student.block_code = :blockcode', [':blockcode' => \common\models\Block::STREAM_1BLOCK_1_CODE]);
         }
+        if(!empty($this->stream_code) && $this->stream_code == 'b'){
+            $query->andWhere('Student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_1CODE]);
+            $query->andWhere('Student.block_code = :blockcode', [':blockcode' => \common\models\Block::STREAM_1BLOCK_2_CODE]);
+        }
+         if(!empty($this->stream_code) && $this->stream_code == 'c'){
+            $query->andWhere('Student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_2CODE]);
+        }
+       // echo $query->createCommand()->getRawSql();die;
+        return $query->asArray()->all();
+    }
+     public function searchSubjectWiseExamfee($params) {
+
+        $selectParams = [
+            'student.name AS studentname','student.enrollment_no AS enrollmentno','subject.name AS subjectname',
+            ];
+
+        $query = Student::find()
+                ->select($selectParams)
+                ->innerJoin('student_exam_subject','student_exam_subject.student_id = student.id')
+                ->innerJoin('student_fee','student_fee.student_id = student.id')
+                ->innerJoin('regional','regional.code = student.regional_code')
+                ->innerJoin('study_center','study_center.id = student.study_center_id')
+                ->innerJoin('state','state.code = study_center.state_code')
+                ->innerJoin('district','district.code = study_center.district_code')
+                ->innerJoin('subject','subject.code = student_exam_subject.subject_code')
+                ->where('student_fee.module = :module', [':module' => StudentFee::MODULE_EXAM_FEE])
+                ->andWhere('student_fee.status = :payStatus', [':payStatus' => StudentFee::STATUS_PAID])
+                ->andWhere(['IN', 'application_status', [
+                        Student::APPLICATION_STATUS_APPROVED,
+                        Student::APPLICATION_STATUS_PROVISIONAL_APPROVED
+            ]])
+                 ->andWhere(['IN', 'student.stream_code', [
+                        \common\models\Stream::STREAM_1CODE,
+                        \common\models\Stream::STREAM_2CODE
+            ]])
+                   ->groupBy([
+            new \yii\db\Expression('subject.name') 
+ 
+        ]);
+        
+        if (empty($this->sort)) {
+            $query->orderBy([
+                'student.name' => SORT_ASC,
+             
+            ]);
+          // echo $query->createCommand()->getRawSql();die;
+        } else {
+            $query->orderBy([$this->sort => $this->sort_type == 4 ? SORT_ASC : SORT_DESC]);
+        }
+        if (!empty($this->regional_code)) {
+            $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regional_code]);
+        }
+       
         return $query->asArray()->all();
     }
 
