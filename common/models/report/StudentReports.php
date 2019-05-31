@@ -304,7 +304,6 @@ class StudentReports extends yii\base\Model
         $selectParams = [
             'student.name AS studentname','student.enrollment_no AS enrollmentno','subject.name AS subjectname',
             ];
-
         $query = Student::find()
                 ->select($selectParams)
                 ->innerJoin('student_exam_subject','student_exam_subject.student_id = student.id')
@@ -328,6 +327,7 @@ class StudentReports extends yii\base\Model
             new \yii\db\Expression('subject.name') 
  
         ]);
+           $this->load($params);
         if (empty($this->sort)) {
             $query->orderBy([
                 'student.name' => SORT_ASC,
@@ -340,7 +340,7 @@ class StudentReports extends yii\base\Model
         if (!empty($this->regional_code)) {
             $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regional_code]);
         }
-      // echo $query->createCommand()->getRawSql();die;
+        //echo $query->createCommand()->getRawSql();die;
         return $query->asArray()->all();
     }
 
