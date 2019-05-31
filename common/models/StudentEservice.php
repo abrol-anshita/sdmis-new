@@ -299,6 +299,13 @@ class StudentEservice extends BaseStudentEservice
             $studentSubject->course_group_id = 0;
             $studentSubject->save();
         }
+        if(in_array($student->stream_code,[Stream::STREAM_1CODE, Stream::STREAM_2CODE])){
+            $message = 'Send original failed marksheet along with the printed admission form to the concerned Regional Centre.';
+        }else{
+            $message = 'Send original failed marksheet along with the printed admission form to Online Cell, NIOS, Room No. 408, A-24-25, Institutional Area, Sector-62, NOIDA-201309, Uttar Pradesh';
+        }
+        \Yii::$app->sms->send($student->mobile_no, ['message' => $message]); 
+         \Yii::$app->email->sendTocApprovalEmail($student->email, $student->name, $message);        
     }
 
     private static function sendReceiptEmail($studentEserviceId, $eserviceId)
