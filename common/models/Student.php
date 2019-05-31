@@ -516,7 +516,7 @@ class Student extends BaseStudent implements IdentityInterface
     public function assignEnrollment($status, $preview = FALSE)
     {
         try {
-            if ($this->stream_code === Stream::STREAM_1CODE) {
+            if ($this->stream_code === Stream::STREAM_1CODE || $this->stream_code === Stream::STREAM_5CODE) {
                 $enrollment = new \common\components\enrollment\stream\first\Enrollment;
                 $output = $enrollment->init($this->id, $status, $preview);
                 return ($preview) ? $output : TRUE;

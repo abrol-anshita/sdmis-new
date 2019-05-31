@@ -249,7 +249,15 @@ class Enrollment
         $courseCode = $studentModel->course_code;
         $streamCode = $studentModel->stream_code;
         $blockCode = $studentModel->block_code;
-
+        
+        if($studentModel->course_code == \common\models\Course::OBE_LEVEL_A){
+            $courseCode = 'A';
+        }else if($studentModel->course_code == \common\models\Course::OBE_LEVEL_B){
+            $courseCode = 'B';
+        }else if($studentModel->course_code == \common\models\Course::OBE_LEVEL_C){
+            $courseCode = 'C';
+        }
+        
         if (empty($studentCenterCode)) {
             throw new AppException("Oops! Student study center details can not be blank. While generating enrollment number.");
         }
