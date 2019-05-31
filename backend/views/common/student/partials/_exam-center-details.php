@@ -16,6 +16,8 @@ $examOnDemandModel = \common\models\ExamOnDemand::findByStudentId($model->id, $p
                     <th>#</th>
                     <th>Exam Center</th>
                     <th>Subject</th>
+                    <th>Academic Year</th>
+                    <th>Block</th>
                     <th>Proposed Date</th>
                     <th>Confirm Date</th>
                 </tr>
@@ -36,6 +38,8 @@ $examOnDemandModel = \common\models\ExamOnDemand::findByStudentId($model->id, $p
                             <td><?= $i ?></td>
                             <td><?= $exam->examCenterCode->name ?></td>
                             <td><?= $exam->subjectCode->name ?>-<?= $exam->subject_code ?></td>
+                            <td><?= $exam->academic_year_code ?></td>
+                            <td><?= $exam->blockCode->name; ?></td>
                             <td><?= (!empty($exam->proposed_date)) ? date('d-M-Y', strtotime($exam->proposed_date)) : '' ?></td>
                             <td><?= (!empty($exam->confirm_date)) ?  date('d-M-Y', strtotime($exam->confirm_date)).$rebookText : 'Not-Confirmed' ?></td>
                         </tr>
