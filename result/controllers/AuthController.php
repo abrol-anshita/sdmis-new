@@ -60,12 +60,12 @@ class AuthController extends AdminController
     public function actionLogin()
     {
         if (!Yii::$app->user->isGuest) {
-            return $this->redirect(\yii\helpers\Url::toRoute('home/index'));
+            return $this->redirect(\yii\helpers\Url::toRoute('dashboard/index'));
         }
 
         $model = new LoginForm;
         if ($model->load(Yii::$app->request->post()) && $model->login()) {
-            return $this->redirect(\Yii::$app->homeUrl);
+            return $this->redirect(\yii\helpers\Url::toRoute('dashboard/index'));
         }
 
         \Yii::$app->view->params['bodyClass'] = 'login__Class';

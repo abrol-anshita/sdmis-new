@@ -210,7 +210,7 @@ class ResultBasket extends BaseResultBasket
                     throw new \components\exceptions\AppException('Record not found.');
                 }
                 
-                $resultStats = ResultStats::findById($resultStatsId);
+                $resultStats = ResultStats::findById($resultBasket['result_stats_id']);
                 if (empty($resultStats)) {
                     throw new \components\exceptions\AppException('Result stats record not found.');
                 }
@@ -374,7 +374,7 @@ class ResultBasket extends BaseResultBasket
                     'success' => new \yii\db\Expression("total-$totalFailed"),
                     'failed' => $totalFailed,
                     'processed' => new \yii\db\Expression("success+$totalFailed"),
-                ], 'id=:id', [':id' => $resultStatsId]);
+                        ], 'id=:id', [':id' => $statsId]);
             }
         }
 

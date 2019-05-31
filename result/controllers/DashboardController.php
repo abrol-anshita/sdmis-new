@@ -16,8 +16,10 @@ namespace result\controllers;
 class DashboardController extends AdminController
 {
 
+    protected $adminLayout = true;
+
     public function actionIndex()
-    {(new \result\models\ResultBasket)->createSchedulerJob();
+    {
         return $this->render('index');
     }
 
