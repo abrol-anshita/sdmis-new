@@ -261,8 +261,8 @@ class ResultBasket extends BaseResultBasket
                         $mappingEndYr = ($examYear + 1);
 
                         $academicYear = \common\models\AcademicYear::find()
-                                ->where("from_date LIKE '%-$mappingStartYr'")
-                                ->andWhere("to_date LIKE '%-$mappingEndYr'")
+                                ->where("from_date LIKE '$mappingStartYr-%'")
+                                ->andWhere("to_date LIKE '$mappingEndYr-%'")
                                 ->asArray()
                                 ->one();
                         if (!empty($academicYear)) {
@@ -279,7 +279,7 @@ class ResultBasket extends BaseResultBasket
                     throw new \components\exceptions\AppException("Exam Month cannot be empty.");
                 }
 
-                if (empty($academicYear)) {
+                if (empty($academicYearCode)) {
                     throw new \components\exceptions\AppException("Academic Year cannot be empty.");
                 }
 
