@@ -171,6 +171,15 @@ class HomeController extends AppController
 
     public function actionEServices()
     {
+        $payStatus = Yii::$app->student->identity->pay_status;
+        if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
+            throw new \components\exceptions\AppException('You are not allowed to access this url. ', 403);
+        }
+        
+        $applicationStatus = Yii::$app->student->identity->application_status;
+        if ($applicationStatus == \common\models\Student::APPLICATION_STATUS_REJECTED || $applicationStatus == \common\models\Student::APPLICATION_PERMANENTLY_REJECTED ) {
+            throw new \components\exceptions\AppException('You are not allowed to access this url. ', 403);
+        }
         $eservices = \common\models\Eservice::getAllEservices();
         return $this->render('e-service', [
                     'eservices' => $eservices
@@ -318,6 +327,15 @@ class HomeController extends AppController
 
     public function actionStudentEservices()
     {
+        $payStatus = Yii::$app->student->identity->pay_status;
+        if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
+            throw new \components\exceptions\AppException('You are not allowed to access this url.', 403);
+        }
+        
+        $applicationStatus = Yii::$app->student->identity->application_status;
+        if ($applicationStatus == \common\models\Student::APPLICATION_STATUS_REJECTED || $applicationStatus == \common\models\Student::APPLICATION_PERMANENTLY_REJECTED ) {
+            throw new \components\exceptions\AppException('You are not allowed to access this url.', 403);
+        }
         $studentId = $this->studentId;
         $eservices = \common\models\StudentEservice::getStudentEservices($studentId);
         return $this->render('student-eservices', [
