@@ -3,7 +3,7 @@
 namespace result\models;
 
 use Yii;
-use result\models\base\Result as BaseResult;
+use common\models\base\Result as BaseResult;
 
 /**
  * Description of Result

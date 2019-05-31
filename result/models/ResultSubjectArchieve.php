@@ -10,7 +10,7 @@ namespace result\models;
 
 use Yii;
 use yii\helpers\ArrayHelper;
-use result\models\base\ResultSubjectArchieve as BaseResultSubjectArchieve;
+use common\models\base\ResultSubjectArchieve as BaseResultSubjectArchieve;
 
 
 /**

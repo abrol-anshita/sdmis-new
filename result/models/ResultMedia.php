@@ -10,7 +10,7 @@ namespace result\models;
 
 use Yii;
 use components\behaviors\FileuploadBehavior;
-use result\models\base\ResultMedia as BaseResultMedia;
+use common\models\base\ResultMedia as BaseResultMedia;
 
 /**
  * Description of ResultMedia

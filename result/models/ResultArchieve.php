@@ -9,7 +9,7 @@
 namespace result\models;
 
 use Yii;
-use result\models\base\ResultArchieve as BaseResultArchieve;
+use common\models\base\ResultArchieve as BaseResultArchieve;
 /**
  * Description of ResultArchieve
  *

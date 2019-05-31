@@ -29,11 +29,11 @@ use Yii;
  * @property int $modified_on
  * @property int $created_on
  *
+ * @property StudyCenter $studyCenterCode
  * @property AcademicYear $academicYearCode
  * @property ExamCenter $examCenterCode
  * @property User $modifiedBy
  * @property Regional $regionalCode
- * @property StudyCenter $studyCenterCode
  * @property ResultSubject[] $resultSubjects
  * @property Subject[] $subjectCodes
  */
@@ -62,11 +62,11 @@ class Result extends \yii\db\ActiveRecord
             [['penalty_tag'], 'string', 'max' => 10],
             [['is_improvement'], 'string', 'max' => 1],
             [['academic_year_code', 'enrollment_no', 'exam_year', 'exam_month'], 'unique', 'targetAttribute' => ['academic_year_code', 'enrollment_no', 'exam_year', 'exam_month']],
+            [['study_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_code' => 'code']],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
             [['exam_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => ExamCenter::className(), 'targetAttribute' => ['exam_center_code' => 'code']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
             [['regional_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::className(), 'targetAttribute' => ['regional_code' => 'code']],
-            [['study_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_code' => 'code']],
         ];
     }
 
@@ -103,6 +103,14 @@ class Result extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
+    public function getStudyCenterCode()
+    {
+        return $this->hasOne(StudyCenter::className(), ['code' => 'study_center_code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
     public function getAcademicYearCode()
     {
         return $this->hasOne(AcademicYear::className(), ['code' => 'academic_year_code']);
@@ -130,14 +138,6 @@ class Result extends \yii\db\ActiveRecord
     public function getRegionalCode()
     {
         return $this->hasOne(Regional::className(), ['code' => 'regional_code']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getStudyCenterCode()
-    {
-        return $this->hasOne(StudyCenter::className(), ['code' => 'study_center_code']);
     }
 
     /**

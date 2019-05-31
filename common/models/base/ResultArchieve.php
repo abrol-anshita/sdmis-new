@@ -1,11 +1,11 @@
 <?php
 
-namespace result\models\base;
+namespace common\models\base;
 
 use Yii;
 
 /**
- * This is the model class for table "result".
+ * This is the model class for table "result_archieve".
  *
  * @property int $id
  * @property string $guid
@@ -25,26 +25,28 @@ use Yii;
  * @property int $exam_month
  * @property string $penalty_tag
  * @property string $is_improvement
+ * @property int $result_media_id
  * @property int $modified_by
  * @property int $modified_on
  * @property int $created_on
  *
- * @property StudyCenter $studyCenterCode
+ * @property ResultMedia $resultMedia
  * @property AcademicYear $academicYearCode
  * @property ExamCenter $examCenterCode
  * @property User $modifiedBy
  * @property Regional $regionalCode
- * @property ResultSubject[] $resultSubjects
+ * @property StudyCenter $studyCenterCode
+ * @property ResultSubjectArchieve[] $resultSubjectArchieves
  * @property Subject[] $subjectCodes
  */
-class Result extends \yii\db\ActiveRecord
+class ResultArchieve extends \yii\db\ActiveRecord
 {
     /**
      * {@inheritdoc}
      */
     public static function tableName()
     {
-        return 'result';
+        return 'result_archieve';
     }
 
     /**
@@ -54,19 +56,19 @@ class Result extends \yii\db\ActiveRecord
     {
         return [
             [['type', 'enrollment_no', 'student_name', 'exam_year', 'exam_month'], 'required'],
-            [['type', 'academic_year_code', 'regional_code', 'exam_center_code', 'final_result', 'exam_year', 'exam_month', 'modified_by', 'modified_on', 'created_on'], 'integer'],
+            [['type', 'academic_year_code', 'regional_code', 'exam_center_code', 'final_result', 'exam_year', 'exam_month', 'result_media_id', 'modified_by', 'modified_on', 'created_on'], 'integer'],
             [['date_of_birth'], 'safe'],
-            [['guid'], 'string', 'max' => 36],
+            [['guid'], 'string', 'max' => 40],
             [['study_center_code'], 'string', 'max' => 6],
             [['enrollment_no', 'student_name', 'father_name', 'mother_name', 'guardian_name'], 'string', 'max' => 50],
             [['penalty_tag'], 'string', 'max' => 10],
             [['is_improvement'], 'string', 'max' => 1],
-            [['academic_year_code', 'enrollment_no', 'exam_year', 'exam_month'], 'unique', 'targetAttribute' => ['academic_year_code', 'enrollment_no', 'exam_year', 'exam_month']],
-            [['study_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_code' => 'code']],
+            [['result_media_id'], 'exist', 'skipOnError' => true, 'targetClass' => ResultMedia::className(), 'targetAttribute' => ['result_media_id' => 'id']],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
             [['exam_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => ExamCenter::className(), 'targetAttribute' => ['exam_center_code' => 'code']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
             [['regional_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::className(), 'targetAttribute' => ['regional_code' => 'code']],
+            [['study_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_code' => 'code']],
         ];
     }
 
@@ -94,6 +96,7 @@ class Result extends \yii\db\ActiveRecord
             'exam_month' => Yii::t('app', 'Exam Month'),
             'penalty_tag' => Yii::t('app', 'Penalty Tag'),
             'is_improvement' => Yii::t('app', 'Is Improvement'),
+            'result_media_id' => Yii::t('app', 'Result Media ID'),
             'modified_by' => Yii::t('app', 'Modified By'),
             'modified_on' => Yii::t('app', 'Modified On'),
             'created_on' => Yii::t('app', 'Created On'),
@@ -103,9 +106,9 @@ class Result extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getStudyCenterCode()
+    public function getResultMedia()
     {
-        return $this->hasOne(StudyCenter::className(), ['code' => 'study_center_code']);
+        return $this->hasOne(ResultMedia::className(), ['id' => 'result_media_id']);
     }
 
     /**
@@ -143,9 +146,17 @@ class Result extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getResultSubjects()
+    public function getStudyCenterCode()
     {
-        return $this->hasMany(ResultSubject::className(), ['result_id' => 'id']);
+        return $this->hasOne(StudyCenter::className(), ['code' => 'study_center_code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getResultSubjectArchieves()
+    {
+        return $this->hasMany(ResultSubjectArchieve::className(), ['result_id' => 'id']);
     }
 
     /**
@@ -153,6 +164,6 @@ class Result extends \yii\db\ActiveRecord
      */
     public function getSubjectCodes()
     {
-        return $this->hasMany(Subject::className(), ['code' => 'subject_code'])->viaTable('result_subject', ['result_id' => 'id']);
+        return $this->hasMany(Subject::className(), ['code' => 'subject_code'])->viaTable('result_subject_archieve', ['result_id' => 'id']);
     }
 }
