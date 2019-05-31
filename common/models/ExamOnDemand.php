@@ -571,4 +571,21 @@ class ExamOnDemand extends BaseExamOnDemand {
         }
         return false;
     }
+    
+    public static function IncreaseSeatAfterRejection($studentId, $params = [])
+    {
+        $models = self::findByStudentId($studentId, [
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ]);
+        foreach ($models as $key => $model) {
+            $calenderModel = ExamCenterCalendar::findByExamCenterCode($model['exam_center_code'], [
+                'date' => $model['confirm_date'],
+                'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            if(!empty($calenderModel) && !empty($calenderModel->seats_consume)){
+                $calenderModel->seats_consume -= 1;
+                $calenderModel->save(true, ['seats_consume']);
+            }
+        } 
+    }
 }
