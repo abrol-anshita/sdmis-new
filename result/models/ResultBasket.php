@@ -307,6 +307,7 @@ class ResultBasket extends BaseResultBasket
                 }
 
                 $loadData = [
+                    'type' => 2,
                     'academic_year_code' => $academicYearCode,
                     'regional_code' => $regionalCode,
                     'exam_center_code' => $examCenterCode,
