@@ -683,6 +683,7 @@ class StudentController extends \backend\controllers\AdminController
                     'application_type' => StudentActivity::APPLICATION_TYPE_ADMISSION,
                     'user_by' => Yii::$app->user->id
                 ]);
+                \common\models\ExamOnDemand::IncreaseSeatAfterRejection($model->id);
             }
         }
         catch (\Exception $ex) {
