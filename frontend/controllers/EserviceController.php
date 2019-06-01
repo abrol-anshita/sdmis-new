@@ -900,10 +900,7 @@ class EserviceController extends AppController
     }
     
     public function actionChangeStudyCenter($guid){
-     $params['studentFeeId'] = 718525;
-      $params['studentId'] = 564081;
-
-       \common\models\StudentEservice::processAfterEServicePayment($params);exit;
+    
         $enrollmentNo = Yii::$app->student->identity->enrollment_no;
         $streamCode = Yii::$app->student->identity->stream_code;
         $mobile_no = Yii::$app->student->identity->mobile_no;
@@ -1434,6 +1431,11 @@ class EserviceController extends AppController
         
         $payStatus = Yii::$app->student->identity->pay_status;
         if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
+        
+        $applicationStatus = Yii::$app->student->identity->application_status;
+        if ($applicationStatus == \common\models\Student::APPLICATION_STATUS_REJECTED || $applicationStatus == \common\models\Student::APPLICATION_PERMANENTLY_REJECTED ) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         

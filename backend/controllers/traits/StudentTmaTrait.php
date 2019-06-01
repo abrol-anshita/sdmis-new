@@ -23,6 +23,11 @@ trait StudentTmaTrait
 {
     public function actionTmaList()
     {
+        // Stopping TMA Entry for AIs for the time being
+        if (Yii::$app->user->hasStudyCenterRole())
+        {       
+            throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
+        }
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->study_center_id = $this->studyCenterId;
@@ -34,6 +39,11 @@ trait StudentTmaTrait
     }
 
     public function actionUpdateTmaMarks(){
+        // Stopping TMA Entry for AIs for the time being
+        if (Yii::$app->user->hasStudyCenterRole())
+        {       
+            throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
+        }
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['subjectCode']) || empty($postParams['subjectCode'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
@@ -81,6 +91,12 @@ trait StudentTmaTrait
                 && !Yii::$app->user->hasStudyCenterRole()
                 && !Yii::$app->user->hasRcExaminationRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        
+        // Stopping TMA Entry for AIs for the time being
+        if (Yii::$app->user->hasStudyCenterRole())
+        {       
+            throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
         }
         
         $postParams = Yii::$app->request->post();
@@ -233,8 +249,7 @@ trait StudentTmaTrait
         $searchModel->study_center_id = $this->studyCenterId;
         
         $data = $searchModel->search(\Yii::$app->request->queryParams, [], true);
-        //echo "<pre>";
-        //print_r($data);exit;
+       
         return $this->render('tma_report', [
                     'data' => $data,
         ]);

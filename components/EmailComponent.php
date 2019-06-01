@@ -717,5 +717,34 @@ class EmailComponent extends \yii\base\Component
             ]
         ]);
     }
+    
+    
+    public function sendTocApprovalEmail($email, $name, $message)
+    {
+        $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
+                    'service' => MessageTemplate::SERVICE_GENERAL_TEMPLATE
+        ]);
+
+        if (empty($templateModel)) {
+            return false;
+        }
+        
+        $templateParams = [
+            'name' => $name,
+            'staticPath' => $this->staticPath,
+            'emailBody' => $message,
+            'content' => $templateModel['template']
+        ];
+        
+        $emailParams = [
+            'toName' => $name,
+            'toEmail' => $email,
+            'template' => $this->_buildTemplate($templateParams),
+            'subject' => 'Add TOC Approved',
+            'bccEmail' => $templateModel['bcc_email']
+        ];
+        
+        return $this->__sendEmail($emailParams);
+    }
 
 }

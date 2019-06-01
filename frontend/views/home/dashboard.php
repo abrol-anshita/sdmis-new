@@ -233,7 +233,8 @@ $this->title = 'Dashboard';
                                             </ul> 
                                         </div>
                                     </div>
-                                    <?php if($studentModel->pay_status === 1): ?>
+                                  <?php //print_r($studentModel);exit; ?>
+                                    <?php  if($studentModel->pay_status === 1 && $studentModel->application_status != Student::APPLICATION_STATUS_REJECTED && $studentModel->application_status != Student::APPLICATION_PERMANENTLY_REJECTED): ?>
                                     <div class="counters__wrapper__main--tile clr8">  
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-edit"></span></div>
                                         <div class="counters__wrapper__main--tile--title">
