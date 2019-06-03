@@ -14,23 +14,17 @@ $isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()
 $url = '';
 if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
     $url = 'student';
-}
-elseif (Yii::$app->user->hasVerifierRole()) {
+} elseif (Yii::$app->user->hasVerifierRole()) {
     $url = 'modules/verifier';
-}
-elseif (Yii::$app->user->hasMakerRole()) {
+} elseif (Yii::$app->user->hasMakerRole()) {
     $url = 'modules/maker';
-}
-elseif (Yii::$app->user->hasOnDemandMakerRole()) {
+} elseif (Yii::$app->user->hasOnDemandMakerRole()) {
     $url = 'ondemand/maker';
-}
-elseif (Yii::$app->user->hasOnDemandCheckerRole()) {
+} elseif (Yii::$app->user->hasOnDemandCheckerRole()) {
     $url = 'ondemand/checker';
-}
-elseif (Yii::$app->user->hasNepiaMakerRole()) {
+} elseif (Yii::$app->user->hasNepiaMakerRole()) {
     $url = 'nepia/maker';
-}
-elseif (Yii::$app->user->hasNepiaCheckerRole()) {
+} elseif (Yii::$app->user->hasNepiaCheckerRole()) {
     $url = 'nepia/checker';
 }
 
@@ -60,57 +54,59 @@ $this->registerJs('CropController.crop();');
                         <a class="icon" href="<?= \yii\helpers\Url::toRoute(['document-archive', 'guid' => $model->guid]) ?>">Document Archive <span class="fa fa-archive"></span></a>
                     <?php endif; ?>
                 </div>
-
-                <?php if (!empty($studentDocuments)): ?>
-                    <ul class="is__review-section__img-wrap">
-                        <?php foreach ($studentDocuments as $doc): ?>
-                            <?php
-                            $update = 1;
-                            if ($doc['is_approved'] !== \common\models\StudentDocument::IS_APPROVED_YES || $doc['is_approved'] !== \common\models\StudentDocument::IS_REJECTED_YES) {
-                                $update = 0;
-                            }
-                            ?>
-                        <li class="danger">
-                                <figure data-fancybox="gallery" href="<?= $doc['cdn_path'] ?>">
-                                    <img src="<?= $doc['cdn_path'] ?>" alt="image">
-                                    <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole()): ?>
-                                        <span class="croppingImages" data-id="<?= $doc['mediaId'] ?>" data-studentguid="<?= $model->guid ?>" title="Resize or Crop Media" data-path="<?= $doc['cdn_path'] ?>" style="height: 25px; width: 25px;background-color: #e73c51;border-radius: 50%;display: inline-block;cursor: pointer;position: absolute; right: 10px; top: 5px;"><i class="fa fa-crop" style="color: #fff;left: 5px;top: 3px;position: relative;"></i></span>
-                                    <?php endif; ?>
-                                </figure>
-                                <div class="content-section">
-                                    <?php $date = !empty($doc['modified_date']) ? $doc['modified_date'] : $doc['created_on'] ?>
-                                    <div class="content-section--title">
-                                        <?= \common\models\StudentDocument::getTypeName($doc['type']) ?>
-                                        <small>
-                                            <?= (!empty($date) && $date <= time()) ? '('.date('d-F-Y h:i A', $date). ')' : ''?>
-                                        </small>
-                                    </div>
-                                    <?php if ($allowApproveDocument): ?>
-                                        <?php if ($isVerifier || $isMaker): ?>
-                                            <div class="content-section--action action--block" data-url="<?= $url ?>" <?php if (!$update): ?> data-guid="<?= $model->guid ?>" data-mid="<?= $doc['media_id'] ?>" <?php endif ?>>
-                                                <?php if ($doc['is_approved'] && $doc['is_approved'] == \common\models\StudentDocument::IS_APPROVED_YES): ?>
-                                                    <a class="approve " href="javascript:;"><i class="fa fa-check"></i>Approved</a>
-                                                <?php elseif ($doc['is_approved'] == \common\models\StudentDocument::IS_REJECTED_YES): ?>
-                                                    <?php
-                                                    if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasNepiaMakerRole()) :
-                                                        ?>
-                                                        <a class="approve reApproveDoc" href="javascript:;"><i class="fa fa-check"></i>Re Approve</a>
-                                                    <?php endif; ?>
-                                                    <a class="reject" href="javascript:;"><i class="fa fa-close"></i>Rejected</a>
-                                                <?php else: ?>
-                                                    <a class="approve approveDoc" href="javascript:;"><i class="fa fa-check"></i>Approve</a>
-                                                    <a class="reject rejectDoc" href="javascript:;"><i class="fa fa-close"></i>Reject</a>
-                                                <?php endif; ?>
-
-                                            </div>
+                <?php if (!Yii::$app->user->hasStudyCenterRole() && !Yii::$app->user->hasNodalCenterRole() && !Yii::$app->user->hasMPDDRole() && !Yii::$app->user->hasAccountantRole()): ?>
+                    <?php if (!empty($studentDocuments)): ?>
+                        <ul class="is__review-section__img-wrap">
+                            <?php foreach ($studentDocuments as $doc): ?>
+                                <?php
+                                $update = 1;
+                                if ($doc['is_approved'] !== \common\models\StudentDocument::IS_APPROVED_YES || $doc['is_approved'] !== \common\models\StudentDocument::IS_REJECTED_YES) {
+                                    $update = 0;
+                                }
+                                ?>
+                                <li class="danger">
+                                    <figure data-fancybox="gallery" href="<?= $doc['cdn_path'] ?>">
+                                        <img src="<?= $doc['cdn_path'] ?>" alt="image">
+                                        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole()): ?>
+                                            <span class="croppingImages" data-id="<?= $doc['mediaId'] ?>" data-studentguid="<?= $model->guid ?>" title="Resize or Crop Media" data-path="<?= $doc['cdn_path'] ?>" style="height: 25px; width: 25px;background-color: #e73c51;border-radius: 50%;display: inline-block;cursor: pointer;position: absolute; right: 10px; top: 5px;"><i class="fa fa-crop" style="color: #fff;left: 5px;top: 3px;position: relative;"></i></span>
                                         <?php endif; ?>
-                                    <?php endif; ?>
-                                </div>
-                            </li>
-                        <?php endforeach; ?>
-                    </ul>
+                                    </figure>
+                                    <div class="content-section">
+                                        <?php $date = !empty($doc['modified_date']) ? $doc['modified_date'] : $doc['created_on'] ?>
+                                        <div class="content-section--title">
+                                            <?= \common\models\StudentDocument::getTypeName($doc['type']) ?>
+                                            <small>
+                                                <?= (!empty($date) && $date <= time()) ? '(' . date('d-F-Y h:i A', $date) . ')' : '' ?>
+                                            </small>
+                                        </div>
+                                        <?php if ($allowApproveDocument): ?>
+                                            <?php if ($isVerifier || $isMaker): ?>
+                                                <div class="content-section--action action--block" data-url="<?= $url ?>" <?php if (!$update): ?> data-guid="<?= $model->guid ?>" data-mid="<?= $doc['media_id'] ?>" <?php endif ?>>
+                                                    <?php if ($doc['is_approved'] && $doc['is_approved'] == \common\models\StudentDocument::IS_APPROVED_YES): ?>
+                                                        <a class="approve " href="javascript:;"><i class="fa fa-check"></i>Approved</a>
+                                                    <?php elseif ($doc['is_approved'] == \common\models\StudentDocument::IS_REJECTED_YES): ?>
+                                                        <?php
+                                                        if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasNepiaMakerRole()) :
+                                                            ?>
+                                                            <a class="approve reApproveDoc" href="javascript:;"><i class="fa fa-check"></i>Re Approve</a>
+                                                        <?php endif; ?>
+                                                        <a class="reject" href="javascript:;"><i class="fa fa-close"></i>Rejected</a>
+                                                    <?php else: ?>
+                                                        <a class="approve approveDoc" href="javascript:;"><i class="fa fa-check"></i>Approve</a>
+                                                        <a class="reject rejectDoc" href="javascript:;"><i class="fa fa-close"></i>Reject</a>
+                                                    <?php endif; ?>
+
+                                                </div>
+                                            <?php endif; ?>
+                                        <?php endif; ?>
+                                    </div>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+
+                    <?php endif; ?>
                 <?php else: ?>
-                    <?php if($model->existing_learner == Student::IS_EXISTING_LEARNER_YES): ?>
+                    <?php if ($model->existing_learner == Student::IS_EXISTING_LEARNER_YES): ?>
                         <?php
                         $photo = \common\models\StudentDocument::getStudentPhotoForAttendance($model->id, [
                                     'type' => \common\models\StudentDocument::PHOTO
@@ -137,19 +133,17 @@ $this->registerJs('CropController.crop();');
             <?php if ($model->application_status !== common\models\Student::APPLICATION_STATUS_APPROVED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_REJECTED && $model->application_status !== \common\models\Student::APPLICATION_PERMANENTLY_REJECTED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED): ?>
                 <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
             <?php endif; ?>
-            <?php if ((Yii::$app->user->hasTocManagerRole()|| Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()
-                    || Yii::$app->user->hasMakerRole() 
-                    || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandMakerRole())
-                        && $model->is_toc == 1 ):?>
-                     
+            <?php
+            if ((Yii::$app->user->hasTocManagerRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandMakerRole()) && $model->is_toc == 1):
+                ?>
+
                 <div class="action-btn" data-url="modules/toc-manager">
                     <a href="javascript:void(0);" class="button yellow small pull-right has-margin-right-10 markTOC" data-guid='<?= $model->guid ?>'> Mark TOC</a>
                 </div>
             <?php endif; ?>
-            <?php if ((Yii::$app->user->hasTocManagerRole()|| Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() 
-                    || Yii::$app->user->hasMakerRole() 
-            || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandMakerRole())
-                    && $model->is_toc == 1 && $model->is_toc_fee_due == 0):?> 
+            <?php
+            if ((Yii::$app->user->hasTocManagerRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandMakerRole()) && $model->is_toc == 1 && $model->is_toc_fee_due == 0):
+                ?> 
                 <div class="action-btn" data-url="modules/toc-manager">
                     <a href="javascript:void(0);" class="button green small pull-right has-margin-right-10 markTocFee" data-guid='<?= $model->guid ?>'> Mark TOC Late Fee</a>
                 </div>
@@ -161,14 +155,14 @@ $this->registerJs('CropController.crop();');
                         <span class="caret"></span>
                     </button>
                     <ul class="dropdown-menu" role="menu" data-guid="<?= $model->guid ?>">
-                            <li><a href="javascript:;"  class="rejectApprovedAdmission">Permanently  Reject Admission</a></li>
-                            <li><a href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>"  target="_blank">User Activity</a></li>
-                            <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
-                                <li><a href="<?= \yii\helpers\Url::toRoute(['student-eservice/history', 'guid' => $model->guid]) ?>">Student Eservices</a></li>
-                            <?php endif; ?> 
-                        </ul>
-                    </div>
-                
+                        <li><a href="javascript:;"  class="rejectApprovedAdmission">Permanently  Reject Admission</a></li>
+                        <li><a href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>"  target="_blank">User Activity</a></li>
+                        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+                            <li><a href="<?= \yii\helpers\Url::toRoute(['student-eservice/history', 'guid' => $model->guid]) ?>">Student Eservices</a></li>
+                        <?php endif; ?> 
+                    </ul>
+                </div>
+
             <?php endif; ?> 
             <div class="clearfix"></div>
             <div class="is__review-section--title has-margin-top-10"><span class="text">Basic Details </span>
@@ -323,7 +317,6 @@ $this->registerJs('CropController.crop();');
     </div>
 </section>
 <?=
-         
 $this->render('partials/_previous-subjects-modal.php', [
     'model' => $model
 ]);
