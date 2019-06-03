@@ -114,8 +114,17 @@ class StudyCenterController extends StudentController
         $userConnection = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
         
         if ($userConnection !== NULL) {
-            $params['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
-            $model = StudyCenter::findById($userConnection['study_center_id'], $params);
+            $model = new \backend\models\StudyCenterEditProfileForm;
+            $model->getStudyCenter($userConnection['study_center_id']);
+        }
+        
+        if (Yii::$app->request->isPost) {
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {    
+                $this->setSuccessMessage('Exam Center updated successfully.');
+                return $this->render('edit-profile', ['model' => $model]);
+            }
+            
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
         
         return $this->render('edit-profile', ['model' => $model]);
@@ -157,7 +166,7 @@ class StudyCenterController extends StudentController
         }
 
         try {
-            //$sendOtp = $this->generateAndSendOtp($postData);
+            $sendOtp = $this->generateAndSendOtp($postData);
         }
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException("While sending email or otp raise error.");

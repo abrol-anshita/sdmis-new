@@ -50,13 +50,25 @@ use Yii;
  * @property int $created_on
  * @property int $modified_on
  * @property string $temp
+ * @property string $bank_account_holder_name
+ * @property string $bank_name
+ * @property string $bank_account_number
+ * @property string $ifsc_code
  *
  * @property PcpBatch[] $pcpBatches
+ * @property Result[] $results
+ * @property ResultArchieve[] $resultArchieves
+ * @property Student[] $students
+ * @property StudentStudyCenter[] $studentStudyCenters
  * @property Country $countryCode
  * @property District $districtCode
  * @property Regional $regionalCenterCode
  * @property State $stateCode
+ * @property StudyCenterCourse[] $studyCenterCourses
+ * @property Course[] $courseCodes
  * @property StudyCenterLog[] $studyCenterLogs
+ * @property StudyCenterMedium[] $studyCenterMedia
+ * @property Medium[] $studyMediumCodes
  * @property StudyCenterSeat[] $studyCenterSeats
  * @property UserConnection[] $userConnections
  */
@@ -83,13 +95,12 @@ class StudyCenter extends \yii\db\ActiveRecord
             [['guid'], 'string', 'max' => 36],
             [['name', 'town_name', 'temp'], 'string', 'max' => 100],
             [['school'], 'string', 'max' => 150],
-            [['address1', 'address2', 'address3'], 'string', 'max' => 255],
+            [['address1', 'address2', 'address3', 'bank_account_holder_name', 'bank_name', 'bank_account_number', 'ifsc_code'], 'string', 'max' => 255],
             [['phone_no', 'std_code', 'email', 'head_name', 'designation'], 'string', 'max' => 50],
             [['mobile_no'], 'string', 'max' => 10],
-            [['code'], 'unique'],
             [['guid'], 'unique'],
+            [['code'], 'unique'],
             [['code', 'country_code', 'state_code', 'district_code'], 'unique', 'targetAttribute' => ['code', 'country_code', 'state_code', 'district_code']],
-            [['ai_code'], 'unique'],
             [['country_code'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['country_code' => 'code']],
             [['district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['district_code' => 'code']],
             [['regional_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::className(), 'targetAttribute' => ['regional_center_code' => 'code']],
@@ -146,6 +157,10 @@ class StudyCenter extends \yii\db\ActiveRecord
             'created_on' => 'Created On',
             'modified_on' => 'Modified On',
             'temp' => 'Temp',
+            'bank_account_holder_name' => 'Bank Account Holder Name',
+            'bank_name' => 'Bank Name',
+            'bank_account_number' => 'Bank Account Number',
+            'ifsc_code' => 'Ifsc Code',
         ];
     }
 
@@ -162,7 +177,15 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getResults()
     {
-        return $this->hasMany(Result::className(), ['study_center_code' => 'ai_code']);
+        return $this->hasMany(Result::className(), ['study_center_code' => 'code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getResultArchieves()
+    {
+        return $this->hasMany(ResultArchieve::className(), ['study_center_code' => 'code']);
     }
 
     /**
