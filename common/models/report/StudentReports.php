@@ -322,12 +322,16 @@ class StudentReports extends yii\base\Model
                  ->andWhere(['IN', 'student.stream_code', [
                         \common\models\Stream::STREAM_1CODE,
                         \common\models\Stream::STREAM_2CODE
-            ]])
-                   ->groupBy([
-            new \yii\db\Expression('subject.name') 
- 
-        ]);
-           $this->load($params);
+            ]]);
+          if ($params != intval(1)) {
+
+            $this->load($params);
+            $countQuery = clone $query;
+            $pages = new \yii\data\Pagination(['totalCount' => $countQuery->count()]);
+            $records = $query->offset($pages->offset)
+                    ->limit($pages->limit);
+            $this->pagination = $pages;
+        }
         if (empty($this->sort)) {
             $query->orderBy([
                 'student.name' => SORT_ASC,
