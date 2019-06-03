@@ -18,6 +18,7 @@ class EserviceController extends AppController
 {
 
     private $studentId = NULL;
+    private $_studentModel = NULL;
 
     public function beforeAction($action)
     {
@@ -34,6 +35,7 @@ class EserviceController extends AppController
         
         if (!Yii::$app->student->isGuest) {
             $this->studentId = Yii::$app->student->identity->id;
+            $this->_studentModel = Yii::$app->student->identity;
         }
         return $parentAction;
     }
@@ -396,7 +398,21 @@ class EserviceController extends AppController
     
     public function actionEservicePaymentReceipt($receipt){
        $paymentDetails = \common\models\StudentEservice::getTransactionDetails($receipt);
-       return $this->renderPartial('eservice-payment-receipt', ['paymentDetails' => $paymentDetails]);
+       
+       if(empty($paymentDetails)){
+            throw new \components\exceptions\AppException('No paid data found !!');
+        }
+        $responseMode = json_decode($paymentDetails['response'], true);
+        if(!empty($responseMode['mode'])){
+            $paymentDetails['payment_mode'] = \common\models\Transaction::getPaymentModeName($responseMode['mode']);
+        }else{
+            $paymentDetails['payment_mode'] = $paymentDetails['type'];
+        }
+        
+       return $this->renderPartial('@common/views/receipt/payment-receipt', [
+           'paymentDetails' => $paymentDetails,
+           'studentModel' => $this->_studentModel
+        ]);
     }
     
     public function actionUpdateDetails($guid){

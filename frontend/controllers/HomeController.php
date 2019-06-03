@@ -104,8 +104,23 @@ class HomeController extends AppController
             throw new \components\exceptions\AppException('Invalid payment details');
         }
 
-        $paymentDetails = \common\models\Transaction::getTransactionsById($transactionId);
-        return $this->renderPartial('payment-receipt', ['paymentDetails' => $paymentDetails]);
+        $paymentDetails = \common\models\Transaction::findById($transactionId, [
+            'selectCols' => ['transaction.*', 'student_fee.module'],
+            'joinStudentFee' => 'leftJoin'
+        ]);
+        if(empty($paymentDetails)){
+            throw new \components\exceptions\AppException('No paid data found !!');
+        }
+        $responseMode = json_decode($paymentDetails['response'], true);
+        if(!empty($responseMode['mode'])){
+            $paymentDetails['payment_mode'] = \common\models\Transaction::getPaymentModeName($responseMode['mode']);
+        }else{
+            $paymentDetails['payment_mode'] = $paymentDetails['type'];
+        }
+        return $this->renderPartial('@common/views/receipt/payment-receipt', [
+            'paymentDetails' => $paymentDetails,
+            'studentModel' => $this->_studentModel
+        ]);
     }
 
     public function actionFees()

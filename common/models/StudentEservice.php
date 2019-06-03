@@ -347,7 +347,7 @@ class StudentEservice extends BaseStudentEservice
     {
         $params = [
             'selectCols' => array('student.name','student.enrollment_no', 'student.reference_no', 'student_eservice.updated_details', 'student_eservice.previous_details', 'student_eservice.id', 'student_eservice.request_id', 'student_eservice.delivery_mode', 'transaction.amount', 'transaction.created_on', 'transaction.gateway_id'
-                , 'transaction.transaction_id', 'student_eservice.eservice_id'),
+                , 'transaction.transaction_id', 'transaction.response', 'student_eservice.eservice_id', 'transaction.status', 'transaction.type', 'student_fee.module'),
             'guid' => $guid,
             'joinStudent' => TRUE,
             'joinStudentFee' => TRUE,
