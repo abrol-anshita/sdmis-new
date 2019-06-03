@@ -1047,7 +1047,7 @@ class StudentFee extends BaseStudentFee
             return $list;
         }
 
-        $list['examFees'] = 0;
+        $list['fees'] = 0;
         $list['applicationFees'] = 0;
         $list['totalFees'] = 0;
         foreach ($studentFeeModels as $studentFeeModel) {
@@ -1061,7 +1061,7 @@ class StudentFee extends BaseStudentFee
                     $list['applicationFees'] += $value['component_amount'];
                 }
                 else {
-                    $list['examFees'] += $value['component_amount'];
+                    $list['fees'] += $value['component_amount'];
                 }
             }
             $list['id'] = $studentFeeModel['id'];
@@ -1303,7 +1303,7 @@ class StudentFee extends BaseStudentFee
             return $list;
         }
 
-        $list['tmaFees'] = 0;
+        $list['fees'] = 0;
         $list['applicationFees'] = 0;
         $list['totalFees'] = 0;
         foreach ($studentFeeModels as $studentFeeModel) {
@@ -1317,7 +1317,7 @@ class StudentFee extends BaseStudentFee
                     $list['applicationFees'] += $value['component_amount'];
                 }
                 else {
-                    $list['tmaFees'] += $value['component_amount'];
+                    $list['fees'] += $value['component_amount'];
                 }
             }
             $list['id'] = $studentFeeModel['id'];

@@ -1746,11 +1746,12 @@ class RegistrationController extends AppController
                         'payStatus' => \common\models\Transaction::TYPE_STATUS_PAID,
             ]);
 
-            return $this->render('exam/_exam-fee-receipt.php', [
+            return $this->render('@common/views/receipt/_exam-fee-receipt.php', [
                         'studentModel' => $studentModel,
-                        'studentExamFee' => $studentExamFee,
-                        'examSubjects' => $examSubjects,
-                        'transaction' => $transaction
+                        'studentFee' => $studentExamFee,
+                        'subjects' => $examSubjects,
+                        'transaction' => $transaction,
+                        'type' => Student::EXAM_REGISRTATION
             ]);
         }
         return $this->render('exam/_registration', [
@@ -1845,11 +1846,12 @@ class RegistrationController extends AppController
                         'payStatus' => \common\models\Transaction::TYPE_STATUS_PAID,
             ]);
 
-            return $this->render('tma/_tma-fee-receipt.php', [
+            return $this->render('@common/views/receipt/_exam-fee-receipt.php', [
                         'studentModel' => $studentModel,
-                        'studentTmaFee' => $studentTmaFee,
-                        'tmaSubjects' => $tmaSubjects,
-                        'transaction' => $transaction
+                        'studentFee' => $studentTmaFee,
+                        'subjects' => $tmaSubjects,
+                        'transaction' => $transaction,
+                        'type' => Student::TMA_REGISRTATION
             ]);
         }
         return $this->render('exam/_registration', [
