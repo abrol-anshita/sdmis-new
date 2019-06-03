@@ -194,7 +194,8 @@ class StudentReportsController extends \backend\controllers\AdminController
             $headerFields = [
                 0=>'Student Name',
                 1=>'Enrollment No',
-                2=>'Subject Name' 
+                2=>'Subject Name' ,
+                3=>'Region Name' 
             ];
 
             $output = "";
@@ -211,6 +212,7 @@ class StudentReportsController extends \backend\controllers\AdminController
                     $output .= '"' . $student['studentname'] . '",';
                     $output .= '"' . $student['enrollmentno'] . '",';
                     $output .= '"' . $student['subjectname'] . '",';
+                    $output .= '"' . $student['regional'] . '",';
                     $output .= "\r\n";
                 }
             }
