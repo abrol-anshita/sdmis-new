@@ -303,6 +303,7 @@ class StudentReports extends yii\base\Model
 
         $selectParams = [
             'student.name AS studentname','student.enrollment_no AS enrollmentno','subject.name AS subjectname',
+            new \yii\db\Expression("CONCAT(regional.code,'-',regional.name) AS regional"),
             ];
         $query = Student::find()
                 ->select($selectParams)

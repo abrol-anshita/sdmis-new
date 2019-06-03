@@ -40,6 +40,7 @@ $this->title = 'Student list who paid exam fee with subjects';
                                             <th>Student Name</th>
                                             <th>Enrollment No</th>
                                             <th>Subject Name</th>
+                                            <th>Region Name</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -64,6 +65,7 @@ $this->title = 'Student list who paid exam fee with subjects';
                                                     <td><?= $report['studentname'] ?></td>
                                                     <td><?= $report['enrollmentno'] ?></td>
                                                     <td><?= $report['subjectname'] ?></td>
+                                                    <td><?= $report['regional'] ?></td>
                                                 </tr>
                                             <?php endforeach; ?>
                                           
