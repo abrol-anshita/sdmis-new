@@ -14,17 +14,23 @@ $isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()
 $url = '';
 if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
     $url = 'student';
-} elseif (Yii::$app->user->hasVerifierRole()) {
+}
+elseif (Yii::$app->user->hasVerifierRole()) {
     $url = 'modules/verifier';
-} elseif (Yii::$app->user->hasMakerRole()) {
+}
+elseif (Yii::$app->user->hasMakerRole()) {
     $url = 'modules/maker';
-} elseif (Yii::$app->user->hasOnDemandMakerRole()) {
+}
+elseif (Yii::$app->user->hasOnDemandMakerRole()) {
     $url = 'ondemand/maker';
-} elseif (Yii::$app->user->hasOnDemandCheckerRole()) {
+}
+elseif (Yii::$app->user->hasOnDemandCheckerRole()) {
     $url = 'ondemand/checker';
-} elseif (Yii::$app->user->hasNepiaMakerRole()) {
+}
+elseif (Yii::$app->user->hasNepiaMakerRole()) {
     $url = 'nepia/maker';
-} elseif (Yii::$app->user->hasNepiaCheckerRole()) {
+}
+elseif (Yii::$app->user->hasNepiaCheckerRole()) {
     $url = 'nepia/checker';
 }
 
