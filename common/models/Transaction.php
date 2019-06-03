@@ -246,7 +246,10 @@ class Transaction extends BaseTransaction
     
     public static function getTransactionsById($transactionId)
     {
-        $data = self::find()->where(['id' => $transactionId])->asArray()->one();
+        $data = self::findById($transactionId, [
+            'selectCols' => ['transaction.*', 'student_fee.*'],
+            'joinStudentFee' => 'leftJoin'
+        ]);
         if(empty($data)){
             throw new \components\exceptions\AppException('No paid data found !!');
         }
