@@ -1,9 +1,11 @@
 
 <?php
 $this->title = "Dashboard";
-
-$this->registerJs("HomeController.secondaryDashboard(".$secondary['graph']['xLabels'].", ".$secondary['graph']['graphData'].");");
-$this->registerJs("HomeController.srSecondaryDashboard(".$srSecondary['graph']['xLabels'].", ".$srSecondary['graph']['graphData'].");");
+if (!Yii::$app->user->hasStudyCenterRole()) 
+{
+    $this->registerJs("HomeController.secondaryDashboard(".$secondary['graph']['xLabels'].", ".$secondary['graph']['graphData'].");");
+    $this->registerJs("HomeController.srSecondaryDashboard(".$srSecondary['graph']['xLabels'].", ".$srSecondary['graph']['graphData'].");");
+}
 ?>
 <div class="page-main-content">
     <div class="container">
@@ -77,3 +79,7 @@ $this->registerJs("HomeController.srSecondaryDashboard(".$srSecondary['graph']['
         </div>
     </div>
 </div>
+
+<?php if(Yii::$app->user->hasStudyCenterRole()): ?>
+<?= $this->render('partials/_study-center-modal.php') ?>
+<?php endif; ?>
