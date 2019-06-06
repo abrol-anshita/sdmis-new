@@ -11,6 +11,9 @@ use frontend\models\ExamFeeForm;
 use common\models\StudentFee;
 use common\models\ExamBlockDate;
 use common\models\ExistingStudent;
+use common\models\Stream;
+use common\models\Block;
+use common\models\AcademicYear;
 
 /**
  * Description of HomeController
@@ -611,6 +614,105 @@ class HomeController extends AppController
                     'result' => $result['data']
         ]);
     }
+    
+    public function actionViewPublicExamRecheck($guid)
+    {
+        $studentModel = Student::findByGuid($guid, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if (empty($studentModel)) {
+            throw new \components\exceptions\AppException('No student found!!');
+        }
+
+        $studentId = $studentModel->id;
+        $blockCode = Block::getActiveBlock(Stream::STREAM_1CODE);
+        $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
+        
+        if(empty($blockCode) || empty($academicYearCode)){
+            throw new \components\exceptions\AppException("Oops!! no active public exam block or academic year found");
+        }
+        
+        $recheckSubjects = \common\models\StudentRecheckSubject::findByStudentId($studentId, [
+                    'selectCols' => ['student_recheck_subject.*', 'subject.name as subjectName'],
+                    'resultCount' => ModelCache::RETURN_ALL,
+                    'joinWithSubject' => 'innerJoin',
+                    'orderBy' => ['subject.name' => SORT_ASC],
+                    'academicYearCode' => $academicYearCode,
+                    'blockCode' => $blockCode,
+                    'examType' => \common\models\StudentRecheckSubject::TYPE_PUBLIC_EXAM
+        ]);
+
+        if (empty($recheckSubjects)) {
+            return $this->redirect(['pay-public-exam-recheck', 'guid' => $guid]);
+        }
+        $subjectList = [];
+        foreach ($recheckSubjects as $key => $subject) {
+            $subjectList[$subject['type']][] = $subject['subjectName'] . '(' . $subject['subject_code'] . ')';
+        }
+        $feeId = StudentFee::calculatePublicExamRecheckFee($studentId);
+        if(empty($feeId)){
+            throw new \components\exceptions\AppException('Oops something went wrong while calculating the public exam recheck/re-evaluation fee');
+        }
+        $fee = StudentFee::getStudentPublicExamRecheckFee($feeId);
+
+        return $this->render('recheck/_view_recheck_fee', [
+                    'subjectList' => $subjectList,
+                    'studentModel' => $studentModel,
+                    'fee' => $fee,
+                    'type' => Student::PE_RECHECK_REGISRTATION,
+        ]);
+    }
+
+    public function actionPayPublicExamRecheck($guid)
+    {
+        $studentModel = Student::findByGuid($guid, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if (empty($studentModel)) {
+            throw new \components\exceptions\AppException('No student found!!');
+        }
+
+        $studentId = $studentModel->id;
+        $blockCode = Block::getActiveBlock(Stream::STREAM_1CODE);
+        $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
+        
+        if(empty($blockCode) || empty($academicYearCode)){
+            throw new \components\exceptions\AppException("Oops!! no active public exam block or academic year found");
+        }
+        
+        $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
+        if (empty($result['data'])) {
+            throw new \components\exceptions\AppException("No public exam result found with enrollment no {$studentModel->enrollment_no}!!");
+        }
+        $recheckSubjects = \common\models\StudentRecheckSubject::findByStudentId($studentId, [
+                    'academicYearCode' => $academicYearCode,
+                    'blockCode' => $blockCode,
+                    'examType' => \common\models\StudentRecheckSubject::TYPE_PUBLIC_EXAM,
+                    'resultCount' => ModelCache::RETURN_ALL
+        ]);
+        $recheckSubjects = \yii\helpers\ArrayHelper::map($recheckSubjects, 'subject_code', 'type');
+        if (Yii::$app->request->isPost) {
+            $postData = Yii::$app->request->post();
+            $submittedSubjects = !empty($postData['type']) ? $postData['type'] : [];
+            if (empty($submittedSubjects)) {
+                throw new \components\exceptions\AppException('Please select atleast one subject.');
+            }
+            
+            if (!\common\models\StudentRecheckSubject::savePublicExamData($submittedSubjects, $studentId)) {
+                throw new \components\exceptions\AppException('Oops!! Some error occured while saving the subject.');
+            }
+
+            return $this->redirect(['view-public-exam-recheck', 'guid' => $guid]);
+        }
+        return $this->render('recheck/_recheck_fee_form', [
+                    'recheckSubjects' => $recheckSubjects,
+                    'studentModel' => $studentModel,
+                    'result' => $result['data'],
+                    'type' => Student::PE_RECHECK_REGISRTATION,
+        ]);
+    }
 
     public function actionResetRecheck()
     {
@@ -647,6 +749,48 @@ class HomeController extends AppController
                     'academicYearCode' => \common\models\AcademicYear::ACADEMIC_YEAR_2018,
                     'blockCode' => \common\models\Block::STREAM_4BLOCK_2_CODE,
                     'examType' => \common\models\StudentRecheckSubject::TYPE_ONDEMAND_EXAM,
+                    'resultCount' => ModelCache::RETURN_ALL,
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+        ]);
+        if (empty($recheckSubjects)) {
+            return \components\Helper::outputJsonResponse([
+                        'status' => 0,
+                        'message' => 'You have not submitted any Recheck/Re-evaluation subject(s)',
+            ]);
+        }
+        foreach ($recheckSubjects as $key => $recheckSubject) {
+            $recheckSubject->delete();
+        }
+        return \components\Helper::outputJsonResponse([
+                    'status' => 1
+        ]);
+    }
+    
+    public function actionResetPublicExamRecheck($guid)
+    {
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request !!');
+        }
+        $postData = Yii::$app->request->get();
+        if (empty($postData['guid'])) {
+            throw new \components\exceptions\AppException('guid can\'t be empty !!');
+        }
+        $studentModel = Student::findByGuid($postData['guid']);
+        if (empty($studentModel)) {
+            throw new \components\exceptions\AppException('No student found !!');
+        }
+        $studentId = $studentModel['id'];
+        $blockCode = Block::getActiveBlock(Stream::STREAM_1CODE);
+        $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
+        
+        if(empty($blockCode) || empty($academicYearCode)){
+            throw new \components\exceptions\AppException("Oops!! no active public exam block or academic year found");
+        }
+        
+        $recheckSubjects = \common\models\StudentRecheckSubject::findByStudentId($studentId, [
+                    'academicYearCode' => $academicYearCode,
+                    'blockCode' => $blockCode,
+                    'examType' => \common\models\StudentRecheckSubject::TYPE_PUBLIC_EXAM,
                     'resultCount' => ModelCache::RETURN_ALL,
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);

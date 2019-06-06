@@ -1173,11 +1173,114 @@ class StudentFee extends BaseStudentFee
             return true;
         }
     }
+    
+    public static function calculatePublicExamRecheckFee($studentId)
+    {
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        $blockCode = Block::getActiveBlock(Stream::STREAM_1CODE);
+        $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
+        
+        if(empty($blockCode) || empty($academicYearCode)){
+            throw new \components\exceptions\AppException("Oops!! no active public exam block or academic year found");
+        }
+        $recheckSubjects = \common\models\StudentRecheckSubject::findByStudentId($studentId, [
+                    'academicYearCode' => $academicYearCode,
+                    'blockCode' => $blockCode,
+                    'examType' => \common\models\StudentRecheckSubject::TYPE_PUBLIC_EXAM,
+                    'type' => \common\models\StudentRecheckSubject::TYPE_RECHECK,
+                    'resultCount' => ModelCache::RETURN_ALL
+        ]);
+
+        $revaluationSubjects = \common\models\StudentRecheckSubject::findByStudentId($studentId, [
+                    'academicYearCode' => $academicYearCode,
+                    'blockCode' => $blockCode,
+                    'examType' => \common\models\StudentRecheckSubject::TYPE_PUBLIC_EXAM,
+                    'type' => \common\models\StudentRecheckSubject::TYPE_REVALUATE,
+                    'resultCount' => ModelCache::RETURN_ALL
+        ]);
+
+        if (empty($recheckSubjects) && empty($revaluationSubjects)) {
+            throw new \components\exceptions\AppException('Please select subjects for Rechecking or revaluation');
+        }
+
+        $totalRecheckSubject = !empty($recheckSubjects) ? count($recheckSubjects) : 0;
+        $totalRevaluationSubject = !empty($revaluationSubjects) ? count($revaluationSubjects) : 0;
+        $studentFeeDetail = [];
+        $total_fee = 0;
+        if ($totalRecheckSubject > 0) {
+            $totalRecheckSubjectfee = $totalRecheckSubject * FeeDetail::PUBLIC_EXAM_RECHECK_FEE_PER_SUBJECT;
+            $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_RECHECK]['unit'] = $totalRecheckSubject;
+            $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_RECHECK]['unit_fee'] = FeeDetail::PUBLIC_EXAM_RECHECK_FEE_PER_SUBJECT;
+            $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_RECHECK]['total_unit_fee'] = $totalRecheckSubjectfee;
+            $total_fee += $totalRecheckSubjectfee;
+        }
+
+        if ($totalRevaluationSubject > 0) {
+            $totalRevaluationSubjectfee = $totalRevaluationSubject * FeeDetail::PUBLIC_EXAM_REVAL_FEE_PER_SUBJECT;
+            $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_REVALUATE]['unit'] = $totalRevaluationSubject;
+            $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_REVALUATE]['unit_fee'] = FeeDetail::PUBLIC_EXAM_REVAL_FEE_PER_SUBJECT;
+            $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_REVALUATE]['total_unit_fee'] = $totalRevaluationSubjectfee;
+            $total_fee += $totalRevaluationSubjectfee;
+        }
+        if (!empty($total_fee)) {
+            $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['unit'] = 1;
+            $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['unit_fee'] = 50;
+            $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['total_unit_fee'] = 50;
+            $total_fee += $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['unit_fee'];
+        }
+            $model = new StudentFee();
+            $model->student_id = $studentModel->id;
+            $model->stream_code = $studentModel->stream_code;
+            $model->module = self::MODULE_RECHECK_FEE;
+            $model->total_fee = $total_fee;
+
+        if ($model->save()) {
+            foreach ($studentFeeDetail as $key => $value) {
+                $feeDetailsModel = new StudentFeeDetail();
+                $feeDetailsModel->student_fees_id = $model->id;
+                $feeDetailsModel->component_type = (string) $key;
+                $feeDetailsModel->component_amount = $value['total_unit_fee'];
+                $feeDetailsModel->unit_rate = $value['unit_fee'];
+                $feeDetailsModel->no_of_unit = $value['unit'];
+                $feeDetailsModel->save();
+            }
+            return $model->id;
+        }
+    }
 
     public static function getStudentRecheckFee($studentId)
     {
         $list = [];
         $data = self::findByStudentId($studentId, [
+                    'module' => self::MODULE_RECHECK_FEE,
+        ]);
+        if (empty($data)) {
+            return $list;
+        }
+        $feeDetails = StudentFeeDetail::findByStudentFeesId($data['id'], [
+                    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+        ]);
+        $list['totalFees'] = $data['total_fee'];
+        $total = 0;
+        foreach ($feeDetails as $key => $value) {
+            if ($value['component_type'] == FeeDetail::APPLICATION_FORM_FEE) {
+                $list['applicationFees'] = $value['component_amount'];
+            }
+            else {
+                $total += $value['component_amount'];
+            }
+        }
+        $list['examFees'] = $total;
+        $list['id'] = $data['id'];
+        return $list;
+    }
+    
+    public static function getStudentPublicExamRecheckFee($id)
+    {
+        $list = [];
+        $data = self::findById($id, [
                     'module' => self::MODULE_RECHECK_FEE,
         ]);
         if (empty($data)) {

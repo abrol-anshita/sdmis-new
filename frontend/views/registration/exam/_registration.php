@@ -8,8 +8,8 @@ if ($type == Student::EXAM_REGISRTATION) {
     $this->title = !empty($receipt) ? 'Download Fee Receipt' : 'Registration for Oct-Nov 2019 Examination';
 }
 
-if ($type == Student::RECHECK_REGISRTATION) {
-    $this->title = 'Re-check/Re-evaluate public exam result';
+if ($type == Student::PE_RECHECK_REGISRTATION) {
+    $this->title = 'Re-check/Re-evaluate public exam result April-May 2019';
 }
 
 if(!empty($onDemand) && $onDemand == true){
@@ -96,7 +96,7 @@ $form = ActiveForm::begin([
                                                 </table>
                                             </div> 
                                         <?php endif; ?>
-                                        <?php if ($type == Student::RECHECK_REGISRTATION): ?>
+                                        <?php if ($type == Student::RECHECK_REGISRTATION || $type == Student::PE_RECHECK_REGISRTATION): ?>
                                             <div class="page__head m-0 mb-4"> 
                                                 <div class="page__head-detail">
                                                     <span><strong>Rechecking/Re-evaluation charges (per subject) for Public Examination</strong>*</span> 
