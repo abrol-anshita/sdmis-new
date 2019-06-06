@@ -186,6 +186,53 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
         return true;
     }
     
+    public static function savePublicExamData($submittedSubjects, $studentId)
+    {
+        if(empty($submittedSubjects) || empty($studentId)){
+            return false;
+        }
+        
+        $studentModel = Student::findById($studentId, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if(empty($studentModel)){
+            throw new \components\exceptions\AppException('No student found!!');
+        }
+        
+        $blockCode = Block::getActiveBlock(Stream::STREAM_1CODE);
+        $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
+        
+        if(empty($blockCode) || empty($academicYearCode)){
+            throw new \components\exceptions\AppException("Oops!! no active public exam block or academic year found");
+        }
+        
+        $studentRecheckSubjects = self::findByStudentId($studentId, [
+            'academicYearCode' => $academicYearCode,
+            'blockCode' => $blockCode,
+            'examType' => \common\models\StudentRecheckSubject::TYPE_PUBLIC_EXAM,
+            'resultCount' => ModelCache::RETURN_ALL,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+        ]);
+        if(!empty($studentRecheckSubjects)){
+            foreach ($studentRecheckSubjects as $key => $value) {
+                $value->delete();
+            }
+        }
+        
+        foreach ($submittedSubjects as $subjectCode => $type) {
+            $model = new StudentRecheckSubject;
+            $model->student_id = $studentId;
+            $model->academic_year_code = $academicYearCode;
+            $model->block_code = $blockCode;
+            $model->subject_code = $subjectCode;
+            $model->exam_type = self::TYPE_PUBLIC_EXAM;
+            $model->type = $type;
+            $model->save();
+        }
+        return true;
+    }
+    
     public static function checkResult($enrollmentNo)
     {
         $data = self::getResult($enrollmentNo);

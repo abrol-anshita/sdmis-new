@@ -2,8 +2,9 @@ var ExamFeeController = (function ($) {
     return {
         resetRecheckSubject: function(){
             $('#recheck-reset').on('click', function () {
+                var url = $(this).data('url');
                 var guid = $(this).data('guid');
-                if(!guid){
+                if(!url){
                     return;
                 }
                 var message = "Do you really want to reset the subject(s)";
@@ -22,10 +23,11 @@ var ExamFeeController = (function ($) {
                         }
                     },
                     callback: function (result) {
+                        console.log(result);
                         if (result == true) {
                             $.ajax({
                                 type: 'POST',
-                                url: baseHttpPath +'/home/reset-recheck',
+                                url: baseHttpPath + url,
                                 dataType: 'json',
                                 data: {guid: guid,  _csrf: yii.getCsrfToken()},
                                 success: function (data, textStatus, jqXHR) {
