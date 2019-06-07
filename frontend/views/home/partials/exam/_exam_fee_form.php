@@ -91,7 +91,7 @@ $form = ActiveForm::begin([
                                                                                                 <?php else: ?>
                                                                                                     <input class="checkbox__subject" id="<?= 'checkBoxSubject-' . $key; ?>" value="<?= $key; ?>" type="checkbox" <?= in_array($key, $examSubjects) ? 'checked' : '' ?>>
                                                                                                 <?php endif; ?>
-                                                                                                <span for="subject"><?= $studentSubject; ?></span>
+                                                                                                    <span for="subject"><?= array_key_exists($key, $studentSubjectsResult) ? $studentSubject.' (Passed)' : $studentSubject ?></span>
                                                                                             </label>
                                                                                         </div>  
                                                                                     </div>

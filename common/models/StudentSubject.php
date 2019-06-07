@@ -406,4 +406,18 @@ class StudentSubject extends BaseStudentSubject
             self::TMA_STATUS_RC_FREEZE => 'RC freeze'
         ];
     }
+    
+    public static function getSubjectResult($studentId, $params = [])
+    {
+        $list = [];
+        $studentSubjects = \common\models\StudentSubject::findByStudentId($studentId, $params);
+        if(empty($studentSubjects)){
+            return $list;
+        }
+        foreach($studentSubjects as $studentSubject){
+            $list[$studentSubject['subject_code']] = $studentSubject['result'];
+        }
+        
+        return $list;
+    }
 }
