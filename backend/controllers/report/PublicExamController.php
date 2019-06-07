@@ -164,11 +164,13 @@ class PublicExamController extends \backend\controllers\AdminController
         if (!empty($this->regionalCode)) {
             $model->regional_code = $this->regionalCode;
         }
+        $model->exam_type = StudentRecheckSubject::TYPE_PUBLIC_EXAM;
         $report = $model->searchRecheckFee(Yii::$app->request->queryParams);
         return $this->render('_recheck-report', [
                     'model' => $model,
                     'reports' => $report
         ]);
+         
     }
 
     public function actionReEvalReport()
@@ -177,6 +179,7 @@ class PublicExamController extends \backend\controllers\AdminController
         if (!empty($this->regionalCode)) {
             $model->regional_code = $this->regionalCode;
         }
+        $model->exam_type = StudentRecheckSubject::TYPE_PUBLIC_EXAM;
         $report = $model->searchReevalFee(Yii::$app->request->queryParams);
         return $this->render('_re-eval-report', [
                     'model' => $model,
@@ -202,10 +205,17 @@ class PublicExamController extends \backend\controllers\AdminController
 
             if (!empty($studentData)) {
                 foreach ($studentData as $student) {
-                    $output .= '"' . $student['regional'] . '",';
+                    $output .= '"' . $student['region_code'] . '",';
+                    $output .= '"' . $student['region_name'] . '",';
                     $output .= '"' . $student['courseName'] . '",';
-                    $output .= '"' . $student['name'] . '",';
                     $output .= '"' . $student['enrollment_no'] . '",';
+                    $output .= '"' . $student['subject_Code'] . '",';
+                    $output .= '"' . $student['subjectName'] . '",';
+                    $output .= '"' . $student['exam_date'] . '",';
+                    $output .= '"' . $student['block_code'] . '",';
+                    $output .= '"' . $student['exam_month'] . '",';
+                    $output .= '"' . $student['dateofapplication'] . '",';
+                    $output .= '"' . $student['total_fee'] . '",';
                     $output .= "\r\n";
                 }
             }
@@ -236,10 +246,17 @@ class PublicExamController extends \backend\controllers\AdminController
 
             if (!empty($studentData)) {
                 foreach ($studentData as $student) {
-                    $output .= '"' . $student['regional'] . '",';
+                     $output .= '"' . $student['region_code'] . '",';
+                    $output .= '"' . $student['region_name'] . '",';
                     $output .= '"' . $student['courseName'] . '",';
-                    $output .= '"' . $student['name'] . '",';
                     $output .= '"' . $student['enrollment_no'] . '",';
+                    $output .= '"' . $student['subject_Code'] . '",';
+                    $output .= '"' . $student['subjectName'] . '",';
+                    $output .= '"' . $student['exam_date'] . '",';
+                    $output .= '"' . $student['block_code'] . '",';
+                    $output .= '"' . $student['exam_month'] . '",';
+                    $output .= '"' . $student['dateofapplication'] . '",';
+                    $output .= '"' . $student['total_fee'] . '",';
                     $output .= "\r\n";
                 }
             }
