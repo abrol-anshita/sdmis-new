@@ -12,8 +12,7 @@ use common\models\StudentRecheckSubject;
  *
  * @author Nitish Mallick
  */
-class PublicExamSearch extends \yii\base\Model
-{
+class PublicExamSearch extends \yii\base\Model {
 
     public $regional_code;
     public $state_code;
@@ -30,6 +29,9 @@ class PublicExamSearch extends \yii\base\Model
     public $academic_year_code;
     public $stream__block_code;
     public $exam_type;
+    public $exam_date;
+    public $block_code;
+    public $stream_code;
 
     const TYPE_EXAM_FEE = 1;
     const TYPE_TMA_FEE = 2;
@@ -40,62 +42,108 @@ class PublicExamSearch extends \yii\base\Model
     /**
      * @inheritdoc
      */
-    public function rules()
+    public function rules() 
     {
         return [
             [['state_code', 'district_code', 'course_code', 'regional_code', 'study_center_id', 'subject_code', 'is_practical',
-            'academic_year_code', 'stream__block_code', 'exam_type'], 'integer'],
-            [['sort', 'sort_type', 'enrollment_no', 'from_date', 'to_date'], 'string']
+            'academic_year_code', 'stream__block_code', 'exam_type','stream_code'], 'integer'],
+            [['sort', 'sort_type', 'enrollment_no', 'from_date', 'to_date','exam_date','block_code'], 'string']
         ];
     }
 
-    public function searchRecheckFee($params)
+    public function searchRecheckFee($params) 
     {
         $secondary = \common\models\Course::SECONDARY;
         $srSecondary = \common\models\Course::SENIOR_SECONDARY;
         $selectParams = [
-            'subject.name', 'student.enrollment_no',
-            new \yii\db\Expression("CONCAT(regional.code,'-',regional.name) AS regional"),
+            'regional.code AS region_code', 'regional.name AS region_name',
+            'student.enrollment_no', 'subject.code AS subject_Code', 'subject.name AS subjectName',
+            'public_exam_attendance.exam_date AS exam_date', 'student_recheck_subject.block_code',
+            'public_exam_attendance.exam_month AS exam_month',
+            'DATE(FROM_UNIXTIME(student_recheck_subject.created_on)) AS dateofapplication', 'sf.total_fee',
             new \yii\db\Expression("CASE WHEN student.course_code = {$secondary} THEN 'Secondary' WHEN student.course_code = {$srSecondary} THEN 'Senior Secondary' END courseName"),
         ];
-
+        $this->load($params);
+         
+        if ($this->exam_type == StudentRecheckSubject::TYPE_ONDEMAND_EXAM) {
+            if (($key = array_search('public_exam_attendance.exam_date AS exam_date', $selectParams)) !== false) {
+                unset($selectParams[$key]);
+            }
+            $selectParams[] = 'exam_on_demand.confirm_date AS exam_date';
+            if (($key = array_search('public_exam_attendance.exam_month AS exam_month', $selectParams)) !== false) {
+                unset($selectParams[$key]);
+            }
+            $selectParams[] = 'MONTH(exam_on_demand.confirm_date) AS exam_month';
+        }
         $query = Student::find()
                 ->select($selectParams)
                 ->innerJoin('regional', 'regional.code = student.regional_code')
                 ->innerJoin('student_recheck_subject', 'student_recheck_subject.student_id = student.id')
-                ->innerJoin("(SELECT student_fee.id fees_id, student_id FROM student_fee JOIN student_fee_detail  ON (student_fee.id = student_fee_detail.student_fees_id )
+                ->innerJoin("(SELECT student_fee.id fees_id, student_id,student_fee.total_fee FROM student_fee JOIN student_fee_detail  ON (student_fee.id = student_fee_detail.student_fees_id )
                     WHERE `component_type` = 3 AND unit_rate = 300 AND module = 'RECHECK_FEE' AND `status` = 1) sf", 'sf.student_id = student.id'
                 )
                 ->innerJoin('subject', 'student_recheck_subject.subject_code = subject.code')
+               // ->innerJoin('public_exam_attendance', 'student.enrollment_no=public_exam_attendance.enrollment_no')
                 ->where('student_recheck_subject.type = :type', [':type' => StudentRecheckSubject::TYPE_RECHECK]);
+               // ->andWhere('student_recheck_subject.subject_code=public_exam_attendance.subject_code');
 
-        $this->load($params);
-        $query->orderBy(['student.regional_code' => SORT_ASC, 'student.course_code' => SORT_ASC]);
-        if (!empty($this->regional_code)) {
+        $query->orderBy(['student.regional_code' => SORT_ASC, 'student.enrollment_no' => SORT_ASC]);
+        if (!empty($this->regional_code)) 
+            {
             $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regional_code]);
-        }
-        if (!empty($this->exam_type)) {
+            }
+        if (!empty($this->block_code)) 
+            {
+            $query->andWhere('student_recheck_subject.block_code = :blockCode', [':blockCode' => $this->block_code]);
+            }
+        
+        if ($this->exam_type == StudentRecheckSubject::TYPE_ONDEMAND_EXAM) 
+            {
+            $query->innerJoin('exam_on_demand', 'student.id=exam_on_demand.student_id');
+            $query->andWhere('student_recheck_subject.subject_code=exam_on_demand.subject_code');
             $query->andWhere('student_recheck_subject.exam_type = :examType', [':examType' => $this->exam_type]);
-        }
-
+            }
+        elseif ($this->exam_type == StudentRecheckSubject::TYPE_PUBLIC_EXAM) 
+            {
+            $query->innerJoin('public_exam_attendance', 'student.enrollment_no=public_exam_attendance.enrollment_no');
+            $query->andWhere('student_recheck_subject.subject_code=public_exam_attendance.subject_code');
+            $query->andWhere('student_recheck_subject.exam_type = :examType', [':examType' => $this->exam_type]);
+            }
+        
+   // echo $query->createCommand()->getRawSql();die;
+  
         return $report = $query->asArray()->all();
     }
 
-    public function searchReevalFee($params)
-    {
+    public function searchReevalFee($params) {
         $secondary = \common\models\Course::SECONDARY;
         $srSecondary = \common\models\Course::SENIOR_SECONDARY;
         $selectParams = [
-            'subject.name', 'student.enrollment_no',
-            new \yii\db\Expression("CONCAT(regional.code,'-',regional.name) AS regional"),
+            'regional.code AS region_code', 'regional.name AS region_name',
+            'student.enrollment_no', 'subject.code AS subject_Code', 'subject.name AS subjectName',
+            'public_exam_attendance.exam_date AS exam_date', 'student_recheck_subject.block_code',
+            'public_exam_attendance.exam_month AS exam_month',
+            'DATE(FROM_UNIXTIME(student_recheck_subject.created_on)) AS dateofapplication', 'sf.total_fee',
             new \yii\db\Expression("CASE WHEN student.course_code = {$secondary} THEN 'Secondary' WHEN student.course_code = {$srSecondary} THEN 'Senior Secondary' END courseName"),
         ];
+        $this->load($params);
+         
+        if ($this->exam_type == StudentRecheckSubject::TYPE_ONDEMAND_EXAM) {
+            if (($key = array_search('public_exam_attendance.exam_date AS exam_date', $selectParams)) !== false) {
+                unset($selectParams[$key]);
+            }
+            $selectParams[] = 'exam_on_demand.confirm_date AS exam_date';
+            if (($key = array_search('public_exam_attendance.exam_month AS exam_month', $selectParams)) !== false) {
+                unset($selectParams[$key]);
+            }
+            $selectParams[] = 'MONTH(exam_on_demand.confirm_date) AS exam_month';
+        }
 
         $query = Student::find()
                 ->select($selectParams)
                 ->innerJoin('regional', 'regional.code = student.regional_code')
                 ->innerJoin('student_recheck_subject', 'student_recheck_subject.student_id = student.id')
-                ->innerJoin("(SELECT student_fee.id fees_id, student_id FROM student_fee JOIN student_fee_detail  ON (student_fee.id = student_fee_detail.student_fees_id )
+                ->innerJoin("(SELECT student_fee.id fees_id, student_id,student_fee.total_fee FROM student_fee JOIN student_fee_detail  ON (student_fee.id = student_fee_detail.student_fees_id )
                     WHERE `component_type` = 4 AND module = 'RECHECK_FEE' AND `status` = 1) sf", 'sf.student_id = student.id'
                 )
                 ->innerJoin('subject', 'student_recheck_subject.subject_code = subject.code')
@@ -106,9 +154,24 @@ class PublicExamSearch extends \yii\base\Model
         if (!empty($this->regional_code)) {
             $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regional_code]);
         }
-        if (!empty($this->exam_type)) {
+         if (!empty($this->block_code)) 
+            {
+            $query->andWhere('student_recheck_subject.block_code = :blockCode', [':blockCode' => $this->block_code]);
+            }
+        
+        if ($this->exam_type == StudentRecheckSubject::TYPE_ONDEMAND_EXAM) 
+            {
+            $query->innerJoin('exam_on_demand', 'student.id=exam_on_demand.student_id');
+            $query->andWhere('student_recheck_subject.subject_code=exam_on_demand.subject_code');
             $query->andWhere('student_recheck_subject.exam_type = :examType', [':examType' => $this->exam_type]);
-        }
+            }
+        elseif ($this->exam_type == StudentRecheckSubject::TYPE_PUBLIC_EXAM) 
+            {
+            $query->innerJoin('public_exam_attendance', 'student.enrollment_no=public_exam_attendance.enrollment_no');
+            $query->andWhere('student_recheck_subject.subject_code=public_exam_attendance.subject_code');
+            $query->andWhere('student_recheck_subject.exam_type = :examType', [':examType' => $this->exam_type]);
+            }
+        //echo $query->createCommand()->getRawSql();die;
         return $report = $query->asArray()->all();
     }
 
@@ -119,8 +182,7 @@ class PublicExamSearch extends \yii\base\Model
      *
      * @return Array
      */
-    public function searchExamFee($params)
-    {
+    public function searchExamFee($params) {
         $secondary = \common\models\Course::SECONDARY;
         $srSecondary = \common\models\Course::SENIOR_SECONDARY;
         $selectParams = [
@@ -157,8 +219,7 @@ class PublicExamSearch extends \yii\base\Model
                 'student.course_code' => SORT_ASC,
                 'totalCount' => SORT_ASC
             ]);
-        }
-        else {
+        } else {
             $query->orderBy([$this->sort => $this->sort_type == 4 ? SORT_ASC : SORT_DESC]);
         }
         if (!empty($this->regional_code)) {
@@ -186,8 +247,7 @@ class PublicExamSearch extends \yii\base\Model
      *
      * @return Array
      */
-    public function searchExamFeeSubjectWise($params)
-    {
+    public function searchExamFeeSubjectWise($params) {
         $selectParams = [
             'state.name stateName',
             'state.code stateCode',
@@ -230,8 +290,7 @@ class PublicExamSearch extends \yii\base\Model
                 'subject.code' => SORT_ASC,
                 'total' => SORT_ASC
             ]);
-        }
-        else {
+        } else {
             $query->orderBy([$this->sort => $this->sort_type == 4 ? SORT_ASC : SORT_DESC]);
         }
         if (!empty($this->regional_code)) {
@@ -259,8 +318,7 @@ class PublicExamSearch extends \yii\base\Model
         ]);
     }
 
-    public static function getSortDropDown($type)
-    {
+    public static function getSortDropDown($type) {
         $params = [
             'student.regional_code' => 'Regional Center',
             'student.course_code' => 'Course'
@@ -278,8 +336,7 @@ class PublicExamSearch extends \yii\base\Model
         return $params;
     }
 
-    public static function getExamFeeHeader($type)
-    {
+    public static function getExamFeeHeader($type) {
         if ($type == self::TYPE_EXAM_FEE) {
             return [
                 0 => 'Regional Center',
@@ -303,18 +360,32 @@ class PublicExamSearch extends \yii\base\Model
         }
         if ($type == self::TYPE_RECHECK_FEE) {
             return [
-                0 => 'Regional Center',
-                1 => 'Course Name',
-                2 => 'Subject Name',
+                0 => 'Region Code',
+                1 => 'Region Name',
+                2 => 'Course Name',
                 3 => 'Enrollment No',
+                4 => 'Subject Code',
+                5 => 'Subject Name',
+                6 => 'Exam Date',
+                7 => 'Exam Block',
+                8 => 'Exam Month',
+                9 => 'Date Of Application',
+                10 => 'Fee',
             ];
         }
         if ($type == self::TYPE_REEVAL_FEE) {
             return [
-                0 => 'Regional Center',
-                1 => 'Course Name',
-                2 => 'Subject Name',
+               0 => 'Region Code',
+                1 => 'Region Name',
+                2 => 'Course Name',
                 3 => 'Enrollment No',
+                4 => 'Subject Code',
+                5 => 'Subject Name',
+                6 => 'Exam Date',
+                7 => 'Exam Block',
+                8 => 'Exam Month',
+                9 => 'Date Of Application',
+                10 => 'Fee',
             ];
         }
     }
@@ -326,8 +397,7 @@ class PublicExamSearch extends \yii\base\Model
      *
      * @return Array
      */
-    public function searchTma($params)
-    {
+    public function searchTma($params) {
         $secondary = \common\models\Course::SECONDARY;
         $srSecondary = \common\models\Course::SENIOR_SECONDARY;
         $selectParams = [
@@ -357,8 +427,7 @@ class PublicExamSearch extends \yii\base\Model
                 'student.enrollment_no' => SORT_ASC,
                 'student_subject.subject_code' => SORT_ASC
             ]);
-        }
-        else {
+        } else {
             $query->orderBy([$this->sort => $this->sort_type == 4 ? SORT_ASC : SORT_DESC]);
         }
         if (!empty($this->regional_code)) {
@@ -390,8 +459,7 @@ class PublicExamSearch extends \yii\base\Model
         return $query->asArray()->all();
     }
 
-    private function __buildData($data, $type, $params = [])
-    {
+    private function __buildData($data, $type, $params = []) {
         $list = [];
         $queryParams = [];
         $courseCode = !empty($params['courseCode']) ? $params['courseCode'] : NULL;
@@ -435,8 +503,7 @@ class PublicExamSearch extends \yii\base\Model
      *
      * @return Array
      */
-    public function searchAdmissionCourseWise($params)
-    {
+    public function searchAdmissionCourseWise($params) {
         $secondary = \common\models\Course::SECONDARY;
         $srSecondary = \common\models\Course::SENIOR_SECONDARY;
         $selectParams = [
@@ -478,8 +545,7 @@ class PublicExamSearch extends \yii\base\Model
                 'student.course_code' => SORT_ASC,
                 'totalCount' => SORT_ASC
             ]);
-        }
-        else {
+        } else {
             $query->orderBy([$this->sort => $this->sort_type == 4 ? SORT_ASC : SORT_DESC]);
         }
         if (!empty($this->regional_code)) {
@@ -509,8 +575,7 @@ class PublicExamSearch extends \yii\base\Model
                     'student.stream_code' => $streamCode,
                     'student.block_code' => $this->stream__block_code
                 ]);
-            }
-            else {
+            } else {
                 $query->andFilterWhere(['student.stream_code' => $this->stream_code]);
             }
         }
@@ -524,8 +589,7 @@ class PublicExamSearch extends \yii\base\Model
      *
      * @return Array
      */
-    public function searchAdmissionSubjectWise($params)
-    {
+    public function searchAdmissionSubjectWise($params) {
         $selectParams = [
             'state.name stateName',
             'state.code stateCode',
@@ -572,8 +636,7 @@ class PublicExamSearch extends \yii\base\Model
                 'subject.code' => SORT_ASC,
                 'total' => SORT_ASC
             ]);
-        }
-        else {
+        } else {
             $query->orderBy([$this->sort => $this->sort_type == 4 ? SORT_ASC : SORT_DESC]);
         }
         if (!empty($this->regional_code)) {
@@ -606,8 +669,7 @@ class PublicExamSearch extends \yii\base\Model
                     'student.stream_code' => $streamCode,
                     'student.block_code' => $this->stream__block_code
                 ]);
-            }
-            else {
+            } else {
                 $query->andFilterWhere(['student.stream_code' => $this->stream_code]);
             }
         }

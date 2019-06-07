@@ -30,10 +30,17 @@ $this->title = 'Recheck Report';
                                     <thead>
                                         <tr>
                                             <th>#</th>
-                                            <th>Region</th>
+                                            <th>Region Code</th>
+                                            <th>Region Name</th>
                                             <th>Course Name</th>
-                                            <th>Subject Name</th>
                                             <th>Enrollment No</th>
+                                            <th>Subject Code</th>
+                                            <th>Subject Name</th>
+                                            <th>Exam Date</th>
+                                            <th>Exam Block</th>
+                                            <th>Exam Month</th>
+                                            <th>Date Of Application</th>
+                                            <th>Fee</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -41,10 +48,17 @@ $this->title = 'Recheck Report';
                                         <?php $i = 1; $total = 0; foreach($reports as $report):?> 
                                         <tr>
                                                     <td><?= $i++; ?></td>
-                                                    <td><?= $report['regional'] ?></td>
+                                                    <td><?= $report['region_code'] ?></td>
+                                                    <td><?= $report['region_name'] ?></td>
                                                     <td><?= $report['courseName'] ?></td>
-                                                    <td><?= $report['name'] ?></td>
                                                     <td><?= $report['enrollment_no'] ?></td>
+                                                    <td><?= $report['subject_Code'] ?></td>
+                                                    <td><?= $report['subjectName'] ?></td>
+                                                    <td><?= $report['exam_date'] ?></td>
+                                                    <td><?= $report['block_code'] ?></td>
+                                                    <td><?= $report['exam_month'] ?></td>
+                                                    <td><?= $report['dateofapplication'] ?></td>
+                                                    <td><?= $report['total_fee'] ?></td>
                                                 </tr>
                                         <?php endforeach; ?>
                                         <?php else:?>
