@@ -4,7 +4,7 @@ use yii\helpers\Url;
 <?php 
 $rebook = [];
 foreach ($studentExamCentes as $examCenter): ?>
-    <div class="is__review-section--title"><span class="text">Exam Center: <?= $examCenter['name'] ?></span> 
+    <div class="is__review-section--title mt-4"><span class="text">Exam Center: <?= $examCenter['name'] ?></span> 
         
         <?php
             $rebookFlag = TRUE;
@@ -28,7 +28,7 @@ foreach ($studentExamCentes as $examCenter): ?>
     <ul class="is__review-section__list">  
         <li class="third">
             <span class="is__review-section__list--field">Subject</span>
-            <span class="is__review-section__list--detail"><?= $examCenter['subject_code'] ?> - <?= $examCenter['subjectName'] ?></span>
+            <span class="is__review-section__list--detail"><?= array_key_exists($examCenter['subject_code'], $studentSubjectsResult) ? $examCenter['subject_code']  -  $examCenter['subjectName'].' (Passed)' : $examCenter['subject_code']  -  $examCenter['subjectName'] ?></span>
         </li>
         <li class="third">
             <span class="is__review-section__list--field">Proposed Date</span>

@@ -30,13 +30,13 @@ $form = ActiveForm::begin([
                         <div class="is__review-section highlighted--link">
                             <?php 
                             if(!empty($studentExamCentes)):
-                                echo $this->render('partials/_exam-rebook-list.php', ['studentExamCentes' => $studentExamCentes]);
+                                echo $this->render('partials/_exam-rebook-list.php', ['studentExamCentes' => $studentExamCentes, 'studentSubjectsResult' => $studentSubjectsResult]);
                             endif;
                             if (!empty($existingSubject)): 
-                                echo $this->render('partials/_exam-existing-subject-list.php', ['existingSubject' => $existingSubject]);
+//                                echo $this->render('partials/_exam-existing-subject-list.php', ['existingSubject' => $existingSubject, 'studentSubjectsResult' => $studentSubjectsResult]);
                             endif;
                             if(!empty($studentSubject)):
-                                echo $this->render('partials/_exam-book-list.php', ['studentSubject' => $studentSubject]);
+                                echo $this->render('partials/_exam-book-list.php', ['studentSubject' => $studentSubject, 'studentSubjectsResult' => $studentSubjectsResult]);
                             endif;
                             ?>
                         </div>

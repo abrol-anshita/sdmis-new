@@ -445,6 +445,13 @@ class HomeController extends AppController
             'notResultBlocked' => true,
             'notToc' => true
         ]);
+        
+        $studentSubjectsResult = StudentSubject::getSubjectResult($studentId, [
+            'notResultBlocked' => true,
+            'notToc' => true,
+            'resultStatus' => StudentSubject::IS_RESULT_PASS,
+            'resultCount' => ModelCache::RETURN_ALL
+        ]);
         $examSubjects = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
         $examFeeStatusPaid = StudentFee::checkStudentFeeStatus([
                     'studentId' => $studentId,
@@ -515,7 +522,8 @@ class HomeController extends AppController
                     'studentModel' => $studentModel,
                     'existingLearnerSubjects' => $existingLearnerSubjects,
                     'examFeeStatusPaid' => $examFeeStatusPaid,
-                    'paidSubjects' => $paidSubjects
+                    'paidSubjects' => $paidSubjects,
+                    'studentSubjectsResult' => $studentSubjectsResult
         ]);
     }
 

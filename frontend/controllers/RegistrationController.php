@@ -1386,6 +1386,13 @@ class RegistrationController extends AppController
                     'notToc' => true,
                     'notResultBlocked' => true
         ]);
+        $studentSubjectsResult = \common\models\StudentSubject::getSubjectResult($this->studentId, [
+            'notResultBlocked' => true,
+            'notToc' => true,
+            'resultStatus' => \common\models\StudentSubject::IS_RESULT_PASS,
+            'resultCount' => ModelCache::RETURN_ALL
+        ]);
+        
         // update existingSubject
         foreach ($existingSubject as $code => $text) {
 
@@ -1413,7 +1420,8 @@ class RegistrationController extends AppController
         return $this->render('exam-dates', [
                     'existingSubject' => $existingSubject,
                     'studentSubject' => $studentSubject,
-                    'studentExamCentes' => $studentExamCentes
+                    'studentExamCentes' => $studentExamCentes,
+                    'studentSubjectsResult' => $studentSubjectsResult
         ]);
     }
 
