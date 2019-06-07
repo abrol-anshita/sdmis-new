@@ -32,6 +32,8 @@ class PublicExamSearch extends \yii\base\Model {
     public $exam_date;
     public $block_code;
     public $stream_code;
+    public $exam_from_date;
+    public $exam_to_date;
 
     const TYPE_EXAM_FEE = 1;
     const TYPE_TMA_FEE = 2;
@@ -42,17 +44,15 @@ class PublicExamSearch extends \yii\base\Model {
     /**
      * @inheritdoc
      */
-    public function rules() 
-    {
+    public function rules() {
         return [
             [['state_code', 'district_code', 'course_code', 'regional_code', 'study_center_id', 'subject_code', 'is_practical',
-            'academic_year_code', 'stream__block_code', 'exam_type','stream_code'], 'integer'],
-            [['sort', 'sort_type', 'enrollment_no', 'from_date', 'to_date','exam_date','block_code'], 'string']
+            'academic_year_code', 'stream__block_code', 'exam_type', 'stream_code'], 'integer'],
+            [['sort', 'sort_type', 'enrollment_no', 'from_date', 'to_date', 'exam_date', 'block_code', 'exam_from_date', 'exam_to_date'], 'string']
         ];
     }
 
-    public function searchRecheckFee($params) 
-    {
+    public function searchRecheckFee($params) {
         $secondary = \common\models\Course::SECONDARY;
         $srSecondary = \common\models\Course::SENIOR_SECONDARY;
         $selectParams = [
@@ -64,7 +64,7 @@ class PublicExamSearch extends \yii\base\Model {
             new \yii\db\Expression("CASE WHEN student.course_code = {$secondary} THEN 'Secondary' WHEN student.course_code = {$srSecondary} THEN 'Senior Secondary' END courseName"),
         ];
         $this->load($params);
-         
+
         if ($this->exam_type == StudentRecheckSubject::TYPE_ONDEMAND_EXAM) {
             if (($key = array_search('public_exam_attendance.exam_date AS exam_date', $selectParams)) !== false) {
                 unset($selectParams[$key]);
@@ -83,35 +83,46 @@ class PublicExamSearch extends \yii\base\Model {
                     WHERE `component_type` = 3 AND unit_rate = 300 AND module = 'RECHECK_FEE' AND `status` = 1) sf", 'sf.student_id = student.id'
                 )
                 ->innerJoin('subject', 'student_recheck_subject.subject_code = subject.code')
-               // ->innerJoin('public_exam_attendance', 'student.enrollment_no=public_exam_attendance.enrollment_no')
                 ->where('student_recheck_subject.type = :type', [':type' => StudentRecheckSubject::TYPE_RECHECK]);
-               // ->andWhere('student_recheck_subject.subject_code=public_exam_attendance.subject_code');
 
-        $query->orderBy(['student.regional_code' => SORT_ASC, 'student.enrollment_no' => SORT_ASC]);
+        $query->orderBy(['student.regional_code' => SORT_ASC, 'student.enrollment_no' => SORT_ASC,
+            'student_recheck_subject.block_code' => SORT_ASC,'exam_date' => SORT_ASC]);
         if (!empty($this->regional_code)) 
-            {
+        {
             $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regional_code]);
-            }
+        }
         if (!empty($this->block_code)) 
-            {
+        {
             $query->andWhere('student_recheck_subject.block_code = :blockCode', [':blockCode' => $this->block_code]);
-            }
-        
-        if ($this->exam_type == StudentRecheckSubject::TYPE_ONDEMAND_EXAM) 
-            {
+            
+        }
+        if (!empty($this->exam_from_date && $this->exam_type == StudentRecheckSubject::TYPE_ONDEMAND_EXAM)) 
+        {
+            $query->andWhere('exam_on_demand.confirm_date >= :fromDate', [':fromDate' => date('Y-m-d', strtotime($this->exam_from_date))]);
+        }
+        if (!empty($this->exam_to_date && $this->exam_type == StudentRecheckSubject::TYPE_ONDEMAND_EXAM)) 
+        {
+            $query->andWhere('exam_on_demand.confirm_date <= :toDate', [':toDate' => date('Y-m-d', strtotime($this->exam_to_date))]);
+        }
+        if (!empty($this->exam_from_date && $this->exam_type == StudentRecheckSubject::TYPE_PUBLIC_EXAM)) 
+        {
+            $query->andWhere('public_exam_attendance.exam_date >= :fromDate', [':fromDate' => date('Y-m-d', strtotime($this->exam_from_date))]);
+        }
+        if (!empty($this->exam_to_date && $this->exam_type == StudentRecheckSubject::TYPE_PUBLIC_EXAM)) 
+        {
+            $query->andWhere('public_exam_attendance.exam_date <= :toDate', [':toDate' => date('Y-m-d', strtotime($this->exam_to_date))]);
+        }
+        if ($this->exam_type == StudentRecheckSubject::TYPE_ONDEMAND_EXAM) {
             $query->innerJoin('exam_on_demand', 'student.id=exam_on_demand.student_id');
             $query->andWhere('student_recheck_subject.subject_code=exam_on_demand.subject_code');
             $query->andWhere('student_recheck_subject.exam_type = :examType', [':examType' => $this->exam_type]);
-            }
-        elseif ($this->exam_type == StudentRecheckSubject::TYPE_PUBLIC_EXAM) 
-            {
+        } elseif ($this->exam_type == StudentRecheckSubject::TYPE_PUBLIC_EXAM) {
             $query->innerJoin('public_exam_attendance', 'student.enrollment_no=public_exam_attendance.enrollment_no');
             $query->andWhere('student_recheck_subject.subject_code=public_exam_attendance.subject_code');
             $query->andWhere('student_recheck_subject.exam_type = :examType', [':examType' => $this->exam_type]);
-            }
-        
-   // echo $query->createCommand()->getRawSql();die;
-  
+        }
+       //   echo $query->createCommand()->getRawSql();die;
+
         return $report = $query->asArray()->all();
     }
 
@@ -127,7 +138,7 @@ class PublicExamSearch extends \yii\base\Model {
             new \yii\db\Expression("CASE WHEN student.course_code = {$secondary} THEN 'Secondary' WHEN student.course_code = {$srSecondary} THEN 'Senior Secondary' END courseName"),
         ];
         $this->load($params);
-         
+
         if ($this->exam_type == StudentRecheckSubject::TYPE_ONDEMAND_EXAM) {
             if (($key = array_search('public_exam_attendance.exam_date AS exam_date', $selectParams)) !== false) {
                 unset($selectParams[$key]);
@@ -149,28 +160,36 @@ class PublicExamSearch extends \yii\base\Model {
                 ->innerJoin('subject', 'student_recheck_subject.subject_code = subject.code')
                 ->where('student_recheck_subject.type = :type', [':type' => StudentRecheckSubject::TYPE_REVALUATE]);
 
-        $query->orderBy(['student.regional_code' => SORT_ASC, 'student.course_code' => SORT_ASC]);
+        $query->orderBy(['student.regional_code' => SORT_ASC, 'student.course_code' => SORT_ASC,
+            'student_recheck_subject.block_code' => SORT_ASC,'exam_date' => SORT_ASC]);
         $this->load($params);
         if (!empty($this->regional_code)) {
             $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regional_code]);
         }
-         if (!empty($this->block_code)) 
-            {
+        if (!empty($this->block_code)) {
             $query->andWhere('student_recheck_subject.block_code = :blockCode', [':blockCode' => $this->block_code]);
-            }
-        
-        if ($this->exam_type == StudentRecheckSubject::TYPE_ONDEMAND_EXAM) 
-            {
+        }
+        if (!empty($this->exam_from_date && $this->exam_type == StudentRecheckSubject::TYPE_ONDEMAND_EXAM)) {
+            $query->andWhere('exam_on_demand.confirm_date >= :fromDate', [':fromDate' => date('Y-m-d', strtotime($this->exam_from_date))]);
+        }
+        if (!empty($this->exam_to_date && $this->exam_type == StudentRecheckSubject::TYPE_ONDEMAND_EXAM)) {
+            $query->andWhere('exam_on_demand.confirm_date <= :toDate', [':toDate' => date('Y-m-d', strtotime($this->exam_to_date))]);
+        }
+        if (!empty($this->exam_from_date && $this->exam_type == StudentRecheckSubject::TYPE_PUBLIC_EXAM)) {
+            $query->andWhere('public_exam_attendance.exam_date >= :fromDate', [':fromDate' => date('Y-m-d', strtotime($this->exam_from_date))]);
+        }
+        if (!empty($this->exam_to_date && $this->exam_type == StudentRecheckSubject::TYPE_PUBLIC_EXAM)) {
+            $query->andWhere('public_exam_attendance.exam_date <= :toDate', [':toDate' => date('Y-m-d', strtotime($this->exam_to_date))]);
+        }
+        if ($this->exam_type == StudentRecheckSubject::TYPE_ONDEMAND_EXAM) {
             $query->innerJoin('exam_on_demand', 'student.id=exam_on_demand.student_id');
             $query->andWhere('student_recheck_subject.subject_code=exam_on_demand.subject_code');
             $query->andWhere('student_recheck_subject.exam_type = :examType', [':examType' => $this->exam_type]);
-            }
-        elseif ($this->exam_type == StudentRecheckSubject::TYPE_PUBLIC_EXAM) 
-            {
+        } elseif ($this->exam_type == StudentRecheckSubject::TYPE_PUBLIC_EXAM) {
             $query->innerJoin('public_exam_attendance', 'student.enrollment_no=public_exam_attendance.enrollment_no');
             $query->andWhere('student_recheck_subject.subject_code=public_exam_attendance.subject_code');
             $query->andWhere('student_recheck_subject.exam_type = :examType', [':examType' => $this->exam_type]);
-            }
+        }
         //echo $query->createCommand()->getRawSql();die;
         return $report = $query->asArray()->all();
     }
@@ -375,7 +394,7 @@ class PublicExamSearch extends \yii\base\Model {
         }
         if ($type == self::TYPE_REEVAL_FEE) {
             return [
-               0 => 'Region Code',
+                0 => 'Region Code',
                 1 => 'Region Name',
                 2 => 'Course Name',
                 3 => 'Enrollment No',
