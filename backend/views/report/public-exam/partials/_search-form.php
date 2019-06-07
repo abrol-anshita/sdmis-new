@@ -205,6 +205,24 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     )->label(FALSE);
             ?>
         </li>
+         <li>
+            <?=
+            $form->field($model, 'exam_from_date')->textInput([
+                'class' => 'c9n-ippt from__date',
+                'placeholder' => 'From Date',
+                'autocomplete' => 'off'
+            ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'exam_to_date')->textInput([
+                'class' => 'c9n-ippt from__date',
+                'placeholder' => 'To Date',
+                'autocomplete' => 'off'
+            ])->label(FALSE);
+            ?>
+        </li>
             </li>
         <?php endif; ?>
         <li class="action-button">
@@ -234,6 +252,9 @@ $form = \yii\bootstrap\ActiveForm::begin([
             <li class="action-button">
                 <input type="submit" class="button blue small exportStudent" value="Export" formaction="<?= $link; ?>">
             </li>
+            <li class="action-button">
+               <?= \yii\helpers\Html::a('Reset', $target, ['class' => 'button blue small resetForm', 'type' => 'reset']) ?>
+           </li>
         <?php endif; ?>
 
     </ul>
