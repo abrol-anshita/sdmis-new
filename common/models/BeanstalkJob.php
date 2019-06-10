@@ -25,6 +25,7 @@ class BeanstalkJob extends BaseBeanstalkJob
     const RESULT_SCHEDULER = 'result-scheduler';
     const UPLOADED_RESULT_FILE_SCHEDULER = 'uploaded-result-file-scheduler';
     const RESULT_RETRY_SCHEDULER = 'result-retry-scheduler';
+    const MEDIA_PROCESS_SCHEDULER = 'media-process-scheduler';
 
     /**
      * @inheritdoc
@@ -48,7 +49,8 @@ class BeanstalkJob extends BaseBeanstalkJob
             self::STUDENT_SCHEDULER,
             self::RESULT_SCHEDULER,
             self::UPLOADED_RESULT_FILE_SCHEDULER,
-            self::RESULT_RETRY_SCHEDULER
+            self::RESULT_RETRY_SCHEDULER,
+            self::MEDIA_PROCESS_SCHEDULER
         ];
     }
 
@@ -178,5 +180,9 @@ class BeanstalkJob extends BaseBeanstalkJob
     public static function createStudentSchedulerJob($data)
     {
         return self::_createJob(self::STUDENT_SCHEDULER, $data);
+    }
+    public static function createMediaProcessSchedulerJob($data)
+    {
+        return self::_createJob(self::MEDIA_PROCESS_SCHEDULER, $data);
     }
 }

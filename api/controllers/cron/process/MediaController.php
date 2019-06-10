@@ -17,21 +17,8 @@ class MediaController extends \api\controllers\cron\CronController
 
     public function actionIndex()
     {
-        
-        $s3Client = new \Aws\S3\S3Client(array(
-            'credentials' => array(
-                'key' => 'AKIAJQS7YRKTUGVNLIWA',
-                'secret' => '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'
-            ),
-            'region' => 'ap-south-1',
-            'version' => 'latest'
-        ));
-
-        $result = $s3Client->copyObject([
-            'Bucket' => 'sdmis-final-photo',
-            'Key' => "pawan.jpg",
-            'CopySource' => "https://nios-asg.s3.ap-south-1.amazonaws.com/2018/Aug/06/0Gkop6BJgYdaDiQHW3h5.jpg",
-        ]);
+         (new \common\models\MediaProcess)->createSchedulerJob();
+        return "SUCCESS";
 
     }
 
