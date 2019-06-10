@@ -1,0 +1,218 @@
+@charset "utf-8";  
+/* CSS Document */ 
+
+/*! ATTENTION:This project uses SASS! Please make your CSS edits in sass/default.scss. */
+
+/* Basic Includes
+   ================================ */
+@import 'variables'; 
+@import 'mixins';
+@import 'reset';
+@import 'custom_grid'; 
+@import 'typography';
+  
+/* Begin Basic Coding
+   ================================ */
+/* Basic
+----------------------------- */
+html,
+body {
+    @include size(#{$viewportSize});
+    min-height: 100% !important;
+}
+body {
+    height: auto; 
+    background:$defaultbg none repeat scroll 0 0;
+    color: $zblack;
+    font-family: $primary-fonts-semiBold;
+    font-weight: $weightRegular; 
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+ul li, ol li {
+    font-weight: $weightRegular;
+}
+.page__body {
+    @include padding(120px 0 80px);
+}
+.tooltip {
+    @include font-size(12);
+    line-height: 1.5;
+}
+.is__section-head {
+    background: $white none repeat scroll 0 0;
+    @include margin-bottom(15);
+    @include padding(12 20);
+    font-family: $primary-fonts-bold;
+    &.d2 {
+        background: $blue none repeat scroll 0 0;
+        color: $white;
+        @include font-size(18);
+        @include flexbox();
+        @include align-items(center);
+        border-bottom: 1px solid $border;
+        @include margin-bottom(0); 
+        span {
+            @include margin-right(12);
+            @include font-size(22);
+        }
+    }
+}  
+.is__section-subhead { 
+    @include margin-bottom(15);
+    @include padding(12 20);
+    font-family: $primary-fonts-bold; 
+    background: $grey none repeat scroll 0 0;
+}
+.is__list-section {
+    background: $white none repeat scroll 0 0;
+    border: 1px solid $border;
+}
+.page-bodySection {
+    min-height: calc(100vh - 181px);
+    @include margin(20 0); 
+}
+.check__element {
+    min-height: calc(100vh - 221px);
+    @include flexbox();
+    @include align-items(center);
+    @include justify-content(center);
+    @include flex-direction(column,vertical);
+    
+    &-content {
+        background: $white none repeat scroll 0 0 !important;
+        border: 1px solid $border;
+        @include border-radius(2px);
+        margin: 0px auto; 
+        @include padding(30);
+        max-width: 620px;
+        width: $viewportSize; 
+        text-align: center;
+        @media #{$media-ipadSmall} {
+            @include padding(20 20 30);
+            width: calc(#{$viewportSize} - 50px); 
+        }
+        
+        figure {
+            width: $viewportSize;
+            text-align: center;
+            @include margin-bottom(20);
+        }
+        .title {
+            text-transform: uppercase;
+            color: $darkBlue2;
+            @include margin-bottom(20);
+        }
+        .form-group {
+            text-align: left;
+        }
+        &-note {
+            @include margin(20 0);
+            p {
+                text-align: left;
+                letter-spacing: 0.3px;
+                color: $grey2;
+            }
+        }
+    }
+    .note--msg {
+        max-width: 1170px;
+        @include margin(50 0);
+        letter-spacing: 0.3px;
+        text-align: center;
+        @include font-size(14);
+        width: $viewportSize;
+    }
+    
+    
+} 
+.tessst {
+    overflow:hidden;
+    color: red;
+}
+.new--highlighterV2 {
+    -webkit-animation-name: newHighlighterV2;  
+    -webkit-animation-duration: 2.5s;  
+    animation-name: newHighlighterV2;
+    animation-duration: 2.5s;
+    animation-iteration-count: infinite;
+    margin-right: 0px !important;
+    margin-left: 5px;
+    padding: 0 6px;
+    border-radius: 5px;
+    @include font-size(12);
+
+    @-webkit-keyframes newHighlighterV2 {
+        0%   {background-color:red;}
+        25%  {background-color:yellow;}
+        50%  {background-color:orange; }
+        75%  {background-color:pink;}
+        100% {background-color:red;}
+    }
+
+    @keyframes newHighlighterV2 {
+        0%   {background-color:red;}
+        25%  {background-color:yellow;}
+        50%  {background-color:orange;}
+        75%  {background-color:pink;}
+        100% {background-color:red;}
+    }
+}
+
+.new--highlighterV3 {
+    -webkit-animation-name: newHighlighterV3;  
+    -webkit-animation-duration: 2.5s;  
+    animation-name: newHighlighterV3;
+    animation-duration: 2.5s;
+    animation-iteration-count: infinite; 
+
+    @-webkit-keyframes newHighlighterV3 {
+        0%   {background-color:red;}
+        25%  {background-color:yellow;}
+        50%  {background-color:orange; }
+        75%  {background-color:pink;}
+        100% {background-color:red;}
+    }
+
+    @keyframes newHighlighterV3 { 
+        0%   {background-color:red;}
+        25%  {background-color:yellow;}
+        50%  {background-color:orange;}
+        75%  {background-color:pink;}
+        100% {background-color:red;}
+    }
+}
+/* End Basic Coding
+   ================================ */
+
+/* Miscellaneous Includes
+   ================================ */
+@import 'blocks/globalClasses';
+@import 'blocks/login';
+@import 'blocks/generic_content';
+@import 'blocks/buttons';
+@import 'blocks/form'; 
+@import 'blocks/banner';
+@import 'blocks/table';
+@import 'blocks/pageheader'; 
+@import 'blocks/pagefooter';
+@import 'blocks/accordion';
+@import 'blocks/dependencies_Breakup'; 
+@import 'blocks/steps'; 
+@import 'blocks/calendar'; 
+@import 'blocks/review_section'; 
+@import 'blocks/list_view';
+@import 'blocks/error';
+@import 'blocks/student_dashboard';
+@import 'blocks/counter'; 
+@import 'blocks/responsive_navigation'; 
+@import 'blocks/inner_pages';  
+@import 'blocks/elements';
+@import 'blocks/streams';
+@import 'blocks/vocal'; 
+@import 'blocks/load_theme'; 
+@import 'blocks/fees';
+@import 'blocks/main_navigation';
+
+/* Pages Includes
+   ================================ */

@@ -158,7 +158,29 @@ module.exports = function (grunt) {
                         "result/web/static/dev/js/yii.gridView.js",
                         "result/web/static/dev/js/yii.js",
                         "result/web/static/dev/js/yii.validation.js",
-                     ]
+                    ],
+                    'ai/web/static/dist/deploy/app.min.js': [
+                        "ai/web/static/dist/plugins/jquery/js/jquery.min.js",
+                        "ai/web/static/dist/plugins/dropzone/dropzone.min.js",
+                        "ai/web/static/dist/plugins/bootbox.min.js",
+                        "ai/web/static/dist/plugins/bootstrap/js/popper.min.js",
+                        "ai/web/static/dist/plugins/bootstrap/js/bootstrap.min.js",
+                        "ai/web/static/dist/plugins/slick/js/slick.min.js",
+                        "ai/web/static/dist/plugins/bootstrap-datepicker/js/bootstrap-datepicker.js",
+                        "ai/web/static/dist/plugins/chosen-bootstrap/js/chosen.jquery.min.js",
+                        "ai/web/static/dist/plugins/multi-select/js/multi-select.js",
+                        "ai/web/static/dist/plugins/newsbox/js/jquery.bootstrap.newsbox.min.js",
+                        "ai/web/static/dist/plugins/cropper/dist/cropper.js",
+                        "ai/web/static/dist/js/app.js",
+                        "ai/web/static/dist/dev/js/common/uploadfile.js",
+                        "ai/web/static/dist/dev/js/registration/registration.js",
+                        "ai/web/static/dist/dev/js/common/crop.js",
+                        "ai/web/static/dist/dev/js/common/yii.js",
+                        "ai/web/static/dist/dev/js/common/yii.validation.js",
+                        "ai/web/static/dist/dev/js/common/yii.activeForm.js",
+                        "ai/web/static/dist/dev/js/common/yii.gridView.js",
+                        "ai/web/static/dist/dev/js/common/jquery.pjax.js",
+                    ]
                 }
             }
         },
@@ -197,6 +219,11 @@ module.exports = function (grunt) {
                        "result/web/static/dist/css/vendor.css",
                         "result/web/static/dist/css/default.css",
                         "result/web/static/dist/css/dependency.css"
+                    ],
+                    'ai/web/static/dist/deploy/app.min.css': [
+                       "ai/web/static/dist/css/vendors.css",
+                        "ai/web/static/dist/css/default.css",
+                        "ai/web/static/dist/plugins/cropper/dist/cropper.css"
                     ]
                 }
             }

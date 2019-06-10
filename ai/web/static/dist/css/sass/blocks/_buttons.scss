@@ -1,0 +1,148 @@
+/* articles section
+================================ */
+.is__button {
+    &__container {
+        @include flexbox();
+        @include padding-bottom(6);
+        .button {
+            text-align: center;
+            
+            + .button {
+                @include margin-left(15);
+                @media #{$media-tablet} {
+                    @include margin-left(0);
+                    @include margin-top(15);
+                }
+            }
+            @media #{$media-tablet} {
+                width: $viewportSize;
+            }
+        }
+        &--left {
+            @include justify-content(flex-start);
+        }
+        &--right{
+            @include justify-content(flex-end);
+        }
+        &--vertical {
+            @include flex-direction(column,vertical);
+        }
+        &--seprate {
+            @include justify-content(space-between);
+        }
+        @media #{$media-tablet} {
+            @include flex-direction(column,vertical);
+            @include justify-content(flex-start);
+        }
+        }
+        &--left {
+            a { 
+                margin-bottom: 15px;
+            }
+    }
+}
+.button {
+    border: none;
+    outline: none;
+    background: none;
+    cursor: pointer;
+    @include padding(17 25 13);
+    display: inline-block;
+    border: 1px solid $transparent;
+    @include font-size(15); 
+    line-height: 1;
+    letter-spacing: 0.5px;
+    position: relative;
+    
+    @media #{$media-ipadPortrait} {   
+        @include font-size(14); 
+    }
+    &--small {
+        @include padding(12 16 8);
+    }
+    &--block {
+        width: $viewportSize;
+        display: block;
+    }
+    &--rounded {
+        @include border-radius(25px);
+    }
+    &--radius {
+        @include border-radius(4px); 
+    }
+    &--right-res-full {
+        float: right;
+        @media #{$media-tablet} {
+            width: $viewportSize;
+            float: none;
+            @include margin(8 0);
+        }
+    }
+    &.blue { 
+        background: $blue none repeat scroll 0 0;
+        color: $white !important;
+        border-color: $blue;
+        @include box-shadow(0 6px 0 0 darken($blue,8%)); 
+        &:active {
+            @include box-shadow(0 0px 0 0 darken($blue,8%));
+            top: 6px;
+        }
+    }
+    &.orange {
+        background: $orange2 none repeat scroll 0 0;
+        color: $white !important;
+        border-color: $orange2;
+        @include box-shadow(0 6px 0 0 darken($orange2,8%));
+        &:active {
+            @include box-shadow(0 0px 0 0 darken($orange2,8%));
+            top: 6px;
+        }
+    }
+    &.grey {
+        background: $greyish none repeat scroll 0 0;
+        color: $white !important;
+        border-color: $greyish;
+        @include box-shadow(0 6px 0 0 darken($greyish,8%));
+        &:active {
+            @include box-shadow(0 0px 0 0 darken($greyish,8%));
+            top: 6px;
+        }
+    }
+    &--small {
+        &.grey {
+            @include box-shadow(0 4px 0 0 darken($greyish,8%));
+            &:active {
+                @include box-shadow(0 0px 0 0 darken($greyish,8%)); 
+                top: 4px;
+            }
+        }
+        &.blue {
+            @include box-shadow(0 4px 0 0 darken($blue,8%));
+            &:active {
+                @include box-shadow(0 0px 0 0 darken($blue,8%));
+                top: 4px;
+            }
+        }
+        &.orange {
+            @include box-shadow(0 4px 0 0 darken($orange2,8%));
+            &:active {
+                @include box-shadow(0 0px 0 0 darken($orange2,8%));
+                top: 4px;
+            }
+        }
+    }
+    &__icon {
+        &--left {
+            margin-right: 8px;
+        }
+        &--right {
+            margin-left: 8px;
+        }
+    }
+    &:focus {
+        outline: none !important;
+    }
+    @media #{$media-ipadSmall} {    
+        @include margin-bottom(3);
+    }
+}

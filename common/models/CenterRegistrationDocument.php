@@ -1,0 +1,54 @@
+<?php
+
+namespace common\models;
+
+use Yii;
+use common\models\base\CenterRegistrationDocument as BaseCenterRegistrationDocument;
+
+/**
+ * Description of CenterRegistrationDocument
+ *
+ * @author Amit Handa
+ */
+class CenterRegistrationDocument extends BaseCenterRegistrationDocument
+{
+
+    /**
+     * @inheritdoc
+     */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
+                ],
+            ]
+        ];
+    }
+    
+    private static function findByParams($params = [])
+    {
+        $modelAQ = self::find();
+        $tableName = self::tableName();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        else {
+            $modelAQ->select($tableName.'.*');
+        }
+
+        if (isset($params['centerRegistrationId'])) {
+            $modelAQ->andWhere($tableName.'.center_registration_id =:centerRegistrationId', [':centerRegistrationId' => $params['centerRegistrationId']]);
+        }
+
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+    
+    public static function findByCenterRegistrationId($centerRegistrationId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['centerRegistrationId' => $centerRegistrationId], $params));
+    }
+}

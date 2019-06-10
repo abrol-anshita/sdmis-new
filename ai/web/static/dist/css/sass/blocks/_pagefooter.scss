@@ -1,0 +1,73 @@
+/* Page Footer section
+================================ */
+.footer {
+    background: $darkBlue2 none repeat scroll 0 0;
+    &__top {
+        @include padding(15 0);
+        text-align: center;
+        color: $white;
+        @include font-size(13);
+        line-height: 1.5;
+        @extend .font-reg;
+        span {
+            @extend .font-semiBold; 
+        }
+    }
+    &__bottom {
+        background: lighten($darkBlue2,10%) none repeat scroll 0 0;
+        @include padding(10 0);
+        &__main {
+            @include flexbox();
+            @include justify-content(space-between);
+            @include align-items(center);
+            @media #{$media-ipadPortrait} {
+               @include flex-direction(column,vertical);
+               @include justify-content(center);
+            }
+            &--ls {
+                color: white;
+                @include font-size(13);
+                line-height: 1.5;
+                @media #{$media-ipadPortrait} {
+                    @include margin-bottom(10);
+                    text-align: center;
+                }
+            }
+            &--rs {
+                @media screen and (max-width: 320px) { 
+                    text-align: center;
+                }
+                a {
+                    color: $white;
+                    @include font-size(13);
+                    line-height: 1;
+                    @include transition(all 0.3s ease);
+                    + a {
+                        border-left: 1px solid $white;
+                        @include margin-left(10);
+                        @include padding-left(10);
+                        
+                        @media screen and (max-width: 320px) { 
+                            border-left: 0;
+                            @include margin-left(0);
+                            @include padding-left(0);
+                        }
+                    }
+                    &:hover, &:focus {
+                        color: $blue;
+                        + a {
+                            border-color: $white; 
+                        }
+                    }
+
+                    @media screen and (max-width: 320px) {
+                        width: $viewportSize;
+                        text-align: center;
+                        display: block;
+                        @include margin-bottom(5);
+                    }
+                }
+            }
+        }
+    }
+}
