@@ -668,6 +668,7 @@ class HomeController extends AppController
                     'subjectList' => $subjectList,
                     'studentModel' => $studentModel,
                     'fee' => $fee,
+                    'feeId' => $feeId,
                     'type' => Student::PE_RECHECK_REGISRTATION,
         ]);
     }

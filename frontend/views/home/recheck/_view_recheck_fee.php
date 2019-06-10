@@ -132,6 +132,9 @@ $form = ActiveForm::begin([
                                             </ul>
                                         </div>
                                         <input type="hidden" id="guid" name="guid" value="<?= $studentModel->guid; ?>">
+                                        <?php if(!empty($feeId)): ?>
+                                            <input type="hidden" id="feeId" name="feeId" value="<?= $feeId; ?>">
+                                        <?php endif; ?>
                                         <div class="row">
                                             <div class="col-12"> 
                                                 <div class="is__button__container is__button__container--right">
