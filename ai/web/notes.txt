@@ -1,0 +1,7 @@
+1. Upload Result file on s3 and entries goes to media table there introduce flag for result and is_hidden flag
+2. Download file from s3 and process on duplicate table. please add extra column is_processed, failed_reason, beanstalk_job_id
+3. Process data from duplicate table to main result table.
+4. Keep Process logs for last seven days. showing graphical activity and counter for success and failed result set
+3. Introduce Api layer for showing result to students on portal, app, and any where else
+4. Keep Processing logs on duplicate table for last seven days.
+
