@@ -386,8 +386,13 @@ class PaymentController extends HomeController
             }
 
             $studentId = $studentModel->id;
-        
-            $studentFees = StudentFee::getStudentRecheckFee($studentId);
+            
+            if(!empty($postParams['feeId'])){
+                $studentFees = StudentFee::getStudentPublicExamRecheckFee($postParams['feeId']);
+            }else{
+                $studentFees = StudentFee::getStudentRecheckFee($studentId);
+            }
+            
             
             
             if(empty($studentFees) || empty($studentFees['totalFees'])){
