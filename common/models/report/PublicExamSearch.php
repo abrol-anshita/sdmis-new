@@ -85,31 +85,36 @@ class PublicExamSearch extends \yii\base\Model {
                 ->innerJoin('subject', 'student_recheck_subject.subject_code = subject.code')
                 ->where('student_recheck_subject.type = :type', [':type' => StudentRecheckSubject::TYPE_RECHECK]);
 
-        $query->orderBy(['student.regional_code' => SORT_ASC, 'student.enrollment_no' => SORT_ASC,
-            'student_recheck_subject.block_code' => SORT_ASC,'exam_date' => SORT_ASC]);
-        if (!empty($this->regional_code)) 
-        {
+        if (empty($this->sort)) {
+            $query->orderBy([
+                'regional.code' => SORT_ASC,
+                'subjectName' => SORT_ASC,
+                'region_name' => SORT_ASC,
+                'student.enrollment_no' => SORT_ASC,
+                'student_recheck_subject.block_code' => SORT_ASC,
+                'exam_date' => SORT_ASC,
+                'dateofapplication' => SORT_ASC,
+                'subject.code' =>SORT_ASC
+            ]);
+        } else {
+            $query->orderBy([$this->sort => $this->sort_type == 4 ? SORT_ASC : SORT_DESC]);
+        }
+        if (!empty($this->regional_code)) {
             $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regional_code]);
         }
-        if (!empty($this->block_code)) 
-        {
+        if (!empty($this->block_code)) {
             $query->andWhere('student_recheck_subject.block_code = :blockCode', [':blockCode' => $this->block_code]);
-            
         }
-        if (!empty($this->exam_from_date && $this->exam_type == StudentRecheckSubject::TYPE_ONDEMAND_EXAM)) 
-        {
+        if (!empty($this->exam_from_date && $this->exam_type == StudentRecheckSubject::TYPE_ONDEMAND_EXAM)) {
             $query->andWhere('exam_on_demand.confirm_date >= :fromDate', [':fromDate' => date('Y-m-d', strtotime($this->exam_from_date))]);
         }
-        if (!empty($this->exam_to_date && $this->exam_type == StudentRecheckSubject::TYPE_ONDEMAND_EXAM)) 
-        {
+        if (!empty($this->exam_to_date && $this->exam_type == StudentRecheckSubject::TYPE_ONDEMAND_EXAM)) {
             $query->andWhere('exam_on_demand.confirm_date <= :toDate', [':toDate' => date('Y-m-d', strtotime($this->exam_to_date))]);
         }
-        if (!empty($this->exam_from_date && $this->exam_type == StudentRecheckSubject::TYPE_PUBLIC_EXAM)) 
-        {
+        if (!empty($this->exam_from_date && $this->exam_type == StudentRecheckSubject::TYPE_PUBLIC_EXAM)) {
             $query->andWhere('public_exam_attendance.exam_date >= :fromDate', [':fromDate' => date('Y-m-d', strtotime($this->exam_from_date))]);
         }
-        if (!empty($this->exam_to_date && $this->exam_type == StudentRecheckSubject::TYPE_PUBLIC_EXAM)) 
-        {
+        if (!empty($this->exam_to_date && $this->exam_type == StudentRecheckSubject::TYPE_PUBLIC_EXAM)) {
             $query->andWhere('public_exam_attendance.exam_date <= :toDate', [':toDate' => date('Y-m-d', strtotime($this->exam_to_date))]);
         }
         if ($this->exam_type == StudentRecheckSubject::TYPE_ONDEMAND_EXAM) {
@@ -121,7 +126,7 @@ class PublicExamSearch extends \yii\base\Model {
             $query->andWhere('student_recheck_subject.subject_code=public_exam_attendance.subject_code');
             $query->andWhere('student_recheck_subject.exam_type = :examType', [':examType' => $this->exam_type]);
         }
-       //   echo $query->createCommand()->getRawSql();die;
+        //   echo $query->createCommand()->getRawSql();die;
 
         return $report = $query->asArray()->all();
     }
@@ -160,9 +165,20 @@ class PublicExamSearch extends \yii\base\Model {
                 ->innerJoin('subject', 'student_recheck_subject.subject_code = subject.code')
                 ->where('student_recheck_subject.type = :type', [':type' => StudentRecheckSubject::TYPE_REVALUATE]);
 
-        $query->orderBy(['student.regional_code' => SORT_ASC, 'student.course_code' => SORT_ASC,
-            'student_recheck_subject.block_code' => SORT_ASC,'exam_date' => SORT_ASC]);
-        $this->load($params);
+        if (empty($this->sort)) {
+            $query->orderBy([
+                'regional.code' => SORT_ASC,
+                'subjectName' => SORT_ASC,
+                'region_name' => SORT_ASC,
+                'student.enrollment_no' => SORT_ASC,
+                'student_recheck_subject.block_code' => SORT_ASC,
+                'exam_date' => SORT_ASC,
+                'dateofapplication' => SORT_ASC,
+                'subject.code' =>SORT_ASC
+            ]);
+        } else {
+            $query->orderBy([$this->sort => $this->sort_type == 4 ? SORT_ASC : SORT_DESC]);
+        }
         if (!empty($this->regional_code)) {
             $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regional_code]);
         }
@@ -351,6 +367,26 @@ class PublicExamSearch extends \yii\base\Model {
         if ($type == self::TYPE_TMA_FEE) {
             $params['student_subject.subject_code'] = 'Subject';
             $params['sf.modified_on'] = 'Fee Date';
+        }
+        if ($type == self::TYPE_RECHECK_FEE) {
+            $params['student.regional_code'] = 'Regional Code';
+            $params['subjectName'] = 'Subject Name';
+            $params['region_name'] = 'Region Name';
+            $params['student.enrollment_no'] = 'Enrollment No';
+            $params['student_recheck_subject.block_code'] = 'Block Code';
+            $params['exam_date'] = 'Exam Date';
+            $params['dateofapplication'] = 'Date Of Application';
+            $params['subject.code'] = 'Subject Code';
+        }
+        if ($type == self::TYPE_REEVAL_FEE) {
+            $params['student.regional_code'] = 'Regional Code';
+            $params['subjectName'] = 'Subject Name';
+            $params['region_name'] = 'Region Name';
+            $params['student.enrollment_no'] = 'Enrollment No';
+            $params['student_recheck_subject.block_code'] = 'Block Code';
+            $params['exam_date'] = 'Exam Date';
+            $params['dateofapplication'] = 'Date Of Application';
+            $params['subject.code'] = 'Subject Code';
         }
         return $params;
     }
