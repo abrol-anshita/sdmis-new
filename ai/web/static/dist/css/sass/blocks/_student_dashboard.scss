@@ -1,0 +1,308 @@
+/* Student Dashboard Grid
+   ================================ */ 
+.student-dashboard { 
+    &__content {
+        background: $white none repeat scroll 0 0;
+        @include box-shadow (0px 0px 47px -8px rgba(0,0,0,0.40)); 
+        @include border-radius (6px 6px 0px 0px);
+        
+        &__header { 
+            @include box-shadow (0px 14px 38px 0px rgba(0,0,0,0.10));
+            @include border-radius (6px 6px 0px 0px);
+            
+            ul {
+                @include flexbox();                
+                li { 
+                    @media #{$media-ipadPortrait} {
+                        display: none;
+                     }
+                    > a {
+                        @include padding(25 30);
+                        display: block;
+                        cursor: pointer;
+                        color: lighten($zblack , 30%);
+                        @include font-size(16);
+                        @extend .font-exBold;
+                        @include transition(all 0.3s ease-in-out); 
+                        &:hover, &:focus {
+                            background: $blue none repeat scroll 0 0;
+                            color: $white;
+                        }
+                        
+                        span {
+                            margin-right: 5px;
+                        }
+                    }
+                    &.notify {
+                        margin-left: auto;
+                        
+                        @media #{$media-ipadPortrait} {
+                            display: block !important;
+                         }
+                        
+                        .icon {
+                            display: inline-block;
+                            margin-right: 8px;
+                            position: relative;
+                            
+                            > .notify--counter {
+                                position: absolute;
+                                top: -8px;
+                                left: 6px;
+                                background: $red none repeat scroll 0 0;
+                                color: $white;
+                                @include font-size(8);
+                                @extend .font-exBold;
+                                @include padding(3);
+                                @include border-radius (100%);
+                                min-width: 16px;    
+                                text-align: center;
+                            }
+                        }
+                        a {
+                            color: lighten($zblack , 30%);
+                           
+                            &:hover, &:focus {
+                                background: $transparent none repeat scroll 0 0;
+                                color: $zblack;
+                            }
+                        }
+                        &.active {
+                            background: $transparent none repeat scroll 0 0;
+                            color: $zblack;
+                        }
+                        > .dropdown-menu { 
+                            @include padding(0);
+                            @include box-shadow (0px 14px 38px 0px rgba(0,0,0,0.10));
+                            min-width: 300px;
+                            @include border-radius(0);   
+                            border: none;  
+                            
+                            h5 {
+                                color: $blk50;
+                                @include font-size(16);
+                                @extend .font-semiBold;
+                                text-align: center;
+                                border-bottom: 1px solid lighten($light-grey , 10%);
+                                @include padding(15);
+                            }
+                            > a {
+                                color: $zblack;
+                                @include padding(15);
+                                display: block;
+                                
+                                span {
+                                    display: block;
+                                    color: $blk50;
+                                    @include font-size(14); 
+                                }
+                                &.all--notify {
+                                    color: $blk50;
+                                    @include font-size(14);
+                                    @extend .font-semiBold;
+                                    text-align: center;
+                                    border-top: 1px solid lighten($light-grey , 10%);
+                                    @include padding(15);
+                                }
+                                &.newnotify {
+                                    background: $skyblue none repeat scroll 0 0; 
+                                }
+                            }
+                        }
+                    }
+                    &.active {
+                        background: $blue none repeat scroll 0 0;
+                        
+                        a {
+                            color: $white !important;
+                        }
+                    }
+                    
+                    &:first-child {
+                       @include border-radius (6px 0px 0px 0px !important);
+                       overflow: hidden;
+                    }
+                    &:last-child {
+                       @include border-radius (0px 0px 6px 0px !important);
+                        
+                    }
+                    &.menu-icon {
+                        display: none;
+                        cursor: pointer;
+                        @include border-radius (6px 0px 0px 0px);
+                        overflow: hidden;
+                        
+                        &:hover, &:focus {
+                            @include border-radius (6px 0px 0px 0px);
+                        }
+
+                        @media #{$media-ipadPortrait} {
+                            display: block;
+                        }
+                    }
+                }
+            }
+            
+        }
+        .portal__wrapper { 
+            &__main {
+                @include flexbox(); 
+                flex-wrap:wrap; 
+                @include padding(0 18);
+                
+                @media #{$media-ipadSmall} {
+                   @include padding(0);
+                }
+                &--tile {
+                    flex: 0 0 calc(#{$viewportSize} / 2 - 36px);
+                    @include margin(0 18 36 18);
+                    @include box-shadow (0px 0px 47px -8px rgba(0,0,0,0.10));
+                    background: $white none repeat scroll 0 0;
+
+                    @media #{$media-desktop} {
+                        flex: 0 0 calc(#{$viewportSize} - 36px); 
+                    }
+                    @media #{$media-ipadSmall} {
+                        flex: 0 0 calc(#{$viewportSize} - 36px);
+                        @include margin(0 18 18 18); 
+                    }
+                    
+                    &--head {
+                        background: $blue none repeat scroll 0 0;
+                        color: $white;
+                        @include padding(15);
+                        @include font-size(20);
+                        @extend .font-exBold;
+                        
+                        a {
+                            @include font-size(14);
+                            float: right;
+                            line-height: 1.8;
+                        }
+                    }
+                    &--content {
+                        ul {
+                            li {
+                                &.news-item {
+                                    overflow: hidden;
+                                    a {
+                                        @include margin(15);
+                                        border-bottom: 2px solid $grey;
+                                        @include font-size(18);
+                                        @extend .font-semiBold;
+                                        display: block;
+                                        @include padding-bottom(10);
+                                        span {
+                                            display: block;
+                                            @include font-size(14);
+                                            @extend .font-semiBold; 
+                                            color: $blk50;
+                                            @include margin-top(8);
+                                            &:first-child {
+                                                @include margin-top(8); 
+                                            }
+                                        } 
+                                    } 
+                                }
+                            }
+                        }
+                    }
+                }
+            } 
+        }
+        
+        .mobile__app {
+            background: url('../images/mobileapp-bg.jpg') no-repeat;
+            @include background-size(cover);
+            @include padding(15);
+            height: 100%;
+            @include flexbox();
+            @include align-items(center);
+            @include flex-direction(column,horizontal);
+            @include justify-content(center);
+            
+            a {
+                @include flexbox(); 
+                @include justify-content(space-between);
+                @include align-items(center); 
+                
+                @media #{$media-desktop} {
+                    height: 100%;
+                }
+
+                .mobileapp--content {
+                    figure {
+                        img { 
+                            max-width: 210px; 
+                            width: $viewportSize;
+                            height: auto;
+                        }
+                    }
+                }
+            }
+        }
+        .page__head { 
+            background: $white none repeat scroll 0 0;
+            @include margin(36 36 0 36);
+            @include box-shadow (0px 0px 47px -8px rgba(0,0,0,0.10)); 
+            @include flexbox(); 
+            @include justify-content(space-between);
+            @include align-items(center);
+            @include padding(15);
+            
+            @media #{$media-ipadSmall} {
+                @include margin(18 18 0 18);
+            } 
+            @media #{$media-ipadPortrait} {
+                flex-wrap: wrap;
+            } 
+            
+            &-category {
+                @include font-size(22);
+                @extend .font-semiBold;
+                display: none;
+                @media #{$media-ipadPortrait} {
+                    display: block;
+                    width: $viewportSize;
+                    border-bottom: 1px solid #efefef;
+                    @include margin-bottom(10);
+                    @include padding-bottom(5);
+                }
+            }
+            &-applied {
+                flex-grow: 2;
+                span {
+                    color: $black2;
+                    @include padding-right(12);
+                    & + span {
+                        border-left: 1px solid $grey2;
+                        @include padding-left(12);
+                    } 
+                }
+            }
+            &-details {
+                span {
+                    color: $black2;
+                    @include padding-right(12);
+                    @include font-size(12);
+                    & + span {
+                        border-left: 1px solid $grey2;
+                        @include padding-left(12); 
+                    }
+                }
+            }
+        }
+        a { 
+            &.button--theme { 
+                @include font-size(16);
+                color: $white;
+                background: $blue none repeat scroll 0 0;
+                @include padding(10 20);
+                @include border-radius(5); 
+                display: block;
+                @extend .font-exBold;
+            }
+        }
+    }
+    
+}   
