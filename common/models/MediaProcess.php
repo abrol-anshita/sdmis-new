@@ -98,8 +98,6 @@ class MediaProcess extends BaseMediaProcess
 
 
             $mediaData = \yii\helpers\ArrayHelper::getColumn($mediaProcessModel, 'id');
-            print "<pre>";
-            print_r($mediaData);die;
             $beanstalkJobId = \common\models\BeanstalkJob::createMediaProcessSchedulerJob(['mediaResults' => $mediaData]);
 
             foreach ($mediaData as $mediaId) {
