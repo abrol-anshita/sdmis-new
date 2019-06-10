@@ -99,6 +99,7 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
 
     public static function getResult($enrollmentNo, $publicExam = false, $ondemand = false)
     {
+        $enrollmentNo = trim($enrollmentNo);
         $str = "?enrollmentNo={$enrollmentNo}";
         if(!empty($publicExam)){
             $str .= "&publicExam=1";
@@ -110,9 +111,9 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
         }else{
             $str .= "&ondemand=0";
         }
-        
-        $curl = curl_init();
 
+        $curl = curl_init();
+        
         curl_setopt_array($curl, array(
             CURLOPT_URL => "https://results.nios.ac.in/home/get-result".$str,
             CURLOPT_RETURNTRANSFER => true,
