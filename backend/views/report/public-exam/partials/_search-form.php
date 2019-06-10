@@ -223,6 +223,35 @@ $form = \yii\bootstrap\ActiveForm::begin([
             ])->label(FALSE);
             ?>
         </li>
+         <?php
+            $list = [];
+            if (!empty($isRecheckReval)) {
+                $list = PublicExamSearch::getSortDropDown(PublicExamSearch::TYPE_RECHECK_FEE);
+            }
+            if (!empty($isRecheckReval)) {
+                $list = PublicExamSearch::getSortDropDown(PublicExamSearch::TYPE_REEVAL_FEE);
+            }
+            ?>
+            <li>
+                <?=
+                        $form->field($model, 'sort', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList($list
+                                , ['class' => 'chzn-select', 'prompt' => 'Sort']
+                        )->label(FALSE);
+                ?>
+            </li>
+            <li>
+                <?=
+                        $form->field($model, 'sort_type', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList([4 => 'SORT_ASC', 3 => 'SORT_DESC']
+                        )->label(FALSE);
+                ?>
+            </li>
+   
             </li>
         <?php endif; ?>
         <li class="action-button">
