@@ -106,4 +106,26 @@ class AccountHead extends BaseAccountHead
         return $list;
     }
 
+    public static function getOnDemandBookAccountHeadData($studentModel, $params = [])
+    {
+        $list = [];
+        $list['accountHead'] = self::TYPE_ON_DEMAND;
+        $blockCode = $studentModel->block_code;
+        
+        $examOnDemandData = \common\models\ExamOnDemand::findByStudentId($studentId, [
+                    'subjectCode' => $params['subjectCode']
+        ]);
+        
+        $accountSubHeadCode = $list['accountHead'] . $blockCode . 1;
+        $isSubHeadExist = AccountHeadDetail::findByCode($accountSubHeadCode, [
+                    'existOnly' => TRUE
+        ]);
+        if (!$isSubHeadExist) {
+            throw new \components\exceptions\AppException('Oops !! No Sub heads found.');
+        }
+        $list['accountSubHead'] = $accountSubHeadCode;
+
+        return $list;
+    }
+
 }
