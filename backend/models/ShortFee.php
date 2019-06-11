@@ -9,6 +9,7 @@
 namespace backend\models;
 
 use Yii;
+use common\models\AccountHead;
 
 /**
  * Description of ShortFee
@@ -25,6 +26,7 @@ class ShortFee extends \yii\base\Model
     public $amount;
     public $stream_code;
     public $comment;
+    public $account_head;
 
     /**
      * @return array the validation rules.
@@ -32,7 +34,7 @@ class ShortFee extends \yii\base\Model
     public function rules()
     {
         return [
-            [['student_id', 'amount'], 'required'],
+            [['student_id', 'amount', 'account_head'], 'required'],
             [['student_id', 'stream_code'], 'integer'],
             [['amount'], 'number'],
             [['comment'], 'string']
@@ -59,8 +61,16 @@ class ShortFee extends \yii\base\Model
             $studentFeeModel->module = \common\models\StudentFee::MODULE_SHORT_FEE;
             $studentFeeModel->total_fee = $this->amount;
             $studentFeeModel->modified_by = Yii::$app->user->id;
-            
-            if(!$studentFeeModel->save()) {
+
+            $accountHeadArr = AccountHead::getShortFeeAccountHeadData([
+                'accountHead' => $this->account_head
+            ]);
+            if (empty($accountHeadArr)) {
+                throw new \components\exceptions\AppException('Oops !! account head data is missing');
+            }
+            $studentFeeModel->account_head_code = $accountHeadArr['accountHead'];
+            $studentFeeModel->account_sub_head = $accountHeadArr['accountSubHead'];
+            if (!$studentFeeModel->save()) {
                 throw $ex;
             }
 
@@ -72,7 +82,7 @@ class ShortFee extends \yii\base\Model
                 $notification->type = 'SHORT_FEE';
                 $notification->save();
             }
-            
+
             //print_r($studentFeeModel->errors); die;
 
             $transaction->commit();
@@ -80,7 +90,8 @@ class ShortFee extends \yii\base\Model
         }
         catch (\Exception $ex) {
             $transaction->rollBack();
-            print_r($ex->getMessage());die;
+            print_r($ex->getMessage());
+            die;
             throw $ex;
         }
         return false;

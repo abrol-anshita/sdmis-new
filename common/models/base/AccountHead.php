@@ -11,7 +11,7 @@ use Yii;
  * @property string $guid
  * @property string $title
  * @property int $is_active
- * @property int $is_delete
+ * @property int $is_deleted
  * @property int $created_by
  * @property int $created_on
  *
@@ -34,7 +34,7 @@ class AccountHead extends \yii\db\ActiveRecord
     {
         return [
             [['code', 'guid', 'title'], 'required'],
-            [['code', 'is_active', 'is_delete', 'created_by', 'created_on'], 'integer'],
+            [['code', 'is_active', 'is_deleted', 'created_by', 'created_on'], 'integer'],
             [['guid'], 'string', 'max' => 36],
             [['title'], 'string', 'max' => 100],
             [['guid'], 'unique'],
@@ -53,7 +53,7 @@ class AccountHead extends \yii\db\ActiveRecord
             'guid' => Yii::t('app', 'Guid'),
             'title' => Yii::t('app', 'Title'),
             'is_active' => Yii::t('app', 'Is Active'),
-            'is_delete' => Yii::t('app', 'Is Delete'),
+            'is_deleted' => Yii::t('app', 'Is Deleted'),
             'created_by' => Yii::t('app', 'Created By'),
             'created_on' => Yii::t('app', 'Created On'),
         ];
