@@ -137,24 +137,29 @@ class MediaProcess extends BaseMediaProcess
             if (empty($mediaProcessModel)) {
                 continue;
             }
-            
-           
+
             try {
+
                 $enrollment = $mediaProcessModel->enrollment_no;
                 $academicYear = $mediaProcessModel->academic_year_code;
                 $stream = preg_replace('/\s+/', '', $mediaProcessModel->blockCode->streamCode->name);
                 $block = preg_replace('/\s+/', '', $mediaProcessModel->blockCode->name);
                 $course = preg_replace('/\s+/', '', $mediaProcessModel->courseCode->name);
+                $type = $mediaProcessModel->type;
 
-                $destinationPath = $academicYear . "/" . $stream . "/" . $block . "/" . $course . "/" . $enrollment . '.jpg';
-                
-                $s3Client->copyObject([
+                $destinationPath = $academicYear . "/" . $stream . "/" . $block . "/" . $course . "/" . $type . "/" . $enrollment . '.jpg';
+
+                $s3Results = $s3Client->copyObject([
                     'Bucket' => $destinationBucket,
                     'Key' => $destinationPath,
                     'CopySource' => $mediaProcessModel->media_path,
                 ]);
 
                 $mediaProcessModel->is_processed = self::IS_PROCESSED;
+                if ($s3Results === false) {
+                    $mediaProcessModel->is_processed = self::IS_PROCESSED_FAILED;
+                }
+
                 $mediaProcessModel->save(TRUE, ['is_processed']);
             }
             catch (\Exception $ex) {
