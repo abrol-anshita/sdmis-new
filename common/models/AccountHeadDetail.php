@@ -45,5 +45,5 @@ class AccountHeadDetail extends BaseAccountHeadDetail
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
-    
+   
 }

@@ -10,9 +10,15 @@ use common\models\base\AccountHead as BaseAccountHead;
  *
  * @author Azam
  */
-
 class AccountHead extends BaseAccountHead
 {
+
+    const TYPE_REGISTRATION = 11;
+    const TYPE_ON_DEMAND = 12;
+    const TYPE_PUBLIC_EXAMINATION = 13;
+    const TYPE_RESULT = 14;
+    const TYPE_E_SERVICES = 15;
+
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -35,7 +41,7 @@ class AccountHead extends BaseAccountHead
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
-    
+
     public static function findByCode($code, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
@@ -45,5 +51,27 @@ class AccountHead extends BaseAccountHead
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
-    
+
+    public static function getRegistrationAccountHeadData($studentModel, $params = [])
+    {
+        $list = [];
+        if (in_array($studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])) {
+            $list['accountHead'] = self::TYPE_REGISTRATION;
+        }
+        elseif (in_array($studentModel->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])) {
+            $list['accountHead'] = self::TYPE_ON_DEMAND;
+        }
+        
+        $accountSubHeadCode = $list['accountHead'] . $studentModel->block_code . 1;
+        $isSubHeadExist = AccountHeadDetail::findByCode($accountSubHeadCode, [
+                    'existOnly' => TRUE
+        ]);
+        if (!$isSubHeadExist) {
+            throw new \components\exceptions\AppException('Oops !! No Sub heads found.');
+        }
+        $list['accountSubHead'] = $accountSubHeadCode;
+
+        return $list;
+    }
+
 }

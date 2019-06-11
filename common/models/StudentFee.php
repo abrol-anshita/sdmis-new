@@ -537,6 +537,13 @@ class StudentFee extends BaseStudentFee
         }
         $model->total_fee = $feesData['totalFees'];
         
+        $accountHeadArr = AccountHead::getRegistrationAccountHeadData($studentModel);
+        if(empty($accountHeadArr)){
+            throw new \components\exceptions\AppException('Oops !! account head data is missing');
+        }
+        $model->account_head_code = $accountHeadArr['accountHead'];
+        $model->account_sub_head = $accountHeadArr['accountSubHead'];
+        
         $studentEservice = StudentEservice::findByStudentId($studentModel->id, [
             'eserviceId' => Eservice::CHANGE_STREAM,
             'orderBy' => ['id' => SORT_DESC]
