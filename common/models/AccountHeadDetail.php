@@ -13,6 +13,22 @@ use common\models\base\AccountHeadDetail as BaseAccountHeadDetail;
 
 class AccountHeadDetail extends BaseAccountHeadDetail
 {
+    /**
+     * @inheritdoc
+     */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_on']
+                ],
+            ],
+            \components\behaviors\GuidBehavior::className()
+        ];
+    }
+    
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
