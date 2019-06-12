@@ -471,7 +471,7 @@ class RegistrationForm extends \yii\base\Model
             [['study_center_country', 'study_center_state', 'study_center_district'], 'integer'],
             [['study_center_country', 'study_center_state', 'study_center_district'], 'required', 'on' => self::SCENARIO_SIXTH_STEP],
             [['enrolment_no'], 'required', 'on' => self::SCENARIO_EXAM_REGISTRATION],
-            [['enrolment_no'], 'string', 'min' => 12, 'max' => 12, 'on' => self::SCENARIO_EXAM_REGISTRATION],
+            [['enrolment_no'], 'string', 'max' => 12, 'on' => self::SCENARIO_EXAM_REGISTRATION],
         ];
     }
     
