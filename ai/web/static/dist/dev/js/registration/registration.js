@@ -31,6 +31,57 @@ var RegistrationController = (function ($) {
                 ('clockdiv',deadline);
             }
         },
+        noOfStudents: function () {
+            var data = $('#registrationform-school_level').val();
+            var gender = $('#registrationform-gender').val();
+            $(".secondary").removeClass('d-none');
+            $(".senior-secondary").removeClass('d-none');
+            $(".secondary-boys").removeClass('d-none');
+            $(".senior-secondary-boys").removeClass('d-none');
+            $(".secondary-girls").removeClass('d-none');
+            $(".senior-secondary-girls").removeClass('d-none');
+            
+            if (data == 1) {
+                $(".secondary").removeClass('d-none');
+                $(".senior-secondary").addClass('d-none');
+                
+                if(gender == 1) {
+                    $(".senior-secondary-boys").addClass('d-none');
+                    $(".secondary-girls").addClass('d-none');
+                    $(".senior-secondary-girls").addClass('d-none');
+                }
+                if(gender == 2) {
+                    $(".secondary-boys").addClass('d-none');
+                    $(".senior-secondary-boys").addClass('d-none');
+                    $(".senior-secondary-girls").addClass('d-none');
+                }
+            }
+            else if (data == 2) {
+                $(".secondary").addClass('d-none');
+                $(".senior-secondary").removeClass('d-none');
+                
+                if(gender == 1) {
+                    $(".secondary-boys").addClass('d-none');
+                    $(".secondary-girls").addClass('d-none');
+                    $(".senior-secondary-girls").addClass('d-none');
+                }
+                if(gender == 2) {
+                    $(".secondary-boys").addClass('d-none');
+                    $(".senior-secondary-boys").addClass('d-none');
+                    $(".secondary-girls").addClass('d-none');
+                }
+            }
+            else if (data == 3) {
+                if(gender == 1) {
+                    $(".secondary-girls").addClass('d-none');
+                    $(".senior-secondary-girls").addClass('d-none');
+                }
+                if(gender == 2) {
+                    $(".secondary-boys").addClass('d-none');
+                    $(".senior-secondary-boys").addClass('d-none');
+                }
+            }
+        },
     };
 }(jQuery));
 RegistrationController.CreateUpdate = (function ($) {
@@ -41,6 +92,47 @@ RegistrationController.CreateUpdate = (function ($) {
         getDistrict();
         getSendOtp();
         locateStudyCenter();
+        
+        $('#registrationform-special_category').on('change', function () {
+            var data = $(this).val();
+            $(".command_id").addClass('d-none');
+            if (data == 2) {
+                $(".command_id").removeClass('d-none');
+            }
+        });
+        
+        $('#registrationform-school_level').on('change', function () {
+            RegistrationController.noOfStudents();
+        });
+        
+        $('#registrationform-gender').on('change', function () {
+            RegistrationController.noOfStudents();
+        });
+        
+        $('#registrationform-is_library').on('change', function () {
+            var data = $(this).val();
+            $(".library_book").addClass('d-none');
+            if (data == 1) {
+                $(".library_book").removeClass('d-none');
+            }
+        });
+        
+        $('#registrationform-affiliation_type').on('change', function () {
+            var data = $(this).val();
+            $(".affiliation_period").addClass('d-none');
+            if (data == 2) {
+                $(".affiliation_period").removeClass('d-none');
+            }
+        });
+        
+        $("#submitButton").submit(function (event) {
+            alert('its working');
+            if($('input[name=accept]').attr('checked', false)) {
+                alert("Please accept terms and conditions.");
+                return false;
+            }   
+            return true;
+        });
 
     };
     

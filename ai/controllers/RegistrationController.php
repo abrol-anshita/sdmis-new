@@ -169,7 +169,7 @@ class RegistrationController extends AdminController
         }
 
         try {
-            //$sendOtp = $this->generateAndSendOtp($postData);
+            $sendOtp = $this->generateAndSendOtp($postData);
         }
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException("While sending email or otp raise error.");

@@ -126,7 +126,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                             ?>
                         </div>
                         <!-- If NEPIA, specify the Command Centre -->
-                        <div class="col-12 col-md-4">
+                        <div class="col-12 col-md-4 command_id d-none">
                             <?=
                                     $form->field($model, 'command_id', [
                                         'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
@@ -285,7 +285,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                 No. of students in the school
                             </div>
                         </div>
-                        <div id="" class="col-12 col-md-3">
+                        <div id="" class="col-12 col-md-3 secondary secondary-boys">
                             <?=
                                     $form->field($model, 'sec_boys', [
                                         'options' => ['class' => 'form-group ' . $disableClass],
@@ -294,7 +294,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                     ->label('<span class="is__form__label--title">Boys (Secondary)</span>');
                             ?>
                         </div>
-                        <div id="" class="col-12 col-md-3">
+                        <div id="" class="col-12 col-md-3 secondary secondary-girls">
                             <?=
                                     $form->field($model, 'sec_girls', [
                                         'options' => ['class' => 'form-group ' . $disableClass],
@@ -303,7 +303,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                     ->label('<span class="is__form__label--title">Girls (Secondary)</span>');
                             ?>
                         </div>
-                        <div id="" class="col-12 col-md-3">
+                        <div id="" class="col-12 col-md-3 senior-secondary senior-secondary-boys">
                             <?=
                                     $form->field($model, 'srsec_boys', [
                                         'options' => ['class' => 'form-group ' . $disableClass],
@@ -312,7 +312,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                     ->label('<span class="is__form__label--title">Boys (Senior Secondary)</span>');
                             ?>
                         </div>
-                        <div id="" class="col-12 col-md-3">
+                        <div id="" class="col-12 col-md-3 senior-secondary  senior-secondary-girls">
                             <?=
                                     $form->field($model, 'srsec_girls', [
                                         'options' => ['class' => 'form-group ' . $disableClass],
@@ -363,7 +363,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                     ->label('<span class="is__form__label--title">Library</span>');
                             ?>
                         </div>
-                        <div id="" class="col-12 col-md-4">
+                        <div id="" class="col-12 col-md-4 library_book d-none">
                             <?=
                                     $form->field($model, 'library_book', [
                                         'options' => ['class' => 'form-group ' . $disableClass],
@@ -574,7 +574,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                     ->label('<span class="is__form__label--title">Is the affiliation permanent or temporary?</span>');
                             ?>
                         </div>
-                        <div id="" class="col-12 col-md-4">
+                        <div id="" class="col-12 col-md-4 affiliation_period d-none">
                             <?=
                                     $form->field($model, 'affiliation_period', [
                                         'options' => ['class' => 'form-group ' . $disableClass],
@@ -649,7 +649,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                             <div class="form-group">
                                 <div class="checkbox pull-left">
                                     <label>
-                                        <input id="" name="" value="1" type="checkbox">
+                                        <input id="" name="accept" value="1" type="checkbox">
                                         <span for="">I hereby declare that the details furnished above are true and correct to the best of my knowledge</span>
                                     </label>
                                 </div>

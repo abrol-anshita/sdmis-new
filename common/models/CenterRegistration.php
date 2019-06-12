@@ -1,6 +1,7 @@
 <?php
 
 namespace common\models;
+use components\Security;
 
 use Yii;
 use common\models\base\CenterRegistration as BaseCenterRegistration;

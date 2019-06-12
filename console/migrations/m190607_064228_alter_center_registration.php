@@ -12,7 +12,7 @@ class m190607_064228_alter_center_registration extends Migration
      */
     public function safeUp()
     {
-
+        $this->db->createCommand("ALTER TABLE `center_registration` CHANGE `bank_account_holder_name` `bank_account_holder_name` VARCHAR(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL, CHANGE `bank_name` `bank_name` VARCHAR(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL, CHANGE `bank_account_number` `bank_account_number` VARCHAR(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL, CHANGE `ifsc_code` `ifsc_code` VARCHAR(255) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL; ")->execute();
     }
 
     /**
