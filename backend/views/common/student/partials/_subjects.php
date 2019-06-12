@@ -17,6 +17,7 @@ $studentSubjects = \common\models\StudentSubject::findByStudentId($model->id, $s
                             <th>#</th>
                             <th>Subject</th>
                             <th>Result Status</th>
+                            <th>Applied For TMA</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -28,6 +29,13 @@ $studentSubjects = \common\models\StudentSubject::findByStudentId($model->id, $s
                                     <td><?php
                                         if($subject->result == \common\models\StudentSubject::IS_RESULT_PASS){
                                            echo 'Passed';
+                                        }else{
+                                           echo '';      
+                                        }
+                                    ?></td>
+                                    <td><?php
+                                        if($subject->is_tma == \common\models\StudentSubject::IS_TMA_YES){
+                                           echo 'Yes';
                                         }else{
                                            echo '';      
                                         }

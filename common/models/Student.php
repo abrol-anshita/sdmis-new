@@ -2094,7 +2094,7 @@ class Student extends BaseStudent implements IdentityInterface
     public static function isOndemandEligible($studentId)
     {
         $studentModel = self::findById($studentId);
-        if ($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES || $studentModel['is_result'] == Student::IS_RESULT_ATTEMPTED) {
+        if ($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES) {
             return false;
         }
         if ($studentModel['application_status'] == self::APPLICATION_PERMANENTLY_REJECTED || $studentModel['application_status'] == self::APPLICATION_STATUS_REJECTED) {
