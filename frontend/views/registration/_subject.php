@@ -117,6 +117,15 @@ $form = ActiveForm::begin([
                                                     </div>
                                                 </div>
                                             </div>
+                                            <div class="row">
+                                                <div class="col-12 col-md-12">
+                                                    <div class="is__form__sub-head bg-warning">
+                                                        <div class="is__form__sub-head--title">
+                                                            You should fill the subjects which you have studied in your previous board(s)
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                             <div class="row border__btm"> 
                                                 <div class="col-12 col-lg-4 col-md-6">
                                                     <?=
