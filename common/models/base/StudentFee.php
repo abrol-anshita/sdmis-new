@@ -22,7 +22,6 @@ use Yii;
  * @property int $modified_by
  *
  * @property StudentEservice[] $studentEservices
- * @property AccountHeadDetail $accountHeadCode
  * @property User $createdBy
  * @property User $modifiedBy
  * @property Stream $streamCode
@@ -51,7 +50,6 @@ class StudentFee extends \yii\db\ActiveRecord
             [['module'], 'string'],
             [['total_fee'], 'number'],
             [['other_details'], 'string', 'max' => 2000],
-            [['account_head_code', 'account_sub_head'], 'exist', 'skipOnError' => true, 'targetClass' => AccountHeadDetail::className(), 'targetAttribute' => ['account_head_code' => 'account_head_code', 'account_sub_head' => 'code']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
             [['stream_code'], 'exist', 'skipOnError' => true, 'targetClass' => Stream::className(), 'targetAttribute' => ['stream_code' => 'code']],
@@ -87,14 +85,6 @@ class StudentFee extends \yii\db\ActiveRecord
     public function getStudentEservices()
     {
         return $this->hasMany(StudentEservice::className(), ['student_fees_id' => 'id']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getAccountHeadCode()
-    {
-        return $this->hasOne(AccountHeadDetail::className(), ['account_head_code' => 'account_head_code', 'code' => 'account_sub_head']);
     }
 
     /**
