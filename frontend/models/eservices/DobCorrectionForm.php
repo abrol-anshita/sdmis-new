@@ -90,7 +90,6 @@ class DobCorrectionForm extends Model
         $academicYearCode = Yii::$app->student->identity->academic_year_code;
         $courseCode = Yii::$app->student->identity->course_code;
         $dobDate = \common\models\StudentEservice::getMinDOBForBlock($blockCode, $academicYearCode, $courseCode);
-        
         if(strtotime($this->new_details) > strtotime($dobDate)){
             $this->addError('new_details', 'Date of Birth should meet the age criteria');
             return false;

@@ -422,22 +422,23 @@ class StudentEservice extends BaseStudentEservice
             \common\models\Block::STREAM_4BLOCK_2_CODE);
         if (in_array($blockCode, $block_1_codes) && $courseCode == \common\models\Course::SECONDARY) {
             $dayMonth = \common\models\Block::BLOCK_1_DAYMONTH;
-            $year = $academicYearCode - 15;
+            $year = $academicYearCode - 14;
         }
 
         if (in_array($blockCode, $block_2_codes) && $courseCode == \common\models\Course::SECONDARY) {
             $dayMonth = \common\models\Block::BLOCK_2_DAYMONTH;
-            $year = $academicYearCode - 14;
+            $year = $academicYearCode - 13;
         }
 
+        
         if (in_array($blockCode, $block_1_codes) && $courseCode == \common\models\Course::SENIOR_SECONDARY) {
             $dayMonth = \common\models\Block::BLOCK_1_DAYMONTH;
-            $year = $academicYearCode - 14;
+            $year = $academicYearCode - 15;
         }
 
         if (in_array($blockCode, $block_2_codes) && $courseCode == \common\models\Course::SENIOR_SECONDARY) {
             $dayMonth = \common\models\Block::BLOCK_2_DAYMONTH;
-            $year = $academicYearCode - 13;
+            $year = $academicYearCode - 14;
         }
         $dobDate = $dayMonth . "-" . $year;
         return $dobDate;
