@@ -88,12 +88,12 @@ class PublicExamSearch extends \yii\base\Model {
         if (empty($this->sort)) {
             $query->orderBy([
                 'regional.code' => SORT_ASC,
-                'subjectName' => SORT_ASC,
-                'region_name' => SORT_ASC,
-                'student.enrollment_no' => SORT_ASC,
-                'student_recheck_subject.block_code' => SORT_ASC,
+//                'subjectName' => SORT_ASC,
+//                'region_name' => SORT_ASC,
+//                'student.enrollment_no' => SORT_ASC,
+//                'student_recheck_subject.block_code' => SORT_ASC,
                 'exam_date' => SORT_ASC,
-                'dateofapplication' => SORT_ASC,
+//                'dateofapplication' => SORT_ASC,
                 'subject.code' =>SORT_ASC
             ]);
         } else {
@@ -168,12 +168,12 @@ class PublicExamSearch extends \yii\base\Model {
         if (empty($this->sort)) {
             $query->orderBy([
                 'regional.code' => SORT_ASC,
-                'subjectName' => SORT_ASC,
-                'region_name' => SORT_ASC,
-                'student.enrollment_no' => SORT_ASC,
-                'student_recheck_subject.block_code' => SORT_ASC,
+//                'subjectName' => SORT_ASC,
+//                'region_name' => SORT_ASC,
+//                'student.enrollment_no' => SORT_ASC,
+//                'student_recheck_subject.block_code' => SORT_ASC,
                 'exam_date' => SORT_ASC,
-                'dateofapplication' => SORT_ASC,
+//                'dateofapplication' => SORT_ASC,
                 'subject.code' =>SORT_ASC
             ]);
         } else {

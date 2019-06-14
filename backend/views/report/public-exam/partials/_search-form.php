@@ -188,21 +188,20 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                // , ['class' => 'chzn-select', 'prompt' => 'Exam Type']
                         )->label(FALSE);
                 ?>
-              <li>
-            <?=
-                    $form->field($model, 'block_code', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(
-                            [common\models\Block::STREAM_1BLOCK_1_CODE => 'Stream 1 Block 1',
-                             common\models\Block::STREAM_1BLOCK_2_CODE => 'Stream 1 Block 2', 
-                             common\models\Block::STREAM_3BLOCK_1_CODE => 'Stream 3 Block 1',
-                             common\models\Block::STREAM_3BLOCK_2_CODE => 'Stream 3 Block 2',
-                             common\models\Block::STREAM_4BLOCK_1_CODE => 'Stream 4 Block 1',
-                             common\models\Block::STREAM_4BLOCK_2_CODE => 'Stream 4 Block 2',
-                            ],
-                            ['class' => 'chzn-select', 'prompt' => 'Select Block']
-                    )->label(FALSE);
+            <?php // echo
+//                    $form->field($model, 'block_code', [
+//                        'template' => "{label}\n{input}\n{hint}\n{error}",
+//                    ])
+//                    ->dropDownList(
+//                            [common\models\Block::STREAM_1BLOCK_1_CODE => 'Stream 1 Block 1',
+//                             common\models\Block::STREAM_1BLOCK_2_CODE => 'Stream 1 Block 2', 
+//                             common\models\Block::STREAM_3BLOCK_1_CODE => 'Stream 3 Block 1',
+//                             common\models\Block::STREAM_3BLOCK_2_CODE => 'Stream 3 Block 2',
+//                             common\models\Block::STREAM_4BLOCK_1_CODE => 'Stream 4 Block 1',
+//                             common\models\Block::STREAM_4BLOCK_2_CODE => 'Stream 4 Block 2',
+//                            ],
+//                            ['class' => 'chzn-select', 'prompt' => 'Select Block']
+//                    )->label(FALSE);
             ?>
         </li>
          <li>
@@ -232,6 +231,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 $list = PublicExamSearch::getSortDropDown(PublicExamSearch::TYPE_REEVAL_FEE);
             }
             ?>
+        <?php if (empty($isRecheckReval)): ?>
             <li>
                 <?=
                         $form->field($model, 'sort', [
@@ -251,8 +251,8 @@ $form = \yii\bootstrap\ActiveForm::begin([
                         )->label(FALSE);
                 ?>
             </li>
-   
-            </li>
+        <?php endif; ?>
+            
         <?php endif; ?>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
