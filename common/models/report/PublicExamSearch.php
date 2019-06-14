@@ -88,12 +88,12 @@ class PublicExamSearch extends \yii\base\Model {
         if (empty($this->sort)) {
             $query->orderBy([
                 'regional.code' => SORT_ASC,
-                'subjectName' => SORT_ASC,
-                'region_name' => SORT_ASC,
-                'student.enrollment_no' => SORT_ASC,
-                'student_recheck_subject.block_code' => SORT_ASC,
+//                'subjectName' => SORT_ASC,
+//                'region_name' => SORT_ASC,
+//                'student.enrollment_no' => SORT_ASC,
+//                'student_recheck_subject.block_code' => SORT_ASC,
                 'exam_date' => SORT_ASC,
-                'dateofapplication' => SORT_ASC,
+//                'dateofapplication' => SORT_ASC,
                 'subject.code' =>SORT_ASC
             ]);
         } else {
@@ -103,7 +103,7 @@ class PublicExamSearch extends \yii\base\Model {
             $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regional_code]);
         }
         if (!empty($this->block_code)) {
-            $query->andWhere('student_recheck_subject.block_code = :blockCode', [':blockCode' => $this->block_code]);
+            $query->andWhere('exam_on_demand.block_code = :blockCode', [':blockCode' => $this->block_code]);
         }
         if (!empty($this->exam_from_date && $this->exam_type == StudentRecheckSubject::TYPE_ONDEMAND_EXAM)) {
             $query->andWhere('exam_on_demand.confirm_date >= :fromDate', [':fromDate' => date('Y-m-d', strtotime($this->exam_from_date))]);
@@ -168,12 +168,12 @@ class PublicExamSearch extends \yii\base\Model {
         if (empty($this->sort)) {
             $query->orderBy([
                 'regional.code' => SORT_ASC,
-                'subjectName' => SORT_ASC,
-                'region_name' => SORT_ASC,
-                'student.enrollment_no' => SORT_ASC,
-                'student_recheck_subject.block_code' => SORT_ASC,
+//                'subjectName' => SORT_ASC,
+//                'region_name' => SORT_ASC,
+//                'student.enrollment_no' => SORT_ASC,
+//                'student_recheck_subject.block_code' => SORT_ASC,
                 'exam_date' => SORT_ASC,
-                'dateofapplication' => SORT_ASC,
+//                'dateofapplication' => SORT_ASC,
                 'subject.code' =>SORT_ASC
             ]);
         } else {
@@ -183,7 +183,7 @@ class PublicExamSearch extends \yii\base\Model {
             $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regional_code]);
         }
         if (!empty($this->block_code)) {
-            $query->andWhere('student_recheck_subject.block_code = :blockCode', [':blockCode' => $this->block_code]);
+            $query->andWhere('exam_on_demand.block_code = :blockCode', [':blockCode' => $this->block_code]);
         }
         if (!empty($this->exam_from_date && $this->exam_type == StudentRecheckSubject::TYPE_ONDEMAND_EXAM)) {
             $query->andWhere('exam_on_demand.confirm_date >= :fromDate', [':fromDate' => date('Y-m-d', strtotime($this->exam_from_date))]);
