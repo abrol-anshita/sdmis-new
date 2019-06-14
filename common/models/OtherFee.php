@@ -12,6 +12,7 @@ use common\models\FeeDetail;
 class OtherFee extends BaseOtherFee
 {
     const MODULE_RENEWAL = 'RENEWAL_FEES';
+    const MODULE_REGISTRATION = 'REGISTRATION';
 
     const STATUS_PAID = 1;
     const STATUS_UNPAID = 0;
@@ -22,6 +23,7 @@ class OtherFee extends BaseOtherFee
     const PAYMENT_MODE_CSC_WALLET = 'CSC';
 
     const STUDY_CENTER_RENEWAL_FEES = 1;
+    const ACCREDITATION_REGISTRATION_FEES = 2;
     /**
      * @inheritdoc
      */
@@ -315,5 +317,73 @@ class OtherFee extends BaseOtherFee
             self::STUDY_CENTER_RENEWAL_FEES => 'Renewal Fees',
         ];
     }
-
+    
+    /**
+     * calculateAccreditationRegistrationFees
+     * @return type
+     */
+    public static function calculateAccreditationRegistrationFees() {
+        $otherFeeDetails[OtherFeeDetail::RENEWAL_FEE]['totalFee'] = OtherFeeDetail::ACCREDITATION_REGISTRATION_FEES;
+        $otherFeeDetails[OtherFeeDetail::RENEWAL_FEE]['unitRate'] = OtherFeeDetail::ACCREDITATION_REGISTRATION_FEES;
+        $otherFeeDetails[OtherFeeDetail::RENEWAL_FEE]['noOfUnits'] = 1;
+        
+        $otherFeeDetails[OtherFeeDetail::APPLICATION_FORM_FEE]['totalFee'] = OtherFeeDetail::ONLINE_FEES;
+        $otherFeeDetails[OtherFeeDetail::APPLICATION_FORM_FEE]['unitRate'] = OtherFeeDetail::ONLINE_FEES;
+        $otherFeeDetails[OtherFeeDetail::APPLICATION_FORM_FEE]['noOfUnits'] = 2;
+                
+        $otherFeeDetails['totalFees'] = OtherFeeDetail::ACCREDITATION_REGISTRATION_FEES + OtherFeeDetail::ONLINE_FEES;
+        return $otherFeeDetails;
+    }
+    
+    /**
+     * addAccreditationRegistrationFees
+     * @param type $feesData
+     * @param type $studyCenterId
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public static function addAccreditationRegistrationFees($feesData = [], $centerRegistrationId)
+    {
+        if (empty($feesData)) {
+            throw new \components\exceptions\AppException('No fee data found !!');
+        }
+        $model = self::find()->where(['reference_id' => $centerRegistrationId,
+                    'module' => self::MODULE_REGISTRATION,
+                    'reference_type' => self::ACCREDITATION_REGISTRATION_FEES
+                ])->one();
+        if (!empty($model) && $model->status == self::STATUS_PAID) {
+            throw new \components\exceptions\AppException('You have already paid renewal fees !!');
+        }
+        if (empty($model)) {
+            $model = new OtherFee();
+            $model->reference_id = $centerRegistrationId;
+            $model->module = self::MODULE_REGISTRATION;
+            $model->reference_type = self::ACCREDITATION_REGISTRATION_FEES;
+        }
+        $model->total_fee = $feesData['totalFees'];
+        
+        if ($model->save()) {
+            $feeDetails = OtherFeeDetail::findByOtherFeesId($model->id, [
+                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                        'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            ]);
+            if (!empty($feeDetails)) {
+                foreach ($feeDetails as $key => $value) {
+                    $value->delete();
+                }
+            }
+            foreach ($feesData as $key => $value) {
+                if (array_key_exists($key, OtherFeeDetail::getOtherFeeType())) {
+                    $feeDetailsModel = new OtherFeeDetail();
+                    $feeDetailsModel->other_fees_id = $model->id;
+                    $feeDetailsModel->component_type = (string) $key;
+                    $feeDetailsModel->component_amount = $value['totalFee'];
+                    $feeDetailsModel->unit_rate = $value['unitRate'];
+                    $feeDetailsModel->no_of_unit = $value['noOfUnits'];
+                    $feeDetailsModel->save();
+                }
+            }
+            return $model->id;
+        }
+    }
 }

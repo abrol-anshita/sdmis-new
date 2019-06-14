@@ -125,12 +125,11 @@ RegistrationController.CreateUpdate = (function ($) {
             }
         });
         
-        $("#submitButton").submit(function (event) {
-            alert('its working');
-            if($('input[name=accept]').attr('checked', false)) {
+        $("#submitButton").on('click', function (event) {
+            if($('input[name=accept]').prop('checked')==false) {
                 alert("Please accept terms and conditions.");
                 return false;
-            }   
+            }
             return true;
         });
 
@@ -151,7 +150,7 @@ RegistrationController.CreateUpdate = (function ($) {
             }
             
             $.ajax({
-                url: 'get-state',
+                url: '/api/get-state',
                 method: 'post',
                 data: {country: country, showStudyCenter: 1},
                 success: function (data) {
@@ -175,7 +174,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 return false;
             }
             $.ajax({
-                url: 'get-district',
+                url: '/api/get-district',
                 method: 'post',
                 data: {state: state},
                 success: function (data) {
@@ -201,7 +200,7 @@ RegistrationController.CreateUpdate = (function ($) {
         var district = $('#registrationform-district_code').val();
         if (state && !district) {
             $.ajax({
-                url: 'get-district',
+                url: '/api/get-district',
                 method: 'post',
                 data: {state: state},
                 success: function (data) {
@@ -237,7 +236,7 @@ RegistrationController.CreateUpdate = (function ($) {
             }
                 
             $.ajax({
-                url: 'check-student-data',
+                url: '/api/check-student-data',
                 method: 'post',
                 data: {email: email, mobile: mobile},
                 success: function(data){
@@ -260,7 +259,7 @@ RegistrationController.CreateUpdate = (function ($) {
             }
             $('#globalLoader').removeClass('hide');
             $.ajax({
-                url: 'send-otp',
+                url: '/api/send-otp',
                 method: 'post',
                 data: {name: name, email: email, mobile: mobile},
                 success: function (data) {
@@ -300,7 +299,7 @@ RegistrationController.CreateUpdate = (function ($) {
             }
             
             $.ajax({
-                url: 'validate-otp',
+                url: '/api/validate-otp',
                 method: 'post',
                 data: {emailOtp: emailOtp, emailOtpId: emailOtpId, mobileOtp: mobileOtp, mobileOtpId: mobileOtpId},
                 success: function (data) {
@@ -349,7 +348,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 data.mobile = mobile;
             }
             $.ajax({
-                url: 're-send-otp',
+                url: '/api/re-send-otp',
                 method: 'post',
                 data: data,
                 success: function (data) {

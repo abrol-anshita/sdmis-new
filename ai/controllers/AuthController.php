@@ -3,18 +3,14 @@
 namespace ai\controllers;
 
 use Yii;
-use ai\models\form\LoginForm;
 
 /**
  * Description of AuthController
  * 
- * @author Pawan Kumar
+ * @author Amit Handa
  */
-class AuthController extends AdminController
+class AuthController extends AppController
 {
-
-    protected $adminLayout = TRUE;
-    
     /**
      * @inheritdoc
      */
@@ -60,12 +56,12 @@ class AuthController extends AdminController
     public function actionLogin()
     {
         if (!Yii::$app->user->isGuest) {
-            return $this->redirect(\yii\helpers\Url::toRoute('dashboard/index'));
+            return $this->redirect(\yii\helpers\Url::toRoute('home/dashboard'));
         }
 
-        $model = new LoginForm;
+        $model = new \ai\models\form\LoginForm;
         if ($model->load(Yii::$app->request->post()) && $model->login()) {
-            return $this->redirect(\yii\helpers\Url::toRoute('dashboard/index'));
+            return $this->redirect(\yii\helpers\Url::toRoute('home/dashboard'));
         }
 
         \Yii::$app->view->params['bodyClass'] = 'login__Class';
@@ -85,4 +81,5 @@ class AuthController extends AdminController
         \Yii::$app->user->logout();
         return $this->goHome();
     }
+
 }

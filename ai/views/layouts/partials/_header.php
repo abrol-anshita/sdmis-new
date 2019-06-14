@@ -22,16 +22,20 @@ use yii\helpers\Url;
                                 </li>
                             </ul>
                         </div>
-                        <div class="header__main__rs__login <?= !Yii::$app->student->isGuest ? 'loggedIn' : '' ?>"> 
-                            <?php if (Yii::$app->student->isGuest) { ?>
-                            <a href="https://sdmisadmin.nios.ac.in/auth/login" target="_blank" class="user-info">
+                        <div class="header__main__rs__login <?= !Yii::$app->user->isGuest ? 'loggedIn' : '' ?>"> 
+                            <?php if (Yii::$app->user->isGuest) { ?>
+                            <a href="/registration/accreditation-form" target="_blank" class="user-info">
+                                <span class="icon fa fa-user"></span>
+                                <div class="title">Registration Form</div>
+                            </a>
+                            <a href="/auth/login" target="_blank" class="user-info">
                                 <span class="icon fa fa-user"></span>
                                 <div class="title">AI / Official Login</div>
                             </a>
                             <?php } else { ?>
                             <div class="user-info user-info--loggedIn dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <div class="user-image image-covered" style="background-image: url('<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/avatar.png')"></div>
-                                <div class="title"><?= Yii::$app->student->identity->name; ?></div>
+                                <div class="title"><?= Yii::$app->user->identity->name; ?></div>
                             </div>
                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                 <?= Html::a('<span class="fa fa-home"></span> Dashboard', ['/home/dashboard']) ?>

@@ -116,7 +116,7 @@ class RegistrationForm extends \yii\base\Model
             [['api_auth_token', 'password_hash', 'password_reset_token', 'address1', 'address2', 'address3', 'management_address', 'bank_account_holder_name', 'bank_name', 'bank_account_number', 'ifsc_code'], 'string', 'max' => 255],
             [['code', 'pincode'], 'string', 'max' => 6],
             [['name', 'principal_name', 'viceprincipal_name', 'coordinator_name', 'management_name'], 'string', 'max' => 100],
-            [['registration_no', 'affiliation_no', 'certificate_enclosed'], 'string', 'max' => 20],
+            [['registration_no', 'affiliation_no', 'certificate_enclosed'], 'string', 'max' => 20]
         ];
     }
     
@@ -208,88 +208,105 @@ class RegistrationForm extends \yii\base\Model
                 $model->ifsc_code = $this->encrypt($this->ifsc_code);
             }
 
-            $model->save();
-            $centerRegistrationId = $model->id;
-
-            // save CenterRegistrationActivity
-            if(!empty($centerRegistrationId))
+            if($model->save()) 
             {
-                $activityModel = new \common\models\CenterRegistrationActivity;
-                $activityModel->isNewRecord = TRUE;
-                $activityModel->center_registration_id = $centerRegistrationId;
-                $activityModel->application_status = \common\models\CenterRegistrationActivity::APPLICATION_STATUS_PENDING;
-                $activityModel->save();
-            }            
+                $centerRegistrationId = $model->id;
 
-            // save CenterRegistrationCourseTradeMedium
-            if(!empty($this->medium) && !empty($centerRegistrationId))
-            {
-                $mediumModel = new \common\models\CenterRegistrationCourseTradeMedium;
-                $mediumModel->isNewRecord = TRUE;
-                $mediumModel->center_registration_id = $centerRegistrationId;
-                $mediumModel->medium_code = $this->medium;
-                $mediumModel->save();
-            }
-
-            $labData = [];
-            if(isset($this->composite_lab))
-            {
-                $labData[CenterRegistrationLab::LAB_COMPOSITE]['lab_type'] = CenterRegistrationLab::LAB_COMPOSITE;
-                $labData[CenterRegistrationLab::LAB_COMPOSITE]['is_available'] = $this->composite_lab;
-            }
-
-            if(isset($this->physics_lab))
-            {
-                $labData[CenterRegistrationLab::LAB_PHYSICS]['lab_type'] = CenterRegistrationLab::LAB_PHYSICS;
-                $labData[CenterRegistrationLab::LAB_PHYSICS]['is_available'] = $this->physics_lab;
-            }
-
-            if(isset($this->chemistry_lab))
-            {
-                $labData[CenterRegistrationLab::LAB_CHEMISTRY]['lab_type'] = CenterRegistrationLab::LAB_CHEMISTRY;
-                $labData[CenterRegistrationLab::LAB_CHEMISTRY]['is_available'] = $this->chemistry_lab;
-            }
-
-            if(isset($this->biology_lab))
-            {
-                $labData[CenterRegistrationLab::LAB_BIOLOGY]['lab_type'] = CenterRegistrationLab::LAB_BIOLOGY;
-                $labData[CenterRegistrationLab::LAB_BIOLOGY]['is_available'] = $this->biology_lab;
-            }
-
-            if(isset($this->math_lab))
-            {
-                $labData[CenterRegistrationLab::LAB_MATH]['lab_type'] = CenterRegistrationLab::LAB_MATH;
-                $labData[CenterRegistrationLab::LAB_MATH]['is_available'] = $this->math_lab;
-            }
-
-            if(isset($this->home_science_lab))
-            {
-                $labData[CenterRegistrationLab::LAB_HOME_SCIENCE]['lab_type'] = CenterRegistrationLab::LAB_HOME_SCIENCE;
-                $labData[CenterRegistrationLab::LAB_HOME_SCIENCE]['is_available'] = $this->home_science_lab;
-            }
-
-            if(isset($this->computer_lab))
-            {
-                $labData[CenterRegistrationLab::LAB_COMPUTER]['lab_type'] = CenterRegistrationLab::LAB_COMPUTER;
-                $labData[CenterRegistrationLab::LAB_COMPUTER]['is_available'] = $this->computer_lab;
-            }
-
-            // save CenterRegistrationLab
-            if(!empty($centerRegistrationId))
-            {
-                foreach ($labData as $key => $lab) 
+                // save CenterRegistrationActivity
+                if(!empty($centerRegistrationId))
                 {
-                    $labModel = new CenterRegistrationLab;
-                    $labModel->isNewRecord = TRUE;
-                    $labModel->center_registration_id = $centerRegistrationId;
-                    $labModel->lab_type = $lab['lab_type'];
-                    $labModel->is_available = $lab['is_available'];
-                    $labModel->created_by = $centerRegistrationId;
-                    $labModel->save();
+                    $activityModel = new \common\models\CenterRegistrationActivity;
+                    $activityModel->isNewRecord = TRUE;
+                    $activityModel->center_registration_id = $centerRegistrationId;
+                    $activityModel->application_status = \common\models\CenterRegistrationActivity::APPLICATION_STATUS_PENDING;
+                    if(!$activityModel->save())
+                    {
+                        throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($activityModel->getErrors()));
+                    }
+                }            
+
+                // save CenterRegistrationCourseTradeMedium
+                if(!empty($this->medium) && !empty($centerRegistrationId))
+                {
+                    $mediumModel = new \common\models\CenterRegistrationCourseTradeMedium;
+                    $mediumModel->isNewRecord = TRUE;
+                    $mediumModel->center_registration_id = $centerRegistrationId;
+                    $mediumModel->medium_code = $this->medium;
+                    if(!$mediumModel->save())
+                    {
+                        throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($mediumModel->getErrors()));
+                    }
                 }
+
+                $labData = [];
+                if(isset($this->composite_lab))
+                {
+                    $labData[CenterRegistrationLab::LAB_COMPOSITE]['lab_type'] = CenterRegistrationLab::LAB_COMPOSITE;
+                    $labData[CenterRegistrationLab::LAB_COMPOSITE]['is_available'] = $this->composite_lab;
+                }
+
+                if(isset($this->physics_lab))
+                {
+                    $labData[CenterRegistrationLab::LAB_PHYSICS]['lab_type'] = CenterRegistrationLab::LAB_PHYSICS;
+                    $labData[CenterRegistrationLab::LAB_PHYSICS]['is_available'] = $this->physics_lab;
+                }
+
+                if(isset($this->chemistry_lab))
+                {
+                    $labData[CenterRegistrationLab::LAB_CHEMISTRY]['lab_type'] = CenterRegistrationLab::LAB_CHEMISTRY;
+                    $labData[CenterRegistrationLab::LAB_CHEMISTRY]['is_available'] = $this->chemistry_lab;
+                }
+
+                if(isset($this->biology_lab))
+                {
+                    $labData[CenterRegistrationLab::LAB_BIOLOGY]['lab_type'] = CenterRegistrationLab::LAB_BIOLOGY;
+                    $labData[CenterRegistrationLab::LAB_BIOLOGY]['is_available'] = $this->biology_lab;
+                }
+
+                if(isset($this->math_lab))
+                {
+                    $labData[CenterRegistrationLab::LAB_MATH]['lab_type'] = CenterRegistrationLab::LAB_MATH;
+                    $labData[CenterRegistrationLab::LAB_MATH]['is_available'] = $this->math_lab;
+                }
+
+                if(isset($this->home_science_lab))
+                {
+                    $labData[CenterRegistrationLab::LAB_HOME_SCIENCE]['lab_type'] = CenterRegistrationLab::LAB_HOME_SCIENCE;
+                    $labData[CenterRegistrationLab::LAB_HOME_SCIENCE]['is_available'] = $this->home_science_lab;
+                }
+
+                if(isset($this->computer_lab))
+                {
+                    $labData[CenterRegistrationLab::LAB_COMPUTER]['lab_type'] = CenterRegistrationLab::LAB_COMPUTER;
+                    $labData[CenterRegistrationLab::LAB_COMPUTER]['is_available'] = $this->computer_lab;
+                }
+
+                // save CenterRegistrationLab
+                if(!empty($centerRegistrationId))
+                {
+                    foreach ($labData as $key => $lab) 
+                    {
+                        $labModel = new CenterRegistrationLab;
+                        $labModel->isNewRecord = TRUE;
+                        $labModel->center_registration_id = $centerRegistrationId;
+                        $labModel->lab_type = $lab['lab_type'];
+                        $labModel->is_available = $lab['is_available'];
+                        $labModel->created_by = $centerRegistrationId;
+                        if(!$labModel->save())
+                        {
+                            throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($labModel->getErrors()));
+                        }
+                    }
+                }
+            }
+            else 
+            {
+                throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($model->getErrors()));
             }
             
             $transaction->commit();
+            Yii::$app->email->sendAiRegistrationSuccessEmail($centerRegistrationId);
+            //return Yii::$app->student->login($student, 3600 * 60 * 60);
             return true;
         }
         catch (\Exception $ex) {

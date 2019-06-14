@@ -19,15 +19,14 @@ return [
     ],
     'components' => [
         'user' => [
-            'class' => 'common\components\User',
-            'identityClass' => 'common\models\User',
-            'enableAutoLogin' => false,
-            'enableSession' => true,
+            'class' => 'yii\web\User',
+            'identityClass' => 'common\models\CenterRegistration',
+            'enableAutoLogin' => false, 
             'loginUrl' => ['auth/login'],
-            'identityCookie' => ['name' => 'NIOSUSERSID']
+            'identityCookie' => ['name' => 'NIOSSTUDENTSID'],
         ],
         'errorHandler' => [
-            'errorAction' => 'error/error',
+            'errorAction' => 'app/error',
         ],
         'defaultRoute' => 'home/index',
         'urlManager' => [
