@@ -208,7 +208,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
             <?=
             $form->field($model, 'exam_from_date')->textInput([
                 'class' => 'c9n-ippt from__date',
-                'placeholder' => 'From Date',
+                'placeholder' => 'Exam From Date',
                 'autocomplete' => 'off'
             ])->label(FALSE);
             ?>
@@ -217,10 +217,55 @@ $form = \yii\bootstrap\ActiveForm::begin([
             <?=
             $form->field($model, 'exam_to_date')->textInput([
                 'class' => 'c9n-ippt from__date',
-                'placeholder' => 'To Date',
+                'placeholder' => 'Exam To Date',
                 'autocomplete' => 'off'
             ])->label(FALSE);
             ?>
+        </li>
+         <li>
+            <?=
+            $form->field($model, 'application_from_date')->textInput([
+                'class' => 'c9n-ippt from__date',
+                'placeholder' => 'Application From Date',
+                'autocomplete' => 'off'
+            ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'application_to_date')->textInput([
+                'class' => 'c9n-ippt from__date',
+                'placeholder' => 'Application To Date',
+                'autocomplete' => 'off'
+            ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+                <?=
+                        $form->field($model, 'exam_year', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(\common\models\AcademicYear::getAcademicYearDropdown([
+                                'disallowStatus' => true,
+//                                'forceCache' => TRUE,
+//                                'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY,
+                                'isAllowFilter' => 1])
+                                , ['class' => 'chzn-select', 'prompt' => 'Exam Year']
+                        )->label(FALSE);
+                ?>
+        </li>
+        <li>
+                <?=
+                        $form->field($model, 'exam_month', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList([
+                            common\models\PublicExamAttendance::APRIL_EXAM => 'April',
+                            common\models\PublicExamAttendance::OCTOBER_EXAM => 'October',
+                                ]
+                                , ['class' => 'chzn-select', 'prompt' => 'Exam Month']
+                        )->label(FALSE);
+                ?>
         </li>
          <?php
             $list = [];
