@@ -92,8 +92,7 @@ class StudentController extends \backend\controllers\AdminController
             $model->recheckFeePaid = $this->recheckFeePaid;
             
             $requestParams = \Yii::$app->request->queryParams;
-            $params = $requestParams;
-            if (!array_filter($params['StudentSearch'])) {
+            if (empty($requestParams['StudentSearch'])) {
                 $academicYearModel = \common\models\AcademicYear::findOngoingAcademicYear();
                 if (!empty($academicYearModel)) {
                     $requestParams['StudentSearch']['academic_year_code'] =  $academicYearModel['code'];
