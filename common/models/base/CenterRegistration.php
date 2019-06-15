@@ -70,6 +70,7 @@ use Yii;
  * @property string $ifsc_code
  * @property int $is_email_verified
  * @property int $is_mobile_verified
+ * @property int $pay_status
  * @property int $is_active
  * @property int $is_deleted
  * @property int $created_by
@@ -102,7 +103,7 @@ class CenterRegistration extends \yii\db\ActiveRecord
         return [
             [['guid', 'center_type', 'country_code', 'state_code', 'district_code', 'name'], 'required'],
             [['center_type'], 'string'],
-            [['academic_year', 'category', 'regional_center_code', 'country_code', 'state_code', 'district_code', 'phone_no', 'std_code', 'mobile_no', 'is_science', 'seat_type', 'gender', 'is_disabled', 'special_category', 'command_id', 'school_level', 'pgt_tch', 'tgt_tch', 'sec_boys', 'srsec_boys', 'sec_girls', 'srsec_girls', 'classroom', 'hall', 'computers', 'is_library', 'library_book', 'registration_year', 'registration_period', 'affiliation_board_code', 'affiliation_year', 'affiliation_level', 'affiliation_type', 'affiliation_period', 'is_email_verified', 'is_mobile_verified', 'is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
+            [['academic_year', 'category', 'regional_center_code', 'country_code', 'state_code', 'district_code', 'phone_no', 'std_code', 'mobile_no', 'is_science', 'seat_type', 'gender', 'is_disabled', 'special_category', 'command_id', 'school_level', 'pgt_tch', 'tgt_tch', 'sec_boys', 'srsec_boys', 'sec_girls', 'srsec_girls', 'classroom', 'hall', 'computers', 'is_library', 'library_book', 'registration_year', 'registration_period', 'affiliation_board_code', 'affiliation_year', 'affiliation_level', 'affiliation_type', 'affiliation_period', 'is_email_verified', 'is_mobile_verified', 'pay_status', 'is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
             [['guid'], 'string', 'max' => 40],
             [['auth_key'], 'string', 'max' => 32],
             [['api_auth_token', 'password_hash', 'password_reset_token', 'address1', 'address2', 'address3', 'management_address', 'bank_account_holder_name', 'bank_name', 'bank_account_number', 'ifsc_code'], 'string', 'max' => 255],
@@ -188,6 +189,7 @@ class CenterRegistration extends \yii\db\ActiveRecord
             'ifsc_code' => 'Ifsc Code',
             'is_email_verified' => 'Is Email Verified',
             'is_mobile_verified' => 'Is Mobile Verified',
+            'pay_status' => 'Pay Status',
             'is_active' => 'Is Active',
             'is_deleted' => 'Is Deleted',
             'created_by' => 'Created By',

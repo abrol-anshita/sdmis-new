@@ -746,5 +746,63 @@ class EmailComponent extends \yii\base\Component
         
         return $this->__sendEmail($emailParams);
     }
+    
+    /**
+     * AI-Registration
+     * @param type $centerRegistrationId
+     * @param type $password
+     * @return boolean
+     */
+    public function sendAiRegistrationSuccessEmail($centerRegistrationId)
+    {
+        $centerRegistrationModel = $this->findCenterRegistrationModel($centerRegistrationId);
+        if ($centerRegistrationModel === FALSE) {
+            return FALSE;
+        }
+        
+        $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
+                    'service' => \common\models\MessageTemplate::SERVICE_LOGIN_DETAIL
+        ]);
+        
+        if ($templateModel === FALSE) {
+            return FALSE;
+        }
+        
+        $templateParams = [
+            'name' => $centerRegistrationModel->principal_name,
+            'username' => $centerRegistrationModel->email,
+            'password' => $centerRegistrationModel->mobile_no,
+            'staticPath' => Yii::$app->params['staticHttpPath'],
+            'siteUrl' => \yii\helpers\Url::base(TRUE),
+            'content' => $templateModel['template']
+        ];
+        $emailParams = [
+            'fromName' => 'NIOS TEAM',
+            'fromEmail' => 'admin@nios.ac.in',
+            'toName' => $centerRegistrationModel->principal_name,
+            'toEmail' => $centerRegistrationModel->email,
+            'template' => !empty($templateModel['template']) ? Yii::$app->template->GenerateTemplate($templateParams) : Yii::$app->template->LoginDetailsMail($centerRegistrationModel->principal_name, $centerRegistrationModel->email, $centerRegistrationModel->mobile_no),
+            'subject' => 'Login Details'
+        ];
+        return $this->__sendEmail($emailParams);
+    }
+    
+    /**
+     * get modal
+     * @param type $centerRegistrationId
+     * @return boolean
+     */
+    private function findCenterRegistrationModel($centerRegistrationId)
+    {
+        if (empty($centerRegistrationId)) {
+            return FALSE;
+        }
 
+        $centerRegistrationModel = \common\models\CenterRegistration::findById($centerRegistrationId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        if ($centerRegistrationModel == NULL) {
+            return FALSE;
+        }
+
+        return $centerRegistrationModel;
+    }
 }

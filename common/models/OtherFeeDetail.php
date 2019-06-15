@@ -11,6 +11,7 @@ class OtherFeeDetail extends BaseOtherFeeDetail
     const APPLICATION_FORM_FEE = 2;
     
     const STUDY_CENTER_RENEWAL_FEES = 15000;
+    const ACCREDITATION_REGISTRATION_FEES = 20000;
     const ONLINE_FEES = 50;
     
    /**

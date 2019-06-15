@@ -49,6 +49,10 @@ class CenterRegistrationActivity extends BaseCenterRegistrationActivity
         if (isset($params['centerRegistrationId'])) {
             $modelAQ->andWhere($tableName.'.center_registration_id =:centerRegistrationId', [':centerRegistrationId' => $params['centerRegistrationId']]);
         }
+        
+        if (isset($params['applicationStatus'])) {
+            $modelAQ->andWhere($tableName.'.application_status =:applicationStatus', [':applicationStatus' => $params['applicationStatus']]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -58,4 +62,53 @@ class CenterRegistrationActivity extends BaseCenterRegistrationActivity
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['centerRegistrationId' => $centerRegistrationId], $params));
     }
     
+    public static function findByApplicationStatus($applicationStatus, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['applicationStatus' => $applicationStatus], $params));
+    }
+    
+    /**
+     * get status
+     * @param type $applicationStatus
+     * @return string
+     */
+    public static function getApplicationStatusByRegistrationId($centerRegistrationId)
+    {
+        $data = self::findByCenterRegistrationId($centerRegistrationId, [
+            'orderBy' => ['created_on' => SORT_DESC]
+        ]);
+        if(!empty($data)){
+            return $data['application_status'];
+        }
+        return '';
+    }
+    
+    /**
+     * status drop-down
+     * @return type
+     */
+    public static function getStatusDropdown()
+    {
+        return [
+            self::APPLICATION_STATUS_APPROVED => 'Approved',
+            self::APPLICATION_STATUS_VERIFIED => 'Verified',
+            self::APPLICATION_STATUS_PENDING => 'Pending',
+            self::APPLICATION_STATUS_REJECTED => 'Rejected',
+            self::APPLICATION_STATUS_DOC_REQUIRED => 'Document Required',
+        ];
+    }
+    
+    /**
+     * get application-status
+     * @param type $getStatusDropdown
+     * @return string
+     */
+    public static function getApplicationStatusName($getStatusDropdown)
+    {
+        $data = self::getStatusDropdown();
+        if(isset($data[$getStatusDropdown])){
+            return $data[$getStatusDropdown];
+        }
+        return '';
+    }
 }

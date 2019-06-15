@@ -12,8 +12,8 @@ use yii\bootstrap\ActiveForm;
  */
 class HomeController extends \yii\web\Controller
 {
-
-    protected $adminLayout = FALSE;
+    private $centerRegistrationId = 0;
+    private $_centerRegistrationModel = NULL;
 
     /**
      * {@inheritdoc}
@@ -33,9 +33,28 @@ class HomeController extends \yii\web\Controller
         ];
     }
     
+    public function beforeAction($action)
+    {
+        $parentAction = parent::beforeAction($action);
+        if (!Yii::$app->user->isGuest) {
+            $this->centerRegistrationId = Yii::$app->user->identity->id;
+            $this->_centerRegistrationModel = Yii::$app->user->identity;
+        }
+        return $parentAction;
+    }
+    
     public function actionIndex()
     {
         return $this->render('index');
+    }
+    
+    public function actionDashboard()
+    {
+        if (Yii::$app->user->isGuest) {
+            return $this->goHome();
+        }
+        
+        return $this->render('dashboard');
     }
     
     public function actionAccreditationForm()
@@ -46,28 +65,38 @@ class HomeController extends \yii\web\Controller
         ]);
     }
     
-    public function actionGetDistrict()
+    public function actionPaymentHistory()
     {
-        if (Yii::$app->request->isAjax) {
-            $state = Yii::$app->request->post()['state'];
-            if (empty($state)) {
-                throw new \components\exceptions\AppException('state not found');
-            }
-            $params = [
-                'stateCode' => $state
-            ];
-            $districts = \common\models\location\District::getDistrictDropdown($params);
-            $str = '';
-            if (!empty($districts)) {
-                $str .= "<option value=''>Select District</option>";
-                foreach ($districts as $key => $district) {
-                    $str .= "<option value='" . $key . "'>" . $district . "</option>";
-                }
-            }
-            else {
-                $str .= "<option value=''>Select District</option>";
-            }
+        $paymentDetails = \common\models\OtherTransaction::getAllSuccessfulTransaction($this->_centerRegistrationModel->id);
+        return $this->render('payment-history', [
+                    'paymentDetails' => $paymentDetails,
+                    'centerRegistrationModel' => $this->_centerRegistrationModel
+        ]);
+    }
+    
+    public function actionPaymentReceipt($transactionId)
+    {
+        $transactionId = Yii::$app->security->validateData($transactionId, Yii::$app->params['hashKey']);
+        if (!$transactionId) {
+            throw new \components\exceptions\AppException('Invalid payment details');
         }
-        return $str;
+
+        $paymentDetails = \common\models\OtherTransaction::findById($transactionId, [
+            'selectCols' => ['other_transaction.*', 'other_fee.module'],
+            'joinOtherFee' => 'leftJoin'
+        ]);
+        if(empty($paymentDetails)){
+            throw new \components\exceptions\AppException('No paid data found !!');
+        }
+        $responseMode = json_decode($paymentDetails['response'], true);
+        if(!empty($responseMode['mode'])){
+            $paymentDetails['payment_mode'] = \common\models\OtherTransaction::getPaymentModeName($responseMode['mode']);
+        }else{
+            $paymentDetails['payment_mode'] = $paymentDetails['type'];
+        }
+        return $this->renderPartial('payment-receipt', [
+            'paymentDetails' => $paymentDetails,
+            'centerRegistrationModel' => $this->_centerRegistrationModel
+        ]);
     }
 }
