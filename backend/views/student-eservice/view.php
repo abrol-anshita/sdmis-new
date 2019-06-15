@@ -87,6 +87,9 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
             
             <div class="clearfix"></div>
             <?= $this->render('partials/_eservice-additional-details', ['model' => $model]) ?>
+            <?php if($model->eservice_id == common\models\Eservice::STUDY_CENTER_CHANGE): ?>
+             <?= $this->render('partials/_study-center-details', ['model' => $model]) ?>
+            <?php endif; ?>
             <?= $this->render('partials/_eservice-details', ['model' => $model]) ?>
             <?= $this->render('partials/_student-details', ['model' => $model]) ?>
             <?= $this->render('partials/_toc-details', ['model' => $model]) ?>
