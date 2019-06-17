@@ -81,5 +81,23 @@ class AuthController extends AppController
         \Yii::$app->user->logout();
         return $this->goHome();
     }
+    
+    public function actionChangePassword()
+    {
+        $model = new \ai\models\form\ChangePasswordForm();
+        if (Yii::$app->request->isPost) {
+            $model->load(Yii::$app->request->post());
+            if ($model->validate() && $model->resetPassword()) {
+                Yii::$app->session->setFlash('success', 'Your Password has been changed successfully.');
+                return $this->redirect(['/home/dashboard']);
+            }
+            else {
+                Yii::$app->session->setFlash('error', \yii\helpers\Html::errorSummary($model, ['header' => '']));
+            }
+        }
+        return $this->render('_change-password', [
+                    'model' => $model,
+        ]);
+    }
 
 }

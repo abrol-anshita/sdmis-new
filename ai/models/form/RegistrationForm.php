@@ -306,8 +306,7 @@ class RegistrationForm extends \yii\base\Model
             
             $transaction->commit();
             Yii::$app->email->sendAiRegistrationSuccessEmail($centerRegistrationId);
-            //return Yii::$app->student->login($student, 3600 * 60 * 60);
-            return true;
+            return Yii::$app->user->login($model, 3600 * 60 * 60);
         }
         catch (\Exception $ex) {
             $transaction->rollBack();
