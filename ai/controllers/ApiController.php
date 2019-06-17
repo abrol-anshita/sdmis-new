@@ -117,7 +117,7 @@ class ApiController extends AppController
         }
 
         try {
-            //$sendOtp = $this->generateAndSendOtp($postData);
+            $sendOtp = $this->generateAndSendOtp($postData);
         }
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException("While sending email or otp raise error.");
@@ -126,8 +126,8 @@ class ApiController extends AppController
         return \components\Helper::outputJsonResponse([
                     'status' => 1,
                     'modal' => $this->renderAjax('_otp_modal'),
-                    'emailOtpId' => 5,
-                    'mobileOtpId' => 6,
+                    'emailOtpId' => $sendOtp['emailOtpId'],
+                    'mobileOtpId' => $sendOtp['mobileOtpId'],
                     'message' => 'Otp Send successfully to Email: ' . $postData['email'] . ' and Mobile: ' . $postData['mobile']
         ]);
     }

@@ -27,7 +27,7 @@ class RegistrationController extends AppController
                 ]
             ],
             'access' => [
-                'class' => \components\behaviors\AccessControl::className(),
+                'class' => \yii\filters\AccessControl::className(),
                 'only' => ['accreditation-form', 'review'],
                 'rules' => [
                     [
@@ -61,7 +61,7 @@ class RegistrationController extends AppController
             $model->load(Yii::$app->request->post());
             if ($model->validate() && $model->save()) {
                 $this->setSuccessMessage('Registration Successfully! Login details sent to your registered email.');
-                return $this->redirect(['accreditation-form']);
+                return $this->redirect(['review']);
             }
             $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
         }
