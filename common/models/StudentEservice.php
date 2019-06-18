@@ -178,9 +178,9 @@ class StudentEservice extends BaseStudentEservice
                             self::autoApproveEservices($studentId, $temp);
                         }
                         
-                        if($eserviceId == Eservice::STUDY_CENTER_CHANGE){
-                            self::allocateStudyCenter($val, $studentId);
-                        }
+//                        if($eserviceId == Eservice::STUDY_CENTER_CHANGE){
+//                            self::allocateStudyCenter($val, $studentId);
+//                        }
                         self::sendReceiptEmail($studentEserviceId, $eserviceId);
                     }
                 }
