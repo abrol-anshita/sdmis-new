@@ -28,7 +28,7 @@ class RegistrationController extends AppController
             ],
             'access' => [
                 'class' => \yii\filters\AccessControl::className(),
-                'only' => ['accreditation-form', 'review'],
+                'only' => ['accreditation-form', 'review', 'payment'],
                 'rules' => [
                     [
                         'actions' => ['accreditation-form'],
@@ -36,7 +36,7 @@ class RegistrationController extends AppController
                         'roles' => ['?'],
                     ],
                     [
-                        'actions' => ['accreditation-form', 'review'],
+                        'actions' => ['accreditation-form', 'review', 'payment'],
                         'allow' => true,
                         'roles' => ['@'],
                     ],
@@ -57,14 +57,16 @@ class RegistrationController extends AppController
         $model = new \ai\models\form\RegistrationForm;
         
         $model->center_type = CenterRegistration::CENTER_TYPE_STUDY;
+        $model->pay_status = CenterRegistration::PAY_STATUS_PAID;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             if ($model->validate() && $model->save()) {
                 $this->setSuccessMessage('Registration Successfully! Login details sent to your registered email.');
-                return $this->redirect(['review']);
+                return $this->redirect(['payment']);
             }
             $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
         }
+        
         return $this->render('accreditation-form', [
             'model' => $model
         ]);
@@ -72,10 +74,37 @@ class RegistrationController extends AppController
     
     public function actionReview()
     {
+        $model = new \ai\models\form\RegistrationForm;
+        $model->loadDetails();
+        
+        if (Yii::$app->request->isPost) {
+            
+            $post = Yii::$app->request->post();
+            unset($post['RegistrationForm']['email']);
+            unset($post['RegistrationForm']['mobile_no']);
+            unset($post['RegistrationForm']['email_verified']);
+            unset($post['RegistrationForm']['mobile_verified']);
+            
+            $model->load($post);
+            
+            if ($model->validate() && $model->save()) {
+                $this->setSuccessMessage('Details update successfully!');
+                return $this->redirect(['payment']);
+            }
+            $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
+        }
+        
+        return $this->render('review', [
+            'model' => $model
+        ]);
+    }
+    
+    public function actionPayment()
+    {
         $model = CenterRegistration::findById(Yii::$app->user->identity->id, [
            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-        return $this->render('review', [
+        return $this->render('payment', [
             'model' => $model
         ]);
     }

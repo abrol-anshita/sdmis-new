@@ -46,7 +46,7 @@ $this->title = "Dashboard";
                                                     <?php if(Yii::$app->user->identity->pay_status == common\models\CenterRegistration::PAY_STATUS_PAID): ?>
                                                         <strong>Status : Paid</strong>
                                                     <?php else: ?>
-                                                        <a href="<?= Url::toRoute(['/registration/review'])?>">
+                                                        <a href="<?= Url::toRoute(['/registration/payment'])?>">
                                                             <strong>Status : <span class="new--highlighterV2">Payment Pending</span></strong>
                                                         </a>
                                                     <?php endif; ?>
