@@ -40,7 +40,7 @@ class StudentRecheckSubject extends \yii\db\ActiveRecord
         return [
             [['student_id', 'subject_code'], 'required'],
             [['student_id', 'academic_year_code', 'block_code', 'subject_code', 'exam_type', 'type', 'created_on', 'modified_on'], 'integer'],
-            [['student_id', 'subject_code'], 'unique', 'targetAttribute' => ['student_id', 'subject_code']],
+            [['student_id', 'subject_code', 'academic_year_code', 'block_code'], 'unique', 'targetAttribute' => ['student_id', 'subject_code', 'academic_year_code', 'block_code']],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
             [['block_code'], 'exist', 'skipOnError' => true, 'targetClass' => Block::className(), 'targetAttribute' => ['block_code' => 'code']],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
