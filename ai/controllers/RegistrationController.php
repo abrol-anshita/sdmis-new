@@ -57,7 +57,7 @@ class RegistrationController extends AppController
         $model = new \ai\models\form\RegistrationForm;
         
         $model->center_type = CenterRegistration::CENTER_TYPE_STUDY;
-        $model->pay_status = CenterRegistration::PAY_STATUS_PAID;
+        $model->pay_status = CenterRegistration::PAY_STATUS_UNPAID;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             if ($model->validate() && $model->save()) {
