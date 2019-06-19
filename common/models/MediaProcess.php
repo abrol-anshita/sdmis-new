@@ -129,7 +129,7 @@ class MediaProcess extends BaseMediaProcess
             'version' => 'latest'
         ));
 
-        $destinationBucket = "sdmis-final-photo";
+        $destinationBucket = "nios-existing-students";
 
         foreach ($mediaResults as $mediaId) {
 
@@ -147,7 +147,7 @@ class MediaProcess extends BaseMediaProcess
                 $course = preg_replace('/\s+/', '', $mediaProcessModel->courseCode->name);
                 $type = $mediaProcessModel->type;
 
-                $destinationPath = $academicYear . "/" . $stream . "/" . $block . "/" . $course . "/" . $type . "/" . $enrollment . '.jpg';
+                $destinationPath = 'Test/'.$academicYear . "/" . $stream . "/" . $block . "/" . $course . "/" . $type . "/" . $enrollment . '.jpg';
 
                 $s3Results = $s3Client->copyObject([
                     'Bucket' => $destinationBucket,
