@@ -3,6 +3,8 @@
 namespace ai\controllers;
 
 use Yii;
+use yii\base\InvalidParamException;
+use yii\web\BadRequestHttpException;
 
 /**
  * Description of AuthController
@@ -80,6 +82,55 @@ class AuthController extends AppController
     {
         \Yii::$app->user->logout();
         return $this->goHome();
+    }
+    
+    /**
+     * Requests password reset.
+     *
+     * @return mixed
+     */
+    public function actionRequestPasswordReset()
+    {
+        $model = new \ai\models\form\PasswordResetRequestForm();
+        if ($model->load(Yii::$app->request->post()) && $model->validate()) {
+            if ($model->sendEmail()) {
+                Yii::$app->session->setFlash('success', 'Check your email for further instructions.');
+            }
+            else {
+                Yii::$app->session->setFlash('error', 'Sorry, we are unable to reset password for the provided email address.');
+            }
+            return $this->redirect('/auth/request-password-reset');
+        }
+
+        return $this->render('requestPasswordResetToken', [
+                    'model' => $model,
+        ]);
+    }
+
+    /**
+     * Resets password.
+     *
+     * @param string $token
+     * @return mixed
+     * @throws BadRequestHttpException
+     */
+    public function actionResetPassword($token)
+    {
+        try {
+            $model = new \ai\models\form\ResetPasswordForm($token);
+        }
+        catch (InvalidParamException $e) {
+            throw new BadRequestHttpException($e->getMessage());
+        }
+
+        if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->resetPassword()) {
+            Yii::$app->session->setFlash('success', 'Your Password has been updated successfully.');
+            return $this->redirect(['login']);
+        }
+
+        return $this->render('resetPassword', [
+                    'model' => $model,
+        ]);
     }
     
     public function actionChangePassword()

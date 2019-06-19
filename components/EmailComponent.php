@@ -805,4 +805,43 @@ class EmailComponent extends \yii\base\Component
 
         return $centerRegistrationModel;
     }
+    
+    /**
+     * centerRegistrationResetPasswordEmail
+     * @param type $centerRegistrationId
+     * @return boolean
+     */
+    public function centerRegistrationResetPasswordEmail($centerRegistrationId)
+    {
+        $centerRegistrationModel = $this->findCenterRegistrationModel($centerRegistrationId);
+        if ($centerRegistrationModel === FALSE) {
+            return FALSE;
+        }
+
+        $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
+                    'service' => MessageTemplate::SERVICE_RESET_PASSWORD
+        ]);
+
+        if ($templateModel === NULL) {
+            return FALSE;
+        }
+
+        $resetPasswordLink = Yii::$app->urlManager->createAbsoluteUrl(['/auth/reset-password', 'token' => $centerRegistrationModel->password_reset_token]);
+        $templateParams = [
+            'name' => $centerRegistrationModel->principal_name,
+            'staticPath' => $this->staticPath,
+            'content' => $templateModel['template'],
+            'resetLink' => $resetPasswordLink
+        ];
+
+        $emailParams = [
+            'toName' => $centerRegistrationModel->principal_name,
+            'toEmail' => $centerRegistrationModel->email,
+            'template' => $this->_buildTemplate($templateParams),
+            'subject' => $templateModel['title'],
+            'bccEmail' => $templateModel['bcc_email']
+        ];
+
+        return $this->__sendEmail($emailParams);
+    }
 }
