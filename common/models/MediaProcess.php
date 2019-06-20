@@ -146,8 +146,14 @@ class MediaProcess extends BaseMediaProcess
                 $block = preg_replace('/\s+/', '', $mediaProcessModel->blockCode->name);
                 $course = preg_replace('/\s+/', '', $mediaProcessModel->courseCode->name);
                 $type = $mediaProcessModel->type;
-
-                $destinationPath = 'Test/'.$academicYear . "/" . $stream . "/" . $block . "/" . $course . "/" . $type . "/" . $enrollment . '.jpg';
+                $lot = $mediaProcessModel->lot;
+                
+                $destinationPath = '';
+                if(!empty($lot)) {
+                    $destinationPath .=$lot.'/';
+                }
+                
+                $destinationPath .= $academicYear . "/" . $stream . "/" . $block . "/" . $course . "/" . $type . "/" . $enrollment . '.jpg';
 
                 $s3Results = $s3Client->copyObject([
                     'Bucket' => $destinationBucket,
