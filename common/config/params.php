@@ -209,5 +209,6 @@ return [
             '12Format' => '6:00 PM',
             '24Format' => '18:00'
         ],
-    ]
+    ],
+    'apiAuthToken' => 'YgTZdmIXJWuDU22utPNMxm68yhHyuHla'
 ];
