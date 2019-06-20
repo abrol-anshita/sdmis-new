@@ -93,14 +93,16 @@ class RegionalController extends \backend\controllers\AdminController
     public function actionPublicExamCenter() {
         
         if (!Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasAdminRole() 
-                && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasRcExaminationRole() && !Yii::$app->user->hasMakerRole()) {
+                && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasRcExaminationRole() && !Yii::$app->user->hasMakerRole()
+                && !Yii::$app->user->hasAllRcExaminationRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
         $searchModel = new \common\models\search\PublicExamCenterSearch;
         
         if (!Yii::$app->user->hasAdminRole() 
-                && !Yii::$app->user->hasSubAdminRole()) {
+                && !Yii::$app->user->hasSubAdminRole()
+                && !Yii::$app->user->hasAllRcExaminationRole()) {
             $searchModel->regional_code = $this->regionalCenterCode;
         }
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);

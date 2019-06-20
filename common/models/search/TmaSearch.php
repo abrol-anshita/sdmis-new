@@ -108,8 +108,7 @@ class TmaSearch extends StudentSubject
             ->andFilterWhere(['student.academic_year_code' => $this->academic_year_code])
             ->andFilterWhere(['student.block_code' => $this->block_code])
             ->andFilterWhere(['student_subject.subject_code'=> $this->subject_code])
-            ->andFilterWhere(['student_subject.tma_status'=> $this->tma_status])
-            ;
+            ->andFilterWhere(['student_subject.tma_status'=> $this->tma_status]);
         
         if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
             if (!empty($this->regional_code)) {
@@ -126,6 +125,11 @@ class TmaSearch extends StudentSubject
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE]]);
         }
         
+        if ( Yii::$app->user->hasAllRcExaminationRole()) {
+            $query->andWhere('student.regional_code IS NOT NULL');
+            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE]]);
+        }
+        
         if (Yii::$app->user->hasStudyCenterRole()) {
             $query->andWhere('student.study_center_id =:studyCenterId AND student.study_center_id IS NOT NULL', [':studyCenterId' => $this->study_center_id]);
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE]]);
@@ -134,7 +138,7 @@ class TmaSearch extends StudentSubject
         if($dataArr) {
             return $query->asArray()->all();
         }
-      // echo $query->createCommand()->rawSql;exit;
+       //echo $query->createCommand()->rawSql;exit;
         return $dataProvider;
     }
 }

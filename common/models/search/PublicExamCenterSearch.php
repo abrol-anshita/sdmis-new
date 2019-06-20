@@ -50,6 +50,10 @@ class PublicExamCenterSearch extends PublicExamCenter
 
         $this->load($params);
         
+        if ( Yii::$app->user->hasAllRcExaminationRole()) {
+            $query->andWhere('regional_code IS NOT NULL');
+        }
+        
         $query->andFilterWhere([
             'regional_code' => $this->regional_code,
             'code' => $this->code

@@ -92,6 +92,7 @@ RegistrationController.CreateUpdate = (function ($) {
         getDistrict();
         getSendOtp();
         locateStudyCenter();
+        RegistrationController.noOfStudents();
         
         $('#registrationform-special_category').on('change', function () {
             var data = $(this).val();

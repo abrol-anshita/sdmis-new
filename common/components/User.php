@@ -173,5 +173,10 @@ class User extends \yii\web\User
     {
         return ($this->getIdentity()->role_id == Role::ROLE_STUDENT_ESERVICE_APPROVER) ? TRUE : FALSE;
     }
+    
+    public function hasAllRcExaminationRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_ALL_RC_EXAMINATION) ? TRUE : FALSE;
+    }
 
 }
