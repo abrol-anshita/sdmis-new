@@ -500,7 +500,7 @@ class PublicExamSearch extends \yii\base\Model {
                 )
                 ->innerJoin('subject', 'student_subject.subject_code = subject.code')
                 ->where('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_PAID])
-                ->andWhere('student_subject.is_tma = :isTma', [':isTma' => StudentSubject::IS_TMA_YES])
+                ->andWhere('student_subject.is_tma = :isTma', [':isTma' => \common\models\StudentSubject::IS_TMA_YES])
                 ->andWhere(['IN', 'application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]])
                 ->orderBy(['student.regional_code' => SORT_ASC, 'student.course_code' => SORT_ASC]);
         $this->load($params);

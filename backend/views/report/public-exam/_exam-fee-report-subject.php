@@ -24,6 +24,7 @@ $this->title = 'Exam Fee Report Subject Wise';
                                 <?=
                                 $this->render('partials/_search-form.php', [
                                     'model' => $model,
+                                    'target' => 'exam-fee-subject-wise',
                                     'isExamFee' => true,
                                     'isPractical' => true,
                                     'subjectExport' => true

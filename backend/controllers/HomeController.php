@@ -79,6 +79,10 @@ class HomeController extends AdminController
             $params['streamCode'] = \common\models\Stream::STREAM_1CODE;
             $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
         }
+        
+        if (Yii::$app->user->hasAllRcExaminationRole()) {
+            $params['isNotNullRegional'] = TRUE;
+        }
 
         $totalStudents = \common\models\Student::getTotalStudents($params);
 
