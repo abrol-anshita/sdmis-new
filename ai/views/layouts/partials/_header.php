@@ -24,10 +24,6 @@ use yii\helpers\Url;
                         </div>
                         <div class="header__main__rs__login <?= !Yii::$app->user->isGuest ? 'loggedIn' : '' ?>"> 
                             <?php if (Yii::$app->user->isGuest) { ?>
-                            <a href="/registration/accreditation-form" target="_blank" class="user-info">
-                                <span class="icon fa fa-user"></span>
-                                <div class="title">Registration Form</div>
-                            </a>
                             <a href="/auth/login" target="_blank" class="user-info">
                                 <span class="icon fa fa-user"></span>
                                 <div class="title">AI / Official Login</div>

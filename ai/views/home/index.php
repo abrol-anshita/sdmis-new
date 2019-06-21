@@ -1,5 +1,8 @@
 <?php
 $this->title = 'Accreditation System';
+
+use yii\helpers\Url;
+use common\models\CenterRegistration;
 ?>
 <div class="page-bodySection">
     <div class="student-dashboard">
@@ -118,32 +121,32 @@ $this->title = 'Accreditation System';
                                                                 <h4>Apply Online for Accreditation</h4>
                                                                 <ul>
                                                                     <li class="clr-1">
-                                                                        <a href="javascript:;">
+                                                                        <a href="<?= Url::toRoute([$registrationUrl, 'category' => CenterRegistration::CATEGORY_ACADEMIC, 'type' => CenterRegistration::TYPE_IS_GENERAL]) ?>">
                                                                             General School
                                                                         </a>
                                                                     </li>
                                                                     <li class="clr-2">
-                                                                        <a href="javascript:;">
+                                                                        <a href="<?= Url::toRoute([$registrationUrl, 'category' => CenterRegistration::CATEGORY_ACADEMIC, 'type' => CenterRegistration::TYPE_IS_SAIED]) ?>">
                                                                             SAIED Institution
                                                                         </a>
                                                                     </li>
                                                                     <li class="clr-3">
-                                                                        <a href="javascript:;">
+                                                                        <a href="<?= Url::toRoute([$registrationUrl, 'category' => CenterRegistration::CATEGORY_ACADEMIC, 'type' => CenterRegistration::TYPE_IS_JAIL]) ?>">
                                                                             Jail
                                                                         </a>
                                                                     </li>
                                                                     <li class="clr-4">
-                                                                        <a href="javascript:;">
+                                                                        <a href="<?= Url::toRoute([$registrationUrl, 'category' => CenterRegistration::CATEGORY_ACADEMIC, 'type' => CenterRegistration::TYPE_IS_NEPIA]) ?>">
                                                                             NEPIA
                                                                         </a>
                                                                     </li>
                                                                     <li class="clr-5">
-                                                                        <a href="javascript:;">
+                                                                        <a href="<?= Url::toRoute([$registrationUrl, 'category' => CenterRegistration::CATEGORY_ACADEMIC, 'type' => CenterRegistration::TYPE_IS_SPQEM]) ?>">
                                                                             ITI
                                                                         </a>
                                                                     </li>
                                                                     <li class="clr-6">
-                                                                        <a href="javascript:;">
+                                                                        <a href="<?= Url::toRoute([$registrationUrl, 'category' => CenterRegistration::CATEGORY_ACADEMIC, 'type' => CenterRegistration::TYPE_IS_MINORITY]) ?>">
                                                                             BHARATIYA GYAN PARAMPARA
                                                                         </a>
                                                                     </li>
@@ -196,15 +199,15 @@ $this->title = 'Accreditation System';
                                                                 <h4>Apply Online for Accreditation</h4>
                                                                 <ul>
                                                                     <li class="clr-1">
-                                                                        <a href="javascript:;">
+                                                                        <a href="<?= Url::toRoute([$registrationUrl, 'category' => CenterRegistration::CATEGORY_VOCATIONAL, 'type' => CenterRegistration::TYPE_IS_GENERAL]) ?>">
                                                                             General Institution
                                                                         </a>
                                                                     </li>
                                                                     <li class="clr-2">
-                                                                        <a href="javascript:;">
+                                                                        <a href="<?= Url::toRoute([$registrationUrl, 'category' => CenterRegistration::CATEGORY_VOCATIONAL, 'type' => CenterRegistration::TYPE_IS_MINORITY]) ?>">
                                                                             Minority Institution
                                                                         </a>
-                                                                    </li>S
+                                                                    </li>
                                                                 </ul>
                                                             </div>
                                                         </div>
@@ -253,12 +256,12 @@ $this->title = 'Accreditation System';
                                                                 <h4>Apply Online for Accreditation</h4>
                                                                 <ul>
                                                                     <li class="clr-1">
-                                                                        <a href="javascript:;">
+                                                                        <a href="<?= Url::toRoute([$registrationUrl, 'category' => CenterRegistration::CATEGORY_OBE, 'type' => CenterRegistration::TYPE_IS_GENERAL]) ?>">
                                                                             General Institution
                                                                         </a>
                                                                     </li>
                                                                     <li class="clr-2">
-                                                                        <a href="javascript:;">
+                                                                        <a href="<?= Url::toRoute([$registrationUrl, 'category' => CenterRegistration::CATEGORY_OBE, 'type' => CenterRegistration::TYPE_IS_MINORITY]) ?>">
                                                                             Minority Institution
                                                                         </a>
                                                                     </li>

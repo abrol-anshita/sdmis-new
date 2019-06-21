@@ -45,7 +45,9 @@ class HomeController extends \yii\web\Controller
     
     public function actionIndex()
     {
-        return $this->render('index');
+        return $this->render('index',[
+            'registrationUrl' => '/registration/accreditation-form'
+        ]);
     }
     
     public function actionDashboard()
