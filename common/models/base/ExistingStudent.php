@@ -25,8 +25,8 @@ use Yii;
  * @property string $ADD4
  * @property string $DISTT
  * @property string $STATE
- * @property string $DTCODE
- * @property string $STCODE
+ * @property int $DTCODE
+ * @property int $STCODE
  * @property double $PIN
  * @property string $E_MAIL
  * @property string $BDATE
@@ -128,23 +128,24 @@ class ExistingStudent extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
+            [['DTCODE', 'STCODE'], 'integer'],
             [['PIN', 'SEX', 'CATEGORY_A', 'CATEGORY_B', 'CATEGORY_C', 'ORPHAN', 'BACK_CLASS', 'COURSE', 'MEDIUM', 'M_TONGUE', 'NATIONAL', 'RELIGION', 'EDU_QUA', 'EDU_QUA_F', 'EDU_QUA_M', 'CTY_VILL', 'GEO_GRA', 'EMP', 'EXTRA_CU', 'INCOME', 'YR_PASS_X', 'ADM_FEE', 'LATE_FEE', 'TOC_FEE', 'TOT_FEE'], 'number'],
             [['BDATE', 'DRAFT_DATE', 'CONF_DATE'], 'safe'],
             [['REGION', 'BOARD_TOC'], 'string', 'max' => 5],
-            [['AADHAAR', 'FNAME', 'MNAME', 'GNAME', 'ADD1', 'ADD2', 'ADD3', 'ADD4', 'DISTT', 'STATE'], 'string', 'max' => 30],
+            [['AADHAAR', 'FNAME', 'MNAME', 'GNAME', 'ADD1', 'ADD2', 'ADD3', 'ADD4', 'STATE'], 'string', 'max' => 30],
             [['AI_NO1', 'AI_NO2', 'AI_NO3', 'AINO_N', 'ExamValidUpto', 'ODESValidUpto', 'PREX'], 'string', 'max' => 6],
             [['ENROL'], 'string', 'max' => 11],
             [['ENROL_N', 'ROLLNO'], 'string', 'max' => 12],
             [['NAME'], 'string', 'max' => 40],
-            [['DTCODE', 'STCODE', 'EXT_STAT_1', 'EXT_STAT_2', 'EXT_STAT_3', 'EXT_STAT_4', 'EXT_STAT_5', 'EXT_STAT_6', 'EXT_STAT_7', 'TOT_RES'], 'string', 'max' => 2],
+            [['DISTT', 'ISSUE_BANK', 'APPL_STAT', 'APL_STAT'], 'string', 'max' => 50],
             [['E_MAIL'], 'string', 'max' => 35],
             [['TELE', 'OLD_ROLL'], 'string', 'max' => 10],
             [['MOBILE', 'MODE_PAY'], 'string', 'max' => 15],
             [['SUBJECT1', 'SUBJECT2', 'SUBJECT3', 'SUBJECT4', 'SUBJECT5', 'ADDSUB1', 'ADDSUB2', 'OLSUB1', 'OLMR11', 'OLMR31', 'OLTOT1', 'OLSUB2', 'OLMR12', 'OLMR32', 'OLTOT2', 'OLSUB3', 'OLMR13', 'OLMR33', 'OLTOT3', 'OLSUB4', 'OLMR14', 'OLMR34', 'OLTOT4'], 'string', 'max' => 3],
+            [['EXT_STAT_1', 'EXT_STAT_2', 'EXT_STAT_3', 'EXT_STAT_4', 'EXT_STAT_5', 'EXT_STAT_6', 'EXT_STAT_7', 'TOT_RES'], 'string', 'max' => 2],
             [['BOARD_CODE', 'YR_EXAM', 'STRM', 'YEAR'], 'string', 'max' => 4],
             [['BOARD', 'DRAFT_NO'], 'string', 'max' => 20],
             [['BNK_NAME'], 'string', 'max' => 60],
-            [['ISSUE_BANK', 'APPL_STAT', 'APL_STAT'], 'string', 'max' => 50],
             [['RE_ADM', 'OLRES1', 'OLRES2', 'OLRES3', 'OLRES4'], 'string', 'max' => 1],
         ];
     }
