@@ -100,7 +100,9 @@ class StudentExamSubject extends BaseStudentExamSubject
                     Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
             return false;
         }
-        $isEligibleForExam = Student::isEligibleForExam($studentId);
+        $isEligibleForExam = Student::isEligibleForExam($studentId, [
+            'publicExam' => true
+        ]);
 
         if ($isEligibleForExam) {
             return true;
