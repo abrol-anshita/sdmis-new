@@ -16,6 +16,7 @@ use common\models\StudentExamSubject;
 use common\models\ExamBlockDate;
 use common\models\StudentSubject;
 use common\models\StudentAddress;
+use common\models\Course;
 
 /**
  * Description of RegistrationController
