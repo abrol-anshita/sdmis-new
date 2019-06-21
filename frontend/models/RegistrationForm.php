@@ -877,7 +877,7 @@ class RegistrationForm extends \yii\base\Model
             $student = new \common\models\Student;
             $student->isNewRecord = TRUE;
         }
-        $isCourseChanged = $this->course_code != $student->course_code ? true : false;
+        $isCourseChanged = !empty($student->id) && $this->course_code != $student->course_code ? true : false;
         $student->stream_code = $this->stream_code;
         $student->block_code = $this->block_code;
         $student->course_code = $this->course_code;
@@ -1011,7 +1011,7 @@ class RegistrationForm extends \yii\base\Model
         if (date('Y-m-d H:i:s') < Stream::STREAM1_BLOCK1_ENDTIME_KERALA && $student->state_code == State::KERALA_STATE && $student->cros_state_code == State::KERALA_STATE && $student->stream_code == Stream::STREAM_1CODE && $student->block_code == 2) {
             $student->block_code = 1;
         }
-        
+
         if($isCourseChanged){
             $student->form_step = 2;
             $student->is_toc = 0;
@@ -1026,7 +1026,7 @@ class RegistrationForm extends \yii\base\Model
             }
             \common\models\Student::UpdateOnCourseChange($student->id);
         }
-               
+      
         $result = $student->save();
         if ($result) {
             $this->postAddressDetails($student->id);
