@@ -23,7 +23,7 @@ class CenterRegistration extends BaseCenterRegistration implements IdentityInter
     
     const CATEGORY_ACADEMIC = 1;
     const CATEGORY_VOCATIONAL = 2;
-    const CATEGORY_OBC = 3;
+    const CATEGORY_OBE = 3;
     
     const TYPE_IS_JAIL = 1;
     const TYPE_IS_NEPIA = 2;

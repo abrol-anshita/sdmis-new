@@ -52,12 +52,14 @@ class RegistrationController extends AppController
         return $this->render('index');
     }
     
-    public function actionAccreditationForm()
+    public function actionAccreditationForm($category = NULL, $type = NULL)
     {
         $model = new \ai\models\form\RegistrationForm;
         
         $model->center_type = CenterRegistration::CENTER_TYPE_STUDY;
         $model->pay_status = CenterRegistration::PAY_STATUS_UNPAID;
+        $model->category = $category;
+        $model->special_category = $type;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             if ($model->validate() && $model->save()) {

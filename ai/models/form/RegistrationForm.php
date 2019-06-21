@@ -430,7 +430,7 @@ class RegistrationForm extends \yii\base\Model
         return [
             CenterRegistration::CATEGORY_ACADEMIC => 'Academic',
             CenterRegistration::CATEGORY_VOCATIONAL => 'Vocational',
-            CenterRegistration::CATEGORY_OBC => 'OBC',
+            CenterRegistration::CATEGORY_OBE => 'OBE',
         ];
     }
     
