@@ -33,9 +33,10 @@ use Yii;
  * @property string $TELE
  * @property string $MOBILE
  * @property double $SEX
- * @property double $CATEGORY_A
- * @property double $CATEGORY_B
- * @property double $CATEGORY_C
+ * @property int $social_class_id
+ * @property int $disability_id
+ * @property int $disadvantaged_group_id
+ * @property int $is_exserviceman
  * @property double $ORPHAN
  * @property double $BACK_CLASS
  * @property double $COURSE
@@ -111,6 +112,10 @@ use Yii;
  * @property string $ExamValidUpto
  * @property string $ODESValidUpto
  * @property string $PREX
+ *
+ * @property ListType $socialClass
+ * @property ListType $disability
+ * @property ListType $disadvantagedGroup
  */
 class ExistingStudent extends \yii\db\ActiveRecord
 {
@@ -128,8 +133,8 @@ class ExistingStudent extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['DTCODE', 'STCODE'], 'integer'],
-            [['PIN', 'SEX', 'CATEGORY_A', 'CATEGORY_B', 'CATEGORY_C', 'ORPHAN', 'BACK_CLASS', 'COURSE', 'MEDIUM', 'M_TONGUE', 'NATIONAL', 'RELIGION', 'EDU_QUA', 'EDU_QUA_F', 'EDU_QUA_M', 'CTY_VILL', 'GEO_GRA', 'EMP', 'EXTRA_CU', 'INCOME', 'YR_PASS_X', 'ADM_FEE', 'LATE_FEE', 'TOC_FEE', 'TOT_FEE'], 'number'],
+            [['DTCODE', 'STCODE', 'social_class_id', 'disability_id', 'disadvantaged_group_id', 'is_exserviceman'], 'integer'],
+            [['PIN', 'SEX', 'ORPHAN', 'BACK_CLASS', 'COURSE', 'MEDIUM', 'M_TONGUE', 'NATIONAL', 'RELIGION', 'EDU_QUA', 'EDU_QUA_F', 'EDU_QUA_M', 'CTY_VILL', 'GEO_GRA', 'EMP', 'EXTRA_CU', 'INCOME', 'YR_PASS_X', 'ADM_FEE', 'LATE_FEE', 'TOC_FEE', 'TOT_FEE'], 'number'],
             [['BDATE', 'DRAFT_DATE', 'CONF_DATE'], 'safe'],
             [['REGION', 'BOARD_TOC'], 'string', 'max' => 5],
             [['AADHAAR', 'FNAME', 'MNAME', 'GNAME', 'ADD1', 'ADD2', 'ADD3', 'ADD4', 'STATE'], 'string', 'max' => 30],
@@ -147,6 +152,9 @@ class ExistingStudent extends \yii\db\ActiveRecord
             [['BOARD', 'DRAFT_NO'], 'string', 'max' => 20],
             [['BNK_NAME'], 'string', 'max' => 60],
             [['RE_ADM', 'OLRES1', 'OLRES2', 'OLRES3', 'OLRES4'], 'string', 'max' => 1],
+            [['social_class_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['social_class_id' => 'id']],
+            [['disability_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['disability_id' => 'id']],
+            [['disadvantaged_group_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['disadvantaged_group_id' => 'id']],
         ];
     }
 
@@ -182,9 +190,10 @@ class ExistingStudent extends \yii\db\ActiveRecord
             'TELE' => Yii::t('app', 'Tele'),
             'MOBILE' => Yii::t('app', 'Mobile'),
             'SEX' => Yii::t('app', 'Sex'),
-            'CATEGORY_A' => Yii::t('app', 'Category  A'),
-            'CATEGORY_B' => Yii::t('app', 'Category  B'),
-            'CATEGORY_C' => Yii::t('app', 'Category  C'),
+            'social_class_id' => Yii::t('app', 'Social Class ID'),
+            'disability_id' => Yii::t('app', 'Disability ID'),
+            'disadvantaged_group_id' => Yii::t('app', 'Disadvantaged Group ID'),
+            'is_exserviceman' => Yii::t('app', 'Is Exserviceman'),
             'ORPHAN' => Yii::t('app', 'Orphan'),
             'BACK_CLASS' => Yii::t('app', 'Back  Class'),
             'COURSE' => Yii::t('app', 'Course'),
@@ -261,5 +270,29 @@ class ExistingStudent extends \yii\db\ActiveRecord
             'ODESValidUpto' => Yii::t('app', 'Odesvalid Upto'),
             'PREX' => Yii::t('app', 'Prex'),
         ];
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSocialClass()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'social_class_id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getDisability()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'disability_id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getDisadvantagedGroup()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'disadvantaged_group_id']);
     }
 }
