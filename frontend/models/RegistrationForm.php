@@ -500,7 +500,7 @@ class RegistrationForm extends \yii\base\Model
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'previous_qualification_status', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
-            'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'reference_no', 'regional_code', 'academic_year', 'study_center_id', 'trade_id'];
+            'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'reference_no', 'regional_code', 'academic_year', 'study_center_id', 'trade_id', 'disadvanteged_group'];
 
         $scenarios[self::SCENARIO_THIRD_STEP] = ['disadvanteged_group', 'mother_tongue', 'nationality', 'religion', 'father_qualification'
             , 'mother_qualification', 'residence_place', 'geographical_area', 'employment', 'extra_curricular',
@@ -826,6 +826,10 @@ class RegistrationForm extends \yii\base\Model
                         Stream::STREAM_1CODE, Stream::STREAM_2CODE
                     ]) ? $studyCenterModel['id'] : NULL;
         }
+        $this->category = $studentData['social_class_id'];
+        $this->ex_serviceman = $studentData['is_exserviceman'];
+        $this->disability = $studentData['disability_id'];;
+        $this->disadvanteged_group = $studentData['disadvantaged_group_id'];
     }
 
     public function validateBasicDetail()
@@ -1071,6 +1075,10 @@ class RegistrationForm extends \yii\base\Model
         $student->device_type = \common\models\StudentActivity::getDeviceType();
         $student->form_step = 5;
         $student->trade_id = $this->trade_id;
+        $student->social_class_id = $this->category;
+        $student->is_exserviceman = $this->ex_serviceman;
+        $student->disability_id = $this->disability;
+        $student->disadvantage_group_id = $this->disadvanteged_group;
         if (empty($student->other_docname)) {
             $student->other_docname = NULL;
         }

@@ -1492,20 +1492,9 @@ class RegistrationController extends AppController
         ]);
 
         if(!empty($examOnDemandModels)){
-            $streamCode = $this->_studentModel->stream_code;
-            if($streamCode < Stream::STREAM_3CODE){
-                $streamCode = $this->_studentModel->course_code == Course::SECONDARY ? Stream::STREAM_3CODE : Stream::STREAM_4CODE;
-            }
-            $academicYearCode = \common\models\AcademicYear::getActiveAcademicYearCode($streamCode);
-            $blockCode = \common\models\Block::getActiveBlock($streamCode);
-            if(empty($academicYearCode) || empty($blockCode)){
-                return [
-                    'status' => 0,
-                    'message' => 'Oops !! no active ondemand block found'
-                ];
-            }
             foreach ($examOnDemandModels as $key => $examOnDemandModel) {
-                if($examOnDemandModel['academic_year_code'] == $academicYearCode && $examOnDemandModel['block_code'] == $blockCode){
+                $days = \components\Helper::getDaysBetweenTwoDates($examOnDemandModel['confirm_date'], $proposeDate);
+                if(!empty($days) && $days <= \common\models\ExamOnDemand::BLOCK_DAYS){
                     return [
                         'status' => 0,
                         'message' => 'You can\'t select this subject, as you have already gave exam for this subject in present ODE block.'
