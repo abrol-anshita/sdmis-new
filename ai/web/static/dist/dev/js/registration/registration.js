@@ -82,6 +82,164 @@ var RegistrationController = (function ($) {
                 }
             }
         },
+        uploadDocument: function () {
+            
+            $('.docFileUpload').on('change', function(e){
+                var elem = $(this);
+                var docname = elem.val();
+                var docArr = docname.split(/[\s\\]+/);
+                var filename = docArr[docArr.length-1];
+                $('.inputUploadDoc').val(filename);
+            });
+            
+            $('.document-type').chosen().change(function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var id = elem.val();
+            });
+            
+            $('.uploadFile').on('click', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var type = $('.document-type :selected').val();
+                if (typeof type === "undefined" || type === "") {
+                    alert('Document Type can not be blank.');
+                    return;
+                }
+
+                var formData = new FormData();
+                var fileToUpload = $('.docFileUpload')[0].files[0];
+                if (typeof fileToUpload === "undefined" || fileToUpload === "") {
+                    alert('Document can not be blank.');
+                    return;
+                }
+                
+                var centerRegistrationGuid = $('.document--section').data('center-registration-guid');
+                if (typeof centerRegistrationGuid === "undefined" || centerRegistrationGuid === "") {
+                    return;
+                }
+                
+                formData.append('file', fileToUpload);
+                formData.append('documentType', type);
+                formData.append('_csrf', yii.getCsrfToken());
+                
+                var docParams = {
+                    type: type,  
+                    centerRegistrationGuid: centerRegistrationGuid,
+                    _csrf: yii.getCsrfToken(),
+                    applicant_qualification_id: ''
+                };
+
+                $.ajax({
+                    url: baseHttpPath + '/common/upload-file/upload',
+                    type: 'POST',
+                    cache: false,
+                    contentType: false,
+                    processData: false,
+                    data: formData,
+                    success: function (data) {
+                        if (data.success == "1") {
+                            docParams.mediaId = data.media['orig'];
+                            
+                            $.ajax({
+                                type: 'POST',
+                                url: baseHttpPath + '/api/center-registration-save-document',
+                                dataType: 'json',
+                                data: docParams,
+                                success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                        $('.noDocData').addClass('hide');
+                                        var template = ' <tr><td>'+data.docType+'</td>'+
+                                                            '<td><a href="'+data.media.cdn_path+'" target="_blank"><image  class="img-doc" src="'+data.media.cdn_path+'"/></a></td>'+
+                                                            '<td><a href="javascript:;" class="deleteDocs" data-id="'+data.centerRegistrationDocumentId+'" style="color:red;" title="Remove Document"><i class="fa fa-close"></i></a></td>'
+                                                        '</tr>';
+                                        $('.addedDocuments').append(template);
+                                        $('.noDocData').hide();
+                                    }
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                    
+                                    $('.globalLoader').hide();
+                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                    
+                                },
+                                complete: function (jqXHR, textStatus) {
+                                    $('.globalLoader').hide();
+                                }
+                            });
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $('.globalLoader').hide();
+                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+
+                    },
+                    beforeSend: function (jqXHR, settings) {
+                        elem.prop("disabled", true).html("Please wait...");
+                        $('.globalLoader').show();
+                    },
+                    complete: function (jqXHR, textStatus) {
+                        elem.prop("disabled", false).html("Upload");
+                    }
+                });
+                return false;
+            });
+            
+            $('.document--section').on('click', '.deleteDocs', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var id = elem.data('id');
+                if (typeof id === "undefined" || id === "") {
+                    return;
+                }
+                
+                var centerRegistrationGuid = $('.document--section').data('center-registration-guid');
+                if (typeof centerRegistrationGuid === "undefined" || centerRegistrationGuid === "") {
+                    return;
+                }
+                
+                bootbox.confirm({
+                    title: "Confirm",
+                    message: 'Do you really want to delete this document?',
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Yes',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            $.ajax({
+                                type: 'POST',
+                                url: baseHttpPath + '/api/delete-document',
+                                dataType: 'json',
+                                data: {id: id, centerRegistrationGuid: centerRegistrationGuid, _csrf: yii.getCsrfToken()},
+                                success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                       elem.closest('tr').remove();
+                                    } 
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                },
+                                beforeSend: function (jqXHR, settings) {
+                                    elem.find('.fa').addClass('fa-spin fa-spinner').removeClass('fa-close');
+                                },
+                                complete: function (jqXHR, textStatus) {
+                                    elem.find('.fa').removeClass('fa-spin fa-spinner').addClass('fa-close');
+                                }
+                            });
+                        }
+                    }
+                });
+
+            });
+        },
     };
 }(jQuery));
 RegistrationController.CreateUpdate = (function ($) {
@@ -92,6 +250,7 @@ RegistrationController.CreateUpdate = (function ($) {
         getDistrict();
         getSendOtp();
         locateStudyCenter();
+        RegistrationController.uploadDocument();
         RegistrationController.noOfStudents();
         
         $('#registrationform-special_category').on('change', function () {
@@ -509,7 +668,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 }
             }
         });
-    }
+    };
     
     return {
         init: function () {

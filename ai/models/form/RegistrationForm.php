@@ -15,6 +15,7 @@ use components\Security;
 class RegistrationForm extends \yii\base\Model 
 {
     public $id;
+    public $guid;
     public $api_auth_token;
     public $auth_key;
     public $password_hash;
@@ -102,6 +103,7 @@ class RegistrationForm extends \yii\base\Model
             [['id', 'category', 'country_code', 'state_code', 'district_code', 'phone_no', 'std_code', 'mobile_no', 'is_science', 'gender', 'special_category', 'command_id', 'school_level', 'pgt_tch', 'tgt_tch', 'sec_boys', 'srsec_boys', 'sec_girls', 'srsec_girls', 'classroom', 'hall', 'computers', 'is_library', 'library_book', 'registration_year', 'registration_period', 'affiliation_board_code', 'affiliation_year', 'affiliation_level', 'affiliation_type', 'affiliation_period', 'email_verified', 'mobile_verified', 'pay_status'], 'integer'],
             [['email'], 'email'],
             [['email'], 'string', 'max' => 50],
+            [['guid'], 'string', 'max' => 40],
             [['email', 'name', 'principal_name', 'viceprincipal_name', 'coordinator_name', 'management_name'], 'filter', 'filter' => 'trim'],
             ['command_id', 'required', 'when' => function ($model) {
                     return $model->special_category == CenterRegistration::TYPE_IS_NEPIA;
@@ -131,48 +133,6 @@ class RegistrationForm extends \yii\base\Model
             'address1' => 'House/Flat No',
             'address2' => 'Village / City / Town',
         ];
-    }
-    
-    /**
-     * {@inheritdoc}
-     */
-    public function getAuthKey()
-    {
-        return $this->auth_key;
-    }
-    
-    /**
-     * Generates password hash from password and sets it to the model
-     *
-     * @param string $password
-     */
-    public function setPassword($password)
-    {
-        $this->password_hash = Yii::$app->security->generatePasswordHash($password);
-    }
-    
-    /**
-     * Generates new password reset token
-     */
-    public function generatePasswordResetToken()
-    {
-        $this->password_reset_token = Yii::$app->security->generateRandomString() . '_' . time();
-    }
-
-    /**
-     * Generates "remember me" authentication key
-     */
-    public function generateAuthKey()
-    {
-        $this->auth_key = Yii::$app->security->generateRandomString();
-    }
-    
-    /**
-     * Removes password reset token
-     */
-    public function removePasswordResetToken()
-    {
-        $this->password_reset_token = null;
     }
     
     public function save()
@@ -315,6 +275,7 @@ class RegistrationForm extends \yii\base\Model
         
         $this->medium = isset($centerMedium['medium_code']) ? $centerMedium['medium_code'] : 0;
         $this->id = $centerModel['id'];
+        $this->guid = $centerModel['guid'];
         $this->auth_key = $centerModel['auth_key'];
         $this->api_auth_token = $centerModel['api_auth_token'];
         $this->password_hash = $centerModel['password_hash'];

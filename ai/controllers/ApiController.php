@@ -284,4 +284,77 @@ class ApiController extends AppController
             }
         }
     }
+    
+    public function actionCenterRegistrationSaveDocument()
+    {
+        $postParams = Yii::$app->request->post();
+        if (empty($postParams['mediaId']) || empty($postParams['centerRegistrationGuid']) || empty($postParams['type'])) {
+            throw new \components\exceptions\AppException("Invalid request.");
+        }
+
+        $centerRegistration = CenterRegistration::findByGuid($postParams['centerRegistrationGuid']);
+        if (empty($centerRegistration)) {
+            throw new \components\exceptions\AppException("Oops! You are trying to access this applicant doesn't exist or deleted.");
+        }
+
+        $media = \common\models\Media::findById($postParams['mediaId']);
+        if (empty($media)) {
+            throw new \components\exceptions\AppException("Oops! You are trying to delete this document doesn't exist.");
+        }
+           
+        $refDocument = '';
+        $extraParams = [];
+        $extraParams['type'] = $postParams['type'];
+        
+        try {
+           $centerRegistrationDocument = new \common\models\CenterRegistrationDocument;
+           $centerRegistrationDocument->saveDocument($centerRegistration['id'], $media['id'], $extraParams);
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException("Server raise error : " . $ex->getMessage());
+        }
+        
+        return \yii\helpers\Json::encode([
+            'success' => 1,
+            'media' => $media,
+            'docType' => \common\models\CenterRegistrationDocument::getDropdownTypeName($centerRegistrationDocument->type),
+            'centerRegistrationDocumentId' => $centerRegistrationDocument->id
+        ]);
+    }
+    
+    /**
+     * delete center-registration-document
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionDeleteDocument()
+    {
+        $postParams = Yii::$app->request->post();
+        if (empty($postParams['id']) || empty($postParams['centerRegistrationGuid'])) {
+            throw new \components\exceptions\AppException("Invalid request.");
+        }
+
+        $centerRegistration = CenterRegistration::findByGuid($postParams['centerRegistrationGuid']);
+        if (empty($centerRegistration)) {
+            throw new \components\exceptions\AppException("Oops! You are trying to access this applicant doesn't exist or deleted.");
+        }
+
+        $centerRegistrationDocument = \common\models\CenterRegistrationDocument::findById($postParams['id'],[
+            'centerRegistrationId' =>$centerRegistration['id'],
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+ 
+        if (empty($centerRegistrationDocument)) {
+            throw new \components\exceptions\AppException("Oops! You are trying to access this document doesn't exist.");
+        }
+
+        try {
+            $centerRegistrationDocument->delete();
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException("Server raise error : " . $ex->getMessage());
+        }
+
+        return \yii\helpers\Json::encode(['success' => 1]);
+    }
 }
