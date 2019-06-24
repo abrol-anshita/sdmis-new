@@ -148,9 +148,9 @@ class MediaProcess extends BaseMediaProcess
                 $type = $mediaProcessModel->type;
                 $lot = $mediaProcessModel->lot;
                 
-                $destinationPath = '';
+                $destinationPath = 'sdmis-final-photo/';
                 if(!empty($lot)) {
-                    $destinationPath .=$lot.'/';
+                    $destinationPath .= $lot.'/';
                 }
                 
                 $destinationPath .= $academicYear . "/" . $stream . "/" . $block . "/" . $course . "/" . $type . "/" . $enrollment . '.jpg';
