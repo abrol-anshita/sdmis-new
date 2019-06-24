@@ -325,4 +325,78 @@ class CenterRegistration extends BaseCenterRegistration implements IdentityInter
 
         return TRUE;
     }
+    
+    /**
+     * Check Unique country_code, state_code, district_code.
+     * @param type $params
+     * @return boolean
+     */
+    public static function checkUniqueAiCenter($params)
+    {
+        if (empty($params)) {
+            return false;
+        }
+
+        return self::findByParams($params, [
+            'existOnly' => true
+        ]);
+    }
+    
+    public static function registerCenter($centerData)
+    {
+        if (empty($centerData) || empty($centerData['special_category']) || empty($centerData['country_code']) || empty($centerData['state_code']) || empty($centerData['district_code']) || empty($centerData['name']) || empty($centerData['email']) || empty($centerData['mobile'])) {
+            return 0;
+        }
+        $centerModel = self::findByUsername($centerData['email']);
+        if (!empty($centerModel)) {
+            return 1;
+        }
+
+        $result = self::checkUniqueAiCenter([
+            'countryCode' => strtolower($centerData['country_code']),
+            'stateCode' => strtolower($centerData['state_code']),
+            'districtCode' => strtolower($centerData['district_code']),
+        ]);
+
+        if ($result === true) {
+            return 3;
+        }
+
+        $centerModel = new CenterRegistration();
+        $centerModel->isNewRecord = TRUE;
+        $centerModel->email = $centerData['email'];
+        $centerModel->mobile_no = $centerData['mobile'];
+        $centerModel->category = $centerData['category'];
+        $centerModel->special_category = $centerData['special_category'];
+        $centerModel->school_level = $centerData['school_level'];
+        $centerModel->gender = $centerData['gender'];
+        $centerModel->is_science = $centerData['is_science'];
+        $centerModel->name = $centerData['name'];
+        $centerModel->principal_name = $centerData['principal_name'];
+        $centerModel->viceprincipal_name = $centerData['viceprincipal_name'];
+        $centerModel->coordinator_name = $centerData['coordinator_name'];
+        $centerModel->std_code = $centerData['std_code'];
+        $centerModel->phone_no = $centerData['phone_no'];
+        $centerModel->address1 = $centerData['address1'];
+        $centerModel->address2 = $centerData['address2'];
+        $centerModel->country_code = $centerData['country_code'];
+        $centerModel->state_code = $centerData['state_code'];
+        $centerModel->district_code = $centerData['district_code'];
+        $centerModel->pincode = $centerData['pincode'];
+        $centerModel->is_email_verified = $centerData['emailVerified'];
+        $centerModel->is_mobile_verified = $centerData['mobileVerified'];
+        $centerModel->center_type = CenterRegistration::CENTER_TYPE_STUDY;
+        $centerModel->pay_status = CenterRegistration::PAY_STATUS_UNPAID;
+        $centerModel->setPassword($centerData['mobile']);
+        $centerModel->generateAuthKey();
+
+        if ($centerModel->validate() && $centerModel->save()) {
+            Yii::$app->email->sendAiRegistrationSuccessEmail($centerModel->id);
+            Yii::$app->user->login($centerModel, 3600 * 60 * 60);
+            CenterRegistrationCourseTradeMedium::addMedium($centerModel->id, $centerData['medium']);
+            CenterRegistrationActivity::saveApplicationStatus($centerModel->id, CenterRegistrationActivity::APPLICATION_STATUS_PENDING);
+        }
+
+        return 2;
+    }
 }

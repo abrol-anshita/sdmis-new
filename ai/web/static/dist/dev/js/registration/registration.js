@@ -86,7 +86,7 @@ var RegistrationController = (function ($) {
 }(jQuery));
 RegistrationController.CreateUpdate = (function ($) {
     var attachEvents = function () {
-        var studentData;
+        var centerData;
         
         uploadFile();
         getDistrict();
@@ -217,14 +217,99 @@ RegistrationController.CreateUpdate = (function ($) {
             e.preventDefault();
             var email = $('#registrationform-email').val();
             var mobile = $('#registrationform-mobile_no').val();
+            var category = $('#registrationform-category').val();
+            var special_category = $('#registrationform-special_category').val();
+            var school_level = $('#registrationform-school_level').val();
+            var medium = $('#registrationform-medium').val();
+            var gender = $('#registrationform-gender').val();
+            var is_science = $('#registrationform-is_science').val();
+            var name = $('#registrationform-name').val();
+            var principal_name = $('#registrationform-principal_name').val();
+            var viceprincipal_name = $('#registrationform-viceprincipal_name').val();
+            var coordinator_name = $('#registrationform-coordinator_name').val();
+            var std_code = $('#registrationform-std_code').val();
+            var phone_no = $('#registrationform-phone_no').val();
+            var address1 = $('#registrationform-address1').val();
+            var address2 = $('#registrationform-address2').val();
+            var country_code = $('#registrationform-country_code').val();
+            var state_code = $('#registrationform-state_code').val();
+            var district_code = $('#registrationform-district_code').val();
+            var pincode = $('#registrationform-pincode').val();
             var existAiEmail;
             var mobileCount;
-
+            
+            if (!category.trim() || $('#registrationform-category').closest('div.form-group').hasClass('has-error')) {
+                alert('Select Category');
+                return false;
+            }
+            if (!special_category.trim() || $('#registrationform-special_category').closest('div.form-group').hasClass('has-error')) {
+                alert('Select Type');
+                return false;
+            }
+            if (!school_level.trim() || $('#registrationform-school_level').closest('div.form-group').hasClass('has-error')) {
+                alert('Select Level of school');
+                return false;
+            }
+            if (!medium.trim() || $('#registrationform-medium').closest('div.form-group').hasClass('has-error')) {
+                alert('Select Medium');
+                return false;
+            }
+            if (!gender.trim() || $('#registrationform-gender').closest('div.form-group').hasClass('has-error')) {
+                alert('Select Gender');
+                return false;
+            }
+            if (!name.trim() || $('#registrationform-name').closest('div.form-group').hasClass('has-error')) {
+                alert('Enter Name of the School');
+                return false;
+            }
+            if (!is_science.trim() || $('#registrationform-is_science').closest('div.form-group').hasClass('has-error')) {
+                alert('Select with science');
+                return false;
+            }
+            if (!principal_name.trim() || $('#registrationform-principal_name').closest('div.form-group').hasClass('has-error')) {
+                alert('Enter Name of the Principal (as coordinator)');
+                return false;
+            }
+            if (!viceprincipal_name.trim() || $('#registrationform-viceprincipal_name').closest('div.form-group').hasClass('has-error')) {
+                alert('Enter Name of the Vice Principal (as coordinator)');
+                return false;
+            }
+            if (!coordinator_name.trim() || $('#registrationform-coordinator_name').closest('div.form-group').hasClass('has-error')) {
+                alert('Enter Name of the Second signatory (Vice Principal/PGT)');
+                return false;
+            }
+            if (!std_code.trim() || $('#registrationform-std_code').closest('div.form-group').hasClass('has-error')) {
+                alert('Enter STD Code');
+                return false;
+            }
+            if (!phone_no.trim() || $('#registrationform-phone_no').closest('div.form-group').hasClass('has-error')) {
+                alert('Enter Phone Number (School)');
+                return false;
+            }
+            if (!address1.trim() || $('#registrationform-address1').closest('div.form-group').hasClass('has-error')) {
+                alert('Enter Hourse/Flat No');
+                return false;
+            }
+            if (!country_code.trim() || $('#registrationform-country_code').closest('div.form-group').hasClass('has-error')) {
+                alert('Select County');
+                return false;
+            }
+            if (!state_code.trim() || $('#registrationform-state_code').closest('div.form-group').hasClass('has-error')) {
+                alert('Select State');
+                return false;
+            }
+            if (!district_code.trim() || $('#registrationform-district_code').closest('div.form-group').hasClass('has-error')) {
+                alert('Select District');
+                return false;
+            }
+            if (!pincode.trim() || $('#registrationform-pincode').closest('div.form-group').hasClass('has-error')) {
+                alert('Enter Pincode');
+                return false;
+            }
             if (!mobile.trim() || $('#registrationform-mobile_no').closest('div.form-group').hasClass('has-error')) {
                 alert('Enter a valid Mobile No');
                 return false;
             }
-
             if (!email.trim() || $('#registrationform-email').closest('div.form-group').hasClass('has-error')) {
                 alert('Enter a valid Email');
                 return false;
@@ -235,6 +320,29 @@ RegistrationController.CreateUpdate = (function ($) {
                 alert('Invalid Email Address');
                 return false;
             }
+            
+            centerData = {
+                email: email,
+                mobile: mobile,
+                category: category,
+                special_category: special_category,
+                school_level: school_level,
+                medium: medium,
+                gender: gender,
+                is_science: is_science,
+                name: name,
+                principal_name: principal_name,
+                viceprincipal_name: viceprincipal_name,
+                coordinator_name: coordinator_name,
+                std_code: std_code,
+                phone_no: phone_no,
+                address1: address1,
+                address2: address2,
+                country_code: country_code,
+                state_code: state_code,
+                district_code: district_code,
+                pincode: pincode,
+            };
                 
             $.ajax({
                 url: '/api/check-student-data',
@@ -326,11 +434,10 @@ RegistrationController.CreateUpdate = (function ($) {
 
                     if ($('#emailOtp').closest('div.form-group').hasClass('disabled') && $('#mobileOtp').closest('div.form-group').hasClass('disabled')) {
                         $("#otpModal").modal('hide');
-                        $("#GenerateOTP").closest('div.row').addClass('hide');
-                        $("#submitButton").removeClass('d-none');
-                        //studentData.emailVerified = $('#registrationform-email_verified').val();
-                        //studentData.mobileVerified = $('#registrationform-mobile_verified').val();
-                        //addStudent(studentData);
+                        //$("#GenerateOTP").closest('div.row').addClass('hide');
+                        centerData.emailVerified = $('#registrationform-email_verified').val();
+                        centerData.mobileVerified = $('#registrationform-mobile_verified').val();
+                        addAiCenter(centerData);
                     }
                     $('.form-group.disabled').children('input').attr('readonly', 'true');
                 }
@@ -376,6 +483,33 @@ RegistrationController.CreateUpdate = (function ($) {
 
         });
     };
+    
+    function addAiCenter(centerData){
+        if(jQuery.isEmptyObject(centerData)){
+            return;
+        }
+        $.ajax({
+            url: '/api/add-ai-center',
+            method: 'post',
+            data: centerData,
+            success: function (data) {
+                if (data.status == 2) {
+                    window.location = baseHttpPath+'/registration/review';
+                }
+                if (data.status == 1) {
+                    bootbox.alert(data.message);
+                }
+                if (data.status == 0) {
+                    bootbox.alert(data.message);
+                }
+                if (data.status == 3) {
+                    bootbox.alert(data.message);
+                    $('#registrationform-email_verified').val(0);
+                    $('#registrationform-mobile_verified').val(0);
+                }
+            }
+        });
+    }
     
     return {
         init: function () {

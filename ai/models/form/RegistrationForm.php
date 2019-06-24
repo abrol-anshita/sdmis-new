@@ -178,22 +178,10 @@ class RegistrationForm extends \yii\base\Model
     public function save()
     {
         $transaction = Yii::$app->db->beginTransaction();
+        
         try {
             
-            if(empty($this->id))
-            {
-                $model = new CenterRegistration;
-                $model->isNewRecord = TRUE;
-                $this->generateAuthKey();
-                $this->setPassword($this->mobile_no);
-                $model->loadDefaultValues(TRUE);
-                $model->is_email_verified = $this->email_verified;
-                $model->is_mobile_verified = $this->mobile_verified;
-            }
-            else {
-                $model = CenterRegistration::findById($this->id, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
-            }
-            
+            $model = CenterRegistration::findById($this->id, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
             $model->attributes = $this->attributes;
             $model->library_book = empty($this->library_book) ? 0 : $this->library_book;
             $model->sec_boys = empty($this->sec_boys) ? 0 : $this->sec_boys;
@@ -221,33 +209,6 @@ class RegistrationForm extends \yii\base\Model
             if($model->save()) 
             {
                 $centerRegistrationId = $model->id;
-
-                // save CenterRegistrationActivity
-                if(!empty($centerRegistrationId) && empty($this->id))
-                {
-                    $activityModel = new \common\models\CenterRegistrationActivity;
-                    $activityModel->isNewRecord = TRUE;
-                    $activityModel->center_registration_id = $centerRegistrationId;
-                    $activityModel->application_status = \common\models\CenterRegistrationActivity::APPLICATION_STATUS_PENDING;
-                    if(!$activityModel->save())
-                    {
-                        throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($activityModel->getErrors()));
-                    }
-                }            
-
-                // save CenterRegistrationCourseTradeMedium
-                if(!empty($this->medium) && !empty($centerRegistrationId))
-                {
-                    \common\models\CenterRegistrationCourseTradeMedium::deleteAll(['center_registration_id' => $centerRegistrationId]);
-                    $mediumModel = new \common\models\CenterRegistrationCourseTradeMedium;
-                    $mediumModel->isNewRecord = TRUE;
-                    $mediumModel->center_registration_id = $centerRegistrationId;
-                    $mediumModel->medium_code = $this->medium;
-                    if(!$mediumModel->save())
-                    {
-                        throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($mediumModel->getErrors()));
-                    }
-                }
 
                 $labData = [];
                 if(isset($this->composite_lab))

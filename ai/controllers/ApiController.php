@@ -241,4 +241,47 @@ class ApiController extends AppController
             ];
         }
     }
+    
+    /**
+     * ai basic detail save
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionAddAiCenter()
+    {
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+            if (empty($postData)) {
+                throw new \components\exceptions\AppException('Invalid Args !!');
+            }
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            $result = CenterRegistration::registerCenter($postData);
+            if ($result == 0) {
+                return [
+                    'status' => $result,
+                    'message' => 'Something Went wrong while saving the data'
+                ];
+            }
+            if ($result == 1) {
+                return [
+                    'status' => $result,
+                    'message' => 'This email is already registered. Please register by using a different email address'
+                ];
+            }
+            if ($result == 2) {
+                $this->setSuccessMessage('Login details sent to your registered email. Add others details now');
+                return [
+                    'status' => $result,
+                    'message' => ''
+                ];
+            }
+
+            if ($result == 3) {
+                return [
+                    'status' => $result,
+                    'message' => 'Student Unique check failed. There is already a student exists with same Name, Father\'s Name, Mother\'s Name, Date of birth and Gender.'
+                ];
+            }
+        }
+    }
 }
