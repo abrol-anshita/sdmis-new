@@ -56,18 +56,8 @@ class RegistrationController extends AppController
     {
         $model = new \ai\models\form\RegistrationForm;
         
-        $model->center_type = CenterRegistration::CENTER_TYPE_STUDY;
-        $model->pay_status = CenterRegistration::PAY_STATUS_UNPAID;
         $model->category = $category;
         $model->special_category = $type;
-        if (Yii::$app->request->isPost) {
-            $model->load(Yii::$app->request->post());
-            if ($model->validate() && $model->save()) {
-                $this->setSuccessMessage('Registration Successfully! Login details sent to your registered email.');
-                return $this->redirect(['payment']);
-            }
-            $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
-        }
         
         return $this->render('accreditation-form', [
             'model' => $model
@@ -88,9 +78,8 @@ class RegistrationController extends AppController
             unset($post['RegistrationForm']['mobile_verified']);
             
             $model->load($post);
-            
             if ($model->validate() && $model->save()) {
-                $this->setSuccessMessage('Details update successfully!');
+                $this->setSuccessMessage('Center other details saved successfully!');
                 return $this->redirect(['payment']);
             }
             $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));

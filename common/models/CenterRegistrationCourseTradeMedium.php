@@ -52,4 +52,23 @@ class CenterRegistrationCourseTradeMedium extends BaseCenterRegistrationCourseTr
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['centerRegistrationId' => $centerRegistrationId], $params));
     }
     
+    /**
+     * save medium
+     * @param type $centerRegistrationId
+     * @param type $mediumCode
+     */
+    public static function addMedium($centerRegistrationId, $mediumCode)
+    {
+        $model = self::findByCenterRegistrationId($centerRegistrationId, [
+            'resultType' => caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if(empty($model)){
+            $model = new CenterRegistrationCourseTradeMedium;
+        }
+        
+        $model->center_registration_id = $centerRegistrationId;
+        $model->medium_code = $mediumCode;
+        $model->save(true, ['center_registration_id', 'medium_code']);
+    }
 }

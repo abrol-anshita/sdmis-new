@@ -1,16 +1,13 @@
 <?php
 
-namespace result\controllers\common;
-
-use Yii;
-use result\models\ResultMedia;
+namespace ai\controllers\common;
 
 /**
  * Description of UploadFileController
  *
- * @author Pawan kumar
+ * @author Amit Handa
  */
-class UploadFileController extends \result\controllers\AdminController
+class UploadFileController extends \backend\controllers\AdminController
 {
 
     /**
@@ -23,51 +20,53 @@ class UploadFileController extends \result\controllers\AdminController
         $controllerBehaviors = [
             'ajax' => [
                 'class' => \components\filters\AjaxFilter::className(),
-                'only' => ['upload'],
-            ],
-            'verbs' => [
-                'class' => \yii\filters\VerbFilter::className(),
-                'actions' => [
-                    'upload' => ['POST'],
-                ],
-            ],
+                'only' => ['upload-modal', 'upload'],
+            ]
         ];
 
         return \yii\helpers\ArrayHelper::merge($controllerBehaviors, parent::behaviors());
     }
 
+    public function actionUploadModal()
+    {
+        return $this->renderPartial('/layouts/partials/_upload-modal.php');
+    }
+
     public function actionUpload()
     {
-        $resultDate = Yii::$app->request->post('date', NULL);
-        $file = \yii\web\UploadedFile::getInstanceByName('file');
-
-        $uploadDir = ResultMedia::getMediaUploadDirectory();
-        $fileName = $file->name;
-        $filePath = $uploadDir . '/' . $fileName;
-
-        if (!$file->saveAs($filePath)) {
-            return \components\Helper::outputJsonResponse(['success' => 0, 'error' => 'Unable to saving image or file.']);
-        }
-
-        //Upload file on aws s3 bucket
-        $options = [
-            'ProcessLocalFile' => true,
-            'uploadedDate' => date('Y-m-d', strtotime($resultDate)),
-            'RenameFile' => false,
+        $response = [
+            'success' => 0, 
+            'url' => ''
         ];
+        if (\Yii::$app->request->isPost) {
 
-        $model = new ResultMedia;
-        $filePath = ResultMedia::getMediaRelatedPath($fileName);
-        $mediaResponse = $model->processLocalFileAndCreateNewMedia($filePath, $options);
+            $file = \yii\web\UploadedFile::getInstanceByName('file');
 
-        if (!empty($mediaResponse["orig"])) {
-            (new \result\models\ResultStats)->saveResult([
-                'file_name' => $file->name,
-                'media_id' => $mediaResponse["orig"],
-            ]);
+            $uploadDir = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
+            $fileName = time() . '_' . $file->name;
+            $filePath = $uploadDir . '/' . $fileName;
+            $extension = $file->extension;
+
+            //saving the file to temporary folder
+            if ($file->saveAs($filePath)) {
+
+                $options = [
+                    'ProcessLocalFile' => true,
+                    'RenameFile' => true,
+                ];
+                $filePath = \Yii::getAlias('@webroot') . \Yii::$app->params['upload.baseHttpPath.relative'] . '/' . \Yii::$app->params['upload.dir.tempFolderName'] . '/' . $fileName;
+
+                $model = new \common\models\Media;
+                $awsResponse = $model->processLocalFileAndCreateNewMedia($filePath, $options);
+
+                $response = ['success' => 1, 'extension' => $extension, 'fileName' => $file->name, 'media' => $awsResponse];
+            }
+            else {
+                $response = ['success' => 0, 'error' => 'Unable to saving image or file.'];
+            }
         }
-        
-        return \components\Helper::outputJsonResponse(['success' => 1]);
+
+        return \components\Helper::outputJsonResponse($response);
     }
 
 }

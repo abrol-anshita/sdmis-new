@@ -111,4 +111,24 @@ class CenterRegistrationActivity extends BaseCenterRegistrationActivity
         }
         return '';
     }
+    
+    /**
+     * save application-status
+     * @param type $centerRegistrationId
+     * @param type $applicationStatus
+     */
+    public static function saveApplicationStatus($centerRegistrationId, $applicationStatus)
+    {
+        $model = self::findByCenterRegistrationId($centerRegistrationId, [
+            'resultType' => caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if(empty($model)){
+            $model = new CenterRegistrationActivity;
+        }
+        
+        $model->center_registration_id = $centerRegistrationId;
+        $model->application_status = $applicationStatus;
+        $model->save(true, ['center_registration_id', 'application_status']);
+    }
 }

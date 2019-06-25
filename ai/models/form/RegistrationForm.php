@@ -15,6 +15,7 @@ use components\Security;
 class RegistrationForm extends \yii\base\Model 
 {
     public $id;
+    public $guid;
     public $api_auth_token;
     public $auth_key;
     public $password_hash;
@@ -102,6 +103,7 @@ class RegistrationForm extends \yii\base\Model
             [['id', 'category', 'country_code', 'state_code', 'district_code', 'phone_no', 'std_code', 'mobile_no', 'is_science', 'gender', 'special_category', 'command_id', 'school_level', 'pgt_tch', 'tgt_tch', 'sec_boys', 'srsec_boys', 'sec_girls', 'srsec_girls', 'classroom', 'hall', 'computers', 'is_library', 'library_book', 'registration_year', 'registration_period', 'affiliation_board_code', 'affiliation_year', 'affiliation_level', 'affiliation_type', 'affiliation_period', 'email_verified', 'mobile_verified', 'pay_status'], 'integer'],
             [['email'], 'email'],
             [['email'], 'string', 'max' => 50],
+            [['guid'], 'string', 'max' => 40],
             [['email', 'name', 'principal_name', 'viceprincipal_name', 'coordinator_name', 'management_name'], 'filter', 'filter' => 'trim'],
             ['command_id', 'required', 'when' => function ($model) {
                     return $model->special_category == CenterRegistration::TYPE_IS_NEPIA;
@@ -133,67 +135,13 @@ class RegistrationForm extends \yii\base\Model
         ];
     }
     
-    /**
-     * {@inheritdoc}
-     */
-    public function getAuthKey()
-    {
-        return $this->auth_key;
-    }
-    
-    /**
-     * Generates password hash from password and sets it to the model
-     *
-     * @param string $password
-     */
-    public function setPassword($password)
-    {
-        $this->password_hash = Yii::$app->security->generatePasswordHash($password);
-    }
-    
-    /**
-     * Generates new password reset token
-     */
-    public function generatePasswordResetToken()
-    {
-        $this->password_reset_token = Yii::$app->security->generateRandomString() . '_' . time();
-    }
-
-    /**
-     * Generates "remember me" authentication key
-     */
-    public function generateAuthKey()
-    {
-        $this->auth_key = Yii::$app->security->generateRandomString();
-    }
-    
-    /**
-     * Removes password reset token
-     */
-    public function removePasswordResetToken()
-    {
-        $this->password_reset_token = null;
-    }
-    
     public function save()
     {
         $transaction = Yii::$app->db->beginTransaction();
+        
         try {
             
-            if(empty($this->id))
-            {
-                $model = new CenterRegistration;
-                $model->isNewRecord = TRUE;
-                $this->generateAuthKey();
-                $this->setPassword($this->mobile_no);
-                $model->loadDefaultValues(TRUE);
-                $model->is_email_verified = $this->email_verified;
-                $model->is_mobile_verified = $this->mobile_verified;
-            }
-            else {
-                $model = CenterRegistration::findById($this->id, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
-            }
-            
+            $model = CenterRegistration::findById($this->id, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
             $model->attributes = $this->attributes;
             $model->library_book = empty($this->library_book) ? 0 : $this->library_book;
             $model->sec_boys = empty($this->sec_boys) ? 0 : $this->sec_boys;
@@ -221,33 +169,6 @@ class RegistrationForm extends \yii\base\Model
             if($model->save()) 
             {
                 $centerRegistrationId = $model->id;
-
-                // save CenterRegistrationActivity
-                if(!empty($centerRegistrationId) && empty($this->id))
-                {
-                    $activityModel = new \common\models\CenterRegistrationActivity;
-                    $activityModel->isNewRecord = TRUE;
-                    $activityModel->center_registration_id = $centerRegistrationId;
-                    $activityModel->application_status = \common\models\CenterRegistrationActivity::APPLICATION_STATUS_PENDING;
-                    if(!$activityModel->save())
-                    {
-                        throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($activityModel->getErrors()));
-                    }
-                }            
-
-                // save CenterRegistrationCourseTradeMedium
-                if(!empty($this->medium) && !empty($centerRegistrationId))
-                {
-                    \common\models\CenterRegistrationCourseTradeMedium::deleteAll(['center_registration_id' => $centerRegistrationId]);
-                    $mediumModel = new \common\models\CenterRegistrationCourseTradeMedium;
-                    $mediumModel->isNewRecord = TRUE;
-                    $mediumModel->center_registration_id = $centerRegistrationId;
-                    $mediumModel->medium_code = $this->medium;
-                    if(!$mediumModel->save())
-                    {
-                        throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($mediumModel->getErrors()));
-                    }
-                }
 
                 $labData = [];
                 if(isset($this->composite_lab))
@@ -354,6 +275,7 @@ class RegistrationForm extends \yii\base\Model
         
         $this->medium = isset($centerMedium['medium_code']) ? $centerMedium['medium_code'] : 0;
         $this->id = $centerModel['id'];
+        $this->guid = $centerModel['guid'];
         $this->auth_key = $centerModel['auth_key'];
         $this->api_auth_token = $centerModel['api_auth_token'];
         $this->password_hash = $centerModel['password_hash'];
