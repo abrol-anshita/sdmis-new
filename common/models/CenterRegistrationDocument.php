@@ -13,19 +13,21 @@ use common\models\base\CenterRegistrationDocument as BaseCenterRegistrationDocum
 class CenterRegistrationDocument extends BaseCenterRegistrationDocument
 {
 
-    const TYPE_ADHAR_CARD = 1;
-    const TYPE_CASTE_CERTIFICATE = 2;
-    const TYPE_DISABLITY_CERTIFICATE = 3;
-    CONST TYPE_EX_SERVICEMAN_CERTIFICATE = 4;
-    CONST TYPE_EDUCATIONAL_CERTIFICATE = 5;
-    CONST TYPE_PROFESSIONAL_CERTIFICATE = 6;
-    CONST TYPE_ADDRESS_PROFF = 7;
-    CONST TYPE_EXPERIENCE_CERTIFICATE = 8;
-    CONST TYPE_REGULAR_EMPLOYMENT_DETAILS = 9;
-    CONST TYPE_ADDITIONAL_DOCUMENTS = 10;
-    CONST TYPE_EXPLOYER_DOCUMENTS = 11;
-    CONST TYPE_PHOTO = 12;
-    CONST TYPE_SIGNATURE = 13;
+    const TYPE_REGISTRATION_CETIFICATE = 1;
+    const TYPE_ASSOCIATION_RULES_REGULATION = 2;
+    const TYPE_LIST_MEMBERS_GOVERNING_BODY = 3;
+    CONST TYPE_RESOLUITION_OF_MANAGEMENT = 4;
+    CONST TYPE_AFFILIATION_LETTER = 5;
+    CONST TYPE_AUDITED_STATEMENT = 6;
+    CONST TYPE_TEACHERS_INDICATING = 7;
+    CONST TYPE_LABORATORIES_PHOTOGRAPHS = 8;
+    CONST TYPE_LAND_PERTAINING = 9;
+    CONST TYPE_APPLICANT_PRINCIPAL = 10;
+    CONST TYPE_COORDINATOR_PROFORMA = 11;
+    CONST TYPE_MOU = 12;
+    CONST TYPE_REHABILITATION_RECOGNITION_APPROVAL = 13;
+    CONST TYPE_SPECIAL_TEACHER_LIST = 14;
+    CONST TYPE_REGIONAL_MEDIUM_COPY = 15;
 
     /**
      * @inheritdoc
@@ -116,42 +118,46 @@ class CenterRegistrationDocument extends BaseCenterRegistrationDocument
 
         return $this;
     }
-
+    
     public static function getType()
     {
         return [
-            self::TYPE_ADHAR_CARD => 'AADHAAR CARD',
-            self::TYPE_CASTE_CERTIFICATE => 'CASTE CERTIFICATE',
-            self::TYPE_DISABLITY_CERTIFICATE => 'DISABLITY CERTIFICATE',
-            self::TYPE_EX_SERVICEMAN_CERTIFICATE => 'EX SERVICEMAN CERTIFICATE',
-            self::TYPE_EDUCATIONAL_CERTIFICATE => 'EDUCATIONAL CERTIFICATE',
-            self::TYPE_PROFESSIONAL_CERTIFICATE => 'PROFESSIONAL CERTIFICATE',
-            self::TYPE_ADDRESS_PROFF => 'ADDRESS PROOF',
-            self::TYPE_EXPERIENCE_CERTIFICATE => 'EXPERIENCE CERTIFICATE',
-            self::TYPE_REGULAR_EMPLOYMENT_DETAILS => 'REGULAR EMPLOYMENT DETAILS',
-            self::TYPE_ADDITIONAL_DOCUMENTS => 'ADDITIONAL DOCUMENTS',
-            self::TYPE_EXPLOYER_DOCUMENTS => 'EMPLOYER DOCUMENT',
-            self::TYPE_PHOTO => 'PHOTO',
-            self::TYPE_SIGNATURE => 'SIGNATURE'
+            self::TYPE_REGISTRATION_CETIFICATE => 'Ceritificate of Registration',
+            self::TYPE_ASSOCIATION_RULES_REGULATION => 'Memorandum of Association and Rules and Regulation',
+            self::TYPE_LIST_MEMBERS_GOVERNING_BODY => 'List of Members of the Governing Body',
+            self::TYPE_RESOLUITION_OF_MANAGEMENT => 'Resolution of the Management',
+            self::TYPE_AFFILIATION_LETTER => 'Letter of Affiliation from recognized board',
+            self::TYPE_AUDITED_STATEMENT => 'Audited Statement of income',
+            self::TYPE_TEACHERS_INDICATING => 'Teachers List',
+            self::TYPE_LABORATORIES_PHOTOGRAPHS => 'Phorographs of the laboratories',
+            self::TYPE_LAND_PERTAINING => 'Documents pertaining to the Land',
+            self::TYPE_APPLICANT_PRINCIPAL => 'Affidavit filled by the principal',
+            self::TYPE_COORDINATOR_PROFORMA => 'Proforma for appointment',
+            self::TYPE_MOU => 'MOU duly filled',
+            self::TYPE_REHABILITATION_RECOGNITION_APPROVAL => 'Recognition/Approval from Rehabilitation',
+            self::TYPE_SPECIAL_TEACHER_LIST => 'List of special teacher/instructors',
+            self::TYPE_REGIONAL_MEDIUM_COPY => 'English translated copy of documents attested by Notary',
         ];
     }
 
     public static function getTypeDropdown()
     {
         return [
-            self::TYPE_PHOTO => 'Passport photo',
-            self::TYPE_SIGNATURE => 'Signature',
-            self::TYPE_ADHAR_CARD => 'Aadhar card',
-            self::TYPE_CASTE_CERTIFICATE => 'Caste Certificate',
-            self::TYPE_ADDRESS_PROFF => 'Address Proof Document',
-            self::TYPE_DISABLITY_CERTIFICATE => 'Disablity Certificate (if Applicable)',
-            self::TYPE_EX_SERVICEMAN_CERTIFICATE => 'Ex-serviceman Certificate (if Applicable)',
-            self::TYPE_EDUCATIONAL_CERTIFICATE => 'Educational Certificate',
-            self::TYPE_PROFESSIONAL_CERTIFICATE => 'Professional Certificate',
-            self::TYPE_EXPERIENCE_CERTIFICATE => 'Experience Certificate',
-            // self::TYPE_REGULAR_EMPLOYMENT_DETAILS => 'Regular Employment Certificate',
-            self::TYPE_EXPLOYER_DOCUMENTS => 'Employer Certificate',
-            self::TYPE_ADDITIONAL_DOCUMENTS => 'Additional Certificate',
+            self::TYPE_REGISTRATION_CETIFICATE => 'Copy of the Certificate of Registration of the Society',
+            self::TYPE_ASSOCIATION_RULES_REGULATION => 'Copy of the Memorandum of Association and Rules and Regulation.',
+            self::TYPE_LIST_MEMBERS_GOVERNING_BODY => 'List of Members of the Governing Body of the Society with their occupations and addresses',
+            self::TYPE_RESOLUITION_OF_MANAGEMENT => 'Resolution of the Management for taking up Open Schooling courses with Signature',
+            self::TYPE_AFFILIATION_LETTER => 'Letter of affiliation from a recognized board(not applicable for SAIED)',
+            self::TYPE_AUDITED_STATEMENT => 'Audited Statement of income and expenditure of the Society for the past three years.',
+            self::TYPE_TEACHERS_INDICATING => 'List of teachers indicating their qualifications,designations,experience,lengthofservice in the institution.',
+            self::TYPE_LABORATORIES_PHOTOGRAPHS => 'Four photographs of the laboratories and the building of the school',
+            self::TYPE_LAND_PERTAINING => 'Copy of Documents pertaining to the Land of the school(lease/ownership)',
+            self::TYPE_APPLICANT_PRINCIPAL => 'Affidavit duly filled by the Principal of the applicant',
+            self::TYPE_COORDINATOR_PROFORMA => 'Proforma for appointment of co-ordinator',
+            self::TYPE_MOU => 'MOU duly filled in',
+            self::TYPE_REHABILITATION_RECOGNITION_APPROVAL => 'Copy of recognition/approval from Rehabilitation  Council Of India/or having certificate of Registration under persons with Disability(PWD)Act,1995(For SAIED Institution) ',
+            self::TYPE_SPECIAL_TEACHER_LIST => 'List of special teacher/instructors(if applicable)',
+            self::TYPE_REGIONAL_MEDIUM_COPY => 'English translated copy of the documents duly at tested by Notary Public along with copy in Regional Medium.',
         ];
     }
 
