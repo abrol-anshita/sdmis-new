@@ -884,6 +884,14 @@ class StudentController extends \backend\controllers\AdminController
                         'user_created_by' => Yii::$app->user->id
                     ];
                     (new \common\models\Notification)->saveNotification($data);
+                    
+                    (new StudentActivity)->saveLog([
+                        'student_id' => $model->id,
+                        'application_status' => $model->application_status,
+                        'application_type' => StudentActivity::APPLICATION_TYPE_ADMISSION,
+                        'user_by' => Yii::$app->user->id
+                    ]);
+                    
                 }
             }
 

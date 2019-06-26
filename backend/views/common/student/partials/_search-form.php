@@ -1,4 +1,7 @@
 <?php
+use common\models\User;
+use common\models\Role;
+
 $this->registerJs('CommonStudentController.createUpdate();');
 $searchParams = Yii::$app->request->queryParams;
 $form = yii\bootstrap\ActiveForm::begin([
@@ -365,6 +368,34 @@ $form = yii\bootstrap\ActiveForm::begin([
                                 'template' => "{label}\n{input}\n{hint}\n{error}",
                             ])
                             ->dropDownList(\common\models\search\StudentSearch::admissionType(), ['class' => 'chzn-select', 'prompt' => 'Admission Type']
+                            )->label(FALSE);
+                    ?>
+                </div>
+            </li>
+        <?php endif; ?>
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?> 
+            <li data-index='33'>
+                <div>
+                    <?=
+                            $form->field($model, 'verified_by', [
+                                'template' => "{label}\n{input}\n{hint}\n{error}",
+                            ])
+                            ->dropDownList(User::getUserDropdown([
+                                'roleId' => [Role::ROLE_VERIFIER, Role::ROLE_NEPIA_CHECKER, Role::ROLE_ONDEMAND_CHECKER]
+                            ]), ['class' => 'chzn-select', 'prompt' => 'Verified By']
+                            )->label(FALSE);
+                    ?>
+                </div>
+            </li>
+            <li data-index='34'>
+                <div>
+                    <?=
+                            $form->field($model, 'approved_by', [
+                                'template' => "{label}\n{input}\n{hint}\n{error}",
+                            ])
+                            ->dropDownList(User::getUserDropdown([
+                                'roleId' => [Role::ROLE_SUPERADMIN, Role::ROLE_ADMIN, Role::ROLE_SUBADMIN, Role::ROLE_MAKER, Role::ROLE_NEPIA_MAKER, Role::ROLE_ONDEMAND_MAKER]
+                            ]), ['class' => 'chzn-select', 'prompt' => 'Approved By']
                             )->label(FALSE);
                     ?>
                 </div>
