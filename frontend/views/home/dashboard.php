@@ -24,6 +24,7 @@ if(!empty($studentModel->existing_learner)) {
 }
 $result = Student::isChangeAllowed($studentModel->id);
 $resultChangeStream = Student::isStreamChangeAllowed($studentModel->id);
+$trackingNo = common\models\StudentBookTrack::getTrackingNo($studentModel->id);
 $this->registerJs("RegistrationController.changeDetails()");
 
 $this->title = 'Dashboard';
@@ -92,6 +93,9 @@ $this->title = 'Dashboard';
                                                                     </p>
                                                                     <p><strong>Phone No:</strong> <?= $studyCenterModel['phone_no'] ?> <?= $studyCenterModel['mobile_no'] ?></p>
                                                                     <p><strong>Email:</strong> <?= $studyCenterModel['email'] ?></p>
+                                                                    <?php if(!empty($trackingNo)): ?>
+                                                                        <p><strong>Study Material Tracking Id:</strong> <?= $trackingNo; ?></p>
+                                                                    <?php endif; ?>
                                                                 <?php endif; ?>
                                                             <?php endif; ?>
                                                         </div>
@@ -315,10 +319,13 @@ $this->title = 'Dashboard';
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
                                                 <!--                                                <li>Dispatched</li> -->
+                                                <?php if(!empty($trackingNo)): ?>
+                                                    <li>Tracking Id- <?= $trackingNo; ?></li>
+                                                <?php endif; ?>
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="https://nios.ac.in/student-information-section/question-paper-of-previous-year-examination-academic.aspx" target="_blank">Sample Question Papers</a></li>
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/price-listV2.pdf" target="_blank">Book Price List</a></li> 
                                             </ul>
-<!--                                            <a class="counters__wrapper__main--tile__action--item" href="http://nios.ac.in/online-course-material/secondary-courses.aspx" target="_blank"><span class="fa fa-download"></span>Download Online</a>-->
+                                            <a class="counters__wrapper__main--tile__action--item" href="https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx" target="_blank"><span class="fa fa-link"></span>Track Here</a>
                                         </div>
                                     </div>
                                     <div class="counters__wrapper__main--tile clr9">
