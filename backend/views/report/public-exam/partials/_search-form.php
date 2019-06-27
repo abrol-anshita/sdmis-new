@@ -178,6 +178,16 @@ $form = \yii\bootstrap\ActiveForm::begin([
         <?php if (!empty($isRecheckReval)): ?>
             <li>
                 <?=
+                        $form->field($model, 'regional_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                                common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
+                        )->label(FALSE);
+                ?>
+            </li>
+            <li>
+                <?=
                         $form->field($model, 'exam_type', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
