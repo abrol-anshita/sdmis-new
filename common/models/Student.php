@@ -71,6 +71,8 @@ class Student extends BaseStudent implements IdentityInterface
     const PREV_QUAL_STATUS_FAIL_COMP = 0;
     const TELANGANA_REGISTRATION = '2019-05-20';
     const TOC_FEE_DUE = 1;
+    const APRIL_EXAM_END_DATE = '03-31';
+    const OCTOBER_EXAM_END_DATE = '09-30';
     
     public $jobError;
 
@@ -2094,7 +2096,7 @@ class Student extends BaseStudent implements IdentityInterface
     public static function isOndemandEligible($studentId)
     {
         $studentModel = self::findById($studentId);
-        if ($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES || $studentModel['is_result'] == Student::IS_RESULT_ATTEMPTED) {
+        if ($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES) {
             return false;
         }
         if ($studentModel['application_status'] == self::APPLICATION_PERMANENTLY_REJECTED || $studentModel['application_status'] == self::APPLICATION_STATUS_REJECTED) {
@@ -2554,7 +2556,7 @@ class Student extends BaseStudent implements IdentityInterface
         ];
     }
 
-    public static function isEligibleForExam($studentId)
+    public static function isEligibleForExam($studentId, $params = [])
     {
         $studentModel = self::findById($studentId);
         $blockDateModel = BlockDate::findByStreamCode($studentModel['stream_code'], [
@@ -2564,6 +2566,25 @@ class Student extends BaseStudent implements IdentityInterface
         if (empty($blockDateModel)) {
             return false;
         }
+        if(!empty($params) && $params['publicExam'] == true){
+            $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
+            if(empty($activeExamBlock)){
+                return false;
+            }
+            $yearUpto = substr($blockDateModel['exam_valid_upto'], 0, 4);
+            $dateMonthUpto = substr($blockDateModel['exam_valid_upto'], -5);
+            if($activeExamBlock['academicYearCode'] == $yearUpto){
+                if($activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE 
+                        && $dateMonthUpto == self::APRIL_EXAM_END_DATE){
+                    return false;
+                }
+                if($activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_2_CODE 
+                        && $dateMonthUpto == self::OCTOBER_EXAM_END_DATE){
+                    return false;
+                }
+            }
+        }
+        
         $currentDate = date('Y-m-d');
         $examValidFrom = date('Y-m-d', strtotime($blockDateModel['exam_valid_from']));
         $examValidUpto = date('Y-m-d', strtotime($blockDateModel['exam_valid_upto']));

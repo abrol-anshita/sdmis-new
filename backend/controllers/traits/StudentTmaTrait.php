@@ -24,7 +24,7 @@ trait StudentTmaTrait
     public function actionTmaList()
     {
         // Stopping TMA Entry for AIs for the time being
-        if (Yii::$app->user->hasStudyCenterRole())
+        if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasAllRcExaminationRole())
         {       
             throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
         }
@@ -40,7 +40,7 @@ trait StudentTmaTrait
 
     public function actionUpdateTmaMarks(){
         // Stopping TMA Entry for AIs for the time being
-        if (Yii::$app->user->hasStudyCenterRole())
+        if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRcExaminationRole())
         {       
             throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
         }
@@ -94,7 +94,7 @@ trait StudentTmaTrait
         }
         
         // Stopping TMA Entry for AIs for the time being
-        if (Yii::$app->user->hasStudyCenterRole())
+        if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasRcExaminationRole())
         {       
             throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
         }

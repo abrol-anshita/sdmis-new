@@ -36,7 +36,7 @@ $streamCodes = [
             <a href="javascript:void(0);" class="button red small pull-right has-margin-right-10">Admission Rejected</a>
         <?php else: ?>
             <?php if(in_array($model->stream_code, $streamCodes)):?>
-                <a href="javascript:void(0);" class="button black small pull-right provisionalConfirmAdmission" data-status='<?= Student::APPLICATION_STATUS_PROVISIONAL_APPROVED ?>' data-guid='<?= $model->guid ?>'> Provisional Confirm Admission</a>
+                <!--<a href="javascript:void(0);" class="button black small pull-right provisionalConfirmAdmission" data-status='<?php //echo Student::APPLICATION_STATUS_PROVISIONAL_APPROVED ?>' data-guid='<?php //echo $model->guid ?>'> Provisional Confirm Admission</a>-->
             <?php endif; ?>
             <a href="javascript:void(0);" class="button blue small pull-right confirmAdmission has-margin-right-10" data-status='<?= Student::APPLICATION_STATUS_APPROVED ?>' data-guid='<?= $model->guid ?>'> Confirm Admission</a>
             <a href="javascript:void(0);" class="button red small pull-right rejectAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Admission</a>
@@ -156,7 +156,7 @@ $streamCodes = [
             <a href="javascript:void(0);" class="button red small pull-right has-margin-right-10">Admission Rejected</a>
         <?php else: ?>
             <?php if(in_array($model->stream_code, $streamCodes)):?>
-                <a href="javascript:void(0);" class="button black small pull-right provisionalConfirmAdmission" data-status='<?= Student::APPLICATION_STATUS_PROVISIONAL_APPROVED ?>' data-guid='<?= $model->guid ?>'> Provisional Confirm Admission</a>
+                <!--<a href="javascript:void(0);" class="button black small pull-right provisionalConfirmAdmission" data-status='<?php //echo Student::APPLICATION_STATUS_PROVISIONAL_APPROVED ?>' data-guid='<?php //echo $model->guid ?>'> Provisional Confirm Admission</a>-->
             <?php endif;?>
             <a href="javascript:void(0);" class="button blue small pull-right confirmAdmission has-margin-right-10" data-status='<?= Student::APPLICATION_STATUS_APPROVED ?>' data-guid='<?= $model->guid ?>'> Confirm Admission</a>
             <a href="javascript:void(0);" class="button red small pull-right rejectAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Admission</a>

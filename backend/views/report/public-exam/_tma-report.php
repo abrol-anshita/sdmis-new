@@ -22,7 +22,11 @@ $this->title = 'TMA Report';
                                         <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search hide"></i>Filters <i class="icon fa fa-search"></i></div>
                                     </div>
                                 </div>
-                                <?= $this->render('partials/_search-form.php', ['model' => $model, 'isTmaFee' => true]) ?>
+                                <?= $this->render('partials/_search-form.php', [
+                                    'model' => $model, 
+                                    'target' => 'tma',
+                                    'isTmaFee' => true
+                                ]) ?>
                             </div><div class="table-responsive scrolling">
                                 <table class="table">
                                     <thead>

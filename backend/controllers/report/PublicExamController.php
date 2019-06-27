@@ -21,7 +21,7 @@ class PublicExamController extends \backend\controllers\AdminController
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasRcExaminationRole() && !Yii::$app->user->hasMakerRole()) {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasRcExaminationRole() && !Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasAllRcExaminationRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -161,9 +161,9 @@ class PublicExamController extends \backend\controllers\AdminController
     public function actionRecheckReport()
     {
         $model = new PublicExamSearch;
-        if (!empty($this->regionalCode)) {
-            $model->regional_code = $this->regionalCode;
-        }
+//        if (!empty($this->regionalCode)) {
+//            $model->regional_code = $this->regionalCode;
+//        }
         $model->exam_type = StudentRecheckSubject::TYPE_PUBLIC_EXAM;
         $report = $model->searchRecheckFee(Yii::$app->request->queryParams);
         return $this->render('_recheck-report', [
@@ -176,9 +176,9 @@ class PublicExamController extends \backend\controllers\AdminController
     public function actionReEvalReport()
     {
         $model = new PublicExamSearch;
-        if (!empty($this->regionalCode)) {
-            $model->regional_code = $this->regionalCode;
-        }
+//        if (!empty($this->regionalCode)) {
+//            $model->regional_code = $this->regionalCode;
+//        }
         $model->exam_type = StudentRecheckSubject::TYPE_PUBLIC_EXAM;
         $report = $model->searchReevalFee(Yii::$app->request->queryParams);
         return $this->render('_re-eval-report', [

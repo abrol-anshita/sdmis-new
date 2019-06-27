@@ -51,6 +51,8 @@ class StudentSearch extends \common\models\Student
     public $admission_type;
     public $academic_year_code;
     public $nodal_center;
+    public $verified_by;
+    public $approved_by;
     
     public $paid = FALSE;
     public $approved = FALSE;
@@ -82,7 +84,7 @@ class StudentSearch extends \common\models\Student
     {
         return [
             [['name', 'father_name', 'mother_name', 'email', 'reference_no', 'enrollment_no', 'mobile_no', 'from_date', 'to_date', 'publisher_download_date', 'exam_from_date', 'exam_to_date', 'aadhaar_number', 'transaction_id', 'transaction_date'], 'string'],
-            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 'previous_board', 'short_fee','part_admission', 'doc_status', 'admission_type', 'academic_year_code'], 'integer']
+            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 'previous_board', 'short_fee','part_admission', 'doc_status', 'admission_type', 'academic_year_code', 'verified_by', 'approved_by'], 'integer']
         ];
     }
 
@@ -178,6 +180,15 @@ class StudentSearch extends \common\models\Student
             $query->innerJoin('student_fee', 'student_fee.student_id = student.id');
             $query->andWhere('student_fee.status != :feeStatus', [':feeStatus' => \common\models\StudentFee::STATUS_UNPAID]);
             $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_SHORT_FEE]);  
+        }
+        if(!empty($this->verified_by)) {
+            $query->innerJoin('student_activity', 'student_activity.student_id = student.id');
+            $query->andWhere('student_activity.user_by = :userBy', [':userBy' => $this->verified_by]); 
+        }
+        
+        if(!empty($this->approved_by)) {
+            $query->innerJoin('student_activity', 'student_activity.student_id = student.id');
+            $query->andWhere('student_activity.user_by = :userBy', [':userBy' => $this->approved_by]); 
         }
         
         if(isset($this->doc_status) && $this->doc_status == self::DOC_REUPLOADED_YES) {

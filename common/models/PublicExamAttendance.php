@@ -21,6 +21,9 @@ class PublicExamAttendance extends BasePublicExamAttendance
     const TYPE_UNFAIR_PHOTO = 2;
     const TYPE_UNFAIR_MEANS = 3;
     const TYPE_UNFAIR_OTHER = 4;
+    
+    const OCTOBER_EXAM = 10;
+    const APRIL_EXAM = 4;
 
     private static function findByParams($params = [])
     {

@@ -297,7 +297,7 @@ class OtherTransaction extends BaseOtherTransaction
         ];
     }
     
-    public static function getAllSuccessfulTransaction($studentId, $params = [])
+    public static function getAllSuccessfulTransaction($referenceId, $params = [])
     {
         $queryParams = [
             'selectCols' => ['other_transaction.*', 'other_fee.module'],
@@ -306,7 +306,7 @@ class OtherTransaction extends BaseOtherTransaction
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ];
         
-        $transactionData = self::findByStudentId($studentId, \yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $transactionData = self::findByReferenceId($referenceId, \yii\helpers\ArrayHelper::merge($queryParams, $params));
         foreach ($transactionData as $key => $value) {
             $responseMode = json_decode($value['response'], true);
             if (!empty($responseMode['mode'])) {

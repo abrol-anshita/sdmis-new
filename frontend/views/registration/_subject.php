@@ -109,10 +109,19 @@ $form = ActiveForm::begin([
                                                     <div class="is__form__sub-head bg-warning">
                                                         <div class="is__form__sub-head--title">
                                                             <?php if($studentModel->stream_code < Stream::STREAM_3CODE): ?>
-                                                                The learners who had applied for Transfer of Credit (TOC) have to send original failed marksheet along with the admission form to the concerned Regional Centre.
+                                                                The learners who had applied for Transfer of Credit (TOC) have to send original failed marksheet along with the application form to the concerned Regional Centre.
                                                             <?php else: ?>
-                                                                The learners who had applied for Transfer of Credit (TOC) have to send original failed marksheet mentioning the Reference Number on the back of Mark Sheet to Online Cell, NIOS, Room No. 408, A-24-25, Institutional Area, Sector-62, NOIDA-201309, Uttar Pradesh.
+                                                                The learners who had applied for Transfer of Credit (TOC) have to send original failed marksheet along with the application form to Online Cell, NIOS, Room No. 408, A-24-25, Institutional Area, Sector-62, NOIDA-201309, Uttar Pradesh.
                                                             <?php endif;?>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-12 col-md-12">
+                                                    <div class="is__form__sub-head bg-warning">
+                                                        <div class="is__form__sub-head--title">
+                                                            You should fill the subjects which you have studied in your previous board(s)
                                                         </div>
                                                     </div>
                                                 </div>

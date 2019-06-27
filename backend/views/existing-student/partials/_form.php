@@ -408,6 +408,26 @@ $form = ActiveForm::begin([
     </div>
 </div>
 <div class="row">
+    <div class="col-md-6 col-sm-12 col-xs-12">
+        <?=
+        $form->field($model, 'STCODE')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'State Code'
+        ])->label('State Code');
+        ?>
+    </div>  
+    <div class="col-md-6 col-sm-12 col-xs-12">
+        <?=
+        $form->field($model, 'DTCODE')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'District Code'
+        ])->label('District Code');
+        ?>
+    </div>
+</div>
+<div class="row">
     <div class="col-md-12 col-xs-12">
         <div class="form-group">
             <div class="grouping equal-button grouping__leftAligned">

@@ -17,6 +17,7 @@ class ExamOnDemand extends BaseExamOnDemand {
     const TYPE_CONFIRMED = 'confirmed';
     const TYPE_RE_APPEAR = 'RE_APPEAR';
     const TYPE_ONDEMAND_BOOK = 'ONDEMAND_BOOK';
+    const BLOCK_DAYS = 15;
 
     public static function primaryKey() {
         return ['exam_center_code', 'student_id', 'subject_code', 'confirm_date'];

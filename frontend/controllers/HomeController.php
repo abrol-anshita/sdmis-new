@@ -625,6 +625,7 @@ class HomeController extends AppController
     
     public function actionViewPublicExamRecheck($guid)
     {
+        throw new \components\exceptions\AppException('Recheck/Re-evaluation of public exam is now closed!!');
         $studentModel = Student::findByGuid($guid, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
@@ -668,12 +669,14 @@ class HomeController extends AppController
                     'subjectList' => $subjectList,
                     'studentModel' => $studentModel,
                     'fee' => $fee,
+                    'feeId' => $feeId,
                     'type' => Student::PE_RECHECK_REGISRTATION,
         ]);
     }
 
     public function actionPayPublicExamRecheck($guid)
     {
+        throw new \components\exceptions\AppException('Recheck/Re-evaluation of public exam is now closed!!');
         $studentModel = Student::findByGuid($guid, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);

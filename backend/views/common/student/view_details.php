@@ -249,10 +249,28 @@ $this->registerJs('CropController.crop();');
                     <span class="is__review-section__list--field">Mother's Name</span>
                     <span class="is__review-section__list--detail"><?= strtoupper($model->mother_name); ?></span>
                 </li>
-                <?php if (!\Yii::$app->user->hasStudyCenterRole()): ?>
+                <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasVerifierRole() 
+                        || Yii::$app->user->hasMakerRole()|| Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole() 
+                        || Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole()): ?>
                     <li>
                         <span class="is__review-section__list--field">Date of Birth</span>
                         <span class="is__review-section__list--detail"><?= date('d-m-Y', strtotime($model->date_of_birth)) ?></span>
+                    </li>
+                <?php else: ?>
+                    <li>
+                        <span class="is__review-section__list--field">Date of Birth</span>
+                        <span class="is__review-section__list--detail"><?= \components\Helper::mask(date('d-m-Y', strtotime($model->date_of_birth))) ?></span>
+                    </li>
+                <?php endif; ?>
+                <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
+                    <li>
+                        <span class="is__review-section__list--field">Aadhar No</span>
+                        <span class="is__review-section__list--detail"><?= $model->aadhaar_number; ?></span>
+                    </li>
+                <?php else: ?>
+                    <li>
+                        <span class="is__review-section__list--field">Aadhar No</span>
+                        <span class="is__review-section__list--detail"><?= \components\Helper::mask($model->aadhaar_number) ?></span>
                     </li>
                 <?php endif; ?>
                 <li>
@@ -267,6 +285,17 @@ $this->registerJs('CropController.crop();');
                     <span class="is__review-section__list--field">Medium of Study</span>
                     <span class="is__review-section__list--detail"><?= \common\models\Medium::getName($model->medium_code); ?></span>
                 </li>
+                <li>
+                    <span class="is__review-section__list--field">Part Admission or Dual Enrollment</span>
+                    <span class="is__review-section__list--detail"><?= $model->part_admission == Student::IS_PART_ADMISSION_YES ? 'Yes' : 'No';; ?></span>
+                </li>
+                <?php if ($model->course_code == \common\models\Course::SENIOR_SECONDARY): ?>
+                    <li>
+                        <span class="is__review-section__list--field">Pursuing Pilot License</span>
+                        <span class="is__review-section__list--detail"><?= !empty($model->persuing_pilot_licence) ? 'Yes' : 'No';; ?></span>
+                    </li>
+                <?php endif; ?>
+                
             </ul>
             <?php if ($model->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
                 <div class="is__review-section">

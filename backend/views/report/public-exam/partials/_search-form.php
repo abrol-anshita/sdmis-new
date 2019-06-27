@@ -178,6 +178,16 @@ $form = \yii\bootstrap\ActiveForm::begin([
         <?php if (!empty($isRecheckReval)): ?>
             <li>
                 <?=
+                        $form->field($model, 'regional_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                                common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
+                        )->label(FALSE);
+                ?>
+            </li>
+            <li>
+                <?=
                         $form->field($model, 'exam_type', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
@@ -188,28 +198,27 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                // , ['class' => 'chzn-select', 'prompt' => 'Exam Type']
                         )->label(FALSE);
                 ?>
-              <li>
-            <?=
-                    $form->field($model, 'block_code', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(
-                            [common\models\Block::STREAM_1BLOCK_1_CODE => 'Stream 1 Block 1',
-                             common\models\Block::STREAM_1BLOCK_2_CODE => 'Stream 1 Block 2', 
-                             common\models\Block::STREAM_3BLOCK_1_CODE => 'Stream 3 Block 1',
-                             common\models\Block::STREAM_3BLOCK_2_CODE => 'Stream 3 Block 2',
-                             common\models\Block::STREAM_4BLOCK_1_CODE => 'Stream 4 Block 1',
-                             common\models\Block::STREAM_4BLOCK_2_CODE => 'Stream 4 Block 2',
-                            ],
-                            ['class' => 'chzn-select', 'prompt' => 'Select Block']
-                    )->label(FALSE);
+            <?php // echo
+//                    $form->field($model, 'block_code', [
+//                        'template' => "{label}\n{input}\n{hint}\n{error}",
+//                    ])
+//                    ->dropDownList(
+//                            [common\models\Block::STREAM_1BLOCK_1_CODE => 'Stream 1 Block 1',
+//                             common\models\Block::STREAM_1BLOCK_2_CODE => 'Stream 1 Block 2', 
+//                             common\models\Block::STREAM_3BLOCK_1_CODE => 'Stream 3 Block 1',
+//                             common\models\Block::STREAM_3BLOCK_2_CODE => 'Stream 3 Block 2',
+//                             common\models\Block::STREAM_4BLOCK_1_CODE => 'Stream 4 Block 1',
+//                             common\models\Block::STREAM_4BLOCK_2_CODE => 'Stream 4 Block 2',
+//                            ],
+//                            ['class' => 'chzn-select', 'prompt' => 'Select Block']
+//                    )->label(FALSE);
             ?>
         </li>
          <li>
             <?=
             $form->field($model, 'exam_from_date')->textInput([
                 'class' => 'c9n-ippt from__date',
-                'placeholder' => 'From Date',
+                'placeholder' => 'Exam From Date',
                 'autocomplete' => 'off'
             ])->label(FALSE);
             ?>
@@ -218,10 +227,55 @@ $form = \yii\bootstrap\ActiveForm::begin([
             <?=
             $form->field($model, 'exam_to_date')->textInput([
                 'class' => 'c9n-ippt from__date',
-                'placeholder' => 'To Date',
+                'placeholder' => 'Exam To Date',
                 'autocomplete' => 'off'
             ])->label(FALSE);
             ?>
+        </li>
+         <li>
+            <?=
+            $form->field($model, 'application_from_date')->textInput([
+                'class' => 'c9n-ippt from__date',
+                'placeholder' => 'Application From Date',
+                'autocomplete' => 'off'
+            ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'application_to_date')->textInput([
+                'class' => 'c9n-ippt from__date',
+                'placeholder' => 'Application To Date',
+                'autocomplete' => 'off'
+            ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+                <?=
+                        $form->field($model, 'exam_year', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(\common\models\AcademicYear::getAcademicYearDropdown([
+                                'disallowStatus' => true,
+//                                'forceCache' => TRUE,
+//                                'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY,
+                                'isAllowFilter' => 1])
+                                , ['class' => 'chzn-select', 'prompt' => 'Exam Year']
+                        )->label(FALSE);
+                ?>
+        </li>
+        <li>
+                <?=
+                        $form->field($model, 'exam_month', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList([
+                            common\models\PublicExamAttendance::APRIL_EXAM => 'April',
+                            common\models\PublicExamAttendance::OCTOBER_EXAM => 'October',
+                                ]
+                                , ['class' => 'chzn-select', 'prompt' => 'Exam Month']
+                        )->label(FALSE);
+                ?>
         </li>
          <?php
             $list = [];
@@ -232,6 +286,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 $list = PublicExamSearch::getSortDropDown(PublicExamSearch::TYPE_REEVAL_FEE);
             }
             ?>
+        <?php if (empty($isRecheckReval)): ?>
             <li>
                 <?=
                         $form->field($model, 'sort', [
@@ -251,8 +306,8 @@ $form = \yii\bootstrap\ActiveForm::begin([
                         )->label(FALSE);
                 ?>
             </li>
-   
-            </li>
+        <?php endif; ?>
+            
         <?php endif; ?>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>

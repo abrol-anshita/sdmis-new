@@ -40,6 +40,7 @@ class Role extends BaseRole
     const ROLE_TOC_MANAGER = 25;
     const ROLE_STUDENT_ESERVICE_VIEWER = 26;
     const ROLE_STUDENT_ESERVICE_APPROVER = 27;
+    const ROLE_ALL_RC_EXAMINATION = 28;
 
     
     
@@ -166,7 +167,8 @@ class Role extends BaseRole
             self::ROLE_NODAL_CENTER => 'Nodal Center',
             self::ROLE_TOC_MANAGER => 'TOC Manager',
             self::ROLE_STUDENT_ESERVICE_VIEWER => 'Student Eservice Viewer',
-            self::ROLE_STUDENT_ESERVICE_APPROVER => 'Student Eservice Approver'
+            self::ROLE_STUDENT_ESERVICE_APPROVER => 'Student Eservice Approver',
+            self::ROLE_ALL_RC_EXAMINATION => 'ALL RC Examination'
         ];
     }
     

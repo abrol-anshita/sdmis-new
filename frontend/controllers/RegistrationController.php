@@ -16,6 +16,7 @@ use common\models\StudentExamSubject;
 use common\models\ExamBlockDate;
 use common\models\StudentSubject;
 use common\models\StudentAddress;
+use common\models\Course;
 
 /**
  * Description of RegistrationController
@@ -75,7 +76,7 @@ class RegistrationController extends AppController
             return $this->redirect(['/registration/exam-dates']);
         }
         if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == Student::PAY_STATUS_PAID && !in_array($action->id, ['basic-detail', 'review', 'hall-ticket', 'id-card', 'document-upload', 'short-fee', 'home', 'locate-study-center',
-                    'check-admission-status', 'resolve', 'exam-dates', 'book-exam-date', 'get-state', 'get-district', 'get-district-for-calendar', 'get-exam-center', 'submit-subject-confirm-date', 'get-exam-center-calendar', 'exam-center-seats', 'get-pincode'])) {
+                    'check-admission-status', 'resolve', 'exam-dates', 'book-exam-date', 'get-state', 'get-district', 'get-district-for-calendar', 'get-exam-center', 'submit-subject-confirm-date', 'get-exam-center-calendar', 'exam-center-seats', 'get-pincode', 'get-guidlines'])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
 
@@ -1483,7 +1484,26 @@ class RegistrationController extends AppController
                 'message' => 'Exam Center: You can not select this date !!'
             ];
         }
+        
+        $examOnDemandModels = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
+                    'resultCount' => ModelCache::RETURN_ALL,
+                    'subjectCode' => $postData['subjectCode'],
+                    'confirmDateIsNotNull' => true
+        ]);
 
+        if(!empty($examOnDemandModels)){
+            foreach ($examOnDemandModels as $key => $examOnDemandModel) {
+                $days = \components\Helper::getDaysBetweenTwoDates($examOnDemandModel['confirm_date'], $proposeDate);
+                if(!empty($days) && $days <= \common\models\ExamOnDemand::BLOCK_DAYS){
+                    return [
+                        'status' => 0,
+                        'message' => 'You can\'t select this subject, as you have already gave exam for this subject in present ODE block.'
+                    ];
+                }
+            }
+        }
+        
+        
         $examOnDemandData = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
                     'subjectCode' => $postData['subjectCode'],
                     'confirmIsNull' => true
@@ -1793,6 +1813,7 @@ class RegistrationController extends AppController
     
     public function actionPublicExamRecheckReval()
     {
+        throw new \components\exceptions\AppException('Recheck/Re-evaluation of public exam is now closed!!');
         $model = new \frontend\models\RegistrationForm;
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         Yii::$app->session->remove('enrollmentNo');
