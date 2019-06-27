@@ -18,6 +18,9 @@ class AccountHead extends BaseAccountHead
     const TYPE_PUBLIC_EXAMINATION = 13;
     const TYPE_RESULT = 14;
     const TYPE_E_SERVICES = 15;
+    const SUB_REGISTRATION = 1;
+    const SHORT_FEE = 2;
+    const FOREIGN_REGISTRATION = 3;
 
 
     public function behaviors()
@@ -92,8 +95,8 @@ class AccountHead extends BaseAccountHead
             $list['accountHead'] = self::TYPE_ON_DEMAND;
         }
 
-        $accountSubHeadCode = $list['accountHead'] . $studentModel->block_code . 1;
-        $isSubHeadExist = AccountHeadDetail::findByCode($accountSubHeadCode, [
+        $accountSubHeadCode = $list['accountHead'] . $studentModel->block_code . 1 . self::SUB_REGISTRATION;
+        $isSubHeadExist = AccountHead::findByCode($accountSubHeadCode, [
                     'existOnly' => TRUE
         ]);
         if (!$isSubHeadExist) {
