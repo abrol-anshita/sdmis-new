@@ -21,6 +21,8 @@ class AccountHead extends BaseAccountHead
     const SUB_REGISTRATION = 1;
     const SHORT_FEE = 2;
     const FOREIGN_REGISTRATION = 3;
+    const OCTOBER_PUBLIC_EXAM = '10';
+    const APRIL_PUBLIC_EXAM = '04';
 
 
     public function behaviors()
@@ -138,6 +140,31 @@ class AccountHead extends BaseAccountHead
             throw new \components\exceptions\AppException('Oops !! No on demand active block found.');
         }
         $accountSubHeadCode = $list['accountHead'] . $blockCode . 1. . self::SUB_REGISTRATION;
+        $isSubHeadExist = AccountHead::findByCode($accountSubHeadCode, [
+                    'existOnly' => TRUE
+        ]);
+        if (!$isSubHeadExist) {
+            throw new \components\exceptions\AppException('Oops !! No Sub heads found.');
+        }
+        $list['accountSubHead'] = $accountSubHeadCode;
+        return $list;
+    }
+    
+    public static function getPublicExamAccountHeadData($studentModel, $params = [])
+    {
+        $list = [];
+        $list['accountHead'] = self::TYPE_PUBLIC_EXAMINATION;
+        $publicBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
+        if(empty($publicBlock)){
+            throw new \components\exceptions\AppException('Oops !! No public exam active block found.');
+        }
+        $examFor = NULL;
+        if($publicBlock == Block::BLOCK_1CODE){
+            $examFor = self::OCTOBER_PUBLIC_EXAM;
+        }else{
+            $examFor = self::APRIL_PUBLIC_EXAM;
+        }
+        $accountSubHeadCode = $list['accountHead'] . 1. . $examFor. self::SUB_REGISTRATION;
         $isSubHeadExist = AccountHead::findByCode($accountSubHeadCode, [
                     'existOnly' => TRUE
         ]);

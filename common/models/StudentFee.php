@@ -1006,6 +1006,13 @@ class StudentFee extends BaseStudentFee
                         $params['activeExamBlock']['blockCode']
                     ]
         ]);
+        
+        $accountHeadArr = AccountHead::getPublicExamAccountHeadData($studentModel);
+        if(empty($accountHeadArr)){
+            throw new \components\exceptions\AppException('Oops !! account head data is missing');
+        }
+        $model->account_head_code = $accountHeadArr['accountHead'];
+        $model->account_sub_head = $accountHeadArr['accountSubHead'];
         if ($model->save()) {
             foreach ($feesData as $key => $value) {
                 if (array_key_exists($key, \common\models\FeeDetail::getFeeType())) {
