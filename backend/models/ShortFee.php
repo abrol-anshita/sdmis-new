@@ -26,7 +26,6 @@ class ShortFee extends \yii\base\Model
     public $amount;
     public $stream_code;
     public $comment;
-    public $account_head;
 
     /**
      * @return array the validation rules.
@@ -34,7 +33,7 @@ class ShortFee extends \yii\base\Model
     public function rules()
     {
         return [
-            [['student_id', 'amount', 'account_head'], 'required'],
+            [['student_id', 'amount'], 'required'],
             [['student_id', 'stream_code'], 'integer'],
             [['amount'], 'number'],
             [['comment'], 'string']
@@ -45,7 +44,7 @@ class ShortFee extends \yii\base\Model
     {
         $transaction = \Yii::$app->db->beginTransaction();
         try {
-
+            
             $studentFeeModel = \common\models\StudentFee::findByStudentId($this->student_id, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
                         'payStatus' => \common\models\Student::PAY_STATUS_UNPAID,
@@ -61,10 +60,10 @@ class ShortFee extends \yii\base\Model
             $studentFeeModel->module = \common\models\StudentFee::MODULE_SHORT_FEE;
             $studentFeeModel->total_fee = $this->amount;
             $studentFeeModel->modified_by = Yii::$app->user->id;
-
-            $accountHeadArr = AccountHead::getShortFeeAccountHeadData([
-                'accountHead' => $this->account_head
+            $studentModel = \common\models\Student::findById($this->student_id, [
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
+            $accountHeadArr = AccountHead::getShortFeeAccountHeadData($studentModel);
             if (empty($accountHeadArr)) {
                 throw new \components\exceptions\AppException('Oops !! account head data is missing');
             }

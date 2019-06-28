@@ -69,7 +69,7 @@ class AccountHead extends BaseAccountHead
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
 
-    public static function getAccountHeadDropdown()
+    public static function getAccountHeadDropdown($params = [])
     {
         $accountHeads = self::findByParams([
                     'isDeleted' => caching\ModelCache::IS_DELETED_NO,
@@ -107,12 +107,16 @@ class AccountHead extends BaseAccountHead
         return $list;
     }
 
-    public static function getShortFeeAccountHeadData($params = [])
+    public static function getShortFeeAccountHeadData($studentModel, $params = [])
     {
         $list = [];
-        $list['accountHead'] = $params['accountHead'];
-        $accountSubHeadCode = $params['accountHead'] . 999;
-        $isSubHeadExist = AccountHeadDetail::findByCode($accountSubHeadCode, [
+        $list['accountHead'] = NULL;
+        if (in_array($studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])) {
+            $list['accountHead'] = self::TYPE_REGISTRATION;
+        }
+
+        $accountSubHeadCode = $list['accountHead'] . $studentModel->block_code . 1 . self::SHORT_FEE;
+        $isSubHeadExist = AccountHead::findByCode($accountSubHeadCode, [
                     'existOnly' => TRUE
         ]);
         if (!$isSubHeadExist) {

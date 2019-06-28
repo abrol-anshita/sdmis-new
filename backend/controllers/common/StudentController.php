@@ -342,7 +342,6 @@ class StudentController extends \backend\controllers\AdminController
 
         if (!empty($studentFeeModel)) {
             $feeModel->amount = $studentFeeModel['total_fee'];
-            $feeModel->account_head = $studentFeeModel['account_head_code'];
         }
 
         if (Yii::$app->request->isPost) {

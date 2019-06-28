@@ -34,18 +34,6 @@ $this->title = 'Short Fee';
 
                         <div class="col-md-12 col-sm-12 col-xs-12">
                             <?=
-                                $form->field($model, 'account_head', [
-                                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                ->dropDownList(common\models\AccountHead::getAccountHeadDropdown(), [
-                                    'class' => 'chzn-select chznSearchSingle',
-                                    'prompt' => 'Select'
-                            ]);
-                            ?>
-                        </div>
-
-                        <div class="col-md-12 col-sm-12 col-xs-12">
-                            <?=
                             $form->field($model, 'comment')->textarea([
                                 'autofocus' => false,
                                 'class' => 'c9n-ippt',
