@@ -39,8 +39,8 @@ $this->title = 'PCP Batch';
                             <li>
                                 <div class="form-group">
                                     <select name="blockCode" class="form-control">
-                                        <option value="<?= Block::STREAM_1BLOCK_1_CODE ?>" <?= (isset($queryParams['blockCode']) && $queryParams['blockCode'] == Block::STREAM_1BLOCK_1_CODE) ? 'selected' : '' ?>>Stream 1 Block 1</option>
                                         <option value="<?= Block::STREAM_1BLOCK_2_CODE ?>" <?= (isset($queryParams['blockCode']) && $queryParams['blockCode'] == Block::STREAM_1BLOCK_2_CODE) ? 'selected' : '' ?>>Stream 1 Block 2</option>
+                                        <option value="<?= Block::STREAM_1BLOCK_1_CODE ?>" <?= (isset($queryParams['blockCode']) && $queryParams['blockCode'] == Block::STREAM_1BLOCK_1_CODE) ? 'selected' : '' ?>>Stream 1 Block 1</option>
                                     </select>                
                                 </div>
                             </li>

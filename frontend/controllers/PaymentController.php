@@ -1796,20 +1796,31 @@ class PaymentController extends HomeController
                     . 'if your payment does not get updated within 30 minutes. Then reinitiate the payment process again');
                 return $this->redirect(['/home/dashboard']);
             }
-            if($this->_studentModel->stream_code < Stream::STREAM_3CODE){
-                \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId);
+            
+            if(in_array($this->_studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])){
+                \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId, $this->_studentModel->stream_code, $this->_studentModel->block_code , $this->_studentModel->academic_year_code);
             }
-
-            if($this->_studentModel->stream_code >= Stream::STREAM_3CODE){
+            
+            if(in_array($this->_studentModel->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])){
                 \common\models\ExamOnDemand::checkStudentExamSubjects($this->studentId);
             }
-
+            
             if(empty($this->_studentModel->regional_code)){
                 throw new AppException('Oops!! Regional Center can\'t be blank, kindly fill the form correctly');
             }
-
-            if ($this->_studentModel->stream_code < Stream::STREAM_3CODE && $this->_studentModel->is_special_category !== Student::SPECIAL_CATEGORY_NEPIA) {
+            
+            if (in_array($this->_studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])
+                    && $this->_studentModel->is_special_category !== Student::SPECIAL_CATEGORY_NEPIA) {
                 \common\models\StudentStudyCenter::checkStudyCenterData();
+            }
+            
+            $currentDateTime = date('Y-m-d H:i:s');
+            if ($this->_studentModel->stream_code == Stream::STREAM_1CODE 
+                    && $this->_studentModel->block_code == \common\models\Block::STREAM_1BLOCK_1_CODE
+                    && $this->_studentModel->academic_year_code == \common\models\AcademicYear::ACADEMIC_YEAR_2018
+                    && $currentDateTime > Stream::STREAM1_BLOCK1_ENDTIME
+                    ) {
+                throw new AppException('Sorry, Payment for stream 1 Block 1 academic year 2018 is now closed.');
             }
 
 //            if ($this->_studentModel->stream_code == Stream::STREAM_2CODE) {

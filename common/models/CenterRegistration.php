@@ -70,6 +70,50 @@ class CenterRegistration extends BaseCenterRegistration implements IdentityInter
         ];
     }
     
+    /**
+     * after save
+     * @param type $insert
+     * @param type $changedAttributes
+     * @return type
+     */
+    public function afterSave($insert, $changedAttributes)
+    {
+        if($insert) {
+            $this->generateApplicationNo();
+        }
+        
+        return parent::afterSave($insert, $changedAttributes);
+    }
+    
+    /**
+     * generate applicatio_no
+     */
+    public function generateApplicationNo()
+    {
+        try {
+            $prefixStr = '';
+
+            $prefixStr .= date('y', $this->created_on);
+            $prefixStr .= date('m', $this->created_on);
+            $prefixStr .= (strlen($this->category) < 2) ? '0' . $this->category : $this->category;
+
+            $queryParams = [
+                'selectCols' => [
+                    new \yii\db\Expression("CONCAT('$prefixStr', LPAD(IFNULL(SUBSTR(MAX(application_no),8, 5), 0)+1, 5, 0)) AS applicationNo")
+                ],
+                'category' => $this->category
+            ];
+
+            $centerRegistration = self::findByParams($queryParams);
+
+            $this->application_no = $centerRegistration['applicationNo'];
+            $this->save(true, ['application_no']);
+        }
+        catch (\Exception $ex) {
+            Yii::error('Application Number Error :' . $ex->getMessage());
+        }
+    }
+    
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -100,6 +144,22 @@ class CenterRegistration extends BaseCenterRegistration implements IdentityInter
         
         if (isset($params['mobileNo'])) {
             $modelAQ->andWhere($tableName . '.mobile_no =:mobileNo', [':mobileNo' => $params['mobileNo']]);
+        }
+        
+        if (isset($params['countryCode'])) {
+            $modelAQ->andWhere($tableName . '.country_code =:countryCode', [':countryCode' => $params['countryCode']]);
+        }
+        
+        if (isset($params['stateCode'])) {
+            $modelAQ->andWhere($tableName . '.state_code =:stateCode', [':stateCode' => $params['stateCode']]);
+        }
+        
+        if (isset($params['districtCode'])) {
+            $modelAQ->andWhere($tableName . '.district_code =:districtCode', [':districtCode' => $params['districtCode']]);
+        }
+        
+        if (isset($params['category'])) {
+            $modelAQ->andWhere($tableName . '.category =:category', [':category' => $params['category']]);
         }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
@@ -337,9 +397,7 @@ class CenterRegistration extends BaseCenterRegistration implements IdentityInter
             return false;
         }
 
-        return self::findByParams($params, [
-            'existOnly' => true
-        ]);
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['existOnly' => true], $params));
     }
     
     public static function registerCenter($centerData)
@@ -353,9 +411,9 @@ class CenterRegistration extends BaseCenterRegistration implements IdentityInter
         }
 
         $result = self::checkUniqueAiCenter([
-            'countryCode' => strtolower($centerData['country_code']),
-            'stateCode' => strtolower($centerData['state_code']),
-            'districtCode' => strtolower($centerData['district_code']),
+            'countryCode' => $centerData['country_code'],
+            'stateCode' => $centerData['state_code'],
+            'districtCode' => $centerData['district_code'],
         ]);
 
         if ($result === true) {
@@ -398,5 +456,224 @@ class CenterRegistration extends BaseCenterRegistration implements IdentityInter
         }
 
         return 2;
+    }
+    
+    /**
+     * category array
+     * @return type
+     */
+    public static function getCategory()
+    {
+        return [
+            CenterRegistration::CATEGORY_ACADEMIC => 'Academic',
+            CenterRegistration::CATEGORY_VOCATIONAL => 'Vocational',
+            CenterRegistration::CATEGORY_OBE => 'OBE',
+        ];
+    }
+    
+    /**
+     * get name
+     * @param type $code
+     * @return string
+     */
+    public static function getCategoryName($code)
+    {
+        $data = self::getCategory($code);
+        if(!empty($data)){
+            return $data[$code];
+        }
+        return 'Invalid Value';
+    }
+    
+    /**
+     * Type Array
+     * @return type
+     */
+    public static function getType()
+    {
+        return [
+            CenterRegistration::TYPE_IS_GENERAL => 'GENERAL',
+            CenterRegistration::TYPE_IS_SAIED => 'SAIED',
+            CenterRegistration::TYPE_IS_NEPIA => 'NEPIA',
+            CenterRegistration::TYPE_IS_JAIL => 'JAIL',            
+            CenterRegistration::TYPE_IS_MINORITY => 'MINORITY',
+            CenterRegistration::TYPE_IS_SPQEM => 'SPQEM/MADARSA'
+        ];
+    }
+    
+    /**
+     * get type-name
+     * @param type $code
+     * @return string
+     */
+    public static function getTypeName($code)
+    {
+        $data = self::getType($code);
+        if(!empty($data)){
+            return $data[$code];
+        }
+        return 'Invalid Value';
+    }
+    
+    /**
+     * School level
+     * @return type
+     */
+    public static function getLevelOfSchool()
+    {
+        return [
+            CenterRegistration::SCHOOL_LEVEL_SECONDARY => 'Secondary',
+            CenterRegistration::SCHOOL_LEVEL_SENIOR_SECONDARY => 'SeniorSecondary',
+            CenterRegistration::SCHOOL_LEVEL_BOTH => 'Both',
+        ];
+    }
+    
+    /**
+     * name school level
+     * @param type $code
+     * @return string
+     */
+    public static function getLevelOfSchoolName($code)
+    {
+        $data = self::getLevelOfSchool($code);
+        if(!empty($data)){
+            return $data[$code];
+        }
+        return 'Invalid Value';
+    }
+    
+    /**
+     * gender array
+     * @return type
+     */
+    public static function getGender()
+    {
+        return [
+            CenterRegistration::GENDER_MALE => 'Male Only',
+            CenterRegistration::GENDER_FEMALE => 'Female Only',
+            CenterRegistration::GENDER_BOTH => 'Both',
+        ];
+    }
+    
+    /**
+     * get gender name
+     * @param type $code
+     * @return string
+     */
+    public static function getGenderName($code)
+    {
+        $data = self::getGender($code);
+        if(!empty($data)){
+            return $data[$code];
+        }
+        return 'Invalid Value';
+    }
+    
+    /**
+     * select option array
+     * @return type
+     */
+    public static function getSelectOption()
+    {
+        return [
+            1 => 'Yes',
+            0 => 'No' 
+        ];
+    }
+    
+    /**
+     * select option name
+     * @param type $code
+     * @return string
+     */
+    public static function getSelectOptionName($code)
+    {
+        $data = self::getSelectOption($code);
+        if(!empty($data)){
+            return $data[$code];
+        }
+        return 'Invalid Value';
+    }
+    
+    /**
+     * getCommandId Array
+     * @return type
+     */
+    public static function getCommandId()
+    {
+        return [
+            CenterRegistration::COMMAND_ID_KOLKATA => 'HQ Eastern C Kolkata',
+            CenterRegistration::COMMAND_ID_CHANDIGARH => 'HQ Western C Chandigarh',
+            CenterRegistration::COMMAND_ID_ALLAHABAD => 'HQCentral C Allahabad',
+            CenterRegistration::COMMAND_ID_PUNE => 'HQSouthern C Pune',
+            CenterRegistration::COMMAND_ID_CHD => 'HQ Nortern C Chd',
+            CenterRegistration::COMMAND_ID_JAIPUR => 'HQ SW C Jaipur',
+        ];
+    }
+    
+    /**
+     * getCommandIdName 
+     * @param type $code
+     * @return string
+     */
+    public static function getCommandIdName($code)
+    {
+        $data = self::getCommandId($code);
+        if(!empty($data)){
+            return $data[$code];
+        }
+        return 'Invalid Value';
+    }
+    
+    /**
+     * getAffiliationLevel
+     * @return type
+     */
+    public static function getAffiliationLevel()
+    {
+        return [
+            CenterRegistration::AFFILIATION_LEVEL_SECONDARY => 'Secondary',
+            CenterRegistration::AFFILIATION_LEVEL_SENIOR_SECONDARY => 'Senior Secondary'
+        ];
+    }
+    
+    /**
+     * getAffiliationLevelName
+     * @param type $code
+     * @return string
+     */
+    public static function getAffiliationLevelName($code)
+    {
+        $data = self::getAffiliationLevel($code);
+        if(!empty($data)){
+            return $data[$code];
+        }
+        return 'Invalid Value';
+    }
+    
+    /**
+     * getAffiliationType
+     * @return type
+     */
+    public static function getAffiliationType()
+    {
+        return [
+            CenterRegistration::AFFILIATION_TYPE_Permanent => 'Permanent',
+            CenterRegistration::AFFILIATION_TYPE_SENIOR_Temporary => 'Temporary'
+        ];
+    }
+    
+    /**
+     * getAffiliationTypeName
+     * @param type $code
+     * @return string
+     */
+    public static function getAffiliationTypeName($code)
+    {
+        $data = self::getAffiliationType($code);
+        if(!empty($data)){
+            return $data[$code];
+        }
+        return 'Invalid Value';
     }
 }
