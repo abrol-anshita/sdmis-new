@@ -153,6 +153,7 @@ class EserviceController extends AppController
             $temp['updated_details'] = $subject_code;
             $studentEservices[] = $temp;
             $feesData['otherDetails'] = json_encode($studentEservices);
+            $feesData['eserviceId'] = $eserviceId;
             $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
             $params['student_fee_id'] = $studentFeeId;
             $params['no_of_units'] = $noOfUnits;
@@ -270,6 +271,7 @@ class EserviceController extends AppController
             $studentEservices[] = $temp;
 
             $feesData['otherDetails'] = json_encode($studentEservices);
+            $feesData['eserviceId'] = $eserviceId;
             $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
             $params['student_fee_id'] = $studentFeeId;
             $params['no_of_units'] = $noOfUnits;
@@ -465,6 +467,7 @@ class EserviceController extends AppController
                     $studentEservices[] = $temp;
                     
                     $feesData['otherDetails'] = json_encode($studentEservices);
+                    $feesData['eserviceId'] = $eserviceId;
                     $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
                     $params['student_fee_id'] = $studentFeeId;
                     $params['no_of_units'] = $noOfUnits;
@@ -580,6 +583,7 @@ class EserviceController extends AppController
                     
                     $studentEservices[] = $temp;
                     $feesData['otherDetails'] = json_encode($studentEservices);
+                    $feesData['eserviceId'] = $eserviceId;
                     $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
                     $params['student_fee_id'] = $studentFeeId;
                     $params['no_of_units'] = $noOfUnits;
@@ -667,6 +671,7 @@ class EserviceController extends AppController
                     $temp['updated_details'] = $postParams['OtherDetailsForm']['new_details'];
                     $studentEservices[] = $temp;
                     $feesData['otherDetails'] = json_encode($studentEservices);
+                    $feesData['eserviceId'] = $temp['eservice_id'];
                     $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
                     $params['student_fee_id'] = $studentFeeId;
                     $params['no_of_units'] = $noOfUnits;
@@ -804,6 +809,7 @@ class EserviceController extends AppController
                     $studentEservices[] = $temp;
                     
                     $feesData['otherDetails'] = json_encode($studentEservices);
+                    $feesData['eserviceId'] = $eserviceId;
                     $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
                     $params['student_fee_id'] = $studentFeeId;
                     $params['no_of_units'] = $noOfUnits;
@@ -885,6 +891,7 @@ class EserviceController extends AppController
                     $studentEservices[] = $temp;
                     
                     $feesData['otherDetails'] = json_encode($studentEservices);
+                    $feesData['eserviceId'] = $eserviceId;
                     $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
                     $params['student_fee_id'] = $studentFeeId;
                     $params['no_of_units'] = $noOfUnits;
@@ -960,6 +967,7 @@ class EserviceController extends AppController
                     $studentEservices[] = $temp;
                     
                     $feesData['otherDetails'] = json_encode($studentEservices);
+                    $feesData['eserviceId'] = $eserviceId;
                     $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
                     $params['student_fee_id'] = $studentFeeId;
                     $params['no_of_units'] = $noOfUnits;
@@ -1184,6 +1192,7 @@ class EserviceController extends AppController
             $studentEservices[] = $arr;
             
             $feesData['otherDetails'] = json_encode($studentEservices);
+            $feesData['eserviceId'] = $eserviceId;
             $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
             $params['student_fee_id'] = $studentFeeId;
             $params['no_of_units'] = $noOfUnits;
@@ -1332,6 +1341,7 @@ class EserviceController extends AppController
 
 
                     $feesData['otherDetails'] = json_encode($studentEservices);
+                    $feesData['eserviceId'] = $eserviceId;
                     $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
                     $params['student_fee_id'] = $studentFeeId;
                     $params['no_of_units'] = $noOfUnits;
@@ -1406,6 +1416,7 @@ class EserviceController extends AppController
                     $studentEservices[] = $temp;
 
                     $feesData['otherDetails'] = json_encode($studentEservices);
+                    $feesData['eserviceId'] = $eserviceId;
                     $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
                     $params['student_fee_id'] = $studentFeeId;
                     $params['no_of_units'] = $noOfUnits;
@@ -1521,6 +1532,7 @@ class EserviceController extends AppController
                 $studentEservices[] = $temp;
 
                 $feesData['otherDetails'] = json_encode($studentEservices);
+                $feesData['eserviceId'] = $eserviceId;
                 $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
                 $params['student_fee_id'] = $studentFeeId;
                 $params['no_of_units'] = $noOfUnits;
@@ -1590,6 +1602,7 @@ class EserviceController extends AppController
                     $temp['comments'] = $comments;
                     $feesData['eserviceId'] = $eserviceId;
                     $feesData['otherDetails'] = json_encode($temp);
+                    $feesData['eserviceId'] = $eserviceId;
                     $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
                     $temp['studentFeeId'] = $studentFeeId;
                     \common\models\StudentEservice::saveDiyvangInfo($temp);
@@ -1740,6 +1753,7 @@ class EserviceController extends AppController
                     $temp['updated_details'] = $postParams['BoardChangeForm']['new_details'];
                     $studentEservices[] = $temp;
                     $feesData['otherDetails'] = json_encode($studentEservices);
+                    $feesData['eserviceId'] = $eserviceId;
                     $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
                     $params['student_fee_id'] = $studentFeeId;
                     $params['no_of_units'] = $noOfUnits;
@@ -1811,6 +1825,7 @@ class EserviceController extends AppController
                     $studentEservices[] = $temp;
                     
                     $feesData['otherDetails'] = json_encode($studentEservices);
+                    $feesData['eserviceId'] = $eserviceId;
                     $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
                     $params['student_fee_id'] = $studentFeeId;
                     $params['no_of_units'] = $noOfUnits;
@@ -1887,6 +1902,7 @@ class EserviceController extends AppController
             $temp['comments'] =  $mobileType;
             $studentEservices[] = $temp;
             $feesData['otherDetails'] = json_encode($studentEservices);
+            $feesData['eserviceId'] = $eserviceId;
             $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
             $params['student_fee_id'] = $studentFeeId;
             $params['no_of_units'] = $noOfUnits;
@@ -1953,6 +1969,7 @@ class EserviceController extends AppController
                 $studentEservices[] = $arr;
 
                 $feesData['otherDetails'] = json_encode($studentEservices);
+                $feesData['eserviceId'] = $eserviceId;
                 $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
                 $params['student_fee_id'] = $studentFeeId;
                 $params['no_of_units'] = $noOfUnits;

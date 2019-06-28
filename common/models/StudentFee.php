@@ -827,7 +827,16 @@ class StudentFee extends BaseStudentFee
                 $model->status = StudentFee::STATUS_PAID;
             }
         }
-
+        
+        $accountHeadArr = AccountHead::getEserviceAccountHeadData(Yii::$app->student->identity, [
+            'eserviceId' => $feesData['eserviceId']
+        ]);
+        if(empty($accountHeadArr)){
+            throw new \components\exceptions\AppException('Oops !! account head data is missing');
+        }
+        $model->account_head_code = $accountHeadArr['accountHead'];
+        $model->account_sub_head = $accountHeadArr['accountSubHead'];
+        
         if ($model->save()) {
             $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,

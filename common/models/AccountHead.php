@@ -174,6 +174,21 @@ class AccountHead extends BaseAccountHead
         $list['accountSubHead'] = $accountSubHeadCode;
         return $list;
     }
+    
+    public static function getEserviceAccountHeadData($studentModel, $params = [])
+    {
+        $list = [];
+        $list['accountHead'] = self::TYPE_E_SERVICES;
+        $accountSubHeadCode = $list['accountHead'] . 0. . $params['eserviceId']. self::SUB_REGISTRATION;
+        $isSubHeadExist = AccountHead::findByCode($accountSubHeadCode, [
+                    'existOnly' => TRUE
+        ]);
+        if (!$isSubHeadExist) {
+            throw new \components\exceptions\AppException('Oops !! No Sub heads found.');
+        }
+        $list['accountSubHead'] = $accountSubHeadCode;
+        return $list;
+    }
 
 
     public static function getAccountHeadTitleDropdown($params = [])
