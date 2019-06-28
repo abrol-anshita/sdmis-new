@@ -113,6 +113,8 @@ class AccountHead extends BaseAccountHead
         $list['accountHead'] = NULL;
         if (in_array($studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])) {
             $list['accountHead'] = self::TYPE_REGISTRATION;
+        }elseif (in_array($studentModel->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])) {
+            $list['accountHead'] = self::TYPE_ON_DEMAND;
         }
 
         $accountSubHeadCode = $list['accountHead'] . $studentModel->block_code . 1 . self::SHORT_FEE;
@@ -131,21 +133,18 @@ class AccountHead extends BaseAccountHead
     {
         $list = [];
         $list['accountHead'] = self::TYPE_ON_DEMAND;
-        $blockCode = $studentModel->block_code;
-        
-        $examOnDemandData = \common\models\ExamOnDemand::findByStudentId($studentId, [
-                    'subjectCode' => $params['subjectCode']
-        ]);
-        
-        $accountSubHeadCode = $list['accountHead'] . $blockCode . 1;
-        $isSubHeadExist = AccountHeadDetail::findByCode($accountSubHeadCode, [
+        $blockCode = Block::getActiveBlock($params['streamCode']);
+        if(empty($blockCode)){
+            throw new \components\exceptions\AppException('Oops !! No on demand active block found.');
+        }
+        $accountSubHeadCode = $list['accountHead'] . $blockCode . 1. . self::SUB_REGISTRATION;
+        $isSubHeadExist = AccountHead::findByCode($accountSubHeadCode, [
                     'existOnly' => TRUE
         ]);
         if (!$isSubHeadExist) {
             throw new \components\exceptions\AppException('Oops !! No Sub heads found.');
         }
         $list['accountSubHead'] = $accountSubHeadCode;
-
         return $list;
     }
 

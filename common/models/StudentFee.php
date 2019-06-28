@@ -767,14 +767,13 @@ class StudentFee extends BaseStudentFee
         $model->total_fee = $list['totalFees'];
         
         $accountHeadArr = AccountHead::getOnDemandBookAccountHeadData(Yii::$app->student->identity, [
-            'subjectCode' => $subjectCode,
             'streamCode' => $streamCode
         ]);
         if (empty($accountHeadArr)) {
             throw new \components\exceptions\AppException('Oops !! account head data is missing');
         }
-        $studentFeeModel->account_head_code = $accountHeadArr['accountHead'];
-        $studentFeeModel->account_sub_head = $accountHeadArr['accountSubHead'];
+        $model->account_head_code = $accountHeadArr['accountHead'];
+        $model->account_sub_head = $accountHeadArr['accountSubHead'];
         
         if ($model->save()) {
             $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [
