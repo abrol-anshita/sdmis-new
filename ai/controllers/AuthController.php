@@ -150,5 +150,17 @@ class AuthController extends AppController
                     'model' => $model,
         ]);
     }
+    
+    public function actionGenerateApplicantNo()
+    {
+        $applicantClassfied = \common\models\CenterRegistration::find()
+                ->where('application_no IS NULL')
+                ->limit(5000)
+                ->all();
 
+        foreach ($applicantClassfied as $applicant) {
+            $applicant->generateApplicationNo();
+        }
+        echo 'completed';
+    }
 }

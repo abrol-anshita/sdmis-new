@@ -2,6 +2,7 @@
 
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
+use common\models\CenterRegistration;
 
 $disableClass = $disableClassP1 = '';
 $disableClass = !empty($model->email_verified) && !empty($model->mobile_verified) ? ' disabled' : '';
@@ -57,7 +58,7 @@ $form = ActiveForm::begin([
                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                             'options' => ['class' => 'form-group ' . $disableClassP1],
                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                        ->dropDownList($model->getCategory(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Category'])
+                        ->dropDownList(CenterRegistration::getCategory(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Category'])
                         ->label('<span class="is__form__label--title">Select Category</span>');
                 ?>
             </div>
@@ -67,7 +68,7 @@ $form = ActiveForm::begin([
                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                             'options' => ['class' => 'form-group ' . $disableClassP1],
                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                        ->dropDownList($model->getType(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Type'])
+                        ->dropDownList(CenterRegistration::getType(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Type'])
                         ->label('<span class="is__form__label--title">Type</span>');
                 ?>
             </div>
@@ -77,7 +78,7 @@ $form = ActiveForm::begin([
                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                             'options' => ['class' => 'form-group ' . $disableClassP1],
                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                        ->dropDownList($model->getLevelOfSchool(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Level'])
+                        ->dropDownList(CenterRegistration::getLevelOfSchool(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Level'])
                         ->label('<span class="is__form__label--title">Level of school</span>');
                 ?>
             </div>
@@ -97,7 +98,7 @@ $form = ActiveForm::begin([
                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                             'options' => ['class' => 'form-group ' . $disableClassP1],
                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                        ->dropDownList($model->getGender(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Gender'])
+                        ->dropDownList(CenterRegistration::getGender(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Gender'])
                         ->label('<span class="is__form__label--title">Select Gender</span>');
                 ?>
             </div>
@@ -107,7 +108,7 @@ $form = ActiveForm::begin([
                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                             'options' => ['class' => 'form-group ' . $disableClassP1],
                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                        ->dropDownList($model->getSelectOption(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Option'])
+                        ->dropDownList(CenterRegistration::getSelectOption(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Option'])
                         ->label('<span class="is__form__label--title">With Science</span>');
                 ?>
             </div>
@@ -118,7 +119,7 @@ $form = ActiveForm::begin([
                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                             'options' => ['class' => 'form-group ' . $disableClassP1],
                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                        ->dropDownList($model->getCommandId(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Option'])
+                        ->dropDownList(CenterRegistration::getCommandId(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Option'])
                         ->label('<span class="is__form__label--title">Specify the Command Centre</span>');
                 ?>
             </div>
@@ -374,7 +375,7 @@ $form = ActiveForm::begin([
                                 'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                 'options' => ['class' => 'form-group ' . $disableClassP1],
                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                            ->dropDownList($model->getSelectOption(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Library'])
+                            ->dropDownList(CenterRegistration::getSelectOption(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Library'])
                             ->label('<span class="is__form__label--title">Library</span>');
                     ?>
                 </div>
@@ -416,7 +417,7 @@ $form = ActiveForm::begin([
                                 'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                 'options' => ['class' => 'form-group ' . $disableClassP1],
                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                            ->dropDownList($model->getSelectOption(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Option'])
+                            ->dropDownList(CenterRegistration::getSelectOption(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Option'])
                             ->label('<span class="is__form__label--title">Composite Lab</span>');
                     ?>
                 </div>
@@ -426,7 +427,7 @@ $form = ActiveForm::begin([
                                 'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                 'options' => ['class' => 'form-group ' . $disableClassP1],
                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                            ->dropDownList($model->getSelectOption(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Option'])
+                            ->dropDownList(CenterRegistration::getSelectOption(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Option'])
                             ->label('<span class="is__form__label--title">Physics Lab</span>');
                     ?>
                 </div>
@@ -436,7 +437,7 @@ $form = ActiveForm::begin([
                                 'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                 'options' => ['class' => 'form-group ' . $disableClassP1],
                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                            ->dropDownList($model->getSelectOption(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Option'])
+                            ->dropDownList(CenterRegistration::getSelectOption(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Option'])
                             ->label('<span class="is__form__label--title">Chemistry Lab</span>');
                     ?>
                 </div>
@@ -446,7 +447,7 @@ $form = ActiveForm::begin([
                                 'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                 'options' => ['class' => 'form-group ' . $disableClassP1],
                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                            ->dropDownList($model->getSelectOption(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Option'])
+                            ->dropDownList(CenterRegistration::getSelectOption(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Option'])
                             ->label('<span class="is__form__label--title">Biology Lab</span>');
                     ?>
                 </div>
@@ -456,7 +457,7 @@ $form = ActiveForm::begin([
                                 'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                 'options' => ['class' => 'form-group ' . $disableClassP1],
                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                            ->dropDownList($model->getSelectOption(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Option'])
+                            ->dropDownList(CenterRegistration::getSelectOption(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Option'])
                             ->label('<span class="is__form__label--title">Math Lab</span>');
                     ?>
                 </div>
@@ -466,7 +467,7 @@ $form = ActiveForm::begin([
                                 'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                 'options' => ['class' => 'form-group ' . $disableClassP1],
                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                            ->dropDownList($model->getSelectOption(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Option'])
+                            ->dropDownList(CenterRegistration::getSelectOption(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Option'])
                             ->label('<span class="is__form__label--title">Home Science Lab</span>');
                     ?>
                 </div>
@@ -476,7 +477,7 @@ $form = ActiveForm::begin([
                                 'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                 'options' => ['class' => 'form-group ' . $disableClassP1],
                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                            ->dropDownList($model->getSelectOption(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Option'])
+                            ->dropDownList(CenterRegistration::getSelectOption(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Option'])
                             ->label('<span class="is__form__label--title">Computer Lab</span>');
                     ?>
                 </div>
@@ -575,7 +576,7 @@ $form = ActiveForm::begin([
                                 'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                 'options' => ['class' => 'form-group ' . $disableClassP1],
                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                            ->dropDownList($model->getAffiliationLevel(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Option'])
+                            ->dropDownList(CenterRegistration::getAffiliationLevel(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Option'])
                             ->label('<span class="is__form__label--title">Level up to which Affiliated</span>');
                     ?>
                 </div>
@@ -585,7 +586,7 @@ $form = ActiveForm::begin([
                                 'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                 'options' => ['class' => 'form-group ' . $disableClassP1],
                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                            ->dropDownList($model->getAffiliationType(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Option'])
+                            ->dropDownList(CenterRegistration::getAffiliationType(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Option'])
                             ->label('<span class="is__form__label--title">Is the affiliation permanent or temporary?</span>');
                     ?>
                 </div>

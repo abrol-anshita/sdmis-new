@@ -14,6 +14,7 @@ use Yii;
  * @property string $api_auth_token
  * @property string $password_hash
  * @property string $password_reset_token
+ * @property string $application_no
  * @property int $academic_year
  * @property string $reference_code
  * @property string $code
@@ -107,6 +108,7 @@ class CenterRegistration extends \yii\db\ActiveRecord
             [['guid'], 'string', 'max' => 40],
             [['auth_key'], 'string', 'max' => 32],
             [['api_auth_token', 'password_hash', 'password_reset_token', 'address1', 'address2', 'address3', 'management_address', 'bank_account_holder_name', 'bank_name', 'bank_account_number', 'ifsc_code'], 'string', 'max' => 255],
+            [['application_no'], 'string', 'max' => 11],
             [['reference_code'], 'string', 'max' => 12],
             [['code', 'pincode'], 'string', 'max' => 6],
             [['name', 'principal_name', 'viceprincipal_name', 'coordinator_name', 'management_name'], 'string', 'max' => 100],
@@ -133,6 +135,7 @@ class CenterRegistration extends \yii\db\ActiveRecord
             'api_auth_token' => 'Api Auth Token',
             'password_hash' => 'Password Hash',
             'password_reset_token' => 'Password Reset Token',
+            'application_no' => 'Application No',
             'academic_year' => 'Academic Year',
             'reference_code' => 'Reference Code',
             'code' => 'Code',

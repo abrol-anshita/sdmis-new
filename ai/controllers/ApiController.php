@@ -279,7 +279,7 @@ class ApiController extends AppController
             if ($result == 3) {
                 return [
                     'status' => $result,
-                    'message' => 'Student Unique check failed. There is already a student exists with same Name, Father\'s Name, Mother\'s Name, Date of birth and Gender.'
+                    'message' => 'AI Unique check failed. There is already a record exists with same Country, State, District.'
                 ];
             }
         }

@@ -724,11 +724,11 @@ class AdminSidebarWidget extends Widget
                     ]
                 ]
             ],
-//            'study-center' => [
-//                'icon' => 'fa fa-snowflake-o',
-//                'url' => Url::toRoute(['/study-center/index']),
-//                'name' => 'Study Center'
-//            ],
+            'eaccr' => [
+                'icon' => 'fa fa-server',
+                'url' => Url::toRoute(['/ai/center-registration/index']),
+                'name' => 'Center Registration'
+            ],
             'examcenter' => [
                 'icon' => 'fa fa-server',
                 'url' => Url::toRoute(['/exam-center/index']),
