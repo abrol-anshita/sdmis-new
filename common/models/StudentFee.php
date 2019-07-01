@@ -541,7 +541,7 @@ class StudentFee extends BaseStudentFee
         if(empty($accountHeadArr)){
             throw new \components\exceptions\AppException('Oops !! account head data is missing');
         }
-        $model->account_head_code = $accountHeadArr['accountHead'];
+        $model->account_head = $accountHeadArr['accountHead'];
         $model->account_sub_head = $accountHeadArr['accountSubHead'];
         $model->academic_year_code = $studentModel->academic_year_code;
         
@@ -774,7 +774,7 @@ class StudentFee extends BaseStudentFee
             throw new \components\exceptions\AppException('Oops !! account head data is missing');
         }
         $academicYearCode = AcademicYear::getActiveAcademicYearCode($streamCode);
-        $model->account_head_code = $accountHeadArr['accountHead'];
+        $model->account_head = $accountHeadArr['accountHead'];
         $model->account_sub_head = $accountHeadArr['accountSubHead'];
         $model->academic_year_code = $academicYearCode;
         
@@ -837,7 +837,7 @@ class StudentFee extends BaseStudentFee
         if(empty($accountHeadArr)){
             throw new \components\exceptions\AppException('Oops !! account head data is missing');
         }
-        $model->account_head_code = $accountHeadArr['accountHead'];
+        $model->account_head = $accountHeadArr['accountHead'];
         $model->account_sub_head = $accountHeadArr['accountSubHead'];
         $academicYearCode = AcademicYear::getActiveAcademicYearCode(Yii::$app->student->identity->stream_code);
         $model->academic_year_code = $academicYearCode;
@@ -1025,7 +1025,7 @@ class StudentFee extends BaseStudentFee
         if(empty($accountHeadArr)){
             throw new \components\exceptions\AppException('Oops !! account head data is missing');
         }
-        $model->account_head_code = $accountHeadArr['accountHead'];
+        $model->account_head = $accountHeadArr['accountHead'];
         $model->account_sub_head = $accountHeadArr['accountSubHead'];
         $academicYearCode = AcademicYear::getActiveAcademicYearCode($studentModel->stream_code);
         $model->academic_year_code = $academicYearCode;
