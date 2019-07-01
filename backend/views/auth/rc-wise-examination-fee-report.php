@@ -10,6 +10,11 @@ $actionId = $this->context->action->id;
 $queryParam = Yii::$app->request->queryParams;
 $this->title = $actionId;
 
+$queryString = '?';
+foreach ($queryParam as $key => $value) 
+{
+    $queryString .= $key.'='.$value.'&';
+}
 $queryParam['academicYear'] = (isset($queryParam['academicYear']) && !empty($queryParam['academicYear'])) ? $queryParam['academicYear'] : date('Y');
 $currentSession = 'Oct-Nov-'. $queryParam['academicYear'];
 if(isset($queryParam['blockCode']) && $queryParam['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE) {
@@ -46,7 +51,7 @@ elseif(isset($queryParam['blockCode']) && $queryParam['blockCode'] == \common\mo
         <meta name="msapplication-TileImage" content="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/favicon/ms-icon-144x144.png">
         <meta name="theme-color" content="#ffffff">
         <!-- Bootstrap CSS -->
-        <?php if (isset(\Yii::$app->params['applicationEnv']) && \Yii::$app->params['applicationEnv'] === 'PROD'): ?>
+        <?php if (isset(\Yii::$app->params['applicationEnv']) && \Yii::$app->params['applicationEnv'] !== 'PROD'): ?>
             <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/deploy/app.min.css?rel=<?= Yii::$app->params['cacheBustingTimestamp']?>" />
         <?php endif; ?>
         <style type="text/css">
@@ -206,7 +211,11 @@ elseif(isset($queryParam['blockCode']) && $queryParam['blockCode'] == \common\mo
                                     <div class="form-group">
                                         <select name="column" class="form-control">
                                             <option value="">Select Column</option>
-                                            <option value="<?= 'regional' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'regional') ? 'selected' : '' ?>>REGIONAL CENTRE</option>
+                                            <?php if(!isset($queryParam['regionalCode'])): ?>
+                                                <option value="<?= 'regional' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'regional') ? 'selected' : '' ?>>REGIONAL CENTRE</option>
+                                            <?php else: ?>
+                                                <option value="<?= 'studyCenterName' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'studyCenterName') ? 'selected' : '' ?>>STUDY CENTRE</option>
+                                            <?php endif; ?>
                                             <?php if($actionId == 'rc-wise-examination-report'): ?>
                                             <option value="<?= 'old_student' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'old_student') ? 'selected' : '' ?>>OLD STUDENT</option>
                                             <option value="<?= 'new_student' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'new_student') ? 'selected' : '' ?>>NEW STUDENT</option>
@@ -227,6 +236,9 @@ elseif(isset($queryParam['blockCode']) && $queryParam['blockCode'] == \common\mo
                                     </div>
                                 </li>
                                 <li class="action-btn">
+                                    <?php if(isset($queryParam['regionalCode'])): ?>
+                                        <input type="hidden" name="regionalCode" value="<?= $queryParam['regionalCode'] ?>" class="btn button" />
+                                    <?php endif; ?>
                                     <input type="submit" value="Search" class="btn button" />
                                 </li>
                                 <li class="action-btn"><a href="<?= \yii\helpers\Url::toRoute(['auth/'.$actionId]) ?>" class="btn button blue">Reset</a></li>
@@ -239,7 +251,13 @@ elseif(isset($queryParam['blockCode']) && $queryParam['blockCode'] == \common\mo
                                 <thead>
                                     <tr>
                                         <th style="text-align:center">SR NO.</th>
-                                        <th style="text-align:center">REGIONAL CENTRE</th>
+                                        <th style="text-align:center">
+                                            <?php if(!isset($queryParam['regionalCode'])): ?>
+                                                REGIONAL CENTRE
+                                            <?php else: ?>
+                                                STUDY CENTRE
+                                            <?php endif; ?>
+                                        </th>
                                         <?php if($actionId == 'rc-wise-examination-report'): ?>
                                         <th style="text-align:center">OLD STUDENT</th>
                                         <th style="text-align:center">NEW STUDENT</th>
@@ -266,7 +284,13 @@ elseif(isset($queryParam['blockCode']) && $queryParam['blockCode'] == \common\mo
                                     ?>
                                     <tr>
                                         <td align="right"><?= $count++; ?></td>
-                                        <td><?= $record['regional']; ?></td>
+                                        <td>
+                                            <?php if(!isset($queryParam['regionalCode'])): ?>
+                                                <a style="color: #337ab7" href="<?= $queryString.'regionalCode='.$record['code'] ?>"><?= $record['regional']; ?></a>
+                                            <?php else: ?>
+                                                <?= $record['studyCenterName']; ?>
+                                            <?php endif; ?>
+                                        </td>
                                         <?php if($actionId == 'rc-wise-examination-report'): ?>
                                             <td align="right"><?= $record['old_student']; ?></td>
                                             <td align="right"><?= $record['new_student']; ?></td>
@@ -308,7 +332,7 @@ elseif(isset($queryParam['blockCode']) && $queryParam['blockCode'] == \common\mo
         </div>
         <!-- Optional JavaScript -->
         <!-- jQuery first, then Popper.js, then Bootstrap JS -->
-        <?php if (isset(\Yii::$app->params['applicationEnv']) && \Yii::$app->params['applicationEnv'] === 'PROD'): ?>
+        <?php if (isset(\Yii::$app->params['applicationEnv']) && \Yii::$app->params['applicationEnv'] !== 'PROD'): ?>
             <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/deploy/app.min.js?rel=<?= Yii::$app->params['cacheBustingTimestamp']?>"></script>
         <?php endif; ?>
         <script type="text/javascript">
