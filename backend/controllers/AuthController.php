@@ -224,6 +224,10 @@ class AuthController extends AdminController
             $params['courseCode'] = $queryParams['course'];
         }
         
+        if(isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $params['regionalCode'] = $queryParams['regionalCode'];
+        }
+        
         if(isset($queryParams['academicYear']) && !empty($queryParams['academicYear'])) {
             $params['studentExamSubjectYear'] = $queryParams['academicYear'];
         }
