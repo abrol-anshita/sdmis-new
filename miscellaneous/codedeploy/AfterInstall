@@ -57,6 +57,8 @@ mkdir -p \
 
 mkdir -p \
     ai/web/uploads
+mkdir -p \
+    ai/web/uploads/temp
 
 #Frontend Folder Permissions
 chown apache \
@@ -73,7 +75,7 @@ chown apache \
 
 #ai folder permissions
 chown apache \
-    ai/runtime ai/web/assets ai/web/uploads
+    ai/runtime ai/web/assets ai/web/uploads ai/web/uploads/temp
 
 echo "END: Create Directories & fix permissions:" `date +'%H:%M:%S'`
 
