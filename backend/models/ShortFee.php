@@ -9,6 +9,7 @@
 namespace backend\models;
 
 use Yii;
+use common\models\AccountHead;
 
 /**
  * Description of ShortFee
@@ -43,7 +44,7 @@ class ShortFee extends \yii\base\Model
     {
         $transaction = \Yii::$app->db->beginTransaction();
         try {
-
+            
             $studentFeeModel = \common\models\StudentFee::findByStudentId($this->student_id, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
                         'payStatus' => \common\models\Student::PAY_STATUS_UNPAID,
@@ -59,8 +60,18 @@ class ShortFee extends \yii\base\Model
             $studentFeeModel->module = \common\models\StudentFee::MODULE_SHORT_FEE;
             $studentFeeModel->total_fee = $this->amount;
             $studentFeeModel->modified_by = Yii::$app->user->id;
-            
-            if(!$studentFeeModel->save()) {
+            $studentModel = \common\models\Student::findById($this->student_id, [
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            $accountHeadArr = AccountHead::getShortFeeAccountHeadData($studentModel);
+            if (empty($accountHeadArr)) {
+                throw new \components\exceptions\AppException('Oops !! account head data is missing');
+            }
+            $studentFeeModel->account_head = $accountHeadArr['accountHead'];
+            $studentFeeModel->account_sub_head = $accountHeadArr['accountSubHead'];
+            $academicYearCode = \common\models\AcademicYear::getActiveAcademicYearCode($this->stream_code);
+            $studentFeeModel->academic_year_code = $academicYearCode;
+            if (!$studentFeeModel->save()) {
                 throw $ex;
             }
 
@@ -72,7 +83,7 @@ class ShortFee extends \yii\base\Model
                 $notification->type = 'SHORT_FEE';
                 $notification->save();
             }
-            
+
             //print_r($studentFeeModel->errors); die;
 
             $transaction->commit();
@@ -80,7 +91,8 @@ class ShortFee extends \yii\base\Model
         }
         catch (\Exception $ex) {
             $transaction->rollBack();
-            print_r($ex->getMessage());die;
+            print_r($ex->getMessage());
+            die;
             throw $ex;
         }
         return false;

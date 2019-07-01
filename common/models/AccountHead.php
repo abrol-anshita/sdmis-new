@@ -1,0 +1,217 @@
+<?php
+
+namespace common\models;
+
+use Yii;
+use common\models\base\AccountHead as BaseAccountHead;
+
+/**
+ * Description of AccountHead
+ *
+ * @author Azam
+ */
+class AccountHead extends BaseAccountHead
+{
+
+    const TYPE_REGISTRATION = 11;
+    const TYPE_ON_DEMAND = 12;
+    const TYPE_PUBLIC_EXAMINATION = 13;
+    const TYPE_RESULT = 14;
+    const TYPE_E_SERVICES = 15;
+    const SUB_REGISTRATION = 1;
+    const SHORT_FEE = 2;
+    const FOREIGN_REGISTRATION = 3;
+    const OCTOBER_PUBLIC_EXAM = '10';
+    const APRIL_PUBLIC_EXAM = '04';
+
+
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_on']
+                   
+                ],
+            ],
+            \components\behaviors\GuidBehavior::className()
+        ];
+    }
+    private static function findByParams($params = [])
+    {
+        $modelAQ = self::find();
+        $tableName = self::tableName();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        else {
+            $modelAQ->select($tableName . '.*');
+        }
+
+        if (isset($params['code'])) {
+            $modelAQ->andWhere($tableName . '.code =:code', [':code' => $params['code']]);
+        }
+
+        if (isset($params['guid'])) {
+            $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
+        }
+
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+
+    public static function findByCode($code, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
+    }
+
+    public static function findByGuid($guid, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
+    }
+
+    public static function getAccountHeadDropdown($params = [])
+    {
+        $accountHeads = self::findByParams([
+                    'isDeleted' => caching\ModelCache::IS_DELETED_NO,
+                    'status' => caching\ModelCache::IS_ACTIVE_YES,
+                    'resultCount' => caching\ModelCache::RETURN_ALL
+        ]);
+
+        $list = [];
+        foreach ($accountHeads as $accountHead) {
+            $list[$accountHead['code']] = $accountHead['title'];
+        }
+
+        return $list;
+    }
+
+    public static function getRegistrationAccountHeadData($studentModel, $params = [])
+    {
+        $list = [];
+        if (in_array($studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])) {
+            $list['accountHead'] = self::TYPE_REGISTRATION;
+        }
+        elseif (in_array($studentModel->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])) {
+            $list['accountHead'] = self::TYPE_ON_DEMAND;
+        }
+
+        $accountSubHeadCode = $list['accountHead'] . $studentModel->block_code . 1 . self::SUB_REGISTRATION;
+        $isSubHeadExist = AccountHead::findByCode($accountSubHeadCode, [
+                    'existOnly' => TRUE
+        ]);
+        if (!$isSubHeadExist) {
+            throw new \components\exceptions\AppException('Oops !! No Sub heads found.');
+        }
+        $list['accountSubHead'] = $accountSubHeadCode;
+
+        return $list;
+    }
+
+    public static function getShortFeeAccountHeadData($studentModel, $params = [])
+    {
+        $list = [];
+        $list['accountHead'] = NULL;
+        if (in_array($studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])) {
+            $list['accountHead'] = self::TYPE_REGISTRATION;
+        }elseif (in_array($studentModel->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])) {
+            $list['accountHead'] = self::TYPE_ON_DEMAND;
+        }
+
+        $accountSubHeadCode = $list['accountHead'] . $studentModel->block_code . 1 . self::SHORT_FEE;
+        $isSubHeadExist = AccountHead::findByCode($accountSubHeadCode, [
+                    'existOnly' => TRUE
+        ]);
+        if (!$isSubHeadExist) {
+            throw new \components\exceptions\AppException('Oops !! No Sub heads found.');
+        }
+        $list['accountSubHead'] = $accountSubHeadCode;
+
+        return $list;
+    }
+
+    public static function getOnDemandBookAccountHeadData($studentModel, $params = [])
+    {
+        $list = [];
+        $list['accountHead'] = self::TYPE_ON_DEMAND;
+        $blockCode = Block::getActiveBlock($params['streamCode']);
+        if(empty($blockCode)){
+            throw new \components\exceptions\AppException('Oops !! No on demand active block found.');
+        }
+        $accountSubHeadCode = $list['accountHead'] . $blockCode . 1. . self::SUB_REGISTRATION;
+        $isSubHeadExist = AccountHead::findByCode($accountSubHeadCode, [
+                    'existOnly' => TRUE
+        ]);
+        if (!$isSubHeadExist) {
+            throw new \components\exceptions\AppException('Oops !! No Sub heads found.');
+        }
+        $list['accountSubHead'] = $accountSubHeadCode;
+        return $list;
+    }
+    
+    public static function getPublicExamAccountHeadData($studentModel, $params = [])
+    {
+        $list = [];
+        $list['accountHead'] = self::TYPE_PUBLIC_EXAMINATION;
+        $publicBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
+        if(empty($publicBlock)){
+            throw new \components\exceptions\AppException('Oops !! No public exam active block found.');
+        }
+        $examFor = NULL;
+        if($publicBlock == Block::BLOCK_1CODE){
+            $examFor = self::OCTOBER_PUBLIC_EXAM;
+        }else{
+            $examFor = self::APRIL_PUBLIC_EXAM;
+        }
+        $accountSubHeadCode = $list['accountHead'] . 1. . $examFor. self::SUB_REGISTRATION;
+        $isSubHeadExist = AccountHead::findByCode($accountSubHeadCode, [
+                    'existOnly' => TRUE
+        ]);
+        if (!$isSubHeadExist) {
+            throw new \components\exceptions\AppException('Oops !! No Sub heads found.');
+        }
+        $list['accountSubHead'] = $accountSubHeadCode;
+        return $list;
+    }
+    
+    public static function getEserviceAccountHeadData($studentModel, $params = [])
+    {
+        $list = [];
+        $list['accountHead'] = self::TYPE_E_SERVICES;
+        $accountSubHeadCode = $list['accountHead'] . 0. . $params['eserviceId']. self::SUB_REGISTRATION;
+        $isSubHeadExist = AccountHead::findByCode($accountSubHeadCode, [
+                    'existOnly' => TRUE
+        ]);
+        if (!$isSubHeadExist) {
+            throw new \components\exceptions\AppException('Oops !! No Sub heads found.');
+        }
+        $list['accountSubHead'] = $accountSubHeadCode;
+        return $list;
+    }
+
+
+    public static function getAccountHeadTitleDropdown($params = [])
+    {  
+       $queryParams = [
+            'selectCols' => [
+                'account_head.code', 'account_head.title'
+            ],
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'orderBy' => [
+                'account_head.code' => SORT_ASC
+            ],
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+        ];
+        $accountHeadModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = [];
+        if ($accountHeadModel !== NULL) {
+            foreach ($accountHeadModel as $accountHead) {
+                $list[$accountHead['code']] = ''.$accountHead['title'].'';
+            }
+        }
+        return $list;
+    }
+     
+
+}

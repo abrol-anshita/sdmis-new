@@ -537,6 +537,14 @@ class StudentFee extends BaseStudentFee
         }
         $model->total_fee = $feesData['totalFees'];
         
+        $accountHeadArr = AccountHead::getRegistrationAccountHeadData($studentModel);
+        if(empty($accountHeadArr)){
+            throw new \components\exceptions\AppException('Oops !! account head data is missing');
+        }
+        $model->account_head = $accountHeadArr['accountHead'];
+        $model->account_sub_head = $accountHeadArr['accountSubHead'];
+        $model->academic_year_code = $studentModel->academic_year_code;
+        
         $studentEservice = StudentEservice::findByStudentId($studentModel->id, [
             'eserviceId' => Eservice::CHANGE_STREAM,
             'orderBy' => ['id' => SORT_DESC]
@@ -758,7 +766,18 @@ class StudentFee extends BaseStudentFee
         $model->stream_code = Yii::$app->student->identity->stream_code;
         $model->module = (!empty($moduleType)) ? $moduleType : self::MODULE_RE_APPEAR;
         $model->total_fee = $list['totalFees'];
-
+        
+        $accountHeadArr = AccountHead::getOnDemandBookAccountHeadData(Yii::$app->student->identity, [
+            'streamCode' => $streamCode
+        ]);
+        if (empty($accountHeadArr)) {
+            throw new \components\exceptions\AppException('Oops !! account head data is missing');
+        }
+        $academicYearCode = AcademicYear::getActiveAcademicYearCode($streamCode);
+        $model->account_head = $accountHeadArr['accountHead'];
+        $model->account_sub_head = $accountHeadArr['accountSubHead'];
+        $model->academic_year_code = $academicYearCode;
+        
         if ($model->save()) {
             $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
@@ -811,7 +830,18 @@ class StudentFee extends BaseStudentFee
                 $model->status = StudentFee::STATUS_PAID;
             }
         }
-
+        
+        $accountHeadArr = AccountHead::getEserviceAccountHeadData(Yii::$app->student->identity, [
+            'eserviceId' => $feesData['eserviceId']
+        ]);
+        if(empty($accountHeadArr)){
+            throw new \components\exceptions\AppException('Oops !! account head data is missing');
+        }
+        $model->account_head = $accountHeadArr['accountHead'];
+        $model->account_sub_head = $accountHeadArr['accountSubHead'];
+        $academicYearCode = AcademicYear::getActiveAcademicYearCode(Yii::$app->student->identity->stream_code);
+        $model->academic_year_code = $academicYearCode;
+        
         if ($model->save()) {
             $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
@@ -990,6 +1020,15 @@ class StudentFee extends BaseStudentFee
                         $params['activeExamBlock']['blockCode']
                     ]
         ]);
+        
+        $accountHeadArr = AccountHead::getPublicExamAccountHeadData($studentModel);
+        if(empty($accountHeadArr)){
+            throw new \components\exceptions\AppException('Oops !! account head data is missing');
+        }
+        $model->account_head = $accountHeadArr['accountHead'];
+        $model->account_sub_head = $accountHeadArr['accountSubHead'];
+        $academicYearCode = AcademicYear::getActiveAcademicYearCode($studentModel->stream_code);
+        $model->academic_year_code = $academicYearCode;
         if ($model->save()) {
             foreach ($feesData as $key => $value) {
                 if (array_key_exists($key, \common\models\FeeDetail::getFeeType())) {

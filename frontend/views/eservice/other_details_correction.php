@@ -5,7 +5,7 @@ use yii\bootstrap\ActiveForm;
 $this->registerJs('EserviceController.createUpdate();');
 $this->title = $title;
 $previousQualStatus = frontend\models\RegistrationForm::getPreviousQualificationStatus(); 
-if(Yii::$app->student->identity == common\models\Student::SPECIAL_CATEGORY_ITI){
+if(Yii::$app->student->identity->is_special_category == \common\models\Student::SPECIAL_CATEGORY_ITI){
    $previousQualStatus = RegistrationForm::getPreviousQualificationStatusITI(); 
 }
 ?>
