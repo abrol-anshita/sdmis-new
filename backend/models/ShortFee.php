@@ -69,6 +69,8 @@ class ShortFee extends \yii\base\Model
             }
             $studentFeeModel->account_head_code = $accountHeadArr['accountHead'];
             $studentFeeModel->account_sub_head = $accountHeadArr['accountSubHead'];
+            $academicYearCode = AcademicYear::getActiveAcademicYearCode($this->stream_code);
+            $studentFeeModel->academic_year_code = $academicYearCode;
             if (!$studentFeeModel->save()) {
                 throw $ex;
             }

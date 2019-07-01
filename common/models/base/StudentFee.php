@@ -8,11 +8,12 @@ use Yii;
  * This is the model class for table "student_fee".
  *
  * @property int $id
+ * @property int $academic_year_code
+ * @property int $account_head
+ * @property int $account_sub_head
  * @property int $student_id
  * @property int $stream_code
  * @property string $module
- * @property int $account_head_code
- * @property int $account_sub_head
  * @property string $total_fee
  * @property string $other_details
  * @property int $status
@@ -22,6 +23,9 @@ use Yii;
  * @property int $modified_by
  *
  * @property StudentEservice[] $studentEservices
+ * @property AcademicYear $academicYearCode
+ * @property AccountHead $accountHead
+ * @property AccountHead $accountSubHead
  * @property User $createdBy
  * @property User $modifiedBy
  * @property Stream $streamCode
@@ -45,11 +49,14 @@ class StudentFee extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
+            [['academic_year_code', 'account_head', 'account_sub_head', 'student_id', 'stream_code', 'status', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['student_id'], 'required'],
-            [['student_id', 'stream_code', 'account_head_code', 'account_sub_head', 'status', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['module'], 'string'],
             [['total_fee'], 'number'],
             [['other_details'], 'string', 'max' => 2000],
+            [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
+            [['account_head'], 'exist', 'skipOnError' => true, 'targetClass' => AccountHead::className(), 'targetAttribute' => ['account_head' => 'code']],
+            [['account_sub_head'], 'exist', 'skipOnError' => true, 'targetClass' => AccountHead::className(), 'targetAttribute' => ['account_sub_head' => 'code']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
             [['stream_code'], 'exist', 'skipOnError' => true, 'targetClass' => Stream::className(), 'targetAttribute' => ['stream_code' => 'code']],
@@ -64,11 +71,12 @@ class StudentFee extends \yii\db\ActiveRecord
     {
         return [
             'id' => Yii::t('app', 'ID'),
+            'academic_year_code' => Yii::t('app', 'Academic Year Code'),
+            'account_head' => Yii::t('app', 'Account Head'),
+            'account_sub_head' => Yii::t('app', 'Account Sub Head'),
             'student_id' => Yii::t('app', 'Student ID'),
             'stream_code' => Yii::t('app', 'Stream Code'),
             'module' => Yii::t('app', 'Module'),
-            'account_head_code' => Yii::t('app', 'Account Head Code'),
-            'account_sub_head' => Yii::t('app', 'Account Sub Head'),
             'total_fee' => Yii::t('app', 'Total Fee'),
             'other_details' => Yii::t('app', 'Other Details'),
             'status' => Yii::t('app', 'Status'),
@@ -85,6 +93,30 @@ class StudentFee extends \yii\db\ActiveRecord
     public function getStudentEservices()
     {
         return $this->hasMany(StudentEservice::className(), ['student_fees_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getAcademicYearCode()
+    {
+        return $this->hasOne(AcademicYear::className(), ['code' => 'academic_year_code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getAccountHead()
+    {
+        return $this->hasOne(AccountHead::className(), ['code' => 'account_head']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getAccountSubHead()
+    {
+        return $this->hasOne(AccountHead::className(), ['code' => 'account_sub_head']);
     }
 
     /**

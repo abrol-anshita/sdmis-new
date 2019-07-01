@@ -543,6 +543,7 @@ class StudentFee extends BaseStudentFee
         }
         $model->account_head_code = $accountHeadArr['accountHead'];
         $model->account_sub_head = $accountHeadArr['accountSubHead'];
+        $model->academic_year_code = $studentModel->academic_year_code;
         
         $studentEservice = StudentEservice::findByStudentId($studentModel->id, [
             'eserviceId' => Eservice::CHANGE_STREAM,
@@ -772,8 +773,10 @@ class StudentFee extends BaseStudentFee
         if (empty($accountHeadArr)) {
             throw new \components\exceptions\AppException('Oops !! account head data is missing');
         }
+        $academicYearCode = AcademicYear::getActiveAcademicYearCode($streamCode);
         $model->account_head_code = $accountHeadArr['accountHead'];
         $model->account_sub_head = $accountHeadArr['accountSubHead'];
+        $model->academic_year_code = $academicYearCode;
         
         if ($model->save()) {
             $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [
@@ -836,6 +839,8 @@ class StudentFee extends BaseStudentFee
         }
         $model->account_head_code = $accountHeadArr['accountHead'];
         $model->account_sub_head = $accountHeadArr['accountSubHead'];
+        $academicYearCode = AcademicYear::getActiveAcademicYearCode(Yii::$app->student->identity->stream_code);
+        $model->academic_year_code = $academicYearCode;
         
         if ($model->save()) {
             $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [
@@ -1022,6 +1027,8 @@ class StudentFee extends BaseStudentFee
         }
         $model->account_head_code = $accountHeadArr['accountHead'];
         $model->account_sub_head = $accountHeadArr['accountSubHead'];
+        $academicYearCode = AcademicYear::getActiveAcademicYearCode($studentModel->stream_code);
+        $model->academic_year_code = $academicYearCode;
         if ($model->save()) {
             foreach ($feesData as $key => $value) {
                 if (array_key_exists($key, \common\models\FeeDetail::getFeeType())) {
