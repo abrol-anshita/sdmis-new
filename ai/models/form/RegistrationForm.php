@@ -358,13 +358,13 @@ class RegistrationForm extends \yii\base\Model
         return $year;
     }
     
-    private function encrypt($key)
+    public static function encrypt($key)
     {
         $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $key);
         return $encrypt->getData();
     }
     
-    private function decrypt($key)
+    public static function decrypt($key)
     {
         $encrypt = Security::decrypt(Yii::$app->params['hashKey'], $key);
         return $encrypt->getData();

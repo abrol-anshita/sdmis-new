@@ -19,6 +19,38 @@ class CenterRegistrationLab extends BaseCenterRegistrationLab
     const LAB_MATH = 5;
     const LAB_HOME_SCIENCE = 6;
     const LAB_COMPUTER = 7;
+    
+    /**
+     * get lab listing
+     * @return type
+     */
+    public static function getLabDropDownList()
+    {
+        return [
+            self::LAB_COMPOSITE => 'Composite Lab',
+            self::LAB_PHYSICS => 'Physics Lab',
+            self::LAB_CHEMISTRY => 'Chemistry Lab',
+            self::LAB_BIOLOGY => 'Biology Lab',
+            self::LAB_MATH => 'Math Lab',
+            self::LAB_HOME_SCIENCE => 'Home Science Lab',
+            self::LAB_COMPUTER => 'Computer Lab',
+            
+        ];
+    }
+    
+    /**
+     * get Name
+     * @param type $code
+     * @return string
+     */
+    public static function getLabName($code)
+    {
+        $data = self::getLabDropDownList($code);
+        if(!empty($data)){
+            return $data[$code];
+        }
+        return 'Invalid Value';
+    }
 
     /**
      * @inheritdoc

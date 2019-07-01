@@ -6,6 +6,17 @@ use yii\grid\GridView;
 $this->title = 'Center Registration Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 $this->registerJs("CenterRegistrationController.summary()");
+
+$actionDropdown = "<div class='cog-select'>"
+            . "<select class='chzn-select selectAction'>"
+            . "<option value=''>Select Action</option>"
+            . "<option value='1'>APPROVED</option>"
+            . "<option value='2'>REJECTED</option>"
+            . "<option value='3'>DOC REQUIRED</option>"
+            . "<option value='4'>VERIFIED</option>"
+            . "</select>"
+            . "</div>"
+            . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -32,7 +43,7 @@ $this->registerJs("CenterRegistrationController.summary()");
                                         ],
                                         'dataProvider' => $dataProvider,
                                         'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                        'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                                        'layout' => "<div class='table--additionalOptions'><div class='select-section'>$actionDropdown</div></div><div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
                                         'filterSelector' => "input[name='ExamCenterSearch[search]']",
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
                                         'pager' => [
@@ -40,6 +51,17 @@ $this->registerJs("CenterRegistrationController.summary()");
                                             'nextPageLabel' => 'Next',
                                         ],
                                         'columns' => [
+                                            [
+                                                'class' => 'yii\grid\CheckboxColumn',
+                                                'name' => 'id',
+                                                'checkboxOptions' => ['class' => 'checkboxMessages', 'label' => '<span></span>', 'labelOptions' => ['class' => 'custom-checkbox']],
+                                                'visible' => (\Yii::$app->user->hasAdminRole()),
+                                                'header' => Html::checkBox('id_all', false, [
+                                                    'class' => 'select-on-check-all',
+                                                    'label' => '<span></span>',
+                                                    'labelOptions' => ['class' => 'custom-checkbox']
+                                                ]),
+                                            ],
                                             [
                                                 'attribute' => 'application_no',
                                                 'format' => 'raw',
@@ -110,7 +132,7 @@ $this->registerJs("CenterRegistrationController.summary()");
                                             [
                                                 'header' => 'Action',
                                                 'class' => 'yii\grid\ActionColumn',
-                                                'template' => '{update} {delete}',
+                                                'template' => '{delete}',
                                                 'buttons' => [
                                                     'update' => function ($url, $model, $key) {
                                                         return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['ai/center-registration/edit', 'guid' => $model->guid]), [

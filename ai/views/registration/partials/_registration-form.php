@@ -339,7 +339,7 @@ $form = ActiveForm::begin([
                 </div>
                 <div class="col-12">
                     <div id="" class="is__section-subhead mb-3">
-                        No. of students in the school
+                        No. of classroom in the school
                     </div>
                 </div>
                 <div id="" class="col-12 col-md-4">
