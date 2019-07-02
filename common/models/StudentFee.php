@@ -1519,6 +1519,18 @@ class StudentFee extends BaseStudentFee
             $temp['updated_details'] = (string)$params['updated_details'];
             $studentEservices[] = $temp;
             $model->other_details = json_encode($studentEservices);
+            
+            $accountHeadArr = AccountHead::getEserviceAccountHeadData(Yii::$app->student->identity, [
+                'eserviceId' => $params['eserviceType']
+            ]);
+            if(empty($accountHeadArr)){
+                throw new \components\exceptions\AppException('Oops !! account head data is missing');
+            }
+            $model->account_head = $accountHeadArr['accountHead'];
+            $model->account_sub_head = $accountHeadArr['accountSubHead'];
+            $academicYearCode = AcademicYear::getActiveAcademicYearCode($studentModel->stream_code);
+            $model->academic_year_code = $academicYearCode;
+        
             if ($model->save()) {
                 foreach ($list as $key => $value) {
                     if (array_key_exists($key, \common\models\FeeDetail::getFeeType())) {
