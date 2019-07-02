@@ -30,6 +30,8 @@ class BasePaymentController extends frontend\controllers\AppController
     const GATEWAY_CSC = 'csc';
     const GATEWAY_ICICI = 'icici';
     
+    const PAYMENT_SUCCESS = 'success';
+    
 
     public function beforeAction($action)
     {

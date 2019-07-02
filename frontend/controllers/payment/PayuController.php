@@ -18,13 +18,13 @@ class PayuController extends BasePaymentController
     public function beforeAction($action)
     {
         $this->paymentMethod = Yii::$app->request->post('paymentMethod');
-        if (empty($this->paymentMethod) && \yii\helpers\ArrayHelper::isIn($action->id, ['admission', 'recheck', 're-appear', 'tma'])) {
+        if (empty($this->paymentMethod) && \yii\helpers\ArrayHelper::isIn($action->id, ['registration', 'recheck', 're-appear', 'tma'])) {
             throw new AppException('Before payment please select a payment method.');
         }
         return parent::beforeAction($action);
     }
 
-    public function actionAdmission()
+    public function actionRegistration()
     {
         $this->module = \common\models\StudentFee::MODULE_REGISTRATION;
         return parent::actionRequest();
