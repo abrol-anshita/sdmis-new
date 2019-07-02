@@ -4,9 +4,12 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use common\models\Student;
+use common\models\Stream;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
+$this->registerJs('CropController.crop();');
+$isExistingLearner = !Yii::$app->student->isGuest && Yii::$app->student->identity->existing_learner == Student::IS_EXISTING_LEARNER_YES ? true : false;
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -30,7 +33,7 @@ $form = ActiveForm::begin([
                         <ul class="is__review-section__list">
                             <li>
                                 <span class="is__review-section__list--field">Name of Candidate</span>
-                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->name; ?></span>
+                                <span class="is__review-section__list--detail"><?= strtoupper(Yii::$app->student->identity->name); ?></span>
                             </li>
                             <li>
                                 <span class="is__review-section__list--field">Reference No</span>
@@ -38,20 +41,26 @@ $form = ActiveForm::begin([
                             </li>
                             <li>
                                 <span class="is__review-section__list--field">Stream</span>
-                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->stream_code; ?></span>
+                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->stream_code. ' '. Yii::$app->student->identity->blockCode->name; ?></span>
                             </li>
                             <li>
                                 <span class="is__review-section__list--field">Father's Name</span>
-                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->father_name; ?></span>
+                                <span class="is__review-section__list--detail"><?= strtoupper(Yii::$app->student->identity->father_name); ?></span>
                             </li>
                             <li>
                                 <span class="is__review-section__list--field">Mother's Name</span>
-                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->mother_name; ?></span>
+                                <span class="is__review-section__list--detail"><?= strtoupper(Yii::$app->student->identity->mother_name); ?></span>
                             </li>
                             <?php if(Yii::$app->student->identity->orphan_id != 117) { ?>
                                 <li>
                                     <span class="is__review-section__list--field">Guardian's / Institution's Name</span>
                                     <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->guardian_name; ?></span>
+                                </li>
+                            <?php } ?>
+                            <?php if(!empty(Yii::$app->student->identity->study_center_id)) { ?>
+                                <li>
+                                    <span class="is__review-section__list--field">Assigned Study Center</span>
+                                    <span class="is__review-section__list--detail"><?= common\models\StudyCenter::getName(Yii::$app->student->identity->study_center_id); ?></span>
                                 </li>
                             <?php } ?>
                         </ul>  
@@ -124,11 +133,26 @@ $form = ActiveForm::begin([
                         <ul class="is__review-section__list">
                             <li class="third">
                                 <span class="is__review-section__list--field">Email</span>
-                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->email; ?></span>
+                                <span class="is__review-section__list--detail">
+                                    <?php if(Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY 
+                                            && !empty(Yii::$app->student->identity->parent_child_id)): ?>
+                                            <?= Yii::$app->student->identity->alternate_email; ?>
+                                    <?php else: ?>
+                                        <?= Yii::$app->student->identity->email; ?>
+                                    <?php endif;?>
+                                </span>
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Mobile No</span>
-                                <span class="is__review-section__list--detail"><?= Yii::$app->student->identity->mobile_no; ?> </span>
+                                <span class="is__review-section__list--detail">
+                                    <?php if(Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY 
+                                            && !empty(Yii::$app->student->identity->parent_child_id)): ?>
+                                            <?= Yii::$app->student->identity->alternate_mobile; ?> 
+                                    <?php else: ?>
+                                        <?= Yii::$app->student->identity->mobile_no; ?> 
+                                    <?php endif;?>
+                                    
+                                </span>
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Date of Birth</span>
@@ -175,8 +199,12 @@ $form = ActiveForm::begin([
                                 <span class="is__review-section__list--detail"><?= \common\models\Medium::getName(Yii::$app->student->identity->medium_code); ?></span>
                             </li>
                             <li class="third">
-                                <span class="is__review-section__list--field">Your Previous Qualification</span>
+                                <span class="is__review-section__list--field">Previous Qualification</span>
                                 <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->previous_qualification_id); ?></span>
+                            </li> 
+                            <li class="third">
+                                <span class="is__review-section__list--field">Previous Qualification Status</span>
+                                <span class="is__review-section__list--detail"><?= !empty(Yii::$app->student->identity->previous_qualification_status) ? 'Passed' : 'Failed/Compartment' ; ?></span>
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Are You Applying Under Part Admission or Dual Enrollment</span>
@@ -330,7 +358,7 @@ $form = ActiveForm::begin([
                         </div>
                     <?php endif; ?>
                     <div class="is__review-section">
-                        <div class="is__review-section--title"><span class="text">Subjects</span> <a class="icon" href="<?= Url::toRoute(['subject']) ?>"><span class="fa fa-pencil"></span></a></div>
+                        <div class="is__review-section--title"><span class="text">Subjects</span> <a class="icon" href="<?= !$isExistingLearner ? Url::toRoute(['subject']) : '' ?>"><span class="<?= !$isExistingLearner ? 'fa fa-pencil' : ''?>"></span></a></div>
                         <?php
                         if (!empty($subjects)) {
                             $i = 0
@@ -345,7 +373,7 @@ $form = ActiveForm::begin([
                             </ul>
                         <?php } ?>
                     </div>
-                    <?php if (Yii::$app->student->identity->stream_code <= 2) { ?>
+                    <?php if (Yii::$app->student->identity->stream_code <= 2 && !$isExistingLearner) { ?>
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">Study Centers</span> <a class="icon" href="<?= Url::toRoute(['study-center']) ?>"><span class="fa fa-pencil"></span></a></div>
                             <?php if (!empty($studentStudyCentes)) { ?>
@@ -369,7 +397,7 @@ $form = ActiveForm::begin([
                         </div>
                     <?php } ?>
 
-                    <?php if (Yii::$app->student->identity->stream_code >= 3) { ?>
+                    <?php if (in_array(Yii::$app->student->identity->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])) { ?>
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">Exam Centers</span> <a class="icon" href="<?= Url::toRoute(['exam-center']) ?>"><span class="fa fa-pencil"></span></a></div>
                             <?php if (!empty($studentExamCentes)) { ?>
@@ -421,7 +449,15 @@ $form = ActiveForm::begin([
                                         <a href="javascript:;">
                                             <figure data-fancybox="gallery" href="<?= $value['cdn_path'] ?>">
                                                 <img src="<?= $value['cdn_path'] ?>" alt="image" />
-                                                <figcaption><?= \common\models\StudentDocument::getTypeName($value['type']); ?></figcaption>
+                                                <span class="croppingImages" data-id="<?= $value['mediaId'] ?>" data-studentguid="<?= Yii::$app->student->identity->guid ?>" title="Resize or Crop Media" data-path="<?= $value['cdn_path'] ?>" style="height: 25px; width: 25px;background-color: #e73c51;border-radius: 50%;display: inline-block;cursor: pointer;position: absolute; right: 10px; top: 5px;"><i class="fa fa-crop" style="color: #fff;left: 5px;top: 3px;position: relative;"></i></span>
+                                                <figcaption>
+                                                    <?= \common\models\StudentDocument::getTypeName($value['type']); ?>
+                                                    <br>
+                                                    <?php $date = !empty($value['modified_date']) ?  $value['modified_date'] :  $value['created_on']?>
+                                                    <small>
+                                                        <?= !empty($date) ? date('d-F-Y h:i:s', $date) : ''?>
+                                                    </small> 
+                                                </figcaption>
                                             </figure>
                                         </a>
                                     </li>
@@ -431,10 +467,27 @@ $form = ActiveForm::begin([
                         </ul>
                     </div>
                     <?php } ?>
-                    <?php if (Yii::$app->student->identity->pay_status != 1 && Yii::$app->student->identity->is_jail == Student::IS_JAIL_NO) { ?>
+                    <?php if (Yii::$app->student->identity->pay_status == Student::PAY_STATUS_UNPAID && Yii::$app->student->identity->is_special_category != Student::SPECIAL_CATEGORY_JAIL && Yii::$app->student->identity->is_special_category != Student::SPECIAL_CATEGORY_SPQEM) { ?>
                         <div class="is__review-section">
-                            <div class="is__review-section--title"><span class="text">Payment Mode</span></div> 
+                            <div class="is__review-section--title"><span class="text">Payment Gateways</span></div>
+                            <div class="row mt-2">
+                                <div class="col-12">
+                                    <div class="is__form__sub-head bg-warning">
+                                        <div class="is__form__sub-head--title">
+                                            Note: These are payment gateways, you can select from multiple banks and multiple mode of payments(Debit Card, Credit Card, Net Banking etc) after selecting one from these payment gateways.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                             <ul class="is__review-section__payment-mode">
+                                <li class="is__form is__form__check-inc">
+                                    <div class="radio pull-left">
+                                        <label>
+                                            <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_HDFC ?>" type="radio">
+                                            <span for="exampleRadios2">HDFC</span>
+                                        </label>
+                                    </div>
+                                </li>
                                 <li class="is__form is__form__check-inc">
                                     <div class="radio pull-left">
                                         <label>
@@ -454,23 +507,13 @@ $form = ActiveForm::begin([
                                 <li class="is__form is__form__check-inc">
                                     <div class="radio pull-left">
                                         <label>
-                                            <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_HDFC ?>" type="radio">
-                                            <span for="exampleRadios2">HDFC</span>
-                                        </label>
-                                    </div>
-                                </li>
-                                <?php if(Yii::$app->student->identity->id == '588408'): ?>
-                                <li class="is__form is__form__check-inc">
-                                    <div class="radio pull-left">
-                                        <label>
                                             <input name="paymentMethod" id="exampleRadios4" value="<?= \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET ?>" type="radio">
-                                            <span for="exampleRadios2">CSC WALLET</span>
+                                            <span for="exampleRadios4">CSC WALLET</span>
                                         </label>
                                     </div>
                                 </li>
-                                <?php endif; ?>
                             </ul>
-
+                            <p class="info-csc-wallet hide">NOTE: Rs. 55 would be paid by citizen as facilitation charge to VLE.</p>
                             <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow']) ?>
 
                         </div>
@@ -486,6 +529,8 @@ $form = ActiveForm::begin([
                                             <tr>
                                                 <th>#</th>
                                                 <th>Transaction ID</th>
+                                                <th>PayU ID</th>
+                                                <th>Module</th>
                                                 <th>Bank</th>
                                                 <th>Amount</th>
                                                 <th>Mode</th>
@@ -496,9 +541,11 @@ $form = ActiveForm::begin([
                                         </thead>
                                         <tbody>
                                             <?php foreach($studentTransaction as $key => $value): ?>
-                                                <tr>
+                                            <tr class="<?= $value['status'] == common\models\Transaction::TYPE_STATUS_PAID ? 'bg-success' : ''?>">
                                                     <td><?= ++$key; ?></td>
                                                     <td><?= $value['transaction_id']; ?></td>
+                                                    <td><?= $value['gateway_id']; ?></td>
+                                                    <td><?= $value['module']; ?></td>
                                                     <td><?= $value['type'] ?></td>
                                                     <td><?= $value['amount'] ?></td>
                                                     <td><?= $value['payment_mode'] ?></td>
@@ -514,6 +561,13 @@ $form = ActiveForm::begin([
                         </div>
                     <?php endif; ?>
                     <?php } ?>
+                    <div class="is__review-section">
+                        <?php if(empty(Yii::$app->student->identity->reference_no) 
+                            && (Yii::$app->student->identity->is_special_category == Student::SPECIAL_CATEGORY_JAIL
+                            || Yii::$app->student->identity->is_special_category == Student::SPECIAL_CATEGORY_SPQEM)):?>
+                            <?= Html::a('Final Submit', ['/home/generate-referenc-no'], ['class' => 'button button--right-res-full button--small button--radius blue pull-right']) ?>
+                        <?php endif;?>
+                    </div>
                 </div>
             </div>
         </div>

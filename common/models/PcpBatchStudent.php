@@ -1,0 +1,86 @@
+<?php
+
+namespace common\models;
+
+use Yii;
+use common\models\base\PcpBatchStudent as BasePcpBatchStudent;
+/**
+ * Description of PcpBatchStudent
+ *
+ * @author Amit Handa
+ */
+class PcpBatchStudent extends BasePcpBatchStudent
+{
+    /**
+     * @inheritdoc
+     */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on'],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
+                ],
+            ]
+        ];
+    }
+    
+    private static function findByParams($params = [])
+    {
+        $modelAQ = self::find();
+        $tableName = self::tableName();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        else {
+            $modelAQ->select($tableName . '.*');
+        }
+
+        if (isset($params['studentId'])) {
+            $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
+        }
+
+        if (isset($params['pcpBatchId'])) {
+            $modelAQ->andWhere($tableName . '.pcp_batch_id =:pcpBatchId', [':pcpBatchId' => $params['pcpBatchId']]);
+        }
+        
+        if (isset($params['pcpBatchIds'])) {
+            $modelAQ->andWhere(['IN', 'pcp_batch_student.pcp_batch_id', $params['pcpBatchIds']]);
+        }
+        
+        if (isset($params['pcpCalendarId'])) {
+            $modelAQ->andWhere($tableName . '.pcp_calendar_id =:pcpCalendarId', [':pcpCalendarId' => $params['pcpCalendarId']]);
+        }
+        
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+
+    public static function findByStudentId($studentId, $params=[])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
+    }
+    
+    public static function findByBatchIds($pcpBatchIds, $params=[])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['pcpBatchIds' => $pcpBatchIds], $params));
+    }
+    
+    public static function findByBatchId($pcpBatchId, $params=[])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['pcpBatchId' => $pcpBatchId], $params));
+    }
+    
+    public static function findByCalendarId($pcpCalendarId, $params=[])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['pcpCalendarId' => $pcpCalendarId], $params));
+    }
+    
+    public static function getTotalStudent($params =[])
+    {
+        $params['countOnly'] = TRUE;
+        return self::findByParams($params);
+    }
+}

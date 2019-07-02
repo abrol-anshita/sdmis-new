@@ -13,18 +13,13 @@ use Yii;
  * @property int $created_on
  * @property int $modified_on
  *
+ * @property Subject $subjectCode
  * @property CourseGroup $courseGroup
- * @property Course $course
- * @property Subject $subject
  */
 class CourseGroupSubject extends \yii\db\ActiveRecord
 {
-    public static function primaryKey()
-    {
-        return ['course_group_id', 'subject_code'];
-    }
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public static function tableName()
     {
@@ -32,27 +27,28 @@ class CourseGroupSubject extends \yii\db\ActiveRecord
     }
 
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public function rules()
     {
         return [
             [['course_group_id', 'subject_code'], 'required'],
             [['course_group_id', 'subject_code', 'created_on', 'modified_on'], 'integer'],
-            [['course_group_id'], 'exist', 'skipOnError' => true, 'targetClass' => CourseGroup::className(), 'targetAttribute' => ['course_group_id' => 'id']],
+            [['course_group_id', 'subject_code'], 'unique', 'targetAttribute' => ['course_group_id', 'subject_code']],
             [['subject_code'], 'exist', 'skipOnError' => true, 'targetClass' => Subject::className(), 'targetAttribute' => ['subject_code' => 'code']],
+            [['course_group_id'], 'exist', 'skipOnError' => true, 'targetClass' => CourseGroup::className(), 'targetAttribute' => ['course_group_id' => 'id']],
         ];
     }
 
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public function attributeLabels()
     {
         return [
             'id' => Yii::t('app', 'ID'),
-            'course_group_id' => Yii::t('app', 'Course Group'),
-            'subject_code' => Yii::t('app', 'Subject'),
+            'course_group_id' => Yii::t('app', 'Course Group ID'),
+            'subject_code' => Yii::t('app', 'Subject Code'),
             'created_on' => Yii::t('app', 'Created On'),
             'modified_on' => Yii::t('app', 'Modified On'),
         ];
@@ -61,18 +57,16 @@ class CourseGroupSubject extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getCourseGroup()
+    public function getSubjectCode()
     {
-        return $this->hasOne(CourseGroup::className(), ['id' => 'course_group_id']);
+        return $this->hasOne(Subject::className(), ['code' => 'subject_code']);
     }
-
-
 
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getSubject()
+    public function getCourseGroup()
     {
-        return $this->hasOne(Subject::className(), ['code' => 'subject_code']);
+        return $this->hasOne(CourseGroup::className(), ['id' => 'course_group_id']);
     }
 }

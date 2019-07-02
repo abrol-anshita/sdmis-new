@@ -1,4 +1,6 @@
 <?php
+use common\models\Student;
+
 $controller  = Yii::$app->controller->id;
 $action = Yii::$app->controller->action->id;
 
@@ -29,11 +31,29 @@ $studentData = Yii::$app->student->identity;
                 <a href="<?= \yii\helpers\Url::toRoute(['/home/e-services']) ?>"><span class="fa fa-tasks"></span> E-Services</a>
             </li>
         <?php endif; ?>
+        <?php $isEligibleForSrSecondary = \common\models\Student::isEligibleForSrSecondary($studentData->id); ?>
+        <?php if ($isEligibleForSrSecondary['status'] == true): ?>
+            <li>
+                <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student']) ?>"><span class="fa fa-book"></span> Apply for Sr. Secondary</a>
+            </li>
+        <?php endif; ?>
+        <?php if ($studentData->course_code == common\models\Course::SECONDARY 
+                && !empty($studentData->parent_child_id)): ?>
+            <li>
+                <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student-login']) ?>"><span class="fa fa-link"></span> Go to Sr. Secondary</a>
+            </li>
+        <?php endif; ?>
+        <?php if ($studentData->course_code == common\models\Course::SENIOR_SECONDARY 
+                && !empty($studentData->parent_child_id)): ?>
+            <li>
+                <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student-login']) ?>"><span class="fa fa-link"></span> Go to Secondary</a>
+            </li>
+        <?php endif; ?>
         <li class="menu-icon">
             <a href="javascript:;"><span class="fa fa-bars"></span> Menu</a>
         </li>
         <li class="dropdown notify">
-            <?php $comments = \common\models\Notification::getStudentOtherComments(Yii::$app->student->id) ?>
+            <?php $comments = \common\models\Notification::getStudentAllOtherComments(Yii::$app->student->id) ?>
             <a class="dropdown-toggle" data-toggle="dropdown">
                 <div class="icon">
                     <span class="fa fa-bell"></span>

@@ -3,7 +3,7 @@
 
 label {
     cursor:pointer;
-    @include text-md($color: $blk50, $font-multiplier: 1.15);
+    @include text-md($color: $grey, $font-multiplier: 1.15);
     margin-bottom:8px;
 }
 .horizontal-form {
@@ -23,8 +23,6 @@ label {
     }
 }
 .form-group {
-    position: relative;
-    
     .form-control {
         + .help-block {
             margin-bottom: 0px !important;
@@ -35,46 +33,6 @@ label {
             + button, + a {
                 margin-left: 15px;
             }
-        }
-    }
-    .upload-info {
-        font-size: 12px;
-        color: $grey2;
-    }
-    .refresh-captcha {
-        position: absolute;
-        right: 0;
-        top: 40px;
-        background: none repeat scroll 0 0;
-        border: none;
-        outline: none;
-        color: $blue;
-        cursor: pointer; 
-    }
-}
-.custom-upload {
-    @include flexbox();
-    position: relative;
-    .is__form__field {
-        width: calc(#{$viewportSize} - 96px);
-        border-right: none;
-    }
-    &--button {
-        background: $blue2 none repeat scroll 0 0;
-        border: none;
-        outline: none;
-        color: $white;
-        position: absolute;
-        right: 0;
-        height: $viewportSize;
-        @include border-radius(0 4px 4px 0);
-        font-size: ($baseFontSize * 1) - 1;
-        line-height: 34px;
-        @include padding(0 10px);
-        cursor: pointer;
-        top: 0;
-        i {
-            margin-right:8px;
         }
     }
 }
@@ -98,32 +56,30 @@ input[type="text"], input[type="password"], input[type="tel"], input[type="email
     padding: 4px 15px;
     outline: none;
     line-height: 28px;
-    @include text-md($color: $blk50, $font-weight: 300, $font-multiplier: 1.15);
+    @include text-md($color: $blk50, $font-weight: 300, $font-multiplier: 1);
     @include transition(all 0.25s);
     box-shadow: none!important;
-    /* font-family: $montserratlight; */
+    font-family: $montserrat_light; 
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;
-    @include border-radius(1px);
-    border: 1px solid $border;
-    background:$white none repeat scroll 0 0;
-}
-input {
+    @include border-radius(0px);
+/*    border: 2px solid $border;*/
+    background:$white none repeat scroll 0 0; 
+} 
+/*input {
     &[type="text"], &[type="password"], &[type="tel"], &[type="email"], &[type="search"], &[type="url"], &[type="number"] {
-        height: 34px;
-        font-size: ($baseFontSize * 1) - 1;
+        height: 40px;
     }
     &[type="text"]:focus, &[type="password"]:focus, &[type="tel"]:focus, &[type="number"]:focus, &[type="url"]:focus, &[type="email"]:focus, &[type="search"]:focus {
-        @include border-radius(1px);
-        border: 1px solid $blue;
+        @include border-radius(0px);
+        border: 2px solid $blue;
         background:$white none repeat scroll 0 0;
     }
     &[type="number"] {
         -moz-appearance: textfield;
     }
-    
-}
+}*/
 input[type=number]::-webkit-inner-spin-button, 
 input[type=number]::-webkit-outer-spin-button { 
     -webkit-appearance: none;
@@ -132,14 +88,13 @@ input[type=number]::-webkit-outer-spin-button {
     margin: 0; 
 }
 select {
-    height: 34px;
+    height: 40px;
     cursor:pointer;
     padding: 4px 12px;
-    font-size: ($baseFontSize * 1) - 1;
 }
 select:focus, textarea:focus {
-    @include border-radius(1px);
-    border: 1px solid $blue;
+    @include border-radius(0px);
+    border: 2px solid $blue;
     background:$white none repeat scroll 0 0;
 }
 textarea {
@@ -201,32 +156,31 @@ textarea {
     input {
         &[type="text"], &[type="password"], &[type="tel"], &[type="number"], &[type="url"], &[type="email"], &[type="search"], &[type="text"]:focus, &[type="password"]:focus, &[type="tel"]:focus, &[type="number"]:focus, &[type="url"]:focus, &[type="email"]:focus, &[type="search"]:focus {
             color: $red;
-            @include border-radius(1px);
-            border: 1px solid $red;
+            @include border-radius(0px);
+            border: 2px solid $red;
             background:$white none repeat scroll 0 0;
+            border-radius: 4px;
         }
     }
     select, textarea, .cog-input-group .input-group-addon, select:focus, textarea:focus, .cog-input-group .input-group-addon:focus, .chosen-container.chosen-container-single .chosen-single, .bootstrap-select .dropdown-toggle { 
         color: $red; 
-        @include border-radius(1px);
-        border: 1px solid $red !important;
+        @include border-radius(0px);
+        border: 2px solid $red !important;
         background:$white none repeat scroll 0 0;
     }
     .help-block-error {
         color: $red!important;
-        font-size: 13px !important;
     }
 }
 /* Begin help block error global style */
 .help-block-error {
     color: $red !important;
-    font-size: 13px !important;
 }
 /* Begin help block error global style */
 
 .added-placeholder [type="text"]:focus {
-    @include border-radius(1px);
-    border: 1px solid $blue;
+    @include border-radius(0px);
+    border: 2px solid $blue;
     background:$white none repeat scroll 0 0;
 }
 
@@ -250,13 +204,13 @@ textarea {
         @include padding-left(10px);
         @include padding-right(25px);
         @include border-radius(0px);
-        border: 1px solid $border;
+        border: 2px solid $border;
         border-left:0px none;
         background:$white none repeat scroll 0 0;
     }
 }
 .added-placeholder .input-group-addon {
-    border:1px solid $blue;
+    border: 2px solid $blue;
     border-left:0px none;
 }
 .has-error, .error {
@@ -311,7 +265,7 @@ textarea {
     cursor:pointer;
     font-size:14px;
     margin-right:0px;
-    line-height:18px;
+    line-height:20px;
     position:relative;
     font-weight:normal;
     display:inline-block;
@@ -336,8 +290,8 @@ textarea {
 }
 .custom-radio span:before, .custom-checkbox span:before {
     content:"";
-    width:18px;
-    height:18px;
+    width:20px;
+    height:20px;
     box-shadow:none;
     position:absolute;
     display:inline-block;
@@ -350,17 +304,18 @@ textarea {
 }
 .custom-radio.pull-right span:before, .custom-checkbox.pull-right span:before {
     right:0;
-    margin-right:0px;
+    margin-right:0px; 
 }
 .custom-radio span:before,
 .custom-checkbox span:before {
-    border:1px solid $border;
+    border: none;
+    background: $grey none repeat scroll 0 0;
 }
 .custom-radio span:before {
     @include border-radius(50%);
 }
 .custom-checkbox span:before {
-    @include border-radius(2px);
+    @include border-radius(0);
 }
 .custom-checkbox span, .custom-radio span {
     margin-bottom:0px;
@@ -376,7 +331,8 @@ textarea {
 }
 .custom-radio input[type=radio]:checked + span:before,
 .custom-checkbox input[type=checkbox]:checked + span:before {
-    border:1px solid $border;
+    border: none;
+    background: $grey none repeat scroll 0 0;
 }
 .custom-radio.error input[type=radio]:checked + span:before,
 .custom-checkbox.error input[type=checkbox]:checked + span:before {
@@ -386,40 +342,26 @@ textarea {
 }
 .custom-radio.error input[type=radio]:checked + span:before,
 .custom-checkbox.error input[type=checkbox]:checked + span:before {
-    border:1px solid #bb5e5c;
+    border: 2px solid #bb5e5c;
 }
 .custom-radio input[type=radio]:checked + span:before {
     font-size:0px;
-    line-height:16px;
+    line-height:20px;
     font-weight:normal;
-    content:url('../images/icons/radio-green.svg');
-}
-.custom-radio {
-    &.leave {
-        input[type=radio]:checked + span:before {
-            content:url('../images/icons/radio-green.svg');
-        }
-    }
-}
-.custom-radio {
-    &.absent {
-        input[type=radio]:checked + span:before {
-            content:url('../images/icons/radio-red.svg'); 
-        }
-    }
+    content:url('../images/icons/radio-white.svg');
 }
 .custom-checkbox input[type=checkbox]:checked + span:before {
     font-size:0px;
-    line-height:16px;
+    line-height:20px;
     font-weight:normal;
-    content:url('../images/icons/check-green.svg');
+    content:url('../images/icons/check-white.svg');
 }
 .custom-radio.error label:before {
     color:#d93241;
     *color:#d93241;
     box-shadow:none;
-    border:1px solid #d93240;
-    *border:1px solid #d93240;
+    border: 2px solid #d93240;
+    *border: 2px solid #d93240;
     background-color:#d93240;
     *background-color:#d93240;
 }
@@ -435,13 +377,13 @@ textarea {
 
     .custom-checkbox label {
         font-size:14px;
-        font-family:$montserratregular;
+        font-family:$montserrat_regular;
     }
 
     .custom-checkbox.pull-left span:before {
         top:2px;
     }
-}
+} 
 
 .CheckAll .custom-checkbox {
     margin-top:7px;
@@ -455,11 +397,7 @@ textarea {
         margin-bottom:10px;
     }
 }
-.custom-radio label {
-    + label {
-        margin-left: 20px; 
-    }
-}
+
 
 /* Multi Select Customization */
 .selectCont {
@@ -468,8 +406,8 @@ textarea {
             color:$grey;
             height:45px;
             @include padding(10px 35px 10px 10px);
-            border:1px solid $border;
-            font-family:$montserratlight;
+            border: 2px solid $border;
+            font-family:$montserrat_light;
             font-size:16px;
             overflow:hidden;
             white-space:nowrap;
@@ -486,15 +424,15 @@ textarea {
         .ms-options {
             color:$grey;
             margin-top:-1px;
-            border:1px solid $border;
-            font-family:$montserratlight;
+            border: 2px solid $border;
+            font-family:$montserrat_light;
 
             .ms-search {
 
                 input {
                     padding:10px;
                     margin-bottom:0px!important;
-                    border-bottom:1px solid $border;
+                    border-bottom: 2px solid $border;
                 }
             }
 
@@ -535,6 +473,7 @@ textarea {
         }
     }
 }
+
 .button-set {
     margin-bottom:10px;
 
@@ -558,7 +497,7 @@ textarea {
             text-align:center;
             display:inline-block;
             background-color:$white;
-            border:2px solid $border;
+            border: 2px solid $border;
             vertical-align:text-bottom;
             position:relative;
             margin-right:10px;
@@ -646,8 +585,8 @@ textarea {
                 top:-1px;
                 @include size(15px);
                 background-color:rgba($white, 0);
-                border:1px solid $border;
-                @include border-radius(2px);
+                border: 2px solid $border;
+                @include border-radius(0px);
             }
             &[type="checkbox"] {
                 + span::after {
@@ -683,7 +622,9 @@ textarea {
         }
     }
 }
-
+.form-control::-moz-placeholder {
+    color: $black !important; 
+}
 /* Begin file uploading style */
 .file-upload-wrapper {
     .file-upload {
@@ -712,9 +653,32 @@ textarea {
             width: $viewportSize;
             + .button {
                 margin-top: 20px;
-                margin-left: 0px;  
             }
         }
     }
 }
 /* End action set button responsive */
+ 
+.form__wrapper {
+     
+        .fileUpload {
+            input {
+                height: auto !important;
+                font-size: 14px !important;
+                width: 75%;
+                line-height: 0;
+                padding: 10px;
+            }
+        }
+        .form-group {
+            input[type=file] {
+                height: auto !important;
+                font-size: 14px !important;
+                width: 75%;
+                line-height: 0;
+                padding: 10px;
+            }
+        }
+    
+} 
+ 

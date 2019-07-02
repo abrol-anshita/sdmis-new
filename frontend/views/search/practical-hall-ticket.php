@@ -3,18 +3,18 @@ use common\models\Course;
 use components\Security;
 
 
-$studentPhoto = frontend\models\HallTicketForm::findStudentPhoto($student['ROLLNO_N']);
-if(!$studentPhoto) {
-    if($student['COURSE_CODE'] == common\models\Course::SECONDARY) {
-       $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sec_photo'].'/'. strtolower($student['ROLLNO_N']).'.jpg'; 
-    }
-    else {
-       $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/'.strtolower($student['ROLLNO_N']).'.jpg'; 
-    }
-}
-if (!components\Helper::isUrlExist($studentPhoto)) {
-    $studentPhoto = Yii::$app->params['staticHttpPath'].'/dist/images/avatar.png';
-}
+//$studentPhoto = frontend\models\HallTicketForm::findStudentPhoto($student['ROLLNO_N']);
+//if(!$studentPhoto) {
+//    if($student['COURSE_CODE'] == common\models\Course::SECONDARY) {
+//       $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sec_photo'].'/'. strtolower($student['ROLLNO_N']).'.jpg'; 
+//    }
+//    else {
+//       $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/'.strtolower($student['ROLLNO_N']).'.jpg'; 
+//    }
+//}
+//if (!components\Helper::isUrlExist($studentPhoto)) {
+//    $studentPhoto = Yii::$app->params['staticHttpPath'].'/dist/images/avatar.png';
+//}
 
 if(!empty($student['ROLLNO_N'])){
     $params ['enrollmentNo'] = $student['ROLLNO_N'];
@@ -97,11 +97,11 @@ $params = $encrypt->getData();
                 width: 122px;
                 height: 130px;
                 overflow:hidden;
-                -webkit-object-fit: cover;
-                -moz-object-fit: cover;
-                -o-object-fit: cover;
-                -ms-object-fit: cover;
-                object-fit: cover;  
+                -webkit-object-fit: contain;
+                -moz-object-fit: contain;
+                -o-object-fit: contain;
+                -ms-object-fit: contain;
+                object-fit: contain;  
             }
             img.sign {
                 width: 50px;
@@ -145,7 +145,7 @@ $params = $encrypt->getData();
                         <table style="width:100%;" cellspacing="0" cellpadding="0">
                             <tr>
                                 <td style="width:25%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--type">Hall Ticket - Practical</span></td>
-                                <td style="width:50%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--info">Sept - Oct 2018 Examination</span></td>
+                                <td style="width:50%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--info">March-2019 Examination</span></td>
                                 <td style="width:25%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; border-right: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--course"><?= ($student['COURSE_CODE'] == 2) ? 'Secondary' : 'Sr. Secondary' ?></span></td>
                             </tr>
 <!--                            <tr> 
@@ -211,7 +211,7 @@ $params = $encrypt->getData();
                             <tr>
                                 <td align="center"  style="width:130px; border-right: 1px solid #000000;  font-size:9pt; font-weight:bold; padding:1mm; text-align:center;">Exam Center<br>Address</td>
                                 <td align="center"  style="width:81.5%; font-size:9pt; line-height:1.5;  padding:1mm; text-align:left;">
-                                    <span class="center-number"><?= $student['CENT'] ?></span><br><span class="address" style="font-weight: bold;"><?= $student['CENT_NAME'] ?> <?= $student['CENT_ADD1'] ?> <?= (!empty($student['CENT_ADD2'])) ? $student['CENT_ADD2'] : '' ?><?= (!empty($student['CENT_ADD3'])) ? $student['CENT_ADD3'] : '' ?><?= (!empty($student['CENT_ADD4'])) ? $student['CENT_ADD4'] : '' ?><?= (!empty($student['CENT_ADD5'])) ? $student['CENT_ADD5'] : '' ?><?= (!empty($student['CENT_PIN'])) ? '  ' . $student['CENT_PIN'] : '' ?></span>
+                                    <span class="center-number"><?= $student['CENT'] ?></span><br><span class="address" style="font-weight: bold;"><?= $student['CENT_NAME'].', ' ?> <?= $student['CENT_ADD1'].', ' ?> <?= (!empty($student['CENT_ADD2'])) ? $student['CENT_ADD2'].', ' : '' ?><?= (!empty($student['CENT_ADD3'])) ? $student['CENT_ADD3'].', ' : '' ?><?= (!empty($student['CENT_ADD4'])) ? $student['CENT_ADD4'].', ' : '' ?><?= (!empty($student['CENT_ADD5'])) ? $student['CENT_ADD5'].', ' : '' ?><?= (!empty($student['CENT_PIN'])) ? '  ' . $student['CENT_PIN'].', ' : '' ?></span>
                                 </td>
                             </tr> 
                         </table>

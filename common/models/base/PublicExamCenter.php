@@ -7,11 +7,14 @@ use Yii;
 /**
  * This is the model class for table "public_exam_center".
  *
- * @property int $code
+ * @property int $id
+ * @property string $code
  * @property string $guid
  * @property int $regional_code
+ * @property int $type
+ * @property int $exam_year
+ * @property int $exam_month
  * @property string $name
- * @property string $address
  * @property string $address1
  * @property string $address2
  * @property string $address3
@@ -27,6 +30,7 @@ use Yii;
  * @property string $email
  * @property string $head_name
  * @property string $head_desig
+ * @property int $public_exam_center_type
  * @property int $is_active
  * @property int $is_deleted
  * @property int $modified_by
@@ -34,12 +38,12 @@ use Yii;
  * @property int $modified_on
  * @property int $created_on
  *
- * @property Regional $regionalCode
+ * @property PublicExamAttendance[] $publicExamAttendances
  * @property User $createdBy
  * @property User $modifiedBy
+ * @property Regional $regionalCode
+ * @property PublicExamCenterAttendanceSummary[] $publicExamCenterAttendanceSummaries
  * @property PublicSubExamCenter[] $publicSubExamCenters
- * @property StExamAttendance[] $stExamAttendances
- * @property UserConnection[] $userConnections
  */
 class PublicExamCenter extends \yii\db\ActiveRecord
 {
@@ -57,17 +61,17 @@ class PublicExamCenter extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['code', 'regional_code', 'created_by'], 'required'],
-            [['code', 'regional_code', 'pincode', 'std_code', 'phone_office', 'phone_res', 'pp_office', 'pp_res', 'is_active', 'is_deleted', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
+            [['code', 'guid', 'regional_code', 'type', 'exam_year', 'exam_month', 'name', 'address1', 'address2', 'pincode'], 'required'],
+            [['regional_code', 'type', 'exam_year', 'exam_month', 'pincode', 'std_code', 'phone_office', 'phone_res', 'pp_office', 'pp_res', 'public_exam_center_type', 'is_active', 'is_deleted', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
+            [['code', 'fax', 'mobile'], 'string', 'max' => 10],
             [['guid'], 'string', 'max' => 40],
             [['name'], 'string', 'max' => 100],
-            [['address', 'address1', 'address2', 'address3', 'address4', 'email'], 'string', 'max' => 50],
-            [['fax', 'mobile'], 'string', 'max' => 10],
+            [['address1', 'address2', 'address3', 'address4', 'email'], 'string', 'max' => 50],
             [['head_name', 'head_desig'], 'string', 'max' => 30],
-            [['code'], 'unique'],
-            [['regional_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::className(), 'targetAttribute' => ['regional_code' => 'code']],
+            [['code', 'type', 'exam_year', 'exam_month'], 'unique', 'targetAttribute' => ['code', 'type', 'exam_year', 'exam_month']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
+            [['regional_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::className(), 'targetAttribute' => ['regional_code' => 'code']],
         ];
     }
 
@@ -77,11 +81,14 @@ class PublicExamCenter extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
+            'id' => Yii::t('app', 'ID'),
             'code' => Yii::t('app', 'Code'),
             'guid' => Yii::t('app', 'Guid'),
             'regional_code' => Yii::t('app', 'Regional Code'),
+            'type' => Yii::t('app', 'Type'),
+            'exam_year' => Yii::t('app', 'Exam Year'),
+            'exam_month' => Yii::t('app', 'Exam Month'),
             'name' => Yii::t('app', 'Name'),
-            'address' => Yii::t('app', 'Address'),
             'address1' => Yii::t('app', 'Address1'),
             'address2' => Yii::t('app', 'Address2'),
             'address3' => Yii::t('app', 'Address3'),
@@ -97,6 +104,7 @@ class PublicExamCenter extends \yii\db\ActiveRecord
             'email' => Yii::t('app', 'Email'),
             'head_name' => Yii::t('app', 'Head Name'),
             'head_desig' => Yii::t('app', 'Head Desig'),
+            'public_exam_center_type' => Yii::t('app', 'Public Exam Center Type'),
             'is_active' => Yii::t('app', 'Is Active'),
             'is_deleted' => Yii::t('app', 'Is Deleted'),
             'modified_by' => Yii::t('app', 'Modified By'),
@@ -109,9 +117,9 @@ class PublicExamCenter extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getRegionalCode()
+    public function getPublicExamAttendances()
     {
-        return $this->hasOne(Regional::className(), ['code' => 'regional_code']);
+        return $this->hasMany(PublicExamAttendance::className(), ['public_exam_center_code' => 'code']);
     }
 
     /**
@@ -133,24 +141,24 @@ class PublicExamCenter extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
+    public function getRegionalCode()
+    {
+        return $this->hasOne(Regional::className(), ['code' => 'regional_code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPublicExamCenterAttendanceSummaries()
+    {
+        return $this->hasMany(PublicExamCenterAttendanceSummary::className(), ['public_exam_center_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
     public function getPublicSubExamCenters()
     {
-        return $this->hasMany(PublicSubExamCenter::className(), ['public_exam_center_code' => 'code']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getStExamAttendances()
-    {
-        return $this->hasMany(StExamAttendance::className(), ['exam_center_code' => 'code']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getUserConnections()
-    {
-        return $this->hasMany(UserConnection::className(), ['public_exam_center_code' => 'code']);
+        return $this->hasMany(PublicSubExamCenter::className(), ['public_exam_center_id' => 'id']);
     }
 }

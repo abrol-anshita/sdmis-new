@@ -1,6 +1,22 @@
-/* Page Footer section
+/* Page footer section
 ================================ */
 
-.pageFooter {
-    @include transition(margin 0.3s ease 0s);
+.footer__wrapper {
+    background: $zblack none repeat scroll 0 0;
+    &-bottom-content {
+        @include flexbox();
+        @include justify-content(space-between);
+        @include padding(12px 0);
+        .disclaimer, .links a {
+            color: darken($white,7%);
+            font-size:($baseFontSize * 1) - 1;
+        }
+        .links a {
+            + a {
+                border-left: 1px solid $white;
+                margin-left: 6px;
+                @include padding-left(8px);
+            }
+        }
+    }
 }

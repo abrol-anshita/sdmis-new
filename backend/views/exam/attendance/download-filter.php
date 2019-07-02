@@ -59,6 +59,14 @@ $this->registerJs("AttendanceController.getSubExamCenter()");
                                     </select>
                                 </div>
                             <?php endif; ?>
+                            <?php if(isset($publicExamCenterModel['public_exam_center_type']) && !empty($publicExamCenterModel['public_exam_center_type'])): ?>
+                            <div class="col-md-4 col-sm-6 ">
+                                <select class="chzn-select gender" name="gender" required="required">
+                                    <option value="<?= common\models\Student::GENDER_MALE ?>">Male</option>
+                                    <option value="<?= common\models\Student::GENDER_FEMALE ?>">Female</option>
+                                </select>
+                            </div>
+                            <?php endif; ?>
                             <div class="col-md-4 col-sm-6 ">
                                 <button type="submit" class="button blue small">Download</button>
                             </div>

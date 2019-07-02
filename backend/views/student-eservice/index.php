@@ -7,7 +7,9 @@ use \yii\helpers\Url;
 $this->title = 'Student E-Service Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $typeArr = \common\models\Eservice::getList();
-
+$params['selectCols'] = array('id', 'guid');
+$historyUrl = 'history';
+Yii::$app->session->set('summaryUrl', Url::current([], TRUE));
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
@@ -82,16 +84,6 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                     ],
                                     [
                                         'attribute' => 'created_on',
-                                        'label' => 'Request Year',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($model) {
-                                            return \components\Helper::convertNetworkTimeZone($model->created_on, 'Y', Yii::$app->timeZone, 'UTC');
-                                        }
-                                    ],  
-                                   
-                                    [
-                                        'attribute' => 'created_on',
                                         'label' => 'Request Date',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
@@ -108,15 +100,6 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                             return (isset($model->student->academic_year_code)) ? $model->student->academic_year_code : '';
                                         }
                                     ], 
-                                    [
-                                        'attribute' => 'block_code',
-                                        'label' => 'Block Code', 
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($model) {
-                                            return (isset($model->student->blockCode->name)) ? $model->student->blockCode->name : '';
-                                        }
-                                    ],
                                     [
                                         'attribute' => 'course_code',
                                         'label' => 'Course Code', 
@@ -167,14 +150,20 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                     [
                                         'header' => 'Action',
                                         'class' => 'yii\grid\ActionColumn',
-                                        'template' => '{view}{print}',
+                                        'template' => '{view}{print}{view-eservices}',
                                         'buttons' => [
 
                                             'view' => function ($url, $model, $key) use($actionUrl) {
                                                 return Html::a('<i class="fa fa-eye"></i>', (isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ), [
-                                                            'title' => Yii::t('yii', 'view Details'),
+                                                            'title' => Yii::t('yii', 'View Details'),
                                                             'class' => 'update'
                                                 ]);
+                                            },
+                                            'view-eservices' => function ($historyUrl, $model, $key) use($historyUrl) {
+                                            return Html::a('<i class="fa fa-eye"></i>', (isset($historyUrl) ? yii\helpers\Url::toRoute([$historyUrl, 'guid' => $model->student->guid]) : 'javascript:void(0);' ), [
+                                                       'title' => Yii::t('yii', 'View History'),
+                                                       'class' => 'update'
+                                            ]);
                                             },
 
                                             'print' => function ($url, $model, $key)use($printUrl) {

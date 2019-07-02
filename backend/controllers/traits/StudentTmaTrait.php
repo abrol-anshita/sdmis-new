@@ -1,0 +1,257 @@
+<?php
+
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+namespace backend\controllers\traits;
+
+use Yii;
+use common\models\Student;
+use common\models\StudentSubject;
+use common\models\StudentSubjectTmaLog;
+use common\models\search\StudentActivitySearch;
+use common\models\caching\ModelCache;
+
+/**
+ *
+ * @author Anshita
+ */
+trait StudentTmaTrait
+{
+    public function actionTmaList()
+    {
+        // Stopping TMA Entry for AIs for the time being
+        if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasAllRcExaminationRole())
+        {       
+            throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
+        }
+        $searchModel = new \common\models\search\TmaSearch();
+        $searchModel->regional_code = $this->regionalCode;
+        $searchModel->study_center_id = $this->studyCenterId;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        return $this->render('tma_list', [
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionUpdateTmaMarks(){
+        // Stopping TMA Entry for AIs for the time being
+        if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRcExaminationRole())
+        {       
+            throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
+        }
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['subjectCode']) || empty($postParams['subjectCode'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        if (!isset($postParams['studentId']) || empty($postParams['studentId'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        if (!isset($postParams['tmaMarks']) || empty($postParams['tmaMarks'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        $tmaMarks = $postParams['tmaMarks'];
+        if ($tmaMarks < 0 ) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'Marks cannnot be negative'));
+        }
+        
+        $studentId = $postParams['studentId'];
+        $subjectCode = $postParams['subjectCode'];
+        
+        $params = [
+            'resultCount' => ModelCache::RETURN_ONE,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'subjectCode' => $subjectCode
+        ];
+         
+        $studentSubject = \common\models\StudentSubject::findByStudentId($studentId, $params);
+        if(!empty($studentSubject)){
+           if(Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRcExaminationRole()){
+                $studentSubject->tma_revised_marks = $tmaMarks;
+                if(!isset($studentSubject->tma_marks) || empty($studentSubject->tma_marks)){
+                    $studentSubject->tma_marks = $tmaMarks;
+                }
+            }
+            else{
+                $studentSubject->tma_marks = $tmaMarks;
+            }
+            $studentSubject->modified_by = Yii::$app->user->id;
+            $studentSubject->save();
+        }
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+    
+    public function actionBulkFreezeTma()
+    {
+        if (!Yii::$app->user->hasAdminRole()
+                && !Yii::$app->user->hasStudyCenterRole()
+                && !Yii::$app->user->hasRcExaminationRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        
+        // Stopping TMA Entry for AIs for the time being
+        if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasRcExaminationRole())
+        {       
+            throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
+        }
+        
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['students']) || empty($postParams['students'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        $messages = [];
+        foreach($postParams['students'] as $student){
+            $temp = json_decode($student);
+            $params = [
+                'resultCount' => ModelCache::RETURN_ONE,
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                'subjectCode' => $temp->subject_code
+            ];
+            
+            $studentSubject = StudentSubject::findByStudentId($temp->student_id, $params);
+            if ($studentSubject == NULL) {
+                $messages[] = "Student Subject -$studentId doesn't exist.";
+                continue;
+            }
+            
+            $status = StudentSubject::TMA_STATUS_AI_FREEZE;
+            
+            if(Yii::$app->user->hasStudyCenterRole()){
+                if (empty($studentSubject->tma_marks)) {
+                    $messages[] = "Student Subject -$temp->student_id , Subject Code :- $temp->subject_code can't be freezed , marks not provided";
+                    continue;
+                }
+                
+                if($studentSubject ->tma_status != StudentSubject::TMA_STATUS_PENDING){
+                    $messages[] = "Student Subject -$temp->student_id , Subject Code :- $temp->subject_code can't be freezed ,already freezed";
+                    continue;
+                }
+                
+                $status = StudentSubject::TMA_STATUS_AI_FREEZE;
+                $tmaMarks = $studentSubject->tma_marks;
+            }
+            
+            if( Yii::$app->user->hasRcExaminationRole()){
+                if (empty($studentSubject->tma_revised_marks)) {
+                    $messages[] = "Student Id- $temp->student_id, Subject Code :- $temp->subject_code can't be freezed , marks not provided";
+                    continue;
+                }
+                
+                if($studentSubject ->tma_status == StudentSubject::TMA_STATUS_RC_FREEZE){
+                    $messages[] = "Student Id -$temp->student_id , Subject Code :- $temp->subject_code can't be freezed ,already freezed";
+                    continue;
+                }
+                
+                $status = StudentSubject::TMA_STATUS_RC_FREEZE;
+                $tmaMarks = $studentSubject->tma_revised_marks;
+            }
+            
+            $transaction = \Yii::$app->db->beginTransaction();
+            try {
+                
+                //Saving Status in Student Subject Table
+                if(!empty($studentSubject)){
+                    $studentSubject->tma_status = $status;
+                    $studentSubject->modified_by = Yii::$app->user->id;
+                    $studentSubject->save();
+                }
+               
+                // Saving Logs
+                (new StudentSubjectTmaLog)->saveLog([
+                    'student_id' => $temp->student_id,
+                    'subject_code' => $temp->subject_code,
+                    'status' =>  StudentSubjectTmaLog::TMA_STATUS_LOCKED,
+                    'tma_marks' => $tmaMarks,
+                    'role_id' => Yii::$app->user->identity->role_id,
+                    'created_by' => Yii::$app->user->id
+                ]);
+                $transaction->commit();
+            }
+            catch (\Exception $ex) {
+                $transaction->rollBack();
+                $messages[] = "Student Id:- $temp->student_id, Subject Code :- $temp->subject_code raised error:-" . $ex->getMessage();
+                continue;
+            } 
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1, 'failedMessages' => $messages]);
+    }
+    
+      /**
+    * Exports csv file
+    */
+    public function actionExportTma()
+    {
+          if (!Yii::$app->user->hasAdminRole()
+                && !Yii::$app->user->hasStudyCenterRole()
+                && !Yii::$app->user->hasRcExaminationRole()
+                && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        
+        ini_set('memory_limit', '-1');
+        set_time_limit(-1);
+        $searchModel = new \common\models\search\TmaSearch();
+        $searchModel->regional_code = $this->regionalCode;
+        $searchModel->study_center_id = $this->studyCenterId;
+        
+        $exportData = $searchModel->search(\Yii::$app->request->queryParams, [], true);
+        $headerFields = ['S.No.','Course Code','Enrollment No','Student Name', 'Subject', 'Max Marks', 'Awarded Marks',
+            'Revised Marks', 'TMA Status'
+            ];
+       		
+		$delimiter = ",";
+		$filename = "tma_report_" . time() . ".csv";
+		
+    
+		//create a file pointer
+		$fileObj = fopen('php://memory', 'w');
+		fputcsv($fileObj, $headerFields, $delimiter);
+        
+        $i = 1;
+        foreach($exportData as $data) {
+			array_unshift($data, $i);
+			fputcsv($fileObj, $data, $delimiter);
+            $i++;
+        }
+		
+		fseek($fileObj, 0);
+		header('Content-Type: text/csv');
+		header('Content-Disposition: attachment; filename="' . $filename . '";');
+		
+		//output all remaining data on a file pointer
+		fpassthru($fileObj);
+		exit();
+    }
+    
+    
+     
+      /**
+    * Provides TMA report
+    */
+    public function actionTmaReport()
+    {
+        if (!Yii::$app->user->hasAdminRole()
+                && !Yii::$app->user->hasStudyCenterRole()
+                && !Yii::$app->user->hasRcExaminationRole()
+                && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        $this->layout = false;
+        ini_set('memory_limit', '-1');
+        set_time_limit(-1);
+        $searchModel = new \common\models\search\TmaSearch();
+        $searchModel->regional_code = $this->regionalCode;
+        $searchModel->study_center_id = $this->studyCenterId;
+        
+        $data = $searchModel->search(\Yii::$app->request->queryParams, [], true);
+       
+        return $this->render('tma_report', [
+                    'data' => $data,
+        ]);
+    }
+}

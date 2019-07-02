@@ -23,8 +23,9 @@ class Stream extends BaseStream
     const STREAM_2CODE = 2 ;
     const STREAM_3CODE = 3;
     const STREAM_4CODE = 4;
+    const STREAM_5CODE = 5;
     
-    const STREAM1_BLOCK1_ENDTIME = '2018-09-15 24:00:00';
+    const STREAM1_BLOCK1_ENDTIME = '2018-01-08 24:00:00';
     const STREAM1_BLOCK1_CODE = 12;
     const STREAM1_BLOCK1_ENDTIME_KERALA = '2018-10-15 24:00:00';
 
@@ -115,19 +116,41 @@ class Stream extends BaseStream
         return 'Invalid Value';
     }
     
-    public static function getStreamReference($studentModel)
+    public static function getActiveStreams($params = [])
     {
-        $streamCode = $studentModel->stream_code;
-        if($streamCode === self::STREAM_1CODE && $studentModel->block_code == Block::STREAM_1BLOCK_1_CODE){
-            return 'A';
-        }elseif ($streamCode === self::STREAM_1CODE && $studentModel->block_code == Block::STREAM_1BLOCK_2_CODE) {
-            return 'N';
-        }elseif ($streamCode === self::STREAM_2CODE) {
-            return 'B';
-        }elseif ($streamCode === self::STREAM_3CODE) {
-            return 'C';
-        }elseif ($streamCode === self::STREAM_4CODE) {
-            return 'D';
+        $blockDates = BlockDate::find()
+                ->where(['>=','academic_year_code', AcademicYear::ACADEMIC_YEAR_2018])
+                ->all();
+        if(empty($blockDates)){
+            return [];
         }
+        $streamList = [];
+        foreach ($blockDates as $key => $blockDate) {
+            $currentDate = time();
+            $startDate = strtotime($blockDate['start_date']);
+            $endDate = strtotime($blockDate['extension_date']);
+            if($endDate < $currentDate || $startDate > $currentDate){
+                continue;
+            }
+            $streamList[$blockDate->stream_code] = Stream::getStreamName($blockDate->stream_code);
+        }
+        foreach ($streamList as $code => $value) {
+            if ($params['streamCode'] == $code) {
+                unset($streamList[$code]);
+            }
+            if($params['courseCode'] == Course::SECONDARY){
+                unset($streamList[self::STREAM_4CODE]);
+            }
+            if($params['courseCode'] == Course::SENIOR_SECONDARY){
+                unset($streamList[self::STREAM_3CODE]);
+            }
+            if(!empty($streamList[$code]) && $code >= self::STREAM_3CODE){
+                $streamList[$code] = $streamList[$code]. ' (On-demand)';
+            }
+            if ($code == self::STREAM_5CODE) {
+                unset($streamList[$code]);
+            }
+        }
+        return $streamList;
     }
 }

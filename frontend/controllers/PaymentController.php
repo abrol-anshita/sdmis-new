@@ -39,9 +39,10 @@ class PaymentController extends HomeController
                     [
                         'actions' => ['payu-payment', 'payu-short-fee-payment', 'payu-re-appear-payment', 'payu-success', 
                             'payu-short-fee-success', 'payu-reappear-fee-success', 'payu-failed', 'payu-short-fee-failed', 
-                            'payu-reappear-fee-failed', 'payu-eservice-payment', 'payu-eservice-success', 'payu-exam-fee-payment', 
+                            'payu-reappear-fee-failed', 'payu-eservice-payment', 'payu-eservice-success', 'payu-exam-fee-payment',
+                            'payu-change-details-payment', 'payu-change-details-success',
                             'payu-exam-fee-success', 'payu-recheck-fee-payment', 'payu-recheck-fee-success', 'csc-connect', 
-                            'csc-connect-response', 'csc-wallet-success', 'csc-wallet-failed', 'payu-tma-fee-payment', 'payu-tma-fee-success'],
+                            'csc-connect-response', 'csc-payment', 'csc-wallet-success', 'csc-wallet-failed', 'payu-tma-fee-payment', 'payu-tma-fee-success'],
                         'allow' => true,
                         'roles' => ['@'],
                     ]
@@ -97,17 +98,22 @@ class PaymentController extends HomeController
             }
             
             $this->_setPayuConfig($postParams['paymentMethod']);
+            
+            // chack last payment date
+            if(!\common\models\BlockDate::isEligibleForPayment($this->studentId)){
+                throw new AppException('Payment for Stream-'.$this->_studentModel->stream_code. ', Block-'. substr($this->_studentModel->block_code, -1) . ' and Academic Year-'. $this->_studentModel->academic_year_code .' has been closed !!');
+            }
             $existingDataResponse = $this->_checkExistingRegistrationPayment();
             if($existingDataResponse == true){
                 $this->setSuccessMessage('You have already initiated Payment and your payment is under process. '
                     . 'if your payment does not get updated within 30 minutes. Then reinitiate the payment process again');
                 return $this->redirect(['/home/dashboard']);
             }
-            if($this->_studentModel->stream_code < Stream::STREAM_3CODE){
-                \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId, $this->_studentModel->stream_code, $this->_studentModel->block_code);
+            if(in_array($this->_studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])){
+                \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId, $this->_studentModel->stream_code, $this->_studentModel->block_code , $this->_studentModel->academic_year_code);
             }
             
-            if($this->_studentModel->stream_code >= Stream::STREAM_3CODE){
+            if(in_array($this->_studentModel->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])){
                 \common\models\ExamOnDemand::checkStudentExamSubjects($this->studentId);
             }
             
@@ -115,21 +121,23 @@ class PaymentController extends HomeController
                 throw new AppException('Oops!! Regional Center can\'t be blank, kindly fill the form correctly');
             }
             
-            if ($this->_studentModel->stream_code < Stream::STREAM_3CODE && $this->_studentModel->is_nepia !== Student::IS_NEPIA_YES) {
+            if (in_array($this->_studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])
+                    && $this->_studentModel->is_special_category !== Student::SPECIAL_CATEGORY_NEPIA) {
                 \common\models\StudentStudyCenter::checkStudyCenterData();
             }
             
-            if ($this->_studentModel->stream_code == Stream::STREAM_2CODE) {
-                throw new AppException('Sorry, Payment for stream 2 is now closed.');
-            }
-            
-//            $currentDateTime = date('Y-m-d H:i:s');
-//            if ($this->_studentModel->stream_code == Stream::STREAM_1CODE 
-//                    && $this->_studentModel->block_code == \common\models\Block::STREAM_1BLOCK_1_CODE
-//                    && $currentDateTime > Stream::STREAM1_BLOCK1_ENDTIME
-//                    ) {
-//                throw new AppException('Sorry, Payment for stream 1 Block 1 is now closed.');
+//            if ($this->_studentModel->stream_code == Stream::STREAM_2CODE) {
+//                throw new AppException('Sorry, Payment for stream 2 is now closed.');
 //            }
+            
+            $currentDateTime = date('Y-m-d H:i:s');
+            if ($this->_studentModel->stream_code == Stream::STREAM_1CODE 
+                    && $this->_studentModel->block_code == \common\models\Block::STREAM_1BLOCK_1_CODE
+                    && $this->_studentModel->academic_year_code == \common\models\AcademicYear::ACADEMIC_YEAR_2018
+                    && $currentDateTime > Stream::STREAM1_BLOCK1_ENDTIME
+                    ) {
+                throw new AppException('Sorry, Payment for stream 1 Block 1 academic year 2018 is now closed.');
+            }
             
             $transactionModel = new Transaction;
             $orderId = $this->payuObj->createTransactionId();
@@ -378,8 +386,13 @@ class PaymentController extends HomeController
             }
 
             $studentId = $studentModel->id;
-        
-            $studentFees = StudentFee::getStudentRecheckFee($studentId);
+            
+            if(!empty($postParams['feeId'])){
+                $studentFees = StudentFee::getStudentPublicExamRecheckFee($postParams['feeId']);
+            }else{
+                $studentFees = StudentFee::getStudentRecheckFee($studentId);
+            }
+            
             
             
             if(empty($studentFees) || empty($studentFees['totalFees'])){
@@ -1673,13 +1686,19 @@ class PaymentController extends HomeController
      * @return type
      * @throws AppException
      */
-    public function actionCscConnect()
+    public function actionCscConnect($subjectCode = NULL)
     {
         if(Yii::$app->request->isPost){
             $postParams = Yii::$app->request->post();
             
             if (empty($postParams['paymentMethod'])) {
                 throw new AppException('Before payment please select a payment method.');
+            }
+            
+            if(!empty($subjectCode)) 
+            {
+                $postParams['subjectCode'] = $subjectCode;
+                Yii::$app->session->set($this->studentId . '-csc-exam-fee-module-type', $postParams);
             }
             
             $this->_setCscConfig($postParams['paymentMethod']);
@@ -1754,46 +1773,68 @@ class PaymentController extends HomeController
             throw new AppException("Sorry, Invalid csc detail.");
         }
         
-        $studentFees = StudentFee::getStudentFees();
-        if(empty($studentFees) || empty($studentFees['totalFees'])){
-            throw new AppException("Sorry, Student fee details doesn't exist or deleted. Please contact with administrator.");
-        }
-
+        $session = Yii::$app->session;
+        $postParams = $session->get($this->studentId . '-csc-exam-fee-module-type');
+        
         $this->_setCscConfig(\common\models\StudentFee::PAYMENT_MODE_CSC_WALLET);
-        $existingDataResponse = $this->_checkExistingRegistrationPayment();
-        if($existingDataResponse == true){
-            $this->setSuccessMessage('You have already initiated Payment and your payment is under process. '
-                . 'if your payment does not get updated within 30 minutes. Then reinitiate the payment process again');
-            return $this->redirect(['/home/dashboard']);
+        if(isset($postParams['subjectCode']) && !empty($postParams['subjectCode']))
+        {
+            $feeParams['onDemand'] = \common\models\Subject::IS_ON_DEMAND_YES;
+            $feeParams['moduleType'] = $session->get($this->studentId . '-student-fee-module-type');
+            $feeParams['examCenter'] = $postParams['RegistrationForm']['exam_center'];
+            $studentFees = StudentFee::calculateReAppearStudentFees($postParams['subjectCode'], $feeParams);
+            $fees = isset($studentFees['total_fee']) ? $studentFees['total_fee'] : 0;
         }
-        if($this->_studentModel->stream_code < Stream::STREAM_3CODE){
-            \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId);
-        }
+        else 
+        {
+            $studentFees = StudentFee::getStudentFees($this->studentId);
+            $fees = isset($studentFees['totalFees']) ? $studentFees['totalFees'] : 0;
+            
+            $existingDataResponse = $this->_checkExistingRegistrationPayment();
+            if($existingDataResponse == true){
+                $this->setSuccessMessage('You have already initiated Payment and your payment is under process. '
+                    . 'if your payment does not get updated within 30 minutes. Then reinitiate the payment process again');
+                return $this->redirect(['/home/dashboard']);
+            }
+            
+            if(in_array($this->_studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])){
+                \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId, $this->_studentModel->stream_code, $this->_studentModel->block_code , $this->_studentModel->academic_year_code);
+            }
+            
+            if(in_array($this->_studentModel->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])){
+                \common\models\ExamOnDemand::checkStudentExamSubjects($this->studentId);
+            }
+            
+            if(empty($this->_studentModel->regional_code)){
+                throw new AppException('Oops!! Regional Center can\'t be blank, kindly fill the form correctly');
+            }
+            
+            if (in_array($this->_studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])
+                    && $this->_studentModel->is_special_category !== Student::SPECIAL_CATEGORY_NEPIA) {
+                \common\models\StudentStudyCenter::checkStudyCenterData();
+            }
+            
+            $currentDateTime = date('Y-m-d H:i:s');
+            if ($this->_studentModel->stream_code == Stream::STREAM_1CODE 
+                    && $this->_studentModel->block_code == \common\models\Block::STREAM_1BLOCK_1_CODE
+                    && $this->_studentModel->academic_year_code == \common\models\AcademicYear::ACADEMIC_YEAR_2018
+                    && $currentDateTime > Stream::STREAM1_BLOCK1_ENDTIME
+                    ) {
+                throw new AppException('Sorry, Payment for stream 1 Block 1 academic year 2018 is now closed.');
+            }
 
-        if($this->_studentModel->stream_code >= Stream::STREAM_3CODE){
-            \common\models\ExamOnDemand::checkStudentExamSubjects($this->studentId);
-        }
-
-        if(empty($this->_studentModel->regional_code)){
-            throw new AppException('Oops!! Regional Center can\'t be blank, kindly fill the form correctly');
-        }
-
-        if ($this->_studentModel->stream_code < Stream::STREAM_3CODE && $this->_studentModel->is_nepia !== Student::IS_NEPIA_YES) {
-            \common\models\StudentStudyCenter::checkStudyCenterData();
-        }
-
-        if ($this->_studentModel->stream_code == Stream::STREAM_2CODE) {
-            throw new AppException('Sorry, Payment for stream 2 is now closed.');
+//            if ($this->_studentModel->stream_code == Stream::STREAM_2CODE) {
+//                throw new AppException('Sorry, Payment for stream 2 is now closed.');
+//            }
+        }        
+        
+        if(empty($fees) || empty($fees)){
+            throw new AppException("Sorry, Student fee details doesn't exist or deleted. Please contact with administrator.");
         }
 
         $transactionModel = new Transaction;
         $orderId = $this->cscObj->createTransactionId();
-
-        $fees = $studentFees['totalFees'];
         $studentFeesId = $studentFees['id'];
-        if (empty($fees)) {
-            throw new AppException("Sorry, Student fee details doesn't exist or deleted. Please contact with administrator.");
-        }
         
         $requestedParams = [
             'csc_id' => $csc,
@@ -1805,9 +1846,14 @@ class PaymentController extends HomeController
             'merchant_txn' => $orderId,
             'param_1' => $this->_studentModel->name
         ];
-
-        $encText = $this->cscObj->get_parameter_string();
-        $frac = $this->cscObj->get_fraction();
+        
+        if(isset($postParams['subjectCode']) && !empty($postParams['subjectCode']))
+        {
+            $requestedParams['param_2'] = StudentFee::MODULE_RE_APPEAR;
+            $requestedParams['param_3'] = $this->_studentModel->stream_code;
+            $requestedParams['param_4'] = $this->_studentModel->course_code;
+            $requestedParams['onDemandData'] = $session->get(Yii::$app->student->identity->id . '-' . \common\models\StudentFee::MODULE_RE_APPEAR . '-data');
+        }
 
         // Create Order In Table while generate transaction
         $transactionData = [
@@ -1824,6 +1870,14 @@ class PaymentController extends HomeController
         if (!$transactionId) {
             throw new \components\exceptions\AppException("Sorry, While processing payment has been raise error. Please try again.");
         }
+        
+        if(isset($requestedParams['onDemandData']))
+        {
+            unset($requestedParams['onDemandData']);
+        }        
+        $this->cscObj->set_params($requestedParams);
+        $encText = $this->cscObj->get_parameter_string();
+        $frac = $this->cscObj->get_fraction();
 
         Yii::$app->session->set($orderId, $transactionId);
         return $this->renderPartial('csc-redirect', [
@@ -1869,7 +1923,7 @@ class PaymentController extends HomeController
             
             $message = [
                 'type' => 'error',
-                'message' => 'Payment declined by payu due to cancelation or some error. please try again.'
+                'message' => 'Payment declined by wallet due to cancelation or some error. please try again.'
             ];
             
             $status = Transaction::TYPE_STATUS_FAILED;
@@ -1885,22 +1939,34 @@ class PaymentController extends HomeController
             $transactionModel->response_amount = $transactionModel->amount;
             $transactionModel->status = $status;
             
-            if($params['txn_status_message'] == self::PAYMENT_SUCCESS){
+            if($params['txn_status_message'] == ucfirst(self::PAYMENT_SUCCESS)){
                 $transactionModel->is_consumed = Transaction::IS_CONSUMED_YES;
                 //$transactionModel->gateway_id = $params['mihpayid'];
             }
             
             $transactionModel->response = \yii\helpers\Json::encode($params);
             if ($transactionModel->save() && $params['txn_status_message'] == ucfirst(self::PAYMENT_SUCCESS)) {
-                \common\models\Student::processAfterRegistrationPayment([
-                    'studentId' => $this->studentId, 
-                    'studentFeeId' => $transactionModel->student_fees_id
-                ]);
+
+                if(isset($params["param_2"]) && $params["param_2"] == StudentFee::MODULE_RE_APPEAR)
+                {
+                    // process After Reappear Payment
+                    $transactionData = \yii\helpers\Json::decode($transactionModel->requested_data, TRUE);
+                    Student::processAfterReappearPayment([
+                        'studentId' => $this->studentId, 
+                        'studentFeeId' => $transactionModel->student_fees_id,
+                        'onDemandData' => $transactionData['onDemandData']
+                    ]);
+                }
+                else 
+                {
+                    Student::processAfterRegistrationPayment([
+                        'studentId' => $this->studentId, 
+                        'studentFeeId' => $transactionModel->student_fees_id
+                    ]);
+                    Student::generateReferenceNumberAndSendEmail($this->studentId);
+                }
             }
             $transaction->commit();
-            if($params['txn_status_message'] == ucfirst(self::PAYMENT_SUCCESS)){
-                Student::generateReferenceNumberAndSendEmail($this->studentId);
-            }
             $session->setFlash($message['type'], $message['message']);
             $session->remove($payuSessionKey);
         }
@@ -1943,7 +2009,7 @@ class PaymentController extends HomeController
             
             $message = [
                 'type' => 'error',
-                'message' => 'Payment declined by payu due to cancelation or some error. please try again.'
+                'message' => 'Payment declined by wallet due to cancelation or some error. please try again.'
             ];
             
             $status = Transaction::TYPE_STATUS_FAILED;
@@ -1968,5 +2034,152 @@ class PaymentController extends HomeController
         }
 
         return $this->redirect(['/home/dashboard']);
+    }
+    
+    /**
+     * Performs payu-exam-fee process
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionPayuChangeDetailsPayment()
+    {
+        if(Yii::$app->request->isPost){
+            $postParams = Yii::$app->request->post();
+            if (empty($postParams['paymentMethod'])) {
+                throw new AppException('Before payment please select a payment method.');
+            }
+            
+            $studentModel = Student::findByGuid($postParams['guid'], [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+
+            if(empty($studentModel)){
+                throw new \components\exceptions\AppException('No student found!!');
+            }
+
+            $studentId = $studentModel->id;
+        
+            $studentFees = StudentFee::findById($postParams['feeId']);
+            
+            
+            if(empty($studentFees) || empty($studentFees['total_fee'])){
+                throw new AppException("Sorry, Student fee details doesn't exist or deleted. Please contact with administrator.");
+            }
+            $this->_setPayuConfig($postParams['paymentMethod']);
+            
+            $transactionModel = new Transaction;
+            $orderId = $this->payuObj->createTransactionId();
+
+            $fees = $studentFees['total_fee'];
+            $studentFeesId = $studentFees['id'];
+            if (empty($fees)) {
+                throw new AppException("Sorry, Student fee details doesn't exist or deleted. Please contact with administrator.");
+            }
+
+            $requestedParams = [
+                'key' => $this->payuObj->merchantKey,
+                'txnid' => $orderId,
+                'amount' => $fees,
+                'productinfo' => \common\models\StudentFee::MODULE_E_SERVICES,
+                'firstname' => $studentModel->name,
+                'udf1' => $studentModel->stream_code,
+                'udf2' => $studentModel->course_code,
+                'udf3' => $studentModel->father_name
+            ];
+
+            $hash = $this->payuObj->hashSalt($requestedParams);
+
+            $requestedParams['hash'] = $hash;
+            $requestedParams['surl'] = Yii::$app->params['rootHttpPath'].'/payment/payu-change-details-success'; //Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-exam-fee-success']);
+            $requestedParams['furl'] = Yii::$app->params['rootHttpPath'].'/payment/payu-failed'; //Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-exam-fee-failed']);
+
+            // Create Order In Table while generate transaction
+            $transactionData = [
+                'transaction_id' => $orderId,
+                'type' => $postParams['paymentMethod'],
+                'student_fees_id' => $studentFeesId,
+                'student_id' => $studentId,
+                'status' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
+                'amount' => $fees,
+                'requested_data' => \yii\helpers\Json::encode($requestedParams)
+            ];
+
+            $transactionId = $transactionModel->createTransaction($transactionData);
+            if (!$transactionId) {
+                throw new \components\exceptions\AppException("Sorry, While processing payment has been raise error. Please try again.");
+            }
+            
+            Yii::$app->session->set($orderId, $transactionId);
+        }
+
+        return $this->renderPartial('payu-redirect', [
+                    'action' => Yii::$app->params['payu']['url'] . '/_payment',
+                    'paramList' => $requestedParams
+        ]);
+    }
+    
+    /**
+     * Handles Payu Success Response
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionPayuChangeDetailsSuccess()
+    {
+        $params = Yii::$app->request->post();
+        if (empty($params)) {
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+        }
+        
+        $session = Yii::$app->session;
+        $payuSessionKey = $params["txnid"];
+        if (!$session->has($payuSessionKey)) {
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+        }
+
+        $transactionId = $session->get($payuSessionKey);
+        if (empty($transactionId)) {
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+        }
+        
+        $transaction = \Yii::$app->db->beginTransaction();
+
+        try {
+            $status = Transaction::TYPE_STATUS_FAILED;
+            $message = [
+                'type' => 'error',
+                'message' => 'Payment declined by payu due to cancelation or some error. please try again.'
+            ];
+
+            $transactionModel = Transaction::findById($transactionId, [
+                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            if ($params['status'] == self::PAYMENT_SUCCESS) {
+                $message = ['type' => 'success', 'message' => 'Payment has been recieved successfully.'];
+                $status = Transaction::TYPE_STATUS_PAID;
+                $transactionModel->gateway_id = $params['mihpayid'];
+            }
+
+            $transactionModel->response_amount = $params['amount'];
+            $transactionModel->status = $status;
+            $transactionModel->response = \yii\helpers\Json::encode($params);
+            if ($transactionModel->save() && $params['status'] == self::PAYMENT_SUCCESS) {
+                $actionParams = [
+                    'studentId' => $this->studentId,
+                    'studentFeeId' => $transactionModel->student_fees_id,
+                ];
+                \common\models\StudentEservice::processAfterEServicePayment($actionParams);
+            }
+
+            $transaction->commit();
+            $session->setFlash($message['type'], $message['message']);
+            $session->remove($payuSessionKey);
+        }
+        catch (Exception $ex) {
+            $transaction->rollBack();
+            $session->remove($payuSessionKey);
+            throw new \components\exceptions\AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
+        }
+
+        return $this->render('thank-you', ['transactionId' => $transactionId]);
     }
 }

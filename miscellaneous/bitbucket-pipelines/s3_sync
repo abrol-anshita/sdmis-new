@@ -33,4 +33,33 @@ do
     aws s3 sync frontend/web/static/dist/fonts/ s3://$bucket/static/dist/fonts --quiet --delete --acl "public-read" --cache-control max-age=604800
     aws s3 sync frontend/web/static/dist/images/ s3://$bucket/static/dist/images --quiet --delete --acl "public-read" --cache-control max-age=604800
     aws s3 sync frontend/web/static/dist/pdf/ s3://$bucket/static/dist/pdf --quiet --delete --acl "public-read" --cache-control max-age=604800
-  done
+  
+    
+    ##############################################
+    #   NIOS RESULT STATIC SYNC
+    ##############################################
+
+    echo "Sync nios result Theme:" `date +'%H:%M:%S'`
+    aws s3 sync result/web/static/dist/deploy/ s3://$bucket/static/result/dist/deploy --quiet --delete --acl "public-read" --cache-control max-age=604800
+    aws s3 sync result/web/static/dist/fonts/ s3://$bucket/static/result/dist/fonts --quiet --delete --acl "public-read" --cache-control max-age=604800
+    aws s3 sync result/web/static/dist/images/ s3://$bucket/static/result/dist/images --quiet --delete --acl "public-read" --cache-control max-age=604800
+ 
+    ##############################################
+    #   NIOS ADMIN RESULT STATIC SYNC
+    ##############################################
+
+    echo "Sync nios result admin Theme:" `date +'%H:%M:%S'`
+    aws s3 sync result/web/static/default/dist/deploy/ s3://$bucket/static/result/default/dist/deploy --quiet --delete --acl "public-read" --cache-control max-age=604800
+    aws s3 sync result/web/static/default/dist/fonts/ s3://$bucket/static/result/default/dist/fonts --quiet --delete --acl "public-read" --cache-control max-age=604800
+    aws s3 sync result/web/static/default/dist/images/ s3://$bucket/static/result/default/dist/images --quiet --delete --acl "public-read" --cache-control max-age=604800
+ 
+    ##############################################
+    #   NIOS AI STATIC SYNC
+    ##############################################
+
+    echo "Sync nios ai:" `date +'%H:%M:%S'`
+    aws s3 sync ai/web/static/dist/deploy/ s3://$bucket/static/ai/dist/deploy --quiet --delete --acl "public-read" --cache-control max-age=604800
+    aws s3 sync ai/web/static/dist/fonts/ s3://$bucket/static/ai/dist/fonts --quiet --delete --acl "public-read" --cache-control max-age=604800
+    aws s3 sync ai/web/static/dist/images/ s3://$bucket/static/ai/dist/images --quiet --delete --acl "public-read" --cache-control max-age=604800
+ 
+done

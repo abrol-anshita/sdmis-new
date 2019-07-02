@@ -23,6 +23,7 @@ class Eservice extends BaseEservice {
     const DELIVERY_BY_HAND = 1;
     const DELIVERY_BY_POST = 2;
     const POSTAL_FEE = 50;
+    const TRANSCRIPT_POSTAL_FEE = 1250;
     const APPLICATION_FEE = 50;
     const NAME_CORRECTION = 7;
     const NAME_CHANGE = 8;
@@ -46,6 +47,21 @@ class Eservice extends BaseEservice {
     const ADD_TOC = 26;
     const CHANGE_PERMANENT_ADDRESS = 27;
     const CHANGE_CORRESPONDENCE_ADDRESS = 28;
+    const X_PASSING_YEAR_CHANGE = 29;
+    const DIVYANG = 30;
+    const CHANGE_BLOCK = 32;
+    const CHANGE_STREAM = 33;
+    const CHANGE_BOARD = 34;
+    const ORIGINAL_MARKSHEET_PART_ADMISSION = 35;
+    const APPLY_TRANSCRIPT = 36;
+    const ALTERNATE_MOBILE = 37;
+    const TOC_LATE_FEE = 38;
+    
+    const VALIDATION_TYPE_DURATION = 1;
+    const VALIDATION_TYPE_CHANGE = 2;
+    const VALIDATION_TYPE_CORRECTION = 3;
+    const MOBILE_TYPE_PRIMARY = 1;
+    const MOBILE_TYPE_OTHER = 2;
 
     /**
      * @inheritdoc
@@ -93,6 +109,7 @@ class Eservice extends BaseEservice {
             $modelAQ->andWhere('eservice_detail.with_effect_date <=:withEffectDate', [':withEffectDate' => date('Y-m-d')]);
             $modelAQ->andWhere('eservice_detail.is_active =:isActive', [':isActive' => caching\ModelCache::IS_ACTIVE_YES]);
             $modelAQ->andWhere('eservice_detail.is_deleted =:isDeleted', [':isDeleted' => caching\ModelCache::IS_DELETED_NO]);
+            $modelAQ->orderBy('eservice_detail.with_effect_date desc');
         }
 
         //echo $modelAQ->createCommand()->rawSql; die;
@@ -138,7 +155,7 @@ class Eservice extends BaseEservice {
     }
 
     public static function calculateEserviceFees($eserviceId, $noOfUnits, $deliveryType = null) {
-        $feeDetails = EserviceDetail::findByEserviceId($eserviceId);
+        $feeDetails = EserviceDetail::findByEserviceId($eserviceId, ['joinEServiceDetail' => true]);
         $totalFees = $noOfUnits * $feeDetails['fee'];
         $eserviceFeeDetails['eservice_fee']['totalFee'] = $totalFees;
         $eserviceFeeDetails['eservice_fee']['unitRate'] = $feeDetails['fee'];
@@ -152,10 +169,20 @@ class Eservice extends BaseEservice {
             $totalFees = $totalFees + Eservice::POSTAL_FEE;
         }
         
-        $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['totalFee'] = Eservice::APPLICATION_FEE;
-        $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['unitRate'] = Eservice::APPLICATION_FEE;
-        $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['noOfUnits'] = 1;
-        $totalFees = $totalFees + Eservice::APPLICATION_FEE;
+        // Transcript Postal Fee
+        if($deliveryType == Eservice::DELIVERY_BY_POST && $eserviceId == Eservice::APPLY_TRANSCRIPT){
+            $eserviceFeeDetails[FeeDetail::POSTAL_FEE]['totalFee'] = Eservice::TRANSCRIPT_POSTAL_FEE;
+            $eserviceFeeDetails[FeeDetail::POSTAL_FEE]['unitRate'] = Eservice::TRANSCRIPT_POSTAL_FEE;
+            $eserviceFeeDetails[FeeDetail::POSTAL_FEE]['noOfUnits'] = 1;
+            $totalFees = $totalFees + Eservice::TRANSCRIPT_POSTAL_FEE;
+        }
+        
+        if($eserviceId != Eservice::DIVYANG){
+            $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['totalFee'] = Eservice::APPLICATION_FEE;
+            $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['unitRate'] = Eservice::APPLICATION_FEE;
+            $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['noOfUnits'] = 1;
+            $totalFees = $totalFees + Eservice::APPLICATION_FEE;
+        }
         
         $eserviceFeeDetails['totalFees'] = $totalFees;
         return $eserviceFeeDetails;
@@ -167,7 +194,8 @@ class Eservice extends BaseEservice {
             self::PROVISIONAL_CERTIFICATE => 'Duplicate Provisional Certificate',
             self::MIGRATION_CERTIFICATE => 'Duplicate Migration Certificate',
             self::MARK_SHEET => 'Duplicate Mark Sheet',
-            self::IDENTITY_CARD => 'Duplicate Identity Card'
+            self::IDENTITY_CARD => 'Duplicate Identity Card',
+            self::ORIGINAL_MARKSHEET_PART_ADMISSION => 'Original Marksheet for Part Admission'
         ];
     }
 
@@ -188,7 +216,6 @@ class Eservice extends BaseEservice {
     public static function getList($params = []){
         $results = self::findByParams([
             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
-            'status' => caching\ModelCache::IS_ACTIVE_YES,
             'resultCount' => caching\ModelCache::RETURN_ALL
         ]);
         
@@ -258,7 +285,8 @@ class Eservice extends BaseEservice {
             self::RELIGION_CHANGE,
             self::PREV_QUALIFICATION_CHANGE , 
             self::SOCIAL_CATEGORY_CHANGE,
-            self::DISABILITY_CHANGE
+            self::DISABILITY_CHANGE,
+            self::X_PASSING_YEAR_CHANGE
         ];
     }
     
@@ -269,6 +297,10 @@ class Eservice extends BaseEservice {
             self::CHANGE_PERMANENT_ADDRESS , 
             self::GENDER_CHANGE , 
             self::STUDY_MEDIUM_CHANGE,
+            self::DIVYANG,
+            self::CHANGE_BOARD,
+            self:: APPLY_TRANSCRIPT,
+            self::ALTERNATE_MOBILE
         ];
     }
     
@@ -279,6 +311,7 @@ class Eservice extends BaseEservice {
             self::ADD_SUBJECT , 
             self::ADD_TOC , 
             self::STUDY_CENTER_CHANGE,
+            self::TOC_LATE_FEE
         ];
     }
     
@@ -290,7 +323,8 @@ class Eservice extends BaseEservice {
             self::MIGRATION_CERTIFICATE , 
             self::IDENTITY_CARD,
             self::MARK_SHEET,
-            self::PROVISIONAL_CERTIFICATE
+            self::PROVISIONAL_CERTIFICATE,
+            self::ORIGINAL_MARKSHEET_PART_ADMISSION
         ];
     }
     
@@ -311,7 +345,7 @@ class Eservice extends BaseEservice {
             self::MOTHER_NAME_CORRECTION => "/eservice/update-details?guid=",
             self::GUARDIAN_NAME_CHANGE => "/eservice/update-details?guid=",
             self::GUARDIAN_NAME_CORRECTION => "/eservice/update-details?guid=",
-            self::RELIGION_CHANGE => "/eservice/other-details-change?guid=",
+            self::RELIGION_CHANGE => "/eservice/other-details?guid=",
             self::PREV_QUALIFICATION_CHANGE => "/eservice/other-details-change?guid=",
             self::SOCIAL_CATEGORY_CHANGE => "/eservice/other-details-change?guid=",
             self::DISABILITY_CHANGE => "/eservice/other-details-change?guid=",
@@ -319,13 +353,238 @@ class Eservice extends BaseEservice {
             self::CHANGE_PERMANENT_ADDRESS => "/eservice/change-address?guid=",
             self:: GENDER_CHANGE => "/eservice/other-details-change?guid=",
             self:: STUDY_CENTER_CHANGE => "/eservice/change-study-center?guid=",
-            self::STUDY_MEDIUM_CHANGE=> "/eservice/other-details-change?guid=",
+            self::STUDY_MEDIUM_CHANGE=> "/eservice/other-details?guid=",
             self:: CHANGE_SUBJECT => "/eservice/change-subject?guid=",
             self:: ADD_TOC => "/eservice/add-toc?guid=",
             self::PHOTOGRAPH_CHANGE => "/eservice/photograph-change?guid=",
             self::DOB_CORRECTION => "/eservice/update-dob?guid=",
             self::DOB_CHANGE => "/eservice/update-dob?guid=",
+            self::X_PASSING_YEAR_CHANGE => "/eservice/other-details-change?guid=",
+            self::DIVYANG => "/eservice/divyang-form?guid=",
+            self::ORIGINAL_MARKSHEET_PART_ADMISSION => "/eservice/duplicate-document?guid=" ,
+            self::CHANGE_BOARD => "/eservice/board-change?guid=",
+            self::APPLY_TRANSCRIPT => "/eservice/apply-transcript?guid=",
+            self::ALTERNATE_MOBILE => "/eservice/alternate-mobile?guid=",
+            self::TOC_LATE_FEE => "/eservice/toc-late-fee?guid="
         ];
     }
+    
+    public static function checkDurationValidity($params){
+        if(empty($params)){
+            throw new \components\exceptions\AppException('Invalid Request!!', 403);
+        }
+        if(empty($params['academicCode']) || empty($params['validUpto']) || empty($params['streamCode']) || empty($params['blockCode'])){
+             throw new \components\exceptions\AppException('Invalid Request!!', 403);
+        }
+        $streamCode = $params['streamCode'];
+        $academicCode = $params['academicCode'];
+        $validUpto = $params['validUpto'];
+        $blockCode = $params['blockCode'];
+        $queryParams['blockCode'] = $blockCode;
+        $queryParams['streamCode'] = $streamCode;
+        $block = BlockDate::findByAcademicYearCode($academicCode, $queryParams);
+        if(empty($block)){
+            $currentAcademicYear = AcademicYear::getActiveAcademicYearCode($streamCode);
+            $validAcademcYear = $academicCode + $validUpto;
+            if($validAcademcYear < $academicCode){
+                return false;
+            }
+        }
+        else{
+            $endDate = $block['end_date'];
+            if(empty($endDate)){
+                return false;
+            }
+            $validDate =  date('Y-m-d', strtotime($endDate .'+'.$validUpto.' years'));
+            $currentDate = date('Y-m-d');
+            if(strtotime($currentDate) > strtotime($validDate)){
+                return false;
+            }
+        }
+        
+        return true;
+    }
+    
+    public static function checkChangeValidity($params, $studentId){
+        $isValid = false;
+        if(empty($params)){
+            throw new \components\exceptions\AppException('Invalid Request!!', 403);
+        }
+        if(empty($params['academicCode']) || empty($params['streamCode']) || empty($params['blockCode'])){
+             throw new \components\exceptions\AppException('Invalid Request!!', 403);
+        }
+        $eserviceId = $params['eserviceId'];
+        $result = $params['result'];
+        $streamCode = $params['streamCode'];
+        
+        if($result == Student::IS_RESULT_BLOCKED_NO || empty($result)){
+            $isValid = true;
+        }
+        
+//        if(($result == Student::IS_RESULT_PASS ||  $result == Student::IS_RESULT_FAIL) && 
+//                in_array($params['eserviceId'], array(Eservice::CHANGE_SUBJECT))){
+//           $isValid = true;
+//        }
+        
+        if(($result == Student::IS_RESULT_PASS ||  $result == Student::IS_RESULT_FAIL)){
+           $isValid = true;
+        }
+                
+        if(($result == Student::IS_RESULT_ATTEMPTED)
+                && ($streamCode == Stream::STREAM_1CODE || $streamCode == Stream::STREAM_2CODE)){
+            $isValid = BlockDate::checkExamDate();
+        }
+        
+        if(($result == Student::IS_RESULT_ATTEMPTED || $result == Student::IS_RESULT_PASS_ATTEMPTED || $result == Student::IS_RESULT_FAIL_ATTEMPTED)
+                && ($streamCode == Stream::STREAM_1CODE || $streamCode == Stream::STREAM_2CODE)){
+            $isValid = BlockDate::checkExamDataDownloadDate();
+        }
+        
+        if($result == Student::IS_RESULT_ATTEMPTED && ($streamCode == Stream::STREAM_3CODE || $streamCode == Stream::STREAM_4CODE)){
+            $isValid = ExamOnDemand::checkEserviceChangeValidity($studentId);
+        }
+        return $isValid;
+    }
 
+    public static function checkCorrectionValidity($params, $studentId){
+        if(empty($params)){
+            throw new \components\exceptions\AppException('Invalid Request!!', 403);
+        }
+        
+        if(empty($params['academicCode']) || empty($params['streamCode']) || empty($params['blockCode'])){
+             throw new \components\exceptions\AppException('Invalid Request!!', 403);
+        }
+        
+        $result = $params['result'];
+        $streamCode = $params['streamCode'];
+        
+        $isValid = false;
+        if(($result == Student::IS_RESULT_ATTEMPTED || $result == Student::IS_RESULT_PASS_ATTEMPTED || $result == Student::IS_RESULT_FAIL_ATTEMPTED )
+            && ($streamCode == Stream::STREAM_1CODE || $streamCode == Stream::STREAM_2CODE)){
+            $isValid = BlockDate::checkExamDate();
+        }
+        
+        if(($result == Student::IS_RESULT_ATTEMPTED || $result == Student::IS_RESULT_PASS_ATTEMPTED || $result == Student::IS_RESULT_FAIL_ATTEMPTED)
+                && ($streamCode == Stream::STREAM_1CODE || $streamCode == Stream::STREAM_2CODE)){
+            $isValid = BlockDate::checkExamDataDownloadDate();
+        }
+        
+        if(($result == Student::IS_RESULT_ATTEMPTED || $result == Student::IS_RESULT_PASS_ATTEMPTED || $result == Student::IS_RESULT_FAIL_ATTEMPTED )
+            && ($streamCode == Stream::STREAM_3CODE || $streamCode == Stream::STREAM_4CODE)){
+            $isValid = ExamOnDemand::checkEserviceCorrectionValidity($studentId, $params);
+        }
+        
+        if($result == Student::IS_RESULT_FAIL || $result == Student::IS_RESULT_PASS){
+            $isValid =  true;
+        }
+        
+        if($result == Student::IS_RESULT_BLOCKED_NO || empty($result)){
+             $isValid =  true;
+        }
+        return $isValid;
+    }
+    
+    public static function getValidationType()
+    {
+        return [
+            self::VALIDATION_TYPE_DURATION => 'Duration Only',
+            self::VALIDATION_TYPE_CHANGE => 'Change',
+            self::VALIDATION_TYPE_CORRECTION => 'Correction',
+        ];
+    }
+    
+    public static function checkValidation($params, $studentId, $checkChange = TRUE){
+        if(empty($params)){
+           throw new \components\exceptions\AppException('Invalid Request!! ', 403);
+        }
+        
+        $validUpto = $params['validUpto'];
+        $academicCode = $params['academicCode'];
+        $blockCode = $params['blockCode'];
+        $streamCode = $params['streamCode'];
+        $result = $params['result'];
+        if(!empty($validUpto)){
+            $isDurationValid = Eservice::checkDurationValidity($params);
+            if(!$isDurationValid){
+               // throw new \components\exceptions\AppException('Not Allowed, Duration Expired ', 403);
+            }
+        }
+        
+        $validationType = $params['validationType'];
+       
+        
+        if(!empty($validationType) && $validationType == Eservice::VALIDATION_TYPE_CHANGE && $checkChange){
+            $isChangeValid = Eservice::checkChangeValidity($params, $studentId);
+            if(!$isChangeValid){
+                throw new \components\exceptions\AppException('Not Allowed, Change is restricted ', 403);
+            }
+        }
+        
+        if(!empty($validationType) && $validationType == Eservice::VALIDATION_TYPE_CORRECTION && $checkChange){
+            $isCorrectionValid = Eservice::checkCorrectionValidity($params, $studentId);
+            if(!$isCorrectionValid){
+                throw new \components\exceptions\AppException('Not Allowed, Correction is restricted', 403);
+            }
+        }
+        
+        return true;
+    }
+    
+    public static function checkDivyangValidation($studentId){
+        $params['selectCols'] = array('id', 'stream_code', 'block_code', 'disability_id');
+        $studentModel = Student::findById($studentId, $params);
+        
+        if(!in_array($studentModel['disability_id'], Eservice::validDisabilities())){
+            throw new \components\exceptions\AppException('Divyang Eservice not allowed', 403);
+        }
+        
+        if(!in_array($studentModel['is_result'], array(Student::IS_RESULT_PASS_ATTEMPTED, Student::IS_RESULT_FAIL_ATTEMPTED, Student::IS_RESULT_PASS_ATTEMPTED) )){
+            throw new \components\exceptions\AppException('Divyang Eservice not allowed', 403);
+        }
+    }
+    
+    public static function checkPrevQualificationValidation($newPrevQualificationId, $studentId, $courseCode, $partAdmission){
+       if ((in_array($newPrevQualificationId , array(\common\models\ListType::PREV_QUAL_X,\common\models\ListType::PREV_QUAL_XII,\common\models\ListType::PREV_QUAL_MORE_XII  )) && $courseCode == \common\models\Course::SECONDARY)
+            || (in_array($newPrevQualificationId, array(\common\models\ListType::PREV_QUAL_XII,\common\models\ListType::PREV_QUAL_MORE_XII))&& $courseCode == \common\models\Course::SENIOR_SECONDARY)
+            || $partAdmission == \common\models\ListType::PART_ADMISSION_YES) {
+           
+            $courseMaxSubjects = \common\models\Course::getCoursePartAdmissionMaxSubjects($courseCode);
+            
+            $pendingAddSubjects = StudentEservice::checkPendingRequests($studentId, Eservice::ADD_SUBJECT);
+            $pendingTOCSubjects = StudentEservice::checkPendingRequests($studentId, Eservice::ADD_TOC);
+            $pendingRequestsCount = $pendingAddSubjects + $pendingTOCSubjects;
+
+            $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($studentId);
+            $existingSubjectsCount = count($alreadyRegisteredSubjects);
+
+            $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($studentId);
+            $tocSubjectsCount = count($previousSubjects);
+            if (!empty($courseMaxSubjects) && $existingSubjectsCount + $tocSubjectsCount + $pendingRequestsCount >= $courseMaxSubjects) {
+                throw new \components\exceptions\AppException("Have applied for more than " . $courseMaxSubjects." subjects including TOC subjects ");
+            }
+        }
+    }
+    
+    public static function validDisabilities(){
+        return [
+            ListType::DISABIITY_CEREBRAL_PALSY,
+            ListType::DISABILITY_AUTISM,
+            ListType::DISABILITY_MENTALLY_RETARDATION,
+            ListType::DISABILITY_MULTIPLE_DISABILITIES,
+            ListType::DISABILITY_VISUAL_IMPAIRMENT
+        ];
+    }
+    
+    public static function autoApprovedEservices(){
+        return[
+            Eservice::CHANGE_BLOCK,
+            Eservice::CHANGE_STREAM,
+            Eservice::GENDER_CHANGE,
+            Eservice::ADD_SUBJECT,
+            Eservice::RELIGION_CHANGE,
+            Eservice::MARK_SHEET,
+            Eservice::ALTERNATE_MOBILE
+        ];
+    }
+    
 }

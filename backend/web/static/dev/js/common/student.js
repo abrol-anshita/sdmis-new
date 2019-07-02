@@ -58,6 +58,53 @@ var CommonStudentController = (function ($) {
                 });
             });
         },
+        changeBlock: function(){
+            $('.changeBlock').on('click', function (e) {
+                var elem = $(this);
+                var guid = elem.data('guid');
+                var  message = '<div class="form-group has-margin-top-20">'+
+                    '<p class="form-conrol message"> Are you sure you want to change the block from block 1 to block 2 ?</p>'+
+                '</div>';
+                bootbox.confirm({
+                    title: "Change Block",
+                    message: message,
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Change',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            $.ajax({
+                                type: 'POST',
+                                url: baseHttpPath + '/student/change-block',
+                                data: {guid: guid, _csrf: yii.getCsrfToken()},
+                                success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                        window.location = window.location;
+                                    }
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                },
+                                beforeSend: function (jqXHR, settings) {
+                                    $().showScreenLoader();
+                                },
+                                complete: function (jqXHR, textStatus) {
+                                    $().hideScreenLoader();
+                                }
+                            });
+                        }
+                    }
+                });
+            });
+        },
         changeStudyCenter: function () {
             $('.regionalCenter').on('change', function (e) {
                 e.preventDefault();
@@ -414,6 +461,103 @@ var CommonStudentController = (function ($) {
                 });
             });
         },
+        markToc: function () {
+            $('.markTOC').on('click', function (e) {
+                //alert("click");
+                e.preventDefault();
+                var elem = $(this);
+                var guid = $(elem).data('guid');
+                if (typeof guid === 'undefined' || guid === '') {
+                    return;
+                }
+                var url = $(elem).closest('.action-btn').data('url');
+                if (typeof url === 'undefined' || url === '') {
+                    return;
+                }
+                $('#prevSubjectsModal').modal('show');
+
+                $('.markSelectedToc').off().on('click', function () {
+                    var toc_subjects = new Array();
+                    $("input:checked").each(function () {
+                        var subjects = new Array();
+                        var id = $(this).attr("id");
+                        var toc_status = $(this).closest('tr').find('select').val();
+                        subjects.push(id,toc_status);
+                        toc_subjects.push(subjects);
+                    });
+                    
+                    if (toc_subjects.length == 0) {
+                        $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
+                                '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
+                                '<p>Oops! Please Choose Subhects</p>' +
+                                '</div>');
+                        return;
+                    }
+
+                    $.ajax({
+                        type: 'POST',
+                        url: baseHttpPath + '/' + url + '/mark-toc',
+                        dataType: 'json',
+                        data: {studentGuid: guid, subjects: toc_subjects, _csrf: yii.getCsrfToken()},
+                        success: function (data, textStatus, jqXHR) {
+                            if (data.success == "1") {
+                                window.location = window.location;
+                            }
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            $().General_ShowErrorMessage({message: jqXHR.responseText});
+                        },
+                        beforeSend: function (jqXHR, settings) {
+                            $().showScreenLoader();
+                        },
+                        complete: function (jqXHR, textStatus) {
+                            $().hideScreenLoader();
+                        }
+                    });
+                });
+            });
+        },
+        
+        markTocFee: function () {
+         $('.markTocFee').on('click', function (e) {
+             e.preventDefault();
+             var elem = $(this);
+             var guid = $(elem).data('guid');
+             if (typeof guid === 'undefined' || guid === '') {
+                 return;
+             }
+             var url = $(elem).closest('.action-btn').data('url');
+
+             if (typeof url === 'undefined' || url === '') {
+                 return;
+             }
+             $('#MarkTOCFeeModal').modal('show');
+
+             $('.markTocLateFee').off().on('click', function () {
+                 $.ajax({
+                     type: 'POST',
+                     url: baseHttpPath + '/' + url + '/mark-toc-fee',
+                     dataType: 'json',
+                     data: {studentGuid: guid, _csrf: yii.getCsrfToken()},
+                     success: function (data, textStatus, jqXHR) {
+                         if (data.success == "1") {
+                             window.location = window.location;
+                         }
+                     },
+                     error: function (jqXHR, textStatus, errorThrown) {
+                         $().General_ShowErrorMessage({message: jqXHR.responseText});
+                     },
+                     beforeSend: function (jqXHR, settings) {
+                         $().showScreenLoader();
+                     },
+                     complete: function (jqXHR, textStatus) {
+                         $().hideScreenLoader();
+                     }
+                 });
+             });
+         });
+     },
+        
         bulkConfirmAdmission: function (students, type, isMakerRole) {
             bootbox.confirm({
                 title: "Confirm",
@@ -618,6 +762,54 @@ var CommonStudentController = (function ($) {
                                 }, 500);
                             }
                         });
+                    }
+                }
+            });
+        },
+        buldIdCard: function (students) {
+            bootbox.confirm({
+                title: "Confirm",
+                message: 'Do you really want to print selected students Id-card?',
+                className: "modal__wrapper",
+                buttons: {
+                    confirm: {
+                        label: 'Yes',
+                        className: 'button blue small'
+                    },
+                    cancel: {
+                        label: 'Cancel',
+                        className: 'button grey small'
+                    }
+                },
+                callback: function (result) {
+                    if (result == true) {
+                        var url = baseHttpPath + '/student/bulk-id-card';
+                        
+                        var mapForm = document.createElement("form");
+                        mapForm.target = "Map";
+                        mapForm.method = "POST"; // or "post" if appropriate
+                        mapForm.action = url;
+
+                        var mapInput = document.createElement("input");
+                        mapInput.type = "hidden";
+                        mapInput.name = "students";
+                        mapInput.value = students;
+                        mapForm.appendChild(mapInput);
+                        var mapInput = document.createElement("input");
+                        mapInput.type = "hidden";
+                        mapInput.name = "_csrf";
+                        mapInput.value = yii.getCsrfToken();
+                        mapForm.appendChild(mapInput);
+
+                        document.body.appendChild(mapForm);
+
+                        map = window.open("", "Map", "status=0,title=0,height=800,width=1024,scrollbars=1");
+                        
+                        if (map) {
+                            mapForm.submit();
+                        } else {
+                            $().General_ShowErrorMessage({message: 'Something wrong!'});
+                        }
                     }
                 }
             });
@@ -916,6 +1108,9 @@ CommonStudentController.Listing = (function ($) {
             else if (selected === 'sendEmail') {
                 CommonStudentController.sendEmail(students);
             }
+            else if (selected === 'buldIdCard') {
+                CommonStudentController.buldIdCard(students);
+            }
             
         });
         
@@ -942,6 +1137,36 @@ CommonStudentController.CreateUpdate = (function ($) {
         
         CommonStudentController.rejectApprovedAdmission();
         CommonStudentController.changeIsConsumed();
+        CommonStudentController.changeBlock();
+        
+        //Filter Validation
+        $.each($('.studentSummaryFilters > li').not('.action-button'), function (index, obj) {
+            if (index >= 11) {
+                $(obj).hide();
+            }
+        });
+
+        $('.showMoreFilter').on('click', function (e) {
+            e.preventDefault();
+            var elem = $(this);
+            if (elem.hasClass('more')) {
+                $('.studentSummaryFilters > li').show(1000);
+                elem.removeClass('more').addClass('less');
+                elem.html('Less advance filter <i class="fa fa-caret-up"></i>');
+            } else {
+                $.each($('.studentSummaryFilters > li').not('.action-button'), function (index, obj) {
+                    if (index >= 11) {
+                        $(obj).hide(1000);
+                    }
+                });
+                elem.addClass('more').removeClass('less');
+                elem.html('More advance filter <i class="fa fa-caret-down"></i>');
+            }
+            setTimeout(function () {
+                $(".table__structure-scrollable .scrolling").getNiceScroll().resize().show();
+            }, 500);
+        });
+        
 
         $('.reset').on('click', function () {
             $('.chzn-select').val('').trigger('chosen:updated');

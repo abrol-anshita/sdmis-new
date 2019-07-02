@@ -97,12 +97,25 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['type' => $type], $params));
     }
 
-    public static function getResult($enrollmentNo)
+    public static function getResult($enrollmentNo, $publicExam = false, $ondemand = false)
     {
-        $curl = curl_init();
+        $enrollmentNo = trim($enrollmentNo);
+        $str = "?enrollmentNo={$enrollmentNo}";
+        if(!empty($publicExam)){
+            $str .= "&publicExam=1";
+        }else{
+            $str .= "&publicExam=0";
+        }
+        if(!empty($ondemand)){
+            $str .= "&ondemand=1";
+        }else{
+            $str .= "&ondemand=0";
+        }
 
+        $curl = curl_init();
+        
         curl_setopt_array($curl, array(
-            CURLOPT_URL => "https://results.nios.ac.in/home/get-result?enrollmentNo={$enrollmentNo}",
+            CURLOPT_URL => "https://results.nios.ac.in/home/get-result".$str,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => "",
             CURLOPT_MAXREDIRS => 10,
@@ -134,9 +147,70 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
             return false;
         }
         
+        $studentModel = Student::findById($studentId, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if(empty($studentModel)){
+            throw new \components\exceptions\AppException('No student found!!');
+        }
+        
+        $streamCode = \common\models\Stream::STREAM_1CODE;
+        if($studentModel->course_code == \common\models\Course::SECONDARY){
+            $streamCode = \common\models\Stream::STREAM_3CODE;
+        }else{
+            $streamCode = \common\models\Stream::STREAM_4CODE;
+        }
         $studentRecheckSubjects = self::findByStudentId($studentId, [
-            'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(),
-            'blockCode' => \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE),
+            'academicYearCode' => \common\models\AcademicYear::ACADEMIC_YEAR_2018,
+            'blockCode' => \common\models\Block::STREAM_4BLOCK_2_CODE,
+            'examType' => \common\models\StudentRecheckSubject::TYPE_ONDEMAND_EXAM,
+            'resultCount' => ModelCache::RETURN_ALL,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+        ]);
+        if(!empty($studentRecheckSubjects)){
+            foreach ($studentRecheckSubjects as $key => $value) {
+                $value->delete();
+            }
+        }
+        
+        foreach ($submittedSubjects as $subjectCode => $type) {
+            $model = new StudentRecheckSubject;
+            $model->student_id = $studentId;
+            $model->academic_year_code = \common\models\AcademicYear::ACADEMIC_YEAR_2018;
+            $model->block_code = \common\models\Block::STREAM_4BLOCK_2_CODE;
+            $model->subject_code = $subjectCode;
+            $model->exam_type = self::TYPE_ONDEMAND_EXAM;
+            $model->type = $type;
+            $model->save();
+        }
+        return true;
+    }
+    
+    public static function savePublicExamData($submittedSubjects, $studentId)
+    {
+        if(empty($submittedSubjects) || empty($studentId)){
+            return false;
+        }
+        
+        $studentModel = Student::findById($studentId, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if(empty($studentModel)){
+            throw new \components\exceptions\AppException('No student found!!');
+        }
+        
+        $blockCode = Block::getActiveBlock(Stream::STREAM_1CODE);
+        $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
+        
+        if(empty($blockCode) || empty($academicYearCode)){
+            throw new \components\exceptions\AppException("Oops!! no active public exam block or academic year found");
+        }
+        
+        $studentRecheckSubjects = self::findByStudentId($studentId, [
+            'academicYearCode' => $academicYearCode,
+            'blockCode' => $blockCode,
             'examType' => \common\models\StudentRecheckSubject::TYPE_PUBLIC_EXAM,
             'resultCount' => ModelCache::RETURN_ALL,
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
@@ -150,8 +224,8 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
         foreach ($submittedSubjects as $subjectCode => $type) {
             $model = new StudentRecheckSubject;
             $model->student_id = $studentId;
-            $model->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode();
-            $model->block_code = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
+            $model->academic_year_code = $academicYearCode;
+            $model->block_code = $blockCode;
             $model->subject_code = $subjectCode;
             $model->exam_type = self::TYPE_PUBLIC_EXAM;
             $model->type = $type;

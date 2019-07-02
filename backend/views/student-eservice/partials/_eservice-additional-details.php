@@ -93,6 +93,8 @@
                                       echo \common\models\Medium::getName($model->previous_details);
                                   elseif($model->eservice_id == common\models\Eservice::STUDY_CENTER_CHANGE):
                                       echo \common\models\StudyCenter::getCode($model->previous_details);
+                                  elseif($model->eservice_id == common\models\Eservice::CHANGE_BOARD):
+                                      echo \common\models\Board::getName($model->previous_details);
                                   elseif($model->eservice_id == common\models\Eservice::CHANGE_PERMANENT_ADDRESS): ?>
                           <?php $prev_details = json_decode($model->previous_details) ; ?>
 
@@ -112,6 +114,8 @@
                                       echo \common\models\Medium::getName($model->updated_details);
                                   elseif($model->eservice_id == common\models\Eservice::STUDY_CENTER_CHANGE):
                                      echo \common\models\StudyCenter::getCode($model->updated_details);
+                                  elseif($model->eservice_id == common\models\Eservice::CHANGE_BOARD):
+                                     echo \common\models\Board::getName($model->updated_details);
                                   elseif($model->eservice_id == common\models\Eservice::CHANGE_PERMANENT_ADDRESS): ?>
 
                                   <?php
@@ -121,6 +125,12 @@
                           ?>
                       </td>
                   </tr>
+                  <?php if($model->eservice_id == common\models\Eservice::PREV_QUALIFICATION_CHANGE): $comments = json_decode($model->comments); $prevStatusList = common\models\Student::getPrevQualificationStatus();?>
+                  <tr>
+                      <td><?= isset($prevStatusList[$comments->previous_status])  ? $prevStatusList[$comments->previous_status] : '' ?></td>
+                      <td><?= isset($prevStatusList[$comments->new_status]) ? $prevStatusList[$comments->new_status] : '' ?></td>
+                  </tr>
+                  <?php endif; ?>
               </tbody>
           </table>
           <?php endif; ?>

@@ -38,6 +38,7 @@ class Block extends BaseBlock
     const STREAM_4BLOCK_1_CODE = 41;
     const STREAM_4BLOCK_2_CODE = 42;
     const STREAM_2_BLOCK = 21;
+    const STREAM_5BLOCK_1_CODE = 51;
     //const STREAM_3BLOCK_1_CODE = 31;
     //const STREAM_3BLOCK_2_CODE = 32;
    // const STREAM_4BLOCK_1_CODE = 41;
@@ -171,29 +172,30 @@ class Block extends BaseBlock
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['streamCode' => $streamCode], $params));
     }
     
-    public static function getActiveBlock($streamCode)
+    public static function getActiveBlockDate($streamCode)
     {
-        $params = [
-            'selectCols' => ['block.*', 'block_date.*'],
-            'joinBlockDate' => true,
-            'streamCode' => $streamCode,
+        $blockData = BlockDate::findByStreamCode($streamCode, [
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
-        ];
-        $blockData = self::findByParams($params);
+        ]);
         if(empty($blockData)){
-            return;
+            return false;
         }
         $currentDateTime = date('Y-m-d H:i:s');
-        $blockCode = NULL;
         foreach ($blockData as $key => $value) {
             $startDateTime =  date('Y-m-d 00:00:00', strtotime($value['start_date']));
             $endDateTime = date('Y-m-d 24:00:00', strtotime($value['extension_date']));
             if($currentDateTime > $startDateTime && $currentDateTime < $endDateTime){
-                $blockCode =  $value['code'];
+                return $value;
                 break;
             }
         }
-        return $blockCode;
+        return false;
+    }
+
+    public static function getActiveBlock($streamCode)
+    {
+        $blockDate = self::getActiveBlockDate($streamCode);
+        return !empty($blockDate) ? $blockDate['block_code'] : false;
     }
     
     public static function getNameByCode($code)
@@ -204,5 +206,14 @@ class Block extends BaseBlock
         }
         
         return $model['name'];
+    }
+    
+    public static function getStreamReferenceCode($blockCode, $params = [])
+    {
+        $blockModel = self::findByCode($blockCode, $params);
+        if(empty($blockModel)){
+            return NULL;
+        }
+        return $blockModel['reference_code'];
     }
 }

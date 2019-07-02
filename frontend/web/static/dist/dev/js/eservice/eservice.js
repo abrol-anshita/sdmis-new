@@ -3,7 +3,35 @@ var EserviceController = (function ($) {
     return {
         createUpdate: function () {
             EserviceController.CreateUpdate.init();
-        }
+            
+        },
+         otpClock: function(){
+            if ($('#clockdiv').length > 0) {
+                // 10 minutes from now
+                var time_in_minutes = $('#collapseOne').data('time');
+                var current_time = Date.parse(new Date());
+                var deadline = new Date(current_time + time_in_minutes*60*1000);
+                function time_remaining(endtime){
+                        var t = Date.parse(endtime) - Date.parse(new Date());
+                        var seconds = Math.floor( (t/1000) % 60 );
+                        var minutes = Math.floor( (t/1000/60) % 60 );
+                        var hours = Math.floor( (t/(1000*60*60)) % 24 );
+                        var days = Math.floor( t/(1000*60*60*24) );
+                        return {'total':t, 'days':days, 'hours':hours, 'minutes':minutes, 'seconds':seconds};
+                }
+                function run_clock(id,endtime){
+                        var clock = document.getElementById(id);
+                        function update_clock(){
+                                var t = time_remaining(endtime);
+                                clock.innerHTML = t.minutes+':'+t.seconds + ' minutes';
+                                if(t.total<=0){ clearInterval(timeinterval); }
+                        }
+                        update_clock(); // run function once at first to avoid delay
+                        var timeinterval = setInterval(update_clock,1000);
+                }
+                run_clock('clockdiv',deadline);
+            }
+        },
     };
 }(jQuery));
 EserviceController.CreateUpdate = (function ($) {
@@ -13,6 +41,9 @@ EserviceController.CreateUpdate = (function ($) {
         checkFeeChange();
         locateStudyCenter();
         checkSubject();
+        getSendOtp();
+        showAddress();
+        checkNumber();
         $("#changeaddress-state").trigger("change");
         prev_dob = $(".previous_dob").val();
         start_date = $(".start_date").val();
@@ -39,6 +70,36 @@ EserviceController.CreateUpdate = (function ($) {
                     }
                 });
             } 
+        });
+        
+        $('.photoUpload').on('change', function () {
+            var filename = $(".photoUpload").val();
+            if (/^\s*$/.test(filename)) {
+                $("#newPhotograph").val('No files selected !!');
+            } else {
+                $("#newPhotograph").val(filename.replace("C:\\fakepath\\", ""));
+            }
+            //RegistrationController.previewImage(this, 'identity-document-image');
+        });
+        
+        $('.upload').on('change', function () {
+            var filename = $(".upload").val();
+            if (/^\s*$/.test(filename)) {
+                $("#supportDocument").val('No files selected !!');
+            } else {
+                $("#supportDocument").val(filename.replace("C:\\fakepath\\", ""));
+            }
+            //RegistrationController.previewImage(this, 'identity-document-image');
+        });
+        
+        $('.address-proof').on('change', function () {
+            var filename = $(".address-proof").val();
+            if (/^\s*$/.test(filename)) {
+                $("#addressProof").val('No files selected !!');
+            } else {
+                $("#addressProof").val(filename.replace("C:\\fakepath\\", ""));
+            }
+            //RegistrationController.previewImage(this, 'identity-document-image');
         });
         
         $('#changeaddress-pincode').on('change', function(){
@@ -91,10 +152,19 @@ EserviceController.CreateUpdate = (function ($) {
             });
         });
    }
+    
+     function checkNumber(){
+        $('.new-mobile').on('keypress', function(e){
+             var keycode = e.which;
+           if (!(keycode >= 48 && keycode <= 57)) {
+               e.preventDefault();
+           }
+        });
+    }
         
     function checkEnrollmentNo()
     {
-        $('#duplicatedocumentform-enrollment_no').on('change', function(e){
+        $('#duplicatedocumentform-delivery_type').on('change', function(e){
             var enrollmentNo = $('#duplicatedocumentform-enrollment_no').val();
            
                 if(enrollmentNo === 'undefined' || enrollmentNo === ''){
@@ -124,7 +194,18 @@ EserviceController.CreateUpdate = (function ($) {
         });
     }
     
-    
+    function showAddress(){
+        $('.delivery_type').on('change', function(e){
+            var delivery_type = $(".delivery_type").val();
+            if(delivery_type == 2){
+                $(".postal-address").show();
+                $(".changed-address").show();
+            }else{
+                 $(".postal-address").hide();
+                 $(".changed-address").hide();
+            }
+        });
+    }
     function checkFeeChange()
     {
         $('#otherdetailschangeform-new_details').on('change', function(e){
@@ -229,9 +310,156 @@ EserviceController.CreateUpdate = (function ($) {
         }
     }
     
+    function getSendOtp() {
+         $('#sendOTP').on('click', function () {
+            var mobile = $(".new-mobile").val();
+            $.ajax({
+                url: 'send-otp',
+                method: 'post',
+                data: {'mobile' : mobile},
+                success: function (data) {
+                    if (data.status == 1) {
+                        $('#globalLoader').addClass('hide');
+                        $('#ShowModal').html(data.modal);
+                        $('#ShowModal').data('mobile', data.mobileOtpId);
+                        $("#otpModal").modal();
+                        var time_in_minutes = $('#collapseOne').data('time');
+                        var time_in_miliseconds = time_in_minutes*60*1000;
+                        setTimeout(function() {
+                            $("#resendMobile").removeClass('d-none');
+                        }, time_in_miliseconds);
+                        EserviceController.otpClock();
+                    }
+
+                    if (data.status == 0) {
+                        alert(data.message);
+                    }
+                }
+            });
+
+        });
+
+        
+        $('#GenerateOTP').on('click', function () {
+            $.ajax({
+                url: 'send-otp',
+                method: 'post',
+                data: {},
+                success: function (data) {
+                    if (data.status == 1) {
+                        $('#globalLoader').addClass('hide');
+                        $('#ShowModal').html(data.modal);
+                        $('#ShowModal').data('mobile', data.mobileOtpId);
+                        $("#otpModal").modal();
+                        var time_in_minutes = $('#collapseOne').data('time');
+                        var time_in_miliseconds = time_in_minutes*60*1000;
+                        setTimeout(function() {
+                            $("#resendMobile").removeClass('d-none');
+                        }, time_in_miliseconds);
+                        EserviceController.otpClock();
+                    }
+
+                    if (data.status == 0) {
+                        alert(data.message);
+                    }
+                }
+            });
+
+        });
+
+        $('#ShowModal').on('click', '#ModalSubmit', function () {
+            var mobileOtp = $('#mobileOtp').val().trim();
+            var mobileOtpId = $('#ShowModal').data('mobile');
+            if (!mobileOtp) {
+                return false;
+            }
+            $.ajax({
+                url: 'validate-otp',
+                method: 'post',
+                data: {mobileOtp: mobileOtp, mobileOtpId: mobileOtpId},
+                success: function (data) {
+                    if (data.mobileValidated == 1) {
+                        $('#mobileOtp').closest('div.form-group').addClass('disabled');
+                        $('.mobile-field').closest('div.form-group').addClass('disabled');
+                        $('.mobile-verified').val(1);
+                        $(".scLocation").removeClass('hide');
+                        $('#resendMobile').addClass('d-none');
+                        $("#sendOTP").addClass('hide');
+                    }else{
+                        $('#mobileOtp').closest('div.form-group').removeClass('has-success').addClass('has-error');
+                        $('#mobileMessage').addClass('help-block-error').html('Mobile OTP Validated Failed !!');
+                    }
+
+//                    if (data.emailValidated == 1 && data.mobileValidated == 0) {
+//                        $('#emailOtp').closest('div.form-group').addClass('disabled');
+//                        $('#registrationform-email').closest('div.form-group').addClass('disabled');
+//                        $('.email__alert').addClass('alert-success').removeClass('hide').html('Email OTP Validated Successfully !!');
+//                        $('#registrationform-email_verified').val(1);
+//                    } else if (data.emailValidated == 0 && data.mobileValidated == 1) {
+//                        $('#mobileOtp').closest('div.form-group').addClass('disabled');
+//                        $('#registrationform-mobile_no').closest('div.form-group').addClass('disabled');
+//                        $('.mobile__alert').addClass('alert-success').removeClass('hide').html('Mobile OTP Validated Successfully !!');
+//                        $('#registrationform-mobile_verified').val(1);
+//                    }
+
+                    if ($('#mobileOtp').closest('div.form-group').hasClass('disabled')) {
+                        $("#otpModal").modal('hide');
+                        $("#GenerateOTP").closest('div.row').addClass('hide');
+                        $("#sendOTP").closest('div.row').addClass('hide');
+                        $("#sendOTP").hide();
+                    }
+                    $('.form-group.disabled').children('input').attr('readonly', 'true');
+                }
+            });
+        });
+        
+        
+        $('#ShowModal').on('click', '.resend__otp', function () {
+            var name = $('#registrationform-name').val();
+            var data = {};
+            data.name = name;
+            if ($(this).data('type') == 1) {
+                var email = $('#registrationform-email').val();
+                data.email = email;
+            }
+
+            if ($(this).data('type') == 2) {
+                var mobile = $('#registrationform-mobile_no').val();
+                data.mobile = mobile;
+            }
+            $.ajax({
+                url: 're-send-otp',
+                method: 'post',
+                data: data,
+                success: function (data) {
+                    if (data.status == 1) {
+                        if (data.emailOtpId) {
+                            $('#ShowModal').data('email', data.emailOtpId);
+                            $('#emailOtp').closest('div.form-group').removeClass('has-error').addClass('has-success');
+                            $('#emailOtp').val('');
+                            $('#emailMessage').removeClass('help-block-error').html('OTP has been resended successfully');
+                        }
+                        if (data.mobileOtpId) {
+                            $('#ShowModal').data('mobile', data.mobileOtpId);
+                            $('#mobileOtp').closest('div.form-group').removeClass('has-error').addClass('has-success');
+                            $('#mobileOtp').val('');
+                            $('#mobileMessage').removeClass('help-block-error').html('OTP has been resended successfully');
+                        }
+                        RegistrationController.otpClock();
+                    }
+                    if (data.status == 0) {
+                        alert(data.message);
+                    }
+                }
+            });
+
+        });
+    }
+    
     return {
         init: function () {
             attachEvents();
+            
         }
     };
 }(jQuery));

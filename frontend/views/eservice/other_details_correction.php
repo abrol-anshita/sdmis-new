@@ -4,6 +4,10 @@ use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 $this->registerJs('EserviceController.createUpdate();');
 $this->title = $title;
+$previousQualStatus = frontend\models\RegistrationForm::getPreviousQualificationStatus(); 
+if(Yii::$app->student->identity->is_special_category == \common\models\Student::SPECIAL_CATEGORY_ITI){
+   $previousQualStatus = RegistrationForm::getPreviousQualificationStatusITI(); 
+}
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -42,7 +46,10 @@ $form = ActiveForm::begin([
                                                     $list = \common\models\CourseMedium::getMediumDropdown(Yii::$app->student->identity->course_code);
                                                 }elseif($type == common\models\Eservice::GENDER_CHANGE){
                                                     $list = \frontend\models\RegistrationForm::getGender(); 
-                                                }else{
+                                                }elseif($type == common\models\Eservice::X_PASSING_YEAR_CHANGE){
+                                                    $list = \frontend\models\RegistrationForm::getYear(); 
+                                                }
+                                                else{
                                                     $list = \common\models\ListType::getListTypeDropdown($type);
                                                 }
                                             ?>
@@ -58,7 +65,7 @@ $form = ActiveForm::begin([
                                             <?=
                                                     $form->field($model, 'previous_details', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                        'labelOptions' => ['class' => 'is__form__label']])
                                                     ->dropDownList($list, ['class' => 'chzn-search chznSearchSingle',  'prompt' => 'Please Select', 'value' => $previous_detail, 'disabled'=>true])
                                                     ->label('<span class="is__form__label--title">Previous Details</span>');
                                             ?>
@@ -69,7 +76,7 @@ $form = ActiveForm::begin([
                                                 ;
                                             ?>
                                         </div>
-                                         <div class="col-12">                 
+                                        <div class="col-12">                 
                                             <?=
                                                     $form->field($model, 'new_details', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
@@ -78,6 +85,17 @@ $form = ActiveForm::begin([
                                                     ->label('<span class="is__form__label--title">New Details</span>');
                                             ?>
                                         </div>
+                                        <?php if($type ==  \common\models\ListType::PREVIOUS_QUAL): ?>
+                                        <div class="col-12">
+                                            <?=
+                                                    $form->field($model, 'previous_qualification_status', [
+                                                        'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    ->dropDownList($previousQualStatus, ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Previous Qualification Status', 'value' => $prev_qual_status ])
+                                                    ->label('<span class="is__form__label--title">Your Previous Qualification Status</span>');
+                                            ?>
+                                        </div>
+                                        <?php endif; ?>
                                            
                                         <div class="col-12">
                                             <?=

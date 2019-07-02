@@ -23,9 +23,9 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                     <div class="section-head--title"><?= $this->title?></div>
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--filter" style='flex:none;'>Search <i class="icon fa fa-angle-down"></i></div>
-                                        <div class="section-head__optionSets--addButton">
+                                        <!--<div class="section-head__optionSets--addButton">
                                             <a class="" href="<?= yii\helpers\Url::toRoute(['block-date/save']) ?>"><i class="fa fa-plus"></i> New</a>
-                                        </div>
+                                        </div>-->
                                     </div>
                                 </div>
                                 <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
@@ -45,25 +45,6 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                     'nextPageLabel' => 'Next',
                                 ],
                                 'columns' => [
-                                    
-                                    [
-                                        'attribute' => 'stream_code',
-                                        'label' => 'Stream',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($data) {
-                                            return (isset($data->streamCode->name)) ? $data->streamCode->name : '';
-                                        }
-                                    ],
-                                    [
-                                        'attribute' => 'block_code',
-                                        'label' => 'Block',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($data) {
-                                            return (isset($data->blockCode->name)) ? $data->blockCode->name : '';
-                                        }
-                                    ],
                                     [
                                         'attribute' => 'academic_year_code',
                                         'label' => 'Academic Year',
@@ -74,22 +55,30 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         }
                                     ],
                                     [
+                                        'attribute' => 'stream_code',
+                                        'label' => 'Stream',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($data) {
+                                            return isset($data->blockCode->streamCode->name) ? $data->blockCode->streamCode->name : '';
+                                        }
+                                    ],
+                                    [
+                                        'attribute' => 'block_code',
+                                        'label' => 'Block',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($data) {
+                                            return (isset($data->blockCode->name)) ? $data->blockCode->name : '';
+                                        }
+                                    ],                                    
+                                    [
                                         'attribute' => 'start_date',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
                                         'attribute' => 'end_date',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                    ],
-                                    [
-                                        'attribute' => 'extension_date',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                    ],
-                                    [
-                                        'attribute' => 'last_confirm_date',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
@@ -111,7 +100,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                     [
                                         'header' => 'Action',
                                         'class' => 'yii\grid\ActionColumn',
-                                        'template' => '{update}{delete}',
+                                        'template' => '{update}',
                                         'buttons' => [
                                             'update' => function ($url, $model, $key) {
                                                 return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['block-date/save', 'streamCode' => $model->stream_code, 'blockCode' => $model->block_code, 'academicYearCode' => $model->academic_year_code]), [

@@ -5,6 +5,7 @@ use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 
 $this->title = 'Admission Status';
+$eserviceList = \common\models\Eservice::getList();
 ?>
 <div class="container">
     <div class="row">
@@ -58,24 +59,29 @@ $this->title = 'Admission Status';
                                             </tr>
                                         </thead>
                                         <tbody>
+                                            <?php //print_r($studentData['comments']) ; exit;?>
                                             <?php $i = 0; foreach($studentData['comments'] as $key => $value): ?>
                                                 <?php
                                                     $class = '';
-                                                    if($value['type'] == 'DOC_REQUIRED'){
-                                                        $class = 'bg__red';
-                                                    }elseif($value['type'] == 'CONFIRM'){
-                                                        $class = 'bg__green';
-                                                    }elseif($value['type'] == 'PROVISIONAL_CONFIRM'){
-                                                        $class = 'bg__green';
-                                                    }elseif($value['type'] == 'REJECT'){
-                                                        $class = 'bg__red';
-                                                    }elseif($value['type'] == 'SHORT_FEE'){
-                                                        $class = 'bg__orange';
+//                                                    if($value['type'] == 'DOC_REQUIRED'){
+//                                                        $class = 'bg__red';
+//                                                    }elseif($value['type'] == 'CONFIRM'){
+//                                                        $class = 'bg__green';
+//                                                    }elseif($value['type'] == 'PROVISIONAL_CONFIRM'){
+//                                                        $class = 'bg__green';
+//                                                    }elseif($value['type'] == 'REJECT'){
+//                                                        $class = 'bg__red';
+//                                                    }elseif($value['type'] == 'SHORT_FEE'){
+//                                                        $class = 'bg__orange';
+//                                                    }
+                                                    $eservice = '';
+                                                    if(!empty($value['student_eservice_id'])){
+                                                        $eservice = common\models\StudentEservice::findById($value['student_eservice_id']);
                                                     }
                                                 ?>
                                                 <tr>
                                                     <td class="<?= $class ?>"><?= ++$key; ?></td>
-                                                    <td class="<?= $class ?>"><?= !empty($value['message']) ? $value['message']: $value['type'] ; ?></td>
+                                                    <td class="<?= $class ?>"><?= !empty($eservice) ? $eserviceList[$eservice['eservice_id']]. "-":'' ; ?> <?= !empty($value['message']) ? $value['message']: $value['type'] ; ?></td>
                                                     <td class="<?= $class ?>"><?= date('d-m-Y', $value['created_on']); ?></td>
                                                 </tr>
                                             <?php endforeach; ?>
@@ -91,7 +97,7 @@ $this->title = 'Admission Status';
                         <ul class="is__review-section__list">
                             <li>
                                 <span class="is__review-section__list--field">Name of Candidate</span>
-                                <span class="is__review-section__list--detail"><?= $studentModel['name']; ?></span>
+                                <span class="is__review-section__list--detail"><?= strtoupper($studentModel['name']); ?></span>
                             </li>
 <!--                            <li>
                                 <span class="is__review-section__list--field">Date of Birth</span>
@@ -99,18 +105,24 @@ $this->title = 'Admission Status';
                             </li>-->
                             <li>
                                 <span class="is__review-section__list--field">Father's Name</span>
-                                <span class="is__review-section__list--detail"><?= $studentModel['father_name']; ?></span>
+                                <span class="is__review-section__list--detail"><?= strtoupper($studentModel['father_name']); ?></span>
                             </li>
                             <li>
                                 <span class="is__review-section__list--field">Mother's Name</span>
-                                <span class="is__review-section__list--detail"><?= $studentModel['mother_name']; ?></span>
+                                <span class="is__review-section__list--detail"><?= strtoupper($studentModel['mother_name']); ?></span>
                             </li>
                             <li>
                                 <span class="is__review-section__list--field">Email</span>
                                 <span class="is__review-section__list--detail">
+                                    <?php if($studentModel['course_code'] == \common\models\Course::SENIOR_SECONDARY 
+                                            && !empty($studentModel['parent_child_id'])): ?>
+                                            <?php $email = $studentModel['alternate_email']; ?>
+                                    <?php else: ?>
+                                        <?php $email = $studentModel['email']; ?>
+                                    <?php endif;?>
                                     <?php
-                                       if (!empty($studentModel['email'])) {
-                                           $emailArr = explode('@', $studentModel['email']);
+                                       if (!empty($email)) {
+                                           $emailArr = explode('@', $email);
                                            $maskData = \components\Helper::mask($emailArr[0], 0, (strlen($emailArr[0]) - 3));
                                            echo $maskData . '@' . $emailArr[1];
                                        }
@@ -120,7 +132,14 @@ $this->title = 'Admission Status';
                             <li>
                                 <span class="is__review-section__list--field">Mobile No</span>
                                 <span class="is__review-section__list--detail">
-                                    <?= !empty($studentModel['mobile_no'])?  \components\Helper::mask($studentModel['mobile_no'], 0, 7) : '' ?>
+                                    <?php if($studentModel['course_code'] == \common\models\Course::SENIOR_SECONDARY 
+                                            && !empty($studentModel['parent_child_id'])): ?>
+                                            <?php $mobile = $studentModel['alternate_mobile']; ?>
+                                    <?php else: ?>
+                                        <?php $mobile = $studentModel['mobile_no']; ?>
+                                    <?php endif;?>
+                                    
+                                    <?= !empty($mobile)?  \components\Helper::mask($mobile, 0, 7) : '' ?>
                                 </span>
                             </li> 
                             <li>
@@ -136,6 +155,10 @@ $this->title = 'Admission Status';
                             <li>
                                 <span class="is__review-section__list--field">Previous Qualification</span>
                                 <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($studentModel['previous_qualification_id']); ?> </span>
+                            </li> 
+                            <li>
+                                <span class="is__review-section__list--field">Previous Qualification Status</span>
+                                <span class="is__review-section__list--detail"><?= !empty($studentModel['previous_qualification_status']) ? 'Passed' : 'Failed/Compartment' ; ?> </span>
                             </li> 
                             <li>
                                 <span class="is__review-section__list--field">Medium of Study</span>
@@ -210,7 +233,7 @@ $this->title = 'Admission Status';
 
                         </div>
                     <?php } ?>
-                    <?php if ($studentModel['stream_code'] <= 2 && !empty($studentStudyCentes)) { ?>
+                    <?php if (yii\helpers\ArrayHelper::isIn($studentModel['stream_code'], [common\models\Stream::STREAM_1CODE, common\models\Stream::STREAM_2CODE, common\models\Stream::STREAM_5CODE]) && !empty($studentStudyCentes)) { ?>
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">Study Centers</span></div>
                                 <?php foreach ($studentStudyCentes as $studyCenter): ?>
@@ -274,6 +297,8 @@ $this->title = 'Admission Status';
                                             <tr>
                                                 <th>#</th>
                                                 <th>Transaction ID</th>
+                                                <th>PayU ID</th>
+                                                <th>Module</th>
                                                 <th>Bank</th>
                                                 <th>Amount</th>
                                                 <th>Mode</th>
@@ -284,9 +309,11 @@ $this->title = 'Admission Status';
                                         </thead>
                                         <tbody>
                                             <?php foreach($studentTransaction as $key => $value): ?>
-                                                <tr>
+                                                <tr class="<?= $value['status'] == common\models\Transaction::TYPE_STATUS_PAID ? 'bg-success' : ''?>">
                                                     <td><?= ++$key; ?></td>
                                                     <td><?= $value['transaction_id']; ?></td>
+                                                    <td><?= $value['gateway_id']; ?></td>
+                                                    <td><?= $value['module']; ?></td>
                                                     <td><?= $value['type'] ?></td>
                                                     <td><?= $value['amount'] ?></td>
                                                     <td><?= $value['payment_mode'] ?></td>

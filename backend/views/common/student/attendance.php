@@ -55,24 +55,27 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                         }
                                 ],
                                 [
-                                        'attribute' => 'public_exam_center_code',
-                                        'header' => 'Public Exam Center',
+                                        'attribute' => 'public_exam_center_id',
+                                        'header' => 'Public Exam Center Code',
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function($model){
-                                            return $model->publicExamCenterCode->name;
+                                            return $model->publicExamCenter->name;
                                         }
                                 ],
                                 [
-                                        'attribute' => 'public_sub_exam_center_code',
+                                        'attribute' => 'public_sub_exam_center_id',
                                         'header' => 'Public Sub Exam Center',
-                                        'sortLinkOptions' => ['class' => 'sort']
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function($model){
+                                            return $model->publicSubExamCenter->code;
+                                        }
                                 ],
                                 [
                                         'attribute' => 'public_exam_datesheet_id',
                                         'header' => 'Exam Date',
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function($model){
-                                            return $model->publicExamDatesheet->date1;
+                                            return $model->publicExamDatesheet->theory_exam_date;
                                         }
                                 ],
                                 [

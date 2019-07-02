@@ -22,6 +22,10 @@ class BeanstalkJob extends BaseBeanstalkJob
     const SERVICE_TYPE_AMAZONSQS = 'amazonsqs';
     const PAYMENT_SCHEDULER = 'payment-scheduler';
     const STUDENT_SCHEDULER = 'student-reference-scheduler';
+    const RESULT_SCHEDULER = 'result-scheduler';
+    const UPLOADED_RESULT_FILE_SCHEDULER = 'uploaded-result-file-scheduler';
+    const RESULT_RETRY_SCHEDULER = 'result-retry-scheduler';
+    const MEDIA_PROCESS_SCHEDULER = 'media-process-scheduler';
 
     /**
      * @inheritdoc
@@ -42,7 +46,11 @@ class BeanstalkJob extends BaseBeanstalkJob
     {
         return [
             self::PAYMENT_SCHEDULER,
-            self::STUDENT_SCHEDULER
+            self::STUDENT_SCHEDULER,
+            self::RESULT_SCHEDULER,
+            self::UPLOADED_RESULT_FILE_SCHEDULER,
+            self::RESULT_RETRY_SCHEDULER,
+            self::MEDIA_PROCESS_SCHEDULER
         ];
     }
 
@@ -148,14 +156,33 @@ class BeanstalkJob extends BaseBeanstalkJob
 
         BeanstalkJob::updateAll(['logs' => new \yii\db\Expression("CONCAT_WS('\n', logs, " . \Yii::$app->db->quoteValue($log) . ")")], $cols, [':jobId' => $id]);
     }
+    
+    public static function createUploadResultJob($data)
+    {
+        return self::_createJob(self::UPLOADED_RESULT_FILE_SCHEDULER, $data);
+    }
 
     public static function createSchedulerJob($data)
     {
         return self::_createJob(self::PAYMENT_SCHEDULER, $data);
     }
     
+    public static function createResultJob($data)
+    {
+        return self::_createJob(self::RESULT_SCHEDULER, $data);
+    }
+    
+    public static function createResultRetryJob($data)
+    {
+        return self::_createJob(self::RESULT_RETRY_SCHEDULER, $data);
+    }
+    
     public static function createStudentSchedulerJob($data)
     {
         return self::_createJob(self::STUDENT_SCHEDULER, $data);
+    }
+    public static function createMediaProcessSchedulerJob($data)
+    {
+        return self::_createJob(self::MEDIA_PROCESS_SCHEDULER, $data);
     }
 }

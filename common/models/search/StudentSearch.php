@@ -17,6 +17,8 @@ class StudentSearch extends \common\models\Student
 {
 
     public $name;
+    public $father_name;
+    public $mother_name;
     public $email;
     public $mobile_no;
     public $state_code;
@@ -49,12 +51,15 @@ class StudentSearch extends \common\models\Student
     public $admission_type;
     public $academic_year_code;
     public $nodal_center;
+    public $verified_by;
+    public $approved_by;
     
     public $paid = FALSE;
     public $approved = FALSE;
     public $unpaid = FALSE;
     public $examFeePaid = FALSE;
     public $isNodal = FALSE;
+    public $recheckFeePaid = FALSE;
     
     
     const SHORT_FEE_PAID = 1;
@@ -65,6 +70,11 @@ class StudentSearch extends \common\models\Student
     
     const IS_NEPIA = 1;
     const IS_JAIL = 2;
+    const IS_APPLIED_ESERVICE = 3;
+    const IS_UPGRADED = 4;
+    const IS_SPQEM = 5;
+    const IS_ITI = 6;
+    const IS_OBE = 7;
     
 
     /**
@@ -73,8 +83,8 @@ class StudentSearch extends \common\models\Student
     public function rules()
     {
         return [
-            [['name', 'email', 'reference_no', 'enrollment_no', 'mobile_no', 'from_date', 'to_date', 'publisher_download_date', 'exam_from_date', 'exam_to_date', 'aadhaar_number', 'transaction_id', 'transaction_date'], 'string'],
-            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 'previous_board', 'short_fee','part_admission', 'doc_status', 'admission_type', 'academic_year_code'], 'integer']
+            [['name', 'father_name', 'mother_name', 'email', 'reference_no', 'enrollment_no', 'mobile_no', 'from_date', 'to_date', 'publisher_download_date', 'exam_from_date', 'exam_to_date', 'aadhaar_number', 'transaction_id', 'transaction_date'], 'string'],
+            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 'previous_board', 'short_fee','part_admission', 'doc_status', 'admission_type', 'academic_year_code', 'verified_by', 'approved_by'], 'integer']
         ];
     }
 
@@ -111,7 +121,7 @@ class StudentSearch extends \common\models\Student
             ],
             'sort' => [
                 'attributes' => [
-                    'application_status', 'created_on','reference_no', 'name', 'stream_code', 'course_code', 'medium_code', 'enrollment_no', 'email', 'mobile_no',
+                    'application_status', 'created_on','reference_no', 'name', 'father_name', 'mother_name', 'stream_code', 'course_code', 'medium_code', 'enrollment_no', 'email', 'mobile_no',
                     'state_code' => [
                         'asc' => ['state.name' => SORT_ASC],
                         'desc' => ['state.name' => SORT_DESC],
@@ -123,18 +133,18 @@ class StudentSearch extends \common\models\Student
         
         $this->load($params);
         $query->andFilterWhere([
-            'academic_year_code' => $this->academic_year_code,
-            'course_code' => $this->course_code,
-            'block_code' => $this->block_code,
-            'state_code' => $this->state_code,
-            'medium_code' => $this->medium_code,
-            'existing_learner' => $this->is_existing_learner,
-            'is_books_sent' => $this->is_books_sent,
-            'pay_status' => $this->pay_status,
-            'application_status' => $this->application_status,
-            'mobile_no' => $this->mobile_no,
-            'previous_board' => $this->previous_board,
-            'part_admission' => $this->part_admission,
+            'student.academic_year_code' => $this->academic_year_code,
+            'student.course_code' => $this->course_code,
+            'student.block_code' => $this->block_code,
+            'student.state_code' => $this->state_code,
+            'student.medium_code' => $this->medium_code,
+            'student.existing_learner' => $this->is_existing_learner,
+            'student.is_books_sent' => $this->is_books_sent,
+            'student.pay_status' => $this->pay_status,
+            'student.application_status' => $this->application_status,
+            'student.mobile_no' => $this->mobile_no,
+            'student.previous_board' => $this->previous_board,
+            'student.part_admission' => $this->part_admission,
         ]);
         
         if (!empty($this->stream_code)) {
@@ -170,6 +180,15 @@ class StudentSearch extends \common\models\Student
             $query->innerJoin('student_fee', 'student_fee.student_id = student.id');
             $query->andWhere('student_fee.status != :feeStatus', [':feeStatus' => \common\models\StudentFee::STATUS_UNPAID]);
             $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_SHORT_FEE]);  
+        }
+        if(!empty($this->verified_by)) {
+            $query->innerJoin('student_activity', 'student_activity.student_id = student.id');
+            $query->andWhere('student_activity.user_by = :userBy', [':userBy' => $this->verified_by]); 
+        }
+        
+        if(!empty($this->approved_by)) {
+            $query->innerJoin('student_activity', 'student_activity.student_id = student.id');
+            $query->andWhere('student_activity.user_by = :userBy', [':userBy' => $this->approved_by]); 
         }
         
         if(isset($this->doc_status) && $this->doc_status == self::DOC_REUPLOADED_YES) {
@@ -220,15 +239,39 @@ class StudentSearch extends \common\models\Student
                 $query->innerJoin('student_fee', 'student.id = student_fee.student_id');
                 $query->andWhere('student_fee.status =:examFeeStatus', ['examFeeStatus' => \common\models\StudentFee::STATUS_PAID]);
                 $query->andWhere('student_fee.module =:module', ['module' => \common\models\StudentFee::MODULE_EXAM_FEE]);
-            }  
+            }
+            
+            if (!empty($this->recheckFeePaid)) {
+                $query->innerJoin('student_fee', 'student.id = student_fee.student_id');
+                $query->andWhere('student_fee.status =:examFeeStatus', ['examFeeStatus' => \common\models\StudentFee::STATUS_PAID]);
+                $query->andWhere('student_fee.module =:module', ['module' => \common\models\StudentFee::MODULE_RECHECK_FEE]);
+            }
         }
         
         if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            if (!empty($this->admission_type) && $this->admission_type == self::IS_APPLIED_ESERVICE) {
+                $query->innerJoin('student_fee', 'student.id = student_fee.student_id');
+                $query->andWhere('student_fee.status =:feeStatus', ['feeStatus' => \common\models\StudentFee::STATUS_PAID]);
+                $query->andWhere('student_fee.module =:module', ['module' => \common\models\StudentFee::MODULE_E_SERVICES]);
+            }
+            if (!empty($this->admission_type) && $this->admission_type == self::IS_UPGRADED) {
+                $query->andWhere('student.course_code = :courseCode', [':courseCode' => \common\models\Course::SECONDARY]);
+                $query->andWhere('student.parent_child_id IS NOT NULL');
+            }
+            if (!empty($this->admission_type) && $this->admission_type == self::IS_SPQEM) {
+                $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_SPQEM]);
+            }
             if (!empty($this->admission_type) && $this->admission_type == self::IS_NEPIA) {
-                $query->andWhere('student.is_nepia = :isNepia', [':isNepia' => 1]);
+                $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_NEPIA]);
             }
             if (!empty($this->admission_type) && $this->admission_type == self::IS_JAIL) {
-                $query->andWhere('student.is_jail = :isJail', [':isJail' => 1]);
+                $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_JAIL]);
+            }
+            if (!empty($this->admission_type) && $this->admission_type == self::IS_ITI) {
+                $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_ITI]);
+            }
+            if (!empty($this->admission_type) && $this->admission_type == self::IS_OBE) {
+                $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_OBE]);
             }
         }
 
@@ -278,6 +321,10 @@ class StudentSearch extends \common\models\Student
             }  
         }
     
+        if (Yii::$app->user->hasTocManagerRole() && !empty($this->regional_code)) {
+            $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
+        }
+        
         if (Yii::$app->user->hasOnDemandMakerRole() 
                 || Yii::$app->user->hasOnDemandCheckerRole() 
                 || Yii::$app->user->hasAdminRole() 
@@ -297,7 +344,7 @@ class StudentSearch extends \common\models\Student
             }
         }
         
-        if (Yii::$app->user->hasStudyCenterRole()) {
+        if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasNodalCenterRole()) {
             $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
             
             // check study-center nodal
@@ -325,7 +372,7 @@ class StudentSearch extends \common\models\Student
             }
         }
         
-        if (!empty($this->study_center_id) && !Yii::$app->user->hasStudyCenterRole()) {
+        if (!empty($this->study_center_id) && (!Yii::$app->user->hasStudyCenterRole() && !Yii::$app->user->hasNodalCenterRole())) {
 
             $studyCenterStudentIds = [];
             $studentStudyCenter = \common\models\StudentStudyCenter::findByStudyCenterId($this->study_center_id);
@@ -360,18 +407,22 @@ class StudentSearch extends \common\models\Student
             ['like', 'student.name', $this->name],
         ]);
         
+        if(isset($this->enrollment_no) && !empty($this->enrollment_no)) {
+           $query->andWhere('student.enrollment_no = :enrollmentNo', [':enrollmentNo' => $this->enrollment_no]);
+        }
+        
         $query->andFilterWhere(['or',
             ['like', 'student.reference_no', $this->reference_no],
-            ['like', 'student.enrollment_no', $this->enrollment_no],
             ['like', 'student.email', $this->email],
-            ['like', 'student.aadhaar_number', $this->aadhaar_number]
+            ['like', 'student.aadhaar_number', $this->aadhaar_number],
+            ['like', 'student.father_name', $this->father_name],
+            ['like', 'student.mother_name', $this->mother_name]
         ]);
 
-    
         if(isset($isArray) && !empty($isArray)) {
             return $query->asArray()->all();
         }
-
+        
         return $dataProvider;
     }
     
@@ -418,7 +469,7 @@ class StudentSearch extends \common\models\Student
             ['like', 'deleted_paid_student.email', $this->email],
             ['like', 'deleted_paid_student.mobile_no', $this->mobile_no],
         ]);
-
+        
         return $dataProvider;
     }
     
@@ -427,6 +478,11 @@ class StudentSearch extends \common\models\Student
         return [
             self::IS_NEPIA => 'Is Nepia',
             self::IS_JAIL => 'Is Jail',
+            self::IS_SPQEM => 'Is SPQEM',
+            self::IS_ITI => 'Is ITI',
+            self::IS_OBE => 'Is OBE',
+            self::IS_APPLIED_ESERVICE => 'Applied E-Service',
+            self::IS_UPGRADED => 'Upgrated 10 to 12',
         ];
     }
 

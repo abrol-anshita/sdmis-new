@@ -76,7 +76,7 @@ $form = ActiveForm::begin([
                                                             <div class="is__form white--bg">
                                                                 <div class="row mt-3">
                                                                     <div class="is__form--head">
-                                                                        Choose Subjects (Please click against the radio button for the subject you want to apply for recheck or re-evaluation)
+                                                                        Choose Subjects (Please click against the checkbox for the subject you want to apply for TMA)
                                                                     </div>
                                                                 </div>
                                                                 <div class="row"> 
@@ -98,7 +98,7 @@ $form = ActiveForm::begin([
                                                                                         </tr>
                                                                                     </thead>
                                                                                     <tbody>
-                                                                                        <?php if ($result['OLSUB1'] > 0 && $result['stat_sub1'] == 1 && !in_array($result['OLSUB1'], $tmaSubjects)): ?>
+                                                                                        <?php if ($result['OLSUB1'] > 0 && !in_array($result['OLSUB1'], $tmaSubjects)): ?>
                                                                                             <tr>
                                                                                                 <td><?= Html::encode($result['OLSUB1']) ?></td>
                                                                                                 <td><?= Html::encode($result['SUBNAME1']) ?></td>
@@ -108,7 +108,8 @@ $form = ActiveForm::begin([
                                                                                                 <td align="right" style="text-align: right;"><?= Html::encode($result['OLTOT1']) ?></td>
                                                                                                 <td><?= Html::encode($result['OLRES1']) ?></td>
                                                                                                 <td>
-                                                                                                    <?php if(empty($result['TMA1']) || $result['TMA1'] == 'AB'): ?>
+                                                                                                    <?php $tma1 = trim($result['TMA1']); ?>
+                                                                                                    <?php if(!empty($result['TH1']) && (empty($tma1) || $tma1 == 'AB')): ?>
                                                                                                         <div class="form-group section__inline">
                                                                                                             <div class="checkbox pull-left">
                                                                                                                 <label>
@@ -121,7 +122,7 @@ $form = ActiveForm::begin([
                                                                                                 </td>
                                                                                             </tr>
                                                                                         <?php endif; ?>
-                                                                                        <?php if ($result['OLSUB2'] > 0 && $result['stat_sub2'] == 1 && !in_array($result['OLSUB2'], $tmaSubjects)): ?>
+                                                                                        <?php if ($result['OLSUB2'] > 0 && !in_array($result['OLSUB2'], $tmaSubjects)): ?>
                                                                                             <tr>
                                                                                                 <td><?= Html::encode($result['OLSUB2']) ?></td>
                                                                                                 <td><?= Html::encode($result['SUBNAME2']) ?></td>
@@ -131,7 +132,8 @@ $form = ActiveForm::begin([
                                                                                                 <td align="right" style="text-align: right;"><?= Html::encode($result['OLTOT2']) ?></td>
                                                                                                 <td><?= Html::encode($result['OLRES2']) ?></td>
                                                                                                 <td>
-                                                                                                    <?php if(empty($result['TMA2']) || $result['TMA2'] == 'AB'): ?>
+                                                                                                    <?php $tma2 = trim($result['TMA2']); ?>
+                                                                                                    <?php if(!empty($result['TH2']) && (empty($tma2) || $tma2 == 'AB')): ?>
                                                                                                         <div class="form-group section__inline">
                                                                                                             <div class="checkbox pull-left">
                                                                                                                 <label>
@@ -144,7 +146,7 @@ $form = ActiveForm::begin([
                                                                                                 </td>
                                                                                             </tr>
                                                                                         <?php endif; ?>
-                                                                                        <?php if ($result['OLSUB3'] > 0 && $result['stat_sub3'] == 1 && !in_array($result['OLSUB3'], $tmaSubjects)): ?>
+                                                                                        <?php if ($result['OLSUB3'] > 0 && !in_array($result['OLSUB3'], $tmaSubjects)): ?>
                                                                                             <tr>
                                                                                                 <td><?= Html::encode($result['OLSUB3']) ?></td>
                                                                                                 <td><?= Html::encode($result['SUBNAME3']) ?></td>
@@ -154,7 +156,8 @@ $form = ActiveForm::begin([
                                                                                                 <td align="right" style="text-align: right;"><?= Html::encode($result['OLTOT3']) ?></td>
                                                                                                 <td><?= Html::encode($result['OLRES3']) ?></td>
                                                                                                 <td>
-                                                                                                    <?php if(empty($result['TMA3']) || $result['TMA3'] == 'AB'): ?>
+                                                                                                    <?php $tma3 = trim($result['TMA3']); ?>
+                                                                                                    <?php if(!empty($result['TH3']) && (empty($tma3) || $tma3 == 'AB')): ?>
                                                                                                         <div class="form-group section__inline">
                                                                                                             <div class="checkbox pull-left">
                                                                                                                 <label>
@@ -167,7 +170,7 @@ $form = ActiveForm::begin([
                                                                                                 </td>
                                                                                             </tr>
                                                                                         <?php endif; ?>
-                                                                                        <?php if ($result['OLSUB4'] > 0 && $result['stat_sub4'] == 1 && !in_array($result['OLSUB4'], $tmaSubjects)): ?>
+                                                                                        <?php if ($result['OLSUB4'] > 0 && !in_array($result['OLSUB4'], $tmaSubjects)): ?>
                                                                                             <tr>
                                                                                                 <td><?= Html::encode($result['OLSUB4']) ?></td>
                                                                                                 <td><?= Html::encode($result['SUBNAME4']) ?></td>
@@ -177,7 +180,8 @@ $form = ActiveForm::begin([
                                                                                                 <td align="right" style="text-align: right;"><?= Html::encode($result['OLTOT4']) ?></td>
                                                                                                 <td><?= Html::encode($result['OLRES4']) ?></td>
                                                                                                 <td>
-                                                                                                    <?php if(empty($result['TMA4']) || $result['TMA4'] == 'AB'): ?>
+                                                                                                    <?php $tma4 = trim($result['TMA4']); ?>
+                                                                                                    <?php if(!empty($result['TH4']) && (empty($tma4) || $tma4 == 'AB')): ?>
                                                                                                         <div class="form-group section__inline">
                                                                                                             <div class="checkbox pull-left">
                                                                                                                 <label>
@@ -190,7 +194,7 @@ $form = ActiveForm::begin([
                                                                                                 </td>
                                                                                             </tr>
                                                                                         <?php endif; ?>
-                                                                                        <?php if ($result['OLSUB5'] > 0 && $result['stat_sub5'] == 1 && !in_array($result['OLSUB5'], $tmaSubjects)): ?>
+                                                                                        <?php if ($result['OLSUB5'] > 0 && !in_array($result['OLSUB5'], $tmaSubjects)): ?>
                                                                                             <tr>
                                                                                                 <td><?= Html::encode($result['OLSUB5']) ?></td>
                                                                                                 <td><?= Html::encode($result['SUBNAME5']) ?></td>
@@ -200,7 +204,8 @@ $form = ActiveForm::begin([
                                                                                                 <td align="right" style="text-align: right;"><?= Html::encode($result['OLTOT5']) ?></td>
                                                                                                 <td><?= Html::encode($result['OLRES5']) ?></td>
                                                                                                 <td>
-                                                                                                    <?php if(empty($result['TMA5']) || $result['TMA5'] == 'AB'): ?>
+                                                                                                    <?php $tma5 = trim($result['TMA5']); ?>
+                                                                                                    <?php if(!empty($result['TH5']) && (empty($tma5) || $tma5 == 'AB')): ?>
                                                                                                         <div class="form-group section__inline">
                                                                                                             <div class="checkbox pull-left">
                                                                                                                 <label>
@@ -213,7 +218,7 @@ $form = ActiveForm::begin([
                                                                                                 </td>
                                                                                             </tr>
                                                                                         <?php endif; ?>
-                                                                                        <?php if ($result['OLSUB6'] > 0 && $result['stat_sub6'] == 1 && !in_array($result['OLSUB6'], $tmaSubjects)): ?>
+                                                                                        <?php if ($result['OLSUB6'] > 0 && !in_array($result['OLSUB6'], $tmaSubjects)): ?>
                                                                                             <tr>
                                                                                                 <td><?= Html::encode($result['OLSUB6']) ?></td>
                                                                                                 <td><?= Html::encode($result['SUBNAME6']) ?></td>
@@ -223,7 +228,8 @@ $form = ActiveForm::begin([
                                                                                                 <td align="right" style="text-align: right;"><?= Html::encode($result['OLTOT6']) ?></td>
                                                                                                 <td><?= Html::encode($result['OLRES6']) ?></td>
                                                                                                 <td>
-                                                                                                    <?php if(empty($result['TMA6']) || $result['TMA6'] == 'AB'): ?>
+                                                                                                    <?php $tma6 = trim($result['TMA6']); ?>
+                                                                                                    <?php if(!empty($result['TH6']) && (empty($tma6) || $tma6 == 'AB')): ?>
                                                                                                         <div class="form-group section__inline">
                                                                                                             <div class="checkbox pull-left">
                                                                                                                 <label>
@@ -237,7 +243,7 @@ $form = ActiveForm::begin([
                                                                                                 </td>
                                                                                             </tr>
                                                                                         <?php endif; ?>
-                                                                                        <?php if ($result['OLSUB7'] > 0 && $result['stat_sub7'] == 1 && !in_array($result['OLSUB7'], $tmaSubjects)): ?>
+                                                                                        <?php if ($result['OLSUB7'] > 0 && !in_array($result['OLSUB7'], $tmaSubjects)): ?>
                                                                                             <tr>
                                                                                                 <td><?= Html::encode($result['OLSUB7']) ?></td>
                                                                                                 <td><?= Html::encode($result['SUBNAME7']) ?></td>
@@ -247,7 +253,8 @@ $form = ActiveForm::begin([
                                                                                                 <td align="right" style="text-align: right;"><?= Html::encode($result['OLTOT7']) ?></td>
                                                                                                 <td><?= Html::encode($result['OLRES7']) ?></td>
                                                                                                 <td>
-                                                                                                    <?php if(empty($result['TMA7']) || $result['TMA7'] == 'AB'): ?>
+                                                                                                    <?php $tma7 = trim($result['TMA7']); ?>
+                                                                                                    <?php if(!empty($result['TH7']) && (empty($tma7) || $tma7 == 'AB')): ?>
                                                                                                         <div class="form-group section__inline">
                                                                                                             <div class="checkbox pull-left">
                                                                                                                 <label>
@@ -269,7 +276,6 @@ $form = ActiveForm::begin([
                                                                 <div class="row">
                                                                     <div class="col-12"> 
                                                                         <div class="is__button__container is__button__container--right">
-                                                                            <a id="state-reset" class="button button--right-res-full button--small button--radius blue" name="button" href="javascript:;">Reset</a>                                                
                                                                             <button type="submit" class="button button--right-res-full button--small button--radius blue" name="button">Submit</button>                                            
                                                                         </div>
                                                                     </div>

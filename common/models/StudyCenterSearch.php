@@ -24,13 +24,17 @@ class StudyCenterSearch extends StudyCenter
     public $regional_center_code;
     public $is_army;
     public $jail;
+    public $is_science;
     public $search;
+    public $study_center_type;
+    public $category;
+    public $status;
 
     public function rules()
     {
         return [
-            [['country_code', 'state_code','district_code', 'regional_center_code','is_army'], 'integer'],
-            [['search', 'jail','code'], 'string'],
+            [['country_code', 'state_code','district_code', 'regional_center_code', 'study_center_type', 'category'], 'integer'],
+            [['search', 'code', 'is_science', 'status'], 'string'],
         ];
     }
 
@@ -51,6 +55,7 @@ class StudyCenterSearch extends StudyCenter
      */
     public function search($params =[])
     {
+       
         $query = StudyCenter::find()->innerJoin('regional', 'regional.code = study_center.regional_center_code');
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -59,7 +64,7 @@ class StudyCenterSearch extends StudyCenter
             ],
             'sort' => [
                 'attributes' => [
-                    'name', 'code','is_army', 'is_science','jail',
+                    'name', 'code','study_center_type', 
                     'regional_code' => [
                         'asc' => ['regional.name' => SORT_ASC],
                         'desc' => ['regional.name' => SORT_DESC],
@@ -69,14 +74,16 @@ class StudyCenterSearch extends StudyCenter
 
         $this->load($params);
         
+        $query ->andWhere(['study_center.is_deleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
         $query->andFilterWhere([
             'country_code' => $this->country_code,
             'state_code' => $this->state_code,
             'district_code' => $this->district_code,
-            'regional_center_code' => $this->regional_center_code,
+            //'regional_center_code' => $this->regional_center_code,
             'is_science' => $this->is_science,
-            'jail' => $this->jail,
-            'is_army' => $this->is_army,
+            'study_center_type' => $this->study_center_type,
+            'category' => $this->category,
+            'study_center.is_active' => $this->status
         ]);
         
         $query->andFilterWhere(['like', 'study_center.code', $this->code]);
@@ -85,9 +92,19 @@ class StudyCenterSearch extends StudyCenter
             ['like', 'study_center.school', $this->search],
             ['like', 'study_center.address1', $this->search],
             ['like', 'study_center.address2', $this->search],
+            ['like', 'study_center.address3', $this->search],
             ['like', 'study_center.town_name', $this->search]
         ]);
         
+        if (Yii::$app->user->hasMakerRole()) {
+            $query->andWhere('study_center.regional_center_code =:regionalCode AND study_center.regional_center_code IS NOT NULL', [':regionalCode' => $this->regional_center_code]);
+        }
+       
+        if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() && Yii::$app->user->hasStudyCenterAccrediationRole()) {
+            if (!empty($this->regional_code)) {
+                $query->andWhere('study_center.regional_center_code =:regionalCode', [':regionalCode' => $this->regional_center_code]);
+            }
+        }
        
         return $dataProvider;
     }

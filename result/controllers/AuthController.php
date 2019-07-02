@@ -3,7 +3,7 @@
 namespace result\controllers;
 
 use Yii;
-use result\models\LoginForm;
+use result\models\form\LoginForm;
 
 /**
  * Description of AuthController
@@ -46,7 +46,7 @@ class AuthController extends AdminController
                 'width' => 150,
                 'height' => 70,
                 //'padding' => 20,
-                'fontFile' => Yii::getAlias('@webroot') . '/static/dist/deploy/times-new-roman.ttf',
+                //'fontFile' => Yii::getAlias('@webroot') . '/static/dist/deploy/times-new-roman.ttf',
                 'fixedVerifyCode' => YII_ENV_TEST ? 'testme' : null,
             ],
         ];
@@ -60,12 +60,12 @@ class AuthController extends AdminController
     public function actionLogin()
     {
         if (!Yii::$app->user->isGuest) {
-            return $this->redirect(\yii\helpers\Url::toRoute('home/index'));
+            return $this->redirect(\yii\helpers\Url::toRoute('dashboard/index'));
         }
 
         $model = new LoginForm;
         if ($model->load(Yii::$app->request->post()) && $model->login()) {
-            return $this->redirect(\Yii::$app->homeUrl);
+            return $this->redirect(\yii\helpers\Url::toRoute('dashboard/index'));
         }
 
         \Yii::$app->view->params['bodyClass'] = 'login__Class';

@@ -1,7 +1,6 @@
 <?php
 $params = [
     'inModule' => [
-        common\models\StudentFee::MODULE_ADMISSION,
         common\models\StudentFee::MODULE_REGISTRATION,
     ],
     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL

@@ -5,8 +5,10 @@
 use yii\helpers\Html;
 use common\models\Stream;
 use common\models\Course;
+use common\models\Student;
 
 $queryParam = Yii::$app->request->queryParams;
+$academicList = common\models\AcademicYear::getAcademicYearsForFilter();
 ?>
 <?php $this->beginPage() ?>
 <!doctype html>
@@ -149,10 +151,20 @@ $queryParam = Yii::$app->request->queryParams;
             <div class="row">
                 <div class="col-12">
                     <div class="body-content__wrapper">
-                        <h1 class="main-title">Regional center wise admission data status</h1>
+                        <h1 class="main-title">Regional centre wise admission data status (<?= date('d-M-Y H:i:s') ?>)</h1>
                         <div class="filters">
                             <form action="<?= \yii\helpers\Url::toRoute(['auth/rc-wise-report']) ?>" method="get" id="rc-wise-report">
                             <ul>
+                                <li>
+                                    <div class="form-group">
+                                        <select name="academicYearCode" class="form-control">
+                                            <option value="">Academic Year</option>
+                                            <?php foreach ($academicList as $year => $text): ?>
+                                                <option value="<?= $year ?>" <?= (isset($queryParam['academicYearCode']) && $queryParam['academicYearCode'] == $year) ? 'selected' : '' ?>><?= $text ?></option>
+                                            <?php endforeach; ?>
+                                        </select>                
+                                    </div>
+                                </li>
                                 <li>
                                     <div class="form-group">
                                         <select name="stream" class="form-control">
@@ -177,7 +189,7 @@ $queryParam = Yii::$app->request->queryParams;
                                     <div class="form-group">
                                         <select name="column" class="form-control">
                                             <option value="">Select Column</option>
-                                            <option value="<?= 'regional' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'regional') ? 'selected' : '' ?>>REGIONAL CENTER</option>
+                                            <option value="<?= 'regional' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'regional') ? 'selected' : '' ?>>REGIONAL CENTRE</option>
                                             <option value="<?= 'total' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'total') ? 'selected' : '' ?>>TOTAL</option>
                                             <option value="<?= 'paid' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'paid') ? 'selected' : '' ?>>PAID</option>
                                             <option value="<?= 'unpaid' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'unpaid') ? 'selected' : '' ?>>UNPAID</option>
@@ -194,6 +206,15 @@ $queryParam = Yii::$app->request->queryParams;
                                 </li>
                                 <li>
                                     <div class="form-group">
+                                        <select name="existingLearner" class="form-control">
+                                            <option value="">All Registration</option>
+                                            <option value="<?= Student::IS_EXISTING_LEARNER_YES ?>" <?= (isset($queryParam['existingLearner']) && $queryParam['existingLearner'] == Student::IS_EXISTING_LEARNER_YES) ? 'selected' : '' ?>>Old Registration</option>
+                                            <option value="2" <?= (isset($queryParam['existingLearner']) && $queryParam['existingLearner'] == 2) ? 'selected' : '' ?>>New Registration</option>
+                                        </select>                
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="form-group">
                                         <select name="order" class="form-control">
                                             <option value="<?= 'SORT_ASC' ?>" <?= (isset($queryParam['order']) && $queryParam['order'] == 'SORT_ASC') ? 'selected' : '' ?>>SORT_ASC</option>
                                             <option value="<?= 'SORT_DESC' ?>" <?= (isset($queryParam['order']) && $queryParam['order'] == 'SORT_DESC') ? 'selected' : '' ?>>SORT_DESC</option>
@@ -201,7 +222,6 @@ $queryParam = Yii::$app->request->queryParams;
                                     </div>
                                 </li>
                                 <li class="action-btn"><a href="<?= \yii\helpers\Url::toRoute(['auth/rc-wise-report']) ?>" class="btn button blue">Reset</a></li>
-                                <li><p><?= date('d-M-Y H:i:s') ?></p></li>
                             </ul>
                             </form>
                         </div>
@@ -210,7 +230,7 @@ $queryParam = Yii::$app->request->queryParams;
                                 <thead>
                                     <tr>
                                         <th>SR NO.</th>
-                                        <th>REGIONAL CENTER</th>
+                                        <th>REGIONAL CENTRE</th>
                                         <th>TOTAL</th>
                                         <th>PAID</th>
                                         <th>UNPAID</th>

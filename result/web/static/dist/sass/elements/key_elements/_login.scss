@@ -2,273 +2,466 @@
 ================================ */
 
 .login {
-    /* Begin single section login style */
     &__Class {
-        .page__content-inner {
-            margin-left: 0px;
-            border-left: none;
-            min-height: inherit;
-            .pageHeader {
-                height: 80px;
-            }
-            .pageHeader__inner {
-                @include padding(10px 30px 10px 45px);
-                &-top-menu, .open-menu, .skew-menu {
-                    display: none !important;
-                }
-                @media #{$media-ipadSmall} {
-                    @include padding(10px 25px);
-                }
-                &-logo {
-                    max-width: $viewportSize;
-                    .desktop,.responsive {
-                        display: none;
-                    }
-                }
-            }
-        }
-        .page-container {
-            background: $defaultbg none repeat scroll 0 0; 
+        @include background('../images/login_bg.jpg',$position: center center);
+        @include background-size(cover);
+        height: auto !important;
+        @include padding(100px 0); 
+        
+        @media #{$media-ipadSmall} {
+           @include padding(20px 0);  
         }
     }
-    &__content {
-        background: $white none repeat scroll 0 0;
-        border: 1px solid $border;
-        @include border-radius(2px);
-        margin: 60px auto;
-        @include padding(30px);
-        width: 420px;
-        @media #{$media-ipadSmall} {
-            @include padding(20px 20px 30px);
-            width: calc(#{$viewportSize} - 50px);
+    &__wrapper {
+        @include padding-bottom(0px);
+        max-width: 1024px;
+        width: $viewportSize;
+        margin: 0 auto;
+        background: $white;
+        display: table; 
+        height: 740px;
+        
+        @media #{$media-ipadLandscape} {
+            max-width: 100%;
+            width: 100%;
+            padding: 0 20px;
+            background: transparent;
         }
-        &-form {
-            &-title {
-                border-bottom: 1px solid #d1d5da;
-                margin: 0 -30px 25px;
-                padding: 0 30px 15px;
-                @include text-md($font-weight: 300, $font-multiplier: 1.72);
-                @media #{$media-ipadSmall} {
-                    margin: 0 -20px 25px;
-                    @include text-md($font-weight: 300, $font-multiplier: 1.4);
+        @media #{$media-ipadPortrait} {
+            max-width: 100%;
+            width: 100%;
+            padding: 0 20px; 
+            background: transparent;
+        }
+        @media #{$media-ipadSmall} {
+            height: auto;
+        }
+        
+        &-formarea {
+            background: $loginFormBG none repeat scroll 0 0; 
+            @include border-radius(0); 
+            margin: 0px auto;
+            @include padding(50px 30px); 
+            width: 406px;
+            position: relative;
+            display: table-cell;
+            vertical-align: top;
+            
+            @media #{$media-ipadSmall} {
+                width: $viewportSize; 
+                max-width: 767px;
+                display: block;
+            }
+            @media #{$media-ipadSmall} { 
+                @include padding(20px);
+            }
+            h2 {
+                color: $white;
+                font-family: $montserrat_regular;
+                font-size: 16px;    
+                font-weight: 600;
+                letter-spacing: 0.4px;
+                margin-bottom: 40px; 
+                margin-top: 10px; 
+                
+                @media #{$media-ipadSmall} { 
+                    text-align: center;
+                    margin-bottom: 25px;
+                }
+                
+                @media #{$media-ipadPortrait} {
+                    font-size: 14px; 
                 }
             }
-            &-social {
+            
+/*            @media #{$media-ipadSmall} {
+                @include padding(30px 20px);
+                width: calc(#{$viewportSize} - 50px);
+            }*/
+            &-example {
+                background: darken($defaultbg, 5%) none repeat scroll 0 0;
+                @include padding(15px 0);
+                margin-bottom: 20px;
                 ul {
                     li {
-                        @include transition(all 0.3s ease-in);
-                        a {
-                            display: block;
-                            @include padding(15px 20px);
-                            text-align: center;
-                            width: $viewportSize;
-                            @include text-md($font-weight: 600, $color: $white, $font-multiplier: 1.15);
-
-                            i {
-                                display: inline-block;
-                                @include text-md($color: $white, $font-multiplier: 1.15);
-                                margin: -1px 0 0;
-                                width: 30px;
-                            }
+                        font-family: $montserrat_regular;
+                        margin-bottom: 0px;
+                        @include padding(0 8px);
+                        @include text-md($font-multiplier: 0.857);
+                        span {
+                            color: $orange;
+                            margin-top: 8px; 
                         }
                         + li {
-                            margin-top: 15px;
-                        }
-                        &.fb {
-                            background: lighten($facebook, 10%) none repeat scroll 0 0;
-                            &:hover {
-                                background: $facebook none repeat scroll 0 0;
-                                @include transition(all 0.3s ease-in);
-                            }
-                        }
-                        &.tweet {
-                            background: lighten($twitter, 10%) none repeat scroll 0 0;
-                            &:hover {
-                                background: $twitter none repeat scroll 0 0;
-                                @include transition(all 0.3s ease-in);
-                            }
+                            margin-top: 10px;
                         }
                     }
                 }
             }
-            &-option {
-                display: block;
-                margin: 25px 0;
-                position: relative;
-                text-align: center;
-                &:after {
-                    border-top: 1px solid $border;
-                    content: "";
+            &-form {
+                label {
+                    color: $grey4;
+                    font-size: 13px;
+                    font-weight: 600;
+                    margin-bottom: 0px;
+                    
+                }
+                input {
+                    border: none; 
+                    background: $transparent;     
+                    font-weight: 600;
+                    font-size: 13px;  
+                    
+                    &:foucs{
+                        border-color: $white !important; 
+                        background: $transparent !important;     
+                    }
+                    
+                }
+                &-option {
                     display: block;
-                    height: 1px;
-                    position: absolute;
-                    top: 15px;
-                    width: $viewportSize;
-                }
-                span {
-                    background-color: $white;
-                    display: inline-block;
-                    @include padding(5px 20px);
-                    position: relative;
-                    z-index: 90 !important;
-                }
-            }
-            .input-icon {
-                margin-bottom: 25px;
-            }
-            .forgot_password {
-                text-align: right;
-                margin-top: 2px;
-                @media #{$media-tablet} {
-                    text-align: left;
-                    margin-bottom: 30px;
-                }
-            }
-            .form-actions {
-                .button {
-                    @media #{$media-tablet} {
-                        width: $viewportSize;
-                    }
-                }
-            }
-            .form-group {
-                position: relative;
-            }
-        }
-        .input-icon {
-            position: relative;
-            > i {
-                display: block;
-                @include text-md($color: #8e98a7, $font-multiplier: 1.15);
-                margin: 9px 2px 4px 10px;
-                position: absolute;
-                text-align: center;
-                width: 16px;
-                z-index: 3;
-            }
-            > .form-control {
-                @include padding-left(33px);
-            }
-        }
-        &-signup {
-            margin: 0px;
-            margin-top: 20px;
-            text-align: center;
-            > span {
-                display: block;
-                margin-top: 5px;
-            }
-        }
-    }
-    /* //End single section login style */
-
-    /* Begin Dual section login style */
-    &__dualSection {
-        @include padding(50px 0);
-        &-content {
-            position: relative;
-            min-height: 550px;
-            @include size($viewportSize);
-            &-seprator {
-                background: $white none repeat scroll 0 0;
-                @include border-radius(50%);
-                box-shadow: 0 0 5px 0 #dddddd;
-                line-height: 60px;
-                position: absolute;
-                text-align: center;
-                top: 50%;
-                left: 50%;
-                @include translate(-50%, -50%);
-                @include size(60px);
-                z-index: 100;
-                @media #{$media-ipadPortrait}{
-                    top: 55%; 
-                }
-                > span {
-                    font-size: ($baseFontSize * 1.2);
-                }
-            }
-            .login-form {
-                overflow: hidden;
-                @include padding(70px 60px);
-                position: relative;
-                z-index: 100;
-                > h3 {
-                    &:before {
-                        content: "";
-                        height: 1px;
-                        left: 0;
-                        position: absolute;
-                        top: 50%;
-                        transform: translate(0px, -50%);
-                        width: $viewportSize;
-                        border-top: 1px solid #d4dbe1;
-                    }
-                    margin-bottom: 30px;
-                    @include padding(14px 20px);
+                    margin: 25px 0;
                     position: relative;
                     text-align: center;
-
+                    &:after {
+                        border-top: 1px solid $border;
+                        content: "";
+                        display: block;
+                        height: 1px;
+                        position: absolute;
+                        top: 15px;
+                        width: $viewportSize;
+                    }
                     span {
-                        background: #fafafa none repeat scroll 0 0;
+                        background-color: $white;
                         display: inline-block;
-                        font-weight: 700;
-                        padding: 0 20px;
+                        @include padding(5px 20px);
                         position: relative;
+                        z-index: 90 !important;
                     }
                 }
-                form {
-                    position: relative;
-                    z-index: 100;
+                .input-icon {
+                    margin-bottom: 25px;
+                    border-bottom: 2px solid $grey4; 
                 }
-            }
-            aside {
-                width: 50%;
-                height: $viewportSize;
-                position: absolute;
-                @include transition(all 0.3s ease-in);
-                background: #fafafa none repeat scroll 0 0;
-                z-index: 1;
-                @media #{$media-ipadPortrait}{
-                    position: relative;
-                    width: $viewportSize;
+                .forgot_password {
+                    text-align: right;
+                    margin-top: 2px;
+                    a {
+                        color: $grey;
+                        &:hover, &:focus {
+                            color: $blue;
+                        }
+                    } 
+                    @media #{$media-tablet} {
+                        text-align: left;
+                        margin-top: 15px;
+                    }
                 }
-                &.blur-section {
-                    @include opacity(0.3);
-                    @include transition(all 0.3s ease-in);
+                .form-actions {
+                    margin-top: 45px;
+                    @media #{$media-tablet} {
+                        margin-top: 20px;
+                        .button {
+                            width: $viewportSize;
+                        }
+                    }
+                    .button {
+                        font-family: $montserrat_regular;
+                    }
                 }
-            }
-            &-first {
-                left: 0;
-                background: lighten($basebg, 45%) none repeat scroll 0 0 !important;
-                .login-form {
-                    > h3 {
-                        span {
-                            background: lighten($basebg, 45%) none repeat scroll 0 0;
+                .form-group {
+                    &.active {
+                        label {
+                            color: $orange;
+                        }
+                        .input-icon {
+                            border-bottom: 2px solid $orange;
+                            i {
+                                color: $white;
+                            }
+                            input {
+                                color: $white;
+                                
+                                &::placeholder {
+                                    color: $white; 
+                                }
+                            }
                         }
                     }
                 }
-            }
-            &-second {
-                right: 0;
             }
             .input-icon {
                 position: relative;
                 > i {
-                    margin: 13px 2px 4px 10px;
-                    @include text-md($color: #8e98a7, $font-multiplier: 1.12);
                     display: block;
+                    @include text-md($color: #8e98a7, $font-multiplier: 1.15);
+                    margin: 6px 2px 4px 0px;
                     position: absolute;
                     text-align: center;
                     width: 16px;
                     z-index: 3;
+                    &.lock {
+                        right: 8px;
+                        top: 0;
+                        cursor: pointer;
+                        &:before {
+                            content: '\f070';
+                            font-family: $iconFontAwesome;
+
+                        }
+                        &.lockActive {
+                            color: #666666;
+                            &:before {
+                                content: '\f06e';
+                                font-family: $iconFontAwesome;
+
+                            }
+                        }
+                    }
                 }
                 > .form-control {
-                    @include padding-left(33px);
+                    @include padding(0 30px); 
+                }
+            }
+            &-signup {
+                margin: 0px;
+                margin-top: 20px;
+                text-align: center;
+                > span {
+                    display: block;
+                    margin-top: 5px;
+                }
+            }
+            .registerSection { 
+                width: $viewportSize; 
+                position: absolute;
+                left: 0;
+                bottom: 50px;
+                text-align: center; 
+                
+                @media #{$media-ipadSmall} { 
+                    position: static;
+                    margin-top: 30px;
+                }
+                
+                p {
+                    color: $grey2;
+                    font-weight: 600;
+                    font-size: 14px; 
+                }
+                a {
+                    font-weight: 600;
+                    font-size: 16px;
+                    padding: 12px 70px;
+                    border: 2px solid $grey4; 
+                    border-radius: 30px;
+                    display: inline-block; 
+                    color: $grey2; 
+                    
+                    &:hover, &:focus, .active {
+                        background: $grey4;
+                        color: $loginFormBG; 
+                    }
+                } 
+            } 
+        }
+        
+        &-content { 
+            @include background('../images/login_content_bg.jpg',$position: center center);
+            @include background-size(cover);
+            @include border-radius(0); 
+            margin: 0px auto; 
+            @include padding(50px);
+            width: 618px;
+            position: relative;
+            display: table-cell;
+
+            @media #{$media-ipadSmall} {
+                width: $viewportSize;
+                max-width: 767px;
+                display: block;
+            }
+            @media #{$media-ipadSmall} { 
+                @include padding(20px);
+            }
+
+            h1 {
+                font-family: $montserrat_bold;
+                color: $white !important;
+                font-size: 50px;
+                font-weight: 900;
+                line-height: 1.4;
+                margin-bottom: 30px;
+
+                @media #{$media-ipadPortrait} {
+                    font-size: 35px; 
+                }
+                @media #{$media-ipadSmall} { 
+                    text-align: center; 
+                }
+
+                span {
+                    color: $white;
+                    font-family: $montserrat_medium;
+                    font-size: 25px;
+                    display: block;
+                    font-weight: 600;
+
+                    @media #{$media-ipadPortrait} {
+                        font-size: 18px;
+                    }
+                }
+            }
+            h4 {
+                display: none;
+                @media #{$media-ipadSmall} {
+                    display: block;
+                    text-align: center;
+                }
+
+                a {
+                    color: $white;
+                    font-family: $montserrat_medium;
+                    font-size: 22px;
+                    display: block;
+                    font-weight: 600;
+                    margin-bottom: 20px;
+
+                    @media #{$media-ipadPortrait} {
+                        font-size: 18px;
+                    }  
+                }
+
+            }
+            ul {
+                @media #{$media-ipadSmall} {
+                    display: none;
+                }
+
+                li {
+                    color: $white;
+                    font-family: $montserrat_medium; 
+                    font-size: 17px;  
+                    padding-left: 32px;  
+
+                    @media #{$media-ipadPortrait} {
+                        font-size: 14px;  
+                    }
+
+                    &:before {
+                        content: '\f101';
+                        padding-right: 21px; 
+                        margin-left: -29px;  
+                        display: inline-block; 
+                        font-family: $iconFontAwesome;  
+                    }
+                    + li {
+                        margin-top: 15px;
+                    }
+                }
+            } 
+            .other-links {
+                width: $viewportSize;
+                margin: 25px 0px 0px;
+                text-align: center; 
+
+                a {
+                    background: $loginFormBG;
+                    width: 58px;
+                    height: 58px;
+                    border-radius: 100%;
+                    display: inline-block; 
+                    @include box-shadow(0px 2px 8px rgba(16, 16, 16, 0.8));     
+
+                    span {
+                        color: $white;
+                        font-size: 24px; 
+                        line-height: 1.2;
+                        @include translate(0,50%);
+                    }
+                }
+            }
+            .school-logo {
+                max-width: 300px;
+                width: 100%;
+                margin: -50px auto 0px auto; 
+                padding: 10px 20px 10px 20px;
+                background: #ffffff;
+                margin-bottom: 20px;
+                border-radius: 0px 0px 15px 15px;
+                @include box-shadow(0px 2px 8px rgba(16, 16, 16, 0.2));  
+                
+                @media #{$media-ipadSmall} { 
+                    margin:-20px auto 20px auto;  
+                }
+                
+                figure {
+                    img {
+                        width: 80%;
+                        height: auto;
+                        margin: 0 auto; 
+                    }
                 }
             }
         }
-
     }
-    /* //End Dual section login style */
-}
+    &__title {
+        @include padding(55px 0 40px);
+        text-align: center;
+        @media #{$media-ipadSmall} {
+            @include padding(40px 0 25px);
+        }
+        h2 {
+            @include text-md($color: $white, $font-multiplier: 2.143);
+            @media #{$media-ipadSmall} {
+                @include fontSize($font-multiplier: 1.786);
+            }
+        }
+    }
+    
+} 
+
+
+
+
+
+
+
+
+
+
+
+/* .page {
+    &__contentWraper {
+        &-login {
+            width: $viewportSize;
+            min-height: 820px;
+            background-size: cover !important; 
+            height: 100%;
+            background-position: center center !important;
+            position: relative;
+            
+            .loginContent {
+                position: absolute;
+                top:50%;
+                left:50%;  
+                transform: translate(-50%,-50%);
+                
+                h3 {
+                    @include text-md($color: $white, $font-multiplier: 1.4, $letter-spacing: 0, $font-weight: 0);
+                    text-align: center;
+                    font-family: $baseFontFamily;
+                    margin-bottom: 80px;
+                }
+                
+                &__formArea {
+                    background: $white; 
+                    width: 460px;
+                    max-width: $viewportSize;
+                    @include padding(70px 30px);                   
+                }
+            }
+        }
+    }
+}  */

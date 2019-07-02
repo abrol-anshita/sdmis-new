@@ -3,10 +3,15 @@
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
+use common\models\Stream;
+use common\models\Block;
+use common\models\Student;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
 $filled_state = Yii::$app->session->get('filled_state');
+$streamCode = Yii::$app->session->get('stream_code');
+$blockCode = Yii::$app->session->get('block_code');
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -25,6 +30,15 @@ $form = ActiveForm::begin([
                 'filled_state' => NULL
             ])
             ?>
+            <div id="consentMessage" class="is__section-head">
+                You are registering for  <?= $model->stream_code <= Stream::STREAM_2CODE ? "Stream {$model->stream_code}" : '' ?>
+                <?= $model->stream_code > Stream::STREAM_2CODE ? 'On Demand' : '' ?>
+                <?= !empty($model->block_code) ? Block::getNameByCode($model->block_code) : '' ?> 
+                <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_NEPIA ? ' under NEPIA registration programme' : '' ?>
+                <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_JAIL ? ' under JAIL inmates registration programme' : '' ?>
+                <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_SPQEM ? ' under SPQEM registration programme' : '' ?>
+                <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_ITI ? ' under ITI registration programme' : '' ?>
+            </div>
             <div class="is__accordion">
                 <div id="accordion">
                     <div class="card">
@@ -46,8 +60,8 @@ $form = ActiveForm::begin([
                                                         'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                     ->dropDownList(\common\models\location\State::getStateDropdown([
-                                                        'isPermanent' => 1
-                                                    ]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select State/UT']
+                                                                'isPermanent' => 1
+                                                            ]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select State/UT']
                                                     )->label('<span class="is__form__label--title">State/UT</span>');
                                             ?>
                                         </div>
@@ -79,7 +93,7 @@ $form = ActiveForm::begin([
                                         <div id="existing__learner" class="col-12 col-md-4">
                                             <?=
                                                     $form->field($model, 'existing_learner', [
-                                                        'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                        'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                     ->dropDownList(\frontend\models\RegistrationForm::getYesNo(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select']
                                                     )->label('<span class="is__form__label--title">Are You an Existing NIOS Learner</span>');
@@ -96,17 +110,17 @@ $form = ActiveForm::begin([
                                         <div class="col-12 col-md-4">
                                             <?=
                                                     $form->field($model, 'course_code', [
-                                                        'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                        'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                     ->dropDownList(\common\models\Course::getCourseDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Course']
                                                     )->label('<span class="is__form__label--title">Course Applying For</span>');
                                             ?>
                                         </div>
-                                        <?php if($model->is_nepia == 1) { ?>
+                                        <?php if ($model->is_special_category == Student::SPECIAL_CATEGORY_NEPIA) { ?>
                                             <div class="col-12 col-md-4">
                                                 <?=
                                                         $form->field($model, 'command_id', [
-                                                            'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                            'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                         ->dropDownList(\frontend\models\RegistrationForm::getCommandCenter(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Command']
                                                         )->label('<span class="is__form__label--title">Command Name</span>');
@@ -114,7 +128,7 @@ $form = ActiveForm::begin([
                                             </div>
                                         <?php } ?>
                                         <?= $form->field($model, 'stream_code')->hiddenInput()->label(false); ?>
-                                        <?= $form->field($model, 'is_nepia')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'is_special_category')->hiddenInput()->label(false); ?>
                                     </div>
                                     <div class="row">
                                         <div class="col-12"> 
@@ -124,6 +138,41 @@ $form = ActiveForm::begin([
                                             </div>
 
                                         </div>
+                                    </div>
+                                    <div class="page__head mt-5">
+                                        <h4>Instructions:</h4>
+                                        <div class="page__head-detail">
+                                            <p>Your admission can be rejected even at later stage if:</p>
+                                        </div> 
+                                    </div> 
+                                    <div class="data--table">
+                                        <table class="table table-bordered table-responsive"> 
+                                            <tbody>
+                                                <tr>
+                                                    <td><strong>1</strong></td>  
+                                                    <td>In case required supporting documents are missing.</td> 
+                                                </tr> 
+                                                <tr>
+                                                    <td><strong>2</strong></td>  
+                                                    <td>In case false documents or incomplete information or wrong information is submitted.</td> 
+                                                </tr> 
+                                                <tr>
+                                                    <td><strong>3</strong></td>  
+                                                    <td>In case a candidate conceals/hides the requisite information.</td> 
+                                                </tr> 
+                                                <tr>
+                                                    <td><strong>4</strong></td>  
+                                                    <td>In case required educational qualifications or the minimum age criterion is not fulfilled.</td> 
+                                                </tr> 
+                                                <tr>
+                                                    <td><strong>5</strong></td>  
+                                                    <td>In case the Secondary examination is not passed from a recognised Board.</td> 
+                                                </tr> 
+                                                <tr>
+                                                    <td><strong>Note:</strong></td>  
+                                                    <td> Admission once cancelled will not be re-considered. Fee will not be refunded in such cases.</td>                                                </tr>
+                                            </tbody>
+                                        </table>
                                     </div>
                                 </div>
                             </div>

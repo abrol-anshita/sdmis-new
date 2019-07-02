@@ -1,0 +1,133 @@
+<?php
+
+use yii\helpers\Url;
+use yii\helpers\Html;
+use yii\bootstrap\ActiveForm;
+use common\models\Student;
+use common\models\Stream;
+use common\models\CourseGroup;
+
+$this->title = 'Online Admission-NIOS';
+$this->registerJs('RegistrationController.createUpdate();');
+$studentModel = Yii::$app->student->identity;
+$courseGroups = CourseGroup::getCourseGroupDropDown($studentModel->course_code);
+$yesNo = frontend\models\RegistrationForm::getYesNO();
+$courseList = \common\models\Subject::getSubjectDropdown($studentModel->course_code);
+$itiLabel = '';
+if ($studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI) {
+    $itiLabel = 'ITI';
+    unset($yesNo[0]);
+    $courseList = \common\models\Subject::getSubjectDropdown($studentModel->course_code, [
+                'tradeId' => $studentModel->trade_id,
+                'isItiToc' => 1
+    ]);
+}
+?>
+<?php
+$form = ActiveForm::begin([
+            'id' => 'SubjectDetailForm',
+            'options' => [
+                'class' => 'widget__wrapper-searchFilter',
+                'autocomplete' => 'off'
+            ],
+        ]);
+?>
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <?=
+            $this->render('partials/_tabs.php', ['subject' => 1])
+            ?>
+            <div class="is__section-head">Online Registration Form For Stream <?= $studentModel->stream_code ?> | 
+                <?= \common\models\Course::getNameByCode($studentModel->course_code) ?></div>
+            <div class="is__accordion">
+                <div id="accordion">
+                    <div class="card">
+                        <div class="card-header is__accordion__header" id="headingOne">
+                            <h5 class="mb-0">
+                                <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    <span class="is__accordion__header--icon"><i class="fa fa-map-marker"></i></span>
+                                    <span class="is__accordion__header--title">Choose Subjects</span>
+                                </button>
+                            </h5>
+                        </div>
+
+                        <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
+                            <div class="card-body">
+                                <div class="is__form white--bg">
+                                    <div class="row">
+                                        <div class="col-12 col-lg-6 col-md-6 d-none">
+                                            <?=
+                                                    $form->field($model, 'is_toc', [
+                                                        'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
+                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    ->dropDownList($yesNo, ['class' => 'chzn-search chznSearchSingle'])
+                                                    ->label('<span class="is__form__label--title">Apply For TOC</span>');
+                                            ?>
+                                        </div>
+                                    </div>
+                                    <?= $form->field($model, 'not_stream_one')->hiddenInput()->label(false); ?>
+                                    <div class="row">
+                                        <div class="col-12 col-md-12">
+                                            <div class="is__form__sub-head">
+                                                <div class="is__form__sub-head--title">Choose Subjects for the Course</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="part-admission" data-partadmission="<?= $studentModel->part_admission == Student::IS_PART_ADMISSION_YES ? 1 : 0 ?>"> 
+                                    </div>
+                                    <div id="iti-admission" data-itiadmission="<?= $studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI ? 1 : 0 ?>"> 
+                                    </div>
+                                    <?php if ($studentModel->stream_code == Stream::STREAM_5CODE && $studentModel->is_special_category == Student::SPECIAL_CATEGORY_OBE) { ?>
+                                        <div class="row">
+                                            <?php
+                                            if (!empty($courseGroups)) {
+                                                foreach ($courseGroups as $CourseGroupId => $courseGroup) {
+                                                    if (!in_array($CourseGroupId, [CourseGroup::SECONDARY_PARENT_GROUP, CourseGroup::SR_SECONDARY_PARENT_GROUP])) {
+                                                        $htmlParams = [
+                                                            'class' => 'main__subject_single chzn-search',
+                                                            'data-maxLimit' => $courseGroup['maxLimit'],
+                                                            'prompt' => 'Select Subject'
+                                                        ];
+                                                        if ($courseGroup['maxLimit'] > 1) {
+                                                            $htmlParams = [
+                                                                'class' => 'main__subject chzn-search',
+                                                                'data-maxLimit' => $courseGroup['maxLimit'],
+                                                                'multiple' => 'multiple',
+                                                            ];
+                                                        }
+                                                        ?>
+                                                        <div class="col-12 col-md-4">
+                                                            <?=
+                                                                    $form->field($model, "subjects[$CourseGroupId]", [
+                                                                        'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                                        'labelOptions' => ['class' => 'is__form__label ']])
+                                                                    ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown($CourseGroupId, [
+                                                                                'courseCode' => $studentModel->course_code,
+                                                                                'isPilot' => $studentModel->persuing_pilot_licence
+                                                                            ]), $htmlParams)
+                                                                    ->label('<span class="is__form__label--title">' . $courseGroup['name'] . ' - Maximum Subjects ' . $courseGroup['maxLimit'] . '</span>');
+                                                            ?>
+                                                        </div>
+                                                        <?php
+                                                    }
+                                                }
+                                            }
+                                            ?>
+                                        </div>
+                                    <?php } ?>
+                                </div>	 
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="is__accordion__paging white--bg">
+                        <?= Html::a('Previous', ['basic-detail'], ['class' => 'is__accordion__paging--prev', 'name' => 'button']) ?>
+                        <?= Html::submitButton('Next', ['class' => 'is__accordion__paging--next active', 'name' => 'button']) ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<?php ActiveForm::end(); ?>

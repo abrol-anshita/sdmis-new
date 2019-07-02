@@ -266,7 +266,7 @@ class ExistingStudent extends BaseExistingStudent
         else {
             $message = '';
             if ($student['PREX'] == 'RW' || $student['TOT_RES'] == 'RW') {
-                $message .= 'Your result has been withhold. Please Contact your regional center. <br/>';
+                $message .= 'Your result has been withheld. Please Contact your regional center. <br/>';
             }
             if (!empty($student['PREX'])) {
                 $message .= 'You are not eligible for public examination <br/>';
@@ -310,7 +310,7 @@ class ExistingStudent extends BaseExistingStudent
             ];
         }
         $year = $student['YEAR'];
-        $validYear = $year + 3;
+        $validYear = $year + 5;
 
         if ($validYear >= date('Y')) {
             return [

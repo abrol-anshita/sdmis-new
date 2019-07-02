@@ -4,17 +4,27 @@ namespace common\models;
 
 use Yii;
 use common\models\base\CourseGroup as BaseCourseGroup;
+use common\models\caching\ModelCache;
 
 /**
  * Description of CourseGroup
  *
  * @author Azam
  */
-class CourseGroup extends BaseCourseGroup {
+class CourseGroup extends BaseCourseGroup
+{
 
     public $subject_code;
+    
+    const SECONDARY_PARENT_GROUP = 1;
+    const SR_SECONDARY_PARENT_GROUP = 10;
+    const SECONDARY_LANGUAGE_GROUP1 = 2;
+    const SECONDARY_LANGUAGE_GROUP2 = 3;
+    const SR_SECONDARY_LANGUAGE_GROUP1 = 11;
+    const SR_SECONDARY_LANGUAGE_GROUP2 = 12;
 
-    public function rules() {
+    public function rules()
+    {
         $baseRules = parent::rules();
         $myRules = [
             [['subject_code'], 'safe'],
@@ -26,7 +36,8 @@ class CourseGroup extends BaseCourseGroup {
     /**
      * @inheritdoc
      */
-    public function behaviors() {
+    public function behaviors()
+    {
         return [
             [
                 'class' => \yii\behaviors\TimestampBehavior::className(),
@@ -39,7 +50,8 @@ class CourseGroup extends BaseCourseGroup {
         ];
     }
 
-    public function afterSave($insert, $changedAttributes) {
+    public function afterSave($insert, $changedAttributes)
+    {
         if (!empty($this->subject_code)) {
             $prevSubjects = \common\models\CourseGroupSubject::findByCourseGroupId($this->id, [
                         'resultCount' => 'all',
@@ -60,13 +72,15 @@ class CourseGroup extends BaseCourseGroup {
         parent::afterSave($insert, $changedAttributes);
     }
 
-    private static function findByParams($params = []) {
+    private static function findByParams($params = [])
+    {
         $modelAQ = self::find();
         $tableName = self::tableName();
 
         if (isset($params['selectCols']) && !empty($params['selectCols'])) {
             $modelAQ->select($params['selectCols']);
-        } else {
+        }
+        else {
             $modelAQ->select($tableName . '.*');
         }
 
@@ -77,19 +91,26 @@ class CourseGroup extends BaseCourseGroup {
         if (isset($params['guid'])) {
             $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
         }
-
+        
+        if (isset($params['courseCode'])) {
+            $modelAQ->andWhere($tableName . '.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
+        }
+        
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
-    public static function findById($id, $params = []) {
+    public static function findById($id, $params = [])
+    {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
     }
 
-    public static function findByGuid($guid, $params = []) {
+    public static function findByGuid($guid, $params = [])
+    {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
 
-    public static function getParentCourseListDropdown() {
+    public static function getParentCourseListDropdown()
+    {
         $parentList = self::find()
                 ->select('course_group.*, course.name as courseName')
                 ->leftJoin('course', 'course.code = course_group.course_code')
@@ -104,10 +125,10 @@ class CourseGroup extends BaseCourseGroup {
 
         return $courseGroup;
     }
-    
+
     public static function getCourseGroupByCourse($courseCode = null)
     {
-        $courseGroupModel =  self::find()
+        $courseGroupModel = self::find()
                 ->select('course_group.id, course_group.name as course_group, course_group.max_limit, course_group.parent_id')
                 ->innerJoin('course_group_subject', 'course_group.id = course_group_subject.course_group_id')
                 ->innerJoin('subject', 'subject.code = course_group_subject.subject_code')
@@ -131,7 +152,28 @@ class CourseGroup extends BaseCourseGroup {
 //            unset($list[312]);
 //        }
         return $courseGroupModel;
-       
+    }
+
+    public static function getCourseGroupDropDown($courseCode = NULL, $params = [])
+    {
+        $queryParams = [
+            'resultCount' => ModelCache::RETURN_ALL,
+            'orderBy' => ['course_group.name' => SORT_ASC],
+        ];
+        if(!empty($courseCode)){
+            $queryParams['courseCode'] = $courseCode;
+        }
+        $list = [];
+        $courseGroupModels = self::findByParams($queryParams);
+        if(empty($courseGroupModels)){
+            return $list;
+        }
+        
+        foreach ($courseGroupModels as $key => $courseGroupModel) {
+            $list[$courseGroupModel['id']]['name'] = $courseGroupModel['name'];
+            $list[$courseGroupModel['id']]['maxLimit'] = $courseGroupModel['max_limit'];
+        }
+        return $list;
     }
 
 }

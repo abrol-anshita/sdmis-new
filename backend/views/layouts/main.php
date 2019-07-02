@@ -39,7 +39,9 @@ use yii\helpers\Html;
             <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/vendors/multiselect-bootstrap/dist/css/bootstrap-select.min.css" />
             <link type="text/css" rel="stylesheet" href="<?= Yii::$app->params['staticHttpPath'] ?>/dist/vendors/fancybox/dist/jquery.fancybox.min.css" />
             <link type="text/css" rel="stylesheet" href="<?= Yii::$app->params['staticHttpPath'] ?>/dist/vendors/codemirror/codemirror.css" />
-    
+            <link type="text/css" rel="stylesheet" href="<?= Yii::$app->params['staticHttpPath'] ?>/dist/vendors/multi-select-combo-Box/example/css/site.css" />
+            <link type="text/css" rel="stylesheet" href="<?= Yii::$app->params['staticHttpPath'] ?>/dist/vendors/cropper/dist/cropper.min.css" />
+          
     <?php endif; ?>
 
         <?php $this->head() ?>
@@ -72,6 +74,7 @@ use yii\helpers\Html;
             </div>
             <div class="loading__spinner-overlay" style="z-index:999 !important;"></div>
         </div>
+        <div class="modal modal__wrapper fade" id="cropImageModal" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true"></div>
         <?= $this->render('partials/_javascript.php') ?>
         <?= $this->render('partials/_notification-modal.php') ?>
         <?php $this->endBody() ?>

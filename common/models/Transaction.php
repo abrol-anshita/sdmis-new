@@ -15,6 +15,7 @@ class Transaction extends BaseTransaction
 {
     const TYPE_PAYU = 'PAYU';
     const TYPE_ICICI = 'ICICI';
+    const TYPE_CSC = 'CSC';
     
     const TYPE_STATUS_PAID = 'PAID';
     const TYPE_STATUS_FAILED = 'FAILED';
@@ -115,7 +116,11 @@ class Transaction extends BaseTransaction
         }
         
         if (isset($params['payStatus'])) {
-            $modelAQ->andWhere($tableName . '.status =:payStatus', [':payStatus' => $params['payStatus']]);
+            if(is_array($params['payStatus'])){
+                $modelAQ->andWhere(['in', $tableName . '.status', $params['payStatus']]);
+            }else{
+                $modelAQ->andWhere($tableName . '.status =:payStatus', [':payStatus' => $params['payStatus']]);
+            }
         }
         
         if (isset($params['inIds'])) {
@@ -147,11 +152,11 @@ class Transaction extends BaseTransaction
         }
 
         if (isset($params['fromDate'])) {
-            $modelAQ->andWhere(['>=', $tableName.'.created_on', strtotime($params['fromDate'])]);
+            $modelAQ->andWhere(['>=', $tableName.'.created_on', strtotime(date('Y-m-d H:i:s', strtotime($params['fromDate'])))]);
         }
 
         if (isset($params['toDate'])) {
-            $modelAQ->andWhere(['<=', $tableName.'.created_on', strtotime($params['toDate'])]);
+            $modelAQ->andWhere(['<=', $tableName.'.created_on', strtotime(date('Y-m-d 23:59:59', strtotime($params['toDate'])))]);
         }
         
         if (isset($params['lessCreatedOn'])) {
@@ -241,7 +246,10 @@ class Transaction extends BaseTransaction
     
     public static function getTransactionsById($transactionId)
     {
-        $data = self::find()->where(['id' => $transactionId, 'status' => self::TYPE_STATUS_PAID])->asArray()->one();
+        $data = self::findById($transactionId, [
+            'selectCols' => ['transaction.*', 'student_fee.*'],
+            'joinStudentFee' => 'leftJoin'
+        ]);
         if(empty($data)){
             throw new \components\exceptions\AppException('No paid data found !!');
         }
@@ -300,13 +308,19 @@ class Transaction extends BaseTransaction
     {
         $queryParams = [
             'selectCols' => ['transaction.*', 'student_fee.module'],
-            'payStatus' => self::TYPE_STATUS_PAID,
+            'payStatus' => [self::TYPE_STATUS_PAID, self::TYPE_STATUS_FAILED],
             'joinStudentFee' => 'leftJoin',
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ];
-        
+        if(!empty($params['paidOnly']) && $params['paidOnly'] == true){
+            $queryParams['payStatus'] = self::TYPE_STATUS_PAID;
+        }
         $transactionData = self::findByStudentId($studentId, \yii\helpers\ArrayHelper::merge($queryParams, $params));
         foreach ($transactionData as $key => $value) {
+            $studentFeeModel = StudentFee::findById($value['student_fees_id']);
+            if(!empty($studentFeeModel)){
+                $transactionData[$key]['module'] = $studentFeeModel['module'];
+            }
             $responseMode = json_decode($value['response'], true);
             if (!empty($responseMode['mode'])) {
                 $transactionData[$key]['payment_mode'] = self::getPaymentModeName($responseMode['mode']);
@@ -343,6 +357,60 @@ class Transaction extends BaseTransaction
         return $transactionData;
     }
     
+//    public function createSchedulerJob($paymentGateway)
+//    {
+//        try {
+//            $params = [
+//                'selectCols' => 'transaction.id',
+//                'isProcessed' => self::IS_NOT_PROCESS,
+//                'inPayStatus' => [
+//                    self::TYPE_STATUS_FOR_CREATED,
+//                    self::TYPE_STATUS_PENDING,
+//                    self::TYPE_STATUS_FAILED,
+//                    self::TYPE_STATUS_FOR_APPROVAL
+//                ],
+//                'type' => $paymentGateway,
+//                'joinStudentFee' => 'innerJoin',
+//                'inModule' => [
+//                    StudentFee::MODULE_REGISTRATION,
+//                    StudentFee::MODULE_SHORT_FEE,
+//                    StudentFee::MODULE_RE_APPEAR,
+//                    StudentFee::MODULE_EXAM_FEE,
+//                    StudentFee::MODULE_RECHECK_FEE
+//                ],
+//                'limit' => self::LIMIT,
+//                'orderBy' => [
+//                    'id' => SORT_DESC
+//                ],
+//                'lessCreatedOn' => (time()- 1800),
+//                'resultCount' => caching\ModelCache::RETURN_ALL
+//            ];
+//
+//            $transactionModel = self::findByParams($params);
+//            if ($transactionModel == NULL) {
+//                return FALSE;
+//            }
+//
+//            $transactionData = ArrayHelper::getColumn($transactionModel, 'id');
+//            
+//            $transactionArr = array_chunk($transactionData, 200);
+//            if (!empty($transactionArr)) {
+//                foreach ($transactionArr as $transaction) {
+//                    $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob(['transactionData' => $transaction, 'paymentApi' => $paymentGateway]);
+//
+//                    Transaction::updateAll([
+//                        'is_processed' => self::IS_READY_TO_PROCESS,
+//                        'beanstalk_job_id' => $beanstalkJobId], 'id IN(' . implode(',', $transaction) . ')');
+//                }
+//            }
+//        }
+//        catch (\Exception $ex) {
+//            \Yii::error('Transaction Scheduler Job Error - ' . $ex->getMessage());
+//        }
+//        return TRUE;
+//    }
+    
+    
     public function createSchedulerJob($paymentGateway)
     {
         try {
@@ -368,7 +436,7 @@ class Transaction extends BaseTransaction
                 'orderBy' => [
                     'id' => SORT_DESC
                 ],
-                'lessCreatedOn' => (time()- 1800),
+                'lessCreatedOn' => (time() - 1800),
                 'resultCount' => caching\ModelCache::RETURN_ALL
             ];
 
@@ -377,12 +445,14 @@ class Transaction extends BaseTransaction
                 return FALSE;
             }
 
-            $transactionData = ArrayHelper::getColumn($transactionModel, 'id');
-            $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob(['transactionData' => $transactionData, 'paymentApi' => $paymentGateway]);
+            foreach ($transactionModel as $transaction) {
 
-            Transaction::updateAll([
-                'is_processed' => self::IS_READY_TO_PROCESS,
-                'beanstalk_job_id' => $beanstalkJobId], 'id IN(' . implode(',', $transactionData) . ')');
+                $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob(['transactionData' => $transaction['id'], 'paymentApi' => $paymentGateway]);
+                Transaction::updateAll([
+                    'is_processed' => self::IS_READY_TO_PROCESS,
+                    'beanstalk_job_id' => $beanstalkJobId
+                ], 'id=:id', [':id' => $transaction['id']]);
+            }
         }
         catch (\Exception $ex) {
             \Yii::error('Transaction Scheduler Job Error - ' . $ex->getMessage());
@@ -401,7 +471,8 @@ class Transaction extends BaseTransaction
         }
         catch (\Exception $ex) {
             $this->schedulerJobError = 'Transaction Error - ' . $ex->getMessage();
-            Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id IN(' . implode(',', $transactionIds) . ')');
+           // Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id IN(' . implode(',', $transactionIds) . ')');
+            Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED],'id=:id', [':id' => $transactionIds]);
             return FALSE;
         }
 
@@ -422,7 +493,8 @@ class Transaction extends BaseTransaction
                     'selectCols' => [
                         'transaction.id', 'transaction.transaction_id'
                     ],
-                    'inIds' => $transactionIds,
+                    //'inIds' => $transactionIds,
+                    'id' => $transactionIds,
                     'resultCount' => caching\ModelCache::RETURN_ALL
         ]);
 
@@ -547,7 +619,16 @@ class Transaction extends BaseTransaction
                 }
             }
         }
-        
+        elseif ($studentFeeModel->module == StudentFee::MODULE_E_SERVICES) {
+            $transactionModel = Transaction::findById($transactionId);
+            if ($transactionModel !== NULL) {
+                \common\models\StudentEservice::processAfterEServicePayment([
+                    'studentId' => $transactionModel['student_id'],
+                    'studentFeeId' => $transactionModel['student_fees_id']
+                ]);
+            }
+        }
+
         return TRUE;
     }
     

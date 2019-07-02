@@ -4,6 +4,7 @@ $prevSubjectParams = [
     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
 ];
 $studentPrevSubjects = \common\models\StudentPreviousSubject::findByStudentId($model->id, $prevSubjectParams);
+$tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
 ?>
 
 <?php if(!empty($studentPrevSubjects)):?>
@@ -15,8 +16,9 @@ $studentPrevSubjects = \common\models\StudentPreviousSubject::findByStudentId($m
                 <tr>
                     <th>#</th>
                     <th>Subject</th>
-                    <th>Toc</th>
-                    <th class="text-right">Thory Marks</th>
+                    <th>TOC</th>
+                     <th>TOC Status</th>
+                    <th class="text-right">Theory Marks</th>
                     <th class="text-right">Practical Marks</th>
                     <th class="text-right">Total</th>
                 </tr>
@@ -31,6 +33,7 @@ $studentPrevSubjects = \common\models\StudentPreviousSubject::findByStudentId($m
                             <td><?= $i ?></td>
                             <td><?= isset($subject->subjectCode->name) ? $subject->subjectCode->name : $subject->subject_name ?>-<?= $subject->subject_code ?></td>
                             <td><?= $subject->is_transfer_of_credit ? 'YES' : 'NO' ?></td>
+                            <td><?= $subject->is_transfer_of_credit ? $tocStatusList[$subject->transfer_of_credit_status] : '-'; ?></td>
                             <td class="text-right"><?= $subject->transfer_of_credit_thory_mark ?></td>
                             <td class="text-right"><?= $subject->transfer_of_credit_practical_mark ?></td>
                             <td class="text-right"><?= $subject->transfer_of_credit_practical_mark +  $subject->transfer_of_credit_thory_mark?></td>
@@ -41,7 +44,7 @@ $studentPrevSubjects = \common\models\StudentPreviousSubject::findByStudentId($m
                     ?>
                 <?php else: ?> 
                     <tr>
-                        <td colspan="4">No previous subject(s) Found.</td>
+                        <td colspan="4">No previous subject(s) found.</td>
                     </tr>
                 <?php endif; ?>
 

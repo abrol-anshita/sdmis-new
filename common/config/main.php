@@ -6,13 +6,14 @@ $params = array_merge(
 return [
     'vendorPath' => dirname(dirname(__DIR__)) . '/vendor',
     'timeZone' => 'Asia/Kolkata',
+    'on beforeRequest' => function ($event) {
+        if (\Yii::$app->maintenance->enable) {
+          \Yii::$app->catchAll = [
+                'maintenance/index',
+            ];  
+        }     
+    },
     'components' => [
-        'cache' => [
-            'class' => 'yii\redis\Connection',
-             'hostname' => 'localhost',
-                'port' => 6379,
-                'database' => 0,
-        ],
         'student' => [
             'class' => 'yii\web\User',
             'identityClass' => 'common\models\Student',
@@ -93,10 +94,24 @@ return [
             'class' => 'components\EmailComponent',
         ],
         'amazons3' => [
-            'class' => 'components\AmazonS3'
+            'class' => 'components\AmazonS3',
+            'key' => '',
+            'secret' => '',
+            'bucket' => '',
+            'region' => ''
         ],
         'amazonSqs' => [
             'class' => 'components\amazon\AmazonSqs'
+        ],
+        'amazonImage' => [
+            'class' => 'common\components\AmazonRekognition'
+        ],
+        'maintenance' => [
+            'class' => 'components\Maintenance'
+        ],
+        'sms' => [
+            'class' => 'components\Sms',
+            'type' => components\Sms::API_EZYSMS
         ],
         'qrcode' => [
             'class' => '\Da\QrCode\Component\QrCodeComponent'

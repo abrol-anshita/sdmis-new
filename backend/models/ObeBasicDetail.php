@@ -1,0 +1,74 @@
+<?php
+
+namespace backend\models;
+
+/**
+ * Description of ObeBasicDetail
+ *
+ * @author Nitish Mallick
+ */
+class ObeBasicDetail extends \yii\base\Model
+{
+    public $guid;
+    public $academic_year_code;
+    public $level;
+    public $name;
+    public $father_name;
+    public $mother_name;
+    public $date_of_birth;
+    public $gender;
+    public $guardian_name;
+    public $aadhaar_number;
+    public $social_class_id;
+    public $religion_id;
+    public $previous_qualification;
+    
+    /**
+     * @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [['guid', 'name', 'father_name', 'mother_name', 'date_of_birth', 'gender', 'social_class_id', 'level'], 'required'],
+            [['name', 'father_name', 'mother_name', 'guardian_name', 'date_of_birth', 'gender', 'level'], 'string'],
+            [['social_class_id', 'academic_year_code', 'religion_id', 'previous_qualification'], 'integer'],
+            [['name'], 'compare', 'compareAttribute' => 'father_name', 'operator' => '!=', 'message' => 'Name should not exactly match with Father\'s Name.'],
+            [['name'], 'compare', 'compareAttribute' => 'mother_name', 'operator' => '!=', 'message' => 'Name should not exactly match with Mother\'s Name.'],
+            [['name'], 'compare', 'compareAttribute' => 'guardian_name', 'operator' => '!=', 'message' => 'Name should not exactly match with Guardian\'s Name.'],
+            [['father_name'], 'compare', 'compareAttribute' => 'mother_name', 'operator' => '!=', 'message' => 'Father\'s name should not exactly match with Mother\'s Name.'],
+        ];
+    }
+
+    public function save()
+    {
+        $transaction = \Yii::$app->db->beginTransaction();
+        try {
+            $model = \common\models\Student::findByGuid($this->guid, [
+                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+
+            if ($model === NULL) {
+                throw new \components\exceptions\AppException("Oops! You are trying to access this student doesn't exist or deleted.");
+            }
+
+            $model->attributes = $this->attributes;
+            $model->date_of_birth = date('Y-m-d', strtotime($this->date_of_birth));
+
+            $attributes = $this->getAttributes();
+            unset($attributes['guid']);
+            $updateAttrs = array_keys($attributes);
+            if (!$model->save(TRUE, $updateAttrs)) {
+                return FALSE;
+            }
+
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw $ex;
+        }
+
+        return TRUE;
+    }
+
+}

@@ -16,6 +16,8 @@ class CorrectionForm extends Model
     public $new_details;
     public $supporting_document;
     public $is_name_correction;
+    public $mobile_no;
+    public $mobile_verified;
     /**
      * @var \common\models\User
      */
@@ -33,6 +35,7 @@ class CorrectionForm extends Model
                 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
             ['new_details', 'validateCorrection'],
             ['new_details', 'match', 'pattern' => '/^[^-\s][a-zA-Z_\s-]+$/', 'message' => 'Not a Valid Name'],
+            [['mobile_no'], 'required'],
 
         ];
     }

@@ -39,9 +39,30 @@ class ListType extends BaseListType
     const GENERAL_CATEGORY = 1;
     const OBC_CATEGORY = 4;
     const DISABILITY_NOT_APPLICABLE = 33;
+    const DISADVANTAGE_GROUP_NOT_APPLICABLE = 26;
     const PREV_QUAL_X = 132;
     const PREV_QUAL_XII = 134;
     const PREV_QUAL_MORE_XII = 135;
+    const PREV_QUAL_XI = 133;
+    
+    const DISABILITY_VISUAL_IMPAIRMENT = 34;
+    const DISABILITY_MULTIPLE_DISABILITIES = 39;
+    const DISABIITY_CEREBRAL_PALSY = 40;
+    const DISABILITY_AUTISM = 42;
+    const DISABILITY_MENTALLY_RETARDATION = 37;
+    
+    const RESULT_SUBJECT_PASS = 'SUB_PASS';
+    const RESULT_SUBJECT_FAIL = 'SUB_FAIL';
+    const RESULT_SUBJECT_ABSENT = 'SUB_ABSENT';
+    
+    const RESULT_PREV_PASSED = 'RES_PREV_PASSED';
+    const RESULT_PENALTY_TAG = 'RES_PENALTY_TAG';
+    
+    const FINAL_RESULT_PASS = 'RES_PASS';
+    const FINAL_RESULT_FAIL = 'RES_FAIL';
+    const FINAL_RESULT_RW_RL = 'RES_RW_RL';
+    const FINAL_RESULT_PASSED_APPREARED = 'RES_PASSED_APPEARED';
+    const FINAL_RESULT_ADD_EXAM = 'RES_ADDITIONAL_EXAM';
 
     /**
      * @inheritdoc
@@ -83,6 +104,10 @@ class ListType extends BaseListType
         if (isset($params['type'])) {
             $modelAQ->andWhere('list_type.type =:type', [':type' => $params['type']]);
         }
+        
+        if (isset($params['inType'])) {
+            $modelAQ->andWhere(['IN', 'list_type.type', $params['inType']]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -99,7 +124,12 @@ class ListType extends BaseListType
 
     public static function findByListType($type, $params = [])
     {
-        return self::findByParams(\yii\helpers\ArrayHelper::merge(['type' => $type], $params));
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['type' => $type, 'resultCount' => caching\ModelCache::RETURN_ALL], $params));
+    }
+    
+    public static function findByMultiListType($type, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['inType' => $type], $params));
     }
     
     public static function getTypeList()
@@ -137,6 +167,7 @@ class ListType extends BaseListType
             'type' => $type,
             'forceCache' => TRUE,
             'resultCount' => caching\ModelCache::RETURN_ALL,
+            'orderBy' => ['list_type.display_order' => SORT_ASC]
         ];
         $listModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         $list = \yii\helpers\ArrayHelper::map($listModel, 'id', 'name');
@@ -146,7 +177,6 @@ class ListType extends BaseListType
                 unset($list[133]);
                 unset($list[134]);
             }
-            krsort($list);
         }
         return $list;
     }
@@ -207,4 +237,39 @@ class ListType extends BaseListType
        
         return $list;
     }
+    
+    public static function getResultType()
+    {
+        return [
+            self::RESULT_SUBJECT_PASS,
+            self::RESULT_SUBJECT_FAIL,
+            self::RESULT_SUBJECT_ABSENT,
+            self::RESULT_PREV_PASSED,
+            self::RESULT_PENALTY_TAG,
+            self::FINAL_RESULT_PASS,
+            self::FINAL_RESULT_FAIL,
+            self::FINAL_RESULT_RW_RL,
+            self::FINAL_RESULT_PASSED_APPREARED,
+            self::FINAL_RESULT_ADD_EXAM,
+        ];
+    }
+    
+    public static function getResultTypeDropdown($key = null)
+    {
+        $list =  [
+            self::RESULT_SUBJECT_PASS => 'Subject Pass',
+            self::RESULT_SUBJECT_FAIL => 'Subject Fail',
+            self::RESULT_SUBJECT_ABSENT => 'Subject Absent',
+            self::RESULT_PREV_PASSED => 'Prev Passed Subject',
+            self::RESULT_PENALTY_TAG => 'Penalty Tag',
+            self::FINAL_RESULT_PASS => 'Final Result Passed',
+            self::FINAL_RESULT_FAIL => 'Final Result Failed',
+            self::FINAL_RESULT_RW_RL => 'Final Result RW/RL',
+            self::FINAL_RESULT_PASSED_APPREARED => 'Final Result Passed But Appreared',
+            self::FINAL_RESULT_ADD_EXAM => 'Final Result Additional Exam',
+        ];
+        
+        return isset($list[$key]) ? $list[$key] : $list;
+    }
+
 }

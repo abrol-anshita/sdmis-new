@@ -14,28 +14,34 @@ use common\models\BlockDate;
 use common\models\StudentFee;
 use common\models\StudentExamSubject;
 use common\models\ExamBlockDate;
+use common\models\StudentSubject;
+use common\models\StudentAddress;
+use common\models\Course;
 
 /**
  * Description of RegistrationController
  *
  * @author Pawan Kumar
  */
-class RegistrationController extends AppController {
+class RegistrationController extends AppController
+{
 
     private $studentId = 0;
     private $_studentModel = NULL;
 
     use \frontend\controllers\traits\EserviceTrait;
-    public function behaviors() {
+
+    public function behaviors()
+    {
         $controllerBehaviors = [
             'ajax' => [
                 'class' => \components\filters\AjaxFilter::className(),
                 'only' => [
-                            'check-existing-student','get-district', 'get-district-for-calendar', 'send-otp', 'validate-otp', 're-send-otp', 
-                            'get-board-detail', 'get-state', 'get-pincode', 'get-exam-center', 'submit-study-center', 
-                            'remove-study-center', 'check-study-center-status', 'check-student-data', 'check-subject',
-                            'get-nepia-study-center', 'submit-subject-confirm-date', 'get-exam-center-calendar'
-                            ]
+                    'check-existing-student', 'get-district', 'get-district-for-calendar', 'send-otp', 'validate-otp', 're-send-otp', 'get-guidlines',
+                    'get-board-detail', 'get-state', 'get-pincode', 'get-exam-center', 'submit-study-center',
+                    'remove-study-center', 'check-study-center-status', 'check-student-data', 'check-subject',
+                    'get-nepia-study-center', 'submit-subject-confirm-date', 'get-exam-center-calendar'
+                ]
             ],
             'access' => [
                 'class' => \components\behaviors\AccessControl::className(),
@@ -62,26 +68,29 @@ class RegistrationController extends AppController {
     public function beforeAction($action)
     {
         $parentAction = parent::beforeAction($action);
-        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 1 && !in_array($action->id, ['review', 'hall-ticket', 'id-card', 'document-upload', 'short-fee', 'home', 'locate-study-center',
-                    'check-admission-status', 'resolve', 'exam-dates', 'book-exam-date', 'get-state', 'get-district', 'get-district-for-calendar', 'get-exam-center', 'submit-subject-confirm-date', 'get-exam-center-calendar', 'exam-center-seats'])) {
-            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }
         if (!Yii::$app->student->isGuest) {
             $this->studentId = Yii::$app->student->identity->id;
             $this->_studentModel = Yii::$app->student->identity;
         }
+        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == Student::PAY_STATUS_PAID && $this->_studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES && in_array($action->id, ['basic-detail'])) {
+            return $this->redirect(['/registration/exam-dates']);
+        }
+        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == Student::PAY_STATUS_PAID && !in_array($action->id, ['basic-detail', 'review', 'hall-ticket', 'id-card', 'document-upload', 'short-fee', 'home', 'locate-study-center',
+                    'check-admission-status', 'resolve', 'exam-dates', 'book-exam-date', 'get-state', 'get-district', 'get-district-for-calendar', 'get-exam-center', 'submit-subject-confirm-date', 'get-exam-center-calendar', 'exam-center-seats', 'get-pincode', 'get-guidlines'])) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
+
 //        if($action->id !== 'home') {
 //            return $this->redirect(\yii\helpers\Url::toRoute(['registration/home']));
 //        }
         return $parentAction;
     }
 
-    public function actionHome() 
+    public function actionHome()
     {
         Yii::$app->session->remove('stream_code');
         Yii::$app->session->remove('block_code');
-        Yii::$app->session->remove('is_nepia');
-        Yii::$app->session->remove('is_jail');
+        Yii::$app->session->remove('is_special_category');
         if (Yii::$app->request->post()) {
             $data = Yii::$app->request->post();
             if (!empty($data['stream'])) {
@@ -90,19 +99,25 @@ class RegistrationController extends AppController {
             if (!empty($data['block'])) {
                 Yii::$app->session->set('block_code', $data['block']);
             }
-            if (!empty($data['is_nepia'])) {
-                Yii::$app->session->set('is_nepia', $data['is_nepia']);
-            }
-            if (!empty($data['is_jail'])) {
-                Yii::$app->session->set('is_jail', $data['is_jail']);
+            if (!empty($data['is_special_category'])) {
+                Yii::$app->session->set('is_special_category', $data['is_special_category']);
             }
             return $this->redirect(['index']);
         }
         return $this->render('home');
     }
 
-    public function actionIndex() 
+    public function actionIndex()
     {
+        if (!empty(Yii::$app->request->get('stream_code'))) {
+            Yii::$app->session->set('stream_code', Yii::$app->request->get('stream_code'));
+        }
+        if (!empty(Yii::$app->request->get('block_code'))) {
+            Yii::$app->session->set('block_code', Yii::$app->request->get('block_code'));
+        }
+        if (!empty(Yii::$app->request->get('is_special_category'))) {
+            Yii::$app->session->set('is_special_category', Yii::$app->request->get('is_special_category'));
+        }
         if (empty(Yii::$app->session->get('stream_code')) || empty(Yii::$app->session->get('block_code'))) {
             return $this->redirect(['home']);
         }
@@ -113,11 +128,8 @@ class RegistrationController extends AppController {
         }
         $model->stream_code = Yii::$app->session->get('stream_code');
         $model->block_code = Yii::$app->session->get('block_code');
-        if(Yii::$app->session->has('is_nepia') && !empty(Yii::$app->session->get('is_nepia'))){
-            $model->is_nepia = Yii::$app->session->get('is_nepia');
-        }
-        if(Yii::$app->session->has('is_jail') && !empty(Yii::$app->session->get('is_jail'))){
-            $model->is_jail = Yii::$app->session->get('is_jail');
+        if (Yii::$app->session->has('is_special_category') && !empty(Yii::$app->session->get('is_special_category'))) {
+            $model->is_special_category = Yii::$app->session->get('is_special_category');
         }
         $model->block_code = Yii::$app->session->get('block_code');
         $model->scenario = RegistrationForm::SCENARIO_FIRST_STEP;
@@ -129,26 +141,26 @@ class RegistrationController extends AppController {
                     $model->existing_learner = 0;
                     $model->enrolment_no = NULL;
                 }
-                if (Yii::$app->session->get('is_nepia') != 1) {
+                if (Yii::$app->session->get('is_special_category') != Student::SPECIAL_CATEGORY_NEPIA) {
                     $model->command_id = NULL;
                 }
 
                 if (Yii::$app->session->get('stream_code') == Stream::STREAM_3CODE && $model->course_code == \common\models\Course::SENIOR_SECONDARY) {
                     Yii::$app->session->set('stream_code', Stream::STREAM_4CODE);
-                } else if (Yii::$app->session->get('stream_code') == Stream::STREAM_4CODE && $model->course_code == \common\models\Course::SECONDARY) {
+                }
+                else if (Yii::$app->session->get('stream_code') == Stream::STREAM_4CODE && $model->course_code == \common\models\Course::SECONDARY) {
                     Yii::$app->session->set('stream_code', Stream::STREAM_3CODE);
                 }
-                
-                if(Yii::$app->session->get('stream_code') >= Stream::STREAM_3CODE){
-                    
+
+                if (Yii::$app->session->get('stream_code') >= Stream::STREAM_3CODE) {
+
                     $blockCode = \common\models\Block::getActiveBlock(Yii::$app->session->get('stream_code'));
-                    if(empty($blockCode)){
+                    if (empty($blockCode)) {
                         throw new \components\exceptions\AppException('Block Date data not found !!');
                     }
                     Yii::$app->session->set('block_code', $blockCode);
-                    
                 }
-                    
+
                 Yii::$app->session->set('state_code', $model->state_code);
                 Yii::$app->session->set('identity_type', $model->identity_type);
                 Yii::$app->session->set('identity_no', $model->identity_no);
@@ -156,8 +168,7 @@ class RegistrationController extends AppController {
                 Yii::$app->session->set('existing_learner', $model->existing_learner);
                 Yii::$app->session->set('enrolment_no', $model->enrolment_no);
                 Yii::$app->session->set('filled_state', 1);
-                Yii::$app->session->set('is_jail', $model->is_jail);
-                Yii::$app->session->set('is_nepia', $model->is_nepia);
+                Yii::$app->session->set('is_special_category', $model->is_special_category);
                 Yii::$app->session->set('command_id', $model->command_id);
                 Yii::$app->session->set('other_identity_name', $model->other_identity_name);
                 return $this->redirect(['basic-detail']);
@@ -167,7 +178,7 @@ class RegistrationController extends AppController {
         return $this->render('index', ['model' => $model]);
     }
 
-    public function actionBasicDetail() 
+    public function actionBasicDetail()
     {
         if (Yii::$app->student->isGuest && empty(Yii::$app->session->get('stream_code'))) {
             return $this->redirect(['home']);
@@ -175,11 +186,16 @@ class RegistrationController extends AppController {
         if (Yii::$app->student->isGuest && empty(Yii::$app->session->get('course_code')) || Yii::$app->student->isGuest && empty(Yii::$app->session->get('state_code'))) {
             return $this->redirect(['index']);
         }
+        if (!Yii::$app->student->isGuest && $this->_studentModel->pay_status == Student::PAY_STATUS_PAID && !Student::isAppliedForChange($this->_studentModel->id)) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
+
         $model = new \frontend\models\RegistrationForm;
         if (!empty($this->_studentModel->guid)) {
             $model->loadBasicDetails();
             $model->loadAddressDetails($this->studentId);
-        } else {
+        }
+        else {
             $model->permanent_state = Yii::$app->session->get('state_code');
             $model->stream_code = Yii::$app->session->get('stream_code');
             $model->block_code = Yii::$app->session->get('block_code');
@@ -189,52 +205,53 @@ class RegistrationController extends AppController {
             $model->course_code = Yii::$app->session->get('course_code');
             $model->existing_learner = Yii::$app->session->get('existing_learner');
             $model->enrolment_no = Yii::$app->session->get('enrolment_no');
-            $model->is_jail = Yii::$app->session->get('is_jail');
-            $model->is_nepia = Yii::$app->session->get('is_nepia');
+            $model->is_special_category = Yii::$app->session->get('is_special_category');
             $model->command_id = Yii::$app->session->get('command_id');
             $model->other_identity_name = Yii::$app->session->get('other_identity_name');
-            if($model->is_nepia == 1){
+            $model->academic_year = \common\models\AcademicYear::getActiveAcademicYearCode($model->stream_code);
+            if ($model->is_special_category == Student::SPECIAL_CATEGORY_NEPIA || $model->is_special_category == Student::SPECIAL_CATEGORY_JAIL) {
                 $model->email_verified = 1;
                 $model->mobile_verified = 1;
+                $model->ex_serviceman = 0;
             }
-            
-            if($model->is_jail == 1){
-                $model->email_verified = 1;
-                $model->mobile_verified = 1;
-            }
-            
-            if($model->existing_learner == 1){
+
+            if ($model->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
                 $model->loadExistingData();
             }
         }
-        if($model->existing_learner == 1){
+        if ($model->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
             $model->scenario = RegistrationForm::SCENARIO_EXISTING_LEARNER;
-        } else {
+        }
+        else {
             $model->scenario = RegistrationForm::SCENARIO_SECOND_STEP;
         }
-        
+        $model->form_step = !Yii::$app->student->isGuest ? $this->_studentModel->form_step : 0;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             if ($model->validate() && $model->validateBasicDetail()) {
                 $model->postBasicDetails();
-                if($model->existing_learner == Student::IS_EXISTING_LEARNER_YES){
+                if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == Student::PAY_STATUS_PAID && Student::isAppliedForChange(Yii::$app->student->identity->id)) {
+                    return $this->redirect(['review']);
+                }
+                if ($model->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
                     return $this->redirect(['exam-center']);
                 }
                 return $this->redirect(['optional-detail']);
             }
-            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
         }
         return $this->render('_basic-detail', ['model' => $model, 'courseCode' => Yii::$app->session->get('course_code')]);
     }
 
-    public function actionOptionalDetail() {
+    public function actionOptionalDetail()
+    {
         if ($this->_studentModel->form_step < 1) {
             return $this->redirect(['basic-detail']);
         }
         if ($this->_studentModel->existing_learner == 1) {
             return $this->redirect(['basic-detail']);
         }
-        
+
         $StudentGuid = $this->_studentModel->guid;
         if (empty($StudentGuid)) {
             return $this->redirect(['/auth/login']);
@@ -256,7 +273,8 @@ class RegistrationController extends AppController {
         return $this->render('_optional-detail', ['model' => $model]);
     }
 
-    public function actionSubject() {
+    public function actionSubject()
+    {
         if ($this->_studentModel->form_step < 2) {
             return $this->redirect(['optional-detail']);
         }
@@ -268,17 +286,18 @@ class RegistrationController extends AppController {
         if (!empty($StudentGuid)) {
             $model->loadSubjectDetail($StudentGuid);
         }
-        if(in_array($this->_studentModel->stream_code, [Stream::STREAM_2CODE, Stream::STREAM_3CODE, Stream::STREAM_4CODE])){
+        if (in_array($this->_studentModel->stream_code, [Stream::STREAM_2CODE, Stream::STREAM_3CODE, Stream::STREAM_4CODE])) {
             $model->not_stream_one = 1;
-        }else{
-           $model->not_stream_one = 0; 
+        }
+        else {
+            $model->not_stream_one = 0;
         }
         $model->scenario = RegistrationForm::SCENARIO_FOURTH_STEP;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             $model->previous_marksheet = UploadedFile::getInstance($model, 'previous_marksheet');
-            if ($model->validate() && $model->validateSubject()) {
-                $model->postSubjectDetail();
+            if ($model->validate() && $model->validateSubject($this->_studentModel)) {
+                $model->postSubjectDetail($this->studentId);
                 return $this->redirect(['resolve']);
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
@@ -286,17 +305,23 @@ class RegistrationController extends AppController {
         return $this->render('_subject', ['model' => $model]);
     }
 
-    public function actionResolve() {
+    public function actionResolve()
+    {
         if ($this->_studentModel->stream_code >= 3) {
             return $this->redirect(['exam-center']);
-        } else {
+        }
+        else {
             return $this->redirect(['study-center']);
         }
     }
 
-    public function actionExamCenter() {
-        if ($this->_studentModel->stream_code < 3) {
+    public function actionExamCenter()
+    {
+        if (!Student::isOndemandEligible($this->studentId)) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
+        }
+        if (!Student::isEligibleForExam(Yii::$app->student->identity->id)) {
+            throw new \components\exceptions\AppException('You are not eligible for On Demand Examination !!');
         }
         if ($this->_studentModel->form_step < 3) {
             return $this->redirect(['subject']);
@@ -321,7 +346,8 @@ class RegistrationController extends AppController {
         return $this->render('_exam-center', ['model' => $model]);
     }
 
-    public function actionStudyCenter() {
+    public function actionStudyCenter()
+    {
         if ($this->_studentModel->stream_code > 2) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
@@ -330,16 +356,20 @@ class RegistrationController extends AppController {
         }
 
         $model = new \frontend\models\RegistrationForm;
-        $model->loadStudyCenter();
+        $studentAddress = StudentAddress::getStudentAddress($this->studentId);
+        if (empty($studentAddress)) {
+            return $this->redirect(['basic-detail']);
+        }
+        $model->loadStudyCenter($this->studentId);
         $model->scenario = RegistrationForm::SCENARIO_SIXTH_STEP;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
-            if($this->_studentModel->is_nepia == 1){
+            if ($this->_studentModel->is_special_category == Student::SPECIAL_CATEGORY_NEPIA) {
                 $model->loadNepiaData();
             }
             if ($model->validate()) {
                 $model->postStudyCenter();
-                if($this->_studentModel->is_nepia != 1){
+                if ($this->_studentModel->is_special_category != Student::SPECIAL_CATEGORY_NEPIA) {
                     \common\models\StudentStudyCenter::checkStudyCenterData();
                 }
                 return $this->redirect(['document-upload']);
@@ -348,17 +378,17 @@ class RegistrationController extends AppController {
         }
         return $this->render('_study-center', ['model' => $model]);
     }
-    
+
     public function actionDocumentUpload()
     {
         if ($this->_studentModel->form_step < 4) {
             return $this->redirect(['resolve']);
         }
-        
+
         if ($this->_studentModel->existing_learner == 1) {
             return $this->redirect(['exam-center']);
         }
-        
+
         $model = new \frontend\models\RegistrationForm;
         $model->loadUploads();
         $model->scenario = \frontend\models\RegistrationForm::SCENARIO_DOCUMENT_UPLOAD;
@@ -367,9 +397,15 @@ class RegistrationController extends AppController {
         $docStatus = \common\models\StudentDocument::getDocumentStatus($this->studentId);
 //        print"<pre>";var_dump($docStatus);die;
         $documentComments = \common\models\StudentDocument::getStudentDocumentComment($this->studentId);
+        if ($this->_studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI) {
+            $model->isPrevMarksheetUpload = 1;
+        }
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             $model->loadUploads();
+            if ($this->_studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI) {
+                $model->isPrevMarksheetUpload = 1;
+            }
             $model->category_certificate = UploadedFile::getInstance($model, 'category_certificate');
             $model->disability_certificate = UploadedFile::getInstance($model, 'disability_certificate');
             $model->ex_serviceman_certificate = UploadedFile::getInstance($model, 'ex_serviceman_certificate');
@@ -382,7 +418,7 @@ class RegistrationController extends AppController {
             $model->other_certificate = UploadedFile::getInstance($model, 'other_certificate');
             $model->x_certificate = UploadedFile::getInstance($model, 'x_certificate');
             $model->previous_marksheet = UploadedFile::getInstance($model, 'previous_marksheet');
-            
+
             if ($model->validate() && $model->validateUploads() && $model->UploadFiles()) {
                 $model->postDocumentUpload();
                 return $this->redirect(['review']);
@@ -390,17 +426,21 @@ class RegistrationController extends AppController {
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
         return $this->render('_document-upload', [
-            'model' => $model,
-            'studentDocuments' => $studentDocuments,
-            'documentComments' => $documentComments,
-            'docStatus' => $docStatus
+                    'model' => $model,
+                    'studentDocuments' => $studentDocuments,
+                    'documentComments' => $documentComments,
+                    'docStatus' => $docStatus
         ]);
     }
-    public function actionReview() {
+
+    public function actionReview()
+    {
         if ($this->_studentModel->form_step < 5) {
             return $this->redirect(['document-upload']);
         }
-        $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
+        $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId, [
+                    'notToc' => 1
+        ]);
         $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($this->studentId, [
                     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ]);
@@ -425,7 +465,8 @@ class RegistrationController extends AppController {
         ]);
     }
 
-    public function actionGetDistrict() {
+    public function actionGetDistrict()
+    {
         if (Yii::$app->request->isAjax) {
             $state = Yii::$app->request->post()['state'];
             if (empty($state)) {
@@ -441,14 +482,16 @@ class RegistrationController extends AppController {
                 foreach ($districts as $key => $district) {
                     $str .= "<option value='" . $key . "'>" . $district . "</option>";
                 }
-            } else {
+            }
+            else {
                 $str .= "<option value=''>Select District</option>";
             }
         }
         return $str;
     }
-    
-    public function actionGetDistrictForCalendar() {
+
+    public function actionGetDistrictForCalendar()
+    {
         if (Yii::$app->request->isAjax) {
             $state = Yii::$app->request->post()['state'];
             if (empty($state)) {
@@ -465,7 +508,8 @@ class RegistrationController extends AppController {
                 foreach ($districts as $key => $district) {
                     $str .= "<option value='" . $key . "'>" . $district . "</option>";
                 }
-            } else {
+            }
+            else {
                 $str .= "<option value=''>Select District</option>";
             }
         }
@@ -503,26 +547,29 @@ class RegistrationController extends AppController {
         ]);
     }
 
-
     private function generateAndSendOtp($params = [])
     {
         //Send OTP in email
-        $otpLogModel = OtpLogs::generateOtp(OtpLogs::EMAIL_OTP, $params['email']);
-        Yii::$app->email->sendRegistrationOtpEmail($params['email'], $params['name'], $otpLogModel->otp);
+        if (!empty($params['email'])) {
+            $otpLogModel = OtpLogs::generateOtp(OtpLogs::EMAIL_OTP, $params['email']);
+            Yii::$app->email->sendRegistrationOtpEmail($params['email'], $params['name'], $otpLogModel->otp);
+        }
 
         // Send OTP in mobile
-        $mobileOtpModel = OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP, $params['mobile']);
-        $smsModel = new \components\Sms();
-        $smsModel->type = \components\Sms::API_SMSBUSINESS;
-        $smsModel->send($params['mobile'], $smsModel->__otpTemplate($mobileOtpModel->otp));
+        if (!empty($params['mobile'])) {
+            $mobileOtpModel = OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP, $params['mobile']);
+            \Yii::$app->sms->send($params['mobile'], ['otp' => $mobileOtpModel->otp]);
+        }
 
         return [
+            'status' => 1,
             'emailOtpId' => !empty($otpLogModel->id) ? $otpLogModel->id : 0,
             'mobileOtpId' => !empty($mobileOtpModel->id) ? $mobileOtpModel->id : 0
         ];
     }
 
-    public function actionValidateOtp() {
+    public function actionValidateOtp()
+    {
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
             if (empty($postData)) {
@@ -542,7 +589,8 @@ class RegistrationController extends AppController {
                 $validateOtp = \common\models\OtpLogs::validateOtp($params);
                 if ($validateOtp) {
                     $data['emailValidated'] = 1;
-                } else {
+                }
+                else {
                     $data['emailValidated'] = 0;
                 }
             }
@@ -558,7 +606,8 @@ class RegistrationController extends AppController {
                 $validateOtp = \common\models\OtpLogs::validateOtp($params);
                 if ($validateOtp) {
                     $data['mobileValidated'] = 1;
-                } else {
+                }
+                else {
                     $data['mobileValidated'] = 0;
                 }
             }
@@ -567,7 +616,8 @@ class RegistrationController extends AppController {
         }
     }
 
-    public function actionReSendOtp() {
+    public function actionReSendOtp()
+    {
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
             if (empty($postData)) {
@@ -592,7 +642,8 @@ class RegistrationController extends AppController {
         }
     }
 
-    public function actionGetBoardDetail() {
+    public function actionGetBoardDetail()
+    {
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
             if (empty($postData['board'])) {
@@ -614,7 +665,8 @@ class RegistrationController extends AppController {
         }
     }
 
-    public function actionGetState() {
+    public function actionGetState()
+    {
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
             if (empty($postData['country'])) {
@@ -623,10 +675,10 @@ class RegistrationController extends AppController {
             $params = [
                 'countryCode' => $postData['country']
             ];
-            if(!empty($postData['showStudyCenter']) && $postData['showStudyCenter'] == 1){
-                $params ['isStudyCenterState'] = 1; 
+            if (!empty($postData['showStudyCenter']) && $postData['showStudyCenter'] == 1) {
+                $params ['isStudyCenterState'] = 1;
             }
-            
+
             $states = \common\models\location\State::getStateDropdown($params);
             $str = '';
             if (!empty($states)) {
@@ -634,7 +686,8 @@ class RegistrationController extends AppController {
                 foreach ($states as $key => $state) {
                     $str .= "<option value='" . $key . "'>" . $state . "</option>";
                 }
-            } else {
+            }
+            else {
                 $str .= "<option value=''>Select State/UT</option>";
             }
 
@@ -642,7 +695,8 @@ class RegistrationController extends AppController {
         }
     }
 
-    public function actionGetExamCenter() {
+    public function actionGetExamCenter()
+    {
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
             if (empty($postData['district'])) {
@@ -656,13 +710,23 @@ class RegistrationController extends AppController {
                 'districtCode' => $postData['district']
             ];
             $examCenters = \common\models\ExamCenter::getExamCenterDropdown($params);
+            $districtModel = \common\models\location\District::findByCode($postData['district']);
+            if ($districtModel['state_code'] == \common\models\location\State::TELANGANA_STATE) {
+                $studentAddress = \common\models\StudentAddress::findByStudentId($this->studentId, [
+                            'addressType' => \common\models\StudentAddress::TYPE_PERMANENT
+                ]);
+                if (!empty($studentAddress) && $studentAddress['state_code'] != \common\models\location\State::TELANGANA_STATE) {
+                    $examCenters = [];
+                }
+            }
             $str = '';
             if (!empty($examCenters)) {
                 $str .= "<option value=''>Select Exam Center</option>";
                 foreach ($examCenters as $key => $examCenter) {
                     $str .= "<option value='" . $key . "'>" . $examCenter . "</option>";
                 }
-            } else {
+            }
+            else {
                 $str .= "<option value=''>Select Exam Center</option>";
             }
 
@@ -670,7 +734,8 @@ class RegistrationController extends AppController {
         }
     }
 
-    public function actionGetExamCenterCalendar() {
+    public function actionGetExamCenterCalendar()
+    {
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
             if (empty($postData['examCenterId'])) {
@@ -683,38 +748,39 @@ class RegistrationController extends AppController {
             $examCenterDates = \common\models\ExamCenterCalendar::getExamDates($postData['examCenterId'], [
                         'seat' => $examCenterDetail['seats_available']
             ]);
-            
+
             $studentExamDates = [];
-            if(!empty(Yii::$app->student->identity->id)) {
+            if (!empty(Yii::$app->student->identity->id)) {
                 $studentExamDates = \common\models\ExamOnDemand::getStudentExamDates($postData['examCenterId']);
             }
-            
+
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             if (!empty($examCenterDates)) {
-                
+
                 $month = BlockDate::ON_DEMAND_CALENDAR_START_MONTH;
                 $year = BlockDate::ON_DEMAND_CALENDAR_START_YEAR;
                 if (!empty($postData['month'])) {
-                    $month = (int)$postData['month'];
-                    if($month > BlockDate::MAX_MONTH){
+                    $month = (int) $postData['month'];
+                    if ($month > BlockDate::MAX_MONTH) {
                         $month = $month - BlockDate::MAX_MONTH;
                         $year += 1;
                     }
                 }
-                if(!empty($studentExamDates) && empty($postData['month'])){
-                    foreach ($studentExamDates as $key => $val) break;
+                if (!empty($studentExamDates) && empty($postData['month'])) {
+                    foreach ($studentExamDates as $key => $val)
+                        break;
                     $year = date("Y", strtotime($key));
                     $month = date("n", strtotime($key));
-                    if($year > date("Y")){
+                    if ($year > date("Y")) {
                         $postData['month'] = $month + BlockDate::MAX_MONTH;
                     }
                 }
-                $prevMonth = !empty($postData['month']) ? ((int)$postData['month'] - 1) : ($month - 1);
-                $nextMonth = !empty($postData['month']) ? ((int)$postData['month'] + 1) : ($month + 1);
-                
+                $prevMonth = !empty($postData['month']) ? ((int) $postData['month'] - 1) : ($month - 1);
+                $nextMonth = !empty($postData['month']) ? ((int) $postData['month'] + 1) : ($month + 1);
+
                 $seats = $examCenterDetail['seats_available'];
                 $calendar = $this->renderPartial('partials/_calendar', [
-                    'month' => (int)$month,
+                    'month' => (int) $month,
                     'year' => $year,
                     'examCenterDates' => $examCenterDates,
                     'studentExamDates' => $studentExamDates,
@@ -731,7 +797,8 @@ class RegistrationController extends AppController {
                     'calendar' => $calendar,
                     'selectedExamDates' => $selectedExamDates
                 ];
-            } else {
+            }
+            else {
                 return [
                     'status' => 0
                 ];
@@ -739,9 +806,12 @@ class RegistrationController extends AppController {
         }
     }
 
-    public function actionGetMainSubject() {
+    public function actionGetMainSubject()
+    {
         $appliedSubjects = [];
-        $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
+        $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId, [
+                    'notToc' => true
+        ]);
         $appliedSubjects = \yii\helpers\ArrayHelper::getColumn(\common\models\ExamOnDemand::findByStudentId($this->studentId, [
                             'resultCount' => 'all'
                         ]), 'subject_code');
@@ -764,7 +834,8 @@ class RegistrationController extends AppController {
         ];
     }
 
-    public function actionSubmitMainSubject() {
+    public function actionSubmitMainSubject()
+    {
         $postData = Yii::$app->request->post();
         if (empty($postData)) {
             throw new \components\exceptions\AppException('Invalid Args supplied !!');
@@ -772,48 +843,51 @@ class RegistrationController extends AppController {
         Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
         $proposeDate = date('Y-m-d', strtotime($postData['date']));
         $currentDate = date('Y-m-d');
-        
-        if($this->_studentModel->existing_learner === Student::IS_EXISTING_LEARNER_YES){
+
+        if ($this->_studentModel->existing_learner === Student::IS_EXISTING_LEARNER_YES) {
             $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['existing.learner.exam.date']));
-        }else{
+        }
+        else {
             $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['nonexisting.learner.exam.date']));
         }
-        
+
         $examCenterCalendarData = \common\models\ExamCenterCalendar::findByExamCenterCode($postData['centerId'], [
                     'date' => $proposeDate
-                ]);
-        if(empty($examCenterCalendarData)){
+        ]);
+        if (empty($examCenterCalendarData)) {
             return [
                 'status' => 0,
                 'message' => 'You can not select this date'
             ];
         }
-        
-        if($examCenterCalendarData['seats_available'] <= $examCenterCalendarData['seats_consume']){
+
+        if ($examCenterCalendarData['seats_available'] <= $examCenterCalendarData['seats_consume']) {
             return [
                 'status' => 0,
                 'message' => 'No seats are vacant in this date. please select some other date'
             ];
         }
-        
-        if($proposeDate < $currentDate){
+
+        if ($proposeDate < $currentDate) {
             return [
                 'status' => 0,
                 'message' => 'You can not select this date'
             ];
         }
-        if($proposeDate < $currentDatePlusDays){
+        if ($proposeDate < $currentDatePlusDays) {
             return [
                 'status' => 0,
                 'message' => 'You can not select this date'
             ];
         }
-        $model = new \common\models\ExamOnDemand;
-        $model->exam_center_code = $postData['centerId'];
-        $model->subject_code = $postData['subjectCode'];
-        $model->student_id = $this->studentId;
-        $model->proposed_date = $proposeDate;
-        if ($model->save()) {
+        $params = [
+            'studentId' => $this->studentId,
+            'examCenterCode' => $postData['centerId'],
+            'subjectCode' => $postData['subjectCode'],
+            'proposeDate' => $proposeDate,
+        ];
+        $isSaved = (new \common\models\ExamOnDemand)->saveRecord($params);
+        if ($isSaved) {
             return [
                 'status' => 1,
                 'message' => 'subject saved !!'
@@ -826,7 +900,8 @@ class RegistrationController extends AppController {
         ];
     }
 
-    public function actionDeleteMainSubject() {
+    public function actionDeleteMainSubject()
+    {
         $postData = Yii::$app->request->post();
         if (empty($postData)) {
             throw new \components\exceptions\AppException('Invalid Args supplied !!');
@@ -837,7 +912,13 @@ class RegistrationController extends AppController {
                     'studentId' => $this->studentId,
                     'resultFormat' => 'object'
         ]);
+        $studentId = $model->student_id;
+        $params = [
+            'subjectCode' => $model->subject_code,
+            'resultStatus' => StudentSubject::IS_ELIGIBLE_FOR_CHANGE
+        ];
         if (!empty($model) && $model->delete()) {
+            StudentSubject::changeResultStatus($studentId, $params);
             return [
                 'status' => 1,
                 'message' => 'subject Removed !!'
@@ -849,7 +930,7 @@ class RegistrationController extends AppController {
         ];
     }
 
-    public function actionCheckExamCenterStatus() 
+    public function actionCheckExamCenterStatus()
     {
         if (Yii::$app->request->isAjax) {
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -867,7 +948,7 @@ class RegistrationController extends AppController {
         }
     }
 
-    public function actionGetStudyCenter() 
+    public function actionGetStudyCenter()
     {
         if (Yii::$app->request->isAjax) {
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -888,8 +969,9 @@ class RegistrationController extends AppController {
             ];
         }
     }
-    
-    public function actionGetNepiaStudyCenter() {
+
+    public function actionGetNepiaStudyCenter()
+    {
         if (Yii::$app->request->isAjax) {
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             $studyCenters = \common\models\StudyCenter::findByCommandId($this->_studentModel->command_id);
@@ -906,7 +988,8 @@ class RegistrationController extends AppController {
         }
     }
 
-    public function actionSubmitStudyCenter() {
+    public function actionSubmitStudyCenter()
+    {
         if (Yii::$app->request->isAjax) {
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             $postData = Yii::$app->request->post();
@@ -932,18 +1015,19 @@ class RegistrationController extends AppController {
             if (!empty($studentStudyCenter)) {
                 $studentStudyCenter->perference = $postData['pref'];
                 $newPreference = 0;
-            } else {
+            }
+            else {
                 $studentStudyCenter = new \common\models\StudentStudyCenter;
                 $studentStudyCenter->student_id = $this->studentId;
                 $studentStudyCenter->study_center_id = $postData['code'];
                 $studentStudyCenter->perference = $postData['pref'];
                 $newPreference = 1;
             }
-            if($newPreference == 1){
+            if ($newPreference == 1) {
                 $count = \common\models\StudentStudyCenter::findByStudentId($this->studentId, [
-                        'countOnly' => true,
+                            'countOnly' => true,
                 ]);
-                if($count == 3){
+                if ($count == 3) {
                     return [
                         'status' => 0,
                         'message' => 'You can apply in maximum of 3 Study Centers!!'
@@ -963,7 +1047,8 @@ class RegistrationController extends AppController {
         }
     }
 
-    public function actionRemoveStudyCenter() {
+    public function actionRemoveStudyCenter()
+    {
         if (Yii::$app->request->isAjax) {
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             $postData = Yii::$app->request->post();
@@ -989,97 +1074,75 @@ class RegistrationController extends AppController {
         }
     }
 
-    public function actionCheckStudyCenterStatus() {
+    public function actionCheckStudyCenterStatus()
+    {
         if (Yii::$app->request->isAjax) {
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            $postData = Yii::$app->request->post();
+            $totalStudyCenter = $postData['totalAi'];
             $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId($this->studentId, [
                         'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
             ]);
-
-            if (!empty($studentStudyCenter)) {
-                $count = 0;
-                $pref = [];
-                foreach ($studentStudyCenter as $key => $value) {
-                    $count += 1;
-                }
-                if ($count >= 1) {
-                    return [
-                        'status' => 1
-                    ];
-                }
+            if (empty($studentStudyCenter)) {
                 return [
-                    'status' => 0
+                    'status' => 0,
+                    'message' => 'Please select all 3 preferences'
+                ];
+            }
+            if ($totalStudyCenter >= 3 && count($studentStudyCenter) < 3) {
+                return [
+                    'status' => 0,
+                    'message' => 'Please select all 3 preferences'
+                ];
+            }
+
+            if ($totalStudyCenter < 3 && count($studentStudyCenter) != $totalStudyCenter) {
+                return [
+                    'status' => 0,
+                    'message' => 'Please select all the preferences'
                 ];
             }
             return [
-                'status' => 0
+                'status' => 1
             ];
         }
     }
 
-    public function actionHallTicket() {
+    public function actionHallTicket()
+    {
         if (empty($this->_studentModel->guid)) {
             return $this->redirect(['/auth/login']);
         }
-        if($this->_studentModel->pay_status !== \common\models\Student::PAY_STATUS_PAID ||
-                $this->_studentModel->application_status !== \common\models\Student::APPLICATION_STATUS_APPROVED){
-            throw new \components\exceptions\AppException('You are not allowed to perform this action', 401);
-        }
+
+        $data = Student::hallTicket($this->_studentModel);
         $this->layout = false;
-        $queryParams = [];
-        $queryParams['resultCount'] = ModelCache::RETURN_ALL;
-        $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
-        $queryParams['joinStudent'] = 'student';
-        $queryParams['joinSubject'] = 'subject';
-        $queryParams['joinCourse'] = 'course';
-        $queryParams['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
-        $queryParams['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
-        $queryParams['enrollmentIsNotNull'] = TRUE;
-        $queryParams['orderBy'] = ['exam_on_demand.proposed_date' => SORT_ASC];
-        $queryParams['proposedFromDate'] = date('Y-m-d');
-
-        $examOnDemandModel = \common\models\ExamOnDemand::findByStudentId($this->studentId, $queryParams);
-
-        $option['type'] = \common\models\StudentDocument::PHOTO;
-        $photo = \common\models\StudentDocument::getStudentPhotoForAttendance($this->studentId, $option);
-
         return $this->render('hall-ticket', [
-                'examOnDemandModel' => $examOnDemandModel,
-                'photo' => $photo,
-                'studentModel' => $this->_studentModel,
-                'qrAction' => '/search/qrcode'
-            ]);
+                    'examOnDemandModel' => $data['onDemand'],
+                    'photo' => $data['photo'],
+                    'studentModel' => $this->_studentModel,
+                    'qrAction' => '/search/qrcode'
+        ]);
     }
 
-    public function actionIdCard() {
+    public function actionIdCard()
+    {
         if (empty($this->_studentModel->guid)) {
             return $this->redirect(['/auth/login']);
         }
-        if($this->_studentModel->pay_status !== \common\models\Student::PAY_STATUS_PAID ||
-                !in_array($this->_studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])){
-            throw new \components\exceptions\AppException('You are not allowed to perform this action', 401);
-        }
 
-        $document = [];
-        $option['type'] = \common\models\StudentDocument::PHOTO;
-        $document['photo'] = \common\models\StudentDocument::getStudentPhotoForAttendance($this->studentId, $option);
+        $data = Student::idCard($this->_studentModel);
 
-        $option['type'] = \common\models\StudentDocument::SIGNATURE;
-        $document['signature'] = \common\models\StudentDocument::getStudentPhotoForAttendance($this->studentId, $option);
-        
-        $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
-        ksort($subjects);        
-        
         $this->layout = false;
         return $this->render('id-card', [
-                    'document' => $document,
-                    'subjects' => $subjects,
+                    'document' => $data['document'],
+                    'subjects' => $data['subjects'],
                     'model' => $this->_studentModel,
                     'qrAction' => '/search/qrcode'
         ]);
     }
 
-    public function actionGetPincode() {
+    public function actionGetPincode()
+    {
         if (Yii::$app->request->isAjax) {
             $postParams = Yii::$app->request->post();
             if (empty($postParams['stateCode'])) {
@@ -1093,7 +1156,8 @@ class RegistrationController extends AppController {
         }
     }
 
-    public function actionCheckStudentData() {
+    public function actionCheckStudentData()
+    {
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
             if (empty($postData['email']) || empty($postData['mobile'])) {
@@ -1120,7 +1184,8 @@ class RegistrationController extends AppController {
         }
     }
 
-    public function actionLocateStudyCenter() {
+    public function actionLocateStudyCenter()
+    {
         $studyCenterData = [];
         $model = new \frontend\models\LocateStudyCenter;
         if (Yii::$app->request->isPost) {
@@ -1128,16 +1193,22 @@ class RegistrationController extends AppController {
             $params = [
                 'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
             ];
-            if($model->country_code){
+            if ($model->category) {
+                $params['studyCenterCategory'] = $model->category;
+            }
+            if ($model->country_code) {
                 $params['countryCode'] = $model->country_code;
             }
-            if(!empty($model->state_code)){
+            if (!empty($model->state_code)) {
                 $params['stateCode'] = $model->state_code;
             }
-            if(!empty($model->district_code)){
+            if (!empty($model->district_code)) {
                 $params['districtCode'] = $model->district_code;
             }
-            if(!empty($model->code)){
+            if (!empty($model->study_center_type)) {
+                $params['studyCenterType'] = $model->study_center_type;
+            }
+            if (!empty($model->code)) {
                 $params['code'] = $model->code;
             }
             if (!empty($model->stream_code)) {
@@ -1161,27 +1232,28 @@ class RegistrationController extends AppController {
                     'studyCenterData' => $studyCenterData
         ]);
     }
-    
+
     public function actionCheckAdmissionStatus()
     {
         $model = new \frontend\models\CheckStatus();
-        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate() && 
-            $model->validateForm()) {
+        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate() &&
+                $model->validateForm()) {
 
-            $params = [];$studentData = [];
-            if($model->reference_no){
+            $params = [];
+            $studentData = [];
+            if ($model->reference_no) {
                 $params['referenceNo'] = $model->reference_no;
             }
-            if($model->email){
+            if ($model->email) {
                 $params['emailId'] = $model->email;
             }
-            if($model->enrollment_no){
+            if ($model->enrollment_no) {
                 $params['enrollmentNumber'] = $model->enrollment_no;
             }
 
             $studentModel = \common\models\Student::findByKeys($params);
 
-            if(empty($studentModel)){
+            if (empty($studentModel)) {
                 throw new \components\exceptions\AppException('No student found with the given details !!', 404);
             }
 
@@ -1189,11 +1261,14 @@ class RegistrationController extends AppController {
             $studentData['applicationRcComment'] = $studentModel['application_status'] == 0 ? 'Verification is in process' : '';
             $studentData['documentComments'] = \common\models\StudentDocument::getStudentDocumentComment($studentModel['id']);
             $studentData['comments'] = \common\models\Notification::getStudentOtherComments($studentModel['id']);
-            $subjects = \common\models\StudentSubject::getStudentSubject($studentModel['id']);
+            $subjects = \common\models\StudentSubject::getStudentSubject($studentModel['id'], [
+                        'notToc' => 1
+            ]);
+
             $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters($studentModel['id']);
             $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($studentModel['id']);
             $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($studentModel['id'], [
-                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+                        'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
             ]);
             $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($studentModel['id']);
 
@@ -1208,11 +1283,12 @@ class RegistrationController extends AppController {
             ]);
         }
         return $this->render('_check_admission_status', [
-            'model' => $model
+                    'model' => $model
         ]);
     }
-    
-    public function actionCheckSubject() {
+
+    public function actionCheckSubject()
+    {
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
             if (empty($postData['subjectCode'])) {
@@ -1234,29 +1310,29 @@ class RegistrationController extends AppController {
             ];
         }
     }
-    
+
     public function actionShortFee()
     {
         $shortFee = \common\models\StudentFee::findByStudentId($this->studentId, [
-            'module' => \common\models\StudentFee::MODULE_SHORT_FEE,
-            'payStatus' => 0
+                    'module' => \common\models\StudentFee::MODULE_SHORT_FEE,
+                    'payStatus' => 0
         ]);
-        
-        if(empty($shortFee)){
+
+        if (empty($shortFee)) {
             throw new \components\exceptions\AppException('No Short Fee found !!', 404);
         }
-        
+
         $comments = \common\models\Notification::find()
                 ->where(['student_id' => $this->studentId])
                 ->andWhere('student_document_id IS NULL')
                 ->all();
-        
+
         return $this->render('_view-short-fee', [
-            'shortFee' => $shortFee,
-            'comments' => $comments
+                    'shortFee' => $shortFee,
+                    'comments' => $comments
         ]);
     }
-    
+
     public function actionCheckExistingStudent()
     {
         if (Yii::$app->request->isAjax) {
@@ -1269,94 +1345,111 @@ class RegistrationController extends AppController {
             }
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             $student = \common\models\ExistingStudent::checkValidity($postData);
-            if($student == 0){
+            if ($student == 0) {
                 return [
                     'status' => 0,
                     'message' => 'Invalid Enrollment Number'
                 ];
             }
-            
-            if($student == 2){
+
+            if ($student == 2) {
                 return [
                     'status' => 2,
                     'message' => 'You have already registered with this enrollment number, Please login and complete your application'
                 ];
             }
-            if($student == 1){
+            if ($student == 1) {
                 return [
                     'status' => 1
                 ];
             }
-            
         }
     }
-    
+
     public function actionExamDates()
     {
         if (Yii::$app->student->isGuest) {
             return $this->redirect(['home']);
         }
-        
-        if (!Student::isOndemandEligible(Yii::$app->student->identity->id)) {
+
+        if (!Student::isOndemandEligible(Yii::$app->student->identity->id) || $this->_studentModel->pay_status != Student::PAY_STATUS_PAID) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
-        
+
+        if (!Student::isEligibleForExam(Yii::$app->student->identity->id)) {
+            throw new \components\exceptions\AppException('You are not eligible for On Demand Examination!!');
+        }
+
         $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($this->studentId);
         $existingSubject = $this->_getExistingSubject();
         $studentSubject = \common\models\StudentSubject::getStudentSubject($this->studentId, [
-            'onDemand' => 1
+                    'onDemand' => 1,
+                    'notToc' => true,
+                    'notResultBlocked' => true
         ]);
+        $studentSubjectsResult = \common\models\StudentSubject::getSubjectResult($this->studentId, [
+            'notResultBlocked' => true,
+            'notToc' => true,
+            'resultStatus' => \common\models\StudentSubject::IS_RESULT_PASS,
+            'resultCount' => ModelCache::RETURN_ALL
+        ]);
+        
         // update existingSubject
         foreach ($existingSubject as $code => $text) {
-            
+
             foreach ($studentExamCentes as $record) {
-                if($record['subject_code'] == $code) {
+                if ($record['subject_code'] == $code) {
                     unset($existingSubject[$code]);
                     continue;
                 }
             }
-            
+
             foreach ($studentSubject as $subjectCode => $subjectName) {
-                if($subjectCode == $code)
+                if ($subjectCode == $code)
                     unset($existingSubject[$code]);
             }
         }
-        
+
         // update studentSubject
         foreach ($studentSubject as $code => $text) {
             foreach ($studentExamCentes as $record) {
-                if($record['subject_code'] == $code)
+                if ($record['subject_code'] == $code)
                     unset($studentSubject[$code]);
             }
         }
 
         return $this->render('exam-dates', [
-            'existingSubject' => $existingSubject,
-            'studentSubject' => $studentSubject,
-            'studentExamCentes' => $studentExamCentes
+                    'existingSubject' => $existingSubject,
+                    'studentSubject' => $studentSubject,
+                    'studentExamCentes' => $studentExamCentes,
+                    'studentSubjectsResult' => $studentSubjectsResult
         ]);
     }
-    
-    public function actionBookExamDate($subjectCode) {
+
+    public function actionBookExamDate($subjectCode)
+    {
         if (!Student::isOndemandEligible(Yii::$app->student->identity->id)) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
-        
+        if (!Student::isEligibleForExam(Yii::$app->student->identity->id)) {
+            throw new \components\exceptions\AppException('You are not eligible for On Demand Examination!!');
+        }
+
         $examOnDemandData = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
-            'subjectCode' => $subjectCode
+                    'subjectCode' => $subjectCode
         ]);
         $existingSubject = $this->_getExistingSubject();
         $studentSubject = \common\models\StudentSubject::getStudentSubject($this->studentId, [
-            'onDemand' => 1
+                    'onDemand' => 1
         ]);
-        
-        if(empty($examOnDemandData) && !array_key_exists($subjectCode, $existingSubject) && !array_key_exists($subjectCode, $studentSubject)){
+
+        if (empty($examOnDemandData) && !array_key_exists($subjectCode, $existingSubject) && !array_key_exists($subjectCode, $studentSubject)) {
             throw new \components\exceptions\AppException('Invalid SubjectCode !!');
         }
-        
+
         $subjectModel = \common\models\Subject::findByCode($subjectCode);
-        
-        if($subjectModel['on_demand'] != \common\models\Subject::IS_ON_DEMAND_YES){
+
+        if ($subjectModel['on_demand'] != \common\models\Subject::IS_ON_DEMAND_YES) {
             throw new \components\exceptions\AppException('This subject is not eligible for on demand examination');
         }
 
@@ -1364,8 +1457,9 @@ class RegistrationController extends AppController {
         $model->loadExamCenter($this->studentId);
         return $this->render('book-exam-date', ['model' => $model, 'subjectCode' => $subjectCode]);
     }
-    
-    public function actionSubmitSubjectConfirmDate() {
+
+    public function actionSubmitSubjectConfirmDate()
+    {
         $postData = Yii::$app->request->post();
         if (empty($postData)) {
             throw new \components\exceptions\AppException('Invalid Args supplied !!');
@@ -1373,99 +1467,116 @@ class RegistrationController extends AppController {
         Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
         $proposeDate = date('Y-m-d', strtotime($postData['date']));
         $currentDate = date('Y-m-d');
-        if($this->_studentModel->existing_learner === Student::IS_EXISTING_LEARNER_YES){
+        if ($this->_studentModel->existing_learner === Student::IS_EXISTING_LEARNER_YES) {
             $currentDatePlusSixDays = date('Y-m-d', strtotime(Yii::$app->params['existing.learner.exam.date']));
-        }else{
+        }
+        else {
             $currentDatePlusSixDays = date('Y-m-d', strtotime(Yii::$app->params['nonexisting.learner.exam.date']));
         }
-        
+
         $examCenterCalendarData = \common\models\ExamCenterCalendar::findByExamCenterCode($postData['centerId'], [
                     'date' => $proposeDate
-                ]);
-        
-        if(empty($examCenterCalendarData)){
+        ]);
+
+        if (empty($examCenterCalendarData)) {
             return [
                 'status' => 0,
                 'message' => 'Exam Center: You can not select this date !!'
             ];
         }
         
-        $examOnDemandData = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
-                'subjectCode' => $postData['subjectCode'],
-                'confirmIsNull' => true
-            ]);       
+        $examOnDemandModels = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
+                    'resultCount' => ModelCache::RETURN_ALL,
+                    'subjectCode' => $postData['subjectCode'],
+                    'confirmDateIsNotNull' => true
+        ]);
+
+        if(!empty($examOnDemandModels)){
+            foreach ($examOnDemandModels as $key => $examOnDemandModel) {
+                $days = \components\Helper::getDaysBetweenTwoDates($examOnDemandModel['confirm_date'], $proposeDate);
+                if(!empty($days) && $days <= \common\models\ExamOnDemand::BLOCK_DAYS){
+                    return [
+                        'status' => 0,
+                        'message' => 'You can\'t select this subject, as you have already gave exam for this subject in present ODE block.'
+                    ];
+                }
+            }
+        }
         
+        
+        $examOnDemandData = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
+                    'subjectCode' => $postData['subjectCode'],
+                    'confirmIsNull' => true
+        ]);
+
         $type = '';
-        if(empty($examOnDemandData)){
+        if (empty($examOnDemandData)) {
             $examOnDemandData = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
-                'subjectCode' => $postData['subjectCode'],
-                'orderBy' => ['proposed_date' => SORT_DESC]
+                        'subjectCode' => $postData['subjectCode'],
+                        'orderBy' => ['proposed_date' => SORT_DESC]
             ]);
-            
+
             $existingSubject = $this->_getExistingSubject();
             $studentSubject = \common\models\StudentSubject::getStudentSubject($this->studentId);
-            if(empty($examOnDemandData) 
-                    && !array_key_exists($postData['subjectCode'], $existingSubject)
-                    && !array_key_exists($postData['subjectCode'], $studentSubject)
-                    ){
+            if (empty($examOnDemandData) && !array_key_exists($postData['subjectCode'], $existingSubject) && !array_key_exists($postData['subjectCode'], $studentSubject)
+            ) {
                 return [
                     'status' => 0,
                     'message' => 'Invalid Subject'
                 ];
             }
-            
-            if(!empty($examOnDemandData)) {
+
+            if (!empty($examOnDemandData)) {
                 $recordDate = strtotime($examOnDemandData['proposed_date']);
                 $firstDate = strtotime(date('Y-m-01')); // hard-coded '01' for first day
-                $lastDate  = strtotime(date('Y-m-t'));
-                $midDate  = strtotime(date('Y-m-15'));
+                $lastDate = strtotime(date('Y-m-t'));
+                $midDate = strtotime(date('Y-m-15'));
 
                 $blockFlag = true;
-                if($recordDate >= $firstDate && $recordDate <= $midDate && strtotime($proposeDate) >= $firstDate && strtotime($proposeDate) <= $midDate) {
+                if ($recordDate >= $firstDate && $recordDate <= $midDate && strtotime($proposeDate) >= $firstDate && strtotime($proposeDate) <= $midDate) {
                     $blockFlag = FALSE;
                 }
-                if($recordDate >= $midDate && $recordDate <= $lastDate && strtotime($proposeDate) >= $midDate && strtotime($proposeDate) <= $lastDate) {
+                if ($recordDate >= $midDate && $recordDate <= $lastDate && strtotime($proposeDate) >= $midDate && strtotime($proposeDate) <= $lastDate) {
                     $blockFlag = FALSE;
                 }
 
-                if(!$blockFlag) {
+                if (!$blockFlag) {
                     return [
                         'status' => 0,
                         'message' => "You can't select same block date!"
                     ];
                 }
-                
+
                 $type = \common\models\ExamOnDemand::TYPE_RE_APPEAR;
             }
             else {
                 $type = \common\models\ExamOnDemand::TYPE_ONDEMAND_BOOK;
             }
-            
         }
         else {
             $type = \common\models\ExamOnDemand::TYPE_CONFIRMED;
         }
 
-        if($examCenterCalendarData['seats_available'] <= $examCenterCalendarData['seats_consume']){
+        if ($examCenterCalendarData['seats_available'] <= $examCenterCalendarData['seats_consume']) {
             return [
                 'status' => 0,
                 'message' => 'No seats are vacant in this date. please select some other date'
             ];
         }
-        
-        if($proposeDate < $currentDate){
+
+        if ($proposeDate < $currentDate) {
             return [
                 'status' => 0,
                 'message' => 'Selected date could not be less then current date !!'
             ];
         }
-        if($proposeDate <= $currentDatePlusSixDays){
+        if ($proposeDate <= $currentDatePlusSixDays) {
             return [
                 'status' => 0,
                 'message' => 'After Six Days: You can not select this date'
             ];
         }
-        
+
         $params = [
             'proposeDate' => $proposeDate,
             'examCenterCode' => $postData['centerId'],
@@ -1473,11 +1584,11 @@ class RegistrationController extends AppController {
             'studentId' => $this->studentId,
             'currentDatePlusSixDays' => $currentDatePlusSixDays
         ];
-        
-        if(\yii\helpers\ArrayHelper::isIn($type, [\common\models\ExamOnDemand::TYPE_RE_APPEAR, \common\models\ExamOnDemand::TYPE_ONDEMAND_BOOK])) {
+
+        if (\yii\helpers\ArrayHelper::isIn($type, [\common\models\ExamOnDemand::TYPE_RE_APPEAR, \common\models\ExamOnDemand::TYPE_ONDEMAND_BOOK])) {
             Yii::$app->session->set($this->studentId . '-' . \common\models\StudentFee::MODULE_RE_APPEAR . '-data', $params);
             Yii::$app->session->set($this->studentId . '-student-fee-module-type', $type);
-            
+
             return [
                 'status' => 1,
                 'type' => \common\models\ExamOnDemand::TYPE_RE_APPEAR,
@@ -1485,8 +1596,8 @@ class RegistrationController extends AppController {
                 'message' => 'subject saved !!'
             ];
         }
-        
-        if($type == \common\models\ExamOnDemand::TYPE_CONFIRMED) {
+
+        if ($type == \common\models\ExamOnDemand::TYPE_CONFIRMED) {
             return \common\models\ExamOnDemand::confirmedExamDate($params);
         }
 
@@ -1495,24 +1606,24 @@ class RegistrationController extends AppController {
             'message' => 'subject saved !!'
         ];
     }
-    
+
     /**
      * private function get existing subjects
      * @return type
      */
-    private function _getExistingSubject() {
-        if($this->_studentModel->existing_learner == Student::IS_EXISTING_LEARNER_NO){
+    private function _getExistingSubject()
+    {
+        if ($this->_studentModel->existing_learner == Student::IS_EXISTING_LEARNER_NO) {
             return [];
         }
-        
+
         $params = [];
         $params['courseCode'] = $this->_studentModel->course_code;
         $params['enrollmentNo'] = $this->_studentModel->enrollment_no;
         $params['studentId'] = $this->_studentModel->id;
         return \common\models\Subject::getExistingLearnerSubject($params);
     }
-    
-    
+
     public function actionAddStudent()
     {
         if (Yii::$app->request->isAjax) {
@@ -1522,26 +1633,26 @@ class RegistrationController extends AppController {
             }
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             $result = Student::registerStudent($postData);
-            if($result == 0){
+            if ($result == 0) {
                 return [
                     'status' => $result,
                     'message' => 'Something Went wrong while saving the data'
                 ];
             }
-            if($result == 1){
+            if ($result == 1) {
                 return [
                     'status' => $result,
                     'message' => 'This email is already registered. Please register by using a different email address'
                 ];
             }
-            if($result == 2){
+            if ($result == 2) {
                 return [
                     'status' => $result,
                     'message' => ''
                 ];
             }
-            
-            if($result == 3){
+
+            if ($result == 3) {
                 return [
                     'status' => $result,
                     'message' => 'Student Unique check failed. There is already a student exists with same Name, Father\'s Name, Mother\'s Name, Date of birth and Gender.'
@@ -1549,43 +1660,52 @@ class RegistrationController extends AppController {
             }
         }
     }
-    
-    public function actionExamCenterSeats() {
-        
+
+    public function actionExamCenterSeats()
+    {
+
         $model = new \frontend\models\RegistrationForm;
         return $this->render('_exam-center-seats', ['model' => $model]);
     }
-    
+
     public function actionExam()
     {
+        $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
+        if (empty($activeExamBlock)) {
+            throw new \components\exceptions\AppException('Oops!! Exam Fee is closed');
+        }
         $model = new \frontend\models\RegistrationForm;
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         Yii::$app->session->remove('enrollmentNo');
-        if(Yii::$app->request->isPost){
+        if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
+//            $publicExamResult = \common\models\StudentRecheckSubject::getResult($model->enrolment_no, true, false);
+//            if (empty($publicExamResult['data'])) {
+//                throw new \components\exceptions\AppException("No Public Exam Result for RW found with enrollment no {$model->enrolment_no} !!");
+//            }
             $result = \common\models\ExistingStudent::checkValidityExam([
-                'enrollmentNo' => $model->enrolment_no
+                        'enrollmentNo' => $model->enrolment_no
             ]);
-            
-            if($result['status'] == 0 && !empty($result['studentGuid'])){
+
+            if ($result['status'] == 0 && !empty($result['studentGuid'])) {
                 return $this->redirect(['/home/pay-exam-fee', 'guid' => $result['studentGuid']]);
             }
-            if($result['status'] == 1){
+            if ($result['status'] == 1) {
                 Yii::$app->session->set('enrollmentNo', $model->enrolment_no);
                 return $this->redirect(['exam-registration', 'type' => Student::EXAM_REGISRTATION]);
             }
             $this->setErrorMessage($result['message']);
         }
-        return $this->render('exam/_registration',[
-            'model' => $model,
-            'type' => Student::EXAM_REGISRTATION
+        return $this->render('exam/_registration', [
+                    'model' => $model,
+                    'type' => Student::EXAM_REGISRTATION
         ]);
     }
-    
+
     public function actionExamRegistration($type)
     {
         $enrollmentNo = Yii::$app->session->get('enrollmentNo');
-        if(empty($enrollmentNo)){
+        if (empty($enrollmentNo)) {
             throw new \components\exceptions\AppException('Enrollment number can not be empty');
         }
         $model = new \frontend\models\RegistrationForm;
@@ -1594,25 +1714,12 @@ class RegistrationController extends AppController {
         $model->existing_learner = Student::IS_EXISTING_LEARNER_YES;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
-            $result1 = substr($model->enrolment_no, 0,2);
-            if($result1 == '92'){
-                $model->stream_code = Stream::STREAM_2CODE;
-                $model->block_code = \common\models\Block::STREAM_2_BLOCK;
-            }else{
-                $model->stream_code = Stream::STREAM_1CODE;
-                $result2 = substr($model->enrolment_no,-3);
-                if($result2 <= 500){
-                    $model->block_code = \common\models\Block::STREAM_1BLOCK_1_CODE;
-                }else{
-                    $model->block_code = \common\models\Block::STREAM_1BLOCK_2_CODE;
-                }
-            }
             if ($model->validate() && $model->validateBasicDetail()) {
                 $model->postBasicDetailsExam();
-                if($type == Student::EXAM_REGISRTATION){
+                if ($type == Student::EXAM_REGISRTATION) {
                     return $this->redirect(['/home/pay-exam-fee', 'guid' => Yii::$app->student->identity->guid]);
                 }
-                if($type == Student::RECHECK_REGISRTATION){
+                if ($type == Student::RECHECK_REGISRTATION) {
                     return $this->redirect(['/home/view-recheck-fee', 'guid' => Yii::$app->student->identity->guid]);
                 }
             }
@@ -1620,104 +1727,209 @@ class RegistrationController extends AppController {
         }
         return $this->render('exam/_basic-detail-exam', ['model' => $model, 'courseCode' => Yii::$app->session->get('course_code')]);
     }
-    
+
     public function actionExamFeeReceipt()
     {
         $model = new \frontend\models\RegistrationForm;
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
-        if(Yii::$app->request->isPost){
+        if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
-            $activeExamBlock = ExamBlockDate::getActiveExamBlock();
-            if(empty($activeExamBlock)){
+            $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
+            if (empty($activeExamBlock)) {
                 throw new \components\exceptions\AppException('Oops!! No active exam block found');
             }
             $studentModel = \common\models\Student::findByKeys([
                         'enrollmentNumber' => $model->enrolment_no
             ]);
-            if(empty($studentModel)){
-                $this->setErrorMessage('No student found with the enrollment no- '.$model->enrolment_no);
+            if (empty($studentModel)) {
+                $this->setErrorMessage('No student found with the enrollment no- ' . $model->enrolment_no);
                 return $this->refresh();
             }
             $examSubjects = StudentExamSubject::findByStudentId($studentModel['id'], [
-                'selectCols' => ['student_exam_subject.*', 'subject.name as subjectName'],
-                'resultCount' => ModelCache::RETURN_ALL,
-                'joinWithSubject' => 'innerJoin',
-                'orderBy' => ['subject.name' => SORT_ASC],
-                'academicYearCode' => $activeExamBlock['academic_year_code'],
-                'blockCode' => $activeExamBlock['block_code']
+                        'selectCols' => ['student_exam_subject.*', 'subject.name as subjectName'],
+                        'resultCount' => ModelCache::RETURN_ALL,
+                        'joinWithSubject' => 'innerJoin',
+                        'orderBy' => ['subject.name' => SORT_ASC],
+                        'academicYearCode' => $activeExamBlock['academicYearCode'],
+                        'blockCode' => $activeExamBlock['blockCode']
             ]);
-            if(empty($examSubjects)){
+            if (empty($examSubjects)) {
                 $this->setErrorMessage('You have not submitted the exam subjects.');
                 return $this->refresh();
             }
-            $isExamFeePaid = StudentFee::checkStudentFeeStatus([ 'studentId' => $studentModel['id'], 'module' => StudentFee::MODULE_EXAM_FEE]);
-            if(empty($isExamFeePaid)){
+            $isExamFeePaid = StudentFee::checkStudentFeeStatus(['studentId' => $studentModel['id'], 'module' => StudentFee::MODULE_EXAM_FEE]);
+            if (empty($isExamFeePaid)) {
                 $this->setErrorMessage('You have not paid the exam fee.');
                 return $this->refresh();
             }
-            $studentExamFee = StudentFee::getStudentExamFeeByStudentId($studentModel['id']);
-            if(empty($studentExamFee)){
+            $studentExamFee = StudentFee::getStudentExamFeeByStudentId($studentModel['id'], [
+                        'createdOn' => strtotime($activeExamBlock['examStartDate'])
+            ]);
+            if (empty($studentExamFee)) {
                 $this->setErrorMessage('No exam fee found.');
                 return $this->refresh();
             }
             $transaction = \common\models\Transaction::findByStudentId($studentModel['id'], [
-                'studentFeeId' => $studentExamFee['id'],
-                'payStatus' => \common\models\Transaction::TYPE_STATUS_PAID,
+                        'studentFeeId' => $studentExamFee['id'],
+                        'payStatus' => \common\models\Transaction::TYPE_STATUS_PAID,
             ]);
-            
-            return $this->render('exam/_exam-fee-receipt.php', [
-                'studentModel' => $studentModel,
-                'studentExamFee' => $studentExamFee,
-                'examSubjects' => $examSubjects,
-                'transaction' => $transaction
+
+            return $this->render('@common/views/receipt/_exam-fee-receipt.php', [
+                        'studentModel' => $studentModel,
+                        'studentFee' => $studentExamFee,
+                        'subjects' => $examSubjects,
+                        'transaction' => $transaction,
+                        'type' => Student::EXAM_REGISRTATION
             ]);
         }
-        return $this->render('exam/_registration',[
-            'model' => $model,
-            'receipt' => true,
-            'type' => Student::EXAM_REGISRTATION
+        return $this->render('exam/_registration', [
+                    'model' => $model,
+                    'receipt' => true,
+                    'type' => Student::EXAM_REGISRTATION
         ]);
     }
-    
+
     public function actionRecheckReval()
     {
         $model = new \frontend\models\RegistrationForm;
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         Yii::$app->session->remove('enrollmentNo');
-        if(Yii::$app->request->isPost){
+        if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             $studentModel = \common\models\Student::findByEnrollment($model->enrolment_no);
-            
-            if(!empty($studentModel)){
+
+            if (!empty($studentModel)) {
                 return $this->redirect(['/home/view-recheck-fee', 'guid' => $studentModel['guid']]);
             }
             Yii::$app->session->set('enrollmentNo', $model->enrolment_no);
             return $this->redirect(['exam-registration', 'type' => Student::RECHECK_REGISRTATION]);
         }
-        return $this->render('exam/_registration',[
-            'model' => $model,
-            'type' => Student::RECHECK_REGISRTATION
+        return $this->render('exam/_registration', [
+                    'model' => $model,
+                    'type' => Student::RECHECK_REGISRTATION,
+                    'onDemand' => true
         ]);
     }
     
+    public function actionPublicExamRecheckReval()
+    {
+        throw new \components\exceptions\AppException('Recheck/Re-evaluation of public exam is now closed!!');
+        $model = new \frontend\models\RegistrationForm;
+        $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
+        Yii::$app->session->remove('enrollmentNo');
+        if (Yii::$app->request->isPost) {
+            $model->load(Yii::$app->request->post());
+            $studentModel = \common\models\Student::findByEnrollment($model->enrolment_no);
+
+            if (!empty($studentModel)) {
+                return $this->redirect(['/home/view-public-exam-recheck', 'guid' => $studentModel['guid']]);
+            }
+            Yii::$app->session->set('enrollmentNo', $model->enrolment_no);
+            return $this->redirect(['exam-registration', 'type' => Student::PE_RECHECK_REGISRTATION]);
+        }
+        return $this->render('exam/_registration', [
+                    'model' => $model,
+                    'type' => Student::PE_RECHECK_REGISRTATION,
+        ]);
+    }
+
     public function actionTma()
     {
         $model = new \frontend\models\RegistrationForm;
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         Yii::$app->session->remove('enrollmentNo');
-        if(Yii::$app->request->isPost){
+        if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             $studentModel = \common\models\Student::findByEnrollment($model->enrolment_no);
-            
-            if(!empty($studentModel)){
+
+            if (!empty($studentModel)) {
                 return $this->redirect(['/home/pay-tma-fee', 'guid' => $studentModel['guid']]);
             }
             Yii::$app->session->set('enrollmentNo', $model->enrolment_no);
             return $this->redirect(['exam-registration', 'type' => Student::TMA_REGISRTATION]);
         }
-        return $this->render('exam/_registration',[
-            'model' => $model,
-            'type' => Student::TMA_REGISRTATION
+        return $this->render('exam/_registration', [
+                    'model' => $model,
+                    'type' => Student::TMA_REGISRTATION
         ]);
     }
+
+    public function actionTmaReceipt()
+    {
+        $model = new \frontend\models\RegistrationForm;
+        $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
+        if (Yii::$app->request->isPost) {
+            $model->load(Yii::$app->request->post());
+            $studentModel = \common\models\Student::findByKeys([
+                        'enrollmentNumber' => $model->enrolment_no
+            ]);
+            if (empty($studentModel)) {
+                $this->setErrorMessage('No student found with the enrollment no- ' . $model->enrolment_no);
+                return $this->refresh();
+            }
+            $tmaSubjects = \common\models\StudentSubject::findByStudentId($studentModel['id'], [
+                        'selectCols' => ['student_subject.*', 'subject.name as subjectName'],
+                        'resultCount' => ModelCache::RETURN_ALL,
+                        'joinWithSubject' => 'innerJoin',
+                        'isTma' => \common\models\StudentSubject::IS_TMA_YES,
+                        'orderBy' => ['subject.name' => SORT_ASC]
+            ]);
+            if (empty($tmaSubjects)) {
+                $this->setErrorMessage('You have not submitted any TMA subjects.');
+                return $this->refresh();
+            }
+            $tmaFeeStatusPaid = StudentFee::checkStudentFeeStatus([
+                        'studentId' => $studentModel['id'],
+                        'module' => StudentFee::MODULE_TMA_FEE
+            ]);
+            if (empty($tmaFeeStatusPaid)) {
+                $this->setErrorMessage('You have not paid the TMA fee.');
+                return $this->refresh();
+            }
+            $studentTmaFee = StudentFee::getStudentTmaFeeByStudentId($studentModel['id']);
+            if (empty($studentTmaFee)) {
+                $this->setErrorMessage('No TMA fee found.');
+                return $this->refresh();
+            }
+            $transaction = \common\models\Transaction::findByStudentId($studentModel['id'], [
+                        'studentFeeId' => $studentTmaFee['id'],
+                        'payStatus' => \common\models\Transaction::TYPE_STATUS_PAID,
+            ]);
+
+            return $this->render('@common/views/receipt/_exam-fee-receipt.php', [
+                        'studentModel' => $studentModel,
+                        'studentFee' => $studentTmaFee,
+                        'subjects' => $tmaSubjects,
+                        'transaction' => $transaction,
+                        'type' => Student::TMA_REGISRTATION
+            ]);
+        }
+        return $this->render('exam/_registration', [
+                    'model' => $model,
+                    'receipt' => true,
+                    'type' => Student::TMA_REGISRTATION
+        ]);
+    }
+
+    public function actionGetGuidlines()
+    {
+        $postData = Yii::$app->request->post();
+        if (empty($postData['service'])) {
+            throw new \components\exceptions\AppException('Invalid Args supplied !!');
+        }
+        $guidlines = \common\models\MessageTemplate::getDocumentGuidLines($postData['service']);
+        if (!empty($guidlines)) {
+            return \components\Helper::outputJsonResponse([
+                        'status' => 1,
+                        'modal' => $this->renderAjax('partials/_guidlines-modal', [
+                            'guidlines' => $guidlines
+                        ]),
+            ]);
+        }
+        return \components\Helper::outputJsonResponse([
+                    'status' => 0,
+                    'guidlines' => NULL,
+        ]);
+    }
+
 }

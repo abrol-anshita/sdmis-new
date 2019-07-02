@@ -13,8 +13,8 @@ use common\models\AttendanceView;
 class AttendanceViewSearch extends AttendanceView
 {
     public $regional_code;
-    public $public_exam_center;
-    public $public_sub_exam_center;
+    public $public_exam_center_id;
+    public $public_sub_exam_center_id;
     public $total_students;
     public $total_present;
     public $total_absent;
@@ -27,7 +27,7 @@ class AttendanceViewSearch extends AttendanceView
     public function rules()
     {
         return [
-            [['regional_code', 'public_exam_center', 'public_sub_exam_center', 'total_students', 'total_present', 
+            [['regional_code', 'public_exam_center_id', 'public_sub_exam_center_id', 'total_students', 'total_present', 
                 'total_absent', 'total_unfair', 'is_freezed'], 'integer']
         ];
     }    
@@ -61,8 +61,8 @@ class AttendanceViewSearch extends AttendanceView
         $this->load($params);
         
         $query->andFilterWhere([
-            'public_exam_center_code' => $this->public_exam_center,
-            'public_sub_exam_center_code' => $this->public_sub_exam_center,
+            'public_exam_center_id' => $this->public_exam_center_id,
+            'public_sub_exam_center_id' => $this->public_sub_exam_center_id,
             'total_students' => $this->total_students,
             'total_present' => $this->total_present,
             'total_absent' => $this->total_absent,
@@ -71,15 +71,15 @@ class AttendanceViewSearch extends AttendanceView
         ]);
 
         if(isset($this->regional_code) && !empty($this->regional_code)) {
-            $query->innerJoin('public_exam_center', 'public_exam_center.code = public_exam_datesheet_detail.public_exam_center_code');
+            $query->innerJoin('public_exam_center', 'public_exam_center.id = public_exam_center_attendance_summary.public_exam_center_id');
             $query->andWhere('public_exam_center.regional_code = :regionalCode', [':regionalCode' => $this->regional_code]);
         }
         
-        $query->innerJoin('public_exam_datesheet', 'public_exam_datesheet.id = public_exam_datesheet_detail.public_exam_datesheet_id');
+        $query->innerJoin('public_exam_datesheet', 'public_exam_datesheet.id = public_exam_center_attendance_summary.public_exam_datesheet_id');
         $query->orderBy([
-            'public_exam_datesheet_detail.public_exam_center_code'=>SORT_ASC, 
-            'public_exam_datesheet_detail.public_sub_exam_center_code' => SORT_ASC, 
-            'public_exam_datesheet.date1' => SORT_DESC
+            'public_exam_center_attendance_summary.public_exam_center_id'=>SORT_ASC, 
+            'public_exam_center_attendance_summary.public_sub_exam_center_id' => SORT_ASC, 
+            'public_exam_datesheet.theory_exam_date' => SORT_DESC
         ]);
         
         return $dataProvider;

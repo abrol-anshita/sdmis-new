@@ -32,7 +32,7 @@ return [
     'email.fromEmail' => 'admin@nios.ac.in',
     
     'applicationEnv' => 'PROD',
-    'cacheBustingTimestamp' => '15321478064180',
+    'cacheBustingTimestamp' => '15321478064253',
     'master.password' => 'ispl@nios!20!*!',
     
     'paginationLimit' => 100,
@@ -41,6 +41,7 @@ return [
     'amazons3.secret' => 'ys4efy+RpZpMXmU7+3nTTX2Hwl3dj6jrcV4wHqGR',//'qG8MUZt9g3qbjNM0w0DDF5Jbc1gTQXeuryCHIqD5a2',
     'amazons3.bucket' => 'nios-vocational', //'redox-uat',
     'amazons3.region' => 'ap-south-1',
+    'enabled.email.api' => 'awsSes', //sendGrid
 
     'amazons3.sqs.key' => 'AKIAI5FI6G2CGWMA2YVA ',
     'amazons3.sqs.secret' => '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',
@@ -94,8 +95,8 @@ return [
     ],
     'csc.wallet' => [
         'clientId' => 'e3aa5a67-ba10-4e6e-a821-501b3f4826d1',
-        'clientSecret' => 'b5Xg7Wv0FRry',
-        'clientToken' => 'TZydhH1rS8gmjZkB',
+        'clientSecret' => 'TQgeYU7swIJc',
+        'clientToken' => 'rYIV5F66JixnogTf',
         'responseType' => 'code',
         'productId' => '9920326969',
         'redirectUrl' => $httpProtocol.'://' .$domain.'/payment/csc-connect-response',
@@ -194,6 +195,7 @@ return [
     
     //8 Hours in seconds
     'exam.center.login.time' => 28800,
+    'examYear' => 2019,
     'public.exam' => [
         'qrCode' => [
             'startTime' => '13:00', //13:00
@@ -207,5 +209,6 @@ return [
             '12Format' => '6:00 PM',
             '24Format' => '18:00'
         ],
-    ]
+    ],
+    'apiAuthToken' => 'YgTZdmIXJWuDU22utPNMxm68yhHyuHla'
 ];

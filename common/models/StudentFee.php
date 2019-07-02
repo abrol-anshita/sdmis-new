@@ -9,11 +9,8 @@ use common\models\Stream;
 use common\models\caching\ModelCache;
 use common\models\FeeDetail;
 
-
 class StudentFee extends BaseStudentFee
 {
-
-    const MODULE_ADMISSION = 'ADMISSION';
     const MODULE_REGISTRATION = 'REGISTRATION';
     const MODULE_SHORT_FEE = 'SHORT_FEE';
     const MODULE_E_SERVICES = 'E_SERVICES';
@@ -22,10 +19,9 @@ class StudentFee extends BaseStudentFee
     const MODULE_EXAM_FEE = 'EXAM_FEE';
     const MODULE_RECHECK_FEE = 'RECHECK_FEE';
     const MODULE_TMA_FEE = 'TMA_FEE';
-    
+
     const STATUS_PAID = 1;
     const STATUS_UNPAID = 0;
-    
     const PAYMENT_MODE_UBI = 'UBI';
     const PAYMENT_MODE_IDBI = 'IDBI';
     const PAYMENT_MODE_ICICI = 'ICICI';
@@ -35,7 +31,8 @@ class StudentFee extends BaseStudentFee
     /**
      * @inheritdoc
      */
-    public function behaviors() {
+    public function behaviors()
+    {
         return [
             [
                 'class' => \yii\behaviors\TimestampBehavior::className(),
@@ -47,13 +44,15 @@ class StudentFee extends BaseStudentFee
         ];
     }
 
-    private static function findByParams($params = []) {
+    private static function findByParams($params = [])
+    {
         $modelAQ = self::find();
         $tableName = self::tableName();
 
         if (isset($params['selectCols']) && !empty($params['selectCols'])) {
             $modelAQ->select($params['selectCols']);
-        } else {
+        }
+        else {
             $modelAQ->select($tableName . '.*');
         }
 
@@ -79,95 +78,112 @@ class StudentFee extends BaseStudentFee
         if (isset($params['payStatus'])) {
             $modelAQ->andWhere($tableName . '.status =:payStatus', [':payStatus' => $params['payStatus']]);
         }
+        
+        if (isset($params['createdOn'])) {
+            $modelAQ->andWhere(['>=', $tableName . '.created_on', $params['createdOn']]);
+        }
 
 //        echo $modelAQ->createCommand()->rawSql; die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
-    public static function findById($id, $params = []) {
+    public static function findById($id, $params = [])
+    {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
     }
 
-    public static function findByStudentId($studentId, $params = []) {
+    public static function findByStudentId($studentId, $params = [])
+    {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
     }
-    
+
     public static function checkStudentFeeStatus($params)
     {
         $studentFeeModel = self::findByStudentId($params['studentId'], [
-            'module' => $params['module'],
-            'payStatus' => self::STATUS_PAID
+                    'module' => $params['module'],
+                    'payStatus' => self::STATUS_PAID
         ]);
-        
-        if(empty($studentFeeModel)){
+
+        if (empty($studentFeeModel)) {
             return false;
         }
-        if($studentFeeModel['status'] == self::STATUS_PAID){
+        if ($studentFeeModel['status'] == self::STATUS_PAID) {
             return true;
         }
         return false;
-        
     }
 
-        public static function calculateLateDays($studentId)
+    public static function calculateLateDays($studentId)
     {
-        $studentModel = Student::findById($studentId,[
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-        
-        if(empty($studentModel)){
+
+        if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No Student Found with the given Id', 404);
         }
-        
+
         $days = 0;
         $blockDateModel = \common\models\BlockDate::findByBlockCode($studentModel->block_code, [
-            'streamCode' => $studentModel->stream_code,
-            'academicYearCode' => $studentModel->academic_year_code,
+                    'streamCode' => $studentModel->stream_code,
+//            'academicYearCode' => $studentModel->academic_year_code,
         ]);
-        
-        if(empty($blockDateModel)){
+
+        if (empty($blockDateModel)) {
             throw new \components\exceptions\AppException('Block date data not found');
         }
-        
+
         //Return late days = 0 if permanent and correspondance state are Kerala
-        if($studentModel->state_code == \common\models\location\State::KERALA_STATE 
-                && $studentModel->cros_state_code == \common\models\location\State::KERALA_STATE){
+        if ($studentModel->state_code == \common\models\location\State::KERALA_STATE && $studentModel->cros_state_code == \common\models\location\State::KERALA_STATE) {
             return $days;
         }
-        
+
         $currentDateTimestamp = time();
         $endDateTimestamp = strtotime($blockDateModel['end_date']);
-        
-        $endDate = date('Y-m-d H:i:s',$endDateTimestamp);
-        $currentDate = date('Y-m-d H:i:s',$currentDateTimestamp);
-        
+
+        $endDate = date('Y-m-d H:i:s', $endDateTimestamp);
+        $currentDate = date('Y-m-d H:i:s', $currentDateTimestamp);
+
         $earlier = new \DateTime($endDate);
         $later = new \DateTime($currentDate);
-        
-        if($later < $earlier){
+
+        if ($later < $earlier) {
             return $days;
         }
-        
-        $days = (int)$later->diff($earlier)->format("%a");
-        
+
+        $days = (int) $later->diff($earlier)->format("%a");
+
         return $days;
     }
-    
-    public static function calculateStudentFees($studentId) 
+
+    public static function calculateStudentFees($studentId)
     {
-        $studentModel = Student::findById($studentId,[
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-        
-        if(empty($studentModel)){
+
+        if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No Student Found with the given Id', 404);
         }
-        
+
         $fees = \common\models\Fee::findByKeys([
                     'academicYearCode' => $studentModel->academic_year_code,
                     'streamCode' => $studentModel->stream_code,
                     'courseCode' => $studentModel->course_code
         ]);
+        if ($studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
+            if ($studentModel->course_code == Course::SECONDARY) {
+                $streamCode = Stream::STREAM_3CODE;
+            }
+            else {
+                $streamCode = Stream::STREAM_4CODE;
+            }
+            $fees = \common\models\Fee::findByKeys([
+                        'academicYearCode' => $studentModel->academic_year_code,
+                        'streamCode' => $streamCode,
+                        'courseCode' => $studentModel->course_code
+            ]);
+        }
 
         if (empty($fees)) {
             throw new \components\exceptions\AppException('Fees data Not found !!');
@@ -176,13 +192,17 @@ class StudentFee extends BaseStudentFee
         $feeDetail = \common\models\FeeDetail::findByFeeId($fees['id'], [
                     'resultCount' => 'all'
         ]);
-        
+
         if (empty($feeDetail)) {
             throw new \components\exceptions\AppException('Fees Detail data Not found !!');
         }
-        
-        $subjects = \common\models\StudentSubject::getStudentSubject($studentModel->id);
-        $practicalSubjects = \common\models\StudentSubject::getStudentPracticalSubject($studentModel->id);
+
+        $subjects = \common\models\StudentSubject::getStudentSubject($studentModel->id, [
+            'notToc' => 1
+        ]);
+        $practicalSubjects = \common\models\StudentSubject::getStudentPracticalSubject($studentModel->id, [
+            'notToc' => 1
+        ]);
 
         $previousSubjects = \common\models\StudentPreviousSubject::findByKeys($studentModel->id, [
                     'selectCols' => 'student_previous_subject.subject_code, student_previous_subject.subject_name',
@@ -194,11 +214,11 @@ class StudentFee extends BaseStudentFee
                     'resultCount' => 'all',
                     'isToc' => 1
         ]);
-        
+
         $onDemandSubjects = \common\models\ExamOnDemand::findByStudentId($studentModel->id, [
                     'resultCount' => 'all'
         ]);
-        
+
         if (empty($subjects)) {
             throw new \components\exceptions\AppException('Subjects Not found !!');
         }
@@ -215,16 +235,19 @@ class StudentFee extends BaseStudentFee
         $list = [];
         $totalFees = 0;
         $lateFees = 0;
-        if(!empty($onDemandSubjects)){
+        if (!empty($onDemandSubjects)) {
             $examcenters = \yii\helpers\ArrayHelper::getColumn($onDemandSubjects, 'exam_center_code');
             $uniqueExamCenters = array_unique($examcenters);
             $countExamCenterChange = count($uniqueExamCenters) - 1;
         }
         $countExamCenterChange = 0;
-        if($studentModel->stream_code >= Stream::STREAM_3CODE && $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES){
+        if ($studentModel->stream_code >= Stream::STREAM_3CODE && $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
             $changeSubjectCount = 0;
         }
-        if ($studentModel->stream_code == Stream::STREAM_1CODE) {
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI){
+            $changeSubjectCount = 0;
+        }
+        if ($studentModel->stream_code == Stream::STREAM_1CODE && $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_NO) {
             if ($studentModel->part_admission == Student::IS_PART_ADMISSION_YES || $mainSubjectsCount < 5) {
                 foreach ($feeDetail as $value) {
                     if ($value['fee_type'] == FeeDetail::PART_ADMISSION_REGISTRATION_FEE_PER_SUBJECT) {
@@ -234,7 +257,8 @@ class StudentFee extends BaseStudentFee
                         $totalFees += $amount;
                     }
 
-                    if ($value['fee_type'] == FeeDetail::COST_OF_COURSE_MATERIAL_PER_SUBJECT) {
+                    if ($value['fee_type'] == FeeDetail::COST_OF_COURSE_MATERIAL_PER_SUBJECT 
+                            && $studentModel->is_special_category !== Student::SPECIAL_CATEGORY_ITI) {
                         $list[$value['fee_type']][] = $amount = ($value['amount'] * $mainSubjectsCount);
                         $list[$value['fee_type']][] = $value['amount'];
                         $list[$value['fee_type']][] = $mainSubjectsCount;
@@ -247,7 +271,7 @@ class StudentFee extends BaseStudentFee
                         $list[$value['fee_type']][] = $previousTocSubjectsCount;
                         $totalFees += $amount;
                     }
-                    
+
                     if ($value['fee_type'] == FeeDetail::APPLICATION_FORM_FEE) {
                         $list[$value['fee_type']][] = $amount = $value['amount'];
                         $list[$value['fee_type']][] = $value['amount'];
@@ -255,8 +279,24 @@ class StudentFee extends BaseStudentFee
                         $totalFees += $amount;
                     }
                     
+                    if($value['fee_type'] == FeeDetail::PUBLIC_EXAM_FEE_PER_SUBJECT 
+                            && $studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI){
+                        $list[$value['fee_type']][] = $amount = ($value['amount'] * $mainSubjectsCount);
+                        $list[$value['fee_type']][] = $value['amount'];
+                        $list[$value['fee_type']][] = $mainSubjectsCount;
+                        $totalFees += $amount;
+                    }
+                    
+                    if($value['fee_type'] == FeeDetail::PUBLIC_EXAM_PRACTICAL_FEE_PER_SUBJECT && $practicalSubjectsCount > 0
+                            && $studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI){
+                        $list[$value['fee_type']][] = $amount = ($value['amount'] * $practicalSubjectsCount);
+                        $list[$value['fee_type']][] = $value['amount'];
+                        $list[$value['fee_type']][] = $practicalSubjectsCount;
+                        $totalFees += $amount;
+                    }
+
                     if ($value['fee_type'] == FeeDetail::LATE_FEE && $lateDays > 0 && $lateDays <= $value['no_of_days']) {
-                        if($lateFees === 0){
+                        if ($lateFees === 0) {
                             $list[$value['fee_type']][] = $amount = $value['amount'];
                             $list[$value['fee_type']][] = $value['amount'];
                             $list[$value['fee_type']][] = 1;
@@ -267,8 +307,9 @@ class StudentFee extends BaseStudentFee
                 }
                 $list['totalFees'] = $totalFees;
                 return self::addFees($list, $studentModel);
-            } else {
-                if($studentModel->is_nepia == Student::IS_NEPIA_YES && $studentModel->is_army_ward == 0){
+            }
+            else {
+                if ($studentModel->is_special_category == Student::SPECIAL_CATEGORY_NEPIA && $studentModel->is_army_ward == 0) {
                     foreach ($feeDetail as $value) {
                         if ($value['fee_type'] == FeeDetail::EXEMPTED_CATEGORY_FEE) {
                             $list[$value['fee_type']][] = $amount = ($value['amount']);
@@ -283,7 +324,7 @@ class StudentFee extends BaseStudentFee
                             $list[$value['fee_type']][] = $additionalSubjectCount;
                             $totalFees += $amount;
                         }
-                        
+
                         if ($value['fee_type'] == FeeDetail::TOC_FEE_PER_SUBJECT && $previousTocSubjectsCount > 0) {
                             $list[$value['fee_type']][] = $amount = ($value['amount'] * $previousTocSubjectsCount);
                             $list[$value['fee_type']][] = $value['amount'];
@@ -297,9 +338,9 @@ class StudentFee extends BaseStudentFee
                             $list[$value['fee_type']][] = 1;
                             $totalFees += $amount;
                         }
-                        
+
                         if ($value['fee_type'] == FeeDetail::LATE_FEE && $lateDays > 0 && $lateDays <= $value['no_of_days']) {
-                            if($lateFees === 0){
+                            if ($lateFees === 0) {
                                 $list[$value['fee_type']][] = $amount = $value['amount'];
                                 $list[$value['fee_type']][] = $value['amount'];
                                 $list[$value['fee_type']][] = 1;
@@ -308,92 +349,83 @@ class StudentFee extends BaseStudentFee
                             }
                         }
                     }
-                }else{
+                }
+                else {
                     foreach ($feeDetail as $value) {
-                        if($studentModel->disability_id != 33 || $studentModel->is_exserviceman != Student::IS_EX_SERVICEMAN_NO){
+                        if ($studentModel->disability_id != 33 || $studentModel->is_exserviceman != Student::IS_EX_SERVICEMAN_NO) {
                             if ($value['fee_type'] == FeeDetail::EXEMPTED_CATEGORY_FEE) {
                                 $list[$value['fee_type']][] = $amount = ($value['amount']);
                                 $list[$value['fee_type']][] = $value['amount'];
                                 $list[$value['fee_type']][] = 1;
                                 $totalFees += $amount;
                             }
-                            
+
                             if ($value['fee_type'] == FeeDetail::EXEMPTED_CATEGORY_FEE_ADDITIONAL_SUBJECT && $additionalSubjectCount > 0) {
                                 $list[$value['fee_type']][] = $amount = ($value['amount'] * $additionalSubjectCount);
                                 $list[$value['fee_type']][] = $value['amount'];
                                 $list[$value['fee_type']][] = $additionalSubjectCount;
                                 $totalFees += $amount;
                             }
-                        }else{
-                            if ($value['fee_type'] == FeeDetail::GEN_CATEGORY_MALE_FEE && $studentModel->gender == 'male' 
-                                && ($studentModel->social_class_id == 1 || $studentModel->social_class_id == 4)) {
+                        }
+                        else {
+                            if ($value['fee_type'] == FeeDetail::GEN_CATEGORY_MALE_FEE && $studentModel->gender == 'male' && ($studentModel->social_class_id == 1 || $studentModel->social_class_id == 4)) {
                                 $list[$value['fee_type']][] = $amount = ($value['amount']);
                                 $list[$value['fee_type']][] = $value['amount'];
                                 $list[$value['fee_type']][] = 1;
                                 $totalFees += $amount;
                             }
 
-                            if ($value['fee_type'] == FeeDetail::GEN_CATEGORY_FEMALE_FEE && $studentModel->gender == 'female' 
-                                    && ($studentModel->social_class_id == 1 || $studentModel->social_class_id == 4)) {
+                            if ($value['fee_type'] == FeeDetail::GEN_CATEGORY_FEMALE_FEE && $studentModel->gender == 'female' && ($studentModel->social_class_id == 1 || $studentModel->social_class_id == 4)) {
                                 $list[$value['fee_type']][] = $amount = ($value['amount']);
                                 $list[$value['fee_type']][] = $value['amount'];
                                 $list[$value['fee_type']][] = 1;
                                 $totalFees += $amount;
                             }
 
-                            if ($value['fee_type'] == FeeDetail::GEN_CATEGORY_FEMALE_FEE && $studentModel->gender == 'transgender' 
-                                    && ($studentModel->social_class_id == 1 || $studentModel->social_class_id == 4)) {
+                            if ($value['fee_type'] == FeeDetail::GEN_CATEGORY_FEMALE_FEE && $studentModel->gender == 'transgender' && ($studentModel->social_class_id == 1 || $studentModel->social_class_id == 4)) {
                                 $list[$value['fee_type']][] = $amount = ($value['amount']);
                                 $list[$value['fee_type']][] = $value['amount'];
                                 $list[$value['fee_type']][] = 1;
                                 $totalFees += $amount;
                             }
 
-                            if ($value['fee_type'] == FeeDetail::EXEMPTED_CATEGORY_FEE 
-                                    && !in_array($studentModel->social_class_id, [1, 4])) {
+                            if ($value['fee_type'] == FeeDetail::EXEMPTED_CATEGORY_FEE && !in_array($studentModel->social_class_id, [1, 4])) {
                                 $list[$value['fee_type']][] = $amount = ($value['amount']);
                                 $list[$value['fee_type']][] = $value['amount'];
                                 $list[$value['fee_type']][] = 1;
                                 $totalFees += $amount;
                             }
 
-                            if ($value['fee_type'] == FeeDetail::GEN_CATEGORY_MALE_FEE_ADDITIONAL_SUBJECT && $additionalSubjectCount > 0 
-                                    && $studentModel->gender == 'male' 
-                                    && ($studentModel->social_class_id == 1 || $studentModel->social_class_id == 4)) {
+                            if ($value['fee_type'] == FeeDetail::GEN_CATEGORY_MALE_FEE_ADDITIONAL_SUBJECT && $additionalSubjectCount > 0 && $studentModel->gender == 'male' && ($studentModel->social_class_id == 1 || $studentModel->social_class_id == 4)) {
                                 $list[$value['fee_type']][] = $amount = ($value['amount'] * $additionalSubjectCount);
                                 $list[$value['fee_type']][] = $value['amount'];
                                 $list[$value['fee_type']][] = $additionalSubjectCount;
                                 $totalFees += $amount;
                             }
 
-                            if ($value['fee_type'] == FeeDetail::GEN_CATEGORY_FEMALE_FEE_ADDITIONAL_SUBJECT && $additionalSubjectCount > 0 
-                                    && $studentModel->gender == 'female' 
-                                    && ($studentModel->social_class_id == 1 || $studentModel->social_class_id == 4)) {
+                            if ($value['fee_type'] == FeeDetail::GEN_CATEGORY_FEMALE_FEE_ADDITIONAL_SUBJECT && $additionalSubjectCount > 0 && $studentModel->gender == 'female' && ($studentModel->social_class_id == 1 || $studentModel->social_class_id == 4)) {
                                 $list[$value['fee_type']][] = $amount = ($value['amount'] * $additionalSubjectCount);
                                 $list[$value['fee_type']][] = $value['amount'];
                                 $list[$value['fee_type']][] = $additionalSubjectCount;
                                 $totalFees += $amount;
                             }
 
-                            if ($value['fee_type'] == FeeDetail::GEN_CATEGORY_FEMALE_FEE_ADDITIONAL_SUBJECT && $additionalSubjectCount > 0 
-                                    && $studentModel->gender == 'transgender' 
-                                    && ($studentModel->social_class_id == 1 || $studentModel->social_class_id == 4)) {
+                            if ($value['fee_type'] == FeeDetail::GEN_CATEGORY_FEMALE_FEE_ADDITIONAL_SUBJECT && $additionalSubjectCount > 0 && $studentModel->gender == 'transgender' && ($studentModel->social_class_id == 1 || $studentModel->social_class_id == 4)) {
                                 $list[$value['fee_type']][] = $amount = ($value['amount'] * $additionalSubjectCount);
                                 $list[$value['fee_type']][] = $value['amount'];
                                 $list[$value['fee_type']][] = $additionalSubjectCount;
                                 $totalFees += $amount;
                             }
 
-                            if ($value['fee_type'] == FeeDetail::EXEMPTED_CATEGORY_FEE_ADDITIONAL_SUBJECT && $additionalSubjectCount > 0 
-                                    && !in_array($studentModel->social_class_id, [1, 4])) {
+                            if ($value['fee_type'] == FeeDetail::EXEMPTED_CATEGORY_FEE_ADDITIONAL_SUBJECT && $additionalSubjectCount > 0 && !in_array($studentModel->social_class_id, [1, 4])) {
                                 $list[$value['fee_type']][] = $amount = ($value['amount'] * $additionalSubjectCount);
                                 $list[$value['fee_type']][] = $value['amount'];
                                 $list[$value['fee_type']][] = $additionalSubjectCount;
                                 $totalFees += $amount;
                             }
                         }
-                        
-                        
+
+
                         if ($value['fee_type'] == FeeDetail::TOC_FEE_PER_SUBJECT && $previousTocSubjectsCount > 0) {
                             $list[$value['fee_type']][] = $amount = ($value['amount'] * $previousTocSubjectsCount);
                             $list[$value['fee_type']][] = $value['amount'];
@@ -408,7 +440,7 @@ class StudentFee extends BaseStudentFee
                             $totalFees += $amount;
                         }
                         if ($value['fee_type'] == FeeDetail::LATE_FEE && $lateDays > 0 && $lateDays <= $value['no_of_days']) {
-                            if($lateFees === 0){
+                            if ($lateFees === 0) {
                                 $list[$value['fee_type']][] = $amount = $value['amount'];
                                 $list[$value['fee_type']][] = $value['amount'];
                                 $list[$value['fee_type']][] = 1;
@@ -418,29 +450,29 @@ class StudentFee extends BaseStudentFee
                         }
                     }
                 }
-                
+
                 $list['totalFees'] = $totalFees;
                 return self::addFees($list, $studentModel);
             }
-        } elseif ($studentModel->stream_code == Stream::STREAM_2CODE 
-                || $studentModel->stream_code == Stream::STREAM_3CODE 
-                || $studentModel->stream_code == Stream::STREAM_4CODE) {
+        }
+        elseif ($studentModel->stream_code == Stream::STREAM_2CODE || Student::isOndemandEligible($studentModel->id)) {
             foreach ($feeDetail as $value) {
-                if ($value['fee_type'] == FeeDetail::REGISTRATION_FEE_PER_SUBJECT && $studentModel->existing_learner != 1) {
+                if ($value['fee_type'] == FeeDetail::REGISTRATION_FEE_PER_SUBJECT && $studentModel->existing_learner != Student::IS_EXISTING_LEARNER_YES) {
                     $list[$value['fee_type']][] = $amount = ($value['amount'] * $mainSubjectsCount);
                     $list[$value['fee_type']][] = $value['amount'];
                     $list[$value['fee_type']][] = $mainSubjectsCount;
                     $totalFees += $amount;
                 }
-                
-                if(in_array($studentModel->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])){
+
+                if (in_array($studentModel->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE]) || $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
                     if ($value['fee_type'] == FeeDetail::EXAM_FEE_PER_SUBJECT && $onDemandSubjectsCount > 0) {
                         $list[$value['fee_type']][] = $amount = ($value['amount'] * $onDemandSubjectsCount);
                         $list[$value['fee_type']][] = $value['amount'];
                         $list[$value['fee_type']][] = $onDemandSubjectsCount;
                         $totalFees += $amount;
                     }
-                }else{
+                }
+                else {
                     if ($value['fee_type'] == FeeDetail::EXAM_FEE_PER_SUBJECT && $mainSubjectsCount > 0) {
                         $list[$value['fee_type']][] = $amount = ($value['amount'] * $mainSubjectsCount);
                         $list[$value['fee_type']][] = $value['amount'];
@@ -448,7 +480,7 @@ class StudentFee extends BaseStudentFee
                         $totalFees += $amount;
                     }
                 }
-                
+
                 if ($value['fee_type'] == FeeDetail::PRACTICAL_FEE_PER_SUBJECT && $practicalSubjectsCount > 0) {
                     $list[$value['fee_type']][] = $amount = ($value['amount'] * $practicalSubjectsCount);
                     $list[$value['fee_type']][] = $value['amount'];
@@ -462,7 +494,7 @@ class StudentFee extends BaseStudentFee
                     $list[$value['fee_type']][] = $previousTocSubjectsCount;
                     $totalFees += $amount;
                 }
-                if ($value['fee_type'] == FeeDetail::ADDITIONAL_FEE_PER_SUBJECT && $changeSubjectCount > 0) {
+                if ($value['fee_type'] == FeeDetail::ADDITIONAL_FEE_PER_SUBJECT && $changeSubjectCount > 0 && $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_NO) {
                     $list[$value['fee_type']][] = $amount = ($value['amount'] * $changeSubjectCount);
                     $list[$value['fee_type']][] = $value['amount'];
                     $list[$value['fee_type']][] = $changeSubjectCount;
@@ -486,14 +518,14 @@ class StudentFee extends BaseStudentFee
         }
     }
 
-    public static function addFees($feesData = [], $studentModel) 
+    public static function addFees($feesData = [], $studentModel)
     {
         if (empty($feesData)) {
             throw new \components\exceptions\AppException('No fee data found !!');
         }
         $model = self::find()->where(['student_id' => $studentModel->id,
                     'module' => self::MODULE_REGISTRATION,
-        ])->one();
+                ])->one();
         if (!empty($model) && $model->status == self::STATUS_PAID) {
             throw new \components\exceptions\AppException('You have already paid fees !!');
         }
@@ -502,9 +534,37 @@ class StudentFee extends BaseStudentFee
             $model->student_id = $studentModel->id;
             $model->stream_code = $studentModel->stream_code;
             $model->module = self::MODULE_REGISTRATION;
-            
         }
         $model->total_fee = $feesData['totalFees'];
+        
+        $accountHeadArr = AccountHead::getRegistrationAccountHeadData($studentModel);
+        if(empty($accountHeadArr)){
+            throw new \components\exceptions\AppException('Oops !! account head data is missing');
+        }
+        $model->account_head = $accountHeadArr['accountHead'];
+        $model->account_sub_head = $accountHeadArr['accountSubHead'];
+        $model->academic_year_code = $studentModel->academic_year_code;
+        
+        $studentEservice = StudentEservice::findByStudentId($studentModel->id, [
+            'eserviceId' => Eservice::CHANGE_STREAM,
+            'orderBy' => ['id' => SORT_DESC]
+        ]);
+        if(!empty($studentEservice)){
+            $studentFeeModel = self::findById($studentEservice['student_fees_id'], [
+                'payStatus' => self::STATUS_PAID
+            ]);
+            if(!empty($studentFeeModel) && !empty($studentFeeModel['other_details'])){
+                $otherDetails = \yii\helpers\Json::decode($studentFeeModel['other_details']);
+                $otherDetails = array_pop($otherDetails);
+                if($otherDetails['pay_status'] == self::STATUS_PAID){
+                    if($otherDetails['total_fee'] < $feesData['totalFees']){
+                        $model->total_fee = $feesData['totalFees'] - $otherDetails['total_fee'];
+                    }else{
+                        $model->status = self::STATUS_PAID;
+                    }
+                }
+            }
+        }
         
         if ($model->save()) {
             $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [
@@ -520,18 +580,25 @@ class StudentFee extends BaseStudentFee
                 if (array_key_exists($key, \common\models\FeeDetail::getFeeType())) {
                     $feeDetailsModel = new StudentFeeDetail();
                     $feeDetailsModel->student_fees_id = $model->id;
-                    $feeDetailsModel->component_type = (string)$key;
+                    $feeDetailsModel->component_type = (string) $key;
                     $feeDetailsModel->component_amount = $value[0];
                     $feeDetailsModel->unit_rate = $value[1];
                     $feeDetailsModel->no_of_unit = $value[2];
                     $feeDetailsModel->save();
                 }
             }
+            if($model->status == self::STATUS_PAID){
+                \common\models\Student::processAfterRegistrationPayment([
+                    'studentId' => $studentModel->id, 
+                    'studentFeeId' => $model->id
+                ]);
+                \common\models\Student::generateReferenceNumber($studentModel->id);
+            }
             return true;
         }
     }
 
-    public static function getStudentFees($studentId) 
+    public static function getStudentFees($studentId)
     {
         $list = [];
         $data = self::findByStudentId($studentId, [
@@ -546,9 +613,10 @@ class StudentFee extends BaseStudentFee
         $list['totalFees'] = $data['total_fee'];
         $total = 0;
         foreach ($feeDetails as $key => $value) {
-            if($value['component_type'] == FeeDetail::APPLICATION_FORM_FEE){
+            if ($value['component_type'] == FeeDetail::APPLICATION_FORM_FEE) {
                 $list['applicationFees'] = $value['component_amount'];
-            }else{
+            }
+            else {
                 $total += $value['component_amount'];
             }
         }
@@ -556,8 +624,8 @@ class StudentFee extends BaseStudentFee
         $list['id'] = $data['id'];
         return $list;
     }
-    
-    public static function getStudentFeesByStudentId($studentId) 
+
+    public static function getStudentFeesByStudentId($studentId)
     {
         $list = [];
         $data = self::findByStudentId($studentId, [
@@ -572,9 +640,10 @@ class StudentFee extends BaseStudentFee
         $list['totalFees'] = $data['total_fee'];
         $total = 0;
         foreach ($feeDetails as $key => $value) {
-            if($value['component_type'] == FeeDetail::APPLICATION_FORM_FEE){
+            if ($value['component_type'] == FeeDetail::APPLICATION_FORM_FEE) {
                 $list['applicationFees'] = $value['component_amount'];
-            }else{
+            }
+            else {
                 $total += $value['component_amount'];
             }
         }
@@ -582,32 +651,33 @@ class StudentFee extends BaseStudentFee
         $list['id'] = $data['id'];
         return $list;
     }
-    
+
     public static function checkShortFee($studentId)
     {
         $data = self::findByStudentId($studentId, [
-            'module' => \common\models\StudentFee::MODULE_SHORT_FEE,
-            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
-            'existOnly' => true,
-            'payStatus' => 0
+                    'module' => \common\models\StudentFee::MODULE_SHORT_FEE,
+                    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+                    'existOnly' => true,
+                    'payStatus' => 0
         ]);
-        if($data){
+        if ($data) {
             return true;
         }
         return false;
     }
-    
-    public static function calculateReAppearStudentFees($subjectCode, $params = []) {
-        if(!Student::isOndemandEligible(Yii::$app->student->identity->id)){
+
+    public static function calculateReAppearStudentFees($subjectCode, $params = [])
+    {
+        if (!Student::isOndemandEligible(Yii::$app->student->identity->id)) {
             throw new \components\exceptions\AppException('You are not eligible for on-demand examination');
         }
         $streamCode = Yii::$app->student->identity->stream_code;
         $courseCode = Yii::$app->student->identity->course_code;
-        if(Yii::$app->student->identity->stream_code < Stream::STREAM_3CODE){
-            if($courseCode == Course::SECONDARY){
+        if (Yii::$app->student->identity->stream_code < Stream::STREAM_3CODE) {
+            if ($courseCode == Course::SECONDARY) {
                 $streamCode = Stream::STREAM_3CODE;
             }
-            if($courseCode == Course::SENIOR_SECONDARY){
+            if ($courseCode == Course::SENIOR_SECONDARY) {
                 $streamCode = Stream::STREAM_4CODE;
             }
         }
@@ -616,7 +686,7 @@ class StudentFee extends BaseStudentFee
                     'streamCode' => $streamCode,
                     'courseCode' => $courseCode
         ]);
-        
+
         $moduleType = (isset($params['moduleType'])) ? $params['moduleType'] : '';
         $postExamCenter = (isset($params['examCenter'])) ? $params['examCenter'] : '';
 
@@ -627,21 +697,21 @@ class StudentFee extends BaseStudentFee
         $feeDetail = \common\models\FeeDetail::findByFeeId($fees['id'], [
                     'resultCount' => 'all'
         ]);
-        
+
         if (empty($feeDetail)) {
             throw new \components\exceptions\AppException('Fees Detail data Not found !!');
         }
-        
+
         $params['resultFormat'] = caching\ModelCache::RETURN_TYPE_OBJECT;
         $params['resultCount'] = caching\ModelCache::RETURN_ONE;
-        $subject = Subject::findByCode($subjectCode, $params);        
+        $subject = Subject::findByCode($subjectCode, $params);
 
         if (empty($subject)) {
             throw new \components\exceptions\AppException('Subject Not found !!');
         }
-        
+
         $onDemandSubjects = \common\models\ExamOnDemand::findByStudentId(Yii::$app->student->identity->id, [
-                'resultCount' => 'all'
+                    'resultCount' => 'all'
         ]);
 
 //        print"<pre>";var_dump($totalSubjectCount);die;
@@ -650,13 +720,13 @@ class StudentFee extends BaseStudentFee
         $lateFees = 0;
         $onDemandSubjectsCount = count($onDemandSubjects);
         $countExamCenterChange = 0;
-        
-        if(!empty($onDemandSubjects)){
+
+        if (!empty($onDemandSubjects)) {
             $examcenters = \yii\helpers\ArrayHelper::getColumn($onDemandSubjects, 'exam_center_code');
             $uniqueExamCenters = array_unique($examcenters);
             $countExamCenterChange = \yii\helpers\ArrayHelper::isIn($postExamCenter, $uniqueExamCenters) ? 0 : 1;
         }
-        $countExamCenterChange = 0;
+//        $countExamCenterChange = 0;
         foreach ($feeDetail as $value) {
             if ($value['fee_type'] == FeeDetail::EXAM_FEE_PER_SUBJECT) {
                 $list[$value['fee_type']][] = $amount = $value['amount'];
@@ -690,12 +760,23 @@ class StudentFee extends BaseStudentFee
         if (empty($list)) {
             throw new \components\exceptions\AppException('No fee data found !!');
         }
-        
+
         $model = new StudentFee();
         $model->student_id = Yii::$app->student->identity->id;
         $model->stream_code = Yii::$app->student->identity->stream_code;
         $model->module = (!empty($moduleType)) ? $moduleType : self::MODULE_RE_APPEAR;
         $model->total_fee = $list['totalFees'];
+        
+        $accountHeadArr = AccountHead::getOnDemandBookAccountHeadData(Yii::$app->student->identity, [
+            'streamCode' => $streamCode
+        ]);
+        if (empty($accountHeadArr)) {
+            throw new \components\exceptions\AppException('Oops !! account head data is missing');
+        }
+        $academicYearCode = AcademicYear::getActiveAcademicYearCode($streamCode);
+        $model->account_head = $accountHeadArr['accountHead'];
+        $model->account_sub_head = $accountHeadArr['accountSubHead'];
+        $model->academic_year_code = $academicYearCode;
         
         if ($model->save()) {
             $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [
@@ -711,7 +792,7 @@ class StudentFee extends BaseStudentFee
                 if (array_key_exists($key, \common\models\FeeDetail::getFeeType())) {
                     $feeDetailsModel = new StudentFeeDetail();
                     $feeDetailsModel->student_fees_id = $model->id;
-                    $feeDetailsModel->component_type = (string)$key;
+                    $feeDetailsModel->component_type = (string) $key;
                     $feeDetailsModel->component_amount = $value[0];
                     $feeDetailsModel->unit_rate = $value[1];
                     $feeDetailsModel->no_of_unit = $value[2];
@@ -721,7 +802,7 @@ class StudentFee extends BaseStudentFee
             return $model;
         }
     }
-    
+
     public static function otherFeeComponentName($module)
     {
         $modulesList = [
@@ -731,8 +812,9 @@ class StudentFee extends BaseStudentFee
         ];
         return (isset($modulesList[$module])) ? $modulesList[$module] : '';
     }
-    
-    public static function addEserviceFees($feesData = []) {
+
+    public static function addEserviceFees($feesData = [])
+    {
         if (empty($feesData)) {
             throw new \components\exceptions\AppException('No fee data found !!');
         }
@@ -742,6 +824,24 @@ class StudentFee extends BaseStudentFee
         $model->module = self::MODULE_E_SERVICES;
         $model->total_fee = $feesData['totalFees'];
         $model->other_details = $feesData['otherDetails'];
+
+        if (isset($feesData['eserviceId']) && !empty($feesData['eserviceId'])) {
+            if ($feesData['eserviceId'] == Eservice::DIVYANG) {
+                $model->status = StudentFee::STATUS_PAID;
+            }
+        }
+        
+        $accountHeadArr = AccountHead::getEserviceAccountHeadData(Yii::$app->student->identity, [
+            'eserviceId' => $feesData['eserviceId']
+        ]);
+        if(empty($accountHeadArr)){
+            throw new \components\exceptions\AppException('Oops !! account head data is missing');
+        }
+        $model->account_head = $accountHeadArr['accountHead'];
+        $model->account_sub_head = $accountHeadArr['accountSubHead'];
+        $academicYearCode = AcademicYear::getActiveAcademicYearCode(Yii::$app->student->identity->stream_code);
+        $model->academic_year_code = $academicYearCode;
+        
         if ($model->save()) {
             $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
@@ -766,8 +866,8 @@ class StudentFee extends BaseStudentFee
             return $model->id;
         }
     }
-    
-     public static function processAfterPayment($studentFeeId)
+
+    public static function processAfterPayment($studentFeeId)
     {
         $studentFeesModel = StudentFee::findById($studentFeeId, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
@@ -777,44 +877,44 @@ class StudentFee extends BaseStudentFee
             $studentFeesModel->status = StudentFee::STATUS_PAID;
             $studentFeesModel->save(TRUE, ['status']);
         }
-        
+
         return TRUE;
     }
-    
+
     public static function _calculateExamFeeLateDays()
     {
         $days = 0;
-        $activeExamBlock = ExamBlockDate::getActiveExamBlock();
-        
-        if(empty($activeExamBlock)){
+        $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
+
+        if (empty($activeExamBlock)) {
             throw new \components\exceptions\AppException('Oops!! No active exam block found');
         }
-        
+
         $currentDateTimestamp = time();
-        $endDateTimestamp = strtotime($activeExamBlock['end_date']);
-        $endDate = date('Y-m-d H:i:s',$endDateTimestamp);
-        $currentDate = date('Y-m-d H:i:s',$currentDateTimestamp);
+        $endDateTimestamp = strtotime($activeExamBlock['examEndDate']);
+        $endDate = date('Y-m-d H:i:s', $endDateTimestamp);
+        $currentDate = date('Y-m-d H:i:s', $currentDateTimestamp);
         $earlier = new \DateTime($endDate);
         $later = new \DateTime($currentDate);
-        
-        if($later < $earlier){
+
+        if ($later < $earlier) {
             return $days;
         }
-        
-        $days = (int)$later->diff($earlier)->format("%a");
+
+        $days = (int) $later->diff($earlier)->format("%a");
         return $days;
     }
 
     public static function calculateExamFee($studentId, $params = [])
     {
-        $studentModel = Student::findById($studentId,[
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-        
-        if(empty($studentModel)){
+
+        if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No Student Found with the given Id', 404);
         }
-        
+
         $fees = \common\models\Fee::findByKeys([
 //                    'academicYearCode' => $studentModel->academic_year_code,
                     'streamCode' => $studentModel->stream_code,
@@ -828,23 +928,23 @@ class StudentFee extends BaseStudentFee
         $feeDetail = \common\models\FeeDetail::findByFeeId($fees['id'], [
                     'resultCount' => 'all'
         ]);
-        
+
         if (empty($feeDetail)) {
             throw new \components\exceptions\AppException('Fees Detail data Not found !!');
         }
-        
+
         $examSubjects = [];
         $totalPracticalExamSubjects = 0;
-        
-        if(!empty($params['selectedSubjects'])){
+
+        if (!empty($params['selectedSubjects'])) {
             $examSubjects = $params['selectedSubjects'];
         }
-        if(empty($examSubjects)){
+        if (empty($examSubjects)) {
             throw new \components\exceptions\AppException('No exam subjects selected found');
         }
-        foreach($examSubjects as $examSubject){
+        foreach ($examSubjects as $examSubject) {
             $subjectModel = Subject::findByCode($examSubject);
-            if($subjectModel['is_practical'] == Subject::IS_PRACTICAL_YES){
+            if ($subjectModel['is_practical'] == Subject::IS_PRACTICAL_YES) {
                 $totalPracticalExamSubjects += 1;
             }
         }
@@ -854,7 +954,7 @@ class StudentFee extends BaseStudentFee
         $list = [];
         $lateFees = 0;
         $lateDays = self::_calculateExamFeeLateDays();
-        
+
         foreach ($feeDetail as $value) {
             if ($value['fee_type'] == FeeDetail::PUBLIC_EXAM_FEE_PER_SUBJECT) {
                 $list[$value['fee_type']][] = $amount = ($value['amount'] * $totalExamSubjects);
@@ -878,16 +978,17 @@ class StudentFee extends BaseStudentFee
             }
 
             if ($lateDays > 0) {
-                if($lateDays <= FeeDetail::PUBLIC_EXAM_LATE_FEE_DAYS){
-                    if($lateFees === 0){
+                if ($lateDays <= FeeDetail::PUBLIC_EXAM_LATE_FEE_DAYS) {
+                    if ($lateFees === 0) {
                         $list[FeeDetail::PUBLIC_EXAM_LATE_FEE][] = $amount = (FeeDetail::PUBLIC_EXAM_LATE_FEE_PER_SUBJECT * $totalExamSubjects);
                         $list[FeeDetail::PUBLIC_EXAM_LATE_FEE][] = FeeDetail::PUBLIC_EXAM_LATE_FEE_PER_SUBJECT;
                         $list[FeeDetail::PUBLIC_EXAM_LATE_FEE][] = $totalExamSubjects;
                         $totalFees += $amount;
                         $lateFees = $amount;
                     }
-                }else{
-                    if($lateFees === 0){
+                }
+                else {
+                    if ($lateFees === 0) {
                         $list[FeeDetail::PUBLIC_EXAM_LATE_FEE][] = $amount = FeeDetail::PUBLIC_EXAM_LATE_FEE_CONSOLIDATED;
                         $list[FeeDetail::PUBLIC_EXAM_LATE_FEE][] = FeeDetail::PUBLIC_EXAM_LATE_FEE_CONSOLIDATED;
                         $list[FeeDetail::PUBLIC_EXAM_LATE_FEE][] = 1;
@@ -899,10 +1000,9 @@ class StudentFee extends BaseStudentFee
         }
         $list['totalFees'] = $totalFees;
         return self::addExamFees($list, $studentModel, $params);
-        
     }
-    
-    public static function addExamFees($feesData = [], $studentModel, $params) 
+
+    public static function addExamFees($feesData = [], $studentModel, $params)
     {
         if (empty($feesData)) {
             throw new \components\exceptions\AppException('No fee data found !!');
@@ -913,16 +1013,28 @@ class StudentFee extends BaseStudentFee
         $model->module = self::MODULE_EXAM_FEE;
         $model->total_fee = $feesData['totalFees'];
         $model->other_details = \yii\helpers\Json::encode([
-            'studentId' => $studentModel->id,
-            'selectedSubjects' => $params['selectedSubjects'],
-            'activeExamBlock' => $params['activeExamBlock']
+                    'studentId' => $studentModel->id,
+                    'selectedSubjects' => $params['selectedSubjects'],
+                    'activeExamBlock' => [
+                        $params['activeExamBlock']['academicYearCode'], 
+                        $params['activeExamBlock']['blockCode']
+                    ]
         ]);
+        
+        $accountHeadArr = AccountHead::getPublicExamAccountHeadData($studentModel);
+        if(empty($accountHeadArr)){
+            throw new \components\exceptions\AppException('Oops !! account head data is missing');
+        }
+        $model->account_head = $accountHeadArr['accountHead'];
+        $model->account_sub_head = $accountHeadArr['accountSubHead'];
+        $academicYearCode = AcademicYear::getActiveAcademicYearCode($studentModel->stream_code);
+        $model->academic_year_code = $academicYearCode;
         if ($model->save()) {
             foreach ($feesData as $key => $value) {
                 if (array_key_exists($key, \common\models\FeeDetail::getFeeType())) {
                     $feeDetailsModel = new StudentFeeDetail();
                     $feeDetailsModel->student_fees_id = $model->id;
-                    $feeDetailsModel->component_type = (string)$key;
+                    $feeDetailsModel->component_type = (string) $key;
                     $feeDetailsModel->component_amount = $value[0];
                     $feeDetailsModel->unit_rate = $value[1];
                     $feeDetailsModel->no_of_unit = $value[2];
@@ -932,8 +1044,8 @@ class StudentFee extends BaseStudentFee
             return $model->id;
         }
     }
-    
-    public static function getStudentExamFee($feeId) 
+
+    public static function getStudentExamFee($feeId)
     {
         $list = [];
         $data = self::findById($feeId, [
@@ -948,9 +1060,10 @@ class StudentFee extends BaseStudentFee
         $list['totalFees'] = $data['total_fee'];
         $total = 0;
         foreach ($feeDetails as $key => $value) {
-            if($value['component_type'] == FeeDetail::APPLICATION_FORM_FEE){
+            if ($value['component_type'] == FeeDetail::APPLICATION_FORM_FEE) {
                 $list['applicationFees'] = $value['component_amount'];
-            }else{
+            }
+            else {
                 $total += $value['component_amount'];
             }
         }
@@ -958,37 +1071,40 @@ class StudentFee extends BaseStudentFee
         $list['id'] = $data['id'];
         return $list;
     }
-    
-    public static function getStudentExamFeeByStudentId($studentId) 
+
+    public static function getStudentExamFeeByStudentId($studentId, $params = [])
     {
         $list = [];
-        $studentFeeModels = self::findByStudentId($studentId, [
-                    'module' => self::MODULE_EXAM_FEE,
-                    'payStatus' => self::STATUS_PAID,
-                    'resultCount' => ModelCache::RETURN_ALL,
-        ]);
+        $queryParams = [
+            'module' => self::MODULE_EXAM_FEE,
+            'payStatus' => self::STATUS_PAID,
+            'resultCount' => ModelCache::RETURN_ALL,
+        ];
+        $queryParams = \yii\helpers\ArrayHelper::merge($queryParams, $params);
+        $studentFeeModels = self::findByStudentId($studentId, $queryParams);
         if (empty($studentFeeModels)) {
             return $list;
         }
 
-        $list['examFees'] = 0;
+        $list['fees'] = 0;
         $list['applicationFees'] = 0;
         $list['totalFees'] = 0;
-        foreach($studentFeeModels as $studentFeeModel){
+        foreach ($studentFeeModels as $studentFeeModel) {
             $feeDetails = StudentFeeDetail::findByStudentFeesId($studentFeeModel['id'], [
                         'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
             ]);
             $list['totalFees'] += $studentFeeModel['total_fee'];
-            
+
             foreach ($feeDetails as $key => $value) {
-                if($value['component_type'] == FeeDetail::APPLICATION_FORM_FEE){
+                if ($value['component_type'] == FeeDetail::APPLICATION_FORM_FEE) {
                     $list['applicationFees'] += $value['component_amount'];
-                }else{
-                    $list['examFees'] += $value['component_amount'];
+                }
+                else {
+                    $list['fees'] += $value['component_amount'];
                 }
             }
             $list['id'] = $studentFeeModel['id'];
-        }        
+        }
         return $list;
     }
 
@@ -1001,55 +1117,60 @@ class StudentFee extends BaseStudentFee
             self::MODULE_RE_APPEAR => 'Re Appear',
             self::MODULE_ONDEMAND_BOOK => 'On Demand Book'
         ];
-
     }
-    
+
     public static function calculateRecheckFee($studentId)
     {
-        $studentModel = Student::findById($studentId,[
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-        
+        $streamCode = \common\models\Stream::STREAM_1CODE;
+        if ($studentModel->course_code == \common\models\Course::SECONDARY) {
+            $streamCode = \common\models\Stream::STREAM_3CODE;
+        }
+        else {
+            $streamCode = \common\models\Stream::STREAM_4CODE;
+        }
         $recheckSubjects = \common\models\StudentRecheckSubject::findByStudentId($studentId, [
-            'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(),
-            'blockCode' => \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE),
-            'examType' => \common\models\StudentRecheckSubject::TYPE_PUBLIC_EXAM,
-            'type' => \common\models\StudentRecheckSubject::TYPE_RECHECK,
-            'resultCount' => ModelCache::RETURN_ALL
+                    'academicYearCode' => \common\models\AcademicYear::ACADEMIC_YEAR_2018,
+                    'blockCode' => \common\models\Block::STREAM_4BLOCK_2_CODE,
+                    'examType' => \common\models\StudentRecheckSubject::TYPE_ONDEMAND_EXAM,
+                    'type' => \common\models\StudentRecheckSubject::TYPE_RECHECK,
+                    'resultCount' => ModelCache::RETURN_ALL
         ]);
-        
+
         $revaluationSubjects = \common\models\StudentRecheckSubject::findByStudentId($studentId, [
-            'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(),
-            'blockCode' => \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE),
-            'examType' => \common\models\StudentRecheckSubject::TYPE_PUBLIC_EXAM,
-            'type' => \common\models\StudentRecheckSubject::TYPE_REVALUATE,
-            'resultCount' => ModelCache::RETURN_ALL
+                    'academicYearCode' => \common\models\AcademicYear::ACADEMIC_YEAR_2018,
+                    'blockCode' => \common\models\Block::STREAM_4BLOCK_2_CODE,
+                    'examType' => \common\models\StudentRecheckSubject::TYPE_ONDEMAND_EXAM,
+                    'type' => \common\models\StudentRecheckSubject::TYPE_REVALUATE,
+                    'resultCount' => ModelCache::RETURN_ALL
         ]);
-        
-        if(empty($recheckSubjects) && empty($revaluationSubjects)){
+
+        if (empty($recheckSubjects) && empty($revaluationSubjects)) {
             throw new \components\exceptions\AppException('Please select subjects for Rechecking or revaluation');
         }
-        
+
         $totalRecheckSubject = !empty($recheckSubjects) ? count($recheckSubjects) : 0;
         $totalRevaluationSubject = !empty($revaluationSubjects) ? count($revaluationSubjects) : 0;
         $studentFeeDetail = [];
         $total_fee = 0;
-        if($totalRecheckSubject > 0){
-            $totalRecheckSubjectfee = $totalRecheckSubject * FeeDetail::PUBLIC_EXAM_RECHECK_FEE_PER_SUBJECT;
+        if ($totalRecheckSubject > 0) {
+            $totalRecheckSubjectfee = $totalRecheckSubject * FeeDetail::ONDEMAND_RECHECK_FEE_PER_SUBJECT;
             $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_RECHECK]['unit'] = $totalRecheckSubject;
-            $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_RECHECK]['unit_fee'] = FeeDetail::PUBLIC_EXAM_RECHECK_FEE_PER_SUBJECT;
+            $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_RECHECK]['unit_fee'] = FeeDetail::ONDEMAND_RECHECK_FEE_PER_SUBJECT;
             $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_RECHECK]['total_unit_fee'] = $totalRecheckSubjectfee;
             $total_fee += $totalRecheckSubjectfee;
         }
-        
-        if($totalRevaluationSubject > 0){
-            $totalRevaluationSubjectfee = $totalRevaluationSubject * FeeDetail::PUBLIC_EXAM_REVAL_FEE_PER_SUBJECT;
+
+        if ($totalRevaluationSubject > 0) {
+            $totalRevaluationSubjectfee = $totalRevaluationSubject * FeeDetail::ONDEMAND_EXAM_REVAL_FEE_PER_SUBJECT;
             $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_REVALUATE]['unit'] = $totalRevaluationSubject;
-            $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_REVALUATE]['unit_fee'] = FeeDetail::PUBLIC_EXAM_RECHECK_FEE_PER_SUBJECT;
+            $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_REVALUATE]['unit_fee'] = FeeDetail::ONDEMAND_EXAM_REVAL_FEE_PER_SUBJECT;
             $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_REVALUATE]['total_unit_fee'] = $totalRevaluationSubjectfee;
             $total_fee += $totalRevaluationSubjectfee;
         }
-        if(!empty($total_fee)){
+        if (!empty($total_fee)) {
             $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['unit'] = 1;
             $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['unit_fee'] = 50;
             $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['total_unit_fee'] = 50;
@@ -1057,7 +1178,7 @@ class StudentFee extends BaseStudentFee
         }
         $model = self::find()->where(['student_id' => $studentModel->id,
                     'module' => self::MODULE_RECHECK_FEE,
-        ])->one();
+                ])->one();
         if (!empty($model) && $model->status == self::STATUS_PAID) {
             throw new \components\exceptions\AppException('You have already paid fees !!');
         }
@@ -1066,10 +1187,9 @@ class StudentFee extends BaseStudentFee
             $model->student_id = $studentModel->id;
             $model->stream_code = $studentModel->stream_code;
             $model->module = self::MODULE_RECHECK_FEE;
-            
         }
         $model->total_fee = $total_fee;
-        
+
         if ($model->save()) {
             $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
@@ -1081,19 +1201,95 @@ class StudentFee extends BaseStudentFee
                 }
             }
             foreach ($studentFeeDetail as $key => $value) {
-                    $feeDetailsModel = new StudentFeeDetail();
-                    $feeDetailsModel->student_fees_id = $model->id;
-                    $feeDetailsModel->component_type = (string)$key;
-                    $feeDetailsModel->component_amount = $value['total_unit_fee'];
-                    $feeDetailsModel->unit_rate = $value['unit_fee'];
-                    $feeDetailsModel->no_of_unit = $value['unit'];
-                    $feeDetailsModel->save();
+                $feeDetailsModel = new StudentFeeDetail();
+                $feeDetailsModel->student_fees_id = $model->id;
+                $feeDetailsModel->component_type = (string) $key;
+                $feeDetailsModel->component_amount = $value['total_unit_fee'];
+                $feeDetailsModel->unit_rate = $value['unit_fee'];
+                $feeDetailsModel->no_of_unit = $value['unit'];
+                $feeDetailsModel->save();
             }
             return true;
         }
     }
     
-    public static function getStudentRecheckFee($studentId) 
+    public static function calculatePublicExamRecheckFee($studentId)
+    {
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        $blockCode = Block::getActiveBlock(Stream::STREAM_1CODE);
+        $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
+        
+        if(empty($blockCode) || empty($academicYearCode)){
+            throw new \components\exceptions\AppException("Oops!! no active public exam block or academic year found");
+        }
+        $recheckSubjects = \common\models\StudentRecheckSubject::findByStudentId($studentId, [
+                    'academicYearCode' => $academicYearCode,
+                    'blockCode' => $blockCode,
+                    'examType' => \common\models\StudentRecheckSubject::TYPE_PUBLIC_EXAM,
+                    'type' => \common\models\StudentRecheckSubject::TYPE_RECHECK,
+                    'resultCount' => ModelCache::RETURN_ALL
+        ]);
+
+        $revaluationSubjects = \common\models\StudentRecheckSubject::findByStudentId($studentId, [
+                    'academicYearCode' => $academicYearCode,
+                    'blockCode' => $blockCode,
+                    'examType' => \common\models\StudentRecheckSubject::TYPE_PUBLIC_EXAM,
+                    'type' => \common\models\StudentRecheckSubject::TYPE_REVALUATE,
+                    'resultCount' => ModelCache::RETURN_ALL
+        ]);
+
+        if (empty($recheckSubjects) && empty($revaluationSubjects)) {
+            throw new \components\exceptions\AppException('Please select subjects for Rechecking or revaluation');
+        }
+
+        $totalRecheckSubject = !empty($recheckSubjects) ? count($recheckSubjects) : 0;
+        $totalRevaluationSubject = !empty($revaluationSubjects) ? count($revaluationSubjects) : 0;
+        $studentFeeDetail = [];
+        $total_fee = 0;
+        if ($totalRecheckSubject > 0) {
+            $totalRecheckSubjectfee = $totalRecheckSubject * FeeDetail::PUBLIC_EXAM_RECHECK_FEE_PER_SUBJECT;
+            $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_RECHECK]['unit'] = $totalRecheckSubject;
+            $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_RECHECK]['unit_fee'] = FeeDetail::PUBLIC_EXAM_RECHECK_FEE_PER_SUBJECT;
+            $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_RECHECK]['total_unit_fee'] = $totalRecheckSubjectfee;
+            $total_fee += $totalRecheckSubjectfee;
+        }
+
+        if ($totalRevaluationSubject > 0) {
+            $totalRevaluationSubjectfee = $totalRevaluationSubject * FeeDetail::PUBLIC_EXAM_REVAL_FEE_PER_SUBJECT;
+            $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_REVALUATE]['unit'] = $totalRevaluationSubject;
+            $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_REVALUATE]['unit_fee'] = FeeDetail::PUBLIC_EXAM_REVAL_FEE_PER_SUBJECT;
+            $studentFeeDetail[\common\models\StudentRecheckSubject::TYPE_REVALUATE]['total_unit_fee'] = $totalRevaluationSubjectfee;
+            $total_fee += $totalRevaluationSubjectfee;
+        }
+        if (!empty($total_fee)) {
+            $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['unit'] = 1;
+            $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['unit_fee'] = 50;
+            $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['total_unit_fee'] = 50;
+            $total_fee += $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['unit_fee'];
+        }
+            $model = new StudentFee();
+            $model->student_id = $studentModel->id;
+            $model->stream_code = $studentModel->stream_code;
+            $model->module = self::MODULE_RECHECK_FEE;
+            $model->total_fee = $total_fee;
+
+        if ($model->save()) {
+            foreach ($studentFeeDetail as $key => $value) {
+                $feeDetailsModel = new StudentFeeDetail();
+                $feeDetailsModel->student_fees_id = $model->id;
+                $feeDetailsModel->component_type = (string) $key;
+                $feeDetailsModel->component_amount = $value['total_unit_fee'];
+                $feeDetailsModel->unit_rate = $value['unit_fee'];
+                $feeDetailsModel->no_of_unit = $value['unit'];
+                $feeDetailsModel->save();
+            }
+            return $model->id;
+        }
+    }
+
+    public static function getStudentRecheckFee($studentId)
     {
         $list = [];
         $data = self::findByStudentId($studentId, [
@@ -1108,9 +1304,10 @@ class StudentFee extends BaseStudentFee
         $list['totalFees'] = $data['total_fee'];
         $total = 0;
         foreach ($feeDetails as $key => $value) {
-            if($value['component_type'] == FeeDetail::APPLICATION_FORM_FEE){
+            if ($value['component_type'] == FeeDetail::APPLICATION_FORM_FEE) {
                 $list['applicationFees'] = $value['component_amount'];
-            }else{
+            }
+            else {
                 $total += $value['component_amount'];
             }
         }
@@ -1119,58 +1316,85 @@ class StudentFee extends BaseStudentFee
         return $list;
     }
     
+    public static function getStudentPublicExamRecheckFee($id)
+    {
+        $list = [];
+        $data = self::findById($id, [
+                    'module' => self::MODULE_RECHECK_FEE,
+        ]);
+        if (empty($data)) {
+            return $list;
+        }
+        $feeDetails = StudentFeeDetail::findByStudentFeesId($data['id'], [
+                    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+        ]);
+        $list['totalFees'] = $data['total_fee'];
+        $total = 0;
+        foreach ($feeDetails as $key => $value) {
+            if ($value['component_type'] == FeeDetail::APPLICATION_FORM_FEE) {
+                $list['applicationFees'] = $value['component_amount'];
+            }
+            else {
+                $total += $value['component_amount'];
+            }
+        }
+        $list['examFees'] = $total;
+        $list['id'] = $data['id'];
+        return $list;
+    }
+
     public static function calculateTmaFee($studentId, $params = [])
     {
-        $studentModel = Student::findById($studentId,[
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-        
-        if(empty($studentModel)){
+
+        if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No Student Found with the given Id', 404);
         }
-        
+
         $tmaSubjects = [];
-        
-        if(!empty($params['selectedSubjects'])){
+
+        if (!empty($params['selectedSubjects'])) {
             $tmaSubjects = $params['selectedSubjects'];
         }
-        if(empty($tmaSubjects)){
+        if (empty($tmaSubjects)) {
             throw new \components\exceptions\AppException('No selected TMA subjects found');
         }
-        
+
         $totalTmaSubjects = count($tmaSubjects);
         $totalFees = 0;
         $list = [];
-        
+
         $list[FeeDetail::TMA_FEE_PER_SUBJECT][] = $amount = (FeeDetail::TMA_FEE_AMOUNT_PER_SUBJECT * $totalTmaSubjects);
         $list[FeeDetail::TMA_FEE_PER_SUBJECT][] = FeeDetail::TMA_FEE_AMOUNT_PER_SUBJECT;
         $list[FeeDetail::TMA_FEE_PER_SUBJECT][] = $totalTmaSubjects;
         $totalFees += $amount;
 
-        
+
         $list[FeeDetail::APPLICATION_FORM_FEE][] = $amount = FeeDetail::ONLINE_PROCESSING_FEE;
         $list[FeeDetail::APPLICATION_FORM_FEE][] = FeeDetail::ONLINE_PROCESSING_FEE;
         $list[FeeDetail::APPLICATION_FORM_FEE][] = 1;
         $totalFees += $amount;
-        
+
         $list['totalFees'] = $totalFees;
-        
-        if(!empty($list)){
+
+        if (!empty($list)) {
             $model = new StudentFee();
             $model->student_id = $studentModel->id;
             $model->stream_code = $studentModel->stream_code;
             $model->module = self::MODULE_TMA_FEE;
             $model->total_fee = $list['totalFees'];
             $model->other_details = \yii\helpers\Json::encode([
-                'studentId' => $studentModel->id,
-                'selectedSubjects' => $params['selectedSubjects'],
+                        'studentId' => $studentModel->id,
+                        'selectedSubjects' => $params['selectedSubjects'],
             ]);
             if ($model->save()) {
                 foreach ($list as $key => $value) {
                     if (array_key_exists($key, \common\models\FeeDetail::getFeeType())) {
                         $feeDetailsModel = new StudentFeeDetail();
                         $feeDetailsModel->student_fees_id = $model->id;
-                        $feeDetailsModel->component_type = (string)$key;
+                        $feeDetailsModel->component_type = (string) $key;
                         $feeDetailsModel->component_amount = $value[0];
                         $feeDetailsModel->unit_rate = $value[1];
                         $feeDetailsModel->no_of_unit = $value[2];
@@ -1181,8 +1405,8 @@ class StudentFee extends BaseStudentFee
             }
         }
     }
-    
-    public static function getStudentTmaFee($feeId) 
+
+    public static function getStudentTmaFee($feeId)
     {
         $list = [];
         $data = self::findById($feeId, [
@@ -1197,15 +1421,174 @@ class StudentFee extends BaseStudentFee
         $list['totalFees'] = $data['total_fee'];
         $total = 0;
         foreach ($feeDetails as $key => $value) {
-            if($value['component_type'] == FeeDetail::APPLICATION_FORM_FEE){
+            if ($value['component_type'] == FeeDetail::APPLICATION_FORM_FEE) {
                 $list['applicationFees'] = $value['component_amount'];
-            }else{
+            }
+            else {
                 $total += $value['component_amount'];
             }
         }
         $list['tmaFees'] = $total;
         $list['id'] = $data['id'];
         return $list;
+    }
+
+    public static function getStudentTmaFeeByStudentId($studentId)
+    {
+        $list = [];
+        $studentFeeModels = self::findByStudentId($studentId, [
+                    'module' => self::MODULE_TMA_FEE,
+                    'payStatus' => self::STATUS_PAID,
+                    'resultCount' => ModelCache::RETURN_ALL,
+        ]);
+        if (empty($studentFeeModels)) {
+            return $list;
+        }
+
+        $list['fees'] = 0;
+        $list['applicationFees'] = 0;
+        $list['totalFees'] = 0;
+        foreach ($studentFeeModels as $studentFeeModel) {
+            $feeDetails = StudentFeeDetail::findByStudentFeesId($studentFeeModel['id'], [
+                        'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            ]);
+            $list['totalFees'] += $studentFeeModel['total_fee'];
+
+            foreach ($feeDetails as $key => $value) {
+                if ($value['component_type'] == FeeDetail::APPLICATION_FORM_FEE) {
+                    $list['applicationFees'] += $value['component_amount'];
+                }
+                else {
+                    $list['fees'] += $value['component_amount'];
+                }
+            }
+            $list['id'] = $studentFeeModel['id'];
+        }
+        return $list;
+    }
+
+    public static function calculateChangeDetailsFee($studentId, $params = [])
+    {
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        $studentFeeModel = self::findByStudentId($studentId, [
+                    'module' => self::MODULE_REGISTRATION
+        ]);
+
+        if (empty($studentModel)) {
+            throw new \components\exceptions\AppException('No Student Found with the given Id', 404);
+        }
+
+        $totalFees = 0;
+        $list = [];
+
+        $list[FeeDetail::CHANGE_DETAIL_FEE][] = $amount = FeeDetail::CHANGE_DETAIL_FEE_AMOUNT;
+        $list[FeeDetail::CHANGE_DETAIL_FEE][] = FeeDetail::CHANGE_DETAIL_FEE_AMOUNT;
+        $list[FeeDetail::CHANGE_DETAIL_FEE][] = 1;
+        $totalFees += $amount;
+
+
+        $list[FeeDetail::APPLICATION_FORM_FEE][] = $amount = FeeDetail::ONLINE_PROCESSING_FEE;
+        $list[FeeDetail::APPLICATION_FORM_FEE][] = FeeDetail::ONLINE_PROCESSING_FEE;
+        $list[FeeDetail::APPLICATION_FORM_FEE][] = 1;
+        $totalFees += $amount;
+
+        $list['totalFees'] = $totalFees;
+
+        if (!empty($list)) {
+            $model = new StudentFee();
+            $model->student_id = $studentModel->id;
+            $model->stream_code = $studentModel->stream_code;
+            $model->module = self::MODULE_E_SERVICES;
+            $model->total_fee = $list['totalFees'];
+            $previousDetails = $studentModel->academic_year_code.','. $studentModel->stream_code .','.$studentModel->block_code.','.$studentModel->course_code;
+            if(!empty($studentModel->reference_no)){
+                $previousDetails .= ','.$studentModel->reference_no;
+            }
+            $temp = array();
+            $temp['eservice_id'] = $params['eserviceType'];
+            $temp['student_id'] = $studentModel->id;
+            $temp['pay_status'] = $studentModel->pay_status;
+            $temp['total_fee'] = 0;
+            if(!empty($studentFeeModel)){
+                $temp['total_fee'] = $studentFeeModel['total_fee'];
+            }
+            $temp['previous_details'] = $previousDetails;
+            $temp['updated_details'] = (string)$params['updated_details'];
+            $studentEservices[] = $temp;
+            $model->other_details = json_encode($studentEservices);
+            
+            $accountHeadArr = AccountHead::getEserviceAccountHeadData(Yii::$app->student->identity, [
+                'eserviceId' => $params['eserviceType']
+            ]);
+            if(empty($accountHeadArr)){
+                throw new \components\exceptions\AppException('Oops !! account head data is missing');
+            }
+            $model->account_head = $accountHeadArr['accountHead'];
+            $model->account_sub_head = $accountHeadArr['accountSubHead'];
+            $academicYearCode = AcademicYear::getActiveAcademicYearCode($studentModel->stream_code);
+            $model->academic_year_code = $academicYearCode;
+        
+            if ($model->save()) {
+                foreach ($list as $key => $value) {
+                    if (array_key_exists($key, \common\models\FeeDetail::getFeeType())) {
+                        $feeDetailsModel = new StudentFeeDetail();
+                        $feeDetailsModel->student_fees_id = $model->id;
+                        $feeDetailsModel->component_type = (string) $key;
+                        $feeDetailsModel->component_amount = $value[0];
+                        $feeDetailsModel->unit_rate = $value[1];
+                        $feeDetailsModel->no_of_unit = $value[2];
+                        $feeDetailsModel->save();
+                    }
+                }
+                return [
+                    'studentFeeId' => $model->id,
+                    'totalFees' => $model->total_fee
+                ];
+            }
+        }
+    }
+    
+    public static function calculateObeFee($studentId)
+    {
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if (empty($studentModel)) {
+            throw new \components\exceptions\AppException('No Student Found with the given Id', 404);
+        }
+
+        
+        $totalFees = 0;
+        $list = [];
+        $feeAmount = 300;
+        if($studentModel->course_code == Course::OBE_LEVEL_A){
+            $feeAmount = FeeDetail::LEVEL_A_FEE_AMOUNT;
+        }
+        if($studentModel->course_code == Course::OBE_LEVEL_B){
+            $feeAmount = FeeDetail::LEVEL_B_FEE_AMOUNT;
+        }
+        if($studentModel->course_code == Course::OBE_LEVEL_C){
+            $feeAmount = FeeDetail::LEVEL_C_FEE_AMOUNT;
+        }
+
+        $list[FeeDetail::REGISTRATION_FEE_PER_SUBJECT][] = $amount = $feeAmount;
+        $list[FeeDetail::REGISTRATION_FEE_PER_SUBJECT][] = FeeDetail::CHANGE_DETAIL_FEE_AMOUNT;
+        $list[FeeDetail::REGISTRATION_FEE_PER_SUBJECT][] = 1;
+        $totalFees += $amount;
+
+
+        $list[FeeDetail::APPLICATION_FORM_FEE][] = $amount = FeeDetail::ONLINE_PROCESSING_FEE;
+        $list[FeeDetail::APPLICATION_FORM_FEE][] = FeeDetail::ONLINE_PROCESSING_FEE;
+        $list[FeeDetail::APPLICATION_FORM_FEE][] = 1;
+        $totalFees += $amount;
+
+        $list['totalFees'] = $totalFees;
+        
+        return self::addFees($list, $studentModel);
     }
 
 }

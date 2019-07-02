@@ -8,6 +8,15 @@ use yii\helpers\Url;
 /* @var $model common\models\BlockDate */
 /* @var $form yii\widgets\ActiveForm */
 $this->registerJs('BlockDateController.createUpdate();');
+
+$month = $year = [];
+for ($i=1; $i<=12; $i++){
+    $month[$i] = str_pad($i,2,"0",STR_PAD_LEFT);
+}
+
+for ($i=2010; $i<=2026; $i++){
+    $year[$i] = $i;
+}
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -48,7 +57,7 @@ $form = ActiveForm::begin([
             $form->field($model, 'academic_year_code', [
                 'template' => "{label}\n{input}\n{hint}\n{error}",
             ])
-            ->dropDownList(common\models\AcademicYear::getAcademicYearDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+            ->dropDownList(common\models\AcademicYear::getAcademicYearDropdown(['disallowStatus' => true]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
             )->label('Academic Year');
         ?>
     </div>
@@ -59,7 +68,7 @@ $form = ActiveForm::begin([
         $form->field($model, 'start_date')->textInput([
             'autofocus' => false,
             'class' => 'c9n-ippt from__date',
-            'placeholder' => 'From Date'
+            'placeholder' => 'Start Date'
         ]);
         ?>
     </div>
@@ -68,7 +77,7 @@ $form = ActiveForm::begin([
         $form->field($model, 'end_date')->textInput([
             'autofocus' => false,
             'class' => 'c9n-ippt to__date',
-            'placeholder' => 'From Date'
+            'placeholder' => 'End Date'
         ]);
         ?>
     </div>
@@ -77,22 +86,114 @@ $form = ActiveForm::begin([
         $form->field($model, 'extension_date')->textInput([
             'autofocus' => false,
             'class' => 'c9n-ippt extension__date',
-            'placeholder' => 'From Date'
+            'placeholder' => 'Extended Date'
         ]);
         ?>
     </div>
 </div>
 <div class="row">
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    <div class="col-md-4 col-sm-4 col-xs-12">
         <?=
-            $form->field($model, 'last_confirm_date')->textInput([
-                'autofocus' => false,
-                'class' => 'c9n-ippt extension__date',
-                'placeholder' => 'From Date'
-            ]);
+        $form->field($model, 'last_confirm_date')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt from__date',
+            'placeholder' => 'Last Confirm Date'
+        ]);
         ?>
     </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    <div class="col-md-4 col-sm-4 col-xs-12">
+        <?=
+        $form->field($model, 'last_payment_date')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt to__date',
+            'placeholder' => 'Last Payment Date'
+        ]);
+        ?>
+    </div>
+    
+</div>
+<div class="row">
+    <div class="col-md-4 col-sm-4 col-xs-12">
+        <?=
+        $form->field($model, 'exam_fee_start_date')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt exam_from__date',
+            'placeholder' => 'Exam Fee Start Date'
+        ]);
+        ?>
+    </div>
+    <div class="col-md-4 col-sm-4 col-xs-12">
+        <?=
+        $form->field($model, 'exam_fee_end_date')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt exam_to__date',
+            'placeholder' => 'Exam Fee End Date'
+        ]);
+        ?>
+    </div>
+    <div class="col-md-4 col-sm-4 col-xs-12">
+        <?=
+        $form->field($model, 'exam_fee_extended_date')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt extension__date',
+            'placeholder' => 'Exam Fee Extended Date'
+        ]);
+        ?>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-4 col-sm-4 col-xs-12">
+        <?=
+        $form->field($model, 'exam_data_download_date')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt exam_extension__date',
+            'placeholder' => 'Exam Data Download Date'
+        ]);
+        ?>
+    </div>
+    <div class="col-md-4 col-sm-4 col-xs-12">
+        <?=
+            $form->field($model, 'exam_month', [
+                'template' => "{label}\n{input}\n{hint}\n{error}",
+            ])
+            ->dropDownList($month, ['class' => 'chzn-select', 'prompt' => 'Select Month']
+            )->label('Exam Month');
+        ?>
+    </div>
+    <div class="col-md-4 col-sm-4 col-xs-12">
+        <?=
+            $form->field($model, 'exam_year', [
+                'template' => "{label}\n{input}\n{hint}\n{error}",
+            ])
+            ->dropDownList($year, ['class' => 'chzn-select', 'prompt' => 'Select Year']
+            )->label('Exam Year');
+        ?>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-4 col-sm-4 col-xs-12">
+        <?=
+        $form->field($model, 'exam_valid_from')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt from__date',
+            'placeholder' => 'Exam Valid From'
+        ]);
+        ?>
+    </div>
+    <div class="col-md-4 col-sm-4 col-xs-12">
+        <?=
+        $form->field($model, 'exam_valid_upto')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt to__date',
+            'placeholder' => 'Exam Valid Upto'
+        ]);
+        ?>
+    </div>
+</div>
+<?php if(!empty($model->academic_year_code) && $model->academic_year_code >= date('Y')): ?>
+<div class="row">
+    
+    <div class="col-md-12 col-sm-12 col-xs-12">
         <?=
                 $form->field($model, 'is_active', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -113,4 +214,5 @@ $form = ActiveForm::begin([
         </div>
     </div>
 </div>
+<?php endif; ?>
 <?php ActiveForm::end(); ?>

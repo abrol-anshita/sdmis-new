@@ -18,6 +18,7 @@ class DobCorrectionForm extends Model
     public $is_name_correction;
     public $start_date;
     public $end_date;
+    public $mobile_verified;
     /**
      * @var \common\models\User
      */
@@ -30,7 +31,7 @@ class DobCorrectionForm extends Model
     public function rules()
     {
         return [
-            [['correction_type', 'previous_details', 'new_details', 'start_date', 'end_date'], 'required'],
+            [['correction_type', 'previous_details', 'new_details', 'start_date', 'end_date', 'mobile_verified'], 'required'],
             [['supporting_document'],
                 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
             ['new_details', 'validateCorrection'],
@@ -89,7 +90,6 @@ class DobCorrectionForm extends Model
         $academicYearCode = Yii::$app->student->identity->academic_year_code;
         $courseCode = Yii::$app->student->identity->course_code;
         $dobDate = \common\models\StudentEservice::getMinDOBForBlock($blockCode, $academicYearCode, $courseCode);
-        
         if(strtotime($this->new_details) > strtotime($dobDate)){
             $this->addError('new_details', 'Date of Birth should meet the age criteria');
             return false;

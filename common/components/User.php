@@ -122,6 +122,7 @@ class User extends \yii\web\User
         return ($this->getIdentity()->role_id == Role::ROLE_PUBLIC_EXAM_CENTER) ? TRUE : FALSE;
     }
     
+
     public function hasRcExamCenterRole()
     {
         return ($this->getIdentity()->role_id == Role::ROLE_RC_EXAM_CENTER) ? TRUE : FALSE;
@@ -130,6 +131,52 @@ class User extends \yii\web\User
     public function hasEdpViewRole()
     {
         return ($this->getIdentity()->role_id == Role::ROLE_EDP_VIEW) ? TRUE : FALSE;
+    }
+
+    public function hasStudyCenterAccrediationRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_STUDY_CENTER_ACCREDIATION) ? TRUE : FALSE;
+    }
+    
+    public function hasStudentEserviceMakerRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_STUDENT_ESERVICE_MAKER) ? TRUE : FALSE;
+    }
+    
+    public function hasStudentEserviceVerifierRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_STUDENT_ESERVICE_VERIFIER) ? TRUE : FALSE;
+    }
+
+    public function hasRcExaminationRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_RC_EXAMINATION) ? TRUE : FALSE;
+    }
+    
+    public function hasNodalCenterRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_NODAL_CENTER) ? TRUE : FALSE;
+
+    }
+
+    public function hasTocManagerRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_TOC_MANAGER) ? TRUE : FALSE;
+    }
+    
+    public function hasStudentEserviceViewerRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_STUDENT_ESERVICE_VIEWER) ? TRUE : FALSE;
+    }
+    
+    public function hasStudentEserviceApproverRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_STUDENT_ESERVICE_APPROVER) ? TRUE : FALSE;
+    }
+    
+    public function hasAllRcExaminationRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_ALL_RC_EXAMINATION) ? TRUE : FALSE;
     }
 
 }

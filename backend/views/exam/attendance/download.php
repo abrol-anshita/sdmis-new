@@ -110,7 +110,7 @@
 
                                 <td style="text-align: center; padding-bottom: 2mm;  width: 100%">
                                     <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/nios-logo-main.png" class="img-fluid" style="margin-bottom:2mm;"><br>
-                                    <span>October - November 2018 Examination</span>
+                                    <span>April-May 2019 Examination</span>
                                 </td>
 
                             </tr>
@@ -154,7 +154,7 @@
                 </td>
             </tr>
         </tfoot>
-        <tbody class="data" data-sub_exam_center="<?= $subExamCenterCode ?>">           
+        <tbody class="data" data-sub_exam_center="<?= $subExamCenterCode ?>" data-gender="<?= $gender ?>">           
               
              
         </tbody>
@@ -180,24 +180,25 @@
 <script type="text/javascript">
 $(document).ready(function(){
 
-  var subExamCenter = parseInt($('tbody.data').data('sub_exam_center'));
+  var subExamCenter = $('tbody.data').data('sub_exam_center');
+  var gender = $('tbody.data').data('gender');
   
     $('.print').on('click', function() {
         window.print();
     });
 
-  loading(0, subExamCenter);  
+  loading(0, subExamCenter, gender);  
 
-  function loading(count = 0, subExamCenter = 0) {
+  function loading(count = 0, subExamCenter = 0, gender = '') {
     $.ajax({
-        url: '/exam/attendance/attendance-get-data?page='+count+'&subExamCenter='+subExamCenter,
+        url: '/exam/attendance/attendance-get-data?page='+count+'&subExamCenter='+subExamCenter+'&gender='+gender,
         type: "GET",
         dataType: 'html',
         success: function (data) {
           var obj = $.parseJSON(data);
           if(obj.success == '1') {
             $("tbody.data").append(obj.template);
-            loading(count+1, subExamCenter);
+            loading(count+1, subExamCenter, gender);
           }
           else {
             $('.loading').html('');

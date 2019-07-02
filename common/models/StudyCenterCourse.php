@@ -45,6 +45,10 @@ class StudyCenterCourse extends BaseStudyCenterCourse
         if (isset($params['courseCode'])) {
             $modelAQ->andWhere($tableName . '.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
         }
+        
+        if (isset($params['courseName']) && $params['courseName']) {
+            $modelAQ->innerJoin('course', 'course.code = study_center_course.course_code');
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }

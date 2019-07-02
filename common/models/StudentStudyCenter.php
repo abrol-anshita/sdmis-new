@@ -94,24 +94,27 @@ class StudentStudyCenter extends BaseStudentStudyCenter
         return [];
     }
     
-    public static function checkStudyCenterSeats($studentId, $streamCode, $blockCode)
+
+    public static function checkStudyCenterSeats($studentId = NULL, $streamCode = NULL, $blockCode = NULL, $academicYearCode = NULL)
     {
-        $studentStudyCenter = self::findByStudentId($studentId, [
+        $model = self::findByStudentId($studentId, [
                     'resultCount' => caching\ModelCache::RETURN_ALL,
                     'orderBy' => [
                         'student_study_center.perference' => SORT_ASC
                     ]
         ]);
-
-        if (empty($studentStudyCenter)) {
+        
+        if (empty($model)) {
             throw new \components\exceptions\AppException('Please fill the study center preference.');
         }
+        
+        foreach ($model as $key => $value) {
+            if($value['perference'] == 1){
+                $studyCenterSeat = \common\models\StudyCenterSeat::findByStudyCenterId($value['study_center_id'],[
+                    'streamCode' => $streamCode,
+                    'blockCode' => $blockCode,
+                    'academicYearCode' => $academicYearCode
 
-        foreach ($studentStudyCenter as $studyCenter) {
-            if ($studyCenter['perference'] == 1) {
-                $studyCenterSeat = \common\models\StudyCenterSeat::findByStudyCenterId($studyCenter['study_center_id'], [
-                            'streamCode' => $streamCode,
-                            'blockCode' => $blockCode
                 ]);
                 if (empty($studyCenterSeat)) {
                     throw new \components\exceptions\AppException("No study center seat found for Study Center- {$studyCenter['study_center_id']} for stream -{$streamCode} and block - {$blockCode}");
@@ -139,7 +142,8 @@ class StudentStudyCenter extends BaseStudentStudyCenter
         
         foreach ($model as $key => $value) {
             $studyCenterSeat = \common\models\StudyCenterSeat::findByStudyCenterId($value['study_center_id'], [
-                'blockCode' => $studentModel['block_code']
+                'blockCode' => $studentModel['block_code'], 
+                'academicYearCode' => $studentModel['academic_year_code']
             ]);
             
             if($studyCenterSeat['seats_available'] > ($studyCenterSeat['seats_consumed'] + $studyCenterSeat['preference1'])){

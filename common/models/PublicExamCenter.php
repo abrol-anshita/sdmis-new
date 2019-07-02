@@ -53,6 +53,10 @@ class PublicExamCenter extends BasePublicExamCenter
         if (isset($params['regionalCode'])) {
             $modelAQ->andWhere($tableName . '.regional_code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
         }
+        
+        if (isset($params['examYear'])) {
+            $modelAQ->andWhere($tableName . '.exam_year =:examYear', [':examYear' => $params['examYear']]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }

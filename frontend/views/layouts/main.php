@@ -35,6 +35,7 @@ use yii\helpers\Html;
         <?php else: ?>
             <link type="text/css" rel="stylesheet" href="<?= Yii::$app->params['staticHttpPath'] ?>/dist/css/vendors.css" />
             <link type="text/css" rel="stylesheet" href="<?= Yii::$app->params['staticHttpPath'] ?>/dist/css/default.css" media="screen" />
+            <link type="text/css" rel="stylesheet" href="<?= Yii::$app->params['staticHttpPath'] ?>/dist/plugins/cropper/dist/cropper.css" media="screen" />
         <?php endif;?>
         <script type="application/ld+json">
         {
@@ -65,7 +66,7 @@ use yii\helpers\Html;
         <?= $this->render('partials/_header.php') ?>
         <div class="clearfix"></div>
         <div class="page-bodySection">
-            <div id="globalLoader" class="loading__wrapper theme3 hide">
+            <div id="globalLoader" class="loading__wrapper theme3 hide d-print-none">
                 <div class="loading__spinner"> 
                     <div class="loader"> 
                         <span><img width="24" height="24" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/loading.svg"></span> 
@@ -77,6 +78,7 @@ use yii\helpers\Html;
             <?= $content ?>
         </div>
         <div id="uploadImageModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel"></div>
+        <div class="modal modal__wrapper fade" id="cropImageModal" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true"></div>
         <?= $this->render('partials/_footer.php') ?>
         <?= $this->render('partials/_javascript.php') ?>
         <?php $this->endBody() ?>

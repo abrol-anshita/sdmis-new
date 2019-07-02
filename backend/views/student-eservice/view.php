@@ -11,16 +11,28 @@ $deliveryTypeArr = \common\models\Eservice::getDeliveryType();
 $this->registerJs('StudentEserviceController.verifyEservice();');
 $this->registerJs('StudentEserviceController.rejectEservice();');
 $this->registerJs('StudentEserviceController.confirmEservice();');
-Yii::$app->session->set('viewUrl', Url::current([], TRUE));
+Yii::$app->session->set('backUrl', Url::current([], TRUE));
 ?>
 <section class="widget__wrapper">
     <div class="is__review-container">
         <div class="fullwidth">
-            <?php if (!empty(\Yii::$app->session->has('backUrl'))): ?> 
-                <a class="button blue pull-left small" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
+            <?php if (!empty(\Yii::$app->session->has('summaryUrl'))): ?> 
+                <a class="button blue pull-left small" href="<?= \Yii::$app->session->get('summaryUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
             <?php endif; ?>
             <?= $this->render('partials/_action-btn.php', ['model' => $model, 'actionUrl' => $actionUrl, 'historyUrl' => $historyUrl]) ?>
-        </div>    
+        </div>  
+        <?php $metaData = json_decode($model->comments); 
+            if(isset($metaData->photo)){
+                $writerPhoto = common\models\Media::findById($metaData->photo);
+            }
+            if(isset($metaData->aadhar)){
+                $writerAadhar = common\models\Media::findById($metaData->aadhar);
+            }
+            if(isset($metaData->address_proof)){
+                $addressProof = common\models\Media::findById($metaData->address_proof);
+            }
+            
+        ?>
         <div class="is__review-section has-margin-top-20">
             <?php if(isset($model->media->cdn_path) && !empty($model->media->cdn_path)): ?>
             <div class="is__review-section--title">
@@ -46,14 +58,42 @@ Yii::$app->session->set('viewUrl', Url::current([], TRUE));
                         </figure>
                     </li>
                     <?php endif; ?>
+                     <?php if(isset($metaData->photo) && !empty($metaData->photo)): ?>
+                    <li class="danger">
+                        <figure  data-fancybox="gallery" href="<?= $writerPhoto['cdn_path'] ?>">
+                            <img src="<?= $writerPhoto['cdn_path'] ?>" alt="image">
+                             <figcaption>Writer Photo</figcaption>
+                        </figure>
+                    </li>
+                    <?php endif; ?>
+                    <?php if(isset($metaData->aadhar) && !empty($metaData->aadhar)): ?>
+                    <li class="danger">
+                        <figure  data-fancybox="gallery" href="<?= $writerAadhar['cdn_path'] ?>">
+                            <img src="<?= $writerAadhar['cdn_path'] ?>" alt="image">
+                             <figcaption>Writer Aadhar</figcaption>
+                        </figure>
+                    </li>
+                    <?php endif; ?>
+                     <?php if(isset($metaData->address_proof) && !empty($metaData->address_proof)): ?>
+                    <li class="danger">
+                        <figure  data-fancybox="gallery" href="<?= $addressProof['cdn_path'] ?>">
+                            <img src="<?= $addressProof['cdn_path'] ?>" alt="image">
+                             <figcaption>Address Proof</figcaption>
+                        </figure>
+                    </li>
+                    <?php endif; ?>
                 </ul>
             <?php endif; ?>
             
             <div class="clearfix"></div>
-            <?= $this->render('partials/_student-details', ['model' => $model]) ?>
-            <?= $this->render('partials/_eservice-details', ['model' => $model]) ?>
             <?= $this->render('partials/_eservice-additional-details', ['model' => $model]) ?>
+            <?php if($model->eservice_id == common\models\Eservice::STUDY_CENTER_CHANGE): ?>
+             <?= $this->render('partials/_study-center-details', ['model' => $model]) ?>
+            <?php endif; ?>
+            <?= $this->render('partials/_eservice-details', ['model' => $model]) ?>
+            <?= $this->render('partials/_student-details', ['model' => $model]) ?>
             <?= $this->render('partials/_toc-details', ['model' => $model]) ?>
+            <?= $this->render('partials/_writer-details', ['model' => $model]) ?>
             <?= $this->render('partials/_fee-details', ['model' => $model]) ?>
         </div>
         <div class="clearfix"></div>

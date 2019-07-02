@@ -38,16 +38,7 @@ class ScriptController extends \yii\console\Controller
 
     public function actionGenerateSingleReferenceNo($id)
     {
-        $student = Student::find()
-                        ->select('id')
-                        ->where(['pay_status' => 1, 'existing_learner' => 0, 'id' => $id])
-                        ->andWhere('regional_code is NOT NULL')
-                        ->andWhere('reference_no IS NULL')->asArray()->one();
-        var_dump(count($student));
-        die;
-        if (!empty($student['id'])) {
-            Student::generateReferenceNumber($student['id']);
-        }
+        Student::generateReferenceNumber($id);
     }
 
     public function actionCopyCountryName()
@@ -75,7 +66,12 @@ class ScriptController extends \yii\console\Controller
     public function actionAddPublicExamCenterUser()
     {
         $successCount = 0;
-        $publicExamCenters = \common\models\PublicExamCenter::find()->select('code')->asArray()->all();
+        $publicExamCenters = \common\models\PublicExamCenter::find()
+                        ->select('code')
+                        ->where(['exam_year' => 2019])
+                        ->andWhere(['like', 'code', '121A'])
+                        ->asArray()->all();
+//        print"<pre>";var_dump(count($publicExamCenters));die;
         foreach ($publicExamCenters as $key => $examCenter) {
             $userConnectionExist = \common\models\UserConnection::find()
                     ->where(['public_exam_center_code' => $examCenter['code']])
@@ -87,27 +83,32 @@ class ScriptController extends \yii\console\Controller
 
             $model = new \frontend\modules\admin\models\UserForm;
             $model->username = $examCenter['code'];
-            $model->firstname = 'Exam Center';
+            $model->firstname = 'Public Exam Center';
             $model->lastname = 'N/A';
-            $model->email = "exam{$key}@exam.com";
+            $model->email = "public_exam{$examCenter['code']}@nios.ac.in";
             $model->status = \common\models\caching\ModelCache::IS_ACTIVE_YES;
 
             $examOriginal = (new \yii\db\Query())
                     ->select(['cent_login', 'password'])
-                    ->from('center_original')
+                    ->from('cent_a19')
                     ->where(['cent_login' => $examCenter['code']])
                     ->one();
-
+//            print"<pre>";var_dump($examOriginal);die;
             if (!empty($examOriginal)) {
                 $model->password = $examOriginal['password'];
             }
             else {
-                $model->password = $examCenterCode . '@2018';
+                $model->password = $examCenterCode . '@2019';
             }
 
             $model->verifypassword = $model->password;
             $model->role_id = \common\models\Role::ROLE_PUBLIC_EXAM_CENTER;
             $model->public_exam_center_code = $examCenter['code'];
+//            if($model->validate()){
+//                print"<pre>";var_dump($model);die;
+//            }else{
+//                print"<pre>";var_dump($model->getErrors());die;
+//            }
 
             if ($model->validate() && $model->save()) {
                 $successCount++;
@@ -146,7 +147,7 @@ class ScriptController extends \yii\console\Controller
                 }
                 $enrollments = \yii\helpers\ArrayHelper::getColumn($studentData, 'enrollment_no');
                 $break = $this->getBreakPoint($enrollments);
-                
+
                 if ($break) {
                     if (strlen($break) == 1) {
                         $break = '00' . $break;
@@ -173,7 +174,7 @@ class ScriptController extends \yii\console\Controller
 
     private function getBreakPoint($enrollments)
     {
-        if(empty($enrollments)){
+        if (empty($enrollments)) {
             return false;
         }
         $data = [];
@@ -192,6 +193,79 @@ class ScriptController extends \yii\console\Controller
         }
 
         return false;
+    }
+
+    public function actionRepairExamSubject()
+    {
+
+//        $studentIds = [97758,168949,175815,200134,320970,387565,389850,428958,465158,515358,577110,597644,604078,605497,608667,
+//            616482,638987,693227,693259,708174];
+//        
+//        $studentFees = \common\models\StudentFee::find()
+//                ->where(['module' => 'EXAM_FEE', 'status' => 1])
+//                ->andWhere(['IN', 'student_id', $studentIds])
+//                ->andWhere('other_details IS NULL')
+//                ->asArray()
+//                ->all();
+//        print"<pre>";var_dump($studentFees);die;
+//        foreach ($studentFees as $key => $studentFee) {
+//            echo $studentFee['student_id']."," ;
+//            
+//            if(!empty($studentFee['other_details'])){
+//                $otherDetails = \yii\helpers\Json::decode($studentFee['other_details']);
+//                if(!empty($otherDetails)){
+//                   \common\models\StudentExamSubject::saveData($otherDetails);
+//                    $studentModel = Student::findById($studentFee['student_id'], [
+//                                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+//                    ]);
+//                    if ($studentModel->is_result == Student::IS_RESULT_PASS) {
+//                        $studentModel->is_result = Student::IS_RESULT_PASS_ATTEMPTED;
+//                    }
+//                    else if ($studentModel->is_result == Student::IS_RESULT_FAIL) {
+//                        $studentModel->is_result = Student::IS_RESULT_FAIL_ATTEMPTED;
+//                    }
+//                    else {
+//                        $studentModel->is_result = Student::IS_RESULT_ATTEMPTED;
+//                    }
+//                    $studentModel->save(true, ['is_result']); 
+//                }
+//            }
+//        }
+
+
+        try {
+            $transaction = Yii::$app->db->beginTransaction();
+
+            $query = \common\models\TestExamSubjectFee::find()
+                    ->where('unpaid_subjects > exam_subjects')
+                    ->asArray();
+            $data = $query->all();
+            foreach ($data as $value) {
+                $studentFees = \common\models\StudentFee::findByStudentId($value['student_id'], [
+                            'module' => \common\models\StudentFee::MODULE_EXAM_FEE,
+                            'payStatus' => \common\models\StudentFee::STATUS_PAID,
+                            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+                ]);
+                if (!empty($studentFees)) {
+                    $this->__updateFee($studentFees);
+                }
+            }
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+
+    private function __updateFee($studentFees)
+    {
+        foreach ($studentFees as $key => $studentFee) {
+            if ($studentFee['status'] != \common\models\StudentFee::STATUS_PAID || empty($studentFee['other_details'])) {
+                continue;
+            }
+            \common\models\StudentExamSubject::saveData(\yii\helpers\Json::decode($studentFee['other_details']));
+        }
     }
 
 }

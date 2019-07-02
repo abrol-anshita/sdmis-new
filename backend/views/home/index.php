@@ -1,9 +1,11 @@
 
 <?php
 $this->title = "Dashboard";
-
-$this->registerJs("HomeController.secondaryDashboard(".$secondary['graph']['xLabels'].", ".$secondary['graph']['graphData'].");");
-$this->registerJs("HomeController.srSecondaryDashboard(".$srSecondary['graph']['xLabels'].", ".$srSecondary['graph']['graphData'].");");
+if (!Yii::$app->user->hasStudyCenterRole()) 
+{
+    $this->registerJs("HomeController.secondaryDashboard(".$secondary['graph']['xLabels'].", ".$secondary['graph']['graphData'].");");
+    $this->registerJs("HomeController.srSecondaryDashboard(".$srSecondary['graph']['xLabels'].", ".$srSecondary['graph']['graphData'].");");
+}
 ?>
 <div class="page-main-content">
     <div class="container">
@@ -60,14 +62,14 @@ $this->registerJs("HomeController.srSecondaryDashboard(".$srSecondary['graph']['
                     <div class="col-md-6 col-sm-12 col-xs-12">
                         <div class="chart__wrapper-main">
                             <div class="chart__wrapper-main--chart">
-                                <div id="secondaryGraph" style="min-width: 310px; height: 400px; margin: 0 auto"></div>
+                                <div id="srSecondaryGraph" style="min-width: 310px; height: 400px; margin: 0 auto"></div>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-6 col-sm-12 col-xs-12">
                         <div class="chart__wrapper-main">
                             <div class="chart__wrapper-main--chart">
-                                <div id="srSecondaryGraph" style="min-width: 310px; height: 400px; margin: 0 auto"></div>
+                                <div id="secondaryGraph" style="min-width: 310px; height: 400px; margin: 0 auto"></div>
                             </div>
                         </div>
                     </div>
@@ -77,3 +79,7 @@ $this->registerJs("HomeController.srSecondaryDashboard(".$srSecondary['graph']['
         </div>
     </div>
 </div>
+
+<?php if(Yii::$app->user->hasStudyCenterRole()): ?>
+<?= $this->render('partials/_study-center-modal.php') ?>
+<?php endif; ?>

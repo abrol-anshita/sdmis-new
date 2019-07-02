@@ -101,6 +101,14 @@ class StudentEserviceController extends AdminController
         if (empty($postParams['reason'])) {
             throw new \components\exceptions\AppException("Eservice reject request reason can not be empty.");
         }
+        
+        if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasOnDemandMakerRole() 
+                && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole()
+                && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandCheckerRole() 
+                && !Yii::$app->user->hasStudentEserviceMakerRole() 
+                && !Yii::$app->user->hasStudentEserviceVerifierRole()  && !Yii::$app->user->hasStudentEserviceApproverRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
 
         $model = $this->findByModel($postParams['requestGuid']);
        // $this->__validateAccess($model);
@@ -155,6 +163,24 @@ class StudentEserviceController extends AdminController
             ]);
             $this->_deallocateStudyCenter($model, $studentModel);
         }
+        
+        if ($model->eservice_id == \common\models\Eservice::CHANGE_SUBJECT) {
+            $studentId = $model->student_id;
+            $studentModel = \common\models\Student::findById($studentId, [
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            $params = [
+            'resultCount' => ModelCache::RETURN_ONE,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'subjectCode' => $model->previous_details
+            ];
+            $studentSubject = \common\models\StudentSubject::findByStudentId($studentId, $params);
+            if(!empty($studentSubject)){
+                $studentSubject->result = isset($model->comments)? $model->comments: 0;
+                $studentSubject->modified_by = Yii::$app->user->id;
+                $studentSubject->save();
+            }
+        }
     }
 
     public function actionApproveEservice()
@@ -164,7 +190,9 @@ class StudentEserviceController extends AdminController
             throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
         }
 
-        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasOnDemandMakerRole()) {
+        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() 
+                && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasStudentEserviceMakerRole()
+                && !Yii::$app->user->hasStudentEserviceApproverRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 
@@ -220,7 +248,11 @@ class StudentEserviceController extends AdminController
             throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
         }
 
-        if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandCheckerRole()) {
+        if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasOnDemandMakerRole()
+                && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole()
+                && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandCheckerRole()
+                && !Yii::$app->user->hasStudentEserviceMakerRole() 
+                && !Yii::$app->user->hasStudentEserviceVerifierRole() && !Yii::$app->user->hasStudentEserviceApproverRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 
@@ -237,9 +269,30 @@ class StudentEserviceController extends AdminController
         if ($model->status == StudentEservice::STATUS_VERIFIED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already verified. so you can not verify this request.');
         }
+        
+        if($model->eservice_id = \common\models\Eservice::CHANGE_SUBJECT  
+                && isset($model->comments)
+                && !in_array($model->comments, array(\common\models\StudentSubject::IS_ELIGIBLE_FOR_CHANGE, \common\models\StudentSubject::IS_FAILED))){
+            throw new \components\exceptions\AppException('Oops! Not Elegible for change');
+        }
 
         $transaction = \Yii::$app->db->beginTransaction();
         try {
+            
+            $studentId = $model->student_id;
+            $studentModel = \common\models\Student::findById($studentId, [
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            $eserviceModel = \common\models\Eservice::findById($model->eservice_id);
+            $params['validUpto'] = $eserviceModel['valid_upto'];
+            $params['academicCode'] = $studentModel->academic_year_code;
+            $params['blockCode'] = $studentModel->block_code;
+            $params['streamCode'] = $studentModel->stream_code;
+            $params['result'] = $studentModel->is_result;
+            $params['validationType'] = $eserviceModel['validation_type'];
+            $params['eserviceId'] = $model->eservice_id;
+            \common\models\Eservice::checkValidation($params, $studentId);
+            
             $model->status = StudentEservice::STATUS_VERIFIED;
             if ($model->save(TRUE, ['status'])) {
                 $data = [
@@ -276,36 +329,63 @@ class StudentEserviceController extends AdminController
         $studentModel = \common\models\Student::findById($studentId, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
+        $eserviceModel = \common\models\Eservice::findById($model->eservice_id);
+        $params['validUpto'] = $eserviceModel['valid_upto'];
+        $params['academicCode'] = $studentModel->academic_year_code;
+        $params['blockCode'] = $studentModel->block_code;
+        $params['streamCode'] = $studentModel->stream_code;
+        $params['result'] = $studentModel->is_result;
+        $params['validationType'] = $eserviceModel['validation_type'];
+        $params['eserviceId'] = $model->eservice_id;
+        \common\models\Eservice::checkValidation($params, $studentId, FALSE);
+
         if (in_array($model->eservice_id, array(\common\models\Eservice::NAME_CORRECTION,
                     \common\models\Eservice::NAME_CHANGE,
                 ))) {
             $studentModel->name = strtoupper(trim($model->updated_details));
+            $studentModel->modified_by = Yii::$app->user->id;
             $studentModel->save();
         }
         if (in_array($model->eservice_id, array(\common\models\Eservice::FATHER_NAME_CORRECTION,
                     \common\models\Eservice::FATHER_NAME_CHANGE,
                 ))) {
             $studentModel->father_name = strtoupper(trim($model->updated_details));
+            $studentModel->modified_by = Yii::$app->user->id;
             $studentModel->save();
         }
         if (in_array($model->eservice_id, array(\common\models\Eservice::MOTHER_NAME_CORRECTION,
                     \common\models\Eservice::MOTHER_NAME_CHANGE,
                 ))) {
             $studentModel->mother_name = strtoupper(trim($model->updated_details));
+            $studentModel->modified_by = Yii::$app->user->id;
             $studentModel->save();
         }
         if (in_array($model->eservice_id, array(\common\models\Eservice::GUARDIAN_NAME_CORRECTION,
                     \common\models\Eservice::GUARDIAN_NAME_CHANGE,
                 ))) {
             $studentModel->guardian_name = strtoupper(trim($model->updated_details));
+            $studentModel->modified_by = Yii::$app->user->id;
             $studentModel->save();
         }
         if ($model->eservice_id == \common\models\Eservice::RELIGION_CHANGE) {
             $studentModel->religion_id = $model->updated_details;
+            $studentModel->modified_by = Yii::$app->user->id;
             $studentModel->save();
         }
         if ($model->eservice_id == \common\models\Eservice::PREV_QUALIFICATION_CHANGE) {
+            \common\models\Eservice::checkPrevQualificationValidation($model->updated_details, $studentId, $studentModel->course_code, $studentModel->part_admission);
             $studentModel->previous_qualification_id = $model->updated_details;
+            $comments = json_decode($model->comments);
+            if($comments->previous_status != $comments->new_status){
+                $studentModel->previous_qualification_status = $comments->new_status;
+            }
+            $studentModel->modified_by = Yii::$app->user->id;
+            $studentModel->save();
+            $this->_updateDocument($model, $studentId);
+        }
+        if ($model->eservice_id == \common\models\Eservice::X_PASSING_YEAR_CHANGE) {
+            $studentModel->x_passing_year = $model->updated_details;
+            $studentModel->modified_by = Yii::$app->user->id;
             $studentModel->save();
             $this->_updateDocument($model, $studentId);
         }
@@ -314,11 +394,31 @@ class StudentEserviceController extends AdminController
         }
         if ($model->eservice_id == \common\models\Eservice::STUDY_MEDIUM_CHANGE) {
             $studentModel->medium_code = $model->updated_details;
+            $studentModel->modified_by = Yii::$app->user->id;
             $studentModel->save();
+        }
+        
+        if ($model->eservice_id == \common\models\Eservice::ALTERNATE_MOBILE) {
+            $mobileType = $model->comments;
+            StudentEservice::checkMobileValidation($model->updated_details, $mobileType);
+
+            if($mobileType == \common\models\Eservice::MOBILE_TYPE_PRIMARY){
+                $oldMobile = $studentModel->mobile_no;
+                $newMobile = $model->updated_details;
+                $studentModel->mobile_no = $newMobile;
+                $studentModel->alternate_mobile = $oldMobile;
+                $studentModel->modified_by = Yii::$app->user->id;
+                $studentModel->save();
+            }else{
+                $studentModel->alternate_mobile = $model->updated_details;
+                $studentModel->modified_by = Yii::$app->user->id;
+                $studentModel->save();
+            }
         }
 
         if ($model->eservice_id == \common\models\Eservice::SOCIAL_CATEGORY_CHANGE) {
             $studentModel->social_class_id = $model->updated_details;
+            $studentModel->modified_by = Yii::$app->user->id;
             $studentModel->save();
             $this->_updateDocument($model, $studentId);
         }
@@ -327,12 +427,14 @@ class StudentEserviceController extends AdminController
                     \common\models\Eservice::DOB_CHANGE,
                 ))) {
             $studentModel->date_of_birth = date('Y-m-d', strtotime($model->updated_details));
+            $studentModel->modified_by = Yii::$app->user->id;
             $studentModel->save();
             $this->_updateDocument($model, $studentId);
         }
 
         if ($model->eservice_id == \common\models\Eservice::DISABILITY_CHANGE) {
             $studentModel->disability_id = $model->updated_details;
+            $studentModel->modified_by = Yii::$app->user->id;
             $studentModel->save();
             $this->_updateDocument($model, $studentId);
         }
@@ -340,16 +442,18 @@ class StudentEserviceController extends AdminController
 
         if ($model->eservice_id == \common\models\Eservice::GENDER_CHANGE) {
             $studentModel->gender = $model->updated_details;
+            $studentModel->modified_by = Yii::$app->user->id;
             $studentModel->save();
         }
 
         if ($model->eservice_id == \common\models\Eservice::STUDY_CENTER_CHANGE) {
-            $this->_allocateStudyCenter($model, $studentModel);
+            StudentEservice::allocateStudyCenter($model, $studentId);
+            //$this->_allocateStudyCenter($model, $studentModel);
         }
 
         if ($model->eservice_id == \common\models\Eservice::ADD_SUBJECT) {
-            $subjectCodes[] = $model->updated_details;
-            StudentEservice::addSubjects($subjectCodes, $model->student_id);
+            $subjectCode = $model->updated_details;
+            StudentEservice::addSubjects($subjectCode, $model->student_id);
         }
 
         if ($model->eservice_id == \common\models\Eservice::CHANGE_SUBJECT) {
@@ -368,19 +472,54 @@ class StudentEserviceController extends AdminController
         if ($model->eservice_id == \common\models\Eservice::CHANGE_CORRESPONDENCE_ADDRESS) {
             StudentEservice::changeAddress($model, $model->student_id, \common\models\StudentAddress::TYPE_CORRESPONDENCE);
         }
+        
+        if($model->eservice_id == \common\models\Eservice::DIVYANG){
+            StudentEservice::addStudentWriter($model);
+        }
+        
+        if ($model->eservice_id == \common\models\Eservice::CHANGE_BOARD) {
+            $studentModel->previous_board = $model->updated_details;
+            $studentModel->modified_by = Yii::$app->user->id;
+            $studentModel->save();
+        }
+        
+        if ($model->eservice_id == \common\models\Eservice::TOC_LATE_FEE) {
+            $studentModel->is_toc_fee_due = 0;
+            $studentModel->modified_by = Yii::$app->user->id;
+            $studentModel->save();
+        }
     }
 
-    private function _allocateStudyCenter($model, $studentModel)
-    {
-        if ($studentModel->stream_code == \common\models\Stream::STREAM_1CODE) {
-            $streamCode = $studentModel->stream_code;
-            $blockCode = $studentModel->block_code;
-            $academicYear = $studentModel->academic_year_code;
-            StudentEservice::updateStudyCenter($model, $streamCode, $blockCode,$academicYear, true);
-        }
-        $studentModel->study_center_id = $model->updated_details;
-        $studentModel->save();
-    }
+//    private function _allocateStudyCenter($model, $studentModel)
+//    {
+//        if ($studentModel->stream_code == \common\models\Stream::STREAM_1CODE) {
+//            $streamCode = $studentModel->stream_code;
+//            $blockCode = $studentModel->block_code;
+//            $academicYear = $studentModel->academic_year_code;
+//            $activeBlock = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
+//            $activeAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
+//            // Updates Study center seats if belong to current block and academic year
+//            if($activeBlock == \common\models\Block::STREAM_1BLOCK_1_CODE){
+//                if(($blockCode == \common\models\Block::STREAM_1BLOCK_1_CODE && $academicYear == $activeAcademicYear)
+//                        || ($blockCode == \common\models\Block::STREAM_1BLOCK_2_CODE && $academicYear == ($activeAcademicYear - 1))){
+//                    StudentEservice::updateStudyCenter($model, $streamCode, $blockCode,$academicYear, true);
+//                }
+//            }
+//            
+//            if($activeBlock == \common\models\Block::STREAM_1BLOCK_2_CODE){
+//                if(($blockCode == \common\models\Block::STREAM_1BLOCK_1_CODE && $academicYear == $activeAcademicYear)
+//                        || ($blockCode == \common\models\Block::STREAM_1BLOCK_2_CODE && $academicYear == $activeAcademicYear)){
+//                    StudentEservice::updateStudyCenter($model, $streamCode, $blockCode,$academicYear, true);
+//                }
+//            }
+//            
+//        }
+//        $params['selectCols'] = array('id', 'regional_center_code');
+//        $studyCenterModel = \common\models\StudyCenter::findById($model->updated_details, $params);
+//        $studentModel->regional_code = $studyCenterModel['regional_center_code'];
+//        $studentModel->study_center_id = $model->updated_details;
+//        $studentModel->save();
+//    }
 
     private function _deallocateStudyCenter($model, $studentModel)
     {
@@ -400,7 +539,9 @@ class StudentEserviceController extends AdminController
                     \common\models\Eservice::DOB_CHANGE,
                     \common\models\Eservice::SOCIAL_CATEGORY_CHANGE,
                     \common\models\Eservice::DISABILITY_CHANGE,
-                    \common\models\Eservice::ADD_TOC))) {
+                    \common\models\Eservice::ADD_TOC,
+                    \common\models\Eservice::STUDY_CENTER_CHANGE,
+                     \common\models\Eservice::X_PASSING_YEAR_CHANGE))) {
             if ($model->eservice_id == \common\models\Eservice::PREV_QUALIFICATION_CHANGE) {
                 $type = \common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE;
             }
@@ -421,6 +562,12 @@ class StudentEserviceController extends AdminController
             }
             if ($model->eservice_id == \common\models\Eservice::ADD_TOC) {
                 $type = \common\models\StudentDocument::PREV_CERTIFICATE;
+            }
+            if ($model->eservice_id == \common\models\Eservice::STUDY_CENTER_CHANGE) {
+                $type = \common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE;
+            }
+            if ($model->eservice_id == \common\models\Eservice::X_PASSING_YEAR_CHANGE) {
+                $type = \common\models\StudentDocument::X_CERTIFICATE;
             }
             $queryParams = [
                 'type' => $type,
@@ -459,7 +606,8 @@ class StudentEserviceController extends AdminController
         //$params['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
         $studentModel = \common\models\Student::findById($studentId, $params);
         //Validation against regional verifier and maker
-        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()
+                || Yii::$app->user->hasStudentEserviceVerifierRole() || Yii::$app->user->hasStudentEserviceMakerRole()) {
             if ($studentModel['regional_code'] != $this->regionalCode) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }

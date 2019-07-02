@@ -3,8 +3,15 @@
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
+use common\models\Student;
 
 $this->title = 'Recheck/Re-evaluation subject Details';
+
+if(!empty($type) && $type == Student::PE_RECHECK_REGISRTATION){
+    $editUrl = Url::toRoute(['/home/pay-public-exam-recheck', 'guid' => $studentModel->guid]);
+}else{
+    $editUrl = Url::toRoute(['/home/pay-recheck-fee', 'guid' => $studentModel->guid]);
+}
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -50,6 +57,9 @@ $form = ActiveForm::begin([
                                                     <tr>
                                                         <td><strong>Mother's Name</strong></td>  
                                                         <td><?= $studentModel->mother_name; ?></td>  
+                                                    </tr>
+                                                    <tr>
+                                                        <td colspan="2" valign="middle" style="background: #efefef; line-height: 2.6;"><strong>The Subjects for which you have applied for Recheck/Re-evaluation are. </strong><span><a id="edit-subject" class="button button--right-res-full button--small button--radius blue" name="button" href="<?= $editUrl; ?>"><span class="fa fa-pencil mr-1"></span>Edit Subjects</a></span></td>   
                                                     </tr>
                                                     <?php if (!empty($subjectList)): ?>
 
@@ -122,10 +132,12 @@ $form = ActiveForm::begin([
                                             </ul>
                                         </div>
                                         <input type="hidden" id="guid" name="guid" value="<?= $studentModel->guid; ?>">
+                                        <?php if(!empty($feeId)): ?>
+                                            <input type="hidden" id="feeId" name="feeId" value="<?= $feeId; ?>">
+                                        <?php endif; ?>
                                         <div class="row">
                                             <div class="col-12"> 
                                                 <div class="is__button__container is__button__container--right">
-                                                    <a id="edit-subject" class="button button--right-res-full button--small button--radius blue" name="button" href="<?= Url::toRoute(['/home/pay-recheck-fee', 'guid' => $studentModel->guid]) ?>"><span class="fa fa-pencil mr-1"></span>Update</a>
                                                     <button type="submit" class="button button--right-res-full button--small button--radius blue" name="button">Make Payment</button>                                            
                                                 </div>
                                             </div>

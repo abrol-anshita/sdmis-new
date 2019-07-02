@@ -4,6 +4,7 @@ namespace common\models;
 
 use Yii;
 use common\models\base\StudyCenter as BaseStudyCenter;
+use common\models\caching\ModelCache;
 
 /**
  * Description of StudyCenter
@@ -18,17 +19,59 @@ class StudyCenter extends BaseStudyCenter {
     
     const IS_NODAL_CENTER_YES = 1; 
     const IS_NODAL_CENTER_NO = 0; 
-
+    const GENDER_FOR_BOY = 1;
+    const GENDER_FOR_GIRL = 2;
+    const GENDER_FOR_BOTH = 3;
+    
+    const SCENARIO_LOCATE_AI = 'locate-ai';
+    
+    const TYPE_IS_JAIL = 1;
+    const TYPE_IS_ARMY = 2;
+    const TYPE_IS_SPQEM = 3;
+    const TYPE_IS_DISABLED = 4;
+    const TYPE_IS_ITI = 6;
+    
+    const IS_DISABLED_YES = 1;
+    const IS_DISABLED_NO = 0;
+    
+    const TYPE_1 = '1';
+    const TYPE_2 = '2';
+    const TYPE_3 = '3';
+    
+    const CATEGORY_ACADEMIC = 1;
+    const CATEGORY_OBE = 2;
+    const CATEGORUY_VOCATIONAL = 3;
+    
+    const STATUS_ACTIVE = 1;
+    const STATUS_INACTIVE = 0;
+    
     public function rules() {
         $baseRules = parent::rules();
         $myRules = [
+            [['code', 'regional_center_code', 'country_code', 'state_code', 'district_code', 'name', 'is_science',  
+                'gender_for','address1',  'pincode', 'type', 'phone_no', 'email'], 'required', 'on' => self::SCENARIO_DEFAULT],
+            ['command_id', 'required', 'when' => function($model){
+                    return $model->study_center_type == self::TYPE_IS_ARMY;
+                },
+                'whenClient' => "function (attribute, value) { 
+                    return $('#studycenter-study_center_type').val() == '2'; 
+                }"
+            ],
+            [['country_code', 'state_code', 'district_code', 'code'], 'required', 'on' => self::SCENARIO_LOCATE_AI],
             [['course_code','study_medium_code'], 'required'],
             [['seat'], 'integer'],
         ];
 
         return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
     }
-
+    
+    public function scenarios() 
+    {
+        $scenarios = parent::scenarios();
+        $scenarios[self::SCENARIO_LOCATE_AI] = ['country_code', 'state_code', 'district_code', 'code'];
+        return $scenarios;
+    }
+    
     /**
      * @inheritdoc
      */
@@ -85,7 +128,18 @@ class StudyCenter extends BaseStudyCenter {
         if (isset($params['joinWithStudyCenterMedium']) && in_array($params['joinWithStudyCenterMedium'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
             $modelAQ->{$params['joinWithStudyCenterMedium']}('study_center_medium', 'study_center.id = study_center_medium.study_center_id');
         }
-
+        
+        if (isset($params['joinWithPcpBatch']) && in_array($params['joinWithPcpBatch'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+            $modelAQ->{$params['joinWithPcpBatch']}('pcp_batch', 'study_center.id = pcp_batch.study_center_id');
+            
+            if (isset($params['joinWithPcpBatchStudent']) && in_array($params['joinWithPcpBatchStudent'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+                $modelAQ->{$params['joinWithPcpBatchStudent']}('pcp_batch_student', 'pcp_batch.id = pcp_batch_student.pcp_batch_id');
+            }
+            
+            if (isset($params['joinWithPcpCalender']) && in_array($params['joinWithPcpCalender'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+                $modelAQ->{$params['joinWithPcpCalender']}('pcp_calendar', 'pcp_batch.id = pcp_calendar.pcp_batch_id');
+            }
+        }
         
         if (isset($params['medium'])) {
             $modelAQ->andWhere('study_center_medium' . '.study_medium_code =:medium', [':medium' => $params['medium']]);
@@ -118,6 +172,10 @@ class StudyCenter extends BaseStudyCenter {
         
         if (isset($params['isJail'])) {
             $modelAQ->andWhere(self::tableName() . '.jail =:isJail', [':isJail' => $params['isJail']]);
+        }
+        
+        if (isset($params['studyCenterType'])) {
+            $modelAQ->andWhere(self::tableName() . '.study_center_type =:studyCenterType', [':studyCenterType' => $params['studyCenterType']]);
         }
         
         if (isset($params['isArmy'])) {
@@ -163,7 +221,16 @@ class StudyCenter extends BaseStudyCenter {
         if (isset($params['isNodalCenter'])) {
             $modelAQ->andWhere(self::tableName() . '.is_nodal =:isNodalCenter', [':isNodalCenter' => $params['isNodalCenter']]);
         }
-
+        
+        if (isset($params['studyCenterCategory'])) {
+            $modelAQ->andWhere(self::tableName() . '.category =:studyCenterCategory', [':studyCenterCategory' => $params['studyCenterCategory']]);
+        }
+        
+        if (isset($params['isRenewalRequired'])) {
+            $modelAQ->andWhere(self::tableName() . '.renewal_required =:isRenewalRequired', [':isRenewalRequired' => $params['isRenewalRequired']]);
+        }
+        
+//         var_dump($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -199,29 +266,61 @@ class StudyCenter extends BaseStudyCenter {
     {
         $params['forceCache'] = true;
         $params['status'] = 1;
+        if(!empty($params['studyCenterType'])){
+            if($params['studyCenterType'] == self::TYPE_IS_DISABLED){
+                $params['isDisabled'] = self::IS_DISABLED_YES;
+                unset($params['studyCenterType']);
+            }
+        }
         $data = self::findByParams($params);
         if (empty($data)) {
             return [];
         }
-
+        
+        if(!empty($params['stream_code'])){
+            $streamCode = $params['stream_code'];
+            $activeBlock = Block::getActiveBlock($streamCode);
+        }else{
+            $streamCode = Stream::STREAM_1CODE;
+            $activeBlock = Block::getActiveBlock($streamCode);
+        }
+       //print_r($params);exit;
+        $activeAcademicYear = AcademicYear::getActiveAcademicYearCode($streamCode);
+        
         foreach ($data as $key => $value) {
         
+//            $seats = \common\models\StudyCenterSeat::findByStudyCenterId($value['id'], [
+//                        'forceCache' => TRUE,
+//                        'streamCode' => !empty($params['stream_code']) ? $params['stream_code'] : \common\models\Stream::STREAM_1CODE,
+//                        'blockCode' => !empty($params['block_code']) ? $params['block_code'] : \common\models\Block::STREAM_1BLOCK_1_CODE
+//                        
+//            ]);
+            //print_r($value);exit;
+            if(!empty($value['category']) && $value['category'] == StudyCenter::CATEGORY_OBE){
+                $params['stream_code'] = $streamCode = Stream::STREAM_5CODE;
+                $params['block_code'] = $activeBlock = Block::STREAM_5BLOCK_1_CODE;
+            }
+            //print_r($params);exit;
             $seats = \common\models\StudyCenterSeat::findByStudyCenterId($value['id'], [
                         'forceCache' => TRUE,
                         'streamCode' => !empty($params['stream_code']) ? $params['stream_code'] : \common\models\Stream::STREAM_1CODE,
-                        'blockCode' => !empty($params['block_code']) ? $params['block_code'] : \common\models\Block::STREAM_1BLOCK_1_CODE
+                        'blockCode' => !empty($params['block_code']) ? $params['block_code'] : $activeBlock,
+                        'academicYearCode' => $activeAcademicYear
                         
             ]);
             $mediums = \common\models\StudyCenterMedium::findByStudyCenterId($value['id'], [
                         'forceCache' => TRUE,
-                        'resultCount' => caching\ModelCache::RETURN_ALL
+                        'resultCount' => caching\ModelCache::RETURN_ALL,
+                        'mediumName' => true,
+                        'selectCols' =>array('study_center_id', 'study_medium_code', 'medium.name')
             ]);
 
             $courses = \common\models\StudyCenterCourse::findByStudyCenterId($value['id'], [
                         'forceCache' => TRUE,
-                        'resultCount' => caching\ModelCache::RETURN_ALL
+                        'resultCount' => caching\ModelCache::RETURN_ALL,
+                        'courseName' => true,
+                        'selectCols' =>array('study_center_id', 'course_code', 'course.name')
             ]);
-
             $data[$key]['seat']['total'] = 0;
             $data[$key]['seat']['consumed'] = 0;
             $data[$key]['medium'] = '';
@@ -233,13 +332,13 @@ class StudyCenter extends BaseStudyCenter {
 
             if (!empty($mediums)) {
                 foreach ($mediums as $medium) {
-                    $data[$key]['medium'] .= \common\models\Medium::getName($medium['study_medium_code']) . ', ';
+                    $data[$key]['medium'] .= $medium['name'] . ', ';
                 }
             }
 
             if (!empty($courses)) {
                 foreach ($courses as $course) {
-                    $data[$key]['course'] .= \common\models\Course::getNameByCode($course['course_code']) . ', ';
+                    $data[$key]['course'] .= $course['name'] . ', ';
                 }
             }
         }
@@ -248,7 +347,7 @@ class StudyCenter extends BaseStudyCenter {
 
     public static function findByDistrictCode($districtCode, $params = []) 
     {
-        $params = [
+        /*$params = [
             'selectCols' => 'study_center.*, study_center_seat.seats_available, study_center_seat.seats_consumed, study_center_seat.preference1',
             'joinWithStudyCenterSeat' => 'leftJoin',
             'joinWithStudyCenterCourse' => 'innerJoin',
@@ -287,7 +386,8 @@ class StudyCenter extends BaseStudyCenter {
         }
         
         $data = self::findByParams($params);
-
+        */
+        $data = self::getRelatedStudyCenters($districtCode, Yii::$app->student->identity->guid);
         foreach ($data as $key => $value) {
             $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId(Yii::$app->student->identity->id, [
                         'studyCenterId' => $value['id'],
@@ -307,8 +407,8 @@ class StudyCenter extends BaseStudyCenter {
             'selectCols' => 'study_center.*, study_center_seat.seats_available, study_center_seat.seats_consumed, study_center_seat.preference1',
             'joinWithStudyCenterSeat' => 'leftJoin',
 //            'isActive' => 1,
-            'isJail' => 'N',
-            'isArmy' => 1,
+            'isJail' => 0,
+            'studyCenterType' => self::TYPE_IS_ARMY,
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
             'commandId' => $commandId,
             'streamCode' => Yii::$app->student->identity->stream_code,
@@ -363,10 +463,8 @@ class StudyCenter extends BaseStudyCenter {
                 $studyCenterMedium->save();
             }
         }
-        if(!empty($this->seat)){
-            $studyCenterSeatModel = new \common\models\StudyCenterSeat;
-            $studyCenterSeatModel->saveStudyCenterSeat($this->id, $this->seat);
-        }
+        $studyCenterSeatModel = new \common\models\StudyCenterSeat;
+        $studyCenterSeatModel->saveStudyCenterSeat($this->id, $this->type, $this->seat, $this->category);
         
         parent::afterSave($insert, $changedAttributes);
     }
@@ -479,6 +577,9 @@ class StudyCenter extends BaseStudyCenter {
                 $studyCenterId = $studentStudyCenterModel['study_center_id'];
             }
         }
+        if(empty($studyCenterId)){
+            return $nodalStudyCenter;
+        }
         $studyCenterModel = self::findById($studyCenterId);
         if(!empty($studyCenterModel) && !empty($studyCenterModel['nodal_center_code'])){
             $nodalStudyCenter = self::findByCode($studyCenterModel['nodal_center_code']);
@@ -497,4 +598,180 @@ class StudyCenter extends BaseStudyCenter {
         }
         return \yii\helpers\ArrayHelper::map($studyCenterData, 'nodal_center_code', 'name');
     }
+    
+    public static function checkStudentStudyCenterExists($id)
+    {
+        return (StudentStudyCenter::findByStudyCenterId($id, ['existOnly' => TRUE])) ? true : false;
+    }
+
+    public static function checkStudentExists($id)
+    {
+        return ( Student::findByStudyCenter($id, ['existOnly' => TRUE])) ? true : false;
+    }
+
+    public static function getRelatedStudyCenters($districtCode, $studentGuid, $params = [])
+    {
+        $studentParams['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
+        $studentParams['selectCols'] = array('id', 'guid', 'course_code', 'stream_code', 'block_code', 'academic_year_code', 'medium_code',
+            'is_jail', 'gender', 'is_nepia', 'disadvantage_group_id',
+            'disability_id', 'is_enrolled_in_science', 'is_special_category');
+        $studentModel = Student::findByGuid($studentGuid, $studentParams);
+        
+        $params = [
+            'selectCols' => 'study_center.*, study_center_seat.seats_available, study_center_seat.seats_consumed, study_center_seat.preference1',
+            'joinWithStudyCenterSeat' => 'leftJoin',
+            'joinWithStudyCenterCourse' => 'innerJoin',
+            'joinWithStudyCenterMedium' => 'innerJoin',
+            'isActive' => 1,
+//            'isJail' => 0,
+//            'isSpqem' => 0,
+//            'isArmy' => $studentModel->is_nepia,
+            'studyCenterType' => 0,
+            'isDisabled' => 0,
+            'studyCenterCategory' => self::CATEGORY_ACADEMIC,
+            'course' => $studentModel->course_code,
+            'medium' => $studentModel->medium_code,
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'districtCode' => $districtCode,
+            'streamCode' => $studentModel->stream_code,
+            'blockCode' => $studentModel->block_code,
+            'academicYearCode' => $studentModel->academic_year_code,
+            'orderBy' => ['study_center.name' => SORT_ASC],
+        ];
+
+        if($studentModel->disability_id !== ListType::DISABILITY_NOT_APPLICABLE || $studentModel->disadvantage_group_id !== ListType::DISADVANTAGE_GROUP_NOT_APPLICABLE){
+            unset($params['isDisabled']);
+        }
+        
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_JAIL){
+            $params['studyCenterType'] = self::TYPE_IS_JAIL;
+        }
+        
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_SPQEM){
+            $params['studyCenterType'] = self::TYPE_IS_SPQEM;
+        }
+        
+        if($studentModel->is_nepia == Student::IS_NEPIA_YES){
+            $params['studyCenterType'] = self::TYPE_IS_ARMY;
+        }
+        
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI){
+            $params['studyCenterType'] = self::TYPE_IS_ITI;
+        }
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_OBE){
+            $params['studyCenterCategory'] = self::CATEGORY_OBE;
+        }
+        
+        if($studentModel->gender == 'male'){
+            $params['genderFor'] = StudyCenter::GENDER_FOR_GIRL;
+        }
+        if($studentModel->gender == 'female' || $studentModel->gender == 'transgender'){
+            $params['genderFor'] = StudyCenter::GENDER_FOR_BOY;
+        }
+        
+        if(\common\models\StudentSubject::checkScienceSubject($studentModel->id)){
+            $params['isScience'] = 1;
+        }
+        
+        $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
+        $activeAcademicYear = AcademicYear::getActiveAcademicYearCode($studentModel->stream_code);
+          
+        if($studentModel->academic_year_code == ($activeAcademicYear - 1))
+        {
+            if($activeBlock == Block::STREAM_1BLOCK_2_CODE){
+                unset($params['academicYearCode']);
+                unset($params['streamCode']);
+                unset($params['blockCode']);
+                unset($params['joinWithStudyCenterSeat']);
+                $params['selectCols']= array('study_center.*');
+           
+                       
+            }
+            else if($activeBlock == $studentModel->block_code){
+                unset($params['academicYearCode']);
+                unset($params['streamCode']);
+                unset($params['blockCode']);
+                unset($params['joinWithStudyCenterSeat']);
+                $params['selectCols']= array('study_center.*');
+            }
+        }
+        if($studentModel->academic_year_code < $activeAcademicYear - 1)
+        {
+            unset($params['academicYearCode']);
+            unset($params['streamCode']);
+            unset($params['blockCode']);
+            unset($params['joinWithStudyCenterSeat']);
+            $params['selectCols']= array('study_center.*');
+        }
+            
+        $data = self::findByParams($params);
+        foreach ($data as $key => $value) {
+            $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId($studentModel->id, [
+                        'studyCenterId' => $value['id'],
+            ]);
+            if(!empty($studentStudyCenter)){
+                $data[$key]['perference'] = $studentStudyCenter['perference'];
+            }else{
+                $data[$key]['perference'] = NULL;
+            }
+        }
+        return $data;
+    }
+    
+    public static function getGenderForList()
+    {
+        return [
+            self::GENDER_FOR_BOTH => 'BOTH',
+            self::GENDER_FOR_BOY => 'BOY',
+            self::GENDER_FOR_GIRL => 'GIRL',
+        ];
+    }
+    
+    public static function getStudyCenterType()
+    {
+        return [
+            self::TYPE_IS_JAIL => 'JAIL',
+            self::TYPE_IS_SPQEM => 'Madarsa',
+            self::TYPE_IS_ARMY => 'NEPIA',
+        ];
+    }
+    
+    public static function getStudyCenterSeatTypes()
+    {
+        return [
+            self::TYPE_1 => 'Type A',
+            self::TYPE_2 => 'Type B',
+            self::TYPE_3 => 'Type C',
+        ];
+    }
+    
+    public static function getStudyCenterCategories()
+    {
+        return [
+            self::CATEGORY_ACADEMIC => 'Academic',
+            self::CATEGORY_OBE => 'OBE',
+            self::CATEGORUY_VOCATIONAL => 'Vocational',
+        ];
+    }
+    
+    public static function getNonFunctionalAI()
+    {
+        $params = [
+            'orderBy' => 'study_center.code',
+            'forceCache' => TRUE,
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'isRenewalRequired' => TRUE,
+        ];
+        
+        return self::findByParams($params);
+    }
+    
+    public static function getStatusDropDown()
+    {
+        return [
+            self::STATUS_ACTIVE => 'Active',
+            self::STATUS_INACTIVE => 'Inactive',
+        ];
+    }
+    
 }

@@ -45,6 +45,9 @@ class AccountSearchForm extends \yii\base\Model
     const TMA_FEE  = 15;
     const RE_EVALUATION_FEE =16;
     const RE_CHECKING_FEE = 17;
+    const SHORT_FEE = 18;
+    const ONDEMAND_BOOK_FEE = 19;
+    const ESERVICE_FEE = 20;
     
     public $sep_account_head;
     /**
@@ -72,13 +75,16 @@ class AccountSearchForm extends \yii\base\Model
             'student.stream_code', 'student.block_code', 'student.course_code', 'student.gender', 'student.social_class_id',
             'transaction.type AS payee_bank',
             'student_fee.module AS account_head',
-            new \yii\db\Expression("SUM(transaction.amount) AS amount")
+            new \yii\db\Expression("SUM(student_fee.total_fee) AS amount")
         ];
 
         $query = \common\models\Student::find()
                 ->innerJoin('student_fee', 'student_fee.student_id = student.id')
-                ->innerJoin('transaction', 'transaction.student_id = student.id')
-                ->where("transaction.status = 'PAID'");
+                ->innerJoin('transaction', 'transaction.student_id = student_fee.student_id AND student_fee.id = transaction.student_fees_id')
+                ->where("transaction.status = 'PAID'")
+                ->andWhere('student_fee.status = :status', [':status' => \common\models\StudentFee::STATUS_PAID])
+                ->andWhere(['IN', 'student.application_status', [\common\models\Student::APPLICATION_STATUS_APPROVED, \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]])
+                ->andWhere('student.pay_status = :payStatus', [':payStatus' => \common\models\Student::PAY_STATUS_PAID]);
 
         $this->load($params);
 
@@ -87,11 +93,58 @@ class AccountSearchForm extends \yii\base\Model
             'student.course_code' => $this->course_code,
             'student.stream_code' => $this->stream_code,
             'transaction.type' => $this->type,
-            'student_fee.module' => $this->account_head,
             'student.regional_code' => $this->regional_code,
             'student.gender' => $this->gender,
             'student.social_class_id' => $this->social_category
         ]);
+        
+        if($this->account_head == self::ADMISSION_FEE_STREAM_11) {
+            $query->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_1CODE]);
+            $query->andWhere('student.block_code = :blockCode', [':blockCode' => \common\models\Block::BLOCK_1CODE]);
+            $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_REGISTRATION]);
+        }
+        else if($this->account_head == self::ADMISSION_FEE_STREAM_12) {
+            $query->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_1CODE]);
+            $query->andWhere('student.block_code = :blockCode', [':blockCode' => \common\models\Block::BLOCK_2CODE]);
+            $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_REGISTRATION]);
+        }
+        else if($this->account_head == self::ADMISSION_FEE_STREAM_2) {
+            $query->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_2CODE]);
+            $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_REGISTRATION]);
+        }
+        else if($this->account_head == self::ADMISSION_FEE_STREAM_3) {
+            $query->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_3CODE]);
+            $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_REGISTRATION]);
+        }
+        else if($this->account_head == self::ADMISSION_FEE_STREAM_4) {
+            $query->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_4CODE]);
+            $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_REGISTRATION]);
+        }
+        else if($this->account_head == self::EXAM_FEE_APR_MAY) {
+            $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_EXAM_FEE]);
+        }
+        else if($this->account_head == self::EXAM_FEE_OCT_NOV) {
+            $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_EXAM_FEE]);
+        }
+        else if($this->account_head == self::TMA_FEE) {
+            $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_TMA_FEE]);
+        }
+        else if($this->account_head == self::RE_CHECKING_FEE) {
+            $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_RECHECK_FEE]);
+        }
+        else if($this->account_head == self::RE_EVALUATION_FEE) {
+            $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_RE_APPEAR]);
+        }
+        else if($this->account_head == self::SHORT_FEE) {
+            $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_SHORT_FEE]);
+        }
+        else if($this->account_head == self::ONDEMAND_BOOK_FEE) {
+            $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_ONDEMAND_BOOK]);
+        }
+        else if($this->account_head == self::ESERVICE_FEE) {
+            $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_E_SERVICES]);
+        }
+        
 
         if (!empty($this->disablity)) {
             $query->andWhere("student.disablity_id IS NOT NULL");
@@ -101,19 +154,25 @@ class AccountSearchForm extends \yii\base\Model
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
         }
 
-        if (!empty($this->from_date)) {
-            $query->andWhere('transaction.modified_on >= :fromTimestamp', [':fromTimestamp' => strtotime($this->from_date)]);
+        if (!empty($this->from_date) && !empty($this->to_date)) {
+            $fromDate = date('Y-m-d', strtotime($this->from_date));
+            $toDate = date('Y-m-d', strtotime($this->to_date));
+            $query->andWhere("DATE(FROM_UNIXTIME(transaction.`created_on`)) BETWEEN '{$fromDate}' AND '{$toDate}'");
         }
 
-        if (!empty($this->to_date)) {
-            $query->andWhere('transaction.modified_on <= :toTimestamp', [':toTimestamp' => strtotime($this->to_date)]);
+        if (!empty($this->from_date) && empty($this->to_date)) {
+            $query->andWhere('transaction.created_on >= :fromTimestamp', [':fromTimestamp' => strtotime($this->from_date)]);
+        }
+        
+        if (empty($this->from_date) && !empty($this->to_date)) {
+            $query->andWhere('transaction.created_on <= :toTimestamp', [':toTimestamp' => strtotime($this->to_date)]);
         }
 
         $groupBy = $orderBy = [];
         if (!empty($this->group_by_month)) {
-            $selectParams[] = new \yii\db\Expression("MONTHNAME(CONVERT_TZ(FROM_UNIXTIME(transaction.modified_on),'+00:00','+05:30')) AS month");
-            $groupBy[] = new \yii\db\Expression("MONTHNAME(CONVERT_TZ(FROM_UNIXTIME(transaction.modified_on),'+00:00','+05:30'))");
-            $orderBy['transaction.modified_on'] = SORT_ASC;
+            $selectParams[] = new \yii\db\Expression("MONTHNAME(CONVERT_TZ(FROM_UNIXTIME(transaction.created_on),'+00:00','+05:30')) AS month");
+            $groupBy[] = new \yii\db\Expression("MONTHNAME(CONVERT_TZ(FROM_UNIXTIME(transaction.created_on),'+00:00','+05:30'))");
+            $orderBy['transaction.created_on'] = SORT_ASC;
         }
 
         if (!empty($this->group_by_course)) {
@@ -135,7 +194,7 @@ class AccountSearchForm extends \yii\base\Model
         }
         
         if (!empty($this->group_by_account_head)) {
-          //  $groupBy[] = 'student_fee.module';
+           $groupBy[] = 'student_fee.module';
         }
         
         if (!empty($this->group_by_gender)) {
@@ -157,7 +216,12 @@ class AccountSearchForm extends \yii\base\Model
         $list = [
             \common\models\StudentFee::MODULE_REGISTRATION => 'Registration',
             \common\models\StudentFee::MODULE_EXAM_FEE => 'Exams',
-            \common\models\StudentFee::MODULE_E_SERVICES => 'Eservices'
+            \common\models\StudentFee::MODULE_E_SERVICES => 'Eservices',
+            \common\models\StudentFee::MODULE_RECHECK_FEE => 'Recheck',
+            \common\models\StudentFee::MODULE_SHORT_FEE => 'Short Fee',
+            \common\models\StudentFee::MODULE_ONDEMAND_BOOK => 'On Demand Book',
+            \common\models\StudentFee::MODULE_RE_APPEAR => 'Re appear',
+            \common\models\StudentFee::MODULE_TMA_FEE => 'Tma'
         ];
 
         return !empty($key) ? $list[$key] : $list;
@@ -171,18 +235,22 @@ class AccountSearchForm extends \yii\base\Model
             self::ADMISSION_FEE_STREAM_2 => 'Admission Fee Stream-2',
             self::ADMISSION_FEE_STREAM_3 => 'Admission Fee Stream-3',
             self::ADMISSION_FEE_STREAM_4 => 'Admission Fee Stream-4',
-            self::EXAM_FEE_APR_MAY => 'Examination Fee (April/May)',
-            self::EXAM_FEE_OCT_NOV=> 'Examination Fee (October/November)',
-            self::DUPLICAET_IDENTITY_FEE=> 'Duplicate Identity Card Fee',
-            self::DATA_CORRECTION_FEE=> 'Data Correction Fee',
-            self::CHANGE_SUBJECT_FEE => 'Change of Subject/Additional Fee',
-            self::CHANGE_STUDY_CENTER_FEE => 'Change of Study Centre Fee',
-            self::CHANGE_EXAM_CENTRE_FEE  => 'Change of Exam Centre Fee',
-            self::ACCREDITATION_FEE=> 'Accreditation Proccessing Fee',
-            self::TOC_FEE => 'TOC Fee',
+            self::EXAM_FEE_APR_MAY => 'Examination Fee', //(April/May)
+          //  self::EXAM_FEE_OCT_NOV=> 'Examination Fee (October/November)',
+         //   self::DUPLICAET_IDENTITY_FEE=> 'Duplicate Identity Card Fee',
+         //   self::DATA_CORRECTION_FEE=> 'Data Correction Fee',
+         //   self::CHANGE_SUBJECT_FEE => 'Change of Subject/Additional Fee',
+         //   self::CHANGE_STUDY_CENTER_FEE => 'Change of Study Centre Fee',
+          //  self::CHANGE_EXAM_CENTRE_FEE  => 'Change of Exam Centre Fee',
+           // self::ACCREDITATION_FEE=> 'Accreditation Proccessing Fee',
+          //  self::TOC_FEE => 'TOC Fee',
+            
             self::TMA_FEE => 'TMA Fee',
             self::RE_EVALUATION_FEE => 'Re-evaluation Fee',
             self::RE_CHECKING_FEE => 'Re-checking',
+            self::SHORT_FEE => 'Short Fee',
+            self::ONDEMAND_BOOK_FEE => 'On Demand Book',
+            self::ESERVICE_FEE => 'Eservice'
         ];
 
         return !empty($key) ? $list[$key] : $list;

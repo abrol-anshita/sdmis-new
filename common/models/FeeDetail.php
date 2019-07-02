@@ -58,7 +58,13 @@ class FeeDetail extends BaseFeeDetail
     const DUPLICATE_IDCARD = 32;
     const CHANGE_PERMANENT_ADDRESS = 33;
     const CHANGE_CORRESPONDENCE_ADDRESS = 34;
-    
+    const DIVYANG_FEE = 35;
+    const CHANGE_DETAIL_FEE = 37;
+    const CHANGE_BOARD_FEE = 38;
+    const TRANSCRIPT_FEE = 39;
+    const ALTERNATE_MOBILE = 40;
+    const TOC_LATE_FEE = 41;
+     
     const PUBLIC_EXAM_LATE_FEE_PER_SUBJECT = 100;
     const PUBLIC_EXAM_LATE_FEE_CONSOLIDATED = 1500;
     const PUBLIC_EXAM_LATE_FEE_DAYS = 7;
@@ -66,8 +72,16 @@ class FeeDetail extends BaseFeeDetail
     const PUBLIC_EXAM_RECHECK_FEE_PER_SUBJECT = 300;
     const PUBLIC_EXAM_REVAL_FEE_PER_SUBJECT = 800;
     
+    const ONDEMAND_RECHECK_FEE_PER_SUBJECT = 300;
+    const ONDEMAND_EXAM_REVAL_FEE_PER_SUBJECT = 1000;
+    
     const TMA_FEE_AMOUNT_PER_SUBJECT = 1500;
     const ONLINE_PROCESSING_FEE = 50;
+    
+    const CHANGE_DETAIL_FEE_AMOUNT = 700;
+    const LEVEL_A_FEE_AMOUNT = 300;
+    const LEVEL_B_FEE_AMOUNT = 500;
+    const LEVEL_C_FEE_AMOUNT = 800;
     
     //recheck : 300 : reval - 800
     
@@ -199,7 +213,12 @@ class FeeDetail extends BaseFeeDetail
             self::PUBLIC_EXAM_FEE_PER_SUBJECT => 'Public Exam fees',
             self::PUBLIC_EXAM_PRACTICAL_FEE_PER_SUBJECT => 'Public Exam Practical fees',
             self::PUBLIC_EXAM_LATE_FEE => 'Public Exam Late Fees',
-            self::TMA_FEE_PER_SUBJECT => 'TMA Fee Per SUbject'
+            self::TMA_FEE_PER_SUBJECT => 'TMA Fee Per SUbject',
+            self::CHANGE_DETAIL_FEE => 'Change Detail Fee',
+            self::CHANGE_BOARD_FEE => 'Change Board Fee',
+            self::TRANSCRIPT_FEE => 'Transript Fee',
+            self::TOC_LATE_FEE => 'TOC Late Fee'
+                
         ];
     }
     
@@ -223,7 +242,11 @@ class FeeDetail extends BaseFeeDetail
             self::ADD_TOC => 'Add TOC',
             self::DUPLICATE_IDCARD => 'Duplicate ID Card',
             self::CHANGE_PERMANENT_ADDRESS => 'Change Permanent Address',
-            self::CHANGE_CORRESPONDENCE_ADDRESS => 'Change Correspondence Address'
+            self::CHANGE_CORRESPONDENCE_ADDRESS => 'Change Correspondence Address',
+            self::DIVYANG_FEE => 'Divyang Fee'  ,
+            self::CHANGE_BOARD_FEE => 'Change Board Fee',
+            self::TRANSCRIPT_FEE => 'Apply Trascript Fee',
+            self::TOC_LATE_FEE => 'TOC Late Fee'     
         ];
     }
 }

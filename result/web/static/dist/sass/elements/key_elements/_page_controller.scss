@@ -1,171 +1,108 @@
-/* Table View section
+/* Page controls section
 ================================ */
 
-.page__main {
-    &-content {
-        @include padding(30px 0);
-        > .container {
-            width: $viewportSize;
-            @include padding(0 50px);
-
-            @media #{$media-ipadPortrait} {
-                @include padding(0 15px);
-            }
-        }
+/* Begin page heading style */
+.section__head {
+    background: $white none repeat scroll 0 0;
+    position: relative;
+    margin-bottom: 15px;
+    @media #{$media-ipadPortrait} {
+        margin-top: 0px; 
     }
-}
-.widget {
-    &__wrapper {
-        @include padding(0px);
-        background: $white none repeat scroll 0 0;
-        @include border-radius(4px);
-        @include box-shadow(0 1px 2px rgba($zblack, 0.1));
-        margin-bottom: 30px;
-        position: relative;
-        &.grey-bg {
-            background: darken($defaultbg, 5%) none repeat scroll 0 0;
+    &-content {
+        @include padding(10px 20px);
+        h2 { 
+            @include text-md($color: $blk50);
+            font-family: $montserrat_bold;
+            font-size: 22px; 
+            display: inline-block;
         }
-        &-additionHead {
-            border: 2px solid $white;
-            background: lighten($defaultbg, 2%) none repeat scroll 0 0;
-            @include padding(12px 30px);
-            font-family: $montserratregular;
-            overflow: hidden;
-            .attendance_view {
-                @include text-md($color: $baseColor, $font-multiplier: 1.1429);
-                float: left;
-                span {
-                    @include text-md($color: $themeActive, $font-multiplier: 1.2858); 
-                }
-                &-total {
-                    float: right;
-                    @include text-md($color: $themeActive, $font-multiplier: 1.2858);
-                    span {
-                        @include text-md($color: $baseColor, $font-multiplier: 1.1429);  
-                    }
-                }
+        a {
+            float: right;
+            line-height: 2.1;
+            font-size: 18px; 
+            color: #1c79b4;
+            
+            @media #{$media-ipadPortrait} {
+               display: block;
             }
-        }
-        &-dataAction {
-            display: table;
-            width: 100%;
-            position: relative;
-            @include padding(0px 30px);
-            > h3 {
-                display: table-cell;
-                @include text-md($letter-spacing: 0.2px, $font-multiplier: 1.15);
-                font-family: $montserratregular;
-                vertical-align: middle;
-
-                i {
-                    margin-right: 15px;
-                    background: $defaultbg none repeat scroll 0 0;
-                    color: $themeBlue;
-                    @include border-radius(50%);
-                    @include padding(12px);
-                }
+            
+            + a {
+               
                 &:after {
                     content: '';
-                    position: absolute;
-                    width: calc(100% - 46px);
-                    height: 2px;
-                    background: $defaultbg none repeat scroll 0 0;
-                    bottom: 0;
-                    left: 46px;
-                }
-            }
-        }
-        &-searchFilter {
-            @include padding(15px 30px);
-            &.grey-theme {
-                background: $defaultbg none repeat scroll 0 0;
-                border: 1px solid darken($defaultbg, 2%);
-                border-left: none;
-                border-right: none;
-                .form-group {
                     display: inline-block;
-                    width: $viewportSize;
-                    clear: both;
+                    width: 1px;
+                    height: 20px;
+                    background: #ecedef;
+                    margin: 0 15px 0px 8px;
+                    
                 }
-                .grouping {
-                    &__leftAligned {
-                        margin-top: 20px;
-                        float: left;
-                        @media #{$media-phone} {
-                            float: none;
-                            width: $viewportSize;
-                        }
+            }
+        }
+        .dateTime__wrapper, .optionSets { 
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: $viewportSize;
+            width: 340px;
+            background: darken($lightBlue, 5%) none repeat scroll 0 0;
+            @include text-md($color: $white, $font-multiplier: 1.1423, $line-height: 1);
+            @media #{$media-ipadSmall} {
+                display: none;
+            }
+            ul {
+                position: absolute;
+                top: 50%;
+                @include translate(0,-50%);
+                width: calc(100% - 40px);
+                left: 20px;
+                li {
+                    float: left;
+                    line-height: 1;
+                    i {
+                        margin-right: 5px;
                     }
-                    &__rightAligned {
-                        margin-top: 23px; 
-                        float: right;
-                        @media #{$media-desktop} {
-                            float: left;
-                        }
-                        @media #{$media-phone} {
-                            float: none;
-                            width: $viewportSize;
-                        }
-                    }
-                    a {
-                        &.link {
-                            margin-top: 12px;
-                            float: left;
-                        }
-                    }
-                    @media #{$media-phone} {
-                        .button {
-                            width: $viewportSize;
-                            + .button {
-                                margin-left: 0px;
-                                margin-top: 15px;
-                            }
-                        }
+                    + li {
+                        margin-left: 15px; 
                     }
                 }
             }
         }
+        .optionSets {
+            width: 40px; 
+            right: 330px !important;
+            @media #{$media-ipadSmall} {
+                display: block;
+                right: 0px !important;
+            }
+            a {
+                position: absolute;
+                top: 50%; 
+                left: 50%;
+                @include translate(-50%, -50%);
+                color: $baseColor; 
+            }
+        }
     }
 }
-/* Begin Section head style */
 
-.sectionHead {
-    &__wrapper {
-        @include padding(25px 0);
-        
-        ul {
-            display: inline-block;
-            width: $viewportSize;
-            border-bottom: 1px solid $border;
-            li {
-                float: left;
-                margin: 0 10px 0px 0;
-                a {
-                    @include padding(8px 0px);
-                    @include text-md($font-multiplier: 1.143);
-                    display: block;
-                    text-transform: capitalize;
-                    position: relative;
-                    &:after {
-                        content:'';
-                        position: absolute;
-                        bottom: -1px;
-                        width: $viewportSize;
-                        height: 2px;
-                        left: 0;
-                        background: transparent none repeat scroll 0 0;
-                    }
-                }
-                &.active {
-                    a {
-                        color: $themePeach2;
-                        &:after {
-                            background: $themePeach2 none repeat scroll 0 0;
-                        }
-                    }
-                }
-            }
-        }
-    }
+/* //End page heading style */
+
+/* Begin Back to top style */
+.backTo__top { 
+    cursor: pointer;
+    position: fixed;
+    display: none;
+    @include size(40px);
+    @include border-radius(8px);
+    right: 15px;
+    bottom: 70px;
+    @include text-md($color: $white, $line-height: 40px);
+    text-align: center;
+    text-transform: uppercase;
+    background: $lightBlue none repeat scroll 0 0; 
+    z-index: 9999;
 }
-/* End Section head style */
+
+/* //End Back to top style */

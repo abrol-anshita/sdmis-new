@@ -398,12 +398,12 @@ class Helper
         }
         return $str;
     }
-    
+
     public static function isJSON($string)
     {
         return is_string($string) && is_array(json_decode($string, true)) && (json_last_error() == JSON_ERROR_NONE) ? true : false;
     }
-    
+
     public static function isUrlExist($url)
     {
         $ch = curl_init($url);
@@ -413,11 +413,10 @@ class Helper
         curl_close($ch);
         return ($response == 200) ? TRUE : FALSE;
     }
-    
-    
+
     public static function convertParamsToString($params)
     {
-        if(empty($params)){
+        if (empty($params)) {
             return false;
         }
         $string = '';
@@ -426,7 +425,7 @@ class Helper
         }
         return $string;
     }
-    
+
     public static function range($start = 0, $end, $leadingWithZero = 0)
     {
         $temp = [];
@@ -435,6 +434,14 @@ class Helper
             $temp[] = ($leadingWithZero > 0) ? sprintf("%0{$leadingWithZero}s", $number) : $number;
         }
         return $temp;
+    }
+
+    public static function getDaysBetweenTwoDates($startDate, $endDate)
+    {
+        $start = new \DateTime(date('Y-m-d H:i:s', strtotime($startDate)));
+        $end = new \DateTime(date('Y-m-d H:i:s', strtotime($endDate)));
+        $days = (int) $end->diff($start)->format("%a");
+        return $days;
     }
 
 }

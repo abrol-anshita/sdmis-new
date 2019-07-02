@@ -17,7 +17,18 @@ class Subject extends BaseSubject
     const IS_PRACTICAL_YES = 1;
     const IS_ON_DEMAND_NO = 0;
     const IS_ON_DEMAND_YES = 1;
+    const IS_PILOT_YES = 1;
+    const IS_PILOT_NO = 0;
 
+    public function rules() 
+    {
+        $baseRules = parent::rules();
+        $myRules = [
+            ['tma_min_marks','validateTMA'],
+        ];
+        return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
+    }
+    
     /**
      * @inheritdoc
      */
@@ -68,7 +79,26 @@ class Subject extends BaseSubject
         if(isset($params['onDemand'])){
             $modelAQ->andWhere($tableName.'.on_demand =:onDemand', [':onDemand' => $params['onDemand']]);
         }
-
+        
+        if(isset($params['isPractical'])){
+            $modelAQ->andWhere($tableName.'.is_practical =:isPractical', [':isPractical' => $params['isPractical']]);
+        }
+        
+        if(isset($params['isPilot'])){
+            $modelAQ->andWhere($tableName.'.is_pilot =:isPilot', [':isPilot' => $params['isPilot']]);
+        }
+        
+        if(isset($params['tradeId'])){
+            $modelAQ->andWhere($tableName.'.trade_id =:tradeId', [':tradeId' => $params['tradeId']]);
+        }
+        
+        if(isset($params['tradeIsNull'])){
+            $modelAQ->andWhere($tableName.'.trade_id IS NULL');
+        }
+        
+        if(isset($params['isItiToc'])){
+            $modelAQ->andWhere($tableName.'.is_iti_toc =:isItiToc', [':isItiToc' => $params['isItiToc']]);
+        }
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
@@ -101,10 +131,26 @@ class Subject extends BaseSubject
         if(isset($options['onDemand'])){
             $params['onDemand'] = $options['onDemand'];
         }
+        if(!empty($options['isPractical'])){
+            $params['isPractical'] = $options['isPractical'];
+        }
+        if(!empty($options['isPilot'])){
+            $params['isPilot'] = $options['isPilot'];
+        }
+        if(!empty($options['tradeId'])){
+            $params['tradeId'] = $options['tradeId'];
+        }
+        if(!empty($options['isItiToc'])){
+            $params['isItiToc'] = $options['isItiToc'];
+        }
+        if(!empty($options['tradeIsNull'])){
+            $params['tradeIsNull'] = 1;
+        }
+
         $subjects = self::findByParams($params);
         $subjectArr = [];
         foreach($subjects as $list) {
-            $subjectArr[$list['code']] = $list['name']. '-'.$list['code'];
+            $subjectArr[$list['code']] = $list['code']. '-'.$list['name'];
         }
         return $subjectArr;
     }
@@ -122,7 +168,7 @@ class Subject extends BaseSubject
         foreach ($studentSubjects as $value) {
             if(array_key_exists($value, $subjects)){
                 $list[$value] = $subjects[$value];
-                StudentSubject::AddExistingSubjects($params['studentId'],$value);
+                //StudentSubject::AddExistingSubjects($params['studentId'],$value);
             }
         }
         return $list;
@@ -135,5 +181,12 @@ class Subject extends BaseSubject
             return $data['name'];
         }
         return '';
+    }
+    
+    public function validateTMA()
+    {
+        if($this->tma_min_marks > $this->tma_max_marks){
+            $this->addError('tma_passing','TMA Minimum Marks cannot be greater than TMA Maximum Marks');
+        }
     }
 }

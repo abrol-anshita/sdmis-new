@@ -147,7 +147,7 @@ $rcList = \common\models\Regional::getRegionalCenterDropdown();
             <div class="row">
                 <div class="col-12">
                     <div class="body-content__wrapper">
-                        <h1 class="main-title">Study Center wise admission data status</h1>
+                        <h1 class="main-title">Study Centre wise admission data status</h1>
                         <div class="filters">
                             <form action="<?= \yii\helpers\Url::toRoute(['auth/study-center-wise-report']) ?>" method="get" id="study-center-wise-report">
                             <ul>
@@ -189,8 +189,8 @@ $rcList = \common\models\Regional::getRegionalCenterDropdown();
                                 <thead>
                                     <tr>
                                         <th>SR NO.</th>
-                                        <th>STUDY CENTER</th>
-                                        <th>REGIONAL CENTER</th>
+                                        <th>STUDY CENTRE</th>
+                                        <th>REGIONAL CENTRE</th>
                                         <th>APPROVED</th>
                                         <th>PROVISIONAL APPROVED</th>
                                         <th>TOTAL</th>
@@ -220,7 +220,7 @@ $rcList = \common\models\Regional::getRegionalCenterDropdown();
                                     ?>
                                     <?php if(isset($nonAllocated['total'])&& !empty($nonAllocated['total'])): ?>
                                     <tr>
-                                        <td colspan="3" align="center"><strong>Non-Allocated Study Center</strong></td>
+                                        <td colspan="3" align="center"><strong>Non-Allocated Study Centre</strong></td>
                                         <td align="right">0</td>
                                         <td align="right">0</td>
                                         <td align="right"><?= $nonAllocated['total'] ?></td>

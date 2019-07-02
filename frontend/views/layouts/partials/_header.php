@@ -5,7 +5,7 @@ use yii\helpers\Url;
 ?>
 
 <!-- Begin Header section -->
-<div class="header">
+<div class="header d-print-none">
     <div class="container">
         <div class="row">
             <div class="col-12">
@@ -56,9 +56,9 @@ use yii\helpers\Url;
 
 
 <!-- Begin Responsive Profile -->
-<div class="responsive-standalone responsive-standalone-main">
-    <a href="javascript:;" class="responsive-standalone-close"><span class="close-text">Close</span><span class="fa fa-close" aria-hidden="true"></span></a>
+<div class="responsive-standalone responsive-standalone-main d-print-none">
+    <a href="javascript:;" class="responsive-standalone-close"><span class="close-text"></span><span class="fa fa-close" aria-hidden="true"></span></a>
     <div class="standalone-menu"></div>
 </div>
-<div class="responsive-standalone-overlay"></div>
+<div class="responsive-standalone-overlay d-print-none"></div>
 <!-- //End Responsive Profile -->

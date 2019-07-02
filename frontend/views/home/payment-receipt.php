@@ -6,6 +6,7 @@ use yii\bootstrap\ActiveForm;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
+$studentFeeModel = common\models\StudentFee::findById($paymentDetails['student_fees_id']);
 ?>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -70,10 +71,17 @@ img.sign {
                       <tbody>
                           
                         <tr>
-                          <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; ">Reference Number</td>
-                          <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= Yii::$app->student->identity->reference_no ?></td>
+                          <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; ">Enrollment Number</td>
+                          <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= !empty(Yii::$app->student->identity->enrollment_no) ? Yii::$app->student->identity->enrollment_no : 'NA'; ?></td>
                         </tr>
-                        
+                        <tr>
+                          <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Reference Number</td>
+                          <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= !empty(Yii::$app->student->identity->reference_no) ? Yii::$app->student->identity->reference_no : 'NA'; ?></td>
+                        </tr>
+                        <tr>
+                          <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Student Name</td>
+                          <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= Yii::$app->student->identity->name; ?></td>
+                        </tr>
                         <tr>
                           <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Transaction By</td>
                           <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= $paymentDetails['payment_mode']; ?></td>
@@ -83,8 +91,20 @@ img.sign {
                           <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= $paymentDetails['transaction_id']; ?></td>
                         </tr>
                         <tr>
+                          <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Gateway Id</td>
+                          <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= $paymentDetails['gateway_id']; ?></td>
+                        </tr>
+                        <tr>
+                          <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Module</td>
+                          <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= !empty($studentFeeModel) ? $studentFeeModel['module'] : ''; ?></td>
+                        </tr>
+                        <tr>
                           <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Transaction Date</td>
                           <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= date('d-m-Y H:i:s', $paymentDetails['created_on']); ?></td>
+                        </tr>
+                        <tr>
+                          <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Pay Status</td>
+                          <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= $paymentDetails['status']; ?></td>
                         </tr>
                         <tr>
                           <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Amout Paid (Rs.)</td>
@@ -112,27 +132,15 @@ img.sign {
             <td width="100%" style="height:3mm;"></td>
           </tr>
           
-          
           <tr>
-          <td align="left" style="width:100%; font-size:11pt; color:#333; line-height:140%; ">Please do not reply to this message. Replies to this message are routed to an unmonitored mailbox.
-</td>
-          </tr>
-          
-          
-           <tr>
-            <td width="100%" style="height:3mm;"></td>
-          </tr>
-          
-          
-          <tr>
-          <td align="left" style="width:100%; font-size:11pt; color:#333; line-height:140%; ">For futher assistance. call 1800-180-9393 for general queries (agent assistance is chargeable at 50p/3min)
+          <td align="left" style="width:100%; font-size:11pt; color:#333; line-height:140%; ">For futher assistance. call 1800-180-9393 for general queries.
 </td>
           </tr>
           
         </table></td>
     </tr>
   </table>
-    <div class="print-button d-print-none" style="text-align: center;">
+    <div class="print-button d-print-none hidden-print" style="text-align: center;">
     <button onclick="myFunction()" class="print__btn" style="background:#56bdea; padding:2mm 8mm; cursor: pointer; margin: 30px auto 15px auto; border: 0; text-align:center;  font-size:11pt;  font-weight:bold; color:#fff;">Print</button>
     </div>
     </div>

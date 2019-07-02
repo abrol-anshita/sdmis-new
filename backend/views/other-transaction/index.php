@@ -1,0 +1,125 @@
+<?php
+
+use yii\grid\GridView;
+use yii\helpers\Html;
+$this->title = 'Other Transaction Summary';
+$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
+$referenceTypes = \common\models\OtherFee::getReferenceTypeDropdown();
+?>
+<div class="page-main-content">
+    <section class="container" >
+        <div class="content-wrap">
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <?= $this->render('/layouts/partials/flash-message.php') ?>
+                    <section class="widget__wrapper">
+                        <div class="table__structure table__structure-scrollable">
+                            <div class="table__structure__head">
+                                <div class="section-head">
+                                    <div class="section-head--title"><?= $this->title ?></div>
+                                    <div class="section-head__optionSets">
+                                        <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
+                                    </div>
+                                </div>
+                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+                            </div>
+                            <?php
+                            $gridView = GridView::begin([
+                                        'tableOptions' => [
+                                            'class' => 'table'
+                                        ],
+                                        'dataProvider' => $dataProvider,
+                                        'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
+                                        'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                                        'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
+                                        'emptyTextOptions' => ['class' => 'empty text-center'],
+                                        'pager' => [
+                                            'prevPageLabel' => 'Previous',
+                                            'nextPageLabel' => 'Next',
+                                        ],
+                                        'columns' => [
+                                            ['class' => 'yii\grid\SerialColumn'],
+                                            [
+                                                'attribute' => 'created_on',
+                                                'label' => 'Date',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return \components\Helper::convertNetworkTimeZone($model->created_on, 'd F Y', Yii::$app->timeZone, 'UTC');
+                                                }
+                                            ],
+                                            [
+                                                'attribute' => 'transaction_id',
+                                                'label' => 'Transaction No',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                            ],
+                                            [
+                                                'attribute' => 'reference_type',
+                                                'label' => 'Reference Type',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model)  use($referenceTypes){
+                                                    return $referenceTypes[$model->reference_type];
+                                                }
+                                               
+                                            ],
+                                            [
+                                                'attribute' => 'reference_id',
+                                                'label' => 'Study Center',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return \common\models\StudyCenter::getCode($model->reference_id);
+                                                }
+                                            ],
+                                            [
+                                                'attribute' => 'type',
+                                                'label' => 'Bank Name',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                            ],
+                                            [
+                                                'attribute' => 'status',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort']
+                                            ],
+                                            [
+                                                'attribute' => 'amount',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort']
+                                            ],
+                                            [
+                                                'header' => 'Action',
+                                                'class' => 'yii\grid\ActionColumn',
+                                                'template' => '{print}',
+                                                'buttons' => [
+                                                    'print' => function ($url, $model, $key) {
+                                                        return Html::a('<i class="fa fa-print"></i>', yii\helpers\Url::toRoute(['payment/payment-receipt', 'transactionId' => $model->id]), [
+                                                            'title' => Yii::t('yii', 'Receipt'),
+                                                            'class' => 'update',
+                                                            'target' => '_blank'
+                                                        ]);
+                                                    },
+                                                ],
+                                                'headerOptions' => [
+                                                    'width' => '15%',
+                                                    'class' => 'scrolling__element head'
+                                                ],
+                                                'contentOptions' => [
+                                                    'class' => 'scrolling__element'
+                                                ]
+                                            ],
+
+                                        ],
+                            ]);
+
+                            $gridView->end();
+                            ?>
+                        </div>
+                    </section>
+                </div> 
+            </div>
+        </div>
+    </section>
+</div>

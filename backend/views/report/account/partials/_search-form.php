@@ -52,7 +52,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
         
         <li>
             <?=
-                $form->field($model, 'sep_account_head', [
+                $form->field($model, 'account_head', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
@@ -140,7 +140,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 )->label(FALSE);
             ?>
         </li>
-        <li class="hide">
+        <li>
             <?=
                 $form->field($model, 'group_by_account_head', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",

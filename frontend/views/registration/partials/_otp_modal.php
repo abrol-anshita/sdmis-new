@@ -4,6 +4,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="exampleModalLabel">Enter your OTP Details</h5>
+                <div class="pull-right" id="clockdiv"></div>
             </div>
             <div class="modal-body">
                 <div class="is__form">

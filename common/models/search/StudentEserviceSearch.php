@@ -29,6 +29,8 @@ class StudentEserviceSearch extends StudentEservice {
     public $stream_code;
     public $student_id;
     public $request_year;
+    public $result_status;
+    public $application_status;
     
     
     public $approved = FALSE;
@@ -37,7 +39,7 @@ class StudentEserviceSearch extends StudentEservice {
      */
     public function rules() {
         return [
-            [['eservice_id', 'status', 'delivery_mode', 'academic_year_code', 'stream_code', 'block_code', 'course_code', 'request_year'], 'integer'],
+            [['eservice_id', 'status', 'delivery_mode', 'academic_year_code', 'stream_code', 'block_code', 'course_code', 'request_year', 'regional_code', 'result_status', 'application_status'], 'integer'],
             [['created_on', 'request_id','from_date', 'to_date'], 'safe'],
             [['reference_no', 'enrollment_no', 'student_name'], 'string'],
         ];
@@ -65,6 +67,12 @@ class StudentEserviceSearch extends StudentEservice {
             'query' => $query,
             'pagination' => [
                 'pageSize' => Yii::$app->params['paginationLimit']
+            ],
+            'sort' => [
+            'attributes' => [
+                'status', 'request_id','name', 'academic_year_code', 'course_code', 'enrollment_no', 'eservice_id', 'reference_no','created_on',
+            ],
+            'defaultOrder' => [ 'created_on' => SORT_DESC ],
             ]
         ]);
 
@@ -86,6 +94,14 @@ class StudentEserviceSearch extends StudentEservice {
             $query->andWhere(new \yii\db\Expression('FROM_UNIXTIME(student_eservice.created_on,"%Y")').'= :createdAt', [':createdAt' =>$this->request_year]);
         }
         
+        if(!empty($this->result_status)){
+            if($this->result_status == Student::IS_RESULT_ATTEMPTED){
+                 $query->andWhere(['IN', 'student.is_result', [Student::IS_RESULT_ATTEMPTED, Student::IS_RESULT_FAIL_ATTEMPTED, Student::IS_RESULT_PASS_ATTEMPTED]]);
+            }else{
+                 $query->andWhere(['NOT IN', 'student.is_result', [Student::IS_RESULT_ATTEMPTED, Student::IS_RESULT_FAIL_ATTEMPTED, Student::IS_RESULT_PASS_ATTEMPTED]]);
+            }
+        }
+        
         $query->andFilterWhere([
             'student.academic_year_code' => $this->academic_year_code,
             'student.course_code' => $this->course_code,
@@ -94,17 +110,49 @@ class StudentEserviceSearch extends StudentEservice {
             'delivery_mode' => $this->delivery_mode,
             'student.enrollment_no' => $this->enrollment_no,
             'student.reference_no' => $this->reference_no,
-            'student.stream_code' => $this->stream_code,
+            'student.application_status' => $this->application_status,
             'eservice_id' => $this->eservice_id,
             'student_id' => $this->student_id,
             
         ]);
         
+        if (!empty($this->stream_code)) {
+            if (strlen($this->stream_code) > 1) {
+                $arr = str_split($this->stream_code);
+                $streamCode = $arr[0];
+                $blockCode = $arr[1];
+                $query->andFilterWhere([
+                    'student.stream_code' => $streamCode,
+                    'student.block_code' => $this->stream_code
+                ]);
+            }
+            else {
+                $query->andFilterWhere(['student.stream_code' => $this->stream_code]);
+            }
+        }
+        
         $query->andFilterWhere(['like', 'student_eservice.request_id', $this->request_id]);
         $query->andFilterWhere(['like', 'student.name', $this->student_name]);
         
         // Verifier Data Restrictions
-        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() 
+                || Yii::$app->user->hasStudentEserviceMakerRole() 
+                || Yii::$app->user->hasStudentEserviceVerifierRole()) {
+            $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
+            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
+            $query->andWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
+        }
+        
+         // Verifier Data Restrictions
+        if (  Yii::$app->user->hasStudentEserviceViewerRole() && !empty($this->regional_code)) {
+            $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
+            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
+            $query->andWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
+        }
+        
+        
+         // Verifier Data Restrictions
+        if (  Yii::$app->user->hasStudentEserviceApproverRole() && !empty($this->regional_code)) {
             $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
             $query->andWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
@@ -115,7 +163,15 @@ class StudentEserviceSearch extends StudentEservice {
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE]]);
             $query->andWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
         }
-    // print_r($query->createCommand()->getRawSql());exit;
+        
+        //Regional Center filter for Admin & SubAdmin
+        if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
+          if (!empty($this->regional_code)) {
+              $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
+          }
+        }
+       
+      //print_r($query->createCommand()->getRawSql());exit;
         return $dataProvider;
     }
 

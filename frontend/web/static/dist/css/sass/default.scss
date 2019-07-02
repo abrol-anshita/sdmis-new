@@ -122,6 +122,7 @@ ul li, ol li {
 } 
 .tessst {
     overflow:hidden;
+    color: red;
 }
 .new--highlighterV2 {
     -webkit-animation-name: newHighlighterV2;  
@@ -205,6 +206,7 @@ ul li, ol li {
 @import 'blocks/vocal'; 
 @import 'blocks/load_theme'; 
 @import 'blocks/fees';
+@import 'blocks/main_navigation';
 
 /* Pages Includes
    ================================ */

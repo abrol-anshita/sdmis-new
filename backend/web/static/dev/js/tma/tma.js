@@ -1,0 +1,256 @@
+var TmaController = (function ($) {
+    return {
+        listing: function() {
+            TmaController.Listing.init();
+        },
+        createUpdate: function () {
+            TmaController.CreateUpdate.init();
+        },
+        
+       changeStudyCenter: function () {
+            $('.regionalCenter').on('change', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var regionalCenterCode = elem.val();
+                $.ajax({
+                    type: 'POST',
+                    url: baseHttpPath + '/api/get-study-center',
+                    dataType: 'json',
+                    data: {regionalCenterCode: regionalCenterCode, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $('.dropdownStudyCenter').html(data.template);
+                            $('.chzn-select').trigger("chosen:updated");
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    }
+                });
+            });
+        },
+         bulkFreeze : function (students, isMakerRole) {
+            bootbox.confirm({
+                title: "Confirm",
+                message: 'Do you really want to freeze TMA Marks of selected students?',
+                className: "modal__wrapper",
+                buttons: {
+                    confirm: {
+                        label: 'Yes',
+                        className: 'button blue small'
+                    },
+                    cancel: {
+                        label: 'Cancel',
+                        className: 'button grey small'
+                    }
+                },
+                callback: function (result) {
+                    if (result == true) {
+                        var url = baseHttpPath + '/student/bulk-freeze-tma';
+                        if(isMakerRole) {
+                            url = baseHttpPath + '/ondemand/maker/bulk-confirm-admission'
+                        }
+                        
+                        $.ajax({
+                            type: 'POST',
+                            url: url,
+                            dataType: 'json',
+                            data: {students: students, _csrf: yii.getCsrfToken()},
+                            success: function (data, textStatus, jqXHR) {
+                                if (data.success == "1") {
+                                    if (data.failedMessages.length <= 0) {
+                                        $.fn.General_ShowErrorMessage({
+                                            title: 'Message',
+                                            message: 'Student(s) TMA Marks freezed successfully.',
+                                            eventCallback: function () {
+                                                window.location = window.location;
+                                            }
+                                        });
+                                    } else {
+                                        var messages = 'Some Student(s) TMA Marks freezed successfully.</br> TMA Marks freeze raise error below. </br>';
+                                        for (var i in data.failedMessages) {
+                                            messages += data.failedMessages[i] + '</br>';
+                                        }
+                                        $.fn.General_ShowErrorMessage({
+                                            title: 'Alert',
+                                            message: messages,
+                                            eventCallback: function () {
+                                                window.location = window.location;
+                                            }
+                                        });
+                                    }
+                                }
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                $().General_ShowErrorMessage({message: jqXHR.responseText});
+                            },
+                            beforeSend: function (jqXHR, settings) {
+                                $().showScreenLoader();
+                            },
+                            complete: function (jqXHR, textStatus) {
+                                $().hideScreenLoader();
+                            }
+                        });
+                    }
+                }
+            });
+
+        },
+        
+        changeSubject: function () {
+            $('.course-code').on('change', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var courseCode = elem.val();
+                $.ajax({
+                    type: 'POST',
+                    url: baseHttpPath + '/api/get-subject',
+                    dataType: 'json',
+                    data: {courseCode: courseCode, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $('.dropdownSubject').html(data.template);
+                            $('.chzn-select').trigger("chosen:updated");
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    }
+                });
+            });
+        },
+        
+        checkNumber: function(){
+             $('.tmaMarks').on('keypress', function(e){
+                  var keycode = e.which;
+                if (!(keycode >= 48 && keycode <= 57)) {
+                    e.preventDefault();
+                }
+             });
+        },
+        
+        exportReport: function(){
+            $('.tma_export').click(function (e) {
+               e.preventDefault();
+               var querystring = window.location.search;
+               window.location =  baseHttpPath + '/student/export-tma' + querystring;
+            });
+        },
+        
+         printReport: function(){
+            $('.tma_report').click(function (e) {
+               e.preventDefault();
+               var querystring = window.location.search;
+               var url = baseHttpPath + '/student/tma-report' + querystring;
+               window.open(url,'_blank');
+               //window.location =  baseHttpPath + '/student/tma-report' + querystring;
+            });
+        },
+        
+        updateTmaMarks: function() {
+          $('.tmaMarks').on('change', function(e) {
+              e.preventDefault();
+              var elem = $(this);
+              var subjectCode = elem.data('subject-code');
+              var studentId = elem.data('student-id');
+              var maxMarks = elem.data('max-marks');
+              var tmaMarks = elem.val();
+              if(tmaMarks < 0){
+                  $().General_ShowErrorMessage({message: "Marks cannot be negative"}); 
+                  $(this).focus();
+                  return;
+              }
+              
+              if(maxMarks > 0 && tmaMarks > maxMarks){
+                  $().General_ShowErrorMessage({message: "Marks cannot be greater than maximum marks"}); 
+                  $(this).focus();
+                  return;
+              }
+              if(typeof subjectCode === "undefined" || subjectCode === "") {
+                  return;
+              }
+              var url = baseHttpPath + '/student/update-tma-marks';
+              $.ajax({
+                type: 'POST',
+                url: url,
+                dataType: 'json',
+                data: {subjectCode: subjectCode, studentId: studentId, tmaMarks: tmaMarks,_csrf: yii.getCsrfToken()},
+                success: function (data, textStatus, jqXHR) {
+                    if (data.success == "1") {
+                        window.location.reload();
+                       /* $.fn.ShowFlashMessages({
+                            type: 'success',
+                            message: 'Marks updated successfully'
+                        })*/;
+                    }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                },
+                beforeSend: function (jqXHR, settings) {
+                    $().showScreenLoader();
+                },
+                complete: function (jqXHR, textStatus) {
+                    $().hideScreenLoader();
+                }
+            });
+             
+          });
+        },
+    };
+}(jQuery));
+TmaController.Listing = (function ($) {
+    var attachEvents = function () {
+        
+        $('.triggerAction').on('click', function (e) {
+            e.preventDefault();
+            var elem = $(this);
+            var students = [];
+            $('.checkboxMessages:checked').each(function () {
+                students.push(this.value);
+            });
+
+//            var oldStudyCenter = $("#studycentershiftsearch-study_center_id").val();
+//            if (oldStudyCenter === "undefined" || oldStudyCenter === "") {
+//                $().General_ShowErrorMessage({message: "Oops! No study Center selected"});
+//                return;
+//            }
+            if (students.length <= 0) {
+                $().General_ShowErrorMessage({message: "Oops! no students selected for perform this action."});
+                return;
+            }
+            
+            var role = $('.selectAction').data('role');
+            var isMaker = (role === 'maker') ? 1 : 0;
+            
+            var selected = $('.selectAction :selected').val();
+            if (selected === 'freeze') {
+                TmaController.bulkFreeze(students,  isMaker);
+                return;
+            }
+            
+        });
+        
+    };
+    return {
+        init: function () {
+            attachEvents();
+        }
+    };
+}(jQuery));
+TmaController.CreateUpdate = (function ($) {
+    var attachEvents = function () {
+        TmaController.updateTmaMarks();
+        TmaController.changeStudyCenter();
+        TmaController.changeSubject();
+        TmaController.checkNumber();
+        TmaController.exportReport();
+        TmaController.printReport();
+    };
+    return {
+        init: function () {
+            attachEvents();
+        }
+    };
+}(jQuery));
+

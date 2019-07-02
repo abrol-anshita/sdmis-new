@@ -59,7 +59,7 @@
                                                     </table>
                                                     <table width="100%" cellpadding="0" cellspacing="0" class="detailTable">
                                                         <tr>
-                                                            <td><strong>Name of Candidate</strong> <span>: <?= $student->name; ?> </span></td>
+                                                            <td><strong>Name of Candidate</strong> <span>: <?= strtoupper($student->name); ?> </span></td>
                                                         </tr>
                                                         <tr>
                                                             <td><strong>Stream</strong> <span>: <?= $student->stream_code; ?> </span></td>
@@ -94,10 +94,10 @@
                                                                 ?></span></td>
                                                         </tr>
                                                         <tr>
-                                                            <td><strong>Father's Name</strong> <span>: <?= $student->father_name; ?> </span></td>
+                                                            <td><strong>Father's Name</strong> <span>: <?= strtoupper($student->father_name); ?> </span></td>
                                                         </tr>
                                                         <tr>
-                                                            <td><strong>Mother's Name</strong> <span>: <?= $student->mother_name; ?></span></td>
+                                                            <td><strong>Mother's Name</strong> <span>: <?= strtoupper($student->mother_name); ?></span></td>
                                                         </tr>
                                                         <?php if ($student->orphan_id != 117) { ?>
                                                             <tr>
@@ -374,7 +374,7 @@
                                                         <?php foreach ($studentPreviousSubjects as $studentPrevSubject): ?>
                                                             <tr>
                                                                 <td><?= $i++; ?></td>
-                                                                <td><?= $studentPrevSubject['subject_name']; ?></td>
+                                                                <td><?= \common\models\Subject::getName($studentPrevSubject['subject_code']); ?></td>
                                                                 <td><?= $studentPrevSubject['is_transfer_of_credit'] == 1 ? 'Yes' : 'No'; ?></td>
                                                                 <td><?= $studentPrevSubject['transfer_of_credit_thory_mark'] ?></td>
                                                                 <td><?= $studentPrevSubject['transfer_of_credit_practical_mark'] ?></td>

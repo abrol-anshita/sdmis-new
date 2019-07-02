@@ -8,6 +8,21 @@ use common\models\Course;
 
 $actionId = $this->context->action->id;
 $queryParam = Yii::$app->request->queryParams;
+$this->title = $actionId;
+
+$queryString = '?';
+foreach ($queryParam as $key => $value) 
+{
+    $queryString .= $key.'='.$value.'&';
+}
+$queryParam['academicYear'] = (isset($queryParam['academicYear']) && !empty($queryParam['academicYear'])) ? $queryParam['academicYear'] : date('Y');
+$currentSession = 'Oct-Nov-'. $queryParam['academicYear'];
+if(isset($queryParam['blockCode']) && $queryParam['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE) {
+    $currentSession = 'April-May-'.$queryParam['academicYear'];
+}
+elseif(isset($queryParam['blockCode']) && $queryParam['blockCode'] == \common\models\Block::STREAM_1BLOCK_2_CODE) {
+    $currentSession = 'Oct-Nov-'.$queryParam['academicYear'];
+}
 ?>
 <?php $this->beginPage() ?>
 <!doctype html>
@@ -150,10 +165,39 @@ $queryParam = Yii::$app->request->queryParams;
             <div class="row">
                 <div class="col-12">
                     <div class="body-content__wrapper">
-                        <h1 class="main-title">Regional center wise examination fee status(March-April-2019)</h1>
+                        <h1 class="main-title">
+                            <?= ($actionId == 'rc-wise-examination-report') ? 'Regional centre wise examination status('.$currentSession.')' : 'Regional centre wise examination fee status('.$currentSession.')' ?>
+                        </h1>
                         <div class="filters">
                             <form action="<?= \yii\helpers\Url::toRoute(['auth/'.$actionId]) ?>" method="get" id="rc-wise-fee-report">
                             <ul>
+                                <li>
+                                    <div class="form-group">
+                                        <select name="type" class="form-control">
+                                            <option value="current" <?= (isset($queryParam['type']) && $queryParam['type'] == 'current') ? 'selected' : '' ?>>Current Session</option>
+                                            <option value="archieve" <?= (isset($queryParam['type']) && $queryParam['type'] == 'archieve') ? 'selected' : '' ?>>Archieve Session</option>
+                                        </select>                
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="form-group">
+                                        <select name="academicYear" class="form-control">
+                                            <option value="">Select Year</option>
+                                            <?php foreach (\common\models\AcademicYear::getAcademicYearsForFilter() as $code => $name): ?>
+                                                <option value="<?= $code ?>" <?= (isset($queryParam['academicYear']) && $queryParam['academicYear'] == $code) ? 'selected' : '' ?>><?= $name ?></option>
+                                            <?php endforeach; ?>
+                                            
+                                        </select>                
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="form-group">
+                                        <select name="blockCode" class="form-control">
+                                            <option value="<?= common\models\Block::BLOCK_2CODE ?>" <?= (isset($queryParam['blockCode']) && $queryParam['blockCode'] == common\models\Block::BLOCK_2CODE) ? 'selected' : '' ?>>Oct/Nov</option>
+                                            <option value="<?= common\models\Block::BLOCK_1CODE ?>" <?= (isset($queryParam['blockCode']) && $queryParam['blockCode'] == common\models\Block::BLOCK_1CODE) ? 'selected' : '' ?>>April/May</option>
+                                        </select>                
+                                    </div>
+                                </li>
                                 <li>
                                     <div class="form-group">
                                         <select name="course" class="form-control">
@@ -167,7 +211,15 @@ $queryParam = Yii::$app->request->queryParams;
                                     <div class="form-group">
                                         <select name="column" class="form-control">
                                             <option value="">Select Column</option>
-                                            <option value="<?= 'regional' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'regional') ? 'selected' : '' ?>>REGIONAL CENTER</option>
+                                            <?php if(!isset($queryParam['regionalCode'])): ?>
+                                                <option value="<?= 'regional' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'regional') ? 'selected' : '' ?>>REGIONAL CENTRE</option>
+                                            <?php else: ?>
+                                                <option value="<?= 'studyCenterName' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'studyCenterName') ? 'selected' : '' ?>>STUDY CENTRE</option>
+                                            <?php endif; ?>
+                                            <?php if($actionId == 'rc-wise-examination-report'): ?>
+                                            <option value="<?= 'old_student' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'old_student') ? 'selected' : '' ?>>OLD STUDENT</option>
+                                            <option value="<?= 'new_student' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'new_student') ? 'selected' : '' ?>>NEW STUDENT</option>
+                                            <?php endif; ?>
                                             <option value="<?= 'total' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'total') ? 'selected' : '' ?>>TOTAL STUDENT</option>
                                             <?php if($actionId == 'rc-wise-examination-fee-report'): ?>
                                                 <option value="<?= 'total_fee' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'total_fee') ? 'selected' : '' ?>>TOTAL FEE</option>
@@ -183,6 +235,12 @@ $queryParam = Yii::$app->request->queryParams;
                                         </select>                
                                     </div>
                                 </li>
+                                <li class="action-btn">
+                                    <?php if(isset($queryParam['regionalCode'])): ?>
+                                        <input type="hidden" name="regionalCode" value="<?= $queryParam['regionalCode'] ?>" class="btn button" />
+                                    <?php endif; ?>
+                                    <input type="submit" value="Search" class="btn button" />
+                                </li>
                                 <li class="action-btn"><a href="<?= \yii\helpers\Url::toRoute(['auth/'.$actionId]) ?>" class="btn button blue">Reset</a></li>
                                 <li><p><?= date('d-M-Y H:i:s') ?></p></li>
                             </ul>
@@ -193,7 +251,17 @@ $queryParam = Yii::$app->request->queryParams;
                                 <thead>
                                     <tr>
                                         <th style="text-align:center">SR NO.</th>
-                                        <th style="text-align:center">REGIONAL CENTER</th>
+                                        <th style="text-align:center">
+                                            <?php if(!isset($queryParam['regionalCode'])): ?>
+                                                REGIONAL CENTRE
+                                            <?php else: ?>
+                                                STUDY CENTRE
+                                            <?php endif; ?>
+                                        </th>
+                                        <?php if($actionId == 'rc-wise-examination-report'): ?>
+                                        <th style="text-align:center">OLD STUDENT</th>
+                                        <th style="text-align:center">NEW STUDENT</th>
+                                        <?php endif; ?>
                                         <th style="text-align:center">TOTAL STUDENT</th>
                                         <?php if($actionId == 'rc-wise-examination-fee-report'): ?>
                                             <th style="text-align:center">TOTAL FEE</th>
@@ -208,27 +276,53 @@ $queryParam = Yii::$app->request->queryParams;
                                     $grandTotal = [];
                                     foreach ($records as $key => $record): 
                                         $grandTotal['totalStudent'] = (isset($grandTotal['totalStudent'])) ? $grandTotal['totalStudent'] +  $record['total'] : $record['total'];
+                                        if($actionId == 'rc-wise-examination-report'){
+                                            $grandTotal['totalOldStudent'] = (isset($grandTotal['totalOldStudent'])) ? $grandTotal['totalOldStudent'] +  $record['old_student'] : $record['old_student'];
+                                            $grandTotal['totalNewStudent'] = (isset($grandTotal['totalNewStudent'])) ? $grandTotal['totalNewStudent'] +  $record['new_student'] : $record['new_student'];
+                                        }
                                         $grandTotal['totalFee'] = (isset($grandTotal['totalFee'])) ? $grandTotal['totalFee'] +  $record['total_fee'] : $record['total_fee'];
                                     ?>
                                     <tr>
                                         <td align="right"><?= $count++; ?></td>
-                                        <td><?= $record['regional']; ?></td>
+                                        <td>
+                                            <?php if(!isset($queryParam['regionalCode'])): ?>
+                                                <a style="color: #337ab7" href="<?= $queryString.'regionalCode='.$record['code'] ?>"><?= $record['regional']; ?></a>
+                                            <?php else: ?>
+                                                <?= $record['studyCenterName']; ?>
+                                            <?php endif; ?>
+                                        </td>
+                                        <?php if($actionId == 'rc-wise-examination-report'): ?>
+                                            <td align="right"><?= $record['old_student']; ?></td>
+                                            <td align="right"><?= $record['new_student']; ?></td>
+                                        <?php endif; ?>
                                         <td align="right"><?= $record['total']; ?></td>
                                         <?php if($actionId == 'rc-wise-examination-fee-report'): ?>
                                             <td align="right"><?= $record['total_fee']; ?></td>
                                         <?php endif; ?>
                                     </tr>
                                     <?php 
-                                        endforeach; 
-                                        endif;
+                                        endforeach;
                                     ?>
                                     <tr class="total-highlight">
                                         <td align="center" colspan="2">TOTAL</td>
+                                        <?php if($actionId == 'rc-wise-examination-report'): ?>
+                                            <td align="right"><?= $grandTotal['totalOldStudent']; ?></td>
+                                            <td align="right"><?= $grandTotal['totalNewStudent']; ?></td>
+                                        <?php endif; ?>
                                         <td align="right"><?= $grandTotal['totalStudent']; ?></td>
                                         <?php if($actionId == 'rc-wise-examination-fee-report'): ?>
                                             <td align="right"><?= $grandTotal['totalFee'].'.00'; ?></td>
                                         <?php endif; ?>
                                     </tr>
+                                    <?php else: ?>
+                                        <tr>
+                                            <?php if($actionId == 'rc-wise-examination-report'): ?>
+                                                <td colspan="5">No record found!</td>
+                                            <?php else: ?>
+                                                <td colspan="4">No record found!</td>
+                                            <?php endif; ?>
+                                        </tr>
+                                    <?php endif; ?>
                                 </tbody>
                             </table>
                         </div>
@@ -249,7 +343,7 @@ $queryParam = Yii::$app->request->queryParams;
         <script>
             $(document).ready(function(){
                 $('select').on('change', '', function(e){
-                    $('#rc-wise-fee-report').submit();
+                    //$('#rc-wise-fee-report').submit();
                 });
             })
         </script>

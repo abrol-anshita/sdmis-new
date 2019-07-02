@@ -40,19 +40,32 @@ $this->registerJs('StudentEserviceController.toDatePicker();');
                     )->label(FALSE);
             ?>
         </li>
-       <li>
-            <?php
-            $requestYears = common\models\StudentEservice::getRequestYears()
-            ?>
-            <?=
-                    $form->field($model, 'request_year', [
+        <?php if(Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
+            <li>
+                 <?=
+                    $form->field($model, 'result_status', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(
-                    $requestYears, ['class' => 'chzn-select', 'prompt' => 'Select Request Year']
+                    ->dropDownList(common\models\Student::getExamAppearedDropdown([
+                        'forceCache' => TRUE,
+                        'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY]), ['class' => 'chzn-select', 'prompt' => 'Select Exam Status']
                     )->label(FALSE);
-            ?>
-        </li>
+                ?>
+            </li>
+        <?php endif; ?>
+<?php if(Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
+            <li>
+                 <?=
+                    $form->field($model, 'regional_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(common\models\Regional::getRegionalCenterDropdown([
+                        'forceCache' => TRUE,
+                        'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY]), ['class' => 'chzn-select regionalCenter', 'prompt' => 'Select Regional Center']
+                    )->label(FALSE);
+                ?>
+            </li>
+        <?php endif; ?>
         <li>
             <?=
             $form->field($model, 'from_date')->textInput([
@@ -76,7 +89,7 @@ $this->registerJs('StudentEserviceController.toDatePicker();');
                     $form->field($model, 'academic_year_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(\common\models\AcademicYear::getAcademicYearDropdown([
+                    ->dropDownList(\common\models\AcademicYear::getAllAcademicYears([
                         'forceCache' => TRUE,
                         'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
                     ]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
@@ -110,6 +123,22 @@ $this->registerJs('StudentEserviceController.toDatePicker();');
                     )->label(FALSE);
             ?>
         </li>
+        <li data-index='5'>
+            <?php
+            $statusArr = common\models\Student::getStatusDropdown();
+            if (\Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasOnDemandCheckerRole() || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole()) {
+                $statusArr = common\models\Student::getOnDemandStatusDropdown();
+            }
+            ?>
+            <?=
+                    $form->field($model, 'application_status', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                            $statusArr, ['class' => 'chzn-select', 'prompt' => 'Select Application Status']
+                    )->label(FALSE);
+            ?>
+        </li>
         <li>
             <?=
             $form->field($model, 'student_name')->textInput([
@@ -137,9 +166,13 @@ $this->registerJs('StudentEserviceController.toDatePicker();');
             ])->label(FALSE);
             ?>
         </li>
+        <li></li>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>
+        <li class="action-button">
+            <a href="<?= yii\helpers\Url::toRoute(['/'.Yii::$app->request->getPathInfo()]) ?>" class="button grey small has-margin-left-10">Reset</a>
+         </li>
     </ul>
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>

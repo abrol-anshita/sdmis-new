@@ -31,7 +31,8 @@ class HomeController extends AdminController
         $params = [];
         if (Yii::$app->user->hasRegionalCenterRole() ||
                 Yii::$app->user->hasMakerRole() ||
-                Yii::$app->user->hasVerifierRole()) {
+                Yii::$app->user->hasVerifierRole() || 
+                Yii::$app->user->hasRcExaminationRole()) {
 
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
             if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
@@ -47,7 +48,6 @@ class HomeController extends AdminController
                 \common\models\Stream::STREAM_4CODE
             ];
         }
-
         if (Yii::$app->user->hasStudyCenterRole()) {
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
             if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
@@ -56,6 +56,32 @@ class HomeController extends AdminController
 
             $params['studyCenterId'] = $userConnectionModel['study_center_id'];
             $params['isNotNullStudyCenter'] = TRUE;
+        }
+        
+        if (Yii::$app->user->hasNodalCenterRole()) {
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+            
+            $studyCenterModel = \common\models\StudyCenter::findById($userConnectionModel['study_center_id']);
+            if ($studyCenterModel == NULL || empty($studyCenterModel['nodal_center_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+            
+            //$params['studyCenterId'] = $userConnectionModel['study_center_id'];
+            $params['joinStudentStudyCenter'] = 'innerJoin';
+            $params['joinStudyCenter'] = 'innerJoin';
+            $params['studentStudyCenterPerference'] = 1;
+            $params['isNotNullRefNumber'] = true;
+            $params['notExistingLearner'] = true;
+            $params['studyCenterNodalCenterCode'] = $studyCenterModel['nodal_center_code'];
+            $params['streamCode'] = \common\models\Stream::STREAM_1CODE;
+            $params['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;
+        }
+        
+        if (Yii::$app->user->hasAllRcExaminationRole()) {
+            $params['isNotNullRegional'] = TRUE;
         }
 
         $totalStudents = \common\models\Student::getTotalStudents($params);
@@ -466,11 +492,12 @@ class HomeController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
-        $publicExamCenterModel = \common\models\PublicExamCenter::findByCode($userConnectionModel['public_exam_center_code']);
+        $publicExamCenterModel = \common\models\PublicExamCenter::findByCode($userConnectionModel['public_exam_center_code'], [
+            'examYear' => Yii::$app->params['examYear']
+        ]);
         $searchModel = new \common\models\search\PublicSubExamCenterSearch;
-        $searchModel->public_exam_center_code = $userConnectionModel['public_exam_center_code'];
+        $searchModel->public_exam_center_id = $publicExamCenterModel['id'];
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
-
         return $this->render('public-exam-center', [
                     'publicExamCenterModel' => $publicExamCenterModel,
                     'searchModel' => $searchModel,

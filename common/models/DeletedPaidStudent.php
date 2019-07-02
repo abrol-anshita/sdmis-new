@@ -138,6 +138,9 @@ class DeletedPaidStudent extends BaseDeletedPaidStudent
             foreach ($deletedPaidStudentData['student_subjects'] as $value) {
                 $studentSubject = new \common\models\StudentSubject();
                 $studentSubject->setAttributes($value);
+                if(empty($studentSubject->result)){
+                    $studentSubject->result = StudentSubject::IS_ELIGIBLE_FOR_CHANGE;
+                }
                 if($studentSubject->validate()){
                     $studentSubject->save();
                 }else{
@@ -244,6 +247,45 @@ class DeletedPaidStudent extends BaseDeletedPaidStudent
                     $studentExamSubject->save();
                 }else{
                     throw new \components\exceptions\AppException(Helper::convertModelErrorsToString($studentExamSubject->getErrors()));
+                }
+            }
+        }
+        
+        if(!empty($deletedPaidStudentData['student_recheck_subject'])){
+            foreach ($deletedPaidStudentData['student_recheck_subject'] as $value) {
+                $studentRecheckSubject = new \common\models\StudentRecheckSubject();
+                $studentRecheckSubject->setAttributes($value);
+                $studentRecheckSubject->id = $value['id'];
+                if($studentRecheckSubject->validate()){
+                    $studentRecheckSubject->save();
+                }else{
+                    throw new \components\exceptions\AppException(Helper::convertModelErrorsToString($studentRecheckSubject->getErrors()));
+                }
+            }
+        }
+        
+        if(!empty($deletedPaidStudentData['student_eservice'])){
+            foreach ($deletedPaidStudentData['student_eservice'] as $value) {
+                $studentEservice = new \common\models\StudentEservice();
+                $studentEservice->setAttributes($value);
+                $studentEservice->id = $value['id'];
+                if($studentEservice->validate()){
+                    $studentEservice->save();
+                }else{
+                    throw new \components\exceptions\AppException(Helper::convertModelErrorsToString($studentEservice->getErrors()));
+                }
+            }
+        }
+        
+        if(!empty($deletedPaidStudentData['student_connection'])){
+            foreach ($deletedPaidStudentData['student_connection'] as $value) {
+                $studentConnection = new \common\models\StudentConnection();
+                $studentConnection->setAttributes($value);
+                $studentConnection->id = $value['id'];
+                if($studentConnection->validate()){
+                    $studentConnection->save();
+                }else{
+                    throw new \components\exceptions\AppException(Helper::convertModelErrorsToString($studentConnection->getErrors()));
                 }
             }
         }

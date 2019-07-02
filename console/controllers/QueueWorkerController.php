@@ -85,6 +85,15 @@ class QueueWorkerController extends \yii\console\Controller
                             case BeanstalkJob::STUDENT_SCHEDULER:
                                 self::processStudentScheduler($body, $messageId);
                                 break;
+                            case BeanstalkJob::UPLOADED_RESULT_FILE_SCHEDULER:
+                                self::processUploadedResultFile($body, $messageId);
+                                break;
+                            case BeanstalkJob::RESULT_SCHEDULER:
+                                self::processResultBasketToLive($body, $messageId);
+                                break;
+                            case BeanstalkJob::MEDIA_PROCESS_SCHEDULER:
+                                self::processMediaScheduler($body, $messageId);
+                                break;
                             default:
                                 throw new \components\exceptions\LogException("Invalid SQS Queue Message Tube Name : " . $tube);
                         }
@@ -176,5 +185,94 @@ class QueueWorkerController extends \yii\console\Controller
 
         return self::JOB_SUCCESS;
     }
+    
+    private static function processUploadedResultFile($data, $jobId)
+    {
+        if (empty($data) || empty($jobId)) {
+            return self::JOB_ERROR;
+        }
 
+        if (!isset($data['resultData']) || empty($data['resultData'])) {
+            return self::JOB_ERROR;
+        }
+
+        $beanstalkJobId = isset($data['beanstalkJobId']) ? $data['beanstalkJobId'] : NULL;
+        try {
+
+            $resultModel = new \result\models\ResultBasket;
+            if (!$resultModel->downloadAndProcessResultFile($data['resultData']['id'])) {
+                BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
+                BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $resultModel->schedulerJobError);
+                return self::JOB_ERROR;
+            }
+            BeanstalkJob::setJobAsCompleted($jobId, $beanstalkJobId);
+        }
+        catch (\Exception $ex) {
+            BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $ex->getMessage());
+            BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
+            return self::JOB_ERROR;
+        }
+
+        return self::JOB_SUCCESS;
+    }
+
+    private static function processResultBasketToLive($data, $jobId)
+    {
+        if (empty($data) || empty($jobId)) {
+            return self::JOB_ERROR;
+        }
+
+        if (!isset($data['resultData']) || empty($data['resultData'])) {
+            return self::JOB_ERROR;
+        }
+
+        $beanstalkJobId = isset($data['beanstalkJobId']) ? $data['beanstalkJobId'] : NULL;
+        try {
+
+            $resultModel = new \result\models\ResultBasket;
+            if (!$resultModel->processResultBasketToLive($data['resultData'])) {
+                BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
+                BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $resultModel->schedulerJobError);
+                return self::JOB_ERROR;
+            }
+            BeanstalkJob::setJobAsCompleted($jobId, $beanstalkJobId);
+        }
+        catch (\Exception $ex) {
+            BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $ex->getMessage());
+            BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
+            return self::JOB_ERROR;
+        }
+
+        return self::JOB_SUCCESS;
+    }
+    private static function processMediaScheduler($data, $jobId)
+    {
+        if (empty($data) || empty($jobId)) {
+            return self::JOB_ERROR;
+        }
+
+        if (!isset($data['mediaResults']) || empty($data['mediaResults'])) {
+            return self::JOB_ERROR;
+        }
+
+        $beanstalkJobId = isset($data['beanstalkJobId']) ? $data['beanstalkJobId'] : NULL;
+        try {
+
+            $mediaProcessModel = new \common\models\MediaProcess;
+            if (!$mediaProcessModel->processImages($data['mediaResults'])) {
+                BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
+                BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $mediaProcessModel->schedulerJobError);
+                return self::JOB_ERROR;
+            }
+            BeanstalkJob::setJobAsCompleted($jobId, $beanstalkJobId);
+        }
+        catch (\Exception $ex) {
+            BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $ex->getMessage());
+            BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
+            return self::JOB_ERROR;
+        }
+
+        return self::JOB_SUCCESS;
+    }
+   
 }

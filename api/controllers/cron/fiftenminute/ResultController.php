@@ -13,6 +13,7 @@ class ResultController extends \api\controllers\cron\CronController
 {
     public function actionIndex()
     {
-        $mediaModel = \common\models\Media::findResultFile();
+        (new \result\models\ResultBasket)->createSchedulerJob();
+        return "success";
     }
 }

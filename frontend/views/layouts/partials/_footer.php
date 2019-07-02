@@ -13,7 +13,7 @@ use yii\helpers\Url;
 
 
 <!-- Social Wrapper Begin -->
-<div class="social__wrapper">
+<div class="social__wrapper d-print-none">
     <ul>
         <li class="home">
             <a href="<?= Yii::$app->homeUrl; ?>"><span class="fa fa-home"></span></a>
@@ -31,7 +31,7 @@ use yii\helpers\Url;
 </div>
 <!-- Social Wrapper End -->
 <!-- Begin Footer section -->
-<div class="footer">
+<div class="footer d-print-none">
     <div class="container">
         <div class="row">
             <div class="col-12">
@@ -50,7 +50,8 @@ use yii\helpers\Url;
                         <div class="footer__bottom__main--ls">&copy; 2018 The National Institute of Open Schooling. All Rights Reserved.</div>
                         <div class="footer__bottom__main--rs">
 <!--                            <a href="javascript:;">Toll Free : 1800-180-9393</a>-->
-                            <a href="mailto:lsc@nios.ac.in">lsc@nios.ac.in</a>  
+                            <a href="/home/fake-website-lists">Fake Website List</a>  
+                            <a href="mailto:lsc@nios.ac.in">lsc@nios.ac.in</a>   
                         </div>
                     </div>
                 </div>

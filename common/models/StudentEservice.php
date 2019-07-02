@@ -5,6 +5,7 @@ namespace common\models;
 use Yii;
 use common\models\base\StudentEservice as BaseStudentEservice;
 use common\models\caching\ModelCache;
+use common\models\Eservice;
 
 class StudentEservice extends BaseStudentEservice
 {
@@ -61,8 +62,8 @@ class StudentEservice extends BaseStudentEservice
             $modelAQ->andWhere($tableName . '.student_fees_id =:studentFeeId', [':studentFeeId' => $params['studentFeeId']]);
         }
 
-        if (isset($params['status'])) {
-            $modelAQ->andWhere($tableName . '.status =:status', [':status' => $params['status']]);
+        if (isset($params['requestStatus'])) {
+            $modelAQ->andWhere($tableName . '.status =:requestStatus', [':requestStatus' => $params['requestStatus']]);
         }
 
         if (isset($params['joinStudent'])) {
@@ -97,6 +98,11 @@ class StudentEservice extends BaseStudentEservice
     public static function findByStudentFeeId($studentFeeId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentFeeId' => $studentFeeId], $params));
+    }
+    
+    public static function findByStudentId($studentId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
     }
 
     /**
@@ -137,6 +143,9 @@ class StudentEservice extends BaseStudentEservice
                     $model->created_by = $studentId;
                     $model->modified_by = $studentId;
                     $model->status = $status;
+                    if (in_array($eserviceId , Eservice::autoApprovedEservices())) {
+                        $model->status = self::STATUS_APPROVED;
+                    }
                     if ($model->save()) {
                         $studentEserviceId = $model->id;
                         self::generateRequestId($val->eservice_id, $studentEserviceId);
@@ -146,6 +155,32 @@ class StudentEservice extends BaseStudentEservice
                         if ($eserviceId == Eservice::STUDY_CENTER_CHANGE) {
                             StudyCenterSeat::calculateScSeats($val->updated_details, $studentId);
                         }
+                        
+                        if ($eserviceId == Eservice::CHANGE_SUBJECT) {
+                            StudentSubject::updateResultForChange($val->previous_details, $studentId);
+                        }
+                        
+                        if (in_array($eserviceId, [Eservice::CHANGE_BLOCK, Eservice::CHANGE_STREAM])) {
+                            Student::changeStudentData($studentId, [
+                                'eserviceId' => $eserviceId,
+                                'updatedDetails' => $val->updated_details
+                            ]);
+                        }
+                        
+                        if ($eserviceId == Eservice::CHANGE_BOARD) {
+                            self::checkBoardChange($studentId, $val->updated_details);
+                        }
+                        
+                        if(in_array($eserviceId, Eservice::autoApprovedEservices())){
+                            $temp['eserviceId'] = $eserviceId;
+                            $temp['updatedDetails'] = isset($val->updated_details) ? $val->updated_details : '';
+                            $temp['comments'] = isset($val->comments) ? $val->comments : '';
+                            self::autoApproveEservices($studentId, $temp);
+                        }
+                        
+//                        if($eserviceId == Eservice::STUDY_CENTER_CHANGE){
+//                            self::allocateStudyCenter($val, $studentId);
+//                        }
                         self::sendReceiptEmail($studentEserviceId, $eserviceId);
                     }
                 }
@@ -156,43 +191,78 @@ class StudentEservice extends BaseStudentEservice
         }
     }
 
-    public static function addSubjects($subjectCodes, $studentId)
+    
+    public static function saveDiyvangInfo($params){
+        $model = new StudentEservice();
+        $model->eservice_id = $params['eservice_id'];
+        $model->student_id = $params['student_id'];
+        $model->media_id = $params['media_id'];
+        $model->comments = $params['comments'];
+        $model->student_fees_id = $params['studentFeeId'];
+        $model->created_by = $params['student_id'];
+        $model->modified_by = $params['student_id'];
+        $model->status = StudentEservice::IS_NOT_PROCESS;
+       if ($model->save()) {
+            $studentEserviceId = $model->id;
+            self::generateRequestId($params['eservice_id'], $studentEserviceId);
+       }
+    }
+    
+    public static function addSubjects($subjectCode, $studentId)
     {
-        foreach ($subjectCodes as $subjectCode) {
-            $data = array();
-            $data['studentId'] = $studentId;
-            $data['subjectCode'] = $subjectCode;
-            StudentSubject::saveRecord($data);
-        }
+        self::isEligibleForAddSubjectOrToc($studentId, Eservice::ADD_SUBJECT);
+        $data = array();
+        $data['studentId'] = $studentId;
+        $data['subjectCode'] = $subjectCode;
+        StudentSubject::saveRecord($data);
     }
 
     public static function changeSubjects($model, $studentId)
     {
-        //Find Previous Subject and Delete
+        //Find Previous Subject and Update, if eligible for Change otherwise throws error
         $params = [
             'resultCount' => ModelCache::RETURN_ONE,
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
             'subjectCode' => $model->previous_details
         ];
-        $studentSubject = \common\models\StudentSubject::findByStudentId($studentId, $params);
-        if (!empty($studentSubject)) {
-            $studentSubject->delete();
+        
+        if($model->comments == StudentSubject::IS_RESULT_PASS){
+            throw new \components\exceptions\AppException("Not Eligible, Already passed the subject!!", 403);
         }
-        // Save New Subject
-        $data = array();
-        $data['studentId'] = $studentId;
-        $data['subjectCode'] = $model->updated_details;
-        StudentSubject::saveRecord($data);
+        
+        if($model->comments == StudentSubject::IS_ATTEMPTED){
+            throw new \components\exceptions\AppException("Not Eligible, Applied for Exam!!", 403);
+        }
+        
+        if($model->comments == StudentSubject::IS_BLOCKED){
+            throw new \components\exceptions\AppException("Not Eligible, Result Withheld!!", 403);
+        }
+        
+        $studentSubject = StudentSubject::findByStudentId($studentId, $params);
+        if($studentSubject->result == StudentSubject::IS_RESULT_PASS || $studentSubject->result == StudentSubject::IS_ATTEMPTED){
+             throw new \components\exceptions\AppException("Not Eligible for change of Subject!!", 403);
+        }
+        if(!empty($studentSubject)){
+            $studentSubject->subject_code = $model->updated_details;
+            $studentSubject->tma_marks = '';
+            $studentSubject->tma_revised_marks = '';
+            $studentSubject->tma_status = StudentSubject::TMA_STATUS_PENDING;
+            $studentSubject->result = $studentSubject->result == StudentSubject::IS_APPLIED_FOR_CHANGE ? 0 : $studentSubject->result;
+            $studentSubject->modified_by = Yii::$app->user->id;
+            $studentSubject->save();
+        }
     }
 
     public static function addTOCSubjects($model, $studentId)
     {
         $metaData = json_decode($model->comments);
-        if (isset($metaData->previous_board)) {
-            $student = \common\models\Student::findById($studentId, [
+        $student = \common\models\Student::findById($studentId, [
                         'resultFormat' => 'object'
-            ]);
-
+                    ]);
+        
+        self::isEligibleForAddSubjectOrToc($studentId, Eservice::ADD_TOC);
+        
+        if (isset($metaData->previous_board)) {
             $student->previous_board = $metaData->previous_board;
             $student->previous_year_of_passing = $metaData->previous_passing_year;
             $student->previous_roll_number = $metaData->previous_roll_number;
@@ -216,14 +286,37 @@ class StudentEservice extends BaseStudentEservice
             $previousSubject->is_transfer_of_credit = 1;
             $previousSubject->transfer_of_credit_thory_mark = $metaData->previous_theory;
             $previousSubject->transfer_of_credit_practical_mark = $metaData->previous_practical;
+            $previousSubject->transfer_of_credit_status = StudentPreviousSubject::TOC_STATUS_APPLIED;
             $previousSubject->save();
+            
+            $studentSubject =  new \common\models\StudentSubject;
+            $studentSubject->student_id = $studentId;
+            $studentSubject->subject_code = $metaData->previous_subject;
+            $studentSubject->is_transfer_of_credit = 1;
+            $studentSubject->transfer_of_credit_theory_mark = $metaData->previous_theory;
+            $studentSubject->transfer_of_credit_practical_mark = $metaData->previous_practical;
+            $studentSubject->transfer_of_credit_status = StudentSubject::TOC_STATUS_APPLIED;
+            $studentSubject->course_group_id = 0;
+            $studentSubject->save();
         }
+        if(in_array($student->stream_code,[Stream::STREAM_1CODE, Stream::STREAM_2CODE])){
+            $message = 'Send original failed marksheet along with the printed admission form to the concerned Regional Centre.';
+        }else{
+            $message = 'Send original failed marksheet along with the printed admission form to Online Cell, NIOS, Room No. 408, A-24-25, Institutional Area, Sector-62, NOIDA-201309, Uttar Pradesh';
+        }
+        \Yii::$app->sms->send($student->mobile_no, ['message' => $message]); 
+         \Yii::$app->email->sendTocApprovalEmail($student->email, $student->name, $message);        
     }
 
     private static function sendReceiptEmail($studentEserviceId, $eserviceId)
     {
         if (in_array($eserviceId, array(Eservice::PASS_CERTIFICATE, Eservice::PROVISIONAL_CERTIFICATE, Eservice::MARK_SHEET, Eservice::MIGRATION_CERTIFICATE, Eservice::IDENTITY_CARD))) {
-            Yii::$app->email->sendDuplicateDocumentSuccessEmail($studentEserviceId);
+            if (\Yii::$app->id == "app-frontend") {
+                Yii::$app->email->sendDuplicateDocumentSuccessEmail($studentEserviceId);
+            }
+            else {
+                (new \components\EmailComponent)->sendDuplicateDocumentSuccessEmail($studentEserviceId);
+            }
         }
         if (in_array($eserviceId, array(Eservice::NAME_CORRECTION,
                     Eservice::NAME_CHANGE,
@@ -241,15 +334,20 @@ class StudentEservice extends BaseStudentEservice
                     Eservice::DOB_CHANGE,
                     Eservice::SOCIAL_CATEGORY_CHANGE,
                     Eservice::DISABILITY_CHANGE))) {
-            Yii::$app->email->sendCorrectionChangeSuccessEmail($studentEserviceId);
+            if (\Yii::$app->id == "app-frontend") {
+                Yii::$app->email->sendCorrectionChangeSuccessEmail($studentEserviceId);
+            }
+            else {
+                (new \components\EmailComponent)->sendCorrectionChangeSuccessEmail($studentEserviceId);
+            } 
         }
     }
 
     public static function getTransactionDetails($guid)
     {
         $params = [
-            'selectCols' => array('student.enrollment_no', 'student.reference_no', 'student_eservice.updated_details', 'student_eservice.previous_details', 'student_eservice.id', 'student_eservice.request_id', 'student_eservice.delivery_mode', 'transaction.amount', 'transaction.created_on'
-                , 'transaction.transaction_id', 'student_eservice.eservice_id'),
+            'selectCols' => array('student.name','student.enrollment_no', 'student.reference_no', 'student_eservice.updated_details', 'student_eservice.previous_details', 'student_eservice.id', 'student_eservice.request_id', 'student_eservice.delivery_mode', 'transaction.amount', 'transaction.created_on', 'transaction.gateway_id'
+                , 'transaction.transaction_id', 'transaction.response', 'student_eservice.eservice_id', 'transaction.status', 'transaction.type', 'student_fee.module'),
             'guid' => $guid,
             'joinStudent' => TRUE,
             'joinStudentFee' => TRUE,
@@ -324,22 +422,23 @@ class StudentEservice extends BaseStudentEservice
             \common\models\Block::STREAM_4BLOCK_2_CODE);
         if (in_array($blockCode, $block_1_codes) && $courseCode == \common\models\Course::SECONDARY) {
             $dayMonth = \common\models\Block::BLOCK_1_DAYMONTH;
-            $year = $academicYearCode - 15;
+            $year = $academicYearCode - 14;
         }
 
         if (in_array($blockCode, $block_2_codes) && $courseCode == \common\models\Course::SECONDARY) {
             $dayMonth = \common\models\Block::BLOCK_2_DAYMONTH;
-            $year = $academicYearCode - 14;
+            $year = $academicYearCode - 13;
         }
 
+        
         if (in_array($blockCode, $block_1_codes) && $courseCode == \common\models\Course::SENIOR_SECONDARY) {
             $dayMonth = \common\models\Block::BLOCK_1_DAYMONTH;
-            $year = $academicYearCode - 14;
+            $year = $academicYearCode - 15;
         }
 
         if (in_array($blockCode, $block_2_codes) && $courseCode == \common\models\Course::SENIOR_SECONDARY) {
             $dayMonth = \common\models\Block::BLOCK_2_DAYMONTH;
-            $year = $academicYearCode - 13;
+            $year = $academicYearCode - 14;
         }
         $dobDate = $dayMonth . "-" . $year;
         return $dobDate;
@@ -608,5 +707,355 @@ class StudentEservice extends BaseStudentEservice
         $temp['2019'] = '2019';
         return $temp;
     }
+    
+    public static function isEligibleForAddSubjectOrToc($studentId,  $eserviceType){
+        $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($studentId);
+        $tocSubjects = \common\models\StudentSubject::findByStudentId($studentId, 
+                                array('isToc' => \common\models\StudentSubject::IS_TOC_YES, 'selectCols' => array('subject_code'),'resultCount' => ModelCache::RETURN_ALL));
+        
+        $studentModel = \common\models\Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'selectCols' => array('id', 'previous_qualification_id','part_admission', 'course_code', 'previous_board', 'previous_qualification_status')
+        ]);
+        if (($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_X && $studentModel->course_code == \common\models\Course::SECONDARY && $studentModel->previous_qualification_status == Student::PREVIOS_QUAL_STATUS_PASS)
+                   || ($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_XII && $studentModel->course_code == \common\models\Course::SENIOR_SECONDARY && $studentModel->previous_qualification_status == Student::PREVIOS_QUAL_STATUS_PASS)
+                   || ($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_MORE_XII)) {
+            $courseMaxSubjects = \common\models\Course::getCoursePartAdmissionMaxSubjects($studentModel->course_code);
+        } else if($studentModel->part_admission == \common\models\ListType::PART_ADMISSION_YES) {
+            $courseMaxSubjects = \common\models\Course::getCoursePartAdmissionMaxSubjects($studentModel->course_code);
+        }else {
+            $courseMaxSubjects = \common\models\Course::getCourseMaximumSubjects($studentModel->course_code);
+        }
+        $tocSubjectsCount = count($tocSubjects);
+        $existingSubjectsCount = count($alreadyRegisteredSubjects);
+        $totalSubjects =  $existingSubjectsCount ;
+        if($totalSubjects >= $courseMaxSubjects){
+            throw new \components\exceptions\AppException("Can't be approved as already applied for Maximum subjects !!", 403);
+        }
+        
+        if($eserviceType == Eservice::ADD_TOC){
+            if(isset($studentModel->previous_board)){
+            $board = Board::findByCode($studentModel->previous_board);
+                if($tocSubjectsCount >= $board['toc_subjects_limit']){
+                   throw new \components\exceptions\AppException('The Candidate is not eligible for TOC');
+                }   
+            }
+        }
+    }
 
+    public static function checkPendingRequests($studentId, $eserviceId){
+        $params['studentId']= $studentId;
+        $params['eserviceId'] = $eserviceId;
+        $params['requestStatus'] = StudentEservice::IS_NOT_PROCESS;
+        $params['resultCount'] =   ModelCache::RETURN_ALL;
+        $result = self::findByParams($params);
+        if(isset($result) && !empty($result)){
+            $pendingRequests = count($result);
+           return $pendingRequests;
+        }
+        return 0;
+    }
+    
+    public static function addStudentWriter($model){
+        $metaData = json_decode($model->comments);
+        $temp['name'] = $metaData->name;
+        $temp['fatherName'] = $metaData->father_name;
+        $temp['motherName'] = $metaData->mother_name;
+        $temp['studentId'] = $model->student_id;
+        $temp['studentEserviceId'] = $model->id;
+        $temp['dob'] = $metaData->date_of_birth;
+        $temp['academicQualification'] = $metaData->academic_qualification;
+        $temp['gender'] = $metaData->gender;
+        $temp['photo'] = $metaData->photo;
+        $temp['aadharDocument'] = $metaData->aadhar;
+        $sw = new StudentWriter;
+        $sw->saveRecord($temp);
+                 
+    }
+    
+    public static function autoApproveEservices($studentId, $params){
+        
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    //'selectCols' => ['id', 'guid']
+        ]);
+   
+        if ($params['eserviceId'] == Eservice::GENDER_CHANGE) {
+            $studentModel->gender = $params['updatedDetails'];
+            $studentModel->modified_by = Yii::$app->user->id;
+            $studentModel->save();
+        }
+        
+        if ($params['eserviceId'] == Eservice::RELIGION_CHANGE) {
+            $studentModel->religion_id = $params['updatedDetails'];
+            $studentModel->modified_by = Yii::$app->user->id;
+            $studentModel->save();
+        }
+        
+        if($params['eserviceId'] == Eservice::ADD_SUBJECT ){
+            self::addSubjects($params['updatedDetails'], $studentId);
+        }
+        
+        if ($params['eserviceId'] == Eservice::ALTERNATE_MOBILE) {
+            $mobileType = $params['comments'];
+            StudentEservice::checkMobileValidation($params['updatedDetails'], $mobileType);
+
+            if($mobileType == \common\models\Eservice::MOBILE_TYPE_PRIMARY){
+                $oldMobile = $studentModel->mobile_no;
+                $newMobile = $params['updatedDetails'];
+                $studentModel->mobile_no = $newMobile;
+                $studentModel->alternate_mobile = $oldMobile;
+                $studentModel->modified_by = Yii::$app->user->id;
+                $studentModel->save();
+            }else{
+                $studentModel->alternate_mobile = $params['updatedDetails'];
+                $studentModel->modified_by = Yii::$app->user->id;
+                $studentModel->save();
+            }
+        }
+    }
+    
+    public static function checkDuplicateDocumentValidation($studentId, $eserviceId){
+        if($eserviceId == Eservice::MARK_SHEET){
+            $subjectParams = [
+                'orderBy' => ['student_subject.subject_code' => SORT_ASC],
+                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+                'notToc' => 1,
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                'countOnly' => TRUE,
+                'resultDeclared' => TRUE
+            ];
+            $studentSubjects = StudentSubject::findByStudentId($studentId, $subjectParams);
+            if($studentSubjects >= 1){
+                return true;
+            }
+            else{
+                return false;
+            }
+        }
+        
+       /* if($eserviceId == Eservice::PASS_CERTIFICATE){
+            $subjectParams = [
+                'orderBy' => ['student_subject.subject_code' => SORT_ASC],
+                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+                'notToc' => 1,
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                'countOnly' => TRUE,
+                'resultStatus' => StudentSubject::IS_RESULT_PASS
+            ];
+            $studentSubjects = StudentSubject::findByStudentId($studentId, $subjectParams);
+            
+            $subjectParams = [
+                'orderBy' => ['student_subject.subject_code' => SORT_ASC],
+                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+                'notToc' => 1,
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                'countOnly' => TRUE,
+                'tocStatus' => StudentSubject::TOC_STATUS_APPROVED
+            ];
+            
+            $tocSubjects = StudentSubject::findByStudentId($studentId, $subjectParams);
+            
+            if($studentSubjects + $tocSubjects  >= 5){
+                return true;
+            }else{
+                return false;
+            }
+        }*/
+        if($eserviceId == Eservice::MIGRATION_CERTIFICATE || $eserviceId == Eservice::PASS_CERTIFICATE || $eserviceId == Eservice::PROVISIONAL_CERTIFICATE){
+           $studentModel = Student::findById($studentId, [
+                       'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                       //'selectCols' => ['id', 'guid']
+           ]);
+           
+           if($studentModel->is_result != Student::IS_RESULT_PASS){
+               return false;
+           }
+        }
+        
+        if($eserviceId == Eservice::ORIGINAL_MARKSHEET_PART_ADMISSION){
+             $subjectParams = [
+                'orderBy' => ['student_subject.subject_code' => SORT_ASC],
+                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+                'isToc' => StudentSubject::IS_TOC_YES,
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                'countOnly' => TRUE,
+            ];
+            $tocSubjects = StudentSubject::findByStudentId($studentId, $subjectParams);
+            if($tocSubjects >= 1){
+                return false;
+            }
+            $subjectParams = [
+                'orderBy' => ['student_subject.subject_code' => SORT_ASC],
+                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+                'isToc' => StudentSubject::IS_TOC_NO,
+            ];
+            $mainSubjects = StudentSubject::findByStudentId($studentId, $subjectParams);
+            if(count($mainSubjects) >= 5){
+                return false;
+            }
+            foreach($mainSubjects as $key => $subject){
+                if($subject['result'] != StudentSubject::IS_RESULT_PASS){
+                   return false;
+                }
+            }
+        }
+        return true;
+    }
+    
+    public static function checkOnceApprovedRequest($studentId, $eserviceId){
+        $params['studentId']= $studentId;
+        $params['eserviceId'] = $eserviceId;
+        $params['requestStatus'] = StudentEservice::STATUS_APPROVED;
+        $params['resultCount'] =   ModelCache::RETURN_ALL;
+        $params['countOnly'] = TRUE;
+        $result = self::findByParams($params);
+        return $result;
+    }
+    
+    public static function checkBoardChange($studentId, $boardCode){
+        $tocSubjects = \common\models\StudentSubject::findByStudentId($studentId, 
+                                array('isToc' => \common\models\StudentSubject::IS_TOC_YES, 'selectCols' => array('subject_code'),'resultCount' => ModelCache::RETURN_ALL));
+        $board = \common\models\Board::findByCode($boardCode);
+        $maxToc = $board['toc_subjects_limit'];
+        if(count($tocSubjects) > $maxToc){
+            return FALSE;
+        }
+        return TRUE;
+    }
+    
+    public static function checkStudyMediumChange($studentId, $studyMediumId){
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'selectCols' => ['id', 'guid','study_center_id']
+        ]);
+        
+        $studyCenterId = $studentModel->study_center_id;
+        $studyMediums = StudyCenterMedium::findByStudyCenterId($studyCenterId, ['resultCount' => caching\ModelCache::RETURN_ALL]);
+        foreach($studyMediums as $key => $val){
+            $list[] = $val['study_medium_code'];
+        }
+        if(in_array($studyMediumId, $list)){
+            return TRUE;
+        }
+        return FALSE;
+    }
+    
+    
+     public static function checkStudyCenterChange($studentId, $studyCenterId){
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'selectCols' => ['id', 'guid', 'medium_code', 'is_special_category']
+        ]);
+        
+        $studyCenterModel = StudyCenter::findById($studyCenterId,
+                [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                     'selectCols' => ['id', 'guid', 'category', 'study_center_type']]);
+        
+       
+        $studyMediumId = $studentModel->medium_code;
+        $studyMediums = StudyCenterMedium::findByStudyCenterId($studyCenterId, ['resultCount' => caching\ModelCache::RETURN_ALL]);
+        foreach($studyMediums as $key => $val){
+            $list[] = $val['study_medium_code'];
+        }
+        $studentCategory = $studentModel->is_special_category;
+        $studyCenterType = $studyCenterModel->study_center_type;
+        $studyCenterCategory = $studyCenterModel->category;
+        if(!isset($studyMediumId)){
+           if(self::_studyCenterAdditionalValidation($studentCategory, $studyCenterType, $studyCenterCategory)){
+               return TRUE;
+           }
+        }
+        if(in_array($studyMediumId, $list)){
+           if( self::_studyCenterAdditionalValidation($studentCategory, $studyCenterType, $studyCenterCategory)){
+               return TRUE;
+           }
+        }
+        
+        return FALSE;
+    }
+    
+    
+    private function _studyCenterAdditionalValidation($studentCategory, $studyCenterType, $studyCenterCategory){
+         // Jail to Jail Only
+        if($studentCategory == Student::SPECIAL_CATEGORY_JAIL && $studyCenterType == StudyCenter::TYPE_IS_JAIL){
+            return TRUE;
+        }
+        
+        //SPQEM to SPQEM
+        if($studentCategory == Student::SPECIAL_CATEGORY_SPQEM && $studyCenterType == StudyCenter::TYPE_IS_SPQEM){
+            return TRUE;
+        }
+        
+        //Nepia to Nepia
+        if($studentCategory == Student::SPECIAL_CATEGORY_NEPIA && $studyCenterType == StudyCenter::TYPE_IS_ARMY){
+            return TRUE;
+        }
+        
+        //OBE TO OBE
+        if($studentCategory == Student::SPECIAL_CATEGORY_OBE && $studyCenterCategory == StudyCenter::CATEGORY_OBE){
+            return TRUE;
+        }
+        
+        if($studentCategory == Student::SPECIAL_CATEGORY_GENERAL   && ($studyCenterType == StudyCenter::TYPE_IS_DISABLED ||$studyCenterType == 0)){
+            return TRUE;
+        }
+        
+        return FALSE;
+    }
+    
+    public static function checkMobileValidation($mobileNo, $mobileType){
+        if($mobileType == Eservice::MOBILE_TYPE_PRIMARY){
+            $studentCount = \common\models\Student::findByMobileNo($mobileNo, [
+                'countOnly' => 1,
+                'resultCount' => 'all'
+            ]); 
+        }else{
+            $studentCount = \common\models\Student::findByAlernateMobile($mobileNo, [
+                'countOnly' => 1,
+                'resultCount' => 'all'
+            ]); 
+        }
+      
+        if($studentCount >= 3 ){
+            throw new \components\exceptions\AppException('Mobile No already registered for 3 times !!', 404);
+        }
+    }
+    
+    
+    public static function allocateStudyCenter($model, $studentId)
+    {
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if ($studentModel->stream_code == \common\models\Stream::STREAM_1CODE) {
+            $streamCode = $studentModel->stream_code;
+            $blockCode = $studentModel->block_code;
+            $academicYear = $studentModel->academic_year_code;
+            $activeBlock = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
+            $activeAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
+            // Updates Study center seats if belong to current block and academic year
+            if($activeBlock == \common\models\Block::STREAM_1BLOCK_1_CODE){
+                if(($blockCode == \common\models\Block::STREAM_1BLOCK_1_CODE && $academicYear == $activeAcademicYear)
+                        || ($blockCode == \common\models\Block::STREAM_1BLOCK_2_CODE && $academicYear == ($activeAcademicYear - 1))){
+                    StudentEservice::updateStudyCenter($model, $streamCode, $blockCode,$academicYear, true);
+                }
+            }
+            
+            if($activeBlock == \common\models\Block::STREAM_1BLOCK_2_CODE){
+                if(($blockCode == \common\models\Block::STREAM_1BLOCK_1_CODE && $academicYear == $activeAcademicYear)
+                        || ($blockCode == \common\models\Block::STREAM_1BLOCK_2_CODE && $academicYear == $activeAcademicYear)){
+                    StudentEservice::updateStudyCenter($model, $streamCode, $blockCode,$academicYear, true);
+                }
+            }
+            
+        }
+        $params['selectCols'] = array('id', 'regional_center_code');
+        $studyCenterModel = \common\models\StudyCenter::findById($model->updated_details, $params);
+        $studentModel->regional_code = $studyCenterModel['regional_center_code'];
+        $studentModel->study_center_id = $model->updated_details;
+        $studentModel->save();
+    }
 }

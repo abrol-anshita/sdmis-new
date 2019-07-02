@@ -28,11 +28,20 @@ class StudyCenterController extends StudentController
         }
 
         $this->studyCenterId = $userConnectionModel['study_center_id'];
+        
+    
         return parent::beforeAction($action);
     }
     
     public function actionApproved()
     {
+        $studyCenterModel = StudyCenter::findById($this->studyCenterId);
+        
+        if(!empty($studyCenterModel['is_nodal']))
+        {
+            $this->isNodal = TRUE;
+        }
+        
         $this->approved = TRUE;
         return parent::actionIndex();
     }
@@ -86,14 +95,8 @@ class StudyCenterController extends StudentController
         $studyCenterModel = StudyCenter::findById($this->studyCenterId);
         
         $params = [
-            'payStatus' => \common\models\Student::PAY_STATUS_PAID,
-            'isNotNullRefNumber' => TRUE,
-            'notExistingLearner' => TRUE,
-            'academicYearCode' => \common\models\AcademicYear::ACADEMIC_YEAR_2018,
-            'regionalCode' => $studyCenterModel['regional_center_code'],
-            'streamCode' => \common\models\Stream::STREAM_1CODE,
-            'inBlockCode' => [\common\models\Block::BLOCK_1CODE,\common\models\Block::BLOCK_2CODE],
             'studyCenterCode' => $studyCenterModel['code'],
+            'regionalCode' => $studyCenterModel['regional_center_code'],
         ];
         $totalStudents = \common\models\Student::getStudentsCountForPcp($params);
         
@@ -111,16 +114,14 @@ class StudyCenterController extends StudentController
         $userConnection = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
         
         if ($userConnection !== NULL) {
-            $params['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
-            $model = StudyCenter::findById($userConnection['study_center_id'], $params);
+            $model = new \backend\models\StudyCenterEditProfileForm;
+            $model->getStudyCenter($userConnection['study_center_id']);
         }
-
+        
         if (Yii::$app->request->isPost) {
-            $postData = Yii::$app->request->post();
-
-            if ($model->load($postData) && $model->save(false)) {
-                $this->setSuccessMessage('Study center saved successfully.');
-                return $this->redirect(\yii\helpers\Url::toRoute(['modules/study-center/approved']));
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {    
+                $this->setSuccessMessage('Exam Center updated successfully.');
+                return $this->render('edit-profile', ['model' => $model]);
             }
             
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
@@ -188,9 +189,7 @@ class StudyCenterController extends StudentController
 
         // Send OTP in mobile
         $mobileOtpModel = OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP, $params['mobile']);
-        $smsModel = new \components\Sms();
-        $smsModel->type = \components\Sms::API_SMSBUSINESS;
-        $smsModel->send($params['mobile'], $smsModel->__otpTemplate($mobileOtpModel->otp));
+        \Yii::$app->sms->send($params['mobile'], ['otp' => $mobileOtpModel->otp]);
 
         return [
             'emailOtpId' => !empty($otpLogModel->id) ? $otpLogModel->id : 0,
@@ -204,7 +203,8 @@ class StudyCenterController extends StudentController
             if (empty($postData)) {
                 throw new \components\exceptions\AppException('Invalid Args supplied !!');
             }
-
+            
+            $studyCenterModel = StudyCenter::findByGuid($postData['guid'], ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             $data = [];
             if (!empty($postData['emailOtp'])) {
@@ -216,8 +216,17 @@ class StudyCenterController extends StudentController
                     'isVerified' => \common\models\OtpLogs::NOT_VERIFIED
                 ];
                 $validateOtp = \common\models\OtpLogs::validateOtp($params);
+                
                 if ($validateOtp) {
                     $data['emailValidated'] = 1;
+                    
+                    $otpModel = \common\models\OtpLogs::findByOtpIdAndOtp(['id' => $postData['emailOtpId']]);
+                    
+                    $studyCenterModel->email = $otpModel['sent_to'];
+                    $studyCenterModel->is_email_verified = 1;
+                    $studyCenterModel->modified_on = time();
+                    $studyCenterModel->modified_by = Yii::$app->user->id;
+                    $studyCenterModel->save(TRUE, ['email', 'is_email_verified', 'modified_by', 'modified_on']);
                 } else {
                     $data['emailValidated'] = 0;
                 }
@@ -234,6 +243,13 @@ class StudyCenterController extends StudentController
                 $validateOtp = \common\models\OtpLogs::validateOtp($params);
                 if ($validateOtp) {
                     $data['mobileValidated'] = 1;
+                    
+                    $otpModel = \common\models\OtpLogs::findByOtpIdAndOtp(['id' => $postData['mobileOtpId']]);
+                    $studyCenterModel->mobile_no = $otpModel['sent_to'];
+                    $studyCenterModel->is_mobile_verified = 1;
+                    $studyCenterModel->modified_on = time();
+                    $studyCenterModel->modified_by = Yii::$app->user->id;
+                    $studyCenterModel->save(TRUE, ['mobile_no', 'is_mobile_verified', 'modified_by', 'modified_on']);
                 } else {
                     $data['mobileValidated'] = 0;
                 }
@@ -267,4 +283,459 @@ class StudyCenterController extends StudentController
             ];
         }
     }
+    
+    /**
+     * batch summary
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionBatch()
+    {
+        try {
+            $model = new \common\models\search\PcpBatchSearch;
+            $model->study_center_id = $this->studyCenterId;
+            $dataProvider = $model->search(\Yii::$app->request->queryParams);
+           
+            return $this->render('batch', [
+                'searchModel' => $model,
+                'dataProvider' => $dataProvider
+            ]);
+        }
+        catch (\Exception $ex) { 
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    
+    /**
+     * Calendar
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionCalendar()
+    {
+        try {
+            $model = new \common\models\search\PcpCalendarSearch;
+            $model->study_center_id = $this->studyCenterId;
+            $dataProvider = $model->search(\Yii::$app->request->queryParams);
+           
+            return $this->render('calendar', [
+                'searchModel' => $model,
+                'dataProvider' => $dataProvider
+            ]);
+        }
+        catch (\Exception $ex) { 
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    
+    /**
+     * Calendar
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionCalendarExport()
+    {
+        try {
+            $model = new \common\models\search\PcpCalendarSearch;
+            $model->study_center_id = $this->studyCenterId;
+            $params = [];
+            $params = \Yii::$app->request->queryParams;
+            $params['selectCols'] = ['pcp_calendar.id', 'pcp_batch.id as pcp_batch_id', 'pcp_batch.academic_year_code', 'pcp_batch.block_code', 'pcp_batch.course_code', 'pcp_batch.medium_code', 'pcp_batch.subject_code', 'pcp_batch.name', 'pcp_calendar.date', 'pcp_calendar.start_time', 'pcp_calendar.end_time', 'pcp_calendar.tutor_name'];
+            $records = $model->search($params, true);
+            
+            //lists
+            $courses = \common\models\Course::getCourseDropdown();
+            $years = \common\models\AcademicYear::getAcademicYearDropdown();
+            $blocks = \common\models\Stream::getStreamDropdown([
+                        'showBlock' => TRUE,
+                        'forceCache' => TRUE,
+                        'cacheTime' => \common\components\caching\base\Cache::CACHE_FOR_1DAY
+                    ]);
+            $mediums = \common\models\Medium::getStudyMediumDropdown();
+            $subjects = \common\models\Subject::getSubjectDropdown();
+            
+            $output = "";
+            $filename = "student_".time().'.csv';
+            $headerFields = ['YEAR','BLOCK','COURSE','MEDIUM','SUBJECT','BATCH','TUTOR NAME','DATE','TIME','STUDENT COUNT'];
+
+            for ($f = 0; $f < count($headerFields); $f++):
+                $output .= '"' . $headerFields[$f] . '",';
+            endfor;
+            $output .="\r\n";
+
+            $i = 1;
+            $ids = '';
+            foreach($records as $data) {
+                
+                $block = isset($blocks[$data['block_code']]) ? $blocks[$data['block_code']] : '';
+                $course = isset($courses[$data['course_code']]) ? $courses[$data['course_code']] : '';
+                $medium = isset($mediums[$data['medium_code']]) ? $mediums[$data['medium_code']] : '';
+                $subject = isset($subjects[$data['subject_code']]) ? $subjects[$data['subject_code']] : '';
+                $studentCount = \common\models\PcpBatchStudent::getTotalStudent(['pcpBatchId' => $data['pcp_batch_id']]);
+                
+                $output .= '"'.$data['academic_year_code'].'",';
+                $output .= '"'.$block.'",';
+                $output .= '"'.$course.'",';
+                $output .= '"'.$medium.'",';
+                $output .= '"'.$subject.'",';
+                $output .= '"'.$data['name'].'",';
+                $output .= '"'.$data['tutor_name'].'",';
+                $output .= '"'.date('d-m-Y', strtotime($data['date'])).'",';
+                $output .= '"'.$data['start_time'].'-'.$data['end_time'].'",';
+                $output .= '"'.$studentCount.'",';
+                
+                $output .= "\r\n";
+                $i++;
+            }
+            
+            $filename = 'pcp_' . time() . '.csv';
+
+            header('Content0-type: text/csv');
+            header('Content-Disposition: attachment; filename='.$filename);
+            echo $output;die;
+        }
+        catch (\Exception $ex) { 
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    
+    /**
+     * Print Calendar
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionCalendarPrint()
+    {
+        $this->layout = 'public-report';
+        
+        try {
+            $model = new \common\models\search\PcpCalendarSearch;
+            $model->study_center_id = $this->studyCenterId;
+            $params = [];
+            $params = \Yii::$app->request->queryParams;
+            $params['selectCols'] = ['pcp_calendar.id', 'pcp_batch.id as pcp_batch_id', 'pcp_batch.academic_year_code', 'pcp_batch.block_code', 'pcp_batch.course_code', 'pcp_batch.medium_code', 'pcp_batch.subject_code', 'pcp_batch.name', 'pcp_calendar.date', 'pcp_calendar.start_time', 'pcp_calendar.end_time', 'pcp_calendar.tutor_name'];
+            $records = $model->search($params, true);
+            
+            //lists
+            $courses = \common\models\Course::getCourseDropdown();
+            $years = \common\models\AcademicYear::getAcademicYearDropdown();
+            $blocks = \common\models\Stream::getStreamDropdown([
+                        'showBlock' => TRUE,
+                        'forceCache' => TRUE,
+                        'cacheTime' => \common\components\caching\base\Cache::CACHE_FOR_1DAY
+                    ]);
+            $mediums = \common\models\Medium::getStudyMediumDropdown();
+            $subjects = \common\models\Subject::getSubjectDropdown();
+            
+            foreach($records as $key => $data) {
+                
+                $block = isset($blocks[$data['block_code']]) ? $blocks[$data['block_code']] : '';
+                $course = isset($courses[$data['course_code']]) ? $courses[$data['course_code']] : '';
+                $medium = isset($mediums[$data['medium_code']]) ? $mediums[$data['medium_code']] : '';
+                $subject = isset($subjects[$data['subject_code']]) ? $subjects[$data['subject_code']] : '';
+                $studentCount = \common\models\PcpBatchStudent::getTotalStudent(['pcpBatchId' => $data['pcp_batch_id']]);
+                
+                $output[$key]['year'] = $data['academic_year_code'];
+                $output[$key]['block'] = $block;
+                $output[$key]['course'] = $course;
+                $output[$key]['medium'] = $medium;
+                $output[$key]['subject'] = $subject;
+                $output[$key]['name'] = $data['name'];
+                $output[$key]['tutor'] = $data['tutor_name'];
+                $output[$key]['date'] = date('d-m-Y', strtotime($data['date']));
+                $output[$key]['time'] = $data['start_time'].'-'.$data['end_time'];
+                $output[$key]['count'] = $studentCount;
+            }
+            
+            return $this->render('calendar-print', [
+                'records' => $output
+            ]);
+        }
+        catch (\Exception $ex) { 
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    
+    /**
+     * Update country based on guid
+     * @param type $guid
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionUpdateCalendar($guid)
+    {
+        $model = $this->__validatePcpCalendarModel(['guid' => $guid], true);
+      
+        $success = 1;
+        if (\Yii::$app->request->isPost) {
+            if ($model->load(\Yii::$app->request->post()) && $model->validate() && $model->save()) {
+                return \components\Helper::outputJsonResponse(['success' => 1]);
+            }
+            $errors = $model->errors;
+            return \components\Helper::outputJsonResponse(['success' => 0, 'errors' => $errors]);
+        }
+        $htmlTemplate = $this->renderAjax('partials/_add_calendar_modal.php', [ 'model' => $model]);
+        return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);        
+    }
+    
+    public function actionPcpCreateBatch() {
+
+        $model = new \backend\models\PcpBatchForm;
+        $model->created_by = Yii::$app->user->id;
+        $model->modified_by = Yii::$app->user->id;
+        
+        $params = \Yii::$app->request->queryParams;
+        $model->study_center_id = (isset($params['study_center_id'])) ? $params['study_center_id'] : null;
+        $model->academic_year_code = (isset($params['academic_year_code'])) ? $params['academic_year_code'] : null;
+        $model->block_code = (isset($params['block_code'])) ? $params['block_code'] : null;
+        $model->course_code = (isset($params['course_code'])) ? $params['course_code'] : null;
+        $model->medium_code = (isset($params['medium_code'])) ? $params['medium_code'] : null;
+        $model->subject_code = (isset($params['subject_code'])) ? $params['subject_code'] : null;
+            
+        $success = 1;
+        if (\Yii::$app->request->isPost) {            
+            $model->load(\Yii::$app->request->post());
+            if ($model->validate() && $model->save()) {
+                return \components\Helper::outputJsonResponse(['success' => 1]);
+            }
+            $errors = $model->errors;
+            return \components\Helper::outputJsonResponse(['success' => 0, 'errors' => $errors]);
+        }
+        
+        $searchModel = new \common\models\search\PcpBatchSearch;
+        $searchModel->study_center_id = $model->study_center_id;
+        $searchModel->academic_year_code = $model->academic_year_code;
+        $searchModel->block_code = $model->block_code;
+        $searchModel->course_code = $model->course_code;
+        $searchModel->medium_code = $model->medium_code;
+        $searchModel->subject_code = $model->subject_code;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        
+        $htmlTemplate = $this->renderAjax('partials/_create_batch_modal.php', ['model' => $model, 'searchModel' => $searchModel, 'dataProvider' => $dataProvider]);
+        return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);
+    }
+    
+    /**
+     * delete batch
+     * @param type $guid
+     * @return type
+     * @throws \Exception
+     */
+    public function actionPcpBatchDelete($guid)
+    {
+        try {
+            $model = $this->__validatePcpBatchModel(['guid' => $guid], TRUE);
+            
+            if($model !== NULL) {
+                
+                \common\models\PcpCalendar::deleteAll(['pcp_batch_id' => $model->id]);
+                \common\models\PcpBatchStudent::deleteAll(['pcp_batch_id' => $model->id]);
+                $model->delete();
+            
+                $this->setSuccessMessage('PCP Batch deleted successfully.');
+            }
+        }
+        catch (\bcvException $ex) {
+            echo $ex->getMessage();
+        }
+        
+        return $this->redirect(\yii\helpers\Url::toRoute(['modules/study-center/batch']));
+    }
+    
+    /**
+     * 
+     * @return type
+     */
+    public function actionAddPcpCalendar($guid) {
+
+        $pcpBatchModel = $this->__validatePcpBatchModel(['guid' => $guid], TRUE);
+        
+        $model = new \backend\models\PcpCalendarForm;
+        $model->created_by = Yii::$app->user->id;
+        $model->modified_by = Yii::$app->user->id;
+        $model->pcp_batch_id = $pcpBatchModel->id;
+            
+        $success = 1;
+        if (\Yii::$app->request->isPost) {  
+            $model->load(\Yii::$app->request->post());
+            if ($model->validate() && $model->save()) {
+                return \components\Helper::outputJsonResponse(['success' => 1]);
+            }
+            $errors = $model->errors;
+            return \components\Helper::outputJsonResponse(['success' => 0, 'errors' => $errors]);
+        }
+        
+        $htmlTemplate = $this->renderAjax('partials/_add_calendar_modal.php', ['model' => $model]);
+        return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);
+    }
+    
+    /**
+     * 
+     * @return type
+     */
+    public function actionAddPcpStudent($guid) {
+
+        $pcpBatchModel = $this->__validatePcpBatchModel(['guid' => $guid], TRUE);
+        $studyCenterModel = StudyCenter::findById($this->studyCenterId);
+        
+        $params = [
+            'studyCenterId' => $pcpBatchModel->study_center_id,
+            'studyCenterCode' => $studyCenterModel['code'],
+            'regionalCode' => $studyCenterModel['regional_center_code'],
+            'blockCode' => $pcpBatchModel->block_code,
+            'courseCode' => $pcpBatchModel->course_code,
+            'mediumCode' => $pcpBatchModel->medium_code,
+            'subjectCode' => $pcpBatchModel->subject_code
+        ];
+        
+        $model = new \backend\models\PcpBatchStudentForm;
+        $model->pcp_batch_id = $pcpBatchModel->id;
+        
+        if (\Yii::$app->request->isPost) {  
+            $model->load(\Yii::$app->request->post());
+            if ($model->validate() && $model->save()) {
+                return \components\Helper::outputJsonResponse(['success' => 1]);
+            }
+            $errors = $model->errors;
+            return \components\Helper::outputJsonResponse(['success' => 0, 'errors' => $errors]);
+        }
+        
+        $totalStudents = \common\models\Student::getStudentsIdsForPcp($params);
+        
+        $pcpBatchParams['blockCode'] = $pcpBatchModel->block_code;
+        $pcpBatchParams['courseCode'] = $pcpBatchModel->course_code;
+        $pcpBatchParams['mediumCode'] = $pcpBatchModel->medium_code;
+        $pcpBatchParams['resultCount'] = ModelCache::RETURN_ALL;
+        $getBatches = \common\models\PcpBatch::findBySubjectCode($pcpBatchModel->subject_code, $pcpBatchParams);
+        $batchIds = \yii\helpers\ArrayHelper::map($getBatches, 'id', 'id');
+        $batchStudents = \common\models\PcpBatchStudent::findByBatchIds($batchIds, ['resultCount' => ModelCache::RETURN_ALL]);
+        
+        $studentList = \yii\helpers\ArrayHelper::map($totalStudents, 'id', 'name');
+        $batchList = \yii\helpers\ArrayHelper::map($batchStudents, 'student_id', 'pcp_batch_id');
+        
+        $pendingStudents = $selectedStudents = [];
+        $i = $j = 1;
+        foreach ($studentList as $studentId => $studentName) {
+            if(\yii\helpers\ArrayHelper::keyExists($studentId, $batchList)) {
+                if($batchList[$studentId] == $pcpBatchModel->id) {
+                    $selectedStudents[$studentId] = $i++.'. '. $studentName;
+                }
+            }
+            else {
+                $pendingStudents[$studentId] = $j++.'. '. $studentName;
+            }
+        }
+        
+        $success = 1;
+        $htmlTemplate = $this->renderAjax('partials/_add_pcp_batch_student.php', ['model' => $model, 'selectedStudents' => $selectedStudents, 'pendingStudents' => $pendingStudents]);
+        return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);
+    }
+    
+    /**
+     * validate guid
+     * @param type $params
+     * @param type $isObject
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    private function __validatePcpBatchModel($params = [], $isObject = FALSE)
+    {
+        $model = NULL;
+        $queryParams = [];
+        if ($isObject) {
+            $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
+        }
+        if (isset($params['guid']) && $params['guid']) {
+            $model = \common\models\PcpBatch::findByGuid($params['guid'], $queryParams);
+        }
+
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        return $model;
+    }
+    
+    /**
+     * delete calendar
+     * @param type $guid
+     * @return type
+     * @throws \Exception
+     */
+    public function actionPcpCalendarDelete($guid)
+    {
+        try {
+            $model = $this->__validatePcpCalendarModel(['guid' => $guid], TRUE);
+            
+            $model->delete();
+            $this->setSuccessMessage('PCP Calendar deleted successfully.');
+        }
+        catch (\Exception $ex) {
+            $this->setErrorMessage($ex->getMessage());
+        }
+        
+        return $this->redirect(\yii\helpers\Url::toRoute(['modules/study-center/calendar']));
+    }
+    
+    /**
+     * get model guid
+     * @param type $params
+     * @param type $isObject
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    private function __validatePcpCalendarModel($params = [], $isObject = FALSE)
+    {
+        $model = NULL;
+        $queryParams = [];
+        if ($isObject) {
+            $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
+        }
+        if (isset($params['guid']) && $params['guid']) {
+            $model = \common\models\PcpCalendar::findByGuid($params['guid'], $queryParams);
+        }
+
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        return $model;
+    }
+    
+    public function actionRenewal(){
+        $scParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
+        $studyCenterModel = StudyCenter::findById($this->studyCenterId, $scParams);
+        $isRequired = $studyCenterModel->renewal_required;
+        if(!$isRequired){
+            throw new \components\exceptions\AppException("Oops! You are not eligible for this action");
+        }
+        
+   // \common\models\OtherFee::processAfterSuccessfullPayment();exit;
+        $model = new \backend\models\RenewalForm;
+        
+        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
+            $postParams = Yii::$app->request->post();
+            
+            $model->load(Yii::$app->request->post());
+            if ($model->validate()) {
+                $referenceId = $this->studyCenterId;
+                $params = [];
+                $renewalFees = \common\models\OtherFee::calculateRenewalFees();
+                $otherFeeId = \common\models\OtherFee::addRenewalFees($renewalFees,$this->studyCenterId );
+                $params['other_fee_id'] = $otherFeeId;
+                $params['no_of_units'] = 1;
+                $params['payment_method'] = $postParams['paymentMethod'];
+                $params['fees'] = $renewalFees['totalFees'];
+                //$params['fees'] = 1;
+                $this->setSession($params);
+                return $this->redirect(['/payment/payu-payment']);
+            }else{
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            }
+            
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
+        return $this->render('renewal-form', [
+                    'model' => $model,
+        ]);
+    }
+    
 }

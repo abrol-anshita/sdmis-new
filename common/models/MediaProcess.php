@@ -1,0 +1,179 @@
+<?php
+
+namespace common\models;
+
+use Yii;
+use common\models\base\MediaProcess as BaseMediaProcess;
+
+/**
+ * Description of MediaProcess
+ *
+ * @author Nitish
+ */
+class MediaProcess extends BaseMediaProcess
+{
+
+    const IS_NOT_PROCESS = 0;
+    const IS_PROCESSED = 1;
+    const IS_READY_TO_PROCESS = 2;
+    const IS_PROCESSED_FAILED = -1;
+    
+    public $schedulerJobError;
+    
+    const LIMIT = 500;
+
+    private static function findByParams($params = [])
+    {
+        $modelAQ = self::find();
+        $tableName = self::tableName();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        else {
+            $modelAQ->select($tableName . '.*');
+        }
+
+        if (isset($params['id'])) {
+            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+        }
+
+        if (isset($params['enrollmentNo'])) {
+            $modelAQ->andWhere($tableName . '.enrollment_no =:enrollmentNo', [':enrollmentNo' => $params['enrollmentNo']]);
+        }
+
+        if (isset($params['academicYearCode'])) {
+            $modelAQ->andWhere($tableName . '.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
+        }
+
+        if (isset($params['streamCode'])) {
+            $modelAQ->andWhere($tableName . '.stream_code =:streamCode', [':streamCode' => $params['streamCode']]);
+        }
+        
+         if (isset($params['isProcessed'])) {
+            $modelAQ->andWhere($tableName . '.is_processed =:isProcessed', [':isProcessed' => $params['isProcessed']]);
+        }
+
+        if (isset($params['blockCode'])) {
+            $modelAQ->andWhere($tableName . '.block_code =:blockCode', [':blockCode' => $params['blockCode']]);
+        }
+
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+
+    public static function findById($id, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+    }
+
+    public static function findByEnrollmentNo($enrollmentNo, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['enrollmentNo' => $enrollmentNo], $params));
+    }
+
+    public static function findByStreamCode($streamCode, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['streamCode' => $streamCode], $params));
+    }
+
+    public static function findByBlockCode($blockCode, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['blockCode' => $blockCode], $params));
+    }
+    
+    public function createSchedulerJob()
+    {
+        try {
+            $params = [
+                'selectCols' => 'media_process.id',
+                'isProcessed' => self::IS_NOT_PROCESS,
+                'limit' => self::LIMIT,
+                'resultCount' => caching\ModelCache::RETURN_ALL
+            ];
+
+            $mediaProcessModel = self::findByParams($params);
+            if ($mediaProcessModel == NULL) {
+                return FALSE;
+            }
+
+
+            $mediaData = \yii\helpers\ArrayHelper::getColumn($mediaProcessModel, 'id');
+            $beanstalkJobId = \common\models\BeanstalkJob::createMediaProcessSchedulerJob(['mediaResults' => $mediaData]);
+
+            foreach ($mediaData as $mediaId) {
+
+                self::updateAll([
+                    'is_processed' => self::IS_READY_TO_PROCESS,
+                    'beanstalk_job_id' => $beanstalkJobId
+                        ], 'id=:id', [':id' => $mediaId]);
+            }
+        }
+        catch (\Exception $ex) {
+            \Yii::error('Media Process Scheduler Job Error - ' . $ex->getMessage());
+        }
+        return TRUE;
+    }
+    
+    public function processImages($mediaResults)
+    {
+        if (empty($mediaResults)) {
+            return false;
+        }
+
+        $s3Client = new \Aws\S3\S3Client(array(
+            'credentials' => array(
+                'key' => 'AKIAJQS7YRKTUGVNLIWA',
+                'secret' => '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'
+            ),
+            'region' => 'ap-south-1',
+            'version' => 'latest'
+        ));
+
+        $destinationBucket = "nios-existing-students";
+
+        foreach ($mediaResults as $mediaId) {
+
+            $mediaProcessModel = MediaProcess::findById($mediaId, ['resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT]);
+            if (empty($mediaProcessModel)) {
+                continue;
+            }
+
+            try {
+
+                $enrollment = $mediaProcessModel->enrollment_no;
+                $academicYear = $mediaProcessModel->academic_year_code;
+                $stream = preg_replace('/\s+/', '', $mediaProcessModel->blockCode->streamCode->name);
+                $block = preg_replace('/\s+/', '', $mediaProcessModel->blockCode->name);
+                $course = preg_replace('/\s+/', '', $mediaProcessModel->courseCode->name);
+                $type = $mediaProcessModel->type;
+                $lot = $mediaProcessModel->lot;
+                
+                $destinationPath = 'sdmis-final-photo/';
+                if(!empty($lot)) {
+                    $destinationPath .= $lot.'/';
+                }
+                
+                $destinationPath .= $academicYear . "/" . $stream . "/" . $block . "/" . $course . "/" . $type . "/" . $enrollment . '.jpg';
+
+                $s3Results = $s3Client->copyObject([
+                    'Bucket' => $destinationBucket,
+                    'Key' => $destinationPath,
+                    'CopySource' => $mediaProcessModel->media_path,
+                ]);
+
+                $mediaProcessModel->is_processed = self::IS_PROCESSED;
+                if ($s3Results === false) {
+                    $mediaProcessModel->is_processed = self::IS_PROCESSED_FAILED;
+                }
+
+                $mediaProcessModel->save(TRUE, ['is_processed']);
+            }
+            catch (\Exception $ex) {
+                $mediaProcessModel->is_processed = self::IS_PROCESSED_FAILED;
+                $mediaProcessModel->save(TRUE, ['is_processed']);
+            }
+        }
+        return true;
+    }
+
+}

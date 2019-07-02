@@ -5,15 +5,19 @@ use yii\bootstrap\ActiveForm;
 use common\models\Student;
 
 if ($type == Student::EXAM_REGISRTATION) {
-    $this->title = !empty($receipt) ? 'Download Receipt' : 'Registration for March-April 2019 Examination';
+    $this->title = !empty($receipt) ? 'Download Fee Receipt' : 'Registration for Oct-Nov 2019 Examination';
 }
 
-if ($type == Student::RECHECK_REGISRTATION) {
-    $this->title = 'Re-check/Re-evaluate public exam result';
+if ($type == Student::PE_RECHECK_REGISRTATION) {
+    $this->title = 'Re-check/Re-evaluate public exam result April-May 2019';
+}
+
+if(!empty($onDemand) && $onDemand == true){
+    $this->title = 'Re-check/Re-evaluate On-demand exam result';
 }
 
 if ($type == Student::TMA_REGISRTATION) {
-    $this->title = 'Apply for TMA';
+    $this->title = !empty($receipt) ? 'Download TMA Receipt' : 'Apply for TMA';
 }
 ?>
 <?php
@@ -36,19 +40,7 @@ $form = ActiveForm::begin([
                             <div class="row">
                                 <div class="col-12">
                                     <div class="inner__wrapper__head text-center">
-                                        <?php
-                                        if ($type == Student::EXAM_REGISRTATION) {
-                                            $str = !empty($receipt) ? 'Download Receipt' : 'Registration';
-                                            echo $str . ' for March-April 2019 Examination';
-                                        }
-                                        if ($type == Student::RECHECK_REGISRTATION) {
-                                            echo 'Recheck/Re-evaluate public exam result';
-                                        }
-
-                                        if ($type == Student::TMA_REGISRTATION) {
-                                            echo $this->title;
-                                        }
-                                        ?>
+                                        <?= $this->title;?>
                                     </div>
                                     <?= $this->render('/layouts/partials/flash-message.php') ?>
                                     <div class="inner__wrapper__main">
@@ -74,61 +66,37 @@ $form = ActiveForm::begin([
                                         <?php if ($type == Student::EXAM_REGISRTATION): ?>
                                             <div class="page__head m-0 mb-4"> 
                                                 <div class="page__head-detail">
-                                                    <span>The schedule for registration and payment of examination fee for Secondary and Senior Secondary examination to be conducted during March-April 2019 is as under:</span> 
+                                                    <span>The schedule for registration and payment of examination fee for Secondary and Senior Secondary examination to be conducted during October-November 2019 is as under:</span> 
                                                 </div> 
                                             </div> 
                                             <div class="data--table">
                                                 <table class="table table-bordered table-responsive"> 
-                                                    <tbody>
+                                                    <tbody>  
                                                         <tr>
-                                                            <td align="center"><strong>Eligibility</strong></td> 
-                                                            <td><strong>Fee</strong></td>  
-                                                            <td><strong>Late fee</strong></td> 
-                                                        </tr> 
+                                                            <td>(1)</td> 
+                                                            <td>For fresh and unsuccessful learners of previous Examination</td> 
+                                                            <td><strong>21st May, 2019 to 26th June, 2019 (without late fee)</strong></td>  
+                                                        </tr>
                                                         <tr>
-                                                            <td>For fresh and unsuccessful learners of previous Examination</td>
-                                                            <td>20th Nov. to 31st Dec. 2018 </td>
-                                                            <td>Without Late fees</td> 
-                                                        </tr> 
+                                                            <td>(2)</td> 
+                                                            <td>For learners who have been unsucessful in the preceding examination i.e April-May, 2019 Examination</td> 
+                                                            <td><strong>07th June, 2019 to 26th June, 2019 (without late fee).</strong></td>  
+                                                        </tr>
                                                         <tr>
-                                                            <td>For learners who have been unsuccessful in the preceding examination i.e. October 2018 Examination</td> 
-                                                            <td>16th Dec. to 31st Dec. 2018</td>
-                                                            <td>Without Late fees</td>
-                                                        </tr> 
+                                                            <td>(3)</td> 
+                                                            <td>For all learners with late fee of Rs. 100/- per subject</td> 
+                                                            <td><strong>27th June, 2019 to 06th July, 2019 (with late fee).</strong></td>  
+                                                        </tr>
                                                         <tr>
-                                                            <td>For all learners</td> 
-                                                            <td>01st Jan. to 07th Jan. 2019</td> 
-                                                            <td>with late fee of Rs. 100/- per subject</td> 
-                                                        </tr> 
-                                                        <tr>
-                                                            <td>For all learners</td> 
-                                                            <td>08th Jan. to 15th Jan. 2019</td> 
-                                                            <td>with consolidated late fee of Rs. 1500/-</td> 
+                                                            <td>(4)</td> 
+                                                            <td>For all learners with consolidated late fee of Rs. 1500/- per learner</td> 
+                                                            <td><strong>07th July, 2019 to 16th July, 2019 (with consolidated late fee).</strong></td>  
                                                         </tr> 
                                                     </tbody>
                                                 </table>
-                                            </div>
-                                            <div class="page__head m-0 mb-4"> 
-                                                <div class="page__head-detail text-center">
-                                                    <span><strong>Examination Fee details</strong></span> 
-                                                </div> 
                                             </div> 
-                                            <div class="data--table">
-                                                <table class="table table-bordered table-responsive"> 
-                                                    <tbody> 
-                                                        <tr>
-                                                            <td><strong>Fee per Subject for Theory</strong></td> 
-                                                            <td><strong>Fee per Subject for Practical</strong></td>
-                                                        </tr> 
-                                                        <tr>
-                                                            <td>Rs. 250/-</td>
-                                                            <td>Rs. 120/-</td>
-                                                        </tr> 
-                                                    </tbody>
-                                                </table>
-                                            </div>
                                         <?php endif; ?>
-                                        <?php if ($type == Student::RECHECK_REGISRTATION): ?>
+                                        <?php if ($type == Student::RECHECK_REGISRTATION || $type == Student::PE_RECHECK_REGISRTATION): ?>
                                             <div class="page__head m-0 mb-4"> 
                                                 <div class="page__head-detail">
                                                     <span><strong>Rechecking/Re-evaluation charges (per subject) for Public Examination</strong>*</span> 

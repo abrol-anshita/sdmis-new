@@ -16,6 +16,7 @@ class OtherDetailsChangeForm extends Model
     public $new_details;
     public $supporting_document;
     public $is_name_correction;
+    public $previous_qualification_status;
     /**
      * @var \common\models\User
      */
@@ -28,7 +29,7 @@ class OtherDetailsChangeForm extends Model
     public function rules()
     {
         return [
-            [['correction_type', 'previous_details', 'new_details'], 'required'],
+            [['correction_type', 'new_details'], 'required'],
             ['new_details', 'validateCorrection'],
             [['supporting_document'],
                 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],

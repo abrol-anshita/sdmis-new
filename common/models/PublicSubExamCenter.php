@@ -50,12 +50,12 @@ class PublicSubExamCenter extends BasePublicSubExamCenter
             $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
         }
 
-        if (isset($params['publicExamCenterCode'])) {
-            $modelAQ->andWhere($tableName . '.public_exam_center_code =:publicExamCenterCode', [':publicExamCenterCode' => $params['publicExamCenterCode']]);
+        if (isset($params['publicExamCenterId'])) {
+            $modelAQ->andWhere($tableName . '.public_exam_center_id =:publicExamCenterId', [':publicExamCenterId' => $params['publicExamCenterId']]);
         }
         
         if (isset($params['joinPublicExamCenter'])) {
-            $modelAQ->{$params['joinPublicExamCenter']}('public_exam_center', 'public_exam_center.code = public_sub_exam_center.public_exam_center_code');
+            $modelAQ->{$params['joinPublicExamCenter']}('public_exam_center', 'public_exam_center.id = public_sub_exam_center.public_exam_center_id');
             
             if (isset($params['regionalCode'])) {
                 $modelAQ->andWhere('public_exam_center.regional_code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
@@ -75,9 +75,15 @@ class PublicSubExamCenter extends BasePublicSubExamCenter
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
 
-    public static function findByPublicExamCenterCode($publicExamCenterCode, $params = [])
+    public static function findByPublicExamCenterCode($publicExamCenterId, $params = [])
     {
-        return self::findByParams(\yii\helpers\ArrayHelper::merge(['publicExamCenterCode' => $publicExamCenterCode], $params));
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['publicExamCenterId' => $publicExamCenterId], $params));
+    }
+    
+    public static function getCountByPublicExamCenterId($publicExamCenterId, $params = [])
+    {
+        $queryParams['countOnly'] = true;
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['publicExamCenterId' => $publicExamCenterId], $params, $queryParams));
     }
     
     /**
@@ -99,7 +105,7 @@ class PublicSubExamCenter extends BasePublicSubExamCenter
         $list = [];
         if ($examCenterModel !== NULL) {
             foreach ($examCenterModel as $examCenter) {
-                $list[$examCenter['code']] = $examCenter['name'] . ' - ' . $examCenter['code'];
+                $list[$examCenter['code']] = $examCenter['code'] . ' - ' . $examCenter['name'];
             }
         }
         

@@ -23,7 +23,7 @@ $form = ActiveForm::begin([
                         <div class="inner__wrapper static__inner">
                             <div class="row">
                                 <div class="col-12">
-                                    <div class="inner__wrapper__head text-center">Exam Fee Submission - April 2019 Examination</div>
+                                    <div class="inner__wrapper__head text-center">Exam Fee Submission Oct-Nov 2019 Examination</div>
                                     <div class="inner__wrapper__main">
                                         <div class="page__head m-0 mb-4">
                                             <div class="page__head-detail">
@@ -85,13 +85,13 @@ $form = ActiveForm::begin([
                                                                                         <div class="checkbox pull-left">
                                                                                             <label>
                                                                                                 <?php if(!empty($existingLearnerSubjects)): ?>
-                                                                                                    <?php if(empty($existingLearnerSubjects[$key]) || $existingLearnerSubjects[$key] != 'S'): ?>
+                                                                                                    <?php if((empty($existingLearnerSubjects[$key]) || $existingLearnerSubjects[$key] != 'S') && $existingLearnerSubjects[$key] != 'BA'): ?>
                                                                                                         <input class="checkbox__subject" id="<?= 'checkBoxSubject-' . $key; ?>" value="<?= $key; ?>" type="checkbox" <?= in_array($key, $examSubjects) ? 'checked' : '' ?>>
                                                                                                     <?php endif;?>
                                                                                                 <?php else: ?>
                                                                                                     <input class="checkbox__subject" id="<?= 'checkBoxSubject-' . $key; ?>" value="<?= $key; ?>" type="checkbox" <?= in_array($key, $examSubjects) ? 'checked' : '' ?>>
                                                                                                 <?php endif; ?>
-                                                                                                <span for="subject"><?= $studentSubject; ?></span>
+                                                                                                    <span for="subject"><?= array_key_exists($key, $studentSubjectsResult) ? $studentSubject.' (Passed)' : $studentSubject ?></span>
                                                                                             </label>
                                                                                         </div>  
                                                                                     </div>

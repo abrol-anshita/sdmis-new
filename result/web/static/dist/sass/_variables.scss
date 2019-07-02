@@ -1,69 +1,48 @@
 // Colors
 // ================================
-$basebg:                                        #4c721d;
-$defaultbg:                                     #f2f4f6;
-$baseColor:                                     #58595b;
-$offwhite:					#f0f0f0;
-$white:						#ffffff;
-$greyish:					#898989;
-$blk50:						#666666;
-$border:					#cccccc;
-$borderlight:					#dddddd;
-$transparent:                                   rgba(0,0,0,0);
+
+$blue:                                          #1c79b4;
+$lightBlue:                                     #38b8e9; 
+$blueColor:                                     #2457a7;
+$yellow:                                        #f6ec48;
+$lightYellow:                                   #fef784;
+$darkblueColor:                                 #0a364f;
+$grey:                                          #a8b6ca;
+$grey2:                                         #bbc1cd;
+$grey4:						#596476;
+$themeGrey:                                     #f1f1f1;
+$green:                                         #87c540;
+$orange:                                        #e9960a;
+$orange3:                                       #d18607;
+$orange2:                                       #e47726;
+$red:                                           #d9534f;
+$zblack:                                        #2f2f31;
+$blk50:                                         #333645;
+$baseColor:                                     #636178;
+$black:                                         #000000;
+$white:                                         #ffffff;
+$transparent:                                   rgba($zblack,0);
+$shadow:					rgba($zblack, 0.25);
 $error:						#d71f29;
 $success:					#40dea0;
 $warning:					#fcba08;
 $info:                                          #129eff;
+$loginFormBG:                                   #0d1a2e;
+$vilot:                                         #30307e;
+$label:                                         #000000;
+$background: #e74c3c;
+$file-upload-color: #c0392b;
+$file-upload-size: 300px;
 
-
+//  New Dashboard Colors  // 
+//============================ //
+$nd-lightblue:                                          #00a3da;
 /* Button ▸ Colors */
-$blue:						#0fa3fd;
-$blue2:						#3c9cc9;
-$green:						#2ac81e;
-$grey:						#515356;
-$grey2:						#8c8d93;
-$grey3:						#929298;
-$grey4:						#818181;
-$black:						#2c2c3a;
-$zblack:					#000000;
-$red:						#e73c51;
-$themered:					#e63c51;
-$themepink:					#f3989b;
-$themeyellow:                                   #f3d550;
-$themelightBlue:                                #19abbe;
-$themeBlue:                                     #43546d;
-$themeorange:                                   #ef772f;
-$themegreenshade:                               #17a49a;
-$purple:					#7f60e4;
-$pink:                                          #ff69B4;
-$orange:                                        #f06e60;
-$darkbrown:                                     #a0522d;
-$cyan:						#00bcd4; 
-$themePurple:					#2f2f7b;
-$themePurple2:					#7d7aa2;
-$yellow:					#f5d54d;
-$darkpurple:                                    #6949b9;
-$lightpurple:                                   #935bd2;
-$footer:					#3c3d3f;
-$highlightText:					#707497;
-$themeActive:					#39c3dd;
-$themePeach:					#2d2d38;
-$themePeach2:					#5b5b61;
-
-/* Button Colors */
-$act_Grey:                                      #929292;
-$act_Yellow:                                    #fef200;
-$act_YellowOrange:                              #ffc501;
-$act_Orange:                                    #ff9400;
-$act_RedOrange:                                 #f36523;
-$act_Red:                                       #ee1c25;
-$act_RedViolet:                                 #92278f;
-$act_Violet:                                    #662e91;
-$act_BlueViolet:                                #2e3192;
-$act_Blue:                                      #0054a5;
-$act_BlueGreen:                                 #01a89e;
-$act_Green:                                     #00a652;
-$act_YellowGreen:                               #8dc701;
+ 
+// Backgrounds and Borders
+// ================================
+$defaultbg:					#ffffff; 
+$border:                                        #d7d9e0;
 
 /* Social ▸ Colors */
 $facebook:					#3b5998;
@@ -75,26 +54,32 @@ $instagram:                                     #2c5987;
 $linkedin:					#1f7bc2;
 $flickr:					#377ede;
 
-/* Border ▸ Widths */
-$width:						1px;
-$style:						solid;
-$color:						#dfe2e3;
-
-/* Widths ▸ Window Width */
+/* Window Width */
 $viewportSize:                                  100%;
 $max-width:                                     1170px;
 
+/* Font Sizing
+  ================================ */
+ 
+$baseFontSize:                                  14px; /* ($baseFontSize * 1) + 0px; */
+$uppercase:					uppercase;
+ 
 
+/* Weight
+   ================================ */
+$w300:						300!important;
+$w400:						400!important;
+$w600:						600!important;
+$w700:						700!important; 
 
-/* Media Query Breakpoints */
-$media-desktop: "screen and (max-width: 1199px)";
+// Media Query Breakpoints
+$extra-large-desktop: "screen and (max-width: 1670px)"; 
+$large-desktop: "screen and (max-width: 1500px)";
+$media-desktop: "screen and (max-width: 1200px)";
 $media-smallDevices: "screen and (min-width : 1025px) and (max-width : 1199px)";
-$media-ipadLandscape: "screen and (min-width : 992px) and (max-width : 1024px)";
-$media-ipadPortrait: "screen and (max-width :992px)";
-$media-iPad: "screen and (min-width : 768px) and (max-width : 992px)";
-$media-ipadSmall: "screen and (max-width :767px)";
-$media-ipadport: "screen and (min-width :568px) and (max-width:767px)";
+$media-ipadLandscape: "screen and (min-width : 993px) and (max-width : 1024px)";
+$media-ipadPortrait: "screen and (max-width:992px)";
+$media-ipadSmall: "screen and (max-width:767px)";
+$media-tablet2: "screen and (max-width: 620px)";
 $media-tablet: "screen and (max-width: 599px)";
-$media-smalldevices: "screen and (min-width :568px) and (max-width:992px)";
-$media-iPhoneMedium: "screen and (min-width : 481px) and (max-width : 567px)";
-$media-phone: "screen and (min-width : 200px) and (max-width : 480px)";
+$media-phone: "screen and (max-width: 480px)";

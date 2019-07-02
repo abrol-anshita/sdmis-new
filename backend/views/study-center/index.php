@@ -7,9 +7,21 @@ use yii\widgets\Pjax;
 
 $this->title = 'Study Center Manager';
 $this->params['breadcrumbs'][] = ['label' => $this->title];
+$genderList = \common\models\StudyCenter::getGenderForList();
+$studyCenterTypes = common\models\StudyCenter::getStudyCenterType();
+$studyCenterCategories = common\models\StudyCenter::getStudyCenterCategories();
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
-$this->registerJs(' ExamCenterController.getState();');
-$this->registerJs('ExamCenterController.getDistrict();');
+$this->registerJs('StudyCenterController.inactiveSC();');
+Yii::$app->session->set('backUrl', Url::current([], TRUE));
+$statusList = ['1' => 'Active', '0' =>'Inactive', '2' => 'Disaccrediated'];
+$actions = '';
+if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()){
+    $actions = '{update}{delete}{logs}{password}';
+}
+if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediationRole()){
+    $actions = '{update}';
+}
+
 ?>
 <div class="page__bar">
 <div class="container">
@@ -35,12 +47,14 @@ $this->registerJs('ExamCenterController.getDistrict();');
                                     <div class="section-head--title"><?= $this->title; ?></div>
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
+                                        <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudyCenterAccrediationRole()) : ?>
                                         <div class="section-head__optionSets--addButton">
                                             <a class="" href="<?= yii\helpers\Url::toRoute(['study-center/save']) ?>"><i class="fa fa-plus"></i> New</a>
                                         </div>
-                                        <div class="section-head__optionSets--addButton">
+                                         <?php endif; ?>
+<!--                                        <div class="section-head__optionSets--addButton">
                                             <a class="" href="<?= yii\helpers\Url::toRoute(['study-center/import']) ?>">Import</a>
-                                        </div>
+                                        </div>-->
                                     </div>
                                 </div>
                                 <?= $this->render('/study-center/partials/_search-form.php', ['model' => $searchModel]) ?>
@@ -66,14 +80,71 @@ $this->registerJs('ExamCenterController.getDistrict();');
                                                 'class' => 'yii\grid\SerialColumn'
                                             ],
                                             [
+                                                'attribute' => 'is_active',
+                                                'label' => 'Change Status',
+                                                'format' => 'raw',
+                                                'filter' => false,
+                                                 'visible' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() ,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    //if ($model->is_active == 1) {
+                                                        return Html::a("<span class='badge badge' ><span class='title'>Change Status</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active','data-guid' => $model->guid, 'data-status' => $model->is_active]);
+//                                                    }
+//                                                    elseif($model->is_active == 0) {
+//                                                        return Html::a("<span class='badge badge-danger'><span class='title'>Inactive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive','data-guid' => $model->guid]);
+//                                                    }
+//                                                    else{
+//                                                        return Html::a("<span class='badge badge-danger'><span class='title'>Disaccred</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive','data-guid' => $model->guid]);
+//                                                    }
+                                                },
+                                            ],
+                                            [
+                                                'attribute' => 'is_active',
+                                                'label' => 'Status',
+                                                'format' => 'raw',
+                                                'filter' => false,
+                                                //'visible' => Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediationRole(),
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    if ($model->is_active == 1) {
+                                                        return "<span class='badge badge-success' ><span class='title'>Active</span> <i class='fa fa-spin fa-spinner spinner'></i></span>";
+                                                    }
+                                                    elseif($model->is_active == 0) {
+                                                        return "<span class='badge badge-danger'><span class='title'>Inactive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>";
+                                                    }
+                                                    else{
+                                                        return "<span class='badge badge-danger'><span class='title'>Disaccrediated</span> <i class='fa fa-spin fa-spinner spinner'></i></span>";
+                                                    }
+                                                },
+                                            ],  
+                                            [
+                                                'attribute' => 'created_on',
+                                                'label' => 'Date',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return \components\Helper::convertNetworkTimeZone($model->created_on, 'd-m-Y', Yii::$app->timeZone, 'UTC');
+                                                }
+                                            ],            
+                                            [
                                                 'attribute' => 'seat',
                                                 'header' => 'Seat Details',
                                                 'format' => 'raw',
                                                 'filter' => false,
+                                                'visible' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() ,
                                                 'value' => function ($model) {
                                                     if ($model->id) {
                                                         return Html::a("<span class='badge badge-info'><span class='title'>Seat Detail</span></span>", [yii\helpers\Url::toRoute(['study-center-seat/index', 'studyCenterId' => $model->id])], ['class' => 'FeeDetail', 'title' => 'Seat Detail', 'target' => '_blank']);
                                                     }
+                                                },
+                                            ],
+                                            [
+                                                'attribute' => 'study_center_category',
+                                                'label'=>'Category',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) use($studyCenterCategories) {
+                                                    return isset($studyCenterCategories[$model->category]) ? $studyCenterCategories[$model->category] :'-';
                                                 },
                                             ],
                                             [
@@ -111,17 +182,26 @@ $this->registerJs('ExamCenterController.getDistrict();');
                                                 'label'=>'Gender',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                    return isset($model->gender_for) ? $model->gender_for :'-';
+                                                'value' => function ($model) use($genderList) {
+                                                    return isset($genderList[$model->gender_for]) ? $genderList[$model->gender_for] :'-';
                                                 },
                                             ],
+//                                            [
+//                                                'attribute' => 'jail',
+//                                                'format'=>'html',
+//                                                'filter' => false,
+//                                                'sortLinkOptions' => ['class' => 'sort'],
+//                                                'value' => function ($model) {
+//                                                    return ($model->jail== 1) ? '<i class="fa fa-check"></i>' :'<i class="fa fa-close"></i>';
+//                                                },
+//                                            ],
                                             [
-                                                'attribute' => 'jail',
-                                                'format'=>'html',
+                                                'attribute' => 'study_center_type',
+                                                'label'=>'Study Center Type',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                    return ($model->jail=='Y') ? '<i class="fa fa-check"></i>' :'<i class="fa fa-close"></i>';
+                                                'value' => function ($model) use($studyCenterTypes) {
+                                                    return isset($studyCenterTypes[$model->study_center_type]) ? $studyCenterTypes[$model->study_center_type] :'-';
                                                 },
                                             ],
                                             [
@@ -131,26 +211,35 @@ $this->registerJs('ExamCenterController.getDistrict();');
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    return ($model->jail=='Y') ? '<i class="fa fa-check"></i>' :'<i class="fa fa-close"></i>';
+                                                    return ($model->is_science== 1) ? '<i class="fa fa-check"></i>' :'<i class="fa fa-close"></i>';
                                                 },
                                             ], 
                                             [
                                                 'attribute' => 'address1'
                                             ],
-                                            [
-                                                'attribute' => 'address2'
-                                            ],
-                                            [
-                                                'attribute' => 'address3'
-                                            ],
+                                            
                                             [
                                                 'header' => 'ACTION',
                                                 'class' => 'yii\grid\ActionColumn',
-                                                'template' => '{update}',
+                                                'template' => $actions,
+                                                'visible' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudyCenterAccrediationRole()  ,
                                                 'buttons' => [
                                                     'update' => function ($url, $model, $key) {
                                                         return Html::a('<i class="fa fa-pencil"></i>', Url::toRoute(['study-center/save', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Update'),
+                                                                    'data-pjax' => '0',
+                                                                    'class' => 'update'
+                                                        ]);
+                                                    },
+                                                    'delete' => function ($url, $model, $key) {
+                                                            return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['study-center/delete', 'guid' => $model->guid]), [
+                                                                'title' => Yii::t('yii', 'Delete'),
+                                                                'class' => 'delete deleteRecord'
+                                                            ]);
+                                                        },
+                                                    'logs' => function ($url, $model, $key) {
+                                                        return Html::a('<i class="fa fa-eye"></i>', Url::toRoute(['study-center/status-activity', 'guid' => $model->guid]), [
+                                                                    'title' => Yii::t('yii', 'Status Logs'),
                                                                     'data-pjax' => '0',
                                                                     'class' => 'update'
                                                         ]);
@@ -164,7 +253,31 @@ $this->registerJs('ExamCenterController.getDistrict();');
                                                             'class' => 'scrolling__element'
                                                         ]
                                                     ],
+                                                            
+                                                    [
+                                                'header' => 'ACTION',
+                                                'class' => 'yii\grid\ActionColumn',
+                                                'template' => '{password}',
+                                                'visible' => Yii::$app->user->hasMakerRole() ,
+                                                'buttons' => [
+                                                    'password' => function ($url, $model, $key) {
+                                                        return Html::a('<i class="fa fa-key"></i>', yii\helpers\Url::toRoute(['study-center/change-password', 'guid' => $model->guid]), [
+                                                            'title' => Yii::t('yii', 'Change Password'),
+                                                        ]);
+                                                    },
+                                                        ],
+                                                        'headerOptions' => [
+                                                            'width' => '15%',
+                                                            'class' => 'scrolling__element head'
+                                                        ],
+                                                        'contentOptions' => [
+                                                            'class' => 'scrolling__element'
+                                                        ]
+                                                    ],
                                                 ],
+                                                            
+                                                
+                                                
                                     ]);
 
                                     $gridView->end();
@@ -176,4 +289,38 @@ $this->registerJs('ExamCenterController.getDistrict();');
             </div>
         </div>
     </section>
+</div>
+<div id="statusModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title"><i class="fa fa-bell"></i>Message</h4>
+            </div>
+            <div class="modal-body">
+                <p class="notyMessage">Choose the Status</p>
+                <div class="form-group">
+                    <select class="chzn-select sc-status">
+                        <option value="">Select Status</option>
+                        <?php if(!empty($statusList)): ?>
+                            <?php foreach ($statusList as $key => $val): ?>
+                               
+                                <option value="<?= $key ?>"><?= $val ?></option>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </select>
+                </div>
+                <p class="notyMessage">Choose a reason to change the Status.</p>
+                <div class="form-group">
+                    <textarea class="form-conrol comments" placeholder="Comments..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="button grey small" data-dismiss="modal">Cancel</button>
+                <button type="button" class="button blue small confirmMessage">Confirm</button>
+            </div>
+        </div>
+    </div>
 </div>

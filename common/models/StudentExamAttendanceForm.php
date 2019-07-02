@@ -46,21 +46,21 @@ class StudentExamAttendanceForm extends Model
     {
         $transaction = Yii::$app->db->beginTransaction();
         try {
-
+            
             foreach ($students as $student) {
                 if ($isApiRequest) {
-                    $attendanceModel = StudentExamAttendance::findByEnrollmentNo($student['enrollmentNo'], [
+                    $attendanceModel = PublicExamAttendance::findByEnrollmentNo($student['enrollmentNo'], [
                                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                                 'examDate' => date('Y-m-d')
                     ]);
                 }
                 else {
-                    $attendanceModel = StudentExamAttendance::findById($student['id'], [
+                    $attendanceModel = PublicExamAttendance::findById($student['id'], [
                                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                                 'examDate' => date('Y-m-d')
                     ]);
                 }
-
+                
                 $date = date('d-m-Y');
                 if (empty($attendanceModel)) {
                     $this->errors['message'][] = "No student found with enrollment no: {$student['enrollmentNo']} on exam date : {$date} .";

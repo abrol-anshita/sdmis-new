@@ -16,6 +16,8 @@ class ExistingStudentSearch extends ExistingStudent
 {
 
    public $name;
+   public $mname;
+   public $fname;
     public $enrollment;
     
     /**
@@ -24,7 +26,7 @@ class ExistingStudentSearch extends ExistingStudent
     public function rules()
     {
         return [
-            [['enrollment', 'name'], 'string'],
+            [['enrollment', 'name', 'mname', 'fname'], 'string'],
         ];
     }
 
@@ -66,6 +68,14 @@ class ExistingStudentSearch extends ExistingStudent
         
         if(!empty($this->name)) {
             $query->andFilterWhere(['like', 'NAME', $this->name]);
+        }
+        
+        if(!empty($this->fname)) {
+            $query->andFilterWhere(['like', 'FNAME', $this->fname]);
+        }
+        
+        if(!empty($this->mname)) {
+            $query->andFilterWhere(['like', 'MNAME', $this->mname]);
         }
 
         return $dataProvider;

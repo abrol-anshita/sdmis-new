@@ -26,6 +26,7 @@ if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Y
             . "<option value='provisionalConfirm'>Provisional Confirm Admission</option>"
             . "<option value='sendMessage'>Send Message</option>"
             . "<option value='sendEmail'>Send Email</option>"
+            . "<option value='buldIdCard'>Bulk Id-Card</option>"
             . "</select>"
             . "</div>"
             . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
@@ -38,6 +39,16 @@ if (Yii::$app->user->hasMakerRole()) {
             . "<option value=''>Select Action</option>"
             . "<option value='sendMessage'>Send Message</option>"
             . "<option value='sendEmail'>Send Email</option>"
+            . "</select>"
+            . "</div>"
+            . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
+}
+
+if (Yii::$app->user->hasNodalCenterRole()) {
+    $actionDropdown = "<div class='cog-select'>"
+            . "<select class='chzn-select selectAction'>"
+            . "<option value=''>Select Action</option>"
+            . "<option value='buldIdCard'>Bulk Id-Card</option>"
             . "</select>"
             . "</div>"
             . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
@@ -129,7 +140,7 @@ $this->registerJs('CommonStudentController.listing();');
                                     'class' => 'yii\grid\CheckboxColumn',
                                     'name' => 'id',
                                     'checkboxOptions' => ['class' => 'checkboxMessages', 'label' => '<span></span>', 'labelOptions' => ['class' => 'custom-checkbox']],
-                                    'visible' => (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()),
+                                    'visible' => (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasNodalCenterRole()),
                                     'header' => Html::checkBox('id_all', false, [
                                         'class' => 'select-on-check-all',
                                         'label' => '<span></span>',
@@ -192,6 +203,15 @@ $this->registerJs('CommonStudentController.listing();');
                                     }
                                 ],
                                 [
+                                    'attribute' => 'is_special_category',
+                                    'label' => 'Admission Type',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        return Student::getSpecialCategory($model);
+                                    }
+                                ],
+                                [
                                     'attribute' => 'reference_no',
                                     'label' => 'Reference No',
                                     'filter' => false,
@@ -203,7 +223,7 @@ $this->registerJs('CommonStudentController.listing();');
                                     'format' => 'raw', 
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function($model) use($actionUrl){
-                                     return '<a href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'" class="link-blue">'.$model->name.'</a>'; 
+                                     return '<a href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'" class="link-blue">'.strtoupper($model->name).'</a>'; 
                                     }
                                 ],
                                 [
@@ -212,7 +232,7 @@ $this->registerJs('CommonStudentController.listing();');
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
-                                        return (isset($model->streamCode->name)) ? $model->streamCode->name : '';
+                                        return (isset($model->streamCode->name)) ? $model->streamCode->name. ' ' . $model->blockCode->name : '';
                                     }
                                 ],
                                 [

@@ -19,7 +19,7 @@ foreach ($mediums as $medium) {
   $medium_groups_array[$medium->study_medium_code] = array("selected"=>true);
 }
 
-$all_course_array = \common\models\Course::getCourseDropdown();
+$all_course_array = \common\models\Course::getAllCourseDropdown();
 $all_medium_array = \common\models\Medium::getStudyMediumDropdown();
 ?>
 <?php
@@ -33,6 +33,27 @@ $form = ActiveForm::begin([
 ?>
 
 <div class="row">
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+                $form->field($model, 'category', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        \common\models\StudyCenter::getStudyCenterCategories(), ['class' => 'chzn-select']
+                )->label('Category');
+        ?>
+    </div>
+     <div class="col-md-6 col-sm-12 col-xs-12">
+        <?=
+        $form->field($model, 'code')->textInput([
+            'autofocus' => false,
+            'maxlength' => true,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Code'
+        ]);
+        ?>
+    </div>
+
     <div class="col-md-6 col-sm-12 col-xs-12">
         <?=
         $form->field($model, 'name')->textInput([
@@ -50,15 +71,14 @@ $form = ActiveForm::begin([
             'placeholder' => 'Enter Seats'
         ])->label('Seats');
         ?>
-    </div>   
-</div>
-<div class="row">
+    </div> 
+
     <div class="col-md-6 col-sm-12 col-xs-12">
         <?=
             $form->field($model, 'course_code', [
                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label ']])
-                ->dropDownList(\common\models\Course::getCourseDropdown(), [
+                ->dropDownList(\common\models\Course::getAllCourseDropdown(), [
                     'class' => 'chzn-multi chzn-search', 
                     'multiple' => 'multiple',
                     'data-id' => !empty($model->id) ? $model->id : ''
@@ -76,18 +96,51 @@ $form = ActiveForm::begin([
                 ->label('Medium');
         ?>
     </div>  
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-12 col-xs-12">
+
+     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
-        $form->field($model, 'code')->textInput([
-            'autofocus' => false,
-            'maxlength' => true,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Code'
-        ]);
+                $form->field($model, 'gender_for', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                \common\models\StudyCenter::getGenderForList(), ['class' => 'chzn-select',  'prompt' => 'Select Gender']
+                )->label('Gender');
+        ?>
+    </div> 
+    
+     <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+                $form->field($model, 'type', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        \common\models\StudyCenter::getStudyCenterSeatTypes(), ['class' => 'chzn-select']
+                )->label('Seat Type');
         ?>
     </div>
+    
+     <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+                $form->field($model, 'study_center_type', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                common\models\StudyCenter::getStudyCenterType(), ['class' => 'chzn-select','prompt' => 'Please Select']
+                )->label('Study Center Type');
+        ?>
+    </div>
+    
+     <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+                $form->field($model, 'is_science', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select']
+                )->label('Is Science');
+        ?>
+    </div>
+    
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'regional_center_code', [
@@ -98,9 +151,36 @@ $form = ActiveForm::begin([
                 )->label('Regional');
         ?>
     </div>
-</div>
+    
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+                $form->field($model, 'command_id', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        \frontend\models\RegistrationForm::getCommandCenter(), ['class' => 'chzn-select', 'prompt' => 'Select Command Center']
+                )->label('Command Center Name');
+        ?>
+    </div>
+    
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+        $form->field($model, 'head_name')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+        ])->label('Head Name');
+        ?>
+    </div>
+    
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+        $form->field($model, 'designation')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+        ])->label('Designation');
+        ?>
+    </div>
 
-<div class="row">
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
         $form->field($model, 'address1')->textInput([
@@ -117,8 +197,15 @@ $form = ActiveForm::begin([
         ])->label('Address Line 2');
         ?>
     </div>
-</div>
-<div class="row">
+
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+        $form->field($model, 'address3')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+        ])->label('Address Line 3');
+        ?>
+    </div>
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'country_code', [
@@ -158,74 +245,7 @@ $form = ActiveForm::begin([
         ]);
         ?>
     </div> 
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-6 col-xs-12">
-        <?=
-                $form->field($model, 'gender_for', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(
-                        ['BOTH' => 'BOTH', 'BOY' => 'BOY', 'GIRL' => 'GIRL'], ['class' => 'chzn-select',  'prompt' => 'Select Gender']
-                )->label('Gender');
-        ?>
-    </div>    
-    <div class="col-md-6 col-sm-6 col-xs-12">
-        <?=
-                $form->field($model, 'is_science', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(
-                        ['N' => 'No', 'Y' => 'Yes'], ['class' => 'chzn-select']
-                )->label('Is Science');
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-6 col-xs-12">
-        <?=
-                $form->field($model, 'jail', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(
-                        [ 'N' => 'No', 'Y' => 'Yes'], ['class' => 'chzn-select']
-                )->label('Is Jail');
-        ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
-        <?=
-                $form->field($model, 'type', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(
-                        [ '1' => 'Type 1', '2' => 'Type 2', '3' => 'Type 3'], ['class' => 'chzn-select']
-                )->label('Type');
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-6 col-xs-12">
-        <?=
-                $form->field($model, 'is_army', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(
-                        [ 0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select']
-                )->label('Is Army');
-        ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
-        <?=
-                $form->field($model, 'command_id', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(
-                        \frontend\models\RegistrationForm::getCommandCenter(), ['class' => 'chzn-select', 'prompt' => 'Select Command Center']
-                )->label('Command Center Name');
-        ?>
-    </div>
-</div>
-<div class="row">  
+
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'phone_no')->textInput([
@@ -243,17 +263,16 @@ $form = ActiveForm::begin([
                 ])->label('Email Id');
         ?>
     </div>
-</div>
-<div class="row">  
-    <div class="col-md-6 col-sm-6 col-xs-12">
+ 
+    <!--<div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'school')->textInput([
                     'autofocus' => false,
                     'class' => 'c9n-ippt',
                 ])->label('School');
         ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    </div>-->
+<!--    <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'is_active', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -262,7 +281,7 @@ $form = ActiveForm::begin([
                         ['1' => 'Active', '0' => 'Inactive'], ['class' => 'chzn-select']
                 )->label('Status');
         ?>
-    </div>
+    </div>-->
 </div>
 <div class="row">
     <div class="col-md-12 col-xs-12">

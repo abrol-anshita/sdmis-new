@@ -10,9 +10,9 @@ class CscWallet extends Component
 
     private $cscObj;
     private $defaultParameters;
-    private $merchantKey = '56486';
-    private $publicKey = 'LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0NCk1JR2ZNQTBHQ1NxR1NJYjNEUUVCQVFVQUE0R05BRENCaVFLQmdRRE1VV0x1RzZCUnJUQTNqYjI3QnNSMnFQNzQNCkFpRzRibEdQbXZzTVV1d011R1BPd3FXVW10YXFzcENkdE15S05wcVVETGtQbjNvWndqc3JncTVtK1BYS2tqODMNClphTld1YzFnVlFXUGhBRExqZkwwQms5dWhTa2pmYUpRUEk3MkJTbWxTa3NCeTNNZStFcmtSb2lpYlF0cmViUFUNCnhtSmR5a2xGMVhXYmNtaE5Nd0lEQVFBQg0KLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0t';
-    private $privateKey = 'LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tDQpNSUlDZUFJQkFEQU5CZ2txaGtpRzl3MEJBUUVGQUFTQ0FtSXdnZ0plQWdFQUFvR0JBS3p2ejJjNlh5NHdlRWk0DQpnSVZnSkd4VVNJZmcxWURCTTh1R29vbFNLaXVpWkJNN3ZrWUU3VlR2R0U1b1pDcnZJRFVtWXdqdGRXazRZbytvDQpPQWttb1VXUlBWbWUyaXpuMkZLNzhlSklhWlZ0TUsvclJIeU5kZVpES1N0TlhCVVpxVVk0ZUdEVzY2bzZzdWJjDQpNcjFXS00wM2hSNXFQMXVjbHpMeWJqM3h2M1pGQWdNQkFBRUNnWUJBUm1sSnJySk5rb3BDVFFESGtiSTM2U09FDQpEUmFOWWtHRDlhaFhiWWhxNjFKU3E3UE9obXBIVlE0dHBqTUVtaGZZYVVvSnVXZ1lFWExnZmQ5RjEydTh1THJ5DQpBUkJXOHNKS2pHaGtJWEErQkdLNEFlc3JLTS9XcVBTSE51UTBLSDFhNjVncEV2S3JGOWhFZUJSWnd1L3ByV2VoDQp6TTFWbHhFZ1FsT3lQY21WU1FKQkFPRDFnVXlYZEFOaEJEdnZ4bThzTHNRbXU4WU5JRWltd3pZbXFtdFNNU1pHDQp5Qyt2Z0xVUzN4bnRPcDJrbWMvRS9WbjJvdmxXYVlrcCtCZFkzTkFEd2dzQ1FRREV6S2xNeXJoYSs4MDRrcmdoDQo3QitMTkQzS3dYaFo5eTltOE9NWDhJSXVMcVNJVjZmcDVSYnc1Vk5JODQrWVhYL2tiL0xrVnJUeU5UZ2hCRTR0DQpacXJ2QWtFQXkxckM3bVMrbDh0Y2szM1Z5R3VOUHYyd29vRDlIUSs2eWJtOE5sWFBYa1YvOHpOWVN0ZHJYRG1KDQowaldZWVN3MnhkdGhTYm5tbnZxVWJTNkVOWG9nTHdKQkFMSE0zaUJjL3BaazdKSnlMQjJwd1EzNVV1SitUUWVyDQpCWTZSai9xdTlrNVhJWnQwNW1Xdzdqc1NWVjZSZm1pQUFPNFlIbkFoempVTjAvb3djNWtkS3MwQ1FRRFhuY2ViDQpQcTZnSmtDVXkrNHVhRFRYY3I1UXI3SW4wQ3Q3bW0wVm8zeDh0RjRyazNJNjE0ZXo5dnUrZEFQNDh4WitqYzhPDQpra0hhdWNFbWlHTk1XVjJYDQotLS0tLUVORCBQUklWQVRFIEtFWS0tLS0t';
+    private $merchantKey = '99203';
+    private $publicKey = 'LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0NCk1JR2ZNQTBHQ1NxR1NJYjNEUUVCQVFVQUE0R05BRENCaVFLQmdRRExZc214QTA4MzUycU15b3RRNjZGRWplRWkNCjBoQlg0UlV1ZndPS29yY1hRK3BIdFBiREIzOVRlRWhPbVMyY3UrakJzaW9qQkt5a080OVpMakF2UGlTQk5DcngNClR5VnhSak9DQis3azRVYTEwYmJtbERDYjVROVk4RklmYy9QSko0Y2FyeGRvSng0anR2VDlWVGs1QWtDTWdPTEkNCmd0T3BZb0JpL2xaWG95WmR3d0lEQVFBQg0KLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0t';
+    private $privateKey = 'LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tDQpNSUlDZGdJQkFEQU5CZ2txaGtpRzl3MEJBUUVGQUFTQ0FtQXdnZ0pjQWdFQUFvR0JBTHJWR0pSdHlXOFc5ekorDQp5dDN4NW5Hbnh1RTQvTzNNNGdrYlRZeURVWk9iZ3JsY2VBaU9hTTVNc3gvdUtud2Yza1dKK3lCbVhrY2RRVzVnDQp1dys4VmIxcDNyR3U3d0xOTkNST3AwaXRZWk1HSmFFRXR5Y2xuTXRLM1JzelNrdmNwc0JSV3pLc0JvYnBucG5nDQptdG5pcXJZODBkeVZlZVorZkpsZ1pHVXUvMlMzQWdNQkFBRUNnWUVBdGpQbFliTmpzNlA0OVZTenNSa2N2SkI3DQpvdDk1d3N1QlVKSkE0WnliYk5GRy9sQlFleit1dENvV3NqZ0pWTDJiZmNPZmxheGZtd2pMNjhJSUM4T0c5S05wDQoyK3ljRmFpSm1ieXljcUhNYU9CWHpUNlU2WWQ0MWZTRDhoWDA5WlZCUGJDdXcxTTV6S2VwU0kzMlBhUkZQSy9NDQoya01IMTBzamExcGpyZ2ZBaWxrQ1FRRHEyYWFvYm15Vm5OTU44cEJCbk5wQ25XREdTa0pocTJ2OUVWa1Q3Z25LDQpwVU9jOERpTFdoSTZDTlRwenUrQTUxRGQvS1pnRTJKN0R5cGl5UTRJTzRtdEFrRUF5NmhyZUhzdnRoa1h1NzZVDQptbkdZRW9WWlFaMzR6Wmd5aFlnM1VHOVdma1VLQjNnT0I5NFFUOFJjSCtLZHNoS3EvQ1A2aEJNeWRtM1A1aTdODQpuMnc4Y3dKQWNoZ2haa3lYUml3MVFONXFCT1pPQnZUc1VnazdyTFdhTmcwYWlKc3BlS0RIYzFRbE5GWWk2cnpsDQpxMTFVYi94eEJoZTdRSXZLV1Z5cHkrby9mZkptMVFKQU1STDBVcVBjYTFUQWswenBJZzRkUnRrN0dNU29IMko5DQpTZy80eERrUDduMVVYVmhnaVNUSmFXODNnN2RucUhFM0ltckpBdXBkVG94SGZIL3FyRys0WVFKQWVFRXdCeG5uDQpHM0wyTE5iS0o2WXF2QTZvOG9NaDlwcEpQNjVmMXowcEJQTktUZzRPQmF0cHozUFhHcmNiV09vV1RKNC84WXhRDQpoaWhTb3Bod3hXSEdydz09DQotLS0tLUVORCBQUklWQVRFIEtFWS0tLS0t';
     
     public $clientId;
     public $clientSecret;
@@ -56,14 +56,14 @@ class CscWallet extends Component
         return [
             'merchant_id' => $this->merchantKey,
             'merchant_txn' => 'P121' . time() . rand(10, 99), //'2016-06-21 18:11:58',
-            'merchant_txn_date_time' => date('Y-m-d H:i:s'), //'2016-06-21 18:11:58',
-            'product_id' => '9920366142',
-            'product_name' => 'Tally Certification',
+            'merchant_txn_date_time' => \components\Helper::convertNetworkTimeZone(time(), 'Y-m-d H:i:s', Yii::$app->timeZone, 'Asia/Kolkata'), //'2016-06-21 18:11:58',
+            'product_id' => '9920326969',
+            'product_name' => 'National Institute of Open Schooling',
             'txn_amount' => '1150',
             'amount_parameter' => 'NA',
             'txn_mode' => 'D',
             'txn_type' => 'D',
-            'merchant_receipt_no' => '2016-06-21 18:11:58',
+            'merchant_receipt_no' => \components\Helper::convertNetworkTimeZone(time(), 'Y-m-d H:i:s', Yii::$app->timeZone, 'Asia/Kolkata'),
             'csc_share_amount' => '0',
             'pay_to_email' => 'insphere.neeraj@gmail.com',
             'return_url' => '',

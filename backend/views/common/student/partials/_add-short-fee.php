@@ -1,4 +1,5 @@
 <?php
+
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 
@@ -30,7 +31,7 @@ $this->title = 'Short Fee';
                             ]);
                             ?>
                         </div>
-                        
+
                         <div class="col-md-12 col-sm-12 col-xs-12">
                             <?=
                             $form->field($model, 'comment')->textarea([

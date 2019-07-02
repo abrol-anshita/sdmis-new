@@ -77,6 +77,103 @@ var RegistrationController = (function ($) {
             } else {
                 return false;
             }
+        },
+        
+        changeDetails: function(){
+            $('.changeDetails').on('click', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                bootbox.confirm({
+                    title: "Confirm",
+                    message: 'Are you sure you want to change your application form Details ?',
+                    className: "modal__wrapperV2",
+                    buttons: {
+                        confirm: {
+                            label: 'Yes',
+                            className: 'btn btn-info white--color btn-sm'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'btn btn-danger white--color btn-sm'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            window.location = $(elem).attr('href');
+                        }
+                    }
+                });
+            });
+            
+            $('#streamDetail').addClass('d-none');
+            $('#changedetailsform-change_attribute').on('change', function(){
+                var elem = $(this);
+                if(elem.val() != 33){
+                    $('#streamDetail').addClass('d-none');
+                    $('#changedetailsform-stream_code').val('');
+                    $('#changedetailsform-stream_code').trigger('chosen:updated');
+                }else{
+                    $('#streamDetail').removeClass('d-none');
+                }
+            });
+        },
+        otpClock: function(){
+            if ($('#clockdiv').length > 0) {
+                // 10 minutes from now
+                var time_in_minutes = $('#collapseOne').data('time');
+                var current_time = Date.parse(new Date());
+                var deadline = new Date(current_time + time_in_minutes*60*1000);
+                function time_remaining(endtime){
+                        var t = Date.parse(endtime) - Date.parse(new Date());
+                        var seconds = Math.floor( (t/1000) % 60 );
+                        var minutes = Math.floor( (t/1000/60) % 60 );
+                        var hours = Math.floor( (t/(1000*60*60)) % 24 );
+                        var days = Math.floor( t/(1000*60*60*24) );
+                        return {'total':t, 'days':days, 'hours':hours, 'minutes':minutes, 'seconds':seconds};
+                }
+                function run_clock(id,endtime){
+                        var clock = document.getElementById(id);
+                        function update_clock(){
+                                var t = time_remaining(endtime);
+                                clock.innerHTML = t.minutes+':'+t.seconds + ' minutes';
+                                if(t.total<=0){ clearInterval(timeinterval); }
+                        }
+                        update_clock(); // run function once at first to avoid delay
+                        var timeinterval = setInterval(update_clock,1000);
+                }
+                run_clock('clockdiv',deadline);
+            }
+        },
+        previewImage: function(input, targetImage){
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    $('#'+targetImage).attr('src', e.target.result);
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        },
+        getGuidlines: function(){
+            $('.guidlines').on('click', function(e){
+                var elem = $(this);
+                var service = elem.data('service');
+                if(!service){
+                    return;
+                }
+                $.ajax({
+                    url: '/registration/get-guidlines',
+                    method: 'post',
+                    data: {service: service},
+                    success: function (data) {
+                        if(data.status == 1){
+                            $('#ShowGuidelinesModal').html(data.modal);
+                            $("#guidlinesModal").modal();
+                        }else{
+                            bootbox.alert('No guidelines found');
+                        }
+                    }
+                });
+            });
         }
     };
 }(jQuery));
@@ -96,6 +193,7 @@ RegistrationController.CreateUpdate = (function ($) {
         checkAdmissionStatus();
         locateStudyCenter();
         updateReviewFormUrl();
+        updateOnDemandFormUrl();
 
         var studentData;
         $('#registrationform-previous_qualification').on('change', function(){
@@ -115,6 +213,11 @@ RegistrationController.CreateUpdate = (function ($) {
         $("#is_self_certificate").change(function () {
             var value = $(this).prop("checked") ? true : false;
             $("#registrationform-is_self_certificate").val(value ? 1 : '');
+        });
+        
+        $("#declaration").change(function () {
+            var value = $(this).prop("checked") ? true : false;
+            $("#registrationform-declaration").val(value ? 1 : '');
         });
         
         $('#registrationform-aadhaar_no').on('blur', function(){
@@ -149,13 +252,13 @@ RegistrationController.CreateUpdate = (function ($) {
         var blockCode = $(".date_of_birth").data('block');
         var initialDate = '';
         if (blockCode == 11 && courseCode && courseCode == "2") {
-            initialDate = '31-07-2004';
+            initialDate = '31-07-2005';
         }else if (blockCode == 11 && courseCode && courseCode == "3") {
-            initialDate = '31-07-2003';
+            initialDate = '31-07-2004';
         }else if (blockCode == 12 && courseCode && courseCode == "2") {
-            initialDate = '31-01-2005';
+            initialDate = '31-01-2006';
         }else if (blockCode == 12 && courseCode && courseCode == "3") {
-            initialDate = '31-01-2004';
+            initialDate = '31-01-2005';
         }
 
         $(".date_of_birth").datepicker({
@@ -228,18 +331,24 @@ RegistrationController.CreateUpdate = (function ($) {
     }
     function checkExistingStudent()
     {
-        $('#StateSelection').on('beforeSubmit', function(e){
+        $('#stateButton').on('click', function(e){
+            e.preventDefault();
+            var form = $(this);
             var existingLearner = $('#registrationform-existing_learner').val();
             var enrollmentNo = $('#registrationform-enrolment_no').val();
             var courseCode = $('#registrationform-course_code').val();
             var result = false;
+            if(!courseCode || !$('#registrationform-identity_no').val()){
+                bootbox.alert('Please fill the details properly.');
+                return false;
+            }
             if(existingLearner == 1){
                 if(enrollmentNo === 'undefined' || enrollmentNo === ''){
-                    alert('Please enter enrollment no.');
+                    bootbox.alert('Please enter enrollment no.');
                     return;
                 }
                 if(courseCode === 'undefined' || courseCode === ''){
-                    alert('Please select a course.');
+                    bootbox.alert('Please select a course.');
                     return;
                 }
                 
@@ -252,16 +361,16 @@ RegistrationController.CreateUpdate = (function ($) {
                             result = true;
                         }
                         if(data.status == 0){
-                            alert(data.message);
+                            bootbox.alert(data.message);
                         }
                         if(data.status == 2){
-                            alert(data.message);
+                            bootbox.alert(data.message);
                         }
                     },
                     async: false
                 });
                 if(result === false){
-                    return false;
+                    return;
                 }
             }
             
@@ -269,19 +378,47 @@ RegistrationController.CreateUpdate = (function ($) {
             if(identityType === 'aadhar'){
                 var uid = $('#registrationform-identity_no').val();
                 if(!uid){
-                    return false;
+                    bootbox.alert('Please enter aadhar number.');
+                    return;
                 }
                 if (uid.length != 12) {
                     bootbox.alert('Aadhaar No- '+ uid +' is not invalid.');
-                    return false;
+                    return;
                 }
                 var result = RegistrationController.validateAadhaar(uid);
                 if(result === false){
                     bootbox.alert('Aadhaar No- '+ uid +' is not invalid.');
                     $('#registrationform-identity_no').val('');
-                    return false;
+                    return;
                 }
-            }    
+            }
+            if ($("#StateSelection").find(".has-error").length) {
+                bootbox.alert('Please fill the details properly.');
+                return false;
+            }
+            var message = $('#consentMessage').html();
+            message += '.';
+            message += '<br> Are you sure you want to continue ?'
+            bootbox.confirm({
+                title: "Confirm",
+                message: message,
+                className: "modal__wrapperV2",
+                buttons: {
+                    confirm: {
+                        label: 'Yes',
+                        className: 'button button--right-res-full button--small button--radius blue'
+                    },
+                    cancel: {
+                        label: 'Cancel',
+                        className: 'button button--right-res-full button--small button--radius grey'
+                    }
+                },
+                callback: function (confirmResult) {
+                    if(confirmResult === true){
+                        form.submit();
+                    }
+                }
+            });
         });
     }
     
@@ -698,6 +835,21 @@ RegistrationController.CreateUpdate = (function ($) {
                 });
             } 
         });
+        $('#registrationform-permanent_state').on('change', function(){
+            var permanentState = $('#registrationform-permanent_state').val();
+            $('#registrationform-permanent_pin_code').val('');
+            if (permanentState) {
+                $.ajax({
+                    url: 'get-district',
+                    method: 'post',
+                    data: {state: permanentState},
+                    success: function (data) {
+                        $("select#registrationform-permanent_district").html(data);
+                        $("#registrationform-permanent_district").trigger("chosen:updated");
+                    }
+                });
+            } 
+        });
         
     }
 
@@ -709,6 +861,7 @@ RegistrationController.CreateUpdate = (function ($) {
             } else {
                 $("#categoryUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
+            RegistrationController.previewImage(this, 'category-certificate-image');
         });
         $('#registrationform-disability_certificate').on('change', function () {
             var filename = $("#registrationform-disability_certificate").val();
@@ -717,6 +870,7 @@ RegistrationController.CreateUpdate = (function ($) {
             } else {
                 $("#disabilityUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
+            RegistrationController.previewImage(this, 'disability-certificate-image');
         });
         $('#registrationform-ex_serviceman_certificate').on('change', function () {
             var filename = $("#registrationform-ex_serviceman_certificate").val();
@@ -725,6 +879,7 @@ RegistrationController.CreateUpdate = (function ($) {
             } else {
                 $("#ex_servicemanUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
+            RegistrationController.previewImage(this, 'exserviceman-certificate-image');
         });
         $('#registrationform-photo').on('change', function () {
             var filename = $("#registrationform-photo").val();
@@ -733,6 +888,7 @@ RegistrationController.CreateUpdate = (function ($) {
             } else {
                 $("#photoUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
+            RegistrationController.previewImage(this, 'photo-image');
         });
         $('#registrationform-identity_document').on('change', function () {
             var filename = $("#registrationform-identity_document").val();
@@ -741,6 +897,7 @@ RegistrationController.CreateUpdate = (function ($) {
             } else {
                 $("#identityUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
+            RegistrationController.previewImage(this, 'identity-document-image');
         });
         $('#registrationform-signature').on('change', function () {
             var filename = $("#registrationform-signature").val();
@@ -749,6 +906,7 @@ RegistrationController.CreateUpdate = (function ($) {
             } else {
                 $("#signatureUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
+            RegistrationController.previewImage(this, 'signature-image');
         });
         $('#registrationform-birth_certificate').on('change', function () {
             var filename = $("#registrationform-birth_certificate").val();
@@ -757,6 +915,7 @@ RegistrationController.CreateUpdate = (function ($) {
             } else {
                 $("#birthUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
+            RegistrationController.previewImage(this, 'birth-certificate-image');
         });
         $('#registrationform-previous_qualification_certificate').on('change', function () {
             var filename = $("#registrationform-previous_qualification_certificate").val();
@@ -765,6 +924,7 @@ RegistrationController.CreateUpdate = (function ($) {
             } else {
                 $("#previous_qualificationUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
+            RegistrationController.previewImage(this, 'previous-qual-certificate');
         });
         $('#registrationform-correspondence_certificate').on('change', function () {
             var filename = $("#registrationform-correspondence_certificate").val();
@@ -773,6 +933,7 @@ RegistrationController.CreateUpdate = (function ($) {
             } else {
                 $("#correspondenceUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
+            RegistrationController.previewImage(this, 'correspondence-certificate-image');
         });
         $('#registrationform-other_certificate').on('change', function () {
             var filename = $("#registrationform-other_certificate").val();
@@ -781,6 +942,7 @@ RegistrationController.CreateUpdate = (function ($) {
             } else {
                 $("#otherUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
+            RegistrationController.previewImage(this, 'other-certificate-image');
         });
         $('#registrationform-x_certificate').on('change', function () {
             var filename = $("#registrationform-x_certificate").val();
@@ -789,6 +951,7 @@ RegistrationController.CreateUpdate = (function ($) {
             } else {
                 $("#xUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
+            RegistrationController.previewImage(this, 'xcertificate-image');
         });
         $('#registrationform-previous_marksheet').on('change', function () {
             var filename = $("#registrationform-previous_marksheet").val();
@@ -797,6 +960,7 @@ RegistrationController.CreateUpdate = (function ($) {
             } else {
                 $("#previous_marksheet").val(filename.replace("C:\\fakepath\\", ""));
             }
+            RegistrationController.previewImage(this, 'previous-marksheet-image');
         });
         
     };
@@ -889,15 +1053,20 @@ RegistrationController.CreateUpdate = (function ($) {
             studentData = {
                 streamCode: $('#registrationform-stream_code').val(),
                 blockCode: $('#registrationform-block_code').val(),
+                regionalCode: $('#registrationform-regional_code').val(),
+                academicYearCode: $('#registrationform-academic_year').val(),
+                studyCenterId: $('#registrationform-study_center_id').val(),
                 courseCode: $('#registrationform-course_code').val(),
                 existingLearner: $('#registrationform-existing_learner').val(),
                 enrollmentNo: $('#registrationform-enrolment_no').val(),
+                referenceNo: $('#registrationform-reference_no').val(),
                 identityType: $('#registrationform-identity_type').val(),
                 identityNo: $('#registrationform-identity_no').val(),
                 isNepia: $('#registrationform-is_nepia').val(),
+                isSpecialCategory: $('#registrationform-is_special_category').val(),
                 commandId: $('#registrationform-command_id').val(),
                 otherIdentityName: $('#registrationform-other_identity_name').val(),
-                stateCode: $('#registrationform-permanent_state').val(),
+                stateCode: $('#registrationform-state_code').val(),
                 name: name,
                 fname: fname,
                 mname: mname,
@@ -940,12 +1109,15 @@ RegistrationController.CreateUpdate = (function ($) {
                         $('#ShowModal').data('email', data.emailOtpId);
                         $('#ShowModal').data('mobile', data.mobileOtpId);
                         $("#otpModal").modal();
+                        var time_in_minutes = $('#collapseOne').data('time');
+                        var time_in_miliseconds = time_in_minutes*60*1000;
                         setTimeout(function() {
                             $("#resendEmail").removeClass('d-none');
-                        }, 300000);
+                        }, time_in_miliseconds);
                         setTimeout(function() {
                             $("#resendMobile").removeClass('d-none');
-                        }, 300000);
+                        }, time_in_miliseconds);
+                        RegistrationController.otpClock();
                     }
 
                     if (data.status == 0) {
@@ -1044,6 +1216,7 @@ RegistrationController.CreateUpdate = (function ($) {
                             $('#mobileOtp').val('');
                             $('#mobileMessage').removeClass('help-block-error').html('OTP has been resended successfully');
                         }
+                        RegistrationController.otpClock();
                     }
                     if (data.status == 0) {
                         alert(data.message);
@@ -1092,14 +1265,14 @@ RegistrationController.CreateUpdate = (function ($) {
                 return false;
             }
             if(isToc == 1 && !boardVal){
-                alert('Select Board');
+                bootbox.alert('Select Board');
                 $('#registrationform-previous_passing_year').val('');
                 $("#registrationform-previous_passing_year").trigger("chosen:updated");
                 return false;
             }
             
             if (isToc == 1 && !boardVal && passingYear) {
-                alert('Select Board');
+                bootbox.alert('Select Board');
                 $('#registrationform-previous_passing_year').val('');
                 $("#registrationform-previous_passing_year").trigger("chosen:updated");
                 return false;
@@ -1111,7 +1284,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 success: function (data) {
                     if (data.status == "1") {
                         board = data.boardDetail;
-                        var currentYear = new Date().getFullYear();
+                        var currentYear = $('#previous_passing_year').data('academic-year');
                         var passingYear = $('#registrationform-previous_passing_year').val();
                         var diff = currentYear - passingYear;
                         if (diff == "0") {
@@ -1128,7 +1301,7 @@ RegistrationController.CreateUpdate = (function ($) {
 //                                if ($('#registrationform-previous_toc' + i).closest('div.form-group').hasClass('disabled')) {
                                 $('#registrationform-previous_toc' + i).closest('div.form-group').removeClass('disabled');
 //                                }
-//                                if (i > board.toc_subjects_limit) {
+//                                if (i > tocLimit) {
 //                                    $('#registrationform-previous_toc' + i).closest('div.form-group').addClass('disabled');
 //                                }
                             } else {
@@ -1157,7 +1330,7 @@ RegistrationController.CreateUpdate = (function ($) {
             var id = $(this).attr('id');
             $('.prev__subject').each(function () {
                 if (id !== $(this).attr('id') && $(this).val() == subjectCode) {
-                    alert('You have already selected this subject');
+                    bootbox.alert('You have already selected this subject');
                     $('#' + id).val('');
                     $('#' + id).trigger("chosen:updated");
                     return false;
@@ -1168,7 +1341,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 var arr = $(this).val();
                 if (arr) {
                     if (typeof arr !== 'undefined' && arr.length > 0 && arr.contains(subjectCode) && $('#registrationform-previous_toc' + id.match(/\d+/)).val() == 1) {
-                        alert('You have already selected this under main subject');
+                        bootbox.alert('You have already selected this under main subject');
                         $('#' + id).val('');
                         $('#' + id).trigger("chosen:updated");
                     }
@@ -1180,7 +1353,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 var arr = $(this).val();
                 if (arr) {
                     if (subjectCode == arr && $('#registrationform-previous_toc' + id.match(/\d+/)).val() == 1) {
-                        alert('You have already selected this under main subject');
+                        bootbox.alert('You have already selected this under main subject');
                         $('#' + id).val('');
                         $('#' + id).trigger("chosen:updated");
                     }
@@ -1204,7 +1377,7 @@ RegistrationController.CreateUpdate = (function ($) {
                     if (subjectCode[i] === $(this).val() && $('#registrationform-previous_toc' + index).val() == 1) {
                         exist = true;
                         subjectCode.splice(i, 1);
-                        alert('You have already selected this subject in TOC');
+                        bootbox.alert('You have already selected this subject in TOC');
                         $('#' + id).val(subjectCode);
                         $('#' + id).trigger("chosen:updated");
                         break;
@@ -1247,7 +1420,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 index = index + 1;
                 if (subjectCode === $(this).val() && $('#registrationform-previous_toc' + index).val() == 1) {
                     exist = true;
-                    alert('You have already selected this subject in TOC');
+                    bootbox.alert('You have already selected this subject in TOC');
                     $('#' + id).val('');
                     $('#' + id).trigger("chosen:updated");
                 }
@@ -1276,29 +1449,26 @@ RegistrationController.CreateUpdate = (function ($) {
             $('#previous__subject').addClass('show');
             $('#pilot').addClass('hide');
         }
-        $(".s__subject_aa").chosen({
-            max_selected_options: 2,
-            width: '100%'
-        });
         $(".s__subject_ondemand").chosen({
             max_selected_options: 7,
-            width: '100%'
-        });
-        $(".s__subject_b").chosen({
-            max_selected_options: 4,
             width: '100%'
         });
         $(".s__subject_pilot").chosen({
             max_selected_options: 2,
             width: '100%'
         });
-        $(".prev_subject_aa").chosen({
-            max_selected_options: 2,
-            width: '100%'
+        
+        $('.main__subject').each(function () {
+            $(this).chosen({
+                max_selected_options: $(this).data('maxlimit'),
+                width: '100%'
+            });
         });
-        $(".prev_subject_b").chosen({
-            max_selected_options: 5,
-            width: '100%'
+        $('.main__subject_single').each(function () {
+            $(this).chosen({
+                max_selected_options: $(this).data('maxlimit'),
+                width: '100%'
+            });
         });
         
         $('.prev_toc').on('change', function () {
@@ -1316,7 +1486,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 var arr = $(this).val();
                 if (arr) {
                     if (typeof arr !== 'undefined' && arr.length > 0 && arr.contains(subjectCode)) {
-                        alert('You have already selected this under main subject');
+                        bootbox.alert('You have already selected this under main subject');
                         $('#' + id).val('');
                         $('#' + id).trigger("chosen:updated");
                     }
@@ -1328,7 +1498,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 var arr = $(this).val();
                 if (arr) {
                     if (subjectCode == arr) {
-                        alert('You have already selected this under main subject');
+                        bootbox.alert('You have already selected this under main subject');
                         $('#' + id).val('');
                         $('#' + id).trigger("chosen:updated");
                     }
@@ -1408,10 +1578,17 @@ RegistrationController.CreateUpdate = (function ($) {
             var tocCount = 0;
             var subjectCount = 0;
             var subjectCountsingle = 0;
+            var isToc = $('#registrationform-is_toc').val();
+            var isIti = $('#iti-admission').data('itiadmission');
+            var tocLimit = board.toc_subjects_limit;
+            if(isIti){
+               tocLimit = 3;
+               eligibleForToc = true; 
+            }
             if (!eligibleForToc) {
                 $('.prev_toc').each(function () {
                     if ($(this).val() == 1) {
-                        alert('You are not eligible for Transfer of credit');
+                        bootbox.alert('You are not eligible for Transfer of credit');
                         return false;
                     }
                 });
@@ -1421,8 +1598,12 @@ RegistrationController.CreateUpdate = (function ($) {
                     tocCount += 1;
                 }
             });
-            if (isToc == 1 && tocCount > board.toc_subjects_limit) {
-                alert('You are eligible for ' + board.toc_subjects_limit + ' Transfer of credit');
+            if (isToc == 1 && tocCount > tocLimit) {
+                bootbox.alert('You are eligible for ' + tocLimit + ' Transfer of credit');
+                return false;
+            }
+            if (isToc == 1 && tocCount == 0) {
+                bootbox.alert('Please apply for atleast one TOC subject.');
                 return false;
             }
             var existName = false;
@@ -1432,7 +1613,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 if ($(this).val() == 1) {
                     if (!$('#registrationform-previous_subject' + index).val()) {
                         existName = true;
-                        alert('Please fill the TOC subject name');
+                        bootbox.alert('Please fill the TOC subject name');
                         return false;
                     }
                 }
@@ -1459,7 +1640,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 
                 var result = checkSubject(subjectCode);
                 if(result === true && $('#registrationform-previous_practical' + id.match(/\d+/)).val() == ''){
-                    alert('Please fill practical marks for ' + subjectName);
+                    bootbox.alert('Please fill practical marks for ' + subjectName);
                     isPractical = result;
                 }
                 if (isPractical) {
@@ -1483,21 +1664,21 @@ RegistrationController.CreateUpdate = (function ($) {
             });
 //            console.log(subjectCountsingle);
             if (subjectCountsingle + subjectCount + tocCount > 7) {
-                alert('You can apply in maximum of 7 subjects including TOC subjects');
+                bootbox.alert('You can apply in maximum of 7 subjects including TOC subjects');
                 return false;
             }
 //            console.log(subjectCount + tocCount);
             if (subjectCountsingle + subjectCount === 0) {
-                alert('You have to apply in atleast one subject');
+                bootbox.alert('You have to apply in atleast one subject');
                 return false;
             }
             
             if ((subjectCountsingle + subjectCount) > 4 && $('#part-admission').data('partadmission') == 1) {
-                alert('You can apply in maximum of 4 subjects in Part Admission');
+                bootbox.alert('You can apply in maximum of 4 subjects in Part Admission');
                 return false;
             }
             if (pilot && !$('#registrationform-ss_pilot').val()) {
-                alert('Please Select one pilot subject');
+                bootbox.alert('Please Select one pilot subject');
                 return false;
             }
         });
@@ -1734,16 +1915,21 @@ RegistrationController.CreateUpdate = (function ($) {
                 $('#registrationform-study_center_district').trigger('chosen:updated');
                 return false;
             }
+            var district = $('#registrationform-study_center_district').val();
             $.ajax({
                 url: 'get-district',
                 method: 'post',
                 data: {state: state},
                 success: function (data) {
                     $('select#registrationform-study_center_district').html(data);
+                    if(district){
+                        $('#registrationform-study_center_district').val(district);
+                    }
                     $('#registrationform-study_center_district').trigger('chosen:updated');
                 }
             });
         });
+        $('#registrationform-study_center_state').trigger('change');
         function getStudyCenter(options) {
             var district = $('#registrationform-study_center_district').val();
             if (!district) {
@@ -1851,16 +2037,17 @@ RegistrationController.CreateUpdate = (function ($) {
         });
         var ajaxSent = false;
         $('#submitStudyCenter').on('click', function (e) {
+            var totalAi = $("#ai-counter").data('totalaicount');
             $.ajax({
                 url: 'check-study-center-status',
                 method: 'post',
-                data: {},
+                data: {totalAi: totalAi, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     if (data.status == 1) {
                         ajaxSent = true;
                         $('#StudyCenterForm').submit();
                     } else {
-                        alert('You have to select atleast one preference !!');
+                        bootbox.alert(data.message);
                     }
                 }
             });
@@ -1872,15 +2059,33 @@ RegistrationController.CreateUpdate = (function ($) {
         $(".is__review-section__payment-mode input[name='paymentMethod']").click(function(){
             if($('input:radio[name=paymentMethod]:checked').val() == "CSC"){
                 $('#ReviewDetailForm').attr('action', '/payment/csc-connect');
+                $('.info-csc-wallet').removeClass('hide');
             }
             else {
                 $('#ReviewDetailForm').attr('action', '/payment/payu-payment');
+                $('.info-csc-wallet').addClass('hide');
+            }
+        });
+    };
+    function updateOnDemandFormUrl() {
+        $('#selectDatePaymentMethod').on('click', ".is__review-section__payment-mode input[name='paymentMethod']", function () {
+            
+            var querystring = window.location.search;
+            if($('input:radio[name=paymentMethod]:checked').val() == "CSC"){
+                $('#ExamCenterForm').attr('action', '/payment/csc-connect'+querystring);
+                $('.info-csc-wallet').removeClass('hide');
+            }
+            else {
+                $('#ExamCenterForm').attr('action', '/payment/payu-re-appear-payment'+querystring);
+                $('.info-csc-wallet').addClass('hide');
             }
         });
     };
     return {
         init: function () {
             attachEvents();
+            RegistrationController.changeDetails();
+            RegistrationController.getGuidlines();
         }
     };
 }(jQuery));

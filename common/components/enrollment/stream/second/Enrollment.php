@@ -91,13 +91,12 @@ class Enrollment
         $five = substr($enrollment, -5);
         if ($five < 50001) {
             $number = $this->findEmptyNumber($studentModel, 1, 50000);
-            if (!$number) {
+            if (!empty($number)) {
                 $enrollment = $buildStr . '' . $number;
             }
         }
-        
+
         $enrollment = $this->getUniqueEnrollment($studentModel, $enrollment);
-        
         //check enrollment length
         if (strlen($enrollment) < 12 || strlen($enrollment) > 12) {
             throw new AppException('Oops! Server raise error while creating enrollment.');
@@ -184,9 +183,9 @@ class Enrollment
     
     private function buildEnrollment($studentModel, $prefixStr)
     {
-        $params = [
+       $params = [
             'selectCols' => [
-                new \yii\db\Expression("CONCAT('$prefixStr', LPAD(MAX(IFNULL(SUBSTR(enrollment_no, 8, 5),0))+1, 5, 0) ) AS enrollment")
+                new \yii\db\Expression("CONCAT('$prefixStr', LPAD(IFNULL(SUBSTR(MAX(enrollment_no), 8, 5),0)+1, 5, 0) ) AS enrollment")
             ],
             'courseCode' => $studentModel->course_code,
             'regionalCode' => $studentModel->regional_code,

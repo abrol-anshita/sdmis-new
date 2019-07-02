@@ -45,4 +45,59 @@ class AccountController extends \backend\controllers\AdminController
                     'accounts' => $dataProvider]);
     }
 
+    public function actionRegistration()
+    {
+        
+        $model = new \common\models\report\RegistrationSearchForm;
+        $dataProvider = $model->search(Yii::$app->request->queryParams);
+
+        return $this->render('registration', [
+                    'model' => $model,
+                    'reports' => $dataProvider]);
+    }
+
+    public function actionExamFee()
+    {
+        
+        $model = new \common\models\report\ExamFeeSearchForm;
+        $dataProvider = $model->search(Yii::$app->request->queryParams);
+
+        return $this->render('exam-fee', [
+                    'model' => $model,
+                    'reports' => $dataProvider]);
+    }
+
+    public function actionEservice()
+    {
+        
+        $model = new \common\models\report\EserviceSearchForm;
+        $dataProvider = $model->search(Yii::$app->request->queryParams);
+
+        return $this->render('eservice', [
+                    'model' => $model,
+                    'reports' => $dataProvider]);
+    }
+
+    public function actionRecheck()
+    {
+        $model = new \common\models\report\RecheckSearchForm;
+        $dataProvider = $model->search(Yii::$app->request->queryParams);
+
+        return $this->render('recheck', [
+                    'model' => $model,
+                    'reports' => $dataProvider]);
+        
+    }
+    
+    public function actionTmaFee()
+    {
+        $model = new \common\models\report\TmaFeeSearchForm;
+        $dataProvider = $model->search(Yii::$app->request->queryParams);
+
+        return $this->render('tma-fee', [
+                    'model' => $model,
+                    'reports' => $dataProvider]);
+        
+    }
+
 }

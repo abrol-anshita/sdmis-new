@@ -16,11 +16,26 @@ use backend\controllers\AdminController;
 class StudyCenterController extends AdminController
 {
 
+    protected $regionalCode = NULL;
+    public function beforeAction($action)
+    {
+        if (Yii::$app->user->hasMakerRole()){
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+
+            $this->regionalCode = $userConnectionModel['regional_code'];
+        }
+       
+        return parent::beforeAction($action);
+    }
+    
     public function actionIndex()
     {
         $searchModel = new \common\models\StudyCenterSearch;
+        $searchModel->regional_center_code = $this->regionalCode;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
-       
         return $this->render('index', [
                     'searchModel' => $searchModel,
                     'dataProvider' => $dataProvider,
@@ -33,6 +48,9 @@ class StudyCenterController extends AdminController
      */
     public function actionImport()
     {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasStudyCenterAccrediationRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         ini_set("memory_limit", "-1");
         set_time_limit(0);
         $results = [];
@@ -51,6 +69,9 @@ class StudyCenterController extends AdminController
 
     public function actionSave($guid = NULL)
     {
+        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasStudyCenterAccrediationRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
         if ($guid !== NULL) {
             $model = $this->findByModel($guid);
             $model->modified_by = Yii::$app->user->id;
@@ -59,13 +80,16 @@ class StudyCenterController extends AdminController
             $model = new StudyCenter;
             $model->created_by = Yii::$app->user->id;
             $model->modified_by = Yii::$app->user->id;
+           
         }
 
         if (Yii::$app->request->isPost) {
+            $model->school = $model->name;
             $postData = Yii::$app->request->post();
             if ($model->load($postData) && $model->validate()) {
                 $model->command_id = empty($model->command_id) ? 0 : $model->command_id;
                 $model->is_disabled = empty($model->is_disabled) ? 0 : $model->is_disabled;
+                $model->study_center_type = empty($model->study_center_type) ? 0 : $model->study_center_type;
                 if($model->save()){
                     $this->setSuccessMessage('Study center saved successfully.');
                     return $this->redirect(\yii\helpers\Url::toRoute(['study-center/index']));
@@ -143,7 +167,7 @@ class StudyCenterController extends AdminController
         $params = [
             'resultCount' => 'all'
         ];
-        $courses = \common\models\Course::getCourseDropdown();
+        $courses = \common\models\Course::getAllCourseDropdown();
         if (!empty($studyCenterId)) {
             $selectedCourses = \common\models\StudyCenterCourse::findByStudyCenterId($studyCenterId, $params);
             if(!empty($selectedCourses)){
@@ -160,5 +184,291 @@ class StudyCenterController extends AdminController
             }
         }
     }
+    
+    public function actionDelete($guid)
+    {
+//        if (!Yii::$app->user->hasModulePermission(Permission::STUDY_CENTER)) {
+//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+//        }
+        
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasStudyCenterAccrediationRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
+        $model = StudyCenter::findByGuid($guid, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
 
+        if ($model === NULL) {
+            throw new  \components\exceptions\AppException("Invalid Study Center!");
+        }
+         
+        $result1 = \common\models\StudyCenterSeat::checkStudyCenterDeleteEligibility($model->id, \common\models\Stream::STREAM_1CODE);
+        $result2 = \common\models\StudyCenterSeat::checkStudyCenterDeleteEligibility($model->id, \common\models\Stream::STREAM_2CODE);
+            
+        if($result1 && $result2){
+            try {
+              $model->is_deleted = ModelCache::IS_DELETED_YES;
+              $model->modified_by = Yii::$app->user->id;
+              $model->save(TRUE, ['is_deleted', 'modified_by']);
+              $this->setSuccessMessage('Study Center deleted successfully.');
+              return $this->redirect(\yii\helpers\Url::toRoute(['study-center/index']));
+            }
+            catch (\Exception $ex) {
+                throw new  \components\exceptions\AppException($ex->getMessage());
+            }  
+        }else{
+            $this->setSuccessMessage("Study Center can't be deleted due to associated data.");
+            return $this->redirect(\yii\helpers\Url::toRoute(['study-center/index']));
+        }
+    }
+    
+    public function actionStatus()
+    {
+//        if (!Yii::$app->user->hasModulePermission(Permission::STUDY_CENTER)) {
+//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+//        }
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasStudyCenterAccrediationRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $guid = Yii::$app->request->post('guid');
+        if (empty($guid)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        $comments = Yii::$app->request->post('message');
+        if (empty($comments)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        
+        $status = Yii::$app->request->post('sc_status');
+        try {
+           
+            $model = StudyCenter::findByGuid($guid, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if ($model === NULL) {
+                throw new  \components\exceptions\AppException("Invalid Study Center!");
+            }
+            $result1 = \common\models\StudyCenterSeat::changeStatus($model->id, \common\models\Stream::STREAM_1CODE, $model->is_active, $status);
+            $result2 = \common\models\StudyCenterSeat::changeStatus($model->id, \common\models\Stream::STREAM_2CODE, $model->is_active, $status);
+            
+            if($result1 && $result2){
+                //$status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
+                $model->is_active = $status;
+                $model->save(TRUE, ['is_active']);
+                $log = new \common\models\StudyCenterLog;
+                $log->comments = $comments;
+                $log->status = $status;
+                $log->study_center_id = $model->id;
+                $log->created_by = Yii::$app->user->id;
+                $log->save();
+                return \components\Helper::outputJsonResponse(['success' => 1]);
+            }
+            
+            if(!$result1){
+                 return \components\Helper::outputJsonResponse(['success' => 0]);
+            }
+
+            return \components\Helper::outputJsonResponse(['success' => 0]);
+        }
+        catch (\Exception $ex) {
+            throw new  \components\exceptions\AppException("Invalid request.");
+        }
+    }
+
+    
+    public function actionFutureStatus()
+    {
+//        if (!Yii::$app->user->hasModulePermission(Permission::STUDY_CENTER)) {
+//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+//        }
+        
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasStudyCenterAccrediationRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
+        $guid = Yii::$app->request->post('guid');
+        if (empty($guid)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        try {
+            $model = StudyCenter::findByGuid($guid, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if ($model === NULL) {
+                throw new  \components\exceptions\AppException("Invalid Study Center!");
+            }
+            $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
+            $activeBlock = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
+            $activeAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
+            $studyCenter['streamCode'] = \common\models\Stream::STREAM_1CODE;
+            $studyCenter['studyCenterId'] = $model->id;
+            $studyCenter['activeBlock'] = $activeBlock;
+            $studyCenter['activeAcademicYear'] = $activeAcademicYear;
+            $studyCenter['status'] = $status;
+            $result1 = \common\models\StudyCenterSeat::changeAllStatus($studyCenter, false);
+            
+            $activeBlock = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_2CODE);
+            $studyCenter['streamCode'] = \common\models\Stream::STREAM_2CODE;
+            $studyCenter['activeBlock'] = $activeBlock;
+            $result2 = \common\models\StudyCenterSeat::changeAllStatus($studyCenter, false);
+            
+            $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
+            $model->is_active = $status;
+            $model->save(TRUE, ['is_active']);
+            return \components\Helper::outputJsonResponse(['success' => 1]);
+            
+        }
+        catch (\Exception $ex) {
+            throw new  \components\exceptions\AppException("Invalid request.");
+        }
+    }
+    
+    public function actionShiftStudents($studyCenter = null){
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasStudyCenterAccrediationRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $searchModel = new \common\models\search\StudyCenterShiftSearch;
+        if(isset($studyCenter) && !empty($studyCenter)){
+            $model = StudyCenter::findByGuid($studyCenter, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            $searchModel->study_center_id = $model->id;
+        }
+                
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        return $this->render('shift_students', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+        ]);
+    }
+    
+    public function actionUpdateStudyCenter(){
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasStudyCenterAccrediationRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['students']) || empty($postParams['students'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        if (!isset($postParams['newStudyCenter']) || empty($postParams['newStudyCenter'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        
+        if (!isset($postParams['oldStudyCenter']) || empty($postParams['oldStudyCenter'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        $studyCenterModel = \common\models\StudyCenter::findById($postParams['newStudyCenter']);
+        $messages = [];
+        foreach ($postParams['students'] as $studentId) {
+            
+            $studentModel =  \common\models\Student::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+            if ($studentModel == NULL) {
+                $messages[] = "Student ID -$studentId doesn't exist.";
+                continue;
+            }
+            
+            if($studentModel->study_center_id != $postParams['oldStudyCenter']){
+                $messages[] = "Student ID -$studentId old study center mismatch";
+                continue;
+            }
+            
+            $transaction = \Yii::$app->db->beginTransaction();
+            try {
+                $streamCode = $studentModel->stream_code;
+                $blockCode = $studentModel->block_code;
+                $academicYear = $studentModel->academic_year_code;
+                
+                $studentModel->regional_code = $studyCenterModel['regional_center_code'];
+                $studentModel->study_center_id = $postParams['newStudyCenter'];
+                $studentModel->save();
+                
+                if($streamCode == \common\models\Stream::STREAM_1CODE){
+                   //Update Old Study Center
+                    \common\models\StudyCenterSeat::updateAll([
+                        'seats_consumed' => new \yii\db\Expression('seats_consumed-1'),
+                            ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode AND academic_year_code =:academicYear', [
+                        ':studyCenterId' => $postParams['oldStudyCenter'],
+                        ':streamCode' => $streamCode,
+                        ':blockCode' => $blockCode,
+                        ':academicYear' => $academicYear
+                    ]);
+
+                     // Update New Study Center
+                     \common\models\StudyCenterSeat::updateAll([
+                        'seats_consumed' => new \yii\db\Expression('seats_consumed+1'),
+                        'preference1' => new \yii\db\Expression('preference1-1')
+                            ], 'study_center_id = :studyCenterId AND stream_code =:streamCode AND block_code =:blockCode AND academic_year_code =:academicYear', [
+                        ':studyCenterId' => $postParams['newStudyCenter'],
+                        ':streamCode' => $streamCode,
+                        ':blockCode' => $blockCode,
+                        ':academicYear' => $academicYear
+                    ]); 
+                }
+                $transaction->commit();
+            }
+            catch (\Exception $ex) {
+                $transaction->rollBack();
+                $messages[] = "Student :- $studentModel->name raised error:-" . $ex->getMessage();
+                continue;
+            } 
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1, 'failedMessages' => $messages]);
+    }
+    
+    public function actionStatusActivity($guid)
+    {
+        $model = StudyCenter::findByGuid($guid);
+        $searchModel = new \common\models\search\StudyCenterStatusActivitySearch;
+        $searchModel->study_center_id = $model['id'];
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        return $this->render('status_log', [
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider
+        ]);
+    }
+    
+    public function actionChangePassword($guid)
+    {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasMakerRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
+        $studyCenter = $this->findByModel($guid);
+        if (empty($studyCenter)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        
+        $userConnectionModel = \common\models\UserConnection::findByStudyCenterId($studyCenter->id, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        if (empty($userConnectionModel)) {
+             throw new \components\exceptions\AppException("Oops! You trying to access user model doesn't exist.");
+        }
+        
+        $userModel = \common\models\User::findById( $userConnectionModel->user_id, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        if ($userModel === NULL) {
+            throw new \components\exceptions\AppException("Oops! You trying to access user model doesn't exist.");
+        }
+        
+        $model = new \backend\models\StudyCenterChangePassword();
+        if (Yii::$app->request->isPost) {
+            $model->load(Yii::$app->request->post());
+            if ($model->validate()) {
+                $userModel->setPassword($model->new_password);
+                if($userModel->save()){
+                    Yii::$app->session->setFlash('success', 'Password has been changed successfully.');
+                }else{
+                    Yii::$app->session->setFlash('error', \yii\helpers\Html::errorSummary($model, ['header' => '']));
+                }
+              
+                return $this->redirect(['index']);
+            }
+        }
+        return $this->render('change_password', [
+                    'model' => $model,
+                    'guid' => $guid
+        ]);
+    }
 }

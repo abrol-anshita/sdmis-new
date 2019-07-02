@@ -16,7 +16,10 @@ class EmailComponent extends \yii\base\Component
     private $fromName = 'NIOS TEAM';
     private $fromEmail = 'admin@nios.ac.in';
     private $apiKey = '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';
-    private $staticPath = 'http://sdmis.nios.ac.in/static';
+    private $staticPath = 'https://sdmis.nios.ac.in/static';
+    
+    const EMAIL_SENDGRID_API = 'sendGrid';
+    const EMAIL_AWS_SES_API = 'awsSes';
 
     public function sendWelcomeStudentEmail($studentId, $password)
     {
@@ -319,6 +322,10 @@ class EmailComponent extends \yii\base\Component
         if ($model === FALSE) {
             return FALSE;
         }
+        
+        if($model['status'] != \common\models\Transaction::TYPE_STATUS_PAID){
+            return FALSE;
+        }
 
         $studentModel = $this->findStudentModel($model['student_id']);
         if ($studentModel === FALSE) {
@@ -403,7 +410,7 @@ class EmailComponent extends \yii\base\Component
         return $notificationModel;
     }
 
-    private function _buildTemplate($params = [])
+    public function _buildTemplate($params = [])
     {
         $pattern = '{{%s}}';
         foreach ($params as $key => $val) {
@@ -412,19 +419,49 @@ class EmailComponent extends \yii\base\Component
         return strtr($params['content'], $varMap);
     }
 
-    private function __sendEmail($emailParams)
+    public function __sendEmail($emailParams)
     {
         try {
             $emailParams['fromName'] = $this->fromName;
             $emailParams['fromEmail'] = $this->fromEmail;
-            $this->_sendGridEmail($emailParams);
+            if (Yii::$app->params['enabled.email.api'] == self::EMAIL_AWS_SES_API) {
+                $this->_sendSesEmail($emailParams);
+            }
+            else {
+                $this->_sendGridEmail($emailParams);
+            }
         }
         catch (\Exception $ex) {
-            \Yii::error('Send Grid Email Error : ' . $ex->getMessage());
+            \Yii::error('Email Client Error : ' . $ex->getMessage());
             return FALSE;
         }
 
         return TRUE;
+    }
+
+    public function _sendSesEmail($params)
+    {
+        try {
+            $this->initConfig();
+            $emailAQ = Yii::$app->mailer->compose()
+                    ->setFrom([$params['fromEmail'] => $params['fromName']])
+                    ->setTo($params['toEmail'])
+                    ->setHtmlBody($params['template'])
+                    ->setSubject($params['subject']);
+
+            if (isset($params['cc']) && !empty($params['cc'])) {
+                $emailAQ->setCc($params['cc']);
+            }
+            if (isset($params['bccEmail']) && !empty($params['bccEmail'])) {
+                $emailAQ->setBcc($params['bccEmail']);
+            }
+            
+            return $emailAQ->send();
+        }
+        catch (\Exception $ex) {
+           \Yii::error($ex->getMessage());
+        }
+        return false;
     }
 
     private function _sendGridEmail($params)
@@ -654,6 +691,154 @@ class EmailComponent extends \yii\base\Component
             'toEmail' => $studentModel->email,
             'template' => $this->_buildTemplate($templateParams),
             'subject' => $messageLogModel['subject'],
+            'bccEmail' => $templateModel['bcc_email']
+        ];
+
+        return $this->__sendEmail($emailParams);
+    }
+    
+    private function initConfig()
+    {
+        if(isset(Yii::$app->params['applicationEnv']) &&  Yii::$app->params['applicationEnv'] !== 'PROD') {
+            return false;
+        }
+
+        \Yii::$app->set('mailer', [
+            'class' => 'yii\swiftmailer\Mailer',
+            'viewPath' => '@common/mail',
+            'useFileTransport' => false,
+            'transport' => [
+                'class' => 'Swift_SmtpTransport',
+                'host' => 'email-smtp.us-east-1.amazonaws.com', // amazon smtp host 
+                'username' => 'AKIAJ4AP5I7TI5DZGUKQ', // ses user username
+                'password' => 'BI25Lkb7+hYyCHY3F+TUgV9a5qJj7tLEMthX+ie7Dw30', // ses user password
+                'port' => '587',
+                'encryption' => 'tls',
+            ]
+        ]);
+    }
+    
+    
+    public function sendTocApprovalEmail($email, $name, $message)
+    {
+        $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
+                    'service' => MessageTemplate::SERVICE_GENERAL_TEMPLATE
+        ]);
+
+        if (empty($templateModel)) {
+            return false;
+        }
+        
+        $templateParams = [
+            'name' => $name,
+            'staticPath' => $this->staticPath,
+            'emailBody' => $message,
+            'content' => $templateModel['template']
+        ];
+        
+        $emailParams = [
+            'toName' => $name,
+            'toEmail' => $email,
+            'template' => $this->_buildTemplate($templateParams),
+            'subject' => 'Add TOC Approved',
+            'bccEmail' => $templateModel['bcc_email']
+        ];
+        
+        return $this->__sendEmail($emailParams);
+    }
+    
+    /**
+     * AI-Registration
+     * @param type $centerRegistrationId
+     * @param type $password
+     * @return boolean
+     */
+    public function sendAiRegistrationSuccessEmail($centerRegistrationId)
+    {
+        $centerRegistrationModel = $this->findCenterRegistrationModel($centerRegistrationId);
+        if ($centerRegistrationModel === FALSE) {
+            return FALSE;
+        }
+        
+        $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
+                    'service' => \common\models\MessageTemplate::SERVICE_LOGIN_DETAIL
+        ]);
+        
+        if ($templateModel === FALSE) {
+            return FALSE;
+        }
+        
+        $templateParams = [
+            'name' => $centerRegistrationModel->principal_name,
+            'username' => $centerRegistrationModel->email,
+            'password' => $centerRegistrationModel->mobile_no,
+            'staticPath' => Yii::$app->params['staticHttpPath'],
+            'siteUrl' => \yii\helpers\Url::base(TRUE),
+            'content' => $templateModel['template']
+        ];
+        $emailParams = [
+            'fromName' => 'NIOS TEAM',
+            'fromEmail' => 'admin@nios.ac.in',
+            'toName' => $centerRegistrationModel->principal_name,
+            'toEmail' => $centerRegistrationModel->email,
+            'template' => !empty($templateModel['template']) ? Yii::$app->template->GenerateTemplate($templateParams) : Yii::$app->template->LoginDetailsMail($centerRegistrationModel->principal_name, $centerRegistrationModel->email, $centerRegistrationModel->mobile_no),
+            'subject' => 'Login Details'
+        ];
+        return $this->__sendEmail($emailParams);
+    }
+    
+    /**
+     * get modal
+     * @param type $centerRegistrationId
+     * @return boolean
+     */
+    private function findCenterRegistrationModel($centerRegistrationId)
+    {
+        if (empty($centerRegistrationId)) {
+            return FALSE;
+        }
+
+        $centerRegistrationModel = \common\models\CenterRegistration::findById($centerRegistrationId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        if ($centerRegistrationModel == NULL) {
+            return FALSE;
+        }
+
+        return $centerRegistrationModel;
+    }
+    
+    /**
+     * centerRegistrationResetPasswordEmail
+     * @param type $centerRegistrationId
+     * @return boolean
+     */
+    public function centerRegistrationResetPasswordEmail($centerRegistrationId)
+    {
+        $centerRegistrationModel = $this->findCenterRegistrationModel($centerRegistrationId);
+        if ($centerRegistrationModel === FALSE) {
+            return FALSE;
+        }
+
+        $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
+                    'service' => MessageTemplate::SERVICE_RESET_PASSWORD
+        ]);
+
+        if ($templateModel === NULL) {
+            return FALSE;
+        }
+
+        $resetPasswordLink = Yii::$app->urlManager->createAbsoluteUrl(['/auth/reset-password', 'token' => $centerRegistrationModel->password_reset_token]);
+        $templateParams = [
+            'name' => $centerRegistrationModel->principal_name,
+            'staticPath' => $this->staticPath,
+            'content' => $templateModel['template'],
+            'resetLink' => $resetPasswordLink
+        ];
+
+        $emailParams = [
+            'toName' => $centerRegistrationModel->principal_name,
+            'toEmail' => $centerRegistrationModel->email,
+            'template' => $this->_buildTemplate($templateParams),
+            'subject' => $templateModel['title'],
             'bccEmail' => $templateModel['bcc_email']
         ];
 

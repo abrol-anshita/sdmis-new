@@ -4,7 +4,7 @@ use yii\bootstrap\ActiveForm;
 use common\models\Student;
 
 
-$this->title =  'Registration for March-April 2019 Examination';
+$this->title =  'Registration for Eservices';
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -25,12 +25,12 @@ $form = ActiveForm::begin([
                         <div class="inner__wrapper static__inner">
                             <div class="row">
                                 <div class="col-12">
-                                    <div class="inner__wrapper__head text-center"><?= !empty($receipt) ? 'Download Receipt' : 'Registration'?> for March-April 2019 Examination</div>
+                                    <div class="inner__wrapper__head text-center">Registration for E-Services</div>
                                     <?= $this->render('/layouts/partials/flash-message.php') ?>
                                     <div class="inner__wrapper__main">
                                         <div class="login__content is__form mt-5 mb-5">
 
-                                            <h3 class="login__content-form-title">Enter Your 12 digit Enrolment No.</h3> 
+                                            <h3 class="login__content-form-title">Enter Your Enrollment No.</h3> 
                                             <?=
                                                     $form->field($model, 'enrolment_no', [
                                                         'template' => "{label}\n {input}\n {hint}\n{error}",

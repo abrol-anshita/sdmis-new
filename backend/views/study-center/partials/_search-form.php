@@ -17,6 +17,17 @@ $form = \yii\bootstrap\ActiveForm::begin([
         <li>
 
             <?=
+                $form->field($model, 'category', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(common\models\StudyCenter::getStudyCenterCategories(), ['class' => 'chzn-select', 'prompt' => 'Select Category']
+                )->label(false)
+            ?>
+
+        </li>
+        <li>
+
+            <?=
                     $form->field($model, 'country_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
@@ -47,6 +58,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
             ?>
 
         </li>
+         <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) : ?>
         <li>
 
             <?=
@@ -58,6 +70,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
             ?>
 
         </li>
+        <?php endif; ?>
         <li>
 
             <?=
@@ -72,10 +85,10 @@ $form = \yii\bootstrap\ActiveForm::begin([
         <li>
 
             <?=
-                $form->field($model, 'jail', [
+                $form->field($model, 'study_center_type', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
-                ->dropDownList(['Y' => 'Yes', 'N' => 'No'], ['class' => 'chzn-select', 'prompt' => 'Select Jail']
+                ->dropDownList(common\models\StudyCenter::getStudyCenterType(), ['class' => 'chzn-select', 'prompt' => 'Select Study Center Type']
                 )->label(false)
             ?>
 
@@ -86,7 +99,18 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 $form->field($model, 'is_science', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
-                ->dropDownList(['Y' => 'Yes', 'N' => 'No'], ['class' => 'chzn-select', 'prompt' => 'Select Science']
+                ->dropDownList(['1' => 'Yes', '0' => 'No'], ['class' => 'chzn-select', 'prompt' => 'Select Science']
+                )->label(false)
+            ?>
+
+        </li>
+        <li>
+
+            <?=
+                $form->field($model, 'status', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(common\models\StudyCenter::getStatusDropDown(), ['class' => 'chzn-select', 'prompt' => 'Select Status']
                 )->label(false)
             ?>
 

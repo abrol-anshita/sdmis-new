@@ -32,16 +32,16 @@ $this->title = 'Fee';
                                                         </tr>
                                                         <tr>
                                                             <td>(i) for 5 subjects</td>
-                                                            <td>Rs.1485</td>
-                                                            <td>Rs.1210</td>
-                                                            <td>Rs.990</td>
-                                                            <td>Rs. 150/- per subject</td>
+                                                            <td>Rs.1800</td>
+                                                            <td>Rs.1450</td>
+                                                            <td>Rs.1200</td>
+                                                            <td>Rs. 180/- per subject</td>
                                                         </tr>
                                                         <tr>
                                                             <td>(ii) for an additional Subject</td>
-                                                            <td>Rs.600</td>
-                                                            <td>Rs.600</td>
-                                                            <td>Rs.600</td>
+                                                            <td>Rs.720</td>
+                                                            <td>Rs.720</td>
+                                                            <td>Rs.720</td>
                                                             <td>-</td>
                                                         </tr>
                                                         <tr>
@@ -49,16 +49,16 @@ $this->title = 'Fee';
                                                         </tr>
                                                         <tr>
                                                             <td>(i) for 5 subjects</td>
-                                                            <td>Rs. 1650</td>
-                                                            <td>Rs. 1375</td>
-                                                            <td>Rs.1075</td>
-                                                            <td>Rs. 150/- per subject</td>
+                                                            <td>Rs.2000</td>
+                                                            <td>Rs.1650</td>
+                                                            <td>Rs.1300</td>
+                                                            <td>Rs.180/- per subject</td>
                                                         </tr>
                                                         <tr>
                                                             <td>(ii) for an additional Subject </td>
-                                                            <td>Rs.600</td>
-                                                            <td>Rs.600</td>
-                                                            <td>Rs.600</td>
+                                                            <td>Rs.720</td>
+                                                            <td>Rs.720</td>
+                                                            <td>Rs.720</td>
                                                             <td>-</td>
                                                         </tr>
                                                     </tbody>
@@ -132,24 +132,24 @@ $this->title = 'Fee';
                                                     <tbody>
                                                         <tr>
                                                             <td>Secondary/Sr.Secondary (under Stream 2)Online admission</td>
-                                                            <td>Rs.400 per subject</td>
+                                                            <td>Rs.480 per subject</td>
                                                             <td>Rs. 250/- per subject for Theory, Additional Rs. 120/-for Practical per subject</td>
-                                                            <td>Rs. 150/- per subject</td>
-                                                            <td>Rs. 600/- per Subject</td>
+                                                            <td>Rs. 180/- per subject</td>
+                                                            <td>Rs. 720/- per Subject</td>
                                                         </tr>
                                                         <tr>
                                                             <td>Secondary (under Stream 3) Online admission</td>
-                                                            <td>Rs.400 per subject</td>
+                                                            <td>Rs.480 per subject</td>
                                                             <td>Rs. 500/- per subject for Theory, Additional Rs. 200/-for Practical per subject</td>
-                                                            <td>Rs. 150/- per subject</td>
-                                                            <td>Rs. 600/- per Subject</td>
+                                                            <td>Rs. 200/- per subject</td>
+                                                            <td>Rs. 720/- per Subject</td>
                                                         </tr>
                                                         <tr>
                                                             <td>Sr. Secondary (under Stream 4) Online admission</td>
-                                                            <td>Rs.400 per subject</td>
+                                                            <td>Rs.480 per subject</td>
                                                             <td>Rs. 500/- per subject for Theory, Additional Rs. 200/-for Practical per subject</td>
-                                                            <td>Rs. 150/- per subject</td>
-                                                            <td>Rs. 600/- per Subject</td>
+                                                            <td>Rs. 200/- per subject</td>
+                                                            <td>Rs. 720/- per Subject</td>
                                                         </tr>
                                                     </tbody>
                                                 </table>

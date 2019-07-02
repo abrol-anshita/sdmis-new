@@ -14,6 +14,7 @@ use Yii;
  * @property int $stream_code
  * @property int $block_code
  * @property int $course_code
+ * @property int $trade_id
  * @property int $regional_code
  * @property int $study_center_id
  * @property string $identity_type
@@ -74,6 +75,7 @@ use Yii;
  * @property int $persuing_pilot_licence
  * @property string $application_for
  * @property int $is_toc
+ * @property int $previous_qualification_status
  * @property int $previous_board
  * @property string $previous_year_of_passing
  * @property string $previous_roll_number
@@ -132,6 +134,10 @@ use Yii;
  * @property int $is_self_certificate
  * @property int $is_jail
  * @property int $is_exam_fee
+ * @property int $is_special_category
+ * @property int $parent_child_id
+ * @property string $alternate_email
+ * @property string $alternate_mobile
  *
  * @property ExamOnDemand[] $examOnDemands
  * @property Notification[] $notifications
@@ -162,6 +168,8 @@ use Yii;
  * @property ListType $motherTongue
  * @property ListType $nationality
  * @property ListType $orphan
+ * @property Student $parentChild
+ * @property Student[] $students
  * @property Board $previousBoard
  * @property ListType $previousQualification
  * @property Regional $regionalCode
@@ -179,6 +187,7 @@ use Yii;
  * @property ListType $employment
  * @property StudentActivity[] $studentActivities
  * @property StudentDocument[] $studentDocuments
+ * @property StudentDocumentArchive[] $studentDocumentArchives
  * @property StudentEservice[] $studentEservices
  * @property StudentEservice[] $studentEservices0
  * @property StudentEservice[] $studentEservices1
@@ -186,8 +195,11 @@ use Yii;
  * @property Subject[] $subjectCodes
  * @property StudentFee[] $studentFees
  * @property StudentPreviousSubject[] $studentPreviousSubjects
+ * @property StudentRecheckSubject[] $studentRecheckSubjects
+ * @property Subject[] $subjectCodes0
  * @property StudentStudyCenter[] $studentStudyCenters
  * @property StudentSubject[] $studentSubjects
+ * @property Subject[] $subjectCodes1
  * @property Transaction[] $transactions
  */
 class Student extends \yii\db\ActiveRecord
@@ -206,7 +218,7 @@ class Student extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['academic_year_code', 'stream_code', 'block_code', 'course_code', 'regional_code', 'study_center_id', 'existing_learner', 'country_code', 'state_code', 'district_code', 'medium_code', 'cros_country_code', 'cros_state_code', 'cros_district_code', 'cros_pincode', 'same_as_permanent_address', 'social_class_id', 'is_exserviceman', 'disability_id', 'disadvantage_group_id', 'orphan_id', 'mother_tongue_id', 'nationality_id', 'religion_id', 'previous_qualification_id', 'part_admission', 'father_educational_qualification_id', 'mother_educational_qualification_id', 'residence_place_id', 'geographical_area_id', 'employment_id', 'extra_curricular_id', 'annual_family_income_id', 'economically_backward_class_id', 'persuing_pilot_licence', 'is_toc', 'previous_board', 'x_board', 'is_enrolled_in_science', 'is_email_verified', 'is_mobile_verified', 'exam_center', 'exam_center_country', 'exam_center_state', 'exam_center_district', 'study_center_country', 'study_center_state', 'study_center_district', 'is_books_sent', 'form_step', 'transaction_id', 'application_status', 'pay_status', 'is_nepia', 'command_id', 'is_army_ward', 'is_active', 'is_deleted', 'is_ftl', 'is_processed', 'beanstalk_job_id', 'is_result', 'verified_by', 'rejected_by', 'approved_by', 'verified_on', 'rejected_on', 'approved_on', 'modified_by', 'created_by', 'modified_on', 'created_on', 'test_district', 'district', 'is_self_certificate', 'is_jail', 'is_exam_fee'], 'integer'],
+            [['academic_year_code', 'stream_code', 'block_code', 'course_code', 'trade_id', 'regional_code', 'study_center_id', 'existing_learner', 'country_code', 'state_code', 'district_code', 'medium_code', 'cros_country_code', 'cros_state_code', 'cros_district_code', 'cros_pincode', 'same_as_permanent_address', 'social_class_id', 'is_exserviceman', 'disability_id', 'disadvantage_group_id', 'orphan_id', 'mother_tongue_id', 'nationality_id', 'religion_id', 'previous_qualification_id', 'part_admission', 'father_educational_qualification_id', 'mother_educational_qualification_id', 'residence_place_id', 'geographical_area_id', 'employment_id', 'extra_curricular_id', 'annual_family_income_id', 'economically_backward_class_id', 'persuing_pilot_licence', 'is_toc', 'previous_qualification_status', 'previous_board', 'x_board', 'is_enrolled_in_science', 'is_email_verified', 'is_mobile_verified', 'exam_center', 'exam_center_country', 'exam_center_state', 'exam_center_district', 'study_center_country', 'study_center_state', 'study_center_district', 'is_books_sent', 'form_step', 'transaction_id', 'application_status', 'pay_status', 'is_nepia', 'command_id', 'is_army_ward', 'is_active', 'is_deleted', 'is_ftl', 'is_processed', 'beanstalk_job_id', 'is_result', 'verified_by', 'rejected_by', 'approved_by', 'verified_on', 'rejected_on', 'approved_on', 'modified_by', 'created_by', 'modified_on', 'created_on', 'test_district', 'district', 'is_self_certificate', 'is_jail', 'is_exam_fee', 'is_special_category', 'parent_child_id', 'alternate_mobile'], 'integer'],
             [['stream_code', 'course_code', 'name', 'father_name', 'mother_name', 'date_of_birth', 'gender', 'mobile_no'], 'required'],
             [['date_of_birth', 'publisher_download_date', 'registration_date'], 'safe'],
             [['gender', 'publishers_comments'], 'string'],
@@ -214,7 +226,7 @@ class Student extends \yii\db\ActiveRecord
             [['reference_no', 'test_enrollment_no', 'enrollment'], 'string', 'max' => 12],
             [['identity_type', 'identity_no', 'enrollment_no', 'dispatch_date'], 'string', 'max' => 50],
             [['auth_key'], 'string', 'max' => 32],
-            [['api_auth_token', 'password_hash', 'password_reset_token', 'name', 'father_name', 'mother_name', 'email', 'house_number', 'street', 'village', 'pincode', 'cros_house_number', 'cros_street', 'cros_village', 'guardian_name', 'other_docname'], 'string', 'max' => 255],
+            [['api_auth_token', 'password_hash', 'password_reset_token', 'name', 'father_name', 'mother_name', 'email', 'house_number', 'street', 'village', 'pincode', 'cros_house_number', 'cros_street', 'cros_village', 'guardian_name', 'other_docname', 'alternate_email'], 'string', 'max' => 255],
             [['aadhaar_number', 'previous_roll_number', 'x_passing_year', 'x_roll_number', 'device_type'], 'string', 'max' => 20],
             [['mobile_no'], 'string', 'max' => 10],
             [['std_code', 'telephone', 'cros_std_code', 'cros_telephone'], 'string', 'max' => 11],
@@ -251,6 +263,7 @@ class Student extends \yii\db\ActiveRecord
             [['mother_tongue_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['mother_tongue_id' => 'id']],
             [['nationality_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['nationality_id' => 'id']],
             [['orphan_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['orphan_id' => 'id']],
+            [['parent_child_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['parent_child_id' => 'id']],
             [['previous_board'], 'exist', 'skipOnError' => true, 'targetClass' => Board::className(), 'targetAttribute' => ['previous_board' => 'code']],
             [['previous_qualification_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['previous_qualification_id' => 'id']],
             [['regional_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::className(), 'targetAttribute' => ['regional_code' => 'code']],
@@ -282,6 +295,7 @@ class Student extends \yii\db\ActiveRecord
             'stream_code' => Yii::t('app', 'Stream Code'),
             'block_code' => Yii::t('app', 'Block Code'),
             'course_code' => Yii::t('app', 'Course Code'),
+            'trade_id' => Yii::t('app', 'Trade ID'),
             'regional_code' => Yii::t('app', 'Regional Code'),
             'study_center_id' => Yii::t('app', 'Study Center ID'),
             'identity_type' => Yii::t('app', 'Identity Type'),
@@ -342,6 +356,7 @@ class Student extends \yii\db\ActiveRecord
             'persuing_pilot_licence' => Yii::t('app', 'Persuing Pilot Licence'),
             'application_for' => Yii::t('app', 'Application For'),
             'is_toc' => Yii::t('app', 'Is Toc'),
+            'previous_qualification_status' => Yii::t('app', 'Previous Qualification Status'),
             'previous_board' => Yii::t('app', 'Previous Board'),
             'previous_year_of_passing' => Yii::t('app', 'Previous Year Of Passing'),
             'previous_roll_number' => Yii::t('app', 'Previous Roll Number'),
@@ -400,6 +415,10 @@ class Student extends \yii\db\ActiveRecord
             'is_self_certificate' => Yii::t('app', 'Is Self Certificate'),
             'is_jail' => Yii::t('app', 'Is Jail'),
             'is_exam_fee' => Yii::t('app', 'Is Exam Fee'),
+            'is_special_category' => Yii::t('app', 'Is Special Category'),
+            'parent_child_id' => Yii::t('app', 'Parent Child ID'),
+            'alternate_email' => Yii::t('app', 'Alternate Email'),
+            'alternate_mobile' => Yii::t('app', 'Alternate Mobile'),
         ];
     }
 
@@ -638,6 +657,22 @@ class Student extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
+    public function getParentChild()
+    {
+        return $this->hasOne(Student::className(), ['id' => 'parent_child_id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudents()
+    {
+        return $this->hasMany(Student::className(), ['parent_child_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
     public function getPreviousBoard()
     {
         return $this->hasOne(Board::className(), ['code' => 'previous_board']);
@@ -774,6 +809,14 @@ class Student extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
+    public function getStudentDocumentArchives()
+    {
+        return $this->hasMany(StudentDocumentArchive::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
     public function getStudentEservices()
     {
         return $this->hasMany(StudentEservice::className(), ['created_by' => 'id']);
@@ -830,6 +873,22 @@ class Student extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
+    public function getStudentRecheckSubjects()
+    {
+        return $this->hasMany(StudentRecheckSubject::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjectCodes0()
+    {
+        return $this->hasMany(Subject::className(), ['code' => 'subject_code'])->viaTable('student_recheck_subject', ['student_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
     public function getStudentStudyCenters()
     {
         return $this->hasMany(StudentStudyCenter::className(), ['student_id' => 'id']);
@@ -841,6 +900,14 @@ class Student extends \yii\db\ActiveRecord
     public function getStudentSubjects()
     {
         return $this->hasMany(StudentSubject::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjectCodes1()
+    {
+        return $this->hasMany(Subject::className(), ['code' => 'subject_code'])->viaTable('student_subject', ['student_id' => 'id']);
     }
 
     /**

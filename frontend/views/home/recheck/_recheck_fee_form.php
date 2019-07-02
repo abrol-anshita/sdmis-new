@@ -2,9 +2,17 @@
 
 use yii\bootstrap\ActiveForm;
 use yii\helpers\Html;
+use common\models\Student;
+use yii\helpers\Url;
 
 $this->title = 'Recheck/Re-evaluation Submission';
-$this->registerJs('ExamFeeController.selectSubject();');
+$this->registerJs('ExamFeeController.resetRecheckSubject();');
+
+if(!empty($type) && $type == Student::PE_RECHECK_REGISRTATION){
+    $resetUrl = Url::toRoute(['/home/reset-public-exam-recheck', 'guid' => $studentModel->guid]);
+}else{
+    $resetUrl = Url::toRoute(['/home/reset-recheck', 'guid' => $studentModel->guid]);
+}
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -294,7 +302,7 @@ $form = ActiveForm::begin([
                                                                 <div class="row">
                                                                     <div class="col-12"> 
                                                                         <div class="is__button__container is__button__container--right">
-                                                                            <a id="state-reset" class="button button--right-res-full button--small button--radius blue" name="button" href="javascript:;">Reset</a>                                                
+                                                                            <a id="recheck-reset" class="button button--right-res-full button--small button--radius blue" name="button" href="javascript:;" data-url ="<?= $resetUrl; ?>" data-guid="<?= $studentModel['guid']; ?>">Reset</a>                                                
                                                                             <button type="submit" class="button button--right-res-full button--small button--radius blue" name="button">Submit</button>                                            
                                                                         </div>
                                                                     </div>

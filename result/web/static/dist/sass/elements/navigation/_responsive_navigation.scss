@@ -1,0 +1,128 @@
+/* Sidebar Navigation section
+================================ */
+
+
+/* Begin responsive menu style */
+
+.responsive-standalone { 
+    top: 0;
+    width: 229px;
+    height: $viewportSize;
+    display: none;
+    text-align: left;
+    z-index: 99999999;
+    visibility: hidden;
+    padding: 0px 0px 10px;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    border-right: 1px solid $border;
+    @include transition(all 0.3s ease);
+    -webkit-transform: translate3d(-100%, 0, 0);
+    -moz-transition: translate3d(-100%, 0, 0);
+    -ms-transition: translate3d(-100%, 0, 0);
+    -o-transition: translate3d(-100%, 0, 0);
+    transform: translate3d(-100%, 0, 0);
+    position: fixed !important;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: $blue none repeat scroll 0 0; 
+    @media #{$media-ipadPortrait} {
+        display: block;
+    }
+
+    &.navigation-active {
+        visibility: visible;
+        -webkit-transform: translate3d(0, 0, 0);
+        -moz-transition: translate3d(0, 0, 0);
+        -ms-transition: translate3d(0, 0, 0);
+        -o-transition: translate3d(0, 0, 0);
+        transform: translate3d(0, 0, 0);
+    }
+    &-close {
+        top: 1.5em;
+        right: 1.5em;
+        z-index: 100;
+        position: absolute;
+        font-size: .625em;
+        background: rgba(0,0,0,0.3);
+        padding: .5em 0.85em;
+        line-height: 1.5em;
+        -moz-border-radius: 3px;
+        -webkit-border-radius: 3px;
+        border-radius: 3px;
+        .close-text {
+            width: 3em;
+            float: left;
+            height: 1.5em;
+            color: $white;
+            display: block;
+            overflow: hidden;
+        }
+        .fa {
+            color: $white;
+        }
+    }
+    &-overlay {
+        background: rgba($black, 0.4) none repeat scroll 0 0;
+        display: none;
+        height: 120%;
+        left: 0;
+        max-height: $viewportSize;
+        min-height: $viewportSize;
+        position: fixed;
+        top: 0;
+        width: $viewportSize;
+        z-index: 99;
+    }
+    
+    
+    /* Begin custom styling for responsive navigation */
+    
+    .standalone-menu {
+        .navigation__menu {
+            @include padding(40px 0 0 0px); 
+            li {
+                width: $viewportSize !important; 
+                height: inherit;
+                text-align: left;
+                background: $lightBlue none repeat scroll 0 0; 
+                border-top: 1px solid darken($lightBlue, 7%);
+                &:first-child {
+                    border-top: none;
+                }
+                + li {
+                    border-left: none;
+                }
+                a {
+                    display: block;
+                    @include padding(12px 20px);
+                    color: $white !important;
+                    
+                    figure {
+                        @include size(20px);
+                        float: left;
+                    }
+                    span {
+                        @include padding-left(15px);
+                        text-transform: capitalize;
+                    }
+                }
+            }
+            + .navigation__menu {
+                @include padding(0px);
+                li {
+                    &:first-child {
+                        border-top: 1px solid lighten($baseColor, 15%);
+                    }
+                }
+            }
+        }
+    }
+    
+    
+    /* End custom styling for responsive navigation */
+}
+
+/* End responsive menu style */

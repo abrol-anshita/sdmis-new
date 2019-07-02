@@ -1,5 +1,48 @@
 var ExamFeeController = (function ($) {
     return {
+        resetRecheckSubject: function(){
+            $('#recheck-reset').on('click', function () {
+                var url = $(this).data('url');
+                var guid = $(this).data('guid');
+                if(!url){
+                    return;
+                }
+                var message = "Do you really want to reset the subject(s)";
+                bootbox.confirm({
+                    title: "Confirm",
+                    message: message,
+                    className: "modal__wrapper-bootBox",
+                    buttons: {
+                        confirm: {
+                            label: 'Yes',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        console.log(result);
+                        if (result == true) {
+                            $.ajax({
+                                type: 'POST',
+                                url: baseHttpPath + url,
+                                dataType: 'json',
+                                data: {guid: guid,  _csrf: yii.getCsrfToken()},
+                                success: function (data, textStatus, jqXHR) {
+                                    if (data.status == "1") {
+                                      window.location = window.location;
+                                    }else{
+                                        bootbox.alert(data.message);
+                                    }
+                                },
+                            });
+                        }
+                    }
+                });
+            });
+        },
         selectSubject: function () {
             $('.checkbox__subject').on('change', function (e) {
                 var value = $(this).prop("checked") ? true : false;

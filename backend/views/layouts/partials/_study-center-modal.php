@@ -1,23 +1,23 @@
-
 <?php
 
-$studentAddress = \common\models\StudentAddress::getStudentAddress($student->id);
+//$studentAddress = \common\models\StudentAddress::getStudentAddress($student->id);
+//
+//
+//$states = \common\models\location\State::getStateDropdown();
+//
+//
+//$districts = [];
+//if (isset($studentAddress['correspondenceAddress']['state_code'])) {
+//    $districts = \common\models\location\District::getDistrictDropdown(['stateCode' => $studentAddress['correspondenceAddress']['state_code']]);
+//}
 
-
-$states = \common\models\location\State::getStateDropdown();
-
-
-$districts = [];
-if (isset($studentAddress['correspondenceAddress']['state_code'])) {
-    $districts = \common\models\location\District::getDistrictDropdown(['stateCode' => $studentAddress['correspondenceAddress']['state_code']]);
-}
-
-$studyCenters = [];
-if (isset($studentAddress['correspondenceAddress']['district_code'])) {
-    $studyCenters = common\models\StudyCenter::getStudyCenterDropdown([
-                'districtCode' => $student->district_code
-    ]);
-}
+//$studyCenters = [];
+//if (isset($studentAddress['correspondenceAddress']['district_code'])) {
+//    $studyCenters = common\models\StudyCenter::getStudyCenterDropdown([
+//                'districtCode' => $student->district_code
+//    ]);
+//}
+//
 ?>
 <div class="modal-dialog">
     <div class="modal-content">
@@ -68,9 +68,9 @@ if (isset($studentAddress['correspondenceAddress']['district_code'])) {
                             <option value="">Select AI Center</option>
                             <?php foreach ($studyCenters as $id => $center): ?>
                                 <?php
-                                if (!\yii\helpers\ArrayHelper::isIn($id, $availableStudyCenters)) {
-                                    continue;
-                                }
+//                                if (!\yii\helpers\ArrayHelper::isIn($id, $availableStudyCenters)) {
+//                                    continue;
+//                                }
                                 ?>
                                 <option value="<?= $id ?>"><?= $center ?></option>
                             <?php endforeach; ?>
@@ -83,9 +83,9 @@ if (isset($studentAddress['correspondenceAddress']['district_code'])) {
                             <option value="">Select AI Center</option>
                             <?php foreach ($studyCenters as $id => $center): ?>
                                 <?php
-                                if (!\yii\helpers\ArrayHelper::isIn($id, $availableStudyCenters)) {
-                                    continue;
-                                }
+//                                if (!\yii\helpers\ArrayHelper::isIn($id, $availableStudyCenters)) {
+//                                    continue;
+//                                }
                                 ?>
                                 <option value="<?= $id ?>"><?= $center ?></option>
                             <?php endforeach; ?>
@@ -100,9 +100,9 @@ if (isset($studentAddress['correspondenceAddress']['district_code'])) {
                             <option value="">Select AI Center</option>
                             <?php foreach ($studyCenters as $id => $center): ?>
                                 <?php
-                                if (!\yii\helpers\ArrayHelper::isIn($id, $availableStudyCenters)) {
-                                    continue;
-                                }
+//                                if (!\yii\helpers\ArrayHelper::isIn($id, $availableStudyCenters)) {
+//                                    continue;
+//                                }
                                 ?>
                                 <option value="<?= $id ?>"><?= $center ?></option>
                             <?php endforeach; ?>

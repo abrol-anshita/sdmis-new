@@ -23,6 +23,43 @@ $form = ActiveForm::begin([
             <div class="is__accordion">
                 <div id="accordion">
                     <div class="card">
+                         <div class="card-header is__accordion__header" id="headingZero">
+                            <h5 class="mb-0">
+                                <button class="btn btn-link" data-toggle="collapse" data-target="#collapseZero" aria-expanded="true" aria-controls="collapseZero">
+                                    <span class="is__accordion__header--icon"><i class="fa fa-mobile"></i></span>
+                                    <span class="is__accordion__header--title"> Generate OTP</span>
+                                </button>
+                            </h5>
+                        </div>
+                          <div id="collapseZero" class="collapse show" aria-labelledby="headingZero" data-parent="#accordion">
+                            <div class="card-body">
+                                <div class="is__form white--bg">
+                                    
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <?=
+                                                $form->field($model, 'mobile_no', [
+                                                    'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required',]])
+                                                ->textInput(['autofocus' => true, 'placeholder' => 'Enter Mobile No', 'class' => 'form-control is__form__field mobile-field', 'value' => $mobile_no, 'readOnly' => true])
+                                                ->label('<label class="is__form__label">Registered Mobile No</label>');
+                                            ?>
+                                             <?= $form->field($model, 'mobile_verified')->hiddenInput(['class' => 'mobile-verified'])->label(false); ?>
+                                        </div>
+                                        
+                                         <div class="row vocalBtnAdjust">
+                                                <div class="col-12">
+                                                    <?= Html::button('Generate OTP', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'GenerateOTP']) ?>
+                                                    <div class="clearfix"></div> 
+                                                </div>
+                                            </div>  
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                                            
+                        <div class ="scLocation hide">
                         <div class="card-header is__accordion__header" id="headingOne">
                             <h5 class="mb-0">
                                 <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
@@ -32,7 +69,7 @@ $form = ActiveForm::begin([
                             </h5>
                         </div>
 
-                        <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
+                        <div id="collapseOne"  aria-labelledby="headingOne" data-parent="#accordion">
                             <div class="card-body">
                                 <div class="is__form white--bg">
                                     <div class="row"> 
@@ -59,28 +96,28 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'new_details', [
                                                         'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->textInput(['autofocus' => true, 'placeholder' => 'New Name', 'class' => 'form-control is__form__field'])
+                                                    ->textInput(['autofocus' => true, 'placeholder' => 'New Name', 'class' => 'form-control is__form__field', 'required' =>true])
                                                     ->label('<label class="is__form__label">New Name</label>');
                                             ?>
                                         </div>
                                         <div class="col-12">
                                             <?=
                                                     $form->field($model, 'supporting_document', [
-                                                    'template' => "{label}\n <div class='custom-upload'><input id='supportDocument' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                                                    'template' => "{label}\n <div class='custom-upload'><input id='supportDocument' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' required = true /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                                                     )
-                                                    ->fileInput(['class' => 'd-none upload',])
-                                                    ->label('<span class="is__form__label--title">Supporting Document</span>')
+                                                    ->fileInput(['class' => 'd-none upload'])
+                                                    ->label("<span class='is__form__label--title'>$documentLabel</span>")
                                             ?>
                                         </div>
-                                    </div>  
                                 </div>
                             </div>
+                        </div>
                         </div>
                          <div class="card-header is__accordion__header" id="headingFour">
                             <h5 class="mb-0">
                                 <button class="btn btn-link" data-toggle="collapse" data-target="#collapseFour" aria-expanded="true" aria-controls="collapseFour">
-                                    <span class="is__accordion__header--icon"><i class="fa fa-map-marker"></i></span>
+                                    <span class="is__accordion__header--icon"><i class="fa fa-money"></i></span>
                                     <span class="is__accordion__header--title">Payment Mode</span>
                                 </button>
                             </h5>
@@ -117,14 +154,15 @@ $form = ActiveForm::begin([
                                 </div>
                             </div>
                         </div>
-                    </div>
-
+                        
                     <div class="is__accordion__paging white--bg">
                         <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue duplicate-document-submit', 'id' => 'payNow', 'confirm'=> 'Are you Sure']) ?>
                     </div>
+                            </div>    
                 </div>
             </div>
         </div>
     </div>
 </div>
+<div id="ShowModal" data-email="" data-mobile=""></div>
 <?php ActiveForm::end(); ?>

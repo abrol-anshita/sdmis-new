@@ -29,9 +29,19 @@ class Role extends BaseRole
     const ROLE_NEPIA_MAKER = 15;
     const ROLE_NEPIA_CHECKER = 16;
     const ROLE_PUBLIC_EXAM_CENTER = 17;
+    const ROLE_STUDY_CENTER_ACCREDIATION = 20;
     
-    const ROLE_ONDEMAND_EXAM_CENTER = 18;
+    const ROLE_RC_EXAM_CENTER = 18;
     const ROLE_EDP_VIEW = 19;
+    const ROLE_STUDENT_ESERVICE_MAKER = 21;
+    const ROLE_STUDENT_ESERVICE_VERIFIER = 22;
+    const ROLE_RC_EXAMINATION = 23;
+    const ROLE_NODAL_CENTER = 24;
+    const ROLE_TOC_MANAGER = 25;
+    const ROLE_STUDENT_ESERVICE_VIEWER = 26;
+    const ROLE_STUDENT_ESERVICE_APPROVER = 27;
+    const ROLE_ALL_RC_EXAMINATION = 28;
+
     
     
     const RESERVED_ROLE = [
@@ -149,7 +159,16 @@ class Role extends BaseRole
             self::ROLE_NEPIA_CHECKER => 'Nepia Checker',
             self::ROLE_PUBLIC_EXAM_CENTER => 'Public Exam Center',
             self::ROLE_RC_EXAM_CENTER => 'RC Exam Center',
-            self::ROLE_EDP_VIEW => 'EDP View'
+            self::ROLE_EDP_VIEW => 'EDP View',
+            self::ROLE_STUDY_CENTER_ACCREDIATION => 'Study Center Accrediation',
+            self::ROLE_STUDENT_ESERVICE_MAKER => 'Student Eservice Maker',
+            self::ROLE_STUDENT_ESERVICE_VERIFIER => 'Student Eservice Verifier',
+            self::ROLE_RC_EXAMINATION => 'RC Examination',
+            self::ROLE_NODAL_CENTER => 'Nodal Center',
+            self::ROLE_TOC_MANAGER => 'TOC Manager',
+            self::ROLE_STUDENT_ESERVICE_VIEWER => 'Student Eservice Viewer',
+            self::ROLE_STUDENT_ESERVICE_APPROVER => 'Student Eservice Approver',
+            self::ROLE_ALL_RC_EXAMINATION => 'ALL RC Examination'
         ];
     }
     
