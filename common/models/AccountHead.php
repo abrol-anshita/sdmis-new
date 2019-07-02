@@ -179,6 +179,9 @@ class AccountHead extends BaseAccountHead
     {
         $list = [];
         $list['accountHead'] = self::TYPE_E_SERVICES;
+        if(strlen($params['eserviceId']) < 2){
+            $params['eserviceId'] = '0'.$params['eserviceId'];
+        }
         $accountSubHeadCode = $list['accountHead'] . 0. . $params['eserviceId']. self::SUB_REGISTRATION;
         $isSubHeadExist = AccountHead::findByCode($accountSubHeadCode, [
                     'existOnly' => TRUE
