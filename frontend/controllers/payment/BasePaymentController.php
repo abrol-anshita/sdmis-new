@@ -8,6 +8,7 @@ use common\models\StudentFee;
 use common\models\Stream;
 use common\models\Student;
 use components\exceptions\AppException;
+use common\models\caching\ModelCache;
 
 /**
  * Description of BasePaymentController
@@ -25,13 +26,12 @@ class BasePaymentController extends \frontend\controllers\AppController
     
     private $obj;
     private $sessionKey = '_payment';
-    
+
     const GATEWAY_PAYU = 'payu';
     const GATEWAY_CSC = 'csc';
     const GATEWAY_ICICI = 'icici';
     
     const PAYMENT_SUCCESS = 'success';
-    
 
     public function beforeAction($action)
     {
@@ -82,7 +82,7 @@ class BasePaymentController extends \frontend\controllers\AppController
                     'studentModel' => $this->_studentModel
         ]);
     }
-    
+
     public function actionFailed()
     {
         
@@ -148,7 +148,7 @@ class BasePaymentController extends \frontend\controllers\AppController
         }
     }
 
-    private function __responseTransaction($transactionId, $status, $responseParams =[])
+    private function __responseTransaction($transactionId, $status, $responseParams = [])
     {
         $transactionModel = Transaction::findById($transactionId, [
                     'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
@@ -178,22 +178,22 @@ class BasePaymentController extends \frontend\controllers\AppController
             $transactionModel->response_amount = $responseParams['amount'];
             $transactionModel->status = $transStatus;
             if ($transactionModel->save()) {
-                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transactionId,[
-                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transactionId, [
+                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
                 ]);
-                
-                if($transactionDetails !== null) {
-                   $transactionDetails->response_data =  \yii\helpers\Json::encode($responseParams);
-                   $transactionDetails->save(true, ['response_data']);
+
+                if ($transactionDetails !== null) {
+                    $transactionDetails->response_data = \yii\helpers\Json::encode($responseParams);
+                    $transactionDetails->save(true, ['response_data']);
                 }
-                
+
                 $transaction->commit();
                 if ($transactionModel->status == Transaction::TYPE_STATUS_PAID) {
                     //After Success Payment Perform some action
                     Transaction::processAfterTransaction($this->studentId, $transactionModel->id);
                 }
             }
-            
+
             $this->clearTransaction();
         }
         catch (Exception $ex) {
@@ -205,11 +205,11 @@ class BasePaymentController extends \frontend\controllers\AppController
 
     protected function _validateAdmission()
     {
-        if ($this->_studentModel->stream_code < Stream::STREAM_3CODE) {
-            \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId, $this->_studentModel->stream_code, $this->_studentModel->block_code);
+        if (in_array($this->_studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])) {
+            \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId, $this->_studentModel->stream_code, $this->_studentModel->block_code, $this->_studentModel->academic_year_code);
         }
 
-        if ($this->_studentModel->stream_code >= Stream::STREAM_3CODE) {
+        if (in_array($this->_studentModel->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])) {
             \common\models\ExamOnDemand::checkStudentExamSubjects($this->studentId);
         }
 
@@ -217,15 +217,11 @@ class BasePaymentController extends \frontend\controllers\AppController
             throw new AppException('Oops!! Regional Center can\'t be blank, kindly fill the form correctly');
         }
 
-        if ($this->_studentModel->stream_code < Stream::STREAM_3CODE && $this->_studentModel->is_nepia !== Student::IS_NEPIA_YES) {
+        if (in_array($this->_studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE]) && $this->_studentModel->is_special_category !== Student::SPECIAL_CATEGORY_NEPIA) {
             \common\models\StudentStudyCenter::checkStudyCenterData();
         }
-
-        if ($this->_studentModel->stream_code == Stream::STREAM_2CODE) {
-            throw new AppException('Sorry, Payment for stream 2 is now closed.');
-        }
     }
-    
+
     private function __initPaymentClient($paymentMethod)
     {
         if ($this->integration === self::GATEWAY_PAYU) {
@@ -281,7 +277,7 @@ class BasePaymentController extends \frontend\controllers\AppController
         \Yii::$app->session->set($this->sessionKey, $data);
         return true;
     }
-    
+
     public function getTransaction()
     {
         if (\Yii::$app->session->has($this->sessionKey)) {
@@ -289,7 +285,7 @@ class BasePaymentController extends \frontend\controllers\AppController
         }
         return [];
     }
-    
+
     protected function getStudentFeeIdAndAmount($appModule)
     {
         $model = StudentFee::findByStudentId($this->studentId, [
