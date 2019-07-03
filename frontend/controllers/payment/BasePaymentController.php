@@ -14,12 +14,12 @@ use components\exceptions\AppException;
  *
  * @author Pawan Kumar
  */
-class BasePaymentController extends frontend\controllers\AppController
+class BasePaymentController extends \frontend\controllers\AppController
 {
 
     protected $studentId = null;
     protected $_studentModel = null;
-    protected $module = null;
+    protected $appModule = null;
     protected $integration = null; //payu,csc,icici
     protected $paymentMethod = null;
     
@@ -46,15 +46,14 @@ class BasePaymentController extends frontend\controllers\AppController
 
     public function actionRequest()
     {
-        if ($this->module === StudentFee::MODULE_REGISTRATION) {
-            
+        if ($this->appModule === StudentFee::MODULE_REGISTRATION) {
             $this->_validateAdmission();
-            $data = $this->getStudentFeeIdAndAmount($this->module);
-            $this->__initTransaction($data['id'], $data['total_fee'], $this->module);
+            $data = $this->getStudentFeeIdAndAmount($this->appModule);
+            $this->__initTransaction($data['id'], $data['total_fee'], $this->appModule);
         }
-        elseif ($this->module === StudentFee::MODULE_SHORT_FEE) {
-            $data = $this->getStudentFeeIdAndAmount($this->module);
-            $this->__initTransaction($data['id'], $data['total_fee'], $this->module);
+        elseif ($this->appModule === StudentFee::MODULE_SHORT_FEE) {
+            $data = $this->getStudentFeeIdAndAmount($this->appModule);
+            $this->__initTransaction($data['id'], $data['total_fee'], $this->appModule);
         }
     }
 
@@ -113,7 +112,7 @@ class BasePaymentController extends frontend\controllers\AppController
         $requestedParams = [
             'txnid' => $orderId,
             'amount' => $amount,
-            'productinfo' => $this->module,
+            'productinfo' => $this->appModule,
             'firstname' => $this->_studentModel->name,
             'udf1' => $this->_studentModel->stream_code,
             'udf2' => $this->_studentModel->course_code,
@@ -291,10 +290,10 @@ class BasePaymentController extends frontend\controllers\AppController
         return [];
     }
     
-    protected function getStudentFeeIdAndAmount($module)
+    protected function getStudentFeeIdAndAmount($appModule)
     {
         $model = StudentFee::findByStudentId($this->studentId, [
-                    'module' => $module,
+                    'appModule' => $appModule,
         ]);
 
         if (empty($model)) {

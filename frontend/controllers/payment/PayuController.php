@@ -19,36 +19,36 @@ class PayuController extends BasePaymentController
     {
         $this->paymentMethod = Yii::$app->request->post('paymentMethod');
         if (empty($this->paymentMethod) && \yii\helpers\ArrayHelper::isIn($action->id, ['registration', 'recheck', 're-appear', 'tma'])) {
-            throw new AppException('Before payment please select a payment method.');
+            throw new AppException('Please select a payment gateway to pay online.');
         }
         return parent::beforeAction($action);
     }
 
     public function actionRegistration()
     {
-        $this->module = \common\models\StudentFee::MODULE_REGISTRATION;
+        $this->appModule = \common\models\StudentFee::MODULE_REGISTRATION;
         return parent::actionRequest();
     }
 
     public function actionRecheck()
     {
-        $this->module = \common\models\StudentFee::MODULE_RECHECK_FEE;
+        $this->appModule = \common\models\StudentFee::MODULE_RECHECK_FEE;
         return parent::actionRequest();
     }
 
     public function actionReAppear()
     {
-        $this->module = \common\models\StudentFee::MODULE_RE_APPEAR;
+        $this->appModule = \common\models\StudentFee::MODULE_RE_APPEAR;
         return parent::actionRequest();
     }
 
     public function actionTma()
     {
-        $this->module = \common\models\StudentFee::MODULE_TMA_FEE;
+        $this->appModule = \common\models\StudentFee::MODULE_TMA_FEE;
         return parent::actionRequest();
     }
 
-    public function actionSuccess()
+    public function actionSuccess($postParams = null)
     {
         $postParams = Yii::$app->request->post();
         if (empty($postParams)) {
