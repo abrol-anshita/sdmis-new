@@ -13,6 +13,10 @@ use common\models\base\CenterRegistrationActivity as BaseCenterRegistrationActiv
 class CenterRegistrationActivity extends BaseCenterRegistrationActivity
 {
     
+    public static function primaryKey() {
+        return ['center_registration_id'];
+    }
+    
     const APPLICATION_STATUS_PENDING = 0; // 1
     const APPLICATION_STATUS_APPROVED = 1; // 2
     const APPLICATION_STATUS_REJECTED = 2; // 3
@@ -120,7 +124,7 @@ class CenterRegistrationActivity extends BaseCenterRegistrationActivity
     public static function saveApplicationStatus($centerRegistrationId, $applicationStatus)
     {
         $model = self::findByCenterRegistrationId($centerRegistrationId, [
-            'resultType' => caching\ModelCache::RETURN_TYPE_OBJECT
+            'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
         ]);
         
         if(empty($model)){
