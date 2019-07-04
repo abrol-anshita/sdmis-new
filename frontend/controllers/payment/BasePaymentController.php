@@ -85,7 +85,54 @@ class BasePaymentController extends \frontend\controllers\AppController
 
     public function actionFailed()
     {
+        $params = Yii::$app->request->post();
+        if (empty($params)) {
+            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
+        }
         
+        $session = $this->getTransaction();
+        $payuSessionKey = $params["txnid"];
+        if (!$session->has($payuSessionKey)) {
+            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
+        }
+
+        $transactionId = $session->get($payuSessionKey);
+        if (empty($transactionId)) {
+            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
+        }
+        
+        $transaction = \Yii::$app->db->beginTransaction();
+
+        try {
+            
+            $message = [
+                'type' => 'error',
+                'message' => 'Payment declined by payu due to cancelation or some error. please try again.'
+            ];
+            
+            $status = Transaction::TYPE_STATUS_FAILED;
+            $transactionModel = Transaction::findById($transactionId, [
+                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            $transactionModel->response_amount = $params['amount'];
+            $transactionModel->status = $status;
+            $transactionModel->response = \yii\helpers\Json::encode($params);
+            $transactionModel->failed_msg = $params['error_Message'];
+            $transactionModel->gateway_id = $params['mihpayid'];
+            $transactionModel->save();
+
+            $transaction->commit();
+            Yii::$app->session->setFlash($message['type'], $message['message']);
+            $session->remove($payuSessionKey);
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            $session->remove($payuSessionKey);
+            throw new \components\exceptions\AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
+        }
+
+        return $this->redirect(['/home/dashboard']);
     }
 
     protected function __initTransaction($studentFeeId, $amount, $params = [])
