@@ -676,4 +676,73 @@ class CenterRegistration extends BaseCenterRegistration implements IdentityInter
         }
         return 'Invalid Value';
     }
+    
+    /**
+     * get all center data and removed
+     * @param type $model
+     * @return type
+     */
+    public static function getAllCenterRelatedData($model = [])
+    {
+        if (empty($model)) {
+            return;
+        }
+        
+        $data['centerData'] = \yii\helpers\ArrayHelper::toArray($model);
+
+        $centerDocumentModels = CenterRegistrationDocument::findByCenterRegistrationId($model->id, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'resultCount' => 'all'
+        ]);
+        
+        $data['centerDocument'] = [];
+        $data['centerMedia'] = [];
+        if (!empty($centerDocumentModels)) {
+            $data['centerDocument'] = \yii\helpers\ArrayHelper::toArray($centerDocumentModels);
+            
+            foreach ($centerDocumentModels as $key => $centerDocumentModels) {
+                $mediaModel = \common\models\Media::find()->where('id=:id', [':id' => $centerDocumentModels['media_id']])->one();
+                $data['centerMedia'][] = \yii\helpers\ArrayHelper::toArray($mediaModel);
+                $centerDoc = CenterRegistrationDocument::deleteAll('id =:id', [':id' => $centerDocumentModels['id']]);
+                if ($centerDoc) {
+                    if ($model->pay_status == CenterRegistration::PAY_STATUS_UNPAID) {
+                        $result = Yii::$app->amazons3->deleteFile($mediaModel->cdn_path);
+                    }
+                    $mediaModel->delete();
+                }
+            }
+        }
+
+        $centerRegistrationActivity = CenterRegistrationActivity::findByCenterRegistrationId($model->id, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'resultCount' => 'all'
+        ]);
+        $data['center_registration_activity'] = [];
+        if (!empty($centerRegistrationActivity)) {
+            $data['student_previous_subjects'] = \yii\helpers\ArrayHelper::toArray($centerRegistrationActivity);
+            CenterRegistrationActivity::deleteAll('center_registration_id =:centerRegistrationId', [':centerRegistrationId' => $model->id]);
+        }
+
+
+        $centerRegistrationCourseTradeMedium = CenterRegistrationCourseTradeMedium::findByCenterRegistrationId($model->id, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'resultCount' => 'all'
+        ]);
+        $data['center_registration_course_trade_medium'] = [];
+        if (!empty($centerRegistrationCourseTradeMedium)) {
+            $data['center_registration_course_trade_medium'] = \yii\helpers\ArrayHelper::toArray($centerRegistrationCourseTradeMedium);
+            CenterRegistrationCourseTradeMedium::deleteAll('center_registration_id =:centerRegistrationId', [':centerRegistrationId' => $model->id]);
+        }
+
+        $centerRegistrationLab = CenterRegistrationLab::findByCenterRegistrationId($model->id, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'resultCount' => 'all'
+        ]);
+        $data['center_registration_lab'] = [];
+        if (!empty($centerRegistrationLab)) {
+            $data['center_registration_lab'] = \yii\helpers\ArrayHelper::toArray($centerRegistrationLab);
+            CenterRegistrationLab::deleteAll('center_registration_id =:centerRegistrationId', [':centerRegistrationId' => $model->id]);
+        }
+        return $data;
+    }
 }

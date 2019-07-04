@@ -60,8 +60,14 @@ class PcpBatchSearch extends PcpBatch
             'pcp_batch.medium_code' => $this->medium_code,
             'pcp_batch.subject_code' => $this->subject_code
         ]);
+        
+        if(empty($this->block_code)) {
+            $query->andWhere('pcp_batch.block_code = :blockCode', [':blockCode' => \common\models\Block::STREAM_1BLOCK_2_CODE]);
+        }
         //echo $query->createCommand()->rawSql; die;
         $query->andFilterWhere(['like', 'pcp_batch.name', $this->name]);
+        
+        $query->orderBy(['pcp_batch.id' => SORT_DESC]);
         return $dataProvider;
     }
 }
