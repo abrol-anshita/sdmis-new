@@ -62,6 +62,8 @@ class PcpBatchSearch extends PcpBatch
         ]);
         //echo $query->createCommand()->rawSql; die;
         $query->andFilterWhere(['like', 'pcp_batch.name', $this->name]);
+        
+        $query->orderBy(['pcp_batch.id' => SORT_DESC]);
         return $dataProvider;
     }
 }
