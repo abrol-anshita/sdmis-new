@@ -49,11 +49,11 @@ class BasePaymentController extends \frontend\controllers\AppController
         if ($this->appModule === StudentFee::MODULE_REGISTRATION) {
             $this->_validateAdmission();
             $data = $this->getStudentFeeIdAndAmount($this->appModule);
-            $this->__initTransaction($data['id'], $data['total_fee'], $this->appModule);
+            return $this->__initTransaction($data['id'], $data['total_fee'], $this->appModule);
         }
         elseif ($this->appModule === StudentFee::MODULE_SHORT_FEE) {
             $data = $this->getStudentFeeIdAndAmount($this->appModule);
-            $this->__initTransaction($data['id'], $data['total_fee'], $this->appModule);
+            return $this->__initTransaction($data['id'], $data['total_fee'], $this->appModule);
         }
     }
 
@@ -121,7 +121,7 @@ class BasePaymentController extends \frontend\controllers\AppController
 
         // Requested Data dump on transaction details Table
         $detailParams = [
-            'transaction_id' => $orderId,
+            'transaction_id' => $transactionId,
             'request_data' => \yii\helpers\Json::encode($requestedParams)
         ];
         (new \common\models\TransactionDetail)->createTransactionDetails($detailParams);
@@ -134,13 +134,12 @@ class BasePaymentController extends \frontend\controllers\AppController
 
 
         if ($this->integration === self::GATEWAY_PAYU) {
-
             $requestedParams['key'] = $this->obj->merchantKey;
             $hash = $this->obj->hashSalt($requestedParams);
-
             $requestedParams['hash'] = $hash;
             $requestedParams['surl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/success';
             $requestedParams['furl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/failed';
+            
             return $this->renderPartial('payu-redirect', [
                         'action' => Yii::$app->params['payu']['url'] . '/_payment',
                         'paramList' => $requestedParams

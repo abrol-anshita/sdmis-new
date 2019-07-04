@@ -31,10 +31,9 @@ class TransactionDetail extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['id', 'transaction_id'], 'required'],
-            [['id', 'transaction_id', 'created_on'], 'integer'],
+            [['transaction_id'], 'required'],
+            [['transaction_id', 'created_on'], 'integer'],
             [['request_data', 'response_data'], 'string'],
-            [['id'], 'unique'],
             [['transaction_id'], 'exist', 'skipOnError' => true, 'targetClass' => Transaction::className(), 'targetAttribute' => ['transaction_id' => 'id']],
         ];
     }
