@@ -127,7 +127,7 @@ class BasePaymentController extends \frontend\controllers\AppController
 
         $requestedParams = [
             'txnid' => $orderId,
-            'amount' => 1, //$amount,
+            'amount' => $amount,
             'productinfo' => $this->appModule,
             'firstname' => $this->_studentModel->name,
             'udf1' => $this->_studentModel->stream_code,
@@ -305,7 +305,8 @@ class BasePaymentController extends \frontend\controllers\AppController
     protected function getStudentFeeIdAndAmount($appModule)
     {
         $model = StudentFee::findByStudentId($this->studentId, [
-                    'appModule' => $appModule,
+                    'module' => $appModule,
+                    'payStatus' => StudentFee::STATUS_UNPAID
         ]);
 
         if (empty($model)) {
