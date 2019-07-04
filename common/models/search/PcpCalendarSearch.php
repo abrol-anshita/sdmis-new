@@ -85,6 +85,7 @@ class PcpCalendarSearch extends PcpCalendar
            $query->andWhere('pcp_calendar.date <= :toDate', [':toDate' => date('Y-m-d', strtotime($this->to_date))]);
         }
         
+        $query->orderBy(['pcp_calendar.id' => SORT_DESC]);
         if(isset($isArray) && !empty($isArray)) {
             return $query->asArray()->all();
         }
