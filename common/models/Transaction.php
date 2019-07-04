@@ -705,7 +705,7 @@ class Transaction extends BaseTransaction
         ]);
 
         $studentModel = Student::findById($studentId, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                    'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
         ]);
 
         if (empty($model) || empty($studentModel)) {
@@ -718,9 +718,12 @@ class Transaction extends BaseTransaction
         }
 
         if ($fees['module'] == StudentFee::MODULE_REGISTRATION) {
-            if ($studentModel->stream_code < Stream::STREAM_3CODE || $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_NO) {
-                Student::generateReferenceNumber($studentModel->id);
-            }
+            Student::processAfterRegistrationPayment([
+                'studentId' => $studentModel->id, 
+                'studentFeeId' => $model->student_fees_id
+            ]);
+            Student::generateReferenceNumber($studentModel->id);
+            Student::setPartAdmission($studentModel->id);
             if (Yii::$app->id == "app-frontend") {
                 // Send Confirmation Payment Email
                 Yii::$app->email->sendPaymentSuccessEmail($studentModel->id);

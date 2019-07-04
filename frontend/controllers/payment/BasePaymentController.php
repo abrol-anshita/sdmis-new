@@ -23,14 +23,12 @@ class BasePaymentController extends \frontend\controllers\AppController
     protected $appModule = null;
     protected $integration = null; //payu,csc,icici
     protected $paymentMethod = null;
-    
     private $obj;
     private $sessionKey = '_payment';
 
     const GATEWAY_PAYU = 'payu';
     const GATEWAY_CSC = 'csc';
     const GATEWAY_ICICI = 'icici';
-    
     const PAYMENT_SUCCESS = 'success';
 
     public function beforeAction($action)
@@ -83,55 +81,24 @@ class BasePaymentController extends \frontend\controllers\AppController
         ]);
     }
 
-    public function actionFailed()
+    public function actionFailed($postParams = null)
     {
-        $params = Yii::$app->request->post();
-        if (empty($params)) {
-            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
-        }
-        $payuSessionKey = $params["txnid"];
-        $session = $this->getTransaction();
-        if (empty($session['transactionId'])) {
-            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
-        }
-        if ($payuSessionKey != $session['transactionId']) {
-            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
-        }
-        $transactionId = $session['transactionId'];
-        
-        $transaction = \Yii::$app->db->beginTransaction();
-
+        $responseTransactionId = null;
+        $sessionTransaction = $this->getTransaction();
         try {
-            
-            $message = [
-                'type' => 'error',
-                'message' => 'Payment declined by payu due to cancelation or some error. please try again.'
-            ];
-            
-            $status = Transaction::TYPE_STATUS_FAILED;
-            $transactionModel = Transaction::findByTransactionId($transactionId, [
-                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
-            ]);
-            
-            $transactionModel->response_amount = $params['amount'];
-            $transactionModel->status = $status;
-            $transactionModel->failed_msg = $params['error_Message'];
-            $transactionModel->gateway_id = $params['mihpayid'];
-            if($transactionModel->save()){
-                $transactionDetailModel = \common\models\TransactionDetail::findByTransactionId($transactionModel->id, [
-                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
-                ]);
-                $transactionDetailModel->response_data = \yii\helpers\Json::encode($params);
-                $transactionDetailModel->save();
+            if ($this->integration === self::GATEWAY_PAYU) {
+                $responseTransactionId = isset($postParams["txnid"]) ? $postParams["txnid"] : null;
+                if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
+                    throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+                }
+                $this->__responseTransaction($responseTransactionId, $postParams['status'], $postParams);
             }
-            $transaction->commit();
-            Yii::$app->session->setFlash($message['type'], $message['message']);
-            $this->clearTransaction();
+            elseif ($this->integration === self::GATEWAY_CSC) {
+                
+            }
         }
         catch (\Exception $ex) {
-            $transaction->rollBack();
-            $this->clearTransaction();
-            throw new \components\exceptions\AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
         }
 
         return $this->redirect(['/home/dashboard']);
@@ -160,7 +127,7 @@ class BasePaymentController extends \frontend\controllers\AppController
 
         $requestedParams = [
             'txnid' => $orderId,
-            'amount' => $amount,
+            'amount' => 1, //$amount,
             'productinfo' => $this->appModule,
             'firstname' => $this->_studentModel->name,
             'udf1' => $this->_studentModel->stream_code,
@@ -188,7 +155,7 @@ class BasePaymentController extends \frontend\controllers\AppController
             $requestedParams['hash'] = $hash;
             $requestedParams['surl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/success';
             $requestedParams['furl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/failed';
-            
+
             return $this->renderPartial('payu-redirect', [
                         'action' => Yii::$app->params['payu']['url'] . '/_payment',
                         'paramList' => $requestedParams
@@ -198,7 +165,7 @@ class BasePaymentController extends \frontend\controllers\AppController
 
     private function __responseTransaction($transactionId, $status, $responseParams = [])
     {
-        $transactionModel = Transaction::findById($transactionId, [
+        $transactionModel = Transaction::findByTransactionId($transactionId, [
                     'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
         ]);
 
@@ -215,9 +182,6 @@ class BasePaymentController extends \frontend\controllers\AppController
                 $this->setSuccessMessage('Payment has been recieved successfully.');
                 $transStatus = Transaction::TYPE_STATUS_PAID;
                 $transactionModel->is_consumed = Transaction::IS_CONSUMED_YES;
-                if ($this->integration == self::GATEWAY_PAYU) {
-                    $transactionModel->gateway_id = $responseParams['mihpayid'];
-                }
             }
             else {
                 $this->setErrorMessage('Payment declined by gateway due to cancelation or some error. please try again.');
@@ -225,8 +189,12 @@ class BasePaymentController extends \frontend\controllers\AppController
 
             $transactionModel->response_amount = $responseParams['amount'];
             $transactionModel->status = $transStatus;
+            if ($this->integration == self::GATEWAY_PAYU) {
+                $transactionModel->gateway_id = !empty($responseParams['mihpayid']) ? $responseParams['mihpayid'] : NULL;
+                $transactionModel->failed_msg = !empty($responseParams['error_Message']) ? $responseParams['error_Message'] : NULL;
+            }
             if ($transactionModel->save()) {
-                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transactionId, [
+                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transactionModel->id, [
                             'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
                 ]);
 
