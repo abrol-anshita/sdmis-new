@@ -89,17 +89,15 @@ class BasePaymentController extends \frontend\controllers\AppController
         if (empty($params)) {
             throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
         }
-        
-        $session = $this->getTransaction();
         $payuSessionKey = $params["txnid"];
-        if (!$session->has($payuSessionKey)) {
+        $session = $this->getTransaction();
+        if (empty($session['transactionId'])) {
             throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
         }
-
-        $transactionId = $session->get($payuSessionKey);
-        if (empty($transactionId)) {
+        if ($payuSessionKey != $session['transactionId']) {
             throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
         }
+        $transactionId = $session['transactionId'];
         
         $transaction = \Yii::$app->db->beginTransaction();
 
@@ -111,24 +109,28 @@ class BasePaymentController extends \frontend\controllers\AppController
             ];
             
             $status = Transaction::TYPE_STATUS_FAILED;
-            $transactionModel = Transaction::findById($transactionId, [
+            $transactionModel = Transaction::findByTransactionId($transactionId, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
             
             $transactionModel->response_amount = $params['amount'];
             $transactionModel->status = $status;
-            $transactionModel->response = \yii\helpers\Json::encode($params);
             $transactionModel->failed_msg = $params['error_Message'];
             $transactionModel->gateway_id = $params['mihpayid'];
-            $transactionModel->save();
-
+            if($transactionModel->save()){
+                $transactionDetailModel = \common\models\TransactionDetail::findByTransactionId($transactionModel->id, [
+                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                ]);
+                $transactionDetailModel->response_data = \yii\helpers\Json::encode($params);
+                $transactionDetailModel->save();
+            }
             $transaction->commit();
             Yii::$app->session->setFlash($message['type'], $message['message']);
-            $session->remove($payuSessionKey);
+            $this->clearTransaction();
         }
         catch (\Exception $ex) {
             $transaction->rollBack();
-            $session->remove($payuSessionKey);
+            $this->clearTransaction();
             throw new \components\exceptions\AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
         }
 
@@ -176,7 +178,7 @@ class BasePaymentController extends \frontend\controllers\AppController
         // clear session information
         $this->clearTransaction();
         $this->setTransaction([
-            'transactionId' => $transactionId
+            'transactionId' => $orderId
         ]);
 
 

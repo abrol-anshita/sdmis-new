@@ -184,6 +184,11 @@ class Transaction extends BaseTransaction
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
     }
     
+    public static function findByTransactionId($transactionId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['transactionId' => $transactionId], $params));
+    }
+    
     public static function findByStudentId($studentId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
