@@ -35,16 +35,16 @@ class PayuController extends BasePaymentController
         $this->appModule = \common\models\StudentFee::MODULE_SHORT_FEE;
         return parent::actionRequest();
     }
+    
+    public function actionOndemand()
+    {
+        $this->appModule = \common\models\StudentFee::MODULE_ONDEMAND_BOOK;
+        return parent::actionRequest();
+    }
 
     public function actionRecheck()
     {
         $this->appModule = \common\models\StudentFee::MODULE_RECHECK_FEE;
-        return parent::actionRequest();
-    }
-
-    public function actionReAppear()
-    {
-        $this->appModule = \common\models\StudentFee::MODULE_RE_APPEAR;
         return parent::actionRequest();
     }
 
