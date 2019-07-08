@@ -9,7 +9,7 @@ $this->registerJs('RegistrationController.createUpdate();');
 ?>
 <?php
 $form = ActiveForm::begin([
-            'action' => ['/payment/payu-re-appear-payment', 'subjectCode' => $subjectCode],
+            'action' => ['/payment/payu/ondemand', 'subjectCode' => $subjectCode],
             'id' => 'ExamCenterForm',
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
@@ -44,7 +44,7 @@ $form = ActiveForm::begin([
                                         
                                         <div class="col-12 col-md-12">
                                             <?=
-                                                $form->field($model, 'course_code')->hiddenInput(['value'=> $subjectCode, 'id' => 'bookexamdate-subject_code'])->label(false);
+                                                $form->field($model, 'subject_code')->hiddenInput(['value'=> $subjectCode, 'id' => 'bookexamdate-subject_code'])->label(false);
                                             ?>
                                         </div>                                        
                                         

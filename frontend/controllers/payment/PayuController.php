@@ -38,6 +38,7 @@ class PayuController extends BasePaymentController
     
     public function actionOndemand()
     {
+        print"<pre>";var_dump(Yii::$app->request->post());die;
         $this->appModule = \common\models\StudentFee::MODULE_ONDEMAND_BOOK;
         return parent::actionRequest();
     }

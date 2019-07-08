@@ -1547,7 +1547,7 @@ class RegistrationController extends AppController
                     ];
                 }
 
-                $type = \common\models\ExamOnDemand::TYPE_RE_APPEAR;
+                $type = \common\models\ExamOnDemand::TYPE_ONDEMAND_BOOK;
             }
             else {
                 $type = \common\models\ExamOnDemand::TYPE_ONDEMAND_BOOK;

@@ -53,6 +53,10 @@ class BasePaymentController extends \frontend\controllers\AppController
             $data = $this->getStudentFeeIdAndAmount($this->appModule);
             return $this->__initTransaction($data['id'], $data['total_fee'], $this->appModule);
         }
+        elseif ($this->appModule === StudentFee::MODULE_ONDEMAND_BOOK) {
+            $data = $this->getStudentFeeIdAndAmount($this->appModule);
+            return $this->__initTransaction($data['id'], $data['total_fee'], $this->appModule);
+        }
     }
 
     public function actionSuccess($postParams = null)
