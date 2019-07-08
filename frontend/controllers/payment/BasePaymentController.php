@@ -23,6 +23,7 @@ class BasePaymentController extends \frontend\controllers\AppController
     protected $appModule = null;
     protected $integration = null; //payu,csc,icici
     protected $paymentMethod = null;
+    protected $postParams = null;
     private $obj;
     private $sessionKey = '_payment';
 
@@ -54,8 +55,8 @@ class BasePaymentController extends \frontend\controllers\AppController
             return $this->__initTransaction($data['id'], $data['total_fee'], $this->appModule);
         }
         elseif ($this->appModule === StudentFee::MODULE_ONDEMAND_BOOK) {
-            $data = $this->getStudentFeeIdAndAmount($this->appModule);
-            return $this->__initTransaction($data['id'], $data['total_fee'], $this->appModule);
+            $OndemandData = $this->getOndemandFeeData();
+            return $this->__initTransaction($OndemandData['id'], $OndemandData['total_fee'], $this->appModule);
         }
     }
 
@@ -159,6 +160,10 @@ class BasePaymentController extends \frontend\controllers\AppController
             $requestedParams['hash'] = $hash;
             $requestedParams['surl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/success';
             $requestedParams['furl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/failed';
+            
+            if ($this->appModule === StudentFee::MODULE_ONDEMAND_BOOK){
+                $requestedParams['onDemandData'] = Yii::$app->session->get($this->studentId . '-' . StudentFee::MODULE_ONDEMAND_BOOK . '-data');
+            }
 
             return $this->renderPartial('payu-redirect', [
                         'action' => Yii::$app->params['payu']['url'] . '/_payment',
@@ -318,6 +323,18 @@ class BasePaymentController extends \frontend\controllers\AppController
         }
 
         return $model;
+    }
+
+    protected function getOndemandFeeData()
+    {
+        $feeParams['onDemand'] = \common\models\Subject::IS_ON_DEMAND_YES;
+        $feeParams['moduleType'] = Yii::$app->session->get($this->studentId . '-student-fee-module-type');
+        $feeParams['examCenter'] = $this->postParams['RegistrationForm']['exam_center'];
+        $reAppearFee = StudentFee::calculateReAppearStudentFees($this->postParams['RegistrationForm']['subject_code'], $feeParams);
+        if (empty($reAppearFee) || empty($reAppearFee['total_fee'])) {
+            throw new AppException('Sorry, No student re-appear fees details found.');
+        }
+        return $reAppearFee;
     }
 
 }

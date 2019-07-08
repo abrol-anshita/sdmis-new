@@ -18,6 +18,7 @@ class PayuController extends BasePaymentController
     public function beforeAction($action)
     {
         $this->paymentMethod = Yii::$app->request->post('paymentMethod');
+        $this->postParams = Yii::$app->request->post();
         if (empty($this->paymentMethod) && \yii\helpers\ArrayHelper::isIn($action->id, ['registration', 'recheck', 're-appear', 'tma'])) {
             throw new AppException('Please select a payment gateway to pay online.');
         }
@@ -38,7 +39,6 @@ class PayuController extends BasePaymentController
     
     public function actionOndemand()
     {
-        print"<pre>";var_dump(Yii::$app->request->post());die;
         $this->appModule = \common\models\StudentFee::MODULE_ONDEMAND_BOOK;
         return parent::actionRequest();
     }
