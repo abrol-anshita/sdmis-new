@@ -85,6 +85,11 @@ class PcpCalendarSearch extends PcpCalendar
            $query->andWhere('pcp_calendar.date <= :toDate', [':toDate' => date('Y-m-d', strtotime($this->to_date))]);
         }
         
+        if(empty($this->block_code)) {
+            $query->andWhere('pcp_batch.block_code = :blockCode', [':blockCode' => \common\models\Block::STREAM_1BLOCK_2_CODE]);
+        }
+        
+        $query->orderBy(['pcp_calendar.id' => SORT_DESC]);
         if(isset($isArray) && !empty($isArray)) {
             return $query->asArray()->all();
         }

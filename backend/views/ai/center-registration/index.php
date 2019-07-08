@@ -116,17 +116,29 @@ $actionDropdown = "<div class='cog-select'>"
                                             ],
                                             [
                                                 'attribute' => 'is_active',
-                                                'label' => 'Status',
+                                                'label' => 'Application Status',
                                                 'format' => 'raw',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    if ($model->is_active) {
-                                                        return Html::a("<span class='badge badge-success'><span class='title'>Active</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active', 'data-url' => yii\helpers\Url::toRoute(['ai/center-registration/status', 'guid' => $model->guid])]);
+                                                    $activityStatus = \common\models\CenterRegistrationActivity::getApplicationStatusByRegistrationId($model->id);
+                                                    if ($activityStatus == \common\models\CenterRegistrationActivity::APPLICATION_STATUS_APPROVED) {
+                                                        return '<div class="check-status green__color">Approved</div>';
                                                     }
-                                                    else {
-                                                        return Html::a("<span class='badge badge-danger'><span class='title'>Inactive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive', 'data-url' => yii\helpers\Url::toRoute(['ai/center-registration/status', 'guid' => $model->guid])]);
+                                                    elseif ($activityStatus == \common\models\CenterRegistrationActivity::APPLICATION_STATUS_VERIFIED) {
+                                                        return '<div class="check-status orange__color">Verified</div>';
                                                     }
+                                                    elseif ($activityStatus == \common\models\CenterRegistrationActivity::APPLICATION_STATUS_REJECTED) {
+                                                        return '<div class="check-status red__color">Rejected</div>';
+                                                    }
+                                                    elseif ($activityStatus == \common\models\CenterRegistrationActivity::APPLICATION_STATUS_PENDING) {
+                                                        return '<div class="check-status red__color">Pending</div>';
+                                                    }
+                                                    elseif ($activityStatus == \common\models\CenterRegistrationActivity::APPLICATION_STATUS_DOC_REQUIRED) {
+                                                        return '<div class="check-status red__color">Doc Required</div>';
+                                                    }
+
+                                                    return '-';
                                                 },
                                             ],
                                             [
