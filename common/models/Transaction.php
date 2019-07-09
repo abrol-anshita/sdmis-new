@@ -749,15 +749,19 @@ class Transaction extends BaseTransaction
                     } 
                 }
             }
-            elseif ($studentFeesModel->module == StudentFee::MODULE_EXAM_FEE) {
-
-            }
             elseif ($studentFeesModel->module == StudentFee::MODULE_E_SERVICES) {
+                \common\models\StudentEservice::processAfterEServicePayment([
+                    'studentId' => $studentId,
+                    'studentFeeId' => $model->student_fees_id
+                ]);
+                if (Yii::$app->id == "app-frontend") {
+                    Yii::$app->email->sendTransactionSuccessEmail($model->id);
+                }
+            }
+            elseif ($studentFeesModel->module == StudentFee::MODULE_EXAM_FEE) {
 
             }
         }
         
-        
     }
-
 }

@@ -58,6 +58,10 @@ class BasePaymentController extends \frontend\controllers\AppController
             $OndemandData = $this->getOndemandFeeData();
             return $this->__initTransaction($OndemandData['id'], $OndemandData['total_fee'], $this->appModule);
         }
+        elseif ($this->appModule === StudentFee::MODULE_E_SERVICES) {
+            $eserviceData = $this->getEserviceFeeData();
+            return $this->__initTransaction($eserviceData['student_fee_id'], $eserviceData['fees'], $this->appModule);
+        }
     }
 
     public function actionSuccess($postParams = null)
@@ -337,6 +341,16 @@ class BasePaymentController extends \frontend\controllers\AppController
             throw new AppException('Sorry, No student re-appear fees details found.');
         }
         return $reAppearFee;
+    }
+    
+    protected function getEserviceFeeData()
+    {
+        if(empty(Yii::$app->session['eserviceParams'])){
+            throw new AppException('Sorry, No e-service details found.');
+        }
+        $params = Yii::$app->session['eserviceParams'];
+        $this->paymentMethod = $params['payment_method'];
+        return $params;
     }
 
 }

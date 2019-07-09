@@ -164,7 +164,7 @@ class EserviceController extends AppController
             }
             Yii::$app->session['eserviceParams'] = $params;
             Yii::$app->session->close();
-            $this->redirect('/payment/payu-eservice-payment');
+            $this->redirect('/payment/payu/eservice');
         }
         return $this->render('add-subject', [
                     'previousSubjects' => $previousSubjects,
@@ -278,7 +278,7 @@ class EserviceController extends AppController
             $params['payment_method'] = $postParams['paymentMethod'];
             $params['fees'] = $eserviceFees['totalFees'];
             $this->setSession($params);
-            $this->redirect('/payment/payu-eservice-payment');
+            $this->redirect('/payment/payu/eservice');
         }
         return $this->render('duplicate-document', [
                     'model' => $model,
@@ -474,7 +474,7 @@ class EserviceController extends AppController
                     $params['payment_method'] = $postParams['paymentMethod'];
                     $params['fees'] = $eserviceFees['totalFees'];
                     $this->setSession($params);
-                    $this->redirect('/payment/payu-eservice-payment');
+                    $this->redirect('/payment/payu/eservice');
                 }else{
                     $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
                 }
@@ -590,7 +590,7 @@ class EserviceController extends AppController
                     $params['payment_method'] = $postParams['paymentMethod'];
                     $params['fees'] = $eserviceFees['totalFees'];
                     $this->setSession($params);
-                    $this->redirect('/payment/payu-eservice-payment');
+                    $this->redirect('/payment/payu/eservice');
                 }else{
                     $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
                 }
@@ -678,7 +678,7 @@ class EserviceController extends AppController
                     $params['payment_method'] = $postParams['paymentMethod'];
                     $params['fees'] = $eserviceFees['totalFees'];
                     $this->setSession($params);
-                    $this->redirect('/payment/payu-eservice-payment');
+                    $this->redirect('/payment/payu/eservice');
                 }else{
                     $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
                 }
@@ -816,7 +816,7 @@ class EserviceController extends AppController
                     $params['payment_method'] = $postParams['paymentMethod'];
                     $params['fees'] = $eserviceFees['totalFees'];
                     $this->setSession($params);
-                    $this->redirect('/payment/payu-eservice-payment');
+                    $this->redirect('/payment/payu/eservice');
                 }else{
                     $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
                 }
@@ -898,7 +898,7 @@ class EserviceController extends AppController
                     $params['payment_method'] = $postParams['paymentMethod'];
                     $params['fees'] = $eserviceFees['totalFees'];
                     $this->setSession($params);
-                    $this->redirect('/payment/payu-eservice-payment');
+                    $this->redirect('/payment/payu/eservice');
                 }else{
                     $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
                 }
@@ -974,7 +974,7 @@ class EserviceController extends AppController
                     $params['payment_method'] = $postParams['paymentMethod'];
                     $params['fees'] = $eserviceFees['totalFees'];
                     $this->setSession($params);
-                    $this->redirect('/payment/payu-eservice-payment');
+                    $this->redirect('/payment/payu/eservice');
                  }else{
                      $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
                 }
@@ -1097,7 +1097,7 @@ class EserviceController extends AppController
 //            }
 //            Yii::$app->session['eserviceParams'] = $params;
 //            Yii::$app->session->close();
-//            $this->redirect('/payment/payu-eservice-payment');
+//            $this->redirect('/payment/payu/eservice');
 //        }
 //        return $this->render('chnge-subject', [
 //                    'subjects' => $alreadyRegisteredSubjects,
@@ -1203,7 +1203,7 @@ class EserviceController extends AppController
             }
             Yii::$app->session['eserviceParams'] = $params;
             Yii::$app->session->close();
-            $this->redirect('/payment/payu-eservice-payment');
+            $this->redirect('/payment/payu/eservice');
         }
         return $this->render('change-subject', [
                     'subjects' => $alreadyRegisteredSubjects,
@@ -1352,7 +1352,7 @@ class EserviceController extends AppController
                     }
                     Yii::$app->session['eserviceParams'] = $params;
                     Yii::$app->session->close();
-                    $this->redirect('/payment/payu-eservice-payment');
+                    $this->redirect('/payment/payu/eservice');
                 }
             }else{
                 $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
@@ -1423,7 +1423,7 @@ class EserviceController extends AppController
                     $params['payment_method'] = $postParams['paymentMethod'];
                     $params['fees'] = $eserviceFees['totalFees'];
                     $this->setSession($params);
-                    $this->redirect('/payment/payu-eservice-payment');
+                    $this->redirect('/payment/payu/eservice');
                 
             }else{
                 $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
@@ -1539,7 +1539,7 @@ class EserviceController extends AppController
                 $params['payment_method'] = $postParams['paymentMethod'];
                 $params['fees'] = $eserviceFees['totalFees'];
                 $this->setSession($params);
-                $this->redirect('/payment/payu-eservice-payment');
+                $this->redirect('/payment/payu/eservice');
             }else{
                 $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
@@ -1760,7 +1760,7 @@ class EserviceController extends AppController
                     $params['payment_method'] = $postParams['paymentMethod'];
                     $params['fees'] = $eserviceFees['totalFees'];
                     $this->setSession($params);
-                    $this->redirect('/payment/payu-eservice-payment');
+                    $this->redirect('/payment/payu/eservice');
                 }else{
                     $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
                 }
@@ -1832,7 +1832,7 @@ class EserviceController extends AppController
                     $params['payment_method'] = $postParams['paymentMethod'];
                     $params['fees'] = $eserviceFees['totalFees'];
                     $this->setSession($params);
-                    $this->redirect('/payment/payu-eservice-payment');
+                    $this->redirect('/payment/payu/eservice');
                 }else{
                     $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
                 }
@@ -1913,7 +1913,7 @@ class EserviceController extends AppController
             }
             Yii::$app->session['eserviceParams'] = $params;
             Yii::$app->session->close();
-            $this->redirect('/payment/payu-eservice-payment');
+            $this->redirect('/payment/payu/eservice');
         }
         return $this->render('alternate-mobile', [
                     'mobile_no' => $mobileNo
@@ -1980,7 +1980,7 @@ class EserviceController extends AppController
                 }
                 Yii::$app->session['eserviceParams'] = $params;
                 Yii::$app->session->close();
-                $this->redirect('/payment/payu-eservice-payment');
+                $this->redirect('/payment/payu/eservice');
                 
             }else{
                 $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
