@@ -1,323 +1,271 @@
-
 <nav class="navigation__wrapper">
     <div class="container">
         <div class="row">
             <div class="col-md-12 col-xs-12 p-0">
-            <div class="navigation__wrapper-main">
+                <div class="navigation__wrapper-main">
                     <div class="navigation__wrapper-menu">
                         <div class="navigation__wrapper-menu-icon">Menu <i class="fa fa-bars"></i></div>
                         <ul class="menu-section">
-                                                            <li class="dropdown">
-                                    <a href="javascript:;">Admission</a>
-                                    <ul class="sub-menu"> 
-                                        <li class="dropdown">
-                                            <a href="javascript:;"> 
-                                                Academic
-                                            </a>
-                                            <ul class="sub-sub-menu">
-                                                                                                                                                <li>
-                                                    <a href="/registration/index?stream_code=1&amp;block_code=11"> 
-                                                        Stream 1 (Block 1 Open) 
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a href="javascript:;"> 
-                                                        Stream 1 (Block 2 Closed)
-                                                    </a>
-                                                </li>
-                                                                                                                                                <li>
-                                                    <a href="/registration/index?stream_code=2&amp;block_code=21"> 
-                                                        Stream 2 (Open) 
-                                                    </a>
-                                                </li> 
-                                                <li>
-                                                    <a href="https://d39vpsp5tn2021.cloudfront.net/static/dist/images/pdf/stream-1/block-1-nios-admission.pdf" target="_blank">
-                                                        Procedure of Admission
-                                                    </a>
-                                                </li>
-                                            </ul>
-                                        </li>
-                                        <li class="dropdown">
-                                            <a href="javascript:;"> 
-                                                On-Demand
-                                            </a>
-                                            <ul class="sub-sub-menu">
-                                                <li>
-                                                    <a href="/registration/index?stream_code=3&amp;block_code=1"> 
-                                                        June to Sept. 2019
-                                                    </a>
-                                                </li> 
-                                                <li>
-                                                    <a href="/registration/exam-center-seats"> 
-                                                        Seat Availability (On-demand)
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a href="https://d39vpsp5tn2021.cloudfront.net/static/dist/images/pdf/on-demand/ProcessFlow_On-Demand_2018.pdf" target="_blank">
-                                                        Procedure of Admission
-                                                    </a>
-                                                </li>
-                                            </ul>
-                                        </li>
-                                        <li class="dropdown">
-                                            <a href="javascript:;"> 
-                                                NEPIA Project
-                                            </a>
-                                            <ul class="sub-sub-menu">
-                                                <li>
-                                                    <a href="/registration/index?stream_code=1&amp;block_code=11&amp;is_special_category=2"> 
-                                                        Army Personnel - (Apr. 2020)
-                                                    </a>
-                                                </li> 
-                                            </ul>
-                                        </li>
-                                        <li class="dropdown">
-                                            <a href="javascript:;"> 
-                                                JAIL
-                                            </a>
-                                            <ul class="sub-sub-menu">
-<!--                                                <li>
-                                                    <a href="/registration/index?stream_code=1&block_code=11&is_special_category=1"> 
-                                                        Jail Inmates - (Apr. 2020)
-                                                    </a>
-                                                </li> -->
-                                                <li>
-                                                    <a href="#JailInmatesModal" data-toggle="modal"> 
-                                                        Jail Inmates - (Apr. 2020)
-                                                    </a>
-                                                </li> 
-                                                <li>
-                                                    <a href="/registration/index?stream_code=1&amp;block_code=11&amp;is_special_category=1"> 
-                                                        Register Inmates (Apr. 2020)
-                                                    </a>
-                                                </li> 
-                                            </ul>
-                                        </li>
-                                        <li class="dropdown">
-                                            <a href="javascript:;"> 
-                                                ITI Learners
-                                            </a>
-                                            <ul class="sub-sub-menu">
-                                                <li>
-                                                    <a href="/registration/index?stream_code=1&amp;block_code=11&amp;is_special_category=4"> 
-                                                        ITI - (Apr. 2020)
-                                                    </a>
-                                                </li> 
-                                            </ul>
-                                        </li>
-                                        <li class="dropdown">
-                                            <a href="javascript:;"> 
-                                                SPQEM
-                                            </a>
-                                            <ul class="sub-sub-menu">
-                                                <li>
-                                                    <a href="/registration/index?stream_code=1&amp;block_code=11&amp;is_special_category=3"> 
-                                                        SPQEM - (Apr. 2020)
-                                                    </a>
-                                                </li> 
-                                            </ul>
-                                        </li>
-                                                                                <li class="dropdown">
-                                            <a href="javascript:;"> 
-                                                OBE Registrations
-                                            </a>
-                                            <ul class="sub-sub-menu">
-                                                <li>
-                                                    <a href="/modules/obe-registration/index?stream_code=5&amp;block_code=51&amp;is_special_category=5"> 
-                                                        Apply for OBE Registration
-                                                    </a>
-                                                </li> 
-                                            </ul>
-                                        </li>  
-                                    </ul>
-                                </li>
-                             
                             <li class="dropdown">
-                                <a href="javascript:;">Exams &amp; Results</a>
-                                <ul class="sub-menu">  
+                                <a href="javascript:;">Academic Courses (AI) </a>
+                                <ul class="sub-menu">
                                     <li class="dropdown">
-                                        <a href="javascript:;"> 
-                                            Examination
+                                        <a href="javascript:;">
+                                            Apply Online
                                         </a>
-                                        <ul class="sub-sub-menu"> 
-                                            <!-- <li class="">
-                                                <a href="https://d39vpsp5tn2021.cloudfront.net/static/dist/images/pdf/DateSheet-2019(Aprtil-May)revised.pdf" target="_blank"> 
-                                                    Date Sheet
-                                                </a> 
-                                            </li> -->
-                                            <li class="">
-                                                <a href="#feeDetailDateProcess" data-toggle="modal"> 
-                                                    Fee Details/Dates/Process
-                                                </a> 
-                                            </li> 
-                                                                                            <li class="">
-                                                    <a href="/registration/exam"> 
-                                                        Pay Exam Fee Oct-Nov 2019
-                                                    </a> 
-                                                </li>
-                                                <li class="">
-                                                    <a href="/registration/exam-fee-receipt"> 
-                                                        Download Receipt
-                                                    </a> 
-                                                </li>
-                                                                                                                                </ul>
-                                    </li>
-                                    <li class="dropdown">
-                                        <a href="javascript:;"> 
-                                            Result
-                                        </a>
-                                        <ul class="sub-sub-menu"> 
-                                            <li class="">
-                                                <a href="https://results.nios.ac.in/" target="_blank"> 
-                                                    Check Result (Oct-Nov 2018)
-                                                </a> 
+                                        <ul class="sub-sub-menu">
+                                            <li>
+                                                <a href="javascript:;">
+                                                    General School
+                                                </a>
                                             </li>
-                                                                                            <li class="">
-                                                    <a href="/registration/recheck-reval"> 
-                                                        Recheck/Re-evaluation (On Demand Only)
-                                                    </a> 
-                                                </li>
-<!--                                                <li class="">
-                                                    <a href=""> 
-                                                        Recheck/Re-evaluation (Public Exam April-May 2019)
-                                                    </a> 
-                                                </li>-->
-                                                <li class="">
-                                                    <a href="/registration/tma"> 
-                                                        TMA Late Fee Submission
-                                                    </a> 
-                                                </li>
-                                                <li class="">
-                                                    <a href="/registration/tma-receipt"> 
-                                                        TMA Fee Recipt
-                                                    </a> 
-                                                </li>
-                                                                                    </ul>
-                                    </li>
-                                </ul>
-                            </li>  
-                            <li>
-                                <a href="/registration/existing-eservice-registration">
-                                    E-Services
-                                </a>
-                            </li>
-							<li>
-                                <a href="/registration/locate-study-center" target="_blank">
-                                    Study Centres
-                                </a>
-                            </li>
-                            <li class="dropdown">
-                                <a href="javascript:;">Contact Us</a>
-                                <ul class="sub-menu"> 
-                                    <li class="">
-                                        <a href="/home/headquarter" target="_blank"> 
-                                            Headquarter
-                                        </a> 
-                                    </li>
-                                    <li class="">
-                                        <a href="/home/regional-center">Regional Centres</a> 
-                                    </li> 
-                                    <!--<li class="dropdown">
-                                        <a href="javascript:;">Study Centres</a>
-                                        <ul class="sub-sub-menu"> 
-                                            <li class="">
-                                                <a href="javascript:;" target="_blank"> 
-                                                    Search
-                                                </a> 
+                                            <li>
+                                                <a href="javascript:;">
+                                                    SAIED Institution
+                                                </a>
                                             </li>
-                                        </ul>
-                                    </li>-->
-                                    <li class="">
-                                        <a href="/home/query-related" target="_blank"> 
-                                            For Books / Study Material
-                                        </a> 
-                                    </li>
-                                    <li class="">
-                                        <a href="Javascript:;"> 
-                                            Learner Support Centre
-                                        </a> 
-                                    </li>
-                                </ul>
-                            </li> 
-                            <li class="dropdown">
-                                <a href="javascript:;">Important Links</a>
-                                <ul class="sub-menu">  
-                                    <li class="dropdown">
-                                        <a href="javascript:;">Academic Prospectus</a>
-                                        <ul class="sub-sub-menu"> 
-                                            <li class="">
-                                                <a href="https://d39vpsp5tn2021.cloudfront.net/static/dist/images/pdf/academic_prospectus/AcademicProspectus-2019_2020.pdf" target="_blank"> 
-                                                   2019-20
-                                                </a> 
+                                            <li>
+                                                <a href="javascript:;">
+                                                    Jail
+                                                </a>
                                             </li>
-                                            <li class="">
-                                                <a href="https://d39vpsp5tn2021.cloudfront.net/static/dist/images/pdf/academic_prospectus/AcademicProspectus-2018_2019.pdf" target="_blank"> 
-                                                   2018-19
-                                                </a> 
+                                            <li>
+                                                <a href="javascript:;">
+                                                    NEPIA
+                                                </a>
                                             </li>
-                                            <li class="">
-                                                <a href="https://d39vpsp5tn2021.cloudfront.net/static/dist/images/pdf/academic_prospectus/AcademicProspectus-2017_2018.pdf" target="_blank"> 
-                                                   2017-18
-                                                </a> 
+                                            <li>
+                                                <a href="javascript:;">
+                                                    ITI
+                                                </a>
                                             </li>
-                                            <li class="">
-                                                <a href="https://d39vpsp5tn2021.cloudfront.net/static/dist/images/pdf/academic_prospectus/AcademicProspectus-2016_2017.pdf" target="_blank"> 
-                                                   2016-17
-                                                </a> 
-                                            </li>
-                                            <li class="">
-                                                <a href="https://d39vpsp5tn2021.cloudfront.net/static/dist/images/pdf/academic_prospectus/AcademicProspectus-2015_2016.pdf" target="_blank"> 
-                                                   2015-16
-                                                </a> 
+                                            <li>
+                                                <a href="javascript:;">
+                                                    BHARATIYA GYAN PARAMPARA
+                                                </a>
                                             </li>
                                         </ul>
                                     </li>
                                     <li class="">
-                                        <a href="/home/fee-related-queries" target="_blank"> 
-                                            Fee Related Queries
-                                        </a> 
-                                    </li>
-                                    <li class="">
-                                        <a href="Javascript:;"> 
-                                            Student Support Services
-                                        </a> 
-                                    </li> 
-                                    <li class="">
-                                        <a href="/home/technical-support" target="_blank"> 
-                                            Technical Support
-                                        </a> 
-                                    </li>
-                                    <li class="">
-                                        <a href="/home/faqs" target="_blank"> 
-                                            FAQ's
-                                        </a> 
+                                        <a href="javascript:;" data-toggle="modal" data-target="#ACModal">
+                                            Notifications
+                                        </a>
                                     </li>
                                 </ul>
-                            </li> 
+                            </li>
+                            <li class="dropdown">
+                                <a href="javascript:;">Vocational Courses (AVI) </a>
+                                <ul class="sub-menu">
+                                    <li class="dropdown">
+                                        <a href="javascript:;">
+                                            Apply Online
+                                        </a>
+                                        <ul class="sub-sub-menu">
+                                            <li>
+                                                <a href="javascript:;">
+                                                    General Institution
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="javascript:;">
+                                                    Minority Institution
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="">
+                                        <a href="javascript:;" data-toggle="modal" data-target="#VCNModal">
+                                            Notifications
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="javascript:;">Open Basic Education (AAs)</a>
+                                <ul class="sub-menu">
+                                    <li class="dropdown">
+                                        <a href="javascript:;">
+                                            Apply Online
+                                        </a>
+                                        <ul class="sub-sub-menu">
+                                            <li>
+                                                <a href="javascript:;">
+                                                    General Institution
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="javascript:;">
+                                                    Minority Institution
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="">
+                                        <a href="javascript:;" data-toggle="modal" data-target="#OBEModal">
+                                            Notifications
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+
+                            <li class="dropdown">
+                                <a href="javascript:;">
+                                    Notifications
+                                </a>
+                                <ul class="sub-menu">
+                                    <li class="">
+                                        <a href="javascript:;" data-toggle="modal" data-target="#AVBModal">
+                                            AI, AVI, AA Notifications
+                                        </a>
+                                    <li>
+                                    <li class="">
+                                        <a href="javascript:;" data-toggle="modal" data-target="#PFAModal">
+                                            Processing Fees
+                                        </a>
+                                    <li>
+                                </ul>
+                            </li>
                         </ul>
-                    </div> 
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </nav>
 
-<div class="modal" id="JailInmatesModal" aria-hidden="true">
+<!-- Modal -->
+<div id="AVBModal" class="modal fade big-modal" role="dialog">
     <div class="modal-dialog">
-        <div class="modal-content">  
+
+        <!-- Modal content-->
+        <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title">Jail Inmates - (Oct. 2019)</h4>
-                <button type="button" class="close" data-dismiss="modal">×</button>
+                <h4 class="modal-title">Academic, Vocational & Open Basic Programmes Notifications</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
             </div>
-
             <div class="modal-body">
-                <p>No Barriers in Education of Jail Inmates</p>
-                <p>Apart from affiliated schools, NIOS is presently having Study Centres (AAs, AIs, & AVIs ) in Jails of India also. It was observed that more number of jail inmates wanted to join NIOS courses but because of their poor financial
-condition, they were unable to do so. Accordingly, it was felt that if NIOS could offer the courses to jail inmates free of cost, it would enable them join NIOS courses for getting themselves educated. Also, if they are provided quality
-education during their stay  in jails, it would certainly help them in earning their livelihood and bringing them into the mainstream of society after they are released from jails.</p>
-            </div>  
-             
+                <div class="notification__wrapper pdf--icon">
+                    <ul>
+                        <li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/accreditation-system/notification_16_2019.pdf" target="_blank">Notification No 16/2019 dt. 22.02.2019 regarding accredition for Academic course to State and Central Board</a></li>
+                        <li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/accreditation-system/notification235_accrfees.pdf" target="_blank">Notification No 235 dated 01.10.2015 regarding the rates of Accreditation Fee and introduction of reserve fund for Study Centre (AI/AVI/AA) (3.9 MB)</a></li>
+                        <li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/accreditation-system/F.23-5-42015NIOSSSSAccr_21052015.PDF" target="_blank">Notification in respect of grant of Accreditation for Academic Study Centre (404 KB)</a></li>
+                        <li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/accreditation-system/notificationforparamedical.PDF" target="_blank">Notification in respect of grant of Accreditation for Paramedical and similar courses (424 KB)</a></li>
 
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
         </div>
+
+    </div>
+</div>
+
+<!-- Modal -->
+<div id="PFAModal" class="modal fade big-modal" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Processing Fees for Accreditation</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="notification__wrapper pdf--icon">
+                    <ul>
+                        <li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/accreditation-system/pfa-notification235_accrfees.pdf" target="_blank">Notification No 235 dated 01.10.2015 regarding the rates of Accreditation Fee and introduction of reserve fund for Study Centre (AI/AVI/AA) (3.9 MB)</a></li>
+
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- Modal -->
+<div id="ACModal" class="modal fade big-modal" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Academic Courses Notification</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="notification__wrapper pdf--icon">
+                    <ul>
+                        <li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/accreditation-system/normsai2015.pdf" target="_blank">Norms and Procedure for Grant of Accreditation (1.68 MB)</a></li>
+                        <li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/accreditation-system/AI-norms-IKT2019.pdf" target="_blank">Norms and Procedure for Grant of Accreditation for becoming AI for 'BHARATIYA GYAN PARAMPARA /INDIAN KNOWLEDGE TRADITION' COURSES</a></li>
+                        <li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/accreditation-system/AInormsarmy.pdf" target="_blank">Norms and Procedure for Grant of Accreditation for becoming AI for 'Army Publlic Schools' (1.13 MB)</a></li>
+
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Modal -->
+<div id="VCNModal" class="modal fade big-modal" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Vocational Courses Notification</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="notification__wrapper pdf--icon">
+                    <ul>
+                        <li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/accreditation-system/guideavi.pdf" target="_blank">Guidelines for Accreditation (134 KB)</a></li>
+                        <li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/accreditation-system/normsavicourse.pdf" target="_blank">Norms for Accreditation of different Vocational Courses (1.98 MB)</a></li>
+
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Modal -->
+<div id="OBEModal" class="modal fade big-modal" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Open Basic Education (AAs) Notification</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="notification__wrapper pdf--icon">
+                    <ul>
+                        <li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/accreditation-system/obeguide.pdf" target="_blank">Guidelines for Accreditation (532 KB)</a></li>
+
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+
     </div>
 </div>
