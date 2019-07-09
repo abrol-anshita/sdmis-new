@@ -712,35 +712,52 @@ class Transaction extends BaseTransaction
             return false;
         }
 
-        $fees = StudentFee::findById($model->student_fees_id);
-        if (empty($fees)) {
+        $studentFeesModel = StudentFee::findById($model->student_fees_id, [
+                    'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        if (empty($studentFeesModel)) {
             return false;
         }
+        $studentFeesModel->status = StudentFee::STATUS_PAID;
+        if($studentFeesModel->save(TRUE, ['status'])){
+            if ($studentFeesModel->module == StudentFee::MODULE_REGISTRATION) {
+                Student::processAfterRegistrationPayment([
+                    'studentId' => $studentModel->id, 
+                    'studentFeeId' => $model->student_fees_id
+                ]);
+                Student::generateReferenceNumber($studentModel->id);
+                Student::setPartAdmission($studentModel->id);
+                if (Yii::$app->id == "app-frontend") {
+                    // Send Confirmation Payment Email
+                    Yii::$app->email->sendPaymentSuccessEmail($studentModel->id);
+                }
+            }
+            elseif ($studentFeesModel->module == StudentFee::MODULE_SHORT_FEE) {
+                Student::processAfterShortFeePayment($model->student_fees_id);
+                if (Yii::$app->id == "app-frontend") {
+                    Yii::$app->email->sendTransactionSuccessEmail($model->id);
+                }
+            }
+            elseif ($studentFeesModel->module == StudentFee::MODULE_ONDEMAND_BOOK) {
+                $transactionDetailModel = TransactionDetail::findByTransactionId($transactionId);
+                if(!empty($transactionDetailModel)){
+                    // add record in examOnDemand
+                    $transactionData = \yii\helpers\Json::decode($transactionDetailModel['request_data'], TRUE);
+                    \common\models\ExamOnDemand::addReappearRecord($studentId, $transactionData['onDemandData']);
+                    if (Yii::$app->id == "app-frontend") {
+                        Yii::$app->email->sendTransactionSuccessEmail($model->id);
+                    } 
+                }
+            }
+            elseif ($studentFeesModel->module == StudentFee::MODULE_EXAM_FEE) {
 
-        if ($fees['module'] == StudentFee::MODULE_REGISTRATION) {
-            Student::processAfterRegistrationPayment([
-                'studentId' => $studentModel->id, 
-                'studentFeeId' => $model->student_fees_id
-            ]);
-            Student::generateReferenceNumber($studentModel->id);
-            Student::setPartAdmission($studentModel->id);
-            if (Yii::$app->id == "app-frontend") {
-                // Send Confirmation Payment Email
-                Yii::$app->email->sendPaymentSuccessEmail($studentModel->id);
+            }
+            elseif ($studentFeesModel->module == StudentFee::MODULE_E_SERVICES) {
+
             }
         }
-        elseif ($fees['module'] == StudentFee::MODULE_SHORT_FEE) {
-            Student::processAfterShortFeePayment($model->student_fees_id);
-            if (Yii::$app->id == "app-frontend") {
-                Yii::$app->email->sendTransactionSuccessEmail($model->id);
-            }
-        }
-        elseif ($fees['module'] == StudentFee::MODULE_EXAM_FEE) {
-            
-        }
-        elseif ($fees['module'] == StudentFee::MODULE_E_SERVICES) {
-            
-        }
+        
+        
     }
 
 }

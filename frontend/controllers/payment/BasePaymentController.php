@@ -163,7 +163,10 @@ class BasePaymentController extends \frontend\controllers\AppController
             $requestedParams['hash'] = $hash;
             $requestedParams['surl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/success';
             $requestedParams['furl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/failed';
-            unset($requestedParams['onDemandData']);
+            if(!empty($requestedParams['onDemandData'])){
+                unset($requestedParams['onDemandData']);
+            }
+            
             return $this->renderPartial('payu-redirect', [
                         'action' => Yii::$app->params['payu']['url'] . '/_payment',
                         'paramList' => $requestedParams
