@@ -345,12 +345,20 @@ class BasePaymentController extends \frontend\controllers\AppController
     
     protected function getEserviceFeeData()
     {
-        if(empty(Yii::$app->session['eserviceParams'])){
-            throw new AppException('Sorry, No e-service details found.');
+        if(!empty(Yii::$app->session['eserviceParams']) && empty($this->postParams)){
+            $params = Yii::$app->session['eserviceParams'];
+            $this->paymentMethod = $params['payment_method'];
+            return $params;
+        }else{
+            $studentFeeModel = StudentFee::findById($this->postParams['feeId']);
+            if(empty($studentFeeModel)){
+                throw new AppException('Oops someting went wrong while processing change detail fee.');
+            }
+            return [
+                'student_fee_id' => $studentFeeModel['id'],
+                'fees' => $studentFeeModel['total_fee']
+            ];
         }
-        $params = Yii::$app->session['eserviceParams'];
-        $this->paymentMethod = $params['payment_method'];
-        return $params;
     }
 
 }

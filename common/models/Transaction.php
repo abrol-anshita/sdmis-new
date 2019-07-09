@@ -754,6 +754,7 @@ class Transaction extends BaseTransaction
                     'studentId' => $studentId,
                     'studentFeeId' => $model->student_fees_id
                 ]);
+                Yii::$app->session->remove('eserviceParams');
                 if (Yii::$app->id == "app-frontend") {
                     Yii::$app->email->sendTransactionSuccessEmail($model->id);
                 }
