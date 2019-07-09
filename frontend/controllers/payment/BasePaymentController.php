@@ -140,6 +140,9 @@ class BasePaymentController extends \frontend\controllers\AppController
             'udf3' => $this->_studentModel->father_name
         ];
 
+        if ($this->appModule === StudentFee::MODULE_ONDEMAND_BOOK) {
+            $requestedParams['onDemandData'] = Yii::$app->session->get($this->studentId . '-' . \common\models\ExamOnDemand::TYPE_ONDEMAND_BOOK . '-data');
+        }
         // Requested Data dump on transaction details Table
         $detailParams = [
             'transaction_id' => $transactionId,
@@ -160,11 +163,7 @@ class BasePaymentController extends \frontend\controllers\AppController
             $requestedParams['hash'] = $hash;
             $requestedParams['surl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/success';
             $requestedParams['furl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/failed';
-            
-            if ($this->appModule === StudentFee::MODULE_ONDEMAND_BOOK){
-                $requestedParams['onDemandData'] = Yii::$app->session->get($this->studentId . '-' . StudentFee::MODULE_ONDEMAND_BOOK . '-data');
-            }
-
+            unset($requestedParams['onDemandData']);
             return $this->renderPartial('payu-redirect', [
                         'action' => Yii::$app->params['payu']['url'] . '/_payment',
                         'paramList' => $requestedParams
