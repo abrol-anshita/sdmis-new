@@ -277,7 +277,7 @@ class StudentSearch extends \common\models\Student
 
         if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
             $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
-            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
+            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE, \common\models\Stream::STREAM_5CODE]]);
 
             $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
             $query->andFilterWhere(['student.existing_learner' => Student::IS_EXISTING_LEARNER_NO]);
