@@ -226,12 +226,20 @@ use common\models\Student;
                                     </li>
                                 </ul>
                             </li>  
-                            <li>
-                                <a href="<?= Url::toRoute(['/registration/existing-eservice-registration']); ?>">
-                                    E-Services
-                                </a>
+                            <li class="dropdown">
+                                <a href="javascript:;"> E-Services</a>
+                                 <ul class="sub-menu"> 
+                                    <li class="">
+                                        <a href="<?= Url::toRoute(['/registration/existing-eservice-registration']); ?>" target="_blank"> 
+                                            Apply for E-Services
+                                        </a> 
+                                    </li>
+                                    <li class="">
+                                        <a href="<?= Url::toRoute(['/home/check-eservice-status']); ?>">Check E-Service Status</a> 
+                                    </li> 
+                                 </ul>
                             </li>
-							<li>
+                            <li>
                                 <a href="<?= Url::toRoute(['/registration/locate-study-center']); ?>" target="_blank">
                                     Study Centres
                                 </a>
