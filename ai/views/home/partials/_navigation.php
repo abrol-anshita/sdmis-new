@@ -7,8 +7,18 @@
                         <div class="navigation__wrapper-menu-icon">Menu <i class="fa fa-bars"></i></div>
                         <ul class="menu-section">
                             <li class="dropdown">
-                                <a href="javascript:;">Academic Courses (AI) </a>
+                                <a href="javascript:;">For Academic Courses(AI) </a>
                                 <ul class="sub-menu">
+                                    <li class="">
+                                        <a href="javascript:;"data-toggle="modal" data-target="#ACModal">
+                                            Norms and Procedures 
+                                        </a>
+                                    </li>
+                                    <li class="">
+                                        <a href="javascript:;" data-toggle="modal" data-target="#PFAModal">
+                                            Processing Fee
+                                        </a>
+                                    </li>
                                     <li class="dropdown">
                                         <a href="javascript:;">
                                             Apply Online
@@ -21,7 +31,7 @@
                                             </li>
                                             <li>
                                                 <a href="javascript:;">
-                                                    SAIED Institution
+                                                    SAIED
                                                 </a>
                                             </li>
                                             <li>
@@ -31,58 +41,41 @@
                                             </li>
                                             <li>
                                                 <a href="javascript:;">
-                                                    NEPIA
+                                                    NEPIA / Army Schools
                                                 </a>
                                             </li>
                                             <li>
                                                 <a href="javascript:;">
-                                                    ITI
+                                                    Bhartiya Gyan Parampra (IKT) 
                                                 </a>
                                             </li>
                                             <li>
                                                 <a href="javascript:;">
-                                                    BHARATIYA GYAN PARAMPARA
+                                                    SPQEM / Madarsa 
                                                 </a>
                                             </li>
                                         </ul>
                                     </li>
                                     <li class="">
-                                        <a href="javascript:;" data-toggle="modal" data-target="#ACModal">
-                                            Notifications
+                                        <a href="javascript:;">
+                                            Renewal Process 
                                         </a>
                                     </li>
                                 </ul>
                             </li>
                             <li class="dropdown">
-                                <a href="javascript:;">Vocational Courses (AVI) </a>
+                                <a href="javascript:;">For Voactional Courses(AVI)</a>
                                 <ul class="sub-menu">
-                                    <li class="dropdown">
-                                        <a href="javascript:;">
-                                            Apply Online
-                                        </a>
-                                        <ul class="sub-sub-menu">
-                                            <li>
-                                                <a href="javascript:;">
-                                                    General Institution
-                                                </a>
-                                            </li>
-                                            <li>
-                                                <a href="javascript:;">
-                                                    Minority Institution
-                                                </a>
-                                            </li>
-                                        </ul>
-                                    </li>
                                     <li class="">
                                         <a href="javascript:;" data-toggle="modal" data-target="#VCNModal">
-                                            Notifications
+                                            Norms and Procedures 
                                         </a>
                                     </li>
-                                </ul>
-                            </li>
-                            <li class="dropdown">
-                                <a href="javascript:;">Open Basic Education (AAs)</a>
-                                <ul class="sub-menu">
+                                    <li class="">
+                                        <a href="javascript:;" data-toggle="modal" data-target="#PFAModal">
+                                            Processing Fee
+                                        </a>
+                                    </li>
                                     <li class="dropdown">
                                         <a href="javascript:;">
                                             Apply Online
@@ -90,24 +83,95 @@
                                         <ul class="sub-sub-menu">
                                             <li>
                                                 <a href="javascript:;">
-                                                    General Institution
+                                                    General School
                                                 </a>
                                             </li>
                                             <li>
                                                 <a href="javascript:;">
-                                                    Minority Institution
+                                                    SAIED
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="javascript:;">
+                                                    Jail
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="javascript:;">
+                                                    NEPIA / Army Schools
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="javascript:;">
+                                                    Bhartiya Gyan Parampra (IKT) 
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="javascript:;">
+                                                    SPQEM / Madarsa 
                                                 </a>
                                             </li>
                                         </ul>
                                     </li>
                                     <li class="">
-                                        <a href="javascript:;" data-toggle="modal" data-target="#OBEModal">
-                                            Notifications
+                                        <a href="javascript:;">
+                                            Renewal Process
                                         </a>
                                     </li>
                                 </ul>
                             </li>
-
+                            <li class="dropdown">
+                                <a href="javascript:;">For Open Basic Education (AA)</a>
+                                <ul class="sub-menu">
+                                    <li class="">
+                                        <a href="javascript:;" data-toggle="modal" data-target="#OBEModal">
+                                            Norms and Procedures 
+                                        </a>
+                                    </li>
+                                    <li class="">
+                                        <a href="javascript:;" data-toggle="modal" data-target="#PFAModal">
+                                            Processing Fee
+                                        </a>
+                                    </li>
+                                    <li class="dropdown">
+                                        <a href="javascript:;">
+                                            Apply Online
+                                        </a>
+                                        <ul class="sub-sub-menu">
+                                            <li>
+                                                <a href="javascript:;">
+                                                    General School
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="javascript:;">
+                                                    SAIED
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="javascript:;">
+                                                    Jail
+                                                </a>
+                                            </li> 
+                                            <li>
+                                                <a href="javascript:;">
+                                                    Bhartiya Gyan Parampra (IKT) 
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="javascript:;">
+                                                    SPQEM / Madarsa 
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="">
+                                        <a href="javascript:;">
+                                            Renewal Process 
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li> 
                             <li class="dropdown">
                                 <a href="javascript:;">
                                     Notifications
@@ -117,12 +181,7 @@
                                         <a href="javascript:;" data-toggle="modal" data-target="#AVBModal">
                                             AI, AVI, AA Notifications
                                         </a>
-                                    <li>
-                                    <li class="">
-                                        <a href="javascript:;" data-toggle="modal" data-target="#PFAModal">
-                                            Processing Fees
-                                        </a>
-                                    <li>
+                                    <li> 
                                 </ul>
                             </li>
                         </ul>
