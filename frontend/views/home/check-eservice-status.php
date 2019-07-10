@@ -20,7 +20,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                         <div class="card-header is__accordion__header is__accordion__header--noIcon">
                             <h5 class="mb-0">
                                 <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                                    <span class="is__accordion__header--icon"><i class="fa fa-search"></i></span>
+                                    <span class="is__accordion__header--icon"><i class="fa fa-sticky-note"></i></span>
                                     <span class="is__accordion__header--title"><?= $this->title; ?></span>
                                 </button>
                             </h5>
