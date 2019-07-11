@@ -13,6 +13,7 @@ return [
     'user.passwordResetTokenExpire' => 3600,
     'applicationEnv' => isset($_SERVER['APPLICATION_ENV']) ? $_SERVER['APPLICATION_ENV'] : 'PROD',
     //Upload Settings
+    'upload.ai.dir' => dirname(__FILE__) . '/../../ai/web/uploads',
     'upload.dir' => dirname(__FILE__) . '/../../frontend/web/uploads',
     'upload.dir.tempFolderName' => 'temp',
     'upload.dir.paperFolderName' => 'paper',
