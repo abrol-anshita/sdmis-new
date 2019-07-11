@@ -268,7 +268,7 @@ class StudentDocument extends BaseStudentDocument
                 $header_response = get_headers($photoUrl, 1); 
 
                 if ( strpos( $header_response[0], "200" ) != true ){
-                    return \Yii::$app->params['student.default.photo'];
+//                    return \Yii::$app->params['student.default.photo'];
                 }
 
                 return $photoUrl;
