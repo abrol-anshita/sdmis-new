@@ -22,23 +22,23 @@
             </a>
         </div>
         <?php if (!\Yii::$app->user->isGuest): ?>
-        <div class="pageHeader__inner-top-menu">
-            <ul>
-                <li class="hide">
-                    <div class="profile__wrapper">
-                        <div class="profile__wrapper-icon image-covered" style="background-image: url('')"></div>
-                        <div class="profile__wrapper-name" data-toggle="dropdown"><?= ucfirst(\Yii::$app->user->identity->firstname) . ' ' . ucfirst(\Yii::$app->user->identity->lastname) ?><span class="caret"></span></div>
-                        <ul class="dropdown-menu">
-                            <li><a href="#">Edit Profile</a></li>
-                        </ul>
-                    </div>
-                </li>
-                <li>
-                    <a href="<?= yii\helpers\Url::toRoute(['auth/logout']) ?>" class="logoutBtn"><i class="fa fa-power-off"></i></a>
-                </li>
-            </ul>
-        </div>
+            <div class="pageHeader__inner-top-menu">
+                <ul>
+                    <li class="hide">
+                        <div class="profile__wrapper">
+                            <div class="profile__wrapper-icon image-covered" style="background-image: url('')"></div>
+                            <div class="profile__wrapper-name" data-toggle="dropdown"><?= ucfirst(\Yii::$app->user->identity->firstname) . ' ' . ucfirst(\Yii::$app->user->identity->lastname) ?><span class="caret"></span></div>
+                            <ul class="dropdown-menu">
+                                <li><a href="#">Edit Profile</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="<?= yii\helpers\Url::toRoute(['auth/logout']) ?>" class="logoutBtn"><i class="fa fa-power-off"></i></a>
+                    </li>
+                </ul>
+            </div>
         <?php endif; ?>
     </div>
 </div>
-
+<?= $this->render('_study-center-info.php') ?>

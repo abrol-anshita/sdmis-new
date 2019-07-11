@@ -79,7 +79,3 @@ if (!Yii::$app->user->hasStudyCenterRole())
         </div>
     </div>
 </div>
-
-<?php if(Yii::$app->user->hasStudyCenterRole()): ?>
-<?= $this->render('partials/_study-center-modal.php') ?>
-<?php endif; ?>
