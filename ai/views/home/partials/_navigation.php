@@ -1,3 +1,9 @@
+<?php
+use yii\helpers\Url;
+use common\models\CenterRegistration;
+
+$registrationUrl = '/registration/accreditation-form';
+?>
 <nav class="navigation__wrapper">
     <div class="container">
         <div class="row">
@@ -25,32 +31,32 @@
                                         </a>
                                         <ul class="sub-sub-menu">
                                             <li>
-                                                <a href="javascript:;">
+                                                <a href="<?= Url::toRoute([$registrationUrl, 'category' => CenterRegistration::CATEGORY_ACADEMIC, 'type' => CenterRegistration::TYPE_IS_GENERAL]) ?>">
                                                     General School
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="javascript:;">
+                                                <a href="<?= Url::toRoute([$registrationUrl, 'category' => CenterRegistration::CATEGORY_ACADEMIC, 'type' => CenterRegistration::TYPE_IS_SAIED]) ?>">
                                                     SAIED
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="javascript:;">
+                                                <a href="<?= Url::toRoute([$registrationUrl, 'category' => CenterRegistration::CATEGORY_ACADEMIC, 'type' => CenterRegistration::TYPE_IS_JAIL]) ?>">
                                                     Jail
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="javascript:;">
+                                                <a href="<?= Url::toRoute([$registrationUrl, 'category' => CenterRegistration::CATEGORY_ACADEMIC, 'type' => CenterRegistration::TYPE_IS_NEPIA]) ?>">
                                                     NEPIA / Army Schools
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="javascript:;">
+                                                <a href="<?= Url::toRoute([$registrationUrl, 'category' => CenterRegistration::CATEGORY_ACADEMIC, 'type' => CenterRegistration::TYPE_IS_MINORITY]) ?>">
                                                     Bhartiya Gyan Parampra (IKT) 
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="javascript:;">
+                                                <a href="<?= Url::toRoute([$registrationUrl, 'category' => CenterRegistration::CATEGORY_ACADEMIC, 'type' => CenterRegistration::TYPE_IS_SPQEM]) ?>">
                                                     SPQEM / Madarsa 
                                                 </a>
                                             </li>
@@ -82,32 +88,32 @@
                                         </a>
                                         <ul class="sub-sub-menu">
                                             <li>
-                                                <a href="javascript:;">
+                                                <a href="<?= Url::toRoute([$registrationUrl, 'category' => CenterRegistration::CATEGORY_VOCATIONAL, 'type' => CenterRegistration::TYPE_IS_GENERAL]) ?>">
                                                     General School
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="javascript:;">
+                                                <a href="<?= Url::toRoute([$registrationUrl, 'category' => CenterRegistration::CATEGORY_VOCATIONAL, 'type' => CenterRegistration::TYPE_IS_SAIED]) ?>">
                                                     SAIED
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="javascript:;">
+                                                <a href="<?= Url::toRoute([$registrationUrl, 'category' => CenterRegistration::CATEGORY_VOCATIONAL, 'type' => CenterRegistration::TYPE_IS_JAIL]) ?>">
                                                     Jail
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="javascript:;">
+                                                <a href="<?= Url::toRoute([$registrationUrl, 'category' => CenterRegistration::CATEGORY_VOCATIONAL, 'type' => CenterRegistration::TYPE_IS_NEPIA]) ?>">
                                                     NEPIA / Army Schools
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="javascript:;">
+                                                <a href="<?= Url::toRoute([$registrationUrl, 'category' => CenterRegistration::CATEGORY_VOCATIONAL, 'type' => CenterRegistration::TYPE_IS_MINORITY]) ?>">
                                                     Bhartiya Gyan Parampra (IKT) 
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="javascript:;">
+                                                <a href="<?= Url::toRoute([$registrationUrl, 'category' => CenterRegistration::CATEGORY_VOCATIONAL, 'type' => CenterRegistration::TYPE_IS_SPQEM]) ?>">
                                                     SPQEM / Madarsa 
                                                 </a>
                                             </li>
@@ -139,27 +145,27 @@
                                         </a>
                                         <ul class="sub-sub-menu">
                                             <li>
-                                                <a href="javascript:;">
+                                                <a href="<?= Url::toRoute([$registrationUrl, 'category' => CenterRegistration::CATEGORY_OBE, 'type' => CenterRegistration::TYPE_IS_GENERAL]) ?>">
                                                     General School
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="javascript:;">
+                                                <a href="<?= Url::toRoute([$registrationUrl, 'category' => CenterRegistration::CATEGORY_OBE, 'type' => CenterRegistration::TYPE_IS_SAIED]) ?>">
                                                     SAIED
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="javascript:;">
+                                                <a href="<?= Url::toRoute([$registrationUrl, 'category' => CenterRegistration::CATEGORY_OBE, 'type' => CenterRegistration::TYPE_IS_JAIL]) ?>">
                                                     Jail
                                                 </a>
-                                            </li> 
+                                            </li>
                                             <li>
-                                                <a href="javascript:;">
+                                                <a href="<?= Url::toRoute([$registrationUrl, 'category' => CenterRegistration::CATEGORY_OBE, 'type' => CenterRegistration::TYPE_IS_MINORITY]) ?>">
                                                     Bhartiya Gyan Parampra (IKT) 
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="javascript:;">
+                                                <a href="<?= Url::toRoute([$registrationUrl, 'category' => CenterRegistration::CATEGORY_OBE, 'type' => CenterRegistration::TYPE_IS_SPQEM]) ?>">
                                                     SPQEM / Madarsa 
                                                 </a>
                                             </li>

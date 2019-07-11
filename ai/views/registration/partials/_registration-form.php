@@ -4,6 +4,12 @@ use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use common\models\CenterRegistration;
 
+$specialCategory = CenterRegistration::getType();
+
+if($model->category == CenterRegistration::CATEGORY_OBE) {
+    unset($specialCategory[CenterRegistration::TYPE_IS_NEPIA]);
+}
+
 $disableClass = $disableClassP1 = '';
 $disableClass = !empty($model->email_verified) && !empty($model->mobile_verified) ? ' disabled' : '';
 $disableClassP1 = !empty($model->pay_status) ? ' disabled' : '';
@@ -56,7 +62,7 @@ $form = ActiveForm::begin([
                 <?=
                         $form->field($model, 'category', [
                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                            'options' => ['class' => 'form-group ' . $disableClassP1],
+                            'options' => ['class' => 'form-group disabled' . $disableClassP1],
                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                         ->dropDownList(CenterRegistration::getCategory(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Category'])
                         ->label('<span class="is__form__label--title">Select Category</span>');
@@ -66,9 +72,9 @@ $form = ActiveForm::begin([
                 <?=
                         $form->field($model, 'special_category', [
                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                            'options' => ['class' => 'form-group ' . $disableClassP1],
+                            'options' => ['class' => 'form-group disabled' . $disableClassP1],
                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                        ->dropDownList(CenterRegistration::getType(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Type'])
+                        ->dropDownList($specialCategory, ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Type'])
                         ->label('<span class="is__form__label--title">Type</span>');
                 ?>
             </div>
