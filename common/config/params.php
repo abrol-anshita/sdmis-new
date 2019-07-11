@@ -189,7 +189,7 @@ return [
         'is_army_ward' => 'Is Army Ward',      
     ],
     'existing.learner.exam.date' => "+1 days",
-    'nonexisting.learner.exam.date' => "+2 days",
+    'nonexisting.learner.exam.date' => "+6 days",
     'hashKey' => "27kozQaXwGuNJ35t",
     'enableGlobalCaching' => TRUE,
     
