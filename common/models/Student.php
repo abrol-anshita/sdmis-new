@@ -2524,7 +2524,7 @@ class Student extends BaseStudent implements IdentityInterface
         }
 
         $option['type'] = StudentDocument::PHOTO;
-        $photo = StudentDocument::getStudentPhotoForAttendance($model->id, $option);
+        $photo = StudentDocument::getStudentPhotoForAttendance($model->id, $option, false);
         if (!\components\Helper::isUrlExist($photo)) {
             throw new \components\exceptions\AppException('Hall ticket can not be printed as no photo found');
         }
