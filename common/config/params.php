@@ -13,6 +13,7 @@ return [
     'user.passwordResetTokenExpire' => 3600,
     'applicationEnv' => isset($_SERVER['APPLICATION_ENV']) ? $_SERVER['APPLICATION_ENV'] : 'PROD',
     //Upload Settings
+    'upload.ai.dir' => dirname(__FILE__) . '/../../ai/web/uploads',
     'upload.dir' => dirname(__FILE__) . '/../../frontend/web/uploads',
     'upload.dir.tempFolderName' => 'temp',
     'upload.dir.paperFolderName' => 'paper',
@@ -32,7 +33,7 @@ return [
     'email.fromEmail' => 'admin@nios.ac.in',
     
     'applicationEnv' => 'PROD',
-    'cacheBustingTimestamp' => '15321478064254',
+    'cacheBustingTimestamp' => '15321478064255',
     'master.password' => 'ispl@nios!20!*!',
     
     'paginationLimit' => 100,

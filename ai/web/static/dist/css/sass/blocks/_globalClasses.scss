@@ -1,5 +1,11 @@
 /* Global classes
 ================================ */
+.ai-body {
+    .navigation__wrapper {
+        margin-top: -20px;
+    }  
+}
+
 .upper {
     text-transform: uppercase;
 }
@@ -76,7 +82,7 @@
     &--color {
         color: $darkBlue !important;
     }
-}
+} 
 
 .badge,
 .label {
@@ -1457,9 +1463,10 @@
             overflow: hidden;
             float: left;
             margin-bottom: 20px;
+
             a {
                 margin-left: 50px;
-                display: block; 
+                display: block;
 
                 &:before {
                     content: '\f061';
@@ -1470,7 +1477,7 @@
                     width: 40px;
                     height: 40px;
                     @include border-radius(100%);
-                    background: #e2e5e7 none repeat scroll 0 0; 
+                    background: #e2e5e7 none repeat scroll 0 0;
                     margin-left: -50px;
                     margin-right: 15px;
                     text-align: center;
@@ -1480,12 +1487,13 @@
             }
         }
     }
+
     &.pdf--icon {
         ul {
             li {
                 a {
                     &:before {
-                        content:'\f1c1';
+                        content: '\f1c1';
                         color: #f15642;
                     }
                 }
@@ -1498,9 +1506,10 @@
     h4 {
         margin-top: 20px;
         margin-bottom: 8px;
-        font-size: 18px;    
-        font-weight: bold; 
+        font-size: 18px;
+        font-weight: bold;
     }
+
     ul {
         li {
             display: inline-block;
@@ -1517,8 +1526,9 @@
                 width: $viewportSize;
                 @include justify-content(center);
                 @include align-items(center);
-                min-height: 100px; 
+                min-height: 100px;
             }
+
             &.clr-1 {
                 background: #e4c54d none repeat scroll 0 0;
 
@@ -1526,32 +1536,42 @@
                     background: darken(#e4c54d, 15%);
                 }
             }
+
             &.clr-2 {
                 background: #aed26b none repeat scroll 0 0;
+
                 &:hover {
                     background: darken(#aed26b, 15%);
                 }
             }
+
             &.clr-3 {
                 background: #4fd365 none repeat scroll 0 0;
+
                 &:hover {
                     background: darken(#4fd365, 15%);
                 }
             }
+
             &.clr-4 {
                 background: #00d9eb none repeat scroll 0 0;
+
                 &:hover {
                     background: darken(#00d9eb, 15%);
                 }
             }
+
             &.clr-5 {
                 background: #00c0fa none repeat scroll 0 0;
+
                 &:hover {
                     background: darken(#00c0fa, 15%);
                 }
             }
+
             &.clr-6 {
                 background: #0094e6 none repeat scroll 0 0;
+
                 &:hover {
                     background: darken(#0094e6, 15%);
                 }

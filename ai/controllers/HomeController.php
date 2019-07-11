@@ -45,9 +45,7 @@ class HomeController extends \yii\web\Controller
     
     public function actionIndex()
     {
-        return $this->render('index',[
-            'registrationUrl' => '/registration/accreditation-form'
-        ]);
+        return $this->render('index');
     }
     
     public function actionDashboard()
@@ -59,6 +57,11 @@ class HomeController extends \yii\web\Controller
         return $this->render('dashboard');
     }
     
+    public function actionNewHome()
+    {
+        return $this->render('new-home');
+    }
+
     public function actionAccreditationForm()
     {
         $model = new \ai\models\form\RegistrationForm;
