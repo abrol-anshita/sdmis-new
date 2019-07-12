@@ -39,6 +39,12 @@ class BasePaymentController extends \frontend\controllers\AppController
         if (!Yii::$app->student->isGuest) {
             $this->studentId = Yii::$app->student->identity->id;
             $this->_studentModel = Yii::$app->student->identity;
+        }elseif(!empty ($this->postParams) && !empty ($this->postParams['guid'])){
+            $studentModel = Student::findByGuid($this->postParams['guid'], [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            $this->studentId = $studentModel->id;
+            $this->_studentModel = $studentModel;
         }
         return $parentAction;
     }
@@ -61,6 +67,10 @@ class BasePaymentController extends \frontend\controllers\AppController
         elseif ($this->appModule === StudentFee::MODULE_E_SERVICES) {
             $eserviceData = $this->getEserviceFeeData();
             return $this->__initTransaction($eserviceData['student_fee_id'], $eserviceData['fees'], $this->appModule);
+        }
+        elseif ($this->appModule === StudentFee::MODULE_EXAM_FEE) {
+            $publicExamData = $this->getPublicExmaFeeData();
+            return $this->__initTransaction($publicExamData['id'], $publicExamData['totalFees'], $this->appModule);
         }
     }
 
@@ -359,6 +369,15 @@ class BasePaymentController extends \frontend\controllers\AppController
                 'fees' => $studentFeeModel['total_fee']
             ];
         }
+    }
+    
+    protected function getPublicExmaFeeData()
+    {
+        $studentFee = StudentFee::getStudentExamFee($this->postParams['feeId']);
+        if(empty($studentFee)){
+            throw new AppException('Sorry, No exam fees details found.');
+        }
+        return $studentFee;
     }
 
 }

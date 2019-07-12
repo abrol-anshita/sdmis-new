@@ -760,7 +760,10 @@ class Transaction extends BaseTransaction
                 }
             }
             elseif ($studentFeesModel->module == StudentFee::MODULE_EXAM_FEE) {
-
+                Student::processAfterShortFeePayment($model->student_fees_id);
+                if (Yii::$app->id == "app-frontend") {
+                    Yii::$app->email->sendTransactionSuccessEmail($model->id);
+                }
             }
         }
         

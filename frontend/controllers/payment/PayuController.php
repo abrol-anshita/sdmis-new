@@ -4,6 +4,8 @@ namespace frontend\controllers\payment;
 
 use Yii;
 use components\exceptions\AppException;
+use common\models\StudentFee;
+use yii\helpers\ArrayHelper;
 
 /**
  * Description of PayuController
@@ -19,7 +21,7 @@ class PayuController extends BasePaymentController
     {
         $this->paymentMethod = Yii::$app->request->post('paymentMethod');
         $this->postParams = Yii::$app->request->post();
-        if (empty($this->paymentMethod) && \yii\helpers\ArrayHelper::isIn($action->id, ['registration', 'recheck', 're-appear', 'tma'])) {
+        if (empty($this->paymentMethod) && ArrayHelper::isIn($action->id, ['registration', 'short-fee', 'ondemand', 'eservice', 'public-exam', 'recheck', 'tma'])) {
             throw new AppException('Please select a payment gateway to pay online.');
         }
         return parent::beforeAction($action);
@@ -27,37 +29,43 @@ class PayuController extends BasePaymentController
 
     public function actionRegistration()
     {
-        $this->appModule = \common\models\StudentFee::MODULE_REGISTRATION;
+        $this->appModule = StudentFee::MODULE_REGISTRATION;
         return parent::actionRequest();
     }
     
     public function actionShortFee()
     {
-        $this->appModule = \common\models\StudentFee::MODULE_SHORT_FEE;
+        $this->appModule = StudentFee::MODULE_SHORT_FEE;
         return parent::actionRequest();
     }
     
     public function actionOndemand()
     {
-        $this->appModule = \common\models\StudentFee::MODULE_ONDEMAND_BOOK;
+        $this->appModule = StudentFee::MODULE_ONDEMAND_BOOK;
         return parent::actionRequest();
     }
     
     public function actionEservice()
     {
-        $this->appModule = \common\models\StudentFee::MODULE_E_SERVICES;
+        $this->appModule = StudentFee::MODULE_E_SERVICES;
+        return parent::actionRequest();
+    }
+    
+    public function actionPublicExam()
+    {
+        $this->appModule = StudentFee::MODULE_EXAM_FEE;
         return parent::actionRequest();
     }
 
     public function actionRecheck()
     {
-        $this->appModule = \common\models\StudentFee::MODULE_RECHECK_FEE;
+        $this->appModule = StudentFee::MODULE_RECHECK_FEE;
         return parent::actionRequest();
     }
 
     public function actionTma()
     {
-        $this->appModule = \common\models\StudentFee::MODULE_TMA_FEE;
+        $this->appModule = StudentFee::MODULE_TMA_FEE;
         return parent::actionRequest();
     }
 
