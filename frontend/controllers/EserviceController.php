@@ -450,9 +450,9 @@ class EserviceController extends AppController
                 
                 if($eserviceModel['id'] == Eservice::NAME_CHANGE){
                     $model->supporting_document_2 = UploadedFile::getInstance($model, 'supporting_document_2');
-                    $news_paper_id = $model->uploadFile();
+                    $news_paper_id = $model->uploadNewspaper();
                     $model->supporting_document_3 = UploadedFile::getInstance($model, 'supporting_document_3');
-                    $photo_proof_id  = $model->uploadFile();
+                    $photo_proof_id  = $model->uploadPhotoIdentity();
                 }
             
                 if($media_id > 0){
@@ -463,7 +463,7 @@ class EserviceController extends AppController
                     $comments = '';
                     if($eserviceId == Eservice::NAME_CHANGE){
                         $postParams['CorrectionForm']['newspaper'] = $news_paper_id;
-                        $postParams['CorrectionForm']['photo'] = $photo_proof_id;
+                        $postParams['CorrectionForm']['photo_identity'] = $photo_proof_id;
                         $comments = json_encode($postParams['CorrectionForm']);
                     }
                     $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
