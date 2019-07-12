@@ -2105,6 +2105,9 @@ class Student extends BaseStudent implements IdentityInterface
         if ($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES) {
             return false;
         }
+        if ($studentModel['stream_code']  == Stream::STREAM_5CODE) {
+            return false;
+        }
         if ($studentModel['application_status'] == self::APPLICATION_PERMANENTLY_REJECTED || $studentModel['application_status'] == self::APPLICATION_STATUS_REJECTED) {
             return false;
         }
