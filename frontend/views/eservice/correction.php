@@ -59,7 +59,7 @@ $form = ActiveForm::begin([
                             </div>
                         </div>
                                             
-                        <div class ="scLocation hide">
+                        <div class ="scLocation">
                         <div class="card-header is__accordion__header" id="headingOne">
                             <h5 class="mb-0">
                                 <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
@@ -110,6 +110,28 @@ $form = ActiveForm::begin([
                                                     ->label("<span class='is__form__label--title'>$documentLabel</span>")
                                             ?>
                                         </div>
+                                         <?php if($type == \common\models\Eservice::NAME_CHANGE): ?>
+                                         <div class="col-12">
+                                            <?=
+                                                $form->field($model, 'supporting_document_2', [
+                                                'template' => "{label}\n <div class='custom-upload'><input id='supportDocument2' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                                                'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
+                                                )
+                                                ->fileInput(['class' => 'd-none newspaper-upload',])
+                                                ->label('<span class="is__form__label--title">News Paper Page</span>')
+                                            ?>
+                                        </div>
+                                        <div class="col-12">
+                                            <?=
+                                                $form->field($model, 'supporting_document_3', [
+                                                'template' => "{label}\n <div class='custom-upload'><input id='supportDocument3' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                                                'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
+                                                )
+                                                ->fileInput(['class' => 'd-none photo-identity-upload',])
+                                                ->label('<span class="is__form__label--title">Photo Identity Proof</span>')
+                                            ?>
+                                        </div>
+                                        <?php endif; ?>
                                 </div>
                             </div>
                         </div>
