@@ -240,7 +240,7 @@ class StudentDocument extends BaseStudentDocument
         return $data;
     }
 
-    public static function getStudentPhotoForAttendance($studentId = NULL, $options = [])
+    public static function getStudentPhotoForAttendance($studentId = NULL, $options = [], $getDefaultPhoto = true)
     {
         $data = [];
         if(empty($studentId)){
@@ -267,7 +267,7 @@ class StudentDocument extends BaseStudentDocument
 
                 $header_response = get_headers($photoUrl, 1); 
 
-                if ( strpos( $header_response[0], "200" ) != true ){
+                if ( $getDefaultPhoto && strpos( $header_response[0], "200" ) != true ){
                     return \Yii::$app->params['student.default.photo'];
                 }
 

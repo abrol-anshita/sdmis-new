@@ -1935,7 +1935,7 @@ class RegistrationForm extends \yii\base\Model
         }
         $stateModel = State::findByCode($studentAddress['correspondenceAddress']['state_code']);
         $this->study_center_country = !empty($stateModel) ? $stateModel['country_code']: NULL;
-        $this->study_center_state = $studentAddress['correspondenceAddress']['state_code'];
+        $this->study_center_state = $studentModel['study_center_state'];
         $this->study_center_district = $studentModel['study_center_district'];
     }
 

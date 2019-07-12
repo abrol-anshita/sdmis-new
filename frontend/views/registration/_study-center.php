@@ -61,7 +61,7 @@ $form = ActiveForm::begin([
                                             <div class="col-12 col-md-4">
                                                 <?=
                                                         $form->field($model, 'study_center_state', [
-                                                            'options' => ['class' => 'form-group disabled'],
+                                                            'options' => ['class' => 'form-group'],
                                                             'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                             'labelOptions' => ['class' => 'is__form__label']])
                                                         ->dropDownList(\common\models\location\State::getStateDropdown([

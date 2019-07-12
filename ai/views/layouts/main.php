@@ -61,7 +61,7 @@ use yii\helpers\Html;
         </script>
         <?php $this->head() ?>
     </head>
-    <body class="body <?= isset(Yii::$app->params['bodyClass']) ? Yii::$app->params['bodyClass'] : '' ?>"> 
+    <body class="body ai-body<?= isset(Yii::$app->params['bodyClass']) ? Yii::$app->params['bodyClass'] : '' ?>"> 
         <?php $this->beginBody() ?>
         <?= $this->render('partials/_header.php') ?>
         <div class="clearfix"></div>

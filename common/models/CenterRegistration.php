@@ -465,9 +465,9 @@ class CenterRegistration extends BaseCenterRegistration implements IdentityInter
     public static function getCategory()
     {
         return [
-            CenterRegistration::CATEGORY_ACADEMIC => 'Academic',
-            CenterRegistration::CATEGORY_VOCATIONAL => 'Vocational',
-            CenterRegistration::CATEGORY_OBE => 'OBE',
+            CenterRegistration::CATEGORY_ACADEMIC => 'Academic Courses(AI)',
+            CenterRegistration::CATEGORY_VOCATIONAL => 'Voactional Courses(AVI)',
+            CenterRegistration::CATEGORY_OBE => 'Open Basic Education (AA)',
         ];
     }
     
@@ -492,12 +492,12 @@ class CenterRegistration extends BaseCenterRegistration implements IdentityInter
     public static function getType()
     {
         return [
-            CenterRegistration::TYPE_IS_GENERAL => 'GENERAL',
+            CenterRegistration::TYPE_IS_GENERAL => 'General School',
             CenterRegistration::TYPE_IS_SAIED => 'SAIED',
-            CenterRegistration::TYPE_IS_NEPIA => 'NEPIA',
+            CenterRegistration::TYPE_IS_NEPIA => 'NEPIA / Army Schools',
             CenterRegistration::TYPE_IS_JAIL => 'JAIL',            
-            CenterRegistration::TYPE_IS_MINORITY => 'MINORITY',
-            CenterRegistration::TYPE_IS_SPQEM => 'SPQEM/MADARSA'
+            CenterRegistration::TYPE_IS_MINORITY => 'Bhartiya Gyan Parampra (IKT)',
+            CenterRegistration::TYPE_IS_SPQEM => 'SPQEM / Madarsa'
         ];
     }
     

@@ -976,7 +976,8 @@ class StudentController extends \backend\controllers\AdminController
         if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
             $stdParams['inStreamCode'] = [
                 \common\models\Stream::STREAM_1CODE,
-                \common\models\Stream::STREAM_2CODE
+                \common\models\Stream::STREAM_2CODE,
+                \common\models\Stream::STREAM_5CODE
             ];
         }
         
