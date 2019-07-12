@@ -8,7 +8,7 @@ $this->title = 'TMA subject Details';
 ?>
 <?php
 $form = ActiveForm::begin([
-            'action' => ['/payment/payu-tma-fee-payment'],
+            'action' => ['/payment/payu/tma'],
             'id' => 'PayTmakFeeForm',
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',

@@ -39,9 +39,10 @@ class BasePaymentController extends \frontend\controllers\AppController
         if (!Yii::$app->student->isGuest) {
             $this->studentId = Yii::$app->student->identity->id;
             $this->_studentModel = Yii::$app->student->identity;
-        }elseif(!empty ($this->postParams) && !empty ($this->postParams['guid'])){
+        }
+        elseif (!empty($this->postParams) && !empty($this->postParams['guid'])) {
             $studentModel = Student::findByGuid($this->postParams['guid'], [
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
             $this->studentId = $studentModel->id;
             $this->_studentModel = $studentModel;
@@ -71,6 +72,14 @@ class BasePaymentController extends \frontend\controllers\AppController
         elseif ($this->appModule === StudentFee::MODULE_EXAM_FEE) {
             $publicExamData = $this->getPublicExmaFeeData();
             return $this->__initTransaction($publicExamData['id'], $publicExamData['totalFees'], $this->appModule);
+        }
+        elseif ($this->appModule === StudentFee::MODULE_RECHECK_FEE) {
+            $recheckFeeData = $this->getRecheckFeeData();
+            return $this->__initTransaction($recheckFeeData['id'], $recheckFeeData['totalFees'], $this->appModule);
+        }
+        elseif ($this->appModule === StudentFee::MODULE_TMA_FEE) {
+            $tmaData = $this->getTmaFeeData();
+            return $this->__initTransaction($tmaData['id'], $tmaData['totalFees'], $this->appModule);
         }
     }
 
@@ -177,10 +186,10 @@ class BasePaymentController extends \frontend\controllers\AppController
             $requestedParams['hash'] = $hash;
             $requestedParams['surl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/success';
             $requestedParams['furl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/failed';
-            if(!empty($requestedParams['onDemandData'])){
+            if (!empty($requestedParams['onDemandData'])) {
                 unset($requestedParams['onDemandData']);
             }
-            
+
             return $this->renderPartial('payu-redirect', [
                         'action' => Yii::$app->params['payu']['url'] . '/_payment',
                         'paramList' => $requestedParams
@@ -352,16 +361,17 @@ class BasePaymentController extends \frontend\controllers\AppController
         }
         return $reAppearFee;
     }
-    
+
     protected function getEserviceFeeData()
     {
-        if(!empty(Yii::$app->session['eserviceParams']) && empty($this->postParams)){
+        if (!empty(Yii::$app->session['eserviceParams']) && empty($this->postParams)) {
             $params = Yii::$app->session['eserviceParams'];
             $this->paymentMethod = $params['payment_method'];
             return $params;
-        }else{
+        }
+        else {
             $studentFeeModel = StudentFee::findById($this->postParams['feeId']);
-            if(empty($studentFeeModel)){
+            if (empty($studentFeeModel)) {
                 throw new AppException('Oops someting went wrong while processing change detail fee.');
             }
             return [
@@ -370,11 +380,34 @@ class BasePaymentController extends \frontend\controllers\AppController
             ];
         }
     }
-    
+
     protected function getPublicExmaFeeData()
     {
         $studentFee = StudentFee::getStudentExamFee($this->postParams['feeId']);
-        if(empty($studentFee)){
+        if (empty($studentFee)) {
+            throw new AppException('Sorry, No exam fees details found.');
+        }
+        return $studentFee;
+    }
+
+    protected function getTmaFeeData()
+    {
+        $studentFee = StudentFee::getStudentTmaFee($this->postParams['feeId']);
+        if (empty($studentFee)) {
+            throw new AppException('Sorry, No TMA fees details found.');
+        }
+        return $studentFee;
+    }
+
+    protected function getRecheckFeeData()
+    {
+        if (!empty($this->postParams['feeId'])) {
+            $studentFee = StudentFee::getStudentPublicExamRecheckFee($this->postParams['feeId']);
+        }
+        else {
+            $studentFee = StudentFee::getStudentRecheckFee($this->studentId);
+        }
+        if (empty($studentFee)) {
             throw new AppException('Sorry, No exam fees details found.');
         }
         return $studentFee;

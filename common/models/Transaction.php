@@ -732,7 +732,11 @@ class Transaction extends BaseTransaction
                     Yii::$app->email->sendPaymentSuccessEmail($studentModel->id);
                 }
             }
-            elseif ($studentFeesModel->module == StudentFee::MODULE_SHORT_FEE) {
+            elseif (in_array ($studentFeesModel->module, [
+                StudentFee::MODULE_SHORT_FEE, 
+                StudentFee::MODULE_EXAM_FEE, 
+                StudentFee::MODULE_TMA_FEE])) {
+                
                 Student::processAfterShortFeePayment($model->student_fees_id);
                 if (Yii::$app->id == "app-frontend") {
                     Yii::$app->email->sendTransactionSuccessEmail($model->id);
@@ -755,12 +759,6 @@ class Transaction extends BaseTransaction
                     'studentFeeId' => $model->student_fees_id
                 ]);
                 Yii::$app->session->remove('eserviceParams');
-                if (Yii::$app->id == "app-frontend") {
-                    Yii::$app->email->sendTransactionSuccessEmail($model->id);
-                }
-            }
-            elseif ($studentFeesModel->module == StudentFee::MODULE_EXAM_FEE) {
-                Student::processAfterShortFeePayment($model->student_fees_id);
                 if (Yii::$app->id == "app-frontend") {
                     Yii::$app->email->sendTransactionSuccessEmail($model->id);
                 }
