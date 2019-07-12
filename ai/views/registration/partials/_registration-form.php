@@ -4,6 +4,7 @@ use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use common\models\CenterRegistration;
 
+$category = CenterRegistration::getCategory();
 $specialCategory = CenterRegistration::getType();
 
 if($model->category == CenterRegistration::CATEGORY_OBE) {
@@ -47,7 +48,7 @@ $form = ActiveForm::begin([
 ?>
 <div class="col-12">
     <div id="" class="is__section-head">
-        You are registering for Academic AI General School
+        You are registering for <?= isset($category[$model->category]) ? $category[$model->category] : '' ?> <?= isset($specialCategory[$model->special_category]) ? $specialCategory[$model->special_category] : '' ?>
     </div>
     <div class="is__form white--bg is__form-designTwo">
         <div class="row">
@@ -64,7 +65,7 @@ $form = ActiveForm::begin([
                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                             'options' => ['class' => 'form-group disabled' . $disableClassP1],
                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                        ->dropDownList(CenterRegistration::getCategory(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Category'])
+                        ->dropDownList($category, ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Category'])
                         ->label('<span class="is__form__label--title">Select Category</span>');
                 ?>
             </div>
