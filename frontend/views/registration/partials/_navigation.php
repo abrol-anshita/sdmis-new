@@ -343,7 +343,7 @@ use common\models\Student;
                                         </a> 
                                     </li>
                                      <li class="">
-                                        <a href="https://sdmisadmin.nios.ac.in/auth/eservice-report" target="_blank"> 
+                                        <a href="https://sdmisadmin.nios.ac.in/auth/eservice-report" target="_blank" > 
                                             E-Services Status
                                         </a> 
                                     </li> 
