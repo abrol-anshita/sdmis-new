@@ -153,6 +153,21 @@ class Eservice extends BaseEservice {
         }
         return $eservices;
     }
+    
+    public static function getEserviceDropdown($params =[])
+    {
+        $queryParams = [
+            'isDeleted' => caching\ModelCache::IS_DELETED_NO,
+            'status' => caching\ModelCache::IS_ACTIVE_YES,
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+        $eservices = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $data = [];
+        foreach ($eservices as $list) {
+            $data[$list['id']] = $list['title'];
+        }
+        return $data;
+    }
 
     public static function calculateEserviceFees($eserviceId, $noOfUnits, $deliveryType = null) {
         $feeDetails = EserviceDetail::findByEserviceId($eserviceId, ['joinEServiceDetail' => true]);

@@ -154,10 +154,7 @@
         <?php if (isset(\Yii::$app->params['applicationEnv']) && \Yii::$app->params['applicationEnv'] === 'PROD'): ?>
             <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/deploy/app.min.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
         <?php endif; ?>
-        <script type="text/javascript">
-            var baseHttpPath = '<?= \yii\helpers\Url::base(TRUE) ?>';
-            var staticPath = '<?= \Yii::$app->params['staticHttpPath'] ?>';
-        </script>
+        <?= $this->render('partials/_javascript.php') ?>
 
         <?php $this->endBody() ?>
     </body>
