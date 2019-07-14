@@ -8,6 +8,8 @@ $docParams = [
 ];
 $requestDocuments = '';
 $deliveryTypeArr = \common\models\Eservice::getDeliveryType();
+$this->registerJs('StudentEserviceController.reverifyEservice();');
+$this->registerJs('StudentEserviceController.finalVerifyEservice();');
 $this->registerJs('StudentEserviceController.verifyEservice();');
 $this->registerJs('StudentEserviceController.rejectEservice();');
 $this->registerJs('StudentEserviceController.confirmEservice();');

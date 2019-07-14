@@ -243,11 +243,15 @@ class StudentEserviceController extends AdminController
     public function actionVerifyEservice()
     {
         $postParams = Yii::$app->request->post();
-
+        
         if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
             throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
         }
 
+        if (!isset($postParams['status']) || empty($postParams['status'])) {
+            throw new \components\exceptions\AppException("Oops! status cannot be empty");
+        }
+        
         if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasOnDemandMakerRole()
                 && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole()
                 && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandCheckerRole()
@@ -293,7 +297,88 @@ class StudentEserviceController extends AdminController
             $params['eserviceId'] = $model->eservice_id;
             \common\models\Eservice::checkValidation($params, $studentId);
             
-            $model->status = StudentEservice::STATUS_VERIFIED;
+            $model->status = $status;
+            if ($model->save(TRUE, ['status'])) {
+                $data = [
+                    'student_id' => $model->student_id,
+                    'student_eservice_id' => $model->id,
+                    'message' => isset($postParams['comments']) ? $postParams['comments'] : 'Request Verified',
+                    'type' => \common\models\Notification::TYPE_VERIFIED_ESERVICE,
+                    'user_created_by' => Yii::$app->user->id
+                ];
+                (new \common\models\Notification)->saveNotification($data);
+
+                (new StudentActivity)->saveLog([
+                    'student_id' => $model->student_id,
+                    'application_status' => $status;
+                    'student_eservice_id' => $model->id,
+                    'application_type' => StudentActivity::APPLICATION_TYPE_ESERVICE,
+                    'user_by' => Yii::$app->user->id
+                ]);
+            }
+
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+    
+    public function actionReVerifyEservice()
+    {
+        $postParams = Yii::$app->request->post();
+
+        if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
+            throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
+        }
+
+        if (
+            !Yii::$app->user->hasAsstSSSRole() && !Yii::$app->user->hasStudentEserviceApproverRole() 
+                && !Yii::$app->user->hasAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+
+        $model = $this->findByModel($postParams['requestGuid']);
+        //$this->__validateAccess($model);
+        if ($model->status == StudentEservice::STATUS_REJECTED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
+        }
+
+        if ($model->status == StudentEservice::STATUS_APPROVED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not verify this request.');
+        }
+
+        if ($model->status == StudentEservice::STATUS_REVERIFIED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already verified. so you can not verify this request.');
+        }
+        
+        if($model->eservice_id = \common\models\Eservice::CHANGE_SUBJECT  
+                && isset($model->comments)
+                && !in_array($model->comments, array(\common\models\StudentSubject::IS_ELIGIBLE_FOR_CHANGE, \common\models\StudentSubject::IS_FAILED))){
+            throw new \components\exceptions\AppException('Oops! Not Elegible for change');
+        }
+
+        $transaction = \Yii::$app->db->beginTransaction();
+        try {
+            
+            $studentId = $model->student_id;
+            $studentModel = \common\models\Student::findById($studentId, [
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            $eserviceModel = \common\models\Eservice::findById($model->eservice_id);
+            $params['validUpto'] = $eserviceModel['valid_upto'];
+            $params['academicCode'] = $studentModel->academic_year_code;
+            $params['blockCode'] = $studentModel->block_code;
+            $params['streamCode'] = $studentModel->stream_code;
+            $params['result'] = $studentModel->is_result;
+            $params['validationType'] = $eserviceModel['validation_type'];
+            $params['eserviceId'] = $model->eservice_id;
+            \common\models\Eservice::checkValidation($params, $studentId);
+            
+            $model->status = StudentEservice::STATUS_REVERIFIED;
             if ($model->save(TRUE, ['status'])) {
                 $data = [
                     'student_id' => $model->student_id,
@@ -323,6 +408,87 @@ class StudentEserviceController extends AdminController
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
 
+    public function actionFinalVerifyEservice()
+    {
+        $postParams = Yii::$app->request->post();
+
+        if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
+            throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
+        }
+
+        if (
+            !Yii::$app->user->hasSOSSSRole() && !Yii::$app->user->hasStudentEserviceApproverRole() 
+                && !Yii::$app->user->hasAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+
+        $model = $this->findByModel($postParams['requestGuid']);
+        //$this->__validateAccess($model);
+        if ($model->status == StudentEservice::STATUS_REJECTED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
+        }
+
+        if ($model->status == StudentEservice::STATUS_APPROVED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not verify this request.');
+        }
+
+        if ($model->status == StudentEservice::STATUS_FINALVERIFIED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already verified. so you can not verify this request.');
+        }
+        
+        if($model->eservice_id = \common\models\Eservice::CHANGE_SUBJECT  
+                && isset($model->comments)
+                && !in_array($model->comments, array(\common\models\StudentSubject::IS_ELIGIBLE_FOR_CHANGE, \common\models\StudentSubject::IS_FAILED))){
+            throw new \components\exceptions\AppException('Oops! Not Elegible for change');
+        }
+
+        $transaction = \Yii::$app->db->beginTransaction();
+        try {
+            
+            $studentId = $model->student_id;
+            $studentModel = \common\models\Student::findById($studentId, [
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            $eserviceModel = \common\models\Eservice::findById($model->eservice_id);
+            $params['validUpto'] = $eserviceModel['valid_upto'];
+            $params['academicCode'] = $studentModel->academic_year_code;
+            $params['blockCode'] = $studentModel->block_code;
+            $params['streamCode'] = $studentModel->stream_code;
+            $params['result'] = $studentModel->is_result;
+            $params['validationType'] = $eserviceModel['validation_type'];
+            $params['eserviceId'] = $model->eservice_id;
+            \common\models\Eservice::checkValidation($params, $studentId);
+            
+            $model->status = StudentEservice::STATUS_FINALVERIFIED;
+            if ($model->save(TRUE, ['status'])) {
+                $data = [
+                    'student_id' => $model->student_id,
+                    'student_eservice_id' => $model->id,
+                    'message' => isset($postParams['comments']) ? $postParams['comments'] : 'Request Verified',
+                    'type' => \common\models\Notification::TYPE_VERIFIED_ESERVICE,
+                    'user_created_by' => Yii::$app->user->id
+                ];
+                (new \common\models\Notification)->saveNotification($data);
+
+                (new StudentActivity)->saveLog([
+                    'student_id' => $model->student_id,
+                    'application_status' => $model->status,
+                    'student_eservice_id' => $model->id,
+                    'application_type' => StudentActivity::APPLICATION_TYPE_ESERVICE,
+                    'user_by' => Yii::$app->user->id
+                ]);
+            }
+
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+    
     private function _postApprovalAction($model)
     {
         $studentId = $model->student_id;

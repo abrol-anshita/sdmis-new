@@ -75,6 +75,12 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                             elseif ($model->status === common\models\StudentEService::STATUS_VERIFIED) {
                                                 return '<div class="check-status green__color">Verified</div>';
                                             }
+                                            elseif ($model->status === common\models\StudentEService::STATUS_REVERIFIED) {
+                                                return '<div class="check-status green__color">Re-Verified</div>';
+                                            }
+                                            elseif ($model->status === common\models\StudentEService::STATUS_FINALVERIFIED) {
+                                                return '<div class="check-status green__color">Final Verified</div>';
+                                            }
                                             else {
                                                 return '<div class="check-status red__color">Pending</div>';
                                             }
