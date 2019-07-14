@@ -107,7 +107,7 @@ var StudentEserviceController = (function ($) {
                 if (typeof guid === 'undefined' || guid === '') {
                     return;
                 }
-                var status = 3;
+
                 $('#eserviceModal').modal('show');
                 $('.notyMessage').html('Do you really want to verify this Eservice Request?');
                 $(".chzn-select").chosen({width: '100%'});
@@ -128,7 +128,7 @@ var StudentEserviceController = (function ($) {
                         type: 'POST',
                         url: baseHttpPath + '/' + url + '/verify-eservice',
                         dataType: 'json',
-                        data: {requestGuid: guid, comments: message, status : status, _csrf: yii.getCsrfToken()},
+                        data: {requestGuid: guid, comments: message, _csrf: yii.getCsrfToken()},
                         success: function (data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;

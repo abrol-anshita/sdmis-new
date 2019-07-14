@@ -243,15 +243,11 @@ class StudentEserviceController extends AdminController
     public function actionVerifyEservice()
     {
         $postParams = Yii::$app->request->post();
-        
+
         if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
             throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
         }
 
-        if (!isset($postParams['status']) || empty($postParams['status'])) {
-            throw new \components\exceptions\AppException("Oops! status cannot be empty");
-        }
-        
         if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasOnDemandMakerRole()
                 && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole()
                 && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandCheckerRole()
@@ -297,7 +293,7 @@ class StudentEserviceController extends AdminController
             $params['eserviceId'] = $model->eservice_id;
             \common\models\Eservice::checkValidation($params, $studentId);
             
-            $model->status = $status;
+            $model->status = StudentEservice::STATUS_VERIFIED;
             if ($model->save(TRUE, ['status'])) {
                 $data = [
                     'student_id' => $model->student_id,
@@ -310,7 +306,7 @@ class StudentEserviceController extends AdminController
 
                 (new StudentActivity)->saveLog([
                     'student_id' => $model->student_id,
-                    'application_status' => $status;
+                    'application_status' => $model->status,
                     'student_eservice_id' => $model->id,
                     'application_type' => StudentActivity::APPLICATION_TYPE_ESERVICE,
                     'user_by' => Yii::$app->user->id
