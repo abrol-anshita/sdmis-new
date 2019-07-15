@@ -8,6 +8,8 @@ $docParams = [
 ];
 $requestDocuments = '';
 $deliveryTypeArr = \common\models\Eservice::getDeliveryType();
+$this->registerJs('StudentEserviceController.reverifyEservice();');
+$this->registerJs('StudentEserviceController.finalVerifyEservice();');
 $this->registerJs('StudentEserviceController.verifyEservice();');
 $this->registerJs('StudentEserviceController.rejectEservice();');
 $this->registerJs('StudentEserviceController.confirmEservice();');
@@ -30,6 +32,12 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
             }
             if(isset($metaData->address_proof)){
                 $addressProof = common\models\Media::findById($metaData->address_proof);
+            }
+            if(isset($metaData->newspaper)){
+                $newspaperProof = common\models\Media::findById($metaData->newspaper);
+            } 
+            if(isset($metaData->photo_identity)){
+                $photoIdentityProof = common\models\Media::findById($metaData->photo_identity);
             }
             
         ?>
@@ -79,6 +87,22 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                         <figure  data-fancybox="gallery" href="<?= $addressProof['cdn_path'] ?>">
                             <img src="<?= $addressProof['cdn_path'] ?>" alt="image">
                              <figcaption>Address Proof</figcaption>
+                        </figure>
+                    </li>
+                    <?php endif; ?>
+                    <?php if(isset($metaData->newspaper) && !empty($metaData->newspaper)): ?>
+                    <li class="danger">
+                        <figure  data-fancybox="gallery" href="<?= $newspaperProof['cdn_path'] ?>">
+                            <img src="<?= $newspaperProof['cdn_path'] ?>" alt="image">
+                             <figcaption>Newspaper Page</figcaption>
+                        </figure>
+                    </li>
+                    <?php endif; ?>
+                    <?php if(isset($metaData->photo_identity) && !empty($metaData->photo_identity)): ?>
+                    <li class="danger">
+                        <figure  data-fancybox="gallery" href="<?= $photoIdentityProof['cdn_path'] ?>">
+                            <img src="<?= $photoIdentityProof['cdn_path'] ?>" alt="image">
+                             <figcaption>Photo Identity Proof</figcaption>
                         </figure>
                     </li>
                     <?php endif; ?>

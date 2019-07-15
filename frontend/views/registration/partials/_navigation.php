@@ -226,12 +226,20 @@ use common\models\Student;
                                     </li>
                                 </ul>
                             </li>  
-                            <li>
-                                <a href="<?= Url::toRoute(['/registration/existing-eservice-registration']); ?>">
-                                    E-Services
-                                </a>
+                            <li class="dropdown">
+                                <a href="javascript:;"> E-Services</a>
+                                 <ul class="sub-menu"> 
+                                    <li class="">
+                                        <a href="<?= Url::toRoute(['/registration/existing-eservice-registration']); ?>" target="_blank"> 
+                                            Apply for E-Services
+                                        </a> 
+                                    </li>
+                                    <li class="">
+                                        <a href="<?= Url::toRoute(['/home/check-eservice-status']); ?>">Check E-Service Status</a> 
+                                    </li> 
+                                 </ul>
                             </li>
-							<li>
+                            <li>
                                 <a href="<?= Url::toRoute(['/registration/locate-study-center']); ?>" target="_blank">
                                     Study Centres
                                 </a>
@@ -323,7 +331,32 @@ use common\models\Student;
                                         </a> 
                                     </li>
                                 </ul>
-                            </li> 
+                            </li>
+                            <li class="dropdown">
+                                <a href="javascript:;">Reports</a>
+                                <ul class="sub-menu"> 
+                                    <li class="">
+                                        <a href="https://sdmisadmin.nios.ac.in/auth/rc-wise-report" target="_blank"> 
+                                            Admission Status
+                                        </a> 
+                                    </li>
+									<li class="">
+                                        <a href="https://sdmisadmin.nios.ac.in/auth/pcp-batch" target="_blank"> 
+                                            PCP Schedule
+                                        </a> 
+                                    </li>
+                                     <li class="">
+                                        <a href="https://sdmisadmin.nios.ac.in/auth/rc-wise-examination-report" target="_blank"> 
+                                            Examination Status
+                                        </a> 
+                                    </li>
+                                     <li class="">
+                                        <a href="https://sdmisadmin.nios.ac.in/auth/eservice-report" target="_blank" > 
+                                            E-Services Status
+                                        </a> 
+                                    </li> 
+                                </ul>
+                            </li>
                         </ul>
                     </div> 
                 </div>

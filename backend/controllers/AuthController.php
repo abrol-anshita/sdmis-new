@@ -13,7 +13,7 @@ use common\models\caching\ModelCache;
  */
 class AuthController extends AdminController
 {
-    
+
     /**
      * @inheritdoc
      */
@@ -33,7 +33,7 @@ class AuthController extends AdminController
             ],
         ];
     }
-    
+
     /**
      * {@inheritdoc}
      */
@@ -45,7 +45,7 @@ class AuthController extends AdminController
                 'width' => 150,
                 'height' => 70,
                 //'padding' => 20,
-                'fontFile' => Yii::getAlias('@webroot'). '/static/dist/deploy/times-new-roman.ttf',
+                'fontFile' => Yii::getAlias('@webroot') . '/static/dist/deploy/times-new-roman.ttf',
                 'fixedVerifyCode' => YII_ENV_TEST ? 'testme' : null,
             ],
         ];
@@ -57,7 +57,7 @@ class AuthController extends AdminController
      * @return string
      */
     public function actionLogin()
-    { 
+    {
         if (!Yii::$app->user->isGuest) {
             return $this->redirect(\yii\helpers\Url::toRoute('home/index'));
         }
@@ -77,7 +77,7 @@ class AuthController extends AdminController
         }
 
         \Yii::$app->view->params['bodyClass'] = 'login__Class';
-      
+
         return $this->render('login', [
                     'model' => $model,
         ]);
@@ -95,16 +95,17 @@ class AuthController extends AdminController
 
         return $this->goHome();
     }
-    
-    public function actionRcWiseReport() {
-        
+
+    public function actionRcWiseReport()
+    {
+
         $this->layout = false;
-        
+
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
-        
-        if(isset($queryParams['stream']) && !empty($queryParams['stream'])) {
-            if($queryParams['stream'] == \common\models\Stream::STREAM_3CODE) {
+
+        if (isset($queryParams['stream']) && !empty($queryParams['stream'])) {
+            if ($queryParams['stream'] == \common\models\Stream::STREAM_3CODE) {
                 $params['inStreamCode'] = [
                     \common\models\Stream::STREAM_3CODE,
                     \common\models\Stream::STREAM_4CODE
@@ -123,53 +124,54 @@ class AuthController extends AdminController
                 }
             }
         }
-        
-        if(isset($queryParams['course']) && !empty($queryParams['course'])) {
+
+        if (isset($queryParams['course']) && !empty($queryParams['course'])) {
             $params['courseCode'] = $queryParams['course'];
         }
-        
-        if(isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
             $params['academicYearCode'] = $queryParams['academicYearCode'];
         }
-        
-        if(isset($queryParams['existingLearner']) && !empty($queryParams['existingLearner'])) {
+
+        if (isset($queryParams['existingLearner']) && !empty($queryParams['existingLearner'])) {
             $params['existingLearner'] = ($queryParams['existingLearner'] == 2) ? \common\models\Student::IS_EXISTING_LEARNER_NO : $queryParams['existingLearner'];
         }
-        
-        if(isset($queryParams['column']) && !empty($queryParams['column'])) {
+
+        if (isset($queryParams['column']) && !empty($queryParams['column'])) {
             $params['orderBy'] = $queryParams['column'];
             $params['orderDirection'] = ($queryParams['order'] == 'SORT_ASC') ? SORT_ASC : SORT_DESC;
         }
         else {
             $params['orderBy'] = ['approved_percentage' => SORT_ASC];
         }
-        
+
         $records = \common\models\Student::getStudentGroupByRegion($params);
-        
+
         unset($params['orderBy']);
         // student count regional not allocated
         $params['isNullRegional'] = TRUE;
         $nonAllocated = \common\models\Student::getTotalStudents($params);
-        
+
         return $this->render('rc-wise-report.php', [
-            'records' => $records,
-            'nonAllocated' => $nonAllocated
+                    'records' => $records,
+                    'nonAllocated' => $nonAllocated
         ]);
     }
-    
+
     /**
      * Study Center wise counter reports
      * @return type
      */
-    public function actionStudyCenterWiseReport() {
-        
+    public function actionStudyCenterWiseReport()
+    {
+
         $this->layout = false;
-        
+
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
-        
-        if(isset($queryParams['stream']) && !empty($queryParams['stream'])) {
-            $params['streamCode'] = $queryParams['stream'];  
+
+        if (isset($queryParams['stream']) && !empty($queryParams['stream'])) {
+            $params['streamCode'] = $queryParams['stream'];
         }
         else {
             $params['inStreamCode'] = [
@@ -177,79 +179,82 @@ class AuthController extends AdminController
                 \common\models\Stream::STREAM_2CODE
             ];
         }
-        if(isset($queryParams['course']) && !empty($queryParams['course'])) {
+        if (isset($queryParams['course']) && !empty($queryParams['course'])) {
             $params['courseCode'] = $queryParams['course'];
         }
-        if(isset($queryParams['regional']) && !empty($queryParams['regional'])) {
+        if (isset($queryParams['regional']) && !empty($queryParams['regional'])) {
             $params['regionalCodeStudent'] = $queryParams['regional'];
         }
-            
+
         $records = \common\models\Student::getStudentGroupByStudyCenter($params);
-        
+
         // student count regional not allocated
         $params['isNullStudyCenter'] = TRUE;
-        
+
         $nonAllocated = \common\models\Student::getTotalStudents($params);
         return $this->render('sc-wise-report.php', [
-            'records' => $records,
-            'queryParams' => $queryParams,
-            'nonAllocated' => $nonAllocated
+                    'records' => $records,
+                    'queryParams' => $queryParams,
+                    'nonAllocated' => $nonAllocated
         ]);
     }
-    
-    public function actionRcWiseExaminationFeeReport() {
+
+    public function actionRcWiseExaminationFeeReport()
+    {
         $records = $this->__commonRcWiseReport();
-        
+
         return $this->render('rc-wise-examination-fee-report.php', [
-            'records' => $records
+                    'records' => $records
         ]);
     }
-    
-    public function actionRcWiseExaminationReport() {
+
+    public function actionRcWiseExaminationReport()
+    {
         $records = $this->__commonRcWiseReport();
-        
+
         return $this->render('rc-wise-examination-fee-report.php', [
-            'records' => $records
+                    'records' => $records
         ]);
     }
-    
-    private function __commonRcWiseReport() {
+
+    private function __commonRcWiseReport()
+    {
         $this->layout = false;
-        
+
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
-        
+
         $params['type'] = isset($queryParams['type']) ? $queryParams['type'] : 'current';
-        if(isset($queryParams['course']) && !empty($queryParams['course'])) {
+        if (isset($queryParams['course']) && !empty($queryParams['course'])) {
             $params['courseCode'] = $queryParams['course'];
         }
-        
-        if(isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
             $params['regionalCode'] = $queryParams['regionalCode'];
         }
-        
-        if(isset($queryParams['academicYear']) && !empty($queryParams['academicYear'])) {
+
+        if (isset($queryParams['academicYear']) && !empty($queryParams['academicYear'])) {
             $params['studentExamSubjectYear'] = $queryParams['academicYear'];
         }
-        
-        if(isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+
+        if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
             $params['studentExamSubjectBlock'] = $queryParams['blockCode'];
         }
-        
-        if(isset($queryParams['column']) && !empty($queryParams['column'])) {
+
+        if (isset($queryParams['column']) && !empty($queryParams['column'])) {
             $params['orderBy'] = $queryParams['column'];
             $params['orderDirection'] = ($queryParams['order'] == 'SORT_ASC') ? SORT_ASC : SORT_DESC;
         }
         else {
             $params['orderBy'] = ['regional_code' => SORT_ASC];
         }
-        
+
         $params['StudentFeeModule'] = \common\models\StudentFee::MODULE_EXAM_FEE;
         $params['StudentFeeStatus'] = \common\models\StudentFee::STATUS_PAID;
-        
-        return \common\models\Student::getStudentFeeGroupByRegion($params);        
+
+        return \common\models\Student::getStudentFeeGroupByRegion($params);
     }
-    
+
     /**
      * script for pending study-center-user
      */
@@ -263,33 +268,35 @@ class AuthController extends AdminController
                     ->where(['study_center_id' => $studyCenter['id']])
                     ->asArray()
                     ->one();
-            
+
             if (!empty($userConnectionExist)) {
                 continue;
             }
 
             $model = new \frontend\modules\admin\models\UserForm;
-            $model->username = 'avi'.$studyCenter['code'];
+            $model->username = 'avi' . $studyCenter['code'];
             $model->firstname = (!empty($studyCenter['name'])) ? $studyCenter['name'] : 'N/A';
             $model->lastname = 'N/A';
-            $model->email = 'avi'.$studyCenter['code'].'@nios.ac.in';
+            $model->email = 'avi' . $studyCenter['code'] . '@nios.ac.in';
             $model->status = \common\models\caching\ModelCache::IS_ACTIVE_YES;
-            $model->password = 'AVI'. $studyCenter['id'].'@2019';
+            $model->password = 'AVI' . $studyCenter['id'] . '@2019';
             $model->verifypassword = $model->password;
             $model->role_id = \common\models\Role::ROLE_STUDYCENTER;
             $model->study_center_id = $studyCenter['id'];
-            
+
             if ($model->validate() && $model->save()) {
                 $successCount++;
             }
             else {
-                echo '<pre>'; print_r($model->errors);die;
+                echo '<pre>';
+                print_r($model->errors);
+                die;
             }
         }
         echo "{$successCount} public study center users added";
         exit();
     }
-    
+
     /**
      * student count for pcp screen
      * @return type
@@ -297,33 +304,33 @@ class AuthController extends AdminController
     public function actionPcpBatch()
     {
         $this->layout = 'public-report';
-        
+
         $queryParams = Yii::$app->request->queryParams;
-        
+
         $params = $records = [];
         foreach ($queryParams as $key => $value) {
-            if(!empty($queryParams[$key])) {
-               $params[$key] =  $value;
+            if (!empty($queryParams[$key])) {
+                $params[$key] = $value;
             }
-        }        
-        
+        }
+
         $pcpBatchModel = [];
-        if(isset($params['studyCenterId']) && !empty($params['studyCenterId'])) {
-            if(isset($params['regionalCenterCode'])) {
+        if (isset($params['studyCenterId']) && !empty($params['studyCenterId'])) {
+            if (isset($params['regionalCenterCode'])) {
                 $params['joinStudyCenter'] = 'innerJoin';
             }
-            if(isset($params['blockCode'])) {
+            if (isset($params['blockCode'])) {
                 $params['joinWithStudent'] = 'innerJoin';
             }
-            
+
             $pcpBatchModel = \common\models\PcpBatch::getStudentsCountForPcpBatch($params);
         }
-        
+
         return $this->render('pcp-batch', [
-            'pcpBatchModel' => $pcpBatchModel
+                    'pcpBatchModel' => $pcpBatchModel
         ]);
     }
-    
+
     /**
      * student count for pcp screen
      * @return type
@@ -332,26 +339,27 @@ class AuthController extends AdminController
     {
         $this->layout = 'public-report';
         $queryParams = Yii::$app->request->queryParams;
-        
+
         $nonFunctionalList = \common\models\StudyCenter::getNonFunctionalAI();
-       // print_r($nonFunctionalList);exit;
+        // print_r($nonFunctionalList);exit;
         return $this->render('non-functional-ai', [
-            'nonFunctionalList' => $nonFunctionalList
+                    'nonFunctionalList' => $nonFunctionalList
         ]);
     }
-    
-     public function actionNonFunctionalRenewal($code){
+
+    public function actionNonFunctionalRenewal($code)
+    {
         $this->layout = 'public-report';
         $scParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
         $studyCenterModel = \common\models\StudyCenter::findByCode($code, $scParams);
         $isRequired = $studyCenterModel->renewal_required;
-        if(!$isRequired){
+        if (!$isRequired) {
             throw new \components\exceptions\AppException("Oops! You are not eligible for this action");
         }
-        
-   // \common\models\OtherFee::processAfterSuccessfullPayment();exit;
+
+        // \common\models\OtherFee::processAfterSuccessfullPayment();exit;
         $model = new \backend\models\RenewalForm;
-        
+
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
             $postParams = Yii::$app->request->post();
             $model->load(Yii::$app->request->post());
@@ -368,10 +376,11 @@ class AuthController extends AdminController
                 //$params['fees'] = 1;
                 $this->setSession($params);
                 return $this->redirect(['/payment/payu-payment']);
-            }else{
+            }
+            else {
                 $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
-            
+
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
         \Yii::$app->view->params['bodyClass'] = 'login__Class';
@@ -381,13 +390,26 @@ class AuthController extends AdminController
                     'aiName' => $studyCenterModel->name
         ]);
     }
-    
-    private function setSession($params){
+
+    private function setSession($params)
+    {
         if (!Yii::$app->session->getIsActive()) {
             Yii::$app->session->open();
         }
         Yii::$app->session['renewalFeeParams'] = $params;
         Yii::$app->session->close();
     }
-    
+
+    public function actionEserviceReport()
+    {
+        $this->layout = 'public-report';
+        $model = new \common\models\report\StudentReports;
+        $records = $model->searchEservice(Yii::$app->request->queryParams);
+
+        return $this->render('_eservice-report', [
+            'model' => $model,
+            'records' => $records
+        ]);
+    }
+
 }

@@ -1,0 +1,70 @@
+<?php
+use common\models\Block;
+
+$this->title = "E-service Report";
+
+?>
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="body-content__wrapper">
+                <h1 class="main-title">RC Wise E-service Request Report</h1>
+                <div class="filters">
+                    <?= $this->render('partials/_search-form', ['model' => $model])?>
+                </div>
+                <div class="table-responsive withFixHeight">
+                    <table class="table-customized table-bordered table table-striped">
+                        <thead>
+                            <tr>
+                                <th>SR. NO.</th>
+                                <th>Regional Center</th>
+                                <th>Total Request</th>
+                                <th>Total Pending</th>
+                                <th>Total Verified</th>
+                                <th>Total Approved</th>
+                                <th>Total Rejected</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php
+                            if (!empty($records)):
+                                $count = 1;
+                                foreach ($records as $key => $record):
+                                    ?>
+                                    <tr >
+                                        <td align="right"><?= $count++; ?></td>
+                                        <td><?= $record['regional_center_code'] . '-' . $record['regional_center']; ?></td>
+                                        <td><?= $record['total_requests']; ?></td>
+                                        <td><?= $record['total_pending']; ?></td>
+                                        <td><?= $record['total_verified']; ?></td>
+                                        <td><?= $record['total_approved']; ?></td>
+                                        <td><?= $record['total_rejected']; ?></td>
+                                    </tr>
+                                    <?php
+                                endforeach;
+                            endif;
+                            ?>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<?php
+$this->registerJs('$(document).ready(function () {
+    //Fixing jQuery Click Events for the iPad
+    var ua = navigator.userAgent,
+    event = (ua.match(/iPad/i)) ? "touchstart" : "click";
+    if ($(".table").length > 0) {
+        $(".table .header").on(event, function() {
+            $(this).find("span.fa").toggleClass("fa-minus", "fa-plus");
+            $(this).toggleClass("active", "").nextUntil(".header").css("display", function(i, v) {
+                return this.style.display === "table-row" ? "none" : "table-row";
+            });
+        });
+    }
+});');
+?>
+

@@ -76,6 +76,12 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                              elseif ($model->application_status === common\models\StudentEservice::STATUS_VERIFIED) {
                                                  return '<div class="check-status orange__color">Verified</div>';
                                              }
+                                            elseif ($model->application_status === common\models\StudentEservice::STATUS_REVERIFIED) {
+                                                 return '<div class="check-status orange__color">Re-Verified</div>';
+                                            }
+                                            elseif ($model->application_status === common\models\StudentEservice::STATUS_FINALVERIFIED) {
+                                               return '<div class="check-status orange__color">Final Verified</div>';
+                                            }
                                              elseif ($model->application_status === common\models\StudentEservice::STATUS_REJECTED) {
                                                  return '<div class="check-status red__color">Rejected</div>';
                                              }

@@ -92,6 +92,26 @@ EserviceController.CreateUpdate = (function ($) {
             //RegistrationController.previewImage(this, 'identity-document-image');
         });
         
+          $('.newspaper-upload').on('change', function () {
+            var filename = $(".newspaper-upload").val();
+            if (/^\s*$/.test(filename)) {
+                $("#supportDocument2").val('No files selected !!');
+            } else {
+                $("#supportDocument2").val(filename.replace("C:\\fakepath\\", ""));
+            }
+            //RegistrationController.previewImage(this, 'identity-document-image');
+        });
+        
+        $('.photo-identity-upload').on('change', function () {
+            var filename = $(".photo-identity-upload").val();
+            if (/^\s*$/.test(filename)) {
+                $("#supportDocument3").val('No files selected !!');
+            } else {
+                $("#supportDocument3").val(filename.replace("C:\\fakepath\\", ""));
+            }
+            //RegistrationController.previewImage(this, 'identity-document-image');
+        });
+        
         $('.address-proof').on('change', function () {
             var filename = $(".address-proof").val();
             if (/^\s*$/.test(filename)) {
