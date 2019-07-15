@@ -106,7 +106,8 @@ class StudentEserviceController extends AdminController
                 && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole()
                 && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandCheckerRole() 
                 && !Yii::$app->user->hasStudentEserviceMakerRole() 
-                && !Yii::$app->user->hasStudentEserviceVerifierRole()  && !Yii::$app->user->hasStudentEserviceApproverRole()) {
+                && !Yii::$app->user->hasStudentEserviceVerifierRole()  && !Yii::$app->user->hasStudentEserviceApproverRole()
+                && !Yii::$app->user->hasAsstSSSRole() &&  !Yii::$app->user->hasSOSSSRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 
