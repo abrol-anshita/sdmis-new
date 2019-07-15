@@ -444,14 +444,28 @@ class EserviceController extends AppController
             $model->load(Yii::$app->request->post());
             $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
             
+            
             if ($model->validate()) {
                 $media_id = $model->uploadFile();
+                
+                if($eserviceModel['id'] == Eservice::NAME_CHANGE){
+                    $model->supporting_document_2 = UploadedFile::getInstance($model, 'supporting_document_2');
+                    $news_paper_id = $model->uploadNewspaper();
+                    $model->supporting_document_3 = UploadedFile::getInstance($model, 'supporting_document_3');
+                    $photo_proof_id  = $model->uploadPhotoIdentity();
+                }
+            
                 if($media_id > 0){
                     $eserviceId = $model->correction_type;
                     $noOfUnits = 1;
                     $params = [];
                     $studentData = [];
-
+                    $comments = '';
+                    if($eserviceId == Eservice::NAME_CHANGE){
+                        $postParams['CorrectionForm']['newspaper'] = $news_paper_id;
+                        $postParams['CorrectionForm']['photo_identity'] = $photo_proof_id;
+                        $comments = json_encode($postParams['CorrectionForm']);
+                    }
                     $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
                     // Save Student Fee & Student Fee Detail
                     $feesData = array();
@@ -460,6 +474,7 @@ class EserviceController extends AppController
                     unset($feesData['eservice_fee']);
                     $temp = array();
                     $temp['eservice_id'] = $eserviceModel['id'];
+                    $temp['comments'] = $comments;
                     $temp['student_id'] = Yii::$app->student->identity->id;
                     $temp['media_id'] = $media_id;
                     $temp['previous_details'] = $postParams['CorrectionForm']['previous_details'];
@@ -487,6 +502,7 @@ class EserviceController extends AppController
                     'model' => $model,
                     'guid' => $guid, 
                     'title' => $eserviceModel['title'],
+                    'type' => $eserviceModel['id'],
                     'previous_name' => $previous_name,
                     'documentLabel' => $label,
                     'mobile_no' => $mobile_no,
