@@ -14,19 +14,49 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
         || Yii::$app->user->hasStudentEserviceMakerRole()
         || Yii::$app->user->hasStudentEserviceVerifierRole()
         || Yii::$app->user->hasStudentEserviceApproverRole()
+        || Yii::$app->user->hasAsstSSSRole()
+        || Yii::$app->user->hasSoSSSRole()
         ): ?>
     <div class="dropdown pull-right"> 
         <a class="button blue small dropdown-toggle" href="javascript:;" data-toggle="dropdown">Action <i class="fa fa-angle-down" aria-hidden="true"></i></a>
         <ul class="dropdown-menu" data-guid='<?= $model->guid ?>'>
-            <?php
-            if ($model->status != StudentEservice::STATUS_VERIFIED && $model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED):
+           
+            
+            <?php if (!Yii::$app->user->hasAsstSSSRole() 
+                    && !Yii::$app->user->hasSoSSSRole()
+                    && $model->status == StudentEservice::IS_NOT_PROCESS 
+                    ):
                 ?>
+           
                 <li>
                     <a href="javascript:;" class="verifyEservice">
                         <i class="icon fa fa-eye"></i>&nbsp;&nbsp;Verify Request
                     </a>
                 </li>
             <?php endif; ?>
+            <?php if ((Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAsstSSSRole())
+                     && $model->status != StudentEservice::STATUS_APPROVED
+                     && $model->status != StudentEservice::STATUS_FINALVERIFIED
+                     && $model->status != StudentEservice::STATUS_REJECTED):
+                ?>
+                <li>
+                    <a href="javascript:;" class="reverifyEservice">
+                        <i class="icon fa fa-eye"></i>&nbsp;&nbsp;Re-Verify Request
+                    </a>
+                </li>
+            <?php endif; ?>
+                
+            <?php if ((Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSOSSSRole()) 
+                     && $model->status != StudentEservice::STATUS_APPROVED
+                     && $model->status != StudentEservice::STATUS_REJECTED):
+                ?>
+                <li>
+                    <a href="javascript:;" class="finalVerifyEservice">
+                        <i class="icon fa fa-eye"></i>&nbsp;&nbsp;Final Verify Request
+                    </a>
+                </li>
+            <?php endif; ?>
+                
             <?php
             if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()  || Yii::$app->user->hasOnDemandMakerRole() ||  Yii::$app->user->hasStudentEserviceApproverRole()): 
             if ($model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED):
@@ -44,15 +74,30 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                     </a>
                 </li>
             <?php endif; ?>
-            <?php //if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): 
-            if ($model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED):?>
+            <?php if (
+                ((Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()
+                        || Yii::$app->user->hasSoSSSRole()|| Yii::$app->user->hasStudentEserviceApproverRole()) && $model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED)
+                || (Yii::$app->user->hasSoSSSRole() && $model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED && $model->status != StudentEservice::STATUS_FINALVERIFIED)
+                || (Yii::$app->user->hasAsstSSSRole() && $model->status != StudentEservice::STATUS_APPROVED 
+                    && $model->status != StudentEservice::STATUS_REJECTED && $model->status != StudentEservice::STATUS_FINALVERIFIED && $model->status != StudentEservice::STATUS_REVERIFIED)
+                ||  (Yii::$app->user->hasOnDemandMakerRole()
+                    || Yii::$app->user->hasMakerRole()
+                    || Yii::$app->user->hasVerifierRole()
+                    || Yii::$app->user->hasOnDemandCheckerRole()
+                    || Yii::$app->user->hasStudentEserviceMakerRole()
+                    || Yii::$app->user->hasStudentEserviceVerifierRole())
+                    &&  $model->status == StudentEservice::IS_NOT_PROCESS
+                    )
+           :?>
                 <li class="red">
                     <a href="javascript:;" class="rejectEservice">
                         <i class="fa fa fa-rocket"></i>&nbsp;&nbsp;Reject Request
                     </a>
                 </li>
+           
             <?php endif; ?>
-            <?php //endif; ?>
+                
+            
         </ul>
     </div>
 <?php endif; ?>

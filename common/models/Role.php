@@ -41,6 +41,8 @@ class Role extends BaseRole
     const ROLE_STUDENT_ESERVICE_VIEWER = 26;
     const ROLE_STUDENT_ESERVICE_APPROVER = 27;
     const ROLE_ALL_RC_EXAMINATION = 28;
+    const ROLE_ASST_SSS = 29;
+    const ROLE_SO_SSS = 30;
 
     
     
@@ -168,7 +170,10 @@ class Role extends BaseRole
             self::ROLE_TOC_MANAGER => 'TOC Manager',
             self::ROLE_STUDENT_ESERVICE_VIEWER => 'Student Eservice Viewer',
             self::ROLE_STUDENT_ESERVICE_APPROVER => 'Student Eservice Approver',
-            self::ROLE_ALL_RC_EXAMINATION => 'ALL RC Examination'
+            self::ROLE_ALL_RC_EXAMINATION => 'ALL RC Examination',
+            self::ROLE_ASST_SSS => 'Assistant SSS',
+            self::ROLE_SO_SSS => 'Section Officer SSS'
+                
         ];
     }
     
