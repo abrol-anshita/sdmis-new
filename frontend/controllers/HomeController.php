@@ -936,4 +936,51 @@ class HomeController extends AppController
             'pcpModel' => $model,
         ]);
     }
+    
+    public function actionCheckEserviceStatus()
+    {
+        $model = new \frontend\models\CheckStatus();
+        $studentEservices = '';
+        $msgtext = '';
+        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate() &&
+                $model->validateForm()) {
+
+            $params = [];
+            $studentData = [];
+            if ($model->reference_no) {
+                $params['referenceNo'] = $model->reference_no;
+            }
+            if ($model->email) {
+                $params['emailId'] = $model->email;
+            }
+            if ($model->enrollment_no) {
+                $params['enrollmentNumber'] = $model->enrollment_no;
+            }
+
+            $studentModel = \common\models\Student::findByKeys($params);
+
+            if (empty($studentModel)) {
+                throw new \components\exceptions\AppException('No student found with the given details !!', 404);
+            }
+
+            $studentEservices = \common\models\StudentEservice::findByStudentId($studentModel['id'], [
+                'resultCount' => ModelCache::RETURN_ALL,
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+            
+            $msgtext = 'No Data found';
+           
+        }
+        return $this->render('check-eservice-status', [
+                    'model' => $model,
+                    'studentEservices' => $studentEservices,
+                    'msgtext' => $msgtext,
+        ]);
+    }
+    
+    public function actionPrintEserviceReceipt($guid)
+    {
+        $paymentDetails = \common\models\StudentEservice::getTransactionDetails($guid);
+        return $this->renderPartial('eservice-print-receipt', ['paymentDetails' => $paymentDetails]);
+    }
+    
 }
