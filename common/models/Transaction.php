@@ -703,11 +703,11 @@ class Transaction extends BaseTransaction
         $model = self::findById($transactionId, [
                     'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
         ]);
-
+        
         $studentModel = Student::findById($studentId, [
                     'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
         ]);
-
+        
         if (empty($model) || empty($studentModel)) {
             return false;
         }

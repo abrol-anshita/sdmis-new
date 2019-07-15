@@ -202,7 +202,7 @@ class BasePaymentController extends \frontend\controllers\AppController
         $transactionModel = Transaction::findByTransactionId($transactionId, [
                     'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
         ]);
-
+        
         if (empty($transactionModel)) {
             throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
         }
@@ -240,7 +240,7 @@ class BasePaymentController extends \frontend\controllers\AppController
                 $transaction->commit();
                 if ($transactionModel->status == Transaction::TYPE_STATUS_PAID) {
                     //After Success Payment Perform some action
-                    Transaction::processAfterTransaction($this->studentId, $transactionModel->id);
+                    Transaction::processAfterTransaction($transactionModel->student_id, $transactionModel->id);
                 }
             }
 
