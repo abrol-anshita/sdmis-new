@@ -30,7 +30,17 @@ $this->title = "E-service Report";
                             <?php
                             if (!empty($records)):
                                 $count = 1;
+                                $totalRequest = 0;
+                                $totalPending = 0;
+                                $totalVerified = 0;
+                                $totalApproved = 0;
+                                $totalRejected = 0;
                                 foreach ($records as $key => $record):
+                                    $totalRequest += $record['total_requests'];
+                                    $totalPending += $record['total_pending'];
+                                    $totalVerified += $record['total_verified'];
+                                    $totalApproved += $record['total_approved'];
+                                    $totalRejected += $record['total_rejected'];
                                     ?>
                                     <tr >
                                         <td align="right"><?= $count++; ?></td>
@@ -42,8 +52,17 @@ $this->title = "E-service Report";
                                         <td><?= $record['total_rejected']; ?></td>
                                     </tr>
                                     <?php
-                                endforeach;
-                            endif;
+                                endforeach; ?>
+                                    <tr>
+                                        <td align="right"><?= $count++; ?></td>
+                                        <td>TOTAL COUNT</td>
+                                        <td><?= $totalRequest; ?></td>
+                                        <td><?= $totalPending; ?></td>
+                                        <td><?= $totalVerified; ?></td>
+                                        <td><?= $totalApproved; ?></td>
+                                        <td><?= $totalRejected; ?></td>
+                                    </tr>
+                            <?php endif;
                             ?>
                         </tbody>
                     </table>
