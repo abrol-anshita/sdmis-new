@@ -1389,6 +1389,15 @@ class StudentFee extends BaseStudentFee
                         'studentId' => $studentModel->id,
                         'selectedSubjects' => $params['selectedSubjects'],
             ]);
+            $accountHeadArr = AccountHead::getEserviceAccountHeadData($studentModel, [
+                'eserviceId' => Eservice::TMA_Fee
+            ]);
+            if(empty($accountHeadArr)){
+                throw new \components\exceptions\AppException('Oops !! account head data is missing');
+            }
+            $model->account_head = $accountHeadArr['accountHead'];
+            $model->account_sub_head = $accountHeadArr['accountSubHead'];
+            $model->academic_year_code = AcademicYear::getActiveAcademicYearCode($studentModel->stream_code);
             if ($model->save()) {
                 foreach ($list as $key => $value) {
                     if (array_key_exists($key, \common\models\FeeDetail::getFeeType())) {
