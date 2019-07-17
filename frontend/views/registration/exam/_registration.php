@@ -90,7 +90,7 @@ $form = ActiveForm::begin([
                                                         <tr>
                                                             <td>(4)</td> 
                                                             <td>For all learners with consolidated late fee of Rs. 1500/- per learner</td> 
-                                                            <td><strong>07th July, 2019 to 16th July, 2019 (with consolidated late fee).</strong></td>  
+                                                            <td><strong>07th July, 2019 to 31th July, 2019 (with consolidated late fee).</strong></td>  
                                                         </tr> 
                                                     </tbody>
                                                 </table>
