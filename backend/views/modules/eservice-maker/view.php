@@ -3,7 +3,10 @@ $actionUrl = '';
  if(Yii::$app->user->hasMakerRole()){
      $actionUrl = 'modules/maker/view-details';
  }
- if(Yii::$app->user->hasStudentEserviceMakerRole() || Yii::$app->user->hasStudentEserviceApproverRole()){
+ if(Yii::$app->user->hasStudentEserviceMakerRole() || Yii::$app->user->hasStudentEserviceApproverRole()
+         || Yii::$app->user->hasAsstSSSRole()
+         || Yii::$app->user->hasSOSSSRole()
+         || Yii::$app->user->hasJDSSSRole()){
      $actionUrl = 'student/view-details';
  }
 ?>
