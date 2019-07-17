@@ -13,6 +13,7 @@ $this->registerJs('StudentEserviceController.finalVerifyEservice();');
 $this->registerJs('StudentEserviceController.verifyEservice();');
 $this->registerJs('StudentEserviceController.rejectEservice();');
 $this->registerJs('StudentEserviceController.confirmEservice();');
+$this->registerJs('StudentEserviceController.forwardEservice();');
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 ?>
 <section class="widget__wrapper">
