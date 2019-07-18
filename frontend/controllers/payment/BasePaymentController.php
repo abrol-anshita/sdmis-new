@@ -429,7 +429,7 @@ class BasePaymentController extends \frontend\controllers\AppController
 
         $authParameters = "response_type=".Yii::$app->params['csc.wallet']['responseType']."&client_id=".$this->obj->clientId."&redirect_uri=".$this->obj->cscConnectRedirectUrl."&state=".$this->_studentModel->guid;
         $url = $this->obj->authorizationEndpointUrl . "?" . $authParameters;
-        echo $url;die;
+
         return $this->redirect($url);
     }
 

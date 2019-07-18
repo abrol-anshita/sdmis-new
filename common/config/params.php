@@ -95,14 +95,14 @@ return [
         ]
     ],
     'csc.wallet' => [
-        'clientId' => 'e3aa5a67-ba10-4e6e-a821-501b3f4826d1',
-        'clientSecret' => 'TQgeYU7swIJc',
-        'clientToken' => 'rYIV5F66JixnogTf',
+        'clientId' => 'fc65ca98-b68c-487d-b41b-90d03045a022', //'e3aa5a67-ba10-4e6e-a821-501b3f4826d1',
+        'clientSecret' => 'OWSFMwmCh9zK', //'TQgeYU7swIJc',
+        'clientToken' => 'kkMlW8miPcvK3qSQ', //'rYIV5F66JixnogTf',
         'responseType' => 'code',
         'productId' => '9920326969',
-        'redirectUrl' => $httpProtocol.'://' .$domain.'/payment/csc-connect-response',
-        'surlFee' => $httpProtocol.'://' .$domain.'/payment/csc-wallet-success',
-        'furlFee' => $httpProtocol.'://' .$domain.'/payment/csc-wallet-failed'
+        'redirectUrl' => $httpProtocol.'://' .$domain.'/payment/csc/connect',
+        'surlFee' => $httpProtocol.'://' .$domain.'/payment/csc/success',
+        'furlFee' => $httpProtocol.'://' .$domain.'/payment/csc/failed'
     ],
     
     'payment.gateway.env' => 'dev',
