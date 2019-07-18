@@ -24,7 +24,7 @@ class CscWallet extends Component
     public $furlFee;
     public $productId;
        
-    public $authorizationEndpointUrl = "https://connect.csc.gov.in/account/authorize";
+    public $authorizationEndpointUrl = "https://connectuat.csccloud.in/account"; //"https://connect.csc.gov.in/account/authorize";
     public $tokenEndpointUrl = "https://connect.csc.gov.in/account/token";
     public $resourceUrl = "https://connect.csc.gov.in/account/resource";
 
