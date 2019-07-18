@@ -357,6 +357,8 @@ class StudentReports extends yii\base\Model
             new \yii\db\Expression("COUNT(CASE WHEN student_eservice.`status` =3 THEN student_eservice.`id` END) total_verified"),
             new \yii\db\Expression("COUNT(CASE WHEN student_eservice.`status` =1 THEN student_eservice.`id` END) total_approved"),
             new \yii\db\Expression("COUNT(CASE WHEN student_eservice.`status` =2 THEN student_eservice.`id` END) total_rejected"),
+            new \yii\db\Expression("COUNT(CASE WHEN student_eservice.`status` =4 THEN student_eservice.`id` END) total_reverified"),
+            new \yii\db\Expression("COUNT(CASE WHEN student_eservice.`status` =5 THEN student_eservice.`id` END) total_finalverified"),
         ];
         $this->load($params);
         $query = \common\models\StudentEservice::find()
@@ -379,7 +381,7 @@ class StudentReports extends yii\base\Model
         if(!empty($this->from_date) && !empty($this->to_date)){
             $query->andWhere('student_eservice.status = :eserviceStatus', [':eserviceStatus' => \common\models\StudentEservice::STATUS_APPROVED]);
         }
-//        echo $query->createCommand()->getRawSql();die;
+        
         return $query->asArray()->all();
     }
 
