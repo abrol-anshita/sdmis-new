@@ -16,6 +16,7 @@ class StudentEservice extends BaseStudentEservice
     const STATUS_VERIFIED = 3;
     const STATUS_REVERIFIED = 4;
     const STATUS_FINALVERIFIED = 5;
+    const STATUS_FORWARDED = 6;
 
     /**
      * @inheritdoc
@@ -410,7 +411,8 @@ class StudentEservice extends BaseStudentEservice
             self::STATUS_VERIFIED => 'Verified',
             self::STATUS_REJECTED => 'Rejected',
             self::STATUS_REVERIFIED => 'Re-Verified',
-            self::STATUS_FINALVERIFIED => 'Final Verified'
+            self::STATUS_FINALVERIFIED => 'Final Verified',
+            self::STATUS_FORWARDED => 'Forwarded to DIR'
         ];
     }
 

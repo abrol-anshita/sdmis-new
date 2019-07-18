@@ -81,6 +81,9 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                             elseif ($model->status === common\models\StudentEService::STATUS_FINALVERIFIED) {
                                                 return '<div class="check-status green__color">Final Verified</div>';
                                             }
+                                            elseif ($model->status === common\models\StudentEService::STATUS_FORWARDED) {
+                                                return '<div class="check-status green__color">Forwarded to DIR</div>';
+                                            }
                                             else {
                                                 return '<div class="check-status red__color">Pending</div>';
                                             }
