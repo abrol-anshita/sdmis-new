@@ -412,5 +412,25 @@ class BasePaymentController extends \frontend\controllers\AppController
         }
         return $studentFee;
     }
+    
+    /**
+     * csc connect
+     * @return type
+     * @throws AppException
+     */
+    public function actionCscLogin()
+    {   
+        if (empty($this->postParams)) {
+            throw new AppException('Before payment please select a payment method.');
+        }
+        Yii::$app->session->set($this->studentId . '-csc-exam-fee-module-type', $this->postParams);
+
+        $this->__initPaymentClient($this->postParams['paymentMethod']);
+
+        $authParameters = "response_type=".Yii::$app->params['csc.wallet']['responseType']."&client_id=".$this->obj->clientId."&redirect_uri=".$this->obj->cscConnectRedirectUrl."&state=".$this->_studentModel->guid;
+        $url = $this->obj->authorizationEndpointUrl . "?" . $authParameters;
+        echo $url;die;
+        return $this->redirect($url);
+    }
 
 }

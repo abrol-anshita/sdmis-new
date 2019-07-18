@@ -33,32 +33,12 @@ class CscController extends BasePaymentController
     }
     
     /**
-     * csc connect
+     * Login to CSC Client
      * @return type
-     * @throws AppException
      */
-    public function actionConnect($subjectCode = NULL)
+    public function actionLogin()
     {
-        if(Yii::$app->request->isPost){
-            $postParams = Yii::$app->request->post();
-            
-            if (empty($postParams['paymentMethod'])) {
-                throw new AppException('Before payment please select a payment method.');
-            }
-            
-            if(!empty($subjectCode)) 
-            {
-                $postParams['subjectCode'] = $subjectCode;
-                Yii::$app->session->set($this->studentId . '-csc-exam-fee-module-type', $postParams);
-            }
-            
-            $this->_setCscConfig($postParams['paymentMethod']);
-            
-            $authParameters = "response_type=".Yii::$app->params['csc.wallet']['responseType']."&client_id=".$this->cscObj->clientId."&redirect_uri=".$this->cscObj->cscConnectRedirectUrl."&state=".$this->_studentModel->guid;
-            $url = $this->cscObj->authorizationEndpointUrl . "?" . $authParameters;
-        }
-
-        return $this->redirect($url);
+        return parent::actionCscLogin();
     }
     
     /**
@@ -68,7 +48,7 @@ class CscController extends BasePaymentController
      * @return type
      * @throws AppException
      */
-    public function actionConnectResponse($code, $state)
+    public function actionConnect($code, $state)
     {
         if (empty($code) || empty($state)) {
             throw new AppException("Oops! We are unable to process this payment due to invalid response from csc connect.");
