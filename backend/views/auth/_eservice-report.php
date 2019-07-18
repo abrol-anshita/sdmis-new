@@ -22,6 +22,8 @@ $this->title = "E-service Report";
                                 <th>Total Request</th>
                                 <th>Total Pending</th>
                                 <th>Total Verified</th>
+                                <th>Total Reverified</th>
+                                <th>Total Final verified</th>
                                 <th>Total Approved</th>
                                 <th>Total Rejected</th>
                             </tr>
@@ -30,7 +32,21 @@ $this->title = "E-service Report";
                             <?php
                             if (!empty($records)):
                                 $count = 1;
+                                $totalRequest = 0;
+                                $totalPending = 0;
+                                $totalVerified = 0;
+                                $totalApproved = 0;
+                                $totalRejected = 0;
+                                $totalReverified = 0;
+                                $totalFinalVerified = 0;
                                 foreach ($records as $key => $record):
+                                    $totalRequest += $record['total_requests'];
+                                    $totalPending += $record['total_pending'];
+                                    $totalVerified += $record['total_verified'];
+                                    $totalApproved += $record['total_approved'];
+                                    $totalRejected += $record['total_rejected'];
+                                    $totalReverified += $record['total_reverified'];
+                                    $totalFinalVerified += $record['total_finalverified'];
                                     ?>
                                     <tr >
                                         <td align="right"><?= $count++; ?></td>
@@ -38,12 +54,25 @@ $this->title = "E-service Report";
                                         <td><?= $record['total_requests']; ?></td>
                                         <td><?= $record['total_pending']; ?></td>
                                         <td><?= $record['total_verified']; ?></td>
+                                        <td><?= $record['total_reverified']; ?></td>
+                                        <td><?= $record['total_finalverified']; ?></td>
                                         <td><?= $record['total_approved']; ?></td>
                                         <td><?= $record['total_rejected']; ?></td>
                                     </tr>
                                     <?php
-                                endforeach;
-                            endif;
+                                endforeach; ?>
+                                    <tr>
+                                        <td align="right"><?= $count++; ?></td>
+                                        <td>TOTAL COUNT</td>
+                                        <td><?= $totalRequest; ?></td>
+                                        <td><?= $totalPending; ?></td>
+                                        <td><?= $totalVerified; ?></td>
+                                        <td><?= $totalReverified; ?></td>
+                                        <td><?= $totalFinalVerified; ?></td>
+                                        <td><?= $totalApproved; ?></td>
+                                        <td><?= $totalRejected; ?></td>
+                                    </tr>
+                            <?php endif;
                             ?>
                         </tbody>
                     </table>
