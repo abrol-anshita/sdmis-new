@@ -18,6 +18,8 @@ use common\models\Block;
  */
 class StudentExamSubject extends BaseStudentExamSubject
 {
+    const OCTOBER_EXAM = 12;
+    const APRIL_EXAM = 11;
 
     public static function primaryKey()
     {
