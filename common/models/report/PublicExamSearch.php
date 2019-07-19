@@ -265,6 +265,7 @@ class PublicExamSearch extends \yii\base\Model {
                 ->leftJoin('state', 'state.code = study_center.state_code')
                 ->leftJoin('district', 'district.code = study_center.district_code')
                 ->innerJoin('student_fee', 'student_fee.student_id = student.id')
+                ->innerJoin('student_exam_subject', 'student_exam_subject.student_id = student.id')
                 ->where('student_fee.module = :module', [':module' => StudentFee::MODULE_EXAM_FEE])
                 ->andWhere('student_fee.status = :payStatus', [':payStatus' => StudentFee::STATUS_PAID])
                 ->groupBy([
@@ -274,6 +275,9 @@ class PublicExamSearch extends \yii\base\Model {
             new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name)")
         ]);
         $this->load($params);
+        if(empty($this->academic_year_code) || empty($this->stream__block_code)){
+            return [];
+        }
         if (empty($this->sort)) {
             $query->orderBy([
                 'student.regional_code' => SORT_ASC,
@@ -300,6 +304,12 @@ class PublicExamSearch extends \yii\base\Model {
         }
         if (!empty($this->course_code)) {
             $query->andWhere('student.course_code = :courseCode', [':courseCode' => $this->course_code]);
+        }
+        if (!empty($this->academic_year_code)) {
+            $query->andWhere('student_exam_subject.academic_year_code = :academicYearCode', [':academicYearCode' => $this->academic_year_code]);
+        }
+        if (!empty($this->stream__block_code)) {
+            $query->andWhere('student_exam_subject.block_code = :blockCode', [':blockCode' => $this->stream__block_code]);
         }
         return $query->asArray()->all();
     }
@@ -345,6 +355,12 @@ class PublicExamSearch extends \yii\base\Model {
             new \yii\db\Expression("CONCAT(subject.code,'-',subject.name)")
         ]);
         $this->load($params);
+        if(empty($this->academic_year_code) || empty($this->stream__block_code)){
+            return [
+                'subjectHeader' => [],
+                'data' => []
+            ];
+        }
         if (empty($this->sort)) {
             $query->orderBy([
                 'student.regional_code' => SORT_ASC,
@@ -374,6 +390,12 @@ class PublicExamSearch extends \yii\base\Model {
         }
         if (!empty($this->is_practical)) {
             $query->andWhere('subject.is_practical = :isPractical', [':isPractical' => $this->is_practical]);
+        }
+        if (!empty($this->academic_year_code)) {
+            $query->andWhere('student_exam_subject.academic_year_code = :academicYearCode', [':academicYearCode' => $this->academic_year_code]);
+        }
+        if (!empty($this->stream__block_code)) {
+            $query->andWhere('student_exam_subject.block_code = :blockCode', [':blockCode' => $this->stream__block_code]);
         }
         $data = $query->asArray()->all();
         return self::__buildData($data, self::TYPE_EXAM_FEE, [
