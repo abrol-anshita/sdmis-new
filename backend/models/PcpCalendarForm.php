@@ -48,10 +48,27 @@ class PcpCalendarForm extends \yii\base\Model
         $transaction = \Yii::$app->db->beginTransaction();
         try {
             
-            $fromDate = $this->from_date;
+            /*$fromDate = $this->from_date;
             $toDate = !empty($this->to_date) ? $this->to_date : $this->from_date;
             while (strtotime($fromDate) <= strtotime($toDate)) {
                 
+                $model = new PcpCalendar;
+                $model->loadDefaultValues(TRUE);            
+
+                $model->setAttributes($this->attributes);
+                $model->date = date("Y-m-d", strtotime($fromDate));
+                $attributes = $this->getAttributes();
+             
+                $updateAttrs = array_keys($attributes);
+                if (!$model->save(TRUE, $updateAttrs)) {
+                    return FALSE;
+                }
+                
+                $fromDate = date("Y-m-d", strtotime("+1 day", strtotime($fromDate)));
+            }*/
+            
+            $dates = explode(',', $this->from_date);
+            foreach ($dates as $key => $fromDate) {
                 $model = new PcpCalendar;
                 $model->loadDefaultValues(TRUE);            
 
