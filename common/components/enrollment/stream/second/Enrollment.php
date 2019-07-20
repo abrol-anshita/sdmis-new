@@ -89,13 +89,13 @@ class Enrollment
         $buildStr = $this->build($studentModel);
         $enrollment = $this->buildEnrollment($studentModel, $buildStr);
         $five = substr($enrollment, -5);
-        if ($five < 50001) {
+        if ($five > 50001) {
             $number = $this->findEmptyNumber($studentModel, 1, 50000);
             if (!empty($number)) {
                 $enrollment = $buildStr . '' . $number;
             }
         }
-
+       
         $enrollment = $this->getUniqueEnrollment($studentModel, $enrollment);
         //check enrollment length
         if (strlen($enrollment) < 12 || strlen($enrollment) > 12) {
