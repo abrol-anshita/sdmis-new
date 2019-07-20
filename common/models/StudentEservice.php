@@ -73,6 +73,10 @@ class StudentEservice extends BaseStudentEservice
             $modelAQ->andWhere(['IN', $tableName . '.status', $params['inRequestStatus']]);
         }
 
+        if (isset($params['inRequestStatus'])) {
+            $modelAQ->andWhere(['IN', $tableName . '.status', $params['inRequestStatus']]);
+        }
+        
         if (isset($params['joinStudent'])) {
             $modelAQ->innerJoin('student', 'student.id = student_eservice.student_id');
         }
