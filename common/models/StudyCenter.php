@@ -139,6 +139,10 @@ class StudyCenter extends BaseStudyCenter {
             if (isset($params['joinWithPcpCalender']) && in_array($params['joinWithPcpCalender'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
                 $modelAQ->{$params['joinWithPcpCalender']}('pcp_calendar', 'pcp_batch.id = pcp_calendar.pcp_batch_id');
             }
+            
+            if (isset($params['pcpBlockCode'])) {
+                $modelAQ->andWhere('pcp_batch' . '.block_code =:pcpBlockCode', [':pcpBlockCode' => $params['pcpBlockCode']]);
+            }
         }
         
         if (isset($params['medium'])) {
