@@ -557,7 +557,96 @@ var CommonStudentController = (function ($) {
              });
          });
      },
-        
+        arrayChunks: function (array, size) {
+            var results = [];
+            while (array.length) {
+                results.push(array.splice(0, size));
+            }
+            return results;
+        },
+        _bulkConfirmationAjax: function (students, type, isMakerRole, chunkStudents, start, end, errorMessages) {
+            var url = baseHttpPath + '/student/bulk-confirm-admission';
+            if (isMakerRole) {
+                url = baseHttpPath + '/ondemand/maker/bulk-confirm-admission'
+            }
+            
+            $.ajax({
+                type: 'POST',
+                url: url,
+                dataType: 'json',
+                data: {students: students, type: type, _csrf: yii.getCsrfToken()},
+                success: function (data, textStatus, jqXHR) {
+                    if (data.success == "1") {
+                        if (start >= end) {
+                            if (errorMessages.length <= 0) {
+                                $.fn.General_ShowErrorMessage({
+                                    title: 'Message',
+                                    message: 'Student(s) admission confirmed successfully.',
+                                    eventCallback: function () {
+                                        window.location = window.location;
+                                    }
+                                });
+                            } else {
+                                var messages = 'Some Student(s) admission confirmed successfully.</br> Admission confirmation raise error below. </br>';
+                                for (var i in errorMessages) {
+                                    messages += errorMessages[i] + '</br>';
+                                }
+                                $.fn.General_ShowErrorMessage({
+                                    title: 'Alert',
+                                    message: messages,
+                                    eventCallback: function () {
+                                        window.location = window.location;
+                                    }
+                                });
+                            }
+                        }
+                        else {
+                            var start = parseInt(start)+1;
+                            CommonStudentController._bulkConfirmationAjax(chunkStudents[start], type, isMakerRole, chunkStudents, start, end, errorMessages);
+                        }
+
+                    }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                },
+                beforeSend: function (jqXHR, settings) {
+                    $().showScreenLoader();
+                },
+                complete: function (jqXHR, textStatus) {
+                    $().hideScreenLoader();
+                }
+            });
+        },
+        _recursive: function (url, students, type, errorMessages) {
+
+            var $def = $.Deferred();
+            var chunk = students.splice(0, 10);
+            var payload = {};
+
+            payload.students = chunk;
+            payload.type = type;
+            if (payload.students.length == 0) {
+                return $def.resolve(errorMessages).promise();
+            }
+
+            return $.post(url, payload)
+                    .success(function (response) {
+                        if (response.success == '1') {
+                            if (response.failedMessages.length > 0) {
+                                 for (var i in response.failedMessages) {
+                                    errorMessages.push(response.failedMessages[i]);
+                                }
+                            }
+                        }
+                    })
+                    .fail(function (response) {
+                        $def.reject(response.responseText);
+                    })
+                    .then(function () {
+                        return CommonStudentController._recursive(url, students, type, errorMessages);
+                    });
+        },
         bulkConfirmAdmission: function (students, type, isMakerRole) {
             bootbox.confirm({
                 title: "Confirm",
@@ -575,49 +664,36 @@ var CommonStudentController = (function ($) {
                 },
                 callback: function (result) {
                     if (result == true) {
+                         
                         var url = baseHttpPath + '/student/bulk-confirm-admission';
-                        if(isMakerRole) {
+                        if (isMakerRole) {
                             url = baseHttpPath + '/ondemand/maker/bulk-confirm-admission'
                         }
                         
-                        $.ajax({
-                            type: 'POST',
-                            url: url,
-                            dataType: 'json',
-                            data: {students: students, type: type, _csrf: yii.getCsrfToken()},
-                            success: function (data, textStatus, jqXHR) {
-                                if (data.success == "1") {
-                                    if (data.failedMessages.length <= 0) {
-                                        $.fn.General_ShowErrorMessage({
-                                            title: 'Message',
-                                            message: 'Student(s) admission confirmed successfully.',
-                                            eventCallback: function () {
-                                                window.location = window.location;
-                                            }
-                                        });
-                                    } else {
-                                        var messages = 'Some Student(s) admission confirmed successfully.</br> Admission confirmation raise error below. </br>';
-                                        for (var i in data.failedMessages) {
-                                            messages += data.failedMessages[i] + '</br>';
-                                        }
-                                        $.fn.General_ShowErrorMessage({
-                                            title: 'Alert',
-                                            message: messages,
-                                            eventCallback: function () {
-                                                window.location = window.location;
-                                            }
-                                        });
+                        var errorMessages = [];
+                        $().showScreenLoader();
+                        CommonStudentController._recursive(url, students, type, errorMessages).then(function (responseErrorMsg) {
+                            $().hideScreenLoader();
+                            if (responseErrorMsg.length <= 0) {
+                                $.fn.General_ShowErrorMessage({
+                                    title: 'Message',
+                                    message: 'Student(s) admission confirmed successfully.',
+                                    eventCallback: function () {
+                                        window.location = window.location;
                                     }
+                                });
+                            } else {
+                                var messages = 'Some Student(s) admission confirmed successfully.</br> Admission confirmation raise error below. </br>';
+                                for (var i in responseErrorMsg) {
+                                    messages += responseErrorMsg[i] + '</br>';
                                 }
-                            },
-                            error: function (jqXHR, textStatus, errorThrown) {
-                                $().General_ShowErrorMessage({message: jqXHR.responseText});
-                            },
-                            beforeSend: function (jqXHR, settings) {
-                                $().showScreenLoader();
-                            },
-                            complete: function (jqXHR, textStatus) {
-                                $().hideScreenLoader();
+                                $.fn.General_ShowErrorMessage({
+                                    title: 'Alert',
+                                    message: messages,
+                                    eventCallback: function () {
+                                        window.location = window.location;
+                                    }
+                                });
                             }
                         });
                     }
