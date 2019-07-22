@@ -59,13 +59,15 @@ $form = \yii\bootstrap\ActiveForm::begin([
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
                         ->dropDownList(
-                                common\models\AcademicYear::getAcademicYearDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                                common\models\AcademicYear::getAcademicYearDropdown([
+                                    'disallowStatus' => true
+                                ]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
                         )->label(FALSE);
                 ?>
             </li>
             <li>
                 <?=
-                        $form->field($model, 'stream__block_code', [
+                        $form->field($model, 'stream_block_code', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
                         ->dropDownList(
