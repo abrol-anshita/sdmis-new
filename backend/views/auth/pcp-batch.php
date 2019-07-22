@@ -9,7 +9,10 @@ $academicList = [2018 => '2018-19', 2019 => '2019-20'];
 
 $scList = [];
 if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCenterCode'])) {
-    $scList = common\models\StudyCenter::getStudyCenterDropdown(['regionalCenterCode' => $queryParams['regionalCenterCode'], 'joinWithPcpBatch' => 'innerJoin']);
+    $scParams['regionalCenterCode'] = $queryParams['regionalCenterCode'];
+    $scParams['joinWithPcpBatch'] = 'innerJoin';
+    $scParams['pcpBlockCode'] = $queryParams['blockCode'];
+    $scList = common\models\StudyCenter::getStudyCenterDropdown($scParams);
 }
 
 $this->title = 'PCP Batch';

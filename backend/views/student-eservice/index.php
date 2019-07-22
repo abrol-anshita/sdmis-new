@@ -81,6 +81,9 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                             elseif ($model->status === common\models\StudentEService::STATUS_FINALVERIFIED) {
                                                 return '<div class="check-status green__color">Final Verified</div>';
                                             }
+                                            elseif ($model->status === common\models\StudentEService::STATUS_FORWARDED) {
+                                                return '<div class="check-status green__color">Forwarded to DIR</div>';
+                                            }
                                             else {
                                                 return '<div class="check-status red__color">Pending</div>';
                                             }
@@ -147,7 +150,8 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                         'attribute' => 'admin_action',
                                         'filter' => false,
                                         'format' => 'raw',
-                                        'visible' => (Yii::$app->user->hasAdminRole()),
+                                        'visible' => (Yii::$app->user->hasAdminRole()  || Yii::$app->user->hasStudentEserviceApproverRole()
+                || Yii::$app->user->hasAsstSSSRole() || Yii::$app->user->hasSOSSSRole()),
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($model) {
                                             return Html::a("<span class='badge badge-info'><span class='title'>logs</span></span>", [yii\helpers\Url::toRoute(['activity', 'guid' => $model->guid])], ['class' => 'FeeDetail', 'title' => 'View Detail', 'target' => '_blank']);

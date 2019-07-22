@@ -16,6 +16,7 @@ class StudentEservice extends BaseStudentEservice
     const STATUS_VERIFIED = 3;
     const STATUS_REVERIFIED = 4;
     const STATUS_FINALVERIFIED = 5;
+    const STATUS_FORWARDED = 6;
 
     /**
      * @inheritdoc
@@ -67,7 +68,15 @@ class StudentEservice extends BaseStudentEservice
         if (isset($params['requestStatus'])) {
             $modelAQ->andWhere($tableName . '.status =:requestStatus', [':requestStatus' => $params['requestStatus']]);
         }
+        
+        if (isset($params['inRequestStatus'])) {
+            $modelAQ->andWhere(['IN', $tableName . '.status', $params['inRequestStatus']]);
+        }
 
+        if (isset($params['inRequestStatus'])) {
+            $modelAQ->andWhere(['IN', $tableName . '.status', $params['inRequestStatus']]);
+        }
+        
         if (isset($params['joinStudent'])) {
             $modelAQ->innerJoin('student', 'student.id = student_eservice.student_id');
         }
@@ -410,7 +419,8 @@ class StudentEservice extends BaseStudentEservice
             self::STATUS_VERIFIED => 'Verified',
             self::STATUS_REJECTED => 'Rejected',
             self::STATUS_REVERIFIED => 'Re-Verified',
-            self::STATUS_FINALVERIFIED => 'Final Verified'
+            self::STATUS_FINALVERIFIED => 'Final Verified',
+            self::STATUS_FORWARDED => 'Forwarded to DIR'
         ];
     }
 
@@ -910,7 +920,11 @@ class StudentEservice extends BaseStudentEservice
     public static function checkOnceApprovedRequest($studentId, $eserviceId){
         $params['studentId']= $studentId;
         $params['eserviceId'] = $eserviceId;
-        $params['requestStatus'] = StudentEservice::STATUS_APPROVED;
+        $params['inRequestStatus'] = [
+                StudentEservice::STATUS_APPROVED,
+                StudentEservice::STATUS_REJECTED
+            ];
+        //$params['requestStatus'] = StudentEservice::STATUS_APPROVED;
         $params['resultCount'] =   ModelCache::RETURN_ALL;
         $params['countOnly'] = TRUE;
         $result = self::findByParams($params);

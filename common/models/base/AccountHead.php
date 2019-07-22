@@ -19,6 +19,7 @@ use Yii;
  * @property User $createdBy
  * @property AccountHead $parentCode
  * @property AccountHead[] $accountHeads
+ * @property StudentFee[] $studentFees
  */
 class AccountHead extends \yii\db\ActiveRecord
 {
@@ -86,5 +87,13 @@ class AccountHead extends \yii\db\ActiveRecord
     public function getAccountHeads()
     {
         return $this->hasMany(AccountHead::className(), ['parent_code' => 'code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentFees()
+    {
+        return $this->hasMany(StudentFee::className(), ['account_head' => 'parent_code', 'account_sub_head' => 'code']);
     }
 }

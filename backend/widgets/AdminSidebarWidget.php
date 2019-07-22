@@ -98,6 +98,9 @@ class AdminSidebarWidget extends Widget
         elseif (Yii::$app->user->hasSOSSSRole()) {
             $this->studentEserviceSOSSSMenu();
         }
+        elseif (Yii::$app->user->hasJDSSSRole()) {
+            $this->studentEserviceJDSSSMenu();
+        }
     }
     
     private function allRcExaminationMenu()
@@ -1327,6 +1330,17 @@ class AdminSidebarWidget extends Widget
     }
     
     private function studentEserviceSOSSSMenu()
+    {
+        return $this->menu = [
+            'student-eservices' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => Url::toRoute(['/modules/eservice-maker']),
+                'name' => 'Student E-Services',
+            ],
+        ];
+    }
+    
+    private function studentEserviceJDSSSMenu()
     {
         return $this->menu = [
             'student-eservices' => [

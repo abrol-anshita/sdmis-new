@@ -17,12 +17,13 @@ class EserviceMakerController extends StudentEserviceController
                 && !Yii::$app->user->hasStudentEserviceMakerRole()
                 && !Yii::$app->user->hasStudentEserviceApproverRole()
                 && !Yii::$app->user->hasAsstSSSRole()
-                && !Yii::$app->user->hasSOSSSRole()) {
+                && !Yii::$app->user->hasSOSSSRole()
+                && !Yii::$app->user->hasJDSSSRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
         if(Yii::$app->user->hasStudentEserviceApproverRole()|| Yii::$app->user->hasSOSSSRole()
-                || Yii::$app->user->hasAsstSSSRole() ){
+                || Yii::$app->user->hasAsstSSSRole() || Yii::$app->user->hasJDSSSRole() ){
            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id); 
             if (isset($userConnectionModel)  && !empty($userConnectionModel)) {
                 if(empty($userConnectionModel['regional_code'])){

@@ -2,6 +2,7 @@
 
 use common\models\report\PublicExamSearch;
 use common\models\StudentRecheckSubject;
+use common\models\StudentExamSubject;
 
 $this->registerJs('CommonStudentController.createUpdate();');
 $searchParams = Yii::$app->request->queryParams;
@@ -52,6 +53,28 @@ $form = \yii\bootstrap\ActiveForm::begin([
             </li>
         <?php endif; ?>
         <?php if (!empty($isExamFee)): ?>
+            <li>
+                <?=
+                        $form->field($model, 'academic_year_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                                common\models\AcademicYear::getAcademicYearDropdown([
+                                    'disallowStatus' => true
+                                ]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                        )->label(FALSE);
+                ?>
+            </li>
+            <li>
+                <?=
+                        $form->field($model, 'stream_block_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                                [StudentExamSubject::APRIL_EXAM => 'April', StudentExamSubject::OCTOBER_EXAM => 'October'], ['class' => 'chzn-select', 'prompt' => 'Select Session']
+                        )->label(FALSE);
+                ?>
+            </li>
             <li>
                 <?=
                         $form->field($model, 'state_code', [

@@ -33,17 +33,17 @@ use yii\widgets\Pjax;
                 <div class="col-md-12 col-xs-12">
                     <?php if(empty($model->id)): ?>
                         <div class="row">
-                            <div class="col-md-6 col-xs-12">
+                            <div class="col-md-12 col-xs-12">
                                 <?=
                                 $form->field($model, 'from_date')->textInput([
                                     'autofocus' => false,
-                                    'class' => 'form-control from__date',
+                                    'class' => 'form-control datePicker',
                                     'placeholder' => 'From Date'
                                 ])->label(false)
                                 ?>
                             </div>
 
-                            <div class="col-md-6 col-xs-12">
+                            <!--<div class="col-md-6 col-xs-12">
                                 <?=
                                 $form->field($model, 'to_date')->textInput([
                                     'autofocus' => false,
@@ -51,7 +51,7 @@ use yii\widgets\Pjax;
                                     'placeholder' => 'To Date'
                                 ])->label(false)
                                 ?>
-                            </div>
+                            </div>-->
                         </div>
                     <?php else: ?>
                         <div class="row">
@@ -127,7 +127,11 @@ $(".timePicker").datetimepicker({
     
 ');
 if(empty($model->id)) {
-   $this->registerJs('AcademicYearController.createUpdate();');
+   $this->registerJs('$(".datePicker").datepicker({
+        multidate: true,
+        format: "dd-mm-yyyy",
+        startDate: "01-01-2019"
+    });');
 }
 else {
     $this->registerJs(' 

@@ -188,5 +188,10 @@ class User extends \yii\web\User
     {
         return ($this->getIdentity()->role_id == Role::ROLE_SO_SSS) ? TRUE : FALSE;
     }
+    
+    public function hasJDSSSRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_JD_SSS) ? TRUE : FALSE;
+    }
 
 }
