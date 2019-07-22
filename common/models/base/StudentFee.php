@@ -25,7 +25,6 @@ use Yii;
  * @property StudentEservice[] $studentEservices
  * @property AcademicYear $academicYearCode
  * @property AccountHead $accountHead
- * @property AccountHead $accountSubHead
  * @property User $createdBy
  * @property User $modifiedBy
  * @property Stream $streamCode
@@ -49,14 +48,13 @@ class StudentFee extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
+            [['academic_year_code', 'account_head', 'account_sub_head', 'student_id', 'stream_code', 'module'], 'required'],
             [['academic_year_code', 'account_head', 'account_sub_head', 'student_id', 'stream_code', 'status', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
-            [['student_id'], 'required'],
             [['module'], 'string'],
             [['total_fee'], 'number'],
             [['other_details'], 'string', 'max' => 2000],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
-            [['account_head'], 'exist', 'skipOnError' => true, 'targetClass' => AccountHead::className(), 'targetAttribute' => ['account_head' => 'code']],
-            [['account_sub_head'], 'exist', 'skipOnError' => true, 'targetClass' => AccountHead::className(), 'targetAttribute' => ['account_sub_head' => 'code']],
+            [['account_head', 'account_sub_head'], 'exist', 'skipOnError' => true, 'targetClass' => AccountHead::className(), 'targetAttribute' => ['account_head' => 'parent_code', 'account_sub_head' => 'code']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
             [['stream_code'], 'exist', 'skipOnError' => true, 'targetClass' => Stream::className(), 'targetAttribute' => ['stream_code' => 'code']],
@@ -108,15 +106,7 @@ class StudentFee extends \yii\db\ActiveRecord
      */
     public function getAccountHead()
     {
-        return $this->hasOne(AccountHead::className(), ['code' => 'account_head']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getAccountSubHead()
-    {
-        return $this->hasOne(AccountHead::className(), ['code' => 'account_sub_head']);
+        return $this->hasOne(AccountHead::className(), ['parent_code' => 'account_head', 'code' => 'account_sub_head']);
     }
 
     /**
