@@ -6,6 +6,8 @@ use Yii;
 use common\models\Student;
 use common\models\StudentFee;
 use common\models\StudentRecheckSubject;
+use common\models\AcademicYear;
+use common\models\Stream;
 
 /**
  * Description of PublicExamSearch
@@ -38,6 +40,7 @@ class PublicExamSearch extends \yii\base\Model {
     public $application_to_date;
     public $exam_year;
     public $exam_month;
+    public $stream_block_code;
 
     const TYPE_EXAM_FEE = 1;
     const TYPE_TMA_FEE = 2;
@@ -51,7 +54,7 @@ class PublicExamSearch extends \yii\base\Model {
     public function rules() {
         return [
             [['state_code', 'district_code', 'course_code', 'regional_code', 'study_center_id', 'subject_code', 'is_practical',
-            'academic_year_code', 'stream__block_code', 'exam_type', 'stream_code', 'exam_year', 'exam_month'], 'integer'],
+            'academic_year_code', 'stream__block_code', 'exam_type', 'stream_code', 'exam_year', 'exam_month', 'stream_block_code'], 'integer'],
             [['sort', 'sort_type', 'enrollment_no', 'from_date', 'to_date', 'exam_date', 'block_code', 'exam_from_date', 
                 'exam_to_date', 'application_from_date', 'application_to_date'], 'string']
         ];
@@ -246,7 +249,8 @@ class PublicExamSearch extends \yii\base\Model {
      *
      * @return Array
      */
-    public function searchExamFee($params) {
+    public function searchExamFee($params) 
+    {
         $secondary = \common\models\Course::SECONDARY;
         $srSecondary = \common\models\Course::SENIOR_SECONDARY;
         $selectParams = [
@@ -265,7 +269,6 @@ class PublicExamSearch extends \yii\base\Model {
                 ->leftJoin('state', 'state.code = study_center.state_code')
                 ->leftJoin('district', 'district.code = study_center.district_code')
                 ->innerJoin('student_fee', 'student_fee.student_id = student.id')
-                ->innerJoin('student_exam_subject', 'student_exam_subject.student_id = student.id')
                 ->where('student_fee.module = :module', [':module' => StudentFee::MODULE_EXAM_FEE])
                 ->andWhere('student_fee.status = :payStatus', [':payStatus' => StudentFee::STATUS_PAID])
                 ->groupBy([
@@ -275,8 +278,13 @@ class PublicExamSearch extends \yii\base\Model {
             new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name)")
         ]);
         $this->load($params);
-        if(empty($this->academic_year_code) || empty($this->stream__block_code)){
+        if(empty($this->academic_year_code) || empty($this->stream_block_code)){
             return [];
+        }
+        if($this->academic_year_code != AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE)){
+            $query->innerJoin('student_exam_subject_archieve', 'student_exam_subject_archieve.student_id = student.id');
+        }else{
+            $query->innerJoin('student_exam_subject', 'student_exam_subject.student_id = student.id');
         }
         if (empty($this->sort)) {
             $query->orderBy([
@@ -305,12 +313,18 @@ class PublicExamSearch extends \yii\base\Model {
         if (!empty($this->course_code)) {
             $query->andWhere('student.course_code = :courseCode', [':courseCode' => $this->course_code]);
         }
-        if (!empty($this->academic_year_code)) {
+        
+        if (!empty($this->academic_year_code) && $this->academic_year_code != AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE)) {
+            $query->andWhere('student_exam_subject_archieve.academic_year_code = :academicYearCode', [':academicYearCode' => $this->academic_year_code]);
+        }else{
             $query->andWhere('student_exam_subject.academic_year_code = :academicYearCode', [':academicYearCode' => $this->academic_year_code]);
         }
-        if (!empty($this->stream__block_code)) {
-            $query->andWhere('student_exam_subject.block_code = :blockCode', [':blockCode' => $this->stream__block_code]);
-        }
+        
+        if (!empty($this->stream_block_code)  && $this->academic_year_code != AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE)) {
+            $query->andWhere('student_exam_subject_archieve.block_code = :blockCode', [':blockCode' => $this->stream_block_code]);
+        }else{
+            $query->andWhere('student_exam_subject.block_code = :blockCode', [':blockCode' => $this->stream_block_code]);
+        }  
         return $query->asArray()->all();
     }
 
@@ -321,7 +335,9 @@ class PublicExamSearch extends \yii\base\Model {
      *
      * @return Array
      */
-    public function searchExamFeeSubjectWise($params) {
+    public function searchExamFeeSubjectWise($params) 
+    {
+        $this->load($params);
         $selectParams = [
             'state.name stateName',
             'state.code stateCode',
@@ -333,13 +349,15 @@ class PublicExamSearch extends \yii\base\Model {
             'study_center.code studyCenterCode',
             new \yii\db\Expression("CONCAT(subject.code,'-',subject.name) AS subjectName"),
             'subject.code subjectCode',
-            new \yii\db\Expression("COUNT(DISTINCT student_exam_subject.student_id) total"),
         ];
-
+        if($this->academic_year_code != AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE)){
+            $selectParams[] = new \yii\db\Expression("COUNT(DISTINCT student_exam_subject_archieve.student_id) total");
+        }else{
+            $selectParams[] = new \yii\db\Expression("COUNT(DISTINCT student_exam_subject.student_id) total");
+        }
+        
         $query = Student::find()
                 ->select($selectParams)
-                ->innerJoin('student_exam_subject', 'student_exam_subject.student_id = student.id')
-                ->innerJoin('subject', 'student_exam_subject.subject_code = subject.code')
                 ->innerJoin('regional', 'regional.code = student.regional_code')
                 ->innerJoin('study_center', 'study_center.id = student.study_center_id')
                 ->innerJoin('state', 'state.code = study_center.state_code')
@@ -354,13 +372,22 @@ class PublicExamSearch extends \yii\base\Model {
             new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name)"),
             new \yii\db\Expression("CONCAT(subject.code,'-',subject.name)")
         ]);
-        $this->load($params);
-        if(empty($this->academic_year_code) || empty($this->stream__block_code)){
+        
+        if(empty($this->academic_year_code) || empty($this->stream_block_code)){
             return [
                 'subjectHeader' => [],
                 'data' => []
             ];
         }
+        
+        if($this->academic_year_code != AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE)){
+            $query->innerJoin('student_exam_subject_archieve', 'student_exam_subject_archieve.student_id = student.id');
+            $query->innerJoin('subject', 'student_exam_subject_archieve.subject_code = subject.code');
+        }else{
+            $query->innerJoin('student_exam_subject', 'student_exam_subject.student_id = student.id');
+            $query->innerJoin('subject', 'student_exam_subject.subject_code = subject.code');
+        }
+        
         if (empty($this->sort)) {
             $query->orderBy([
                 'student.regional_code' => SORT_ASC,
@@ -391,12 +418,19 @@ class PublicExamSearch extends \yii\base\Model {
         if (!empty($this->is_practical)) {
             $query->andWhere('subject.is_practical = :isPractical', [':isPractical' => $this->is_practical]);
         }
-        if (!empty($this->academic_year_code)) {
+        
+        if (!empty($this->academic_year_code) && $this->academic_year_code != AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE)) {
+            $query->andWhere('student_exam_subject_archieve.academic_year_code = :academicYearCode', [':academicYearCode' => $this->academic_year_code]);
+        }else{
             $query->andWhere('student_exam_subject.academic_year_code = :academicYearCode', [':academicYearCode' => $this->academic_year_code]);
         }
-        if (!empty($this->stream__block_code)) {
-            $query->andWhere('student_exam_subject.block_code = :blockCode', [':blockCode' => $this->stream__block_code]);
+        
+        if (!empty($this->stream_block_code)  && $this->academic_year_code != AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE)) {
+            $query->andWhere('student_exam_subject_archieve.block_code = :blockCode', [':blockCode' => $this->stream_block_code]);
+        }else{
+            $query->andWhere('student_exam_subject.block_code = :blockCode', [':blockCode' => $this->stream_block_code]);
         }
+        
         $data = $query->asArray()->all();
         return self::__buildData($data, self::TYPE_EXAM_FEE, [
                     'courseCode' => !empty($this->course_code) ? $this->course_code : NULL,
