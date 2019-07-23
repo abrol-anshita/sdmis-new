@@ -60,11 +60,26 @@ class StudyCenter extends BaseStudyCenter {
             [['country_code', 'state_code', 'district_code', 'code'], 'required', 'on' => self::SCENARIO_LOCATE_AI],
             [['course_code','study_medium_code'], 'required'],
             [['seat'], 'integer'],
+            ['email', 'uniqueEmail'],
         ];
 
         return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
     }
     
+    /**
+     * 
+     * @param type $attribute
+     * @param type $params
+     */
+    public function uniqueEmail($attribute, $params)
+    {
+        $emailCount = self::findByEmail($this->email, ['countOnly' => true]);
+
+        if ($emailCount > 0) {
+            $this->addError($attribute, 'This email already exist.');
+        }
+    }
+
     public function scenarios() 
     {
         $scenarios = parent::scenarios();
