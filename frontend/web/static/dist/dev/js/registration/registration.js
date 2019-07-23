@@ -2058,7 +2058,7 @@ RegistrationController.CreateUpdate = (function ($) {
     function updateReviewFormUrl() {
         $(".is__review-section__payment-mode input[name='paymentMethod']").click(function(){
             if($('input:radio[name=paymentMethod]:checked').val() == "CSC"){
-                $('#ReviewDetailForm').attr('action', '/payment/csc/login');
+                $('#ReviewDetailForm').attr('action', '/payment/csc-connect');
                 $('.info-csc-wallet').removeClass('hide');
             }
             else {
