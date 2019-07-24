@@ -91,6 +91,7 @@ class StudyCenterController extends AdminController
                 $model->is_disabled = empty($model->is_disabled) ? 0 : $model->is_disabled;
                 $model->study_center_type = empty($model->study_center_type) ? 0 : $model->study_center_type;
                 if($model->save()){
+                    $this->__saveUser($model);
                     $this->setSuccessMessage('Study center saved successfully.');
                     return $this->redirect(\yii\helpers\Url::toRoute(['study-center/index']));
                 }
@@ -101,6 +102,40 @@ class StudyCenterController extends AdminController
         return $this->render('save', ['model' => $model]);
     }
     
+    /**
+     * save user
+     * @param type $studyCenter
+     * @return boolean
+     */
+    private function __saveUser($studyCenter)
+    {
+        $prefix = 'AI';
+        if($studyCenter->category == StudyCenter::CATEGORY_OBE)
+        {
+            $prefix = 'AA';
+        }
+        else if($studyCenter->category == StudyCenter::CATEGORUY_VOCATIONAL)
+        {
+            $prefix = 'AVI';
+        }
+        $model = new \frontend\modules\admin\models\UserForm;
+        $model->username = $prefix . $studyCenter->code;
+        $model->firstname = (!empty($studyCenter->name)) ? $studyCenter->name : 'N/A';
+        $model->lastname = 'N/A';
+        $model->email = $studyCenter->email;
+        $model->status = \common\models\caching\ModelCache::IS_ACTIVE_YES;
+        $model->password = $prefix . $studyCenter->id . '@2019';
+        $model->verifypassword = $model->password;
+        $model->role_id = \common\models\Role::ROLE_STUDYCENTER;
+        $model->study_center_id = $studyCenter->id;
+
+        if ($model->validate() && $model->save()) {
+            Yii::$app->email->sendStudyCenterRegistrationSuccessEmail($model);
+            return true;
+        }
+        return false;
+    }
+
     public function findByModel($guid)
     {
         $model = StudyCenter::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);

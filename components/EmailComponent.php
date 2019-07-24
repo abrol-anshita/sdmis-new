@@ -844,4 +844,40 @@ class EmailComponent extends \yii\base\Component
 
         return $this->__sendEmail($emailParams);
     }
+    
+    /**
+     * AI-Registration
+     * @param type $studyCenterId
+     * @param type $password
+     * @return boolean
+     */
+    public function sendStudyCenterRegistrationSuccessEmail($userModel)
+    {        
+        $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
+                    'service' => \common\models\MessageTemplate::SERVICE_LOGIN_DETAIL
+        ]);
+        
+        if ($templateModel === FALSE) {
+            return FALSE;
+        }
+        
+        $templateParams = [
+            'name' => $userModel->firstname,
+            'username' => $userModel->username,
+            'password' => $userModel->password,
+            'staticPath' => Yii::$app->params['staticHttpPath'],
+            'siteUrl' => \yii\helpers\Url::base(TRUE),
+            'content' => $templateModel['template']
+        ];
+        $emailParams = [
+            'fromName' => 'NIOS TEAM',
+            'fromEmail' => 'admin@nios.ac.in',
+            'bccEmail' => 'mr.nbhatia@gmail.com',
+            'toName' => $userModel->firstname,
+            'toEmail' => $userModel->email,
+            'template' => !empty($templateModel['template']) ? Yii::$app->template->GenerateTemplate($templateParams) : Yii::$app->template->LoginDetailsMail($userModel->firstname, $userModel->username, $userModel->password),
+            'subject' => 'Login Details'
+        ];
+        return $this->__sendEmail($emailParams);
+    }
 }
