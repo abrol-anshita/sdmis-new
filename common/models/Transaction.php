@@ -184,6 +184,11 @@ class Transaction extends BaseTransaction
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
     }
     
+    public static function findByTransactionId($transactionId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['transactionId' => $transactionId], $params));
+    }
+    
     public static function findByStudentId($studentId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
@@ -199,11 +204,11 @@ class Transaction extends BaseTransaction
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['type' => $type], $params));
     }
 
-    public function createTransactionId($perfix)
+    public function createTransactionId()
     {
         while (true)
         {
-            $transactionId = $perfix . '_' . rand(10000, 99999999);
+            $transactionId = substr(hash('sha256', mt_rand() . microtime()), 0, 20);;
             $exists = Transaction::find()->where('transaction_id = :transactionId ', [':transactionId' => $transactionId])->exists();
             if (!$exists) {
                 break;
@@ -691,5 +696,74 @@ class Transaction extends BaseTransaction
         $transactionModel->is_consumed = $isConsumedStatus;
         
         return $transactionModel->save(true, ['is_consumed']);
+    }
+    
+    public static function processAfterTransaction($studentId, $transactionId)
+    {
+        $model = self::findById($transactionId, [
+                    'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if (empty($model) || empty($studentModel)) {
+            return false;
+        }
+
+        $studentFeesModel = StudentFee::findById($model->student_fees_id, [
+                    'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        if (empty($studentFeesModel)) {
+            return false;
+        }
+        $studentFeesModel->status = StudentFee::STATUS_PAID;
+        if($studentFeesModel->save(TRUE, ['status'])){
+            if ($studentFeesModel->module == StudentFee::MODULE_REGISTRATION) {
+                Student::processAfterRegistrationPayment([
+                    'studentId' => $studentModel->id, 
+                    'studentFeeId' => $model->student_fees_id
+                ]);
+                Student::generateReferenceNumber($studentModel->id);
+                Student::setPartAdmission($studentModel->id);
+                if (Yii::$app->id == "app-frontend") {
+                    // Send Confirmation Payment Email
+                    Yii::$app->email->sendPaymentSuccessEmail($studentModel->id);
+                }
+            }
+            elseif (in_array ($studentFeesModel->module, [
+                StudentFee::MODULE_SHORT_FEE, 
+                StudentFee::MODULE_EXAM_FEE, 
+                StudentFee::MODULE_TMA_FEE])) {
+                
+                Student::processAfterShortFeePayment($model->student_fees_id);
+                if (Yii::$app->id == "app-frontend") {
+                    Yii::$app->email->sendTransactionSuccessEmail($model->id);
+                }
+            }
+            elseif ($studentFeesModel->module == StudentFee::MODULE_ONDEMAND_BOOK) {
+                $transactionDetailModel = TransactionDetail::findByTransactionId($transactionId);
+                if(!empty($transactionDetailModel)){
+                    // add record in examOnDemand
+                    $transactionData = \yii\helpers\Json::decode($transactionDetailModel['request_data'], TRUE);
+                    \common\models\ExamOnDemand::addReappearRecord($studentId, $transactionData['onDemandData']);
+                    if (Yii::$app->id == "app-frontend") {
+                        Yii::$app->email->sendTransactionSuccessEmail($model->id);
+                    } 
+                }
+            }
+            elseif ($studentFeesModel->module == StudentFee::MODULE_E_SERVICES) {
+                \common\models\StudentEservice::processAfterEServicePayment([
+                    'studentId' => $studentId,
+                    'studentFeeId' => $model->student_fees_id
+                ]);
+                Yii::$app->session->remove('eserviceParams');
+                if (Yii::$app->id == "app-frontend") {
+                    Yii::$app->email->sendTransactionSuccessEmail($model->id);
+                }
+            }
+        }
+        
     }
 }

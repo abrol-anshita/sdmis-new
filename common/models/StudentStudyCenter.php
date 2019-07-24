@@ -94,15 +94,18 @@ class StudentStudyCenter extends BaseStudentStudyCenter
         return [];
     }
     
+
     public static function checkStudyCenterSeats($studentId = NULL, $streamCode = NULL, $blockCode = NULL, $academicYearCode = NULL)
     {
         $model = self::findByStudentId($studentId, [
-            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
-            'orderBy' => ['student_study_center.perference' => SORT_ASC]
+                    'resultCount' => caching\ModelCache::RETURN_ALL,
+                    'orderBy' => [
+                        'student_study_center.perference' => SORT_ASC
+                    ]
         ]);
         
-        if(empty($model)){
-            throw new \components\exceptions\AppException('Please fill the study center preference!!');
+        if (empty($model)) {
+            throw new \components\exceptions\AppException('Please fill the study center preference.');
         }
         
         foreach ($model as $key => $value) {
@@ -111,17 +114,19 @@ class StudentStudyCenter extends BaseStudentStudyCenter
                     'streamCode' => $streamCode,
                     'blockCode' => $blockCode,
                     'academicYearCode' => $academicYearCode
+
                 ]);
-                if(empty($studyCenterSeat)){
-                    throw new \components\exceptions\AppException("No study center seat found for Study Center- {$value['study_center_id']} for stream -{$streamCode} and block - {$blockCode}");
+                if (empty($studyCenterSeat)) {
+                    throw new \components\exceptions\AppException("No study center seat found for Study Center- {$studyCenter['study_center_id']} for stream -{$streamCode} and block - {$blockCode}");
                 }
-                if($studyCenterSeat['seats_available'] <= ($studyCenterSeat['seats_consumed'] + $studyCenterSeat['preference1'])){
-                    throw new \components\exceptions\AppException('Seats in selected study center ('. \common\models\StudyCenter::getName($value['study_center_id']). ') has been filled. Please change your study center Preference', 501);
-                } 
+                if ($studyCenterSeat['seats_available'] <= ($studyCenterSeat['seats_consumed'] + $studyCenterSeat['preference1'])) {
+                    throw new \components\exceptions\AppException('Seats in selected study center (' . \common\models\StudyCenter::getName($studyCenter['study_center_id']) . ') has been filled. Please change your study center Preference');
+                }
             }
         }
         return true;
     }
+
     public static function getStudentStudyCenter($studentId = NULL)
     {
         $studentModel = Student::findById($studentId);

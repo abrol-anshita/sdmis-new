@@ -15,7 +15,7 @@ if(!empty($type) && $type == Student::PE_RECHECK_REGISRTATION){
 ?>
 <?php
 $form = ActiveForm::begin([
-            'action' => ['/payment/payu-recheck-fee-payment'],
+            'action' => ['/payment/payu/recheck'],
             'id' => 'PayRecheckFeeForm',
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',

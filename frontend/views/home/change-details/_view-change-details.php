@@ -8,7 +8,7 @@ $this->title = 'View Change Details';
 ?>
 <?php
 $form = ActiveForm::begin([
-            'action' => ['/payment/payu-change-details-payment'],
+            'action' => ['/payment/payu/eservice'],
             'id' => 'ShortFeeFOrm',
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',

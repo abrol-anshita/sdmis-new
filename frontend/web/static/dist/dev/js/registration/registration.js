@@ -2062,7 +2062,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 $('.info-csc-wallet').removeClass('hide');
             }
             else {
-                $('#ReviewDetailForm').attr('action', '/payment/payu-payment');
+                $('#ReviewDetailForm').attr('action', '/payment/payu/registration');
                 $('.info-csc-wallet').addClass('hide');
             }
         });

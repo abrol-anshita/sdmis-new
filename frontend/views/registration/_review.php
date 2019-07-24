@@ -13,7 +13,7 @@ $isExistingLearner = !Yii::$app->student->isGuest && Yii::$app->student->identit
 ?>
 <?php
 $form = ActiveForm::begin([
-            'action' => ['/payment/payu-payment'],
+            'action' => ['/payment/payu/registration'],
             'id' => 'ReviewDetailForm',
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
@@ -483,7 +483,7 @@ $form = ActiveForm::begin([
                                 <li class="is__form is__form__check-inc">
                                     <div class="radio pull-left">
                                         <label>
-                                            <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_HDFC ?>" type="radio">
+                                            <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_HDFC ?>" type="radio" checked>
                                             <span for="exampleRadios2">HDFC</span>
                                         </label>
                                     </div>
@@ -491,7 +491,7 @@ $form = ActiveForm::begin([
                                 <li class="is__form is__form__check-inc">
                                     <div class="radio pull-left">
                                         <label>
-                                            <input name="paymentMethod" id="exampleRadios1" value="<?= \common\models\StudentFee::PAYMENT_MODE_UBI ?>" type="radio" checked>
+                                            <input class="payu" name="paymentMethod" id="exampleRadios1" value="<?= \common\models\StudentFee::PAYMENT_MODE_UBI ?>" type="radio">
                                             <span for="exampleRadios1">UBI</span>
                                         </label>
                                     </div>
@@ -499,7 +499,7 @@ $form = ActiveForm::begin([
                                 <li class="is__form is__form__check-inc">
                                     <div class="radio pull-left">
                                         <label>
-                                            <input name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFee::PAYMENT_MODE_IDBI ?>" type="radio">
+                                            <input class="payu" name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFee::PAYMENT_MODE_IDBI ?>" type="radio">
                                             <span for="exampleRadios2">IDBI</span>
                                         </label>
                                     </div>
@@ -507,7 +507,7 @@ $form = ActiveForm::begin([
                                 <li class="is__form is__form__check-inc">
                                     <div class="radio pull-left">
                                         <label>
-                                            <input name="paymentMethod" id="exampleRadios4" value="<?= \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET ?>" type="radio">
+                                            <input class="payu" name="paymentMethod" id="exampleRadios4" value="<?= \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET ?>" type="radio">
                                             <span for="exampleRadios4">CSC WALLET</span>
                                         </label>
                                     </div>

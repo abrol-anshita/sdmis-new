@@ -1547,7 +1547,7 @@ class RegistrationController extends AppController
                     ];
                 }
 
-                $type = \common\models\ExamOnDemand::TYPE_RE_APPEAR;
+                $type = \common\models\ExamOnDemand::TYPE_ONDEMAND_BOOK;
             }
             else {
                 $type = \common\models\ExamOnDemand::TYPE_ONDEMAND_BOOK;
@@ -1586,7 +1586,7 @@ class RegistrationController extends AppController
         ];
 
         if (\yii\helpers\ArrayHelper::isIn($type, [\common\models\ExamOnDemand::TYPE_RE_APPEAR, \common\models\ExamOnDemand::TYPE_ONDEMAND_BOOK])) {
-            Yii::$app->session->set($this->studentId . '-' . \common\models\StudentFee::MODULE_RE_APPEAR . '-data', $params);
+            Yii::$app->session->set($this->studentId . '-' . \common\models\ExamOnDemand::TYPE_ONDEMAND_BOOK . '-data', $params);
             Yii::$app->session->set($this->studentId . '-student-fee-module-type', $type);
 
             return [

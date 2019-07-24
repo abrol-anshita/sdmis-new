@@ -8,7 +8,7 @@ $this->title = 'Exam Fee Details';
 ?>
 <?php
 $form = ActiveForm::begin([
-            'action' => ['/payment/payu-exam-fee-payment'],
+            'action' => ['/payment/payu/public-exam'],
             'id' => 'PayExamFeeForm',
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
