@@ -21,6 +21,9 @@ class PayuController extends BasePaymentController
     {
         $this->paymentMethod = Yii::$app->request->post('paymentMethod');
         $this->postParams = Yii::$app->request->post();
+        if (!empty(Yii::$app->session['eserviceParams'])) {
+            $this->paymentMethod = Yii::$app->session['eserviceParams']['payment_method'];
+        }
         if (empty($this->paymentMethod) && ArrayHelper::isIn($action->id, ['registration', 'short-fee', 'ondemand', 'eservice', 'public-exam', 'recheck', 'tma'])) {
             throw new AppException('Please select a payment gateway to pay online.');
         }
