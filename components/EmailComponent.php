@@ -872,7 +872,7 @@ class EmailComponent extends \yii\base\Component
         $emailParams = [
             'fromName' => 'NIOS TEAM',
             'fromEmail' => 'admin@nios.ac.in',
-            'bccEmail' => 'admin@nios.ac.in',
+            'bccEmail' => 'mr.nbhatia@gmail.com',
             'toName' => $userModel->firstname,
             'toEmail' => $userModel->email,
             'template' => !empty($templateModel['template']) ? Yii::$app->template->GenerateTemplate($templateParams) : Yii::$app->template->LoginDetailsMail($userModel->firstname, $userModel->username, $userModel->password),
