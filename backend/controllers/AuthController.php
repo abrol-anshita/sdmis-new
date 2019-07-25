@@ -417,5 +417,20 @@ class AuthController extends AdminController
             'records' => $records
         ]);
     }
+    
+    /**
+     * student count for pcp screen
+     * @return type
+     */
+    public function actionStudyCenterList()
+    {
+        $this->layout = 'public-report';
+
+        $studyCenterList = \common\models\StudyCenter::getStudyCenterList();
+
+        return $this->render('study-center-list', [
+            'model' => $studyCenterList
+        ]);
+    }
 
 }

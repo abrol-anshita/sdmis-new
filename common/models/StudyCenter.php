@@ -60,7 +60,9 @@ class StudyCenter extends BaseStudyCenter {
             [['country_code', 'state_code', 'district_code', 'code'], 'required', 'on' => self::SCENARIO_LOCATE_AI],
             [['course_code','study_medium_code'], 'required'],
             [['seat'], 'integer'],
-            ['email', 'uniqueEmail'],
+            ['email', 'uniqueEmail', 'when' => function($model){
+                    return (!isset($model->id) || empty($model->id));
+                }],
         ];
 
         return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
@@ -158,6 +160,10 @@ class StudyCenter extends BaseStudyCenter {
             if (isset($params['pcpBlockCode'])) {
                 $modelAQ->andWhere('pcp_batch' . '.block_code =:pcpBlockCode', [':pcpBlockCode' => $params['pcpBlockCode']]);
             }
+        }
+        
+        if (isset($params['joinWithRegional']) && in_array($params['joinWithRegional'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+            $modelAQ->{$params['joinWithRegional']}('regional', 'regional.code = study_center.regional_center_code');
         }
         
         if (isset($params['medium'])) {
@@ -793,4 +799,40 @@ class StudyCenter extends BaseStudyCenter {
         ];
     }
     
+    /**
+     * get study-center
+     * @param type $params
+     * @return type
+     */
+    public static function getStudyCenterList($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [new \yii\db\Expression("study_center.regional_center_code RC_code, regional.name Regional_Centre,"
+                    . "COUNT(CASE WHEN study_center.category = 1 THEN study_center.id END) total_Academic_AI,"
+                    . "COUNT(CASE WHEN study_center.category = 1 AND study_center.`is_active` = 1 THEN study_center.id END) total_Academic_active_AI,"
+                    . "COUNT(CASE WHEN study_center.category = 1 AND study_center.`is_active` = 0 THEN study_center.id END) total_Academic_Inactive_AI,"
+                    . "COUNT(CASE WHEN study_center.category = 1 AND study_center.study_center_type = 0 THEN study_center.id END) general_Academic_AI,"
+                    . "COUNT(CASE WHEN study_center.category = 1 AND study_center.study_center_type = 0 AND study_center.`is_active` = 1 THEN study_center.id END) general_Academic_active_AI,"
+                    . "COUNT(CASE WHEN study_center.category = 1 AND study_center.study_center_type = 0 AND study_center.`is_active` = 0 THEN study_center.id END) general_Academic_Inactive_AI,"
+                    . "COUNT(CASE WHEN study_center.category = 1 AND study_center.study_center_type = 1 THEN study_center.id END) jail_Academic_AI,"
+                    . "COUNT(CASE WHEN study_center.category = 1 AND study_center.study_center_type = 1 AND study_center.`is_active` = 1 THEN study_center.id END) jail_Academic_active_AI,"
+                    . "COUNT(CASE WHEN study_center.category = 1 AND study_center.study_center_type = 1 AND study_center.`is_active` = 0 THEN study_center.id END) jail_Academic_Inactive_AI,"
+                    . "COUNT(CASE WHEN study_center.category = 1 AND study_center.study_center_type = 2 THEN study_center.id END) nepia_Academic_AI,COUNT(CASE WHEN study_center.category = 1 AND study_center.study_center_type = 2 AND study_center.`is_active` = 1 THEN study_center.id END) nepia_Academic_active_AI,"
+                    . "COUNT(CASE WHEN study_center.category = 1 AND study_center.study_center_type = 2 AND study_center.`is_active` = 0 THEN study_center.id END) nepia_Academic_Inactive_AI,"
+                    . "COUNT(CASE WHEN study_center.category = 1 AND study_center.study_center_type = 3 THEN study_center.id END) spqem_Academic_AI,"
+                    . "COUNT(CASE WHEN study_center.category = 1 AND study_center.study_center_type = 3 AND study_center.`is_active` = 1 THEN study_center.id END) spqem_Academic_active_AI,"
+                    . "COUNT(CASE WHEN study_center.category = 1 AND study_center.study_center_type = 3 AND study_center.`is_active` = 0 THEN study_center.id END) sqqem_Academic_Inactive_AI,"
+                    . "COUNT(CASE WHEN study_center.category = 1 AND study_center.study_center_type = 6 THEN study_center.id END) ITI_Academic_AI,"
+                    . "COUNT(CASE WHEN study_center.category = 1 AND study_center.study_center_type = 6 AND study_center.`is_active` = 1 THEN study_center.id END) ITI_Academic_active_AI,"
+                    . "COUNT(CASE WHEN study_center.category = 1 AND study_center.study_center_type = 6 AND study_center.`is_active` = 0 THEN study_center.id END) ITI_Academic_Inactive_AI,"
+                    . "COUNT(CASE WHEN study_center.category = 2 THEN study_center.id END) total_OBE_AI,"
+                    . "COUNT(CASE WHEN study_center.category = 2 AND study_center.`is_active` = 1 THEN study_center.id END) total_OBE_active_AI,"
+                    . "COUNT(CASE WHEN study_center.category = 2 AND study_center.`is_active` = 0 THEN study_center.id END) total_OBE_Inactive_AI ")],
+            'joinWithRegional' => 'innerJoin',
+            'groupBy' => "study_center.regional_center_code, regional.name",
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+
+        return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+    }
 }
