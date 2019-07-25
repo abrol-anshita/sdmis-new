@@ -60,7 +60,9 @@ class StudyCenter extends BaseStudyCenter {
             [['country_code', 'state_code', 'district_code', 'code'], 'required', 'on' => self::SCENARIO_LOCATE_AI],
             [['course_code','study_medium_code'], 'required'],
             [['seat'], 'integer'],
-            ['email', 'uniqueEmail'],
+            ['email', 'uniqueEmail', 'when' => function($model){
+                    return (!isset($model->id) || empty($model->id));
+                }],
         ];
 
         return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
