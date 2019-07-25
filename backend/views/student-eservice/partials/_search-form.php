@@ -30,6 +30,9 @@ $this->registerJs('StudentEserviceController.toDatePicker();');
         <li>
             <?php
             $statusArr = common\models\StudentEservice::getStatus();
+              if (Yii::$app->user->hasAsstSSSRole() || Yii::$app->user->hasSOSSSRole()) {
+                  unset($statusArr[1]);
+              }
             ?>
             <?=
                     $form->field($model, 'status', [
