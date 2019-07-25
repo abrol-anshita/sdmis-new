@@ -435,7 +435,7 @@ class StudentEserviceController extends AdminController
         $comments = $postParams['comments'];
         
         if (
-            !Yii::$app->user->hasSOSSSRole() && !Yii::$app->user->hasStudentEserviceApproverRole() 
+            !Yii::$app->user->hasJDSSSRole() && !Yii::$app->user->hasStudentEserviceApproverRole() 
                 && !Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
@@ -755,6 +755,13 @@ class StudentEserviceController extends AdminController
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
         }
+          // Asst SSS & SO SSS can see ony not approved list
+        if (Yii::$app->user->hasAsstSSSRole() || Yii::$app->user->hasSOSSSRole()) {
+           if ($model->status == StudentEservice::STATUS_APPROVED) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            } 
+        }
+        
     }
 
     public function actionComment($guid)

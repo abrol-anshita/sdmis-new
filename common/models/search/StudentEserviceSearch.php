@@ -170,6 +170,11 @@ class StudentEserviceSearch extends StudentEservice {
               $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
           }
         }
+        
+        // Asst SSS & SO SSS can see ony not approved list
+        if (Yii::$app->user->hasAsstSSSRole() || Yii::$app->user->hasSOSSSRole()) {
+            $query->andWhere('student_eservice.status !=:status', [':status' => StudentEservice::STATUS_APPROVED]);
+        }
        
       //print_r($query->createCommand()->getRawSql());exit;
         return $dataProvider;
