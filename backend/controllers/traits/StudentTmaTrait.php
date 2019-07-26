@@ -23,11 +23,7 @@ trait StudentTmaTrait
 {
     public function actionTmaList()
     {
-        // Stopping TMA Entry for AIs for the time being
-        if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasAllRcExaminationRole())
-        {       
-            throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
-        }
+        $this->_checkTMAEntry();
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->study_center_id = $this->studyCenterId;
@@ -40,10 +36,7 @@ trait StudentTmaTrait
 
     public function actionUpdateTmaMarks(){
         // Stopping TMA Entry for AIs for the time being
-        if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRcExaminationRole())
-        {       
-            throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
-        }
+        $this->_checkTMAEntry();
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['subjectCode']) || empty($postParams['subjectCode'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
@@ -93,11 +86,7 @@ trait StudentTmaTrait
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
         
-        // Stopping TMA Entry for AIs for the time being
-        if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasRcExaminationRole())
-        {       
-            throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
-        }
+        $this->_checkTMAEntry();
         
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['students']) || empty($postParams['students'])) {
@@ -254,4 +243,22 @@ trait StudentTmaTrait
                     'data' => $data,
         ]);
     }
+    
+    
+    private function _checkTMAEntry(){
+        $entryOpen = true;
+        if (Yii::$app->user->hasStudyCenterRole())
+        {       
+            $entryOpen = \common\models\BlockDate::getAITMAValidity();
+        }
+        
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasAllRcExaminationRole())
+        {
+             $entryOpen = \common\models\BlockDate::getRCTMAValidity();
+        }
+        if(!$entryOpen){
+            throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
+        }
+    }
+    
 }
