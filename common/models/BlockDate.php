@@ -293,7 +293,8 @@ class BlockDate extends BaseBlockDate
     public static function getAITMAValidity()
     {
         $activeBlock = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
-        $block = \common\models\BlockDate::findByBlockCode($activeBlock);
+        $activeAcademicYear = AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
+        $block = \common\models\BlockDate::findByBlockCode($activeBlock, ['academicYearCode' => $activeAcademicYear]);
         if(empty($block)){
             return false;
         }
@@ -310,13 +311,15 @@ class BlockDate extends BaseBlockDate
     public static function getRCTMAValidity()
     {
         $activeBlock = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
-        $block = \common\models\BlockDate::findByBlockCode($activeBlock);
+        $activeAcademicYear = AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
+        $block = \common\models\BlockDate::findByBlockCode($activeBlock, ['academicYearCode' => $activeAcademicYear]);
         if(empty($block)){
             return false;
         }
         $currentDateTime = date('Y-m-d H:i:s');
         $startDateTime =  date('Y-m-d 00:00:00', strtotime($block['tma_start_date_rc']));
         $endDateTime = date('Y-m-d 24:00:00', strtotime($block['tma_end_date_rc']));
+       
         if($currentDateTime > $startDateTime && $currentDateTime < $endDateTime){
             return true;
         }
