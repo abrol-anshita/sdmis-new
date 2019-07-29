@@ -996,6 +996,16 @@ class RegistrationController extends AppController
             if (empty($postData) && empty($postData['code']) && empty($postData['pref'])) {
                 throw new \components\exceptions\AppException('Invalid Args supplied !!');
             }
+            $isPrefExist = \common\models\StudentStudyCenter::findByStudentId($this->studentId, [
+                        'perference' => $postData['pref'],
+                        'existOnly' => true
+            ]);
+            if ($isPrefExist) {
+                return [
+                    'status' => 0,
+                    'message' => 'You have already selected this preference !!'
+                ];
+            }
             $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId($this->studentId, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
                         'studyCenterId' => $postData['code']
