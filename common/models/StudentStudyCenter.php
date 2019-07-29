@@ -117,10 +117,10 @@ class StudentStudyCenter extends BaseStudentStudyCenter
 
                 ]);
                 if (empty($studyCenterSeat)) {
-                    throw new \components\exceptions\AppException("No study center seat found for Study Center- {$studyCenter['study_center_id']} for stream -{$streamCode} and block - {$blockCode}");
+                    throw new \components\exceptions\AppException("No study center seat found for Study Center- {$value['study_center_id']} for stream -{$streamCode} and block - {$blockCode}");
                 }
                 if ($studyCenterSeat['seats_available'] <= ($studyCenterSeat['seats_consumed'] + $studyCenterSeat['preference1'])) {
-                    throw new \components\exceptions\AppException('Seats in selected study center (' . \common\models\StudyCenter::getName($studyCenter['study_center_id']) . ') has been filled. Please change your study center Preference');
+                    throw new \components\exceptions\AppException('Seats in selected study center (' . \common\models\StudyCenter::getName($value['study_center_id']) . ') has been filled. Please change your study center Preference');
                 }
             }
         }
