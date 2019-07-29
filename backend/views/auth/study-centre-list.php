@@ -2,40 +2,51 @@
 /* @var $this \yii\web\View */
 /* @var $content string */
 
-$this->title = 'STUDY CENTER LIST';
+$this->title = 'STUDY CENTRE LIST';
 ?>
 <div class="container">
     <div class="row">
         <div class="col-12">
             <div class="body-content__wrapper">
-                <h1 class="main-title has-margin-bottom-15">STUDY CENTER LIST (<?= date('d-M-Y H:i:s') ?>)</h1>
+                <h1 class="main-title has-margin-bottom-15">STUDY CENTRE LIST (<?= date('d-M-Y H:i:s') ?>)</h1>
                 <div class="table-responsive">
                     <table class="table-customized table-bordered table table-striped">
                         <thead>
                             <tr class="header">
-                                <th>SR NO.</th>
-                                <th>REGIONAL CENTRE</th>
-                                <th>TOTAL ACADEMIC</th>
-                                <th>ACTIVE</th>
-                                <th>INACTIVE</th>
-                                <th>TOTAL GENERAL ACADEMIC</th>
-                                <th>ACTIVE</th>
-                                <th>INACTIVE</th>
-                                <th>TOTAL JAIL ACADEMIC</th>
-                                <th>ACTIVE</th>
-                                <th>INACTIVE</th>
-                                <th>TOTAL NEPIA ACADEMIC</th>
-                                <th>ACTIVE</th>
-                                <th>INACTIVE</th>
-                                <th>TOTAL SPQEM ACADEMIC</th>
-                                <th>ACTIVE</th>
-                                <th>INACTIVE</th>
-                                <th>TOTAL ITI ACADEMIC</th>
-                                <th>ACTIVE</th>
-                                <th>INACTIVE</th>
-                                <th>TOTAL OBE</th>
-                                <th>ACTIVE</th>
-                                <th>INACTIVE</th>
+                                <th colspan="2"></th>
+                                <th class="text-center" colspan="3">TOTAL ACADEMIC AI</th>
+                                <th class="text-center" colspan="3">GENERAL AI</th>
+                                <th class="text-center" colspan="3">JAIL</th>
+                                <th class="text-center" colspan="3">NEPIA</th>
+                                <th class="text-center" colspan="3">SPQEM</th>
+                                <th class="text-center" colspan="3">ITI</th>
+                                <th class="text-center" colspan="3">OBE</th>
+                                
+                            </tr>
+                            <tr class="header">
+                                <th class="text-center">SR</th>
+                                <th class="text-center">REGIONAL</th>
+                                <th class="text-center">TOTA</th>
+                                <th class="text-center">ACTIV</th>
+                                <th class="text-center">INACTIV</th>
+                                <th class="text-center">TOTA</th>
+                                <th class="text-center">ACTIV</th>
+                                <th class="text-center">INACTIV</th>
+                                <th class="text-center">TOTA</th>
+                                <th class="text-center">ACTIV</th>
+                                <th class="text-center">INACTIV</th>
+                                <th class="text-center">TOTA</th>
+                                <th class="text-center">ACTIV</th>
+                                <th class="text-center">INACTIV</th>
+                                <th class="text-center">TOTA</th>
+                                <th class="text-center">ACTIV</th>
+                                <th class="text-center">INACTIV</th>
+                                <th class="text-center">TOTA</th>
+                                <th class="text-center">ACTIV</th>
+                                <th class="text-center">INACTIV</th>
+                                <th class="text-center">TOTA</th>
+                                <th class="text-center">ACTIV</th>
+                                <th class="text-center">INACTIV</th>                                
                             </tr>
                         </thead>
                         <tbody>

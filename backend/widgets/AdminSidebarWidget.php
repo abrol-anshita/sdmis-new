@@ -922,13 +922,19 @@ class AdminSidebarWidget extends Widget
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/rc-wise-report']),
-                        'name' => 'Regional Center Wise',
+                        'name' => 'Regional Centre Wise',
                         'target' => '_blank',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/study-center-wise-report']),
-                        'name' => 'Study Center Wise',
+                        'name' => 'Study Centre Wise',
+                        'target' => '_blank',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/study-centre-list']),
+                        'name' => 'Study Centre Counter List',
                         'target' => '_blank',
                     ],
                     [

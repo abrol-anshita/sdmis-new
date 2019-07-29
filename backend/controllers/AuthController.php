@@ -422,13 +422,13 @@ class AuthController extends AdminController
      * student count for pcp screen
      * @return type
      */
-    public function actionStudyCenterList()
+    public function actionStudyCentreList()
     {
         $this->layout = 'public-report';
 
         $studyCenterList = \common\models\StudyCenter::getStudyCenterList();
 
-        return $this->render('study-center-list', [
+        return $this->render('study-centre-list', [
             'model' => $studyCenterList
         ]);
     }
