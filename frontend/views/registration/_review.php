@@ -385,7 +385,7 @@ $form = ActiveForm::begin([
                                         </li>
                                         <li class="">
                                             <span class="is__review-section__list--field">Address</span>
-                                            <span class="is__review-section__list--detail"><?= $studyCenter['address1'] . ', ' . $studyCenter['address2'] . ', ' . $studyCenter['address3']; ?></span>
+                                            <span class="is__review-section__list--detail"><?= $studyCenter['address1'] . ', ' . $studyCenter['address2'] . ', ' . $studyCenter['address3']. ',' . \common\models\location\District::getName($studyCenter['district_code']). ',' . \common\models\location\State::getName($studyCenter['state_code']); ?></span>
                                         </li>
                                         <li class="">
                                             <span class="is__review-section__list--field">Preference</span>

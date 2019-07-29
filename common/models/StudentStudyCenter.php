@@ -82,7 +82,7 @@ class StudentStudyCenter extends BaseStudentStudyCenter
     public static function getSelectedCenters($studentId, $params = [])
     {
         $data =  self::find()
-                ->select('student_study_center.*, study_center.code, study_center.name, study_center.address1, study_center.address2, study_center.address3')
+                ->select('student_study_center.*, study_center.code, study_center.name, study_center.address1, study_center.address2, study_center.address3, study_center.state_code, study_center.district_code')
                 ->leftJoin('study_center', 'student_study_center.study_center_id = study_center.id')
                 ->where('student_study_center.student_id=:studentId', [':studentId' => $studentId])
                 ->orderBy(['student_study_center.perference' => SORT_ASC])
@@ -117,10 +117,10 @@ class StudentStudyCenter extends BaseStudentStudyCenter
 
                 ]);
                 if (empty($studyCenterSeat)) {
-                    throw new \components\exceptions\AppException("No study center seat found for Study Center- {$studyCenter['study_center_id']} for stream -{$streamCode} and block - {$blockCode}");
+                    throw new \components\exceptions\AppException("No study center seat found for Study Center- {$value['study_center_id']} for stream -{$streamCode} and block - {$blockCode}");
                 }
                 if ($studyCenterSeat['seats_available'] <= ($studyCenterSeat['seats_consumed'] + $studyCenterSeat['preference1'])) {
-                    throw new \components\exceptions\AppException('Seats in selected study center (' . \common\models\StudyCenter::getName($studyCenter['study_center_id']) . ') has been filled. Please change your study center Preference');
+                    throw new \components\exceptions\AppException('Seats in selected study center (' . \common\models\StudyCenter::getName($value['study_center_id']) . ') has been filled. Please change your study center Preference');
                 }
             }
         }
