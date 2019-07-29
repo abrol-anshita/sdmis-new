@@ -109,6 +109,15 @@ class StudyCenterController extends AdminController
      */
     private function __saveUser($studyCenter)
     {
+        $userConnectionExist = \common\models\UserConnection::find()
+                ->where(['study_center_id' => $studyCenter->id])
+                ->asArray()
+                ->one();
+
+        if (!empty($userConnectionExist)) {
+            return false;
+        }
+            
         $prefix = 'AI';
         if($studyCenter->category == StudyCenter::CATEGORY_OBE)
         {
