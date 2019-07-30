@@ -1266,7 +1266,9 @@ class Student extends BaseStudent implements IdentityInterface
             'joinRegional' => 'innerJoin',
             'joinStudentFee' => 'innerJoin',
             'groupBy' => 'regional_code',
-            'resultCount' => caching\ModelCache::RETURN_ALL
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'forceCache' => true,
+            'cacheTime' => \common\components\caching\base\Cache::CACHE_FOR_1HR
         ];
 
         if (isset($params['type']) && $params['type'] == 'archieve') {
