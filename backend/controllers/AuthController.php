@@ -144,7 +144,8 @@ class AuthController extends AdminController
         else {
             $params['orderBy'] = ['approved_percentage' => SORT_ASC];
         }
-
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
         $records = \common\models\Student::getStudentGroupByRegion($params);
 
         unset($params['orderBy']);
@@ -190,7 +191,8 @@ class AuthController extends AdminController
 
         // student count regional not allocated
         $params['isNullStudyCenter'] = TRUE;
-
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
         $nonAllocated = \common\models\Student::getTotalStudents($params);
         return $this->render('sc-wise-report.php', [
                     'records' => $records,
@@ -251,7 +253,8 @@ class AuthController extends AdminController
 
         $params['StudentFeeModule'] = \common\models\StudentFee::MODULE_EXAM_FEE;
         $params['StudentFeeStatus'] = \common\models\StudentFee::STATUS_PAID;
-
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
         return \common\models\Student::getStudentFeeGroupByRegion($params);
     }
 

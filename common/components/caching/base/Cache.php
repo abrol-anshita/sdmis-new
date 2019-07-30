@@ -16,6 +16,7 @@ class Cache extends \yii\base\Component
     const CACHE_120_SECS = 120;
     const CACHE_300_SECS = 300;
     const CACHE_1000_SECS = 1000;
+    const CACHE_FOR_1HR = 3600;
     const CACHE_FOR_1DAY = 86400;
 
     public $key;
