@@ -43,7 +43,11 @@ $genderList = common\models\StudyCenter::getGenderForList();
                         <li id="<?= $value['id']. '_3_'. $key ?>" class="select_center_preference <?php if($value['perference'] == 3) {echo 'active';} ?>" data-code="<?= $value['id'] ?>" data-pref="3">
                             <a href="javascript:;">3</a>
                         </li>
-                    <?php }?>
+                    <?php }elseif(!empty ($value['perference'])){ ?>
+                        <li id="<?= $value['id']. '_'.$value['perference'].'_'. $key ?>" class="select_center_preference active" data-code="<?= $value['id'] ?>" data-pref="<?= $value['perference']; ?>">
+                            <a href="javascript:;"><?= $value['perference']; ?></a>
+                        </li>
+                    <?php } ?>
                 </ul>
             </div>
         </div>
