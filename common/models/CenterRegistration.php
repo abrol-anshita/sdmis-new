@@ -441,6 +441,8 @@ class CenterRegistration extends BaseCenterRegistration implements IdentityInter
         $centerModel->state_code = $centerData['state_code'];
         $centerModel->district_code = $centerData['district_code'];
         $centerModel->pincode = $centerData['pincode'];
+        $centerModel->lat = $centerData['lat'];
+        $centerModel->lng = $centerData['lng'];
         $centerModel->is_email_verified = $centerData['emailVerified'];
         $centerModel->is_mobile_verified = $centerData['mobileVerified'];
         $centerModel->center_type = CenterRegistration::CENTER_TYPE_STUDY;

@@ -28,6 +28,7 @@ class CenterRegistrationDocument extends BaseCenterRegistrationDocument
     CONST TYPE_REHABILITATION_RECOGNITION_APPROVAL = 13;
     CONST TYPE_SPECIAL_TEACHER_LIST = 14;
     CONST TYPE_REGIONAL_MEDIUM_COPY = 15;
+    const TYPE_CENTER_COORDINATOR_PHOTO = 16;
 
     /**
      * @inheritdoc
@@ -137,12 +138,15 @@ class CenterRegistrationDocument extends BaseCenterRegistrationDocument
             self::TYPE_REHABILITATION_RECOGNITION_APPROVAL => 'Recognition/Approval from Rehabilitation',
             self::TYPE_SPECIAL_TEACHER_LIST => 'List of special teacher/instructors',
             self::TYPE_REGIONAL_MEDIUM_COPY => 'English translated copy of documents attested by Notary',
+            self::TYPE_CENTER_COORDINATOR_PHOTO => 'Center Coordinator Photo',
         ];
     }
 
     public static function getTypeDropdown()
     {
         return [
+            self::TYPE_CENTER_COORDINATOR_PHOTO => 'Center Coordinator Photo',
+            self::TYPE_REGISTRATION_CETIFICATE => 'Copy of the Certificate of Registration of the Society',
             self::TYPE_REGISTRATION_CETIFICATE => 'Copy of the Certificate of Registration of the Society',
             self::TYPE_ASSOCIATION_RULES_REGULATION => 'Copy of the Memorandum of Association and Rules and Regulation.',
             self::TYPE_LIST_MEMBERS_GOVERNING_BODY => 'List of Members of the Governing Body of the Society with their occupations and addresses',

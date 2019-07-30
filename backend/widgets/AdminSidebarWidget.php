@@ -933,12 +933,6 @@ class AdminSidebarWidget extends Widget
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/auth/study-centre-list']),
-                        'name' => 'Study Centre Counter List',
-                        'target' => '_blank',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/report/public-exam/recheck-report']),
                         'name' => 'Recheck/Re-eval Report',
                     ],

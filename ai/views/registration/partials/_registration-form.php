@@ -35,6 +35,9 @@ if (!empty($model->id)) {
         }
     }
 }
+
+$boardList[NULL] = 'Other Board';
+$boardList = yii\helpers\ArrayHelper::merge($boardList, common\models\Board::getBoardDropdown());
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -120,7 +123,7 @@ $form = ActiveForm::begin([
                 ?>
             </div>
             <!-- If NEPIA, specify the Command Centre -->
-            <div class="col-12 col-md-4 command_id d-none">
+            <div class="col-12 col-md-4 command_id <?= ($model->special_category == CenterRegistration::TYPE_IS_NEPIA) ? '' : 'd-none' ?>">
                 <?=
                         $form->field($model, 'command_id', [
                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
@@ -206,6 +209,15 @@ $form = ActiveForm::begin([
                                             <span class="is__form__label--info" data-toggle="tooltip" title="You can register only three times with a single mobile no."><i class="fa fa-question-circle-o"></i></span>');
                         ?>
                     </div>
+                    <div id="" class="col-12">
+                        <?=
+                                $form->field($model, 'lat', [
+                                    'options' => ['class' => 'form-group ' . $disableClassP1],
+                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
+                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-number', 'placeholder' => 'Latitude'])
+                                ->label('<span class="is__form__label--title">Latitude</span>');
+                        ?>
+                    </div>
                 </div>
             </div>
             <div class="col-md-6 col-12">
@@ -281,6 +293,15 @@ $form = ActiveForm::begin([
                                 ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Email'])
                                 ->label('<span class="is__form__label--title">Email</span>
                                             <span class="is__form__label--info" data-toggle="tooltip" title="You can register only one time with a single email."><i class="fa fa-question-circle-o"></i></span>');
+                        ?>
+                    </div>
+                    <div id="" class="col-12">
+                        <?=
+                                $form->field($model, 'lng', [
+                                    'options' => ['class' => 'form-group ' . $disableClassP1],
+                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
+                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-number', 'placeholder' => 'Longitude'])
+                                ->label('<span class="is__form__label--title">Longitude</span>');
                         ?>
                     </div>
                     <?php if (empty($disableClass)): ?>
@@ -552,10 +573,20 @@ $form = ActiveForm::begin([
                 <div id="" class="col-12 col-md-4">
                     <?=
                             $form->field($model, 'affiliation_board_code', [
+                                'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                'options' => ['class' => 'form-group ' . $disableClassP1],
+                                'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                            ->dropDownList($boardList, ['class' => 'chzn-search chznSearchSingle'])
+                            ->label('<span class="is__form__label--title">Name of the Board with which affiliated</span>');
+                    ?>
+                </div>
+                <div id="" class="col-12 col-md-4 other-board <?= (empty($model->affiliation_board_code)) ? '' : 'd-none' ?>">
+                    <?=
+                            $form->field($model, 'other_board_name', [
                                 'options' => ['class' => 'form-group ' . $disableClassP1],
                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                            ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field'])
-                            ->label('<span class="is__form__label--title">Name of the Board with which affiliated</span>');
+                            ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Other Board Name'])
+                            ->label('<span class="is__form__label--title">Other Board Name</span>');
                     ?>
                 </div>
                 <div id="" class="col-12 col-md-4">
@@ -604,15 +635,6 @@ $form = ActiveForm::begin([
                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
                             ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field'])
                             ->label('<span class="is__form__label--title">If the affiliation is temporary, up to what period?</span>');
-                    ?>
-                </div>
-                <div id="" class="col-12 col-md-4">
-                    <?=
-                            $form->field($model, 'certificate_enclosed', [
-                                'options' => ['class' => 'form-group ' . $disableClassP1],
-                                'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                            ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field'])
-                            ->label('<span class="is__form__label--title">Certificate to be Enclosed</span>');
                     ?>
                 </div>
 
@@ -740,7 +762,7 @@ $form = ActiveForm::begin([
                         <div class="form-group">
                             <div class="checkbox pull-left">
                                 <label>
-                                    <input id="" name="accept" value="1" type="checkbox">
+                                    <input id="accept" name="accept" value="1" type="checkbox">
                                     <span for="">I hereby declare that the details furnished above are true and correct to the best of my knowledge</span>
                                 </label>
                             </div>
