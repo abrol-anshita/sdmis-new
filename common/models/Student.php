@@ -1268,7 +1268,7 @@ class Student extends BaseStudent implements IdentityInterface
             'groupBy' => 'regional_code',
             'resultCount' => caching\ModelCache::RETURN_ALL,
             'forceCache' => true,
-            'cacheTime' => \common\components\caching\base\Cache::CACHE_FOR_1HR
+            'cacheTime' => \common\components\caching\base\Cache::CACHE_FOR_1HR 
         ];
 
         if (isset($params['type']) && $params['type'] == 'archieve') {
