@@ -421,6 +421,7 @@ class EmailComponent extends \yii\base\Component
 
     public function __sendEmail($emailParams)
     {
+        return true;
         try {
             $emailParams['fromName'] = $this->fromName;
             $emailParams['fromEmail'] = $this->fromEmail;

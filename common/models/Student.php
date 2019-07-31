@@ -1809,7 +1809,7 @@ class Student extends BaseStudent implements IdentityInterface
         }
 
         // Send Confirmation Payment Email
-       // Yii::$app->email->sendPaymentSuccessEmail($studentModel->id);
+        Yii::$app->email->sendPaymentSuccessEmail($studentModel->id);
         return true;
     }
 

@@ -1039,7 +1039,7 @@ class RegistrationForm extends \yii\base\Model
             if ($student->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
                 self::AddExamSubject($student);
             }
-           // Yii::$app->email->sendRegistrationSuccessEmail($student->id, $password);
+            Yii::$app->email->sendRegistrationSuccessEmail($student->id, $password);
             return Yii::$app->student->login($student, 3600 * 60 * 60);
         }
         return true;
@@ -1163,7 +1163,7 @@ class RegistrationForm extends \yii\base\Model
             self::AddExamSubject($student->enrollment_no);
             self::AddTocSubject($student->enrollment_no);
             self::AddAddress($student->enrollment_no);
-           // Yii::$app->email->sendRegistrationSuccessEmail($student->id, $password);
+            Yii::$app->email->sendRegistrationSuccessEmail($student->id, $password);
             return Yii::$app->student->login($student, 3600 * 60 * 60);
         }
         return true;
