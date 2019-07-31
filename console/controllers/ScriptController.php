@@ -267,5 +267,24 @@ class ScriptController extends \yii\console\Controller
             \common\models\StudentExamSubject::saveData(\yii\helpers\Json::decode($studentFee['other_details']));
         }
     }
+    
+    public function actionUpdateTransaction()
+    {
+        $transactions = \common\models\Transaction::find()
+                ->innerJoin('student_fee', 'student_fee.id = transaction.student_fees_id')
+                ->where(['student_fee.module' => 'EXAM_FEE'])
+                ->andWhere(['transaction.status' => 'FAILED'])
+                ->andWhere(['>=', 'transaction.created_on', 1558440000])
+                ->andWhere(['like', 'transaction.response', '"status":"success"'])
+                ->all();
+        foreach ($transactions as $key => $transaction) {
+            $transaction->status = \common\models\Transaction::TYPE_STATUS_PAID;
+            $transaction->is_consumed = \common\models\Transaction::IS_CONSUMED_YES;
+            if($transaction->save(true, ['status', 'is_consumed'])){
+                \common\models\Transaction::processAfterTransaction($transaction->student_id, $transaction->id);
+            }
+            echo "Student Id: {$transaction->student_id}". '<br>';
+        }
+    }
 
 }
