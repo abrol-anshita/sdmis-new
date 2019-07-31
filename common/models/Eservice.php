@@ -135,6 +135,15 @@ class Eservice extends BaseEservice {
             self::EXAMINATION => 'Examination',
         ];
     }
+    
+    public static function getName($eserviceId, $params = [])
+    {
+        $model = self::findById($eserviceId);
+        if(empty($model)){
+            return '';
+        }
+        return $model['title'];
+    }
 
     public static function getAllEservices($params = []) {
         $queryParams = [

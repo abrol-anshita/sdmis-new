@@ -313,7 +313,7 @@ $eserviceList = \common\models\Eservice::getList();
                                                     <td><?= ++$key; ?></td>
                                                     <td><?= $value['transaction_id']; ?></td>
                                                     <td><?= $value['gateway_id']; ?></td>
-                                                    <td><?= $value['module']; ?></td>
+                                                    <td><?= $value['module']; ?> <?= !empty($value['eservice_id']) ? ' ('.common\models\Eservice::getName($value['eservice_id']).')' : ''?></td>
                                                     <td><?= $value['type'] ?></td>
                                                     <td><?= $value['amount'] ?></td>
                                                     <td><?= $value['payment_mode'] ?></td>

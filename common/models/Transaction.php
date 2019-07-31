@@ -312,7 +312,7 @@ class Transaction extends BaseTransaction
     public static function getAllSuccessfulTransaction($studentId, $params = [])
     {
         $queryParams = [
-            'selectCols' => ['transaction.*', 'student_fee.module'],
+            'selectCols' => ['transaction.*', 'student_fee.module', 'student_fee.other_details'],
             'payStatus' => [self::TYPE_STATUS_PAID, self::TYPE_STATUS_FAILED],
             'joinStudentFee' => 'innerJoin',
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
@@ -332,6 +332,12 @@ class Transaction extends BaseTransaction
             }
             else {
                 $transactionData[$key]['payment_mode'] = '';
+            }
+            if(!empty($value['other_details'])){
+                $otherDetails = json_decode($value['other_details'], true);
+                if(!empty($otherDetails[0]['eservice_id'])){
+                    $transactionData[$key]['eservice_id'] = $otherDetails[0]['eservice_id'];
+                }
             }
         }
         return $transactionData;
