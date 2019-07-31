@@ -1867,6 +1867,13 @@ class Student extends BaseStudent implements IdentityInterface
                     'dob' => date('Y-m-d', strtotime($studentData['dob'])),
                     'gender' => strtolower($studentData['gender']),
         ]);
+        
+        self::ValidateDateOfBirth([
+            'dob' => $studentData['dob'],
+            'streamCode' => $studentData['streamCode'],
+            'blockCode' => $studentData['blockCode'],
+            'courseCode' => $studentData['courseCode']
+        ]);
 
         if ($result === true) {
             return 3;
