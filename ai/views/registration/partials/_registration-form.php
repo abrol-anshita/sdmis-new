@@ -36,7 +36,7 @@ if (!empty($model->id)) {
     }
 }
 
-$boardList[NULL] = 'Other Board';
+$boardList[NULL] = 'Any Other';
 $boardList = yii\helpers\ArrayHelper::merge($boardList, common\models\Board::getBoardDropdown());
 ?>
 <?php

@@ -190,6 +190,84 @@ $registrationUrl = '/registration/accreditation-form';
                                     <li> 
                                 </ul>
                             </li>
+                            <li class="dropdown">
+                                <a href="javascript:;">Contact Us</a>
+                                <ul class="sub-menu"> 
+                                    <li class="">
+                                        <a href="https://sdmis.nios.ac.in/home/headquarter" target="_blank"> 
+                                            Headquarter
+                                        </a> 
+                                    </li>
+                                    <li class="">
+                                        <a href="https://sdmis.nios.ac.in/home/regional-center" target="_blank">Regional Centres</a> 
+                                    </li>
+                                    <li class="">
+                                        <a href="https://sdmis.nios.ac.in/home/query-related" target="_blank"> 
+                                            For Books / Study Material
+                                        </a> 
+                                    </li>
+                                    <li class="">
+                                        <a href="Javascript:;"> 
+                                            Learner Support Centre
+                                        </a> 
+                                    </li>
+                                </ul>
+                            </li> 
+                            <li class="dropdown">
+                                <a href="javascript:;">Important Links</a>
+                                <ul class="sub-menu">  
+                                    <li class="dropdown">
+                                        <a href="javascript:;">Academic Prospectus</a>
+                                        <ul class="sub-sub-menu"> 
+                                            <li class="">
+                                                <a href="https://d39vpsp5tn2021.cloudfront.net/static/dist/images/pdf/academic_prospectus/AcademicProspectus-2019_2020.pdf" target="_blank"> 
+                                                    2019-20
+                                                </a> 
+                                            </li>
+                                            <li class="">
+                                                <a href="https://d39vpsp5tn2021.cloudfront.net/static/dist/images/pdf/academic_prospectus/AcademicProspectus-2018_2019.pdf" target="_blank"> 
+                                                    2018-19
+                                                </a> 
+                                            </li>
+                                            <li class="">
+                                                <a href="https://d39vpsp5tn2021.cloudfront.net/static/dist/images/pdf/academic_prospectus/AcademicProspectus-2017_2018.pdf" target="_blank"> 
+                                                    2017-18
+                                                </a> 
+                                            </li>
+                                            <li class="">
+                                                <a href="https://d39vpsp5tn2021.cloudfront.net/static/dist/images/pdf/academic_prospectus/AcademicProspectus-2016_2017.pdf" target="_blank"> 
+                                                    2016-17
+                                                </a> 
+                                            </li>
+                                            <li class="">
+                                                <a href="https://d39vpsp5tn2021.cloudfront.net/static/dist/images/pdf/academic_prospectus/AcademicProspectus-2015_2016.pdf" target="_blank"> 
+                                                    2015-16
+                                                </a> 
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="">
+                                        <a href="https://sdmis.nios.ac.in/home/fee-related-queries" target="_blank"> 
+                                            Fee Related Queries
+                                        </a> 
+                                    </li>
+                                    <li class="">
+                                        <a href="Javascript:;"> 
+                                            Student Support Services
+                                        </a> 
+                                    </li> 
+                                    <li class="">
+                                        <a href="https://sdmis.nios.ac.in/home/technical-support" target="_blank"> 
+                                            Technical Support
+                                        </a> 
+                                    </li>
+                                    <li class="">
+                                        <a href="https://sdmis.nios.ac.in/home/faqs" target="_blank"> 
+                                            FAQ's
+                                        </a> 
+                                    </li>
+                                </ul>
+                            </li>
                         </ul>
                     </div>
                 </div>
