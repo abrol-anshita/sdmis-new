@@ -95,9 +95,9 @@ return [
         ]
     ],
     'csc.wallet' => [
-        'clientId' => 'fc65ca98-b68c-487d-b41b-90d03045a022', //'e3aa5a67-ba10-4e6e-a821-501b3f4826d1',
-        'clientSecret' => 'OWSFMwmCh9zK', //'TQgeYU7swIJc',
-        'clientToken' => 'kkMlW8miPcvK3qSQ', //'rYIV5F66JixnogTf',
+        'clientId' => 'e3aa5a67-ba10-4e6e-a821-501b3f4826d1', //'fc65ca98-b68c-487d-b41b-90d03045a022',
+        'clientSecret' => 'TQgeYU7swIJc', //'OWSFMwmCh9zK',
+        'clientToken' => 'rYIV5F66JixnogTf', //'kkMlW8miPcvK3qSQ',
         'responseType' => 'code',
         'productId' => '9920326969',
         'redirectUrl' => $httpProtocol.'://' .$domain.'/payment/csc/connect',
