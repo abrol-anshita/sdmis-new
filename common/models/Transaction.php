@@ -314,7 +314,7 @@ class Transaction extends BaseTransaction
         $queryParams = [
             'selectCols' => ['transaction.*', 'student_fee.module'],
             'payStatus' => [self::TYPE_STATUS_PAID, self::TYPE_STATUS_FAILED],
-            'joinStudentFee' => 'leftJoin',
+            'joinStudentFee' => 'innerJoin',
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ];
         if(!empty($params['paidOnly']) && $params['paidOnly'] == true){
