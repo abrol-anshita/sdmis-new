@@ -211,5 +211,9 @@ return [
             '24Format' => '18:00'
         ],
     ],
-    'apiAuthToken' => 'YgTZdmIXJWuDU22utPNMxm68yhHyuHla'
+    'apiAuthToken' => 'YgTZdmIXJWuDU22utPNMxm68yhHyuHla',
+    'secondary.dob' => '31-07-2005',
+    'sr.secondary.dob' => '31-07-2004',
+    'block2.secondary.dob' => '31-01-2006',
+    'block2.sr.secondary.dob' => '31-01-2005',
 ];
