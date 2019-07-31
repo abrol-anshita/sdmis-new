@@ -595,23 +595,23 @@ class RegistrationController extends AppController
 //                    $data['emailValidated'] = 0;
 //                }
 //            }
-$data['mobileValidated'] = 1;
-//            if (!empty($postData['mobileOtp'])) {
-//                $params = [
-//                    'id' => $postData['mobileOtpId'],
-//                    'otp' => $postData['mobileOtp'],
-//                    'type' => \common\models\OtpLogs::MOBILE_OTP,
-//                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-//                    'isVerified' => \common\models\OtpLogs::NOT_VERIFIED
-//                ];
-//                $validateOtp = \common\models\OtpLogs::validateOtp($params);
-//                if ($validateOtp) {
-//                    $data['mobileValidated'] = 1;
-//                }
-//                else {
-//                    $data['mobileValidated'] = 0;
-//                }
-//            }
+
+            if (!empty($postData['mobileOtp'])) {
+                $params = [
+                    'id' => $postData['mobileOtpId'],
+                    'otp' => $postData['mobileOtp'],
+                    'type' => \common\models\OtpLogs::MOBILE_OTP,
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'isVerified' => \common\models\OtpLogs::NOT_VERIFIED
+                ];
+                $validateOtp = \common\models\OtpLogs::validateOtp($params);
+                if ($validateOtp) {
+                    $data['mobileValidated'] = 1;
+                }
+                else {
+                    $data['mobileValidated'] = 0;
+                }
+            }
 
             return $data;
         }
