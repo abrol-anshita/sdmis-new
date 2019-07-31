@@ -1826,14 +1826,14 @@ class Student extends BaseStudent implements IdentityInterface
         }
         $dob = date('Y-m-d', strtotime($params['dob']));
 
-        $maxDateSecondary = date('Y-m-d', strtotime('31-07-2005'));
-        $maxDateSrSecondary = date('Y-m-d', strtotime('31-07-2004'));
+        $maxDateSecondary = date('Y-m-d', strtotime(Yii::$app->params['secondary.dob']));
+        $maxDateSrSecondary = date('Y-m-d', strtotime(Yii::$app->params['sr.secondary.dob']));
         $secondaryMessage = 'The minimum age to take admission in the Secondary Course is 14 years as on 31st July 2018 (born on or before 31.07.2004)';
         $seniorSecondaryMessage = 'The minimum age to take admission in the Senior Secondary Course is 15 years. As on 31st July, 2018 (born on or before 31.07.2003)';
 
         if ($params['streamCode'] == Stream::STREAM_1CODE && $params['blockCode'] == Block::STREAM_1BLOCK_2_CODE) {
-            $maxDateSecondary = date('Y-m-d', strtotime('31-01-2006'));
-            $maxDateSrSecondary = date('Y-m-d', strtotime('31-01-2005'));
+            $maxDateSecondary = date('Y-m-d', strtotime(Yii::$app->params['block2.secondary.dob']));
+            $maxDateSrSecondary = date('Y-m-d', strtotime(Yii::$app->params['block2.sr.secondary.dob']));
             $secondaryMessage = 'The minimum age to take admission in the Secondary Course is 14 years as on 31st January 2019 (born on or before 31/01/2005';
             $seniorSecondaryMessage = 'The minimum age to take admission in the Senior Secondary Course is 15 years as on 31st January 2019 (born on or before 31/01/2004)';
         }
@@ -1866,6 +1866,13 @@ class Student extends BaseStudent implements IdentityInterface
                     'fatherName' => strtolower($studentData['fname']),
                     'dob' => date('Y-m-d', strtotime($studentData['dob'])),
                     'gender' => strtolower($studentData['gender']),
+        ]);
+        
+        self::ValidateDateOfBirth([
+            'dob' => $studentData['dob'],
+            'streamCode' => $studentData['streamCode'],
+            'blockCode' => $studentData['blockCode'],
+            'courseCode' => $studentData['courseCode']
         ]);
 
         if ($result === true) {
