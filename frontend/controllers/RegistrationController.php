@@ -552,7 +552,7 @@ class RegistrationController extends AppController
         //Send OTP in email
         if (!empty($params['email'])) {
             $otpLogModel = OtpLogs::generateOtp(OtpLogs::EMAIL_OTP, $params['email']);
-            Yii::$app->email->sendRegistrationOtpEmail($params['email'], $params['name'], $otpLogModel->otp);
+           // Yii::$app->email->sendRegistrationOtpEmail($params['email'], $params['name'], $otpLogModel->otp);
         }
 
         // Send OTP in mobile
@@ -578,39 +578,40 @@ class RegistrationController extends AppController
 
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             $data = [];
-            if (!empty($postData['emailOtp'])) {
-                $params = [
-                    'id' => $postData['emailOtpId'],
-                    'otp' => $postData['emailOtp'],
-                    'type' => \common\models\OtpLogs::EMAIL_OTP,
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-                    'isVerified' => \common\models\OtpLogs::NOT_VERIFIED
-                ];
-                $validateOtp = \common\models\OtpLogs::validateOtp($params);
-                if ($validateOtp) {
-                    $data['emailValidated'] = 1;
-                }
-                else {
-                    $data['emailValidated'] = 0;
-                }
-            }
-
-            if (!empty($postData['mobileOtp'])) {
-                $params = [
-                    'id' => $postData['mobileOtpId'],
-                    'otp' => $postData['mobileOtp'],
-                    'type' => \common\models\OtpLogs::MOBILE_OTP,
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-                    'isVerified' => \common\models\OtpLogs::NOT_VERIFIED
-                ];
-                $validateOtp = \common\models\OtpLogs::validateOtp($params);
-                if ($validateOtp) {
-                    $data['mobileValidated'] = 1;
-                }
-                else {
-                    $data['mobileValidated'] = 0;
-                }
-            }
+            $data['emailValidated'] = 1;
+//            if (!empty($postData['emailOtp'])) {
+//                $params = [
+//                    'id' => $postData['emailOtpId'],
+//                    'otp' => $postData['emailOtp'],
+//                    'type' => \common\models\OtpLogs::EMAIL_OTP,
+//                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+//                    'isVerified' => \common\models\OtpLogs::NOT_VERIFIED
+//                ];
+//                $validateOtp = \common\models\OtpLogs::validateOtp($params);
+//                if ($validateOtp) {
+//                    $data['emailValidated'] = 1;
+//                }
+//                else {
+//                    $data['emailValidated'] = 0;
+//                }
+//            }
+$data['mobileValidated'] = 1;
+//            if (!empty($postData['mobileOtp'])) {
+//                $params = [
+//                    'id' => $postData['mobileOtpId'],
+//                    'otp' => $postData['mobileOtp'],
+//                    'type' => \common\models\OtpLogs::MOBILE_OTP,
+//                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+//                    'isVerified' => \common\models\OtpLogs::NOT_VERIFIED
+//                ];
+//                $validateOtp = \common\models\OtpLogs::validateOtp($params);
+//                if ($validateOtp) {
+//                    $data['mobileValidated'] = 1;
+//                }
+//                else {
+//                    $data['mobileValidated'] = 0;
+//                }
+//            }
 
             return $data;
         }
