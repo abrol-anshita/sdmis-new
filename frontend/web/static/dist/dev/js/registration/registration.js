@@ -1133,12 +1133,9 @@ RegistrationController.CreateUpdate = (function ($) {
             var mobileOtp = $('#mobileOtp').val().trim();
             var emailOtpId = $('#ShowModal').data('email');
             var mobileOtpId = $('#ShowModal').data('mobile');
-            if (!mobileOtp) {
+            if (!emailOtp && !mobileOtp) {
                 return false;
             }
-//            if (!emailOtp && !mobileOtp) {
-//                return false;
-//            }
             $.ajax({
                 url: 'validate-otp',
                 method: 'post',

@@ -9,7 +9,7 @@
             <div class="modal-body">
                 <div class="is__form">
                     <div class="row">
-                        <div class="col-12 hide">
+                        <div class="col-12">
                             <div class="form-group">
                                 <label class="is__form__label is__form__label__with-info is__form__label__with-info--widthAuto">
                                     <span class="is__form__label--title">Email OTP</span>
