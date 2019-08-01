@@ -1,0 +1,53 @@
+/* Begin Vocal 
+   ================================ */  
+.pulse3 { 
+  background: #fb4d66 none repeat scroll 0 0;
+  cursor: pointer;
+  box-shadow: 0 0 0 rgba(204,169,44, 0.4);
+  animation: pulse3 2s infinite;
+}
+.pulse3:hover {
+  animation: none;
+}
+@-webkit-keyframes pulse3 {
+  0% {
+    -webkit-box-shadow: 0 0 0 50px rgba(251,146,18, 0.4);
+  }
+  70% {
+      -webkit-box-shadow: 0 0 0 50px rgba(234,72,95, 0);
+	  box-shadow: 0 0 0 50px rgba(251,146,18, 0);
+  }
+  100% {
+      -webkit-box-shadow:0 0 0 50px rgba(234,72,95, 0);
+	  box-shadow: 0 0 0 50px rgba(251,77,102, 0);
+  } 
+}
+@keyframes pulse3 {
+  0% {
+    -moz-box-shadow: 0 0 0 50px rgba(251,146,18, 0.4);
+    box-shadow: 0 0 0 0 rgba(245,135,0, 0.4);
+  }
+  70% {
+      -moz-box-shadow: 0 0 0 50px rgba(251,146,18, 0);
+      box-shadow: 0 0 0 50px rgba(251,146,18, 0);
+  }
+  100% {
+      -moz-box-shadow: 0 0 0 50px rgba(234,72,95, 0);
+      box-shadow: 0 0 0 50px rgba(251,77,102, 0);
+  }
+}
+
+
+.c-registrationstatus { 
+position:fixed;
+bottom:120px;
+right:20px;
+a{
+   display:block;
+    padding:8px 12px;
+    background: #fb4d66 none repeat scroll 0 0;
+    color: #ffffff;
+    line-height: 1.2;
+	font-size:15px;
+}
+}

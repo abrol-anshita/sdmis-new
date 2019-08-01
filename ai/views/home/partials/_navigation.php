@@ -178,21 +178,30 @@ $registrationUrl = '/registration/accreditation-form';
                                     </li>
                                 </ul>
                             </li> 
+                            
                             <li class="dropdown">
-                                <a href="javascript:;">
-                                    Notifications
+                             <a href="javascript:;">
+                                    Important Links
                                 </a>
-                                <ul class="sub-menu">
+                                 <ul class="sub-menu">
+                                    <li class="dropdown">
+                                        <a href="javascript:;">
+                                            Notifications
+                                        </a>
+                                        
+                                        <ul class="sub-sub-menu">
                                     <li class="">
                                         <a href="javascript:;" data-toggle="modal" data-target="#AVBModal">
                                             AI, AVI, AA Notifications
                                         </a>
                                     <li> 
                                 </ul>
-                            </li>
-                            <li class="dropdown">
+                                        
+                                    </li>
+                                    
+                                    <li class="dropdown">
                                 <a href="javascript:;">Contact Us</a>
-                                <ul class="sub-menu"> 
+                                <ul class="sub-sub-menu"> 
                                     <li class="">
                                         <a href="https://sdmis.nios.ac.in/home/headquarter" target="_blank"> 
                                             Headquarter
@@ -212,11 +221,9 @@ $registrationUrl = '/registration/accreditation-form';
                                         </a> 
                                     </li>
                                 </ul>
-                            </li> 
+                            </li>
+                            
                             <li class="dropdown">
-                                <a href="javascript:;">Important Links</a>
-                                <ul class="sub-menu">  
-                                    <li class="dropdown">
                                         <a href="javascript:;">Academic Prospectus</a>
                                         <ul class="sub-sub-menu"> 
                                             <li class="">
@@ -246,6 +253,7 @@ $registrationUrl = '/registration/accreditation-form';
                                             </li>
                                         </ul>
                                     </li>
+                                    
                                     <li class="">
                                         <a href="https://sdmis.nios.ac.in/home/fee-related-queries" target="_blank"> 
                                             Fee Related Queries
@@ -266,8 +274,15 @@ $registrationUrl = '/registration/accreditation-form';
                                             FAQ's
                                         </a> 
                                     </li>
+                                     
                                 </ul>
                             </li>
+                            
+                            
+                            
+                         
+                             
+                            
                         </ul>
                     </div>
                 </div>

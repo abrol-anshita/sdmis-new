@@ -250,7 +250,13 @@
                             }
                         }
                     } 
+					&:last-child {
+				 .sub-sub-menu { 
+				 left:-240px;
+				 }
+				}
                 }
+				
             }
         } 
     }
