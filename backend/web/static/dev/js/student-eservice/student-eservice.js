@@ -5,7 +5,10 @@ var StudentEserviceController = (function ($) {
                 e.preventDefault();
                 var elem = $(this);
                 var url = 'student-eservice';
-                var guid = $(elem).closest('ul').data('guid');
+                var guid = $(this).data("guid") ;
+                if (typeof guid === 'undefined' || guid === '') {
+                   var guid = $(elem).closest('ul').data('guid');
+                }
                 if (typeof guid === 'undefined' || guid === '') {
                     return;
                 }
@@ -54,11 +57,13 @@ var StudentEserviceController = (function ($) {
                 e.preventDefault();
                 var elem = $(this);
                 var url = 'student-eservice';
-                var guid = $(elem).closest('ul').data('guid');
+                var guid = $(this).data("guid") ;
+                if (typeof guid === 'undefined' || guid === '') {
+                   var guid = $(elem).closest('ul').data('guid');
+                }
                 if (typeof guid === 'undefined' || guid === '') {
                     return;
                 }
-
                 $('#eserviceModal').modal('show');
                 $('.notyMessage').html('Do you really want to approve this Eservice Request?');
                 $(".chzn-select").chosen({width: '100%'});

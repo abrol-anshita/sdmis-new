@@ -3,6 +3,7 @@
 use yii\helpers\Html;
 use yii\grid\GridView;
 use \yii\helpers\Url;
+use common\models\StudentEservice;
 
 $this->title = 'Student E-Service Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
@@ -11,6 +12,8 @@ $params['selectCols'] = array('id', 'guid');
 $historyUrl = 'history';
 Yii::$app->session->set('summaryUrl', Url::current([], TRUE));
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
+$this->registerJs('StudentEserviceController.rejectEservice();');
+$this->registerJs('StudentEserviceController.confirmEservice();');
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -157,44 +160,92 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                             return Html::a("<span class='badge badge-info'><span class='title'>logs</span></span>", [yii\helpers\Url::toRoute(['activity', 'guid' => $model->guid])], ['class' => 'FeeDetail', 'title' => 'View Detail', 'target' => '_blank']);
                                         }
                                     ],
-                                    [
-                                        'header' => 'Action',
-                                        'class' => 'yii\grid\ActionColumn',
-                                        'template' => '{view}{print}{view-eservices}',
-                                        'buttons' => [
-
-                                            'view' => function ($url, $model, $key) use($actionUrl) {
-                                                return Html::a('<i class="fa fa-eye"></i>', (isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ), [
-                                                            'title' => Yii::t('yii', 'View Details'),
-                                                            'class' => 'update'
-                                                ]);
-                                            },
-                                            'view-eservices' => function ($historyUrl, $model, $key) use($historyUrl) {
-                                            return Html::a('<i class="fa fa-eye"></i>', (isset($historyUrl) ? yii\helpers\Url::toRoute([$historyUrl, 'guid' => $model->student->guid]) : 'javascript:void(0);' ), [
-                                                       'title' => Yii::t('yii', 'View History'),
-                                                       'class' => 'update'
-                                            ]);
-                                            },
-
-                                            'print' => function ($url, $model, $key)use($printUrl) {
-                                                return Html::a('<i class="fa fa-print"></i>', (isset($printUrl)? yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]): 'javascript:void(0);' ), [
-                                                        'title' => Yii::t('yii', 'Print'),
-                                                        'target' => '_blank',
-                                                        'class' => 'icons__edit'
-                                                 ]);
-                                            },
-                                        ],
-                                        'headerOptions' => [
-                                            'width' => '15%',
-                                            'class' => 'scrolling__element head'
-                                        ],
-                                        'contentOptions' => [
-                                            'class' => 'scrolling__element'
-                                        ]
+                                                                    [
+                                    'header' => 'Action',
+                                    'class' => 'yii\grid\ActionColumn',
+                                    'visibleButtons'=>[
+                                        'approveRequest' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudentEserviceApproverRole()),
+                                        'rejectRequest' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudentEserviceApproverRole() ),
                                     ],
+                                    'template' => '<div class="dropdown scrolling__element--dropdown">'
+                                    . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
+                                    . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
+                                    . '{view}{print}{view-eservices}{approveRequest}{rejectRequest}'
+                                    . '</ul>'
+                                    . '</div>',
+                                    'buttons' => [
+                                        'view' => function ($url, $model, $key) use($actionUrl) {
+                                            return '<li><a href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'"><i class="icon fa fa-eye"></i> View Details</a></li>';
+                                        },
+                                        'print' => function ($url, $model, $key) use($printUrl){
+                                            return '<li><a href="' .(isset($printUrl)? yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]): 'javascript:void(0);') . '" target ="_blank"><i class="icon fa fa-print"></i> Print</a></li>';
+                                        },
+                                                
+                                        'view-eservices' => function ($url, $model, $key) use($historyUrl){
+                                            return '<li><a href="' .(isset($historyUrl) ? yii\helpers\Url::toRoute([$historyUrl, 'guid' => $model->student->guid]) : 'javascript:void(0);' ) . '" target ="_blank"><i class="icon fa fa-eye"></i> View History</a></li>';
+                                        },
+                                        'approveRequest' => function ($url, $model, $key) {
+                                            if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()  
+                                                    ||  Yii::$app->user->hasStudentEserviceApproverRole()): 
+                                            if ($model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED):
+                                                return '<li><a href="javascript:;" class="confirmEservice" data-guid="'.$model->guid.'"><i class="fa fa fa-diamond"></i>Approve Request</a></li>';
+                                         endif; endif;  return ''; } ,
+                                        'rejectRequest' => function ($url, $model, $key) {
+                                            if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()  
+                                                    ||  Yii::$app->user->hasStudentEserviceApproverRole()): 
+                                            if ($model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED):
+                                                return '<li><a href="javascript:;" class="rejectEservice" data-guid="'.$model->guid.'"><i class="fa fa fa-thumbs-o-down"></i>Reject Request</a></li>';
+                                         endif; endif;   return ''; } 
+                                           // return '';
+                                       // },
+                                        
+                                    ],
+                                    'headerOptions' => [
+                                        'width' => '15%',
+                                        'class' => 'scrolling__element head'
+                                    ],
+                                    'contentOptions' => [
+                                        'class' => 'scrolling__element no-padding'
+                                    ]
+                                ],        
+//                                    [
+//                                        'header' => 'Action',
+//                                        'class' => 'yii\grid\ActionColumn',
+//                                        'template' => '{view}{print}{view-eservices}',
+//                                        'buttons' => [
+//
+//                                            'view' => function ($url, $model, $key) use($actionUrl) {
+//                                                return Html::a('<i class="fa fa-eye"></i>', (isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ), [
+//                                                            'title' => Yii::t('yii', 'View Details'),
+//                                                            'class' => 'update'
+//                                                ]);
+//                                            },
+//                                            'view-eservices' => function ($historyUrl, $model, $key) use($historyUrl) {
+//                                            return Html::a('<i class="fa fa-eye"></i>', (isset($historyUrl) ? yii\helpers\Url::toRoute([$historyUrl, 'guid' => $model->student->guid]) : 'javascript:void(0);' ), [
+//                                                       'title' => Yii::t('yii', 'View History'),
+//                                                       'class' => 'update'
+//                                            ]);
+//                                            },
+//
+//                                            'print' => function ($url, $model, $key)use($printUrl) {
+//                                                return Html::a('<i class="fa fa-print"></i>', (isset($printUrl)? yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]): 'javascript:void(0);' ), [
+//                                                        'title' => Yii::t('yii', 'Print'),
+//                                                        'target' => '_blank',
+//                                                        'class' => 'icons__edit'
+//                                                 ]);
+//                                            },
+//                                        ],
+//                                        'headerOptions' => [
+//                                            'width' => '15%',
+//                                            'class' => 'scrolling__element head'
+//                                        ],
+//                                        'contentOptions' => [
+//                                            'class' => 'scrolling__element'
+//                                        ]
+//                                    ],
                                 ],
                             ]);
-
+                                    
                             $gridView->end();
                             ?>
                         </div>
@@ -204,3 +255,5 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
         </div>
     </section>
 </div>
+
+<?= $this->render('partials/_eservice-modal') ?>

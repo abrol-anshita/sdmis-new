@@ -138,26 +138,4 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
         </div>
     </div>
 </section>
-
-<div id="eserviceModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-                <h4 class="modal-title"><i class="fa fa-bell"></i>Message</h4>
-            </div>
-            <div class="modal-body">
-                <p class="notyMessage">Choose a reason for disapprove this document.</p>
-                <div class="form-group">
-                    <textarea class="form-conrol comments" placeholder="Comments..."></textarea>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="button grey small" data-dismiss="modal">Cancel</button>
-                <button type="button" class="button blue small confirmMessage">Confirm</button>
-            </div>
-        </div>
-    </div>
-</div>
+<?= $this->render('partials/_eservice-modal', ['model' => $model]) ?>
