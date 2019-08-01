@@ -285,6 +285,24 @@ RegistrationController.CreateUpdate = (function ($) {
             }
         });
         
+        $('#registrationform-affiliation_board_code').on('change', function () {
+            var data = $(this).val();
+            $(".other-board").addClass('d-none');
+            if (!data) {
+                $(".other-board").removeClass('d-none');
+            }
+        });
+        
+        $('#submitButton').prop('disabled', true);
+        $('#accept').change(function () {
+            if ($(this).is(":checked")) {
+                $('#submitButton').prop('disabled', false);
+            }
+            else {
+                $('#submitButton').prop('disabled', true);
+            }
+        });
+        
         $("#submitButton").on('click', function (event) {
             if($('input[name=accept]').prop('checked')==false) {
                 alert("Please accept terms and conditions.");
@@ -394,6 +412,8 @@ RegistrationController.CreateUpdate = (function ($) {
             var state_code = $('#registrationform-state_code').val();
             var district_code = $('#registrationform-district_code').val();
             var pincode = $('#registrationform-pincode').val();
+            var lat = $('#registrationform-lat').val();
+            var lng = $('#registrationform-lng').val();
             var existAiEmail;
             var mobileCount;
             
@@ -465,6 +485,14 @@ RegistrationController.CreateUpdate = (function ($) {
                 alert('Enter Pincode');
                 return false;
             }
+            if (!lat.trim() || $('#registrationform-lat').closest('div.form-group').hasClass('has-error')) {
+                alert('Enter Pincode');
+                return false;
+            }
+            if (!lng.trim() || $('#registrationform-lng').closest('div.form-group').hasClass('has-error')) {
+                alert('Enter Pincode');
+                return false;
+            }
             if (!mobile.trim() || $('#registrationform-mobile_no').closest('div.form-group').hasClass('has-error')) {
                 alert('Enter a valid Mobile No');
                 return false;
@@ -501,6 +529,8 @@ RegistrationController.CreateUpdate = (function ($) {
                 state_code: state_code,
                 district_code: district_code,
                 pincode: pincode,
+                lat: lat,
+                lng: lng,
             };
                 
             $.ajax({

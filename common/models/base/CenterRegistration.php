@@ -31,6 +31,8 @@ use Yii;
  * @property int $phone_no
  * @property int $std_code
  * @property string $mobile_no
+ * @property string $lat
+ * @property string $lng
  * @property string $email
  * @property int $is_science
  * @property int $seat_type
@@ -59,6 +61,7 @@ use Yii;
  * @property string $registration_no
  * @property int $registration_period
  * @property int $affiliation_board_code
+ * @property string $other_board_name
  * @property string $affiliation_no
  * @property int $affiliation_year
  * @property int $affiliation_level
@@ -105,9 +108,10 @@ class CenterRegistration extends \yii\db\ActiveRecord
             [['guid', 'center_type', 'country_code', 'state_code', 'district_code', 'name'], 'required'],
             [['center_type'], 'string'],
             [['academic_year', 'category', 'regional_center_code', 'country_code', 'state_code', 'district_code', 'phone_no', 'std_code', 'mobile_no', 'is_science', 'seat_type', 'gender', 'is_disabled', 'special_category', 'command_id', 'school_level', 'pgt_tch', 'tgt_tch', 'sec_boys', 'srsec_boys', 'sec_girls', 'srsec_girls', 'classroom', 'hall', 'computers', 'is_library', 'library_book', 'registration_year', 'registration_period', 'affiliation_board_code', 'affiliation_year', 'affiliation_level', 'affiliation_type', 'affiliation_period', 'is_email_verified', 'is_mobile_verified', 'pay_status', 'is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
+            [['lat', 'lng'], 'number'],
             [['guid'], 'string', 'max' => 40],
             [['auth_key'], 'string', 'max' => 32],
-            [['api_auth_token', 'password_hash', 'password_reset_token', 'address1', 'address2', 'address3', 'management_address', 'bank_account_holder_name', 'bank_name', 'bank_account_number', 'ifsc_code'], 'string', 'max' => 255],
+            [['api_auth_token', 'password_hash', 'password_reset_token', 'address1', 'address2', 'address3', 'management_address', 'other_board_name', 'bank_account_holder_name', 'bank_name', 'bank_account_number', 'ifsc_code'], 'string', 'max' => 255],
             [['application_no'], 'string', 'max' => 11],
             [['reference_code'], 'string', 'max' => 12],
             [['code', 'pincode'], 'string', 'max' => 6],
@@ -152,6 +156,8 @@ class CenterRegistration extends \yii\db\ActiveRecord
             'phone_no' => 'Phone No',
             'std_code' => 'Std Code',
             'mobile_no' => 'Mobile No',
+            'lat' => 'Lat',
+            'lng' => 'Lng',
             'email' => 'Email',
             'is_science' => 'Is Science',
             'seat_type' => 'Seat Type',
@@ -180,6 +186,7 @@ class CenterRegistration extends \yii\db\ActiveRecord
             'registration_no' => 'Registration No',
             'registration_period' => 'Registration Period',
             'affiliation_board_code' => 'Affiliation Board Code',
+            'other_board_name' => 'Other Board Name',
             'affiliation_no' => 'Affiliation No',
             'affiliation_year' => 'Affiliation Year',
             'affiliation_level' => 'Affiliation Level',

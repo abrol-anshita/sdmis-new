@@ -57,6 +57,8 @@ class RegistrationForm extends \yii\base\Model
     public $library_book;
     public $pgt_tch;
     public $tgt_tch;
+    public $lat;
+    public $lng;
     
     
     //Details of Laboratories
@@ -77,6 +79,7 @@ class RegistrationForm extends \yii\base\Model
     
     //
     public $affiliation_board_code;
+    public $other_board_name;
     public $affiliation_no;
     public $affiliation_year;
     public $affiliation_level;
@@ -99,7 +102,7 @@ class RegistrationForm extends \yii\base\Model
     public function rules()
     {
         return [
-            [['center_type','mobile_no','email','category','special_category','school_level','medium','gender', 'is_science','name','address1','country_code','state_code','district_code','pincode','std_code','phone_no','principal_name','viceprincipal_name','coordinator_name','classroom','computers','hall','is_library','pgt_tch','tgt_tch','composite_lab','physics_lab','chemistry_lab','biology_lab','math_lab','home_science_lab','computer_lab','management_name','management_address','registration_year','registration_no','registration_period','affiliation_board_code','affiliation_no','affiliation_year','affiliation_level','affiliation_type','certificate_enclosed','bank_account_holder_name','bank_name','bank_account_number','ifsc_code'], 'required'],
+            [['center_type','mobile_no','email','category','special_category','school_level','medium','gender', 'is_science','name','address1','country_code','state_code','district_code','pincode','std_code','phone_no','principal_name','viceprincipal_name','coordinator_name','classroom','computers','hall','is_library','pgt_tch','tgt_tch','composite_lab','physics_lab','chemistry_lab','biology_lab','math_lab','home_science_lab','computer_lab','management_name','management_address','registration_year','registration_no','registration_period','affiliation_no','affiliation_year','affiliation_level','affiliation_type','bank_account_holder_name','bank_name','bank_account_number','ifsc_code', 'lat', 'lng'], 'required'],
             [['id', 'category', 'country_code', 'state_code', 'district_code', 'phone_no', 'std_code', 'mobile_no', 'is_science', 'gender', 'special_category', 'command_id', 'school_level', 'pgt_tch', 'tgt_tch', 'sec_boys', 'srsec_boys', 'sec_girls', 'srsec_girls', 'classroom', 'hall', 'computers', 'is_library', 'library_book', 'registration_year', 'registration_period', 'affiliation_board_code', 'affiliation_year', 'affiliation_level', 'affiliation_type', 'affiliation_period', 'email_verified', 'mobile_verified', 'pay_status'], 'integer'],
             [['email'], 'email'],
             [['email'], 'string', 'max' => 50],
@@ -115,6 +118,12 @@ class RegistrationForm extends \yii\base\Model
                     return $model->affiliation_type == CenterRegistration::AFFILIATION_TYPE_SENIOR_Temporary;
                 }, 'whenClient' => "function (attribute, value) {
                 return $('#registrationform-affiliation_type').val() == '2';
+                }"
+            ],
+            ['other_board_name', 'required', 'when' => function ($model) {
+                    return $model->affiliation_board_code == NULL;
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-affiliation_board_code').val() == '';
                 }"
             ],
             [['center_type'], 'string'],
@@ -283,6 +292,8 @@ class RegistrationForm extends \yii\base\Model
         $this->code = $centerModel['code'];
         $this->center_type = $centerModel['center_type'];
         $this->mobile_no = $centerModel['mobile_no'];
+        $this->lat = $centerModel['lat'];
+        $this->lng = $centerModel['lng'];
         $this->email = $centerModel['email'];
         $this->email_verified = $centerModel['is_email_verified'];
         $this->mobile_verified = $centerModel['is_mobile_verified'];
@@ -322,6 +333,7 @@ class RegistrationForm extends \yii\base\Model
         $this->registration_no = $centerModel['registration_no'];
         $this->registration_period = $centerModel['registration_period'];
         $this->affiliation_board_code = $centerModel['affiliation_board_code'];
+        $this->other_board_name = $centerModel['other_board_name'];
         $this->affiliation_no = $centerModel['affiliation_no'];
         $this->affiliation_year = $centerModel['affiliation_year'];
         $this->affiliation_level = $centerModel['affiliation_level'];

@@ -355,6 +355,11 @@ use common\models\Student;
                                             E-Services Status
                                         </a> 
                                     </li> 
+                                    <li class="">
+                                        <a href="https://sdmisadmin.nios.ac.in/auth/study-centre-list" target="_blank" > 
+                                            Study Centre Counter List
+                                        </a> 
+                                    </li> 
                                 </ul>
                             </li>
                         </ul>
