@@ -1532,6 +1532,18 @@ class Student extends BaseStudent implements IdentityInterface
         $data['student_transactions'] = [];
         if (!empty($studentTransactions)) {
             $data['student_transactions'] = \yii\helpers\ArrayHelper::toArray($studentTransactions);
+            foreach ($studentTransactions as $studentTransaction) {
+                $studentTransactionDetails = \common\models\TransactionDetail::findByTransactionId($studentTransaction->id, [
+                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                            'resultCount' => 'all'
+                ]);
+                if (!empty($studentTransactionDetails)) {
+                    foreach ($studentTransactionDetails as $studentTransactionDetail) {
+                        $data['student_transaction_details'][] = \yii\helpers\ArrayHelper::toArray($studentTransactionDetail);
+                        \common\models\TransactionDetail::deleteAll('transaction_id =:transactionId', [':transactionId' => $studentTransaction->id]);
+                    }
+                }
+            }
             \common\models\Transaction::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
 
