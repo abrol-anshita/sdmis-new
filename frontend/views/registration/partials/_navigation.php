@@ -165,11 +165,11 @@ use common\models\Student;
                                                 </a> 
                                             </li> 
                                             <?php if (Yii::$app->student->isGuest): ?>
-                                                <li class="">
+<!--                                                <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/exam']); ?>"> 
                                                         Pay Exam Fee Oct-Nov 2019
                                                     </a> 
-                                                </li>
+                                                </li>-->
                                                 <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/exam-fee-receipt']); ?>"> 
                                                         Download Receipt

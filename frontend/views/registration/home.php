@@ -1717,9 +1717,9 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
             </div>
             <div class="modal-footer">
                 <?php if (Yii::$app->student->isGuest) : ?>
-                    <div class="is__button__container">
-                        <a href="<?= Url::toRoute(['/registration/exam']) ?>" class="button blue button--small button--block button--radius mr-5 ml-5">Pay Exam Fee</a>
-                    </div>
+<!--                    <div class="is__button__container">
+                        <a href="<?php //echo Url::toRoute(['/registration/exam']) ?>" class="button blue button--small button--block button--radius mr-5 ml-5">Pay Exam Fee</a>
+                    </div>-->
                 <?php endif; ?>
             </div>
 
