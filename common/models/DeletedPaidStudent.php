@@ -200,6 +200,18 @@ class DeletedPaidStudent extends BaseDeletedPaidStudent
             }
         }
         
+        if(!empty($deletedPaidStudentData['student_transaction_details'])){
+            foreach ($deletedPaidStudentData['student_transaction_details'] as $value) {
+                $studentTransactionDetail = new \common\models\TransactionDetail();
+                $studentTransactionDetail->setAttributes($value);
+                if($studentTransactionDetail->validate()){
+                    $studentTransactionDetail->save();
+                }else{
+                    throw new \components\exceptions\AppException(Helper::convertModelErrorsToString($studentTransactionDetail->getErrors()));
+                }
+            }
+        }
+        
         if(!empty($deletedPaidStudentData['exam_on_demand'])){
             foreach ($deletedPaidStudentData['exam_on_demand'] as $value) {
                 $examOnDemand = new \common\models\ExamOnDemand();
