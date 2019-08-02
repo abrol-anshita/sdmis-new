@@ -55,7 +55,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                             <div class="quick__links-items item--main">
                                 <?php $blockCode2 = \common\models\Block::getActiveBlock(Stream::STREAM_2CODE); ?>
                                 <?php $blockName2 = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode) : '';  ?>
-                                <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_2CODE, 'block_code' => $blockCode2]) ?>">Stream 2 (Oct. 2019)</a>
+                                <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_2CODE, 'block_code' => $blockCode2]) ?>">Stream 2 (Oct. 2019 Closed)</a>
                             </div>
                             <div class="quick__links-items item--main">
                                 <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_3CODE, 'block_code' => 1]) ?>">On-Demand ( Jun.-Sep. 2019)</a>
@@ -64,11 +64,11 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                     <?php endif; ?>
 
                 </div>
-                <div class="marquee__wrapper">
+<!--                <div class="marquee__wrapper">
                     <div class="marquee__wrapper-content full--width">
                         <marquee onMouseOver="this.stop()" onMouseOut="this.start()"><a href="/registration/exam">Pay Exam Fee for Oct-Nov 2019 Examination </a></marquee>
                     </div> 
-                </div>
+                </div>-->
                 <!-- Main Menu Begin -->
                 <!-- Begin Navigation section -->
                 <?= $this->render('partials/_navigation.php') ?>
@@ -1706,7 +1706,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title">Exam fee Details for March/April 2019</h4>
+                <h4 class="modal-title">Exam fee Details for October/November 2019</h4>
                 <button type="button" class="close" data-dismiss="modal">&times;</button>
             </div>
 
