@@ -357,4 +357,32 @@ class ApiController extends AppController
 
         return \yii\helpers\Json::encode(['success' => 1]);
     }
+    
+    /**
+     * get geo location
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionGetGeoLocation()
+    {
+        $postParams = Yii::$app->request->post();
+        if (empty($postParams['pincode'])) {
+            throw new \components\exceptions\AppException("Pincde required.");
+        }
+        
+        $url = "https://maps.googleapis.com/maps/api/geocode/json?address=".urlencode($postParams['pincode'])."&key=".Yii::$app->params['google.api.key'];
+        $details = file_get_contents($url);
+        $result = \yii\helpers\Json::decode($details, true);
+        
+        if(!empty($result['error_message']))
+        {
+            throw new \components\exceptions\AppException($result['error_message']);
+        }
+
+        $lat = $result['results'][0]['geometry']['location']['lat'];
+        $lng = $result['results'][0]['geometry']['location']['lng'];
+
+        return \yii\helpers\Json::encode(['success' => 1, 'lat' => $lat, 'lng' => $lng]);
+    }
+
 }
