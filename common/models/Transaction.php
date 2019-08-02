@@ -164,7 +164,7 @@ class Transaction extends BaseTransaction
         }
         
         if (isset($params['greaterCreatedOn'])) {
-            $modelAQ->andWhere(['>=', $tableName.'.created_on', $params['lessCreatedOn']]);
+            $modelAQ->andWhere(['>=', $tableName.'.created_on', $params['greaterCreatedOn']]);
         }
         
         if (isset($params['isProcessed'])) {
@@ -447,8 +447,9 @@ class Transaction extends BaseTransaction
                 'orderBy' => [
                     'id' => SORT_DESC
                 ],
-                'lessCreatedOn' => strtotime('-2 months'), //(time() - 1800),
-                'resultCount' => caching\ModelCache::RETURN_ALL
+                //'greaterCreatedOn' => strtotime('-2 months'), //(time() - 1800),
+                'resultCount' => caching\ModelCache::RETURN_ALL,
+
             ];
 
             $transactionModel = self::findByParams($params);
