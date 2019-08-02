@@ -40,7 +40,7 @@ use common\models\Student;
                                                 <?php $blockName2 = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode2) : '';  ?>
                                                 <li>
                                                     <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_2CODE, 'block_code' => $blockCode2])?>"> 
-                                                        Stream 2 (Open) 
+                                                        Stream 2 (Closed) 
                                                     </a>
                                                 </li> 
                                                 <li>
@@ -358,6 +358,11 @@ use common\models\Student;
                                     <li class="">
                                         <a href="https://sdmisadmin.nios.ac.in/auth/study-centre-list" target="_blank" > 
                                             Study Centre Counter List
+                                        </a> 
+                                    </li> 
+                                    <li class="">
+                                        <a href="https://sdmisadmin.nios.ac.in/auth/study-centre-list" target="_blank" > 
+                                            Study Centre List
                                         </a> 
                                     </li> 
                                 </ul>

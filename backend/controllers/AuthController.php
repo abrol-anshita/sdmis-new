@@ -98,8 +98,6 @@ class AuthController extends AdminController
 
     public function actionRcWiseReport()
     {
-
-        die("This feature is disabled now.");
         $this->layout = false;
 
         $queryParams = Yii::$app->request->queryParams;
@@ -166,9 +164,6 @@ class AuthController extends AdminController
      */
     public function actionStudyCenterWiseReport()
     {
-
-        die("This feature is disabled now.");
-        
         $this->layout = false;
 
         $queryParams = Yii::$app->request->queryParams;
@@ -206,7 +201,6 @@ class AuthController extends AdminController
 
     public function actionRcWiseExaminationFeeReport()
     {
-        die("This feature is disabled now.");
         $records = $this->__commonRcWiseReport();
 
         return $this->render('rc-wise-examination-fee-report.php', [
@@ -216,7 +210,6 @@ class AuthController extends AdminController
 
     public function actionRcWiseExaminationReport()
     {
-        die("This feature is disabled now.");
         $records = $this->__commonRcWiseReport();
 
         return $this->render('rc-wise-examination-fee-report.php', [
@@ -269,7 +262,6 @@ class AuthController extends AdminController
      */
     public function actionAddStudyCenterUser()
     {
-        die("This feature is disabled now.");
         $successCount = 0;
         $query = "select id, code, name, email   from study_center where category = 2 and is_deleted = 0 and id not in(select study_center_id from user_connection inner join user on user.id = user_connection.user_id where role_id = 12);";
         $studyCenters = Yii::$app->db->createCommand($query)->queryAll();
@@ -319,7 +311,6 @@ class AuthController extends AdminController
      */
     public function actionPcpBatch()
     {
-        die("This feature is disabled now."); 
         $this->layout = 'public-report';
 
         $queryParams = Yii::$app->request->queryParams;
@@ -354,7 +345,6 @@ class AuthController extends AdminController
      */
     public function actionNonFunctional()
     {
-        die("This feature is disabled now."); 
         $this->layout = 'public-report';
         $queryParams = Yii::$app->request->queryParams;
 
@@ -367,7 +357,6 @@ class AuthController extends AdminController
 
     public function actionNonFunctionalRenewal($code)
     {
-        die("This feature is disabled now.");
         $this->layout = 'public-report';
         $scParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
         $studyCenterModel = \common\models\StudyCenter::findByCode($code, $scParams);
@@ -421,7 +410,6 @@ class AuthController extends AdminController
 
     public function actionEserviceReport()
     {
-        die("This feature is disabled now.");
         $this->layout = 'public-report';
         $model = new \common\models\report\StudentReports;
         $records = $model->searchEservice(Yii::$app->request->queryParams);
@@ -438,7 +426,6 @@ class AuthController extends AdminController
      */
     public function actionStudyCentreList()
     {
-        die("This feature is disabled now.");
         $this->layout = 'public-report';
 
         $studyCenterList = \common\models\StudyCenter::getStudyCenterList();
