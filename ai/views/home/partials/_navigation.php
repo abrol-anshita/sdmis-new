@@ -13,7 +13,7 @@ $registrationUrl = '/registration/accreditation-form';
                         <div class="navigation__wrapper-menu-icon">Menu <i class="fa fa-bars"></i></div>
                         <ul class="menu-section">
                             <li class="dropdown">
-                                <a href="javascript:;">For Academic Courses(AI) </a>
+                                <a href="javascript:;">Academic Courses(AI) </a>
                                 <ul class="sub-menu">
                                     <li class="">
                                         <a href="javascript:;"data-toggle="modal" data-target="#ACModal">
@@ -70,7 +70,7 @@ $registrationUrl = '/registration/accreditation-form';
                                 </ul>
                             </li>
                             <li class="dropdown">
-                                <a href="javascript:;">For Voactional Courses(AVI)</a>
+                                <a href="javascript:;">Voactional Courses(AVI)</a>
                                 <ul class="sub-menu">
                                     <li class="">
                                         <a href="javascript:;" data-toggle="modal" data-target="#VCNModal">
@@ -127,7 +127,7 @@ $registrationUrl = '/registration/accreditation-form';
                                 </ul>
                             </li>
                             <li class="dropdown">
-                                <a href="javascript:;">For Open Basic Education (AA)</a>
+                                <a href="javascript:;">Open Basic Education (AA)</a>
                                 <ul class="sub-menu">
                                     <li class="">
                                         <a href="javascript:;" data-toggle="modal" data-target="#OBEModal">
@@ -179,17 +179,13 @@ $registrationUrl = '/registration/accreditation-form';
                                 </ul>
                             </li> 
                             
-                            <li class="dropdown">
-                             <a href="javascript:;">
-                                    Important Links
-                                </a>
-                                 <ul class="sub-menu">
-                                    <li class="dropdown">
+                            
+                              <li class="dropdown">
                                         <a href="javascript:;">
                                             Notifications
                                         </a>
                                         
-                                        <ul class="sub-sub-menu">
+                                        <ul class="sub-menu">
                                     <li class="">
                                         <a href="javascript:;" data-toggle="modal" data-target="#AVBModal">
                                             AI, AVI, AA Notifications
@@ -198,6 +194,13 @@ $registrationUrl = '/registration/accreditation-form';
                                 </ul>
                                         
                                     </li>
+                            
+                            <li class="dropdown">
+                             <a href="javascript:;">
+                                   Miscellaneous
+                                </a>
+                                 <ul class="sub-menu">
+                                  
                                     
                                     <li class="dropdown">
                                 <a href="javascript:;">Contact Us</a>
