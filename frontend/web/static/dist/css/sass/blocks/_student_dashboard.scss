@@ -90,6 +90,8 @@
                                 color: $zblack;
                                 @include padding(15);
                                 display: block;
+								white-space: normal;
+
                                 
                                 span {
                                     display: block;

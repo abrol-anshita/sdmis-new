@@ -23,3 +23,7 @@ use yii\helpers\Url;
         </div>
     </div>
 </div>
+
+<div class="c-registrationstatus">
+<a href="javascript:;" class="pulse3">My Registration Status</a>
+</div>

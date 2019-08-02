@@ -47,6 +47,15 @@ class HomeController extends \yii\web\Controller
     {
         return $this->render('index');
     }
+	
+	public function actionRegistrationStatus()
+    {
+        return $this->render('registration-status-login');
+    }
+	public function actionRegistrationDetail()
+    {
+        return $this->render('registration-detail');
+    }
     
     public function actionDashboard()
     {
