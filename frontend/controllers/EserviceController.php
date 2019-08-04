@@ -235,11 +235,13 @@ class EserviceController extends AppController
         
         $validity =  StudentEservice::checkDuplicateDocumentValidation(Yii::$app->student->identity->id, $eserviceModel['id'] );
         if(!$validity){
-            throw new \components\exceptions\AppException('Not Allowed!!', 403);
+           throw new \components\exceptions\AppException('Not Allowed!!', 403);
         }
         $model = new \frontend\models\DuplicateDocumentForm;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
             $postParams = Yii::$app->request->post();
+            $postal_address = $postParams['DuplicateDocumentForm']['postal_address'];
+           
             $paymentType = $postParams['paymentMethod'];
             $eserviceId = $model->document_type;
             $noOfUnits = 1;
@@ -268,6 +270,9 @@ class EserviceController extends AppController
             $temp['student_id'] = Yii::$app->student->identity->id;
             $temp['delivery_mode'] = $model->delivery_type;
             $temp['document'] = $model->document_type;
+            if(isset($postal_address) && !empty($postal_address)){
+                $temp['comments'] = $postal_address;   
+            }
             $studentEservices[] = $temp;
 
             $feesData['otherDetails'] = json_encode($studentEservices);

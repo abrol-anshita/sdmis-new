@@ -206,6 +206,7 @@ EserviceController.CreateUpdate = (function ($) {
                             if(delivery_type == 2){
                                 $(".postal-address").show();
                                 $('#correspondence_address').text(data.address);
+                                $('.corres_address').val(data.address);
                             }
                             return true;
                         }
