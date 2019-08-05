@@ -25,5 +25,5 @@ use yii\helpers\Url;
 </div>
 
 <div class="c-registrationstatus">
-<a href="javascript:;" class="pulse3">My Registration Status</a>
+<a href="<?= Url::toRoute('home/check-registration-status') ?>" class="pulse3">My Registration Status</a>
 </div>

@@ -7,7 +7,7 @@ use common\models\CenterRegistration;
 $category = CenterRegistration::getCategory();
 $specialCategory = CenterRegistration::getType();
 
-if($model->category == CenterRegistration::CATEGORY_OBE) {
+if ($model->category == CenterRegistration::CATEGORY_OBE) {
     unset($specialCategory[CenterRegistration::TYPE_IS_NEPIA]);
 }
 
@@ -49,6 +49,56 @@ $form = ActiveForm::begin([
             ],
         ]);
 ?>
+<div class="row">
+    <div class="col-lg-12">
+        <div class="is__steps">
+            <ul>
+                <li class="selected">
+                    <a>
+                        <span class="is__steps--icon"><i class="fa fa-map-marker"></i></span>
+                        <span class="is__steps--title">Choose State/UT</span>
+                        <span class="is__steps--abbr">CS</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a>
+                        <span class="is__steps--icon"><i class="fa fa-files-o"></i></span>
+                        <span class="is__steps--title">Basic Details</span>
+                        <span class="is__steps--abbr">BD</span>
+                    </a>
+                </li>
+                <li class=" ">
+                    <a>
+                        <span class="is__steps--icon"><i class="fa fa-columns"></i></span>
+                        <span class="is__steps--title">Optional Details</span>
+                        <span class="is__steps--abbr">OD</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a>
+                        <span class="is__steps--icon"><i class="fa fa-book"></i></span>
+                        <span class="is__steps--title">Subjects</span>
+                        <span class="is__steps--abbr">SUB</span>
+                    </a>
+                </li>
+                <li class=" ">
+                    <a>
+                        <span class="is__steps--icon"><i class="fa fa-file"></i></span>
+                        <span class="is__steps--title">Document Upload</span>
+                        <span class="is__steps--abbr">DU</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a>
+                        <span class="is__steps--icon"><i class="fa fa-eye"></i></span>
+                        <span class="is__steps--title">Review</span>
+                        <span class="is__steps--abbr">RV</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
 <div class="col-12">
     <div id="" class="is__section-head">
         You are registering for <?= isset($category[$model->category]) ? $category[$model->category] : '' ?> <?= isset($specialCategory[$model->special_category]) ? $specialCategory[$model->special_category] : '' ?>
@@ -315,7 +365,7 @@ $form = ActiveForm::begin([
             </div>
         </div>
 
-        <div class="next-section <?= empty($disableClass) ? 'd-none': ''; ?>">
+        <div class="next-section <?= empty($disableClass) ? 'd-none' : ''; ?>">
             <div class="row">
                 <div class="col-12">
                     <div id="" class="is__section-head d2">
@@ -689,7 +739,7 @@ $form = ActiveForm::begin([
                     <p>The Bank details will not be shared with anyone and will be kept in the encrypted form.</p>
                 </div>
             </div>
-            
+
             <div class="row">
                 <div class="col-12">
                     <div id="" class="is__section-head d2">
@@ -697,7 +747,7 @@ $form = ActiveForm::begin([
                     </div>
                 </div>
             </div>
-            
+
             <div class="document--section" data-center-registration-guid="<?= $model->guid ?>">
                 <div class="row">
                     <div class="col-md-4 col-12">
@@ -705,9 +755,9 @@ $form = ActiveForm::begin([
                             <label>Document Type</label>
                             <select class="chzn-search chznSearchSingle document-type">
                                 <option value=""> Select Document Type </option>
-                                <?php foreach(\common\models\CenterRegistrationDocument::getTypeDropdown() as $id => $name):?>
-                                <option value="<?= $id ?>"> <?= $name ?> </option>
-                                <?php endforeach;?>
+                                <?php foreach (\common\models\CenterRegistrationDocument::getTypeDropdown() as $id => $name): ?>
+                                    <option value="<?= $id ?>"> <?= $name ?> </option>
+                                <?php endforeach; ?>
                             </select>
                         </div>
                     </div>
@@ -741,16 +791,16 @@ $form = ActiveForm::begin([
                             <tbody class="addedDocuments">
                                 <?php if (!empty($documents)): ?>
                                     <?php foreach ($documents as $uploadedDocument): ?>
-                                            <tr>
-                                                <td><?= \common\models\CenterRegistrationDocument::getTypeName($uploadedDocument['type']) ?></td>
-                                                <td><a href="<?= $uploadedDocument['cdnPath'] ?>" target="_blank"><img height="50" width="50" class="img-doc" src="<?= $uploadedDocument['cdnPath'] ?>"/></a></td>
-                                                <td><a href="javascript:;" class="deleteDocs" data-id="<?= $uploadedDocument['id'] ?>" style="color:red;" title="Remove Document"><i class="fa fa-close"></i></a></td>
-                                            </tr> 
+                                        <tr>
+                                            <td><?= \common\models\CenterRegistrationDocument::getTypeName($uploadedDocument['type']) ?></td>
+                                            <td><a href="<?= $uploadedDocument['cdnPath'] ?>" target="_blank"><img height="50" width="50" class="img-doc" src="<?= $uploadedDocument['cdnPath'] ?>"/></a></td>
+                                            <td><a href="javascript:;" class="deleteDocs" data-id="<?= $uploadedDocument['id'] ?>" style="color:red;" title="Remove Document"><i class="fa fa-close"></i></a></td>
+                                        </tr> 
                                     <?php endforeach; ?>
                                 <?php endif; ?>
-                                    <tr class="noDocData" style="<?=  count($documents) > 0 ? 'display:none;' : ''?>">
-                                        <td colspan="3"><p class="text-center">No documents uploaded yet.</p></td>
-                                    </tr>
+                                <tr class="noDocData" style="<?= count($documents) > 0 ? 'display:none;' : '' ?>">
+                                    <td colspan="3"><p class="text-center">No documents uploaded yet.</p></td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
