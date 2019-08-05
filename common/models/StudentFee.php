@@ -1119,7 +1119,7 @@ class StudentFee extends BaseStudentFee
         ];
     }
 
-    public static function calculateRecheckFee($studentId)
+    public static function calculateRecheckFee($studentId, $params = [])
     {
         $studentModel = Student::findById($studentId, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
@@ -1189,7 +1189,9 @@ class StudentFee extends BaseStudentFee
             $model->module = self::MODULE_RECHECK_FEE;
         }
         $model->total_fee = $total_fee;
-
+        $model->academic_year_code = AcademicYear::getActiveAcademicYearCode($streamCode);
+        $model->account_head = (int)substr($params['accountSubHead'], 0, 2);
+        $model->account_sub_head = (int)$params['accountSubHead'];
         if ($model->save()) {
             $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
