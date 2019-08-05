@@ -12,6 +12,7 @@ use yii\bootstrap\ActiveForm;
  */
 class HomeController extends \yii\web\Controller
 {
+
     private $centerRegistrationId = 0;
     private $_centerRegistrationModel = NULL;
 
@@ -32,7 +33,7 @@ class HomeController extends \yii\web\Controller
             ],
         ];
     }
-    
+
     public function beforeAction($action)
     {
         $parentAction = parent::beforeAction($action);
@@ -42,30 +43,75 @@ class HomeController extends \yii\web\Controller
         }
         return $parentAction;
     }
-    
+
     public function actionIndex()
     {
         return $this->render('index');
     }
-	
-	public function actionRegistrationStatus()
+    
+    public function actionCheckRegistrationStatus()
     {
-        return $this->render('registration-status-login');
+        $model = new \ai\models\form\CheckStatus();
+        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate() &&
+                $model->validateForm()) {
+
+            $params = [];
+            $studentData = [];
+            if ($model->email) {
+                $params['emailId'] = $model->email;
+            }
+            if ($model->enrollment_no) {
+                $params['enrollmentNumber'] = $model->enrollment_no;
+            }
+
+            $studentModel = \common\models\Student::findByKeys($params);
+
+            if (empty($studentModel)) {
+                throw new \components\exceptions\AppException('No student found with the given details !!', 404);
+            }
+
+            $studentData['applicationStatus'] = \common\models\Student::getApplicationStatusNameById($studentModel);
+            $studentData['applicationRcComment'] = $studentModel['application_status'] == 0 ? 'Verification is in process' : '';
+            $studentData['documentComments'] = \common\models\StudentDocument::getStudentDocumentComment($studentModel['id']);
+            $studentData['comments'] = \common\models\Notification::getStudentOtherComments($studentModel['id']);
+            $subjects = \common\models\StudentSubject::getStudentSubject($studentModel['id'], [
+                        'notToc' => 1
+            ]);
+
+            $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters($studentModel['id']);
+            $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($studentModel['id']);
+            $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($studentModel['id'], [
+                        'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+            ]);
+            $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($studentModel['id']);
+
+            return $this->render('partials/_application-status', [
+                        'studentData' => $studentData,
+                        'studentModel' => $studentModel,
+                        'subjects' => $subjects,
+                        'studentStudyCentes' => $studentStudyCentes,
+                        'studentExamCentes' => $studentExamCentes,
+                        'studentPreviousSubjects' => $studentPreviousSubjects,
+                        'studentTransaction' => $studentTransaction
+            ]);
+        }
+        return $this->render('check-registration-status');
     }
-	public function actionRegistrationDetail()
+
+    public function actionRegistrationDetail()
     {
         return $this->render('registration-detail');
     }
-    
+
     public function actionDashboard()
     {
         if (Yii::$app->user->isGuest) {
             return $this->goHome();
         }
-        
+
         return $this->render('dashboard');
     }
-    
+
     public function actionNewHome()
     {
         return $this->render('new-home');
@@ -75,10 +121,10 @@ class HomeController extends \yii\web\Controller
     {
         $model = new \ai\models\form\RegistrationForm;
         return $this->render('accreditation-form', [
-            'model' => $model
+                    'model' => $model
         ]);
     }
-    
+
     public function actionPaymentHistory()
     {
         $paymentDetails = \common\models\OtherTransaction::getAllSuccessfulTransaction($this->_centerRegistrationModel->id);
@@ -87,7 +133,7 @@ class HomeController extends \yii\web\Controller
                     'centerRegistrationModel' => $this->_centerRegistrationModel
         ]);
     }
-    
+
     public function actionPaymentReceipt($transactionId)
     {
         $transactionId = Yii::$app->security->validateData($transactionId, Yii::$app->params['hashKey']);
@@ -96,21 +142,23 @@ class HomeController extends \yii\web\Controller
         }
 
         $paymentDetails = \common\models\OtherTransaction::findById($transactionId, [
-            'selectCols' => ['other_transaction.*', 'other_fee.module'],
-            'joinOtherFee' => 'leftJoin'
+                    'selectCols' => ['other_transaction.*', 'other_fee.module'],
+                    'joinOtherFee' => 'leftJoin'
         ]);
-        if(empty($paymentDetails)){
+        if (empty($paymentDetails)) {
             throw new \components\exceptions\AppException('No paid data found !!');
         }
         $responseMode = json_decode($paymentDetails['response'], true);
-        if(!empty($responseMode['mode'])){
+        if (!empty($responseMode['mode'])) {
             $paymentDetails['payment_mode'] = \common\models\OtherTransaction::getPaymentModeName($responseMode['mode']);
-        }else{
+        }
+        else {
             $paymentDetails['payment_mode'] = $paymentDetails['type'];
         }
         return $this->renderPartial('payment-receipt', [
-            'paymentDetails' => $paymentDetails,
-            'centerRegistrationModel' => $this->_centerRegistrationModel
+                    'paymentDetails' => $paymentDetails,
+                    'centerRegistrationModel' => $this->_centerRegistrationModel
         ]);
     }
+
 }
