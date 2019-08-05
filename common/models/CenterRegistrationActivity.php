@@ -133,6 +133,7 @@ class CenterRegistrationActivity extends BaseCenterRegistrationActivity
         
         $model->center_registration_id = $centerRegistrationId;
         $model->application_status = $applicationStatus;
+        $model->created_on = time();
         $model->save(true, ['center_registration_id', 'application_status']);
     }
 }
