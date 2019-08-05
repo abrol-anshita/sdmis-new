@@ -539,13 +539,22 @@ class Transaction extends BaseTransaction
                         'gateway_id' => $response['mihpayid'],
                         'response_amount' => $response['amt'],
                         'status' => self::TYPE_STATUS_PAID,
-                        'response' => \yii\helpers\Json::encode($response),
-                        'is_processed' => self::IS_PROCESSED
+//                        'response' => \yii\helpers\Json::encode($response),
+                        'is_processed' => self::IS_PROCESSED,
+                        'is_consumed' => self::IS_CONSUMED_YES
                     ];
 
                     Transaction::updateAll($updateAttr, 'id=:id', [':id' => $model['id']]);
+                    
+                    $transactionDetails = \common\models\TransactionDetail::findByTransactionId($model['id'], [
+                                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                    ]);
 
-                    self::updateStudentFee($model['student_id'], $model['student_fees_id'], $model['id']);
+                    if ($transactionDetails !== null) {
+                        $transactionDetails->response_data = \yii\helpers\Json::encode($response);
+                        $transactionDetails->save(true, ['response_data']);
+                    }
+                    self::processAfterTransaction($model['student_id'], $model['id']);
                 }
                 catch (\Exception $ex) {
                     \Yii::error('SQS Transaction Error - ' . $model['id'] . ':' . $ex->getMessage());
@@ -749,7 +758,9 @@ class Transaction extends BaseTransaction
                     Yii::$app->email->sendTransactionSuccessEmail($model->id);
                 }
             }
-            elseif ($studentFeesModel->module == StudentFee::MODULE_ONDEMAND_BOOK) {
+            elseif (in_array ($studentFeesModel->module, [
+                StudentFee::MODULE_ONDEMAND_BOOK,
+                StudentFee::MODULE_RE_APPEAR])) {
                 $transactionDetailModel = TransactionDetail::findByTransactionId($transactionId);
                 if(!empty($transactionDetailModel)){
                     // add record in examOnDemand
