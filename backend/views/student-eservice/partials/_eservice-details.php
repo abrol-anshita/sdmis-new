@@ -1,4 +1,5 @@
  <?php 
+ use \common\models\Eservice;
  $studentFee = common\models\StudentFee::findById($model->student_fees_id);
  $deliveryTypeArr = \common\models\Eservice::getDeliveryType();
  ?>
@@ -20,8 +21,21 @@
         <span class="is__review-section__list--detail"><?= $model->eservice->title ?></span>
     </li>
 
-    <li>
+   
+    <?php if(in_array($model->eservice_id, array(
+                                    Eservice::PASS_CERTIFICATE,
+                                    Eservice::MIGRATION_CERTIFICATE,
+                                    Eservice::MARK_SHEET,
+                                    Eservice::PROVISIONAL_CERTIFICATE,
+                                    Eservice::ORIGINAL_MARKSHEET_PART_ADMISSION)) && isset($model->comments)):?>
+     <li>
         <span class="is__review-section__list--field">Delivery Mode</span>
         <span class="is__review-section__list--detail"><?= isset($model->delivery_mode) ? $deliveryTypeArr[$model->delivery_mode]: '' ?></span>
     </li>
+    <li>
+        <span class="is__review-section__list--field">Postal Address</span>
+        <span class="is__review-section__list--detail"><?= isset($model->comments) ? $model->comments: '' ?></span>
+    </li>
+    <?php endif; ?>
+                     
 </ul>

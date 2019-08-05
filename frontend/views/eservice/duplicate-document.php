@@ -62,6 +62,12 @@ $form = ActiveForm::begin([
                                                     ->label('<label class="is__form__label">Enrollment No</label>');
                                             ?>
                                         </div>
+                                        <?=
+                                            $form->field($model, 'postal_address') 
+                                            ->hiddenInput(['class' => 'form-control is__form__field corres_address','value' => '', 'readOnly'=>true])
+                                            ->label(false)
+                                            ;
+                                        ?>
                                         <div class="col-12 postal-address" style ='display:none'>
                                             <label class="is__form__label is__form__label__required" for="duplicatedocumentform-enrollment_no">
                                                 <label class="is__form__label">Postal Address</label></label>
