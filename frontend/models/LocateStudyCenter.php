@@ -17,6 +17,7 @@ class LocateStudyCenter extends Model
     public $stream_code;
     public $study_center_type;
     public $category;
+    public $status;
 
 
     /**
@@ -25,7 +26,7 @@ class LocateStudyCenter extends Model
     public function rules()
     {
         return [
-            [['country_code', 'state_code', 'district_code', 'stream_code', 'study_center_type', 'category'], 'integer'],
+            [['country_code', 'state_code', 'district_code', 'stream_code', 'study_center_type', 'category', 'status'], 'integer'],
             [['code'], 'string', 'max' => 6],
         ];
     }
