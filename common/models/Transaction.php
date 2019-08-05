@@ -539,7 +539,7 @@ class Transaction extends BaseTransaction
                         'gateway_id' => $response['mihpayid'],
                         'response_amount' => $response['amt'],
                         'status' => self::TYPE_STATUS_PAID,
-//                        'response' => \yii\helpers\Json::encode($response),
+                        'response' => \yii\helpers\Json::encode($response),
                         'is_processed' => self::IS_PROCESSED,
                         'is_consumed' => self::IS_CONSUMED_YES
                     ];
