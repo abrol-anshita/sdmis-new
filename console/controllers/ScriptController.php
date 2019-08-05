@@ -286,5 +286,12 @@ class ScriptController extends \yii\console\Controller
             echo "Student Id: {$transaction->student_id}". '<br>';
         }
     }
+    
+    
+    public function actionCheckScheduler()
+    {
+        $transactionObj = new \common\models\Transaction;
+        $transactionObj->processPayuScheduler(2217863, 'HDFC');
+    }
 
 }
