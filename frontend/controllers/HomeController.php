@@ -537,7 +537,11 @@ class HomeController extends AppController
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No student found!!');
         }
-
+        
+        $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no, false, true);
+        if (empty($result['data'])) {
+            throw new \components\exceptions\AppException("No exam result found with enrollment no {$studentModel->enrollment_no}!!");
+        }
         $studentId = $studentModel->id;
         $streamCode = \common\models\Stream::STREAM_1CODE;
         if ($studentModel->course_code == \common\models\Course::SECONDARY) {
@@ -563,7 +567,9 @@ class HomeController extends AppController
         foreach ($recheckSubjects as $key => $subject) {
             $subjectList[$subject['type']][] = $subject['subjectName'] . '(' . $subject['subject_code'] . ')';
         }
-        StudentFee::calculateRecheckFee($studentId);
+        StudentFee::calculateRecheckFee($studentId, [
+            'accountSubHead' => $result['data']['account_sub_head']
+        ]);
         $fee = StudentFee::getStudentRecheckFee($studentId);
 
         return $this->render('recheck/_view_recheck_fee', [
