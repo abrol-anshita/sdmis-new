@@ -1225,7 +1225,7 @@ class RegistrationController extends AppController
                 $params['isActive'] = $model->status;
             }
             
-            if($model->status == \common\models\StudyCenter::STATUS_INACTIVE){
+            if($model->status != "" && $model->status == \common\models\StudyCenter::STATUS_INACTIVE){
                 $params['isNotActive'] = true;
             }
             
