@@ -1221,6 +1221,14 @@ class RegistrationController extends AppController
             if (!empty($model->code)) {
                 $params['code'] = $model->code;
             }
+            if ($model->status == \common\models\StudyCenter::STATUS_ACTIVE) {
+                $params['isActive'] = $model->status;
+            }
+            
+            if($model->status == \common\models\StudyCenter::STATUS_INACTIVE){
+                $params['isNotActive'] = true;
+            }
+            
             if (!empty($model->stream_code)) {
                 if (strlen($model->stream_code) > 1) {
                     $arr = str_split($model->stream_code);

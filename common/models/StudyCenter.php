@@ -195,6 +195,10 @@ class StudyCenter extends BaseStudyCenter {
             $modelAQ->andWhere(self::tableName() . '.is_active =:isActive', [':isActive' => $params['isActive']]);
         }
         
+        if (isset($params['isNotActive'])) {
+            $modelAQ->andWhere(self::tableName() . '.is_active = 0');
+        }
+        
         if (isset($params['isJail'])) {
             $modelAQ->andWhere(self::tableName() . '.jail =:isJail', [':isJail' => $params['isJail']]);
         }
@@ -290,7 +294,7 @@ class StudyCenter extends BaseStudyCenter {
     public static function buildStudyCenterData($params = [])
     {
         $params['forceCache'] = true;
-        $params['status'] = 1;
+//        $params['status'] = 1;
         if(!empty($params['studyCenterType'])){
             if($params['studyCenterType'] == self::TYPE_IS_DISABLED){
                 $params['isDisabled'] = self::IS_DISABLED_YES;

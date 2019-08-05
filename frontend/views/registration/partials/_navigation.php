@@ -359,12 +359,7 @@ use common\models\Student;
                                         <a href="https://sdmisadmin.nios.ac.in/auth/study-centre-list" target="_blank" > 
                                             Study Centre Counter List
                                         </a> 
-                                    </li> 
-                                    <li class="">
-                                        <a href="https://sdmisadmin.nios.ac.in/auth/study-centre-list" target="_blank" > 
-                                            Study Centre List
-                                        </a> 
-                                    </li> 
+                                    </li>
                                 </ul>
                             </li>
                         </ul>

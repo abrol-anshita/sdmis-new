@@ -109,6 +109,17 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             ?>
           
                                         </div>
+                                        <div class="col-12 col-md-4">
+                                            <?=
+                                                    $form->field($model, 'status', [
+                                                        'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
+                                                        'options' => ['class' => 'form-group'],
+                                                        'labelOptions' => ['class' => 'is__form__label']])
+                                                    ->dropDownList([common\models\StudyCenter::STATUS_ACTIVE => 'Active', common\models\StudyCenter::STATUS_INACTIVE => 'Inactive'], ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Type'])
+                                                    ->label('<span class="is__form__label--title">Status</span>');
+                                            ?>
+          
+                                        </div>
                                     </div>
                                     <div class="row">
                                         <div class="col-12"> 
