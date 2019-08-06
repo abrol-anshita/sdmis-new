@@ -8,7 +8,7 @@ use yii\bootstrap\ActiveForm;
 /**
  * Description of HomeController
  *
- * @author Pawan Kumar
+ * @author Amit Handa
  */
 class HomeController extends \yii\web\Controller
 {
@@ -56,51 +56,32 @@ class HomeController extends \yii\web\Controller
                 $model->validateForm()) {
 
             $params = [];
-            $studentData = [];
-            if ($model->email) {
-                $params['emailId'] = $model->email;
-            }
-            if ($model->enrollment_no) {
-                $params['enrollmentNumber'] = $model->enrollment_no;
+            $centreData = [];
+            
+            if ($model->application_no) {
+                $params['applicationNo'] = $model->application_no;
             }
 
-            $studentModel = \common\models\Student::findByKeys($params);
+            $centreModel = \common\models\CenterRegistration::findByKeys($params);
 
-            if (empty($studentModel)) {
-                throw new \components\exceptions\AppException('No student found with the given details !!', 404);
+            if (empty($centreModel)) {
+                throw new \components\exceptions\AppException('No centre found with the given details !!', 404);
             }
 
-            $studentData['applicationStatus'] = \common\models\Student::getApplicationStatusNameById($studentModel);
-            $studentData['applicationRcComment'] = $studentModel['application_status'] == 0 ? 'Verification is in process' : '';
-            $studentData['documentComments'] = \common\models\StudentDocument::getStudentDocumentComment($studentModel['id']);
-            $studentData['comments'] = \common\models\Notification::getStudentOtherComments($studentModel['id']);
-            $subjects = \common\models\StudentSubject::getStudentSubject($studentModel['id'], [
-                        'notToc' => 1
-            ]);
+            $centreData['applicationStatus'] = \common\models\CenterRegistrationActivity::getApplicationStatusByRegistrationId($centreModel['id']);
 
-            $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters($studentModel['id']);
-            $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($studentModel['id']);
-            $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($studentModel['id'], [
-                        'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
-            ]);
-            $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($studentModel['id']);
+            $transaction = \common\models\OtherTransaction::getAllSuccessfulTransaction($centreModel['id']);
 
             return $this->render('partials/_application-status', [
-                        'studentData' => $studentData,
-                        'studentModel' => $studentModel,
-                        'subjects' => $subjects,
-                        'studentStudyCentes' => $studentStudyCentes,
-                        'studentExamCentes' => $studentExamCentes,
-                        'studentPreviousSubjects' => $studentPreviousSubjects,
-                        'studentTransaction' => $studentTransaction
+                        'centreData' => $centreData,
+                        'centreModel' => $centreModel,
+                        'transaction' => $transaction
             ]);
         }
-        return $this->render('check-registration-status');
-    }
-
-    public function actionRegistrationDetail()
-    {
-        return $this->render('registration-detail');
+        
+        return $this->render('check-registration-status', [
+            'model' => $model
+        ]);
     }
 
     public function actionDashboard()

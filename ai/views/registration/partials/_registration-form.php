@@ -55,30 +55,37 @@ $form = ActiveForm::begin([
             <ul>
                 <li class="selected">
                     <a>
-                        <span class="is__steps--icon"><i class="fa fa-map-marker"></i></span>
-                        <span class="is__steps--title">Choose State/UT</span>
-                        <span class="is__steps--abbr">CS</span>
-                    </a>
-                </li>
-                <li class="">
-                    <a>
                         <span class="is__steps--icon"><i class="fa fa-files-o"></i></span>
                         <span class="is__steps--title">Basic Details</span>
                         <span class="is__steps--abbr">BD</span>
                     </a>
                 </li>
+                <li class="">
+                    <a>
+                        <span class="is__steps--icon"><i class="fa fa-map-marker"></i></span>
+                        <span class="is__steps--title">School Details</span>
+                        <span class="is__steps--abbr">SD</span>
+                    </a>
+                </li>
                 <li class=" ">
                     <a>
                         <span class="is__steps--icon"><i class="fa fa-columns"></i></span>
-                        <span class="is__steps--title">Optional Details</span>
+                        <span class="is__steps--title">Other Details</span>
                         <span class="is__steps--abbr">OD</span>
                     </a>
                 </li>
                 <li class="">
                     <a>
                         <span class="is__steps--icon"><i class="fa fa-book"></i></span>
-                        <span class="is__steps--title">Subjects</span>
-                        <span class="is__steps--abbr">SUB</span>
+                        <span class="is__steps--title">Trust/Society Details</span>
+                        <span class="is__steps--abbr">TSD</span>
+                    </a>
+                </li>
+                <li class=" ">
+                    <a>
+                        <span class="is__steps--icon"><i class="fa fa-file"></i></span>
+                        <span class="is__steps--title">Bank Details</span>
+                        <span class="is__steps--abbr">BD</span>
                     </a>
                 </li>
                 <li class=" ">
@@ -88,13 +95,13 @@ $form = ActiveForm::begin([
                         <span class="is__steps--abbr">DU</span>
                     </a>
                 </li>
-                <li class="">
+                <!--<li class="">
                     <a>
                         <span class="is__steps--icon"><i class="fa fa-eye"></i></span>
                         <span class="is__steps--title">Review</span>
                         <span class="is__steps--abbr">RV</span>
                     </a>
-                </li>
+                </li>-->
             </ul>
         </div>
     </div>

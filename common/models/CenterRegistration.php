@@ -161,6 +161,10 @@ class CenterRegistration extends BaseCenterRegistration implements IdentityInter
         if (isset($params['category'])) {
             $modelAQ->andWhere($tableName . '.category =:category', [':category' => $params['category']]);
         }
+        
+        if (isset($params['applicationNo'])) {
+            $modelAQ->andWhere($tableName . '.application_no =:applicationNo', [':applicationNo' => $params['applicationNo']]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -188,6 +192,11 @@ class CenterRegistration extends BaseCenterRegistration implements IdentityInter
     public static function findByMobileNo($mobileNo, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['mobileNo' => $mobileNo], $params));
+    }
+    
+    public static function findByKeys($params = [])
+    {
+        return self::findByParams($params);
     }
     
     public static function getStudyCenterRegistrationDropdown($courseCode = NULL, $params =[])
@@ -574,13 +583,17 @@ class CenterRegistration extends BaseCenterRegistration implements IdentityInter
     /**
      * select option array
      * @return type
-     */
-    public static function getSelectOption()
+     */    
+    public static function getSelectOption($key = null)
     {
-        return [
+        $list =  [
             1 => 'Yes',
             0 => 'No' 
         ];
+        if($key !== null) {
+           return $list[$key]; 
+        }
+        return $list;
     }
     
     /**
