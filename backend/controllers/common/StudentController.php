@@ -1310,7 +1310,8 @@ class StudentController extends \backend\controllers\AdminController
                 }
             }
         }
-
+        \common\models\Transaction::UpdateOndemandFailedTransactions($model->id);
+        
          return \components\Helper::outputJsonResponse(['success' => 1]);
     }
     

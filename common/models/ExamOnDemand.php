@@ -10,7 +10,8 @@ use common\models\base\ExamOnDemand as BaseExamOnDemand;
  *
  * @author Pawan Kumar
  */
-class ExamOnDemand extends BaseExamOnDemand {
+class ExamOnDemand extends BaseExamOnDemand
+{
 
     public $totalStudent;
 
@@ -19,10 +20,11 @@ class ExamOnDemand extends BaseExamOnDemand {
     const TYPE_ONDEMAND_BOOK = 'ONDEMAND_BOOK';
     const BLOCK_DAYS = 15;
 
-    public static function primaryKey() {
+    public static function primaryKey()
+    {
         return ['exam_center_code', 'student_id', 'subject_code', 'confirm_date'];
     }
-    
+
     /**
      * @inheritdoc
      */
@@ -39,13 +41,15 @@ class ExamOnDemand extends BaseExamOnDemand {
         ];
     }
 
-    private static function findByParams($params = []) {
+    private static function findByParams($params = [])
+    {
         $modelAQ = self::find();
         $tableName = self::tableName();
 
         if (isset($params['selectCols']) && !empty($params['selectCols'])) {
             $modelAQ->select($params['selectCols']);
-        } else {
+        }
+        else {
             $modelAQ->select($tableName . '.*');
         }
 
@@ -63,7 +67,7 @@ class ExamOnDemand extends BaseExamOnDemand {
         if (isset($params['subjectCode'])) {
             $modelAQ->andWhere($tableName . '.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
         }
-        
+
         if (isset($params['blockCode'])) {
             $modelAQ->andWhere($tableName . '.block_code =:blockCode', [':blockCode' => $params['blockCode']]);
         }
@@ -115,7 +119,7 @@ class ExamOnDemand extends BaseExamOnDemand {
             if (isset($params['applicationStatus'])) {
                 $modelAQ->andWhere('student.application_status =:applicationStatus', [':applicationStatus' => $params['applicationStatus']]);
             }
-            
+
             if (isset($params['inApplicationStatus'])) {
                 $modelAQ->andWhere(['IN', 'student.application_status', $params['inApplicationStatus']]);
             }
@@ -154,7 +158,7 @@ class ExamOnDemand extends BaseExamOnDemand {
             if (isset($params['joinPreviousBoard'])) {
                 $modelAQ->{$params['joinPreviousBoard']}('board', 'board.code = student.previous_board');
             }
-            
+
             if (isset($params['existingLearner'])) {
                 $modelAQ->andWhere('student.existing_learner =:existingLearner', [':existingLearner' => $params['existingLearner']]);
             }
@@ -180,7 +184,7 @@ class ExamOnDemand extends BaseExamOnDemand {
         if (isset($params['confirmToDate'])) {
             $modelAQ->andWhere(['<=', $tableName . '.confirm_date', date('Y-m-d', strtotime($params['confirmToDate']))]);
         }
-        
+
         if (isset($params['proposedFromDate'])) {
             $modelAQ->andWhere(['>=', $tableName . '.proposed_date', date('Y-m-d', strtotime($params['proposedFromDate']))]);
         }
@@ -201,23 +205,28 @@ class ExamOnDemand extends BaseExamOnDemand {
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
-    public static function findByExamCenterCode($examCenterCode, $params = []) {
+    public static function findByExamCenterCode($examCenterCode, $params = [])
+    {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['examCenterCode' => $examCenterCode], $params));
     }
 
-    public static function findById($id, $params = []) {
+    public static function findById($id, $params = [])
+    {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
     }
 
-    public static function findByStudentId($studentId, $params = []) {
+    public static function findByStudentId($studentId, $params = [])
+    {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
     }
 
-    public static function findBySubjectCode($subjectCode, $params = []) {
+    public static function findBySubjectCode($subjectCode, $params = [])
+    {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['subjectCode' => $subjectCode], $params));
     }
 
-    public static function groupByMonthlyExamCalendar($dates) {
+    public static function groupByMonthlyExamCalendar($dates)
+    {
         $params = [
             'selectCols' => [
                 'exam_on_demand.*', 'subject.name', 'course.name AS courseName', 'course.code AS courseCode'
@@ -230,18 +239,19 @@ class ExamOnDemand extends BaseExamOnDemand {
         ];
         return self::findByParams($params);
     }
-    
+
     public static function checkTodayExam($examCenterCode, $params = [])
     {
         $today = date('Y-m-d');
         $queryParams = [
             'confirmDate' => $today
         ];
-        
+
         return self::findByExamCenterCode($examCenterCode, \yii\helpers\ArrayHelper::merge($params, $queryParams));
     }
 
-    public static function getStudentExamDates($centerCode) {
+    public static function getStudentExamDates($centerCode)
+    {
         $data = self::find()
                 ->select('exam_on_demand.*, subject.name')
                 ->leftJoin('subject', 'exam_on_demand.subject_code = subject.code')
@@ -259,15 +269,17 @@ class ExamOnDemand extends BaseExamOnDemand {
         return $list;
     }
 
-    public static function findByConfirmDate($date, $params = []) {
+    public static function findByConfirmDate($date, $params = [])
+    {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['confirmDate' => $date], $params));
     }
 
-    public static function findByKeys($params = []) {
+    public static function findByKeys($params = [])
+    {
         return self::findByParams($params);
     }
 
-    public static function getSelectedCenters($studentId, $params = []) 
+    public static function getSelectedCenters($studentId, $params = [])
     {
         $data = self::find()
                 ->select('exam_on_demand.*, subject.name as subjectName, exam_center.name, exam_center.address, exam_center.address1, exam_center.address2')
@@ -283,7 +295,7 @@ class ExamOnDemand extends BaseExamOnDemand {
         }
         return [];
     }
-    
+
     /**
      * Calculates exam center calendar seats after payment.
      * @param type $studentId
@@ -293,7 +305,7 @@ class ExamOnDemand extends BaseExamOnDemand {
     {
         $studentData = Student::findById($studentId);
         $streamCode = $studentData['stream_code'];
-        if($studentData['stream_code'] < Stream::STREAM_3CODE){
+        if ($studentData['stream_code'] < Stream::STREAM_3CODE) {
             $streamCode = $studentData['course_code'] == Course::SECONDARY ? Stream::STREAM_3CODE : Stream::STREAM_4CODE;
         }
         $studentModel = self::findByStudentId($studentId, [
@@ -311,7 +323,7 @@ class ExamOnDemand extends BaseExamOnDemand {
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
             if (!empty($examCenterCalendarModel)) {
-                if($examCenterCalendarModel->seats_available > $examCenterCalendarModel->seats_consume){
+                if ($examCenterCalendarModel->seats_available > $examCenterCalendarModel->seats_consume) {
                     $examCenterCalendarModel->seats_consume += 1;
                     if ($examCenterCalendarModel->save(TRUE, ['seats_consume'])) {
                         $student->confirm_date = $student->proposed_date;
@@ -319,41 +331,42 @@ class ExamOnDemand extends BaseExamOnDemand {
                         $student->block_code = \common\models\Block::getActiveBlock($streamCode);
                         $student->save(TRUE, ['confirm_date', 'academic_year_code', 'block_code']);
                     }
-                } 
+                }
             }
         }
 
         return TRUE;
     }
 
-    public static function confirmedExamDate($params = []) {
+    public static function confirmedExamDate($params = [])
+    {
 
         $transaction = \Yii::$app->db->beginTransaction();
         try {
             $studentData = Student::findById($params['studentId']);
             $streamCode = $studentData['stream_code'];
-            if($studentData['stream_code'] < Stream::STREAM_3CODE){
+            if ($studentData['stream_code'] < Stream::STREAM_3CODE) {
                 $streamCode = $studentData['course_code'] == Course::SECONDARY ? Stream::STREAM_3CODE : Stream::STREAM_4CODE;
             }
-            
+
             $studentModel = self::findByStudentId($params['studentId'], [
-                    'resultCount' => caching\ModelCache::RETURN_ONE,
-                    'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT,
-                    'confirmIsNull' => true,
-                    'subjectCode' => $params['subjectCode']
+                        'resultCount' => caching\ModelCache::RETURN_ONE,
+                        'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT,
+                        'confirmIsNull' => true,
+                        'subjectCode' => $params['subjectCode']
             ]);
-            
+
             if (empty($studentModel)) {
-                return ['status' => 0,'message' => 'Invalid Student!!'];
+                return ['status' => 0, 'message' => 'Invalid Student!!'];
             }
-            
+
             $examCenterCalendarModel = ExamCenterCalendar::findByExamCenterCode($params['examCenterCode'], [
                         'date' => $params['proposeDate'],
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
-            
+
             if (!empty($examCenterCalendarModel)) {
-                if($examCenterCalendarModel->seats_available > $examCenterCalendarModel->seats_consume){
+                if ($examCenterCalendarModel->seats_available > $examCenterCalendarModel->seats_consume) {
                     $examCenterCalendarModel->seats_consume += 1;
                     if ($examCenterCalendarModel->save(TRUE, ['seats_consume'])) {
                         $studentModel->confirm_date = $studentModel->proposed_date = $params['proposeDate'];
@@ -364,7 +377,7 @@ class ExamOnDemand extends BaseExamOnDemand {
                     }
                 }
                 else {
-                    return ['status' => 0,'message' => 'Seats not available!!'];
+                    return ['status' => 0, 'message' => 'Seats not available!!'];
                 }
             }
 
@@ -375,7 +388,8 @@ class ExamOnDemand extends BaseExamOnDemand {
                 'type' => self::TYPE_CONFIRMED,
                 'message' => 'subject saved !!'
             ];
-        } catch (\Exception $ex) {
+        }
+        catch (\Exception $ex) {
             $transaction->rollBack();
 
             return [
@@ -384,66 +398,68 @@ class ExamOnDemand extends BaseExamOnDemand {
             ];
         }
     }
-    
+
     /**
      * Validates On Demand Student Data before pay.
      * @param type $studentId
      * @throws \components\exceptions\AppException
      */
-    public static function checkStudentExamSubjects($studentId) 
+    public static function checkStudentExamSubjects($studentId)
     {
         $studentModel = Student::findById($studentId, [
-            'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
+                    'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
         ]);
-        
+
         $subjects = StudentSubject::findByStudentId($studentId, [
                     'resultCount' => caching\ModelCache::RETURN_ALL
         ]);
         if (empty($subjects)) {
             throw new \components\exceptions\AppException('No subjects found !!');
         }
-        
+
         $mainSubjectCodes = \yii\helpers\ArrayHelper::getColumn($subjects, 'subject_code');
         $examSubjects = ExamOnDemand::findByStudentId($studentId, [
                     'resultCount' => caching\ModelCache::RETURN_ALL
         ]);
-        
+
         if (empty($examSubjects)) {
             throw new \components\exceptions\AppException('No exam dates found !!');
         }
-        
+
         $examSubjectCodes = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
         $result = array_diff($mainSubjectCodes, $examSubjectCodes);
-        
-        if($studentModel->existing_learner === Student::IS_EXISTING_LEARNER_YES){
+
+        if ($studentModel->existing_learner === Student::IS_EXISTING_LEARNER_YES) {
             $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['existing.learner.exam.date']));
-        }else{
+        }
+        else {
             $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['nonexisting.learner.exam.date']));
         }
-        
+
         $formattedCurrentDatePlusSixDays = date('d-m-Y', strtotime($currentDatePlusDays));
         foreach ($examSubjects as $key => $examSubject) {
-            if($examSubject['proposed_date'] < $currentDatePlusDays){
+            if ($examSubject['proposed_date'] < $currentDatePlusDays) {
                 throw new \components\exceptions\AppException("Please change your exam dates. You can take dates after "
-                        . "{$formattedCurrentDatePlusSixDays}");
+                . "{$formattedCurrentDatePlusSixDays}");
             }
-            
+
             $examCenterCalendarModel = ExamCenterCalendar::findByExamCenterCode($examSubject['exam_center_code'], [
                         'date' => $examSubject['proposed_date']
             ]);
-            
-            if(empty($examCenterCalendarModel)){
+
+            if (empty($examCenterCalendarModel)) {
                 throw new \components\exceptions\AppException('Exam center calender not found', 404);
             }
-            
+
             $formattedProposedDate = date('d-m-Y', strtotime($examSubject['proposed_date']));
-            if($examCenterCalendarModel['seats_available'] <= $examCenterCalendarModel['seats_consume']){
+            if ($examCenterCalendarModel['seats_available'] <= $examCenterCalendarModel['seats_consume']) {
                 throw new \components\exceptions\AppException("Exam center seats has been filled on {$formattedProposedDate} Please change your exam dates", 404);
             }
         }
     }
 
-    public static function findByFromDateAndToDate($fromDate, $toDate, $params = []) {
+    public static function findByFromDateAndToDate($fromDate, $toDate, $params = [])
+    {
         $queryParams = [
             'gtEqFromDate' => $fromDate,
             'lsEqToDate' => $toDate,
@@ -451,7 +467,7 @@ class ExamOnDemand extends BaseExamOnDemand {
 
         return ExamOnDemand::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
     }
-    
+
     /**
      * Add record after Reappear Payment success
      * @param type $requestData
@@ -467,7 +483,7 @@ class ExamOnDemand extends BaseExamOnDemand {
             if (empty($studentModel)) {
                 throw new \components\exceptions\AppException("Oops! You trying to access student doesn't exist or deleted.");
             }
-            
+
             $studentSubjects = StudentSubject::getStudentSubject($studentId);
             // if existing subject add in studentSubject model
             if (!array_key_exists($params['subjectCode'], $studentSubjects)) {
@@ -492,14 +508,27 @@ class ExamOnDemand extends BaseExamOnDemand {
      * @throws \Exception
      * @throws \components\exceptions\AppException
      */
-    public function saveRecord($data) {
-        
+    public function saveRecord($data)
+    {
+
         try {
             $studentModel = Student::findById($data['studentId']);
             $streamCode = $studentModel['stream_code'];
-            if($studentModel['stream_code'] < Stream::STREAM_3CODE){
+            if ($studentModel['stream_code'] < Stream::STREAM_3CODE) {
                 $streamCode = $studentModel['course_code'] == Course::SECONDARY ? Stream::STREAM_3CODE : Stream::STREAM_4CODE;
             }
+            $examOnDemandExists = ExamOnDemand::find()
+                    ->where([
+                        'exam_center_code' => $data['examCenterCode'],
+                        'student_id' => $data['studentId'],
+                        'proposed_date' => $data['proposeDate'],
+                        'subject_code' => $data['subjectCode']
+                    ])
+                    ->exists();
+            if ($examOnDemandExists) {
+                return;
+            }
+
             $model = new ExamOnDemand;
             $model->exam_center_code = $data['examCenterCode'];
             $model->student_id = $data['studentId'];
@@ -507,7 +536,7 @@ class ExamOnDemand extends BaseExamOnDemand {
             $model->proposed_date = $data['proposeDate'];
             $model->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode($streamCode);
             $model->block_code = \common\models\Block::getActiveBlock($streamCode);
-            if(!$model->save()) {
+            if (!$model->save()) {
                 throw new \components\exceptions\AppException(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
             StudentSubject::updateOnExamFee($model->student_id, $model->subject_code);
@@ -517,73 +546,75 @@ class ExamOnDemand extends BaseExamOnDemand {
         }
         return TRUE;
     }
-    
-    
+
     public static function checkConfirmDate($studentId)
     {
         $examDateModels = self::findByStudentId($studentId, [
-            'resultCount' => caching\ModelCache::RETURN_ALL
+                    'resultCount' => caching\ModelCache::RETURN_ALL
         ]);
-        if(empty($examDateModels)){
+        if (empty($examDateModels)) {
             return false;
         }
-        foreach($examDateModels as $examDateModel){
-            if(!empty($examDateModel['confirm_date'])){
+        foreach ($examDateModels as $examDateModel) {
+            if (!empty($examDateModel['confirm_date'])) {
                 return true;
                 break;
             }
         }
         return false;
     }
-    
-    public static function checkEserviceChangeValidity($studentId){
+
+    public static function checkEserviceChangeValidity($studentId)
+    {
         $currentDate = date('Y-m-d');
         $examDateModels = self::findByStudentId($studentId, [
-            'resultCount' => caching\ModelCache::RETURN_ALL,
-            'confirmToDate' => $currentDate
+                    'resultCount' => caching\ModelCache::RETURN_ALL,
+                    'confirmToDate' => $currentDate
         ]);
-        if(empty($examDateModels)){
+        if (empty($examDateModels)) {
             return true;
         }
         return false;
     }
-    
-    public static function checkEserviceCorrectionValidity($studentId, $params){
+
+    public static function checkEserviceCorrectionValidity($studentId, $params)
+    {
         $activeBlock = Block::getActiveBlock($params['streamCode']);
         $currentAcademicYear = AcademicYear::getActiveAcademicYearCode($params['streamCode']);
         $blockDateModel = BlockDate::findByStreamCode($params['streamCode'], [
-            'blockCode' => $activeBlock,
-            'academicYearCode' => $currentAcademicYear,
-            'selectCols' => array( 'start_date', 'end_date')
+                    'blockCode' => $activeBlock,
+                    'academicYearCode' => $currentAcademicYear,
+                    'selectCols' => array('start_date', 'end_date')
         ]);
         $startDate = $blockDateModel['start_date'];
         $currentDate = date('Y-m-d');
         $examDateModels = self::findByStudentId($studentId, [
-            'resultCount' => caching\ModelCache::RETURN_ALL,
-            'confirmToDate' => $currentDate,
-            'confirmFromDate' => $startDate
+                    'resultCount' => caching\ModelCache::RETURN_ALL,
+                    'confirmToDate' => $currentDate,
+                    'confirmFromDate' => $startDate
         ]);
-        
-        if(empty($examDateModels)){
+
+        if (empty($examDateModels)) {
             return true;
         }
         return false;
     }
-    
+
     public static function IncreaseSeatAfterRejection($studentId, $params = [])
     {
         $models = self::findByStudentId($studentId, [
-            'resultCount' => caching\ModelCache::RETURN_ALL
+                    'resultCount' => caching\ModelCache::RETURN_ALL
         ]);
         foreach ($models as $key => $model) {
             $calenderModel = ExamCenterCalendar::findByExamCenterCode($model['exam_center_code'], [
-                'date' => $model['confirm_date'],
-                'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
+                        'date' => $model['confirm_date'],
+                        'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
-            if(!empty($calenderModel) && !empty($calenderModel->seats_consume)){
+            if (!empty($calenderModel) && !empty($calenderModel->seats_consume)) {
                 $calenderModel->seats_consume -= 1;
                 $calenderModel->save(true, ['seats_consume']);
             }
-        } 
+        }
     }
+
 }
