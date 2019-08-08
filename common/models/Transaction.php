@@ -788,12 +788,12 @@ class Transaction extends BaseTransaction
     public static function UpdateOndemandFailedTransactions($studentId, $params = [])
     {
         $transactions = \common\models\Transaction::find()
-                ->select(['transaction.id', 'transaction.student_id', 'transaction.requested_data'])
+                ->select(['transaction.id', 'transaction.student_id', 'transaction.requested_data', 'transaction.student_fees_id'])
                 ->innerJoin('student_fee', 'student_fee.id = transaction.student_fees_id')
-                ->where(['student_fee.status' => StudentFee::STATUS_PAID])
-                ->andWhere(['student_fee.student_id' => $studentId])
+                ->where(['transaction.status' => self::TYPE_STATUS_PAID])
+                ->andWhere(['transaction.student_id' => $studentId])
                 ->andWhere('student_fee.module = "ONDEMAND_BOOK" OR student_fee.module = "RE_APPEAR"')
-                ->andWhere(['student_fee.academic_year_code' => AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE)])
+                ->andWhere(['student_fee.academic_year_code' => AcademicYear::getActiveAcademicYearCode(Stream::STREAM_3CODE)])
                 ->asArray()
                 ->all();
         
@@ -832,6 +832,13 @@ class Transaction extends BaseTransaction
                     ->exists();
             if ($examOnDemandExists) {
                 continue;
+            }
+            $studentFeeModel = StudentFee::findById($transaction['student_fees_id'], [
+                'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            if(!empty($studentFeeModel) && $studentFeeModel->status != StudentFee::STATUS_PAID){
+                $studentFeeModel->status = StudentFee::STATUS_PAID;
+                $studentFeeModel->save(true, ['status']);
             }
             \common\models\ExamOnDemand::addReappearRecord($transaction['student_id'], $odeData);
         }
