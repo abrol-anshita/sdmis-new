@@ -48,12 +48,13 @@ class Block extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['code', 'guid', 'created_by', 'modified_by'], 'required'],
+            [['code', 'guid', 'stream_code', 'name', 'reference_code'], 'required'],
             [['code', 'stream_code', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
-            [['guid'], 'string', 'max' => 40],
+            [['guid'], 'string', 'max' => 36],
             [['name'], 'string', 'max' => 30],
             [['reference_code'], 'string', 'max' => 1],
             [['guid'], 'unique'],
+            [['code', 'stream_code'], 'unique', 'targetAttribute' => ['code', 'stream_code']],
             [['code'], 'unique'],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
@@ -110,7 +111,7 @@ class Block extends \yii\db\ActiveRecord
      */
     public function getBlockDates()
     {
-        return $this->hasMany(BlockDate::className(), ['block_code' => 'code']);
+        return $this->hasMany(BlockDate::className(), ['block_code' => 'code', 'stream_code' => 'stream_code']);
     }
 
     /**
