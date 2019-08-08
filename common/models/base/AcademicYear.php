@@ -31,6 +31,7 @@ use Yii;
  * @property Result[] $results
  * @property Student[] $students
  * @property StudentExamSubject[] $studentExamSubjects
+ * @property StudentFee[] $studentFees
  * @property StudentRecheckSubject[] $studentRecheckSubjects
  * @property StudentWriter[] $studentWriters
  * @property StudyCenterSeat[] $studyCenterSeats
@@ -51,10 +52,10 @@ class AcademicYear extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['code', 'guid', 'name', 'from_date', 'to_date', 'created_by', 'modified_by'], 'required'],
+            [['code', 'guid', 'name', 'from_date', 'to_date'], 'required'],
             [['code', 'is_allow_filter', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['from_date', 'to_date'], 'safe'],
-            [['guid'], 'string', 'max' => 40],
+            [['guid'], 'string', 'max' => 36],
             [['name'], 'string', 'max' => 10],
             [['guid'], 'unique'],
             [['name'], 'unique'],
@@ -171,6 +172,14 @@ class AcademicYear extends \yii\db\ActiveRecord
     public function getStudentExamSubjects()
     {
         return $this->hasMany(StudentExamSubject::className(), ['academic_year_code' => 'code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentFees()
+    {
+        return $this->hasMany(StudentFee::className(), ['academic_year_code' => 'code']);
     }
 
     /**
