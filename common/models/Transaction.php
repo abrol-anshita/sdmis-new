@@ -784,4 +784,57 @@ class Transaction extends BaseTransaction
         }
         
     }
+    
+    public static function UpdateOndemandFailedTransactions($studentId, $params = [])
+    {
+        $transactions = \common\models\Transaction::find()
+                ->select(['transaction.id', 'transaction.student_id', 'transaction.requested_data'])
+                ->innerJoin('student_fee', 'student_fee.id = transaction.student_fees_id')
+                ->where(['student_fee.status' => StudentFee::STATUS_PAID])
+                ->andWhere(['student_fee.student_id' => $studentId])
+                ->andWhere('student_fee.module = "ONDEMAND_BOOK" OR student_fee.module = "RE_APPEAR"')
+                ->andWhere(['student_fee.academic_year_code' => AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE)])
+                ->asArray()
+                ->all();
+        
+        foreach ($transactions as $transaction) {
+            $odeData = [];
+            if (!empty($transaction['requested_data'])) {
+                $requestedData = \yii\helpers\Json::decode($transaction['requested_data']);
+                $odeData = !empty($requestedData['onDemandData']) ? $requestedData['onDemandData'] : [];
+                if (empty($odeData)) {
+                    continue;
+                }
+            }
+            else {
+                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transaction['id']);
+                if (empty($transactionDetails)) {
+                    continue;
+                }
+                $requestedData = \yii\helpers\Json::decode($transactionDetails['request_data']);
+                $odeData = !empty($requestedData['onDemandData']) ? $requestedData['onDemandData'] : [];
+                $odeData = $requestedData['onDemandData'];
+                if (empty($odeData)) {
+                    continue;
+                }
+            }
+            if ($odeData['proposeDate'] < date('Y-m-d')) {
+                continue;
+            }
+            
+            $examOnDemandExists = \common\models\ExamOnDemand::find()
+                    ->where([
+                        'exam_center_code' => $odeData['examCenterCode'],
+                        'student_id' => $odeData['studentId'],
+                        'proposed_date' => $odeData['proposeDate'],
+                        'subject_code' => $odeData['subjectCode']
+                    ])
+                    ->exists();
+            if ($examOnDemandExists) {
+                continue;
+            }
+            \common\models\ExamOnDemand::addReappearRecord($transaction['student_id'], $odeData);
+        }
+
+    }
 }
