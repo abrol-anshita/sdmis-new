@@ -208,6 +208,11 @@ class Transaction extends BaseTransaction
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['type' => $type], $params));
     }
+    
+    public static function findByIsProcessed($isProcessed, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['isProcessed' => $isProcessed], $params));
+    }
 
     public function createTransactionId()
     {

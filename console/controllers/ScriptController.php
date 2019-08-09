@@ -10,6 +10,7 @@ namespace console\controllers;
 
 use Yii;
 use common\models\Student;
+use common\models\Transaction;
 
 /**
  * Description of ScriptController
@@ -26,7 +27,7 @@ class ScriptController extends \yii\console\Controller
                         ->where(['pay_status' => 1, 'existing_learner' => 0])
                         ->andWhere('reference_no IS NULL')
                         ->andWhere('regional_code is NOT NULL')
-                        ->andWhere('regional_code = 114')
+                        ->andWhere('regional_code = 107')
 //                ->andWhere(['>', 'id', 436482])
 //                ->orderBy(['stream_code' => SORT_ASC])
                         ->asArray()->all();
@@ -271,7 +272,7 @@ class ScriptController extends \yii\console\Controller
 
     public function actionUpdateTransaction()
     {
-        $transactions = \common\models\Transaction::find()
+        $transactions = Transaction::find()
                 ->innerJoin('student_fee', 'student_fee.id = transaction.student_fees_id')
                 ->where(['student_fee.module' => 'EXAM_FEE'])
                 ->andWhere(['transaction.status' => 'FAILED'])
@@ -290,13 +291,13 @@ class ScriptController extends \yii\console\Controller
 
     public function actionCheckScheduler()
     {
-        $transactionObj = new \common\models\Transaction;
+        $transactionObj = new Transaction;
         $transactionObj->processPayuScheduler(2217863, 'HDFC');
     }
 
     public function actionUpdateOde()
     {
-        $transactions = \common\models\Transaction::find()
+        $transactions = Transaction::find()
                 ->select(['transaction.id', 'transaction.student_id', 'transaction.requested_data'])
                 ->innerJoin('student_fee', 'student_fee.id = transaction.student_fees_id')
                 ->where(['student_fee.status' => 1])
@@ -351,6 +352,12 @@ class ScriptController extends \yii\console\Controller
             \common\models\ExamOnDemand::addReappearRecord($transaction['student_id'], $odeData);
             echo "Ode Exam Updated for: " . $transaction['student_id']. ", ". $odeData['subjectCode'].", ". $odeData['proposeDate'] . "\n";
         }
+    }
+    
+    public function actionUpdateUnprocessedTransactions()
+    {
+        $transactions = Transaction::findByIsProcessed(Transaction::IS_READY_TO_PROCESS);
+        
     }
 
 }
