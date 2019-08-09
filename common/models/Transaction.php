@@ -520,7 +520,8 @@ class Transaction extends BaseTransaction
         
         // empty payu response
         if (empty($payuObj->response)) {
-            Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id IN(' . implode(',', $transactionIds) . ')');
+            Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id =:id', [':id' => $transactionIds]);
+           // Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id IN(' . implode(',', $transactionIds) . ')');
             throw new \components\exceptions\AppException('No Response Captured from payu');
         }
 
@@ -532,28 +533,29 @@ class Transaction extends BaseTransaction
                 if ($model === NULL) {
                     continue;
                 }
+                
+                $updateAttr = [
+                    'gateway_id' => $response['mihpayid'],
+                    'response_amount' => $response['amt'],
+                    'status' => self::TYPE_STATUS_PAID,
+                    'response' => \yii\helpers\Json::encode($response),
+                    'is_processed' => self::IS_PROCESSED,
+                    'is_consumed' => self::IS_CONSUMED_YES
+                ];
+                
+                Transaction::updateAll($updateAttr, 'id=:id', [':id' => $model['id']]);
+
+                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($model['id'], [
+                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                ]);
+
+                if (!empty($transactionDetails)) {
+                    $transactionDetails->response_data = \yii\helpers\Json::encode($response);
+                    $transactionDetails->save(true, ['response_data']);
+                }
 
                 try {
-
-                    $updateAttr = [
-                        'gateway_id' => $response['mihpayid'],
-                        'response_amount' => $response['amt'],
-                        'status' => self::TYPE_STATUS_PAID,
-                        'response' => \yii\helpers\Json::encode($response),
-                        'is_processed' => self::IS_PROCESSED,
-                        'is_consumed' => self::IS_CONSUMED_YES
-                    ];
-
-                    Transaction::updateAll($updateAttr, 'id=:id', [':id' => $model['id']]);
-                    
-                    $transactionDetails = \common\models\TransactionDetail::findByTransactionId($model['id'], [
-                                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
-                    ]);
-
-                    if ($transactionDetails !== null) {
-                        $transactionDetails->response_data = \yii\helpers\Json::encode($response);
-                        $transactionDetails->save(true, ['response_data']);
-                    }
+                     
                     self::processAfterTransaction($model['student_id'], $model['id']);
                 }
                 catch (\Exception $ex) {
