@@ -789,7 +789,7 @@ class Transaction extends BaseTransaction
                     $transactionDetailModel = TransactionDetail::findByTransactionId($transactionId);
                     if(!empty($transactionDetailModel)){
                         $transactionData = \yii\helpers\Json::decode($transactionDetailModel['request_data'], TRUE);
-                        $odeData = $transactionData['onDemandData'];
+                        $odeData = !empty($transactionData['onDemandData']) ? $transactionData['onDemandData'] : [];
                     }
                 }
                 if(!empty($odeData)){
