@@ -310,13 +310,11 @@ class ScriptController extends \yii\console\Controller
             $odeData = [];
             if (!empty($transaction['requested_data'])) {
                 $requestedData = \yii\helpers\Json::decode($transaction['requested_data']);
-//                var_dump($requestedData['onDemandData']);die;
                 $odeData = !empty($requestedData['onDemandData']) ? $requestedData['onDemandData'] : [];
                 if (empty($odeData)) {
                     echo "No Ode Data Found: " . $transaction['student_id'] . "\n";
                     continue;
                 }
-//                var_dump($odeData);die;
             }
             else {
                 $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transaction['id']);
@@ -324,7 +322,6 @@ class ScriptController extends \yii\console\Controller
                     echo "No Transaction detail Data Found: " . $transaction['student_id'] . "\n";
                 }
                 $requestedData = \yii\helpers\Json::decode($transactionDetails['request_data']);
-//                var_dump($requestedData['onDemandData']);die;
                 $odeData = !empty($requestedData['onDemandData']) ? $requestedData['onDemandData'] : [];
                 $odeData = $requestedData['onDemandData'];
                 if (empty($odeData)) {
@@ -332,7 +329,6 @@ class ScriptController extends \yii\console\Controller
                     continue;
                 }
             }
-//            var_dump($odeData['proposeDate'] < date('Y-m-d'), $odeData['proposeDate'], date('Y-m-d'));die;
             if ($odeData['proposeDate'] < date('Y-m-d')) {
                 continue;
             }
@@ -344,20 +340,41 @@ class ScriptController extends \yii\console\Controller
                         'subject_code' => $odeData['subjectCode']
                     ])
                     ->exists();
-//            var_dump($examOnDemandExists);die;
             if ($examOnDemandExists) {
                 continue;
             }
-//            var_dump($odeData);die;
             \common\models\ExamOnDemand::addReappearRecord($transaction['student_id'], $odeData);
-            echo "Ode Exam Updated for: " . $transaction['student_id']. ", ". $odeData['subjectCode'].", ". $odeData['proposeDate'] . "\n";
+            echo "Ode Exam Updated for: " . $transaction['student_id'] . ", " . $odeData['subjectCode'] . ", " . $odeData['proposeDate'] . "\n";
         }
     }
-    
+
     public function actionUpdateUnprocessedTransactions()
     {
-        $transactions = Transaction::findByIsProcessed(Transaction::IS_READY_TO_PROCESS);
-        
+        $transactionModels = Transaction::findByIsProcessed(Transaction::IS_PROCESSED_RECHECK, [
+                    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        if (empty($transactionModels)) {
+            echo 'No Unprocessed Transactions found';
+            return;
+        }
+        $count = 0;
+        try {
+            $transaction = Yii::$app->db->beginTransaction();
+            foreach ($transactionModels as $key => $transactionModel) {
+                $transactionModel->is_processed = Transaction::IS_PROCESSED;
+                if ($transactionModel->save(true, ['is_processed'])) {
+                    Transaction::processAfterTransaction($transactionModel->student_id, $transactionModel->id);
+                }
+                $count += 1;
+            }
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+        echo $count . ' Transactions Processed';
     }
 
 }

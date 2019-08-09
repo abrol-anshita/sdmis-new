@@ -1508,16 +1508,43 @@ class RegistrationController extends AppController
                     'subjectCode' => $postData['subjectCode'],
                     'confirmDateIsNotNull' => true
         ]);
-
+        
         if(!empty($examOnDemandModels)){
             foreach ($examOnDemandModels as $key => $examOnDemandModel) {
-                $days = \components\Helper::getDaysBetweenTwoDates($examOnDemandModel['confirm_date'], $proposeDate);
-                if(!empty($days) && $days <= \common\models\ExamOnDemand::BLOCK_DAYS){
-                    return [
-                        'status' => 0,
-                        'message' => 'You can\'t select this subject, as you have already gave exam for this subject in present ODE block.'
-                    ];
+                $confirmMonthYear = substr($examOnDemandModel['confirm_date'], 0, 7);
+                $proposedMonthYear = substr($proposeDate, 0, 7);
+                if($proposedMonthYear == $confirmMonthYear){
+                    $lastDate = date("Y-m-t", strtotime($examOnDemandModel['confirm_date']));
+                    $lastDay = substr($lastDate, -2);
+                    $confirmDay = substr($examOnDemandModel['confirm_date'], -2);
+                    $proposeDay = substr($proposeDate, -2);
+                    if($proposeDay < $confirmDay){
+                        return [
+                            'status' => 0,
+                            'message' => 'You can\'t select back date for this subject.'
+                        ];
+                    }
+                    if($confirmDay <= \common\models\ExamOnDemand::BLOCK_DAYS && $proposeDay <= \common\models\ExamOnDemand::BLOCK_DAYS){
+                        return [
+                            'status' => 0,
+                            'message' => 'You can\'t select this subject, as you have already gave exam for this subject in present ODE block.'
+                        ];
+                    }
+                    
+                    if($confirmDay > \common\models\ExamOnDemand::BLOCK_DAYS && $proposeDay > \common\models\ExamOnDemand::BLOCK_DAYS){
+                        return [
+                            'status' => 0,
+                            'message' => 'You can\'t select this subject, as you have already gave exam for this subject in present ODE block.'
+                        ];
+                    }
                 }
+//                $days = \components\Helper::getDaysBetweenTwoDates($examOnDemandModel['confirm_date'], $proposeDate);
+//                if(!empty($days) && $days <= \common\models\ExamOnDemand::BLOCK_DAYS){
+//                    return [
+//                        'status' => 0,
+//                        'message' => 'You can\'t select this subject, as you have already gave exam for this subject in present ODE block.'
+//                    ];
+//                }
             }
         }
         
