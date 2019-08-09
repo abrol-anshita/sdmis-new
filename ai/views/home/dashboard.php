@@ -1,6 +1,7 @@
 <?php
 
 use yii\helpers\Url;
+use \ai\models\form\RegistrationForm;
 
 $applicationStatus = \common\models\CenterRegistrationActivity::getApplicationStatusByRegistrationId(Yii::$app->user->identity->id);
 /* 
@@ -9,6 +10,15 @@ $applicationStatus = \common\models\CenterRegistrationActivity::getApplicationSt
  * and open the template in the editor.
  */
 $this->title = "Dashboard";
+
+$url = '/registration/review';
+$formStep = $model->form_step;
+$formStep = ($formStep == RegistrationForm::FORM_STEP_6 || $formStep > RegistrationForm::FORM_STEP_6) ? RegistrationForm::FORM_STEP_6 : $formStep+1;
+$action = \ai\models\form\RegistrationForm::getFormStepsArr(($formStep));
+if(!empty($action)) {
+    $url = '/registration/'.$action;
+}
+
 ?>
 <div class="student-dashboard">
     <div class="container">
@@ -32,7 +42,7 @@ $this->title = "Dashboard";
                                                 <li>Status : <?= \common\models\CenterRegistrationActivity::getApplicationStatusName($applicationStatus) ?> </li>
                                             </ul>
                                             
-                                            <a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/registration/review']) ?>"><span class="fa fa-eye"></span>Review Form</a>
+                                            <a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute([$url]) ?>"><span class="fa fa-eye"></span>Review Form</a>
                                         </div>
                                     </div>
                                     <div class="counters__wrapper__main--tile clr2"> 

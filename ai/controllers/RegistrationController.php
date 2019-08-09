@@ -230,9 +230,9 @@ class RegistrationController extends AppController
             unset($post['RegistrationForm']['email_verified']);
             unset($post['RegistrationForm']['mobile_verified']);
 
-            $model->load($post);
+            $model->form_step = ($model->form_step < RegistrationForm::FORM_STEP_6) ? RegistrationForm::FORM_STEP_6 : $model->form_step;
             if ($model->load($post) && $model->validate() && $model->save()) {
-                $this->setSuccessMessage('Center other details saved successfully!');
+                $this->setSuccessMessage('Center registration saved successfully!');
                 return $this->redirect(['payment']);
             }
             $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));

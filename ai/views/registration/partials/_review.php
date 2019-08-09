@@ -757,7 +757,7 @@ $form = ActiveForm::begin([
                     </div>
                 </div>
             </div>
-            <?php if (empty($disableClassP1)): ?>
+            <?php if (empty($disableClassP1) && $model->form_step != \ai\models\form\RegistrationForm::FORM_STEP_6): ?>
                 <div class="row">
                     <div class="col-12">
                         <div class="form-group">
@@ -777,7 +777,9 @@ $form = ActiveForm::begin([
                 <div class="col-12">
                     <div class="is__button__container is__button__container--right">
                         <button type="button" id="state-reset" class="button button--right-res-full button--small button--radius blue" name="button">Reset</button>
-                        <?php if (empty($disableClassP1) && !empty($disableClass)): ?>
+                        <?php if (empty($disableClassP1) && $model->form_step == \ai\models\form\RegistrationForm::FORM_STEP_6): ?>
+                            <a href="<?= yii\helpers\Url::toRoute(['registration/payment']) ?>" class="button button--right-res-full button--small button--radius blue">Payment</a>
+                        <?php elseif (empty($disableClassP1) && !empty($disableClass)): ?>
                             <?= Html::submitButton('Submit', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'submitButton']) ?>
                         <?php else: ?>
                             <?= Html::submitButton('Submit', ['class' => 'button button--right-res-full button--small button--radius blue d-none', 'id' => 'submitButton']) ?>

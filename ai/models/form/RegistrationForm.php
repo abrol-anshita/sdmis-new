@@ -102,7 +102,7 @@ class RegistrationForm extends \yii\base\Model
     const FORM_STEP_3 = 3;
     const FORM_STEP_4 = 4;
     const FORM_STEP_5 = 5;
-    const FORM_STEP_6 = 6;    
+    const FORM_STEP_6 = 6;
     
     const SCENARIO_BASIC_DETAILS = 'basic-details';
     const SCENARIO_OTHER_DETAILS = 'other-details';
@@ -124,7 +124,7 @@ class RegistrationForm extends \yii\base\Model
             self::FORM_STEP_3 => self::SCENARIO_SOCIETY_DETAILS,
             self::FORM_STEP_4 => self::SCENARIO_BANK_DETAILS,
             self::FORM_STEP_5 => self::SCENARIO_UPLOAD_DOCUMENT,
-            self::FORM_STEP_6 => self::SCENARIO_UPLOAD_REVIEW,
+            self::FORM_STEP_6 => self::SCENARIO_REVIEW,
             
         ];
         if (!empty($key)) {
@@ -391,7 +391,7 @@ class RegistrationForm extends \yii\base\Model
         $this->affiliation_type = $centerModel['affiliation_type'];
         $this->affiliation_period = $centerModel['affiliation_period'];
         $this->certificate_enclosed = $centerModel['certificate_enclosed'];
-        $this->pay_status = $this->decrypt($centerModel['pay_status']);
+        $this->pay_status = $centerModel['pay_status'];
         $this->form_step = $centerModel['form_step'];
         
         // bank detail

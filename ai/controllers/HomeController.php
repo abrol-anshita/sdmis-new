@@ -89,8 +89,11 @@ class HomeController extends \yii\web\Controller
         if (Yii::$app->user->isGuest) {
             return $this->goHome();
         }
-
-        return $this->render('dashboard');
+        
+        $model = \common\models\CenterRegistration::findById($this->centerRegistrationId, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
+        return $this->render('dashboard', [
+            'model' => $model
+        ]);
     }
 
     public function actionNewHome()
