@@ -29,6 +29,7 @@ class Transaction extends BaseTransaction
     const IS_PROCESSED = 1;
     const IS_READY_TO_PROCESS = 2;
     const IS_PROCESSED_FAILED = -1;
+    const IS_PROCESSED_RECHECK = 3;
     
     const PAYMENT_TYPE_UBI = 'UBI';
     const PAYMENT_TYPE_IDBI = 'IDBI';
@@ -169,6 +170,10 @@ class Transaction extends BaseTransaction
         
         if (isset($params['isProcessed'])) {
             $modelAQ->andWhere($tableName . '.is_processed =:isProcessed', [':isProcessed' => $params['isProcessed']]);
+        }
+        
+        if (isset($params['notRecheckProcessed'])) {
+            $modelAQ->andWhere($tableName . '.is_processed !=:notRecheckProcessed', [':notRecheckProcessed' => $params['notRecheckProcessed']]);
         }
 
         if (isset($params['isConsumed'])) {
@@ -428,6 +433,7 @@ class Transaction extends BaseTransaction
             $params = [
                 'selectCols' => 'transaction.id',
                 'isProcessed' => self::IS_NOT_PROCESS,
+                'notRecheckProcessed' => self::IS_PROCESSED_RECHECK,
                 'inPayStatus' => [
                     self::TYPE_STATUS_FOR_CREATED,
                     self::TYPE_STATUS_PENDING,
@@ -560,7 +566,7 @@ class Transaction extends BaseTransaction
                 }
                 catch (\Exception $ex) {
                     \Yii::error('SQS Transaction Error - ' . $model['id'] . ':' . $ex->getMessage());
-                    $this->updateFailedTransaction($model['id'], $ex->getMessage());
+                    $this->updateFailedTransaction($model['id'],  $ex->getMessage());
                     continue;
                 }
             }
@@ -582,9 +588,20 @@ class Transaction extends BaseTransaction
 
     public function updateFailedTransaction($id, $message = NULL)
     {
-       Transaction::updateAll(['status' =>  self::TYPE_STATUS_FAILED, 'is_processed' => self::IS_PROCESSED_FAILED, 'failed_msg' => $message], 'id=:id', [':id' => $id]);  
+        $model = Transaction::findById($id);
+
+        $updateAttr = [
+            'is_processed' => self::IS_PROCESSED_FAILED,
+            'failed_msg' => $message
+        ];
+
+        if ($model['status'] == self::TYPE_STATUS_PAID) {
+            $updateAttr['is_processed'] = self::IS_PROCESSED_RECHECK;
+        }
+
+        Transaction::updateAll($updateAttr, 'id=:id', [':id' => $id]);
     }
-    
+
     public static function updateStudentFee($studentId, $studentFeeId, $transactionId)
     {
         $studentFeeModel = StudentFee::findById($studentFeeId, [
