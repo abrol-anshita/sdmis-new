@@ -14,6 +14,7 @@ class MessageTemplate extends BaseMessageTemplate
 
     const SERVICE_OTP = 'OTP';
     const SERVICE_LOGIN_DETAIL = 'LOGIN';
+    const SERVICE_AI_LOGIN_DETAIL = 'AI_LOGIN';
     const SERVICE_RESET_PASSWORD = 'RESET_PASSWORD';
     const SERVICE_REGISTRATION_REJECT = 'REJECTED';
     const SERVICE_DOCUMENT_REQUIRED = 'DOC_REQUIRED';
@@ -64,6 +65,7 @@ class MessageTemplate extends BaseMessageTemplate
         $services = [
             self::SERVICE_OTP => 'Otp',
             self::SERVICE_LOGIN_DETAIL => 'Login',
+            self::SERVICE_AI_LOGIN_DETAIL => 'Accreditation Login',
             self::SERVICE_RESET_PASSWORD => 'Reset Password',
             self::SERVICE_PAYMENT_SUCCESS => 'Payment',
             self::SERVICE_ENROLLMENT_GENERATION => 'Enrollment',

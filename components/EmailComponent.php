@@ -761,7 +761,7 @@ class EmailComponent extends \yii\base\Component
         }
         
         $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
-                    'service' => \common\models\MessageTemplate::SERVICE_LOGIN_DETAIL
+                    'service' => \common\models\MessageTemplate::SERVICE_AI_LOGIN_DETAIL
         ]);
         
         if ($templateModel === FALSE) {
@@ -781,6 +781,7 @@ class EmailComponent extends \yii\base\Component
             'fromEmail' => 'admin@nios.ac.in',
             'toName' => $centerRegistrationModel->principal_name,
             'toEmail' => $centerRegistrationModel->email,
+            'bccEmail' => (isset($templateModel['bcc_email']) && !empty($templateModel['bcc_email'])) ? $templateModel['bcc_email'] : 'sap.nios@gmail.com',
             'template' => !empty($templateModel['template']) ? Yii::$app->template->GenerateTemplate($templateParams) : Yii::$app->template->LoginDetailsMail($centerRegistrationModel->principal_name, $centerRegistrationModel->email, $centerRegistrationModel->mobile_no),
             'subject' => 'Login Details'
         ];

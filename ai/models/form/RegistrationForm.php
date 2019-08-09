@@ -59,6 +59,7 @@ class RegistrationForm extends \yii\base\Model
     public $tgt_tch;
     public $lat;
     public $lng;
+    public $form_step;
     
     
     //Details of Laboratories
@@ -96,14 +97,54 @@ class RegistrationForm extends \yii\base\Model
     // payment field
     public $pay_status;
     
+    const FORM_STEP_1 = 1;
+    const FORM_STEP_2 = 2;
+    const FORM_STEP_3 = 3;
+    const FORM_STEP_4 = 4;
+    const FORM_STEP_5 = 5;
+    const FORM_STEP_6 = 6;
+    
+    const SCENARIO_BASIC_DETAILS = 'basic-details';
+    const SCENARIO_OTHER_DETAILS = 'other-details';
+    const SCENARIO_SOCIETY_DETAILS = 'society-details';
+    const SCENARIO_BANK_DETAILS = 'bank-details';
+    const SCENARIO_UPLOAD_DOCUMENT = 'upload-document';
+    const SCENARIO_REVIEW = 'review';
+    
+    /**
+     * form-steps
+     * @param type $key
+     * @return type
+     */
+    public static function getFormStepsArr($key = null)
+    {
+        $list = [
+            self::FORM_STEP_1 => self::SCENARIO_BASIC_DETAILS,
+            self::FORM_STEP_2 => self::SCENARIO_OTHER_DETAILS,
+            self::FORM_STEP_3 => self::SCENARIO_SOCIETY_DETAILS,
+            self::FORM_STEP_4 => self::SCENARIO_BANK_DETAILS,
+            self::FORM_STEP_5 => self::SCENARIO_UPLOAD_DOCUMENT,
+            self::FORM_STEP_6 => self::SCENARIO_REVIEW,
+            
+        ];
+        if (!empty($key)) {
+            return $list[$key];
+        }
+        return $list;
+    }
+    
+    
     /**
      * {@inheritdoc}
      */
     public function rules()
     {
         return [
-            [['center_type','mobile_no','email','category','special_category','school_level','medium','gender', 'is_science','name','address1','country_code','state_code','district_code','pincode','std_code','phone_no','principal_name','viceprincipal_name','coordinator_name','classroom','computers','hall','is_library','pgt_tch','tgt_tch','composite_lab','physics_lab','chemistry_lab','biology_lab','math_lab','home_science_lab','computer_lab','management_name','management_address','registration_year','registration_no','registration_period','affiliation_no','affiliation_year','affiliation_level','affiliation_type','bank_account_holder_name','bank_name','bank_account_number','ifsc_code', 'lat', 'lng'], 'required'],
-            [['id', 'category', 'country_code', 'state_code', 'district_code', 'phone_no', 'std_code', 'mobile_no', 'is_science', 'gender', 'special_category', 'command_id', 'school_level', 'pgt_tch', 'tgt_tch', 'sec_boys', 'srsec_boys', 'sec_girls', 'srsec_girls', 'classroom', 'hall', 'computers', 'is_library', 'library_book', 'registration_year', 'registration_period', 'affiliation_board_code', 'affiliation_year', 'affiliation_level', 'affiliation_type', 'affiliation_period', 'email_verified', 'mobile_verified', 'pay_status'], 'integer'],
+            [['center_type','mobile_no','email','category','special_category','school_level','medium','gender', 'is_science','name','address1','country_code','state_code','district_code','pincode','std_code','phone_no','principal_name','viceprincipal_name','coordinator_name'], 'required', 'on' => self::SCENARIO_BASIC_DETAILS],
+            [['classroom','computers','hall','is_library','pgt_tch','tgt_tch','composite_lab','physics_lab','chemistry_lab','biology_lab','math_lab','home_science_lab','computer_lab'], 'required', 'on' => self::SCENARIO_OTHER_DETAILS],
+            [['management_name','management_address','registration_year','registration_no','registration_period','affiliation_no','affiliation_year','affiliation_level','affiliation_type'], 'required', 'on' => self::SCENARIO_SOCIETY_DETAILS],
+            [['bank_account_holder_name','bank_name','bank_account_number','ifsc_code'], 'required', 'on' => self::SCENARIO_BANK_DETAILS],
+            [['id', 'category', 'country_code', 'state_code', 'district_code', 'phone_no', 'std_code', 'mobile_no', 'is_science', 'gender', 'special_category', 'command_id', 'school_level', 'pgt_tch', 'tgt_tch', 'sec_boys', 'srsec_boys', 'sec_girls', 'srsec_girls', 'classroom', 'hall', 'computers', 'is_library', 'library_book', 'registration_year', 'registration_period', 'affiliation_board_code', 'affiliation_year', 'affiliation_level', 'affiliation_type', 'affiliation_period', 'email_verified', 'mobile_verified', 'pay_status', 'form_step'], 'integer'],
             [['email'], 'email'],
             [['email'], 'string', 'max' => 50],
             [['guid'], 'string', 'max' => 40],
@@ -112,19 +153,29 @@ class RegistrationForm extends \yii\base\Model
                     return $model->special_category == CenterRegistration::TYPE_IS_NEPIA;
                 }, 'whenClient' => "function (attribute, value) {
                 return $('#registrationform-special_category').val() == '2';
-                }"
-            ],  
+                }",
+                'on' => self::SCENARIO_BASIC_DETAILS
+            ],
+            ['library_book', 'required', 'when' => function ($model) {
+                    return $model->is_library == 1;
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-is_library').val() == '1';
+                }",
+                'on' => self::SCENARIO_OTHER_DETAILS
+            ],
             ['affiliation_period', 'required', 'when' => function ($model) {
                     return $model->affiliation_type == CenterRegistration::AFFILIATION_TYPE_SENIOR_Temporary;
                 }, 'whenClient' => "function (attribute, value) {
                 return $('#registrationform-affiliation_type').val() == '2';
-                }"
+                }",
+                'on' => self::SCENARIO_SOCIETY_DETAILS
             ],
             ['other_board_name', 'required', 'when' => function ($model) {
                     return $model->affiliation_board_code == NULL;
                 }, 'whenClient' => "function (attribute, value) {
                 return $('#registrationform-affiliation_board_code').val() == '';
-                }"
+                }",
+                'on' => self::SCENARIO_SOCIETY_DETAILS
             ],
             [['center_type'], 'string'],
             [['api_auth_token', 'password_hash', 'password_reset_token', 'address1', 'address2', 'address3', 'management_address', 'bank_account_holder_name', 'bank_name', 'bank_account_number', 'ifsc_code'], 'string', 'max' => 255],
@@ -340,7 +391,8 @@ class RegistrationForm extends \yii\base\Model
         $this->affiliation_type = $centerModel['affiliation_type'];
         $this->affiliation_period = $centerModel['affiliation_period'];
         $this->certificate_enclosed = $centerModel['certificate_enclosed'];
-        $this->pay_status = $this->decrypt($centerModel['pay_status']);
+        $this->pay_status = $centerModel['pay_status'];
+        $this->form_step = $centerModel['form_step'];
         
         // bank detail
         $this->bank_account_holder_name = $this->decrypt($centerModel['bank_account_holder_name']);

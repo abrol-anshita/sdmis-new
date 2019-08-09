@@ -6,6 +6,7 @@ use Yii;
 use yii\bootstrap\ActiveForm;
 use common\models\CenterRegistration;
 use common\models\caching\ModelCache;
+use ai\models\form\RegistrationForm;
 
 /**
  * Description of HomeController
@@ -14,9 +15,10 @@ use common\models\caching\ModelCache;
  */
 class RegistrationController extends AppController
 {
+
     private $centerRegistrationId = 0;
     private $_centerRegistrationModel = NULL;
-    
+
     public function behaviors()
     {
         $controllerBehaviors = [
@@ -28,15 +30,15 @@ class RegistrationController extends AppController
             ],
             'access' => [
                 'class' => \yii\filters\AccessControl::className(),
-                'only' => ['accreditation-form', 'review', 'payment'],
+                'only' => ['basic-details', 'review', 'payment'],
                 'rules' => [
                     [
-                        'actions' => ['accreditation-form'],
+                        'actions' => ['basic-details'],
                         'allow' => true,
                         'roles' => ['?'],
                     ],
                     [
-                        'actions' => ['accreditation-form', 'review', 'payment'],
+                        'actions' => ['basic-details', 'review', 'payment'],
                         'allow' => true,
                         'roles' => ['@'],
                     ],
@@ -47,57 +49,212 @@ class RegistrationController extends AppController
         return \yii\helpers\ArrayHelper::merge($controllerBehaviors, parent::behaviors());
     }
     
+    public function beforeAction($action)
+    {
+        $parentAction = parent::beforeAction($action);
+        if (!Yii::$app->user->isGuest) {
+            $this->centerRegistrationId = Yii::$app->user->identity->id;
+            $this->_centerRegistrationModel = Yii::$app->user->identity;
+        }
+        
+        return $parentAction;
+    }
+
     public function actionIndex()
     {
         return $this->render('index');
     }
     
-    public function actionAccreditationForm($category = NULL, $type = NULL)
+    /**
+     * step-1
+     * @param type $category
+     * @param type $type
+     * @return type
+     */
+    public function actionBasicDetails($category = NULL, $type = NULL)
     {
-        $model = new \ai\models\form\RegistrationForm;
+        $model = new RegistrationForm;
         
-        $model->category = $category;
-        $model->special_category = $type;
-        
-        return $this->render('accreditation-form', [
-            'model' => $model
-        ]);
-    }
-    
-    public function actionReview()
-    {
-        $model = new \ai\models\form\RegistrationForm;
-        $model->loadDetails();
-        
+        if($this->centerRegistrationId) {
+            $model->loadDetails();
+        }
+
+        $model->scenario = RegistrationForm::SCENARIO_BASIC_DETAILS;
+        $model->category = !empty($model->category) ? $model->category : $category;
+        $model->special_category = !empty($model->special_category) ? $model->special_category : $type;
+
         if (Yii::$app->request->isPost) {
-            
+
             $post = Yii::$app->request->post();
             unset($post['RegistrationForm']['email']);
             unset($post['RegistrationForm']['mobile_no']);
             unset($post['RegistrationForm']['email_verified']);
             unset($post['RegistrationForm']['mobile_verified']);
-            
+
+            $model->form_step = ($model->form_step < RegistrationForm::FORM_STEP_1) ? RegistrationForm::FORM_STEP_1 : $model->form_step;
             $model->load($post);
-            if ($model->validate() && $model->save()) {
-                $this->setSuccessMessage('Center other details saved successfully!');
+            if ($model->load($post) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage('Basic details saved successfully!');
+                return $this->redirect(['other-details']);
+            }
+            $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
+        }
+
+        return $this->render('accreditation-form', [
+                    'model' => $model
+        ]);
+    }
+    
+    /**
+     * step-2
+     * @return type
+     */
+    public function actionOtherDetails()
+    {
+        $model = new RegistrationForm;
+        $model->loadDetails();
+
+        $model->scenario = RegistrationForm::SCENARIO_OTHER_DETAILS;
+        if (Yii::$app->request->isPost) {
+
+            $model->form_step = ($model->form_step < RegistrationForm::FORM_STEP_2) ? RegistrationForm::FORM_STEP_2 : $model->form_step;
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage('Other details saved successfully!');
+                return $this->redirect(['society-details']);
+            }
+            $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
+        }
+
+        return $this->render('accreditation-form', [
+                    'model' => $model
+        ]);
+    }
+    
+    /**
+     * step-3
+     * @return type
+     */
+    public function actionSocietyDetails()
+    {
+        $model = new RegistrationForm;
+        $model->loadDetails();
+
+        // select scenario
+        $model->scenario = RegistrationForm::SCENARIO_SOCIETY_DETAILS;
+
+        //post data
+        if (Yii::$app->request->isPost) {
+
+            $model->form_step = ($model->form_step < RegistrationForm::FORM_STEP_3) ? RegistrationForm::FORM_STEP_3 : $model->form_step;
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage('Society details saved successfully!');
+                return $this->redirect(['bank-details']);
+            }
+            $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
+        }
+
+        return $this->render('accreditation-form', [
+                    'model' => $model
+        ]);
+    }
+    
+    /**
+     * step-4
+     * @return type
+     */
+    public function actionBankDetails()
+    {
+        $model = new RegistrationForm;
+        $model->loadDetails();
+
+        // select scenario
+        $model->scenario = RegistrationForm::SCENARIO_BANK_DETAILS;
+
+        // check post data
+        if (Yii::$app->request->isPost) {
+
+            $model->form_step = ($model->form_step < RegistrationForm::FORM_STEP_4) ? RegistrationForm::FORM_STEP_4 : $model->form_step;
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage('Bank details saved successfully!');
+                return $this->redirect(['upload-document']);
+            }
+            $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
+        }
+
+        return $this->render('accreditation-form', [
+                    'model' => $model
+        ]);
+    }
+    
+    /**
+     * step-5
+     * @return type
+     */
+    public function actionUploadDocument()
+    {
+        $model = new RegistrationForm;
+        $model->loadDetails();
+
+        // select scenario
+        $model->scenario = RegistrationForm::SCENARIO_UPLOAD_DOCUMENT;
+
+        // check post data
+        if (Yii::$app->request->isPost) {
+
+            $model->form_step = ($model->form_step < RegistrationForm::FORM_STEP_5) ? RegistrationForm::FORM_STEP_5 : $model->form_step;
+            $model->save(TRUE, ['form_step']);
+            $this->setSuccessMessage('Upload Document saved successfully!');
+            return $this->redirect(['review']);
+        }
+
+        return $this->render('accreditation-form', [
+                    'model' => $model
+        ]);
+    }
+    
+    /**
+     * step-6
+     * @return type
+     */
+    public function actionReview()
+    {
+        $model = new RegistrationForm;
+        $model->loadDetails();
+
+        // ceheck post data
+        if (Yii::$app->request->isPost) {
+
+            $post = Yii::$app->request->post();
+            unset($post['RegistrationForm']['email']);
+            unset($post['RegistrationForm']['mobile_no']);
+            unset($post['RegistrationForm']['email_verified']);
+            unset($post['RegistrationForm']['mobile_verified']);
+
+            $model->form_step = ($model->form_step < RegistrationForm::FORM_STEP_6) ? RegistrationForm::FORM_STEP_6 : $model->form_step;
+            if ($model->load($post) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage('Center registration saved successfully!');
                 return $this->redirect(['payment']);
             }
             $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
         }
-        
-        return $this->render('review', [
-            'model' => $model
+
+        return $this->render('accreditation-form', [
+                    'model' => $model
         ]);
     }
     
+    /**
+     * payment process
+     * @return type
+     */
     public function actionPayment()
     {
         $model = CenterRegistration::findById(Yii::$app->user->identity->id, [
-           'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
         return $this->render('payment', [
-            'model' => $model
+                    'model' => $model
         ]);
     }
-    
+
 }

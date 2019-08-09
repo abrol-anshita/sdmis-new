@@ -2,7 +2,7 @@
 use yii\helpers\Url;
 use common\models\CenterRegistration;
 
-$registrationUrl = '/registration/accreditation-form';
+$registrationUrl = '/registration/basic-details';
 ?>
 <nav class="navigation__wrapper">
     <div class="container">

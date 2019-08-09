@@ -4,6 +4,24 @@ var RegistrationController = (function ($) {
         createUpdate: function () {
             RegistrationController.CreateUpdate.init();
         },
+        herebyDeclare: function () {
+            $('#submitButton').prop('disabled', true);
+            $('#accept').change(function () {
+                if ($(this).is(":checked")) {
+                    $('#submitButton').prop('disabled', false);
+                } else {
+                    $('#submitButton').prop('disabled', true);
+                }
+            });
+
+            $("#submitButton").on('click', function (event) {
+                if ($('input[name=accept]').prop('checked') == false) {
+                    alert("Please accept terms and conditions.");
+                    return false;
+                }
+                return true;
+            });
+        },
         otpClock: function () {
             if ($('#clockdiv').length > 0) {
                 // 10 minutes from now
@@ -318,24 +336,6 @@ RegistrationController.CreateUpdate = (function ($) {
                 $(".other-board").removeClass('d-none');
             }
         });
-
-        $('#submitButton').prop('disabled', true);
-        $('#accept').change(function () {
-            if ($(this).is(":checked")) {
-                $('#submitButton').prop('disabled', false);
-            } else {
-                $('#submitButton').prop('disabled', true);
-            }
-        });
-
-        $("#submitButton").on('click', function (event) {
-            if ($('input[name=accept]').prop('checked') == false) {
-                alert("Please accept terms and conditions.");
-                return false;
-            }
-            return true;
-        });
-
     };
 
     function locateStudyCenter()
@@ -427,6 +427,7 @@ RegistrationController.CreateUpdate = (function ($) {
             var medium = $('#registrationform-medium').val();
             var gender = $('#registrationform-gender').val();
             var is_science = $('#registrationform-is_science').val();
+            var command_id = $('#registrationform-command_id').val();
             var name = $('#registrationform-name').val();
             var principal_name = $('#registrationform-principal_name').val();
             var viceprincipal_name = $('#registrationform-viceprincipal_name').val();
@@ -513,11 +514,11 @@ RegistrationController.CreateUpdate = (function ($) {
                 return false;
             }
             if (!lat.trim() || $('#registrationform-lat').closest('div.form-group').hasClass('has-error')) {
-                alert('Enter Pincode');
+                alert('Enter Latitude');
                 return false;
             }
             if (!lng.trim() || $('#registrationform-lng').closest('div.form-group').hasClass('has-error')) {
-                alert('Enter Pincode');
+                alert('Enter Longitude');
                 return false;
             }
             if (!mobile.trim() || $('#registrationform-mobile_no').closest('div.form-group').hasClass('has-error')) {
@@ -544,6 +545,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 medium: medium,
                 gender: gender,
                 is_science: is_science,
+                command_id: command_id,
                 name: name,
                 principal_name: principal_name,
                 viceprincipal_name: viceprincipal_name,
@@ -711,7 +713,7 @@ RegistrationController.CreateUpdate = (function ($) {
             data: centerData,
             success: function (data) {
                 if (data.status == 2) {
-                    window.location = baseHttpPath + '/registration/review';
+                    window.location = baseHttpPath + '/registration/other-details';
                 }
                 if (data.status == 1) {
                     bootbox.alert(data.message);
