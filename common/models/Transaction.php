@@ -446,6 +446,7 @@ class Transaction extends BaseTransaction
                     StudentFee::MODULE_REGISTRATION,
                     StudentFee::MODULE_SHORT_FEE,
                     StudentFee::MODULE_RE_APPEAR,
+                    StudentFee::MODULE_ONDEMAND_BOOK,
                     StudentFee::MODULE_EXAM_FEE,
                     StudentFee::MODULE_RECHECK_FEE
                 ],
@@ -780,14 +781,23 @@ class Transaction extends BaseTransaction
             elseif (in_array ($studentFeesModel->module, [
                 StudentFee::MODULE_ONDEMAND_BOOK,
                 StudentFee::MODULE_RE_APPEAR])) {
-                $transactionDetailModel = TransactionDetail::findByTransactionId($transactionId);
-                if(!empty($transactionDetailModel)){
+                $odeData = [];
+                if (!empty($model->requested_data)) {
+                    $requestedData = \yii\helpers\Json::decode($model->requested_data);
+                    $odeData = !empty($requestedData['onDemandData']) ? $requestedData['onDemandData'] : [];
+                }else{
+                    $transactionDetailModel = TransactionDetail::findByTransactionId($transactionId);
+                    if(!empty($transactionDetailModel)){
+                        $transactionData = \yii\helpers\Json::decode($transactionDetailModel['request_data'], TRUE);
+                        $odeData = $transactionData['onDemandData'];
+                    }
+                }
+                if(!empty($odeData)){
                     // add record in examOnDemand
-                    $transactionData = \yii\helpers\Json::decode($transactionDetailModel['request_data'], TRUE);
-                    \common\models\ExamOnDemand::addReappearRecord($studentId, $transactionData['onDemandData']);
-                    if (Yii::$app->id == "app-frontend") {
-                        Yii::$app->email->sendTransactionSuccessEmail($model->id);
-                    } 
+                    \common\models\ExamOnDemand::addReappearRecord($studentId, $odeData);
+                }
+                if (Yii::$app->id == "app-frontend") {
+                    Yii::$app->email->sendTransactionSuccessEmail($model->id);
                 }
             }
             elseif ($studentFeesModel->module == StudentFee::MODULE_E_SERVICES) {
