@@ -10,6 +10,7 @@ namespace console\controllers;
 
 use Yii;
 use common\models\Student;
+use common\models\Transaction;
 
 /**
  * Description of ScriptController
@@ -26,7 +27,7 @@ class ScriptController extends \yii\console\Controller
                         ->where(['pay_status' => 1, 'existing_learner' => 0])
                         ->andWhere('reference_no IS NULL')
                         ->andWhere('regional_code is NOT NULL')
-                        ->andWhere('regional_code = 114')
+                        ->andWhere('regional_code = 107')
 //                ->andWhere(['>', 'id', 436482])
 //                ->orderBy(['stream_code' => SORT_ASC])
                         ->asArray()->all();
@@ -271,7 +272,7 @@ class ScriptController extends \yii\console\Controller
 
     public function actionUpdateTransaction()
     {
-        $transactions = \common\models\Transaction::find()
+        $transactions = Transaction::find()
                 ->innerJoin('student_fee', 'student_fee.id = transaction.student_fees_id')
                 ->where(['student_fee.module' => 'EXAM_FEE'])
                 ->andWhere(['transaction.status' => 'FAILED'])
@@ -290,13 +291,13 @@ class ScriptController extends \yii\console\Controller
 
     public function actionCheckScheduler()
     {
-        $transactionObj = new \common\models\Transaction;
+        $transactionObj = new Transaction;
         $transactionObj->processPayuScheduler(2217863, 'HDFC');
     }
 
     public function actionUpdateOde()
     {
-        $transactions = \common\models\Transaction::find()
+        $transactions = Transaction::find()
                 ->select(['transaction.id', 'transaction.student_id', 'transaction.requested_data'])
                 ->innerJoin('student_fee', 'student_fee.id = transaction.student_fees_id')
                 ->where(['student_fee.status' => 1])
@@ -309,13 +310,11 @@ class ScriptController extends \yii\console\Controller
             $odeData = [];
             if (!empty($transaction['requested_data'])) {
                 $requestedData = \yii\helpers\Json::decode($transaction['requested_data']);
-//                var_dump($requestedData['onDemandData']);die;
                 $odeData = !empty($requestedData['onDemandData']) ? $requestedData['onDemandData'] : [];
                 if (empty($odeData)) {
                     echo "No Ode Data Found: " . $transaction['student_id'] . "\n";
                     continue;
                 }
-//                var_dump($odeData);die;
             }
             else {
                 $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transaction['id']);
@@ -323,7 +322,6 @@ class ScriptController extends \yii\console\Controller
                     echo "No Transaction detail Data Found: " . $transaction['student_id'] . "\n";
                 }
                 $requestedData = \yii\helpers\Json::decode($transactionDetails['request_data']);
-//                var_dump($requestedData['onDemandData']);die;
                 $odeData = !empty($requestedData['onDemandData']) ? $requestedData['onDemandData'] : [];
                 $odeData = $requestedData['onDemandData'];
                 if (empty($odeData)) {
@@ -331,7 +329,6 @@ class ScriptController extends \yii\console\Controller
                     continue;
                 }
             }
-//            var_dump($odeData['proposeDate'] < date('Y-m-d'), $odeData['proposeDate'], date('Y-m-d'));die;
             if ($odeData['proposeDate'] < date('Y-m-d')) {
                 continue;
             }
@@ -343,14 +340,41 @@ class ScriptController extends \yii\console\Controller
                         'subject_code' => $odeData['subjectCode']
                     ])
                     ->exists();
-//            var_dump($examOnDemandExists);die;
             if ($examOnDemandExists) {
                 continue;
             }
-//            var_dump($odeData);die;
             \common\models\ExamOnDemand::addReappearRecord($transaction['student_id'], $odeData);
-            echo "Ode Exam Updated for: " . $transaction['student_id']. ", ". $odeData['subjectCode'].", ". $odeData['proposeDate'] . "\n";
+            echo "Ode Exam Updated for: " . $transaction['student_id'] . ", " . $odeData['subjectCode'] . ", " . $odeData['proposeDate'] . "\n";
         }
+    }
+
+    public function actionUpdateUnprocessedTransactions()
+    {
+        $transactionModels = Transaction::findByIsProcessed(Transaction::IS_PROCESSED_RECHECK, [
+                    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        if (empty($transactionModels)) {
+            echo 'No Unprocessed Transactions found';
+            return;
+        }
+        $count = 0;
+        try {
+            $transaction = Yii::$app->db->beginTransaction();
+            foreach ($transactionModels as $key => $transactionModel) {
+                $transactionModel->is_processed = Transaction::IS_PROCESSED;
+                if ($transactionModel->save(true, ['is_processed'])) {
+                    Transaction::processAfterTransaction($transactionModel->student_id, $transactionModel->id);
+                }
+                $count += 1;
+            }
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+        echo $count . ' Transactions Processed';
     }
 
 }
