@@ -1539,4 +1539,41 @@ class StudentController extends \backend\controllers\AdminController
             'records' => $records
         ]);
     }
+    
+    public function actionDeleteSubject()
+    {
+        if (!Yii::$app->user->hasAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $postParams = Yii::$app->request->post();
+        
+        if (empty($postParams['guid']) || empty($postParams['subjectCode'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+
+        $model = $this->__validateModelAndAccess($postParams['guid']);
+        
+        $params = [
+            'subjectCode' => $postParams['subjectCode']
+        ];
+
+        $studentSubject = \common\models\StudentSubject::findByStudentId($model->id, $params);
+        if (empty($studentSubject)) {
+            throw new \components\exceptions\AppException("Oops! You trying to delete student subject center doesn't exist.");
+        }
+
+        try {
+            //Delete Student Study Center
+            \common\models\StudentSubject::deleteAll('student_id =:studentId AND subject_code =:subjectCode', [
+                ':studentId' => $model->id,
+                ':subjectCode' => $postParams['subjectCode']
+            ]);
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
 }

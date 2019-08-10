@@ -1147,6 +1147,71 @@ var CommonStudentController = (function ($) {
                     }
                 });
             });
+        },
+        
+        deleteSubject: function () {
+            $('.deleteSubject').on('click', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var guid = elem.data('guid');
+                var subjectCode = elem.data('subjectcode');
+                if (typeof subjectCode === "undefined" || subjectCode === "") {
+                    return;
+                }
+                if (typeof guid === "undefined" || guid === "") {
+                    return;
+                }
+                
+//                var  message = 
+//                    '<div class="form-group has-margin-top-20">'+
+//                        '<input type="checkbox" id="ode" name="ode">'+
+//                        '<label for="horns"> Delete On-Demand Record</label>'+
+//                    '</div>'+
+//                    '<div class="form-group has-margin-top-20">'+
+//                        '<input type="checkbox" id="public" name="public">'+
+//                        '<label for="horns"> Delete Public Exam Record</label>'+
+//                    '</div>';
+            
+                bootbox.confirm({
+                    title: "Confirm",
+                    message: "Do you really want to delete this subject?",
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Yes',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            $.ajax({
+                                type: 'POST',
+                                url: baseHttpPath + '/student/delete-subject',
+                                dataType: 'json',
+                                data: {guid: guid, subjectCode: subjectCode,  _csrf: yii.getCsrfToken()},
+                                success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                        window.location = window.location;
+                                    }
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                },
+                                beforeSend: function (jqXHR, settings) {
+                                    $().showScreenLoader();
+                                },
+                                complete: function (jqXHR, textStatus) {
+                                    $().hideScreenLoader();
+                                }
+                            });
+                        }
+                    }
+                });
+            });
         }
     };
 }(jQuery));
@@ -1210,6 +1275,7 @@ CommonStudentController.CreateUpdate = (function ($) {
         CommonStudentController.loadStudyCenter();
         CommonStudentController.updateStudyCenterPostition();
         CommonStudentController.deleteStudyCenter();
+        CommonStudentController.deleteSubject();
         
         CommonStudentController.rejectApprovedAdmission();
         CommonStudentController.changeIsConsumed();

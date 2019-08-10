@@ -1,11 +1,22 @@
 <?php
+use common\models\StudentSubject;
+use common\models\Student;
+
+$url = 'student';
+if (Yii::$app->user->hasMakerRole()) {
+    $url = 'modules/maker';
+}
+if (Yii::$app->user->hasVerifierRole()) {
+    $url = 'modules/verifier';
+}
+
 $subjectParams = [
     'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
     'orderBy' => ['student_subject.subject_code' => SORT_ASC],
     'notToc' => 1
 ];
-$studentSubjects = \common\models\StudentSubject::findByStudentId($model->id, $subjectParams);
+$studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
 ?>
 <div class="is__review-section">
         <div class="is__review-section--title"><span class="text">Subject Details</span></div>
@@ -27,19 +38,24 @@ $studentSubjects = \common\models\StudentSubject::findByStudentId($model->id, $s
                                     <td><?= ++$key; ?></td>
                                     <td><?= $subject->subjectCode->name ?>-<?= $subject->subject_code ?></td>
                                     <td><?php
-                                        if($subject->result == \common\models\StudentSubject::IS_RESULT_PASS){
+                                        if($subject->result == StudentSubject::IS_RESULT_PASS){
                                            echo 'Passed';
                                         }else{
                                            echo '';      
                                         }
                                     ?></td>
                                     <td><?php
-                                        if($subject->is_tma == \common\models\StudentSubject::IS_TMA_YES){
+                                        if($subject->is_tma == StudentSubject::IS_TMA_YES){
                                            echo 'Yes';
                                         }else{
                                            echo '';      
                                         }
                                     ?></td>
+                                    <?php if (Yii::$app->user->hasAdminRole() 
+                                            && $subject->result != StudentSubject::IS_RESULT_PASS
+                                            && Student::deleteSubjectValidation($model->id)): ?>
+                                        <td><a href="javascript:;" class="deleteSubject" style="color:#e73c51" data-url="<?= $url ?>" data-guid="<?= $model->guid ?>" data-subjectCode="<?= $subject->subject_code ?>"><i class="fa fa-trash"></i></a></td>
+                                    <?php endif; ?>
                                 </tr>
                             <?php endforeach; ?>
                         <?php else: ?> 
