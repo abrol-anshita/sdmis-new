@@ -38,6 +38,13 @@ class AccountHead extends BaseAccountHead
             \components\behaviors\GuidBehavior::className()
         ];
     }
+    
+    public function afterSave($insert, $changedAttributes)
+    {
+        (new caching\ModelCache(self::className(), ['forceCache' => true]))->removeModelCache();
+        return parent::afterSave($insert, $changedAttributes);
+    }
+    
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
