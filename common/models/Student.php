@@ -2674,5 +2674,24 @@ class Student extends BaseStudent implements IdentityInterface
         
         return true;
     }
+    
+    public static function deleteSubjectValidation($studentId, $params = [])
+    {
+        $examOnDemandExists = ExamOnDemand::findByStudentId($studentId, [
+            'existOnly' => true
+        ]);
+        if($examOnDemandExists){
+            return false;
+        }
+        
+        $publicExamExists = StudentExamSubject::findByStudentId($studentId, [
+            'existOnly' => true
+        ]);
+        
+        if($publicExamExists){
+            return false;
+        }
+        return true;
+    }
 
 }
