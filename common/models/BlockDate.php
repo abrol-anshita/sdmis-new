@@ -90,6 +90,12 @@ class BlockDate extends BaseBlockDate
             $this->addError('exam_fee_extended_date', 'Please give correct End and Extension dates');
         }
     }
+    
+    public function afterSave($insert, $changedAttributes)
+    {
+        (new caching\ModelCache(self::className(), ['forceCache' => true]))->removeModelCache();
+        return parent::afterSave($insert, $changedAttributes);
+    }
 
     /**
      * @inheritdoc

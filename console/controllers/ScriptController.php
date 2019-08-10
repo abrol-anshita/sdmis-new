@@ -376,5 +376,16 @@ class ScriptController extends \yii\console\Controller
         }
         echo $count . ' Transactions Processed';
     }
+    
+    public function actionTestCache()
+    {
+        $academicYears = \common\models\AcademicYear::getAcademicYearDropdown([
+            'disallowStatus' => true,
+            'forceCache' => true,
+            'cacheTime' => \common\models\caching\ModelCache::CACHE_FOR_1HR
+        ]);
+        
+        print"<pre>";var_dump($academicYears);die;
+    }
 
 }
