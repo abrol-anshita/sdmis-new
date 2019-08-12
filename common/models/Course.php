@@ -84,7 +84,8 @@ class Course extends BaseCourse
         $courses = self::findByParams([
             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
             'status' => caching\ModelCache::IS_ACTIVE_YES,
-            'resultCount' => caching\ModelCache::RETURN_ALL
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'forceCache' => true
         ]);
         
         $course = [];
@@ -99,7 +100,8 @@ class Course extends BaseCourse
     {
         $courses = self::findByParams([
             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
-            'resultCount' => caching\ModelCache::RETURN_ALL
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'forceCache' => true
         ]);
         
         $course = [];
@@ -114,7 +116,8 @@ class Course extends BaseCourse
     {
         $courses = self::findByParams([
             'category' => self::CATEGORY_OBE,
-            'resultCount' => caching\ModelCache::RETURN_ALL
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'forceCache' => true
         ]);
         
         $course = [];

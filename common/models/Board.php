@@ -90,6 +90,7 @@ class Board extends BaseBoard
             'status' => caching\ModelCache::IS_ACTIVE_YES,
             'resultCount' => caching\ModelCache::RETURN_ALL,
             'code' => $code,
+            'forceCache' => true
         ];
 
 

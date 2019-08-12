@@ -122,6 +122,7 @@ class AcademicYear extends BaseAcademicYear
             $params['status'] = caching\ModelCache::IS_ACTIVE_YES;
         }
         
+        $params['forceCache'] = true;
         $academicYearModel = self::findByParams(\yii\helpers\ArrayHelper::merge([
                             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
                             'resultCount' => caching\ModelCache::RETURN_ALL
@@ -172,6 +173,7 @@ class AcademicYear extends BaseAcademicYear
     public static function getAcademicYearsForFilter($params = [])
     {
         $params['isAllowFilter'] = caching\ModelCache::IS_ACTIVE_YES;
+        $params['forceCache'] = true;
         $academicYearModel = self::findByParams(\yii\helpers\ArrayHelper::merge([
                             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
                             'resultCount' => caching\ModelCache::RETURN_ALL
