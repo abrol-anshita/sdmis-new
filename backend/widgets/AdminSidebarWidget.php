@@ -101,6 +101,12 @@ class AdminSidebarWidget extends Widget
         elseif (Yii::$app->user->hasJDSSSRole()) {
             $this->studentEserviceJDSSSMenu();
         }
+        elseif (Yii::$app->user->hasEvalVerifierRole()) {
+            $this->studentEserviceEvalVerifierMenu();
+        }
+         elseif (Yii::$app->user->hasEvalApproverRole()) {
+            $this->studentEserviceEvalApproverMenu();
+        }
     }
     
     private function allRcExaminationMenu()
@@ -1341,6 +1347,28 @@ class AdminSidebarWidget extends Widget
     }
     
     private function studentEserviceJDSSSMenu()
+    {
+        return $this->menu = [
+            'student-eservices' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => Url::toRoute(['/modules/eservice-maker']),
+                'name' => 'Student E-Services',
+            ],
+        ];
+    }
+    
+    private function studentEserviceEvalVerifierMenu()
+    {
+        return $this->menu = [
+            'student-eservices' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => Url::toRoute(['/modules/eservice-maker']),
+                'name' => 'Student E-Services',
+            ],
+        ];
+    }
+    
+    private function studentEserviceEvalApproverMenu()
     {
         return $this->menu = [
             'student-eservices' => [
