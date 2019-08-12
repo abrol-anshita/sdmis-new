@@ -69,6 +69,7 @@ class CourseGroup extends BaseCourseGroup
                 $courseGroupSubject->save();
             }
         }
+        (new caching\ModelCache(self::className(), ['forceCache' => true]))->removeModelCache();
         parent::afterSave($insert, $changedAttributes);
     }
 
