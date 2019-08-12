@@ -67,16 +67,13 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                         },
                                             ],
                                             [
-                                                'attribute' => 'code',
-                                                'header' => 'Head Detail',
-                                                'format' => 'raw',
+                                                'attribute' => 'parent_code',
                                                 'filter' => false,
-                                                'value' => function ($model) {
-                                                    if ($model->code) {
-                                                        return Html::a("<span class='badge badge-info'><span class='title'>Fee Detail</span></span>", [yii\helpers\Url::toRoute(['account-head-detail/index', 'accountHeadCode' => $model->code])], ['class' => 'AccountHeadDetail', 'title' => 'Account Head Detail', 'target' => '_blank']);
-                                                    }
-                                                },
-                                                    ],
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function($model){
+                                                    return !empty($model->parentCode) ? $model->parentCode->title : '';
+                                                }
+                                            ],
                                                     [
                                                         'header' => 'Action',
                                                         'class' => 'yii\grid\ActionColumn',

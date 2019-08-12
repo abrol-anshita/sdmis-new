@@ -222,6 +222,17 @@ class AccountHead extends BaseAccountHead
         }
         return $list;
     }
+    
+    public static function getParentCodes()
+    {
+        return [
+            self::TYPE_REGISTRATION => 'Registrations',
+            self::TYPE_ON_DEMAND => 'On Demand',
+            self::TYPE_PUBLIC_EXAMINATION => 'Public Examination',
+            self::TYPE_RESULT => 'Result',
+            self::TYPE_E_SERVICES => 'E-Services',
+        ];
+    }
      
 
 }
