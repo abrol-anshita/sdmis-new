@@ -429,4 +429,16 @@ trait StudentTrait
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
+    
+    public function actionClearCache()
+    {
+        try {
+            Yii::$app->cache->executeCommand('FLUSHALL');
+        } catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+        
+        $this->setSuccessMessage('Cache has been cleared successfully');
+        return $this->redirect(Yii::$app->request->referrer);
+    }
 }

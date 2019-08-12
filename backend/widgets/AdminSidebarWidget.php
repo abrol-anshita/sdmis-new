@@ -753,6 +753,11 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/transaction/index']),
                 'name' => 'Transaction Status'
             ],
+            'cache-bust' => [
+                'icon' => 'fa fa-file',
+                'url' => Url::toRoute(['/student/clear-cache']),
+                'name' => 'Clear Cache'
+            ],
             
             'other-transaction' => [
                 'icon' => 'fa fa-money',
