@@ -591,7 +591,7 @@ class PaymentController extends HomeController
                 'key' => $this->payuObj->merchantKey,
                 'txnid' => $orderId,
                 'amount' => $fees,
-                'productinfo' => StudentFee::MODULE_RE_APPEAR,
+                'productinfo' => StudentFee::MODULE_ONDEMAND_BOOK,
                 'firstname' => Yii::$app->student->identity->name,
                 'udf1' => $this->_studentModel->stream_code,
                 'udf2' => $this->_studentModel->course_code,
@@ -603,8 +603,11 @@ class PaymentController extends HomeController
             $requestedParams['hash'] = $hash;
             $requestedParams['surl'] = Yii::$app->params['rootHttpPath'].'/payment/payu-reappear-fee-success'; //Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-reappear-fee-success']);
             $requestedParams['furl'] = Yii::$app->params['rootHttpPath'].'/payment/payu-reappear-fee-failed'; //Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-reappear-fee-failed']);
-            $requestedParams['onDemandData'] = $session->get(Yii::$app->student->identity->id . '-' . \common\models\StudentFee::MODULE_RE_APPEAR . '-data');
-
+            $requestedParams['onDemandData'] = $session->get(Yii::$app->student->identity->id . '-' . \common\models\StudentFee::MODULE_ONDEMAND_BOOK . '-data');
+            
+            if(empty($requestedParams['onDemandData'])){
+                throw new AppException('Sorry, No On Demand subject data found please re-apply.');
+            }
             //Create Order In Table while generate transaction
             $transactionData = [
                 'transaction_id' => $orderId,
