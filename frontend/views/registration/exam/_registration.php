@@ -74,21 +74,26 @@ $form = ActiveForm::begin([
                                                     <tbody>  
                                                         <tr>
                                                             <td>(1)</td> 
+                                                            <td>For RW Cases</td> 
+                                                            <td><strong>13th August, 2019 to 20th August, 2019 (without late fee)</strong></td>  
+                                                        </tr>
+                                                        <tr>
+                                                            <td>(2)</td> 
                                                             <td>For fresh and unsuccessful learners of previous Examination</td> 
                                                             <td><strong>21st May, 2019 to 26th June, 2019 (without late fee)</strong></td>  
                                                         </tr>
                                                         <tr>
-                                                            <td>(2)</td> 
+                                                            <td>(3)</td> 
                                                             <td>For learners who have been unsucessful in the preceding examination i.e April-May, 2019 Examination</td> 
                                                             <td><strong>07th June, 2019 to 26th June, 2019 (without late fee).</strong></td>  
                                                         </tr>
                                                         <tr>
-                                                            <td>(3)</td> 
+                                                            <td>(4)</td> 
                                                             <td>For all learners with late fee of Rs. 100/- per subject</td> 
                                                             <td><strong>27th June, 2019 to 06th July, 2019 (with late fee).</strong></td>  
                                                         </tr>
                                                         <tr>
-                                                            <td>(4)</td> 
+                                                            <td>(5)</td> 
                                                             <td>For all learners with consolidated late fee of Rs. 1500/- per learner</td> 
                                                             <td><strong>07th July, 2019 to 31th July, 2019 (with consolidated late fee).</strong></td>  
                                                         </tr> 
