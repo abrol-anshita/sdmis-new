@@ -408,7 +408,7 @@ class StudentSearch extends \common\models\Student
         ]);
         
         if(isset($this->enrollment_no) && !empty($this->enrollment_no)) {
-           $query->andWhere('student.enrollment_no = :enrollmentNo', [':enrollmentNo' => $this->enrollment_no]);
+           $query->andWhere(['like', 'student.enrollment_no', $this->enrollment_no]);
         }
         
         $query->andFilterWhere(['or',
