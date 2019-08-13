@@ -121,7 +121,12 @@ class RegistrationController extends AppController
         if (empty(Yii::$app->session->get('stream_code')) || empty(Yii::$app->session->get('block_code'))) {
             return $this->redirect(['home']);
         }
-
+        
+        $blockCode = \common\models\Block::getActiveBlock(Yii::$app->session->get('stream_code'));
+        if (empty($blockCode) || $blockCode != Yii::$app->request->get('block_code')) {
+            throw new \components\exceptions\AppException('Registration for Stream '. Yii::$app->session->get('stream_code').  ' Block '. substr(Yii::$app->request->get('block_code'), -1).' is closed now!!');
+        }
+        
         $model = new \frontend\models\RegistrationForm;
         if (!empty(Yii::$app->session->get('course_code')) || !empty(Yii::$app->session->get('state_code'))) {
             $model->resetStateData();
