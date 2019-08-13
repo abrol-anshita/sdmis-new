@@ -20,7 +20,7 @@ class AccountHeadSearch extends AccountHead {
     public function rules()
     {
         return [
-            [['code'], 'integer'],
+            [['code', 'parent_code'], 'integer'],
             [['title'], 'safe'],
         ];
     }  
@@ -45,7 +45,9 @@ class AccountHeadSearch extends AccountHead {
         $this->load($params);
         
         $query->andFilterWhere([
-            'code' => $this->code
+            'code' => $this->code,
+            'title' => $this->title,
+            'parent_code' => $this->parent_code
         ]);
        // $query->andFilterWhere(['like', 'academic_year.name', $this->name]);
 

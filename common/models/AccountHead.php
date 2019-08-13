@@ -83,7 +83,8 @@ class AccountHead extends BaseAccountHead
         $accountHeads = self::findByParams([
                     'isDeleted' => caching\ModelCache::IS_DELETED_NO,
                     'status' => caching\ModelCache::IS_ACTIVE_YES,
-                    'resultCount' => caching\ModelCache::RETURN_ALL
+                    'resultCount' => caching\ModelCache::RETURN_ALL,
+                    'forceCache' => true
         ]);
 
         $list = [];
@@ -213,6 +214,7 @@ class AccountHead extends BaseAccountHead
             ],
             'resultCount' => caching\ModelCache::RETURN_ALL,
         ];
+        $params['forceCache'] = true;
         $accountHeadModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         $list = [];
         if ($accountHeadModel !== NULL) {
@@ -221,6 +223,17 @@ class AccountHead extends BaseAccountHead
             }
         }
         return $list;
+    }
+    
+    public static function getParentCodes()
+    {
+        return [
+            self::TYPE_REGISTRATION => 'Registrations',
+            self::TYPE_ON_DEMAND => 'On Demand',
+            self::TYPE_PUBLIC_EXAMINATION => 'Public Examination',
+            self::TYPE_RESULT => 'Result',
+            self::TYPE_E_SERVICES => 'E-Services',
+        ];
     }
      
 

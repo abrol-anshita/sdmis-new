@@ -69,6 +69,7 @@ class CourseGroup extends BaseCourseGroup
                 $courseGroupSubject->save();
             }
         }
+        (new caching\ModelCache(self::className(), ['forceCache' => true]))->removeModelCache();
         parent::afterSave($insert, $changedAttributes);
     }
 
@@ -159,6 +160,7 @@ class CourseGroup extends BaseCourseGroup
         $queryParams = [
             'resultCount' => ModelCache::RETURN_ALL,
             'orderBy' => ['course_group.name' => SORT_ASC],
+            'forceCache' => true
         ];
         if(!empty($courseCode)){
             $queryParams['courseCode'] = $courseCode;

@@ -136,7 +136,8 @@ class Block extends BaseBlock
         $blocks = self::findByParams([
             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
             'status' => caching\ModelCache::IS_ACTIVE_YES,
-            'resultCount' => caching\ModelCache::RETURN_ALL
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'forceCache' => true
         ]);
         
         $block = [];

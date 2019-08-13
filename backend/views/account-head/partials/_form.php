@@ -3,10 +3,9 @@
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
+use common\models\AccountHead;
 
-/* @var $this yii\web\View */
-/* @var $model common\models\Fees */
-/* @var $form yii\widgets\ActiveForm */
+
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -18,14 +17,33 @@ $form = ActiveForm::begin([
         ]);
 ?>
 <div class="row">
-    
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
-            $form->field($model, 'code', [
-                'template' => "{label}\n{input}\n{hint}\n{error}",
-            ])
-            ->dropDownList(common\models\AccountHead::getAccountHeadTitleDropdown(), ['class' => 'chzn-select']
-            )->label('Account Title');
+        $form->field($model, 'code')->textInput([
+            'autofocus' => false,
+            'readonly' => !$model->isNewRecord,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Code'
+        ]);
+        ?>
+    </div>
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+        $form->field($model, 'title')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Title'
+        ]);
+        ?>
+    </div>
+    <div class="col-md-6 col-sm-6 col-xs-12">
+       <?=
+                $form->field($model, 'parent_code', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                    AccountHead::getParentCodes(), ['class' => 'chzn-select', 'prompt' => 'Select Parent']
+                )->label('Parent Name');
         ?>
     </div>
     <div class="col-md-6 col-sm-6 col-xs-12">

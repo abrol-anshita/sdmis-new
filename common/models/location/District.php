@@ -4,6 +4,7 @@ namespace common\models\location;
 
 use Yii;
 use common\models\base\District AS BaseDistrict;
+use common\models\caching\ModelCache;
 
 /**
  * Description of District
@@ -34,6 +35,12 @@ class District extends BaseDistrict
             \components\behaviors\GuidBehavior::className(),
             \components\behaviors\ModelCacheBehavior::className()
         ];
+    }
+    
+    public function afterSave($insert, $changedAttributes)
+    {
+        (new ModelCache(self::className(), ['forceCache' => true]))->removeModelCache();
+        return parent::afterSave($insert, $changedAttributes);
     }
     
     public function attributeLabels()

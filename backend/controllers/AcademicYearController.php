@@ -50,6 +50,8 @@ class AcademicYearController extends AdminController
             }
             $model->modified_by = Yii::$app->user->id;
             $code = $model->code;
+            $model->from_date = date('d-m-Y', strtotime($model->from_date));
+            $model->to_date = date('d-m-Y', strtotime($model->to_date));
         }
         else {
             $model = new AcademicYear;
@@ -61,6 +63,8 @@ class AcademicYearController extends AdminController
             $postParms = Yii::$app->request->post();
             if($guid !== NULL) {
                 $postParms['AcademicYear']['code'] = $code;
+                $postParms['AcademicYear']['from_date'] = date('Y-m-d', strtotime($postParms['AcademicYear']['from_date']));
+                $postParms['AcademicYear']['to_date'] = date('Y-m-d', strtotime($postParms['AcademicYear']['to_date']));
             }
             if ($model->load($postParms) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('Academic Year saved successfully.');

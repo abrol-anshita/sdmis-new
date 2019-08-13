@@ -59,24 +59,21 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                            if ($model->is_active) {
-                                                return Html::a("<span class='badge badge-success'><span class='title'>Active</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active', 'data-url' => yii\helpers\Url::toRoute(['account-head/status', 'guid' => $model->guid])]);
-                                            } else {
-                                                return Html::a("<span class='badge badge-danger'><span class='title'>Inactive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive', 'data-url' => yii\helpers\Url::toRoute(['account-head/status', 'guid' => $model->guid])]);
-                                            }
-                                        },
-                                            ],
-                                            [
-                                                'attribute' => 'code',
-                                                'header' => 'Head Detail',
-                                                'format' => 'raw',
-                                                'filter' => false,
-                                                'value' => function ($model) {
-                                                    if ($model->code) {
-                                                        return Html::a("<span class='badge badge-info'><span class='title'>Fee Detail</span></span>", [yii\helpers\Url::toRoute(['account-head-detail/index', 'accountHeadCode' => $model->code])], ['class' => 'AccountHeadDetail', 'title' => 'Account Head Detail', 'target' => '_blank']);
+                                                    if ($model->is_active) {
+                                                        return Html::a("<span class='badge badge-success'><span class='title'>Active</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active', 'data-url' => yii\helpers\Url::toRoute(['account-head/status', 'guid' => $model->guid])]);
+                                                    } else {
+                                                        return Html::a("<span class='badge badge-danger'><span class='title'>Inactive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive', 'data-url' => yii\helpers\Url::toRoute(['account-head/status', 'guid' => $model->guid])]);
                                                     }
                                                 },
-                                                    ],
+                                            ],
+                                            [
+                                                'attribute' => 'parent_code',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function($model){
+                                                    return !empty($model->parentCode) ? $model->parentCode->title : '';
+                                                }
+                                            ],
                                                     [
                                                         'header' => 'Action',
                                                         'class' => 'yii\grid\ActionColumn',

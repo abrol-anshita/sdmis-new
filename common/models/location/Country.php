@@ -4,6 +4,7 @@ namespace common\models\location;
 
 use Yii;
 use common\models\base\Country AS BaseCountry;
+use common\models\caching\ModelCache;
 
 /**
  * Description of Country
@@ -36,6 +37,12 @@ class Country extends BaseCountry
             \components\behaviors\GuidBehavior::className(),
             \components\behaviors\ModelCacheBehavior::className()
         ];
+    }
+    
+    public function afterSave($insert, $changedAttributes)
+    {
+        (new ModelCache(self::className(), ['forceCache' => true]))->removeModelCache();
+        return parent::afterSave($insert, $changedAttributes);
     }
     
     public function attributeLabels()
