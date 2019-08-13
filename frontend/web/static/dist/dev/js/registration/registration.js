@@ -2076,7 +2076,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 $('.info-csc-wallet').removeClass('hide');
             }
             else {
-                $('#ExamCenterForm').attr('action', '/payment/payu-re-appear-payment'+querystring);
+                $('#ExamCenterForm').attr('action', '/payment/payu/ondemand'+querystring);
                 $('.info-csc-wallet').addClass('hide');
             }
         });
