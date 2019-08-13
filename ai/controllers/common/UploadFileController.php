@@ -7,7 +7,7 @@ namespace ai\controllers\common;
  *
  * @author Amit Handa
  */
-class UploadFileController extends \backend\controllers\AdminController
+class UploadFileController extends \ai\controllers\ApiController
 {
 
     /**
