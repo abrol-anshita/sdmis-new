@@ -55,8 +55,9 @@ use common\models\Student;
                                                 On-Demand
                                             </a>
                                             <ul class="sub-sub-menu">
+                                                <?php $odeblockCode = \common\models\Block::getActiveBlock(Stream::STREAM_3CODE);?>
                                                 <li>
-                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_3CODE, 'block_code' => 1])?>"> 
+                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_3CODE, 'block_code' => $odeblockCode])?>"> 
                                                         June to Sept. 2019
                                                     </a>
                                                 </li> 
