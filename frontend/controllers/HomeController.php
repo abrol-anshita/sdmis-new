@@ -373,10 +373,10 @@ class HomeController extends AppController
         }
 
         $studentId = $studentModel->id;
-//        $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
-//        if (empty($result['data'])) {
-//            throw new \components\exceptions\AppException("No Public Exam Result found with enrollment no {$studentModel->enrollment_no}!!");
-//        }
+        $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
+        if (empty($result['data'])) {
+            throw new \components\exceptions\AppException("No Public Exam Result with RW Case found with enrollment no {$studentModel->enrollment_no}!!");
+        }
         if (!StudentExamSubject::hasPaymentAccess($studentId)) {
             throw new \components\exceptions\AppException('Oops!! You are not authorised to perform this action');
         }
@@ -423,11 +423,11 @@ class HomeController extends AppController
 
         $studentId = $studentModel->id;
         
-//        $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
-//        if (empty($result['data'])) {
-//            throw new \components\exceptions\AppException("No Public Exam Result found with enrollment no {$studentModel->enrollment_no}!!");
-//        }
-
+        $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
+        if (empty($result['data'])) {
+            throw new \components\exceptions\AppException("No Public Exam Result with RW Case found with enrollment no {$studentModel->enrollment_no}!!");
+        }
+        
         if (!StudentExamSubject::hasPaymentAccess($studentId)) {
             throw new \components\exceptions\AppException('Oops!! You are not authorised to perform this action');
         }

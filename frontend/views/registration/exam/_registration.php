@@ -5,7 +5,7 @@ use yii\bootstrap\ActiveForm;
 use common\models\Student;
 
 if ($type == Student::EXAM_REGISRTATION) {
-    $this->title = !empty($receipt) ? 'Download Fee Receipt' : 'Registration for Oct-Nov 2019 Examination';
+    $this->title = !empty($receipt) ? 'Download Fee Receipt' : 'Registration for Oct-Nov 2019 Examination (RW Cases Only)';
 }
 
 if ($type == Student::PE_RECHECK_REGISRTATION) {
