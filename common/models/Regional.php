@@ -33,6 +33,12 @@ class Regional extends BaseRegional
         ];
     }
     
+    public function afterSave($insert, $changedAttributes)
+    {
+        (new caching\ModelCache(self::className(), ['forceCache' => true]))->removeModelCache();
+        return parent::afterSave($insert, $changedAttributes);
+    }
+    
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -91,6 +97,7 @@ class Regional extends BaseRegional
                 'regional.code' => SORT_ASC
             ],
             'resultCount' => caching\ModelCache::RETURN_ALL,
+            'forceCache' => true
         ];
         $regionalCenterModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         $list = [];

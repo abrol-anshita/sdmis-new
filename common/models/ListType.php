@@ -82,6 +82,12 @@ class ListType extends BaseListType
         ];
     }
     
+    public function afterSave($insert, $changedAttributes)
+    {
+        (new caching\ModelCache(self::className(), ['forceCache' => true]))->removeModelCache();
+        return parent::afterSave($insert, $changedAttributes);
+    }
+    
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -167,7 +173,8 @@ class ListType extends BaseListType
             'type' => $type,
             'forceCache' => TRUE,
             'resultCount' => caching\ModelCache::RETURN_ALL,
-            'orderBy' => ['list_type.display_order' => SORT_ASC]
+            'orderBy' => ['list_type.display_order' => SORT_ASC],
+            'forceCache' => true
         ];
         $listModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         $list = \yii\helpers\ArrayHelper::map($listModel, 'id', 'name');
@@ -191,6 +198,7 @@ class ListType extends BaseListType
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'type' => self::DISABILITY,
             'resultCount' => 'all',
+            'forceCache' => true
         ];
         $listModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         $list = [];
@@ -226,6 +234,7 @@ class ListType extends BaseListType
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultCount' => 'all',
+            'forceCache' => true
         ];
         $listModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         $list = [];

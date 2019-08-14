@@ -60,6 +60,12 @@ class MessageTemplate extends BaseMessageTemplate
         ];
     }
     
+    public function afterSave($insert, $changedAttributes)
+    {
+        (new caching\ModelCache(self::className(), ['forceCache' => true]))->removeModelCache();
+        return parent::afterSave($insert, $changedAttributes);
+    }
+    
     public static function getServiceName($key = '')
     {
         $services = [
