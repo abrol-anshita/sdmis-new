@@ -92,6 +92,22 @@ class Student extends BaseStudent implements IdentityInterface
             \components\behaviors\GuidBehavior::className()
         ];
     }
+    
+    public function afterSave($insert, $changedAttributes)
+    {
+        $newStudentDataString = \components\Helper::convertParamsToString([
+            'name' => strtolower($this->name),
+            'motherName' => strtolower($this->mother_name),
+            'fatherName' => strtolower($this->father_name),
+            'dob' => date('Y-m-d', strtotime($this->date_of_birth)),
+            'gender' => strtolower($this->gender),
+        ]);
+        if($this->master_name != $newStudentDataString){
+            $this->master_name = $newStudentDataString;
+            $this->save(true, ['master_name']);
+        }
+        return parent::afterSave($insert, $changedAttributes);
+    }
 
     /**
      * @inheritdoc
