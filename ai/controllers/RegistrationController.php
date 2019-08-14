@@ -57,6 +57,10 @@ class RegistrationController extends AppController
             $this->_centerRegistrationModel = Yii::$app->user->identity;
         }
         
+        if (Yii::$app->user->isGuest && in_array($action->id, ['other-details', 'society-details', 'bank-details', 'upload-document', 'review', 'payment'])) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action without login ', 403);
+        }
+        
         return $parentAction;
     }
 

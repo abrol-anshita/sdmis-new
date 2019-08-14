@@ -32,7 +32,16 @@ if(!empty($action)) {
                             <div class="col-12">
                                 <?= $this->render('/layouts/partials/flash-message.php') ?> 
                                 <div class="counters__wrapper__main">
-                                    <div class="counters__wrapper__main--tile clr1"> 
+                                    <div class="counters__wrapper__main--tile clr7"> 
+                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-user-secret"></span></div>
+                                        <div class="counters__wrapper__main--tile--title">
+                                            Application Number
+                                        </div>
+                                        <div class="counters__wrapper__main--tile--title">
+                                            <?= $model->application_no ?>
+                                        </div>
+                                    </div>
+                                    <div class="counters__wrapper__main--tile clr8"> 
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-sticky-note"></span></div>
                                         <div class="counters__wrapper__main--tile--title">
                                             Application Status
@@ -45,7 +54,7 @@ if(!empty($action)) {
                                             <a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute([$url]) ?>"><span class="fa fa-eye"></span>Review Form</a>
                                         </div>
                                     </div>
-                                    <div class="counters__wrapper__main--tile clr2"> 
+                                    <div class="counters__wrapper__main--tile clr9"> 
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-rupee"></span></div>
                                         <div class="counters__wrapper__main--tile--title">
                                             Payment Status
