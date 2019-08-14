@@ -104,7 +104,7 @@ class StudyCenter extends BaseStudyCenter {
             \components\behaviors\GuidBehavior::className()
         ];
     }
-
+    
     private static function findByParams($params = []) {
         $modelAQ = self::find();
 
@@ -444,6 +444,7 @@ class StudyCenter extends BaseStudyCenter {
             'blockCode' => Yii::$app->student->identity->block_code,
             'academicYearCode' => Yii::$app->student->identity->academic_year_code,
             'orderBy' => ['study_center.name' => SORT_ASC],
+            'forceCache' => true
         ];
 
         $data = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
@@ -495,6 +496,7 @@ class StudyCenter extends BaseStudyCenter {
         $studyCenterSeatModel = new \common\models\StudyCenterSeat;
         $studyCenterSeatModel->saveStudyCenterSeat($this->id, $this->type, $this->seat, $this->category);
         
+        (new caching\ModelCache(self::className(), ['forceCache' => true]))->removeModelCache();
         parent::afterSave($insert, $changedAttributes);
     }
     
@@ -697,7 +699,7 @@ class StudyCenter extends BaseStudyCenter {
         if($studentModel->gender == 'female' || $studentModel->gender == 'transgender'){
             $params['genderFor'] = StudyCenter::GENDER_FOR_BOY;
         }
-        
+
         if(\common\models\StudentSubject::checkScienceSubject($studentModel->id)){
             $params['isScience'] = 1;
         }
