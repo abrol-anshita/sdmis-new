@@ -12,7 +12,7 @@ $isExistingLearner = !Yii::$app->student->isGuest && Yii::$app->student->identit
 ?>
 <?php
 $form = ActiveForm::begin([
-            'action' => ['/payment/payu-payment'],
+            'action' => ['/payment/payu/registration'],
             'id' => 'ReviewDetailForm',
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',

@@ -37,6 +37,12 @@ class ExamCenter extends BaseExamCenter
             \components\behaviors\GuidBehavior::className()
         ];
     }
+    
+    public function afterSave($insert, $changedAttributes)
+    {
+        (new caching\ModelCache(self::className(), ['forceCache' => true]))->removeModelCache();
+        return parent::afterSave($insert, $changedAttributes);
+    }
 
     private static function findByParams($params = [])
     {
@@ -110,6 +116,7 @@ class ExamCenter extends BaseExamCenter
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultCount' => 'all',
+            'forceCache' => true
         ];
         $examCenterModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         $list = [];

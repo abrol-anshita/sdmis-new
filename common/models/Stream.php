@@ -46,6 +46,12 @@ class Stream extends BaseStream
         ];
     }
     
+    public function afterSave($insert, $changedAttributes)
+    {
+        (new caching\ModelCache(self::className(), ['forceCache' => true]))->removeModelCache();
+        return parent::afterSave($insert, $changedAttributes);
+    }
+    
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -84,7 +90,8 @@ class Stream extends BaseStream
         $streams = self::findByParams(\yii\helpers\ArrayHelper::merge([
             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
             'status' => caching\ModelCache::IS_ACTIVE_YES,
-            'resultCount' => caching\ModelCache::RETURN_ALL
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'forceCache' => true
         ], $params));
         
         $stream = [];

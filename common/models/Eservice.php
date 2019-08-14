@@ -79,6 +79,12 @@ class Eservice extends BaseEservice {
             \components\behaviors\GuidBehavior::className()
         ];
     }
+    
+    public function afterSave($insert, $changedAttributes)
+    {
+        (new caching\ModelCache(self::className(), ['forceCache' => true]))->removeModelCache();
+        return parent::afterSave($insert, $changedAttributes);
+    }
 
     private static function findByParams($params = []) {
         $modelAQ = self::find();
@@ -154,7 +160,8 @@ class Eservice extends BaseEservice {
            // 'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultCount' => 'all',
             'joinEserviceDetail' => TRUE,
-            'orderBy' => ['eservice_detail.created_on' => SORT_ASC]
+            'orderBy' => ['eservice_detail.created_on' => SORT_ASC],
+            'forceCache' => true
         ];
         $results = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         $eservices = array();
@@ -169,7 +176,8 @@ class Eservice extends BaseEservice {
         $queryParams = [
             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
             'status' => caching\ModelCache::IS_ACTIVE_YES,
-            'resultCount' => caching\ModelCache::RETURN_ALL
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'forceCache' => true
         ];
         $eservices = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         $data = [];

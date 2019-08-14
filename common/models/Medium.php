@@ -32,6 +32,12 @@ class Medium extends BaseMedium
         ];
     }
     
+    public function afterSave($insert, $changedAttributes)
+    {
+        (new caching\ModelCache(self::className(), ['forceCache' => true]))->removeModelCache();
+        return parent::afterSave($insert, $changedAttributes);
+    }
+    
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -82,7 +88,8 @@ class Medium extends BaseMedium
             ],
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
-            'resultCount' => 'all'
+            'resultCount' => 'all',
+            'forceCache' => true
         ];
         if(!empty($courseCode)) {
           $queryParams['courseCode'] = $courseCode;
