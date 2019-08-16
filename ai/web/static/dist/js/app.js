@@ -17,15 +17,15 @@ $(function () {
                 bootbox.confirm({
                     title: opts.title,
                     message: opts.message,
-                    className: "modal__wrapper",
+                    className: "",
                     buttons: {
                         confirm: {
                             label: 'Yes',
-                            className: 'button small blue'
+                            className: 'button button--small blue'
                         },
                         cancel: {
                             label: 'Cancel',
-                            className: 'button small grey'
+                            className: 'button button--small grey'
                         }
                     },
                     callback: function (result) {

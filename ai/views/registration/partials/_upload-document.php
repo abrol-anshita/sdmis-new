@@ -24,17 +24,17 @@ if (!empty($model->id)) {
         }
     }
 }
-
-$form = ActiveForm::begin([
-            'id' => 'AccreditationForm',
-            'options' => [
-                'class' => 'widget__wrapper-searchFilter',
-                'autocomplete' => 'off',
-                'enctype' => 'multipart/form-data'
-            ],
-        ]);
 ?>
-<div class="col-12">
+<?php
+$form = ActiveForm::begin([
+    'id' => 'AccreditationForm',
+    'options' => [
+        'class' => 'widget__wrapper-searchFilter',
+        'autocomplete' => 'off',
+        'enctype' => 'multipart/form-data'
+    ],
+]);
+?>
     <div class="is__form white--bg is__form-designTwo">
         <div class="row">
             <div class="col-12">
@@ -111,5 +111,4 @@ $form = ActiveForm::begin([
             </div>
         </div>
     </div>
-</div>
 <?php ActiveForm::end(); ?>

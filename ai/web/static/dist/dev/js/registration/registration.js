@@ -168,7 +168,7 @@ var RegistrationController = (function ($) {
                                     if (data.success == "1") {
                                         $('.noDocData').addClass('hide');
                                         var template = ' <tr><td>' + data.docType + '</td>' +
-                                                '<td><a href="' + data.media.cdn_path + '" target="_blank"><image  class="img-doc" src="' + data.media.cdn_path + '"/></a></td>' +
+                                                '<td><a href="' + data.media.cdn_path + '" target="_blank"><image height="50" width="50"  class="img-doc" src="' + data.media.cdn_path + '"/></a></td>' +
                                                 '<td><a href="javascript:;" class="deleteDocs" data-id="' + data.centerRegistrationDocumentId + '" style="color:red;" title="Remove Document"><i class="fa fa-close"></i></a></td>'
                                         '</tr>';
                                         $('.addedDocuments').append(template);
@@ -219,15 +219,15 @@ var RegistrationController = (function ($) {
                 bootbox.confirm({
                     title: "Confirm",
                     message: 'Do you really want to delete this document?',
-                    className: "modal__wrapper",
+                    className: "",
                     buttons: {
                         confirm: {
                             label: 'Yes',
-                            className: 'button blue small'
+                            className: 'button button--small blue'
                         },
                         cancel: {
                             label: 'Cancel',
-                            className: 'button grey small'
+                            className: 'button button--small grey'
                         }
                     },
                     callback: function (result) {
