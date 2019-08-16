@@ -28,12 +28,9 @@ class ListTypeSearch extends ListType
     
     public function rules()
     {
-        $baseRules = parent::rules();
-        $myRules = [
+        return [
             [['name', 'type'], 'string'],
         ];
-
-        return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
     }
 
     /**
