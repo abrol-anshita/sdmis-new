@@ -63,7 +63,7 @@ $this->title = 'Course Group Manager';
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($data) {
-                                            return $data->course->name.' - '. $data->name;
+                                            return (isset($data->course->name)) ? $data->course->name.' - '. $data->name : '';
                                         }
                                     ],
                                     
