@@ -58,7 +58,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($data) {
-                                            return (isset($data->subject->name)) ? $data->subject->name : NULL;
+                                            return (isset($data->subjectCode->name)) ? $data->subjectCode->name : NULL;
                                         }
                                     ],
                                     [
