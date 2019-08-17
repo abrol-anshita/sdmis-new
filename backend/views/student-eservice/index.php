@@ -87,6 +87,12 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                                             elseif ($model->status === common\models\StudentEService::STATUS_FORWARDED) {
                                                 return '<div class="check-status green__color">Forwarded to DIR</div>';
                                             }
+                                            elseif ($model->status === common\models\StudentEService::STATUS_FORWARDED_EVAL_VERIFIER) {
+                                                return '<div class="check-status green__color">Forwarded to Eval Verifier</div>';
+                                            }
+                                            elseif ($model->status === common\models\StudentEService::STATUS_FORWARDED_EVAL_APPROVER) {
+                                                return '<div class="check-status green__color">Forwarded to Eval Approver</div>';
+                                            }
                                             else {
                                                 return '<div class="check-status red__color">Pending</div>';
                                             }

@@ -193,5 +193,15 @@ class User extends \yii\web\User
     {
         return ($this->getIdentity()->role_id == Role::ROLE_JD_SSS) ? TRUE : FALSE;
     }
+    
+    public function hasEvalVerifierRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_ESVerifier_Eval) ? TRUE : FALSE;
+    }
+    
+    public function hasEvalApproverRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_ESApprover_Eval) ? TRUE : FALSE;
+    }
 
 }

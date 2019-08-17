@@ -253,7 +253,7 @@ var StudentEserviceController = (function ($) {
             });
         },
         
-         forwardEservice: function () {
+        forwardEservice: function () {
             $('.forwardEservice').on('click', function (e) {
                 e.preventDefault();
                 var elem = $(this);
@@ -282,6 +282,106 @@ var StudentEserviceController = (function ($) {
                     $.ajax({
                         type: 'POST',
                         url: baseHttpPath + '/' + url + '/forward-eservice',
+                        dataType: 'json',
+                        data: {requestGuid: guid, comments: message, _csrf: yii.getCsrfToken()},
+                        success: function (data, textStatus, jqXHR) {
+                            if (data.success == "1") {
+                                window.location = window.location;
+                            }
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            $().General_ShowErrorMessage({message: jqXHR.responseText});
+                        },
+                        beforeSend: function (jqXHR, settings) {
+                            $().showScreenLoader();
+                        },
+                        complete: function (jqXHR, textStatus) {
+                            $().hideScreenLoader();
+                        }
+                    });
+                });
+            });
+        },
+        
+        forwardEvalVerifier: function () {
+            $('.forwardEvalVerifier').on('click', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var url = 'student-eservice';
+                var guid = $(elem).closest('ul').data('guid');
+                if (typeof guid === 'undefined' || guid === '') {
+                    return;
+                }
+
+                $('#eserviceModal').modal('show');
+                $('.notyMessage').html('Do you really want to forward this Eservice Request?');
+                $(".chzn-select").chosen({width: '100%'});
+
+                var init = 0;
+                $('.comments').val('Student E-Service forwarded');
+                $('.confirmMessage').off().on('click', function () {
+                    var message = $('.comments').val();
+                    if (message === "undefined" || message === "") {
+                        $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
+                                '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
+                                '<p>Oops! Comments can not be empty.</p>' +
+                                '</div>');
+                        return;
+                    }
+
+                    $.ajax({
+                        type: 'POST',
+                        url: baseHttpPath + '/' + url + '/forward-to-eval-verifier',
+                        dataType: 'json',
+                        data: {requestGuid: guid, comments: message, _csrf: yii.getCsrfToken()},
+                        success: function (data, textStatus, jqXHR) {
+                            if (data.success == "1") {
+                                window.location = window.location;
+                            }
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            $().General_ShowErrorMessage({message: jqXHR.responseText});
+                        },
+                        beforeSend: function (jqXHR, settings) {
+                            $().showScreenLoader();
+                        },
+                        complete: function (jqXHR, textStatus) {
+                            $().hideScreenLoader();
+                        }
+                    });
+                });
+            });
+        },
+        
+        forwardEvalApprover: function () {
+            $('.forwardEvalApprover').on('click', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var url = 'student-eservice';
+                var guid = $(elem).closest('ul').data('guid');
+                if (typeof guid === 'undefined' || guid === '') {
+                    return;
+                }
+
+                $('#eserviceModal').modal('show');
+                $('.notyMessage').html('Do you really want to forward this Eservice Request?');
+                $(".chzn-select").chosen({width: '100%'});
+
+                var init = 0;
+                $('.comments').val('Student E-Service forwarded');
+                $('.confirmMessage').off().on('click', function () {
+                    var message = $('.comments').val();
+                    if (message === "undefined" || message === "") {
+                        $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
+                                '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
+                                '<p>Oops! Comments can not be empty.</p>' +
+                                '</div>');
+                        return;
+                    }
+
+                    $.ajax({
+                        type: 'POST',
+                        url: baseHttpPath + '/' + url + '/forward-to-eval-approver',
                         dataType: 'json',
                         data: {requestGuid: guid, comments: message, _csrf: yii.getCsrfToken()},
                         success: function (data, textStatus, jqXHR) {

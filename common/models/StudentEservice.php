@@ -17,6 +17,8 @@ class StudentEservice extends BaseStudentEservice
     const STATUS_REVERIFIED = 4;
     const STATUS_FINALVERIFIED = 5;
     const STATUS_FORWARDED = 6;
+    const STATUS_FORWARDED_EVAL_VERIFIER = 7;
+    const STATUS_FORWARDED_EVAL_APPROVER = 8;
 
     /**
      * @inheritdoc
