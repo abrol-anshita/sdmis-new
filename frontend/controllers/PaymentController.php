@@ -1695,6 +1695,11 @@ class PaymentController extends HomeController
      */
     public function actionCscConnect($subjectCode = NULL)
     {
+        // chack last payment date
+        if(!\common\models\BlockDate::isEligibleForPayment($this->studentId)){
+            throw new AppException('Payment for Stream-'.$this->_studentModel->stream_code. ', Block-'. substr($this->_studentModel->block_code, -1) . ' and Academic Year-'. $this->_studentModel->academic_year_code .' has been closed !!');
+        }
+        
         if(Yii::$app->request->isPost){
             $postParams = Yii::$app->request->post();
             
