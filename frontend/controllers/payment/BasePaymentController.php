@@ -273,6 +273,11 @@ class BasePaymentController extends \frontend\controllers\AppController
         if (in_array($this->_studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE]) && $this->_studentModel->is_special_category !== Student::SPECIAL_CATEGORY_NEPIA) {
             \common\models\StudentStudyCenter::checkStudyCenterData();
         }
+        
+        // check last payment date
+        if(!\common\models\BlockDate::isEligibleForPayment($this->studentId)){
+            throw new AppException('Payment for Stream-'.$this->_studentModel->stream_code. ', Block-'. substr($this->_studentModel->block_code, -1) . ' and Academic Year-'. $this->_studentModel->academic_year_code .' has been closed !!');
+        }
     }
 
     private function __initPaymentClient($paymentMethod)
