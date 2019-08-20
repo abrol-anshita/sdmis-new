@@ -832,18 +832,18 @@ class ObeRegistrationForm extends \yii\base\Model
             'courseCode' => $this->course_code
         ]);
 
-//        if(Yii::$app->student->isGuest){
-//            $result = Student::checkUniqueStudent([
-//                'name' => strtolower($this->name),
-//                'fatherName' => strtolower($this->father_name),
-//                'motherName' => strtolower($this->mother_name),
-//                'gender' => strtolower($this->gender),
-//                'dob' => date('Y-m-d', strtotime($this->date_of_birth)),
-//            ]);
-//            if($result === true){
-//                throw new \components\exceptions\AppException("Student already exist with Name={$this->name} Father's Name = {$this->father_name} Mother's Name= {$this->mother_name} Gender= {$this->gender} and Date of Birth= {$this->date_of_birth}");
-//            }
-//        }
+        if(Yii::$app->student->isGuest){
+            $result = Student::checkUniqueStudent($this->course_code, [
+                'name' => strtolower($this->name),
+                'motherName' => strtolower($this->mother_name),
+                'fatherName' => strtolower($this->father_name),
+                'dob' => date('Y-m-d', strtotime($this->date_of_birth)),
+                'gender' => strtolower($this->gender),
+            ]);
+            if($result === true){
+                throw new \components\exceptions\AppException("Student already exist with Name={$this->name}, Father's Name = {$this->father_name}, Mother's Name= {$this->mother_name}, Gender= {$this->gender} and Date of Birth= {$this->date_of_birth}");
+            }
+        }
 
 
         return true;
