@@ -278,6 +278,10 @@ class BasePaymentController extends \frontend\controllers\AppController
         if(!\common\models\BlockDate::isEligibleForPayment($this->studentId)){
             throw new AppException('Payment for Stream-'.$this->_studentModel->stream_code. ', Block-'. substr($this->_studentModel->block_code, -1) . ' and Academic Year-'. $this->_studentModel->academic_year_code .' has been closed !!');
         }
+        
+        if(is_numeric(substr($this->_studentModel->master_name, -1))){
+            throw new AppException('Oops!! you are not allowed to pay registration fee as this account has duplicate details. Please contact your regional center');
+        }
     }
 
     private function __initPaymentClient($paymentMethod)

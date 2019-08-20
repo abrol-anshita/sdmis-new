@@ -369,6 +369,14 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['inIds'])) {
             $modelAQ->andWhere(['IN', $tableName . '.id', $params['inIds']]);
         }
+        
+        if (isset($params['notInIds'])) {
+            if(is_array($params['notInIds'])){
+                $modelAQ->andWhere(['NOT IN', $tableName . '.id', $params['notInIds']]);
+            }else{
+                $modelAQ->andWhere($tableName . '.id !=:notInIds', [':notInIds' => $params['notInIds']]);
+            }
+        }
 
         if (isset($params['inRegionalCode'])) {
             $modelAQ->andWhere(['IN', $tableName . '.regional_code', $params['inRegionalCode']]);
@@ -487,7 +495,7 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['masterName'])) {
             $modelAQ->andWhere(['like', $tableName.'.master_name', $params['masterName']]);
         }
-
+        
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
