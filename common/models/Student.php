@@ -369,6 +369,14 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['inIds'])) {
             $modelAQ->andWhere(['IN', $tableName . '.id', $params['inIds']]);
         }
+        
+        if (isset($params['notInIds'])) {
+            if(is_array($params['notInIds'])){
+                $modelAQ->andWhere(['NOT IN', $tableName . '.id', $params['notInIds']]);
+            }else{
+                $modelAQ->andWhere($tableName . '.id !=:notInIds', [':notInIds' => $params['notInIds']]);
+            }
+        }
 
         if (isset($params['inRegionalCode'])) {
             $modelAQ->andWhere(['IN', $tableName . '.regional_code', $params['inRegionalCode']]);
@@ -483,7 +491,11 @@ class Student extends BaseStudent implements IdentityInterface
                 $modelAQ->andWhere('student_exam_subject_archieve.block_code =:studentExamSubjectBlock', [':studentExamSubjectBlock' => $params['studentExamSubjectBlock']]);
             }
         }
-
+        
+        if (isset($params['masterName'])) {
+            $modelAQ->andWhere(['like', $tableName.'.master_name', $params['masterName']]);
+        }
+        
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -530,6 +542,11 @@ class Student extends BaseStudent implements IdentityInterface
     public static function findByAadharNo($aadharNo, $params = [])
     {
         return Student::findByParams(\yii\helpers\ArrayHelper::merge(['aadharNo' => $aadharNo], $params));
+    }
+    
+    public static function findByMasterName($masterName, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['masterName' => $masterName], $params));
     }
 
     public function assignEnrollment($status, $preview = FALSE)
@@ -1883,12 +1900,12 @@ class Student extends BaseStudent implements IdentityInterface
         if (empty($studentData) || empty($studentData['streamCode']) || empty($studentData['blockCode']) || empty($studentData['courseCode']) || empty($studentData['email']) || empty($studentData['mobile'])) {
             return 0;
         }
-        $studentModel = self::findByUsername($studentData['email']);
-        if (!empty($studentModel)) {
-            return 1;
-        }
+//        $studentModel = self::findByUsername($studentData['email']);
+//        if (!empty($studentModel)) {
+//            return 1;
+//        }
 
-        $result = self::checkUniqueStudent([
+        $result = self::checkUniqueStudent($studentData['courseCode'], [
                     'name' => strtolower($studentData['name']),
                     'motherName' => strtolower($studentData['mname']),
                     'fatherName' => strtolower($studentData['fname']),
@@ -1984,20 +2001,22 @@ class Student extends BaseStudent implements IdentityInterface
     }
 
     /**
-     * Check Unique student by Name, Father's Name, Mother's Name, Gender, and Date of birth. 
+     * Check Unique student by Name, Mother's Name, Father's Name, Gender, and Date of birth. 
      * @param type $params
      * @return boolean
      * @throws \components\exceptions\AppException
      */
-    public static function checkUniqueStudent($params)
+    public static function checkUniqueStudent($courseCode, $params = [])
     {
         if (empty($params)) {
             return false;
         }
 
         $newStudentDataString = \components\Helper::convertParamsToString($params);
-        return MasterView::findByMasterName($newStudentDataString, [
-                    'existOnly' => true
+        
+        return self::findByMasterName($newStudentDataString, [
+            'courseCode' => $courseCode,
+            'existOnly' => true
         ]);
     }
 

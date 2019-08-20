@@ -854,7 +854,7 @@ class RegistrationForm extends \yii\base\Model
         ]);
 
         if(Yii::$app->student->isGuest){
-            $result = Student::checkUniqueStudent([
+            $result = Student::checkUniqueStudent($this->course_code, [
                 'name' => strtolower($this->name),
                 'motherName' => strtolower($this->mother_name),
                 'fatherName' => strtolower($this->father_name),
