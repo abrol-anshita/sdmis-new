@@ -100,9 +100,9 @@ return [
         'clientToken' => 'rYIV5F66JixnogTf', //'kkMlW8miPcvK3qSQ',
         'responseType' => 'code',
         'productId' => '9920326969',
-        'redirectUrl' => $httpProtocol.'://' .$domain.'/payment/csc/connect',
-        'surlFee' => $httpProtocol.'://' .$domain.'/payment/csc/success',
-        'furlFee' => $httpProtocol.'://' .$domain.'/payment/csc/failed'
+        'redirectUrl' => $httpProtocol.'://' .$domain.'/payment/csc-connect-response',
+        'surlFee' => $httpProtocol.'://' .$domain.'/payment/csc-wallet-success',
+        'furlFee' => $httpProtocol.'://' .$domain.'/payment/csc-wallet-failed'
     ],
     
     'payment.gateway.env' => 'dev',
