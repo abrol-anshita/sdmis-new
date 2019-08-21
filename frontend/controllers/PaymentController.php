@@ -71,7 +71,7 @@ class PaymentController extends HomeController
     {
         $this->enableCsrfValidation = FALSE;
         $parentAction = parent::beforeAction($action);
-        if(!in_array($action->id, ['csc-connect', 'csc-wallet-success', 'csc-wallet-failed'])){
+        if(!in_array($action->id, ['csc-connect', 'csc-wallet-success', 'csc-wallet-failed', 'csc-connect-response'])){
             throw new AppException('Invalid payment route. Please refresh the page and try to pay again');
         }
         
