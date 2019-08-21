@@ -1900,18 +1900,19 @@ class Student extends BaseStudent implements IdentityInterface
         if (empty($studentData) || empty($studentData['streamCode']) || empty($studentData['blockCode']) || empty($studentData['courseCode']) || empty($studentData['email']) || empty($studentData['mobile'])) {
             return 0;
         }
-//        $studentModel = self::findByUsername($studentData['email']);
-//        if (!empty($studentModel)) {
-//            return 1;
-//        }
-
-        $result = self::checkUniqueStudent($studentData['courseCode'], [
-                    'name' => strtolower($studentData['name']),
-                    'motherName' => strtolower($studentData['mname']),
-                    'fatherName' => strtolower($studentData['fname']),
-                    'dob' => date('Y-m-d', strtotime($studentData['dob'])),
-                    'gender' => strtolower($studentData['gender']),
-        ]);
+        $studentModel = self::findByUsername($studentData['email']);
+        if (!empty($studentModel)) {
+            return 1;
+        }
+        
+        $nameParams = [
+            'name' => strtolower($studentData['name']),
+            'motherName' => strtolower($studentData['mname']),
+            'fatherName' => strtolower($studentData['fname']),
+            'dob' => date('Y-m-d', strtotime($studentData['dob'])),
+            'gender' => strtolower($studentData['gender']),
+        ];
+        $result = self::checkUniqueStudent($studentData['courseCode'], $nameParams);
         
         self::ValidateDateOfBirth([
             'dob' => $studentData['dob'],
@@ -1964,7 +1965,7 @@ class Student extends BaseStudent implements IdentityInterface
         $studentModel->device_type = \common\models\StudentActivity::getDeviceType();
         $studentModel->pay_status = $studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES ? self::PAY_STATUS_PAID : self::PAY_STATUS_UNPAID;
         $studentModel->application_status = $studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES ? self::APPLICATION_STATUS_APPROVED : self::APPLICATION_STATUS_PENDING;
-
+        $studentModel->master_name = \components\Helper::convertParamsToString($nameParams);
         if ($studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES) {
             $existingStudent = ExistingStudent::findByEnrollmentNo($studentModel->enrollment_no);
             if (!empty($existingStudent)) {
