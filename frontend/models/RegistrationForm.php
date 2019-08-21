@@ -894,6 +894,13 @@ class RegistrationForm extends \yii\base\Model
             $student->aadhaar_number = $this->aadhaar_no;
             $student->mobile_no = $this->mobile_no;
             $student->email = $this->email;
+            $student->master_name = \components\Helper::convertParamsToString([
+                'name' => strtolower($this->name),
+                'motherName' => strtolower($this->mother_name),
+                'fatherName' => strtolower($this->father_name),
+                'dob' => date('Y-m-d', strtotime($this->date_of_birth)),
+                'gender' => strtolower($this->gender),
+            ]);
         }
         else {
             $student->name = Yii::$app->student->identity->name;
