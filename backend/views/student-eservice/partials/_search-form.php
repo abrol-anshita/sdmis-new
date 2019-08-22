@@ -126,6 +126,17 @@ $this->registerJs('StudentEserviceController.toDatePicker();');
                     )->label(FALSE);
             ?>
         </li>
+         <li>
+                 <?=
+                    $form->field($model, 'result_declared', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(common\models\Student::getResultDropdown([
+                        'forceCache' => TRUE,
+                        'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY]), ['class' => 'chzn-select', 'prompt' => 'Select Result Declared']
+                    )->label(FALSE);
+                ?>
+            </li>
         <li data-index='5'>
             <?php
             $statusArr = common\models\Student::getStatusDropdown();
