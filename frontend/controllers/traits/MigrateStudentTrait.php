@@ -75,6 +75,13 @@ trait MigrateStudentTrait
         $studentModel->email = Yii::$app->security->generateRandomString(6) . '@nios.ac.in';
         $studentModel->mobile_no = $studentExistingData->mobile_no;
         $studentModel->same_as_permanent_address = $studentExistingData->same_as_permanent_address;
+        $studentModel->master_name = \components\Helper::convertParamsToString([
+                                        'name' => strtolower($studentModel->name),
+                                        'motherName' => strtolower($studentModel->mother_name),
+                                        'fatherName' => strtolower($studentModel->father_name),
+                                        'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
+                                        'gender' => strtolower($studentModel->gender),
+                                    ]);
     }
     
     private function _copyAddressDetails($studentId)
