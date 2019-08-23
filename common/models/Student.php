@@ -1439,6 +1439,99 @@ class Student extends BaseStudent implements IdentityInterface
 
         return TRUE;
     }
+    
+    public static function generateReferenceNumberCopy($studentId)
+    {
+        $studentModel = Student::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        if ($studentModel == NULL) {
+            return FALSE;
+        }
+
+        if (!empty($studentModel->reference_no)) {
+            return FALSE;
+        }
+
+        $regional = $studentModel->regional_code;
+        if (empty($regional)) {
+            throw new \components\exceptions\AppException('Sorry, You are unable to generate reference number due to invalid or missing regional center.');
+        }
+
+        $regionalCode = substr($studentModel->regional_code, -2);
+        $stream = Block::getStreamReferenceCode($studentModel->block_code, [
+                    'streamCode' => $studentModel->stream_code,
+                    'forceCache' => true
+        ]);
+        if (empty($stream)) {
+            throw new \components\exceptions\AppException('Sorry, You are unable to generate reference number due to invalid or missing stream.');
+        }
+
+        $academicYearCode = substr($studentModel->academic_year_code, -2);
+        if (empty($academicYearCode)) {
+            throw new \components\exceptions\AppException('Sorry, You are unable to generate reference number due to invalid or missing academic year.');
+        }
+
+        $courseCode = $studentModel->course_code;
+        if (empty($courseCode)) {
+            throw new \components\exceptions\AppException('Sorry, You are unable to generate reference number due to invalid or missing course.');
+        }
+        $blockCode = $studentModel->block_code;
+        if (empty($blockCode)) {
+            throw new \components\exceptions\AppException('Sorry, You are unable to generate reference number due to invalid or missing block code.');
+        }
+
+        $buildStr = $stream . '' . $regionalCode . '' . $academicYearCode . '' . $courseCode;
+
+//        $transaction = \Yii::$app->db->beginTransaction();
+        try {
+            $queryParams = [
+                'courseCode' => $courseCode,
+                'regionalCode' => $regional,
+                'streamCode' => $studentModel->stream_code,
+                'blockCode' => $studentModel->block_code,
+                'academicYearCode' => $studentModel->academic_year_code,
+                'notExistingLearner' => TRUE,
+            ];
+            if (in_array($blockCode, [Block::STREAM_3BLOCK_2_CODE, Block::STREAM_4BLOCK_2_CODE])) {
+                $queryParams['selectCols'] = [
+                    new \yii\db\Expression("CONCAT('$buildStr', RPAD(IFNULL(SUBSTR(MAX(reference_no), 7 , 5), 4)+1, 5, 0)) AS newReferenceNo"),
+                ];
+            }
+            else {
+                $queryParams['selectCols'] = [
+                    new \yii\db\Expression("CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(reference_no), 7 , 5), 0)+1, 5, 0)) AS newReferenceNo"),
+                ];
+            }
+            $studentData = self::findByParams($queryParams);
+            if (empty($studentData) || empty($studentData['newReferenceNo'])) {
+                return;
+            }
+            $newReferenceNo = $studentData['newReferenceNo'];
+
+            while (true) {
+                $isExists = self::findByKeys([
+                            'referenceNo' => $newReferenceNo,
+                            'existOnly' => true
+                ]);
+                if (!$isExists) {
+                    break;
+                }
+                $number = (int) substr($newReferenceNo, -5);
+                $number += 1;
+                $number = sprintf("%05s", $number);
+                $newReferenceNo = "$buildStr$number";
+            }
+            $studentModel->reference_no = $newReferenceNo;
+            $studentModel->save(true, ['reference_no']);
+            echo $newReferenceNo."<br>";
+//            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+//            $transaction->rollBack();
+            throw $ex;
+        }
+
+        return TRUE;
+    }
 
     public static function sendDocumentRejectEmail($studentId)
     {
