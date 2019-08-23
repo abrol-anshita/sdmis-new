@@ -110,6 +110,15 @@ $form = ActiveForm::begin([
         ]);
         ?>
     </div>
+    <div class="col-md-4 col-sm-4 col-xs-12">
+        <?=
+        $form->field($model, 'last_verification_date')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt to__date',
+            'placeholder' => 'Last Verification Date'
+        ]);
+        ?>
+    </div>
     
 </div>
 <div class="row">
