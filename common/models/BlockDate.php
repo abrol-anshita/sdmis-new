@@ -184,6 +184,32 @@ class BlockDate extends BaseBlockDate
 
         return true;
     }
+    
+    public static function checkVerificationDate($params = [])
+    {
+        if (empty($params)) {
+            return false;
+        }
+        if (empty($params['streamCode']) || empty($params['blockCode'])) {
+            return false;
+        }
+        $blockDateModel = self::findByStreamCode($params['streamCode'], [
+                    'blockCode' => $params['blockCode'],
+                    'academicYearCode' => $params['academicYearCode'],
+        ]);
+
+        if (empty($blockDateModel) || empty($blockDateModel['last_verification_date'])) {
+            return false;
+        }
+
+        $currentDateTime = date('Y-m-d H:i:s');
+        $confirmDateTime = date('Y-m-d 24:00:00', strtotime($blockDateModel['last_verification_date']));
+        if ($currentDateTime > $confirmDateTime) {
+            return false;
+        }
+
+        return true;
+    }
 
     public static function checkExamDate()
     {

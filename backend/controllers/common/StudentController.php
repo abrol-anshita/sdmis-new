@@ -797,6 +797,17 @@ class StudentController extends \backend\controllers\AdminController
             if ($model->application_status == \common\models\Student::APPLICATION_STATUS_VERIFIED) {
                 throw new \components\exceptions\AppException('Oops! Student admission has been already verified.');
             }
+            
+            $checkVerificationDate = \common\models\BlockDate::checkVerificationDate([
+                'streamCode' => $model->stream_code,
+                'blockCode' => $model->block_code,
+                'academicYearCode' => $model->academic_year_code
+            ]);
+            
+            if(!$checkVerificationDate){
+                throw new \components\exceptions\AppException('Student verification is now closed  for stream-'.$model->stream_code. ' Block-'. substr($model->block_code, -1). ' and Academic Year-'. $model->academic_year_code);
+            }
+            
             $applicationStatus = \common\models\Student::APPLICATION_STATUS_VERIFIED;
         }
         
