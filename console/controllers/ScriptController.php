@@ -34,7 +34,7 @@ class ScriptController extends \yii\console\Controller
 //        var_dump($students->createCommand()->getRawSql());die;
 //        var_dump(count($students));die;
         foreach ($students as $value) {
-            Student::generateReferenceNumber($value['id']);
+            Student::generateReferenceNumberCopy($value['id']);
         }
     }
 
