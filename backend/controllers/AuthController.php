@@ -5,6 +5,7 @@ namespace backend\controllers;
 use Yii;
 use backend\models\LoginForm;
 use common\models\caching\ModelCache;
+use common\models\Student;
 
 /**
  * Description of AuthController
@@ -433,6 +434,24 @@ class AuthController extends AdminController
         return $this->render('study-centre-list', [
             'model' => $studyCenterList
         ]);
+    }
+    
+    public function actionGenerateReferenceNo()
+    {
+        $students = Student::find()
+                        ->select('id')
+                        ->where(['pay_status' => 1, 'existing_learner' => 0])
+                        ->andWhere('reference_no IS NULL')
+                        ->andWhere('regional_code is NOT NULL')
+                        ->andWhere('regional_code = 105')
+//                ->andWhere(['>', 'id', 436482])
+//                ->orderBy(['stream_code' => SORT_ASC])
+                        ->asArray()->all();
+//        var_dump($students->createCommand()->getRawSql());die;
+//        var_dump(count($students));die;
+        foreach ($students as $value) {
+            Student::generateReferenceNumberCopy($value['id']);
+        }
     }
 
 }
