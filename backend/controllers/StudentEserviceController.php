@@ -193,7 +193,9 @@ class StudentEserviceController extends AdminController
 
         if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() 
                 && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasStudentEserviceMakerRole()
-                && !Yii::$app->user->hasStudentEserviceApproverRole() && !Yii::$app->user->hasEvalApproverRole()) {
+                && !Yii::$app->user->hasStudentEserviceApproverRole() 
+               // && !Yii::$app->user->hasEvalApproverRole()
+                ) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 
@@ -314,11 +316,12 @@ class StudentEserviceController extends AdminController
                     $type = \common\models\Notification::TYPE_FINALVERIFIED_ESERVICE;
                 }elseif($status == StudentEservice::STATUS_FORWARDED){
                     $type = \common\models\Notification::TYPE_FORWARDED_ESERVICE;
-                }elseif($status == StudentEservice::STATUS_FORWARDED_EVAL_VERIFIER){
-                    $type = \common\models\Notification::TYPE_FORWARDED_EVAL_VERIFIER;
-                }elseif($status == StudentEservice::STATUS_FORWARDED_EVAL_APPROVER){
-                    $type = \common\models\Notification::TYPE_FORWARDED_EVAL_APPROVER;
                 }
+//                elseif($status == StudentEservice::STATUS_FORWARDED_EVAL_VERIFIER){
+//                    $type = \common\models\Notification::TYPE_FORWARDED_EVAL_VERIFIER;
+//                }elseif($status == StudentEservice::STATUS_FORWARDED_EVAL_APPROVER){
+//                    $type = \common\models\Notification::TYPE_FORWARDED_EVAL_APPROVER;
+//                }
                 $data = [
                     'student_id' => $model->student_id,
                     'student_eservice_id' => $model->id,
@@ -464,77 +467,77 @@ class StudentEserviceController extends AdminController
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
     
-    public function actionForwardToEvalVerifier()
-    {
-        $postParams = Yii::$app->request->post();
-
-        if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
-            throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
-        }
-        $status = StudentEservice::STATUS_FORWARDED_EVAL_VERIFIER;
-        $comments = $postParams['comments'];
-        
-        if (
-             !Yii::$app->user->hasStudentEserviceApproverRole() 
-                && !Yii::$app->user->hasAdminRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
-        }
-
-        $model = $this->findByModel($postParams['requestGuid']);
-        //$this->__validateAccess($model);
-        if ($model->status == StudentEservice::STATUS_REJECTED) {
-            throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
-        }
-
-        if ($model->status == StudentEservice::STATUS_APPROVED) {
-            throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not verify this request.');
-        }
-        
-        if($model->eservice_id = \common\models\Eservice::CHANGE_SUBJECT  
-                && isset($model->comments)
-                && !in_array($model->comments, array(\common\models\StudentSubject::IS_ELIGIBLE_FOR_CHANGE, \common\models\StudentSubject::IS_FAILED))){
-            throw new \components\exceptions\AppException('Oops! Not Elegible for change');
-        }
-        
-        $this->_changeStatus($model, $status, $comments);
-        return \components\Helper::outputJsonResponse(['success' => 1]);
-    }
-    
-    public function actionForwardToEvalApprover()
-    {
-        $postParams = Yii::$app->request->post();
-
-        if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
-            throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
-        }
-        $status = StudentEservice::STATUS_FORWARDED_EVAL_APPROVER;
-        $comments = $postParams['comments'];
-        
-        if (
-              !Yii::$app->user->hasEvalVerifierRole()
-                && !Yii::$app->user->hasAdminRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
-        }
-
-        $model = $this->findByModel($postParams['requestGuid']);
-        //$this->__validateAccess($model);
-        if ($model->status == StudentEservice::STATUS_REJECTED) {
-            throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
-        }
-
-        if ($model->status == StudentEservice::STATUS_APPROVED) {
-            throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not verify this request.');
-        }
-        
-        if($model->eservice_id = \common\models\Eservice::CHANGE_SUBJECT  
-                && isset($model->comments)
-                && !in_array($model->comments, array(\common\models\StudentSubject::IS_ELIGIBLE_FOR_CHANGE, \common\models\StudentSubject::IS_FAILED))){
-            throw new \components\exceptions\AppException('Oops! Not Elegible for change');
-        }
-        
-        $this->_changeStatus($model, $status, $comments);
-        return \components\Helper::outputJsonResponse(['success' => 1]);
-    }
+//    public function actionForwardToEvalVerifier()
+//    {
+//        $postParams = Yii::$app->request->post();
+//
+//        if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
+//            throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
+//        }
+//        $status = StudentEservice::STATUS_FORWARDED_EVAL_VERIFIER;
+//        $comments = $postParams['comments'];
+//        
+//        if (
+//             !Yii::$app->user->hasStudentEserviceApproverRole() 
+//                && !Yii::$app->user->hasAdminRole()) {
+//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+//        }
+//
+//        $model = $this->findByModel($postParams['requestGuid']);
+//        //$this->__validateAccess($model);
+//        if ($model->status == StudentEservice::STATUS_REJECTED) {
+//            throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
+//        }
+//
+//        if ($model->status == StudentEservice::STATUS_APPROVED) {
+//            throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not verify this request.');
+//        }
+//        
+//        if($model->eservice_id = \common\models\Eservice::CHANGE_SUBJECT  
+//                && isset($model->comments)
+//                && !in_array($model->comments, array(\common\models\StudentSubject::IS_ELIGIBLE_FOR_CHANGE, \common\models\StudentSubject::IS_FAILED))){
+//            throw new \components\exceptions\AppException('Oops! Not Elegible for change');
+//        }
+//        
+//        $this->_changeStatus($model, $status, $comments);
+//        return \components\Helper::outputJsonResponse(['success' => 1]);
+//    }
+//    
+//    public function actionForwardToEvalApprover()
+//    {
+//        $postParams = Yii::$app->request->post();
+//
+//        if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
+//            throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
+//        }
+//        $status = StudentEservice::STATUS_FORWARDED_EVAL_APPROVER;
+//        $comments = $postParams['comments'];
+//        
+//        if (
+//              !Yii::$app->user->hasEvalVerifierRole()
+//                && !Yii::$app->user->hasAdminRole()) {
+//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+//        }
+//
+//        $model = $this->findByModel($postParams['requestGuid']);
+//        //$this->__validateAccess($model);
+//        if ($model->status == StudentEservice::STATUS_REJECTED) {
+//            throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
+//        }
+//
+//        if ($model->status == StudentEservice::STATUS_APPROVED) {
+//            throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not verify this request.');
+//        }
+//        
+//        if($model->eservice_id = \common\models\Eservice::CHANGE_SUBJECT  
+//                && isset($model->comments)
+//                && !in_array($model->comments, array(\common\models\StudentSubject::IS_ELIGIBLE_FOR_CHANGE, \common\models\StudentSubject::IS_FAILED))){
+//            throw new \components\exceptions\AppException('Oops! Not Elegible for change');
+//        }
+//        
+//        $this->_changeStatus($model, $status, $comments);
+//        return \components\Helper::outputJsonResponse(['success' => 1]);
+//    }
     
     private function _postApprovalAction($model)
     {

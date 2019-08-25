@@ -7,16 +7,21 @@ $form = \yii\bootstrap\ActiveForm::begin([
 ]);
 $this->registerJs('StudentEserviceController.fromDatePicker();');
 $this->registerJs('StudentEserviceController.toDatePicker();');
+$eserviceList = common\models\Eservice::getList([
+                    'forceCache' => TRUE,
+                    'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
+                ]);
+if(Yii::$app->user->hasEvalVerifierRole()
+                || Yii::$app->user->hasEvalApproverRole()){
+    $eserviceList = common\models\Eservice::getChangeList();
+}
 ?>
 <div class="filters-wrapper" <?= (isset($searchParams['StudentEserviceSearch']) && !empty($searchParams['StudentEserviceSearch'])) ? "style='display:block;'": "" ?>>
     <ul>
        <li>
             <?=
                 $form->field($model, 'eservice_id')
-                ->dropDownList(\common\models\Eservice::getList([
-                    'forceCache' => TRUE,
-                    'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
-                ]), ['class' => 'chzn-select', 'prompt' => 'Select EService'])->label(FALSE)
+                ->dropDownList($eserviceList, ['class' => 'chzn-select', 'prompt' => 'Select EService'])->label(FALSE)
             ?>
         </li>
         <li>
