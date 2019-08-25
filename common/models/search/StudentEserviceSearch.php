@@ -196,15 +196,18 @@ class StudentEserviceSearch extends StudentEservice {
             $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
         }
         
-        if (Yii::$app->user->hasEvalVerifierRole()) {
-            $query->andWhere('student_eservice.status =:status', [':status' => StudentEservice::STATUS_FORWARDED_EVAL_VERIFIER]);
+        if (Yii::$app->user->hasEvalVerifierRole() || Yii::$app->user->hasEvalApproverRole()) {
+            $query->andWhere('student_eservice.status =:status', [':status' => StudentEservice::STATUS_APPROVED]);
+            $query->andWhere(['IN', 'student_eservice.eservice_id', [\common\models\Eservice::NAME_CHANGE, \common\models\Eservice::FATHER_NAME_CHANGE,
+                \common\models\Eservice::MOTHER_NAME_CHANGE,  \common\models\Eservice::DOB_CHANGE, \common\models\Eservice::PHOTOGRAPH_CHANGE]]);
+            $query->andWhere(['NOT IN', 'student.is_result', [Student::IS_RESULT_BLOCKED_NO]]);
             $query->andWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
         }
         
-        if (Yii::$app->user->hasEvalApproverRole()) {
-            $query->andWhere('student_eservice.status =:status', [':status' => StudentEservice::STATUS_FORWARDED_EVAL_APPROVER]);
-            $query->andWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
-        }
+//        if (Yii::$app->user->hasEvalApproverRole()) {
+//            $query->andWhere('student_eservice.status =:status', [':status' => StudentEservice::STATUS_FORWARDED_EVAL_APPROVER]);
+//            $query->andWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
+//        }
         
       //print_r($query->createCommand()->getRawSql());exit;
         return $dataProvider;
