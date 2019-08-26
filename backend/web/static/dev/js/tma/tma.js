@@ -133,7 +133,7 @@ var TmaController = (function ($) {
             $('.tma_export').click(function (e) {
                e.preventDefault();
                var querystring = window.location.search;
-               window.location =  baseHttpPath + '/student/export-tma' + querystring;
+               window.location =  'export-tma' + querystring;
             });
         },
         
@@ -141,7 +141,7 @@ var TmaController = (function ($) {
             $('.tma_report').click(function (e) {
                e.preventDefault();
                var querystring = window.location.search;
-               var url = baseHttpPath + '/student/tma-report' + querystring;
+               var url = 'tma-report' + querystring;
                window.open(url,'_blank');
                //window.location =  baseHttpPath + '/student/tma-report' + querystring;
             });
