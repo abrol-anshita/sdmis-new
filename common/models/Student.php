@@ -73,6 +73,8 @@ class Student extends BaseStudent implements IdentityInterface
     const TOC_FEE_DUE = 1;
     const APRIL_EXAM_END_DATE = '03-31';
     const OCTOBER_EXAM_END_DATE = '09-30';
+    const RESULT_DECLARED = 1;
+    const RESULT_NOT_DECLARED = 2;
     
     public $jobError;
 
@@ -2711,6 +2713,14 @@ class Student extends BaseStudent implements IdentityInterface
         return [
             self::IS_RESULT_PASS => 'Not Appeared',
             self::IS_RESULT_ATTEMPTED => 'Appeared',
+        ];
+    }
+    
+    public static function getResultDropdown()
+    {
+        return [
+            self::RESULT_DECLARED => 'Declared',
+            self::RESULT_NOT_DECLARED => 'Not Declared',
         ];
     }
 

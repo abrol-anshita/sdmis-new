@@ -61,6 +61,53 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                                             return isset($typeArr[$data->eservice_id]) ? $typeArr[$data->eservice_id] : $data->eservice_id;
                                         },
                                     ],
+                                    [
+                                        'attribute' => 'academic_year_code',
+                                        'label' => 'Academic Year', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return (isset($model->student->academic_year_code)) ? $model->student->academic_year_code : '';
+                                        }
+                                    ], 
+                                    [
+                                        'attribute' => 'course_code',
+                                        'label' => 'Course Code', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return (isset($model->student->courseCode->name)) ? $model->student->courseCode->name : '';
+                                        }
+                                    ],
+                                     [
+                                    'attribute' => 'name',
+                                    'label' => 'Student Name', 
+                                    'filter' => false,
+                                    'format' => 'raw', 
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function($model) use($actionUrl){
+                                     return '<a href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'" class="link-blue">'.strtoupper( $model->student->name ).'</a>'; 
+                                    }
+                                ],
+                                    
+                                    [
+                                        'attribute' => 'reference_no',
+                                        'label' => 'Reference No', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return (isset($model->student->reference_no)) ? $model->student->reference_no : '';
+                                        }
+                                    ], 
+                                    [
+                                        'attribute' => 'enrollment_no',
+                                        'label' => 'Enrollment No', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return (isset($model->student->enrollment_no)) ? $model->student->enrollment_no : '';
+                                        }
+                                    ], 
                                     ['attribute' => 'request_id','sortLinkOptions' => ['class' => 'sort'],],
                                      [
                                         'attribute' => 'status',
@@ -109,51 +156,7 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                                             return \components\Helper::convertNetworkTimeZone($model->created_on, 'd-m-Y', Yii::$app->timeZone, 'UTC');
                                         }
                                     ],  
-                                    [
-                                        'attribute' => 'academic_year_code',
-                                        'label' => 'Academic Year', 
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($model) {
-                                            return (isset($model->student->academic_year_code)) ? $model->student->academic_year_code : '';
-                                        }
-                                    ], 
-                                    [
-                                        'attribute' => 'course_code',
-                                        'label' => 'Course Code', 
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($model) {
-                                            return (isset($model->student->courseCode->name)) ? $model->student->courseCode->name : '';
-                                        }
-                                    ],
-                                    [
-                                        'attribute' => 'name',
-                                        'label' => 'Student Name', 
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($model) {
-                                            return (isset($model->student->name)) ? $model->student->name : '';
-                                        }
-                                    ], 
-                                    [
-                                        'attribute' => 'reference_no',
-                                        'label' => 'Reference No', 
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($model) {
-                                            return (isset($model->student->reference_no)) ? $model->student->reference_no : '';
-                                        }
-                                    ], 
-                                    [
-                                        'attribute' => 'enrollment_no',
-                                        'label' => 'Enrollment No', 
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($model) {
-                                            return (isset($model->student->enrollment_no)) ? $model->student->enrollment_no : '';
-                                        }
-                                    ], 
+                                    
                                     
                                     [
                                         'attribute' => 'admin_action',

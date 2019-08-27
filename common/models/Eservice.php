@@ -260,6 +260,16 @@ class Eservice extends BaseEservice {
         return $list;
     }
     
+    public static function getChangeList(){
+        return [ 
+            self::NAME_CHANGE => 'Name Change',
+            self::FATHER_NAME_CHANGE => 'Father Name Change' , 
+            self::MOTHER_NAME_CHANGE => 'Mother Name Change' , 
+            self::PHOTOGRAPH_CHANGE => 'Photograph Change' ,
+            self::DOB_CHANGE => 'Date of Birth Change'
+        ];
+    }
+    
      public static function getCorrectionType($guid){
         $results = self::findByGuid($guid);
         $list = [];

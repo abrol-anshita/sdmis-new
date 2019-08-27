@@ -135,10 +135,21 @@ class TmaSearch extends StudentSubject
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE]]);
         }
       
+        if($dataArr && Yii::$app->user->hasStudyCenterRole() ) {
+            $query->andWhere('student_subject.tma_status =:tma_status AND student_subject.tma_status IS NOT NULL',[':tma_status' => StudentSubject::TMA_STATUS_AI_FREEZE]);
+            return $query->asArray()->all();
+        }
+        
+        if($dataArr && (Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasRcExaminationRole())) {
+            $query->andWhere('student_subject.tma_status =:tma_status AND student_subject.tma_status IS NOT NULL',[':tma_status' => StudentSubject::TMA_STATUS_RC_FREEZE]);
+            return $query->asArray()->all();
+        }
+        
         if($dataArr) {
             return $query->asArray()->all();
         }
-       //echo $query->createCommand()->rawSql;exit;
+        //echo "hi";exit;
+       // echo $query->createCommand()->rawSql;exit;
         return $dataProvider;
     }
 }

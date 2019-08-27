@@ -31,6 +31,7 @@ class StudentEserviceSearch extends StudentEservice {
     public $request_year;
     public $result_status;
     public $application_status;
+    public $result_declared;
     
     
     public $approved = FALSE;
@@ -39,7 +40,7 @@ class StudentEserviceSearch extends StudentEservice {
      */
     public function rules() {
         return [
-            [['eservice_id', 'status', 'delivery_mode', 'academic_year_code', 'stream_code', 'block_code', 'course_code', 'request_year', 'regional_code', 'result_status', 'application_status'], 'integer'],
+            [['eservice_id', 'status', 'delivery_mode', 'academic_year_code', 'stream_code', 'block_code', 'course_code', 'request_year', 'regional_code', 'result_status', 'application_status', 'result_declared'], 'integer'],
             [['created_on', 'request_id','from_date', 'to_date'], 'safe'],
             [['reference_no', 'enrollment_no', 'student_name'], 'string'],
         ];
@@ -99,6 +100,14 @@ class StudentEserviceSearch extends StudentEservice {
                  $query->andWhere(['IN', 'student.is_result', [Student::IS_RESULT_ATTEMPTED, Student::IS_RESULT_FAIL_ATTEMPTED, Student::IS_RESULT_PASS_ATTEMPTED]]);
             }else{
                  $query->andWhere(['NOT IN', 'student.is_result', [Student::IS_RESULT_ATTEMPTED, Student::IS_RESULT_FAIL_ATTEMPTED, Student::IS_RESULT_PASS_ATTEMPTED]]);
+            }
+        }
+        
+        if(!empty($this->result_declared)){
+            if($this->result_declared == Student::RESULT_NOT_DECLARED){
+                 $query->andWhere(['IN', 'student.is_result', [Student::IS_RESULT_BLOCKED_NO]]);
+            }else{
+                 $query->andWhere(['NOT IN', 'student.is_result', [Student::IS_RESULT_BLOCKED_NO]]);
             }
         }
         
@@ -187,15 +196,18 @@ class StudentEserviceSearch extends StudentEservice {
             $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
         }
         
-        if (Yii::$app->user->hasEvalVerifierRole()) {
-            $query->andWhere('student_eservice.status =:status', [':status' => StudentEservice::STATUS_FORWARDED_EVAL_VERIFIER]);
+        if (Yii::$app->user->hasEvalVerifierRole() || Yii::$app->user->hasEvalApproverRole()) {
+            $query->andWhere('student_eservice.status =:status', [':status' => StudentEservice::STATUS_APPROVED]);
+            $query->andWhere(['IN', 'student_eservice.eservice_id', [\common\models\Eservice::NAME_CHANGE, \common\models\Eservice::FATHER_NAME_CHANGE,
+                \common\models\Eservice::MOTHER_NAME_CHANGE,  \common\models\Eservice::DOB_CHANGE, \common\models\Eservice::PHOTOGRAPH_CHANGE]]);
+            $query->andWhere(['NOT IN', 'student.is_result', [Student::IS_RESULT_BLOCKED_NO]]);
             $query->andWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
         }
         
-        if (Yii::$app->user->hasEvalApproverRole()) {
-            $query->andWhere('student_eservice.status =:status', [':status' => StudentEservice::STATUS_FORWARDED_EVAL_APPROVER]);
-            $query->andWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
-        }
+//        if (Yii::$app->user->hasEvalApproverRole()) {
+//            $query->andWhere('student_eservice.status =:status', [':status' => StudentEservice::STATUS_FORWARDED_EVAL_APPROVER]);
+//            $query->andWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
+//        }
         
       //print_r($query->createCommand()->getRawSql());exit;
         return $dataProvider;

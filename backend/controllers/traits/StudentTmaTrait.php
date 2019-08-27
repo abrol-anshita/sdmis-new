@@ -239,7 +239,7 @@ trait StudentTmaTrait
         
         $data = $searchModel->search(\Yii::$app->request->queryParams, [], true);
        
-        return $this->render('tma_report', [
+        return $this->render('/student/tma_report', [
                     'data' => $data,
         ]);
     }

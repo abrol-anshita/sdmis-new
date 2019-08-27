@@ -2,7 +2,7 @@
 
 use common\models\StudentEservice;
 
-$params['selectCols'] = array('id', 'guid','is_result');
+$params['selectCols'] = array('id', 'guid');
 $studentModel = \common\models\Student::findById($model->student_id, $params);
 ?>
 <?php if (Yii::$app->user->hasAdminRole() 
@@ -17,8 +17,6 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
         || Yii::$app->user->hasAsstSSSRole()
         || Yii::$app->user->hasSoSSSRole()
         || Yii::$app->user->hasJDSSSRole()
-        || Yii::$app->user->hasEvalApproverRole()
-        || Yii::$app->user->hasEvalVerifierRole()
         ): ?>
     <div class="dropdown pull-right"> 
         <a class="button blue small dropdown-toggle" href="javascript:;" data-toggle="dropdown">Action <i class="fa fa-angle-down" aria-hidden="true"></i></a>
@@ -65,8 +63,6 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                      && $model->status != StudentEservice::STATUS_APPROVED
                     && $model->status != StudentEservice::STATUS_REJECTED
                     && $model->status != StudentEservice::STATUS_FORWARDED
-                     && $model->status != StudentEservice::STATUS_FORWARDED_EVAL_VERIFIER
-                    && $model->status != StudentEservice::STATUS_FORWARDED_EVAL_APPROVER 
                     ):
                 ?>
                 <li>
@@ -80,9 +76,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
             if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()  
                     || Yii::$app->user->hasOnDemandMakerRole() 
                     ||  Yii::$app->user->hasStudentEserviceApproverRole()): 
-            if ($model->status != StudentEservice::STATUS_APPROVED 
-                    && $model->status != StudentEservice::STATUS_REJECTED 
-                    && $studentModel['is_result'] == \common\models\Student::IS_RESULT_BLOCKED_NO):
+            if ($model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED):
                 ?>
                 <li>
                     <a href="javascript:;" class="confirmEservice">
@@ -90,54 +84,6 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                     </a>
                 </li>
             <?php endif; endif; ?>
-                
-                <?php
-            if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()  
-                    || Yii::$app->user->hasOnDemandMakerRole() 
-                    ||  Yii::$app->user->hasEvalApproverRole()): 
-            if ($model->status == StudentEservice::STATUS_FORWARDED_EVAL_APPROVER
-                    && $studentModel['is_result'] != \common\models\Student::IS_RESULT_BLOCKED_NO):
-                ?>
-                <li>
-                    <a href="javascript:;" class="confirmEservice">
-                        <i class="fa fa fa-diamond"></i>&nbsp;&nbsp;Confirm Request
-                    </a>
-                </li>
-            <?php endif; endif; ?>
-                
-                <?php
-            if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()  
-                    || Yii::$app->user->hasOnDemandMakerRole() 
-                    ||  Yii::$app->user->hasStudentEserviceApproverRole()): 
-            if ($model->status != StudentEservice::STATUS_APPROVED 
-                    && $model->status != StudentEservice::STATUS_REJECTED 
-                    && $model->status != StudentEservice::STATUS_FORWARDED_EVAL_VERIFIER
-                    && $model->status != StudentEservice::STATUS_FORWARDED_EVAL_APPROVER 
-                    && $studentModel['is_result'] != \common\models\Student::IS_RESULT_BLOCKED_NO):
-                ?>
-                <li>
-                    <a href="javascript:;" class="forwardEvalVerifier">
-                        <i class="fa fa fa-diamond"></i>&nbsp;&nbsp;Forward to Eval Verifier 
-                    </a>
-                </li>
-            <?php endif; endif; ?>
-             
-            <?php
-            if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()  
-                    || Yii::$app->user->hasEvalVerifierRole()
-                    ): 
-            if ($model->status != StudentEservice::STATUS_APPROVED
-                    && $model->status != StudentEservice::STATUS_REJECTED
-                    && $model->status != StudentEservice::STATUS_FORWARDED_EVAL_APPROVER
-                    && $studentModel['is_result'] != \common\models\Student::IS_RESULT_BLOCKED_NO):
-                ?>
-                <li>
-                    <a href="javascript:;" class="forwardEvalApprover">
-                        <i class="fa fa fa-diamond"></i>&nbsp;&nbsp;Forward to Eval Approver 
-                    </a>
-                </li>
-            <?php endif; endif; ?>
-                
             <?php if ($model->status != common\models\StudentEservice::IS_NOT_PROCESS): ?>
                 <li>
                     <a href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>" target="_blank">
@@ -154,19 +100,13 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                     && $model->status != StudentEservice::STATUS_REJECTED 
                         && $model->status != StudentEservice::STATUS_FORWARDED
                         && $model->status != StudentEservice::STATUS_FINALVERIFIED && $model->status != StudentEservice::STATUS_REVERIFIED)
-                    
-                || (Yii::$app->user->hasEvalVerifierRole()
-                        && $model->status != StudentEservice::STATUS_APPROVED 
-                        && $model->status != StudentEservice::STATUS_REJECTED
-                        && $model->status != StudentEservice::STATUS_FORWARDED_EVAL_APPROVER 
-                        )
                 ||  (Yii::$app->user->hasOnDemandMakerRole()
-                || Yii::$app->user->hasMakerRole()
-                || Yii::$app->user->hasVerifierRole()
-                || Yii::$app->user->hasOnDemandCheckerRole()
-                || Yii::$app->user->hasStudentEserviceMakerRole()
-                || Yii::$app->user->hasStudentEserviceVerifierRole())
-                &&  $model->status == StudentEservice::IS_NOT_PROCESS
+                    || Yii::$app->user->hasMakerRole()
+                    || Yii::$app->user->hasVerifierRole()
+                    || Yii::$app->user->hasOnDemandCheckerRole()
+                    || Yii::$app->user->hasStudentEserviceMakerRole()
+                    || Yii::$app->user->hasStudentEserviceVerifierRole())
+                    &&  $model->status == StudentEservice::IS_NOT_PROCESS
                     )
            :?>
                 <li class="red">

@@ -14,8 +14,8 @@ $this->registerJs('StudentEserviceController.verifyEservice();');
 $this->registerJs('StudentEserviceController.rejectEservice();');
 $this->registerJs('StudentEserviceController.confirmEservice();');
 $this->registerJs('StudentEserviceController.forwardEservice();');
-$this->registerJs('StudentEserviceController.forwardEvalVerifier();');
-$this->registerJs('StudentEserviceController.forwardEvalApprover();');
+//$this->registerJs('StudentEserviceController.forwardEvalVerifier();');
+//$this->registerJs('StudentEserviceController.forwardEvalApprover();');
 
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 ?>
