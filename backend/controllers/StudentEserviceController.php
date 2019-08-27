@@ -602,7 +602,7 @@ class StudentEserviceController extends AdminController
             $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code, [
                 'name' => strtolower($studentModel->name),
                 'motherName' => strtolower($model->updated_details),
-                'fatherName' => strtolower($model->father_name),
+                'fatherName' => strtolower($studentModel->father_name),
                 'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
                 'gender' => strtolower($studentModel->gender),
             ]);
@@ -684,8 +684,8 @@ class StudentEserviceController extends AdminController
             
             $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code, [
                 'name' => strtolower($studentModel->name),
-                'motherName' => strtolower($model->mother_name),
-                'fatherName' => strtolower($model->father_name),
+                'motherName' => strtolower($studentModel->mother_name),
+                'fatherName' => strtolower($studentModel->father_name),
                 'dob' => date('Y-m-d', strtotime($model->updated_details)),
                 'gender' => strtolower($studentModel->gender),
             ]);
@@ -712,9 +712,9 @@ class StudentEserviceController extends AdminController
             
             $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code, [
                 'name' => strtolower($studentModel->name),
-                'motherName' => strtolower($model->mother_name),
-                'fatherName' => strtolower($model->father_name),
-                'dob' => date('Y-m-d', strtotime($model->date_of_birth)),
+                'motherName' => strtolower($studentModel->mother_name),
+                'fatherName' => strtolower($studentModel->father_name),
+                'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
                 'gender' => strtolower($model->updated_details),
             ]);
             
