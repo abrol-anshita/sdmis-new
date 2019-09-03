@@ -52,14 +52,20 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                 <?php $blockName = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode) : '';  ?>
                                 <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode]) ?>">Stream 1 <?= $blockName; ?> (Apr. 2020)</a>
                             </div>
-                            <div class="quick__links-items item--main">
+<!--                            <div class="quick__links-items item--main">
                                 <?php $blockCode2 = \common\models\Block::getActiveBlock(Stream::STREAM_2CODE); ?>
                                 <?php $blockName2 = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode) : '';  ?>
                                 <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_2CODE, 'block_code' => $blockCode2]) ?>">Stream 2 (Oct. 2019 Closed)</a>
-                            </div>
+                            </div>-->
                             <div class="quick__links-items item--main">
                                 <?php $odeblockCode = \common\models\Block::getActiveBlock(Stream::STREAM_3CODE);?>
                                 <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_3CODE, 'block_code' => $odeblockCode]) ?>">On-Demand ( Jun.-Sep. 2019)</a>
+                            </div>
+                            <div class="quick__links-items item--main">
+                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet_2019_india.pdf" target="_blank">Oct-Nov Exam Date Sheet India  </a>
+                            </div>
+                            <div class="quick__links-items item--main">
+                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet_2019_overseas.pdf" target="_blank">Oct-Nov Exam Date Sheet Overseas</a>
                             </div>
                         </div>
                     <?php endif; ?>
