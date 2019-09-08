@@ -191,7 +191,8 @@ $this->title = 'Dashboard';
                                                                 'module' => StudentFee::MODULE_EXAM_FEE
                                                     ]); ?>
                                                     <?php if($examFeeStatusPaid): ?>
-                                                        <li><a href="<?php echo \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet-2019(Aprtil-May)revised.pdf" target="_blank"><strong>Date Sheet<span class="new--highlighterV2">New</span></strong></a></li>
+                                                        <li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet_2019_india.pdf" target="_blank"><strong>Date Sheet (India)<span class="new--highlighterV2">New</span></strong></a></li>
+                                                        <li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet_2019_overseas.pdf" target="_blank"><strong>Date Sheet (Overseas)<span class="new--highlighterV2">New</span></strong></a></li>
                                                     <?php endif;?>
                                                     <?php if(StudentExamSubject::hasPaymentAccess($studentModel->id) 
                                                             && StudentExamSubject::checkExamSubjects($studentModel->id)): ?>
