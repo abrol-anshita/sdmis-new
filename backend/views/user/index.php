@@ -88,11 +88,20 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                             [
                                                 'header' => 'Action',
                                                 'class' => 'yii\grid\ActionColumn',
-                                                'template' => '{update} {delete}',
+                                                'visibleButtons'=>[
+                                                    'changePassword' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasNepiaMakerRole())
+                                                ],
+                                                'template' => '{update} {delete} {changePassword}',
                                                 'buttons' => [
                                                     'update' => function ($url, $model, $key) {
                                                         return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['user/edit', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Update'),
+                                                                    'class' => 'update'
+                                                        ]);
+                                                    },
+                                                    'changePassword' => function ($url, $model, $key) {
+                                                        return Html::a('<i class="fa fa-key"></i>', yii\helpers\Url::toRoute(['user/change-password', 'guid' => $model->guid]), [
+                                                                    'title' => Yii::t('yii', 'Change Password'),
                                                                     'class' => 'update'
                                                         ]);
                                                     },

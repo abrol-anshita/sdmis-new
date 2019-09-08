@@ -31,6 +31,7 @@ class UserForm extends \yii\base\Model
     public $study_center_id;
     
     const SCENARIO_USER_UPDATE = 'update';
+    const SCENARIO_CHANGE_PASSWORD = 'changePassword';
     
     /**
      * @inheritdoc
@@ -40,6 +41,7 @@ class UserForm extends \yii\base\Model
         return [
             [['firstname', 'lastname', 'username', 'email', 'status'], 'required'],
             [['password', 'verifypassword','role_id' ], 'required', 'except' => self::SCENARIO_USER_UPDATE],
+            [['password', 'verifypassword'], 'required', 'on' => self::SCENARIO_CHANGE_PASSWORD],
             [['id', 'exam_center_code','regional_code', 'role_id', 'study_center_id', 'public_exam_center_code'], 'integer'],
             ['regional_code', 'required', 'when' => function ($model) {
                     return ($model->role_id == '4' 

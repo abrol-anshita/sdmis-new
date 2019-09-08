@@ -81,6 +81,30 @@ class UserController extends AdminController
         return $this->render('create', ['model' => $model]);
     }
     
+    public function actionChangePassword($guid)
+    {
+        if (!Yii::$app->user->hasModulePermission(Permission::USER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
+        $model = new \backend\models\UserForm;
+        $model->setScenario(\backend\models\UserForm::SCENARIO_CHANGE_PASSWORD);
+        
+        if (Yii::$app->request->isPost) {
+            if ($model->load(Yii::$app->request->post())) {
+                $userModel = $this->findByModel($guid);
+                $userModel->setPassword($model->password);
+                $userModel->save(true, ['password_hash']);
+                $this->setSuccessMessage('User password has been updated successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['user/index']));
+            }
+            else {
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            }
+        }
+        return $this->render('_change-password', ['model' => $model]);
+    }
+    
     public function actionProfile()
     {
         $userModel = $this->findByModel(Yii::$app->user->identity->guid);
