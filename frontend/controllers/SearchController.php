@@ -24,7 +24,7 @@ class SearchController extends AppController
             if ($model->load(Yii::$app->request->post()) && $model->validate()) {
                 $studentHallTicket = $model->search();
                 if(empty($studentHallTicket)){
-                    $this->setErrorMessage("Dear learner, your hall ticket will be downloaded only if you have paid exam fee for April 2019 public examination. In case your hall ticket is not generated due to missing photo, kindly contact your Regional Centre immediately.");
+                    $this->setErrorMessage("Dear learner, your hall ticket will be downloaded only if you have paid exam fee for Oct 2019 public examination. In case your hall ticket is not generated due to missing photo, kindly contact your Regional Centre immediately.");
                     return $this->refresh();
                 }
                 $studentPhoto = \frontend\models\HallTicketForm::findStudentPhoto($model->roll_number);
