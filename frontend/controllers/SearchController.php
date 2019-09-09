@@ -29,11 +29,11 @@ class SearchController extends AppController
                 }
                 $studentPhoto = \frontend\models\HallTicketForm::findStudentPhoto($model->roll_number);
                 if(!$studentPhoto) {
-                    if($studentHallTicket['COURSE_CODE'] == \common\models\Course::SECONDARY) {
-                       $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sec_photo'].'/'. strtolower($studentHallTicket['ROLLNO_N']).'.jpg'; 
+                    if($studentHallTicket['course'] == 'Secondary') {
+                       $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sec_photo'].'/'. strtolower($model->roll_number).'.jpg'; 
                     }
                     else {
-                       $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/'.strtolower($studentHallTicket['ROLLNO_N']).'.jpg'; 
+                       $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/'.strtolower($model->roll_number).'.jpg'; 
                     }
                 }
                 if (!\components\Helper::isUrlExist($studentPhoto)) {
