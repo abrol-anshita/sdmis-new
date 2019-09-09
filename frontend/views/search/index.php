@@ -20,7 +20,7 @@ $this->title = 'Hall Ticket';
             <figure>
                 <img align="center" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-logo-hall-ticket.png" alt="Intimation / Hall Ticket For October 2018 - Secondary & Sr. Secondary Examination" class="img-fluid" />
             </figure> 
-            <h2 class="title">Hall Ticket generation for March - May 2019 Examination (Theory & Practical)</h2>
+            <h2 class="title">Hall Ticket generation for Oct-2019 Examination (Practical)</h2>
             <?=
                     $form->field($model, 'roll_number', [
                         'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
@@ -37,7 +37,7 @@ $this->title = 'Hall Ticket';
                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                     ->dropDownList([
                         frontend\models\HallTicketForm::TYPE_PRACTICAL => 'Hall Ticket for Practical Examination',
-                        frontend\models\HallTicketForm::TYPE_THEORY => 'Hall Ticket for Theory Examination',
+//                        frontend\models\HallTicketForm::TYPE_THEORY => 'Hall Ticket for Theory Examination',
                             ], ['class' => 'chzn-search chznSearchSingle']
                     )->label('<span class="is__form__label--title">Hall Ticket Type</span>');
             ?>
@@ -47,7 +47,7 @@ $this->title = 'Hall Ticket';
                 <p>Enter the 12 digit roll number and select hall ticket type then click submit to get the hall ticket.</p> 
             </div>
             <div class="check__element-content-note">
-                <p>Note: Dear learner, your hall ticket will be downloaded only if you have paid exam fee for April 2019 public examination and if your photograph is available with NIOS. In case your hall ticket is not generated due to missing photo, kindly contact your Regional Centre immediately.</p> 
+                <p>Note: Dear learner, your hall ticket will be downloaded only if you have paid exam fee for Sept-Oct 2019 public examination and if your photograph is available with NIOS. In case your hall ticket is not generated due to missing photo, kindly contact your Regional Centre immediately.</p> 
             </div>
         </div>
         <p class="note--msg"><strong class="d-block">Note:</strong> National Institute of Open Schooling is not responsible for any inadvertent error that may have crept in the information being published on NET. The
