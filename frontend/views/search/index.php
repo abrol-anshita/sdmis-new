@@ -20,7 +20,7 @@ $this->title = 'Hall Ticket';
             <figure>
                 <img align="center" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-logo-hall-ticket.png" alt="Intimation / Hall Ticket For October 2018 - Secondary & Sr. Secondary Examination" class="img-fluid" />
             </figure> 
-            <h2 class="title">Hall Ticket generation for Oct-2019 Examination (Practical)</h2>
+            <h2 class="title">Hall Ticket generation for Sept-2019 Examination (Practical)</h2>
             <?=
                     $form->field($model, 'roll_number', [
                         'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
