@@ -14,7 +14,7 @@ class UserController extends AdminController
 {
     public function beforeAction($action)
     {
-        if ($action->id !== "profile" && !Yii::$app->user->hasModulePermission(Permission::USER)) {
+        if (!in_array($action->id, ['reset-study-center-password', 'profile'])  && !Yii::$app->user->hasModulePermission(Permission::USER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -194,5 +194,22 @@ class UserController extends AdminController
             throw new \components\exceptions\AppException("Sorry, You are trying to access user doesn't exists or deleted.");
         }
         return $model;
+    }
+    
+    public function actionResetStudyCenterPassword()
+    {
+        $model = new \backend\models\ResetStudyCenterPassword();
+        if (Yii::$app->request->isPost) {
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage('AI password been updated successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['home/index']));
+            }
+            else {
+               $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            }
+        }
+        return $this->render('partials/_ai_password_reset_form', [
+            'model' => $model
+        ]);
     }
 }

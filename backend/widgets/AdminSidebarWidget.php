@@ -1088,6 +1088,11 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/modules/regional/public-exam-center']),
                 'name' => 'Public Exam Attendance'
             ],
+            'reset-password' => [
+                'icon' => 'fa fa-key',
+                'url' => Url::toRoute(['/user/reset-study-center-password']),
+                'name' => 'Reset AI Password'
+            ],
             'student-eservices' => [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => Url::toRoute(['/modules/eservice-maker']),
