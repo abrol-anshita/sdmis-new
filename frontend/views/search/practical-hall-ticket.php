@@ -15,45 +15,29 @@ use components\Security;
 //if (!components\Helper::isUrlExist($studentPhoto)) {
 //    $studentPhoto = Yii::$app->params['staticHttpPath'].'/dist/images/avatar.png';
 //}
-
-if(!empty($student['ROLLNO_N'])){
-    $params ['enrollmentNo'] = $student['ROLLNO_N'];
+$studyCenterModel = common\models\StudyCenter::findByCode($student['examCenter']['code']);
+if(!empty($student['enrollmentNo'])){
+    $params ['enrollmentNo'] = $student['enrollmentNo'];
 }
-if(!empty($student['COURSE_CODE'])){
-    $params ['Course'] = Course::getNameByCode($student['COURSE_CODE']);
+if(!empty($student['course'])){
+    $params ['Course'] = Course::getNameByCode($student['course']);
 }
-if(!empty($student['NAME'])){
-    $params ['Name'] = $student['NAME'];
+if(!empty($student['name'])){
+    $params ['Name'] = $student['name'];
 }
-if(!empty($student['FNAME'])){
-    $params ['FatherName'] = $student['FNAME'];
+if(!empty($student['fatherName'])){
+    $params ['FatherName'] = $student['fatherName'];
 }
-if(!empty($student['CENT'])){
-    $params ['ExamCenterCode'] = $student['CENT'];
+if(!empty($student['examCenter']['code'])){
+    $params ['ExamCenterCode'] = $student['examCenter']['code'];
 }
 if(!empty($studentPhoto)){
     $params ['Photo'] = $studentPhoto;
 }
-if(!empty($student['EX_SUB1'])){
-    $params['subject1'] = $student['EX_SUB1'].'-'.$student['SUBNAME1'];
-}
-if(!empty($student['EX_SUB2'])){
-    $params['subject2'] = $student['EX_SUB2'].'-'.$student['SUBNAME2'];
-}
-if(!empty($student['EX_SUB3'])){
-    $params['subject3'] = $student['EX_SUB3'].'-'.$student['SUBNAME3'];
-}
-if(!empty($student['EX_SUB4'])){
-    $params['subject4'] = $student['EX_SUB4'].'-'.$student['SUBNAME4'];
-}
-if(!empty($student['EX_SUB5'])){
-    $params['subject5'] = $student['EX_SUB5'].'-'.$student['SUBNAME5'];
-}
-if(!empty($student['EX_SUB6'])){
-    $params['subject6'] = $student['EX_SUB6'].'-'.$student['SUBNAME6'];
-}
-if(!empty($student['EX_SUB7'])){
-    $params['subject7'] = $student['EX_SUB7'].'-'.$student['SUBNAME7'];
+if(!empty($student['subjects'])){
+    foreach($student['subjects'] as $key => $subject){
+        $params['subject'.++$key] = $subject['name'];
+    }
 }
 $params = serialize($params);
 $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $params);
@@ -145,11 +129,11 @@ $params = $encrypt->getData();
                         <table style="width:100%;" cellspacing="0" cellpadding="0">
                             <tr>
                                 <td style="width:25%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--type">Hall Ticket - Practical</span></td>
-                                <td style="width:50%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--info">March-2019 Examination</span></td>
-                                <td style="width:25%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; border-right: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--course"><?= ($student['COURSE_CODE'] == 2) ? 'Secondary' : 'Sr. Secondary' ?></span></td>
+                                <td style="width:50%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--info">October-2019 Examination</span></td>
+                                <td style="width:25%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; border-right: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--course"><?= $student['course']; ?></span></td>
                             </tr>
 <!--                            <tr> 
-                                <td style="width:28%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle">Examination Hall Ticket Practical <span style="float: right; "><?= ($student['COURSE_CODE'] == 2) ? 'Secondary' : 'Sr. Secondary' ?></span></td>
+                                <td style="width:28%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle">Examination Hall Ticket Practical <span style="float: right; "><?= $student['course'] ?></span></td>
                             </tr>-->
                         </table>
                     </td>
@@ -162,7 +146,7 @@ $params = $encrypt->getData();
                                         <tr>
                                             <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Roll No</td>
                                             <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
-                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; font-weight:bold;"><?= $student['ROLLNO_N'] ?></td>
+                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; font-weight:bold;"><?= $student['enrollmentNo'] ?></td>
                                         </tr>
                                         <tr>
                                             <td valign="top" colspan="3"><div style="height:3mm"></div></td>
@@ -170,7 +154,7 @@ $params = $encrypt->getData();
                                         <tr>
                                             <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Name</td>
                                             <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
-                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $student['NAME'] ?></td>
+                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $student['name'] ?></td>
                                         </tr>
                                         <tr>
                                             <td valign="top" colspan="3"><div style="height:3mm"></div></td>
@@ -178,7 +162,7 @@ $params = $encrypt->getData();
                                         <tr>
                                             <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Father's Name</td>
                                             <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
-                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $student['FNAME'] ?></td>
+                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $student['fatherName'] ?></td>
                                         </tr>
                                         <tr>
                                             <td valign="top" colspan="3"><div style="height:3mm"></div></td>
@@ -186,7 +170,7 @@ $params = $encrypt->getData();
                                         <tr>
                                             <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Mother’s Name</td>
                                             <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
-                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $student['MNAME'] ?></td>
+                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $student['motherName'] ?></td>
                                         </tr>  
                                     </table>
                                 </td>
@@ -211,7 +195,10 @@ $params = $encrypt->getData();
                             <tr>
                                 <td align="center"  style="width:130px; border-right: 1px solid #000000;  font-size:9pt; font-weight:bold; padding:1mm; text-align:center;">Exam Center<br>Address</td>
                                 <td align="center"  style="width:81.5%; font-size:9pt; line-height:1.5;  padding:1mm; text-align:left;">
-                                    <span class="center-number"><?= $student['CENT'] ?></span><br><span class="address" style="font-weight: bold;"><?= $student['CENT_NAME'].', ' ?> <?= $student['CENT_ADD1'].', ' ?> <?= (!empty($student['CENT_ADD2'])) ? $student['CENT_ADD2'].', ' : '' ?><?= (!empty($student['CENT_ADD3'])) ? $student['CENT_ADD3'].', ' : '' ?><?= (!empty($student['CENT_ADD4'])) ? $student['CENT_ADD4'].', ' : '' ?><?= (!empty($student['CENT_ADD5'])) ? $student['CENT_ADD5'].', ' : '' ?><?= (!empty($student['CENT_PIN'])) ? '  ' . $student['CENT_PIN'].', ' : '' ?></span>
+                                    <span class="center-number"><?= $student['examCenter']['code'] ?></span><br>
+                                    <?php if(!empty($studyCenterModel)): ?>
+                                        <span class="address" style="font-weight: bold;"><?= $studyCenterModel['name'].', ' ?> <?= $studyCenterModel['address1'].', ' ?> <?= (!empty($studyCenterModel['address2'])) ? $studyCenterModel['address2'].', ' : '' ?><?= (!empty($studyCenterModel['address3'])) ? $studyCenterModel['address3'].', ' : '' ?><?= (!empty($studyCenterModel['district_code'])) ? \common\models\location\District::getName($studyCenterModel['district_code']).', ' : '' ?><?= (!empty($studyCenterModel['state_code'])) ? \common\models\location\State::getName($studyCenterModel['state_code']).', ' : '' ?><?= (!empty($student['pincode'])) ? '  ' . $student['pincode'].', ' : '' ?></span>
+                                    <?php endif; ?> 
                                 </td>
                             </tr> 
                         </table>
@@ -223,56 +210,17 @@ $params = $encrypt->getData();
                                 <td align="center"  style="width:14%; font-size:9pt; font-weight:bold; padding:2mm; text-align:center;">Subject Code</td>
                                 <td align="center" style="width:40%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Subject Name</td>
                                 <td align="center" style="width:22%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Date for Practical Exam</td>
-                            </tr> 
-                            <?php if (!empty($student['EX_SUB1'])): ?>
-                                <tr>
-                                    <td align="center" style="  font-size:9pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $student['EX_SUB1'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['SUBNAME1'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['DATEP1'] ?></td>
-                                </tr>
+                            </tr>
+                            <?php if (!empty($student['subjects'])): ?>
+                                <?php foreach ($student['subjects'] as $key => $value): ?>
+                                    <tr>
+                                        <td align="center" style="  font-size:9pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?php $data = explode('-', $subject['name']); echo $data[0] ?></td>
+                                        <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $subject['name'] ?></td>
+                                        <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $subject['date'] ?></td>
+                                    </tr>
+                                <?php endforeach;?>
                             <?php endif; ?>
-                            <?php if (!empty($student['EX_SUB2'])): ?>
-                                <tr>
-                                    <td align="center" style="  font-size:9pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $student['EX_SUB2'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['SUBNAME2'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['DATEP2'] ?></td>
-                                </tr>
-                            <?php endif; ?>
-                            <?php if (!empty($student['EX_SUB3'])): ?>
-                                <tr>
-                                    <td align="center" style="  font-size:9pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $student['EX_SUB3'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['SUBNAME3'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['DATEP3'] ?></td>
-                                </tr>
-                            <?php endif; ?>
-                            <?php if (!empty($student['EX_SUB4'])): ?>
-                                <tr>
-                                    <td align="center" style="  font-size:9pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $student['EX_SUB4'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['SUBNAME4'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['DATEP4'] ?></td>
-                                </tr>
-                            <?php endif; ?>
-                            <?php if (!empty($student['EX_SUB5'])): ?>
-                                <tr>
-                                    <td align="center" style="  font-size:9pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $student['EX_SUB5'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['SUBNAME5'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['DATEP5'] ?></td>
-                                </tr>
-                            <?php endif; ?>
-                            <?php if (!empty($student['EX_SUB6'])): ?>
-                                <tr>
-                                    <td align="center" style="  font-size:10pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $student['EX_SUB6'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['SUBNAME6'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['DATEP6'] ?></td>
-                                </tr>
-                            <?php endif; ?>
-                            <?php if (!empty($student['EX_SUB7'])): ?>
-                                <tr>
-                                    <td align="center" style="  font-size:9pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $student['EX_SUB7'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['SUBNAME7'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['DATEP7'] ?></td>
-                                </tr>
-                            <?php endif; ?>
+                            
                         </table>
                     </td>
                 </tr>

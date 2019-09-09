@@ -19,11 +19,13 @@ class HallTicketForm extends \yii\base\Model
     public $roll_number;
     public $type;
 
-    const TYPE_THEORY = 'theory';
-    const TYPE_PRACTICAL = 'practical';
+    const TYPE_THEORY = 1;
+    const TYPE_PRACTICAL = 2;
 
     public $enablePracticalHallTicket = TRUE;
     public $enableTheroyHallTicket = TRUE;
+    
+    const HALL_TICKET_URL = "https://examsapi.nios.ac.in/v1/student/index";
 
     /**
      * {@inheritdoc}
@@ -32,7 +34,7 @@ class HallTicketForm extends \yii\base\Model
     {
         return [
             [['roll_number', 'type'], 'required'],
-            [['type'], 'string'],
+            [['type'], 'integer'],
         ];
     }
     
@@ -43,29 +45,7 @@ class HallTicketForm extends \yii\base\Model
             'type' => 'Hall Ticket Type'
         ];
     }
-
-    public function beforeValidate()
-    {
-        if ($this->type == self::TYPE_THEORY) {
-            if (!$this->enableTheroyHallTicket) {
-                $this->addError('type', 'Sorry, Theory hall ticket not uploaded yet.');
-            }
-            if (!$this->__findTheoryModel()) {
-                $this->addError('roll_number', 'Invalid Roll Number.');
-            }
-        }
-        else {
-            if (!$this->enablePracticalHallTicket) {
-                $this->addError('type', 'Sorry, Practical hall ticket not uploaded yet.');
-            }
-            if (!$this->__findPracticalModel()) {
-                $this->addError('roll_number', 'Invalid Roll Number.');
-            }
-        }
-
-        return parent::beforeValidate();
-    }
-
+    
     public function search()
     {
         if ($this->type == self::TYPE_THEORY) {
@@ -84,15 +64,15 @@ class HallTicketForm extends \yii\base\Model
             return $modelAQ->asArray()->one();
         }
         else {
-
-            $model = \common\models\PracticalHallTicket::find()
-                    ->select(['practical_hall_ticket.*', 'hall_ticket_center.*'])
-                    ->where('ROLLNO_N = :rollNumber', [':rollNumber' => $this->roll_number])
-                    ->innerJoin('hall_ticket_center', 'hall_ticket_center.AINO_P = practical_hall_ticket.AINO_P')
-                    ->asArray()
-                    ->one();
-
-            return $model;
+            $queryData = $this->actionGetData(self::HALL_TICKET_URL, [
+                'enrollmentNo' => $this->roll_number,
+                'type' => $this->type
+            ]);
+            if(empty($queryData)){
+                return false;
+            }
+            $queryData = \yii\helpers\Json::decode($queryData);
+            return $queryData['data'];
         }
     }
     
@@ -136,6 +116,38 @@ class HallTicketForm extends \yii\base\Model
             return FALSE;
         }
         return $model;
+    }
+    
+    public function actionGetData($url, $params = [])
+    {
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array(
+          CURLOPT_URL => $url,
+          CURLOPT_RETURNTRANSFER => true,
+          CURLOPT_SSL_VERIFYHOST => false,
+          CURLOPT_SSL_VERIFYPEER => false,
+          CURLOPT_ENCODING => "",
+          CURLOPT_MAXREDIRS => 10,
+          CURLOPT_TIMEOUT => 30,
+          CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+          CURLOPT_CUSTOMREQUEST => "POST",
+          CURLOPT_POSTFIELDS => "enrollmentNo={$params['enrollmentNo']}&type={$params['type']}",
+        ));
+
+        $response = curl_exec($curl);
+        $err = curl_error($curl);
+
+        curl_close($curl);
+
+        if ($err) {
+          echo "cURL Error #:" . $err;
+        } else {
+            if(!empty($response)){
+                return $response;
+            }
+            return false;
+        }
     }
 
 }
