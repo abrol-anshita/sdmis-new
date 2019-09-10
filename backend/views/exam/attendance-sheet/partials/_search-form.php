@@ -51,6 +51,24 @@ $this->registerJs('CommonStudentController.createUpdate();');
                 ])->label(FALSE)
             ?>
         </li>
+        <li>
+            <?=
+                $form->field($model, 'course_code', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(\common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
+                )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'subject_code', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(\common\models\Subject::getSubjectDropdown(NULL, ['isPractical' => 1]), ['class' => 'chzn-select', 'prompt' => 'Select Subject']
+                )->label(FALSE);
+            ?>
+        </li>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Submit', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>
