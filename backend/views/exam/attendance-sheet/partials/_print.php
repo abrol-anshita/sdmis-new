@@ -61,6 +61,9 @@ use common\models\search\AttendanceSheetSearch;
         letter-spacing: 1px;
         vertical-align: top;
     }
+    .c-button-info {
+        background: #00bcd4;
+    }
     .page-break	{ display: none; }
     @media print {
         @page {
@@ -68,6 +71,9 @@ use common\models\search\AttendanceSheetSearch;
         }
         .pagefooter { display:none;}
         .page-break	{ display: block; page-break-before: always; }
+        .c-button{
+            display: none
+        }
     }
 </style>
 <script>
@@ -77,16 +83,16 @@ use common\models\search\AttendanceSheetSearch;
 </script>
 <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/deploy/app.min.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
 <page backtop="45mm" backbottom="10mm">
+    <table style="width:100%;" cellspacing="0" cellpadding="0">
+        <tr>
+            <td align="right" style="padding-bottom:2mm;padding-top: 2mm;"> 
+                <a href="<?= Yii::$app->request->referrer;?>"class="c-button c-button-info c-button-print">Back</a>
+                <button class="c-button c-button-info c-button-print" onclick="myFunction()">Print</button>
+            </td>
+        </tr>
+    </table>
     <table style="width: 100%;">
         <tr>
-            <table style="width:47%;" cellspacing="0" cellpadding="0">
-                <tr>
-                    <td align="right" style="padding-bottom:2mm;padding-top: 2mm;"> 
-                        <a href="<?= Yii::$app->request->referrer;?>"class="c-button c-button-info c-button-print">Back</a>
-                        <button class="c-button c-button-info c-button-print" onclick="myFunction()">Print</button>
-                    </td>
-                </tr>
-            </table>
             <td style="text-align: center;    width: 100%"><img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-logo-hall-ticket.png"  /></td>
         </tr>
     </table>
