@@ -3,7 +3,7 @@ use common\models\search\AttendanceSheetSearch;
 
 $form = \yii\bootstrap\ActiveForm::begin([
     'id' => 'PracticalAttendanceSheetForm',
-    'action' => \yii\helpers\Url::toRoute(['exam/attendance-sheet/practical']),
+    'action' => \yii\helpers\Url::toRoute(['exam/attendance-sheet/print-practical']),
     'method' => 'GET',
 ]);
 $this->registerJs('CommonStudentController.createUpdate();');

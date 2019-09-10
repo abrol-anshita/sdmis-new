@@ -51,6 +51,20 @@ class AttendanceSheetController extends \backend\controllers\AdminController
         $model->regional_center_code = $this->regionalCenterCode;
         $model->study_center_code = $this->studyCenterCode;
         
+        return $this->render('index', [
+                    'searchModel' => $model
+        ]);
+        
+    }
+    
+    public function actionPrintPractical()
+    {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
+        $model = new \common\models\search\AttendanceSheetSearch;
+        $model->regional_center_code = $this->regionalCenterCode;
+        $model->study_center_code = $this->studyCenterCode;
+        
         $requestParams = \Yii::$app->request->queryParams;
         if(!empty($requestParams)){
             if(!empty($requestParams['AttendanceSheetSearch']['study_center_code'])){
@@ -61,17 +75,12 @@ class AttendanceSheetController extends \backend\controllers\AdminController
             
             if(empty($records)){
                 $this->setErrorMessage('No data found');
-                return $this->refresh();
+                return $this->redirect(['practical']);
             }
-//            print"<pre>";var_dump($records);die;
             return $this->renderPartial('partials/_print', [
                 'records' => $records
             ]);
         }
-        return $this->render('index', [
-                    'searchModel' => $model
-        ]);
-        
     }
 
 }
