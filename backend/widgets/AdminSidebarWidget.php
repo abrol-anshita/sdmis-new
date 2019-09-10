@@ -717,6 +717,11 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/modules/regional/public-exam-center']),
                 'name' => 'Public Exam Attendance'
             ],
+            'practical-Attendance' => [
+                'icon' => 'fa fa-book',
+                'url' => Url::toRoute(['/exam/attendance-sheet/practical']),
+                'name' => 'Practical Attendance'
+            ],
             'regional' => [
                 'icon' => 'fa fa-ravelry',
                 'url' => Url::toRoute(['/regional/index']),
@@ -1093,6 +1098,11 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/user/reset-study-center-password']),
                 'name' => 'Reset AI Password'
             ],
+            'practical-Attendance' => [
+                'icon' => 'fa fa-book',
+                'url' => Url::toRoute(['/exam/attendance-sheet/practical']),
+                'name' => 'Practical Attendance'
+            ],
             'student-eservices' => [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => Url::toRoute(['/modules/eservice-maker']),
@@ -1246,6 +1256,11 @@ class AdminSidebarWidget extends Widget
                 'icon' => 'fa fa-list',
                 'url' => Url::toRoute(['/modules/study-center/study-center-list']),
                 'name' => 'Study Center List'
+            ],
+            'practical-Attendance' => [
+                'icon' => 'fa fa-book',
+                'url' => Url::toRoute(['/exam/attendance-sheet/practical']),
+                'name' => 'Practical Attendance'
             ],
             'pcp' => [
                 'icon' => 'fa fa-list',
