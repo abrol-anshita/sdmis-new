@@ -1,0 +1,77 @@
+<?php
+
+namespace backend\controllers\exam;
+
+use Yii;
+
+/**
+ * Description of AttendanceSheetController
+ *
+ * @author Nitish
+ */
+class AttendanceSheetController extends \backend\controllers\AdminController
+{
+
+    public $regionalCenterCode;
+    public $studyCenterCode;
+
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasStudyCenterRole() && !Yii::$app->user->hasAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        if (Yii::$app->user->hasMakerRole()) {
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+            $this->regionalCenterCode = $userConnectionModel['regional_code'];
+        }
+        if (Yii::$app->user->hasStudyCenterRole()) {
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+            $studyCenterModel = \common\models\StudyCenter::findById($userConnectionModel['study_center_id']);
+            if ($studyCenterModel == NULL) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+            $this->studyCenterCode = $studyCenterModel['code'];
+            $this->regionalCenterCode = $studyCenterModel['regional_center_code'];
+        }
+        return parent::beforeAction($action);
+    }
+
+    public function actionPractical()
+    {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
+        $model = new \common\models\search\AttendanceSheetSearch;
+        $model->regional_center_code = $this->regionalCenterCode;
+        $model->study_center_code = $this->studyCenterCode;
+        
+        $requestParams = \Yii::$app->request->queryParams;
+        if(!empty($requestParams)){
+            if(!empty($requestParams['AttendanceSheetSearch']['study_center_code'])){
+                $studyCenterModel = \common\models\StudyCenter::findById($requestParams['AttendanceSheetSearch']['study_center_code']);
+                $requestParams['AttendanceSheetSearch']['study_center_code'] = $studyCenterModel['code'];
+            }
+            $records = $model->search($requestParams);
+            
+            if(empty($records)){
+                $this->setErrorMessage('No data found');
+                return $this->refresh();
+            }
+//            print"<pre>";var_dump($records);die;
+            return $this->renderPartial('partials/_print', [
+                'records' => $records
+            ]);
+        }
+        return $this->render('index', [
+                    'searchModel' => $model
+        ]);
+        
+    }
+
+}
