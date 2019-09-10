@@ -67,6 +67,9 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                             <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet_2019_overseas.pdf" target="_blank">Oct-Nov Exam Date Sheet Overseas</a>
                             </div>
+                            <div class="quick__links-items item--main">
+                                <a href="<?= Url::toRoute(['search/index']); ?>" target="_blank">Practical Hall Ticket Sept 2019</a>
+                            </div>
                         </div>
                     <?php endif; ?>
 
