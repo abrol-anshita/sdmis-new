@@ -17,6 +17,8 @@ class AttendanceSheetSearch extends Model
     public $study_center_code;
     public $date;
     public $type;
+    public $course_code;
+    public $subject_code;
 
     const TYPE_Theory = 1;
     const TYPE_Practical = 2;
@@ -25,7 +27,7 @@ class AttendanceSheetSearch extends Model
     public function rules()
     {
         return [
-            [['regional_center_code', 'study_center_code', 'type'], 'integer'],
+            [['regional_center_code', 'study_center_code', 'type', 'course_code', 'subject_code'], 'integer'],
             [['date'], 'string'],
         ];
     }
