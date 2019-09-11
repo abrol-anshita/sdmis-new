@@ -37,7 +37,7 @@ if(!empty($student['subjects'])){
         $params['subject'.++$key] = $subject['name'];
     }
 }
-var_dump($params);die;
+
 $params = serialize($params);
 $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $params);
 $params = $encrypt->getData();
@@ -128,11 +128,11 @@ $params = $encrypt->getData();
                         <table style="width:100%;" cellspacing="0" cellpadding="0">
                             <tr>
                                 <td style="width:25%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--type">Hall Ticket - Theory</span></td>
-                                <td style="width:50%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--info">April-May 2019 Examination</span></td>
-                                <td style="width:25%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; border-right: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--course"><?= ($student['COURSE_CODE'] == 2) ? 'Secondary' : 'Sr. Secondary' ?></span></td>
+                                <td style="width:50%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--info">Oct-Nov 2019 Examination</span></td>
+                                <td style="width:25%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; border-right: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--course"><?= $student['course']; ?></span></td>
                             </tr>
 <!--                            <tr> 
-                                <td style="width:28%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle">Examination Hall Ticket Theory <span style="float: right; "><?= ($student['COURSE_CODE'] == 2) ? 'Secondary' : 'Sr. Secondary' ?></span></td>
+                                <td style="width:28%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle">Examination Hall Ticket Theory <span style="float: right; "><?= $student['course'] ?></span></td>
                             </tr>-->
                         </table>
                     </td>
@@ -145,7 +145,7 @@ $params = $encrypt->getData();
                                         <tr>
                                             <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Roll No</td>
                                             <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
-                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; font-weight:bold;"><?= $student['ROLLNO_N'] ?></td>
+                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; font-weight:bold;"><?= $student['enrollmentNo'] ?></td>
                                         </tr>
                                         <tr>
                                             <td valign="top" colspan="3"><div style="height:3mm"></div></td>
@@ -153,7 +153,7 @@ $params = $encrypt->getData();
                                         <tr>
                                             <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Name</td>
                                             <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
-                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $student['NAME'] ?></td>
+                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $student['name'] ?></td>
                                         </tr>
                                         <tr>
                                             <td valign="top" colspan="3"><div style="height:3mm"></div></td>
@@ -161,7 +161,7 @@ $params = $encrypt->getData();
                                         <tr>
                                             <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Father's Name</td>
                                             <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
-                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $student['FNAME'] ?></td>
+                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $student['fatherName'] ?></td>
                                         </tr>
                                         <tr>
                                             <td valign="top" colspan="3"><div style="height:3mm"></div></td>
@@ -169,7 +169,7 @@ $params = $encrypt->getData();
                                         <tr>
                                             <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Mother’s Name</td>
                                             <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
-                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $student['MNAME'] ?></td>
+                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $student['motherName'] ?></td>
                                         </tr>  
                                     </table>
                                 </td>
@@ -193,7 +193,7 @@ $params = $encrypt->getData();
                             <tr>
                                 <td align="center"  style="width:130px; border-right: 1px solid #000000;  font-size:9pt; font-weight:bold; padding:1mm; text-align:center;">Exam Center<br>Address</td>
                                 <td align="center"  style="width:81.5%; font-size:9pt; line-height:1.5;  padding:1mm; text-align:left;">
-                                    <span class="center-number"><strong><?=  ($student['COURSE_CODE'] == Course::SECONDARY) ? $student['CENT_NOX'] : $student['CENT_NOXII'] ?></strong></span><br><span class="address" style="font-weight: bold;"><?= $student['CENT_NAME'] ?> <?= $student['CENT_ADD1'].', ' ?> <?= (!empty($student['CENT_ADD2'])) ? $student['CENT_ADD2'].', ' : '' ?><?= (!empty($student['CENT_ADD3'])) ? $student['CENT_ADD3'].', ' : '' ?><?= (!empty($student['CENT_ADD4'])) ? $student['CENT_ADD4'].', ' : '' ?><?= (!empty($student['CENT_ADD5'])) ? $student['CENT_ADD5'].', ' : '' ?><?= (!empty($student['CENT_PIN'])) ? '  ' . $student['CENT_PIN'] : '' ?></span>
+                                    <span class="center-number"><strong><?=  $student['examCenter']['code'] ?></strong></span><br><span class="address" style="font-weight: bold;"><?= $student['examCenter']['name'] ?> <?= $student['examCenter']['address1'].', ' ?> <?= (!empty($student['examCenter']['address2'])) ? $student['examCenter']['address2'].', ' : '' ?><?= (!empty($student['examCenter']['address3'])) ? $student['examCenter']['address3'].', ' : '' ?><?= (!empty($student['examCenter']['address4'])) ? $student['examCenter']['address4'].', ' : '' ?><?= (!empty($student['districtName'])) ? $studyCenterModel['districtName'].', ' : '' ?><?= (!empty($student['stateName'])) ? $student['stateName'].', ' : '' ?><?= (!empty($student['pincode'])) ? '  ' . $student['pincode'] : '' ?></span>
                                 </td>
                             </tr> 
                         </table>
@@ -206,54 +206,14 @@ $params = $encrypt->getData();
                                 <td align="center" style="width:40%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Subject Name</td>
                                 <td align="center" style="width:22%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Date of Exam</td>
                             </tr> 
-                            <?php if (!empty($student['EX_SUB1'])): ?>
-                                <tr>
-                                    <td align="center" style="  font-size:9pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $student['EX_SUB1'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['SUBNAME1'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= \components\Helper::convertNetworkTimeZone(strtotime($student['DATE1']), 'D, j M Y', Yii::$app->timeZone, 'UTC') ?></td>
-                                </tr>
-                            <?php endif; ?>
-                            <?php if (!empty($student['EX_SUB2'])): ?>
-                                <tr>
-                                    <td align="center" style="  font-size:9pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $student['EX_SUB2'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['SUBNAME2'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= \components\Helper::convertNetworkTimeZone(strtotime($student['DATE2']), 'D, j M Y', Yii::$app->timeZone, 'UTC') ?></td>
-                                </tr>
-                            <?php endif; ?>
-                            <?php if (!empty($student['EX_SUB3'])): ?>
-                                <tr>
-                                    <td align="center" style="  font-size:9pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $student['EX_SUB3'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['SUBNAME3'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= \components\Helper::convertNetworkTimeZone(strtotime($student['DATE3']), 'D, j M Y', Yii::$app->timeZone, 'UTC') ?></td>
-                                </tr>
-                            <?php endif; ?>
-                            <?php if (!empty($student['EX_SUB4'])): ?>
-                                <tr>
-                                    <td align="center" style="  font-size:9pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $student['EX_SUB4'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['SUBNAME4'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= \components\Helper::convertNetworkTimeZone(strtotime($student['DATE4']), 'D, j M Y', Yii::$app->timeZone, 'UTC') ?></td>
-                                </tr>
-                            <?php endif; ?>
-                            <?php if (!empty($student['EX_SUB5'])): ?>
-                                <tr>
-                                    <td align="center" style="  font-size:9pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $student['EX_SUB5'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['SUBNAME5'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= \components\Helper::convertNetworkTimeZone(strtotime($student['DATE5']), 'D, j M Y', Yii::$app->timeZone, 'UTC') ?></td>
-                                </tr>
-                            <?php endif; ?>
-                            <?php if (!empty($student['EX_SUB6'])): ?>
-                                <tr>
-                                    <td align="center" style="  font-size:9pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $student['EX_SUB6'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['SUBNAME6'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= \components\Helper::convertNetworkTimeZone(strtotime($student['DATE6']), 'D, j M Y', Yii::$app->timeZone, 'UTC') ?></td>
-                                </tr>
-                            <?php endif; ?>
-                            <?php if (!empty($student['EX_SUB7'])): ?>
-                                <tr>
-                                    <td align="center" style="  font-size:ppt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $student['EX_SUB7'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $student['SUBNAME7'] ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= \components\Helper::convertNetworkTimeZone(strtotime($student['DATE7']), 'D, j M Y', Yii::$app->timeZone, 'UTC') ?></td>
-                                </tr>
+                            <?php if (!empty($student['subjects'])): ?>
+                                <?php foreach ($student['subjects'] as $key => $value): ?>
+                                    <tr>
+                                        <td align="center" style="  font-size:9pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?php $data = explode('-', $value['name']); echo $data[0] ?></td>
+                                        <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $value['name'] ?></td>
+                                        <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $value['date'] ?></td>
+                                    </tr>
+                                <?php endforeach;?>
                             <?php endif; ?>
                         </table>
                     </td>

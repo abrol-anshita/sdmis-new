@@ -57,7 +57,6 @@ class HallTicketForm extends \yii\base\Model
                 return false;
             }
             $queryData = \yii\helpers\Json::decode($queryData);
-            print"<pre>";var_dump($queryData);die;
             return $queryData['data'];
         }
         else {
