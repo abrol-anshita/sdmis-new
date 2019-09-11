@@ -20,7 +20,7 @@ if(!empty($student['enrollmentNo'])){
     $params ['enrollmentNo'] = $student['enrollmentNo'];
 }
 if(!empty($student['course'])){
-    $params ['Course'] = Course::getNameByCode($student['course']);
+    $params ['Course'] = $student['course'];
 }
 if(!empty($student['name'])){
     $params ['Name'] = $student['name'];
