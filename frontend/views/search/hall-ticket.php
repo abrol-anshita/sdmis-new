@@ -14,45 +14,30 @@ use components\Security;
 //if (!components\Helper::isUrlExist($studentPhoto)) {
 //    $studentPhoto = Yii::$app->params['staticHttpPath'].'/dist/images/avatar.png';
 //}
-if(!empty($student['ROLLNO_N'])){
-    $params ['enrollmentNo'] = $student['ROLLNO_N'];
+if(!empty($student['enrollmentNo'])){
+    $params ['enrollmentNo'] = $student['enrollmentNo'];
 }
-if(!empty($student['COURSE_CODE'])){
-    $params ['Course'] = Course::getNameByCode($student['COURSE_CODE']);
+if(!empty($student['course'])){
+    $params ['Course'] = $student['course'];
 }
-if(!empty($student['NAME'])){
-    $params ['Name'] = $student['NAME'];
+if(!empty($student['name'])){
+    $params ['Name'] = $student['name'];
 }
-if(!empty($student['FNAME'])){
-    $params ['FatherName'] = $student['FNAME'];
+if(!empty($student['fatherName'])){
+    $params ['FatherName'] = $student['fatherName'];
 }
-if(!empty($student['CENT'])){
-    $params ['ExamCenterCode'] = $student['CENT'];
+if(!empty($student['examCenter']['code'])){
+    $params ['ExamCenterCode'] = $student['examCenter']['code'];
 }
 if(!empty($studentPhoto)){
     $params ['Photo'] = $studentPhoto;
 }
-if(!empty($student['EX_SUB1'])){
-    $params['subject1'] = $student['EX_SUB1'].'-'.$student['SUBNAME1'];
+if(!empty($student['subjects'])){
+    foreach($student['subjects'] as $key => $subject){
+        $params['subject'.++$key] = $subject['name'];
+    }
 }
-if(!empty($student['EX_SUB2'])){
-    $params['subject2'] = $student['EX_SUB2'].'-'.$student['SUBNAME2'];
-}
-if(!empty($student['EX_SUB3'])){
-    $params['subject3'] = $student['EX_SUB3'].'-'.$student['SUBNAME3'];
-}
-if(!empty($student['EX_SUB4'])){
-    $params['subject4'] = $student['EX_SUB4'].'-'.$student['SUBNAME4'];
-}
-if(!empty($student['EX_SUB5'])){
-    $params['subject5'] = $student['EX_SUB5'].'-'.$student['SUBNAME5'];
-}
-if(!empty($student['EX_SUB6'])){
-    $params['subject6'] = $student['EX_SUB6'].'-'.$student['SUBNAME6'];
-}
-if(!empty($student['EX_SUB7'])){
-    $params['subject7'] = $student['EX_SUB7'].'-'.$student['SUBNAME7'];
-}
+var_dump($params);die;
 $params = serialize($params);
 $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $params);
 $params = $encrypt->getData();

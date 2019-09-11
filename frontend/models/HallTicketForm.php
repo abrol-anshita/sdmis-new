@@ -49,19 +49,16 @@ class HallTicketForm extends \yii\base\Model
     public function search()
     {
         if ($this->type == self::TYPE_THEORY) {
-
-            $studentModel = $this->__findTheoryModel();
-
-            $modelAQ = \common\models\TheoryHallTicket::find()
-                    ->select(['theory_hall_ticket.*', 'hall_ticket_center.*'])
-                    ->where('ROLLNO_N = :rollNumber', [':rollNumber' => $this->roll_number]);
-            if ($studentModel['COURSE_CODE'] == \common\models\Course::SECONDARY) {
-                $modelAQ->innerJoin('hall_ticket_center', 'hall_ticket_center.CENT_NOX = theory_hall_ticket.CENT_NO');
+            $queryData = $this->actionGetData(self::HALL_TICKET_URL, [
+                'enrollmentNo' => $this->roll_number,
+                'type' => $this->type
+            ]);
+            if(empty($queryData)){
+                return false;
             }
-            else {
-                $modelAQ->innerJoin('hall_ticket_center', 'hall_ticket_center.CENT_NOXII = theory_hall_ticket.CENT_NO');
-            }
-            return $modelAQ->asArray()->one();
+            $queryData = \yii\helpers\Json::decode($queryData);
+            print"<pre>";var_dump($queryData);die;
+            return $queryData['data'];
         }
         else {
             $queryData = $this->actionGetData(self::HALL_TICKET_URL, [
