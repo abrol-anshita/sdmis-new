@@ -259,6 +259,10 @@ class StudyCenter extends BaseStudyCenter {
             $modelAQ->andWhere(self::tableName() . '.renewal_required =:isRenewalRequired', [':isRenewalRequired' => $params['isRenewalRequired']]);
         }
         
+        if (isset($params['isPracticalCenter'])) {
+            $modelAQ->andWhere(self::tableName() . '.is_practical_centre = 1');
+        }
+        
 //         var_dump($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }

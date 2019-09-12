@@ -28,7 +28,7 @@ $this->registerJs('CommonStudentController.createUpdate();');
                     $form->field($model, 'study_center_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(common\models\StudyCenter::getStudyCenterDropdown(['regionalCenterCode' => $model->regional_center_code]), ['class' => 'chzn-select', 'prompt' => 'Select Study Center']
+                    ->dropDownList(common\models\StudyCenter::getStudyCenterDropdown(['regionalCenterCode' => $model->regional_center_code, 'isPracticalCenter' => true]), ['class' => 'chzn-select', 'prompt' => 'Select Study Center']
                     )->label(FALSE);
                 ?>
             </li>
@@ -47,7 +47,8 @@ $this->registerJs('CommonStudentController.createUpdate();');
             <?=
                 $form->field($model, 'date')->textInput([
                     'class' => 'c9n-ippt from__date',
-                    'placeholder' => 'Date'
+                    'placeholder' => 'Date',
+                    'autocomplete' => 'off'
                 ])->label(FALSE)
             ?>
         </li>

@@ -6,6 +6,37 @@ var CommonStudentController = (function ($) {
         createUpdate: function () {
             CommonStudentController.CreateUpdate.init();
         },
+        getStudyCenter: function() {
+            $('#attendancesheetsearch-regional_center_code').on('change', function (){
+                var elem = $(this);
+                var regionalCenterCode = elem.val();
+                if (typeof regionalCenterCode === "undefined" || regionalCenterCode === "") {
+                    return;
+                }
+                $.ajax({
+                    type: 'POST',
+                    url: baseHttpPath + '/exam/attendance-sheet/get-study-center',
+                    dataType: 'json',
+                    data: {regionalCenterCode: regionalCenterCode, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $('#attendancesheetsearch-study_center_code').html(data.template);
+                            $("#attendancesheetsearch-study_center_code").trigger("chosen:updated");
+                            $(".chzn-select").chosen({width: '100%'});
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    },
+                    beforeSend: function (jqXHR, settings) {
+                        $().showScreenLoader();
+                    },
+                    complete: function (jqXHR, textStatus) {
+                        $().hideScreenLoader();
+                    }
+                });
+            });
+        },
         changeIsConsumed: function(){
             $('.isConsumed').on('change', function (e) {
                 var elem = $(this);
@@ -1280,6 +1311,7 @@ CommonStudentController.CreateUpdate = (function ($) {
         CommonStudentController.rejectApprovedAdmission();
         CommonStudentController.changeIsConsumed();
         CommonStudentController.changeBlock();
+        CommonStudentController.getStudyCenter();
         
         //Filter Validation
         $.each($('.studentSummaryFilters > li').not('.action-button'), function (index, obj) {

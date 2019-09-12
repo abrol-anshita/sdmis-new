@@ -50,13 +50,12 @@ class AttendanceSheetController extends \backend\controllers\AdminController
         $model = new \common\models\search\AttendanceSheetSearch;
         $model->regional_center_code = $this->regionalCenterCode;
         $model->study_center_code = $this->studyCenterCode;
-        
+
         return $this->render('index', [
                     'searchModel' => $model
         ]);
-        
     }
-    
+
     public function actionPrintPractical()
     {
         ini_set("memory_limit", "-1");
@@ -64,23 +63,41 @@ class AttendanceSheetController extends \backend\controllers\AdminController
         $model = new \common\models\search\AttendanceSheetSearch;
         $model->regional_center_code = $this->regionalCenterCode;
         $model->study_center_code = $this->studyCenterCode;
-        
+
         $requestParams = \Yii::$app->request->queryParams;
-        if(!empty($requestParams)){
-            if(!empty($requestParams['AttendanceSheetSearch']['study_center_code'])){
+        if (!empty($requestParams)) {
+            if (!empty($requestParams['AttendanceSheetSearch']['study_center_code'])) {
                 $studyCenterModel = \common\models\StudyCenter::findById($requestParams['AttendanceSheetSearch']['study_center_code']);
                 $requestParams['AttendanceSheetSearch']['study_center_code'] = $studyCenterModel['code'];
             }
             $records = $model->search($requestParams);
-            
-            if(empty($records)){
+
+            if (empty($records)) {
                 $this->setErrorMessage('No data found');
                 return $this->redirect(['practical']);
             }
             return $this->renderPartial('partials/_print', [
-                'records' => $records
+                        'records' => $records
             ]);
         }
+    }
+
+    public function actionGetStudyCenter()
+    {
+        $postParams = Yii::$app->request->post();
+        if (empty($postParams) || empty($postParams['regionalCenterCode'])) {
+            return \components\Helper::outputJsonResponse(['success' => 0]);
+        }
+        $studyCenters = \common\models\StudyCenter::getStudyCenterDropdown([
+                    'regionalCenterCode' => $postParams['regionalCenterCode'],
+                    'isPracticalCenter' => true
+        ]);
+
+        if (empty($studyCenters)) {
+            return \components\Helper::outputJsonResponse(['success' => 0]);
+        }
+        $templates = $this->renderPartial('partials/_drop_down.php', ['data' => $studyCenters, 'prompt' => 'Select Study Center']);
+        return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $templates]);
     }
 
 }
