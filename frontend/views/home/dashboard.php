@@ -185,7 +185,7 @@ $this->title = 'Dashboard';
                                             </div>
                                             <div class="counters__wrapper__main--tile__action">
                                                 <ul>
-                                                    <li><a href="<?php echo Url::toRoute(['/search']) ?>" target="_blank"><strong>Hall Ticket(Theory & Practical Exam)<span class="new--highlighterV2">New</span></strong></a></li>
+                                                    <li><a href="<?php echo Url::toRoute(['/search/hall-ticket']) ?>" target="_blank"><strong>Hall Ticket(Theory & Practical Exam)<span class="new--highlighterV2">New</span></strong></a></li>
                                                     <?php $examFeeStatusPaid = StudentFee::checkStudentFeeStatus([
                                                                 'studentId' => $studentModel->id,
                                                                 'module' => StudentFee::MODULE_EXAM_FEE

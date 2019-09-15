@@ -38,11 +38,9 @@ if(!empty($student['subjects'])){
         $params['subject'.++$key] = $subject['name'];
         if(!empty($subject['restricted_category'])){
             $restrictedSubjects[] = ['name' => $subject['name'], 'restricted_category' => $subject['restricted_category']];
-            unset($student['subjects'][$key]);
         }
     }
 }
-
 $params = serialize($params);
 $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $params);
 $params = $encrypt->getData();
@@ -213,6 +211,11 @@ $params = $encrypt->getData();
                             </tr> 
                             <?php if (!empty($student['subjects'])): ?>
                                 <?php foreach ($student['subjects'] as $key => $value): ?>
+                                     <?php 
+                                        if(!empty($value['restricted_category'])){
+                                            continue;
+                                        } 
+                                     ?>
                                     <tr>
                                         <td align="center" style="  font-size:9pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?php $data = explode('-', $value['name']); echo $data[0] ?></td>
                                         <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $value['name'] ?></td>
@@ -245,7 +248,7 @@ $params = $encrypt->getData();
                     <td align="center" style="padding-bottom:1mm; text-align:left; font-size:11pt; font-weight:bold; color:#000">Restricted Categories Description</td>
                 </tr>
                 <tr>
-                    <td align="center" style="padding-bottom:1mm; text-align:left; font-size:9pt;">1-admission_expire, 2-less than 2 year gap, 3-subject not eligible in this exam session, 4-more than one subject on a day</td>
+                    <td align="center" style="padding-bottom:1mm; text-align:left; font-size:9pt;">1-admission_expire, 2-less than 2 year gap between 10th and 12th, 3-subject not eligible in this exam session, 4-more than one subject on a day</td>
                 </tr>
                 <?php endif; ?>
                 <br/>
