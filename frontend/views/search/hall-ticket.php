@@ -32,9 +32,13 @@ if(!empty($student['examCenter']['code'])){
 if(!empty($studentPhoto)){
     $params ['Photo'] = $studentPhoto;
 }
+$restrictedSubjects = [];
 if(!empty($student['subjects'])){
     foreach($student['subjects'] as $key => $subject){
         $params['subject'.++$key] = $subject['name'];
+        if(!empty($subject['restricted_category'])){
+            $restrictedSubjects[] = ['name' => $subject['name'], 'restricted_category' => $subject['restricted_category']];
+        }
     }
 }
 
@@ -218,8 +222,34 @@ $params = $encrypt->getData();
                         </table>
                     </td>
                 </tr>
+                <?php if (!empty($restrictedSubjects)): ?>
                 <tr>
-                    <td align="center" style="padding-bottom:1mm; text-align:left; font-size:11pt; font-weight:bold; color:#000">Important Instructions</td>
+                    <td style="padding-top:5mm; padding-bottom:4mm"><table  cellspacing="0" style="width:100%;  border: solid 0.264583333mm #000000;">
+                            <tr>
+                                <td align="center"  style="width:14%; font-size:9pt; font-weight:bold; padding:2mm; text-align:center;">Subject Code</td>
+                                <td align="center" style="width:40%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Subject Name</td>
+                                <td align="center" style="width:22%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Restricted Category</td>
+                            </tr>
+                                <?php foreach ($restrictedSubjects as $key => $val): ?>
+                                    <tr>
+                                        <td align="center" style="  font-size:9pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?php $data = explode('-', $val['name']); echo $data[0] ?></td>
+                                        <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $val['name'] ?></td>
+                                        <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $val['restricted_category'] ?></td>
+                                    </tr>
+                                <?php endforeach;?>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" style="padding-bottom:1mm; text-align:left; font-size:11pt; font-weight:bold; color:#000">Restricted Categories Description</td>
+                </tr>
+                <tr>
+                    <td align="center" style="padding-bottom:1mm; text-align:left; font-size:9pt;">1-admission_expire, 2-less than 2 year gap, 3-subject not eligible in this exam session, 4-more than one subject on a day</td>
+                </tr>
+                <?php endif; ?>
+                <br/>
+                <tr>
+                    <td align="center" style="padding-bottom:1mm; padding-top:2mm; text-align:left; font-size:11pt; font-weight:bold; color:#000">Important Instructions</td>
                 </tr>
                 <tr>
                     <td style="padding-bottom:4mm;">
@@ -264,7 +294,7 @@ $params = $encrypt->getData();
         </div>
         <div class="buttonSection" style="width:100%; text-align:center;">
             <a href="javascript:;" class="print">Print</a>
-            <a href="<?= yii\helpers\Url::toRoute(['search/index']) ?>" style="background: #db524b none repeat scroll 0 0;">Back</a>
+            <a href="<?= Yii::$app->request->referrer; ?>" style="background: #db524b none repeat scroll 0 0;">Back</a>
         </div>
 
         <?= $this->render('../layouts/partials/_javascript.php') ?>

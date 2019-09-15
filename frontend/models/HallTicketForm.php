@@ -145,5 +145,5 @@ class HallTicketForm extends \yii\base\Model
             return false;
         }
     }
-
+    
 }
