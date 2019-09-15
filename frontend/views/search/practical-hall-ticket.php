@@ -40,6 +40,8 @@ if(!empty($student['subjects'])){
         $params['subject'.++$key] = $subject['name'];
         if(!empty($subject['restricted_category'])){
             $restrictedSubjects[] = ['name' => $subject['name'], 'restricted_category' => $subject['restricted_category']];
+        
+            unset($student['subjects'][$key]);
         }
     }
 }
