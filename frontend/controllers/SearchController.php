@@ -91,5 +91,58 @@ class SearchController extends AppController
             ->setMargin(5)
             ->writeString();
     }
+    
+    public function actionHallTicket()
+    {
+        $model = new \frontend\models\HallTicketForm;
+        if(!\Yii::$app->student->isGuest){
+            $model->roll_number = \Yii::$app->student->identity->enrollment_no;
+            $model->type = \frontend\models\HallTicketForm::TYPE_PRACTICAL;
+        }
+        if (Yii::$app->request->isPost) {
+            if ($model->load(Yii::$app->request->post()) && $model->validate()) {
+                $studentHallTicket = $model->search();
+                if(empty($studentHallTicket)){
+                    $this->setErrorMessage("Dear learner, your hall ticket will be downloaded only if you have paid exam fee for Oct 2019 public examination. In case your hall ticket is not generated due to missing photo, kindly contact your Regional Centre immediately.");
+                    return $this->refresh();
+                }
+                $studentPhoto = \frontend\models\HallTicketForm::findStudentPhoto($model->roll_number);
+                if(!$studentPhoto) {
+                    if($studentHallTicket['course'] == 'Secondary') {
+                       $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sec_photo'].'/'. strtolower($model->roll_number).'.jpg'; 
+                    }
+                    else {
+                       $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/'.strtolower($model->roll_number).'.jpg'; 
+                    }
+                }
+                if (!\components\Helper::isUrlExist($studentPhoto)) {
+                    $this->setErrorMessage("Dear learner, your photograph is not available with NIOS, hence your Hall Ticket will not be generated. kindly contact your Regional Centre immediately.");
+                    return $this->refresh();
+                }
+                if (!empty($studentHallTicket)) {
+                    if ($model->type == \frontend\models\HallTicketForm::TYPE_THEORY) {
+                        $this->layout = FALSE;
+                        return $this->render('hall-ticket', [
+                                    'student' => $studentHallTicket,
+                                    'studentPhoto' => $studentPhoto
+                        ]);
+                    }
+                    else {
+                        $this->layout = FALSE;
+                        return $this->render('practical-hall-ticket', [
+                                    'student' => $studentHallTicket,
+                                    'studentPhoto' => $studentPhoto
+                        ]);
+                    }
+                } 
+                else {
+                    $this->setErrorMessage("Sorry, This enrollment number record doesn't exist.");
+                }
+            }
+        }
+        return $this->render('_hall-ticket-search', [
+                    'model' => $model
+        ]);
+    }
 
 }
