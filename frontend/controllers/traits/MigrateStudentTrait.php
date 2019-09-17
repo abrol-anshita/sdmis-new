@@ -298,5 +298,10 @@ trait MigrateStudentTrait
             'studentFee' => $studentFee,
         ]);
     }
+    
+    public function actionChangeExamCenter()
+    {
+        return $this->render('exam-center/_change-exam-center.php');
+    }
 
 }
