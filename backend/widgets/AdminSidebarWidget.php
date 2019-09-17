@@ -274,6 +274,11 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/home/index']),
                 'name' => 'Dashboard'
             ],
+            'reset-password' => [
+                'icon' => 'fa fa-key',
+                'url' => Url::toRoute(['/user/reset-study-center-password']),
+                'name' => 'Reset AI Password'
+            ],
         ];
 
         if (Yii::$app->user->hasModulePermission(Permission::STUDENT)) {
