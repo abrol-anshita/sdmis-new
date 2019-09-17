@@ -11,7 +11,7 @@ use common\models\Student;
 $this->registerJs('RegistrationController.createUpdate();');
 $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
 ?>
-<div class="onload__wrapper">
+<div class="onload__wrapper d-none">
     <div class="onload__wrapper--content text-center">
         <span class="fa fa-close close"></span>
         <figure>
