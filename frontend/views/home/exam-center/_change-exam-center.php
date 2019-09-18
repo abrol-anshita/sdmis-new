@@ -33,11 +33,33 @@ $form = ActiveForm::begin([
                             <h5 class="mb-0">
                                 <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
                                     <span class="is__accordion__header--icon"><i class="fa fa-files-o"></i></span>
-                                    <span class="is__accordion__header--title"> Details</span>
+                                    <span class="is__accordion__header--title">Current Exam Centre Details</span>
                                 </button>
                             </h5>
                         </div>
                         <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
+                            <div class="card-body">
+                                <div class="is__form white--bg">
+                                    <div class="row">
+                                        <div class="col-12 col-md-12">
+                                            <p>Name: <?= !empty($centerData['name']) ? $centerData['name'] : ''?></p>
+                                            <p>Address: <?= !empty($centerData['address']) ? $centerData['address'].', ' : ''?><?= !empty($centerData['district']) ? $centerData['district']. ', ' : ''?><?= !empty($centerData['state']) ? $centerData['state']. ', ' : ''?><?= !empty($centerData['pincode']) ? $centerData['pincode'] : ''?></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header is__accordion__header" id="headingTwo">
+                            <h5 class="mb-0">
+                                <button class="btn btn-link" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" aria-controls="collapseOne">
+                                    <span class="is__accordion__header--icon"><i class="fa fa-files-o"></i></span>
+                                    <span class="is__accordion__header--title"> Available Centres</span>
+                                </button>
+                            </h5>
+                        </div>
+                        <div id="collapseTwo" class="collapse show" aria-labelledby="headingTwo" data-parent="#accordion">
                             <div class="card-body">
                                 <div class="is__form white--bg">
                                     <div class="row">

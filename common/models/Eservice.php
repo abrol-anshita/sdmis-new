@@ -57,6 +57,7 @@ class Eservice extends BaseEservice {
     const ALTERNATE_MOBILE = 37;
     const TOC_LATE_FEE = 38;
     const TMA_Fee = 44;
+    const CHANGE_EXAM_CENTER = 46;
     
     const VALIDATION_TYPE_DURATION = 1;
     const VALIDATION_TYPE_CHANGE = 2;
