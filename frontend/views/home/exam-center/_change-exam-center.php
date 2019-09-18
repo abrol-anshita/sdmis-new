@@ -11,6 +11,7 @@ if(!empty($centerData) &&  !empty($centerData['listOfExamCenters'])){
     $centerList = yii\helpers\ArrayHelper::map($centerData['listOfExamCenters'], 'id', 'name');
 }
 asort($centerList);
+unset($centerList[$model->current_exam_center_id]);
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -37,7 +38,7 @@ $form = ActiveForm::begin([
                                 </button>
                             </h5>
                         </div>
-                        <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
+                        <div id="collapseOne12" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
                             <div class="card-body">
                                 <div class="is__form white--bg">
                                     <div class="row">
@@ -59,7 +60,7 @@ $form = ActiveForm::begin([
                                 </button>
                             </h5>
                         </div>
-                        <div id="collapseTwo" class="collapse show" aria-labelledby="headingTwo" data-parent="#accordion">
+                        <div id="collapseTwo12" class="collapse show" aria-labelledby="headingTwo" data-parent="#accordion">
                             <div class="card-body">
                                 <div class="is__form white--bg">
                                     <div class="row">

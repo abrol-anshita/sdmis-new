@@ -2842,9 +2842,9 @@ class Student extends BaseStudent implements IdentityInterface
             throw new \components\exceptions\AppException("Invalid student details");
         }
         $currentDate = date('Y-m-d');
-        $examValidFrom = date('Y-m-d', strtotime(self::CHANGE_EXAM_CENTER_START_DATE));
-        $examValidUpto = date('Y-m-d', strtotime(self::CHANGE_EXAM_CENTER_END_DATE));
-        if ($currentDate < $examValidFrom || $currentDate > $examValidUpto) {
+        $validFrom = date('Y-m-d', strtotime(self::CHANGE_EXAM_CENTER_START_DATE));
+        $validUpto = date('Y-m-d', strtotime(self::CHANGE_EXAM_CENTER_END_DATE));
+        if ($currentDate < $validFrom || $currentDate > $validUpto) {
             return [
                 'status' => false,
                 'message' => 'Change of exam center is now closed.'
