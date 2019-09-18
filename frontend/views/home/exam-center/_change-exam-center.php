@@ -6,6 +6,11 @@ use yii\bootstrap\ActiveForm;
 
 $this->registerJs('EserviceController.createUpdate();');
 $this->title = 'Change Exam Centre';
+$centerList = [];
+if(!empty($centerData) &&  !empty($centerData['listOfExamCenters'])){
+    $centerList = yii\helpers\ArrayHelper::map($centerData['listOfExamCenters'], 'id', 'name');
+}
+asort($centerList);
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -32,12 +37,20 @@ $form = ActiveForm::begin([
                                 </button>
                             </h5>
                         </div>
-
                         <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
                             <div class="card-body">
                                 <div class="is__form white--bg">
                                     <div class="row">
-
+                                        <div class="col-12 col-md-12">
+                                            <?=
+                                                    $form->field($model, 'exam_center_id', [
+                                                        'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                        'options' => ['class' => 'form-group'],
+                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    ->dropDownList($centerList, ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Exam Center'])
+                                                    ->label('<span class="is__form__label--title">Exam Centre</span>');
+                                            ?>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

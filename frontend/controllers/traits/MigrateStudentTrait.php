@@ -307,7 +307,9 @@ trait MigrateStudentTrait
             return $this->redirect(['/home/dashboard']);
         }
 //        print"<pre>";var_dump($isEligibleForChange);die;
+        $model = new \frontend\models\ChangeExamCenterModel();
         return $this->render('exam-center/_change-exam-center.php', [
+            'model' => $model,
             'centerData' => $isEligibleForChange['centerData']
         ]);
     }
