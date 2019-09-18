@@ -2850,15 +2850,15 @@ class Student extends BaseStudent implements IdentityInterface
                 'message' => 'Change of exam center is now closed.'
             ];
         }
-        $studentEserviceModel = StudentEservice::findByStudentId($studentId, [
-            'eserviceId' => Eservice::CHANGE_EXAM_CENTER
-        ]);
-        if(!empty($studentEserviceModel)){
-            return [
-                'status' => false,
-                'message' => 'You have already applied for change of exam centre.'
-            ];
-        }
+//        $studentEserviceModel = StudentEservice::findByStudentId($studentId, [
+//            'eserviceId' => Eservice::CHANGE_EXAM_CENTER
+//        ]);
+//        if(!empty($studentEserviceModel)){
+//            return [
+//                'status' => false,
+//                'message' => 'You have already applied for change of exam centre.'
+//            ];
+//        }
         $subHead = AccountHead::TYPE_PUBLIC_EXAMINATION. '1'. AccountHead::OCTOBER_PUBLIC_EXAM . AccountHead::SUB_REGISTRATION;
         $params = [
             'module' => StudentFee::MODULE_EXAM_FEE,
