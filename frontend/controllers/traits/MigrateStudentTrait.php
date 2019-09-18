@@ -301,7 +301,15 @@ trait MigrateStudentTrait
     
     public function actionChangeExamCenter()
     {
-        return $this->render('exam-center/_change-exam-center.php');
+        $isEligibleForChange = Student::isEligibleForExamCenterChange($this->studentId);
+        if($isEligibleForChange['status'] == false){
+            $this->setErrorMessage($isEligibleForChange['message']);
+            return $this->redirect(['/home/dashboard']);
+        }
+//        print"<pre>";var_dump($isEligibleForChange);die;
+        return $this->render('exam-center/_change-exam-center.php', [
+            'centerData' => $isEligibleForChange['centerData']
+        ]);
     }
 
 }

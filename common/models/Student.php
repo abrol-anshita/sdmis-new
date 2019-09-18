@@ -75,6 +75,8 @@ class Student extends BaseStudent implements IdentityInterface
     const OCTOBER_EXAM_END_DATE = '09-30';
     const RESULT_DECLARED = 1;
     const RESULT_NOT_DECLARED = 2;
+    const CHANGE_EXAM_CENTER_START_DATE = '2019-09-18';
+    const CHANGE_EXAM_CENTER_END_DATE = '2019-09-28';
     
     public $jobError;
 
@@ -2831,6 +2833,69 @@ class Student extends BaseStudent implements IdentityInterface
             return false;
         }
         return true;
+    }
+    
+    public static function isEligibleForExamCenterChange($studentId, $params = [])
+    {
+        $studentModel = self::findById($studentId);
+        if(empty($studentModel)){
+            throw new \components\exceptions\AppException("Invalid student details");
+        }
+        $currentDate = date('Y-m-d');
+        $examValidFrom = date('Y-m-d', strtotime(self::CHANGE_EXAM_CENTER_START_DATE));
+        $examValidUpto = date('Y-m-d', strtotime(self::CHANGE_EXAM_CENTER_END_DATE));
+        if ($currentDate < $examValidFrom || $currentDate >= $examValidUpto) {
+            return [
+                'status' => false,
+                'message' => 'Change of exam center is now closed.'
+            ];
+        }
+        $subHead = AccountHead::TYPE_PUBLIC_EXAMINATION. '1'. AccountHead::OCTOBER_PUBLIC_EXAM . AccountHead::SUB_REGISTRATION;
+        $params = [
+            'module' => StudentFee::MODULE_EXAM_FEE,
+            'accountHead' => AccountHead::TYPE_PUBLIC_EXAMINATION,
+            'accountSubHead' => $subHead,
+            'payStatus' => StudentFee::STATUS_PAID
+        ];
+        $studentFeeModel = StudentFee::findByStudentId($studentId, $params);
+        if(empty($studentFeeModel)){
+            return [
+                'status' => false,
+                'message' => 'You have not paid public exam fee for October examination.'
+            ];
+        }
+        
+        $hallTicketModel = new \frontend\models\HallTicketForm();
+        $hallTicketModel->type = \frontend\models\HallTicketForm::TYPE_THEORY;
+        $hallTicketModel->roll_number = $studentModel['enrollment_no'];
+        $studentHallTicket = $hallTicketModel->search();
+        if(empty($studentHallTicket)){
+            return [
+                'status' => false,
+                'message' => 'Your hall ticket for theory exam is not generated, please contact your regional centre.'
+            ];
+        }
+        
+        $centerData = $hallTicketModel->getCenterData();
+        if(empty($centerData)){
+            return [
+                'status' => false,
+                'message' => 'No Exam centre details found.'
+            ];
+        }
+        
+//        if($centerData['distance'] == NULL || $centerData['distance'] <= 50){
+//            return [
+//                'status' => false,
+//                'message' => 'You are not eligible for change of exam centre as the distance between your exam centre and study centre is less than 50KM.'
+//            ];
+//        }
+        
+        return [
+            'status' => true,
+            'message' => NULL,
+            'centerData' => $centerData
+        ];
     }
 
 }
