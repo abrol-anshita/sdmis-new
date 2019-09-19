@@ -78,11 +78,16 @@ $this->registerJs('CropController.crop();');
                                         <?php endif; ?>
                                     </figure>
                                     <div class="content-section">
-                                        <?php $date = !empty($doc['modified_date']) ? $doc['modified_date'] : $doc['created_on'] ?>
+                                        <?php // $date = !empty($doc['modified_date']) ? $doc['modified_date'] : $doc['created_on'] ?>
                                         <div class="content-section--title">
                                             <?= \common\models\StudentDocument::getTypeName($doc['type']) ?>
+                                            <br/>
                                             <small>
-                                                <?= (!empty($date) && $date <= time()) ? '(' . date('d-F-Y h:i A', $date) . ')' : '' ?>
+                                                Doc Upload/Re-upload On:<?= (!empty($doc['created_on']) && $doc['created_on'] <= time()) ? '(' . date('d-F-Y h:i A', $doc['created_on']) . ')' : '' ?>
+                                            </small>
+                                            <br/>
+                                            <small>
+                                                <?= (!empty($doc['modified_date']) && $doc['modified_date'] <= time()) ? 'Doc commented On (' . date('d-F-Y h:i A', $doc['modified_date']) . ')' : '' ?>
                                             </small>
                                         </div>
                                         <?php if ($allowApproveDocument): ?>

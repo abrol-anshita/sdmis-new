@@ -453,10 +453,14 @@ $form = ActiveForm::begin([
                                                 <figcaption>
                                                     <?= \common\models\StudentDocument::getTypeName($value['type']); ?>
                                                     <br>
-                                                    <?php $date = !empty($value['modified_date']) ?  $value['modified_date'] :  $value['created_on']?>
+                                                    <?php //$date = !empty($value['modified_date']) ?  $value['modified_date'] :  $value['created_on']?>
                                                     <small>
-                                                        <?= !empty($date) ? date('d-F-Y h:i:s', $date) : ''?>
-                                                    </small> 
+                                                        Doc Upload/Re-upload On:<?= (!empty($value['created_on']) && $value['created_on'] <= time()) ? '(' . date('d-F-Y h:i A', $value['created_on']) . ')' : '' ?>
+                                                    </small>
+                                                    <br/>
+                                                    <small>
+                                                        <?= (!empty($value['modified_date']) && $value['modified_date'] <= time()) ? 'Doc commented On (' . date('d-F-Y h:i A', $value['modified_date']) . ')' : '' ?>
+                                                    </small>
                                                 </figcaption>
                                             </figure>
                                         </a>
