@@ -310,8 +310,14 @@ trait MigrateStudentTrait
         $model = new \frontend\models\ChangeExamCenterModel();
         $model->current_exam_center_id = $isEligibleForChange['centerData']['id'];
         $model->student_id = $this->studentId;
-        if(Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->save()){
-            $this->setSuccessMessage('Your change of exam centre request is successfully registered.');
+        $model->examCenterData = $isEligibleForChange['centerData'];
+        if(Yii::$app->request->isPost && $model->load(Yii::$app->request->post())){
+            $result = $model->validateData();
+            if($result['status'] == true && $model->save()){
+                $this->setSuccessMessage('Your change of exam centre request is successfully registered.');
+                return $this->redirect(['/home/dashboard']);
+            }
+            $this->setErrorMessage($result['message']);
             return $this->redirect(['/home/dashboard']);
         }
         return $this->render('exam-center/_change-exam-center.php', [

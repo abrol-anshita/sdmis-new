@@ -94,7 +94,12 @@ class StudentEservice extends BaseStudentEservice
                 $modelAQ->innerJoin('transaction', 'transaction.student_fees_id = student_eservice.student_fees_id');
             }
         }
-        //echo $modelAQ->createCommand()->rawSql; die;
+        
+        if (isset($params['examCenterId'])) {
+            $modelAQ->andWhere($tableName . '.updated_details =:examCenterId', [':examCenterId' => $params['examCenterId']]);
+        }
+        
+//        echo $modelAQ->createCommand()->rawSql; die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -116,6 +121,11 @@ class StudentEservice extends BaseStudentEservice
     public static function findByStudentId($studentId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
+    }
+    
+    public static function findByExamCenterId($examCenterId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['examCenterId' => $examCenterId], $params));
     }
 
     /**

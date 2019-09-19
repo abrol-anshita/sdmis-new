@@ -2850,15 +2850,15 @@ class Student extends BaseStudent implements IdentityInterface
                 'message' => 'Change of exam center is now closed.'
             ];
         }
-//        $studentEserviceModel = StudentEservice::findByStudentId($studentId, [
-//            'eserviceId' => Eservice::CHANGE_EXAM_CENTER
-//        ]);
-//        if(!empty($studentEserviceModel)){
-//            return [
-//                'status' => false,
-//                'message' => 'You have already applied for change of exam centre.'
-//            ];
-//        }
+        $studentEserviceModel = StudentEservice::findByStudentId($studentId, [
+            'eserviceId' => Eservice::CHANGE_EXAM_CENTER
+        ]);
+        if(!empty($studentEserviceModel)){
+            return [
+                'status' => false,
+                'message' => 'You have already applied for change of exam centre.'
+            ];
+        }
         $subHead = AccountHead::TYPE_PUBLIC_EXAMINATION. '1'. AccountHead::OCTOBER_PUBLIC_EXAM . AccountHead::SUB_REGISTRATION;
         $params = [
             'module' => StudentFee::MODULE_EXAM_FEE,
@@ -2889,16 +2889,16 @@ class Student extends BaseStudent implements IdentityInterface
         if(empty($centerData)){
             return [
                 'status' => false,
-                'message' => 'No Exam centre details found.'
+                'message' => 'You are not eligible for change of exam centre. Please contact your regional centre for your queries regarding change of exam centre'
             ];
         }
-        
-//        if($centerData['distance'] == NULL || $centerData['distance'] <= 50){
-//            return [
-//                'status' => false,
-//                'message' => 'You are not eligible for change of exam centre as the distance between your exam centre and study centre is less than 50KM.'
-//            ];
-//        }
+
+        if($centerData['distance'] == NULL || $centerData['distance'] <= 50){
+            return [
+                'status' => false,
+                'message' => 'You are not eligible for change of exam centre as the distance between your exam centre and study centre is less than 50KM.'
+            ];
+        }
         
         return [
             'status' => true,
