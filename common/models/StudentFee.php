@@ -78,7 +78,12 @@ class StudentFee extends BaseStudentFee
         if (isset($params['payStatus'])) {
             $modelAQ->andWhere($tableName . '.status =:payStatus', [':payStatus' => $params['payStatus']]);
         }
-        
+        if (isset($params['accountHead'])) {
+            $modelAQ->andWhere($tableName . '.account_head =:accountHead', [':accountHead' => $params['accountHead']]);
+        }
+        if (isset($params['accountSubHead'])) {
+            $modelAQ->andWhere($tableName . '.account_sub_head =:accountSubHead', [':accountSubHead' => $params['accountSubHead']]);
+        }
         if (isset($params['createdOn'])) {
             $modelAQ->andWhere(['>=', $tableName . '.created_on', $params['createdOn']]);
         }

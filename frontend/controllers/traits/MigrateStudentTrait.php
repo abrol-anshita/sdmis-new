@@ -298,5 +298,32 @@ trait MigrateStudentTrait
             'studentFee' => $studentFee,
         ]);
     }
+    
+    public function actionChangeExamCenter()
+    {
+        $isEligibleForChange = Student::isEligibleForExamCenterChange($this->studentId);
+        if($isEligibleForChange['status'] == false){
+            $this->setErrorMessage($isEligibleForChange['message']);
+            return $this->redirect(['/home/dashboard']);
+        }
+//        print"<pre>";var_dump($isEligibleForChange);die;
+        $model = new \frontend\models\ChangeExamCenterModel();
+        $model->current_exam_center_id = $isEligibleForChange['centerData']['id'];
+        $model->student_id = $this->studentId;
+        $model->examCenterData = $isEligibleForChange['centerData'];
+        if(Yii::$app->request->isPost && $model->load(Yii::$app->request->post())){
+            $result = $model->validateData();
+            if($result['status'] == true && $model->save()){
+                $this->setSuccessMessage('Your change of exam centre request is successfully registered.');
+                return $this->redirect(['/home/dashboard']);
+            }
+            $this->setErrorMessage($result['message']);
+            return $this->redirect(['/home/dashboard']);
+        }
+        return $this->render('exam-center/_change-exam-center.php', [
+            'model' => $model,
+            'centerData' => $isEligibleForChange['centerData']
+        ]);
+    }
 
 }

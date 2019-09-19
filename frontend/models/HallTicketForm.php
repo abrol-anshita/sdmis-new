@@ -26,6 +26,7 @@ class HallTicketForm extends \yii\base\Model
     public $enableTheroyHallTicket = TRUE;
     
     const HALL_TICKET_URL = "https://examsapi.nios.ac.in/v1/student/index";
+    const CENTER_DATA_URL = "https://examsapi.nios.ac.in/v1/exam-center/get";
 
     /**
      * {@inheritdoc}
@@ -141,6 +142,39 @@ class HallTicketForm extends \yii\base\Model
         } else {
             if(!empty($response)){
                 return $response;
+            }
+            return false;
+        }
+    }
+    
+    public function getCenterData()
+    {
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array(
+          CURLOPT_URL => self::CENTER_DATA_URL,
+          CURLOPT_RETURNTRANSFER => true,
+          CURLOPT_SSL_VERIFYHOST => false,
+          CURLOPT_SSL_VERIFYPEER => false,
+          CURLOPT_ENCODING => "",
+          CURLOPT_MAXREDIRS => 10,
+          CURLOPT_TIMEOUT => 30,
+          CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+          CURLOPT_CUSTOMREQUEST => "POST",
+          CURLOPT_POSTFIELDS => "enrollment=".$this->roll_number,
+        ));
+
+        $response = curl_exec($curl);
+        $err = curl_error($curl);
+
+        curl_close($curl);
+
+        if ($err) {
+          echo "cURL Error #:" . $err;
+        } else {
+            if(!empty($response)){
+                $queryData = \yii\helpers\Json::decode($response);
+                return $queryData['data'];
             }
             return false;
         }
