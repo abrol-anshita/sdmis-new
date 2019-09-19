@@ -131,7 +131,16 @@ class TmaSearch extends StudentSubject
         }
         
         if (Yii::$app->user->hasStudyCenterRole()) {
-            $query->andWhere('student.study_center_id =:studyCenterId AND student.study_center_id IS NOT NULL', [':studyCenterId' => $this->study_center_id]);
+            $studyCenterModel = \common\models\StudyCenter::findById($this->study_center_id);
+            if($studyCenterModel['is_nodal'] == \common\models\StudyCenter::IS_NODAL_CENTER_YES){
+                 $query->innerJoin('study_center', 'student.study_center_id = study_center.id');
+                $query->andWhere(['study_center.nodal_center_code' => $studyCenterModel['nodal_center_code']]);
+            }
+               
+            else{
+                $query->andWhere('student.study_center_id =:studyCenterId AND student.study_center_id IS NOT NULL', [':studyCenterId' => $this->study_center_id]);
+            }
+            
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE]]);
         }
       
@@ -149,7 +158,7 @@ class TmaSearch extends StudentSubject
             return $query->asArray()->all();
         }
         //echo "hi";exit;
-       // echo $query->createCommand()->rawSql;exit;
+       //echo $query->createCommand()->rawSql;exit;
         return $dataProvider;
     }
 }
