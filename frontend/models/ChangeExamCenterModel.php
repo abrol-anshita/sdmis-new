@@ -112,9 +112,6 @@ class ChangeExamCenterModel extends \yii\base\Model
                 'message' => "All vacant seats are filled in {$selectedCenter['name']}."
             ];
         }
-//        print"<pre>";
-//        var_dump($this->examCenterData);
-//        die;
 
         $mediumCode = NULL;
         if (substr($this->examCenterData['code'], 0, 1) == '5' || substr($this->examCenterData['code'], 0, 1) == '6') {
