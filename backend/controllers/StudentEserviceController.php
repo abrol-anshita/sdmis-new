@@ -573,7 +573,9 @@ class StudentEserviceController extends AdminController
             
             $studentModel->name = strtoupper(trim($model->updated_details));
             $studentModel->modified_by = Yii::$app->user->id;
-            $studentModel->save();
+            if(!$studentModel->save()){
+                 throw new \components\exceptions\AppException('Oops! Unable to save');
+            }
         }
         if (in_array($model->eservice_id, array(\common\models\Eservice::FATHER_NAME_CORRECTION,
                     \common\models\Eservice::FATHER_NAME_CHANGE,
@@ -593,7 +595,9 @@ class StudentEserviceController extends AdminController
             
             $studentModel->father_name = strtoupper(trim($model->updated_details));
             $studentModel->modified_by = Yii::$app->user->id;
-            $studentModel->save();
+            if(!$studentModel->save()){
+                 throw new \components\exceptions\AppException('Oops! Unable to save');
+            }
         }
         if (in_array($model->eservice_id, array(\common\models\Eservice::MOTHER_NAME_CORRECTION,
                     \common\models\Eservice::MOTHER_NAME_CHANGE,
@@ -613,19 +617,25 @@ class StudentEserviceController extends AdminController
             
             $studentModel->mother_name = strtoupper(trim($model->updated_details));
             $studentModel->modified_by = Yii::$app->user->id;
-            $studentModel->save();
+            if(!$studentModel->save()){
+                 throw new \components\exceptions\AppException('Oops! Unable to save');
+            }
         }
         if (in_array($model->eservice_id, array(\common\models\Eservice::GUARDIAN_NAME_CORRECTION,
                     \common\models\Eservice::GUARDIAN_NAME_CHANGE,
                 ))) {
             $studentModel->guardian_name = strtoupper(trim($model->updated_details));
             $studentModel->modified_by = Yii::$app->user->id;
-            $studentModel->save();
+            if(!$studentModel->save()){
+                 throw new \components\exceptions\AppException('Oops! Unable to save');
+            }
         }
         if ($model->eservice_id == \common\models\Eservice::RELIGION_CHANGE) {
             $studentModel->religion_id = $model->updated_details;
             $studentModel->modified_by = Yii::$app->user->id;
-            $studentModel->save();
+            if(!$studentModel->save()){
+                 throw new \components\exceptions\AppException('Oops! Unable to save');
+            }
         }
         if ($model->eservice_id == \common\models\Eservice::PREV_QUALIFICATION_CHANGE) {
             \common\models\Eservice::checkPrevQualificationValidation($model->updated_details, $studentId, $studentModel->course_code, $studentModel->part_admission);
@@ -635,13 +645,17 @@ class StudentEserviceController extends AdminController
                 $studentModel->previous_qualification_status = $comments->new_status;
             }
             $studentModel->modified_by = Yii::$app->user->id;
-            $studentModel->save();
+            if(!$studentModel->save()){
+                 throw new \components\exceptions\AppException('Oops! Unable to save');
+            }
             $this->_updateDocument($model, $studentId);
         }
         if ($model->eservice_id == \common\models\Eservice::X_PASSING_YEAR_CHANGE) {
             $studentModel->x_passing_year = $model->updated_details;
             $studentModel->modified_by = Yii::$app->user->id;
-            $studentModel->save();
+            if(!$studentModel->save()){
+                 throw new \components\exceptions\AppException('Oops! Unable to save');
+            }
             $this->_updateDocument($model, $studentId);
         }
         if ($model->eservice_id == \common\models\Eservice::PHOTOGRAPH_CHANGE) {
@@ -650,7 +664,9 @@ class StudentEserviceController extends AdminController
         if ($model->eservice_id == \common\models\Eservice::STUDY_MEDIUM_CHANGE) {
             $studentModel->medium_code = $model->updated_details;
             $studentModel->modified_by = Yii::$app->user->id;
-            $studentModel->save();
+            if(!$studentModel->save()){
+                 throw new \components\exceptions\AppException('Oops! Unable to save');
+            }
         }
         
         if ($model->eservice_id == \common\models\Eservice::ALTERNATE_MOBILE) {
@@ -663,18 +679,24 @@ class StudentEserviceController extends AdminController
                 $studentModel->mobile_no = $newMobile;
                 $studentModel->alternate_mobile = $oldMobile;
                 $studentModel->modified_by = Yii::$app->user->id;
-                $studentModel->save();
+                if(!$studentModel->save()){
+                 throw new \components\exceptions\AppException('Oops! Unable to save');
+                }
             }else{
                 $studentModel->alternate_mobile = $model->updated_details;
                 $studentModel->modified_by = Yii::$app->user->id;
-                $studentModel->save();
+                if(!$studentModel->save()){
+                     throw new \components\exceptions\AppException('Oops! Unable to save');
+                }
             }
         }
 
         if ($model->eservice_id == \common\models\Eservice::SOCIAL_CATEGORY_CHANGE) {
             $studentModel->social_class_id = $model->updated_details;
             $studentModel->modified_by = Yii::$app->user->id;
-            $studentModel->save();
+            if(!$studentModel->save()){
+                 throw new \components\exceptions\AppException('Oops! Unable to save');
+            }
             $this->_updateDocument($model, $studentId);
         }
 
@@ -696,14 +718,18 @@ class StudentEserviceController extends AdminController
             
             $studentModel->date_of_birth = date('Y-m-d', strtotime($model->updated_details));
             $studentModel->modified_by = Yii::$app->user->id;
-            $studentModel->save();
+            if(!$studentModel->save()){
+                 throw new \components\exceptions\AppException('Oops! Unable to save');
+            }
             $this->_updateDocument($model, $studentId);
         }
 
         if ($model->eservice_id == \common\models\Eservice::DISABILITY_CHANGE) {
             $studentModel->disability_id = $model->updated_details;
             $studentModel->modified_by = Yii::$app->user->id;
-            $studentModel->save();
+            if(!$studentModel->save()){
+                 throw new \components\exceptions\AppException('Oops! Unable to save');
+            }
             $this->_updateDocument($model, $studentId);
         }
 
@@ -724,7 +750,9 @@ class StudentEserviceController extends AdminController
             
             $studentModel->gender = $model->updated_details;
             $studentModel->modified_by = Yii::$app->user->id;
-            $studentModel->save();
+            if(!$studentModel->save()){
+                 throw new \components\exceptions\AppException('Oops! Unable to save');
+            }
         }
 
         if ($model->eservice_id == \common\models\Eservice::STUDY_CENTER_CHANGE) {
@@ -761,13 +789,17 @@ class StudentEserviceController extends AdminController
         if ($model->eservice_id == \common\models\Eservice::CHANGE_BOARD) {
             $studentModel->previous_board = $model->updated_details;
             $studentModel->modified_by = Yii::$app->user->id;
-            $studentModel->save();
+            if(!$studentModel->save()){
+                throw new \components\exceptions\AppException('Oops! Unable to save');
+            }
         }
         
         if ($model->eservice_id == \common\models\Eservice::TOC_LATE_FEE) {
             $studentModel->is_toc_fee_due = 0;
             $studentModel->modified_by = Yii::$app->user->id;
-            $studentModel->save();
+            if(!$studentModel->save()){
+                throw new \components\exceptions\AppException('Oops! Unable to save');
+            }
         }
     }
 

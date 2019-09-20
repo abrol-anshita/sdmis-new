@@ -50,7 +50,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                             <div class="quick__links-items item--main">
                                 <?php $blockCode = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE); ?>
                                 <?php $blockName = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode) : '';  ?>
-                                <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode]) ?>">Stream 1 <?= $blockName; ?> (Apr. 2020)</a>
+                                <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode]) ?>">Stream 1 <?= $blockName; ?> (OCT. 2020)</a>
                             </div>
 <!--                            <div class="quick__links-items item--main">
                                 <?php $blockCode2 = \common\models\Block::getActiveBlock(Stream::STREAM_2CODE); ?>
