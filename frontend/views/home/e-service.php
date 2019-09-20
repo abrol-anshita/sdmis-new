@@ -137,11 +137,9 @@ $urls = common\models\Eservice::getURL();
                                             Exam Centre
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
-                                            <?php if(Yii::$app->student->identity->enrollment_no == '100112183010'): ?>
-                                                <ul>
-                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= Url::toRoute(['home/change-exam-center'])?>">Change Exam centre</a></li> 
-                                                </ul>
-                                            <?php endif; ?>
+                                            <ul>
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="<?= Url::toRoute(['home/change-exam-center'])?>">Change Exam centre</a></li> 
+                                            </ul>
                                         </div>
                                     </div> 
                                 </div>
