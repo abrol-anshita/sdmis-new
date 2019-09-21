@@ -264,7 +264,7 @@ class AuthController extends AdminController
     public function actionAddStudyCenterUser()
     {
         $successCount = 0;
-        $query = "select id, code, name, email   from study_center where category = 2 and is_deleted = 0 and id not in(select study_center_id from user_connection inner join user on user.id = user_connection.user_id where role_id = 12);";
+        $query = "select id, code, name, email   from study_center where category = 1 and is_deleted = 0 and id not in(select study_center_id from user_connection inner join user on user.id = user_connection.user_id where role_id = 12);";
         $studyCenters = Yii::$app->db->createCommand($query)->queryAll();
 
         foreach ($studyCenters as $key => $studyCenter) {
@@ -278,12 +278,12 @@ class AuthController extends AdminController
             }
 
             $model = new \frontend\modules\admin\models\UserForm;
-            $model->username = 'AA' . $studyCenter['code'];
+            $model->username = 'ai' . strtolower($studyCenter['code']);
             $model->firstname = (!empty($studyCenter['name'])) ? $studyCenter['name'] : 'N/A';
             $model->lastname = 'N/A';
-            $model->email = ($this->validEmail($studyCenter['email'])) ? $studyCenter['email'] : 'AA' . $studyCenter['code'] . '@nios.ac.in';
+            $model->email = ($this->validEmail($studyCenter['email'])) ? $studyCenter['email'] : 'ai' . strtolower($studyCenter['code']) . '@nios.ac.in';
             $model->status = \common\models\caching\ModelCache::IS_ACTIVE_YES;
-            $model->password = 'AA' . $studyCenter['id'] . '@2019';
+            $model->password = 'ai' . $studyCenter['id'] . '@2019';
             $model->verifypassword = $model->password;
             $model->role_id = \common\models\Role::ROLE_STUDYCENTER;
             $model->study_center_id = $studyCenter['id'];
