@@ -64,6 +64,25 @@ $form = ActiveForm::begin([
                             <div class="card-body">
                                 <div class="is__form white--bg">
                                     <div class="row">
+                                        <div class="col-12">
+                                            <p>Please validate your mobile no. to select exam center from a list of available centres.</p>
+                                            <?=
+                                                $form->field($model, 'mobile_no', [
+                                                    'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required',]])
+                                                ->textInput(['autofocus' => true, 'placeholder' => 'Enter Mobile No', 'class' => 'form-control is__form__field mobile-field', 'readOnly' => true])
+                                                ->label('<label class="is__form__label">Registered Mobile No</label>');
+                                            ?>
+                                             <?= $form->field($model, 'mobile_verified')->hiddenInput(['class' => 'mobile-verified'])->label(false); ?>
+                                        </div>
+                                        <div class="row vocalBtnAdjust">
+                                            <div class="col-12">
+                                                <?= Html::button('Generate OTP', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'GenerateOTP']) ?>
+                                                <div class="clearfix"></div> 
+                                            </div>
+                                        </div>  
+                                    </div>
+                                    <div class="row scLocation hide">
                                         <div class="col-12 col-md-12">
                                             <?=
                                                     $form->field($model, 'exam_center_id', [
@@ -87,4 +106,5 @@ $form = ActiveForm::begin([
         </div>
     </div>
 </div>
+<div id="ShowModal" data-email="" data-mobile=""></div>
 <?php ActiveForm::end(); ?>

@@ -19,6 +19,8 @@ class ChangeExamCenterModel extends \yii\base\Model
     public $exam_center_id;
     public $student_id;
     public $updatedRecords;
+    public $mobile_no;
+    public $mobile_verified;
 
     /**
      * {@inheritdoc}
@@ -27,7 +29,7 @@ class ChangeExamCenterModel extends \yii\base\Model
     {
         return [
             [['exam_center_id'], 'required', 'message' => 'Exam Centre can\'t be blank'],
-            [['exam_center_id', 'current_exam_center_id', 'student_id'], 'integer'],
+            [['exam_center_id', 'current_exam_center_id', 'student_id', 'mobile_no', 'mobile_verified'], 'integer'],
         ];
     }
 
