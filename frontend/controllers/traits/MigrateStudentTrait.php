@@ -335,7 +335,7 @@ trait MigrateStudentTrait
             if(isset($_POST['mobile']) && !empty($_POST['mobile'])){
                  $sendOtp = $this->generateAndSendOtp($_POST['mobile']);
             }else{
-                $sendOtp = $this->generateAndSendOtp('7827220604'); //Yii::$app->student->identity->mobile_no
+                $sendOtp = $this->generateAndSendOtp(Yii::$app->student->identity->mobile_no);
            }
             
         }
