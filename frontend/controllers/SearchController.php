@@ -15,6 +15,8 @@ class SearchController extends AppController
 
     public function actionIndex()
     {
+        return $this->redirect(['hall-ticket']);
+        
         $model = new \frontend\models\HallTicketForm;
         if(!\Yii::$app->student->isGuest){
             $model->roll_number = \Yii::$app->student->identity->enrollment_no;
