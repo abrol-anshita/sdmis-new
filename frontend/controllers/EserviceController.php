@@ -22,7 +22,7 @@ class EserviceController extends AppController
 
     public function beforeAction($action)
     {
-        echo $action->id;die;
+
         $parentAction = parent::beforeAction($action);
         if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == 0 && !in_array($action->id, ['add-subject', 'duplicate-document', 'get-address', 'eservice-payment-receipt', 'update-details','other-details-change', 'photograph-change', 'update-dob', 'change-fees', 'change-study-center', 
             'get-study-center', 'change-subject', 'add-toc', 'duplicate-id-card', 'change-address'])) {
@@ -1654,7 +1654,7 @@ class EserviceController extends AppController
                  $sendOtp = $this->generateAndSendOtp($_POST['mobile']);
             }else{
                 $sendOtp = $this->generateAndSendOtp(Yii::$app->student->identity->mobile_no);
-           }
+            }
             
         }
         catch (\Exception $ex) {
