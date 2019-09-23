@@ -33,11 +33,13 @@ if(!empty($studentPhoto)){
     $params ['Photo'] = $studentPhoto;
 }
 $restrictedSubjects = [];
+$i = 0;
 if(!empty($student['subjects'])){
     foreach($student['subjects'] as $key => $subject){
-        $params['subject'.++$key] = $subject['name'];
+        $params['subject'.++$i] = $subject['name'];
         if(!empty($subject['restricted_category'])){
             $restrictedSubjects[] = ['name' => $subject['name'], 'restricted_category' => $subject['restricted_category']];
+            unset($student['subjects'][$key]);
         }
     }
 }
