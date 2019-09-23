@@ -47,68 +47,68 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
         ?>
         <div class="is__review-section has-margin-top-20">
             <?php if(isset($model->media->cdn_path) && !empty($model->media->cdn_path)): ?>
-            <div class="is__review-section--title">
-                <span class="text">DOCUMENTS
-                    <?php if ($model->status == StudentEservice::STATUS_APPROVED) {
-                       echo '<span class="green">(Approved)</span>'; 
-                    }?>
-                </span>
-            
-            </div>
+                <div class="is__review-section--title">
+                    <span class="text">DOCUMENTS
+                        <?php if ($model->status == StudentEservice::STATUS_APPROVED) {
+                           echo '<span class="green">(Approved)</span>'; 
+                        }?>
+                    </span>
+
+                </div>
                 <ul class="is__review-section__img-wrap">
                     <li class="danger">
-                        <figure  data-fancybox="gallery" href="<?= $model->media->cdn_path ?>">
-                            <img src="<?= $model->media->cdn_path ?>" alt="image">
+                        <figure  data-fancybox="gallery" href="<?= !empty($model->media->cdn_path) ? $model->media->cdn_path : '' ?>">
+                            <img src="<?= !empty($model->media->cdn_path) ? $model->media->cdn_path : ''?>" alt="image">
                             <figcaption>Supporting Document</figcaption>
                         </figure>
                     </li>
                     <?php if(isset($model->previousMedia->cdn_path) && !empty($model->previousMedia->cdn_path)): ?>
-                    <li class="danger">
-                        <figure  data-fancybox="gallery" href="<?= $model->previousMedia->cdn_path ?>">
-                            <img src="<?= $model->previousMedia->cdn_path ?>" alt="image">
-                             <figcaption>Document</figcaption>
-                        </figure>
-                    </li>
+                        <li class="danger">
+                            <figure  data-fancybox="gallery" href="<?= $model->previousMedia->cdn_path ?>">
+                                <img src="<?= $model->previousMedia->cdn_path ?>" alt="image">
+                                 <figcaption>Document</figcaption>
+                            </figure>
+                        </li>
                     <?php endif; ?>
-                     <?php if(isset($metaData->photo) && !empty($metaData->photo)): ?>
-                    <li class="danger">
-                        <figure  data-fancybox="gallery" href="<?= $writerPhoto['cdn_path'] ?>">
-                            <img src="<?= $writerPhoto['cdn_path'] ?>" alt="image">
-                             <figcaption>Writer Photo</figcaption>
-                        </figure>
-                    </li>
+                    <?php if(isset($metaData->photo) && !empty($metaData->photo)): ?>
+                        <li class="danger">
+                            <figure  data-fancybox="gallery" href="<?= $writerPhoto['cdn_path'] ?>">
+                                <img src="<?= $writerPhoto['cdn_path'] ?>" alt="image">
+                                 <figcaption>Writer Photo</figcaption>
+                            </figure>
+                        </li>
                     <?php endif; ?>
                     <?php if(isset($metaData->aadhar) && !empty($metaData->aadhar)): ?>
-                    <li class="danger">
-                        <figure  data-fancybox="gallery" href="<?= $writerAadhar['cdn_path'] ?>">
-                            <img src="<?= $writerAadhar['cdn_path'] ?>" alt="image">
-                             <figcaption>Writer Aadhar</figcaption>
-                        </figure>
-                    </li>
+                        <li class="danger">
+                            <figure  data-fancybox="gallery" href="<?= $writerAadhar['cdn_path'] ?>">
+                                <img src="<?= $writerAadhar['cdn_path'] ?>" alt="image">
+                                 <figcaption>Writer Aadhar</figcaption>
+                            </figure>
+                        </li>
                     <?php endif; ?>
-                     <?php if(isset($metaData->address_proof) && !empty($metaData->address_proof)): ?>
-                    <li class="danger">
-                        <figure  data-fancybox="gallery" href="<?= $addressProof['cdn_path'] ?>">
-                            <img src="<?= $addressProof['cdn_path'] ?>" alt="image">
-                             <figcaption>Address Proof</figcaption>
-                        </figure>
-                    </li>
+                    <?php if(isset($metaData->address_proof) && !empty($metaData->address_proof)): ?>
+                        <li class="danger">
+                            <figure  data-fancybox="gallery" href="<?= $addressProof['cdn_path'] ?>">
+                                <img src="<?= $addressProof['cdn_path'] ?>" alt="image">
+                                 <figcaption>Address Proof</figcaption>
+                            </figure>
+                        </li>
                     <?php endif; ?>
                     <?php if(isset($metaData->newspaper) && !empty($metaData->newspaper)): ?>
-                    <li class="danger">
-                        <figure  data-fancybox="gallery" href="<?= $newspaperProof['cdn_path'] ?>">
-                            <img src="<?= $newspaperProof['cdn_path'] ?>" alt="image">
-                             <figcaption>Newspaper Page</figcaption>
-                        </figure>
-                    </li>
+                        <li class="danger">
+                            <figure  data-fancybox="gallery" href="<?= $newspaperProof['cdn_path'] ?>">
+                                <img src="<?= $newspaperProof['cdn_path'] ?>" alt="image">
+                                 <figcaption>Newspaper Page</figcaption>
+                            </figure>
+                        </li>
                     <?php endif; ?>
                     <?php if(isset($metaData->photo_identity) && !empty($metaData->photo_identity)): ?>
-                    <li class="danger">
-                        <figure  data-fancybox="gallery" href="<?= $photoIdentityProof['cdn_path'] ?>">
-                            <img src="<?= $photoIdentityProof['cdn_path'] ?>" alt="image">
-                             <figcaption>Photo Identity Proof</figcaption>
-                        </figure>
-                    </li>
+                        <li class="danger">
+                            <figure  data-fancybox="gallery" href="<?= $photoIdentityProof['cdn_path'] ?>">
+                                <img src="<?= $photoIdentityProof['cdn_path'] ?>" alt="image">
+                                 <figcaption>Photo Identity Proof</figcaption>
+                            </figure>
+                        </li>
                     <?php endif; ?>
                 </ul>
             <?php endif; ?>
@@ -122,7 +122,9 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
             <?= $this->render('partials/_student-details', ['model' => $model]) ?>
             <?= $this->render('partials/_toc-details', ['model' => $model]) ?>
             <?= $this->render('partials/_writer-details', ['model' => $model]) ?>
-            <?= $this->render('partials/_fee-details', ['model' => $model]) ?>
+            <?php if(!empty($model->student_fees_id)): ?>
+                <?= $this->render('partials/_fee-details', ['model' => $model]) ?>
+            <?php endif; ?>
         </div>
         <div class="clearfix"></div>
         <div class="is__review-section has-margin-top-20">
