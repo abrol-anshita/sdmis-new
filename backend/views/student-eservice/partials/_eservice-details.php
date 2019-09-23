@@ -1,6 +1,5 @@
  <?php 
  use \common\models\Eservice;
- $studentFee = common\models\StudentFee::findById($model->student_fees_id);
  $deliveryTypeArr = \common\models\Eservice::getDeliveryType();
  ?>
 <div class="clearfix"></div>
