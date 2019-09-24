@@ -746,7 +746,12 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa fa-random',
                         'url' => Url::toRoute(['/study-center/shift-students']),
                         'name' => 'Shift Students'
-                    ]
+                    ],
+                    [
+                        'icon' => 'fa fa-users',
+                        'url' => Url::toRoute(['/study-center/create-user']),
+                        'name' => 'Create Users',
+                    ],
                 ]
             ],
             'eaccr' => [

@@ -1,0 +1,94 @@
+<?php
+
+use yii\helpers\Url;
+use yii\helpers\Html;
+use yii\helpers\ArrayHelper;
+use yii\bootstrap\ActiveForm;
+?>
+<?php
+$form = ActiveForm::begin([
+            'id' => 'studyCenterUserForm',
+            'options' => [
+                'class' => 'widget__wrapper-searchFilter',
+                'autocomplete' => 'off'
+            ],
+        ]);
+?>
+
+<div class="row">
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+                $form->field($model, 'regional_center_code', [
+                    'template' => "{label}\n{input}\n{error}",
+                ])
+                ->dropDownList(
+                        \common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'All']
+                )->label('Regional');
+        ?>
+    </div>
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+                $form->field($model, 'category', [
+                    'template' => "{label}\n{input}\n{error}",
+                ])
+                ->dropDownList(
+                        \common\models\StudyCenter::getStudyCenterCategories(), ['class' => 'chzn-select']
+                )->label('Category');
+        ?>
+    </div>
+    <div class="col-md-6 col-sm-12 col-xs-12">
+        <?=
+        $form->field($model, 'user_prefix')->textInput([
+            'autofocus' => false,
+            'maxlength' => true,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'User Prefix'
+        ]);
+        ?>
+    </div>
+
+    <div class="col-md-6 col-sm-12 col-xs-12">
+        <?=
+        $form->field($model, 'password_postfix')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Password Postfix'
+        ]);
+        ?>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12 col-xs-12">
+        <div class="form-group">
+            <div class="grouping equal-button grouping__leftAligned">
+                <?= Html::submitButton((!isset($model->id) || $model->id <= 0) ? 'Create' : 'Update', ['class' => 'button blue small', 'name' => 'button']) ?>
+                <a href="<?= Url::toRoute(['study-center/index']) ?>" class="button grey small">Cancel</a>
+                <?php if (Yii::$app->session->has('generatedUserList')): ?>
+                    <a href="<?= Url::toRoute(['study-center/generated-user-export']) ?>" class="button blue small">Export</a>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+</div>
+<?php if (isset($results) && !empty($results)): ?>
+    <div class="row">
+        <div class="col-md-12 col-xs-12">
+            <div class="alert <?= (count($results['errors']) > 0) ? 'alert-danger' : 'alert-success' ?> alert-dismissible fade in" role="alert">
+                <button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>
+                <?php if (count($results['errors']) > 0): ?> 
+                    <?php foreach ($results['errors'] as $key => $error): ?>
+                        <p><?= ++$key . ' ' . $error ?></p>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <p>User created successfully.</p>
+                <?php endif; ?>
+            </div>
+            <div style="width:100%">
+                <div style="width:25%;float: left;"><b style="font-weight:bold">Total Record : <?= $results['failedRecords'] + $results['successRecords'] ?></b></div>
+                <div  style="width:25%;float: left;"><b style="color:green;">Total Inserted Record : <?= $results['successRecords'] ?> </b></div>
+                <div  style="width:25%;float: left;"><b style="color:red;">Total Failed Record : <?= $results['failedRecords'] ?></b></div>
+            </div>
+        </div>
+    </div>
+<?php endif; ?>
+<?php ActiveForm::end(); ?>

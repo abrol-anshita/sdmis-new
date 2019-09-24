@@ -263,6 +263,10 @@ class StudyCenter extends BaseStudyCenter {
             $modelAQ->andWhere(self::tableName() . '.is_practical_centre = 1');
         }
         
+        if (isset($params['idNotInUserConnection'])) {
+            $modelAQ->andWhere(self::tableName() . '.id not in(select study_center_id from user_connection inner join user on user.id = user_connection.user_id where user.role_id = '.Role::ROLE_STUDYCENTER.')');
+        }
+        
 //         var_dump($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -845,4 +849,22 @@ class StudyCenter extends BaseStudyCenter {
 
         return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
     }
+    
+    /**
+     * get pending users
+     * @param type $params
+     * @return type
+     */
+    public static function getPendingUserStudyCenter($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [new \yii\db\Expression("id, code, name, email")],
+            'idNotInUserConnection' => true,
+            'isDeleted' => caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+
+        return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+    }
+
 }

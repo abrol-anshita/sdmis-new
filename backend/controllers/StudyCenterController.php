@@ -515,4 +515,126 @@ class StudyCenterController extends AdminController
                     'guid' => $guid
         ]);
     }
+    
+    /**
+     * generate pending users
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionCreateUser()
+    {
+        if (!Yii::$app->user->hasAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+
+        $model = new \backend\models\StudyCenterUser;
+
+        $params = $errors = $users = [];
+        $successRecords = $failedRecords = 0;
+        if (Yii::$app->request->isPost) {
+            $post = Yii::$app->request->post('StudyCenterUser');
+
+            if (!empty($post['regional_center_code'])) {
+                $params['regionalCenterCode'] = $post['regional_center_code'];
+            }
+
+            $studyCenters = StudyCenter::getPendingUserStudyCenter($params);
+            try {
+                foreach ($studyCenters as $key => $studyCenter) {
+
+                    $userConnectionExist = \common\models\UserConnection::findByStudyCenterId($studyCenter['id'], $params);
+                    if (!empty($userConnectionExist)) {
+                        continue;
+                    }
+
+                    $userModel = new \frontend\modules\admin\models\UserForm;
+                    $userModel->username = strtolower($post['user_prefix'] . $studyCenter['code']);
+                    $userModel->firstname = (!empty($studyCenter['name'])) ? $studyCenter['name'] : 'N/A';
+                    $userModel->lastname = 'N/A';
+                    $userModel->email = ($this->_validEmail($studyCenter['email'])) ? $studyCenter['email'] : 'ai' . strtolower($studyCenter['code']) . '@nios.ac.in';
+                    $userModel->status = \common\models\caching\ModelCache::IS_ACTIVE_YES;
+                    $userModel->password = strtolower($post['user_prefix']) . $studyCenter['id'] . $post['password_postfix'];
+                    $userModel->verifypassword = $userModel->password;
+                    $userModel->role_id = \common\models\Role::ROLE_STUDYCENTER;
+                    $userModel->study_center_id = $studyCenter['id'];
+
+                    if ($userModel->validate() && $userModel->save()) {
+                        $successRecords++;
+                        $users[] = [
+                            'username' => $userModel->username,
+                            'password' => $userModel->password
+                        ];
+                    }
+                    else {
+                        $errors[] = 'CODE--' . $studyCenter['code'] . '--' . \components\Helper::convertModelErrorsToString($userModel->getErrors());
+                        $failedRecords++;
+                    }
+                }
+
+            }
+            catch (Exception $ex) {
+                $errors[] = "Error raise during saving due to following reason : {$ex->getMessage()}.";
+                $failedRecords++;
+            }
+            
+            Yii::$app->session->set('generatedUserList', $users);
+            return $this->render('create-user', [
+                        'model' => $model,
+                        'results' => [
+                            'errors' => $errors,
+                            'failedRecords' => $failedRecords,
+                            'successRecords' => $successRecords
+                        ]
+            ]);
+        }
+
+        return $this->render('create-user', [
+                    'model' => $model
+        ]);
+    }
+    
+    /**
+     * check valid email
+     * @param type $email
+     * @return type
+     */
+    private function _validEmail($email)
+    {
+        return (!preg_match("/^([a-z0-9\+_\-]+)(\.[a-z0-9\+_\-]+)*@([a-z0-9\-]+\.)+[a-z]{2,6}$/ix", $email)) ? FALSE : TRUE;
+    }
+    
+    /**
+     * download generated user
+     * @throws \components\exceptions\AppException
+     */
+    public function actionGeneratedUserExport()
+    {
+
+        try {
+            $userList = Yii::$app->session->get('generatedUserList');
+            $filename = "generated_user_" . time() . '.csv';
+            $headerFields = ['Sr.No', 'Username', 'Password'];
+            $output = "";
+            for ($f = 0; $f < count($headerFields); $f++) {
+                $output .= '"' . $headerFields[$f] . '",';
+            }
+            $output .= "\r\n";
+
+            if (!empty($userList)) {
+                foreach ($userList as $key => $user) {
+                    $output .= '"' . ($key + 1) . '",';
+                    $output .= '"' . $user['username'] . '",';
+                    $output .= '"' . $user['password'] . '",';
+                    $output .= "\r\n";
+                }
+            }
+            $response = Yii::$app->getResponse();
+            $response->setDownloadHeaders($filename);
+            $response->content = $output;
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+
 }
