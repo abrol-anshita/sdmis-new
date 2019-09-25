@@ -61,9 +61,26 @@ class StudentEserviceSearch extends StudentEservice {
      *
      * @return ActiveDataProvider
      */
-    public function search($params) {
+    public function search($params, $options = [], $dataArr = false) {
         $query = StudentEservice::find();
+               
 
+        if($dataArr){
+            $query->select('eservice.title, student.academic_year_code, student.name, course.name as course_name, student.enrollment_no, '
+                    . 'student.reference_no, FROM_UNIXTIME(student_eservice.created_on), student_eservice.request_id, '
+                    . 'student_eservice.previous_details, student_eservice.updated_details, '
+                    . 'CASE WHEN(student_eservice.status = 1) THEN "Approved" '
+                    . 'WHEN(student_eservice.status = 2) THEN "Rejected" '
+                    .'WHEN(student_eservice.status = 3) THEN "Verified" '
+                    .'WHEN(student_eservice.status = 4) THEN "ReVerified" '
+                    .'WHEN(student_eservice.status = 5) THEN "Final Verified" '
+                    .'WHEN(student_eservice.status = 6) THEN "Forwarded to SSS" '
+                    .'WHEN(student_eservice.status = 7) THEN "Forwarded to Eval Verifier" '
+                    .'WHEN(student_eservice.status = 8) THEN "Forwarded to Eval Approver" '
+                    . 'ELSE "Pending"  END  as status '
+                    );
+        }
+        
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
@@ -80,6 +97,12 @@ class StudentEserviceSearch extends StudentEservice {
         $this->load($params);
        
         $query->innerJoin('student', 'student_eservice.student_id = student.id');
+        
+        if($dataArr){
+            $query->innerJoin('course', 'course.code = student.course_code');
+            $query->innerJoin('eservice', 'eservice.id = student_eservice.eservice_id');
+        }
+       
         
         if(!empty($this->from_date)){
             $fromDate = strtotime($this->from_date);
@@ -209,6 +232,9 @@ class StudentEserviceSearch extends StudentEservice {
 //            $query->andWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
 //        }
         
+        if($dataArr) {
+            return $query->asArray()->all();
+        }
       //print_r($query->createCommand()->getRawSql());exit;
         return $dataProvider;
     }

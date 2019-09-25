@@ -7,6 +7,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
 ]);
 $this->registerJs('StudentEserviceController.fromDatePicker();');
 $this->registerJs('StudentEserviceController.toDatePicker();');
+$this->registerJs('StudentEserviceController.exportReport();');
 $eserviceList = common\models\Eservice::getList([
                     'forceCache' => TRUE,
                     'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
@@ -185,9 +186,12 @@ if(Yii::$app->user->hasEvalVerifierRole()
             ])->label(FALSE);
             ?>
         </li>
-        <li></li>
+       
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
+        </li>
+         <li class="action-button">
+            <?= \yii\helpers\Html::submitButton('Export', ['class' => 'button blue small eservice_export']) ?>
         </li>
         <li class="action-button">
             <a href="<?= yii\helpers\Url::toRoute(['/'.Yii::$app->request->getPathInfo()]) ?>" class="button grey small has-margin-left-10">Reset</a>

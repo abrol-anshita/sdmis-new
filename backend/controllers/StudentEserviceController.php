@@ -992,5 +992,48 @@ class StudentEserviceController extends AdminController
                     'studentModel' => $studentModel
         ]);
     }
-
+   
+       /**
+    * Exports csv file
+    */
+    public function actionExportEservice()
+    {
+//        if (!Yii::$app->user->hasAdminRole()
+//                && !Yii::$app->user->hasSubAdminRole()) {
+//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+//        }
+        
+        ini_set('memory_limit', '-1');
+        set_time_limit(-1);
+        
+        $searchModel = new \common\models\search\StudentEserviceSearch();
+        $searchModel->regional_code = $this->regionalCode;
+        $exportData = $searchModel->search(\Yii::$app->request->queryParams, [], true);
+        $headerFields = ['S.No.','Eservice','Academic Year Code','Student Name','Course Code','Enrollment No', 'Reference No', 'Request Date', 'Request ID',
+           'Previous Details', 'Updated Details', 'Status'
+            ];
+       		
+		$delimiter = ",";
+		$filename = "student_eservices_" . time() . ".csv";
+		
+    
+		//create a file pointer
+		$fileObj = fopen('php://memory', 'w');
+		fputcsv($fileObj, $headerFields, $delimiter);
+        
+        $i = 1;
+        foreach($exportData as $data) {
+			array_unshift($data, $i);
+			fputcsv($fileObj, $data, $delimiter);
+            $i++;
+        }
+		
+		fseek($fileObj, 0);
+		header('Content-Type: text/csv');
+		header('Content-Disposition: attachment; filename="' . $filename . '";');
+		
+		//output all remaining data on a file pointer
+		fpassthru($fileObj);
+		exit();
+    }
 }
