@@ -1181,8 +1181,15 @@ class StudentFee extends BaseStudentFee
             $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['total_unit_fee'] = 50;
             $total_fee += $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['unit_fee'];
         }
+        $accountHead = (int)substr($params['accountSubHead'], 0, 2);
+        $accountSubHead = (int)$params['accountSubHead'];
+        if(empty($accountSubHead) || empty($accountHead)){
+            throw new \components\exceptions\AppException('Account head/Sub head can not be empty !!');
+        }
         $model = self::find()->where(['student_id' => $studentModel->id,
                     'module' => self::MODULE_RECHECK_FEE,
+                    'account_head' => $accountHead,
+                    'account_sub_head' => $accountSubHead,
                 ])->one();
         if (!empty($model) && $model->status == self::STATUS_PAID) {
             throw new \components\exceptions\AppException('You have already paid fees !!');
@@ -1195,8 +1202,8 @@ class StudentFee extends BaseStudentFee
         }
         $model->total_fee = $total_fee;
         $model->academic_year_code = AcademicYear::getActiveAcademicYearCode($streamCode);
-        $model->account_head = (int)substr($params['accountSubHead'], 0, 2);
-        $model->account_sub_head = (int)$params['accountSubHead'];
+        $model->account_head = $accountHead;
+        $model->account_sub_head = $accountSubHead;
         if ($model->save()) {
             $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
