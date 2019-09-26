@@ -1088,4 +1088,36 @@ class StudentEservice extends BaseStudentEservice
         $studentModel->study_center_id = $model->updated_details;
         $studentModel->save();
     }
+    
+    public static function getExamCenterName($examCenterId, $params = [])
+    {
+        $curl = curl_init();
+        curl_setopt_array($curl, array(
+          CURLOPT_URL => 'https://examsapi.nios.ac.in/v1/exam-center/get-name',
+          CURLOPT_RETURNTRANSFER => true,
+          CURLOPT_SSL_VERIFYHOST => false,
+          CURLOPT_SSL_VERIFYPEER => false,
+          CURLOPT_ENCODING => "",
+          CURLOPT_MAXREDIRS => 10,
+          CURLOPT_TIMEOUT => 30,
+          CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+          CURLOPT_CUSTOMREQUEST => "POST",
+          CURLOPT_POSTFIELDS => "exam_center_id={$examCenterId}",
+        ));
+
+        $response = curl_exec($curl);
+        $err = curl_error($curl);
+
+        curl_close($curl);
+
+        if ($err) {
+          echo "cURL Error #:" . $err;
+        } else {
+            if(!empty($response)){
+                $response = \yii\helpers\Json::decode($response);
+                return $response['data'];
+            }
+            return 'Center Not found';
+        }
+    }
 }
