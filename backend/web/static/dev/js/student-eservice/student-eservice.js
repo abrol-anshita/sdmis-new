@@ -303,6 +303,14 @@ var StudentEserviceController = (function ($) {
             });
         },
         
+         exportReport: function(){
+            $('.eservice_export').click(function (e) {
+               e.preventDefault();
+               var querystring = window.location.search;
+               window.location =  '/student-eservice/export-eservice' + querystring;
+            });
+        },
+        
 //        forwardEvalVerifier: function () {
 //            $('.forwardEvalVerifier').on('click', function (e) {
 //                e.preventDefault();
@@ -432,6 +440,7 @@ StudentEserviceController.CreateUpdate = (function ($) {
     var attachEvents = function () {
         StudentEserviceController.fromDatePicker();
         StudentEserviceController.toDatePicker();
+        StudentEserviceController.exportReport();
 
     };
     return {
