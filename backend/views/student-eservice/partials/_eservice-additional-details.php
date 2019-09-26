@@ -106,6 +106,7 @@
                         elseif ($model->eservice_id == \common\models\Eservice::CHANGE_EXAM_CENTER) :
                             $examCenter = \common\models\StudentEservice::getExamCenterName($model->previous_details); ?>
                             <p>Name: <?= $examCenter['name']; ?></p>
+                            <p>Code: <?= !empty($examCenter['codes']) ? implode(' / ', $examCenter['codes']) : ''; ?></p>
                             <p>Address: <?= $examCenter['address1'].', '; ?><?= $examCenter['address2'].', '; ?><?= $examCenter['districtName'].', '; ?> <?= $examCenter['stateName'].', '; ?><?= $examCenter['pincode']; ?></p>
                         <?php
                         else:
@@ -133,6 +134,7 @@
                         elseif ($model->eservice_id == \common\models\Eservice::CHANGE_EXAM_CENTER) :
                         $examCenter = \common\models\StudentEservice::getExamCenterName($model->updated_details); ?>
                             <p>Name: <?= $examCenter['name']; ?></p>
+                            <p>Code: <?= !empty($examCenter['codes']) ? implode(' / ', $examCenter['codes']) : ''; ?></p>
                             <p>Address: <?= $examCenter['address1'].', '; ?><?= $examCenter['address2'].', '; ?><?= $examCenter['districtName'].', '; ?> <?= $examCenter['stateName'].', '; ?><?= $examCenter['pincode']; ?></p>
                         <?php
                         else :
