@@ -1164,6 +1164,13 @@ class RegistrationForm extends \yii\base\Model
             $student->is_ftl = 1;
             $password = Yii::$app->security->generateRandomString(8);
             $student->setPassword($password);
+            $student->master_name = \components\Helper::convertParamsToString([
+                'name' => strtolower($this->name),
+                'motherName' => strtolower($this->mother_name),
+                'fatherName' => strtolower($this->father_name),
+                'dob' => date('Y-m-d', strtotime($this->date_of_birth)),
+                'gender' => strtolower($this->gender),
+            ]);
         }
         $result = $student->save();
         if ($result && Yii::$app->student->isGuest) {
