@@ -1,13 +1,13 @@
-var StudentEserviceController = (function ($) {
+var StudentEserviceController = (function($) {
     return {
-        rejectEservice: function () {
-            $('.rejectEservice').on('click', function (e) {
+        rejectEservice: function() {
+            $('.rejectEservice').on('click', function(e) {
                 e.preventDefault();
                 var elem = $(this);
                 var url = 'student-eservice';
-                var guid = $(this).data("guid") ;
+                var guid = $(this).data("guid");
                 if (typeof guid === 'undefined' || guid === '') {
-                   var guid = $(elem).closest('ul').data('guid');
+                    var guid = $(elem).closest('ul').data('guid');
                 }
                 if (typeof guid === 'undefined' || guid === '') {
                     return;
@@ -19,7 +19,7 @@ var StudentEserviceController = (function ($) {
 
                 var init = 0;
                 $('.comments').val('Student E-Service rejected');
-                $('.confirmMessage').off().on('click', function () {
+                $('.confirmMessage').off().on('click', function() {
                     var message = $('.comments').val();
                     if (message === "undefined" || message === "") {
                         $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
@@ -34,32 +34,32 @@ var StudentEserviceController = (function ($) {
                         url: baseHttpPath + '/' + url + '/reject-eservice',
                         dataType: 'json',
                         data: {requestGuid: guid, reason: message, _csrf: yii.getCsrfToken()},
-                        success: function (data, textStatus, jqXHR) {
+                        success: function(data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;
                             }
                         },
-                        error: function (jqXHR, textStatus, errorThrown) {
+                        error: function(jqXHR, textStatus, errorThrown) {
                             $().General_ShowErrorMessage({message: jqXHR.responseText});
                         },
-                        beforeSend: function (jqXHR, settings) {
+                        beforeSend: function(jqXHR, settings) {
                             $().showScreenLoader();
                         },
-                        complete: function (jqXHR, textStatus) {
+                        complete: function(jqXHR, textStatus) {
                             $().hideScreenLoader();
                         }
                     });
                 });
             });
         },
-        confirmEservice: function () {
-            $('.confirmEservice').on('click', function (e) {
+        confirmEservice: function() {
+            $('.confirmEservice').on('click', function(e) {
                 e.preventDefault();
                 var elem = $(this);
                 var url = 'student-eservice';
-                var guid = $(this).data("guid") ;
+                var guid = $(this).data("guid");
                 if (typeof guid === 'undefined' || guid === '') {
-                   var guid = $(elem).closest('ul').data('guid');
+                    var guid = $(elem).closest('ul').data('guid');
                 }
                 if (typeof guid === 'undefined' || guid === '') {
                     return;
@@ -70,7 +70,7 @@ var StudentEserviceController = (function ($) {
 
                 var init = 0;
                 $('.comments').val('Student E-Service approved');
-                $('.confirmMessage').off().on('click', function () {
+                $('.confirmMessage').off().on('click', function() {
                     var message = $('.comments').val();
                     if (message === "undefined" || message === "") {
                         $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
@@ -85,26 +85,26 @@ var StudentEserviceController = (function ($) {
                         url: baseHttpPath + '/' + url + '/approve-eservice',
                         dataType: 'json',
                         data: {requestGuid: guid, comments: message, _csrf: yii.getCsrfToken()},
-                        success: function (data, textStatus, jqXHR) {
+                        success: function(data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;
                             }
                         },
-                        error: function (jqXHR, textStatus, errorThrown) {
+                        error: function(jqXHR, textStatus, errorThrown) {
                             $().General_ShowErrorMessage({message: jqXHR.responseText});
                         },
-                        beforeSend: function (jqXHR, settings) {
+                        beforeSend: function(jqXHR, settings) {
                             $().showScreenLoader();
                         },
-                        complete: function (jqXHR, textStatus) {
+                        complete: function(jqXHR, textStatus) {
                             $().hideScreenLoader();
                         }
                     });
                 });
             });
         },
-        verifyEservice: function () {
-            $('.verifyEservice').on('click', function (e) {
+        verifyEservice: function() {
+            $('.verifyEservice').on('click', function(e) {
                 e.preventDefault();
                 var elem = $(this);
                 var url = 'student-eservice';
@@ -119,7 +119,7 @@ var StudentEserviceController = (function ($) {
 
                 var init = 0;
                 $('.comments').val('Student E-Service verified');
-                $('.confirmMessage').off().on('click', function () {
+                $('.confirmMessage').off().on('click', function() {
                     var message = $('.comments').val();
                     if (message === "undefined" || message === "") {
                         $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
@@ -134,27 +134,26 @@ var StudentEserviceController = (function ($) {
                         url: baseHttpPath + '/' + url + '/verify-eservice',
                         dataType: 'json',
                         data: {requestGuid: guid, comments: message, _csrf: yii.getCsrfToken()},
-                        success: function (data, textStatus, jqXHR) {
+                        success: function(data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;
                             }
                         },
-                        error: function (jqXHR, textStatus, errorThrown) {
+                        error: function(jqXHR, textStatus, errorThrown) {
                             $().General_ShowErrorMessage({message: jqXHR.responseText});
                         },
-                        beforeSend: function (jqXHR, settings) {
+                        beforeSend: function(jqXHR, settings) {
                             $().showScreenLoader();
                         },
-                        complete: function (jqXHR, textStatus) {
+                        complete: function(jqXHR, textStatus) {
                             $().hideScreenLoader();
                         }
                     });
                 });
             });
         },
-        
-        reverifyEservice: function () {
-            $('.reverifyEservice').on('click', function (e) {
+        reverifyEservice: function() {
+            $('.reverifyEservice').on('click', function(e) {
                 e.preventDefault();
                 var elem = $(this);
                 var url = 'student-eservice';
@@ -169,7 +168,7 @@ var StudentEserviceController = (function ($) {
 
                 var init = 0;
                 $('.comments').val('Student E-Service reverified');
-                $('.confirmMessage').off().on('click', function () {
+                $('.confirmMessage').off().on('click', function() {
                     var message = $('.comments').val();
                     if (message === "undefined" || message === "") {
                         $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
@@ -184,27 +183,26 @@ var StudentEserviceController = (function ($) {
                         url: baseHttpPath + '/' + url + '/re-verify-eservice',
                         dataType: 'json',
                         data: {requestGuid: guid, comments: message, _csrf: yii.getCsrfToken()},
-                        success: function (data, textStatus, jqXHR) {
+                        success: function(data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;
                             }
                         },
-                        error: function (jqXHR, textStatus, errorThrown) {
+                        error: function(jqXHR, textStatus, errorThrown) {
                             $().General_ShowErrorMessage({message: jqXHR.responseText});
                         },
-                        beforeSend: function (jqXHR, settings) {
+                        beforeSend: function(jqXHR, settings) {
                             $().showScreenLoader();
                         },
-                        complete: function (jqXHR, textStatus) {
+                        complete: function(jqXHR, textStatus) {
                             $().hideScreenLoader();
                         }
                     });
                 });
             });
         },
-        
-        finalVerifyEservice: function () {
-            $('.finalVerifyEservice').on('click', function (e) {
+        finalVerifyEservice: function() {
+            $('.finalVerifyEservice').on('click', function(e) {
                 e.preventDefault();
                 var elem = $(this);
                 var url = 'student-eservice';
@@ -219,7 +217,7 @@ var StudentEserviceController = (function ($) {
 
                 var init = 0;
                 $('.comments').val('Student E-Service finally verified');
-                $('.confirmMessage').off().on('click', function () {
+                $('.confirmMessage').off().on('click', function() {
                     var message = $('.comments').val();
                     if (message === "undefined" || message === "") {
                         $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
@@ -234,27 +232,26 @@ var StudentEserviceController = (function ($) {
                         url: baseHttpPath + '/' + url + '/final-verify-eservice',
                         dataType: 'json',
                         data: {requestGuid: guid, comments: message, _csrf: yii.getCsrfToken()},
-                        success: function (data, textStatus, jqXHR) {
+                        success: function(data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;
                             }
                         },
-                        error: function (jqXHR, textStatus, errorThrown) {
+                        error: function(jqXHR, textStatus, errorThrown) {
                             $().General_ShowErrorMessage({message: jqXHR.responseText});
                         },
-                        beforeSend: function (jqXHR, settings) {
+                        beforeSend: function(jqXHR, settings) {
                             $().showScreenLoader();
                         },
-                        complete: function (jqXHR, textStatus) {
+                        complete: function(jqXHR, textStatus) {
                             $().hideScreenLoader();
                         }
                     });
                 });
             });
         },
-        
-        forwardEservice: function () {
-            $('.forwardEservice').on('click', function (e) {
+        forwardEservice: function() {
+            $('.forwardEservice').on('click', function(e) {
                 e.preventDefault();
                 var elem = $(this);
                 var url = 'student-eservice';
@@ -269,7 +266,7 @@ var StudentEserviceController = (function ($) {
 
                 var init = 0;
                 $('.comments').val('Student E-Service forwarded');
-                $('.confirmMessage').off().on('click', function () {
+                $('.confirmMessage').off().on('click', function() {
                     var message = $('.comments').val();
                     if (message === "undefined" || message === "") {
                         $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
@@ -284,33 +281,31 @@ var StudentEserviceController = (function ($) {
                         url: baseHttpPath + '/' + url + '/forward-eservice',
                         dataType: 'json',
                         data: {requestGuid: guid, comments: message, _csrf: yii.getCsrfToken()},
-                        success: function (data, textStatus, jqXHR) {
+                        success: function(data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;
                             }
                         },
-                        error: function (jqXHR, textStatus, errorThrown) {
+                        error: function(jqXHR, textStatus, errorThrown) {
                             $().General_ShowErrorMessage({message: jqXHR.responseText});
                         },
-                        beforeSend: function (jqXHR, settings) {
+                        beforeSend: function(jqXHR, settings) {
                             $().showScreenLoader();
                         },
-                        complete: function (jqXHR, textStatus) {
+                        complete: function(jqXHR, textStatus) {
                             $().hideScreenLoader();
                         }
                     });
                 });
             });
         },
-        
-         exportReport: function(){
-            $('.eservice_export').click(function (e) {
-               e.preventDefault();
-               var querystring = window.location.search;
-               window.location =  '/student-eservice/export-eservice' + querystring;
+        exportReport: function() {
+            $('.eservice_export').click(function(e) {
+                e.preventDefault();
+                var querystring = window.location.search;
+                window.location = '/student-eservice/export-eservice' + querystring;
             });
         },
-        
 //        forwardEvalVerifier: function () {
 //            $('.forwardEvalVerifier').on('click', function (e) {
 //                e.preventDefault();
@@ -410,41 +405,165 @@ var StudentEserviceController = (function ($) {
 //                });
 //            });
 //        },
-        
-        fromDatePicker: function () {
+
+        bulkApprove: function(students, isMakerRole) {
+            $('.triggerAction').on('click', function(e) {
+                e.preventDefault();
+                var elem = $(this);
+                var students = [];
+                $('.checkboxMessages:checked').each(function() {
+                    students.push(this.value);
+                });
+
+//            var oldStudyCenter = $("#studycentershiftsearch-study_center_id").val();
+//            if (oldStudyCenter === "undefined" || oldStudyCenter === "") {
+//                $().General_ShowErrorMessage({message: "Oops! No study Center selected"});
+//                return;
+//            }
+                if (students.length <= 0) {
+                    $().General_ShowErrorMessage({message: "Oops! no students selected for perform this action."});
+                    return;
+                }
+
+                var role = $('.selectAction').data('role');
+                var isMaker = (role === 'maker') ? 1 : 0;
+
+                var selected = $('.selectAction :selected').val();
+                if (selected === 'approve') {
+                    bootbox.confirm({
+                        title: "Confirm",
+                        message: 'Do you really want to approve the eservice of selected students?',
+                        className: "modal__wrapper",
+                        buttons: {
+                            confirm: {
+                                label: 'Yes',
+                                className: 'button blue small'
+                            },
+                            cancel: {
+                                label: 'Cancel',
+                                className: 'button grey small'
+                            }
+                        },
+                        callback: function(result) {
+                            if (result == true) {
+                                var url = baseHttpPath + '/student-eservice/bulk-approve';
+//                        if(isMakerRole) {
+//                            url = baseHttpPath + '/ondemand/maker/bulk-confirm-admission'
+//                        }
+
+                                $.ajax({
+                                    type: 'POST',
+                                    url: url,
+                                    dataType: 'json',
+                                    data: {students: students, _csrf: yii.getCsrfToken()},
+                                    success: function(data, textStatus, jqXHR) {
+                                        if (data.success == "1") {
+                                            if (data.failedMessages.length <= 0) {
+                                                $.fn.General_ShowErrorMessage({
+                                                    title: 'Message',
+                                                    message: 'Student(s) Approved successfully.',
+                                                    eventCallback: function() {
+                                                        window.location = window.location;
+                                                    }
+                                                });
+                                            } else {
+                                                var messages = 'Some Student(s) cant be approved , so suspended </br>Their approval raise error below. </br>';
+                                                for (var i in data.failedMessages) {
+                                                    messages += data.failedMessages[i] + '</br>';
+                                                }
+                                                $.fn.General_ShowErrorMessage({
+                                                    title: 'Alert',
+                                                    message: messages,
+                                                    eventCallback: function() {
+                                                        window.location = window.location;
+                                                    }
+                                                });
+                                            }
+                                        }
+                                    },
+                                    error: function(jqXHR, textStatus, errorThrown) {
+                                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                    },
+                                    beforeSend: function(jqXHR, settings) {
+                                        $().showScreenLoader();
+                                    },
+                                    complete: function(jqXHR, textStatus) {
+                                        $().hideScreenLoader();
+                                    }
+                                });
+                            }
+                        }
+                    });
+                    return;
+                }
+
+            });
+
+
+        },
+        fromDatePicker: function() {
             $(".from__date").datepicker({
                 format: 'dd-mm-yyyy',
                 autoclose: true
-            }).on('changeDate', function (selected) {
+            }).on('changeDate', function(selected) {
                 var startDate = new Date(selected.date.valueOf());
                 $('.to__date').datepicker('setStartDate', startDate);
-            }).on('clearDate', function (selected) {
+            }).on('clearDate', function(selected) {
                 $('.to__date').datepicker('setStartDate', null);
             });
         },
-        toDatePicker: function () {
+        toDatePicker: function() {
             $(".to__date").datepicker({
                 format: 'dd-mm-yyyy',
                 autoclose: true
-            }).on('changeDate', function (selected) {
+            }).on('changeDate', function(selected) {
                 var endDate = new Date(selected.date.valueOf());
                 $('.from__date').datepicker('setEndDate', endDate);
-            }).on('clearDate', function (selected) {
+            }).on('clearDate', function(selected) {
                 $('.from__date').datepicker('setEndDate', null);
             });
         }
     };
 }(jQuery));
 
-StudentEserviceController.CreateUpdate = (function ($) {
-    var attachEvents = function () {
-        StudentEserviceController.fromDatePicker();
-        StudentEserviceController.toDatePicker();
+StudentEserviceController.CreateUpdate = (function($) {
+    var attachEvents = function() {
+        //StudentEserviceController.fromDatePicker();
+        //StudentEserviceController.toDatePicker();
         StudentEserviceController.exportReport();
+
+        $('.triggerAction').on('click', function(e) {
+            e.preventDefault();
+            var elem = $(this);
+            var students = [];
+            $('.checkboxMessages:checked').each(function() {
+                students.push(this.value);
+            });
+
+//            var oldStudyCenter = $("#studycentershiftsearch-study_center_id").val();
+//            if (oldStudyCenter === "undefined" || oldStudyCenter === "") {
+//                $().General_ShowErrorMessage({message: "Oops! No study Center selected"});
+//                return;
+//            }
+            if (students.length <= 0) {
+                $().General_ShowErrorMessage({message: "Oops! no students selected for perform this action."});
+                return;
+            }
+
+            var role = $('.selectAction').data('role');
+            var isMaker = (role === 'maker') ? 1 : 0;
+
+            var selected = $('.selectAction :selected').val();
+            if (selected === 'approve') {
+                StudentEserviceController.bulkApprove(students, isMaker);
+                return;
+            }
+
+        });
 
     };
     return {
-        init: function () {
+        init: function() {
             attachEvents();
         }
     };

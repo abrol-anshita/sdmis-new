@@ -101,18 +101,13 @@ class StudentEserviceController extends AdminController
         if (empty($postParams['reason'])) {
             throw new \components\exceptions\AppException("Eservice reject request reason can not be empty.");
         }
-        
-        if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasOnDemandMakerRole() 
-                && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole()
-                && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandCheckerRole() 
-                && !Yii::$app->user->hasStudentEserviceMakerRole() 
-                && !Yii::$app->user->hasStudentEserviceVerifierRole()  && !Yii::$app->user->hasStudentEserviceApproverRole()
-                && !Yii::$app->user->hasAsstSSSRole() &&  !Yii::$app->user->hasSOSSSRole()) {
+
+        if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandCheckerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceVerifierRole() && !Yii::$app->user->hasStudentEserviceApproverRole() && !Yii::$app->user->hasAsstSSSRole() && !Yii::$app->user->hasSOSSSRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 
         $model = $this->findByModel($postParams['requestGuid']);
-       // $this->__validateAccess($model);
+        // $this->__validateAccess($model);
         if ($model->status == StudentEservice::STATUS_REJECTED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
         }
@@ -120,7 +115,7 @@ class StudentEserviceController extends AdminController
         if ($model->status == StudentEservice::STATUS_APPROVED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not reject this request.');
         }
-        
+
         $transaction = \Yii::$app->db->beginTransaction();
 
         try {
@@ -164,20 +159,20 @@ class StudentEserviceController extends AdminController
             ]);
             $this->_deallocateStudyCenter($model, $studentModel);
         }
-        
+
         if ($model->eservice_id == \common\models\Eservice::CHANGE_SUBJECT) {
             $studentId = $model->student_id;
             $studentModel = \common\models\Student::findById($studentId, [
                         'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
             $params = [
-            'resultCount' => ModelCache::RETURN_ONE,
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-            'subjectCode' => $model->previous_details
+                'resultCount' => ModelCache::RETURN_ONE,
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                'subjectCode' => $model->previous_details
             ];
             $studentSubject = \common\models\StudentSubject::findByStudentId($studentId, $params);
-            if(!empty($studentSubject)){
-                $studentSubject->result = isset($model->comments)? $model->comments: 0;
+            if (!empty($studentSubject)) {
+                $studentSubject->result = isset($model->comments) ? $model->comments : 0;
                 $studentSubject->modified_by = Yii::$app->user->id;
                 $studentSubject->save();
             }
@@ -191,11 +186,9 @@ class StudentEserviceController extends AdminController
             throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
         }
 
-        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() 
-                && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasStudentEserviceMakerRole()
-                && !Yii::$app->user->hasStudentEserviceApproverRole() 
-               // && !Yii::$app->user->hasEvalApproverRole()
-                ) {
+        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceApproverRole()
+        // && !Yii::$app->user->hasEvalApproverRole()
+        ) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 
@@ -207,7 +200,7 @@ class StudentEserviceController extends AdminController
         if ($model->status == StudentEservice::STATUS_APPROVED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not reject this request.');
         }
-        
+
         $transaction = \Yii::$app->db->beginTransaction();
         try {
 
@@ -230,7 +223,7 @@ class StudentEserviceController extends AdminController
                     'application_type' => StudentActivity::APPLICATION_TYPE_ESERVICE,
                     'user_by' => Yii::$app->user->id
                 ]);
-                
+
                 $this->_postApprovalAction($model);
             }
             $transaction->commit();
@@ -251,13 +244,9 @@ class StudentEserviceController extends AdminController
             throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
         }
         $requestGuid = $postParams['requestGuid'];
-        
+
         $status = StudentEservice::STATUS_VERIFIED;
-        if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasOnDemandMakerRole()
-                && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole()
-                && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandCheckerRole()
-                && !Yii::$app->user->hasStudentEserviceMakerRole() 
-                && !Yii::$app->user->hasStudentEserviceVerifierRole() && !Yii::$app->user->hasStudentEserviceApproverRole()) {
+        if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandCheckerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceVerifierRole() && !Yii::$app->user->hasStudentEserviceApproverRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 
@@ -274,24 +263,22 @@ class StudentEserviceController extends AdminController
         if ($model->status == StudentEservice::STATUS_VERIFIED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already verified. so you can not verify this request.');
         }
-        
-        if($model->eservice_id = \common\models\Eservice::CHANGE_SUBJECT  
-                && isset($model->comments)
-                && !in_array($model->comments, array(\common\models\StudentSubject::IS_ELIGIBLE_FOR_CHANGE, \common\models\StudentSubject::IS_FAILED))){
+
+        if ($model->eservice_id = \common\models\Eservice::CHANGE_SUBJECT && isset($model->comments) && !in_array($model->comments, array(\common\models\StudentSubject::IS_ELIGIBLE_FOR_CHANGE, \common\models\StudentSubject::IS_FAILED))) {
             throw new \components\exceptions\AppException('Oops! Not Elegible for change');
         }
-        
+
         $comments = $postParams['comments'];
         $this->_changeStatus($model, $status, $comments);
 
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
-    
-    
-    private function _changeStatus($model, $status, $comments){
+
+    private function _changeStatus($model, $status, $comments)
+    {
         $transaction = \Yii::$app->db->beginTransaction();
         try {
-            
+
             $studentId = $model->student_id;
             $studentModel = \common\models\Student::findById($studentId, [
                         'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
@@ -305,16 +292,19 @@ class StudentEserviceController extends AdminController
             $params['validationType'] = $eserviceModel['validation_type'];
             $params['eserviceId'] = $model->eservice_id;
             \common\models\Eservice::checkValidation($params, $studentId);
-            
+
             $model->status = $status;
             if ($model->save(TRUE, ['status'])) {
-                if($status == StudentEservice::STATUS_VERIFIED){
+                if ($status == StudentEservice::STATUS_VERIFIED) {
                     $type = \common\models\Notification::TYPE_VERIFIED_ESERVICE;
-                }elseif($status == StudentEservice::STATUS_REVERIFIED){
+                }
+                elseif ($status == StudentEservice::STATUS_REVERIFIED) {
                     $type = \common\models\Notification::TYPE_REVERIFIED_ESERVICE;
-                }elseif($status == StudentEservice::STATUS_FINALVERIFIED){
+                }
+                elseif ($status == StudentEservice::STATUS_FINALVERIFIED) {
                     $type = \common\models\Notification::TYPE_FINALVERIFIED_ESERVICE;
-                }elseif($status == StudentEservice::STATUS_FORWARDED){
+                }
+                elseif ($status == StudentEservice::STATUS_FORWARDED) {
                     $type = \common\models\Notification::TYPE_FORWARDED_ESERVICE;
                 }
 //                elseif($status == StudentEservice::STATUS_FORWARDED_EVAL_VERIFIER){
@@ -325,7 +315,7 @@ class StudentEserviceController extends AdminController
                 $data = [
                     'student_id' => $model->student_id,
                     'student_eservice_id' => $model->id,
-                    'message' =>  $comments ,
+                    'message' => $comments,
                     'type' => $type,
                     'user_created_by' => Yii::$app->user->id
                 ];
@@ -346,8 +336,8 @@ class StudentEserviceController extends AdminController
             $transaction->rollBack();
             throw new \components\exceptions\AppException($ex->getMessage());
         }
-
     }
+
     public function actionReVerifyEservice()
     {
         $postParams = Yii::$app->request->post();
@@ -358,8 +348,7 @@ class StudentEserviceController extends AdminController
         $status = StudentEservice::STATUS_REVERIFIED;
         $comments = $postParams['comments'];
         if (
-            !Yii::$app->user->hasAsstSSSRole() && !Yii::$app->user->hasStudentEserviceApproverRole() 
-                && !Yii::$app->user->hasAdminRole()) {
+                !Yii::$app->user->hasAsstSSSRole() && !Yii::$app->user->hasStudentEserviceApproverRole() && !Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 
@@ -376,14 +365,12 @@ class StudentEserviceController extends AdminController
         if ($model->status == StudentEservice::STATUS_REVERIFIED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already verified. so you can not verify this request.');
         }
-        
+
         if ($model->status == StudentEservice::STATUS_FINALVERIFIED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already verified. so you can not verify this request.');
         }
-        
-        if($model->eservice_id = \common\models\Eservice::CHANGE_SUBJECT  
-                && isset($model->comments)
-                && !in_array($model->comments, array(\common\models\StudentSubject::IS_ELIGIBLE_FOR_CHANGE, \common\models\StudentSubject::IS_FAILED))){
+
+        if ($model->eservice_id = \common\models\Eservice::CHANGE_SUBJECT && isset($model->comments) && !in_array($model->comments, array(\common\models\StudentSubject::IS_ELIGIBLE_FOR_CHANGE, \common\models\StudentSubject::IS_FAILED))) {
             throw new \components\exceptions\AppException('Oops! Not Elegible for change');
         }
         $this->_changeStatus($model, $status, $comments);
@@ -399,10 +386,9 @@ class StudentEserviceController extends AdminController
         }
         $status = StudentEservice::STATUS_FINALVERIFIED;
         $comments = $postParams['comments'];
-        
+
         if (
-            !Yii::$app->user->hasSOSSSRole() && !Yii::$app->user->hasStudentEserviceApproverRole() 
-                && !Yii::$app->user->hasAdminRole()) {
+                !Yii::$app->user->hasSOSSSRole() && !Yii::$app->user->hasStudentEserviceApproverRole() && !Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 
@@ -419,18 +405,15 @@ class StudentEserviceController extends AdminController
         if ($model->status == StudentEservice::STATUS_FINALVERIFIED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already verified. so you can not verify this request.');
         }
-        
-        if($model->eservice_id = \common\models\Eservice::CHANGE_SUBJECT  
-                && isset($model->comments)
-                && !in_array($model->comments, array(\common\models\StudentSubject::IS_ELIGIBLE_FOR_CHANGE, \common\models\StudentSubject::IS_FAILED))){
+
+        if ($model->eservice_id = \common\models\Eservice::CHANGE_SUBJECT && isset($model->comments) && !in_array($model->comments, array(\common\models\StudentSubject::IS_ELIGIBLE_FOR_CHANGE, \common\models\StudentSubject::IS_FAILED))) {
             throw new \components\exceptions\AppException('Oops! Not Elegible for change');
         }
-        
+
         $this->_changeStatus($model, $status, $comments);
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
-    
-    
+
     public function actionForwardEservice()
     {
         $postParams = Yii::$app->request->post();
@@ -440,10 +423,9 @@ class StudentEserviceController extends AdminController
         }
         $status = StudentEservice::STATUS_FORWARDED;
         $comments = $postParams['comments'];
-        
+
         if (
-            !Yii::$app->user->hasJDSSSRole() && !Yii::$app->user->hasStudentEserviceApproverRole() 
-                && !Yii::$app->user->hasAdminRole()) {
+                !Yii::$app->user->hasJDSSSRole() && !Yii::$app->user->hasStudentEserviceApproverRole() && !Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 
@@ -456,17 +438,15 @@ class StudentEserviceController extends AdminController
         if ($model->status == StudentEservice::STATUS_APPROVED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not verify this request.');
         }
-        
-        if($model->eservice_id = \common\models\Eservice::CHANGE_SUBJECT  
-                && isset($model->comments)
-                && !in_array($model->comments, array(\common\models\StudentSubject::IS_ELIGIBLE_FOR_CHANGE, \common\models\StudentSubject::IS_FAILED))){
+
+        if ($model->eservice_id = \common\models\Eservice::CHANGE_SUBJECT && isset($model->comments) && !in_array($model->comments, array(\common\models\StudentSubject::IS_ELIGIBLE_FOR_CHANGE, \common\models\StudentSubject::IS_FAILED))) {
             throw new \components\exceptions\AppException('Oops! Not Elegible for change');
         }
-        
+
         $this->_changeStatus($model, $status, $comments);
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
-    
+
 //    public function actionForwardToEvalVerifier()
 //    {
 //        $postParams = Yii::$app->request->post();
@@ -538,7 +518,7 @@ class StudentEserviceController extends AdminController
 //        $this->_changeStatus($model, $status, $comments);
 //        return \components\Helper::outputJsonResponse(['success' => 1]);
 //    }
-    
+
     private function _postApprovalAction($model)
     {
         $studentId = $model->student_id;
@@ -554,71 +534,72 @@ class StudentEserviceController extends AdminController
         $params['validationType'] = $eserviceModel['validation_type'];
         $params['eserviceId'] = $model->eservice_id;
         \common\models\Eservice::checkValidation($params, $studentId, FALSE);
-        
+
         if (in_array($model->eservice_id, array(\common\models\Eservice::NAME_CORRECTION,
                     \common\models\Eservice::NAME_CHANGE,
                 ))) {
-            
+
             $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code, [
-                'name' => strtolower($model->updated_details),
-                'motherName' => strtolower($studentModel->mother_name),
-                'fatherName' => strtolower($studentModel->father_name),
-                'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
-                'gender' => strtolower($studentModel->gender),
+                        'name' => strtolower($model->updated_details),
+                        'motherName' => strtolower($studentModel->mother_name),
+                        'fatherName' => strtolower($studentModel->father_name),
+                        'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
+                        'gender' => strtolower($studentModel->gender),
             ]);
-            
-            if($existMasterName){
+
+            if ($existMasterName) {
                 throw new \components\exceptions\AppException('Oops! Not Elegible for change. Unique Name, Mother\'s Name, Father\'s Name, Date of Birth, Gender validation failed');
             }
-            
+
             $studentModel->name = strtoupper(trim($model->updated_details));
             $studentModel->modified_by = Yii::$app->user->id;
-            if(!$studentModel->save()){
-                 throw new \components\exceptions\AppException('Oops! Unable to save');
+            if (!$studentModel->save()) {
+                
+                throw new \components\exceptions\AppException('Oops! Unable to save '. implode(", ",$studentModel->errors));
             }
         }
         if (in_array($model->eservice_id, array(\common\models\Eservice::FATHER_NAME_CORRECTION,
                     \common\models\Eservice::FATHER_NAME_CHANGE,
                 ))) {
-            
+
             $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code, [
-                'name' => strtolower($studentModel->name),
-                'motherName' => strtolower($studentModel->mother_name),
-                'fatherName' => strtolower($model->updated_details),
-                'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
-                'gender' => strtolower($studentModel->gender),
+                        'name' => strtolower($studentModel->name),
+                        'motherName' => strtolower($studentModel->mother_name),
+                        'fatherName' => strtolower($model->updated_details),
+                        'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
+                        'gender' => strtolower($studentModel->gender),
             ]);
-            
-            if($existMasterName){
+
+            if ($existMasterName) {
                 throw new \components\exceptions\AppException('Oops! Not Elegible for change. Unique Name, Mother\'s Name, Father\'s Name, Date of Birth, Gender validation failed');
             }
-            
+
             $studentModel->father_name = strtoupper(trim($model->updated_details));
             $studentModel->modified_by = Yii::$app->user->id;
-            if(!$studentModel->save()){
-                 throw new \components\exceptions\AppException('Oops! Unable to save');
+            if (!$studentModel->save()) {
+                throw new \components\exceptions\AppException('Oops! Unable to save'. json_encode($studentModel->errors));
             }
         }
         if (in_array($model->eservice_id, array(\common\models\Eservice::MOTHER_NAME_CORRECTION,
                     \common\models\Eservice::MOTHER_NAME_CHANGE,
                 ))) {
-            
+
             $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code, [
-                'name' => strtolower($studentModel->name),
-                'motherName' => strtolower($model->updated_details),
-                'fatherName' => strtolower($studentModel->father_name),
-                'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
-                'gender' => strtolower($studentModel->gender),
+                        'name' => strtolower($studentModel->name),
+                        'motherName' => strtolower($model->updated_details),
+                        'fatherName' => strtolower($studentModel->father_name),
+                        'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
+                        'gender' => strtolower($studentModel->gender),
             ]);
-            
-            if($existMasterName){
+
+            if ($existMasterName) {
                 throw new \components\exceptions\AppException('Oops! Not Elegible for change. Unique Name, Mother\'s Name, Father\'s Name, Date of Birth, Gender validation failed');
             }
-            
+
             $studentModel->mother_name = strtoupper(trim($model->updated_details));
             $studentModel->modified_by = Yii::$app->user->id;
-            if(!$studentModel->save()){
-                 throw new \components\exceptions\AppException('Oops! Unable to save');
+            if (!$studentModel->save()) {
+                throw new \components\exceptions\AppException('Oops! Unable to save'. json_encode($studentModel->errors));
             }
         }
         if (in_array($model->eservice_id, array(\common\models\Eservice::GUARDIAN_NAME_CORRECTION,
@@ -626,35 +607,35 @@ class StudentEserviceController extends AdminController
                 ))) {
             $studentModel->guardian_name = strtoupper(trim($model->updated_details));
             $studentModel->modified_by = Yii::$app->user->id;
-            if(!$studentModel->save()){
-                 throw new \components\exceptions\AppException('Oops! Unable to save');
+            if (!$studentModel->save()) {
+                throw new \components\exceptions\AppException('Oops! Unable to save'. json_encode($studentModel->errors));
             }
         }
         if ($model->eservice_id == \common\models\Eservice::RELIGION_CHANGE) {
             $studentModel->religion_id = $model->updated_details;
             $studentModel->modified_by = Yii::$app->user->id;
-            if(!$studentModel->save()){
-                 throw new \components\exceptions\AppException('Oops! Unable to save');
+            if (!$studentModel->save()) {
+                throw new \components\exceptions\AppException('Oops! Unable to save '. json_encode($studentModel->errors));
             }
         }
         if ($model->eservice_id == \common\models\Eservice::PREV_QUALIFICATION_CHANGE) {
             \common\models\Eservice::checkPrevQualificationValidation($model->updated_details, $studentId, $studentModel->course_code, $studentModel->part_admission);
             $studentModel->previous_qualification_id = $model->updated_details;
             $comments = json_decode($model->comments);
-            if($comments->previous_status != $comments->new_status){
+            if ($comments->previous_status != $comments->new_status) {
                 $studentModel->previous_qualification_status = $comments->new_status;
             }
             $studentModel->modified_by = Yii::$app->user->id;
-            if(!$studentModel->save()){
-                 throw new \components\exceptions\AppException('Oops! Unable to save');
+            if (!$studentModel->save()) {
+                throw new \components\exceptions\AppException('Oops! Unable to save '. json_encode($studentModel->errors));
             }
             $this->_updateDocument($model, $studentId);
         }
         if ($model->eservice_id == \common\models\Eservice::X_PASSING_YEAR_CHANGE) {
             $studentModel->x_passing_year = $model->updated_details;
             $studentModel->modified_by = Yii::$app->user->id;
-            if(!$studentModel->save()){
-                 throw new \components\exceptions\AppException('Oops! Unable to save');
+            if (!$studentModel->save()) {
+                throw new \components\exceptions\AppException('Oops! Unable to save '. json_encode($studentModel->errors));
             }
             $this->_updateDocument($model, $studentId);
         }
@@ -664,29 +645,30 @@ class StudentEserviceController extends AdminController
         if ($model->eservice_id == \common\models\Eservice::STUDY_MEDIUM_CHANGE) {
             $studentModel->medium_code = $model->updated_details;
             $studentModel->modified_by = Yii::$app->user->id;
-            if(!$studentModel->save()){
-                 throw new \components\exceptions\AppException('Oops! Unable to save');
+            if (!$studentModel->save()) {
+                throw new \components\exceptions\AppException('Oops! Unable to save '. json_encode($studentModel->errors));
             }
         }
-        
+
         if ($model->eservice_id == \common\models\Eservice::ALTERNATE_MOBILE) {
             $mobileType = $model->comments;
             StudentEservice::checkMobileValidation($model->updated_details, $mobileType);
 
-            if($mobileType == \common\models\Eservice::MOBILE_TYPE_PRIMARY){
+            if ($mobileType == \common\models\Eservice::MOBILE_TYPE_PRIMARY) {
                 $oldMobile = $studentModel->mobile_no;
                 $newMobile = $model->updated_details;
                 $studentModel->mobile_no = $newMobile;
                 $studentModel->alternate_mobile = $oldMobile;
                 $studentModel->modified_by = Yii::$app->user->id;
-                if(!$studentModel->save()){
-                 throw new \components\exceptions\AppException('Oops! Unable to save');
+                if (!$studentModel->save()) {
+                    throw new \components\exceptions\AppException('Oops! Unable to save '. json_encode($studentModel->errors));
                 }
-            }else{
+            }
+            else {
                 $studentModel->alternate_mobile = $model->updated_details;
                 $studentModel->modified_by = Yii::$app->user->id;
-                if(!$studentModel->save()){
-                     throw new \components\exceptions\AppException('Oops! Unable to save');
+                if (!$studentModel->save()) {
+                    throw new \components\exceptions\AppException('Oops! Unable to save '. json_encode($studentModel->errors));
                 }
             }
         }
@@ -694,8 +676,8 @@ class StudentEserviceController extends AdminController
         if ($model->eservice_id == \common\models\Eservice::SOCIAL_CATEGORY_CHANGE) {
             $studentModel->social_class_id = $model->updated_details;
             $studentModel->modified_by = Yii::$app->user->id;
-            if(!$studentModel->save()){
-                 throw new \components\exceptions\AppException('Oops! Unable to save');
+            if (!$studentModel->save()) {
+                throw new \components\exceptions\AppException('Oops! Unable to save '. json_encode($studentModel->errors));
             }
             $this->_updateDocument($model, $studentId);
         }
@@ -703,23 +685,23 @@ class StudentEserviceController extends AdminController
         if (in_array($model->eservice_id, array(\common\models\Eservice::DOB_CORRECTION,
                     \common\models\Eservice::DOB_CHANGE,
                 ))) {
-            
+
             $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code, [
-                'name' => strtolower($studentModel->name),
-                'motherName' => strtolower($studentModel->mother_name),
-                'fatherName' => strtolower($studentModel->father_name),
-                'dob' => date('Y-m-d', strtotime($model->updated_details)),
-                'gender' => strtolower($studentModel->gender),
+                        'name' => strtolower($studentModel->name),
+                        'motherName' => strtolower($studentModel->mother_name),
+                        'fatherName' => strtolower($studentModel->father_name),
+                        'dob' => date('Y-m-d', strtotime($model->updated_details)),
+                        'gender' => strtolower($studentModel->gender),
             ]);
-            
-            if($existMasterName){
+
+            if ($existMasterName) {
                 throw new \components\exceptions\AppException('Oops! Not Elegible for change. Unique Name, Mother\'s Name, Father\'s Name, Date of Birth, Gender validation failed');
             }
-            
+
             $studentModel->date_of_birth = date('Y-m-d', strtotime($model->updated_details));
             $studentModel->modified_by = Yii::$app->user->id;
-            if(!$studentModel->save()){
-                 throw new \components\exceptions\AppException('Oops! Unable to save');
+            if (!$studentModel->save()) {
+                throw new \components\exceptions\AppException('Oops! Unable to save '. json_encode($studentModel->errors));
             }
             $this->_updateDocument($model, $studentId);
         }
@@ -727,31 +709,31 @@ class StudentEserviceController extends AdminController
         if ($model->eservice_id == \common\models\Eservice::DISABILITY_CHANGE) {
             $studentModel->disability_id = $model->updated_details;
             $studentModel->modified_by = Yii::$app->user->id;
-            if(!$studentModel->save()){
-                 throw new \components\exceptions\AppException('Oops! Unable to save');
+            if (!$studentModel->save()) {
+                throw new \components\exceptions\AppException('Oops! Unable to save '. json_encode($studentModel->errors));
             }
             $this->_updateDocument($model, $studentId);
         }
 
 
         if ($model->eservice_id == \common\models\Eservice::GENDER_CHANGE) {
-            
+
             $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code, [
-                'name' => strtolower($studentModel->name),
-                'motherName' => strtolower($studentModel->mother_name),
-                'fatherName' => strtolower($studentModel->father_name),
-                'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
-                'gender' => strtolower($model->updated_details),
+                        'name' => strtolower($studentModel->name),
+                        'motherName' => strtolower($studentModel->mother_name),
+                        'fatherName' => strtolower($studentModel->father_name),
+                        'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
+                        'gender' => strtolower($model->updated_details),
             ]);
-            
-            if($existMasterName){
+
+            if ($existMasterName) {
                 throw new \components\exceptions\AppException('Oops! Not Elegible for change. Unique Name, Mother\'s Name, Father\'s Name, Date of Birth, Gender validation failed');
             }
-            
+
             $studentModel->gender = $model->updated_details;
             $studentModel->modified_by = Yii::$app->user->id;
-            if(!$studentModel->save()){
-                 throw new \components\exceptions\AppException('Oops! Unable to save');
+            if (!$studentModel->save()) {
+                throw new \components\exceptions\AppException('Oops! Unable to save '. json_encode($studentModel->errors));
             }
         }
 
@@ -781,24 +763,24 @@ class StudentEserviceController extends AdminController
         if ($model->eservice_id == \common\models\Eservice::CHANGE_CORRESPONDENCE_ADDRESS) {
             StudentEservice::changeAddress($model, $model->student_id, \common\models\StudentAddress::TYPE_CORRESPONDENCE);
         }
-        
-        if($model->eservice_id == \common\models\Eservice::DIVYANG){
+
+        if ($model->eservice_id == \common\models\Eservice::DIVYANG) {
             StudentEservice::addStudentWriter($model);
         }
-        
+
         if ($model->eservice_id == \common\models\Eservice::CHANGE_BOARD) {
             $studentModel->previous_board = $model->updated_details;
             $studentModel->modified_by = Yii::$app->user->id;
-            if(!$studentModel->save()){
-                throw new \components\exceptions\AppException('Oops! Unable to save');
+            if (!$studentModel->save()) {
+                throw new \components\exceptions\AppException('Oops! Unable to save '. json_encode($studentModel->errors));
             }
         }
-        
+
         if ($model->eservice_id == \common\models\Eservice::TOC_LATE_FEE) {
             $studentModel->is_toc_fee_due = 0;
             $studentModel->modified_by = Yii::$app->user->id;
-            if(!$studentModel->save()){
-                throw new \components\exceptions\AppException('Oops! Unable to save');
+            if (!$studentModel->save()) {
+                throw new \components\exceptions\AppException('Oops! Unable to save '. json_encode($studentModel->errors));
             }
         }
     }
@@ -840,7 +822,7 @@ class StudentEserviceController extends AdminController
             $streamCode = $studentModel->stream_code;
             $blockCode = $studentModel->block_code;
             $academicYear = $studentModel->academic_year_code;
-            StudentEservice::updateStudyCenter($model, $streamCode, $blockCode,$academicYear, false);
+            StudentEservice::updateStudyCenter($model, $streamCode, $blockCode, $academicYear, false);
         }
     }
 
@@ -854,7 +836,7 @@ class StudentEserviceController extends AdminController
                     \common\models\Eservice::DISABILITY_CHANGE,
                     \common\models\Eservice::ADD_TOC,
                     \common\models\Eservice::STUDY_CENTER_CHANGE,
-                     \common\models\Eservice::X_PASSING_YEAR_CHANGE))) {
+                    \common\models\Eservice::X_PASSING_YEAR_CHANGE))) {
             if ($model->eservice_id == \common\models\Eservice::PREV_QUALIFICATION_CHANGE) {
                 $type = \common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE;
             }
@@ -915,12 +897,11 @@ class StudentEserviceController extends AdminController
     private function __validateAccess($model)
     {
         $studentId = $model->student_id;
-        $params['selectCols'] = array('id','regional_code', 'pay_status', 'name', 'stream_code');
+        $params['selectCols'] = array('id', 'regional_code', 'pay_status', 'name', 'stream_code');
         //$params['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
         $studentModel = \common\models\Student::findById($studentId, $params);
         //Validation against regional verifier and maker
-        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()
-                || Yii::$app->user->hasStudentEserviceVerifierRole() || Yii::$app->user->hasStudentEserviceMakerRole()) {
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudentEserviceVerifierRole() || Yii::$app->user->hasStudentEserviceMakerRole()) {
             if ($studentModel['regional_code'] != $this->regionalCode) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
@@ -931,13 +912,12 @@ class StudentEserviceController extends AdminController
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
         }
-          // Asst SSS & SO SSS can see ony not approved list
+        // Asst SSS & SO SSS can see ony not approved list
         if (Yii::$app->user->hasAsstSSSRole() || Yii::$app->user->hasSOSSSRole()) {
-           if ($model->status == StudentEservice::STATUS_APPROVED) {
+            if ($model->status == StudentEservice::STATUS_APPROVED) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-            } 
+            }
         }
-        
     }
 
     public function actionComment($guid)
@@ -964,10 +944,10 @@ class StudentEserviceController extends AdminController
                     'dataProvider' => $dataProvider
         ]);
     }
-    
+
     public function actionHistory($guid)
     {
-        $params['selectCols'] = array('id','enrollment_no', 'reference_no', 'name', 'course_code', 'block_code', 'academic_year_code', 'stream_code', 'regional_code', 'pay_status');
+        $params['selectCols'] = array('id', 'enrollment_no', 'reference_no', 'name', 'course_code', 'block_code', 'academic_year_code', 'stream_code', 'regional_code', 'pay_status');
         $studentModel = \common\models\Student::findByGuid($guid, $params);
         //Validate Access
         if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
@@ -992,48 +972,125 @@ class StudentEserviceController extends AdminController
                     'studentModel' => $studentModel
         ]);
     }
-   
-       /**
-    * Exports csv file
-    */
+
+    /**
+     * Exports csv file
+     */
     public function actionExportEservice()
     {
 //        if (!Yii::$app->user->hasAdminRole()
 //                && !Yii::$app->user->hasSubAdminRole()) {
 //            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
 //        }
-        
+
         ini_set('memory_limit', '-1');
         set_time_limit(-1);
-        
+
         $searchModel = new \common\models\search\StudentEserviceSearch();
         $searchModel->regional_code = $this->regionalCode;
         $exportData = $searchModel->search(\Yii::$app->request->queryParams, [], true);
-        $headerFields = ['S.No.','Eservice','Academic Year Code','Student Name','Course Code','Enrollment No', 'Reference No', 'Request Date', 'Request ID',
-           'Previous Details', 'Updated Details', 'Status'
-            ];
-       		
-		$delimiter = ",";
-		$filename = "student_eservices_" . time() . ".csv";
-		
-    
-		//create a file pointer
-		$fileObj = fopen('php://memory', 'w');
-		fputcsv($fileObj, $headerFields, $delimiter);
-        
+        $headerFields = ['S.No.', 'Eservice', 'Academic Year Code', 'Student Name', 'Course Code', 'Enrollment No', 'Reference No', 'Request Date', 'Request ID',
+            'Previous Details', 'Updated Details', 'Status'
+        ];
+
+        $delimiter = ",";
+        $filename = "student_eservices_" . time() . ".csv";
+
+
+        //create a file pointer
+        $fileObj = fopen('php://memory', 'w');
+        fputcsv($fileObj, $headerFields, $delimiter);
+
         $i = 1;
-        foreach($exportData as $data) {
-			array_unshift($data, $i);
-			fputcsv($fileObj, $data, $delimiter);
+        foreach ($exportData as $data) {
+            array_unshift($data, $i);
+            fputcsv($fileObj, $data, $delimiter);
             $i++;
         }
-		
-		fseek($fileObj, 0);
-		header('Content-Type: text/csv');
-		header('Content-Disposition: attachment; filename="' . $filename . '";');
-		
-		//output all remaining data on a file pointer
-		fpassthru($fileObj);
-		exit();
+
+        fseek($fileObj, 0);
+        header('Content-Type: text/csv');
+        header('Content-Disposition: attachment; filename="' . $filename . '";');
+
+        //output all remaining data on a file pointer
+        fpassthru($fileObj);
+        exit();
     }
+
+    public function actionBulkApprove()
+    {
+        $postParams = Yii::$app->request->post();
+
+        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole()  && !Yii::$app->user->hasStudentEserviceApproverRole()
+        ) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        if (!isset($postParams['students']) || empty($postParams['students'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        $messages = [];
+        foreach ($postParams['students'] as $student) {
+            $temp = json_decode($student);
+            $model = StudentEservice::findById($temp, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+            if ($model->status == StudentEservice::STATUS_REJECTED) {
+                //throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
+                $messages[] = "Student Eservice -$model->id , Request Id :- $model->request_id can't be approved ,It has  already been rejected.";
+                continue;
+            }
+
+            if ($model->status == StudentEservice::STATUS_APPROVED) {
+                //throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not reject this request.');
+                $messages[] = "Student Eservice -$model->id , Request Code :- $model->request_id can't be approved , It has  already been approved";
+                continue;
+            }
+            
+            if ($model->status == StudentEservice::STATUS_SUSPENDED) {
+                //throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not reject this request.');
+                $messages[] = "Student Eservice -$model->id , Request Code :- $model->request_id can't be approved , It has already been suspended";
+                continue;
+            }
+
+            $transaction = \Yii::$app->db->beginTransaction();
+            try {
+
+                $model->status = StudentEservice::STATUS_APPROVED;
+                if ($model->save(TRUE, ['status'])) {
+                    $data = [
+                        'student_id' => $model->student_id,
+                       // 'message' => isset($postParams['comments']) ? $postParams['comments'] : 'Request Confirmed',
+                        'message' => 'Request Confirmed',
+                        'student_eservice_id' => $model->id,
+                        'type' => \common\models\Notification::TYPE_CONFIRM_ESERVICE,
+                        'user_created_by' => Yii::$app->user->id
+                    ];
+                    
+                    (new \common\models\Notification)->saveNotification($data);
+                   
+                    (new StudentActivity)->saveLog([
+                        'student_id' => $model->student_id,
+                        'application_status' => $model->status,
+                        'student_eservice_id' => $model->id,
+                        'application_type' => StudentActivity::APPLICATION_TYPE_ESERVICE,
+                        'user_by' => Yii::$app->user->id
+                    ]);
+                    $this->_postApprovalAction($model);
+                    $transaction->commit();
+                }
+                else{
+                     $messages[] = "Student Id:- $model->student_id, Request Id :- $model->request_id raised error:-" . $model->errors();
+                     continue;
+                }
+            }
+            catch (\Exception $ex) {
+                $transaction->rollBack();
+                $model->status = StudentEservice::STATUS_SUSPENDED;
+                $model->save(TRUE, ['status']);
+                $messages[] = "Student Id:- $model->student_id, Request Id :- $model->request_id raised error:-" . $ex->getMessage();
+                //throw new \components\exceptions\AppException($ex->getMessage());
+            }
+        }
+        return \components\Helper::outputJsonResponse(['success' => 1, 'failedMessages' => $messages]);
+    }
+
 }
