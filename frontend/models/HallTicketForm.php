@@ -25,8 +25,8 @@ class HallTicketForm extends \yii\base\Model
     public $enablePracticalHallTicket = TRUE;
     public $enableTheroyHallTicket = TRUE;
     
-    const HALL_TICKET_URL = "https://examsapi.nios.ac.in/v1/student/index";
-    const CENTER_DATA_URL = "https://examsapi.nios.ac.in/v1/exam-center/get";
+    const HALL_TICKET_URL = "http://examsapi.nios.ac.in/v1/student/index";
+    const CENTER_DATA_URL = "http://examsapi.nios.ac.in/v1/exam-center/get";
 
     /**
      * {@inheritdoc}
