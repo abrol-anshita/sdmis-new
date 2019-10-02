@@ -22,7 +22,7 @@ class AttendanceSheetSearch extends Model
 
     const TYPE_Theory = 1;
     const TYPE_Practical = 2;
-    const ATTENDANCE_SHEET_URL = "https://examsapi.nios.ac.in/v1/student/get-attendance";
+    const ATTENDANCE_SHEET_URL = "http://examsapi.nios.ac.in/v1/student/get-attendance";
 
     public function rules()
     {

@@ -1096,7 +1096,7 @@ class StudentEservice extends BaseStudentEservice
     {
         $curl = curl_init();
         curl_setopt_array($curl, array(
-          CURLOPT_URL => 'https://examsapi.nios.ac.in/v1/exam-center/get-name',
+          CURLOPT_URL => 'http://examsapi.nios.ac.in/v1/exam-center/get-name',
           CURLOPT_RETURNTRANSFER => true,
           CURLOPT_SSL_VERIFYHOST => false,
           CURLOPT_SSL_VERIFYPEER => false,
