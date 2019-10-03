@@ -22,7 +22,6 @@ class AttendanceSheetSearch extends Model
 
     const TYPE_Theory = 1;
     const TYPE_Practical = 2;
-    const ATTENDANCE_SHEET_URL = "http://examsapi.nios.ac.in/v1/student/get-attendance";
 
     public function rules()
     {
@@ -45,7 +44,7 @@ class AttendanceSheetSearch extends Model
     {
         $records = [];
         $params = http_build_query($params);
-        $apiData = $this->getData(self::ATTENDANCE_SHEET_URL, $params);
+        $apiData = $this->getData(Yii::$app->params['practical.attendance.url'], $params);
         if (empty($apiData)) {
             return $records;
         }
