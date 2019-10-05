@@ -352,6 +352,20 @@ class Student extends BaseStudent implements IdentityInterface
                 $modelAQ->andWhere('student_fee.status =:studentFeeStatus', [':studentFeeStatus' => $params['StudentFeeStatus']]);
             }
         }
+        
+        if (isset($params['joinStudyDocument'])) {
+            $modelAQ->{$params['joinStudyDocument']}('student_document', 'student_document.student_id = student.id');
+            
+            if (isset($params['documentType'])) {
+                $modelAQ->andWhere('student_document.type =:documentType', [':documentType' => $params['documentType']]);
+            }
+            if (isset($params['notDocumentType'])) {
+                $modelAQ->andWhere('student_document.type !=:notDocumentType', [':notDocumentType' => $params['notDocumentType']]);
+            }
+            if (isset($params['joinMedia'])) {
+                $modelAQ->{$params['joinMedia']}('media', 'media.id = student_document.media_id');
+            }
+        }
 
         if (isset($params['referenceNo'])) {
             $modelAQ->andWhere($tableName . '.reference_no =:referenceNo', [':referenceNo' => $params['referenceNo']]);
@@ -2905,6 +2919,23 @@ class Student extends BaseStudent implements IdentityInterface
             'message' => NULL,
             'centerData' => $centerData
         ];
+    }
+    
+    public static function findStudentsDocument($type, $params =[])
+    {
+        $params['joinStudyDocument'] = 'innerJoin';
+        $params['joinMedia'] = 'innerJoin';
+        $params['resultCount'] = ModelCache::RETURN_ALL;
+        $params['limit'] = 10;
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['documentType' => $type], $params));
+    }
+    
+    public static function findStudentsMissingDocument($type, $params =[])
+    {
+        $params['joinStudyDocument'] = 'innerJoin';
+        $params['resultCount'] = ModelCache::RETURN_ALL;
+        $params['limit'] = 10;
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['notDocumentType' => $type], $params));
     }
 
 }
