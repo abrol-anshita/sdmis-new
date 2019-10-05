@@ -17,6 +17,7 @@ class MediaController extends \api\controllers\cron\CronController
 
     public function actionIndex()
     {
+        //223240 Missing Photo
        (new \common\models\MediaProcess)->createSchedulerJob();
        
        $lookupDocuments = \common\models\base\LookupStudentDocument::find()
