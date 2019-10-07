@@ -13,7 +13,7 @@ $historyUrl = 'history';
 Yii::$app->session->set('summaryUrl', Url::current([], TRUE));
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 $actionDropdown = '';
-if(Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()){
+if(Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()|| Yii::$app->user->hasStudentEserviceApproverRole()){
 $role = '';
 $actionDropdown = "<div class='cog-select'>"
         . "<select class='chzn-select selectAction' data-role='$role'>"
