@@ -175,6 +175,7 @@ $this->registerJs('CropController.crop();');
                 </div>
 
             <?php endif; ?> 
+             <?= $this->render('partials/_admission-details', ['model' => $model]) ?>
             <div class="clearfix"></div>
             <div class="is__review-section--title has-margin-top-10"><span class="text">Basic Details </span>
                 <?php if ($model->pay_status == \common\models\Student::PAY_STATUS_PAID && $model->existing_learner !== 1): ?>
