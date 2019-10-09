@@ -29,7 +29,7 @@ class MediaController extends \api\controllers\cron\CronController
             foreach ($lookupDocuments as $document) {
                 $studentModel = \common\models\Student::findByEnrollment($document['enrollment_no'], ['resultFormat' => 'object']);
                 if (!empty($studentModel)) {
-                    $dir = ($studentModel->course_code == Course::SECONDARY) ? \Yii::$app->params['existing_learner.s3.sec_photo'] . '/' : \Yii::$app->params['existing_learner.s3.sr_sec_photo'] . '/';
+                    $dir = ($studentModel->course_code == \common\models\Course::SECONDARY) ? \Yii::$app->params['existing_learner.s3.sec_photo'] . '/' : \Yii::$app->params['existing_learner.s3.sr_sec_photo'] . '/';
                     $photoUrl = \Yii::$app->params['existing_learner.s3.uri'] . $dir . trim(strtolower($studentModel->enrollment_no)) . '.jpg';
 
                     $header_response = get_headers($photoUrl, 1);
