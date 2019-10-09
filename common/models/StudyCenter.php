@@ -16,6 +16,7 @@ class StudyCenter extends BaseStudyCenter {
     public $course_code;
     public $study_medium_code;
     public $seat;
+    public $is_user;
     
     const IS_NODAL_CENTER_YES = 1; 
     const IS_NODAL_CENTER_NO = 0; 
