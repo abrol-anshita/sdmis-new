@@ -118,6 +118,22 @@ if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediatio
                                                 },
                                             ],  
                                             [
+                                                'attribute' => 'is_user',
+                                                'label' => 'Is User',
+                                                'format' => 'raw',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    $userConnectionModel = common\models\UserConnection::findByStudyCenterId($model->id);
+                                                    if ($userConnectionModel == NULL) {
+                                                        return "<span class='badge badge-danger' ><span class='title'>No</span> <i class='fa fa-spin fa-spinner spinner'></i></span>";
+                                                    }
+                                                    else {
+                                                        return "<span class='badge badge-success'><span class='title'>Yes</span> <i class='fa fa-spin fa-spinner spinner'></i></span>";
+                                                    }
+                                                },
+                                            ],  
+                                            [
                                                 'attribute' => 'created_on',
                                                 'label' => 'Date',
                                                 'filter' => false,
