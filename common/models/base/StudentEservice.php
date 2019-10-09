@@ -23,11 +23,15 @@ use Yii;
  * @property int $status
  * @property int $status_on
  * @property int $status_by
+ * @property int $verified_on
+ * @property int $verified_by
  * @property int $created_by
  * @property int $modified_by
  * @property int $created_on
  * @property int $modified_on
  *
+ * @property Notification[] $notifications
+ * @property StudentActivity[] $studentActivities
  * @property StudentFee $studentFees
  * @property Student $createdBy
  * @property Eservice $eservice
@@ -35,6 +39,7 @@ use Yii;
  * @property Student $modifiedBy
  * @property Media $previousMedia
  * @property Student $student
+ * @property StudentWriter[] $studentWriters
  */
 class StudentEservice extends \yii\db\ActiveRecord
 {
@@ -53,10 +58,11 @@ class StudentEservice extends \yii\db\ActiveRecord
     {
         return [
             [['eservice_id', 'student_id'], 'required'],
-            [['eservice_id', 'student_id', 'student_fees_id', 'delivery_mode', 'previous_media_id', 'media_id', 'status', 'status_on', 'status_by', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
+            [['eservice_id', 'student_id', 'student_fees_id', 'delivery_mode', 'previous_media_id', 'media_id', 'status', 'status_on', 'status_by', 'verified_on', 'verified_by', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
             [['guid'], 'string', 'max' => 45],
-            [['document', 'previous_details', 'updated_details', 'comments'], 'string', 'max' => 255],
+            [['document', 'previous_details', 'updated_details'], 'string', 'max' => 255],
             [['request_id'], 'string', 'max' => 13],
+            [['comments'], 'string', 'max' => 1000],
             [['request_id'], 'unique'],
             [['student_fees_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudentFee::className(), 'targetAttribute' => ['student_fees_id' => 'id']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['created_by' => 'id']],
@@ -74,27 +80,45 @@ class StudentEservice extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'guid' => 'Guid',
-            'eservice_id' => 'Eservice ID',
-            'student_id' => 'Student ID',
-            'student_fees_id' => 'Student Fees ID',
-            'document' => 'Document',
-            'previous_details' => 'Previous Details',
-            'updated_details' => 'Updated Details',
-            'delivery_mode' => 'Delivery Mode',
-            'request_id' => 'Request ID',
-            'previous_media_id' => 'Previous Media ID',
-            'media_id' => 'Media ID',
-            'comments' => 'Comments',
-            'status' => 'Status',
-            'status_on' => 'Status On',
-            'status_by' => 'Status By',
-            'created_by' => 'Created By',
-            'modified_by' => 'Modified By',
-            'created_on' => 'Created On',
-            'modified_on' => 'Modified On',
+            'id' => Yii::t('app', 'ID'),
+            'guid' => Yii::t('app', 'Guid'),
+            'eservice_id' => Yii::t('app', 'Eservice ID'),
+            'student_id' => Yii::t('app', 'Student ID'),
+            'student_fees_id' => Yii::t('app', 'Student Fees ID'),
+            'document' => Yii::t('app', 'Document'),
+            'previous_details' => Yii::t('app', 'Previous Details'),
+            'updated_details' => Yii::t('app', 'Updated Details'),
+            'delivery_mode' => Yii::t('app', 'Delivery Mode'),
+            'request_id' => Yii::t('app', 'Request ID'),
+            'previous_media_id' => Yii::t('app', 'Previous Media ID'),
+            'media_id' => Yii::t('app', 'Media ID'),
+            'comments' => Yii::t('app', 'Comments'),
+            'status' => Yii::t('app', 'Status'),
+            'status_on' => Yii::t('app', 'Status On'),
+            'status_by' => Yii::t('app', 'Status By'),
+            'verified_on' => Yii::t('app', 'Verified On'),
+            'verified_by' => Yii::t('app', 'Verified By'),
+            'created_by' => Yii::t('app', 'Created By'),
+            'modified_by' => Yii::t('app', 'Modified By'),
+            'created_on' => Yii::t('app', 'Created On'),
+            'modified_on' => Yii::t('app', 'Modified On'),
         ];
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getNotifications()
+    {
+        return $this->hasMany(Notification::className(), ['student_eservice_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentActivities()
+    {
+        return $this->hasMany(StudentActivity::className(), ['student_eservice_id' => 'id']);
     }
 
     /**
@@ -151,5 +175,13 @@ class StudentEservice extends \yii\db\ActiveRecord
     public function getStudent()
     {
         return $this->hasOne(Student::className(), ['id' => 'student_id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentWriters()
+    {
+        return $this->hasMany(StudentWriter::className(), ['student_eservice_id' => 'id']);
     }
 }

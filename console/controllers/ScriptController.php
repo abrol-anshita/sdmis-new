@@ -379,6 +379,11 @@ class ScriptController extends \yii\console\Controller
     
     public function actionTestCache()
     {
+        \common\models\StudentEservice::processAfterEServicePayment([
+            'studentFeeId' => 3120553,
+            'studentId' => 1321071
+        ]);
+        die('here');
         $academicYears = \common\models\AcademicYear::getAcademicYearDropdown([
             'disallowStatus' => true,
             'forceCache' => true,
