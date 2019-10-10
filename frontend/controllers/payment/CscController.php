@@ -20,7 +20,7 @@ class CscController extends BasePaymentController
     {
         $this->paymentMethod = Yii::$app->request->post('paymentMethod');
         $this->postParams = Yii::$app->request->post();
-        if (empty($this->paymentMethod) && ArrayHelper::isIn($action->id, ['registration', 'short-fee', 'ondemand', 'eservice', 'public-exam', 'recheck', 'tma'])) {
+        if (empty($this->paymentMethod) && ArrayHelper::isIn($action->id, ['connect', 'connect-response','registration', 'short-fee', 'ondemand', 'eservice', 'public-exam', 'recheck', 'tma'])) {
             throw new AppException('Please select a payment gateway to pay online.');
         }
         return parent::beforeAction($action);
@@ -36,9 +36,9 @@ class CscController extends BasePaymentController
      * Login to CSC Client
      * @return type
      */
-    public function actionLogin()
+    public function actionConnect()
     {
-        return parent::actionCscLogin();
+        return parent::actionConnect();
     }
     
     /**
@@ -48,7 +48,7 @@ class CscController extends BasePaymentController
      * @return type
      * @throws AppException
      */
-    public function actionConnect($code, $state)
+    public function actionConnectResponse($code, $state)
     {
         if (empty($code) || empty($state)) {
             throw new AppException("Oops! We are unable to process this payment due to invalid response from csc connect.");
