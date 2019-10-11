@@ -50,36 +50,36 @@ class BasePaymentController extends \frontend\controllers\AppController
         return $parentAction;
     }
 
-    public function actionRequest()
+    public function actionRequest($csc = NULL)
     {
         if ($this->appModule === StudentFee::MODULE_REGISTRATION) {
             $this->_validateAdmission();
             $data = $this->getStudentFeeIdAndAmount($this->appModule);
-            return $this->__initTransaction($data['id'], $data['total_fee'], $this->appModule);
+            return $this->__initTransaction($data['id'], $data['total_fee'], $this->appModule, ['csc' => $csc]);
         }
         elseif ($this->appModule === StudentFee::MODULE_SHORT_FEE) {
             $data = $this->getStudentFeeIdAndAmount($this->appModule);
-            return $this->__initTransaction($data['id'], $data['total_fee'], $this->appModule);
+            return $this->__initTransaction($data['id'], $data['total_fee'], $this->appModule, ['csc' => $csc]);
         }
         elseif ($this->appModule === StudentFee::MODULE_ONDEMAND_BOOK) {
             $OndemandData = $this->getOndemandFeeData();
-            return $this->__initTransaction($OndemandData['id'], $OndemandData['total_fee'], $this->appModule);
+            return $this->__initTransaction($OndemandData['id'], $OndemandData['total_fee'], $this->appModule, ['csc' => $csc]);
         }
         elseif ($this->appModule === StudentFee::MODULE_E_SERVICES) {
             $eserviceData = $this->getEserviceFeeData();
-            return $this->__initTransaction($eserviceData['student_fee_id'], $eserviceData['fees'], $this->appModule);
+            return $this->__initTransaction($eserviceData['student_fee_id'], $eserviceData['fees'], $this->appModule, ['csc' => $csc]);
         }
         elseif ($this->appModule === StudentFee::MODULE_EXAM_FEE) {
             $publicExamData = $this->getPublicExmaFeeData();
-            return $this->__initTransaction($publicExamData['id'], $publicExamData['totalFees'], $this->appModule);
+            return $this->__initTransaction($publicExamData['id'], $publicExamData['totalFees'], $this->appModule, ['csc' => $csc]);
         }
         elseif ($this->appModule === StudentFee::MODULE_RECHECK_FEE) {
             $recheckFeeData = $this->getRecheckFeeData();
-            return $this->__initTransaction($recheckFeeData['id'], $recheckFeeData['totalFees'], $this->appModule);
+            return $this->__initTransaction($recheckFeeData['id'], $recheckFeeData['totalFees'], $this->appModule, ['csc' => $csc]);
         }
         elseif ($this->appModule === StudentFee::MODULE_TMA_FEE) {
             $tmaData = $this->getTmaFeeData();
-            return $this->__initTransaction($tmaData['id'], $tmaData['totalFees'], $this->appModule);
+            return $this->__initTransaction($tmaData['id'], $tmaData['totalFees'], $this->appModule, ['csc' => $csc]);
         }
     }
 
@@ -152,16 +152,36 @@ class BasePaymentController extends \frontend\controllers\AppController
         if (!$transactionId) {
             throw new AppException("Sorry, While processing payment has been raise error. Please try again.");
         }
+        if($this->integration === self::GATEWAY_PAYU){
+            $requestedParams = [
+                'txnid' => $orderId,
+                'amount' => $amount,
+                'productinfo' => $this->appModule,
+                'firstname' => $this->_studentModel->name,
+                'udf1' => $this->_studentModel->stream_code,
+                'udf2' => $this->_studentModel->course_code,
+                'udf3' => $this->_studentModel->father_name
+            ];
+        }
 
-        $requestedParams = [
-            'txnid' => $orderId,
-            'amount' => $amount,
-            'productinfo' => $this->appModule,
-            'firstname' => $this->_studentModel->name,
-            'udf1' => $this->_studentModel->stream_code,
-            'udf2' => $this->_studentModel->course_code,
-            'udf3' => $this->_studentModel->father_name
-        ];
+        if($this->integration === self::GATEWAY_CSC){
+            if (empty($params['csc'])) {
+                throw new AppException("Oops CSC Id can not be blank.");
+            }
+            $requestedParams = [
+                'csc_id' => $params['csc'],
+                'merchant_receipt_no' => $orderId,
+                'txn_amount' => $amount,
+                'return_url' => $this->cscObj->surlFee,
+                'cancel_url' => $this->cscObj->furlFee,
+                'product_id' => $this->cscObj->productId,
+                'merchant_txn' => $orderId,
+                'param_1' => $this->_studentModel->name,
+                'param_2' => $this->_studentModel->stream_code,
+                'param_3' => $this->_studentModel->course_code,
+                'param_4' => $this->_studentModel->father_name
+            ];
+        }
 
         if ($this->appModule === StudentFee::MODULE_ONDEMAND_BOOK) {
             $requestedParams['onDemandData'] = Yii::$app->session->get($this->studentId . '-' . \common\models\ExamOnDemand::TYPE_ONDEMAND_BOOK . '-data');
@@ -196,6 +216,19 @@ class BasePaymentController extends \frontend\controllers\AppController
             return $this->renderPartial('payu-redirect', [
                         'action' => Yii::$app->params['payu']['url'] . '/_payment',
                         'paramList' => $requestedParams
+            ]);
+        }
+        
+        if($this->integration === self::GATEWAY_CSC){
+            if (!empty($requestedParams['onDemandData'])) {
+                unset($requestedParams['onDemandData']);
+            }
+            $this->cscObj->set_params($requestedParams);
+            $encText = $this->cscObj->get_parameter_string();
+            $frac = $this->cscObj->get_fraction();
+            return $this->renderPartial('csc-redirect', [
+                        'encText' => $encText,
+                        'frac' => $frac
             ]);
         }
     }
@@ -436,14 +469,193 @@ class BasePaymentController extends \frontend\controllers\AppController
             throw new AppException('Before payment please select a payment method.');
         }
         Yii::$app->session->set($this->studentId . '-csc-exam-fee-module-type', $this->postParams);
+        Yii::$app->session->set('appModule', $this->appModule);
 
         $this->__initPaymentClient($this->postParams['paymentMethod']);
         
-//        $authParameters = "response_type=".Yii::$app->params['csc.wallet']['responseType']."&client_id=".$this->obj->clientId."&redirect_uri=".$this->obj->cscConnectRedirectUrl."&state=".$this->_studentModel->guid;
-        $authParameters = "response_type=".Yii::$app->params['csc.wallet']['responseType']."&client_id=".$this->obj->clientId."&redirect_uri=".'https://sdmis.nios.ac.in/payment/csc/connect-response'."&state=".$this->_studentModel->guid;
+        $authParameters = "response_type=".Yii::$app->params['csc.wallet']['responseType']."&client_id=".$this->obj->clientId."&redirect_uri=".$this->obj->cscConnectRedirectUrl."&state=".$this->_studentModel->guid;
         $url = $this->obj->authorizationEndpointUrl . "?" . $authParameters;
-
+        
         return $this->redirect($url);
+    }
+    
+    /**
+     * csc connect response
+     * @param type $code
+     * @param type $state
+     * @return type
+     * @throws AppException
+     */
+    public function actionConnectResponse($code, $state)
+    {
+        if (empty($code) || empty($state)) {
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from csc connect.");
+        }
+        
+        $this->__initPaymentClient(\common\models\StudentFee::PAYMENT_MODE_CSC_WALLET);
+        
+        if(!$state || $state != $this->_studentModel->guid ){
+            throw new AppException("Oops! STATE mismatch.");
+        }
+        
+        //fetch token
+        $postData = [
+            'code' => $code,
+            'redirect_uri' => $this->cscObj->cscConnectRedirectUrl,
+            'grant_type' => 'authorization_code',
+            'client_id' => $this->cscObj->clientId,
+            'client_secret' => $this->cscObj->connectEncrypt($this->cscObj->clientSecret)
+        ];        
+
+        $token_resp = $this->cscObj->fetch_data($this->cscObj->tokenEndpointUrl, $postData, false);
+        $token_resp_data = (array) \yii\helpers\Json::decode($token_resp);
+
+        $access_token = $token_resp_data && isset($token_resp_data['access_token']) ? $token_resp_data['access_token'] : false;
+
+        if (!$access_token) {
+            throw new AppException("Oops! No token");
+        }
+        
+        $header_data = [
+            'Authorization' => 'Bearer ' . $access_token
+        ];
+
+        $response = $this->cscObj->fetch_data($this->cscObj->resourceUrl . '?access_token=' . $access_token, false, $header_data);
+        $response = \yii\helpers\Json::decode($response);
+
+        if (!isset($response['User']['email']) || !isset($response['User']['username'])) {
+            $this->setErrorMessage('Invalid CSC Login!');
+            return $this->redirect(['/home/dashboard']);
+        }
+        
+        $appModule = Yii::$app->session->get('appModule');
+        if(empty($appModule)){
+            $this->setErrorMessage('Invalid module name!');
+            return $this->redirect(['/home/dashboard']);
+        }
+        
+        $this->appModule = $appModule;
+        $this->paymentMethod = \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET;
+        
+        return $this->redirect(['request', 'csc' => $response['User']['username']]);
+    }
+    
+    /**
+     * Performs csc payment process
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionPayment($csc)
+    {
+        if(!isset($csc) || empty($csc)){
+            throw new AppException("Sorry, Invalid csc detail.");
+        }
+        
+        $session = Yii::$app->session;
+        $postParams = $session->get($this->studentId . '-csc-exam-fee-module-type');
+        
+        $this->__initPaymentClient(\common\models\StudentFee::PAYMENT_MODE_CSC_WALLET);
+        if(isset($postParams['subjectCode']) && !empty($postParams['subjectCode']))
+        {
+            $feeParams['onDemand'] = \common\models\Subject::IS_ON_DEMAND_YES;
+            $feeParams['moduleType'] = $session->get($this->studentId . '-student-fee-module-type');
+            $feeParams['examCenter'] = $postParams['RegistrationForm']['exam_center'];
+            $studentFees = StudentFee::calculateReAppearStudentFees($postParams['subjectCode'], $feeParams);
+            $fees = isset($studentFees['total_fee']) ? $studentFees['total_fee'] : 0;
+        }
+        else 
+        {
+            $studentFees = StudentFee::getStudentFees($this->studentId);
+            $fees = isset($studentFees['totalFees']) ? $studentFees['totalFees'] : 0;
+            
+            
+            if(in_array($this->_studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])){
+                \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId, $this->_studentModel->stream_code, $this->_studentModel->block_code , $this->_studentModel->academic_year_code);
+            }
+            
+            if(in_array($this->_studentModel->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])){
+                \common\models\ExamOnDemand::checkStudentExamSubjects($this->studentId);
+            }
+            
+            if(empty($this->_studentModel->regional_code)){
+                throw new AppException('Oops!! Regional Center can\'t be blank, kindly fill the form correctly');
+            }
+            
+            if (in_array($this->_studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])
+                    && $this->_studentModel->is_special_category !== Student::SPECIAL_CATEGORY_NEPIA) {
+                \common\models\StudentStudyCenter::checkStudyCenterData();
+            }
+            
+            $currentDateTime = date('Y-m-d H:i:s');
+            if ($this->_studentModel->stream_code == Stream::STREAM_1CODE 
+                    && $this->_studentModel->block_code == \common\models\Block::STREAM_1BLOCK_1_CODE
+                    && $this->_studentModel->academic_year_code == \common\models\AcademicYear::ACADEMIC_YEAR_2018
+                    && $currentDateTime > Stream::STREAM1_BLOCK1_ENDTIME
+                    ) {
+                throw new AppException('Sorry, Payment for stream 1 Block 1 academic year 2018 is now closed.');
+            }
+
+//            if ($this->_studentModel->stream_code == Stream::STREAM_2CODE) {
+//                throw new AppException('Sorry, Payment for stream 2 is now closed.');
+//            }
+        }        
+        
+        if(empty($fees) || empty($fees)){
+            throw new AppException("Sorry, Student fee details doesn't exist or deleted. Please contact with administrator.");
+        }
+
+        $transactionModel = new Transaction;
+        $orderId = $this->cscObj->createTransactionId();
+        $studentFeesId = $studentFees['id'];
+        
+        $requestedParams = [
+            'csc_id' => $csc,
+            'merchant_receipt_no' => $orderId,
+            'txn_amount' => $fees,
+            'return_url' => $this->cscObj->surlFee,
+            'cancel_url' => $this->cscObj->furlFee,
+            'product_id' => $this->cscObj->productId,
+            'merchant_txn' => $orderId,
+            'param_1' => $this->_studentModel->name
+        ];
+        
+        if(isset($postParams['subjectCode']) && !empty($postParams['subjectCode']))
+        {
+            $requestedParams['param_2'] = StudentFee::MODULE_RE_APPEAR;
+            $requestedParams['param_3'] = $this->_studentModel->stream_code;
+            $requestedParams['param_4'] = $this->_studentModel->course_code;
+            $requestedParams['onDemandData'] = $session->get(Yii::$app->student->identity->id . '-' . \common\models\StudentFee::MODULE_RE_APPEAR . '-data');
+        }
+
+        // Create Order In Table while generate transaction
+        $transactionData = [
+            'transaction_id' => $orderId,
+            'type' => \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET,
+            'student_fees_id' => $studentFeesId,
+            'student_id' => $this->_studentModel->id,
+            'status' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
+            'amount' => $fees,
+            'requested_data' => \yii\helpers\Json::encode($requestedParams)
+        ];
+
+        $transactionId = $transactionModel->createTransaction($transactionData);
+        if (!$transactionId) {
+            throw new \components\exceptions\AppException("Sorry, While processing payment has been raise error. Please try again.");
+        }
+        
+        if(isset($requestedParams['onDemandData']))
+        {
+            unset($requestedParams['onDemandData']);
+        }        
+        $this->cscObj->set_params($requestedParams);
+        $encText = $this->cscObj->get_parameter_string();
+        $frac = $this->cscObj->get_fraction();
+
+        Yii::$app->session->set($orderId, $transactionId);
+        return $this->renderPartial('csc-redirect', [
+                    'encText' => $encText,
+                    'frac' => $frac
+        ]);
     }
 
 }
