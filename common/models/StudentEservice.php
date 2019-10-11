@@ -937,7 +937,7 @@ class StudentEservice extends BaseStudentEservice
         $params['eserviceId'] = $eserviceId;
         $params['inRequestStatus'] = [
                 StudentEservice::STATUS_APPROVED,
-                //StudentEservice::STATUS_REJECTED
+                StudentEservice::STATUS_REJECTED
             ];
         //$params['requestStatus'] = StudentEservice::STATUS_APPROVED;
         $params['resultCount'] =   ModelCache::RETURN_ALL;
