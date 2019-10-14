@@ -75,10 +75,6 @@ class StudentEservice extends BaseStudentEservice
         if (isset($params['inRequestStatus'])) {
             $modelAQ->andWhere(['IN', $tableName . '.status', $params['inRequestStatus']]);
         }
-
-        if (isset($params['inRequestStatus'])) {
-            $modelAQ->andWhere(['IN', $tableName . '.status', $params['inRequestStatus']]);
-        }
         
         if (isset($params['joinStudent'])) {
             $modelAQ->innerJoin('student', 'student.id = student_eservice.student_id');
@@ -169,6 +165,14 @@ class StudentEservice extends BaseStudentEservice
                     $model->status = $status;
                     if (in_array($eserviceId , Eservice::autoApprovedEservices())) {
                         $model->status = self::STATUS_APPROVED;
+                    }
+                    $exists = self::findByStudentId($studentId, [
+                        'eserviceId' => $val->eservice_id,
+                        'inRequestStatus' => [self::IS_NOT_PROCESS],
+                        'existOnly' => true
+                    ]);
+                    if($exists){
+                        return;
                     }
                     if ($model->save()) {
                         $studentEserviceId = $model->id;
