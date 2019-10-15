@@ -377,20 +377,11 @@ class ScriptController extends \yii\console\Controller
         echo $count . ' Transactions Processed';
     }
     
-    public function actionTestCache()
+    public function actionTest()
     {
-        \common\models\StudentEservice::processAfterEServicePayment([
-            'studentFeeId' => 3120553,
-            'studentId' => 1321071
-        ]);
-        die('here');
-        $academicYears = \common\models\AcademicYear::getAcademicYearDropdown([
-            'disallowStatus' => true,
-            'forceCache' => true,
-            'cacheTime' => \common\models\caching\ModelCache::CACHE_FOR_1HR
-        ]);
-        
-        print"<pre>";var_dump($academicYears);die;
+        $cscObj =  new \components\cscwallet\CscWallet(['paymentMethod' => \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET]);
+        $result = $cscObj->get_status('5672e6bc9d60f2f9ead3', '9287153321722112');
+        pr($result);
     }
 
 }
