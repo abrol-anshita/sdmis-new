@@ -25,6 +25,10 @@ class StudentActivitySearch extends \common\models\StudentActivity
     public $enrollment_no;
     public $application_type;
     public $student_eservice_id;
+    public $academic_year_code;
+    public $stream_code;
+    public $block_code;
+    public $regional_center_code;
     
     /**
      * @inheritdoc
@@ -33,7 +37,7 @@ class StudentActivitySearch extends \common\models\StudentActivity
     {
         return [
             [['device_type', 'ip_address', 'useragent', 'created_on', 'reference_no', 'enrollment_no', 'from_date', 'to_date', 'application_type'], 'string'],
-            [['student_id', 'application_status', 'user_by'], 'integer'],
+            [['student_id', 'application_status', 'user_by', 'academic_year_code', 'stream_code', 'block_code', 'regional_center_code'], 'integer'],
         ];
     }    
     /**
@@ -55,7 +59,8 @@ class StudentActivitySearch extends \common\models\StudentActivity
     public function search($params)
     {
         $query = \common\models\StudentActivity::find();
-
+        $query->innerJoin('student', 'student_activity.student_id = student.id');
+        
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
@@ -76,8 +81,27 @@ class StudentActivitySearch extends \common\models\StudentActivity
         $query->andFilterWhere(['like', 'ip_address', $this->ip_address]);
         
         if(!empty($this->reference_no)){
-            $query->innerJoin('student', 'student_activity.student_id = student.id');
             $query->andWhere('student.reference_no = :referenceNo', [':referenceNo' => $this->reference_no]);
+        }
+        if(!empty($this->academic_year_code)){
+            $query->andWhere('student.academic_year_code = :academicYearCode', [':academicYearCode' => $this->academic_year_code]);
+        }
+        if (!empty($this->stream_code)) {
+            if (strlen($this->stream_code) > 1) {
+                $arr = str_split($this->stream_code);
+                $streamCode = $arr[0];
+                $blockCode = $arr[1];
+                $query->andFilterWhere([
+                    'student.stream_code' => $streamCode,
+                    'student.block_code' => $this->stream_code
+                ]);
+            }
+            else {
+                $query->andFilterWhere(['student.stream_code' => $this->stream_code]);
+            }
+        }
+        if(!empty($this->regional_center_code)){
+            $query->andWhere('student.regional_code = :regionalCenterCode', [':regionalCenterCode' => $this->regional_center_code]);
         }
         
         if(!empty($this->student_eservice_id)){
@@ -85,7 +109,6 @@ class StudentActivitySearch extends \common\models\StudentActivity
         }
         
         if(!empty($this->enrollment_no)){
-            $query->innerJoin('student', 'student_activity.student_id = student.id');
             $query->andWhere('student.enrollment_no = :enrollmentNo', [':enrollmentNo' => $this->enrollment_no]);
         }
         

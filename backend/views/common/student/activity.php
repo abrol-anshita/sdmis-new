@@ -98,7 +98,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function($model){
-                                            return $model->userBy->username; 
+                                            return !empty($model->userBy) ? $model->userBy->username : ''; 
                                         }
                                     ],
                                     [
@@ -107,7 +107,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'label' => 'Role',
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function($model){
-                                            return $model->userBy->role->name; 
+                                            return !empty($model->userBy) ? $model->userBy->role->name : ''; 
                                         }
                                     ],
                                     [
