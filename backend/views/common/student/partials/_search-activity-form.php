@@ -20,6 +20,42 @@ $form = yii\bootstrap\ActiveForm::begin([
     <ul>
         <li>
             <?=
+                    $form->field($model, 'academic_year_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(\common\models\AcademicYear::getAcademicYearDropdown([
+                                'disallowStatus' => true,
+                                'isAllowFilter' => 1]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li> 
+            <?=
+                    $form->field($model, 'stream_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                            common\models\Stream::getStreamDropdown([
+                                'showBlock' => TRUE,
+                                'forceCache' => TRUE,
+                                'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
+                            ]), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                    $form->field($model, 'regional_center_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(common\models\Regional::getRegionalCenterDropdown([
+                                'forceCache' => TRUE,
+                                'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY]), ['class' => 'chzn-select regionalCenter', 'prompt' => 'Select Regional Center']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
             $form->field($model, 'reference_no')->textInput([
                 'class' => 'c9n-ippt',
                 'placeholder' => 'Reference No',
