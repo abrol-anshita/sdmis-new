@@ -101,6 +101,16 @@ $form = yii\bootstrap\ActiveForm::begin([
         </li>
         <li>
             <?=
+                    $form->field($model, 'role_id', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(Role::rolesArr(), ['class' => 'chzn-select'
+                        , 'prompt' => 'Select Role']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
             $form->field($model, 'from_date')->textInput([
                 'class' => 'c9n-ippt from__date',
                 'placeholder' => 'From Date',

@@ -59,6 +59,64 @@ class StudentActivity extends BaseStudentActivity
         if (isset($params['applicationStatus'])) {
             $modelAQ->andWhere($tableName . '.application_status =:applicationStatus', [':applicationStatus' => $params['applicationStatus']]);
         }
+        
+        if (isset($params['applicationType'])) {
+            $modelAQ->andWhere($tableName . '.application_type =:applicationType', [':applicationType' => $params['applicationType']]);
+        }
+        if (isset($params['userBy'])) {
+            $modelAQ->andWhere($tableName . '.user_by =:userBy', [':userBy' => $params['userBy']]);
+        }
+        if (isset($params['deviceType'])) {
+            $modelAQ->andWhere($tableName . '.device_type =:deviceType', [':deviceType' => $params['deviceType']]);
+        }
+        
+        if (isset($params['joinStudent'])) {
+            $modelAQ->innerJoin('student', 'student_activity.student_id = student.id');
+            if (array_key_exists('existingLearner', $params)) {
+                $modelAQ->andWhere('student' . '.existing_learner =:existingLearner', [':existingLearner' => $params['existingLearner']]);
+            }
+            if (isset($params['academicYearCode'])) {
+                $modelAQ->andWhere('student' . '.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
+            }else{
+                $modelAQ->andWhere('student' . '.academic_year_code >=:academicYearCode', [':academicYearCode' => \common\models\AcademicYear::ACADEMIC_YEAR_2018]);
+            }
+            if (isset($params['regionalCenterCode'])) {
+                $modelAQ->andWhere('student' . '.regional_code =:regionalCenterCode', [':regionalCenterCode' => $params['regionalCenterCode']]);
+            }
+            if (isset($params['referenceNo'])) {
+                $modelAQ->andWhere('student' . '.reference_no =:referenceNo', [':referenceNo' => $params['referenceNo']]);
+            }
+            if (isset($params['enrollmentNo'])) {
+                $modelAQ->andWhere('student' . '.enrollment_no =:enrollmentNo', [':enrollmentNo' => $params['enrollmentNo']]);
+            }
+            if (isset($params['streamCode'])) {
+                $modelAQ->andWhere('student' . '.stream_code =:streamCode', [':streamCode' => $params['streamCode']]);
+            }
+            if (isset($params['blockCode'])) {
+                $modelAQ->andWhere('student' . '.block_code =:blockCode', [':blockCode' => $params['blockCode']]);
+            }
+        }
+        
+        if (isset($params['joinUser'])) {
+            $modelAQ->innerJoin('user', 'user.id = student_activity.user_by');
+        }
+        
+        if (isset($params['joinRole'])) {
+            $modelAQ->innerJoin('role', 'role.id = user.role_id');
+            if (isset($params['roleId'])) {
+                $modelAQ->andWhere('role' . '.id =:roleId', [':roleId' => $params['roleId']]);
+            }
+        }
+        
+        if(isset($params['fromDate'])){
+            $fromDate = strtotime($params['fromDate']);
+            $modelAQ->andWhere('student_activity.created_on >= :fromDate', [':fromDate' => $fromDate]);
+        }
+        
+        if(isset($params['toDate'])){
+            $toDate = strtotime($params['toDate']);
+            $modelAQ->andWhere('student_activity.created_on <= :toDate', [':toDate' => $toDate]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -138,6 +196,42 @@ class StudentActivity extends BaseStudentActivity
         ];
     }
     
-    
+    public static function getUserActivityData($params)
+    {
+        $queryParams = [
+            'selectCols' => [
+                'student.`academic_year_code`',
+                'student.`regional_code`', 
+                'student.`stream_code`',
+                'student.`block_code`', 
+                'user.username user_name',
+                'role.`name` role_name',
+                new \yii\db\Expression('COUNT(CASE WHEN student_activity.`application_status` = 4 THEN student_activity.`student_id` END) verified'),
+                new \yii\db\Expression('COUNT(CASE WHEN student_activity.`application_status` = 3 THEN student_activity.`student_id` END) doc_required'),
+                new \yii\db\Expression('COUNT(CASE WHEN student_activity.`application_status` = 2 THEN student_activity.`student_id` END) rejecteded'),
+                new \yii\db\Expression('COUNT(CASE WHEN student_activity.`application_status` = 1 THEN student_activity.`student_id` END) approved'),
+            ],
+            'joinStudent' => true,
+            'joinUser' => true,
+            'joinRole' => true,
+            'groupBy' => [
+                'student.`academic_year_code`',
+                'student.`regional_code`', 
+                'student.`stream_code`',
+                'student.`block_code`', 
+                'user.username',
+                'role.`name`'
+            ],
+            'orderBy' => [
+                'student.regional_code' => SORT_ASC,
+                'student.academic_year_code' => SORT_ASC,
+                'student.stream_code' => SORT_ASC,
+                'student.block_code' => SORT_ASC,
+            ],
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+        
+        return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+    }
 
 }

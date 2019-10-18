@@ -685,6 +685,11 @@ class AdminSidebarWidget extends Widget
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student/activity-report']),
+                        'name' => 'User Activity',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/student/exam-fee-paid']),
                         'name' => 'Exam Fee Paid',
                     ],
