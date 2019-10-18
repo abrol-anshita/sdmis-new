@@ -4,6 +4,7 @@ use yii\grid\GridView;
 
 $this->title = 'User Activity Report';
 $noDataClass = (count($records) <= 0) ? ' no-data' : '';
+$regionalCenters = common\models\Regional::getRegionalCenterDropdown();
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -63,7 +64,7 @@ $noDataClass = (count($records) <= 0) ? ' no-data' : '';
                                                     <td><?= $i++; ?></td>
                                                     <td><?= $record['academic_year_code'] ?></td>
                                                     <td><?= 'Stream ' . $record['stream_code'] . ' Block ' . substr($record['block_code'], -1) ?></td>
-                                                    <td><?= $record['regional_code'] ?></td>
+                                                    <td><?= array_key_exists($record['regional_code'], $regionalCenters) ? $regionalCenters[$record['regional_code']] : ''; ?></td>
                                                     <td><?= $record['user_name'] ?></td>
                                                     <td><?= $record['role_name'] ?></td>
                                                     <td><?= 'All'; ?></td>
