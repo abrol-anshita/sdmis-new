@@ -21,6 +21,7 @@ class StudentActivitySearch extends \common\models\StudentActivity
     public $student_id;
     public $application_status;
     public $user_by;
+    public $role_id;
     public $reference_no;
     public $enrollment_no;
     public $application_type;
@@ -37,7 +38,7 @@ class StudentActivitySearch extends \common\models\StudentActivity
     {
         return [
             [['device_type', 'ip_address', 'useragent', 'created_on', 'reference_no', 'enrollment_no', 'from_date', 'to_date', 'application_type'], 'string'],
-            [['student_id', 'application_status', 'user_by', 'academic_year_code', 'stream_code', 'block_code', 'regional_center_code'], 'integer'],
+            [['student_id', 'application_status', 'user_by', 'academic_year_code', 'stream_code', 'block_code', 'regional_center_code', 'role_id'], 'integer'],
         ];
     }    
     /**
@@ -122,5 +123,65 @@ class StudentActivitySearch extends \common\models\StudentActivity
             $query->andWhere('student_activity.created_on <= :toDate', [':toDate' => $toDate]);
         }
         return $dataProvider;
+    }
+    
+    /**
+     * Creates data provider instance with search query applied
+     *
+     * @param array $params
+     *
+     * @return Array
+     */
+    public function searchUserActivity($params)
+    {
+        $this->load($params);
+        $queryParams = [
+            'existingLearner' => \common\models\Student::IS_EXISTING_LEARNER_NO,
+            'applicationType' => $this->application_type,
+        ];
+        if(!empty($this->from_date)){
+            $queryParams['fromDate'] = $this->from_date;
+        }
+        if(!empty($this->to_date)){
+            $queryParams['toDate'] = $this->to_date;
+        }
+        if(!empty($this->academic_year_code)){
+            $queryParams['academicYearCode'] = $this->academic_year_code;
+        }
+        if(!empty($this->regional_center_code)){
+            $queryParams['regionalCenterCode'] = $this->regional_center_code;
+        }
+        if(!empty($this->reference_no)){
+            $queryParams['referenceNo'] = $this->reference_no;
+        }
+        if(!empty($this->enrollment_no)){
+            $queryParams['enrollmentNo'] = $this->enrollment_no;
+        }
+        if(!empty($this->application_status)){
+            $queryParams['applicationStatus'] = $this->application_status;
+        }
+        if(!empty($this->user_by)){
+            $queryParams['userBy'] = $this->user_by;
+        }
+        if(!empty($this->role_id)){
+            $queryParams['roleId'] = $this->role_id;
+        }
+        if(!empty($this->device_type)){
+            $queryParams['deviceType'] = $this->device_type;
+        }
+        if (!empty($this->stream_code)) {
+            if (strlen($this->stream_code) > 1) {
+                $arr = str_split($this->stream_code);
+                $queryParams['streamCode'] = $arr[0];
+                $queryParams['blockCode'] = $arr[1];
+            }
+            else {
+                $queryParams['streamCode'] = $this->stream_code;
+            }
+        }
+
+        $records = \common\models\StudentActivity::getUserActivityData($queryParams);
+
+        return $records;
     }
 }

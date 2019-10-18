@@ -37,5 +37,17 @@ trait StudentActivityTrait
                     'dataProvider' => $dataProvider
         ]);
     }
+    
+    public function actionActivityReport()
+    {
+        $searchModel = new \common\models\search\StudentActivitySearch;
+        $searchModel->application_type = \common\models\StudentActivity::APPLICATION_TYPE_ADMISSION;
+        $records = $searchModel->searchUserActivity(\Yii::$app->request->queryParams);
+
+        return $this->render('activity-report', [
+                    'records' => $records,
+                    'searchModel' => $searchModel
+        ]);
+    }
 
 }
