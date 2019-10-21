@@ -87,7 +87,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                                 'attribute' => 'district_code',
                                                 'label' => 'District',
                                                 'value' => function ($model) {
-                                                    return !empty($model->districtCode) ? $model->districtCode->name : '';
+                                                    return !empty($model->districtCode) ? $model->districtCode->name : ' ';
                                                 }
                                             ],
                                             [
