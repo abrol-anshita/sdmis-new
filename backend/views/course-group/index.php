@@ -47,14 +47,14 @@ $this->title = 'Course Group Manager';
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($data) {
-                                            return (isset($data->course->name)) ? $data->course->name : '';
+                                            return (isset($data->courseCode->name)) ? $data->courseCode->name : '';
                                         }
                                     ],
                                     [
                                         'attribute' => 'parent_id',
                                         'label' => 'Parent Course Group ',
                                         'value' => function ($data) {
-                                            return (isset($data->parent->name)) ? $data->course->name.' - '. $data->parent->name : '';
+                                            return (isset($data->parent->name)) ? $data->courseCode->name.' - '. $data->parent->name : '';
                                         }
                                     ],
                                     [
@@ -63,7 +63,7 @@ $this->title = 'Course Group Manager';
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($data) {
-                                            return (isset($data->course->name)) ? $data->course->name.' - '. $data->name : '';
+                                            return (isset($data->courseCode->name)) ? $data->courseCode->name.' - '. $data->name : '';
                                         }
                                     ],
                                     
