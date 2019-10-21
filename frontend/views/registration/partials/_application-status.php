@@ -166,6 +166,26 @@ $eserviceList = \common\models\Eservice::getList();
                             </li> 
                         </ul>  
                     </div>
+                    <?php if ($studentModel['course_code'] == \common\models\Course::SENIOR_SECONDARY) { ?>
+                        <div class="is__review-section">
+                            <div class="is__review-section--title"><span class="text">Xth Board Exam Details</span></div>
+                            <ul class="is__review-section__list">
+                                <li>
+                                    <span class="is__review-section__list--field">Year of Passing</span>
+                                    <span class="is__review-section__list--detail"><?= $studentModel['x_passing_year']; ?></span>
+                                </li>
+                                <li>
+                                    <span class="is__review-section__list--field">Roll Number</span>
+                                    <span class="is__review-section__list--detail"><?= $studentModel['x_roll_number']; ?></span>
+                                </li> 
+                                <li class="single">
+                                    <span class="is__review-section__list--field">Board</span>
+                                    <span class="is__review-section__list--detail"><?= \common\models\Board::getName($studentModel['x_board']); ?></span>
+                                </li>
+
+                            </ul>    
+                        </div>
+                    <?php } ?>
 
                     <div class="is__review-section">
                         <div class="is__review-section--title"><span class="text">Previous Qualification Details</span></div>
