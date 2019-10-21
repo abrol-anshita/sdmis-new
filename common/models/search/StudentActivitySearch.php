@@ -173,7 +173,7 @@ class StudentActivitySearch extends \common\models\StudentActivity
             if (strlen($this->stream_code) > 1) {
                 $arr = str_split($this->stream_code);
                 $queryParams['streamCode'] = $arr[0];
-                $queryParams['blockCode'] = $arr[1];
+                $queryParams['blockCode'] = $this->stream_code;
             }
             else {
                 $queryParams['streamCode'] = $this->stream_code;
