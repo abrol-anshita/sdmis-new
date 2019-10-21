@@ -23,13 +23,8 @@ use Yii;
  */
 class CourseMedium extends \yii\db\ActiveRecord
 {
-    public static function primaryKey()
-    {
-        return ['course_code', 'medium_code'];
-    }
-    
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public static function tableName()
     {
@@ -37,36 +32,35 @@ class CourseMedium extends \yii\db\ActiveRecord
     }
 
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public function rules()
     {
         return [
             [['course_code', 'medium_code'], 'required'],
-            [['course_code', 'medium_code', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
-            [['is_active', 'is_deleted'], 'integer'],
+            [['course_code', 'medium_code', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['course_code', 'medium_code'], 'unique', 'targetAttribute' => ['course_code', 'medium_code']],
             [['course_code'], 'exist', 'skipOnError' => true, 'targetClass' => Course::className(), 'targetAttribute' => ['course_code' => 'code']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['medium_code'], 'exist', 'skipOnError' => true, 'targetClass' => Medium::className(), 'targetAttribute' => ['medium_code' => 'code']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
-            [['course_code', 'medium_code'], 'unique', 'targetAttribute' => ['course_code', 'medium_code'], 'comboNotUnique' => 'The combination of Course and Medium has already been taken.'],
         ];
     }
 
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public function attributeLabels()
     {
         return [
-            'course_code' => 'Course Code',
-            'medium_code' => 'Medium Code',
-            'is_active' => 'Is Active',
-            'is_deleted' => 'Is Deleted',
-            'created_on' => 'Created On',
-            'created_by' => 'Created By',
-            'modified_on' => 'Modified On',
-            'modified_by' => 'Modified By',
+            'course_code' => Yii::t('app', 'Course Code'),
+            'medium_code' => Yii::t('app', 'Medium Code'),
+            'is_active' => Yii::t('app', 'Is Active'),
+            'is_deleted' => Yii::t('app', 'Is Deleted'),
+            'created_on' => Yii::t('app', 'Created On'),
+            'created_by' => Yii::t('app', 'Created By'),
+            'modified_on' => Yii::t('app', 'Modified On'),
+            'modified_by' => Yii::t('app', 'Modified By'),
         ];
     }
 

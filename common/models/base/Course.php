@@ -30,6 +30,7 @@ use Yii;
  * @property Fee[] $fees
  * @property PcpBatch[] $pcpBatches
  * @property PublicExamAttendance[] $publicExamAttendances
+ * @property PublicExamCentreChange[] $publicExamCentreChanges
  * @property Student[] $students
  * @property StudyCenterCourse[] $studyCenterCourses
  * @property StudyCenter[] $studyCenters
@@ -53,9 +54,9 @@ class Course extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['code', 'guid', 'created_by', 'modified_by'], 'required'],
+            [['code', 'guid', 'name'], 'required'],
             [['code', 'category', 'maximum_subjects', 'part_admission_maximum_subjects', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
-            [['guid'], 'string', 'max' => 40],
+            [['guid'], 'string', 'max' => 36],
             [['name'], 'string', 'max' => 30],
             [['guid'], 'unique'],
             [['name'], 'unique'],
@@ -164,6 +165,14 @@ class Course extends \yii\db\ActiveRecord
     public function getPublicExamAttendances()
     {
         return $this->hasMany(PublicExamAttendance::className(), ['course_code' => 'code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPublicExamCentreChanges()
+    {
+        return $this->hasMany(PublicExamCentreChange::className(), ['course_code' => 'code']);
     }
 
     /**

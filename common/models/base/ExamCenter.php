@@ -26,14 +26,14 @@ use Yii;
  * @property int $modified_on
  * @property int $created_on
  *
- * @property State $stateCode
  * @property Country $countryCode
  * @property User $createdBy
- * @property District $districtCode
+ * @property District $stateCode
  * @property User $modifiedBy
  * @property Regional $regionalCode
  * @property ExamCenterCalendar[] $examCenterCalendars
  * @property ExamOnDemand[] $examOnDemands
+ * @property Result[] $results
  * @property UserConnection[] $userConnections
  */
 class ExamCenter extends \yii\db\ActiveRecord
@@ -52,17 +52,16 @@ class ExamCenter extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['code', 'regional_code', 'country_code', 'state_code', 'district_code', 'created_by'], 'required'],
+            [['code', 'guid', 'regional_code', 'name', 'address', 'country_code', 'state_code', 'district_code'], 'required'],
             [['code', 'regional_code', 'country_code', 'state_code', 'district_code', 'pincode', 'seats_available', 'is_active', 'is_deleted', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
-            [['address', 'address1', 'address2'], 'string'],
+            [['address'], 'string'],
             [['guid'], 'string', 'max' => 36],
-            [['name'], 'string', 'max' => 255],
+            [['name', 'address1', 'address2'], 'string', 'max' => 255],
             [['guid'], 'unique'],
             [['code'], 'unique'],
-            [['state_code'], 'exist', 'skipOnError' => true, 'targetClass' => State::className(), 'targetAttribute' => ['state_code' => 'code']],
             [['country_code'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['country_code' => 'code']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
-            [['district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['district_code' => 'code']],
+            [['state_code', 'district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['state_code' => 'state_code', 'district_code' => 'code']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
             [['regional_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::className(), 'targetAttribute' => ['regional_code' => 'code']],
         ];
@@ -98,14 +97,6 @@ class ExamCenter extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getStateCode()
-    {
-        return $this->hasOne(State::className(), ['code' => 'state_code']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
     public function getCountryCode()
     {
         return $this->hasOne(Country::className(), ['code' => 'country_code']);
@@ -122,9 +113,9 @@ class ExamCenter extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getDistrictCode()
+    public function getStateCode()
     {
-        return $this->hasOne(District::className(), ['code' => 'district_code']);
+        return $this->hasOne(District::className(), ['state_code' => 'state_code', 'code' => 'district_code']);
     }
 
     /**
@@ -157,6 +148,14 @@ class ExamCenter extends \yii\db\ActiveRecord
     public function getExamOnDemands()
     {
         return $this->hasMany(ExamOnDemand::className(), ['exam_center_code' => 'code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getResults()
+    {
+        return $this->hasMany(Result::className(), ['exam_center_code' => 'code']);
     }
 
     /**
