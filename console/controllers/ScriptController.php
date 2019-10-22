@@ -379,6 +379,8 @@ class ScriptController extends \yii\console\Controller
     
     public function actionTestCache()
     {
+        \common\models\User::getVerifier();
+        die('here');
         \common\models\StudentEservice::processAfterEServicePayment([
             'studentFeeId' => 3058246,
             'studentId' => 830737

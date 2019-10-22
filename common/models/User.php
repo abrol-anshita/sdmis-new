@@ -355,7 +355,10 @@ class User extends BaseUser implements IdentityInterface
             }
             
         }
-        
+        if(array_key_exists('studentClock', $params)){
+            $modelAQ->andWhere('user.student_clock =:studentClock', [':studentClock' => $params['studentClock']]);
+        }
+
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
@@ -446,6 +449,23 @@ class User extends BaseUser implements IdentityInterface
             return TRUE;
         }
         return FALSE;
+    }
+    
+    public static function getVerifier($params = [])
+    {
+        $queryParams = [
+            'roleId' => Role::ROLE_ADMISSION_VERIFIER,
+            'studentClock' => 1
+        ];
+        $user = self::findByParams($queryParams);
+        pr($user);
+        if(!empty($user)){
+            $pendingStudentCount = Student::findByVerifierId($user['id'], [
+                'applicationStatus' => Student::APPLICATION_STATUS_PENDING,
+                'countOnly' => true,
+            ]);
+            return $user['id'];
+        }
     }
 
 }

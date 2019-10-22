@@ -514,6 +514,10 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere(['like', $tableName.'.master_name', $params['masterName']]);
         }
         
+        if (isset($params['verifierId'])) {
+            $modelAQ->andWhere($tableName . '.verified_by =:verifierId', [':verifierId' => $params['verifierId']]);
+        }
+        
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -565,6 +569,11 @@ class Student extends BaseStudent implements IdentityInterface
     public static function findByMasterName($masterName, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['masterName' => $masterName], $params));
+    }
+    
+    public static function findByVerifierId($verifierId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['verifierId' => $verifierId], $params));
     }
 
     public function assignEnrollment($status, $preview = FALSE)
@@ -2077,6 +2086,7 @@ class Student extends BaseStudent implements IdentityInterface
         $studentModel->pay_status = $studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES ? self::PAY_STATUS_PAID : self::PAY_STATUS_UNPAID;
         $studentModel->application_status = $studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES ? self::APPLICATION_STATUS_APPROVED : self::APPLICATION_STATUS_PENDING;
         $studentModel->master_name = \components\Helper::convertParamsToString($nameParams);
+        $studentModel->verified_by = User::getVerifier();
         if ($studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES) {
             $existingStudent = ExistingStudent::findByEnrollmentNo($studentModel->enrollment_no);
             if (!empty($existingStudent)) {
