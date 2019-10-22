@@ -22,6 +22,9 @@ class CourseGroup extends BaseCourseGroup
     const SECONDARY_LANGUAGE_GROUP2 = 3;
     const SR_SECONDARY_LANGUAGE_GROUP1 = 11;
     const SR_SECONDARY_LANGUAGE_GROUP2 = 12;
+    
+    const SEC_ODE_GROUP = 23;
+    const SR_SEC_ODE_GROUP = 24;
 
     public function rules()
     {
