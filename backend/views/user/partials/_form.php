@@ -96,7 +96,8 @@ $form = ActiveForm::begin([
                 ?>
             </div>
         </div>
-        <div class="col-md-6 col-sm-6 col-xs-6">
+        <div class="col-md-6 col-sm-6 col-xs-6 capacity <?= (!empty($model->role_id) && in_array($model->role_id, [
+            \common\models\Role::ROLE_ADMISSION_VERIFIER, \common\models\Role::ROLE_ADMISSION_APPROVER])) ? '' : 'hide' ?>">
             <?=
             $form->field($model, 'student_capacity')->textInput([
                 'autofocus' => true,

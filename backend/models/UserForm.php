@@ -76,6 +76,13 @@ class UserForm extends \yii\base\Model
             'whenClient' => "function (attribute, value) {
                 return ($('#userform-role_id').val() == '12');
             }",'except' => self::SCENARIO_USER_UPDATE],
+            
+            ['student_capacity', 'required', 'when' => function ($model) {
+                return ($model->role_id == '34' || $model->role_id == '35') ? TRUE : FALSE;
+            }, 
+            'whenClient' => "function (attribute, value) {
+                return ($('#userform-role_id').val() == '34' || $('#userform-role_id').val() == '35');
+            }",'except' => self::SCENARIO_USER_UPDATE],
                     
             [['guid'], 'string', 'max' => 39],
             [['firstname', 'lastname'], 'string', 'max' => 255],
