@@ -455,17 +455,23 @@ class User extends BaseUser implements IdentityInterface
     {
         $queryParams = [
             'roleId' => Role::ROLE_ADMISSION_VERIFIER,
+            'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT,
             'studentClock' => 1
         ];
         $user = self::findByParams($queryParams);
-        pr($user);
         if(!empty($user)){
-            $pendingStudentCount = Student::findByVerifierId($user['id'], [
+            $pendingStudentCount = Student::findByVerifierId($user->id, [
                 'applicationStatus' => Student::APPLICATION_STATUS_PENDING,
                 'countOnly' => true,
             ]);
-            return $user['id'];
+            if($user->student_capacity > $pendingStudentCount){
+                return $user->id;
+            }else{
+                $user->student_clock = 0;
+                $user->save(true, [student_clock]);
+            }
         }
+        
     }
 
 }
