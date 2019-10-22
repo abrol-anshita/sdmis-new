@@ -1578,7 +1578,7 @@ class RegistrationForm extends \yii\base\Model
                     }
                     $mainSubjectList[$value['course_group_id']][] = $value['subject_code'];
                 }else{
-                    if ($value['course_group_id'] == 0) {
+                    if (in_array($value['course_group_id'], [\common\models\CourseGroup::SEC_ODE_GROUP, \common\models\CourseGroup::SR_SEC_ODE_GROUP])) {
                         $data['ondemand_subject'][] = $value['subject_code'];
                     }else{
                         $mainSubjectList[$value['course_group_id']][] = $value['subject_code'];
@@ -1701,7 +1701,8 @@ class RegistrationForm extends \yii\base\Model
                     }
                 }
                 \common\models\StudentSubject::saveData($student->id, [
-                    'subjects' => $mainSubjects
+                    'subjects' => $mainSubjects,
+                    'courseCode' => $student->course_code
                 ]);
             }
             $transaction->commit();
