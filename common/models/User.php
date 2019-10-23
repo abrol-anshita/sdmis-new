@@ -489,16 +489,20 @@ class User extends BaseUser implements IdentityInterface
                 $user->save(true, ['student_clock']);
             }
         }
-        $firstUser = $users[$first];
-        $pendingStudentCount = Student::findByVerifierId($firstUser->id, [
-                'applicationStatus' => Student::APPLICATION_STATUS_PENDING,
-                'countOnly' => true,
-        ]);
-        if($firstUser->student_capacity > $pendingStudentCount){
-            $firstUser->student_clock = 1;
-            $firstUser->save(true, ['student_clock']);
-            return $firstUser->id;
+        
+        foreach ($users as $key => $user) {
+            $pendingStudentCount = Student::findByVerifierId($user->id, [
+                    'applicationStatus' => Student::APPLICATION_STATUS_PENDING,
+                    'countOnly' => true,
+            ]);
+            if($user->student_capacity > $pendingStudentCount){
+                $user->student_clock = 1;
+                $user->save(true, ['student_clock']);
+                return $user->id;
+                break;
+            }
         }
+        
     }
     
 }
