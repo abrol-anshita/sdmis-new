@@ -379,11 +379,11 @@ class ScriptController extends \yii\console\Controller
     
     public function actionTestCache()
     {
-        \common\models\User::getVerifier();
-        die('here');
+//        $verifierId = \common\models\User::getVerifier();
+//        pr($verifierId);
         \common\models\StudentEservice::processAfterEServicePayment([
-            'studentFeeId' => 3058246,
-            'studentId' => 830737
+            'studentFeeId' => 3114033,
+            'studentId' => 1107572
         ]);
         die('here');
         $academicYears = \common\models\AcademicYear::getAcademicYearDropdown([

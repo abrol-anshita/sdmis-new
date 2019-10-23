@@ -453,25 +453,52 @@ class User extends BaseUser implements IdentityInterface
     
     public static function getVerifier($params = [])
     {
-        $queryParams = [
+        $users = self::findByParams([
             'roleId' => Role::ROLE_ADMISSION_VERIFIER,
+            'resultCount' => caching\ModelCache::RETURN_ALL,
             'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT,
-            'studentClock' => 1
-        ];
-        $user = self::findByParams($queryParams);
-        if(!empty($user)){
+            'orderBy' => ['user.id' => SORT_ASC]
+        ]);
+        if(empty($users)){
+            return NULL;
+        }
+        $keys = array_keys($users);
+        $first = current($keys);
+        $last = end($keys);
+        foreach ($users as $key => $user) {
             $pendingStudentCount = Student::findByVerifierId($user->id, [
                 'applicationStatus' => Student::APPLICATION_STATUS_PENDING,
                 'countOnly' => true,
             ]);
-            if($user->student_capacity > $pendingStudentCount){
+            if($user->student_clock == 1 && $user->student_capacity > $pendingStudentCount){
+                if($key == $last){
+                    $nextUser = $users[$first];
+                    $nextUser->student_clock = 1;
+                    $nextUser->save(true, ['student_clock']);
+                }else{
+                    $nextUser = $users[$key+1];
+                    $nextUser->student_clock = 1;
+                    $nextUser->save(true, ['student_clock']);
+                }
+                $user->student_clock = 0;
+                $user->save(true, ['student_clock']);
                 return $user->id;
+                break;
             }else{
                 $user->student_clock = 0;
-                $user->save(true, [student_clock]);
+                $user->save(true, ['student_clock']);
             }
         }
-        
+        $firstUser = $users[$first];
+        $pendingStudentCount = Student::findByVerifierId($firstUser->id, [
+                'applicationStatus' => Student::APPLICATION_STATUS_PENDING,
+                'countOnly' => true,
+        ]);
+        if($firstUser->student_capacity > $pendingStudentCount){
+            $firstUser->student_clock = 1;
+            $firstUser->save(true, ['student_clock']);
+            return $firstUser->id;
+        }
     }
-
+    
 }
