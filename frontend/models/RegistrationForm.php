@@ -942,6 +942,11 @@ class RegistrationForm extends \yii\base\Model
         $student->academic_year_code = $this->academic_year;
         $student->study_center_id = $this->study_center_id;
         $student->trade_id = $this->trade_id;
+        
+        if(empty($student->verified_by)){
+            $student->verified_by = \common\models\User::getVerifier();
+        }
+        
         if (empty($student->other_docname)) {
             $student->other_docname = NULL;
         }

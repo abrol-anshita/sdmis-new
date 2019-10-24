@@ -451,6 +451,12 @@ class User extends BaseUser implements IdentityInterface
         return FALSE;
     }
     
+    /**
+     * Get the verifierId | NULL for students.
+     * @param type $params
+     * @return type NULL|UserId
+     */
+    
     public static function getVerifier($params = [])
     {
         $users = self::findByParams([
