@@ -13,7 +13,7 @@ class HomeController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (Yii::$app->user->hasAdmissionVerifierRole() || hasAdmissionApproverRole) {
+        if (Yii::$app->user->hasAdmissionVerifierRole() || Yii::$app->user->hasAdmissionApproverRole()) {
             $this->layout = 'new-main';
         }
         return parent::beforeAction($action);
@@ -24,6 +24,12 @@ class HomeController extends AdminController
         if (Yii::$app->user->hasPublicExamCenterRole()) {
             return $this->redirect(\yii\helpers\Url::toRoute(['home/exam-center']));
         }
+        
+        $view = 'index.php';
+        
+        if (Yii::$app->user->hasAdmissionVerifierRole() || Yii::$app->user->hasAdmissionApproverRole()) {
+            $view = 'new-index.php';
+        }
 
         $cacheParams = [
             'forceCache' => TRUE,
@@ -32,7 +38,7 @@ class HomeController extends AdminController
 
         $dashboardCacheObj = new \frontend\components\caching\DashboardCache(Yii::$app->user->id, $cacheParams);
         if (($data = $dashboardCacheObj->get())) {
-            return $this->render('index.php', $data);
+            return $this->render($view, $data);
         }
 
         $params = [];
@@ -152,7 +158,7 @@ class HomeController extends AdminController
 
         //home controller data caching in redis server
         $dashboardCacheObj->set($dashboardArr);
-        return $this->render('index.php', $dashboardArr);
+        return $this->render($view, $dashboardArr);
     }
 
     private function getLastTenDaysRegistration($courseCode, $params = [])

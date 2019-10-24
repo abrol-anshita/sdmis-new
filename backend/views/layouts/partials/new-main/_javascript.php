@@ -30,6 +30,7 @@
 
 <script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/js/app.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>   
 <script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/dev/js/common/location.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>  
+<script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/dev/js/common/home.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>  
 <script type="text/javascript" src="<?= \Yii::$app->params['newStaticHttpPath'] ?>/dev/js/common/status.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
 <script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/dev/js/common/general.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>   
 <script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/dev/js/common/uploadfile.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script> 
