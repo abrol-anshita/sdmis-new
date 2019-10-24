@@ -11,8 +11,15 @@ use Yii;
  */
 class HomeController extends AdminController
 {
+    public function beforeAction($action)
+    {
+        if (Yii::$app->user->hasAdmissionVerifierRole() || hasAdmissionApproverRole) {
+            $this->layout = 'new-main';
+        }
+        return parent::beforeAction($action);
+    }
 
-    public function actionIndex()
+        public function actionIndex()
     {
         if (Yii::$app->user->hasPublicExamCenterRole()) {
             return $this->redirect(\yii\helpers\Url::toRoute(['home/exam-center']));

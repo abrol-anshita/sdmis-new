@@ -1,0 +1,70 @@
+/* Begin Objects */
+@import 'partials/counter';
+@import 'partials/login';
+@import 'partials/columndesign';
+
+.o-container {
+    width:1000px;
+    background:red;
+    @include font-size(20);
+    @include font-weight(thin);
+    @include responsive(sm) {
+        background:blue;  
+
+    }
+}
+
+.o-pagecontent {
+    &__head{
+        @include flexbox();
+        @include justify-content(space-between);
+        @include align-items(center);
+        @include margin-bottom(15);
+        &-title {
+            color:$black;
+            @include font-size(24);
+        }
+        &-actionwrap {
+            @include flexbox(); 
+        }
+    }
+    &__body{
+    width:$viewportSize;
+    @include box-shadow(-1px 1px 2px 0px rgba(0, 0, 0, 0.15));
+    @include padding(15); 
+    position: relative;
+    &--whitebg {
+        background:$white;
+    }
+    &--righttoparrow {
+
+        &:after {
+        position: absolute;
+        right:0;
+        top: -8px;
+        border-top: .5em solid;
+        border-right: .5em solid transparent;
+        border-left: .5em solid transparent;
+        margin-left: .455em;
+        content:"";
+        border-top-color: $white;
+        @include rotate (180);
+        }
+    }
+   
+    }
+}
+
+.o-sectionhead {
+    @include flexbox();
+    @include align-items(center);
+    @include justify-content(space-between);
+    border-bottom:1px $lightborder solid;
+    @include padding-bottom(15);
+    @include margin-bottom(15);  
+    &-title {
+        @include font-size(20);
+        @include font-weight(medium); 
+        
+    }
+}

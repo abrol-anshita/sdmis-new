@@ -1,0 +1,82 @@
+.c-modal, .bootbox  { 
+    z-index: 99999;
+    &.size {
+        &-600{
+            .modal-dialog {
+             max-width: 600px;
+            }
+        }
+        &-700{
+            .modal-dialog {
+             max-width: 700px;
+            }
+        }
+        &-800{
+            .modal-dialog {
+             max-width: 800px;
+            }
+        }
+        &-900{
+            .modal-dialog {
+             max-width: 900px;
+            }
+        }
+    }
+    &.designone, &.modal {
+        .modal-body, .modal-footer {
+          // background:#f2f4f6
+           background:#fff
+        } 
+        .modal-content {
+            @include border-radius(0);
+        }
+        .modal-header {
+            background-color: #37474f;
+            border-bottom: 0 solid transparent;
+            @include border-radius(0);
+            @include font-size(17);
+            @include font-weight(normal);
+            line-height: 1.46;
+            letter-spacing: -.0135em;
+            color: #fff;
+            max-height: 76px;
+            min-height: inherit;
+            overflow: hidden;
+            text-align: left;
+            position: relative;
+            &::before {
+                background: #ef3e36;
+                background: -moz-linear-gradient(left,#ef3e36 0,#ef3e36 25%,#abba2f 25%,#abba2f 50%,#f57a27 50%,#f57a27 75%,#19b5e9 75%,#19b5e9 100%);
+                background: -webkit-gradient(left top,right top,color-stop(0,#ef3e36),color-stop(25%,#ef3e36),color-stop(25%,#abba2f),color-stop(50%,#abba2f),color-stop(50%,#f57a27),color-stop(75%,#f57a27),color-stop(75%,#19b5e9),color-stop(100%,#19b5e9));
+                background: -webkit-linear-gradient(left,#ef3e36 0,#ef3e36 25%,#abba2f 25%,#abba2f 50%,#f57a27 50%,#f57a27 75%,#19b5e9 75%,#19b5e9 100%);
+                background: -o-linear-gradient(left,#ef3e36 0,#ef3e36 25%,#abba2f 25%,#abba2f 50%,#f57a27 50%,#f57a27 75%,#19b5e9 75%,#19b5e9 100%);
+                background: -ms-linear-gradient(left,#ef3e36 0,#ef3e36 25%,#abba2f 25%,#abba2f 50%,#f57a27 50%,#f57a27 75%,#19b5e9 75%,#19b5e9 100%);
+                background: linear-gradient(to right,#ef3e36 0,#ef3e36 25%,#abba2f 25%,#abba2f 50%,#f57a27 50%,#f57a27 75%,#19b5e9 75%,#19b5e9 100%);
+                height: 5px;
+                width: 100%;
+                position: absolute;
+                left: 0;
+                top: 0;
+                content:"";
+            }
+        }
+    } 
+}
+
+ .bootbox {
+    .modal-dialog {
+ 	    max-width:600px;
+    }
+    .modal-title {
+        width:100%;
+        text-align:left;
+    }
+    button.close {
+        position: absolute;
+        right: 20px;
+        color: white;
+        outline: none;
+        border:none;
+        cursor: pointer;
+    }
+ } 

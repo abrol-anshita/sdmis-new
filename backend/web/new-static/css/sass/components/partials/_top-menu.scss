@@ -1,0 +1,420 @@
+.top-menu,
+.menu--breakup {
+    overflow: visible !important;
+    outline: none !important;
+    background: lighten($themeblue, 10%);
+    @include flexbox();
+    margin-bottom: 0;
+    padding: 0;
+
+    @include responsive(xl) {
+        >li {
+            >a {
+                padding: 16px 24px !important;
+                font-size: 14px !important;
+            }
+
+            .sub-menu,
+            .sub-sub-menu,
+            .sub-sub-sub-menu,
+            .sub-sub-sub-sub-menu,
+            .sub-sub-sub-sub-sub-menu,
+            .sub-sub-sub-sub-sub-sub-menu {
+                li {
+                    a {
+                        font-size: 14px !important;
+                    }
+                }
+
+            }
+        }
+
+        >li {
+            &.active {
+                background: $themeblue none repeat scroll 0 0 !important;
+                color: $white;
+            }
+        }
+
+    }
+
+    @include responsive(lg) {
+        >li {
+            >a {
+                padding: 16px 12px !important;
+                font-size: 14px !important;
+            }
+
+            .sub-menu,
+            .sub-sub-menu,
+            .sub-sub-sub-menu,
+            .sub-sub-sub-sub-menu,
+            .sub-sub-sub-sub-sub-menu,
+            .sub-sub-sub-sub-sub-sub-menu {
+                li {
+                    a {
+                        font-size: 14px !important;
+                    }
+                }
+
+            }
+
+            &.active {
+                background: $themeblue none repeat scroll 0 0 !important;
+                color: $white;
+            }
+        }
+
+    }
+
+    @include responsive(cmd) {
+        >li {
+            >a {
+                font-size: 14px !important;
+            }
+
+            .sub-menu,
+            .sub-sub-menu,
+            .sub-sub-sub-menu,
+            .sub-sub-sub-sub-menu,
+            .sub-sub-sub-sub-sub-menu,
+            .sub-sub-sub-sub-sub-sub-menu {
+                li {
+                    a {
+                        font-size: 12px !important;
+                    }
+                }
+
+            }
+
+            &.active {
+                background: $themeblue none repeat scroll 0 0 !important;
+                color: $white;
+            }
+        }
+
+    }
+
+    >li {
+        display: inline-block;
+        position: relative;
+
+        >a {
+            display: block;
+            font-size: 13px;
+            color: $white;
+            padding: 16px 8px;
+            @include transition(all 0.3s ease);
+
+
+            .fa-angle-left {
+                -webkit-transform: rotate(270deg) !important;
+                -moz-transform: rotate(270deg) !important;
+                -o-transform: rotate(270deg) !important;
+                -ms-transform: rotate(270deg) !important;
+                transform: rotate(270deg) !important;
+                margin-top: 2px;
+                margin-left: 8px;
+            }
+        }
+
+        &.active {
+            background: $themeblue none repeat scroll 0 0 !important;
+            color: $white;
+        }
+
+        &.dropdown {
+            @include transition(all 0.3s ease);
+
+            >a {}
+
+            &:hover,
+            &:focus {
+                .sub-menu {
+                    display: block;
+                    top: 48px;
+                }
+            }
+        }
+
+        &:hover,
+        &:focus {
+
+            >a,
+            >a:after {
+                color: $white;
+                background: darken($themeblue, 9%);
+            }
+        }
+
+        &.dropdown--right {
+            a {
+                .fa-angle-left { 
+                    @include rotate(360); 
+                }
+            }
+
+            .sub-menu,
+            .sub-sub-menu,
+            .sub-sub-sub-menu,
+            .sub-sub-sub-sub-menu,
+            .sub-sub-sub-sub-sub-menu,
+            .sub-sub-sub-sub-sub-sub-menu { 
+                right: 0;
+
+                .dropdown {
+
+                    .sub-menu,
+                    .sub-sub-menu,
+                    .sub-sub-sub-menu,
+                    .sub-sub-sub-sub-menu,
+                    .sub-sub-sub-sub-sub-menu,
+                    .sub-sub-sub-sub-sub-sub-menu {
+                        left: 250px;
+                        border-left: none;
+                        border-right: 2px solid #4a72fb;
+                    }
+                }
+            }
+        }
+        &.dropdown--left {
+            a {
+                .fa-angle-left { 
+                    @include rotate(180);  
+                }
+            }
+
+            .sub-menu,
+            .sub-sub-menu,
+            .sub-sub-sub-menu,
+            .sub-sub-sub-sub-menu,
+            .sub-sub-sub-sub-sub-menu,
+            .sub-sub-sub-sub-sub-sub-menu {
+                left: auto !important;
+                right: 0;
+
+                .dropdown {
+
+                    .sub-menu,
+                    .sub-sub-menu,
+                    .sub-sub-sub-menu,
+                    .sub-sub-sub-sub-menu,
+                    .sub-sub-sub-sub-sub-menu,
+                    .sub-sub-sub-sub-sub-sub-menu {
+                        right: 250px;
+                        border-left: none;
+                        border-right: 2px solid #4a72fb;
+                    }
+                }
+            }
+        }
+
+        // &:last-child,
+        // &:nth-last-child(2),
+        // &:nth-last-child(3) {
+        //     a {
+        //         .fa-angle-left {
+        //             -webkit-transform: rotate(360deg);
+        //             -moz-transform: rotate(360deg);
+        //             -o-transform: rotate(360deg);
+        //             -ms-transform: rotate(360deg);
+        //             transform: rotate(360deg);
+        //         }
+        //     }
+
+        //     .sub-menu,
+        //     .sub-sub-menu,
+        //     .sub-sub-sub-menu,
+        //     .sub-sub-sub-sub-menu,
+        //     .sub-sub-sub-sub-sub-menu,
+        //     .sub-sub-sub-sub-sub-sub-menu {
+        //         left: auto !important;
+        //         right: 0;
+
+        //         .dropdown {
+
+        //             .sub-menu,
+        //             .sub-sub-menu,
+        //             .sub-sub-sub-menu,
+        //             .sub-sub-sub-sub-menu,
+        //             .sub-sub-sub-sub-sub-menu,
+        //             .sub-sub-sub-sub-sub-sub-menu {
+        //                 right: 250px;
+        //                 border-left: none;
+        //                 border-right: 2px solid #4a72fb;
+        //             }
+        //         }
+        //     }
+        // }
+
+        /* Begin submenu style */
+        .sub-menu,
+        .sub-sub-menu,
+        .sub-sub-sub-menu,
+        .sub-sub-sub-sub-menu,
+        .sub-sub-sub-sub-sub-menu,
+        .sub-sub-sub-sub-sub-sub-menu {
+            position: absolute;
+            left: 0;
+            background: $white none repeat scroll 0 0;
+            width: 250px;
+            display: none;
+            z-index: 10;
+            padding: 0;
+            @include transition(all 0.3s ease);
+            border-top: 1px solid #dcdcdc;
+            @include box-shadow(0px 0px 2px 0px rgba(0, 0, 0, 0.37));
+
+            li {
+                position: relative;
+
+                a {
+                    color: $black;
+                    border-bottom: 1px solid #dcdcdc;
+                    margin: 0px 20px;
+                    padding: 12px 0px;
+                    @include transition(all 0.3s ease);
+                    font-size: 13px;
+
+                    &:hover,
+                    &:focus {
+                        color: $themeblue;
+                    }
+
+                    .fa-angle-left {
+                        @include rotate(180);
+                    }
+                }
+            }
+        }
+
+        .sub-sub-menu {
+            left: 250px;
+            top: 20px;
+            border-left: 2px solid lighten($themeblue, 5%);
+        }
+
+        .sub-sub-sub-menu {
+            left: 250px;
+            top: 20px;
+            border-left: 2px solid lighten($themeblue, 5%);
+        }
+
+        .sub-sub-sub-sub-menu {
+            left: 250px;
+            top: 20px;
+            border-left: 2px solid lighten($themeblue, 5%);
+        }
+
+        .sub-sub-sub-sub-sub-menu {
+            left: 250px;
+            top: 20px;
+            border-left: 2px solid lighten($themeblue, 5%);
+        }
+
+        .sub-sub-sub-sub-sub-menu {
+            left: 250px;
+            top: 20px;
+            border-left: 2px solid lighten($themeblue, 5%);
+        }
+
+        .sub-sub-sub-sub-sub-sub-menu {
+            left: 250px;
+            top: 20px;
+            border-left: 2px solid lighten($themeblue, 5%);
+        }
+
+        .sub-menu {
+            li {
+                &.dropdown {
+                    >a {
+                        &:after {
+                            content: '\f105';
+                            font-family: $iconfont;
+                            color: $white;
+                            @include font-size(16);
+                            @include padding-left(8);
+                            @include transition(all 0.3s ease);
+                            float: right;
+                        }
+                    }
+
+                    &:hover,
+                    &:focus {
+
+                        .sub-sub-menu {
+                            display: block;
+                            top: 0px;
+                        }
+                    }
+
+                    .sub-sub-menu {
+                        li {
+                            &.dropdown {
+
+                                &:hover,
+                                &:focus {
+
+                                    .sub-sub-sub-menu {
+                                        display: block;
+                                        top: 0px;
+                                        left: 198px;
+                                    }
+                                }
+
+                                .sub-sub-sub-menu {
+                                    li {
+                                        &.dropdown {
+
+                                            &:hover,
+                                            &:focus {
+
+                                                .sub-sub-sub-sub-menu {
+                                                    display: block;
+                                                    top: 0px;
+                                                    left: 198px;
+                                                }
+                                            }
+
+                                            .sub-sub-sub-sub-menu {
+                                                li {
+                                                    &.dropdown {
+
+                                                        &:hover,
+                                                        &:focus {
+                                                            .sub-sub-sub-sub-sub-menu {
+                                                                display: block;
+                                                                top: 0px;
+                                                                left: 198px;
+                                                            }
+                                                        }
+
+                                                        .sub-sub-sub-sub-sub-menu {
+                                                            li {
+                                                                &.dropdown {
+
+                                                                    &:hover,
+                                                                    &:focus {
+                                                                        .sub-sub-sub-sub-sub-sub-menu {
+                                                                            display: block;
+                                                                            top: 0px;
+                                                                            left: 198px;
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

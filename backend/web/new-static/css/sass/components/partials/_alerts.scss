@@ -1,0 +1,62 @@
+.c-alerts {
+    $this: &;
+    @include flexbox();
+    @include flex-direction(row, horizontal);
+    @include justify-content(space-between);
+    @include align-items(center);
+    @include padding(9 0);
+    border: 1px solid $black_sh4;
+    @include margin-bottom(15);
+    p {
+        @include font-size (13);
+        color:$black_sh1;
+        @include padding(0 15);
+        @include margin-bottom(0);
+    }
+    .crossicon {
+      @include font-size(13); 
+      color:$black_sh1;
+      border:1px $black_sh1 solid; 
+      @include size(25px);
+      @include border-radius(50%);
+      @include flexbox();
+      @include justify-content(center); 
+      @include align-items(center);
+      @include margin-right(15);
+      cursor: pointer;
+    }
+    &-primary {
+        @include alert-bg($primary);
+        
+     }
+     &-success {
+        @include alert-bg($success);
+        
+    }
+    &-info {
+        @include alert-bg($info);
+        
+    }
+    &-warning {
+        @include alert-bg($warning);
+        
+    }
+    &-danger {
+        @include alert-bg($danger);
+        
+    }
+    &-inverse {
+        @include alert-bg($inverse);
+        
+    }
+
+    &-inverse {
+        @include alert-bg($inverse);
+        
+    }
+    &-themeblue {
+        @include alert-bg($themeblue);
+        
+    }
+} 
+

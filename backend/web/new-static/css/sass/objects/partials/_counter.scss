@@ -1,0 +1,206 @@
+/* Counters
+----------------------------- */
+
+.o-counter {
+    $this: &;
+    &__main {
+        @include flexbox();
+        @include justify-content(space-between);
+        @include align-items(center);
+        margin-bottom: 15px;
+        $this: &;
+
+        &.with--bg {
+            background: $white none repeat scroll 0 0;
+            padding: 15px;
+            @include box-shadow(0px 0px 2px 0px rgba(0, 0, 0, 0.37));
+        }
+
+        &.layout--one {
+            #{$this}-item {
+                position: relative;
+                @include flexbox();
+                @include align-items(center);
+
+                &.layout--color1 {
+                    #{$this}-value {
+                        .title {
+                            background: $themeblue none repeat scroll 0 0;
+                        }
+                    }
+
+                    #{$this}-icon {
+                        background: darken($themeblue, 15%);
+                        color: $white;
+                    }
+                }
+
+                &.layout--color2 {
+                    #{$this}-value {
+                        .title {
+                            background: $themeyellow none repeat scroll 0 0;
+                        }
+                    }
+
+                    #{$this}-icon {
+                        background: darken($themeyellow, 15%);
+                        color: $white;
+                    }
+                }
+
+                &.layout--color3 {
+                    #{$this}-value {
+                        .title {
+                            background: $themegreen none repeat scroll 0 0;
+                        }
+                    }
+
+                    #{$this}-icon {
+                        background: darken($themegreen, 15%);
+                        color: $white;
+                    }
+                }
+
+                &.layout--color4 {
+                    #{$this}-value {
+                        .title {
+                            background: $themeorange none repeat scroll 0 0;
+                        }
+                    }
+
+                    #{$this}-icon {
+                        background: darken($themeorange, 15%);
+                        color: $white;
+                    }
+                }
+
+                &.layout--color5 {
+                    #{$this}-value {
+                        .title {
+                            background: $red_sh1 none repeat scroll 0 0;
+                        }
+                    }
+
+                    #{$this}-icon {
+                        background: darken($red_sh1, 15%);
+                        color: $white;
+                    }
+                }
+            }
+
+            #{$this}-icon {
+                position: absolute;
+                right: 40px;
+                top: auto;
+                @include flexbox();
+                @include justify-content(center);
+                @include align-items(center);
+                width: 60px;
+                height: 60px;
+                @include border-radius(100%);
+                @include box-shadow(0px 0px 22px -8px rgba(0, 0, 0, 0.17));
+                z-index: 9;
+                background: $white none repeat scroll 0 0;
+                @include font-size(25);
+            }
+
+            #{$this}-value {
+                width: $viewportSize;
+                @include flexbox();
+                flex-wrap: wrap;
+                @include flex-direction(column-reverse, vertical);
+
+                .count,
+                .title {
+                    width: $viewportSize;
+                    min-height: 80px;
+                }
+
+                .count {
+                    padding: 20px 15px;
+                    @include font-size(35);
+                    font-weight: 700;
+                }
+
+                .title {
+                    padding: 15px 15px;
+                    @include flexbox();
+                    @include justify-content(space-between);
+
+                    &--label {
+                        color: $white;
+                        @include font-size(20);
+                    }
+
+                    &--link {
+                        a {
+                            color: $white;
+                            text-decoration: none;
+                            @include font-size(14);
+
+                            span {
+                                margin-right: 6px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        &-item {
+            width: calc(100% - 30px);
+            background: $white none repeat scroll 0 0;
+            @include box-shadow(0px 0px 22px -8px rgba(0, 0, 0, 0.17));
+            margin: 15px;
+
+            &.layout--rounded {
+                @include border-radius(4px);
+                overflow: hidden;
+            }
+        }
+    }
+    &--col {
+        @include justify-content(flex-start);
+        flex-wrap: wrap; 
+    }
+    &--col-5 { 
+        #{$this}-item {
+            width: calc(100% / 5 - 30px);
+        }
+    }
+
+    &--col-4 { 
+        #{$this}-item {
+            width: calc(100% / 4 - 30px);
+        }
+    }
+
+    &--col-3 { 
+        #{$this}-item {
+            width: calc(100% / 3 - 30px);
+        }
+    }
+
+    &--col-2 { 
+        #{$this}-item {
+            width: calc(100% / 2 - 30px);
+        }
+    }
+}
+
+
+.ooo-login {
+    $this: &;
+
+    &-withoutbrand {
+        #{$this}__brand {
+            display: none;
+        }
+    }
+
+    &-withbrand {
+        #{$this}__main {
+            min-height: calc(100vh - 105px);
+        }
+    }
+}

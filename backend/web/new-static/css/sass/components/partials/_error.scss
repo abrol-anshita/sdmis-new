@@ -1,0 +1,32 @@
+.c-errorsection {
+   width: $viewportSize;
+   @include flexbox();
+   @include flex-direction(column, vertical);
+   @include align-items(flex-start);
+   @include justify-content(flex-start);
+   @include margin-top(200);
+   background:url('../images/error.jpg') no-repeat right center;
+   min-height: 500px;
+  
+   &__content {
+       text-align: center;
+       width:calc(100% - 40%); 
+       a{ 
+           display: inline-block
+       }
+       p {
+           line-height: 24px;
+           @include padding(0 20%);
+           @include font-size (22); 
+           color:#636363; 
+           @include margin-bottom(35);
+       }
+       h2  {
+           @include font-size (40);
+           color: #1c1c1c;
+           @include font-weight(extrabold);
+           @include margin-bottom(20);
+       }
+   }
+} 
+

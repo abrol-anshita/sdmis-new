@@ -1,0 +1,30 @@
+.c-shortcounterwrap {
+    width: $viewportSize;
+   
+
+    &__countergroup {
+        @include flexbox();
+        &-item {
+            @include padding(10 16);
+            @include font-size(14);
+            @include margin-right(15);
+            color:$black;
+                &--greenbg { 
+                    background: lighten($green, 35%); 
+                    border-bottom-color: lighten($green, 35%);  
+                }
+                &--infobg { 
+                    background: lighten($info, 35%); 
+                    border-bottom-color: lighten($info, 35%);  
+                }
+                &--flickrbg { 
+                    background: lighten($flickr, 35%); 
+                    border-bottom-color: lighten($flickr, 35%);  
+                }
+                &--instagrambg { 
+                    background: lighten($instagram, 35%); 
+                    border-bottom-color: lighten($instagram, 35%);  
+                }
+        }
+    }
+}
