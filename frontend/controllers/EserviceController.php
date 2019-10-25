@@ -129,8 +129,8 @@ class EserviceController extends AppController
 
             $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
             // Extra fees in case of Part Admission or Stream 2
-            if((Yii::$app->student->identity->part_admission == \common\models\ListType::PART_ADMISSION_YES && Yii::$app->student->identity->stream_code == \common\models\Stream::STREAM_1CODE)
-                    || Yii::$app->student->identity->stream_code == \common\models\Stream::STREAM_2CODE){
+            if(Yii::$app->student->identity->part_admission == \common\models\ListType::PART_ADMISSION_YES 
+                    && in_array(Yii::$app->student->identity->stream_code, [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE])){
                 $total_fees = 0;
                 foreach($eserviceFees as $key => $val){
                     if($key == 'eservice_fee'){
@@ -141,7 +141,7 @@ class EserviceController extends AppController
                     $eserviceFees['totalFees'] = $total_fees;
                 }
             }
-            
+
             // Save Student Fee & Student Fee Detail
             $feesData = array();
             $feesData['totalFees'] = $eserviceFees['totalFees'];
