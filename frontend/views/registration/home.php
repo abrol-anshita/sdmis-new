@@ -86,11 +86,11 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                 <!-- Main Menu end -->
 
                 <div class="streams__wrapper-banner">
-                    <!--                    <div class="banner--item">
+                    <div class="banner--item">
                         <figure>
-                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-2.jpg" class="img-fluid">
+                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/swach-bharat.jpg" class="img-fluid">
                         </figure>
-                    </div>-->
+                    </div>
                     <div class="banner--item">
                         <a href="/home/fake-website-lists">
                             <figure>
