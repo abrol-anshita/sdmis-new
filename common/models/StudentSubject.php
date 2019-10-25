@@ -40,6 +40,7 @@ class StudentSubject extends BaseStudentSubject
     const TMA_STATUS_PENDING = 0;
     const TMA_STATUS_AI_FREEZE = 1;
     const TMA_STATUS_RC_FREEZE = 2;
+    const PART_ADMISSION_SUBJACT = 4;
     
     /**
      * @inheritdoc
@@ -114,6 +115,9 @@ class StudentSubject extends BaseStudentSubject
         
         if(isset($params['tocStatus'])){
             $modelAQ->andWhere($tableName . '.transfer_of_credit_status =:tocStatus', [':tocStatus' => $params['tocStatus']]);
+        }
+        if(isset($params['notToc'])){
+            $modelAQ->andWhere($tableName . '.is_transfer_of_credit = :notToc', [':notToc' => self::IS_TOC_NO]);
         }
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
