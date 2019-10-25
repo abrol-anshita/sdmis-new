@@ -116,6 +116,9 @@ class StudentSubject extends BaseStudentSubject
         if(isset($params['tocStatus'])){
             $modelAQ->andWhere($tableName . '.transfer_of_credit_status =:tocStatus', [':tocStatus' => $params['tocStatus']]);
         }
+        if(isset($params['notToc'])){
+            $modelAQ->andWhere($tableName . '.is_transfer_of_credit = :notToc', [':notToc' => self::IS_TOC_NO]);
+        }
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
