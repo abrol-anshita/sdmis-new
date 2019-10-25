@@ -20,6 +20,7 @@ class StudentController extends \backend\controllers\AdminController
 {
     protected $regionalCode = NULL;
     protected $studyCenterId = NULL;
+    protected $verifierId = NULL;
 
     protected $paid = FALSE;
     protected $approved = FALSE;
@@ -97,6 +98,7 @@ class StudentController extends \backend\controllers\AdminController
             $model->examFeePaid = $this->examFeePaid;
             $model->isNodal = $this->isNodal;
             $model->recheckFeePaid = $this->recheckFeePaid;
+            $model->verified_by = $this->verifierId;
             
             $requestParams = \Yii::$app->request->queryParams;
             if (empty($requestParams['StudentSearch'])) {

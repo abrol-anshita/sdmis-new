@@ -145,6 +145,7 @@ class StudentSearch extends \common\models\Student
             'student.mobile_no' => $this->mobile_no,
             'student.previous_board' => $this->previous_board,
             'student.part_admission' => $this->part_admission,
+            'student.verified_by' => $this->verified_by,
         ]);
         
         if (!empty($this->stream_code)) {
