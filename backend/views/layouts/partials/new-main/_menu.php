@@ -1,7 +1,7 @@
 <?php
 
 use common\models\Permission;
-
+$menuItems = new \backend\widgets\AdminSidebarWidget();
 ?>
 
 <!-- Navigation -->
@@ -21,12 +21,33 @@ use common\models\Permission;
         </div>
         <div class="c-navigation__main-menu">
             <ul class="menu--section menu--breakup menu--breakup-xl menu--breakup-lg menu--breakup-cmd">
-                <li>
-                    <a href="<?= \yii\helpers\Url::toRoute(['home/index']) ?>">
-                        <i class="fa fa-dashboard"></i>
-                        <span>Dashboard</span>
-                    </a>
-                </li>
+                <?php foreach ($menuItems->menu as $item): ?>
+                    <?php
+                    $active = '';
+                    $url = \yii\helpers\Url::to([Yii::$app->controller->id . '/' . Yii::$app->controller->action->id]);
+                    if ($url == $item['url']) {
+                        $active = 'active';
+                    }
+                    ?>
+                    <li class="<?= $active;?> <?= (isset($item['children'])) ? 'treeview dropdown' : '' ?>">
+                        <a href="<?= $item['url'] ?>" target="<?= (isset($item['target'])) ? $item['target'] : '_self'?>">
+                            <i class="<?= $item['icon'] ?>"></i>
+                            <span><?= $item['name'] ?></span>
+                            <i class="fa fa-angle-left pull-right"></i>
+                        </a>
+                        <?php if (isset($item['children'])): ?>
+                            <ul class="treeview-menu sub-menu">
+                                <?php foreach ($item['children'] as $child): ?>
+                                    <li>
+                                        <a href="<?= $child['url'] ?>" target="<?= (isset($child['target'])) ? $child['target'] : '_self'?>">
+                                            <i class="<?= $child['icon'] ?>"></i> <?= $child['name'] ?>
+                                        </a>
+                                    </li>
+                                <?php endforeach;?>
+                            </ul>
+                        <?php endif;?>
+                    </li>
+                <?php endforeach; ?>
             </ul>
         </div>
 

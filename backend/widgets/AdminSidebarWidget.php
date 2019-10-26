@@ -14,7 +14,7 @@ use common\models\Permission;
  */
 class AdminSidebarWidget extends Widget
 {
-    private $menu = [];
+    public $menu = [];
 
     public function init()
     {
@@ -33,8 +33,14 @@ class AdminSidebarWidget extends Widget
         else if (Yii::$app->user->hasVerifierRole()) {
             $this->verifierMenu();
         }
+        else if (Yii::$app->user->hasAdmissionVerifierRole()) {
+            $this->admissionVerifierMenu();
+        }
         else if (Yii::$app->user->hasMakerRole()) {
             $this->makerMenu();
+        }
+        else if (Yii::$app->user->hasAdmissionApproverRole()) {
+            $this->admissionApproverMenu();
         }
         else if (Yii::$app->user->hasAccountantRole()) {
             $this->accountantMenu();
@@ -1181,6 +1187,121 @@ class AdminSidebarWidget extends Widget
             ],
         ];
     }
+    
+    private function admissionApproverMenu()
+    {
+        return $this->menu = [
+             'home' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/home/index']),
+                'name' => 'Dashboard'
+            ],
+            'student' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Student Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/maker']),
+                        'name' => 'Paid',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/maker/approved']),
+                        'name' => 'Approved',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/maker/admission-export']),
+                        'name' => 'Export',
+                    ],
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/modules/maker/tma-list']),
+//                        'name' => 'TMA Marking',
+//                    ],
+                   
+                ]
+            ],
+            'public-exam-attendance' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/modules/regional/public-exam-center']),
+                'name' => 'Public Exam Attendance'
+            ],
+            'reset-password' => [
+                'icon' => 'fa fa-key',
+                'url' => Url::toRoute(['/user/reset-study-center-password']),
+                'name' => 'Reset AI Password'
+            ],
+            'practical-Attendance' => [
+                'icon' => 'fa fa-book',
+                'url' => Url::toRoute(['/exam/attendance-sheet/practical']),
+                'name' => 'Practical Attendance'
+            ],
+            'student-eservices' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => Url::toRoute(['/modules/eservice-maker']),
+                'name' => 'Student E-Services',
+            ],
+            'public-exam' => [
+                'icon' => 'fa fa-list',
+                'url' => 'javascript:void()',
+                'name' => 'Public Exam',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/maker/attendance']),
+                        'name' => 'View Attendance',
+                    ]
+                ]
+            ],
+            'study-center' => [
+                'icon' => 'fa fa-snowflake-o',
+                'url' => 'javascript:void(0);',
+                'name' => 'Study Center Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/study-center/index']),
+                        'name' => 'Summary',
+                    ],
+                ]
+            ],
+             'report' => [
+                'icon' => 'fa fa-bar-chart',
+                'url' => 'javascript:void()',
+                'name' => 'Reports',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/account']),
+                        'name' => 'Accounts',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/public-exam/recheck-report']),
+                        'name' => 'Recheck/Re-eval Report',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/public-exam/tma']),
+                        'name' => 'TMA Report',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/public-exam/admission-course-wise']),
+                        'name' => 'Admission Report',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/public-exam/exam-fee-report']),
+                        'name' => 'Public Exam Report',
+                    ]
+                ]
+            ],
+        ];
+    }
 
     private function verifierMenu()
     {
@@ -1203,6 +1324,50 @@ class AdminSidebarWidget extends Widget
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/modules/verifier/approved']),
+                        'name' => 'Approved',
+                    ],
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/modules/verifier/tma-list']),
+//                        'name' => 'TMA Marking',
+//                    ],
+                   
+                ]
+            ],
+            'student-eservices' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => Url::toRoute(['/modules/eservice-verifier']),
+                'name' => 'Student E-Services',
+            ],
+//            'public-exam-attendance' => [
+//                'icon' => 'fa fa-list',
+//                'url' => Url::toRoute(['/modules/regional/public-exam-center']),
+//                'name' => 'Public Exam Attendance'
+//            ],
+        ];
+    }
+    
+    private function admissionVerifierMenu()
+    {
+        return $this->menu = [
+            'home' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/home/index']),
+                'name' => 'Dashboard'
+            ],
+            'student' => [
+                'icon' => 'fa fa-location-arrow',
+                'url' => 'javascript:void()',
+                'name' => 'Student Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/admission-verifier']),
+                        'name' => 'Paid',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/admission-verifier/approved']),
                         'name' => 'Approved',
                     ],
 //                    [
