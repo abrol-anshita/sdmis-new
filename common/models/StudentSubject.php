@@ -395,6 +395,10 @@ class StudentSubject extends BaseStudentSubject
                 $studentSubject->is_transfer_of_credit = \common\models\StudentPreviousSubject::IS_TOC_YES;
                 $studentSubject->transfer_of_credit_theory_mark = $subject['theory'];
                 $studentSubject->transfer_of_credit_practical_mark = $subject['practical'];
+                if(!empty($params['isSpecialCategory']) && $params['isSpecialCategory'] == \common\models\Student::SPECIAL_CATEGORY_ITI){
+                    $itiCourseGroupId = $params['courseCode'] == Course::SECONDARY ? CourseGroup::SEC_ITI_GROUP : CourseGroup::SR_SEC_ITI_GROUP;
+                    $studentSubject->course_group_id = $itiCourseGroupId;
+                }
             }
             if(!$studentSubject->validate()){
                 throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($studentSubject->getErrors()));
