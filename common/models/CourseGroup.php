@@ -25,6 +25,9 @@ class CourseGroup extends BaseCourseGroup
     
     const SEC_ODE_GROUP = 23;
     const SR_SEC_ODE_GROUP = 24;
+    
+    const SEC_ITI_GROUP = 25;
+    const SR_SEC_ITI_GROUP = 26;
 
     public function rules()
     {
