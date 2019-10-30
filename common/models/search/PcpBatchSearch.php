@@ -62,7 +62,11 @@ class PcpBatchSearch extends PcpBatch
         ]);
         
         if(empty($this->block_code)) {
-            $query->andWhere('pcp_batch.block_code = :blockCode', [':blockCode' => \common\models\Block::STREAM_1BLOCK_2_CODE]);
+            $query->andWhere('pcp_batch.block_code = :blockCode', [':blockCode' => \common\models\Block::STREAM_1BLOCK_1_CODE]);
+        }
+        
+        if(empty($this->academic_year_code)) {
+            $query->andWhere('pcp_batch.academic_year_code = :academicYearCode', [':academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Block::STREAM_1BLOCK_1_CODE)]);
         }
         //echo $query->createCommand()->rawSql; die;
         $query->andFilterWhere(['like', 'pcp_batch.name', $this->name]);
