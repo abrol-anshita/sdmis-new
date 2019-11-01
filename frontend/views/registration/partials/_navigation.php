@@ -81,7 +81,7 @@ use common\models\Student;
                                             <ul class="sub-sub-menu">
                                                 <li>
                                                     <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_NEPIA])?>"> 
-                                                        Army Personnel - (Apr. 2020)
+                                                        Army Personnel - (OCT. 2020)
                                                     </a>
                                                 </li> 
                                             </ul>
@@ -98,12 +98,12 @@ use common\models\Student;
                                                 </li> -->
                                                 <li>
                                                     <a href="#JailInmatesModal" data-toggle="modal"> 
-                                                        Jail Inmates - (Apr. 2020)
+                                                        Jail Inmates - (OCT. 2020)
                                                     </a>
                                                 </li> 
                                                 <li>
                                                     <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_JAIL])?>"> 
-                                                        Register Inmates (Apr. 2020)
+                                                        Register Inmates (OCT. 2020)
                                                     </a>
                                                 </li> 
                                             </ul>
@@ -115,7 +115,7 @@ use common\models\Student;
                                             <ul class="sub-sub-menu">
                                                 <li>
                                                     <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_ITI])?>"> 
-                                                        ITI - (Apr. 2020)
+                                                        ITI - (OCT. 2020)
                                                     </a>
                                                 </li> 
                                             </ul>
@@ -127,7 +127,7 @@ use common\models\Student;
                                             <ul class="sub-sub-menu">
                                                 <li>
                                                     <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_SPQEM])?>"> 
-                                                        SPQEM - (Apr. 2020)
+                                                        SPQEM - (OCT. 2020)
                                                     </a>
                                                 </li> 
                                             </ul>
