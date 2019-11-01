@@ -323,6 +323,7 @@ $this->title = 'Dashboard';
                                                 <?php if(!empty($trackingNo)): ?>
                                                     <li>Tracking Id- <?= $trackingNo; ?></li>
                                                 <?php endif; ?>
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="https://www.nios.ac.in/online-course-material.aspx" target="_blank">Download Study Material</a></li>
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="https://nios.ac.in/student-information-section/question-paper-of-previous-year-examination-academic.aspx" target="_blank">Sample Question Papers</a></li>
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/price-listV2.pdf" target="_blank">Book Price List</a></li> 
                                             </ul>
@@ -336,6 +337,7 @@ $this->title = 'Dashboard';
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
+                                                <li class="secondary_course"><a class="counters__wrapper__main--tile__action--item" href="javascript:;" data-toggle="modal" data-target="#tmaStatus"><span class="fa fa-book"></span>TMA Status</a></li> 
                                                 <li class="secondary_course"><a class="counters__wrapper__main--tile__action--item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/tma/Tutor_Marked_Assignment_(TMA)_Secondary_Course_2018_19.pdf"><span class="fa fa-book"></span>TMA for Secondary Course</a></li> 
                                                 <li class="sr_secondary_course"><a class="counters__wrapper__main--tile__action--item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/tma/Tutor_Marked_Assignment_(TMA)_SR_Secondary_2018_19.pdf"><span class="fa fa-book"></span>TMA for Sr. Secondary Course</a></li> 
                                             </ul>
@@ -409,4 +411,45 @@ $this->title = 'Dashboard';
             </div>
         </div>
     </div>
-</div> 
+</div>
+<div class="modal__wrapper">
+    <!-- The Modal -->
+    <div class="modal" id="tmaStatus">
+        <div class="modal-dialog">
+            <div class="modal-content"> 
+                <button type="button" class="close" data-dismiss="modal">&times;</button> 
+
+                <!-- Modal body -->
+                <div class="modal-body">
+                    <div class="centre__content">
+                        <h1 class="title">TMA Status</h1>
+                        <table class="table">
+                            <thead>
+                              <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Subject Name</th>
+                                <th scope="col">Status</th>
+                              </tr>
+                            </thead>
+                            <?php $subjects = \common\models\StudentSubject::findByStudentId(Yii::$app->student->identity->id, [
+                                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+                                'notToc' => 1
+                            ]); ?>
+                            <tbody>
+                            <?php if(!empty($subjects)): ?>
+                                 <?php foreach($subjects as $key => $subject): ?>
+                                    <tr>
+                                        <th scope="row"><?= ++$key; ?></th>
+                                        <td><?= $subject['subject_code'].'-'. \common\models\Subject::getName($subject['subject_code']); ?></td>
+                                        <td><?= empty($subject['tma_marks']) ? 'Not Submitted' : 'Submitted';?></td>
+                                    </tr>
+                                 <?php endforeach;?>   
+                            <?php endif;?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div> 
+            </div>
+        </div>
+    </div>
+</div>

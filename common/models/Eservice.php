@@ -550,7 +550,7 @@ class Eservice extends BaseEservice {
         if(!empty($validUpto)){
             $isDurationValid = Eservice::checkDurationValidity($params);
             if(!$isDurationValid){
-               // throw new \components\exceptions\AppException('Not Allowed, Duration Expired ', 403);
+               throw new \components\exceptions\AppException('Not Allowed, Duration Expired ', 403);
             }
         }
         

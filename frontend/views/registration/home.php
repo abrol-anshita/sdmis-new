@@ -59,7 +59,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                             </div>-->
                             <div class="quick__links-items item--main">
                                 <?php $odeblockCode = \common\models\Block::getActiveBlock(Stream::STREAM_3CODE);?>
-                                <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_3CODE, 'block_code' => $odeblockCode]) ?>">On-Demand ( Jun.-Sep. 2019)</a>
+                                <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_3CODE, 'block_code' => $odeblockCode]) ?>">On-Demand ( Dec 2019 to March 2020)</a>
                             </div>
                             <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet_2019_india.pdf" target="_blank">Oct-Nov Exam Date Sheet India  </a>
@@ -86,11 +86,11 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                 <!-- Main Menu end -->
 
                 <div class="streams__wrapper-banner">
-                    <!--                    <div class="banner--item">
+                    <div class="banner--item">
                         <figure>
-                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-2.jpg" class="img-fluid">
+                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/swach-bharat.jpg" class="img-fluid">
                         </figure>
-                    </div>-->
+                    </div>
                     <div class="banner--item">
                         <a href="/home/fake-website-lists">
                             <figure>

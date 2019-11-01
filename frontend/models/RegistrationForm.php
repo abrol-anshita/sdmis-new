@@ -1707,7 +1707,8 @@ class RegistrationForm extends \yii\base\Model
                 }
                 \common\models\StudentSubject::saveData($student->id, [
                     'subjects' => $mainSubjects,
-                    'courseCode' => $student->course_code
+                    'courseCode' => $student->course_code,
+                    'isSpecialCategory' => $student->is_special_category
                 ]);
             }
             $transaction->commit();
