@@ -59,7 +59,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                             </div>-->
                             <div class="quick__links-items item--main">
                                 <?php $odeblockCode = \common\models\Block::getActiveBlock(Stream::STREAM_3CODE);?>
-                                <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_3CODE, 'block_code' => $odeblockCode]) ?>">On-Demand ( Jun.-Sep. 2019)</a>
+                                <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_3CODE, 'block_code' => $odeblockCode]) ?>">On-Demand ( Dec 2019 to March 2020)</a>
                             </div>
                             <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet_2019_india.pdf" target="_blank">Oct-Nov Exam Date Sheet India  </a>
