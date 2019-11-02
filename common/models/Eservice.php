@@ -474,7 +474,7 @@ class Eservice extends BaseEservice {
            $isValid = true;
         }
                 
-        if(($result == Student::IS_RESULT_ATTEMPTED)
+       /* if(($result == Student::IS_RESULT_ATTEMPTED)
                 && ($streamCode == Stream::STREAM_1CODE || $streamCode == Stream::STREAM_2CODE)){
             $isValid = BlockDate::checkExamDate();
         }
@@ -486,7 +486,7 @@ class Eservice extends BaseEservice {
         
         if($result == Student::IS_RESULT_ATTEMPTED && ($streamCode == Stream::STREAM_3CODE || $streamCode == Stream::STREAM_4CODE)){
             $isValid = ExamOnDemand::checkEserviceChangeValidity($studentId);
-        }
+        }*/
         return $isValid;
     }
 
@@ -559,6 +559,7 @@ class Eservice extends BaseEservice {
         
         if(!empty($validationType) && $validationType == Eservice::VALIDATION_TYPE_CHANGE && $checkChange){
             $isChangeValid = Eservice::checkChangeValidity($params, $studentId);
+            //print_r($isChangeValid);exit;
             if(!$isChangeValid){
                 throw new \components\exceptions\AppException('Not Allowed, Change is restricted ', 403);
             }
