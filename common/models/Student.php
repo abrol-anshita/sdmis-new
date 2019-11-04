@@ -2716,7 +2716,15 @@ class Student extends BaseStudent implements IdentityInterface
         $queryParams['orderBy'] = ['exam_on_demand.proposed_date' => SORT_ASC];
         //$queryParams['proposedFromDate'] = date('Y-m-d');
         $queryParams['blockCode'] = ($model->course_code == Course::SECONDARY) ? Block::STREAM_3BLOCK_1_CODE : Block::STREAM_4BLOCK_1_CODE;
-
+        $streamCode = $model->stream_code;
+        if ($model->stream_code < Stream::STREAM_3CODE) {
+            $streamCode = $model->course_code == Course::SECONDARY ? Stream::STREAM_3CODE : Stream::STREAM_4CODE;
+        }
+        $blockCode = Block::getActiveBlock($streamCode);
+        if (empty($blockCode)) {
+            throw new \components\exceptions\AppException('On demand examination is closed now.', 401);
+        }
+        $queryParams['blockCode'] = $blockCode;
         $examOnDemandModel = ExamOnDemand::findByStudentId($model->id, $queryParams);
         if (empty($examOnDemandModel)) {
             throw new \components\exceptions\AppException('Hall ticket can not be printed as no on-demand exam details found');
