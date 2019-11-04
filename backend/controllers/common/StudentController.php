@@ -84,10 +84,6 @@ class StudentController extends \backend\controllers\AdminController
             }
         }
         
-        if (Yii::$app->user->hasAdmissionVerifierRole() || Yii::$app->user->hasAdmissionApproverRole()) {
-            $this->layout = 'new-main';
-        }
-        
         return parent::beforeAction($action);
     }
 
