@@ -83,6 +83,11 @@ class StudentController extends \backend\controllers\AdminController
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
         }
+        
+        if (Yii::$app->user->hasAdmissionVerifierRole() || Yii::$app->user->hasAdmissionApproverRole()) {
+            $this->layout = 'new-main';
+        }
+        
         return parent::beforeAction($action);
     }
 
@@ -109,7 +114,7 @@ class StudentController extends \backend\controllers\AdminController
             }
                
             $dataProvider = $model->search($requestParams);
-           
+            
             return $this->render((!$this->approved ? 'index' : 'approved'), [
                         'searchModel' => $model,
                         'dataProvider' => $dataProvider

@@ -206,12 +206,12 @@ class User extends \yii\web\User
     
     public function hasAdmissionVerifierRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_ADMISSION_VERIFIER) ? TRUE : FALSE;
+        return !empty($this->getIdentity()) && ($this->getIdentity()->role_id == Role::ROLE_ADMISSION_VERIFIER) ? TRUE : FALSE;
     }
     
     public function hasAdmissionApproverRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_ADMISSION_APPROVER) ? TRUE : FALSE;
+        return !empty($this->getIdentity()) &&($this->getIdentity()->role_id == Role::ROLE_ADMISSION_APPROVER) ? TRUE : FALSE;
     }
 
 }

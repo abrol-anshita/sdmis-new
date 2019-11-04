@@ -6,14 +6,14 @@ $this->title = 'Student Manager';
     <section class="container" >
         <div class="content-wrap">
             <?=
-            $this->render('/common/student/index.php', [
+            $this->render('/common/student/new-index.php', [
                 'searchModel' => $searchModel,
                 'dataProvider' => $dataProvider,
                 'title' => $this->title,
-                'url' => 'modules/verifier',
-                'actionUrl' => 'modules/verifier/view-details',
-                'searchUrl' => 'modules/verifier/index',
-                'exportUrl' => 'modules/verifier/download',
+                'url' => 'modules/admission-verifier',
+                'actionUrl' => 'modules/admission-verifier/view-details',
+                'searchUrl' => 'modules/admission-verifier/index',
+                'exportUrl' => 'modules/admission-verifier/download',
             ]);
             ?>
         </div>
