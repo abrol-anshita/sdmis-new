@@ -1086,6 +1086,14 @@ class StudentEserviceController extends AdminController
                 $transaction->rollBack();
                 $model->status = StudentEservice::STATUS_SUSPENDED;
                 $model->save(TRUE, ['status']);
+                
+                (new StudentActivity)->saveLog([
+                        'student_id' => $model->student_id,
+                        'application_status' => $model->status,
+                        'student_eservice_id' => $model->id,
+                        'application_type' => StudentActivity::APPLICATION_TYPE_ESERVICE,
+                        'user_by' => Yii::$app->user->id
+                ]);
                 $messages[] = "Student Id:- $model->student_id, Request Id :- $model->request_id raised error:-" . $ex->getMessage();
                 //throw new \components\exceptions\AppException($ex->getMessage());
             }
