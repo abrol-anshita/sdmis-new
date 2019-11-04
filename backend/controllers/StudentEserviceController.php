@@ -539,16 +539,18 @@ class StudentEserviceController extends AdminController
                     \common\models\Eservice::NAME_CHANGE,
                 ))) {
 
-            $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code, [
+            $params = [
                         'name' => strtolower($model->updated_details),
                         'motherName' => strtolower($studentModel->mother_name),
                         'fatherName' => strtolower($studentModel->father_name),
                         'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
                         'gender' => strtolower($studentModel->gender),
-            ]);
-
+            ];
+            $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code,$params );
+           
+            $newStudentDataString = \components\Helper::convertParamsToString($params);
             if ($existMasterName) {
-                throw new \components\exceptions\AppException('Oops! Not Elegible for change. Unique Name, Mother\'s Name, Father\'s Name, Date of Birth, Gender validation failed');
+                throw new \components\exceptions\AppException('Oops! Not Elegible for change. Unique Name, Mother\'s Name, Father\'s Name, Date of Birth, Gender validation failed - Mastername exists -  '.$newStudentDataString);
             }
 
             $studentModel->name = strtoupper(trim($model->updated_details));
@@ -561,17 +563,18 @@ class StudentEserviceController extends AdminController
         if (in_array($model->eservice_id, array(\common\models\Eservice::FATHER_NAME_CORRECTION,
                     \common\models\Eservice::FATHER_NAME_CHANGE,
                 ))) {
-
-            $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code, [
+            
+            $params = [
                         'name' => strtolower($studentModel->name),
                         'motherName' => strtolower($studentModel->mother_name),
                         'fatherName' => strtolower($model->updated_details),
                         'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
                         'gender' => strtolower($studentModel->gender),
-            ]);
-
+            ];
+            $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code, $params);
+            $newStudentDataString = \components\Helper::convertParamsToString($params);
             if ($existMasterName) {
-                throw new \components\exceptions\AppException('Oops! Not Elegible for change. Unique Name, Mother\'s Name, Father\'s Name, Date of Birth, Gender validation failed');
+                throw new \components\exceptions\AppException('Oops! Not Elegible for change. Unique Name, Mother\'s Name, Father\'s Name, Date of Birth, Gender validation failed - Mastername exists -  '.$newStudentDataString);
             }
 
             $studentModel->father_name = strtoupper(trim($model->updated_details));
@@ -584,16 +587,18 @@ class StudentEserviceController extends AdminController
                     \common\models\Eservice::MOTHER_NAME_CHANGE,
                 ))) {
 
-            $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code, [
+            $params = [
                         'name' => strtolower($studentModel->name),
                         'motherName' => strtolower($model->updated_details),
                         'fatherName' => strtolower($studentModel->father_name),
                         'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
                         'gender' => strtolower($studentModel->gender),
-            ]);
+            ];
+            $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code, $params);
 
+            $newStudentDataString = \components\Helper::convertParamsToString($params);
             if ($existMasterName) {
-                throw new \components\exceptions\AppException('Oops! Not Elegible for change. Unique Name, Mother\'s Name, Father\'s Name, Date of Birth, Gender validation failed');
+                throw new \components\exceptions\AppException('Oops! Not Elegible for change. Unique Name, Mother\'s Name, Father\'s Name, Date of Birth, Gender validation failed - Mastername exists -  '.$newStudentDataString);
             }
 
             $studentModel->mother_name = strtoupper(trim($model->updated_details));
@@ -686,16 +691,18 @@ class StudentEserviceController extends AdminController
                     \common\models\Eservice::DOB_CHANGE,
                 ))) {
 
-            $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code, [
+            $params = [
                         'name' => strtolower($studentModel->name),
                         'motherName' => strtolower($studentModel->mother_name),
                         'fatherName' => strtolower($studentModel->father_name),
                         'dob' => date('Y-m-d', strtotime($model->updated_details)),
                         'gender' => strtolower($studentModel->gender),
-            ]);
+            ];
+            $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code, $params);
 
+            $newStudentDataString = \components\Helper::convertParamsToString($params);
             if ($existMasterName) {
-                throw new \components\exceptions\AppException('Oops! Not Elegible for change. Unique Name, Mother\'s Name, Father\'s Name, Date of Birth, Gender validation failed');
+                throw new \components\exceptions\AppException('Oops! Not Elegible for change. Unique Name, Mother\'s Name, Father\'s Name, Date of Birth, Gender validation failed - Mastername exists -  '.$newStudentDataString);
             }
 
             $studentModel->date_of_birth = date('Y-m-d', strtotime($model->updated_details));
@@ -717,17 +724,18 @@ class StudentEserviceController extends AdminController
 
 
         if ($model->eservice_id == \common\models\Eservice::GENDER_CHANGE) {
-
-            $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code, [
+            $params = [
                         'name' => strtolower($studentModel->name),
                         'motherName' => strtolower($studentModel->mother_name),
                         'fatherName' => strtolower($studentModel->father_name),
                         'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
                         'gender' => strtolower($model->updated_details),
-            ]);
+            ];
+            $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code, $params);
 
+            $newStudentDataString = \components\Helper::convertParamsToString($params);
             if ($existMasterName) {
-                throw new \components\exceptions\AppException('Oops! Not Elegible for change. Unique Name, Mother\'s Name, Father\'s Name, Date of Birth, Gender validation failed');
+                throw new \components\exceptions\AppException('Oops! Not Elegible for change. Unique Name, Mother\'s Name, Father\'s Name, Date of Birth, Gender validation failed - Mastername exists -  '.$newStudentDataString);
             }
 
             $studentModel->gender = $model->updated_details;
@@ -1092,6 +1100,7 @@ class StudentEserviceController extends AdminController
                         'application_status' => $model->status,
                         'student_eservice_id' => $model->id,
                         'application_type' => StudentActivity::APPLICATION_TYPE_ESERVICE,
+                        'comments' =>  "Student Id:- $model->student_id, Request Id :- $model->request_id raised error:-" . $ex->getMessage(),
                         'user_by' => Yii::$app->user->id
                 ]);
                 $messages[] = "Student Id:- $model->student_id, Request Id :- $model->request_id raised error:-" . $ex->getMessage();
