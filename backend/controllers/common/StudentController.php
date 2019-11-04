@@ -784,7 +784,8 @@ class StudentController extends \backend\controllers\AdminController
                    && !Yii::$app->user->hasVerifierRole()
                    && !Yii::$app->user->hasOnDemandCheckerRole()
                    && !Yii::$app->user->hasNepiaMakerRole()
-                   && !Yii::$app->user->hasNepiaCheckerRole()) {
+                   && !Yii::$app->user->hasNepiaCheckerRole()
+                   && !Yii::$app->user->hasAdmissionVerifierRole()) {
            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
         }
 
@@ -801,7 +802,7 @@ class StudentController extends \backend\controllers\AdminController
         }
 
         $applicationStatus = '';
-        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole()|| Yii::$app->user->hasNepiaCheckerRole()) { 
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasAdmissionVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole()|| Yii::$app->user->hasNepiaCheckerRole()) { 
             if ($model->application_status == \common\models\Student::APPLICATION_STATUS_VERIFIED) {
                 throw new \components\exceptions\AppException('Oops! Student admission has been already verified.');
             }
@@ -819,7 +820,8 @@ class StudentController extends \backend\controllers\AdminController
             $applicationStatus = \common\models\Student::APPLICATION_STATUS_VERIFIED;
         }
         
-        if (Yii::$app->user->hasMakerRole() 
+        if (Yii::$app->user->hasMakerRole()
+                || Yii::$app->user->hasAdmissionApproverRole()
                 || Yii::$app->user->hasOnDemandMakerRole()
                 || Yii::$app->user->hasSubAdminRole()
                 || Yii::$app->user->hasAdminRole()
@@ -881,6 +883,13 @@ class StudentController extends \backend\controllers\AdminController
                         'user_created_by' => Yii::$app->user->id
                     ];
                     (new \common\models\Notification)->saveNotification($data);
+                    
+                    (new StudentActivity)->saveLog([
+                        'student_id' => $model->id,
+                        'application_status' => $model->application_status,
+                        'application_type' => StudentActivity::APPLICATION_TYPE_ADMISSION,
+                        'user_by' => Yii::$app->user->id
+                    ]);
                 }
             }
             else {
@@ -894,7 +903,8 @@ class StudentController extends \backend\controllers\AdminController
                     throw new \components\exceptions\AppException('Student verification is now closed  for stream-1 block-1');
                 }
                 $model->application_status = $applicationStatus;
-                if ($model->save(TRUE, ['application_status'])) {
+                $model->approved_by = \common\models\User::getApprover();
+                if ($model->save(TRUE, ['application_status', 'approved_by'])) {
                     $message = 'Admission Verified';
                     $type = \common\models\Notification::TYPE_VERIFIED_ADMISSION;
 
@@ -1060,6 +1070,13 @@ class StudentController extends \backend\controllers\AdminController
         //Validation against regional verifier and maker
         if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()  ) {
             if ((int)$model->regional_code !== (int)$this->regionalCode || $model->pay_status !== \common\models\Student::PAY_STATUS_PAID) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+        }
+        
+        //Validation against regional verifier and maker
+        if (Yii::$app->user->hasAdmissionVerifierRole() || Yii::$app->user->hasAdmissionApproverRole() ) {
+            if ($model->pay_status !== \common\models\Student::PAY_STATUS_PAID) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
         }

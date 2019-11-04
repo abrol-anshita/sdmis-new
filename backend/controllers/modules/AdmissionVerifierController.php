@@ -17,8 +17,6 @@ class AdmissionVerifierController extends StudentController
         if (!Yii::$app->user->hasAdmissionVerifierRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        
-        $this->layout = 'new-main';
         $this->verifierId = Yii::$app->user->id;
         
         return parent::beforeAction($action);

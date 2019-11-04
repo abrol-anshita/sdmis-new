@@ -6,7 +6,7 @@ $this->title = 'Student Manager';
     <section class="container" >
         <div class="content-wrap">
             <?=
-            $this->render('/common/student/new-index.php', [
+            $this->render('/common/student/index.php', [
                 'searchModel' => $searchModel,
                 'dataProvider' => $dataProvider,
                 'title' => $this->title,

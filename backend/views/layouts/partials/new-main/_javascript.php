@@ -29,33 +29,41 @@
 <script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/plugins/ckeditor/ckeditor.js"></script>   
 
 <script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/js/app.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>   
-<script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/dev/js/common/location.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>  
-<script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dev/js/common/home.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>  
-<script type="text/javascript" src="<?= \Yii::$app->params['newStaticHttpPath'] ?>/dev/js/common/status.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
-<script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/dev/js/common/general.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>   
-<script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/dev/js/common/uploadfile.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script> 
-<script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/dev/js/common/template.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
-<script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/dev/js/regional/centre.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
-<script type="text/javascript" src="<?= \Yii::$app->params['newStaticHttpPath'] ?>/dev/js/block-date/block-date.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
-<script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/dev/js/academic/academic.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
-<script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/dev/js/user/user.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
-<script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/dev/js/page/page.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
-<script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/dev/js/student/student.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
-<script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/dev/js/transaction/transaction.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
-<script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/dev/js/sector/sector.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
-<script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/dev/js/trade/trade.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
-<script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/dev/js/common/jquery.pjax.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
-<script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/dev/js/common/yii.activeForm.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
-<script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/dev/js/common/yii.gridView.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
-<script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/dev/js/common/yii.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
-<script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/dev/js/common/yii.validation.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
-<script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/dev/js/center/center.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
-<script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/dev/js/allocation/allocation.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
-<script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/dev/js/allocation/re-allocation.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
-<script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/dev/js/allocation/allocation-activity.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
-<script type="text/javascript" src="<?= Yii::$app->params['newStaticHttpPath'] ?>/dev/js/exam/exam.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
-<script type="text/javascript" src="<?= \Yii::$app->params['newStaticHttpPath'] ?>/dev/js/datesheet-entry/datesheet-entry.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/examcenter/examcenter.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/common/home.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/common/status.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/common/app.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/common/yii.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/common/yii.gridView.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/common/jquery.pjax.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/common/yii.validation.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/common/yii.activeForm.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/common/flash-message.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/common/uploadfile.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/common/student.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/common/crop.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/common/template.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/location/location.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/academic-year/academic-year.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/block-date/block-date.js"></script>
+
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/examcenter/admin-exam-center.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/user/user.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/examcenter/calendar.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/examiner/examiner.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/regional/regional.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/verifier/verifier.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/mpdd/mpdd.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/csc-wallet/csc-wallet.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/exam/exam-center.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/exam/attendance.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/student-eservice/student-eservice.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/report/account.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/study-center/study-center.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/study-center/pcp.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/tma/tma.js"></script>
+<script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/center-registration/center-registration.js"></script>
 <script type="text/javascript">
     var baseHttpPath = '<?= \yii\helpers\Url::base(\Yii::$app->params['httpProtocol']) ?>';
-    var staticPath = '<?= \Yii::$app->params['newStaticHttpPath'] ?>';
+    var staticPath = '<?= \Yii::$app->params['staticHttpPath'] ?>';
 </script>

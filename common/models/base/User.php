@@ -21,7 +21,8 @@ use Yii;
  * @property string $email
  * @property int $status
  * @property int $student_capacity
- * @property int $student_clock
+ * @property int $verifier_clock
+ * @property int $approver_clock
  * @property int $is_deleted
  * @property int $last_login
  * @property int $created_by
@@ -129,7 +130,7 @@ class User extends \yii\db\ActiveRecord
     {
         return [
             [['guid', 'role_id', 'username', 'auth_key', 'password_hash', 'firstname', 'email'], 'required'],
-            [['ref_id', 'role_id', 'status', 'student_capacity', 'student_clock', 'is_deleted', 'last_login', 'created_by', 'modified_by', 'modified_on', 'created_on'], 'integer'],
+            [['ref_id', 'role_id', 'status', 'student_capacity', 'verifier_clock', 'approver_clock', 'is_deleted', 'last_login', 'created_by', 'modified_by', 'modified_on', 'created_on'], 'integer'],
             [['guid'], 'string', 'max' => 36],
             [['username', 'password_hash', 'password_reset_token', 'firstname', 'lastname', 'email'], 'string', 'max' => 255],
             [['auth_key', 'access_token'], 'string', 'max' => 32],
@@ -161,7 +162,8 @@ class User extends \yii\db\ActiveRecord
             'email' => Yii::t('app', 'Email'),
             'status' => Yii::t('app', 'Status'),
             'student_capacity' => Yii::t('app', 'Student Capacity'),
-            'student_clock' => Yii::t('app', 'Student Clock'),
+            'verifier_clock' => Yii::t('app', 'Verifier Clock'),
+            'approver_clock' => Yii::t('app', 'Approver Clock'),
             'is_deleted' => Yii::t('app', 'Is Deleted'),
             'last_login' => Yii::t('app', 'Last Login'),
             'created_by' => Yii::t('app', 'Created By'),

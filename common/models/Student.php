@@ -518,6 +518,10 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere($tableName . '.verified_by =:verifierId', [':verifierId' => $params['verifierId']]);
         }
         
+        if (isset($params['approverId'])) {
+            $modelAQ->andWhere($tableName . '.approved_by =:approverId', [':approverId' => $params['approverId']]);
+        }
+        
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -574,6 +578,11 @@ class Student extends BaseStudent implements IdentityInterface
     public static function findByVerifierId($verifierId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['verifierId' => $verifierId], $params));
+    }
+    
+    public static function findByApproverId($approverId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['approverId' => $approverId], $params));
     }
 
     public function assignEnrollment($status, $preview = FALSE)

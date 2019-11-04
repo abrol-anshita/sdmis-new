@@ -476,23 +476,23 @@ class User extends BaseUser implements IdentityInterface
                 'applicationStatus' => Student::APPLICATION_STATUS_PENDING,
                 'countOnly' => true,
             ]);
-            if($user->student_clock == 1 && $user->student_capacity > $pendingStudentCount){
+            if($user->verifier_clock == 1 && $user->student_capacity > $pendingStudentCount){
                 if($key == $last){
                     $nextUser = $users[$first];
-                    $nextUser->student_clock = 1;
-                    $nextUser->save(true, ['student_clock']);
+                    $nextUser->verifier_clock = 1;
+                    $nextUser->save(true, ['verifier_clock']);
                 }else{
                     $nextUser = $users[$key+1];
-                    $nextUser->student_clock = 1;
-                    $nextUser->save(true, ['student_clock']);
+                    $nextUser->verifier_clock = 1;
+                    $nextUser->save(true, ['verifier_clock']);
                 }
-                $user->student_clock = 0;
-                $user->save(true, ['student_clock']);
+                $user->verifier_clock = 0;
+                $user->save(true, ['verifier_clock']);
                 return $user->id;
                 break;
             }else{
-                $user->student_clock = 0;
-                $user->save(true, ['student_clock']);
+                $user->verifier_clock = 0;
+                $user->save(true, ['verifier_clock']);
             }
         }
         
@@ -502,8 +502,68 @@ class User extends BaseUser implements IdentityInterface
                     'countOnly' => true,
             ]);
             if($user->student_capacity > $pendingStudentCount){
-                $user->student_clock = 1;
-                $user->save(true, ['student_clock']);
+                $user->verifier_clock = 1;
+                $user->save(true, ['verifier_clock']);
+                return $user->id;
+                break;
+            }
+        }
+        
+    }
+    
+    /**
+     * Get the verifierId | NULL for students.
+     * @param type $params
+     * @return type NULL|UserId
+     */
+    
+    public static function getApprover($params = [])
+    {
+        $users = self::findByParams([
+            'roleId' => Role::ROLE_ADMISSION_APPROVER,
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT,
+            'orderBy' => ['user.id' => SORT_ASC]
+        ]);
+        if(empty($users)){
+            return NULL;
+        }
+        $keys = array_keys($users);
+        $first = current($keys);
+        $last = end($keys);
+        foreach ($users as $key => $user) {
+            $pendingStudentCount = Student::findByApproverId($user->id, [
+                'applicationStatus' => Student::APPLICATION_STATUS_VERIFIED,
+                'countOnly' => true,
+            ]);
+            if($user->approver_clock == 1 && $user->student_capacity > $pendingStudentCount){
+                if($key == $last){
+                    $nextUser = $users[$first];
+                    $nextUser->approver_clock = 1;
+                    $nextUser->save(true, ['approver_clock']);
+                }else{
+                    $nextUser = $users[$key+1];
+                    $nextUser->approver_clock = 1;
+                    $nextUser->save(true, ['approver_clock']);
+                }
+                $user->approver_clock = 0;
+                $user->save(true, ['approver_clock']);
+                return $user->id;
+                break;
+            }else{
+                $user->approver_clock = 0;
+                $user->save(true, ['approver_clock']);
+            }
+        }
+        
+        foreach ($users as $key => $user) {
+            $pendingStudentCount = Student::findByApproverId($user->id, [
+                    'applicationStatus' => Student::APPLICATION_STATUS_VERIFIED,
+                    'countOnly' => true,
+            ]);
+            if($user->student_capacity > $pendingStudentCount){
+                $user->approver_clock = 1;
+                $user->save(true, ['approver_clock']);
                 return $user->id;
                 break;
             }

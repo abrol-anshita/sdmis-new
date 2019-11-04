@@ -13,9 +13,6 @@ class HomeController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (Yii::$app->user->hasAdmissionVerifierRole() || Yii::$app->user->hasAdmissionApproverRole()) {
-            $this->layout = 'new-main';
-        }
         return parent::beforeAction($action);
     }
 
@@ -26,10 +23,6 @@ class HomeController extends AdminController
         }
         
         $view = 'index.php';
-        
-        if (Yii::$app->user->hasAdmissionVerifierRole() || Yii::$app->user->hasAdmissionApproverRole()) {
-            $view = 'new-index.php';
-        }
 
         $cacheParams = [
             'forceCache' => TRUE,
