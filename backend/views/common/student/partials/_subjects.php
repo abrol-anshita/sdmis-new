@@ -29,6 +29,7 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                             <th>Subject</th>
                             <th>Result Status</th>
                             <th>Applied For TMA</th>
+                            <th>TMA Status</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -51,6 +52,7 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                                            echo '';      
                                         }
                                     ?></td>
+                                    <td><?= empty($subject->tma_marks) ? 'Not Submitted' : 'Submitted';?></td>
                                     <?php if (Yii::$app->user->hasAdminRole() 
                                             && $subject->result != StudentSubject::IS_RESULT_PASS
                                             && Student::deleteSubjectValidation($model->id)): ?>
