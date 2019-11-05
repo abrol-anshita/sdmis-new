@@ -21,6 +21,7 @@ class StudentController extends \backend\controllers\AdminController
     protected $regionalCode = NULL;
     protected $studyCenterId = NULL;
     protected $verifierId = NULL;
+    protected $approverId = NULL;
 
     protected $paid = FALSE;
     protected $approved = FALSE;
@@ -100,6 +101,7 @@ class StudentController extends \backend\controllers\AdminController
             $model->isNodal = $this->isNodal;
             $model->recheckFeePaid = $this->recheckFeePaid;
             $model->verified_by = $this->verifierId;
+            $model->approved_by = $this->approverId;
             
             $requestParams = \Yii::$app->request->queryParams;
             if (empty($requestParams['StudentSearch'])) {
@@ -785,7 +787,8 @@ class StudentController extends \backend\controllers\AdminController
                    && !Yii::$app->user->hasOnDemandCheckerRole()
                    && !Yii::$app->user->hasNepiaMakerRole()
                    && !Yii::$app->user->hasNepiaCheckerRole()
-                   && !Yii::$app->user->hasAdmissionVerifierRole()) {
+                   && !Yii::$app->user->hasAdmissionVerifierRole()
+                   && !Yii::$app->user->hasAdmissionApproverRole()) {
            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
         }
 
@@ -859,7 +862,7 @@ class StudentController extends \backend\controllers\AdminController
                 throw new \components\exceptions\AppException('Oops! Student admission has been already approved.');
             }
         }
-
+        
         $transaction = \Yii::$app->db->beginTransaction();
         try {
             
@@ -945,6 +948,7 @@ class StudentController extends \backend\controllers\AdminController
         
         
         if (!Yii::$app->user->hasMakerRole() 
+                   && !Yii::$app->user->hasAdmissionApproverRole()
                    && !Yii::$app->user->hasOnDemandMakerRole()
                    && !Yii::$app->user->hasSubAdminRole()
                    && !Yii::$app->user->hasAdminRole()

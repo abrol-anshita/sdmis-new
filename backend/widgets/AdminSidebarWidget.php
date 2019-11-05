@@ -1203,17 +1203,17 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/maker']),
+                        'url' => Url::toRoute(['/modules/admission-approver']),
                         'name' => 'Paid',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/maker/approved']),
+                        'url' => Url::toRoute(['/modules/admission-approver/approved']),
                         'name' => 'Approved',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/maker/admission-export']),
+                        'url' => Url::toRoute(['/modules/admission-approver/admission-export']),
                         'name' => 'Export',
                     ],
 //                    [
@@ -1224,82 +1224,82 @@ class AdminSidebarWidget extends Widget
                    
                 ]
             ],
-            'public-exam-attendance' => [
-                'icon' => 'fa fa-list',
-                'url' => Url::toRoute(['/modules/regional/public-exam-center']),
-                'name' => 'Public Exam Attendance'
-            ],
-            'reset-password' => [
-                'icon' => 'fa fa-key',
-                'url' => Url::toRoute(['/user/reset-study-center-password']),
-                'name' => 'Reset AI Password'
-            ],
-            'practical-Attendance' => [
-                'icon' => 'fa fa-book',
-                'url' => Url::toRoute(['/exam/attendance-sheet/practical']),
-                'name' => 'Practical Attendance'
-            ],
-            'student-eservices' => [
-                'icon' => 'fa fa-graduation-cap',
-                'url' => Url::toRoute(['/modules/eservice-maker']),
-                'name' => 'Student E-Services',
-            ],
-            'public-exam' => [
-                'icon' => 'fa fa-list',
-                'url' => 'javascript:void()',
-                'name' => 'Public Exam',
-                'children' => [
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/maker/attendance']),
-                        'name' => 'View Attendance',
-                    ]
-                ]
-            ],
-            'study-center' => [
-                'icon' => 'fa fa-snowflake-o',
-                'url' => 'javascript:void(0);',
-                'name' => 'Study Center Manager',
-                'children' => [
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/study-center/index']),
-                        'name' => 'Summary',
-                    ],
-                ]
-            ],
-             'report' => [
-                'icon' => 'fa fa-bar-chart',
-                'url' => 'javascript:void()',
-                'name' => 'Reports',
-                'children' => [
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/report/account']),
-                        'name' => 'Accounts',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/report/public-exam/recheck-report']),
-                        'name' => 'Recheck/Re-eval Report',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/report/public-exam/tma']),
-                        'name' => 'TMA Report',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/report/public-exam/admission-course-wise']),
-                        'name' => 'Admission Report',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/report/public-exam/exam-fee-report']),
-                        'name' => 'Public Exam Report',
-                    ]
-                ]
-            ],
+//            'public-exam-attendance' => [
+//                'icon' => 'fa fa-list',
+//                'url' => Url::toRoute(['/modules/regional/public-exam-center']),
+//                'name' => 'Public Exam Attendance'
+//            ],
+//            'reset-password' => [
+//                'icon' => 'fa fa-key',
+//                'url' => Url::toRoute(['/user/reset-study-center-password']),
+//                'name' => 'Reset AI Password'
+//            ],
+//            'practical-Attendance' => [
+//                'icon' => 'fa fa-book',
+//                'url' => Url::toRoute(['/exam/attendance-sheet/practical']),
+//                'name' => 'Practical Attendance'
+//            ],
+//            'student-eservices' => [
+//                'icon' => 'fa fa-graduation-cap',
+//                'url' => Url::toRoute(['/modules/eservice-maker']),
+//                'name' => 'Student E-Services',
+//            ],
+//            'public-exam' => [
+//                'icon' => 'fa fa-list',
+//                'url' => 'javascript:void()',
+//                'name' => 'Public Exam',
+//                'children' => [
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/modules/maker/attendance']),
+//                        'name' => 'View Attendance',
+//                    ]
+//                ]
+//            ],
+//            'study-center' => [
+//                'icon' => 'fa fa-snowflake-o',
+//                'url' => 'javascript:void(0);',
+//                'name' => 'Study Center Manager',
+//                'children' => [
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/study-center/index']),
+//                        'name' => 'Summary',
+//                    ],
+//                ]
+//            ],
+//             'report' => [
+//                'icon' => 'fa fa-bar-chart',
+//                'url' => 'javascript:void()',
+//                'name' => 'Reports',
+//                'children' => [
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/report/account']),
+//                        'name' => 'Accounts',
+//                    ],
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/report/public-exam/recheck-report']),
+//                        'name' => 'Recheck/Re-eval Report',
+//                    ],
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/report/public-exam/tma']),
+//                        'name' => 'TMA Report',
+//                    ],
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/report/public-exam/admission-course-wise']),
+//                        'name' => 'Admission Report',
+//                    ],
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/report/public-exam/exam-fee-report']),
+//                        'name' => 'Public Exam Report',
+//                    ]
+//                ]
+//            ],
         ];
     }
 
@@ -1378,11 +1378,11 @@ class AdminSidebarWidget extends Widget
                    
                 ]
             ],
-            'student-eservices' => [
-                'icon' => 'fa fa-graduation-cap',
-                'url' => Url::toRoute(['/modules/eservice-verifier']),
-                'name' => 'Student E-Services',
-            ],
+//            'student-eservices' => [
+//                'icon' => 'fa fa-graduation-cap',
+//                'url' => Url::toRoute(['/modules/eservice-verifier']),
+//                'name' => 'Student E-Services',
+//            ],
 //            'public-exam-attendance' => [
 //                'icon' => 'fa fa-list',
 //                'url' => Url::toRoute(['/modules/regional/public-exam-center']),
