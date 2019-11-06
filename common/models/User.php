@@ -355,11 +355,20 @@ class User extends BaseUser implements IdentityInterface
             }
             
         }
-        if(array_key_exists('studentClock', $params)){
-            $modelAQ->andWhere('user.student_clock =:studentClock', [':studentClock' => $params['studentClock']]);
+        if(array_key_exists('verifierClock', $params)){
+            $modelAQ->andWhere('user.verifier_clock =:verifierClock', [':verifierClock' => $params['verifierClock']]);
         }
-
+        
+        if(array_key_exists('approverClock', $params)){
+            $modelAQ->andWhere('user.approver_clock =:approverClock', [':approverClock' => $params['approverClock']]);
+        }
+        
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+    
+    public static function findByRoleId($roleId, $params =[])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['roleId' => $roleId], $params));
     }
     
     /**

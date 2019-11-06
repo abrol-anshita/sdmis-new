@@ -873,6 +873,92 @@ var CommonStudentController = (function ($) {
                 }
             });
         },
+        getUser: function(students, selected){
+            var type = selected === "assignVerifier" ? "Verifier" : "Approver";
+            var  message;
+            
+            $.ajax({
+                type: 'POST',
+                url:  baseHttpPath + '/student/get-user',
+                dataType: 'json',
+                async: false,
+                data: {type: type, _csrf: yii.getCsrfToken()},
+                success: function (data, textStatus, jqXHR) {
+                    if (data.success == "1") {
+                        message = data.template;
+                    }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                },
+                beforeSend: function (jqXHR, settings) {
+                    $().showScreenLoader();
+                },
+                complete: function (jqXHR, textStatus) {
+                    setTimeout(function () {
+                        $(".table__structure-scrollable .scrolling").getNiceScroll().resize().show();
+                        $().hideScreenLoader();
+                    }, 500);
+                }
+            });
+            if (typeof message === "undefined" || message === "") {
+                $().General_ShowErrorMessage({message: "Sorry, no "+ type + " has been found"});
+                return;
+            }
+            bootbox.confirm({
+                title: "Select "+ type,
+                message: message,
+                className: "modal__wrapper",
+                buttons: {
+                    confirm: {
+                        label: 'Submit',
+                        className: 'button blue small'
+                    },
+                    cancel: {
+                        label: 'Cancel',
+                        className: 'button grey small'
+                    }
+                },
+                callback: function (result) {
+                    if (result == true) {
+    
+                        var userId = $('.userId').val();
+                        if (typeof userId === "undefined" || userId === "") {
+                            $().General_ShowErrorMessage({message: "Please select one user."});
+                            return;
+                        }
+                        
+                        $.ajax({
+                            type: 'POST',
+                            url:  baseHttpPath + '/student/assign-user',
+                            dataType: 'json',
+                            data: {students: students, userId: userId, type: type, _csrf: yii.getCsrfToken()},
+                            success: function (data, textStatus, jqXHR) {
+                                if (data.success == "1") {
+                                    $.fn.ShowFlashMessages({
+                                        type: 'success',
+                                        message: "Students have been assigned successfully."
+                                    });
+                                    window.location = window.location;
+                                }
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                $().General_ShowErrorMessage({message: jqXHR.responseText});
+                            },
+                            beforeSend: function (jqXHR, settings) {
+                                $().showScreenLoader();
+                            },
+                            complete: function (jqXHR, textStatus) {
+                                setTimeout(function () {
+                                    $(".table__structure-scrollable .scrolling").getNiceScroll().resize().show();
+                                    $().hideScreenLoader();
+                                }, 500);
+                            }
+                        });
+                    }
+                }
+            });
+        },
         buldIdCard: function (students) {
             bootbox.confirm({
                 title: "Confirm",
@@ -1282,6 +1368,12 @@ CommonStudentController.Listing = (function ($) {
             }
             else if (selected === 'buldIdCard') {
                 CommonStudentController.buldIdCard(students);
+            }
+            else if (selected === 'assignVerifier') {
+                CommonStudentController.getUser(students, selected);
+            }
+            else if (selected === 'assignApprover') {
+                CommonStudentController.getUser(students, selected);
             }
             
         });

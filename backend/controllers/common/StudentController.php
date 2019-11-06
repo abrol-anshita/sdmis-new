@@ -1618,4 +1618,55 @@ class StudentController extends \backend\controllers\AdminController
 
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
+    
+    public function actionGetUser()
+    {
+        if (!Yii::$app->user->hasAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $postParams = Yii::$app->request->post();
+        if(empty($postParams) || empty($postParams['type'])){
+            throw new \components\exceptions\AppException('Invalid arguments');
+        }
+        $roleId = $postParams['type'] == "Verifier" ? \common\models\Role::ROLE_ADMISSION_VERIFIER : \common\models\Role::ROLE_ADMISSION_APPROVER;
+        $users = \common\models\User::findByRoleId($roleId, [
+            'resultCount' => ModelCache::RETURN_ALL
+        ]);
+        if(empty($users)){
+            return \components\Helper::outputJsonResponse(['success' => 0]);
+        }
+        
+        $template = $this->renderPartial('@backend/views/common/student/partials/_users', ['users' => $users]);
+        return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
+    }
+    
+    public function actionAssignUser()
+    {
+        if (!Yii::$app->user->hasAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $postParams = Yii::$app->request->post();
+        
+        if(empty($postParams) || empty($postParams['userId']) || empty($postParams['students']) || empty($postParams['type'])){
+            throw new \components\exceptions\AppException('Invalid arguments');
+        }
+        
+        foreach($postParams['students'] as $studentId){
+            $studentModel = Student::findById($studentId, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            if($postParams['type'] == 'Verifier'){
+                $studentModel->verified_by = $postParams['userId'];
+                $studentModel->save(true, ['verified_by']);
+            }
+            if($postParams['type'] == 'Approver'){
+                $studentModel->approved_by = $postParams['userId'];
+                $studentModel->save(true, ['approved_by']);
+            }
+        }
+        
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
 }
