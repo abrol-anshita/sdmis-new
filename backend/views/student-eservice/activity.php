@@ -93,6 +93,11 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                          },
                                     ],
                                     [
+                                        'attribute' => 'comments',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                    ],             
+                                    [
                                         'attribute' => 'user_by',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
