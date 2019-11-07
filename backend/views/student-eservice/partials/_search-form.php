@@ -98,10 +98,11 @@ if(Yii::$app->user->hasEvalVerifierRole()
                     $form->field($model, 'academic_year_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(\common\models\AcademicYear::getAllAcademicYears([
-                        'forceCache' => TRUE,
-                        'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
-                    ]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                    ->dropDownList(\common\models\AcademicYear::getAcademicYearDropdown([
+                                'disallowStatus' => true,
+//                                'forceCache' => TRUE,
+//                                'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY,
+                                'isAllowFilter' => 1]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
                     )->label(FALSE);
             ?>
         </li>  
