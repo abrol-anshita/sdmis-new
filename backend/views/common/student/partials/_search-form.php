@@ -400,6 +400,16 @@ $form = yii\bootstrap\ActiveForm::begin([
                     ?>
                 </div>
             </li>
+            <li data-index='35'>
+                <?=
+                        $form->field($model, 'applied_eservice', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                                [1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Is Applied Eservice']
+                        )->label(FALSE);
+                ?>
+            </li>
         <?php endif; ?>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>

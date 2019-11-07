@@ -53,6 +53,7 @@ class StudentSearch extends \common\models\Student
     public $nodal_center;
     public $verified_by;
     public $approved_by;
+    public $applied_eservice;
     
     public $paid = FALSE;
     public $approved = FALSE;
@@ -67,6 +68,9 @@ class StudentSearch extends \common\models\Student
     
     const DOC_REUPLOADED_YES = 1;
     const NO_DOCUMENT_YES = 2;
+    
+    const APPLIED_ESERVICE_YES = 1;
+    const APPLIED_ESERVICE_NO = 2;
     
     const IS_NEPIA = 1;
     const IS_JAIL = 2;
@@ -84,7 +88,7 @@ class StudentSearch extends \common\models\Student
     {
         return [
             [['name', 'father_name', 'mother_name', 'email', 'reference_no', 'enrollment_no', 'mobile_no', 'from_date', 'to_date', 'publisher_download_date', 'exam_from_date', 'exam_to_date', 'aadhaar_number', 'transaction_id', 'transaction_date'], 'string'],
-            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 'previous_board', 'short_fee','part_admission', 'doc_status', 'admission_type', 'academic_year_code', 'verified_by', 'approved_by'], 'integer']
+            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 'previous_board', 'short_fee','part_admission', 'doc_status', 'admission_type', 'academic_year_code', 'verified_by', 'approved_by', 'applied_eservice'], 'integer']
         ];
     }
 
@@ -196,6 +200,11 @@ class StudentSearch extends \common\models\Student
             $query->andWhere('student_document.is_approved = :docStatus', 
                     [':docStatus' => \common\models\StudentDocument::IS_RE_UPLOADED]);
             $query->groupBy('student_document.student_id');
+        }
+        
+        if(isset($this->applied_eservice) && $this->applied_eservice == self::APPLIED_ESERVICE_YES) {
+            $query->innerJoin('student_eservice', 'student_eservice.student_id = student.id');
+            $query->groupBy('student_eservice.student_id');
         }
         
         if(isset($this->doc_status) && $this->doc_status == self::NO_DOCUMENT_YES) {
@@ -422,7 +431,7 @@ class StudentSearch extends \common\models\Student
         if(isset($isArray) && !empty($isArray)) {
             return $query->asArray()->all();
         }
-        
+
         return $dataProvider;
     }
     
