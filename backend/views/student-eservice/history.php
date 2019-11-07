@@ -111,6 +111,24 @@ $deliveryTypeArr = \common\models\Eservice::getDeliveryType();
                                             elseif ($model->status === common\models\StudentEService::STATUS_VERIFIED) {
                                                 return '<div class="check-status green__color">Verified</div>';
                                             }
+                                            elseif ($model->status === common\models\StudentEService::STATUS_REVERIFIED) {
+                                                return '<div class="check-status green__color">Re-Verified</div>';
+                                            }
+                                            elseif ($model->status === common\models\StudentEService::STATUS_FINALVERIFIED) {
+                                                return '<div class="check-status green__color">Final Verified</div>';
+                                            }
+                                            elseif ($model->status === common\models\StudentEService::STATUS_FORWARDED) {
+                                                return '<div class="check-status green__color">Forwarded to DIR</div>';
+                                            }
+                                            elseif ($model->status === common\models\StudentEService::STATUS_FORWARDED_EVAL_VERIFIER) {
+                                                return '<div class="check-status green__color">Forwarded to Eval Verifier</div>';
+                                            }
+                                            elseif ($model->status === common\models\StudentEService::STATUS_FORWARDED_EVAL_APPROVER) {
+                                                return '<div class="check-status green__color">Forwarded to Eval Approver</div>';
+                                            }
+                                            elseif ($model->status === common\models\StudentEService::STATUS_SUSPENDED) {
+                                                return '<div class="check-status green__color">Suspended</div>';
+                                            }
                                             else {
                                                 return '<div class="check-status red__color">Pending</div>';
                                             }
