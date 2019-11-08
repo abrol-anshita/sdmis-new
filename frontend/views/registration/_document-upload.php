@@ -223,19 +223,20 @@ $form = ActiveForm::begin([
                                         </div>
                                         <div class="col-12 document__withdata">
                                             <?php
-                                            if (!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
-                                                    in_array($docStatus[\common\models\StudentDocument::BIRTH_CERTIFICATE], $studentDocStatus)) {
-                                                $birthCertificateGuidlines = MessageTemplate::SERVICE_BIRTH_CERTIFICATE_GUIDLINES;
-                                                $guideLineTag = "<a data-service={$birthCertificateGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
-                                                ?>
-                                                <?php
                                                 if (Yii::$app->student->identity->course_code == \common\models\Course::SECONDARY) {
                                                     $label = 'School Transfer Certificate';
                                                 }
                                                 else {
                                                     $label = 'Xth Class Certificate';
                                                 }
+                                            ?>
+                                            <?php
+                                            if (!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
+                                                    in_array($docStatus[\common\models\StudentDocument::BIRTH_CERTIFICATE], $studentDocStatus)) {
+                                                $birthCertificateGuidlines = MessageTemplate::SERVICE_BIRTH_CERTIFICATE_GUIDLINES;
+                                                $guideLineTag = "<a data-service={$birthCertificateGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
                                                 ?>
+                                                
                                                 <?=
                                                         $form->field($model, 'birth_certificate', [
                                                             'template' => "{label}\n <div class='custom-upload'><input id='birthUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> {$guideLineTag} \n{hint}\n{error}",
