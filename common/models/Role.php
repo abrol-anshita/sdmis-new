@@ -46,6 +46,8 @@ class Role extends BaseRole
     const ROLE_JD_SSS = 31;
     const ROLE_ESVerifier_Eval = 32;
     const ROLE_ESApprover_Eval = 33;
+    const ROLE_ADMISSION_VERIFIER = 34;
+    const ROLE_ADMISSION_APPROVER = 35;
 
     
     
@@ -184,8 +186,10 @@ class Role extends BaseRole
             self::ROLE_SO_SSS => 'Section Officer SSS',
             self::ROLE_JD_SSS => "JD SSS",
             self::ROLE_ESVerifier_Eval => "Eval Verifier",
-            self::ROLE_ESApprover_Eval => "Eval Approver"
-                
+            self::ROLE_ESApprover_Eval => "Eval Approver",
+            self::ROLE_ADMISSION_VERIFIER => "Admission Verifier",
+            self::ROLE_ADMISSION_APPROVER => "Admission Approver"
+               
         ];
     }
     

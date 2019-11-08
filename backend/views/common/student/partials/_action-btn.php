@@ -9,8 +9,9 @@ $streamCodes = [
     Stream::STREAM_2CODE
 ]
 ?>
-<?php if (Yii::$app->user->hasVerifierRole()): ?>
-    <div class="action-btn" data-url="modules/verifier">
+<?php if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasAdmissionVerifierRole()): ?>
+    <?php $url = Yii::$app->user->hasVerifierRole() ?  "modules/verifier" : "modules/admission-verifier"; ?>
+    <div class="action-btn" data-url="<?=$url; ?>">
         <?php if ($model->application_status == Student::APPLICATION_STATUS_VERIFIED): ?>
             <a href="javascript:void(0);" class="button blue small pull-right">Admission Verified</a>
         <?php elseif ($model->application_status == Student::APPLICATION_STATUS_APPROVED): ?>
@@ -26,8 +27,9 @@ $streamCodes = [
         <?php endif; ?>
     </div>
 <?php endif; ?>
-<?php if (Yii::$app->user->hasMakerRole()): ?>
-    <div class="action-btn" data-url="modules/maker">
+<?php if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdmissionApproverRole()): ?>
+    <?php $url = Yii::$app->user->hasMakerRole() ?  "modules/maker" : "modules/admission-approver"; ?>
+    <div class="action-btn" data-url="<?= $url; ?>">
         <?php if ($model->application_status == Student::APPLICATION_STATUS_APPROVED): ?>
             <a href="javascript:void(0);" class="button blue small pull-right">Admission Confirmed</a>
         <?php elseif ($model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED): ?>

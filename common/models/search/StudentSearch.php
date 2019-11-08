@@ -149,6 +149,8 @@ class StudentSearch extends \common\models\Student
             'student.mobile_no' => $this->mobile_no,
             'student.previous_board' => $this->previous_board,
             'student.part_admission' => $this->part_admission,
+            'student.verified_by' => $this->verified_by,
+            'student.approved_by' => $this->approved_by,
         ]);
         
         if (!empty($this->stream_code)) {
@@ -186,13 +188,13 @@ class StudentSearch extends \common\models\Student
             $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_SHORT_FEE]);  
         }
         if(!empty($this->verified_by)) {
-            $query->innerJoin('student_activity', 'student_activity.student_id = student.id');
-            $query->andWhere('student_activity.user_by = :userBy', [':userBy' => $this->verified_by]); 
+//            $query->innerJoin('student_activity', 'student_activity.student_id = student.id');
+//            $query->andWhere('student_activity.user_by = :userBy', [':userBy' => $this->verified_by]); 
         }
         
         if(!empty($this->approved_by)) {
-            $query->innerJoin('student_activity', 'student_activity.student_id = student.id');
-            $query->andWhere('student_activity.user_by = :userBy', [':userBy' => $this->approved_by]); 
+//            $query->innerJoin('student_activity', 'student_activity.student_id = student.id');
+//            $query->andWhere('student_activity.user_by = :userBy', [':userBy' => $this->approved_by]); 
         }
         
         if(isset($this->doc_status) && $this->doc_status == self::DOC_REUPLOADED_YES) {

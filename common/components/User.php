@@ -203,5 +203,15 @@ class User extends \yii\web\User
     {
         return ($this->getIdentity()->role_id == Role::ROLE_ESApprover_Eval) ? TRUE : FALSE;
     }
+    
+    public function hasAdmissionVerifierRole()
+    {
+        return !empty($this->getIdentity()) && ($this->getIdentity()->role_id == Role::ROLE_ADMISSION_VERIFIER) ? TRUE : FALSE;
+    }
+    
+    public function hasAdmissionApproverRole()
+    {
+        return !empty($this->getIdentity()) &&($this->getIdentity()->role_id == Role::ROLE_ADMISSION_APPROVER) ? TRUE : FALSE;
+    }
 
 }

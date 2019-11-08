@@ -29,6 +29,7 @@ class UserForm extends \yii\base\Model
     public $public_exam_center_code;
     public $regional_code;
     public $study_center_id;
+    public $student_capacity;
     
     const SCENARIO_USER_UPDATE = 'update';
     const SCENARIO_CHANGE_PASSWORD = 'changePassword';
@@ -42,7 +43,7 @@ class UserForm extends \yii\base\Model
             [['firstname', 'lastname', 'username', 'email', 'status'], 'required'],
             [['password', 'verifypassword','role_id' ], 'required', 'except' => self::SCENARIO_USER_UPDATE],
             [['password', 'verifypassword'], 'required', 'on' => self::SCENARIO_CHANGE_PASSWORD],
-            [['id', 'exam_center_code','regional_code', 'role_id', 'study_center_id', 'public_exam_center_code'], 'integer'],
+            [['id', 'exam_center_code','regional_code', 'role_id', 'study_center_id', 'public_exam_center_code', 'student_capacity'], 'integer'],
             ['regional_code', 'required', 'when' => function ($model) {
                     return ($model->role_id == '4' 
                             || $model->role_id == '9' 
@@ -74,6 +75,13 @@ class UserForm extends \yii\base\Model
             }, 
             'whenClient' => "function (attribute, value) {
                 return ($('#userform-role_id').val() == '12');
+            }",'except' => self::SCENARIO_USER_UPDATE],
+            
+            ['student_capacity', 'required', 'when' => function ($model) {
+                return ($model->role_id == '34' || $model->role_id == '35') ? TRUE : FALSE;
+            }, 
+            'whenClient' => "function (attribute, value) {
+                return ($('#userform-role_id').val() == '34' || $('#userform-role_id').val() == '35');
             }",'except' => self::SCENARIO_USER_UPDATE],
                     
             [['guid'], 'string', 'max' => 39],

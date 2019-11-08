@@ -8,8 +8,8 @@ $docParams = [
     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
 ];
 $studentDocuments = \common\models\StudentDocument::findByStudentId($model->id, $docParams);
-$isVerifier = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasNepiaCheckerRole();
-$isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasNepiaMakerRole();
+$isVerifier = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasAdmissionVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasNepiaCheckerRole();
+$isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdmissionApproverRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasNepiaMakerRole();
 
 $url = '';
 if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
@@ -18,8 +18,14 @@ if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
 elseif (Yii::$app->user->hasVerifierRole()) {
     $url = 'modules/verifier';
 }
+elseif (Yii::$app->user->hasAdmissionVerifierRole()) {
+    $url = 'modules/admission-verifier';
+}
 elseif (Yii::$app->user->hasMakerRole()) {
     $url = 'modules/maker';
+}
+elseif (Yii::$app->user->hasAdmissionApproverRole()) {
+    $url = 'modules/admission-approver';
 }
 elseif (Yii::$app->user->hasOnDemandMakerRole()) {
     $url = 'ondemand/maker';

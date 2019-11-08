@@ -355,8 +355,20 @@ class User extends BaseUser implements IdentityInterface
             }
             
         }
+        if(array_key_exists('verifierClock', $params)){
+            $modelAQ->andWhere('user.verifier_clock =:verifierClock', [':verifierClock' => $params['verifierClock']]);
+        }
+        
+        if(array_key_exists('approverClock', $params)){
+            $modelAQ->andWhere('user.approver_clock =:approverClock', [':approverClock' => $params['approverClock']]);
+        }
         
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+    
+    public static function findByRoleId($roleId, $params =[])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['roleId' => $roleId], $params));
     }
     
     /**
@@ -395,6 +407,9 @@ class User extends BaseUser implements IdentityInterface
             
             if(isset($attributes['role_id'])) {
                 $this->setAttribute('role_id', (int)$attributes['role_id']);
+            }
+            if(isset($attributes['student_capacity'])) {
+                $this->setAttribute('student_capacity', (int)$attributes['student_capacity']);
             }
             
             if(isset($attributes['password']) && !empty($attributes['password'])) {
@@ -439,10 +454,130 @@ class User extends BaseUser implements IdentityInterface
     
     public static function isMakerOrAdminRights()
     {
-        if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasNepiaMakerRole()) {
+        if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdmissionApproverRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasNepiaMakerRole()) {
             return TRUE;
         }
         return FALSE;
     }
-
+    
+    /**
+     * Get the verifierId | NULL for students.
+     * @param type $params
+     * @return type NULL|UserId
+     */
+    
+    public static function getVerifier($params = [])
+    {
+        $users = self::findByParams([
+            'roleId' => Role::ROLE_ADMISSION_VERIFIER,
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT,
+            'orderBy' => ['user.id' => SORT_ASC]
+        ]);
+        if(empty($users)){
+            return NULL;
+        }
+        $keys = array_keys($users);
+        $first = current($keys);
+        $last = end($keys);
+        foreach ($users as $key => $user) {
+            $pendingStudentCount = Student::findByVerifierId($user->id, [
+                'applicationStatus' => Student::APPLICATION_STATUS_PENDING,
+                'countOnly' => true,
+            ]);
+            if($user->verifier_clock == 1 && $user->student_capacity > $pendingStudentCount){
+                if($key == $last){
+                    $nextUser = $users[$first];
+                    $nextUser->verifier_clock = 1;
+                    $nextUser->save(true, ['verifier_clock']);
+                }else{
+                    $nextUser = $users[$key+1];
+                    $nextUser->verifier_clock = 1;
+                    $nextUser->save(true, ['verifier_clock']);
+                }
+                $user->verifier_clock = 0;
+                $user->save(true, ['verifier_clock']);
+                return $user->id;
+                break;
+            }else{
+                $user->verifier_clock = 0;
+                $user->save(true, ['verifier_clock']);
+            }
+        }
+        
+        foreach ($users as $key => $user) {
+            $pendingStudentCount = Student::findByVerifierId($user->id, [
+                    'applicationStatus' => Student::APPLICATION_STATUS_PENDING,
+                    'countOnly' => true,
+            ]);
+            if($user->student_capacity > $pendingStudentCount){
+                $user->verifier_clock = 1;
+                $user->save(true, ['verifier_clock']);
+                return $user->id;
+                break;
+            }
+        }
+        
+    }
+    
+    /**
+     * Get the verifierId | NULL for students.
+     * @param type $params
+     * @return type NULL|UserId
+     */
+    
+    public static function getApprover($params = [])
+    {
+        $users = self::findByParams([
+            'roleId' => Role::ROLE_ADMISSION_APPROVER,
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT,
+            'orderBy' => ['user.id' => SORT_ASC]
+        ]);
+        if(empty($users)){
+            return NULL;
+        }
+        $keys = array_keys($users);
+        $first = current($keys);
+        $last = end($keys);
+        foreach ($users as $key => $user) {
+            $pendingStudentCount = Student::findByApproverId($user->id, [
+                'applicationStatus' => Student::APPLICATION_STATUS_VERIFIED,
+                'countOnly' => true,
+            ]);
+            if($user->approver_clock == 1 && $user->student_capacity > $pendingStudentCount){
+                if($key == $last){
+                    $nextUser = $users[$first];
+                    $nextUser->approver_clock = 1;
+                    $nextUser->save(true, ['approver_clock']);
+                }else{
+                    $nextUser = $users[$key+1];
+                    $nextUser->approver_clock = 1;
+                    $nextUser->save(true, ['approver_clock']);
+                }
+                $user->approver_clock = 0;
+                $user->save(true, ['approver_clock']);
+                return $user->id;
+                break;
+            }else{
+                $user->approver_clock = 0;
+                $user->save(true, ['approver_clock']);
+            }
+        }
+        
+        foreach ($users as $key => $user) {
+            $pendingStudentCount = Student::findByApproverId($user->id, [
+                    'applicationStatus' => Student::APPLICATION_STATUS_VERIFIED,
+                    'countOnly' => true,
+            ]);
+            if($user->student_capacity > $pendingStudentCount){
+                $user->approver_clock = 1;
+                $user->save(true, ['approver_clock']);
+                return $user->id;
+                break;
+            }
+        }
+        
+    }
+    
 }

@@ -22,6 +22,7 @@ return [
     'upload.deletelocalfile.afterUploadToS3' => true,
     'upload.uploadToS3' => FALSE,
     'staticHttpPath' => $httpProtocol.'://'.$domain.'/static',
+    'newStaticHttpPath' => $httpProtocol.'://'.$domain.'/new-static',
     'rootHttpPath' => $httpProtocol.'://'.$domain,
     'adminDomain' => $httpProtocol.'://sdmisadmin.nios.ac.in',
     'domain' => $httpProtocol.'://sdmis.nios.ac.in',
