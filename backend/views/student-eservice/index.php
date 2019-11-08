@@ -18,6 +18,8 @@ $role = '';
 $actionDropdown = "<div class='cog-select'>"
         . "<select class='chzn-select selectAction' data-role='$role'>"
         . "<option value='approve'>Approve Request</option>"
+        . "<option value='sendMessage'>Send Message</option>"
+        . "<option value='sendEmail'>Send Email</option>"
         . "</select>"
         . "</div>"
         . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
@@ -25,6 +27,8 @@ $actionDropdown = "<div class='cog-select'>"
 $this->registerJs('StudentEserviceController.rejectEservice();');
 $this->registerJs('StudentEserviceController.confirmEservice();');
 $this->registerJs('StudentEserviceController.bulkApprove();');
+//$this->registerJs('StudentEserviceController.sendMessage();');
+//$this->registerJs('StudentEserviceController.sendEmail();');
 
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
