@@ -585,7 +585,8 @@ class StudyCenterController extends StudentController
             'blockCode' => $pcpBatchModel->block_code,
             'courseCode' => $pcpBatchModel->course_code,
             'mediumCode' => $pcpBatchModel->medium_code,
-            'subjectCode' => $pcpBatchModel->subject_code
+            'subjectCode' => $pcpBatchModel->subject_code,
+            'academicYearCode' => $pcpBatchModel->academic_year_code
         ];
         
         $model = new \backend\models\PcpBatchStudentForm;
