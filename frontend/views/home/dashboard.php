@@ -5,9 +5,14 @@ use common\models\StudentExamSubject;
 use yii\helpers\Url;
 use common\models\ExamOnDemand;
 use common\models\Stream;
+use common\models\BlockDate;
 
 $icardFlag = true;
 $studentModel = Yii::$app->student->identity;
+$blockDateModel = BlockDate::findByStreamCode($studentModel->stream_code, [
+    'academicYearCode' => $studentModel->academic_year_code,
+    'blockCode' => $studentModel->block_code
+]);
 if(!empty($studentModel->existing_learner)) {
     $studentEserviceModel = \common\models\StudentEservice::findByStudentId($studentModel->id, [
         'requestStatus' => \common\models\StudentEservice::STATUS_APPROVED,
@@ -153,6 +158,7 @@ $this->title = 'Dashboard';
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul> 
+                                                <li><span class="pending--document"><?= !empty($blockDateModel) && !empty($blockDateModel['last_verification_date']) ? 'Last Date: '.date('d-m-Y', strtotime($blockDateModel['last_verification_date'].' -1 day')) : '';?></li>
                                                 <li><span class="pending--document"><?= \common\models\StudentDocument::getDocumentCount($studentModel->id);?></span>Documents Uploaded</li>
                                             </ul>
                                             <a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/registration/document-upload']) ?>"><span class="fa fa-eye"></span>View Documents</a>

@@ -322,6 +322,22 @@ class BlockDate extends BaseBlockDate
         return false;
     }
     
+    public static function isEligibleForDocumentUpload($studentId, $params = [])
+    {
+        $studentModel = Student::findById($studentId);
+
+        $blockDateModel = self::findByStreamCode($studentModel['stream_code'], [
+                    'academicYearCode' => $studentModel['academic_year_code'],
+                    'blockCode' => $studentModel['block_code']
+        ]);
+        $currentDateTime = date('Y-m-d H:i:s');
+        $lastdocUploadDate = date('Y-m-d 24:00:00', strtotime($blockDateModel['last_verification_date'].' -1 day'));
+        if($currentDateTime <= $lastdocUploadDate){
+            return true;
+        }
+        return false;
+    }
+    
     public static function getAITMAValidity()
     {
         $activeBlock = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
