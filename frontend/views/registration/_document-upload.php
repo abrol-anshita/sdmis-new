@@ -6,9 +6,11 @@ use yii\bootstrap\ActiveForm;
 use common\models\StudentDocument;
 use common\models\Student;
 use common\models\MessageTemplate;
+use common\models\BlockDate;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
+$isEligible = BlockDate::isEligibleForDocumentUpload(Yii::$app->student->identity->id);
 $studentDocStatus = [
     StudentDocument::IS_APPROVED_NO,
     StudentDocument::IS_REJECTED_YES,
@@ -57,7 +59,7 @@ $form = ActiveForm::begin([
                                     <div class="row">
                                         <div class="col-12 document__withdata">
                                             <?php
-                                            if (!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
+                                            if ($isEligible && !in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
                                                     in_array($docStatus[\common\models\StudentDocument::PHOTO], $studentDocStatus)) {
                                                 $photoGuidlines = MessageTemplate::SERVICE_PHOTO_GUIDLINES;
                                                 $guideLineTag = "<a data-service={$photoGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
@@ -122,7 +124,7 @@ $form = ActiveForm::begin([
                                         </div>
                                         <div class="col-12 document__withdata">
                                             <?php
-                                            if (!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
+                                            if ($isEligible && !in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
                                                     in_array($docStatus[\common\models\StudentDocument::SIGNATURE], $studentDocStatus)) {
                                                 $signatureGuidlines = MessageTemplate::SERVICE_SIGNATURE_GUIDLINES;
                                                 $guideLineTag = "<a data-service={$signatureGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
@@ -174,7 +176,7 @@ $form = ActiveForm::begin([
                                         </div>
                                         <div class="col-12 document__withdata">
                                             <?php
-                                            if (!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
+                                            if ($isEligible && !in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
                                                     in_array($docStatus[\common\models\StudentDocument::IDENTITY_DOCUMENT], $studentDocStatus)) {
                                                 $identityDocGuidlines = MessageTemplate::SERVICE_IDENTITY_DOCUMENT_GUIDLINES;
                                                 $guideLineTag = "<a data-service={$identityDocGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
@@ -231,7 +233,7 @@ $form = ActiveForm::begin([
                                                 }
                                             ?>
                                             <?php
-                                            if (!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
+                                            if ($isEligible && !in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
                                                     in_array($docStatus[\common\models\StudentDocument::BIRTH_CERTIFICATE], $studentDocStatus)) {
                                                 $birthCertificateGuidlines = MessageTemplate::SERVICE_BIRTH_CERTIFICATE_GUIDLINES;
                                                 $guideLineTag = "<a data-service={$birthCertificateGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
@@ -285,7 +287,7 @@ $form = ActiveForm::begin([
                                         <?php if (Yii::$app->student->identity->is_special_category != Student::SPECIAL_CATEGORY_ITI): ?>
                                             <div class="col-12 document__withdata">
                                                 <?php
-                                                if (!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
+                                                if ($isEligible && !in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
                                                         in_array($docStatus[\common\models\StudentDocument::PREV_CERTIFICATE], $studentDocStatus)) {
                                                     $prevCertificateGuidlines = MessageTemplate::SERVICE_PREV_CERTIFICATE_GUIDLINES;
                                                     $guideLineTag = "<a data-service={$prevCertificateGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
@@ -339,7 +341,7 @@ $form = ActiveForm::begin([
 
                                         <div class="col-12 document__withdata">
                                             <?php
-                                            if (!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
+                                            if ($isEligible && !in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
                                                     in_array($docStatus[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE], $studentDocStatus)) {
                                                 $prevQualGuidlines = MessageTemplate::SERVICE_PREVIOUS_QUAL_CERTIFICATE_GUIDLINES;
                                                 $guideLineTag = "<a data-service={$prevQualGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
@@ -391,7 +393,7 @@ $form = ActiveForm::begin([
                                         </div>
                                         <div class="col-12 document__withdata">
                                             <?php
-                                            if (!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
+                                            if ($isEligible && !in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
                                                     in_array($docStatus[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE], $studentDocStatus)) {
                                                 $correspondenceGuidlines = MessageTemplate::SERVICE_CORRESPONDENCE_CERTIFICATE_GUIDLINES;
                                                 $guideLineTag = "<a data-service={$correspondenceGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
@@ -443,7 +445,7 @@ $form = ActiveForm::begin([
                                         </div>
                                         <div class="col-12 document__withdata">
                                             <?php
-                                            if (!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
+                                            if ($isEligible && !in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
                                                     in_array($docStatus[\common\models\StudentDocument::CATEGORY_CERTIFICATE], $studentDocStatus)) {
                                                 $categoryGuidlines = MessageTemplate::SERVICE_CATEGORY_CERTIFICATE_GUIDLINES;
                                                 $guideLineTag = "<a data-service={$categoryGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
@@ -493,7 +495,7 @@ $form = ActiveForm::begin([
                                         </div>
                                         <div class="col-12 document__withdata">
                                             <?php
-                                            if (!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
+                                            if ($isEligible && !in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
                                                     in_array($docStatus[\common\models\StudentDocument::DISABILITY_CERTIFICATE], $studentDocStatus)) {
                                                 $disabilityGuidlines = MessageTemplate::SERVICE_DISABILITY_CERTIFICATE_GUIDLINES;
                                                 $guideLineTag = "<a data-service={$disabilityGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
@@ -542,7 +544,7 @@ $form = ActiveForm::begin([
                                         </div>
                                         <div class="col-12 document__withdata">
                                             <?php
-                                            if (!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
+                                            if ($isEligible && !in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
                                                     in_array($docStatus[\common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE], $studentDocStatus)) {
                                                 $exservicemanGuidlines = MessageTemplate::SERVICE_EX_SERVICEMAN_CERTIFICATE_GUIDLINES;
                                                 $guideLineTag = "<a data-service={$exservicemanGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
@@ -591,7 +593,7 @@ $form = ActiveForm::begin([
                                         </div>
                                         <div class="col-12 document__withdata">
                                             <?php
-                                            if (!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
+                                            if ($isEligible && !in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
                                                     in_array($docStatus[\common\models\StudentDocument::OTHER_CERTIFICATE], $studentDocStatus)) {
                                                 $otherCertificateGuidlines = MessageTemplate::SERVICE_OTHER_CERTIFICATE_GUIDLINES;
                                                 $guideLineTag = "<a data-service={$otherCertificateGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
@@ -644,7 +646,7 @@ $form = ActiveForm::begin([
                                         <?php if (Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
                                             <div class="col-12 document__withdata">
                                                 <?php
-                                                if (!in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
+                                                if ($isEligible && !in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
                                                         in_array($docStatus[\common\models\StudentDocument::X_CERTIFICATE], $studentDocStatus)) {
                                                     $xCertificateGuidlines = MessageTemplate::SERVICE_X_CERTIFICATE_GUIDLINES;
                                                     $guideLineTag = "<a data-service={$xCertificateGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
