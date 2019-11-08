@@ -11,6 +11,11 @@ use common\models\BlockDate;
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
 $isEligible = BlockDate::isEligibleForDocumentUpload(Yii::$app->student->identity->id);
+
+$blockDateModel = BlockDate::findByStreamCode(Yii::$app->student->identity->stream_code, [
+    'academicYearCode' => Yii::$app->student->identity->academic_year_code,
+    'blockCode' => Yii::$app->student->identity->block_code
+]);
 $studentDocStatus = [
     StudentDocument::IS_APPROVED_NO,
     StudentDocument::IS_REJECTED_YES,
@@ -41,7 +46,7 @@ $form = ActiveForm::begin([
             ])
             ?>
             <div class="is__section-head">Online Registration Form For Stream <?= Yii::$app->student->identity->stream_code ?> | 
-                <?= \common\models\Course::getNameByCode(Yii::$app->student->identity->course_code) ?></div>
+                <?= \common\models\Course::getNameByCode(Yii::$app->student->identity->course_code) ?> | <?= !empty($blockDateModel) && !empty($blockDateModel['last_verification_date']) ? 'Last Document Upload Date: '.date('d-m-Y', strtotime($blockDateModel['last_verification_date'].' -1 day')) : '';?></div>
             <div class="is__accordion">
                 <div id="accordion">
                     <div class="card">
