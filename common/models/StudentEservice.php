@@ -96,6 +96,10 @@ class StudentEservice extends BaseStudentEservice
             $modelAQ->andWhere($tableName . '.updated_details =:examCenterId', [':examCenterId' => $params['examCenterId']]);
         }
         
+        if (isset($params['updatedDetails'])) {
+            $modelAQ->andWhere($tableName . '.updated_details =:updatedDetails', [':updatedDetails' => $params['updatedDetails']]);
+        }
+        
 //        echo $modelAQ->createCommand()->rawSql; die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
