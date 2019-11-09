@@ -274,8 +274,14 @@ class BasePaymentController extends \frontend\controllers\AppController
             \common\models\StudentStudyCenter::checkStudyCenterData();
         }
         
+        $isEserviceApplied = \common\models\StudentEservice::findByStudentId($this->studentId, [
+            'eserviceId' => \common\models\Eservice::CHANGE_STREAM,
+            'updatedDetails' => Stream::STREAM_1CODE,
+            'existOnly' => true
+        ]);
+        
         // check last payment date
-        if(!\common\models\BlockDate::isEligibleForPayment($this->studentId)){
+        if(!$isEserviceApplied && !\common\models\BlockDate::isEligibleForPayment($this->studentId)){
             throw new AppException('Payment for Stream-'.$this->_studentModel->stream_code. ', Block-'. substr($this->_studentModel->block_code, -1) . ' and Academic Year-'. $this->_studentModel->academic_year_code .' has been closed !!');
         }
         
