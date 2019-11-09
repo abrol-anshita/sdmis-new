@@ -467,7 +467,7 @@ var StudentEserviceController = (function($) {
                                                     }
                                                 });
                                             } else {
-                                                var messages = 'Some Student(s) cant be approved , so suspended </br>Their approval raise error below. </br>';
+                                                var messages = 'Some Student(s) cant be approved .</br>Their approval raise error below. </br>';
                                                 for (var i in data.failedMessages) {
                                                     messages += data.failedMessages[i] + '</br>';
                                                 }
@@ -496,10 +496,159 @@ var StudentEserviceController = (function($) {
                     });
                     return;
                 }
+                
+            else if (selected === 'sendMessage') {
+                StudentEserviceController.sendMessage(students);
+             }
+            else if (selected === 'sendEmail') {
+                StudentEserviceController.sendEmail(students);
+            }
 
             });
 
 
+        },
+        sendMessage: function (students) {
+            
+            var  message = '<div class="form-group has-margin-top-20">'+
+                            '<textarea class="form-conrol message" placeholder="Write a message..."></textarea>'+
+                        '</div>';
+                
+            bootbox.confirm({
+                title: "Send Message",
+                message: message,
+                className: "modal__wrapper",
+                buttons: {
+                    confirm: {
+                        label: 'Send',
+                        className: 'button blue small'
+                    },
+                    cancel: {
+                        label: 'Cancel',
+                        className: 'button grey small'
+                    }
+                },
+                callback: function (result) {
+                    if (result == true) {
+    
+                        var message = $('.message').val();
+                        if(typeof message === "undefined" || message === "") {
+                           $().General_ShowErrorMessage({message: "Sorry, Message cannot be empty."}); 
+                           return;
+                        }
+                        
+                        $.ajax({
+                            type: 'POST',
+                            url:  baseHttpPath + '/student-eservice/send-message',
+                            dataType: 'json',
+                            data: {students: students, message: message, _csrf: yii.getCsrfToken()},
+                            success: function (data, textStatus, jqXHR) {
+                                if (data.success == "1") {
+                                    StudentEserviceController.uncheckAllStudent();
+                                    $(".selectAction").val('').trigger("liszt:updated");
+                                    
+                                    $.fn.ShowFlashMessages({
+                                        type: 'success',
+                                        message: "Message(s) sent successfully."
+                                    });
+                                   // window.location = window.location;
+                                }
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                $().General_ShowErrorMessage({message: jqXHR.responseText});
+                            },
+                            beforeSend: function (jqXHR, settings) {
+                                $().showScreenLoader();
+                            },
+                            complete: function (jqXHR, textStatus) {
+                                setTimeout(function () {
+                                    $(".table__structure-scrollable .scrolling").getNiceScroll().resize().show();
+                                    $().hideScreenLoader();
+                                }, 500);
+                            }
+                        });
+                    }
+                }
+            });
+        },
+        uncheckAllStudent: function () {
+            $('.select-on-check-all').prop('checked', false);
+            $.each($('.checkboxMessages'), function (index, obj) {
+                $(obj).prop('checked', false);
+            });
+        },
+        sendEmail: function(students){
+            
+            var  message = 
+                    '<div class="form-group has-margin-top-20">'+
+                        '<input type="text" class="form-conrol subject" placeholder="Email Subject"></input>'+
+                    '</div>'+
+                    '<div class="form-group has-margin-top-20">'+
+                        '<textarea class="form-conrol message" placeholder="Write a email body..."></textarea>'+
+                    '</div>';
+                
+            bootbox.confirm({
+                title: "Send Email",
+                message: message,
+                className: "modal__wrapper",
+                buttons: {
+                    confirm: {
+                        label: 'Send',
+                        className: 'button blue small'
+                    },
+                    cancel: {
+                        label: 'Cancel',
+                        className: 'button grey small'
+                    }
+                },
+                callback: function (result) {
+                    if (result == true) {
+    
+                        var subject = $('.subject').val();
+                        if (typeof subject === "undefined" || subject === "") {
+                            $().General_ShowErrorMessage({message: "Sorry, Email subject cannot be empty."});
+                            return;
+                        }
+
+                        var message = $('.message').val();
+                        if (typeof message === "undefined" || message === "") {
+                            $().General_ShowErrorMessage({message: "Sorry, Email message cannot be empty."});
+                            return;
+                        }
+                        
+                        $.ajax({
+                            type: 'POST',
+                            url:  baseHttpPath + '/student-eservice/send-email',
+                            dataType: 'json',
+                            data: {students: students, message: message, subject: subject, _csrf: yii.getCsrfToken()},
+                            success: function (data, textStatus, jqXHR) {
+                                if (data.success == "1") {
+                                    StudentEserviceController.uncheckAllStudent();
+                                    $(".selectAction").val('').trigger("liszt:updated");
+
+                                    $.fn.ShowFlashMessages({
+                                        type: 'success',
+                                        message: "Email(s) sent successfully."
+                                    });
+                                   // window.location = window.location;
+                                }
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                $().General_ShowErrorMessage({message: jqXHR.responseText});
+                            },
+                            beforeSend: function (jqXHR, settings) {
+                                $().showScreenLoader();
+                            },
+                            complete: function (jqXHR, textStatus) {
+                                setTimeout(function () {
+                                    $(".table__structure-scrollable .scrolling").getNiceScroll().resize().show();
+                                    $().hideScreenLoader();
+                                }, 500);
+                            }
+                        });
+                    }
+                }
+            });
         },
         fromDatePicker: function() {
             $(".from__date").datepicker({
@@ -532,34 +681,43 @@ StudentEserviceController.CreateUpdate = (function($) {
         //StudentEserviceController.toDatePicker();
         StudentEserviceController.exportReport();
 
-        $('.triggerAction').on('click', function(e) {
-            e.preventDefault();
-            var elem = $(this);
-            var students = [];
-            $('.checkboxMessages:checked').each(function() {
-                students.push(this.value);
-            });
-
-//            var oldStudyCenter = $("#studycentershiftsearch-study_center_id").val();
-//            if (oldStudyCenter === "undefined" || oldStudyCenter === "") {
-//                $().General_ShowErrorMessage({message: "Oops! No study Center selected"});
+//        $('.triggerAction').on('click', function(e) {
+//            alert('click');
+//            e.preventDefault();
+//            var elem = $(this);
+//            var students = [];
+//            $('.checkboxMessages:checked').each(function() {
+//                students.push(this.value);
+//            });
+//            alert(students);
+//
+////            var oldStudyCenter = $("#studycentershiftsearch-study_center_id").val();
+////            if (oldStudyCenter === "undefined" || oldStudyCenter === "") {
+////                $().General_ShowErrorMessage({message: "Oops! No study Center selected"});
+////                return;
+////            }
+//            if (students.length <= 0) {
+//                $().General_ShowErrorMessage({message: "Oops! no students selected to perform this action."});
 //                return;
 //            }
-            if (students.length <= 0) {
-                $().General_ShowErrorMessage({message: "Oops! no students selected for perform this action."});
-                return;
-            }
-
-            var role = $('.selectAction').data('role');
-            var isMaker = (role === 'maker') ? 1 : 0;
-
-            var selected = $('.selectAction :selected').val();
-            if (selected === 'approve') {
-                StudentEserviceController.bulkApprove(students, isMaker);
-                return;
-            }
-
-        });
+//
+//            var role = $('.selectAction').data('role');
+//            var isMaker = (role === 'maker') ? 1 : 0;
+//
+//            var selected = $('.selectAction :selected').val();
+//            alert(selected);
+//            if (selected === 'approve') {
+//                StudentEserviceController.bulkApprove(students, isMaker);
+//                return;
+//            }
+//            else if (selected === 'sendMessage') {
+//                StudentEserviceController.sendMessage(students);
+//            }
+//            else if (selected === 'sendEmail') {
+//                StudentEserviceController.sendEmail(students);
+//            }
+//
+//        });
 
     };
     return {
