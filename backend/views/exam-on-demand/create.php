@@ -8,10 +8,7 @@ $this->title = "Create New Entry";
             <div class="col-md-12 col-xs-12">
                 <?= $this->render('/layouts/partials/flash-message.php') ?>
                 <section class="widget__wrapper">
-                    <?=  $this->render('partials/_form.php', [
-                    'model' => $model,
-                    ]); 
-                    ?>
+                    <?=  $this->render('partials/_form.php', ['model' => $model,]); ?>
                 </section>
             </div>
         </div>

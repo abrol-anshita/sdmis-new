@@ -337,6 +337,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/student/tma-list']),
                         'name' => 'TMA List',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/exam-on-demand/create']),
+                        'name' => 'Book OnDemand',
                     ]
                 ]
             ];
@@ -708,6 +713,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/student/tma-list']),
                         'name' => 'TMA List',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/exam-on-demand/create']),
+                        'name' => 'Book OnDemand',
                     ]
                 ]
             ],

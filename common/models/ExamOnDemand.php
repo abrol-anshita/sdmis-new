@@ -536,6 +536,9 @@ class ExamOnDemand extends BaseExamOnDemand
             $model->proposed_date = $data['proposeDate'];
             $model->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode($streamCode);
             $model->block_code = \common\models\Block::getActiveBlock($streamCode);
+            if(!empty($data['confirmDate'])){
+                $model->confirm_date = $data['confirmDate'];
+            }
             if (!$model->save()) {
                 throw new \components\exceptions\AppException(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
