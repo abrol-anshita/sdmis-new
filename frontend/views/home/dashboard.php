@@ -158,7 +158,7 @@ $this->title = 'Dashboard';
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul> 
-                                                <li><span class="pending--document"><?= !empty($blockDateModel) && !empty($blockDateModel['last_verification_date']) ? 'Last Date: '.date('d-m-Y', strtotime($blockDateModel['last_verification_date'].' -1 day')) : '';?></li>
+                                                <li><span class="pending--document"><?= !in_array(Yii::$app->student->identity->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE]) && !empty($blockDateModel) && !empty($blockDateModel['last_verification_date']) ? 'Last Date: '.date('d-m-Y', strtotime($blockDateModel['last_verification_date'].' -1 day')) : '';?></li>
                                                 <li><span class="pending--document"><?= \common\models\StudentDocument::getDocumentCount($studentModel->id);?></span>Documents Uploaded</li>
                                                 <li><span class="pending--document"><a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/registration/document-upload']) ?>"><span class="fa fa-eye"></span>View Documents</a></li>
                                             </ul>

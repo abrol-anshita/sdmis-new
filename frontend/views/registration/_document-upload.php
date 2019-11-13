@@ -7,11 +7,14 @@ use common\models\StudentDocument;
 use common\models\Student;
 use common\models\MessageTemplate;
 use common\models\BlockDate;
+use common\models\Stream;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
 $isEligible = BlockDate::isEligibleForDocumentUpload(Yii::$app->student->identity->id);
-
+if(in_array(Yii::$app->student->identity->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])){
+    $isEligible = true;
+}
 $blockDateModel = BlockDate::findByStreamCode(Yii::$app->student->identity->stream_code, [
     'academicYearCode' => Yii::$app->student->identity->academic_year_code,
     'blockCode' => Yii::$app->student->identity->block_code
@@ -46,7 +49,7 @@ $form = ActiveForm::begin([
             ])
             ?>
             <div class="is__section-head">Online Registration Form For Stream <?= Yii::$app->student->identity->stream_code ?> | 
-                <?= \common\models\Course::getNameByCode(Yii::$app->student->identity->course_code) ?> | <?= !empty($blockDateModel) && !empty($blockDateModel['last_verification_date']) ? 'Last Document Upload Date: '.date('d-m-Y', strtotime($blockDateModel['last_verification_date'].' -1 day')) : '';?></div>
+                <?= \common\models\Course::getNameByCode(Yii::$app->student->identity->course_code) ?> | <?= !in_array(Yii::$app->student->identity->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE]) && !empty($blockDateModel) && !empty($blockDateModel['last_verification_date']) ? 'Last Document Upload Date: '.date('d-m-Y', strtotime($blockDateModel['last_verification_date'].' -1 day')) : '';?></div>
             <div class="is__accordion">
                 <div id="accordion">
                     <div class="card">
