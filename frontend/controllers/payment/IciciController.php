@@ -30,4 +30,25 @@ class IciciController extends BasePaymentController
         $this->appModule = StudentFee::MODULE_REGISTRATION;
         return parent::actionRequest();
     }
+    
+    public function actionResponse($postParams = null)
+    {
+        $postParams = Yii::$app->request->post();
+        print_r($postParams);die;
+        if (empty($postParams)) {
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+        }
+        
+        return parent::actionSuccess($postParams);
+    }
+    
+//    public function actionFailed($postParams = null)
+//    {
+//        $postParams = Yii::$app->request->post();
+//        if (empty($postParams)) {
+//            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+//        }
+//        
+//        return parent::actionFailed($postParams);
+//    }
 }

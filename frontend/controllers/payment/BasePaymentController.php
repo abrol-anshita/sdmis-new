@@ -134,10 +134,11 @@ class BasePaymentController extends \frontend\controllers\AppController
 
     protected function __initTransaction($studentFeeId, $amount, $params = [])
     {
+        
         $this->__initPaymentClient($this->paymentMethod);
         $transactionModel = new Transaction;
         $orderId = $transactionModel->createTransactionId();
-
+       
         // Create Order In Table while generate transaction
         $transactionData = [
             'transaction_id' => $orderId,
@@ -196,6 +197,17 @@ class BasePaymentController extends \frontend\controllers\AppController
             return $this->renderPartial('payu-redirect', [
                         'action' => Yii::$app->params['payu']['url'] . '/_payment',
                         'paramList' => $requestedParams
+            ]);
+        }
+        
+        if ($this->integration === self::GATEWAY_ICICI) {
+                $this->obj->referenceNo = $orderId;
+                $this->obj->amount = $amount;
+                $this->_encryptIciciRequest();
+                
+            return $this->renderPartial('icici-redirect', [
+                        'action' => Yii::$app->params['icici']['url'],
+                        'paramList' => $this->obj->postData
             ]);
         }
     }
@@ -298,8 +310,19 @@ class BasePaymentController extends \frontend\controllers\AppController
         else if ($this->integration === self::GATEWAY_CSC) {
             $this->_setCscConfig($paymentMethod);
         }
+        else if ($this->integration === self::GATEWAY_ICICI) {
+            $this->_setIciciConfig($paymentMethod);
+        }
     }
 
+     /**
+     * Set payu configuration
+     */
+    private function _setIciciConfig($paymentMethod)
+    {
+        $this->obj = new \components\Icici(['paymentMethod' => $paymentMethod]);
+    }
+    
     /**
      * Set payu configuration
      */
@@ -314,6 +337,35 @@ class BasePaymentController extends \frontend\controllers\AppController
     private function _setCscConfig($paymentMethod)
     {
         $this->obj = new \components\cscwallet\CscWallet(['paymentMethod' => $paymentMethod]);
+    }
+    
+    private function _encryptIciciRequest()
+    {
+        $mandatory_fields = $this->obj->referenceNo . "|" . $this->obj->submerchantKey . "|" . $this->obj->amount;
+        $course = \Yii::$app->student->identity->course_code;
+        
+        $optional_fields = $this->obj->referenceNo . "|" . \Yii::$app->student->identity->id . "|" . $course . "|" . \Yii::$app->student->identity->stream_code;
+        
+        //Start Encrypted Form 
+        $enc_ref_no = $this->obj->aes128Encrypt($this->obj->referenceNo, $this->obj->aesKey);
+        $enc_amount = $this->obj->aes128Encrypt($this->obj->amount, $this->obj->aesKey);
+        $enc_submerchant_id = $this->obj->aes128Encrypt($this->obj->submerchantKey, $this->obj->aesKey);
+        $enc_return_url = $this->obj->aes128Encrypt($this->obj->response, $this->obj->aesKey);
+        $enc_paymode = $this->obj->aes128Encrypt($this->obj->payMode, $this->obj->aesKey);
+        $enc_mandacory_fields = $this->obj->aes128Encrypt($mandatory_fields, $this->obj->aesKey);
+        $enc_optional_fields = $this->obj->aes128Encrypt($optional_fields, $this->obj->aesKey);
+        
+        $postParams['merchantid'] = $this->obj->merchantKey;
+        $postParams['optional fields'] = $enc_optional_fields;
+        $postParams['Reference No'] = $enc_ref_no;
+        $postParams['transaction amount'] = $enc_amount;
+        $postParams['submerchantid'] = $enc_submerchant_id;
+        $postParams['returnurl'] = $enc_return_url;
+        $postParams['paymode'] = $enc_paymode;
+        $postParams['mandatory fields'] = $enc_mandacory_fields;
+        
+        $this->obj->postData = $postParams;
+        //$this->obj->getPaymentUrl($postParams);
     }
 
     protected function findStudentModel($guid)
