@@ -61,7 +61,7 @@ class CscController extends BasePaymentController
      * @return type
      * @throws \components\exceptions\AppException
      */
-    public function actionSuccess()
+    public function actionSuccess($postParams = null)
     {
         return parent::actionCscSuccess();
     }
@@ -72,7 +72,7 @@ class CscController extends BasePaymentController
      * @return type
      * @throws \components\exceptions\AppException
      */
-    public function actionFailed()
+    public function actionFailed($postParams = null)
     {
         $postParams = Yii::$app->request->post();
         
