@@ -10,10 +10,11 @@ $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
 $this->registerJs('CropController.crop();');
 $isExistingLearner = !Yii::$app->student->isGuest && Yii::$app->student->identity->existing_learner == Student::IS_EXISTING_LEARNER_YES ? true : false;
+$action = Yii::$app->student->identity->id == 1420886 ? ['/payment/csc/connect'] : ['/payment/payu/registration'];
 ?>
 <?php
 $form = ActiveForm::begin([
-            'action' => ['/payment/payu/registration'],
+            'action' => $action,
             'id' => 'ReviewDetailForm',
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
@@ -472,6 +473,33 @@ $form = ActiveForm::begin([
                     </div>
                     <?php } ?>
                     <?php if (Yii::$app->student->identity->pay_status == Student::PAY_STATUS_UNPAID && Yii::$app->student->identity->is_special_category != Student::SPECIAL_CATEGORY_JAIL && Yii::$app->student->identity->is_special_category != Student::SPECIAL_CATEGORY_SPQEM) { ?>
+                    <?php if(Yii::$app->student->identity->id == 1420886): ?>
+                        <div class="is__review-section">
+                            <div class="is__review-section--title"><span class="text">Payment Gateways</span></div>
+                            <div class="row mt-2">
+                                <div class="col-12">
+                                    <div class="is__form__sub-head bg-warning">
+                                        <div class="is__form__sub-head--title">
+                                            Note: These are payment gateways, you can select from multiple banks and multiple mode of payments(Debit Card, Credit Card, Net Banking etc) after selecting one from these payment gateways.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <ul class="is__review-section__payment-mode">
+                                <li class="is__form is__form__check-inc">
+                                    <div class="radio pull-left">
+                                        <label>
+                                            <input class="payu" name="paymentMethod" id="exampleRadios4" value="<?= \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET ?>" type="radio" checked>
+                                            <input class="payu" name="appModule" value="REGISTRATION" type="hidden">
+                                            <span for="exampleRadios4">CSC WALLET</span>
+                                        </label>
+                                    </div>
+                                </li>
+                            </ul>
+                            <p class="info-csc-wallet hide">NOTE: Rs. 55 would be paid by citizen as facilitation charge to VLE.</p>
+                            <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow']) ?>
+                        </div>
+                    <?php else: ?>
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">Payment Gateways</span></div>
                             <div class="row mt-2">
@@ -521,6 +549,7 @@ $form = ActiveForm::begin([
                             <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow']) ?>
 
                         </div>
+                    <?php endif; ?>
                     <?php }else{ ?>
                     
                         <?php if(!empty($studentTransaction)): ?>

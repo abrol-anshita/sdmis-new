@@ -377,8 +377,9 @@ class ScriptController extends \yii\console\Controller
         echo $count . ' Transactions Processed';
     }
     
-    public function actionTestCache()
+    public function actionTest()
     {
+
         $verifierId = \common\models\User::getVerifier();
         pr($verifierId);
         \common\models\StudentEservice::processAfterEServicePayment([
@@ -393,6 +394,11 @@ class ScriptController extends \yii\console\Controller
         ]);
         
         print"<pre>";var_dump($academicYears);die;
+
+        $cscObj =  new \components\cscwallet\CscWallet(['paymentMethod' => \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET]);
+        $result = $cscObj->get_status('5672e6bc9d60f2f9ead3', '9287153321722112');
+        pr($result);
+
     }
 
 }
