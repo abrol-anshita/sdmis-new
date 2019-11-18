@@ -16,18 +16,18 @@ namespace components;
 class Icici extends \yii\base\Component
 {
 
-    public $merchantKey;
-    public $aesKey;
-    public $submerchantKey;
+    public $merchantKey = '100011';
+    public $aesKey = '1234567891234567';
+    public $submerchantKey = '1234';
     public $returnUrl;
-    public $environment = 'dev'; //PROD
+    public $environment = 'DEV'; //PROD
     public $payMode;
     public $defaultStatus;
     public $verifyUrl = 'https://eazypay.icicibank.com/EazyPGVerify';
     public $response;
     public $postData;
     public $url;
-    public $referenceNo;
+    public $referenceNo = '8001';
     public $amount;
 
     public function __construct($config = [])
@@ -41,10 +41,10 @@ class Icici extends \yii\base\Component
             throw new exceptions\AppException("Invalid ICICI Payment Method.");
         }
         
-        $this->environment = \Yii::$app->params['icici.enabled.payment.gateway'];
-        $this->merchantKey = \Yii::$app->params['icici']['merchantKey'];
-        $this->submerchantKey = \Yii::$app->params['icici']['submerchantKey'];
-        $this->aesKey = \Yii::$app->params['icici'][\Yii::$app->params['icici.enabled.payment.gateway']]['aesKey'];
+        //$this->environment = \Yii::$app->params['icici.enabled.payment.gateway'];
+        //$this->merchantKey = \Yii::$app->params['icici']['merchantKey'];
+        //$this->submerchantKey = \Yii::$app->params['icici']['submerchantKey'];
+//        $this->aesKey = \Yii::$app->params['icici'][\Yii::$app->params['icici.enabled.payment.gateway']]['aesKey'];
         $this->url = \Yii::$app->params['icici']['url'];
         $this->payMode = \Yii::$app->params['icici']['paymentMode'];
         $this->defaultStatus = \Yii::$app->params['icici']['defaultStatus'];
@@ -78,44 +78,6 @@ class Icici extends \yii\base\Component
             $query .= $key . "=" . $val . "&";
         }
         $this->postData = rtrim($query, "&");
-    }
-    
-    public function setRequestParameters()
-    {
-        print_r($this->referenceNo);die;
-        $mandatory_fields = $this->postParams['reference_no'] . "|" . $this->iciciObj->submerchantKey . "|" . $this->postParams['amount'];
-
-        $course = \Yii::$app->student->identity->course_code;
-        $optional_fields = $this->postParams['reference_no'] . "|" . \Yii::$app->student->identity->id . "|" . $course . "|" . \Yii::$app->student->identity->stream_code;
-       
-            // Start Encrypted Form 
-            $enc_ref_no = $this->iciciObj->aes128Encrypt($this->postParams['reference_no'], $this->iciciObj->aesKey);
-            $enc_amount = $this->iciciObj->aes128Encrypt($this->postParams['amount'], $this->iciciObj->aesKey);
-            $enc_submerchant_id = $this->iciciObj->aes128Encrypt($this->iciciObj->submerchantKey, $this->iciciObj->aesKey);
-            $enc_return_url = $this->iciciObj->aes128Encrypt($this->iciciObj->response, $this->iciciObj->aesKey);
-            $enc_paymode = $this->iciciObj->aes128Encrypt($this->iciciObj->paymentMode, $this->iciciObj->aesKey);
-            $enc_mandacory_fields = $this->iciciObj->aes128Encrypt($mandatory_fields, $this->iciciObj->aesKey);
-            $enc_optional_fields = $this->iciciObj->aes128Encrypt($optional_fields, $this->iciciObj->aesKey);
-
-            $postParams['merchantid'] = $this->iciciObj->merchantKey;
-            $postParams['optional fields'] = $enc_optional_fields;
-            $postParams['Reference No'] = $enc_ref_no;
-            $postParams['transaction amount'] = $enc_amount;
-            $postParams['submerchantid'] = $enc_submerchant_id;
-            $postParams['returnurl'] = $enc_return_url;
-            $postParams['paymode'] = $enc_paymode;
-            $postParams['mandatory fields'] = $enc_mandacory_fields;
-
-
-
-
-           $this->iciciObj->getPaymentUrl($postParams);
-////        'https://eazypay.icicibank.com/EazyPG?merchantid=166859&mandatory fields=' . $enrt_mandacory_fields1 . '&optional fields=' . $enrt_optional_fieldss . '&returnurl=' . $enrt_return_url . '&Reference No=' . $enrt_ref_nol . '&submerchantid=' . $enr1_sub_merchant_id . '&transaction amount=' . $enrt_amount1 . '&paymode=' . $enrt_paymode;
-        $this->redirect('https://eazypay.icicibank.com/EazyPG?'.$url);
-        return $this->renderPartial('icici-redirect', [
-                    'action' => $this->iciciObj->url,
-                    'paramList' => $this->iciciObj->postData //$postParams //
-        ]);
     }
 
 }
