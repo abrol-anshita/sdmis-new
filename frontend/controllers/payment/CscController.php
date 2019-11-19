@@ -18,7 +18,7 @@ class CscController extends BasePaymentController
     
     public function beforeAction($action)
     {
-        $this->paymentMethod = Yii::$app->request->post('paymentMethod');
+        $this->paymentMethod = StudentFee::PAYMENT_MODE_CSC_WALLET; //Yii::$app->request->post('paymentMethod');
         $this->postParams = Yii::$app->request->post();
         if(!empty($this->postParams) && !empty($this->postParams['appModule'])){
             $this->appModule = $this->postParams['appModule'];

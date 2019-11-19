@@ -496,7 +496,7 @@ class BasePaymentController extends \frontend\controllers\AppController
         if (empty($this->postParams)) {
             throw new AppException('Before payment please select a payment method.');
         }
-        Yii::$app->session->set($this->studentId . '-csc-exam-fee-module-type', $this->postParams);
+        Yii::$app->session->set($this->studentId . '-csc-details', $this->postParams);
         Yii::$app->session->set('appModule', $this->appModule);
 
         $this->__initPaymentClient($this->postParams['paymentMethod']);
