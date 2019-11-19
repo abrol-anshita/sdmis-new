@@ -537,7 +537,7 @@ class BasePaymentController extends \frontend\controllers\AppController
 
         $token_resp = $this->obj->fetch_data($this->obj->tokenEndpointUrl, $postData, false);
         $token_resp_data = (array) \yii\helpers\Json::decode($token_resp);
-
+        
         $access_token = $token_resp_data && isset($token_resp_data['access_token']) ? $token_resp_data['access_token'] : false;
 
         if (!$access_token) {
