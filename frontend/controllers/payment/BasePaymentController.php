@@ -140,7 +140,7 @@ class BasePaymentController extends \frontend\controllers\AppController
         return $this->redirect(['/home/dashboard']);
     }
 
-    protected function __initTransaction($studentFeeId, $amount, $params = [])
+    protected function __initTransaction($studentFeeId, $amount, $module, $params = [])
     {
         if ($amount == 0 || empty($amount)) {
             throw new AppException("Sorry, you can not initiate 0 Rs transaction.");
@@ -555,16 +555,7 @@ class BasePaymentController extends \frontend\controllers\AppController
             $this->setErrorMessage('Invalid CSC Login!');
             return $this->redirect(['/home/dashboard']);
         }
-        
-        $appModule = Yii::$app->session->get('appModule');
-        if(empty($appModule)){
-            $this->setErrorMessage('Invalid module name!');
-            return $this->redirect(['/home/dashboard']);
-        }
-        
-        $this->appModule = $appModule;
-        $this->paymentMethod = \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET;
-        
+       
         return $this->redirect(['request', 'csc' => $response['User']['username']]);
     }
     

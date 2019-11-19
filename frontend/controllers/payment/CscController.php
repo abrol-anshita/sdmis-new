@@ -29,10 +29,17 @@ class CscController extends BasePaymentController
         return parent::beforeAction($action);
     }
     
-    public function actionRegistration()
+    public function actionRequest($csc = NULL)
     {
-        $this->appModule = StudentFee::MODULE_REGISTRATION;
-        return parent::actionRequest();
+        $appModule = Yii::$app->session->get('appModule');
+        if(empty($appModule)){
+            $this->setErrorMessage('Invalid module name!');
+            return $this->redirect(['/home/dashboard']);
+        }
+        
+        $this->appModule = $appModule;
+        $this->paymentMethod = \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET;
+        return parent::actionRequest($csc);
     }
     
     /**
