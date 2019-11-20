@@ -5,7 +5,7 @@ use yii\bootstrap\ActiveForm;
 use common\models\Student;
 
 if ($type == Student::EXAM_REGISRTATION) {
-    $this->title = !empty($receipt) ? 'Download Fee Receipt' : 'Registration for Oct-Nov 2019 Examination (RW Cases & RC Jammu Only)';
+    $this->title = !empty($receipt) ? 'Download Fee Receipt' : 'Registration for April-May 2020 Examination';
 }
 
 if ($type == Student::PE_RECHECK_REGISRTATION) {
@@ -66,13 +66,13 @@ $form = ActiveForm::begin([
                                         <?php if ($type == Student::EXAM_REGISRTATION): ?>
                                             <div class="page__head m-0 mb-4"> 
                                                 <div class="page__head-detail">
-                                                    <span>The schedule for registration and payment of examination fee for Secondary and Senior Secondary examination to be conducted during October-November 2019 is as under:</span> 
+                                                    <span>The schedule for registration and payment of examination fee for Secondary and Senior Secondary examination to be conducted during April-May 2020 is as under:</span> 
                                                 </div> 
                                             </div> 
                                             <div class="data--table">
                                                 <table class="table table-bordered table-responsive"> 
                                                     <tbody>  
-                                                        <tr>
+<!--                                                        <tr>
                                                             <td>(1)</td> 
                                                             <td>For RW Cases</td> 
                                                             <td><strong>13th August, 2019 to 20th August, 2019 (without late fee)</strong></td>  
@@ -96,7 +96,7 @@ $form = ActiveForm::begin([
                                                             <td>(5)</td> 
                                                             <td>For all learners with consolidated late fee of Rs. 1500/- per learner</td> 
                                                             <td><strong>07th July, 2019 to 31th July, 2019 (with consolidated late fee).</strong></td>  
-                                                        </tr> 
+                                                        </tr> -->
                                                     </tbody>
                                                 </table>
                                             </div> 
