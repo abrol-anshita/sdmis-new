@@ -215,6 +215,14 @@ class StudentSubject extends BaseStudentSubject
     public function saveRecord($data) {
         
         try {
+            $isSubjectExist = StudentSubject::findByStudentId($data['studentId'], [
+                'subjectCode' => $data['subjectCode'],
+                'existOnly' => true
+            ]);
+
+            if($isSubjectExist){
+                return false;
+            }
             $model = new StudentSubject;
             $model->student_id = $data['studentId'];
             $model->subject_code = $data['subjectCode'];
