@@ -202,7 +202,7 @@ $this->title = 'Dashboard';
                                                         <li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet_2019_overseas.pdf" target="_blank"><strong>Date Sheet (Overseas)<span class="new--highlighterV2">New</span></strong></a></li>
                                                     <?php endif;?>
                                                     <?php if(StudentExamSubject::hasPaymentAccess($studentModel->id) 
-                                                            && StudentExamSubject::checkExamSubjects($studentModel->id)): ?>
+                                                            && StudentExamSubject::checkExamSubjects($studentModel->id)):  ?>
                                                         <li><a href="<?php echo Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid])?>"><strong>Pay Public Exam Fee April. 2020 <span class="new--highlighterV2">New</span></strong></a></li>
                                                     <?php endif; ?>
                                                         <?php // if(common\models\StudentRecheckSubject::checkResult($studentModel->enrollment_no)): ?>
