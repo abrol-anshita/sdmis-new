@@ -73,6 +73,8 @@ class Student extends BaseStudent implements IdentityInterface
     const TOC_FEE_DUE = 1;
     const APRIL_EXAM_END_DATE = '03-31';
     const OCTOBER_EXAM_END_DATE = '09-30';
+    const APRIL_EXAM_START_DATE = '04-01';
+    const OCTOBER_EXAM_START_DATE = '10-01';
     const RESULT_DECLARED = 1;
     const RESULT_NOT_DECLARED = 2;
     const CHANGE_EXAM_CENTER_START_DATE = '2019-09-18';
@@ -2786,6 +2788,8 @@ class Student extends BaseStudent implements IdentityInterface
             if(empty($activeExamBlock)){
                 return false;
             }
+            $yearfrom = substr($blockDateModel['exam_valid_from'], 0, 4);
+            $dateMonthfrom = substr($blockDateModel['exam_valid_from'], -5);
             $yearUpto = substr($blockDateModel['exam_valid_upto'], 0, 4);
             $dateMonthUpto = substr($blockDateModel['exam_valid_upto'], -5);
             if($activeExamBlock['academicYearCode'] == $yearUpto){
@@ -2796,6 +2800,16 @@ class Student extends BaseStudent implements IdentityInterface
                 if($activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_2_CODE 
                         && $dateMonthUpto == self::OCTOBER_EXAM_END_DATE){
                     return false;
+                }
+            }
+            if($activeExamBlock['academicYearCode'] == $yearfrom){
+                if($activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE 
+                        && $dateMonthfrom == self::APRIL_EXAM_START_DATE){
+                    return true;
+                }
+                if($activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_2_CODE 
+                        && $dateMonthfrom == self::OCTOBER_EXAM_START_DATE){
+                    return true;
                 }
             }
         }
