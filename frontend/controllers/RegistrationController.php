@@ -1784,10 +1784,10 @@ class RegistrationController extends AppController
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
-//            $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
-//            if (empty($activeExamBlock)) {
-//                throw new \components\exceptions\AppException('Oops!! No active exam block found');
-//            }
+            $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
+            if (empty($activeExamBlock)) {
+                throw new \components\exceptions\AppException('Oops!! No active exam block found');
+            }
             $studentModel = \common\models\Student::findByKeys([
                         'enrollmentNumber' => $model->enrolment_no
             ]);
@@ -1800,8 +1800,8 @@ class RegistrationController extends AppController
                         'resultCount' => ModelCache::RETURN_ALL,
                         'joinWithSubject' => 'innerJoin',
                         'orderBy' => ['subject.name' => SORT_ASC],
-                        'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE), //$activeExamBlock['academicYearCode'],
-                        'blockCode' => \common\models\Block::BLOCK_2CODE, //$activeExamBlock['blockCode']
+                        'academicYearCode' => $activeExamBlock['academicYearCode'],
+                        'blockCode' => $activeExamBlock['blockCode']
             ]);
             if (empty($examSubjects)) {
                 $this->setErrorMessage('You have not submitted the exam subjects.');
@@ -1813,7 +1813,7 @@ class RegistrationController extends AppController
                 return $this->refresh();
             }
             $studentExamFee = StudentFee::getStudentExamFeeByStudentId($studentModel['id'], [
-                        'createdOn' => strtotime('2019-05-21') //strtotime($activeExamBlock['examStartDate'])
+                        'createdOn' => strtotime($activeExamBlock['examStartDate'])
             ]);
             if (empty($studentExamFee)) {
                 $this->setErrorMessage('No exam fee found.');
