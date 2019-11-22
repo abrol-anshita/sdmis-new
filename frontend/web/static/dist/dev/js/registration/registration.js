@@ -214,6 +214,7 @@ RegistrationController.CreateUpdate = (function ($) {
             } else {
                 $('#examMonth').addClass('d-none');
                 $('#registrationform-x_passing_month').val('');
+                $('#registrationform-x_passing_month').trigger('chosen:updated');
             }
         });
         $('#registrationform-x_board').trigger('change');
