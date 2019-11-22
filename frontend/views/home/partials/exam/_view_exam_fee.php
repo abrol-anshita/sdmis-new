@@ -50,7 +50,17 @@ $form = ActiveForm::begin([
                                                     <tr>
                                                         <td><strong>Mother's Name</strong></td>  
                                                         <td><?= $studentModel->mother_name; ?></td>  
-                                                    </tr> 
+                                                    </tr>
+                                                    <tr>
+                                                        <td><strong>Xth Passing Year</strong></td>  
+                                                        <td><?= $studentModel->x_passing_year; ?></td>  
+                                                    </tr>
+                                                    <?php if(!empty($studentModel->x_passing_month)): ?>
+                                                        <tr>
+                                                            <td><strong>Xth Passing Month</strong></td>  
+                                                            <td><?= $studentModel->x_passing_month == \common\models\Block::STREAM_1BLOCK_1_CODE ? 'April' : 'October'; ?></td>  
+                                                        </tr>
+                                                    <?php endif;?>
                                                     <tr>
                                                         <td colspan="2" valign="middle" style="background: #efefef; line-height: 2.6;"><strong>The Subjects for which you have applied for Examination are. </strong><span><a id="edit-subject" class="button button--right-res-full button--small button--radius blue" name="button" href="<?= Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid]) ?>"><span class="fa fa-pencil mr-1"></span>Edit Subjects</a></span></td>   
                                                     </tr> 
