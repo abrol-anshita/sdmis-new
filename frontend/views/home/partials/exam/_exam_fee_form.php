@@ -45,6 +45,16 @@ $form = ActiveForm::begin([
                                                         <td><strong>Mother's Name</strong></td>  
                                                         <td><?= $studentModel->mother_name; ?></td>  
                                                     </tr>
+                                                    <tr>
+                                                        <td><strong>Xth Passing Year</strong></td>  
+                                                        <td><?= $studentModel->x_passing_year; ?></td>  
+                                                    </tr>
+                                                    <?php if(!empty($studentModel->x_passing_month)): ?>
+                                                        <tr>
+                                                            <td><strong>Xth Passing Month</strong></td>  
+                                                            <td><?= $studentModel->x_passing_month == \common\models\Block::STREAM_1BLOCK_1_CODE ? 'April' : 'October'; ?></td>  
+                                                        </tr>
+                                                    <?php endif;?>
                                                     <?php if(!empty($paidSubjects)): ?>
                                                         <tr>
                                                             <td><strong>Exam Fees Paid Subjects</strong></td>  
