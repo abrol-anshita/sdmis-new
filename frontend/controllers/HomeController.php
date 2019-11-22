@@ -482,8 +482,12 @@ class HomeController extends AppController
             if(!empty($examSubjects)){
                 $totalSelectedSubject += count($examSubjects);
             }
-            if ($studentModel->x_passing_year ==  \common\models\AcademicYear::ACADEMIC_YEAR_2018 && $totalSelectedSubject > StudentSubject::MAX_EXAM_SUBJECT_2018) {
-                throw new \components\exceptions\AppException('You can select ' . StudentSubject::MAX_EXAM_SUBJECT_2018 . ' subjects only.');
+            
+            if($studentModel->course_code == \common\models\Course::SENIOR_SECONDARY){
+                $year = $activeExamBlock['academicYearCode'] - $studentModel->x_passing_year;
+                if ($year < 2 && $totalSelectedSubject > StudentSubject::MAX_EXAM_SUBJECT_2018) {
+                    throw new \components\exceptions\AppException('You can select ' . StudentSubject::MAX_EXAM_SUBJECT_2018 . ' subjects only.');
+                } 
             }
             $selectedCourseGroups = [];
             $examSubjectGroups = StudentExamSubject::getExamSubjectGroups();
