@@ -79,6 +79,7 @@ class Student extends BaseStudent implements IdentityInterface
     const RESULT_NOT_DECLARED = 2;
     const CHANGE_EXAM_CENTER_START_DATE = '2019-09-18';
     const CHANGE_EXAM_CENTER_END_DATE = '2019-09-24';
+    const YEAR_GAP = 2;
     
     public $jobError;
 

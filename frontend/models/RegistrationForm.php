@@ -77,6 +77,7 @@ class RegistrationForm extends \yii\base\Model
     public $mobile_verified;
     public $pursuing_pilot_licence;
     public $x_passing_year;
+    public $x_passing_month;
     public $x_roll_number;
     public $x_board;
     public $x_certificate;
@@ -376,12 +377,19 @@ class RegistrationForm extends \yii\base\Model
                 }"
                 , 'on' => self::SCENARIO_SECOND_STEP
             ],
-            [['x_passing_year', 'x_roll_number'], 'string'],
-            [['pursuing_pilot_licence', 'x_board'], 'integer'],
+            [['x_roll_number'], 'string'],
+            [['pursuing_pilot_licence', 'x_board', 'x_passing_year', 'x_passing_month'], 'integer'],
             [['x_passing_year', 'x_roll_number', 'x_board'], 'required', 'when' => function ($model) {
                     return $model->course_code == \common\models\Course::SENIOR_SECONDARY;
                 }, 'whenClient' => "function (attribute, value) {
                 return $('#registrationform-course_code').val() == '3';
+                }"
+                , 'on' => self::SCENARIO_SECOND_STEP
+            ],
+            [['x_passing_month'], 'required', 'when' => function ($model) {
+                    return $model->x_board == \common\models\Board::NIOS_BOARD_CODE;
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-x_board').val() == '9901';
                 }"
                 , 'on' => self::SCENARIO_SECOND_STEP
             ],
@@ -495,12 +503,12 @@ class RegistrationForm extends \yii\base\Model
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'previous_qualification_status', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
-            'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'is_army_ward', 'guardian_name', 'is_self_certificate', 'declaration', 'form_step', 'enrolment_no', 'trade_id', 'parent_child_id'];
+            'x_passing_year', 'x_passing_month', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'is_army_ward', 'guardian_name', 'is_self_certificate', 'declaration', 'form_step', 'enrolment_no', 'trade_id', 'parent_child_id'];
         $scenarios[self::SCENARIO_EXISTING_LEARNER] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'previous_qualification_status', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
-            'x_passing_year', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'reference_no', 'regional_code', 'academic_year', 'study_center_id', 'trade_id', 'disadvanteged_group'];
+            'x_passing_year', 'x_passing_month', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'reference_no', 'regional_code', 'academic_year', 'study_center_id', 'trade_id', 'disadvanteged_group'];
 
         $scenarios[self::SCENARIO_THIRD_STEP] = ['disadvanteged_group', 'mother_tongue', 'nationality', 'religion', 'father_qualification'
             , 'mother_qualification', 'residence_place', 'geographical_area', 'employment', 'extra_curricular',
@@ -638,6 +646,7 @@ class RegistrationForm extends \yii\base\Model
         $this->email_verified = $studentModel['is_email_verified'];
         $this->mobile_verified = $studentModel['is_mobile_verified'];
         $this->x_passing_year = $studentModel['x_passing_year'];
+        $this->x_passing_month = $studentModel['x_passing_month'];
         $this->x_roll_number = $studentModel['x_roll_number'];
         $this->x_board = $studentModel['x_board'];
         $this->pursuing_pilot_licence = $studentModel['persuing_pilot_licence'];
@@ -775,6 +784,7 @@ class RegistrationForm extends \yii\base\Model
         }
         if (!empty($studentData['YR_PASS_X'])) {
             $this->x_passing_year = $studentData['YR_PASS_X'];
+            $this->x_passing_month = NULL;
         }
         $this->aadhaar_no = $studentData['AADHAAR'];
         $this->regional_code = '1' . substr($studentData['REGION'], -2);
@@ -927,6 +937,7 @@ class RegistrationForm extends \yii\base\Model
         $student->is_email_verified = $this->email_verified;
         $student->is_mobile_verified = $this->mobile_verified;
         $student->x_passing_year = $this->x_passing_year;
+        $student->x_passing_month = $this->x_passing_month;
         $student->x_roll_number = $this->x_roll_number;
         $student->x_board = $this->x_board;
         $student->persuing_pilot_licence = $this->pursuing_pilot_licence;
@@ -1037,6 +1048,7 @@ class RegistrationForm extends \yii\base\Model
             }
             if($student->course_code == \common\models\Course::SECONDARY){
                 $student->x_passing_year = NULL;
+                $student->x_passing_month = NULL;
                 $student->x_roll_number = NULL;
                 $student->x_board = NULL;
             }
@@ -1077,6 +1089,7 @@ class RegistrationForm extends \yii\base\Model
         $student->is_email_verified = $this->email_verified;
         $student->is_mobile_verified = $this->mobile_verified;
         $student->x_passing_year = $this->x_passing_year;
+        $student->x_passing_month = $this->x_passing_month;
         $student->reference_no = $this->reference_no;
         $student->regional_code = $this->regional_code;
         $student->academic_year_code = $this->academic_year;
@@ -1740,6 +1753,14 @@ class RegistrationForm extends \yii\base\Model
         }
         while ($year != 1959);
         return $data;
+    }
+    
+    public static function getExamMonth($limit = NULL)
+    {
+        return [
+            Block::STREAM_1BLOCK_1_CODE => 'April',
+            Block::STREAM_1BLOCK_2_CODE => 'October',
+        ];
     }
 
     public function validateSubject($studentModel)
