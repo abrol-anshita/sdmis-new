@@ -8,7 +8,7 @@ if ($type == Student::TMA_REGISRTATION) {
     $applicationStatus = 'TMA Fee Confirmed';
 }elseif($type == Student::EXAM_REGISRTATION){
     $this->title = 'Exam Fee Receipt';
-    $header = 'Exam Fees Receipt for October-November 2019';
+    $header = 'Exam Fees Receipt for April-May 2020';
     $applicationStatus = 'Exam Fee Confirmed';
 }
 ?>
