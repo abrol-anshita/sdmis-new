@@ -4,8 +4,12 @@ use yii\helpers\Url;
 use yii\bootstrap\ActiveForm;
 use common\models\Student;
 
+$title = '';
 if ($type == Student::EXAM_REGISRTATION) {
-    $this->title = !empty($receipt) ? 'Download Fee Receipt' : 'Registration for April-May 2020 Examination';
+    if(!empty($activeExamBlock)){
+        $title = $activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? "April-May ". $activeExamBlock['academicYearCode'] : "Oct-Nov ". $activeExamBlock['academicYearCode'];
+    }
+    $this->title = !empty($receipt) ? 'Download Fee Receipt' : "Registration for {$title}  Examination";
 }
 
 if ($type == Student::PE_RECHECK_REGISRTATION) {
@@ -66,7 +70,7 @@ $form = ActiveForm::begin([
                                         <?php if ($type == Student::EXAM_REGISRTATION): ?>
                                             <div class="page__head m-0 mb-4"> 
                                                 <div class="page__head-detail">
-                                                    <span>The schedule for registration and payment of examination fee for Secondary and Senior Secondary examination to be conducted during April-May 2020 is as under:</span> 
+                                                    <span>The schedule for registration and payment of examination fee for Secondary and Senior Secondary examination to be conducted during <?= $title; ?> is as under:</span> 
                                                 </div> 
                                             </div> 
                                             <div class="data--table">

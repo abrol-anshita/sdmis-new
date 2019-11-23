@@ -1,14 +1,21 @@
 <?php
 
 use common\models\Student;
+use common\models\Stream;
+use common\models\BlockDate;
 
+$title = '';
 if ($type == Student::TMA_REGISRTATION) {
     $this->title = 'TMA Fee Receipt';
     $header = 'TMA Fee Receipt';
     $applicationStatus = 'TMA Fee Confirmed';
 }elseif($type == Student::EXAM_REGISRTATION){
+    $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
+    if(!empty($activeExamBlock)){
+        $title = $activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? "April-May ". $activeExamBlock['academicYearCode'] : "Oct-Nov ". $activeExamBlock['academicYearCode'];
+    }
     $this->title = 'Exam Fee Receipt';
-    $header = 'Exam Fees Receipt for April-May 2020';
+    $header = 'Exam Fees Receipt for '. $title;
     $applicationStatus = 'Exam Fee Confirmed';
 }
 ?>

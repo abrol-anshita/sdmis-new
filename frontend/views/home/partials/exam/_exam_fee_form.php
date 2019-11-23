@@ -1,9 +1,17 @@
 <?php
 
 use yii\bootstrap\ActiveForm;
+use common\models\Stream;
+use common\models\BlockDate;
 
 $this->title = 'Exam Fee Submission';
 $this->registerJs('ExamFeeController.selectSubject();');
+
+$title = '';
+$activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
+if(!empty($activeExamBlock)){
+    $title = $activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? "April-May ". $activeExamBlock['academicYearCode'] : "Oct-Nov ". $activeExamBlock['academicYearCode'];
+}
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -23,7 +31,7 @@ $form = ActiveForm::begin([
                         <div class="inner__wrapper static__inner">
                             <div class="row">
                                 <div class="col-12">
-                                    <div class="inner__wrapper__head text-center">Exam Fee Submission April-May 2020 Examination</div>
+                                    <div class="inner__wrapper__head text-center">Exam Fee Submission <?= $title;?> Examination</div>
                                     <div class="inner__wrapper__main">
                                         <div class="page__head m-0 mb-4">
                                             <div class="page__head-detail">

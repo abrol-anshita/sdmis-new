@@ -1748,7 +1748,8 @@ class RegistrationController extends AppController
         }
         return $this->render('exam/_registration', [
                     'model' => $model,
-                    'type' => Student::EXAM_REGISRTATION
+                    'type' => Student::EXAM_REGISRTATION,
+                    'activeExamBlock' => $activeExamBlock
         ]);
     }
 
@@ -1780,14 +1781,14 @@ class RegistrationController extends AppController
 
     public function actionExamFeeReceipt()
     {
+        $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
+        if (empty($activeExamBlock)) {
+            throw new \components\exceptions\AppException('Oops!! No active exam block found');
+        }
         $model = new \frontend\models\RegistrationForm;
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
-            $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
-            if (empty($activeExamBlock)) {
-                throw new \components\exceptions\AppException('Oops!! No active exam block found');
-            }
             $studentModel = \common\models\Student::findByKeys([
                         'enrollmentNumber' => $model->enrolment_no
             ]);
@@ -1835,7 +1836,8 @@ class RegistrationController extends AppController
         return $this->render('exam/_registration', [
                     'model' => $model,
                     'receipt' => true,
-                    'type' => Student::EXAM_REGISRTATION
+                    'type' => Student::EXAM_REGISRTATION,
+                    'activeExamBlock' => $activeExamBlock
         ]);
     }
 
