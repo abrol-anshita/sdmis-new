@@ -197,10 +197,15 @@ class BasePaymentController extends \frontend\controllers\AppController
         }
 
         if ($this->appModule === StudentFee::MODULE_ONDEMAND_BOOK) {
-            $requestedParams['onDemandData'] = Yii::$app->session->get($this->studentId . '-' . \common\models\ExamOnDemand::TYPE_ONDEMAND_BOOK . '-data');
-            if(empty($requestedParams['onDemandData'])){
+            $studentFeeModel = StudentFee::findById($studentFeeId, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            $ondemandData = Yii::$app->session->get($this->studentId . '-' . \common\models\ExamOnDemand::TYPE_ONDEMAND_BOOK . '-data');
+            if(empty($ondemandData)){
                 throw new AppException('Sorry, No On Demand subject data found please re-apply.');
             }
+            $studentFeeModel->other_details = \yii\helpers\Json::encode($ondemandData);
+            $studentFeeModel->save(true, ['other_details']);
         }
         // Requested Data dump on transaction details Table
         $detailParams = [
