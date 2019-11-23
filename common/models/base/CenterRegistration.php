@@ -121,7 +121,6 @@ class CenterRegistration extends \yii\db\ActiveRecord
             [['registration_no', 'affiliation_no', 'certificate_enclosed'], 'string', 'max' => 20],
             [['guid'], 'unique'],
             [['code'], 'unique'],
-            [['code', 'country_code', 'state_code', 'district_code'], 'unique', 'targetAttribute' => ['code', 'country_code', 'state_code', 'district_code']],
             [['country_code', 'state_code', 'district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['country_code' => 'country_code', 'state_code' => 'state_code', 'district_code' => 'code']],
             [['regional_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::className(), 'targetAttribute' => ['regional_center_code' => 'code']],
         ];
