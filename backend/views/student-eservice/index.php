@@ -13,11 +13,20 @@ $historyUrl = 'history';
 Yii::$app->session->set('summaryUrl', Url::current([], TRUE));
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 $actionDropdown = '';
-if(Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()|| Yii::$app->user->hasStudentEserviceApproverRole()){
 $role = '';
+if(Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()|| Yii::$app->user->hasStudentEserviceApproverRole()){
+
 $actionDropdown = "<div class='cog-select'>"
         . "<select class='chzn-select selectAction' data-role='$role'>"
         . "<option value='approve'>Approve Request</option>"
+        . "<option value='sendMessage'>Send Message</option>"
+        . "<option value='sendEmail'>Send Email</option>"
+        . "</select>"
+        . "</div>"
+        . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
+}else{
+    $actionDropdown = "<div class='cog-select'>"
+        . "<select class='chzn-select selectAction' data-role='$role'>"
         . "<option value='sendMessage'>Send Message</option>"
         . "<option value='sendEmail'>Send Email</option>"
         . "</select>"
@@ -72,7 +81,7 @@ $this->registerJs('StudentEserviceController.bulkApprove();');
                                         'class' => 'yii\grid\CheckboxColumn',
                                         'name' => 'id',
                                         'checkboxOptions' => ['class' => 'checkboxMessages', 'label' => '<span></span>', 'labelOptions' => ['class' => 'custom-checkbox']],
-                                        'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudentEserviceApproverRole()),
+                                        //'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudentEserviceApproverRole()),
                                         'header' => Html::checkBox('id_all', false, [
                                             'class' => 'select-on-check-all',
                                             'label' => '<span></span>',
