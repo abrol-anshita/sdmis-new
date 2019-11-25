@@ -258,10 +258,10 @@ class StudentSubject extends BaseStudentSubject
     public static function getStudentSubjectByCourseGroup($studentId)
     {
         $studentSubject =  self::find()
-                ->select(['COUNT(student_subject.subject_code) AS cnt, course_group_id'])
+                ->select(['COUNT(student_subject.subject_code) AS cnt', 'course_group_id'])
                 ->where('student_subject.student_id=:studentId', [':studentId' => $studentId])
                 ->andWhere('student_subject.is_transfer_of_credit IS NULL OR student_subject.is_transfer_of_credit=:isToc', [':isToc' => StudentSubject::IS_TOC_NO])
-                ->groupBy(['course_group_id'])        
+                ->groupBy(['course_group_id'])       
                 ->asArray()
                 ->all();
         $list = [];
@@ -270,7 +270,7 @@ class StudentSubject extends BaseStudentSubject
                 $list[$value['course_group_id']] = $value['cnt'];
             }
         }
-       
+        
         return $list;
     }
     
