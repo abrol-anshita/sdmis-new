@@ -180,5 +180,54 @@ trait StudentExportTrait {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
+    
+    public function actionDownloadAddress()
+    {
+        $postData = Yii::$app->request->post();
+        if(empty($postData) | empty($postData['id'])){
+            throw new \components\exceptions\AppException('Please select students to download address');
+        }
+        $states = \common\models\location\State::getStateDropdown();
+        $districts = \common\models\location\District::getDistrictDropdown();
+        $studentIds = $postData['id'];
+        $addressList = [];
+        $headerFields = [
+            'Sl. No.', 'House/Door/Flat No', 'Street/Locality/Area Name', 'Village/Ward No/Landmark', 'State/UT', 'District', 'Pincode', 'Telephone'
+        ];
+        $output = "";
+        try {
+            foreach ($studentIds as $key => $studentId) {
+                $address = \common\models\StudentAddress::getStudentAddress($studentId);
+                if(!empty($address) && $address['correspondenceAddress']){
+                    $addressList[] = $address['correspondenceAddress'];
+                }
+            }
+            for ($f = 0; $f < count($headerFields); $f++) {
+                $output .= '"' . $headerFields[$f] . '",';
+            }
+            $output .= "\r\n";
+            $i = 1;
+            foreach ($addressList as $key => $value) {
+                $output .= '"' . $i++ . '",';
+                $output .= '"' . $value['house_number'] . '",';
+                $output .= '"' . $value['street'] . '",';
+                $output .= '"' . $value['village'] . '",';
+                $output .= '"' . $states[$value['state_code']] . '",';
+                $output .= '"' . $districts[$value['district_code']] . '",';
+                $output .= '"' . $value['pincode'] . '",';
+                $output .= '"' . $value['std_code'].'-'. $value['telephone'] . '",';
+                $output .= "\r\n";
+            }
+            $filename = "student_address_" . time() . '.csv';
+            header('Content0-type: text/csv');
+            header('Content-Disposition: attachment; filename=' . $filename);
+            print $output;
+            exit;
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+
+    }
 
 }

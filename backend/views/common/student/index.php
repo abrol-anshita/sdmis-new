@@ -4,6 +4,7 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use \yii\helpers\Url;
 use common\models\Student;
+use yii\bootstrap\ActiveForm;
 
 $studyCenterIsNodal = (isset($isNodal)) ? true : false;
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
@@ -30,6 +31,7 @@ if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Y
             if(\Yii::$app->user->hasAdminRole() ){
                 $actionDropdown .= "<option value='assignVerifier'>Assign Verifier</option>";
                 $actionDropdown .= "<option value='assignApprover'>Assign Approver</option>";
+                $actionDropdown .= "<option value='downloadAddress'>Download Address</option>";
             }
             $actionDropdown .= "</select>"
             . "</div>"
@@ -74,6 +76,15 @@ $this->registerJs('CommonStudentController.listing();');
 ?>
 <div class="row">
     <div class="col-md-12 col-sm-12 col-xs-12">
+        <?php
+        $form = ActiveForm::begin([
+            'id' => 'indexForm',
+            'action' => ['/student/download-address'],
+            'options' => [
+                'autocomplete' => 'off'
+            ],
+        ]);
+        ?>
         <?= $this->render('/layouts/partials/flash-message.php') ?>
         <section class="widget__wrapper">
             <div class="table__structure table__structure-scrollable">
@@ -408,7 +419,8 @@ $this->registerJs('CommonStudentController.listing();');
                 ?>
             </div>
         </section>
-    </div> 
+        <?php ActiveForm::end(); ?>
+    </div>
 </div>
 
 <div id="exportModal" class="modal modal__wrapper fade">
