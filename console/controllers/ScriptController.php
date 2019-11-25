@@ -379,42 +379,43 @@ class ScriptController extends \yii\console\Controller
     
     public function actionTest()
     {
+//        try {
+//            $transaction = Yii::$app->db->beginTransaction();
+//            Transaction::processAfterTransaction(62103, 2525343);
+//        }catch (\Exception $ex) {
+//            $transaction->rollBack();
+//            throw new \components\exceptions\AppException($ex->getMessage());
+//        }
+        
+        $data = \common\models\StudentFee::find()
+                ->select(['student_fee.id', 'student_fee.student_id', 'student_fee.other_details'])
+                ->leftJoin('student_eservice', 'student_fee.student_id = student_eservice.student_id AND student_fee.id = student_eservice.student_fees_id')
+                ->where(['student_fee.`module`' => 'E_SERVICES', 'student_fee.`status`' => 1])
+                ->andWhere('student_eservice.student_id IS NULL')
+                ->andWhere('student_eservice.student_fees_id IS NULL')
+                ->asArray()
+                ->all();
+        $i = 0;
+        pr(count($data));
         try {
             $transaction = Yii::$app->db->beginTransaction();
-            Transaction::processAfterTransaction(62103, 2525343);
-        }catch (\Exception $ex) {
+            foreach ($data as $key => $value) {
+                if(!empty($value['other_details'])){
+                    echo $value['id'].' ---'.$value['student_id']."\n";
+                    \common\models\StudentEservice::processAfterEServicePayment([
+                        'studentFeeId' => $value['id'],
+                        'studentId' => $value['student_id']
+                    ]);
+                    $i++;
+                }
+            }
+        }
+        catch (\Exception $ex) {
             $transaction->rollBack();
             throw new \components\exceptions\AppException($ex->getMessage());
         }
         
-//        $data = \common\models\StudentFee::find()
-//                ->select(['student_fee.id', 'student_fee.student_id', 'student_fee.other_details'])
-//                ->leftJoin('student_eservice', 'student_fee.student_id = student_eservice.student_id AND student_fee.id = student_eservice.student_fees_id')
-//                ->where(['student_fee.`module`' => 'E_SERVICES', 'student_fee.`status`' => 1])
-//                ->andWhere('student_eservice.student_id IS NULL')
-//                ->andWhere('student_eservice.student_fees_id IS NULL')
-//                ->asArray()
-//                ->all();
-//        $i = 0;
-//        try {
-//            $transaction = Yii::$app->db->beginTransaction();
-//            foreach ($data as $key => $value) {
-//                if(!empty($value['other_details'])){
-//                    echo $value['id'].' ---'.$value['student_id']."\n";
-//                    \common\models\StudentEservice::processAfterEServicePayment([
-//                        'studentFeeId' => $value['id'],
-//                        'studentId' => $value['student_id']
-//                    ]);
-//                    $i++;
-//                }
-//            }
-//        }
-//        catch (\Exception $ex) {
-//            $transaction->rollBack();
-//            throw new \components\exceptions\AppException($ex->getMessage());
-//        }
-//        
-//        echo $i.' Records updated !!';
+        echo $i.' Records updated !!';
         
 //        $academicYears = \common\models\AcademicYear::getAcademicYearDropdown([
 //            'disallowStatus' => true,
