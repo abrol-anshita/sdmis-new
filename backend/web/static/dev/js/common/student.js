@@ -960,7 +960,6 @@ var CommonStudentController = (function ($) {
             });
         },
         downloadAddress: function(students){
-            console.log(students);
             var  message = 'Please click on Submit to download correspondance address.';
                 
             bootbox.confirm({
@@ -979,6 +978,7 @@ var CommonStudentController = (function ($) {
                 },
                 callback: function (result) {
                     if (result == true) {
+                        $('#selectedStudents').val(students);
                         $('#indexForm').submit();
                     }
                 }

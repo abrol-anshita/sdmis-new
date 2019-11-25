@@ -184,12 +184,12 @@ trait StudentExportTrait {
     public function actionDownloadAddress()
     {
         $postData = Yii::$app->request->post();
-        if(empty($postData) | empty($postData['id'])){
+        if(empty($postData) | empty($postData['studentIds'])){
             throw new \components\exceptions\AppException('Please select students to download address');
         }
         $states = \common\models\location\State::getStateDropdown();
         $districts = \common\models\location\District::getDistrictDropdown();
-        $studentIds = $postData['id'];
+        $studentIds = explode(',', $postData['studentIds']);
         $addressList = [];
         $headerFields = [
             'Sl. No.', 'House/Door/Flat No', 'Street/Locality/Area Name', 'Village/Ward No/Landmark', 'State/UT', 'District', 'Pincode', 'Telephone'

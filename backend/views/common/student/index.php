@@ -76,15 +76,6 @@ $this->registerJs('CommonStudentController.listing();');
 ?>
 <div class="row">
     <div class="col-md-12 col-sm-12 col-xs-12">
-        <?php
-        $form = ActiveForm::begin([
-            'id' => 'indexForm',
-            'action' => ['/student/download-address'],
-            'options' => [
-                'autocomplete' => 'off'
-            ],
-        ]);
-        ?>
         <?= $this->render('/layouts/partials/flash-message.php') ?>
         <section class="widget__wrapper">
             <div class="table__structure table__structure-scrollable">
@@ -419,7 +410,6 @@ $this->registerJs('CommonStudentController.listing();');
                 ?>
             </div>
         </section>
-        <?php ActiveForm::end(); ?>
     </div>
 </div>
 
@@ -458,3 +448,14 @@ $this->registerJs('CommonStudentController.listing();');
         </div>
     </div>
 </div>
+<?php
+    $form = ActiveForm::begin([
+        'id' => 'indexForm',
+        'action' => ['/student/download-address'],
+        'options' => [
+            'autocomplete' => 'off'
+        ],
+    ]);
+?>
+<?= Html::hiddenInput('studentIds', '', ['id' => 'selectedStudents'])?>
+<?php ActiveForm::end(); ?>
