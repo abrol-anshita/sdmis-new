@@ -3,6 +3,7 @@ $this->title = 'Exam Fee Report';
 
 $streamList = common\models\Stream::getStreamDropdown();
 $blockList = \common\models\Block::getBlockDropdown();
+$this->registerJs("AccountController.summary();");
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
