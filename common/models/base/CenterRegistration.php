@@ -44,12 +44,12 @@ use Yii;
  * @property string $principal_name
  * @property string $viceprincipal_name
  * @property string $coordinator_name
- * @property int $pgt_tch
- * @property int $tgt_tch
  * @property int $sec_boys
  * @property int $srsec_boys
  * @property int $sec_girls
  * @property int $srsec_girls
+ * @property int $pgt_tch
+ * @property int $tgt_tch
  * @property int $classroom
  * @property int $hall
  * @property int $computers
@@ -108,7 +108,7 @@ class CenterRegistration extends \yii\db\ActiveRecord
         return [
             [['guid', 'center_type', 'country_code', 'state_code', 'district_code', 'name'], 'required'],
             [['center_type'], 'string'],
-            [['academic_year', 'category', 'regional_center_code', 'country_code', 'state_code', 'district_code', 'phone_no', 'std_code', 'mobile_no', 'is_science', 'seat_type', 'gender', 'is_disabled', 'special_category', 'command_id', 'school_level', 'pgt_tch', 'tgt_tch', 'sec_boys', 'srsec_boys', 'sec_girls', 'srsec_girls', 'classroom', 'hall', 'computers', 'is_library', 'library_book', 'registration_year', 'registration_period', 'affiliation_board_code', 'affiliation_year', 'affiliation_level', 'affiliation_type', 'affiliation_period', 'is_email_verified', 'is_mobile_verified', 'pay_status', 'form_step', 'is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
+            [['academic_year', 'category', 'regional_center_code', 'country_code', 'state_code', 'district_code', 'phone_no', 'std_code', 'mobile_no', 'is_science', 'seat_type', 'gender', 'is_disabled', 'special_category', 'command_id', 'school_level', 'sec_boys', 'srsec_boys', 'sec_girls', 'srsec_girls', 'pgt_tch', 'tgt_tch', 'classroom', 'hall', 'computers', 'is_library', 'library_book', 'registration_year', 'registration_period', 'affiliation_board_code', 'affiliation_year', 'affiliation_level', 'affiliation_type', 'affiliation_period', 'is_email_verified', 'is_mobile_verified', 'pay_status', 'form_step', 'is_active', 'is_deleted', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
             [['lat', 'lng'], 'number'],
             [['guid'], 'string', 'max' => 40],
             [['auth_key'], 'string', 'max' => 32],
@@ -169,12 +169,12 @@ class CenterRegistration extends \yii\db\ActiveRecord
             'principal_name' => 'Principal Name',
             'viceprincipal_name' => 'Viceprincipal Name',
             'coordinator_name' => 'Coordinator Name',
-            'pgt_tch' => 'Pgt Tch',
-            'tgt_tch' => 'Tgt Tch',
             'sec_boys' => 'Sec Boys',
             'srsec_boys' => 'Srsec Boys',
             'sec_girls' => 'Sec Girls',
             'srsec_girls' => 'Srsec Girls',
+            'pgt_tch' => 'Pgt Tch',
+            'tgt_tch' => 'Tgt Tch',
             'classroom' => 'Classroom',
             'hall' => 'Hall',
             'computers' => 'Computers',

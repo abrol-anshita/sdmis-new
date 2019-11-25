@@ -419,7 +419,7 @@ class CenterRegistration extends BaseCenterRegistration implements IdentityInter
             return 1;
         }
 
-        $result = self::checkUniqueAiCenter([
+        /*$result = self::checkUniqueAiCenter([
             'countryCode' => $centerData['country_code'],
             'stateCode' => $centerData['state_code'],
             'districtCode' => $centerData['district_code'],
@@ -427,7 +427,7 @@ class CenterRegistration extends BaseCenterRegistration implements IdentityInter
 
         if ($result === true) {
             return 3;
-        }
+        }*/
 
         $centerModel = new CenterRegistration();
         $centerModel->isNewRecord = TRUE;
