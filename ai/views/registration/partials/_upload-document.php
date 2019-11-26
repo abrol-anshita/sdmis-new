@@ -62,7 +62,7 @@ $form = ActiveForm::begin([
                     <div class="form-group field-registrationform- required">
                         <label>&nbsp;&nbsp;</label>
                         <div class="custom-upload">
-                            <input type="text" class="form-control is__form__field inputUploadDoc" placeholder="Upload your file" name="Upload your file"><label>
+                            <input type="text" class="form-control is__form__field inputUploadDoc" placeholder="Upload your file (type: jpg,pdf)" name="Upload your file"><label>
                                 <span class="custom-upload--button" data-cls="regDynamicDocs">
                                     <i class="fa fa-upload"></i> Browse…<input type="hidden" name="file" value="">
                                     <input type="file"  class="d-none upload docFileUpload" accept="image/x-png,image/jpeg" name="file" >

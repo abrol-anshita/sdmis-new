@@ -256,8 +256,11 @@ class RegistrationController extends AppController
         $model = CenterRegistration::findById(Yii::$app->user->identity->id, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
+        
+        $calculateFees = \common\models\OtherFee::calculateAccreditationRegistrationFees();
         return $this->render('payment', [
-                    'model' => $model
+            'model' => $model,
+            'calculateFees' => $calculateFees
         ]);
     }
 

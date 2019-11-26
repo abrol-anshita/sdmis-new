@@ -140,7 +140,7 @@ class RegistrationForm extends \yii\base\Model
     public function rules()
     {
         return [
-            [['center_type','mobile_no','email','category','special_category','school_level','medium','gender', 'is_science','name','address1','country_code','state_code','district_code','pincode','std_code','phone_no','principal_name','viceprincipal_name','coordinator_name'], 'required', 'on' => self::SCENARIO_BASIC_DETAILS],
+            [['center_type','mobile_no','email','category','special_category','school_level','medium','gender', 'is_science','name','country_code','state_code','district_code','pincode','std_code','phone_no','principal_name','viceprincipal_name','coordinator_name'], 'required', 'on' => self::SCENARIO_BASIC_DETAILS],
             [['classroom','computers','hall','is_library','pgt_tch','tgt_tch','composite_lab','physics_lab','chemistry_lab','biology_lab','math_lab','home_science_lab','computer_lab'], 'required', 'on' => self::SCENARIO_OTHER_DETAILS],
             [['management_name','management_address','registration_year','registration_no','registration_period','affiliation_no','affiliation_year','affiliation_level','affiliation_type'], 'required', 'on' => self::SCENARIO_SOCIETY_DETAILS],
             [['bank_account_holder_name','bank_name','bank_account_number','ifsc_code'], 'required', 'on' => self::SCENARIO_BANK_DETAILS],
@@ -148,6 +148,7 @@ class RegistrationForm extends \yii\base\Model
             [['email'], 'email'],
             [['email'], 'string', 'max' => 50],
             [['guid'], 'string', 'max' => 40],
+            ['medium', 'each', 'rule' => ['integer']],
             [['email', 'name', 'principal_name', 'viceprincipal_name', 'coordinator_name', 'management_name'], 'filter', 'filter' => 'trim'],
             ['command_id', 'required', 'when' => function ($model) {
                     return $model->special_category == CenterRegistration::TYPE_IS_NEPIA;
@@ -327,13 +328,22 @@ class RegistrationForm extends \yii\base\Model
             throw new \components\exceptions\AppException('Invalid guid');
         }
         
-        $centerMedium = \common\models\CenterRegistrationCourseTradeMedium::findByCenterRegistrationId($centerModel['id']);
+        $centerMedium = \common\models\CenterRegistrationCourseTradeMedium::findByCenterRegistrationId($centerModel['id'], [
+            'isNullCourseCode' => true,
+            'isNullTradeId' => true,
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ]);
         $centerLab = CenterRegistrationLab::findByCenterRegistrationId($centerModel['id'], [
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ]);
         $labList = \yii\helpers\ArrayHelper::map($centerLab, 'lab_type', 'is_available');
         
-        $this->medium = isset($centerMedium['medium_code']) ? $centerMedium['medium_code'] : 0;
+        $mediumModel = [];
+        foreach ($centerMedium as $key => $medium) {
+            $mediumModel[$key] = $medium['medium_code'];
+        }
+
+        $this->medium = isset($mediumModel) ? $mediumModel : [];
         $this->id = $centerModel['id'];
         $this->guid = $centerModel['guid'];
         $this->auth_key = $centerModel['auth_key'];

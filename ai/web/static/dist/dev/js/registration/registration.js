@@ -457,7 +457,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 alert('Select Level of school');
                 return false;
             }
-            if (!medium.trim() || $('#registrationform-medium').closest('div.form-group').hasClass('has-error')) {
+            if (!medium || $('#registrationform-medium').closest('div.form-group').hasClass('has-error')) {
                 alert('Select Medium');
                 return false;
             }
@@ -493,10 +493,6 @@ RegistrationController.CreateUpdate = (function ($) {
                 alert('Enter Phone Number (School)');
                 return false;
             }
-            if (!address1.trim() || $('#registrationform-address1').closest('div.form-group').hasClass('has-error')) {
-                alert('Enter Hourse/Flat No');
-                return false;
-            }
             if (!country_code.trim() || $('#registrationform-country_code').closest('div.form-group').hasClass('has-error')) {
                 alert('Select County');
                 return false;
@@ -511,14 +507,6 @@ RegistrationController.CreateUpdate = (function ($) {
             }
             if (!pincode.trim() || $('#registrationform-pincode').closest('div.form-group').hasClass('has-error')) {
                 alert('Enter Pincode');
-                return false;
-            }
-            if (!lat.trim() || $('#registrationform-lat').closest('div.form-group').hasClass('has-error')) {
-                alert('Enter Latitude');
-                return false;
-            }
-            if (!lng.trim() || $('#registrationform-lng').closest('div.form-group').hasClass('has-error')) {
-                alert('Enter Longitude');
                 return false;
             }
             if (!mobile.trim() || $('#registrationform-mobile_no').closest('div.form-group').hasClass('has-error')) {
