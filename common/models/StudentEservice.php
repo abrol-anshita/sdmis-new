@@ -246,6 +246,9 @@ class StudentEservice extends BaseStudentEservice
         $data = array();
         $data['studentId'] = $studentId;
         $data['subjectCode'] = $subjectCode;
+        if(empty($data['subjectCode'])){
+            return;
+        }
         $studentSubjectModel = new StudentSubject();
         $studentSubjectModel->saveRecord($data);
     }

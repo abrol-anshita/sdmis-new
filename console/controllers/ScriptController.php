@@ -386,6 +386,11 @@ class ScriptController extends \yii\console\Controller
 //            $transaction->rollBack();
 //            throw new \components\exceptions\AppException($ex->getMessage());
 //        }
+//        \common\models\StudentEservice::processAfterEServicePayment([
+//                            'studentFeeId' => 1628862,
+//                            'studentId' => 498176
+//                        ]);
+//        die('single case ended');
         
         $data = \common\models\StudentFee::find()
                 ->select(['student_fee.id', 'student_fee.student_id', 'student_fee.other_details'])
@@ -393,21 +398,25 @@ class ScriptController extends \yii\console\Controller
                 ->where(['student_fee.`module`' => 'E_SERVICES', 'student_fee.`status`' => 1])
                 ->andWhere('student_eservice.student_id IS NULL')
                 ->andWhere('student_eservice.student_fees_id IS NULL')
+                ->andWhere(['like', 'student_fee.`other_details`', '"eservice_id":"36"'])
                 ->asArray()
                 ->all();
         $i = 0;
-        pr(count($data));
+//        pr(count($data));
         try {
             $transaction = Yii::$app->db->beginTransaction();
-            foreach ($data as $key => $value) {
-                if(!empty($value['other_details'])){
-                    echo $value['id'].' ---'.$value['student_id']."\n";
-                    \common\models\StudentEservice::processAfterEServicePayment([
-                        'studentFeeId' => $value['id'],
-                        'studentId' => $value['student_id']
-                    ]);
-                    $i++;
+            if(!empty($data)){
+                foreach ($data as $key => $value) {
+                    if(!empty($value['other_details'])){
+                        echo $value['id'].' ---'.$value['student_id']."\n";
+                        \common\models\StudentEservice::processAfterEServicePayment([
+                            'studentFeeId' => $value['id'],
+                            'studentId' => $value['student_id']
+                        ]);
+                        $i++;
+                    }
                 }
+                $transaction->commit();
             }
         }
         catch (\Exception $ex) {
