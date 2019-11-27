@@ -175,7 +175,7 @@ class StudentEservice extends BaseStudentEservice
                         'inRequestStatus' => [self::IS_NOT_PROCESS],
                         'existOnly' => true
                     ]);
-                    if($exists){
+                    if($exists && !in_array($model->eservice_id, [Eservice::ADD_SUBJECT, Eservice::CHANGE_SUBJECT])){
                         return;
                     }
                     if ($model->save()) {

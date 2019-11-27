@@ -398,7 +398,7 @@ class ScriptController extends \yii\console\Controller
                 ->where(['student_fee.`module`' => 'E_SERVICES', 'student_fee.`status`' => 1])
                 ->andWhere('student_eservice.student_id IS NULL')
                 ->andWhere('student_eservice.student_fees_id IS NULL')
-                ->andWhere(['like', 'student_fee.`other_details`', '"eservice_id":"28"'])
+                ->andWhere(['like', 'student_fee.`other_details`', '"eservice_id":32'])
                 ->asArray()
                 ->all();
         $i = 0;
