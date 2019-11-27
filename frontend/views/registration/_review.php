@@ -10,7 +10,7 @@ $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
 $this->registerJs('CropController.crop();');
 $isExistingLearner = !Yii::$app->student->isGuest && Yii::$app->student->identity->existing_learner == Student::IS_EXISTING_LEARNER_YES ? true : false;
-$action = Yii::$app->student->identity->id == 1420886 ? ['/payment/csc/connect'] : ['/payment/payu/registration'];
+$action = ['/payment/payu/registration'];
 ?>
 <?php
 $form = ActiveForm::begin([
