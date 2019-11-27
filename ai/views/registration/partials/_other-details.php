@@ -34,7 +34,7 @@ $form = ActiveForm::begin([
                     $form->field($model, 'sec_boys', [
                         'options' => ['class' => 'form-group ' . $disableClassP1],
                         'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                    ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-number'])
+                    ->textInput(['maxlength' => 4, 'class' => 'form-control is__form__field only-number'])
                     ->label('<span class="is__form__label--title">Boys (Secondary)</span>');
             ?>
         </div>
@@ -43,7 +43,7 @@ $form = ActiveForm::begin([
                     $form->field($model, 'sec_girls', [
                         'options' => ['class' => 'form-group ' . $disableClassP1],
                         'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                    ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-number'])
+                    ->textInput(['maxlength' => 4, 'class' => 'form-control is__form__field only-number'])
                     ->label('<span class="is__form__label--title">Girls (Secondary)</span>');
             ?>
         </div>
@@ -52,7 +52,7 @@ $form = ActiveForm::begin([
                     $form->field($model, 'srsec_boys', [
                         'options' => ['class' => 'form-group ' . $disableClassP1],
                         'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                    ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-number'])
+                    ->textInput(['maxlength' => 4, 'class' => 'form-control is__form__field only-number'])
                     ->label('<span class="is__form__label--title">Boys (Senior Secondary)</span>');
             ?>
         </div>
@@ -61,7 +61,7 @@ $form = ActiveForm::begin([
                     $form->field($model, 'srsec_girls', [
                         'options' => ['class' => 'form-group ' . $disableClassP1],
                         'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                    ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-number'])
+                    ->textInput(['maxlength' => 4, 'class' => 'form-control is__form__field only-number'])
                     ->label('<span class="is__form__label--title">Girls (Senior Secondary)</span>');
             ?>
         </div>
@@ -75,7 +75,7 @@ $form = ActiveForm::begin([
                     $form->field($model, 'classroom', [
                         'options' => ['class' => 'form-group ' . $disableClassP1],
                         'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                    ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-number'])
+                    ->textInput(['maxlength' => 4, 'class' => 'form-control is__form__field only-number'])
                     ->label('<span class="is__form__label--title">No. of Classrooms</span>');
             ?>
         </div>
@@ -84,7 +84,7 @@ $form = ActiveForm::begin([
                     $form->field($model, 'hall', [
                         'options' => ['class' => 'form-group ' . $disableClassP1],
                         'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                    ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-number'])
+                    ->textInput(['maxlength' => 4, 'class' => 'form-control is__form__field only-number'])
                     ->label('<span class="is__form__label--title">No. of Halls</span>');
             ?>
         </div>
@@ -93,7 +93,7 @@ $form = ActiveForm::begin([
                     $form->field($model, 'computers', [
                         'options' => ['class' => 'form-group ' . $disableClassP1],
                         'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                    ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-number'])
+                    ->textInput(['maxlength' => 4, 'class' => 'form-control is__form__field only-number'])
                     ->label('<span class="is__form__label--title">No. of Computers</span>');
             ?>
         </div>
@@ -112,7 +112,7 @@ $form = ActiveForm::begin([
                     $form->field($model, 'library_book', [
                         'options' => ['class' => 'form-group ' . $disableClassP1],
                         'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                    ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-number'])
+                    ->textInput(['maxlength' => 4, 'class' => 'form-control is__form__field only-number'])
                     ->label('<span class="is__form__label--title">Library Book</span>');
             ?>
         </div>
@@ -121,7 +121,7 @@ $form = ActiveForm::begin([
                     $form->field($model, 'pgt_tch', [
                         'options' => ['class' => 'form-group ' . $disableClassP1],
                         'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                    ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-number'])
+                    ->textInput(['maxlength' => 4, 'class' => 'form-control is__form__field only-number'])
                     ->label('<span class="is__form__label--title">No. of Teachers (PGT)</span>');
             ?>
         </div>
@@ -130,7 +130,7 @@ $form = ActiveForm::begin([
                     $form->field($model, 'tgt_tch', [
                         'options' => ['class' => 'form-group ' . $disableClassP1],
                         'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                    ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-number'])
+                    ->textInput(['maxlength' => 4, 'class' => 'form-control is__form__field only-number'])
                     ->label('<span class="is__form__label--title">No. of Teachers (TGT)</span>');
             ?>
         </div>

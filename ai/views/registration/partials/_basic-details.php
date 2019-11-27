@@ -70,7 +70,7 @@ $form = ActiveForm::begin([
                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                             'options' => ['class' => 'form-group ' . $disableClassP1],
                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                        ->dropDownList(\common\models\Medium::getStudyMediumDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Medium'])
+                        ->dropDownList(\common\models\Medium::getStudyMediumDropdown(), ['class' => 'chzn-multi chznSearchSingle', 'multiple' => 'multiple'])
                         ->label('<span class="is__form__label--title">Study Medium</span>');
                 ?>
             </div>
@@ -158,7 +158,7 @@ $form = ActiveForm::begin([
                                 $form->field($model, 'std_code', [
                                     'options' => ['class' => 'form-group ' . $disableClassP1],
                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-number'])
+                                ->textInput(['maxlength' => 5, 'class' => 'form-control is__form__field only-number'])
                                 ->label('<span class="is__form__label--title">STD Code</span>');
                         ?>
                     </div>
@@ -167,7 +167,7 @@ $form = ActiveForm::begin([
                                 $form->field($model, 'phone_no', [
                                     'options' => ['class' => 'form-group ' . $disableClassP1],
                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-number'])
+                                ->textInput(['maxlength' => 7, 'class' => 'form-control is__form__field only-number'])
                                 ->label('<span class="is__form__label--title">Phone Number (School)</span>');
                         ?>
                     </div>
@@ -176,7 +176,7 @@ $form = ActiveForm::begin([
                                 $form->field($model, 'mobile_no', [
                                     'options' => ['class' => 'form-group ' . $disableClass],
                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-number', 'placeholder' => 'Mobile Number'])
+                                ->textInput(['minlength' => 10, 'maxlength' => 10, 'class' => 'form-control is__form__field only-number', 'placeholder' => 'Mobile Number'])
                                 ->label('<span class="is__form__label--title">Mobile Number</span>
                                             <span class="is__form__label--info" data-toggle="tooltip" title="You can register only three times with a single mobile no."><i class="fa fa-question-circle-o"></i></span>');
                         ?>
@@ -187,7 +187,7 @@ $form = ActiveForm::begin([
                                     'options' => ['class' => 'form-group ' . $disableClassP1],
                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
                                 ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-number', 'placeholder' => 'Latitude'])
-                                ->label('<span class="is__form__label--title">Latitude</span>');
+                                ->label('Latitude');
                         ?>
                     </div>
                 </div>
@@ -200,7 +200,7 @@ $form = ActiveForm::begin([
                                     'options' => ['class' => 'form-group ' . $disableClassP1],
                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
                                 ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field'])
-                                ->label('<span class="is__form__label--title">House/Flat No</span>');
+                                ->label('House/Flat No');
                         ?>
                     </div>
                     <div id="" class="col-12">
@@ -273,7 +273,7 @@ $form = ActiveForm::begin([
                                     'options' => ['class' => 'form-group ' . $disableClassP1],
                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
                                 ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-number', 'placeholder' => 'Longitude'])
-                                ->label('<span class="is__form__label--title">Longitude</span>');
+                                ->label('Longitude');
                         ?>
                     </div>
                     <?php if (empty($disableClass)): ?>

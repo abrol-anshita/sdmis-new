@@ -27,16 +27,33 @@ $form = ActiveForm::begin([
                     You are registering for Academic AI General School
                 </div>
                 <div class="is__form white--bg is__form-designTwo">
-                    
-                    <div class="row">
-                        <div class="col-12">
-                            <div id="" class="is__section-head d2">
-                                Payment Gateways
-                            </div>
-                        </div>
-                    </div>
                     <div class="row">
                         <div class="is__review-section">
+                            <div class="is__review-section--title"><span class="text">Fee Details</span></div>
+                            <ul class="is__review-section__list">
+                                <li class="third">
+                                    <span class="is__review-section__list--field">Registration Fees</span>
+                                    <span class="is__review-section__list--detail"><?= !empty($calculateFees[1]['totalFee']) ? $calculateFees[1]['totalFee'] . '.00' : '' ?></span>
+                                </li>
+                                <li class="third">
+                                    <span class="is__review-section__list--field">Online Application Fees</span>
+                                    <span class="is__review-section__list--detail"><?= !empty($calculateFees[2]['totalFee']) ? $calculateFees[2]['totalFee'] . '.00' : '' ?></span>
+                                </li>
+                                <li class="third">
+                                    <span class="is__review-section__list--field">Total Fees</span>
+                                    <span class="is__review-section__list--detail"><?= !empty($calculateFees['totalFees']) ? $calculateFees['totalFees'] . '.00' : '' ?></span>
+                                </li> 
+                            </ul>
+
+                        </div>
+                    </div>
+
+                </div>
+                <div class="is__form white--bg is__form-designTwo">
+                    
+                    <div class="row">
+                        <div class="is__review-section">
+                            <div class="is__review-section--title"><span class="text">Payment Gateways</span></div>
                             <div class="row mt-2">
                                 <div class="col-12">
                                     <div class="is__form__sub-head bg-warning">
@@ -87,6 +104,7 @@ $form = ActiveForm::begin([
                     <div class="row">
                         <div class="col-12">
                             <div class="is__button__container is__button__container--right">
+                                <a href="<?= yii\helpers\Url::toRoute(['home/dashboard']) ?>" class="button button--right-res-full button--small button--radius blue">Pay Later</a>
                                 <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow']) ?>
                             </div>
                         </div>
