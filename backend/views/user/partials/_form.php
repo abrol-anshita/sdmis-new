@@ -106,6 +106,17 @@ $form = ActiveForm::begin([
             ])->label('Student Capacity')
             ?>
         </div>
+        <div class="col-md-6 col-sm-6 col-xs-12">
+            <div>
+                <?=
+                        $form->field($model, 'stream', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(\common\models\Role::rolesArr(), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
+                        )->label('Stream');
+                ?>
+            </div>
+        </div>
         <?php endif;?>
         <div class="col-md-6 col-sm-6 col-xs-12 regional <?= (isset($model->regional_code) && !empty($model->regional_code)) ? '' : 'hide' ?>">
             <div>

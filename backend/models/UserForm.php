@@ -30,6 +30,7 @@ class UserForm extends \yii\base\Model
     public $regional_code;
     public $study_center_id;
     public $student_capacity;
+    public $stream;
     
     const SCENARIO_USER_UPDATE = 'update';
     const SCENARIO_CHANGE_PASSWORD = 'changePassword';
@@ -77,7 +78,7 @@ class UserForm extends \yii\base\Model
                 return ($('#userform-role_id').val() == '12');
             }",'except' => self::SCENARIO_USER_UPDATE],
             
-            ['student_capacity', 'required', 'when' => function ($model) {
+            [['student_capacity', 'stream'], 'required', 'when' => function ($model) {
                 return ($model->role_id == '34' || $model->role_id == '35') ? TRUE : FALSE;
             }, 
             'whenClient' => "function (attribute, value) {
@@ -85,7 +86,7 @@ class UserForm extends \yii\base\Model
             }",'except' => self::SCENARIO_USER_UPDATE],
                     
             [['guid'], 'string', 'max' => 39],
-            [['firstname', 'lastname'], 'string', 'max' => 255],
+            [['firstname', 'lastname', 'stream'], 'string', 'max' => 255],
             ['username', 'string', 'min' => 4, 'max' => 50],
             ['username', 'match', 'pattern' => '/^[a-zA-Z0-9_]+$/', 'message' => 'Username can only contain alphabets and numbers.'],
             ['email', 'email'],
