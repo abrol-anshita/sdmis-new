@@ -106,13 +106,15 @@ $form = ActiveForm::begin([
             ])->label('Student Capacity')
             ?>
         </div>
-        <div class="col-md-6 col-sm-6 col-xs-12">
+        <div class="col-md-6 col-sm-6 col-xs-12 stream <?= (!empty($model->role_id) && in_array($model->role_id, [
+            \common\models\Role::ROLE_ADMISSION_VERIFIER, \common\models\Role::ROLE_ADMISSION_APPROVER])) ? '' : 'hide' ?>">
             <div>
                 <?=
                         $form->field($model, 'stream', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList(\common\models\Role::rolesArr(), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
+                        ->dropDownList(\common\models\Stream::getStreamDropdown(), 
+                                ['class' => 'chzn-select', 'multiple' => 'multiple']
                         )->label('Stream');
                 ?>
             </div>

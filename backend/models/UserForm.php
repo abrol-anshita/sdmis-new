@@ -86,7 +86,7 @@ class UserForm extends \yii\base\Model
             }",'except' => self::SCENARIO_USER_UPDATE],
                     
             [['guid'], 'string', 'max' => 39],
-            [['firstname', 'lastname', 'stream'], 'string', 'max' => 255],
+            [['firstname', 'lastname'], 'string', 'max' => 255],
             ['username', 'string', 'min' => 4, 'max' => 50],
             ['username', 'match', 'pattern' => '/^[a-zA-Z0-9_]+$/', 'message' => 'Username can only contain alphabets and numbers.'],
             ['email', 'email'],
@@ -172,6 +172,13 @@ class UserForm extends \yii\base\Model
                 //Delete Attach Role Before adding new Role
                 \common\models\UserConnection::deleteAll(['user_id' => $model->id]);
                 (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'study_center_id' => $this->study_center_id]);
+            }
+            
+            if (($this->role_id == \common\models\Role::ROLE_ADMISSION_VERIFIER || $this->role_id == \common\models\Role::ROLE_ADMISSION_APPROVER) && !empty($this->stream)) {
+                //Delete Attach Role Before adding new Role
+                \common\models\UserConnection::deleteAll(['user_id' => $model->id]);
+                $stream = implode(',', $this->stream);
+                (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'stream' => $stream]);
             }
 
             $transaction->commit();
