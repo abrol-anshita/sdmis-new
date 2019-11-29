@@ -419,6 +419,9 @@ class User extends BaseUser implements IdentityInterface
             if(isset($attributes['student_capacity'])) {
                 $this->setAttribute('student_capacity', (int)$attributes['student_capacity']);
             }
+            if(isset($attributes['is_overflow'])) {
+                $this->setAttribute('is_overflow', (int)$attributes['is_overflow']);
+            }
             
             if(isset($attributes['password']) && !empty($attributes['password'])) {
                 $this->setPassword($attributes['password']);

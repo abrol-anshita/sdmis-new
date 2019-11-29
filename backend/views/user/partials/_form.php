@@ -119,6 +119,19 @@ $form = ActiveForm::begin([
                 ?>
             </div>
         </div>
+        <div class="col-md-6 col-sm-6 col-xs-12 stream <?= (!empty($model->role_id) && in_array($model->role_id, [
+            \common\models\Role::ROLE_ADMISSION_VERIFIER, \common\models\Role::ROLE_ADMISSION_APPROVER])) ? '' : 'hide' ?>">
+            <div>
+                <?=
+                        $form->field($model, 'is_overflow', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList([0 => 'No', 1 => 'Yes'], 
+                                ['class' => 'chzn-select', 'prompt' => 'Is Overflow Allowed']
+                        )->label('Is Overflow Allowed');
+                ?>
+            </div>
+        </div>
         <?php endif;?>
         <div class="col-md-6 col-sm-6 col-xs-12 regional <?= (isset($model->regional_code) && !empty($model->regional_code)) ? '' : 'hide' ?>">
             <div>
