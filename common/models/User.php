@@ -532,12 +532,8 @@ class User extends BaseUser implements IdentityInterface
         $keys = array_keys($users);
         $first = current($keys);
         $last = end($keys);
-        foreach ($users as $key => $user) {
-            $pendingStudentCount = Student::findByApproverId($user->id, [
-                'applicationStatus' => Student::APPLICATION_STATUS_VERIFIED,
-                'countOnly' => true,
-            ]);
-            if($user->approver_clock == 1 && $user->student_capacity > $pendingStudentCount){
+        foreach ($users as $key => $user) { 
+            if($user->approver_clock == 1 && $user->student_capacity > 0){
                 if($key == $last){
                     $nextUser = $users[$first];
                     $nextUser->approver_clock = 1;
@@ -558,11 +554,7 @@ class User extends BaseUser implements IdentityInterface
         }
         
         foreach ($users as $key => $user) {
-            $pendingStudentCount = Student::findByApproverId($user->id, [
-                    'applicationStatus' => Student::APPLICATION_STATUS_VERIFIED,
-                    'countOnly' => true,
-            ]);
-            if($user->student_capacity > $pendingStudentCount){
+            if($user->student_capacity > 0){
                 $user->approver_clock = 1;
                 $user->save(true, ['approver_clock']);
                 return $user->id;
