@@ -363,6 +363,14 @@ class User extends BaseUser implements IdentityInterface
             $modelAQ->andWhere('user.approver_clock =:approverClock', [':approverClock' => $params['approverClock']]);
         }
         
+        if (isset($params['joinUserConnection'])) {
+            $modelAQ->innerJoin('user_connection', 'user_connection.user_id = user.id');
+            
+            if (isset($params['stream'])) {
+                $modelAQ->andWhere(['like', 'user_connection.stream', $params['stream']]);
+            }
+        }
+        
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
@@ -466,13 +474,15 @@ class User extends BaseUser implements IdentityInterface
      * @return type NULL|UserId
      */
     
-    public static function getVerifier($params = [])
+    public static function getVerifier($stream, $params = [])
     {
         $users = self::findByParams([
             'roleId' => Role::ROLE_ADMISSION_VERIFIER,
             'resultCount' => caching\ModelCache::RETURN_ALL,
             'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT,
-            'orderBy' => ['user.id' => SORT_ASC]
+            'orderBy' => ['user.id' => SORT_ASC],
+            'joinUserConnection' => true,
+            'stream' => $stream
         ]);
         if(empty($users)){
             return NULL;
@@ -518,13 +528,15 @@ class User extends BaseUser implements IdentityInterface
      * @return type NULL|UserId
      */
     
-    public static function getApprover($params = [])
+    public static function getApprover($stream, $params = [])
     {
         $users = self::findByParams([
             'roleId' => Role::ROLE_ADMISSION_APPROVER,
             'resultCount' => caching\ModelCache::RETURN_ALL,
             'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT,
-            'orderBy' => ['user.id' => SORT_ASC]
+            'orderBy' => ['user.id' => SORT_ASC],
+            'joinUserConnection' => true,
+            'stream' => $stream
         ]);
         if(empty($users)){
             return NULL;

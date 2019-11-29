@@ -1818,7 +1818,7 @@ class Student extends BaseStudent implements IdentityInterface
         ]);
 
         $studentModel->pay_status = Student::PAY_STATUS_PAID;
-        $studentModel->verified_by = User::getVerifier();
+        $studentModel->verified_by = User::getVerifier($studentModel->stream_code);
         if (!$studentModel->save(TRUE, ['pay_status', 'verified_by'])) {
             return FALSE;
         }
