@@ -481,11 +481,7 @@ class User extends BaseUser implements IdentityInterface
         $first = current($keys);
         $last = end($keys);
         foreach ($users as $key => $user) {
-            $pendingStudentCount = Student::findByVerifierId($user->id, [
-                'applicationStatus' => Student::APPLICATION_STATUS_PENDING,
-                'countOnly' => true,
-            ]);
-            if($user->verifier_clock == 1 && $user->student_capacity > $pendingStudentCount){
+            if($user->verifier_clock == 1 && $user->student_capacity > 0){
                 if($key == $last){
                     $nextUser = $users[$first];
                     $nextUser->verifier_clock = 1;
@@ -506,11 +502,7 @@ class User extends BaseUser implements IdentityInterface
         }
         
         foreach ($users as $key => $user) {
-            $pendingStudentCount = Student::findByVerifierId($user->id, [
-                    'applicationStatus' => Student::APPLICATION_STATUS_PENDING,
-                    'countOnly' => true,
-            ]);
-            if($user->student_capacity > $pendingStudentCount){
+            if($user->student_capacity > 0){
                 $user->verifier_clock = 1;
                 $user->save(true, ['verifier_clock']);
                 return $user->id;
