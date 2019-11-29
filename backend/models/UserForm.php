@@ -92,6 +92,7 @@ class UserForm extends \yii\base\Model
             ['email', 'email'],
             ['password', 'string', 'min' => 6],
             [['verifypassword'], 'compare', 'compareAttribute' => 'password', 'skipOnEmpty' => false, 'message' => 'Verify Password should exactly match Password'],
+            [['stream'], 'safe']
         ];
     }
     
