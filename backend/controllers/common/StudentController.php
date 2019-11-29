@@ -908,7 +908,7 @@ class StudentController extends \backend\controllers\AdminController
                     throw new \components\exceptions\AppException('Student verification is now closed  for stream-1 block-1');
                 }
                 $model->application_status = $applicationStatus;
-                $model->approved_by = \common\models\User::getApprover();
+                $model->approved_by = \common\models\User::getApprover($model->stream_code);
                 if ($model->save(TRUE, ['application_status', 'approved_by'])) {
                     $message = 'Admission Verified';
                     $type = \common\models\Notification::TYPE_VERIFIED_ADMISSION;
