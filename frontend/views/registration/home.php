@@ -88,6 +88,11 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                 <div class="streams__wrapper-banner">
                     <div class="banner--item">
                         <figure>
+                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/ExamFee_April2020.jpg" class="img-fluid">
+                        </figure>
+                    </div>
+                    <div class="banner--item">
+                        <figure>
                             <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/swach-bharat.jpg" class="img-fluid">
                         </figure>
                     </div>
