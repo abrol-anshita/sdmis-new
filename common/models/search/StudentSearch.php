@@ -169,9 +169,22 @@ class StudentSearch extends \common\models\Student
             }
         }
 
-        if (Yii::$app->user->hasMPDDRole()) {
+        if (Yii::$app->user->hasMPDDRole() 
+                || Yii::$app->user->hasAdmissionVerifierRole() 
+                || Yii::$app->user->hasAdmissionApproverRole()) {
             $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
             $query->andWhere('student.reference_no IS NOT NULL ');
+        }
+        
+        if (Yii::$app->user->hasAdmissionVerifierRole() 
+                || Yii::$app->user->hasAdmissionApproverRole()) {
+            
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);            
+            if(empty($userConnectionModel) || empty($userConnectionModel['stream'])){
+                throw new \components\exceptions\AppException('No streams are assigned to you. Please contact the administrator');
+            }
+            $stream = explode(',', $userConnectionModel['stream']);
+            $query->andFilterWhere(['in', 'student.stream_code', $stream]);
         }
         
         if (Yii::$app->user->hasAccountantRole()) {

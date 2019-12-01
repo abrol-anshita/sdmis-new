@@ -1082,7 +1082,13 @@ class StudentController extends \backend\controllers\AdminController
         
         //Validation against regional verifier and maker
         if (Yii::$app->user->hasAdmissionVerifierRole() || Yii::$app->user->hasAdmissionApproverRole() ) {
-            if ($model->pay_status !== \common\models\Student::PAY_STATUS_PAID) {
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);            
+            if(empty($userConnectionModel) || empty($userConnectionModel['stream'])){
+                throw new \components\exceptions\AppException('No streams are assigned to you. Please contact the administrator');
+            }
+            $stream = explode(',', $userConnectionModel['stream']);
+            
+            if ($model->pay_status !== \common\models\Student::PAY_STATUS_PAID && !in_array($model->stream_code, $stream)) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
         }
