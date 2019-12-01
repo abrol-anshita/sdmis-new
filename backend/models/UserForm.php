@@ -30,6 +30,8 @@ class UserForm extends \yii\base\Model
     public $regional_code;
     public $study_center_id;
     public $student_capacity;
+    public $stream;
+    public $is_overflow;
     
     const SCENARIO_USER_UPDATE = 'update';
     const SCENARIO_CHANGE_PASSWORD = 'changePassword';
@@ -43,7 +45,7 @@ class UserForm extends \yii\base\Model
             [['firstname', 'lastname', 'username', 'email', 'status'], 'required'],
             [['password', 'verifypassword','role_id' ], 'required', 'except' => self::SCENARIO_USER_UPDATE],
             [['password', 'verifypassword'], 'required', 'on' => self::SCENARIO_CHANGE_PASSWORD],
-            [['id', 'exam_center_code','regional_code', 'role_id', 'study_center_id', 'public_exam_center_code', 'student_capacity'], 'integer'],
+            [['id', 'exam_center_code','regional_code', 'role_id', 'study_center_id', 'public_exam_center_code', 'student_capacity', 'is_overflow'], 'integer'],
             ['regional_code', 'required', 'when' => function ($model) {
                     return ($model->role_id == '4' 
                             || $model->role_id == '9' 
@@ -77,7 +79,7 @@ class UserForm extends \yii\base\Model
                 return ($('#userform-role_id').val() == '12');
             }",'except' => self::SCENARIO_USER_UPDATE],
             
-            ['student_capacity', 'required', 'when' => function ($model) {
+            [['student_capacity', 'stream', 'is_overflow'], 'required', 'when' => function ($model) {
                 return ($model->role_id == '34' || $model->role_id == '35') ? TRUE : FALSE;
             }, 
             'whenClient' => "function (attribute, value) {
@@ -91,6 +93,7 @@ class UserForm extends \yii\base\Model
             ['email', 'email'],
             ['password', 'string', 'min' => 6],
             [['verifypassword'], 'compare', 'compareAttribute' => 'password', 'skipOnEmpty' => false, 'message' => 'Verify Password should exactly match Password'],
+            [['stream'], 'safe']
         ];
     }
     
@@ -115,7 +118,7 @@ class UserForm extends \yii\base\Model
 
     public function save()
     {
-
+        
         $userId = (int) $this->id;
         $userGuid = $this->guid;
         $transaction = \Yii::$app->db->beginTransaction();
@@ -171,6 +174,13 @@ class UserForm extends \yii\base\Model
                 //Delete Attach Role Before adding new Role
                 \common\models\UserConnection::deleteAll(['user_id' => $model->id]);
                 (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'study_center_id' => $this->study_center_id]);
+            }
+            
+            if (($this->role_id == \common\models\Role::ROLE_ADMISSION_VERIFIER || $this->role_id == \common\models\Role::ROLE_ADMISSION_APPROVER) && !empty($this->stream)) {
+                //Delete Attach Role Before adding new Role
+                \common\models\UserConnection::deleteAll(['user_id' => $model->id]);
+                $stream = implode(',', $this->stream);
+                (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'stream' => $stream]);
             }
 
             $transaction->commit();

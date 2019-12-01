@@ -762,6 +762,12 @@ class StudentController extends \backend\controllers\AdminController
             $transaction = \Yii::$app->db->beginTransaction();
             try {
                 $studentModel->assignEnrollment($status);
+                (new StudentActivity)->saveLog([
+                    'student_id' => $studentModel->id,
+                    'application_status' => $status,
+                    'application_type' => StudentActivity::APPLICATION_TYPE_ADMISSION,
+                    'user_by' => Yii::$app->user->id
+                ]);
                 $transaction->commit();
             }
             catch (\Exception $ex) {
@@ -908,7 +914,7 @@ class StudentController extends \backend\controllers\AdminController
                     throw new \components\exceptions\AppException('Student verification is now closed  for stream-1 block-1');
                 }
                 $model->application_status = $applicationStatus;
-                $model->approved_by = \common\models\User::getApprover();
+                $model->approved_by = \common\models\User::getApprover($model->stream_code);
                 if ($model->save(TRUE, ['application_status', 'approved_by'])) {
                     $message = 'Admission Verified';
                     $type = \common\models\Notification::TYPE_VERIFIED_ADMISSION;
@@ -1082,7 +1088,13 @@ class StudentController extends \backend\controllers\AdminController
         
         //Validation against regional verifier and maker
         if (Yii::$app->user->hasAdmissionVerifierRole() || Yii::$app->user->hasAdmissionApproverRole() ) {
-            if ($model->pay_status !== \common\models\Student::PAY_STATUS_PAID) {
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);            
+            if(empty($userConnectionModel) || empty($userConnectionModel['stream'])){
+                throw new \components\exceptions\AppException('No streams are assigned to you. Please contact the administrator');
+            }
+            $stream = explode(',', $userConnectionModel['stream']);
+            
+            if ($model->pay_status !== \common\models\Student::PAY_STATUS_PAID && !in_array($model->stream_code, $stream)) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
         }

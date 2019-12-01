@@ -363,6 +363,14 @@ class User extends BaseUser implements IdentityInterface
             $modelAQ->andWhere('user.approver_clock =:approverClock', [':approverClock' => $params['approverClock']]);
         }
         
+        if (isset($params['joinUserConnection'])) {
+            $modelAQ->innerJoin('user_connection', 'user_connection.user_id = user.id');
+            
+            if (isset($params['stream'])) {
+                $modelAQ->andWhere(['like', 'user_connection.stream', $params['stream']]);
+            }
+        }
+        
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
@@ -410,6 +418,9 @@ class User extends BaseUser implements IdentityInterface
             }
             if(isset($attributes['student_capacity'])) {
                 $this->setAttribute('student_capacity', (int)$attributes['student_capacity']);
+            }
+            if(isset($attributes['is_overflow'])) {
+                $this->setAttribute('is_overflow', (int)$attributes['is_overflow']);
             }
             
             if(isset($attributes['password']) && !empty($attributes['password'])) {
@@ -466,13 +477,15 @@ class User extends BaseUser implements IdentityInterface
      * @return type NULL|UserId
      */
     
-    public static function getVerifier($params = [])
+    public static function getVerifier($stream, $params = [])
     {
         $users = self::findByParams([
             'roleId' => Role::ROLE_ADMISSION_VERIFIER,
             'resultCount' => caching\ModelCache::RETURN_ALL,
             'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT,
-            'orderBy' => ['user.id' => SORT_ASC]
+            'orderBy' => ['user.id' => SORT_ASC],
+            'joinUserConnection' => true,
+            'stream' => $stream
         ]);
         if(empty($users)){
             return NULL;
@@ -481,11 +494,7 @@ class User extends BaseUser implements IdentityInterface
         $first = current($keys);
         $last = end($keys);
         foreach ($users as $key => $user) {
-            $pendingStudentCount = Student::findByVerifierId($user->id, [
-                'applicationStatus' => Student::APPLICATION_STATUS_PENDING,
-                'countOnly' => true,
-            ]);
-            if($user->verifier_clock == 1 && $user->student_capacity > $pendingStudentCount){
+            if($user->verifier_clock == 1 && $user->student_capacity > 0){
                 if($key == $last){
                     $nextUser = $users[$first];
                     $nextUser->verifier_clock = 1;
@@ -506,11 +515,7 @@ class User extends BaseUser implements IdentityInterface
         }
         
         foreach ($users as $key => $user) {
-            $pendingStudentCount = Student::findByVerifierId($user->id, [
-                    'applicationStatus' => Student::APPLICATION_STATUS_PENDING,
-                    'countOnly' => true,
-            ]);
-            if($user->student_capacity > $pendingStudentCount){
+            if($user->student_capacity > 0){
                 $user->verifier_clock = 1;
                 $user->save(true, ['verifier_clock']);
                 return $user->id;
@@ -526,13 +531,15 @@ class User extends BaseUser implements IdentityInterface
      * @return type NULL|UserId
      */
     
-    public static function getApprover($params = [])
+    public static function getApprover($stream, $params = [])
     {
         $users = self::findByParams([
             'roleId' => Role::ROLE_ADMISSION_APPROVER,
             'resultCount' => caching\ModelCache::RETURN_ALL,
             'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT,
-            'orderBy' => ['user.id' => SORT_ASC]
+            'orderBy' => ['user.id' => SORT_ASC],
+            'joinUserConnection' => true,
+            'stream' => $stream
         ]);
         if(empty($users)){
             return NULL;
@@ -540,12 +547,8 @@ class User extends BaseUser implements IdentityInterface
         $keys = array_keys($users);
         $first = current($keys);
         $last = end($keys);
-        foreach ($users as $key => $user) {
-            $pendingStudentCount = Student::findByApproverId($user->id, [
-                'applicationStatus' => Student::APPLICATION_STATUS_VERIFIED,
-                'countOnly' => true,
-            ]);
-            if($user->approver_clock == 1 && $user->student_capacity > $pendingStudentCount){
+        foreach ($users as $key => $user) { 
+            if($user->approver_clock == 1 && $user->student_capacity > 0){
                 if($key == $last){
                     $nextUser = $users[$first];
                     $nextUser->approver_clock = 1;
@@ -566,11 +569,7 @@ class User extends BaseUser implements IdentityInterface
         }
         
         foreach ($users as $key => $user) {
-            $pendingStudentCount = Student::findByApproverId($user->id, [
-                    'applicationStatus' => Student::APPLICATION_STATUS_VERIFIED,
-                    'countOnly' => true,
-            ]);
-            if($user->student_capacity > $pendingStudentCount){
+            if($user->student_capacity > 0){
                 $user->approver_clock = 1;
                 $user->save(true, ['approver_clock']);
                 return $user->id;

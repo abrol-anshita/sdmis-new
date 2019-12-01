@@ -1818,7 +1818,8 @@ class Student extends BaseStudent implements IdentityInterface
         ]);
 
         $studentModel->pay_status = Student::PAY_STATUS_PAID;
-        if (!$studentModel->save(TRUE, ['pay_status'])) {
+        $studentModel->verified_by = User::getVerifier($studentModel->stream_code);
+        if (!$studentModel->save(TRUE, ['pay_status', 'verified_by'])) {
             return FALSE;
         }
 
@@ -2098,7 +2099,6 @@ class Student extends BaseStudent implements IdentityInterface
         $studentModel->pay_status = $studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES ? self::PAY_STATUS_PAID : self::PAY_STATUS_UNPAID;
         $studentModel->application_status = $studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES ? self::APPLICATION_STATUS_APPROVED : self::APPLICATION_STATUS_PENDING;
         $studentModel->master_name = \components\Helper::convertParamsToString($nameParams);
-        $studentModel->verified_by = User::getVerifier();
         if ($studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES) {
             $existingStudent = ExistingStudent::findByEnrollmentNo($studentModel->enrollment_no);
             if (!empty($existingStudent)) {

@@ -9,7 +9,7 @@ var UserController = (function ($) {
                 e.stopPropagation();
                 var elem = $(this);
                 var roleId = elem.val();
-                $('.examCenter,.regional,.studyCenter, .publicExamCenter, .capacity').addClass('hide');
+                $('.examCenter,.regional,.studyCenter, .publicExamCenter, .capacity, .stream').addClass('hide');
                 if (roleId == '3') {
                     $('.regional, .publicExamCenter').addClass('hide');
                     $('.studyCenter').addClass('hide');
@@ -34,6 +34,7 @@ var UserController = (function ($) {
                 }
                 else if (roleId == '34' || roleId == '35') {
                     $('.capacity').removeClass('hide');
+                    $('.stream').removeClass('hide');
                 }
             });
         }
