@@ -762,6 +762,12 @@ class StudentController extends \backend\controllers\AdminController
             $transaction = \Yii::$app->db->beginTransaction();
             try {
                 $studentModel->assignEnrollment($status);
+                (new StudentActivity)->saveLog([
+                    'student_id' => $studentModel->id,
+                    'application_status' => $status,
+                    'application_type' => StudentActivity::APPLICATION_TYPE_ADMISSION,
+                    'user_by' => Yii::$app->user->id
+                ]);
                 $transaction->commit();
             }
             catch (\Exception $ex) {
