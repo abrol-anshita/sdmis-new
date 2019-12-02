@@ -494,7 +494,14 @@ class User extends BaseUser implements IdentityInterface
         $first = current($keys);
         $last = end($keys);
         foreach ($users as $key => $user) {
-            if($user->verifier_clock == 1 && $user->student_capacity > 0){
+            $eligible = false;
+            if($user->is_overflow){
+                $eligible = true;
+            }elseif ($user->student_capacity > $user->student_count) {
+                $eligible = true;
+            }
+            
+            if($user->verifier_clock == 1 && $user->student_capacity > 0 && $eligible){
                 if($key == $last){
                     $nextUser = $users[$first];
                     $nextUser->verifier_clock = 1;
@@ -516,7 +523,13 @@ class User extends BaseUser implements IdentityInterface
         }
         
         foreach ($users as $key => $user) {
-            if($user->student_capacity > 0){
+            $eligible = false;
+            if($user->is_overflow){
+                $eligible = true;
+            }elseif ($user->student_capacity > $user->student_count) {
+                $eligible = true;
+            }
+            if($user->student_capacity > 0 && $eligible){
                 $user->verifier_clock = 1;
                 $user->student_count += 1;
                 $user->save(true, ['verifier_clock', 'student_count']);
@@ -549,8 +562,15 @@ class User extends BaseUser implements IdentityInterface
         $keys = array_keys($users);
         $first = current($keys);
         $last = end($keys);
-        foreach ($users as $key => $user) { 
-            if($user->approver_clock == 1 && $user->student_capacity > 0){
+        foreach ($users as $key => $user) {
+            $eligible = false;
+            if($user->is_overflow){
+                $eligible = true;
+            }elseif ($user->student_capacity > $user->student_count) {
+                $eligible = true;
+            }
+            
+            if($user->approver_clock == 1 && $user->student_capacity > 0 && $eligible){
                 if($key == $last){
                     $nextUser = $users[$first];
                     $nextUser->approver_clock = 1;
@@ -572,7 +592,14 @@ class User extends BaseUser implements IdentityInterface
         }
         
         foreach ($users as $key => $user) {
-            if($user->student_capacity > 0){
+            $eligible = false;
+            if($user->is_overflow){
+                $eligible = true;
+            }elseif ($user->student_capacity > $user->student_count) {
+                $eligible = true;
+            }
+            
+            if($user->student_capacity > 0 && $eligible){
                 $user->approver_clock = 1;
                 $user->student_count += 1;
                 $user->save(true, ['approver_clock', 'student_count']);
