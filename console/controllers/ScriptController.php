@@ -379,7 +379,7 @@ class ScriptController extends \yii\console\Controller
     
     public function actionTest()
     {
-        $verifier = \common\models\User::getApprover(1);
+        $verifier = \common\models\User::getVerifier(1);
         pr($verifier);
 //        try {
 //            $transaction = Yii::$app->db->beginTransaction();
