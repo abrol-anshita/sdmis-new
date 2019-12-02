@@ -934,6 +934,11 @@ class StudentController extends \backend\controllers\AdminController
                         'user_by' => Yii::$app->user->id
                     ]);
                     
+                    if(in_array($model->application_status, [Student::APPLICATION_STATUS_VERIFIED, Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])){
+                        $userModel = \common\models\User::findById(Yii::$app->user->id, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+                        $userModel->student_count += 1;
+                        $userModel->save(true, ['student_count']);
+                    }
                 }
             }
 
