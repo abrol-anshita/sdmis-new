@@ -505,7 +505,8 @@ class User extends BaseUser implements IdentityInterface
                     $nextUser->save(true, ['verifier_clock']);
                 }
                 $user->verifier_clock = 0;
-                $user->save(true, ['verifier_clock']);
+                $user->student_count += 1;
+                $user->save(true, ['verifier_clock', 'student_count']);
                 return $user->id;
                 break;
             }else{
@@ -517,7 +518,8 @@ class User extends BaseUser implements IdentityInterface
         foreach ($users as $key => $user) {
             if($user->student_capacity > 0){
                 $user->verifier_clock = 1;
-                $user->save(true, ['verifier_clock']);
+                $user->student_count += 1;
+                $user->save(true, ['verifier_clock', 'student_count']);
                 return $user->id;
                 break;
             }
@@ -559,7 +561,8 @@ class User extends BaseUser implements IdentityInterface
                     $nextUser->save(true, ['approver_clock']);
                 }
                 $user->approver_clock = 0;
-                $user->save(true, ['approver_clock']);
+                $user->student_count += 1;
+                $user->save(true, ['approver_clock', 'student_count']);
                 return $user->id;
                 break;
             }else{
@@ -571,7 +574,8 @@ class User extends BaseUser implements IdentityInterface
         foreach ($users as $key => $user) {
             if($user->student_capacity > 0){
                 $user->approver_clock = 1;
-                $user->save(true, ['approver_clock']);
+                $user->student_count += 1;
+                $user->save(true, ['approver_clock', 'student_count']);
                 return $user->id;
                 break;
             }

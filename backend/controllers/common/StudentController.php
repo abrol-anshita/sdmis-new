@@ -914,7 +914,9 @@ class StudentController extends \backend\controllers\AdminController
                     throw new \components\exceptions\AppException('Student verification is now closed  for stream-1 block-1');
                 }
                 $model->application_status = $applicationStatus;
-                $model->approved_by = \common\models\User::getApprover($model->stream_code);
+                if($applicationStatus == \common\models\Student::APPLICATION_STATUS_VERIFIED){
+                    $model->approved_by = \common\models\User::getApprover($model->stream_code);
+                }
                 if ($model->save(TRUE, ['application_status', 'approved_by'])) {
                     $message = 'Admission Verified';
                     $type = \common\models\Notification::TYPE_VERIFIED_ADMISSION;
@@ -936,7 +938,7 @@ class StudentController extends \backend\controllers\AdminController
                     
                     if(in_array($model->application_status, [Student::APPLICATION_STATUS_VERIFIED, Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])){
                         $userModel = \common\models\User::findById(Yii::$app->user->id, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-                        $userModel->student_count += 1;
+                        $userModel->student_count -= 1;
                         $userModel->save(true, ['student_count']);
                     }
                 }
