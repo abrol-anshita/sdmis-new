@@ -3,7 +3,7 @@
 use common\models\ExamOnDemand;
 use common\models\caching\ModelCache;
 
-$studentExams = ExamOnDemand::findByStudentId($studentId, [
+$studentExams = \common\models\StudentExamOndemand::findByStudentId($studentId, [
             'resultCount' => ModelCache::RETURN_ALL,
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
             'orderBy' => ['proposed_date' => SORT_ASC]
