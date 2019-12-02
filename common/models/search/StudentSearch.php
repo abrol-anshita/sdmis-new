@@ -392,7 +392,7 @@ class StudentSearch extends \common\models\Student
                 $query->andFilterWhere(['student.stream_code' => \common\models\Stream::STREAM_1CODE]);
             }
             else {
-                $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
+                $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE, \common\models\Stream::STREAM_5CODE]]);
                 $query->andFilterWhere(['student.study_center_id' => $this->study_center_id]);
             }
             if ($this->approved) {
