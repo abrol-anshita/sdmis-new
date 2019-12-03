@@ -325,7 +325,12 @@ class StudentExamOndemand extends BaseStudentExamOndemand
 
         $examSubjectCodes = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
         $result = array_diff($mainSubjectCodes, $examSubjectCodes);
-
+        
+        foreach ($examSubjectCodes as $key => $examSubjectCode) {
+            if(!in_array($examSubjectCode, $mainSubjectCodes)){
+                throw new \components\exceptions\AppException(Subject::getName($examSubjectCode).' is not in main subject list. Please select the subject from subject selection screen!!');
+            }
+        }
         if ($studentModel->existing_learner === Student::IS_EXISTING_LEARNER_YES) {
             $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['existing.learner.exam.date']));
         }

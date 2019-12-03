@@ -1822,14 +1822,23 @@ class Student extends BaseStudent implements IdentityInterface
         if (!$studentModel->save(TRUE, ['pay_status', 'verified_by'])) {
             return FALSE;
         }
-
+        
         $studentFeesModel = StudentFee::findById($params['studentFeeId'], [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
 
         if (!empty($studentFeesModel)) {
             $studentFeesModel->status = StudentFee::STATUS_PAID;
-            $studentFeesModel->save(TRUE, ['status']);
+            if(in_array($studentModel->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])){
+                $studentExamOnDemandModel = StudentExamOndemand::findByStudentId($params['studentId'], [
+                            'resultCount' => caching\ModelCache::RETURN_ALL,
+                ]);
+                
+                if(!empty($studentExamOnDemandModel)){
+                    $studentFeesModel->other_details = \yii\helpers\Json::encode($studentExamOnDemandModel);
+                }
+            }
+            $studentFeesModel->save(TRUE, ['status', 'other_details']);
         }
 
         if ($studentModel->stream_code < Stream::STREAM_3CODE) {

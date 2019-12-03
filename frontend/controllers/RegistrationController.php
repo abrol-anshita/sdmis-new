@@ -451,6 +451,9 @@ class RegistrationController extends AppController
         ]);
         $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters($this->studentId);
         $studentExamCentes = \common\models\StudentExamOndemand::getSelectedCenters($this->studentId);
+        if($this->_studentModel->pay_status == Student::PAY_STATUS_PAID){
+            $studentExamCentes = \common\models\ExamOndemand::getSelectedCenters($this->studentId);
+        }
         $studentDocuments = \common\models\StudentDocument::getDocuments($this->studentId);
         $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($this->studentId);
         $studentAddress = \common\models\StudentAddress::getStudentAddress($this->studentId);
