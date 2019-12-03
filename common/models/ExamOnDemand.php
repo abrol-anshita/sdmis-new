@@ -323,21 +323,25 @@ class ExamOnDemand extends BaseExamOnDemand
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
             if (!empty($examCenterCalendarModel)) {
+                $seatAvailable = $examCenterCalendarModel->seats_available;
+                $seatConsumed = $examCenterCalendarModel->seats_consume;
                 if ($examCenterCalendarModel->seats_available > $examCenterCalendarModel->seats_consume) {
                     $examCenterCalendarModel->seats_consume += 1;
-                    if ($examCenterCalendarModel->save(TRUE, ['seats_consume'])) {
-                        $examOnDemand = new ExamOnDemand();
-                        $examOnDemand->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode($streamCode);
-                        $examOnDemand->block_code = \common\models\Block::getActiveBlock($streamCode);
-                        $examOnDemand->exam_center_code = $student->exam_center_code;
-                        $examOnDemand->student_id = $student->student_id;
-                        $examOnDemand->subject_code = $student->subject_code;
-                        $examOnDemand->proposed_date = $student->proposed_date;
-                        $examOnDemand->confirm_date = $student->proposed_date;
-                        if($examOnDemand->save()){
-                            $student->delete();
-                        }
-                    }
+                    $examCenterCalendarModel->save(TRUE, ['seats_consume']);
+                }
+                    
+                $examOnDemand = new ExamOnDemand();
+                $examOnDemand->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode($streamCode);
+                $examOnDemand->block_code = \common\models\Block::getActiveBlock($streamCode);
+                $examOnDemand->exam_center_code = $student->exam_center_code;
+                $examOnDemand->student_id = $student->student_id;
+                $examOnDemand->subject_code = $student->subject_code;
+                $examOnDemand->proposed_date = $student->proposed_date;
+                if($seatAvailable > $seatConsumed){
+                    $examOnDemand->confirm_date = $student->proposed_date;
+                }
+                if($examOnDemand->save()){
+                    $student->delete();
                 }
             }
         }
