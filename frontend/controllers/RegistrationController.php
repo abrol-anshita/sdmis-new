@@ -450,7 +450,10 @@ class RegistrationController extends AppController
                     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ]);
         $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters($this->studentId);
-        $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($this->studentId);
+        $studentExamCentes = \common\models\StudentExamOndemand::getSelectedCenters($this->studentId);
+        if($this->_studentModel->pay_status == Student::PAY_STATUS_PAID){
+            $studentExamCentes = \common\models\ExamOndemand::getSelectedCenters($this->studentId);
+        }
         $studentDocuments = \common\models\StudentDocument::getDocuments($this->studentId);
         $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($this->studentId);
         $studentAddress = \common\models\StudentAddress::getStudentAddress($this->studentId);
@@ -756,7 +759,7 @@ class RegistrationController extends AppController
 
             $studentExamDates = [];
             if (!empty(Yii::$app->student->identity->id)) {
-                $studentExamDates = \common\models\ExamOnDemand::getStudentExamDates($postData['examCenterId']);
+                $studentExamDates = \common\models\StudentExamOndemand::getStudentExamDates($postData['examCenterId']);
             }
 
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -817,7 +820,7 @@ class RegistrationController extends AppController
         $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId, [
                     'notToc' => true
         ]);
-        $appliedSubjects = \yii\helpers\ArrayHelper::getColumn(\common\models\ExamOnDemand::findByStudentId($this->studentId, [
+        $appliedSubjects = \yii\helpers\ArrayHelper::getColumn(\common\models\StudentExamOndemand::findByStudentId($this->studentId, [
                             'resultCount' => 'all'
                         ]), 'subject_code');
         $list = [];
@@ -891,7 +894,7 @@ class RegistrationController extends AppController
             'subjectCode' => $postData['subjectCode'],
             'proposeDate' => $proposeDate,
         ];
-        $isSaved = (new \common\models\ExamOnDemand)->saveRecord($params);
+        $isSaved = (new \common\models\StudentExamOndemand)->saveRecord($params);
         if ($isSaved) {
             return [
                 'status' => 1,
@@ -913,7 +916,7 @@ class RegistrationController extends AppController
         }
         Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
         $id = Yii::$app->security->validateData($postData['id'], Yii::$app->params['hashKey']);
-        $model = \common\models\ExamOnDemand::findById($id, [
+        $model = \common\models\StudentExamOndemand::findById($id, [
                     'studentId' => $this->studentId,
                     'resultFormat' => 'object'
         ]);
@@ -939,7 +942,7 @@ class RegistrationController extends AppController
     {
         if (Yii::$app->request->isAjax) {
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            $examSubjects = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
+            $examSubjects = \common\models\StudentExamOndemand::findByStudentId($this->studentId, [
                         'resultCount' => 'all'
             ]);
             if (!empty($examSubjects)) {

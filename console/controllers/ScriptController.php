@@ -379,8 +379,20 @@ class ScriptController extends \yii\console\Controller
     
     public function actionTest()
     {
-        $verifier = \common\models\User::getVerifier(1);
-        pr($verifier);
+        try{
+            $transaction = Yii::$app->db->beginTransaction();
+            \common\models\Student::processAfterRegistrationPayment([
+                    'studentId' => 1543403, 
+                    'studentFeeId' => 3329415
+            ]);
+            $transaction->commit();
+        } catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+        die;
+//        $verifier = \common\models\User::getVerifier(1);
+//        pr($verifier);
 //        try {
 //            $transaction = Yii::$app->db->beginTransaction();
 //            Transaction::processAfterTransaction(62103, 2525343);

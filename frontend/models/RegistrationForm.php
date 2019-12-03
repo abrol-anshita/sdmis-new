@@ -2017,7 +2017,7 @@ class RegistrationForm extends \yii\base\Model
 
     public function loadExamCenter($studentId)
     {
-        $studentExams = \common\models\ExamOnDemand::findByStudentId($studentId, [
+        $studentExams = \common\models\StudentExamOndemand::findByStudentId($studentId, [
                     'orderBy' => ['proposed_date' => SORT_ASC]
         ]);
         if (empty($studentExams)) {
@@ -2059,7 +2059,7 @@ class RegistrationForm extends \yii\base\Model
                         'resultFormat' => 'object'
             ]);
 
-            $studentExams = \common\models\ExamOnDemand::findByStudentId($student->id, [
+            $studentExams = \common\models\StudentExamOndemand::findByStudentId($student->id, [
                         'orderBy' => ['proposed_date' => SORT_ASC]
             ]);
 

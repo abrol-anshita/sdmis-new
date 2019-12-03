@@ -323,7 +323,7 @@ class BasePaymentController extends \frontend\controllers\AppController
         }
 
         if (in_array($this->_studentModel->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])) {
-            \common\models\ExamOnDemand::checkStudentExamSubjects($this->studentId);
+            \common\models\StudentExamOndemand::checkStudentExamSubjects($this->studentId);
         }
 
         if (empty($this->_studentModel->regional_code)) {
