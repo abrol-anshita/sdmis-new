@@ -56,7 +56,7 @@ class Student extends BaseStudent implements IdentityInterface
     const RECHECK_REGISRTATION = 2;
     const TMA_REGISRTATION = 3;
     const PE_RECHECK_REGISRTATION = 4;
-    const TMA_END_DATE = '2019-07-15';
+    const TMA_END_DATE = '2019-12-31';
     const SPECIAL_CATEGORY_GENERAL = 0;
     const SPECIAL_CATEGORY_JAIL = 1;
     const SPECIAL_CATEGORY_NEPIA = 2;

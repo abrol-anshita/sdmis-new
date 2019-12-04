@@ -208,10 +208,9 @@ $this->title = 'Dashboard';
                                                         <?php // if(common\models\StudentRecheckSubject::checkResult($studentModel->enrollment_no)): ?>
                                                         <!--<li><a href="<?php // echo Url::toRoute(['/home/view-recheck-fee', 'guid' => $studentModel->guid])?>"><strong>Recheck/Revaluation<span class="new--highlighterV2">New</span></strong></a></li>-->
                                                     <?php // endif; ?>
-                                                    <?php // if(common\models\StudentRecheckSubject::checkResult($studentModel->enrollment_no) 
-//                                                            && Student::isTmaEligible($studentModel->id)): ?>
-                                                        <!--<li><a href="<?php //echo Url::toRoute(['/home/pay-tma-fee', 'guid' => $studentModel->guid])?>"><strong>Apply for TMA<span class="new--highlighterV2">New</span></strong></a></li>-->
-                                                    <?php // endif; ?>
+                                                    <?php if(common\models\StudentRecheckSubject::checkResult($studentModel->enrollment_no) && Student::isTmaEligible($studentModel->id)): ?>
+                                                        <li><a href="<?php echo Url::toRoute(['/home/pay-tma-fee', 'guid' => $studentModel->guid])?>"><strong>Apply for TMA<span class="new--highlighterV2">New</span></strong></a></li>
+                                                    <?php endif; ?>
                                                 </ul>
                                             </div>
                                         </div>
