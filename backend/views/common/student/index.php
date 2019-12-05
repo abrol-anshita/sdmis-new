@@ -321,6 +321,17 @@ $this->registerJs('CommonStudentController.listing();');
                                     },
                                 ],
                                 [
+                                    'attribute' => 'tracking_no',
+                                    'label' => 'Book Tracking No',
+                                    'format' => 'raw',
+                                    'filter' => false,
+                                    'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMPDDRole()),
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        return !empty($model->tracking_no) ? $model->tracking_no : '';
+                                    },
+                                ],
+                                [
                                     'attribute' => 'admin_action',
                                     'filter' => false,
                                     'format' => 'raw',

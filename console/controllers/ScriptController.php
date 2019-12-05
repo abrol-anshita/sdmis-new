@@ -381,10 +381,14 @@ class ScriptController extends \yii\console\Controller
     {
         try{
             $transaction = Yii::$app->db->beginTransaction();
-            \common\models\Student::processAfterRegistrationPayment([
-                    'studentId' => 1543403, 
-                    'studentFeeId' => 3329415
-            ]);
+                \common\models\StudentEservice::processAfterEServicePayment([
+                    'studentFeeId' => 1628862,
+                    'studentId' => 498176
+                ]);
+//            \common\models\Student::processAfterRegistrationPayment([
+//                    'studentId' => 1543403, 
+//                    'studentFeeId' => 3329415
+//            ]);
             $transaction->commit();
         } catch (\Exception $ex) {
             $transaction->rollBack();

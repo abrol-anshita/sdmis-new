@@ -98,8 +98,8 @@ $this->title = 'Dashboard';
                                                                     </p>
                                                                     <p><strong>Phone No:</strong> <?= $studyCenterModel['phone_no'] ?> <?= $studyCenterModel['mobile_no'] ?></p>
                                                                     <p><strong>Email:</strong> <?= $studyCenterModel['email'] ?></p>
-                                                                    <?php if(!empty($trackingNo)): ?>
-                                                                        <p><strong>Study Material Tracking Id:</strong> <?= $trackingNo; ?></p>
+                                                                    <?php if(!empty($studentModel->tracking_no)): ?>
+                                                                        <p><strong>Study Material Tracking Id:</strong> <?= $studentModel->tracking_no; ?></p>
                                                                     <?php endif; ?>
                                                                 <?php endif; ?>
                                                             <?php endif; ?>
@@ -326,8 +326,8 @@ $this->title = 'Dashboard';
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
                                                 <!--                                                <li>Dispatched</li> -->
-                                                <?php if(!empty($trackingNo)): ?>
-                                                    <li>Tracking Id- <?= $trackingNo; ?></li>
+                                                <?php if(!empty($studentModel->tracking_no)): ?>
+                                                    <li>Tracking Id- <?= $studentModel->tracking_no; ?></li>
                                                 <?php endif; ?>
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="https://www.nios.ac.in/online-course-material.aspx" target="_blank">Download Study Material</a></li>
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="https://nios.ac.in/student-information-section/question-paper-of-previous-year-examination-academic.aspx" target="_blank">Sample Question Papers</a></li>
@@ -336,19 +336,21 @@ $this->title = 'Dashboard';
                                             <a class="counters__wrapper__main--tile__action--item" href="https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx" target="_blank"><span class="fa fa-link"></span>Track Here</a>
                                         </div>
                                     </div>
-                                    <div class="counters__wrapper__main--tile clr9">
-                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-leanpub"></span></div>
-                                        <div class="counters__wrapper__main--tile--title">
-                                            Tutor Mark Assignment
+                                    <?php if($studentModel->stream_code == Stream::STREAM_1CODE): ?>
+                                        <div class="counters__wrapper__main--tile clr9">
+                                            <div class="counters__wrapper__main--tile--icon"><span class="fa fa-leanpub"></span></div>
+                                            <div class="counters__wrapper__main--tile--title">
+                                                Tutor Mark Assignment
+                                            </div>
+                                            <div class="counters__wrapper__main--tile__action">
+                                                <ul>
+                                                    <li class="secondary_course"><a class="counters__wrapper__main--tile__action--item" href="javascript:;" data-toggle="modal" data-target="#tmaStatus"><span class="fa fa-book"></span>TMA Status</a></li> 
+                                                    <li class="secondary_course"><a class="counters__wrapper__main--tile__action--item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/tma/Tutor_Marked_Assignment_(TMA)_Secondary_Course_2018_19.pdf"><span class="fa fa-book"></span>TMA for Secondary Course</a></li> 
+                                                    <li class="sr_secondary_course"><a class="counters__wrapper__main--tile__action--item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/tma/Tutor_Marked_Assignment_(TMA)_SR_Secondary_2018_19.pdf"><span class="fa fa-book"></span>TMA for Sr. Secondary Course</a></li> 
+                                                </ul>
+                                            </div>
                                         </div>
-                                        <div class="counters__wrapper__main--tile__action">
-                                            <ul>
-                                                <li class="secondary_course"><a class="counters__wrapper__main--tile__action--item" href="javascript:;" data-toggle="modal" data-target="#tmaStatus"><span class="fa fa-book"></span>TMA Status</a></li> 
-                                                <li class="secondary_course"><a class="counters__wrapper__main--tile__action--item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/tma/Tutor_Marked_Assignment_(TMA)_Secondary_Course_2018_19.pdf"><span class="fa fa-book"></span>TMA for Secondary Course</a></li> 
-                                                <li class="sr_secondary_course"><a class="counters__wrapper__main--tile__action--item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/tma/Tutor_Marked_Assignment_(TMA)_SR_Secondary_2018_19.pdf"><span class="fa fa-book"></span>TMA for Sr. Secondary Course</a></li> 
-                                            </ul>
-                                        </div>
-                                    </div>
+                                    <?php endif; ?>
                                     <div class="counters__wrapper__main--tile swayam">  
                                         <div class="counters__wrapper__main--tile--title">
                                             Swayam
