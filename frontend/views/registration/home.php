@@ -67,6 +67,9 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                             <div class="quick__links-items item--main">
                                 <a href="<?= Url::toRoute(['/registration/tma']); ?>" target="_blank">TMA Late Fee Submission</a>
                             </div>
+                            <div class="quick__links-items item--main">
+                                <a href="https://www.mygov.in/campaigns/pariksha-pe-charcha" target="_blank">Pariksha Pe Charcha 2.0</a>
+                            </div>
                         </div>
                     <?php endif; ?>
 
