@@ -1398,7 +1398,9 @@ class RegistrationController extends AppController
             return $this->redirect(['home']);
         }
 
-        if (!Student::isOndemandEligible(Yii::$app->student->identity->id) || $this->_studentModel->pay_status != Student::PAY_STATUS_PAID) {
+        if (!Student::isOndemandEligible(Yii::$app->student->identity->id) 
+                || $this->_studentModel->pay_status != Student::PAY_STATUS_PAID
+                || !in_array($this->_studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
 
