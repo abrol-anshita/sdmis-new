@@ -379,22 +379,22 @@ class ScriptController extends \yii\console\Controller
     
     public function actionTest()
     {
-        try{
-            $transaction = Yii::$app->db->beginTransaction();
-                \common\models\StudentEservice::processAfterEServicePayment([
-                    'studentFeeId' => 1628862,
-                    'studentId' => 498176
-                ]);
+//        try{
+//            $transaction = Yii::$app->db->beginTransaction();
+//                \common\models\StudentEservice::processAfterEServicePayment([
+//                    'studentFeeId' => 1628862,
+//                    'studentId' => 498176
+//                ]);
 //            \common\models\Student::processAfterRegistrationPayment([
 //                    'studentId' => 1543403, 
 //                    'studentFeeId' => 3329415
 //            ]);
-            $transaction->commit();
-        } catch (\Exception $ex) {
-            $transaction->rollBack();
-            throw new \components\exceptions\AppException($ex->getMessage());
-        }
-        die;
+//            $transaction->commit();
+//        } catch (\Exception $ex) {
+//            $transaction->rollBack();
+//            throw new \components\exceptions\AppException($ex->getMessage());
+//        }
+//        die;
 //        $verifier = \common\models\User::getVerifier(1);
 //        pr($verifier);
 //        try {
@@ -416,7 +416,7 @@ class ScriptController extends \yii\console\Controller
                 ->where(['student_fee.`module`' => 'E_SERVICES', 'student_fee.`status`' => 1])
                 ->andWhere('student_eservice.student_id IS NULL')
                 ->andWhere('student_eservice.student_fees_id IS NULL')
-                ->andWhere(['like', 'student_fee.`other_details`', '"eservice_id":32'])
+                ->andWhere(['like', 'student_fee.`other_details`', '"eservice_id":26'])
                 ->asArray()
                 ->all();
         $i = 0;
