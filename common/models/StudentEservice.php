@@ -170,14 +170,14 @@ class StudentEservice extends BaseStudentEservice
                     if (in_array($eserviceId , Eservice::autoApprovedEservices())) {
                         $model->status = self::STATUS_APPROVED;
                     }
-                    $existsPending = self::findByStudentId($studentId, [
-                        'eserviceId' => $val->eservice_id,
-                        'inRequestStatus' => [self::IS_NOT_PROCESS],
-                        'existOnly' => true
-                    ]);
-                    if($existsPending && !in_array($model->eservice_id, [Eservice::ADD_SUBJECT, Eservice::CHANGE_SUBJECT])){
-                        return false;
-                    }
+//                    $existsPending = self::findByStudentId($studentId, [
+//                        'eserviceId' => $val->eservice_id,
+//                        'inRequestStatus' => [self::IS_NOT_PROCESS],
+//                        'existOnly' => true
+//                    ]);
+//                    if($existsPending && !in_array($model->eservice_id, [Eservice::ADD_SUBJECT, Eservice::CHANGE_SUBJECT])){
+//                        return false;
+//                    }
                     
                     $existSameEntry = self::findByStudentId($studentId, [
                         'eserviceId' => $val->eservice_id,
