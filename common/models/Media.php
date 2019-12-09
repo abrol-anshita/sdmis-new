@@ -79,7 +79,7 @@ class Media extends BaseMedia
                 if (isset($options["ProcessLocalFile"]) && $options["ProcessLocalFile"]) {
                     $this->uploadFile(new \yii\web\UploadedFile, $options);
                 }
-                if (isset($options["ProcessRemoteFile"]) && $options["ProcessRemoteFile"]) {
+                else if (isset($options["ProcessRemoteFile"]) && $options["ProcessRemoteFile"]) {
                     $this->processLocalFileAndSaveToS3($options["LocalFilePath"], $options);
                 }
                 else {
