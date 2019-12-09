@@ -465,8 +465,11 @@ class StudentEservice extends BaseStudentEservice
         $block_1_codes = array(\common\models\Block::STREAM_1BLOCK_1_CODE,
             \common\models\Block::STREAM_3BLOCK_1_CODE,
             \common\models\Block::STREAM_4BLOCK_1_CODE,
+            \common\models\Block::STREAM_5BLOCK_1_CODE,
             \common\models\Block::STREAM_2_BLOCK);
-
+        if(in_array($courseCode, [Course::OBE_LEVEL_A, Course::OBE_LEVEL_B, Course::OBE_LEVEL_C])){
+            $courseCode = Course::SECONDARY;
+        }
         $block_2_codes = array(\common\models\Block::STREAM_1BLOCK_2_CODE,
             \common\models\Block::STREAM_3BLOCK_2_CODE,
             \common\models\Block::STREAM_4BLOCK_2_CODE);
