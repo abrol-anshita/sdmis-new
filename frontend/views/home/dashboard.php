@@ -333,7 +333,9 @@ $this->title = 'Dashboard';
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="https://nios.ac.in/student-information-section/question-paper-of-previous-year-examination-academic.aspx" target="_blank">Sample Question Papers</a></li>
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/price-listV2.pdf" target="_blank">Book Price List</a></li> 
                                             </ul>
-                                            <a class="counters__wrapper__main--tile__action--item" href="https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx" target="_blank"><span class="fa fa-link"></span>Track Here</a>
+                                            <?php if($studentModel->stream_code == Stream::STREAM_1CODE): ?>
+                                                <a class="counters__wrapper__main--tile__action--item" href="https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx" target="_blank"><span class="fa fa-link"></span>Track Here</a>
+                                            <?php endif; ?>
                                         </div>
                                     </div>
                                     <?php if($studentModel->stream_code == Stream::STREAM_1CODE): ?>
