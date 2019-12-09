@@ -11,6 +11,11 @@ use yii\helpers\Url;
             <div class="streams__wrapper-banner"> 
                 <div class="banner--item">
                     <figure>
+                        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-12.jpg" class="img-fluid">
+                    </figure>
+                </div>
+                <div class="banner--item">
+                    <figure>
                         <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-3.jpg" class="img-fluid">
                     </figure>
                 </div>
