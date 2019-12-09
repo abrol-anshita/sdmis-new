@@ -357,7 +357,7 @@ $this->title = 'Dashboard';
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-                                                <li><a class="counters__wrapper__main--tile__action--item" target="_blank" href="https://swayam.gov.in/">Free Online Education</a></li> 
+                                                <li><a class="counters__wrapper__main--tile__action--item" target="_blank" href="https://swayam.gov.in/NIOS">Free Online Education</a></li> 
                                             </ul> 
                                         </div>
                                         <div class="swyam--icon">
