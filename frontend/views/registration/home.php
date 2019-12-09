@@ -1716,7 +1716,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
         <a href="https://results.nios.ac.in/" target="_blank" class="letter">Results</a>
     </div>
     <div class="nd1 nds" data-toggle="tooltip" data-placement="top" data-original-title="Admission Status">
-        <a href="/registration/check-admission-status" class="letter">Status</a>
+        <a href="/registration/check-admission-status" class="letter">Adm. Status</a>
     </div>
     <div id="floating-button">
         <p class="plus">Menu</p>

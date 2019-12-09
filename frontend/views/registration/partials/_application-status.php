@@ -164,6 +164,14 @@ $eserviceList = \common\models\Eservice::getList();
                                 <span class="is__review-section__list--field">Medium of Study</span>
                                 <span class="is__review-section__list--detail"><?= \common\models\Medium::getName($studentModel['medium_code']); ?> </span>
                             </li> 
+                            <li>
+                                <span class="is__review-section__list--field">Book Status</span>
+                                <span class="is__review-section__list--detail"><?= !empty($studentModel['is_books_sent']) ? 'Sent' : 'Not Sent'; ?> </span>
+                            </li> 
+                            <li>
+                                <span class="is__review-section__list--field">Book Tracking No.</span>
+                                <span class="is__review-section__list--detail"><?= !empty($studentModel['tracking_no']) ? $studentModel['tracking_no'] : ''; ?> </span>
+                            </li> 
                         </ul>  
                     </div>
                     <?php if ($studentModel['course_code'] == \common\models\Course::SENIOR_SECONDARY) { ?>
