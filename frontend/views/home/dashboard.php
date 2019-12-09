@@ -239,9 +239,10 @@ $this->title = 'Dashboard';
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-                                                <li><a class="counters__wrapper__main--tile__action--item" href="javascript:;">Public Exam Results</a></li> 
-                                                <li><a class="counters__wrapper__main--tile__action--item" href="javascript:;">On Demand Exam Results</a></li> 
-                                            </ul> 
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="https://results.nios.ac.in/" target="_blank">Public Exam Results</a></li> 
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="https://results.nios.ac.in/" target="_blank">On Demand Exam Results</a></li> 
+                                            </ul>
+                                            <a class="counters__wrapper__main--tile__action--item" href="https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx" target="_blank"><span class="fa fa-link"></span>Track Marksheet</a>
                                         </div>
                                     </div>
                                   <?php //print_r($studentModel);exit; ?>
@@ -375,7 +376,17 @@ $this->title = 'Dashboard';
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="javascript:;">Link Digilocker</a></li> 
                                             </ul> 
                                         </div>
-                                    </div> 
+                                    </div>
+                                    <div class="counters__wrapper__main--tile swayam">  
+                                        <div class="counters__wrapper__main--tile--title">
+                                            E-Library/E-Resources
+                                        </div>
+                                        <div class="counters__wrapper__main--tile__action">
+                                            <ul>
+                                                <li><a class="counters__wrapper__main--tile__action--item" target="_blank" href="http://220.156.188.239:8080/jopacv11/html/SearchForm">Click Here</a></li> 
+                                            </ul> 
+                                        </div>
+                                    </div>
                                 </div>
                             </div> 
                         </div> 
