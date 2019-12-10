@@ -213,4 +213,14 @@ class UserController extends AdminController
             'model' => $model
         ]);
     }
+    
+    public function actionAutoLogin($guid)
+    {
+        $user = $this->findByModel($guid);
+        if(empty($user)){
+            throw new \components\exceptions\AppException("Sorry, You are trying to access user doesn't exists or deleted.");
+        }
+        Yii::$app->user->login($user, 3600 * 24 * 30);
+        return $this->redirect(\Yii::$app->homeUrl);
+    }
 }

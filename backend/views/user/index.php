@@ -89,30 +89,43 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 'header' => 'Action',
                                                 'class' => 'yii\grid\ActionColumn',
                                                 'visibleButtons'=>[
-                                                    'changePassword' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasNepiaMakerRole())
+                                                    'changePassword' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasNepiaMakerRole()),
+                                                    'autoLogin' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole())
                                                 ],
-                                                'template' => '{update} {delete} {changePassword}',
+//                                                'template' => '{update} {delete} {changePassword}',
+                                                'template' => '<div class="dropdown scrolling__element--dropdown">'
+                                                . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
+                                                . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
+                                                . '{update} {autoLogin} {delete} {changePassword}'
+                                                . '</ul>'
+                                                . '</div>',
                                                 'buttons' => [
                                                     'update' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['user/edit', 'guid' => $model->guid]), [
+                                                        return '<li>'.Html::a('<i class="fa fa-pencil"></i> update', yii\helpers\Url::toRoute(['user/edit', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Update'),
-                                                                    'class' => 'update'
-                                                        ]);
+//                                                                    'class' => 'update'
+                                                        ]).'</li>';
                                                     },
                                                     'changePassword' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-key"></i>', yii\helpers\Url::toRoute(['user/change-password', 'guid' => $model->guid]), [
+                                                        return '<li>'.Html::a('<i class="fa fa-key"></i> Change Password', yii\helpers\Url::toRoute(['user/change-password', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Change Password'),
-                                                                    'class' => 'update'
-                                                        ]);
+//                                                                    'class' => 'update'
+                                                        ]).'</li>';
+                                                    },
+                                                    'autoLogin' => function ($url, $model, $key) {
+                                                        return '<li>'.Html::a('<i class="fa fa-key"></i> Auto Login', yii\helpers\Url::toRoute(['user/auto-login', 'guid' => $model->guid]), [
+                                                                    'title' => Yii::t('yii', 'Auto Login'),
+//                                                                    'class' => 'update'
+                                                        ]).'</li>';
                                                     },
                                                     'delete' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['user/delete', 'guid' => $model->guid]), [
+                                                        return '<li>'.Html::a('<i class="fa fa-trash"></i> Delete', yii\helpers\Url::toRoute(['user/delete', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Delete'),
 //                                                                    'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
 //                                                                    'data-method' => 'post',
                                                                     'data-pjax' => '0',
-                                                                    'class' => 'delete deleteRecord'
-                                                        ]);
+//                                                                    'class' => 'delete deleteRecord'
+                                                        ]).'</li>';
                                                     },
                                                 ],
                                                 'headerOptions' => [
