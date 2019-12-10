@@ -202,7 +202,13 @@ class AuthController extends AdminController
 
     public function actionRcWiseExaminationFeeReport()
     {
-        $records = $this->__commonRcWiseReport();
+        $this->layout = false;
+        $queryParams = Yii::$app->request->queryParams;
+        
+        $records = [];
+        if(!empty($queryParams)) {
+            $records = $this->__commonRcWiseReport($queryParams);
+        }
 
         return $this->render('rc-wise-examination-fee-report.php', [
                     'records' => $records
@@ -211,19 +217,21 @@ class AuthController extends AdminController
 
     public function actionRcWiseExaminationReport()
     {
-        $records = $this->__commonRcWiseReport();
+        $this->layout = false;
+        $queryParams = Yii::$app->request->queryParams;
+        
+        $records = [];
+        if(!empty($queryParams)) {
+            $records = $this->__commonRcWiseReport($queryParams);
+        }
 
         return $this->render('rc-wise-examination-fee-report.php', [
                     'records' => $records
         ]);
     }
 
-    private function __commonRcWiseReport()
+    private function __commonRcWiseReport($queryParams = [])
     {
-        
-        $this->layout = false;
-
-        $queryParams = Yii::$app->request->queryParams;
         $params = [];
 
         $params['type'] = isset($queryParams['type']) ? $queryParams['type'] : 'current';
@@ -236,11 +244,15 @@ class AuthController extends AdminController
         }
 
         if (isset($queryParams['academicYear']) && !empty($queryParams['academicYear'])) {
-            $params['studentExamSubjectYear'] = $queryParams['academicYear'];
+            $params['studentFeeAcademicYear'] = $queryParams['academicYear'];
         }
 
         if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
             $params['studentExamSubjectBlock'] = $queryParams['blockCode'];
+        }
+        
+        if (isset($queryParams['accountSubHead']) && !empty($queryParams['accountSubHead'])) {
+            $params['studentFeeAccountSubHead'] = $queryParams['accountSubHead'];
         }
 
         if (isset($queryParams['column']) && !empty($queryParams['column'])) {

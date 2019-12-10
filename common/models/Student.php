@@ -354,6 +354,14 @@ class Student extends BaseStudent implements IdentityInterface
             if (isset($params['StudentFeeStatus'])) {
                 $modelAQ->andWhere('student_fee.status =:studentFeeStatus', [':studentFeeStatus' => $params['StudentFeeStatus']]);
             }
+            
+            if (isset($params['studentFeeAcademicYear'])) {
+                $modelAQ->andWhere('student_fee.academic_year_code =:studentFeeAcademicYear', [':studentFeeAcademicYear' => $params['studentFeeAcademicYear']]);
+            }
+            
+            if (isset($params['studentFeeAccountSubHead'])) {
+                $modelAQ->andWhere('student_fee.account_sub_head =:studentFeeAccountSubHead', [':studentFeeAccountSubHead' => $params['studentFeeAccountSubHead']]);
+            }
         }
         
         if (isset($params['joinStudyDocument'])) {
@@ -1337,18 +1345,18 @@ class Student extends BaseStudent implements IdentityInterface
             'selectCols' => [new \yii\db\Expression("regional.code, CONCAT(regional.code,'-',regional.name) AS regional, COUNT(DISTINCT CASE WHEN existing_learner = " . self::IS_EXISTING_LEARNER_YES . " THEN student.`id` END) AS old_student, COUNT(DISTINCT CASE WHEN existing_learner = " . self::IS_EXISTING_LEARNER_NO . " THEN student.`id` END) AS new_student, COUNT(DISTINCT student.`id`) AS total, SUM(student_fee.total_fee) AS total_fee")],
             'joinRegional' => 'innerJoin',
             'joinStudentFee' => 'innerJoin',
-            'groupBy' => 'regional_code',
+            'groupBy' => ["regional.code", "CONCAT(regional.code,'-',regional.name)"],
             'resultCount' => caching\ModelCache::RETURN_ALL,
             'forceCache' => true,
             'cacheTime' => \common\components\caching\base\Cache::CACHE_FOR_1HR 
         ];
 
-        if (isset($params['type']) && $params['type'] == 'archieve') {
+        /*if (isset($params['type']) && $params['type'] == 'archieve') {
             $queryParams['joinStudentExamSubjectArchieve'] = 'innerJoin';
         }
         else {
             $queryParams['joinStudentExamSubject'] = 'innerJoin';
-        }
+        }*/
         
         if(isset($params['regionalCode'])){
             $queryParams['selectCols'] = [new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name) AS studyCenterName, COUNT(DISTINCT CASE WHEN existing_learner = " . self::IS_EXISTING_LEARNER_YES . " THEN student.`id` END) AS old_student, COUNT(DISTINCT CASE WHEN existing_learner = " . self::IS_EXISTING_LEARNER_NO . " THEN student.`id` END) AS new_student, COUNT(DISTINCT student.`id`) AS total, SUM(student_fee.total_fee) AS total_fee")];
