@@ -3,6 +3,8 @@
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
+
+$disbled = $profile && !empty($model->guid) ? true : false;
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -21,7 +23,8 @@ $form = ActiveForm::begin([
         $form->field($model, 'username')->textInput([
             'autofocus' => true,
             'class' => 'c9n-ippt',
-            'placeholder' => 'Username'
+            'placeholder' => 'Username',
+            'disabled' => $disbled
         ])
         ?>
     </div>
@@ -32,35 +35,29 @@ $form = ActiveForm::begin([
         $form->field($model, 'firstname')->textInput([
             'autofocus' => true,
             'class' => 'c9n-ippt',
-            'placeholder' => 'Firstname'
+            'placeholder' => 'Firstname',
+            'disabled' => $disbled
         ])->label("First Name");
         ?>
     </div>
-     <div class="col-md-6 col-sm-6 col-xs-6">
+    <div class="col-md-6 col-sm-6 col-xs-6">
         <?=
         $form->field($model, 'lastname')->textInput([
             'autofocus' => true,
             'class' => 'c9n-ippt',
-            'placeholder' => 'Firstname'
+            'placeholder' => 'Firstname',
+            'disabled' => $disbled
         ])->label("Last Name");
         ?>
     </div>
-     <div class="col-md-6 col-sm-6 col-xs-6">
+    <div class="col-md-6 col-sm-6 col-xs-6">
         <?=
         $form->field($model, 'email')->textInput([
             'autofocus' => true,
             'class' => 'c9n-ippt',
-            'placeholder' => 'Email'
+            'placeholder' => 'Email',
+            'disabled' => $disbled
         ])
-        ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
-        <?=
-                $form->field($model, 'status', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList([10 => 'Active', 0 => 'Inactive'], ['class' => 'chzn-select']
-                )->label('Status');
         ?>
     </div>
     <div class="col-md-6 col-sm-6 col-xs-6">
@@ -84,55 +81,68 @@ $form = ActiveForm::begin([
 </div>
 <?php if (\Yii::$app->user->hasAdminRole()): ?>
     <div class="row">
-        <?php if(!$profile):?>
-        <div class="col-md-6 col-sm-6 col-xs-12">
-            <div>
+        <?php if (!$profile): ?>
+            <div class="col-md-6 col-sm-6 col-xs-12">
                 <?=
-                        $form->field($model, 'role_id', [
+                        $form->field($model, 'status', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList(\common\models\Role::rolesArr(), ['class' => 'chzn-select', 'prompt' => 'Select Role']
-                        )->label('Role');
+                        ->dropDownList([10 => 'Active', 0 => 'Inactive'], ['class' => 'chzn-select']
+                        )->label('Status');
                 ?>
             </div>
-        </div>
-        <div class="col-md-6 col-sm-6 col-xs-6 capacity <?= (!empty($model->role_id) && in_array($model->role_id, [
-            \common\models\Role::ROLE_ADMISSION_VERIFIER, \common\models\Role::ROLE_ADMISSION_APPROVER])) ? '' : 'hide' ?>">
-            <?=
-            $form->field($model, 'student_capacity')->textInput([
-                'autofocus' => true,
-                'class' => 'c9n-ippt',
-                'placeholder' => 'Student Capacity'
-            ])->label('Student Capacity')
-            ?>
-        </div>
-        <div class="col-md-6 col-sm-6 col-xs-12 stream <?= (!empty($model->role_id) && in_array($model->role_id, [
-            \common\models\Role::ROLE_ADMISSION_VERIFIER, \common\models\Role::ROLE_ADMISSION_APPROVER])) ? '' : 'hide' ?>">
-            <div>
-                <?=
-                        $form->field($model, 'stream', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList(\common\models\Stream::getStreamDropdown(), 
-                                ['class' => 'chzn-select', 'multiple' => 'multiple']
-                        )->label('Stream');
-                ?>
+            <div class="col-md-6 col-sm-6 col-xs-12">
+                <div>
+                    <?=
+                            $form->field($model, 'role_id', [
+                                'template' => "{label}\n{input}\n{hint}\n{error}",
+                            ])
+                            ->dropDownList(\common\models\Role::rolesArr(), ['class' => 'chzn-select', 'prompt' => 'Select Role']
+                            )->label('Role');
+                    ?>
+                </div>
             </div>
-        </div>
-        <div class="col-md-6 col-sm-6 col-xs-12 stream <?= (!empty($model->role_id) && in_array($model->role_id, [
-            \common\models\Role::ROLE_ADMISSION_VERIFIER, \common\models\Role::ROLE_ADMISSION_APPROVER])) ? '' : 'hide' ?>">
-            <div>
-                <?=
-                        $form->field($model, 'is_overflow', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList([0 => 'No', 1 => 'Yes'], 
-                                ['class' => 'chzn-select', 'prompt' => 'Is Overflow Allowed']
-                        )->label('Is Overflow Allowed');
-                ?>
+            <div class="col-md-6 col-sm-6 col-xs-6 capacity <?=
+            (!empty($model->role_id) && in_array($model->role_id, [
+                \common\models\Role::ROLE_ADMISSION_VERIFIER, \common\models\Role::ROLE_ADMISSION_APPROVER])) ? '' : 'hide'
+            ?>">
+                     <?=
+                     $form->field($model, 'student_capacity')->textInput([
+                         'autofocus' => true,
+                         'class' => 'c9n-ippt',
+                         'placeholder' => 'Student Capacity'
+                     ])->label('Student Capacity')
+                     ?>
             </div>
-        </div>
-        <?php endif;?>
+            <div class="col-md-6 col-sm-6 col-xs-12 stream <?=
+            (!empty($model->role_id) && in_array($model->role_id, [
+                \common\models\Role::ROLE_ADMISSION_VERIFIER, \common\models\Role::ROLE_ADMISSION_APPROVER])) ? '' : 'hide'
+            ?>">
+                <div>
+                    <?=
+                            $form->field($model, 'stream', [
+                                'template' => "{label}\n{input}\n{hint}\n{error}",
+                            ])
+                            ->dropDownList(\common\models\Stream::getStreamDropdown(), ['class' => 'chzn-select', 'multiple' => 'multiple']
+                            )->label('Stream');
+                    ?>
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-6 col-xs-12 stream <?=
+            (!empty($model->role_id) && in_array($model->role_id, [
+                \common\models\Role::ROLE_ADMISSION_VERIFIER, \common\models\Role::ROLE_ADMISSION_APPROVER])) ? '' : 'hide'
+            ?>">
+                <div>
+                    <?=
+                            $form->field($model, 'is_overflow', [
+                                'template' => "{label}\n{input}\n{hint}\n{error}",
+                            ])
+                            ->dropDownList([0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Is Overflow Allowed']
+                            )->label('Is Overflow Allowed');
+                    ?>
+                </div>
+            </div>
+        <?php endif; ?>
         <div class="col-md-6 col-sm-6 col-xs-12 regional <?= (isset($model->regional_code) && !empty($model->regional_code)) ? '' : 'hide' ?>">
             <div>
                 <?=
@@ -147,22 +157,22 @@ $form = ActiveForm::begin([
         <div class="col-md-6 col-sm-6 col-xs-12 examCenter <?= (isset($model->exam_center_code) && !empty($model->exam_center_code)) ? '' : 'hide' ?>">
             <div>
                 <?=
-                    $form->field($model, 'exam_center_code', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(common\models\ExamCenter::getExamCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Exam Center']
-                    )->label('Exam Center');
+                        $form->field($model, 'exam_center_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(common\models\ExamCenter::getExamCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Exam Center']
+                        )->label('Exam Center');
                 ?>
             </div>
         </div>
         <div class="col-md-6 col-sm-6 col-xs-12 publicExamCenter <?= (isset($model->public_exam_center_code) && !empty($model->public_exam_center_code)) ? '' : 'hide' ?>">
             <div>
                 <?=
-                    $form->field($model, 'public_exam_center_code', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(common\models\PublicExamCenter::getExamCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Public Exam Center']
-                    )->label('Public Exam Center');
+                        $form->field($model, 'public_exam_center_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(common\models\PublicExamCenter::getExamCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Public Exam Center']
+                        )->label('Public Exam Center');
                 ?>
             </div>
         </div>
@@ -178,7 +188,7 @@ $form = ActiveForm::begin([
             </div>
         </div>
     </div>
-<?php endif;?>
+<?php endif; ?>
 <div class="row">
     <div class="col-md-12 col-xs-12">
         <div class="form-group">
@@ -186,7 +196,7 @@ $form = ActiveForm::begin([
                 <?= Html::submitButton((!isset($model->id) || $model->id <= 0) ? 'Create' : 'Update', ['class' => 'button blue small', 'name' => 'button']) ?>
                 <?php if (!$profile): ?>
                     <a href="<?= Url::toRoute(['user/index']) ?>" class="button grey small">Cancel</a> 
-                <?php endif;?>
+                <?php endif; ?>
             </div>
         </div>
     </div>
