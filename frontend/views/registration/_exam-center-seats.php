@@ -3,6 +3,7 @@
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
+use common\models\location\Country;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
@@ -45,7 +46,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'exam_center_country', [
                                                         'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label']])
-                                                    ->dropDownList(\common\models\location\Country::getCountryDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Country'])
+                                                    ->dropDownList([Country::INDIA_COUNTRY => 'India'], ['class' => 'chzn-search chznSearchSingle'])
                                                     ->label('<span class="is__form__label--title">Country</span>');
                                             ?>
                                         </div>
