@@ -15,13 +15,12 @@ foreach ($queryParam as $key => $value)
 {
     $queryString .= $key.'='.$value.'&';
 }
-$queryParam['academicYear'] = (isset($queryParam['academicYear']) && !empty($queryParam['academicYear'])) ? $queryParam['academicYear'] : date('Y');
-$currentSession = 'Oct-Nov-'. $queryParam['academicYear'];
-if(isset($queryParam['blockCode']) && $queryParam['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE) {
-    $currentSession = 'April-May-'.$queryParam['academicYear'];
-}
-elseif(isset($queryParam['blockCode']) && $queryParam['blockCode'] == \common\models\Block::STREAM_1BLOCK_2_CODE) {
-    $currentSession = 'Oct-Nov-'.$queryParam['academicYear'];
+
+$accountHead = common\models\AccountHead::getAccountHeadTitleDropdown(['parentCode' => common\models\AccountHead::TYPE_PUBLIC_EXAMINATION]);
+
+$currentSession = '';
+if(!empty($queryParam['accountSubHead']) && !empty($queryParam['academicYear'])) {
+    $currentSession = $accountHead[$queryParam['accountSubHead']].'-'.$queryParam['academicYear'];
 }
 ?>
 <?php $this->beginPage() ?>
@@ -173,15 +172,7 @@ elseif(isset($queryParam['blockCode']) && $queryParam['blockCode'] == \common\mo
                             <ul>
                                 <li>
                                     <div class="form-group">
-                                        <select name="type" class="form-control">
-                                            <option value="current" <?= (isset($queryParam['type']) && $queryParam['type'] == 'current') ? 'selected' : '' ?>>Current Session</option>
-                                            <option value="archieve" <?= (isset($queryParam['type']) && $queryParam['type'] == 'archieve') ? 'selected' : '' ?>>Archieve Session</option>
-                                        </select>                
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="form-group">
-                                        <select name="academicYear" class="form-control">
+                                        <select name="academicYear" class="form-control" required="required">
                                             <option value="">Select Year</option>
                                             <?php foreach (\common\models\AcademicYear::getAcademicYearsForFilter() as $code => $name): ?>
                                                 <option value="<?= $code ?>" <?= (isset($queryParam['academicYear']) && $queryParam['academicYear'] == $code) ? 'selected' : '' ?>><?= $name ?></option>
@@ -192,9 +183,10 @@ elseif(isset($queryParam['blockCode']) && $queryParam['blockCode'] == \common\mo
                                 </li>
                                 <li>
                                     <div class="form-group">
-                                        <select name="blockCode" class="form-control">
-                                            <option value="<?= common\models\Block::BLOCK_2CODE ?>" <?= (isset($queryParam['blockCode']) && $queryParam['blockCode'] == common\models\Block::BLOCK_2CODE) ? 'selected' : '' ?>>Oct/Nov</option>
-                                            <option value="<?= common\models\Block::BLOCK_1CODE ?>" <?= (isset($queryParam['blockCode']) && $queryParam['blockCode'] == common\models\Block::BLOCK_1CODE) ? 'selected' : '' ?>>April/May</option>
+                                        <select name="accountSubHead" class="form-control" required="required">
+                                            <?php foreach ($accountHead as $code => $name): ?>
+                                                <option value="<?= $code ?>" <?= (isset($queryParam['accountSubHead']) && $queryParam['accountSubHead'] == $code) ? 'selected' : '' ?>><?= $name ?></option>
+                                            <?php endforeach; ?>
                                         </select>                
                                     </div>
                                 </li>
@@ -317,9 +309,9 @@ elseif(isset($queryParam['blockCode']) && $queryParam['blockCode'] == \common\mo
                                     <?php else: ?>
                                         <tr>
                                             <?php if($actionId == 'rc-wise-examination-report'): ?>
-                                                <td colspan="5">No record found!</td>
+                                                <td colspan="5">No record found! Select required filters and search again</td>
                                             <?php else: ?>
-                                                <td colspan="4">No record found!</td>
+                                                <td colspan="4">No record found! Select required filters and search again</td>
                                             <?php endif; ?>
                                         </tr>
                                     <?php endif; ?>

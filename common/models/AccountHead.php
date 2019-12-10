@@ -60,6 +60,10 @@ class AccountHead extends BaseAccountHead
         if (isset($params['code'])) {
             $modelAQ->andWhere($tableName . '.code =:code', [':code' => $params['code']]);
         }
+        
+        if (isset($params['parentCode'])) {
+            $modelAQ->andWhere($tableName . '.parent_code =:parentCode', [':parentCode' => $params['parentCode']]);
+        }
 
         if (isset($params['guid'])) {
             $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
