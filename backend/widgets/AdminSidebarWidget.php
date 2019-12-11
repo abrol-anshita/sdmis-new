@@ -386,6 +386,11 @@ class AdminSidebarWidget extends Widget
             'url' => Url::toRoute(['/modules/regional/public-exam-center']),
             'name' => 'Public Exam Attendance'
         ];
+        $this->menu['transaction'] = [
+                'icon' => 'fa fa-money',
+                'url' => Url::toRoute(['/transaction/index']),
+                'name' => 'Transaction Status'
+        ];
         
         $this->menu['report'] = [
             'icon' => 'fa fa-list-alt',
