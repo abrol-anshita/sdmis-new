@@ -8,7 +8,13 @@ $blockDate = common\models\BlockDate::findByAcademicYearCode($model->academic_ye
 
 <div class="clearfix"></div>
 <div class="is__review-section--title has-margin-top-10"><span class="text">Admission Details </span>
-
+    <?php if ( \Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasStudyCenterRole() 
+            || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasAdmissionVerifierRole()
+            || \Yii::$app->user->hasMakerRole() || \Yii::$app->user->hasAdmissionApproverRole()
+            || \Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasOnDemandCheckerRole()
+            || \Yii::$app->user->hasNepiaMakerRole() || \Yii::$app->user->hasNepiaCheckerRole()): ?>
+    <a class="icon has-margin-right-20" href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>" target="_blank"><span class="fa fa-list"></span> Admin Comments</a>
+    <?php endif; ?>
 </div>
 <ul class="is__review-section__list">
     <li>
