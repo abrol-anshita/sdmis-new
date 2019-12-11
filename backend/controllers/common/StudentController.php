@@ -111,7 +111,7 @@ class StudentController extends \backend\controllers\AdminController
                 }
             }
                
-            $dataProvider = $model->search($requestParams);
+            $dataProvider = $model->search($requestParams); 
             
             return $this->render((!$this->approved ? 'index' : 'approved'), [
                         'searchModel' => $model,
