@@ -34,7 +34,7 @@ return [
     'email.fromEmail' => 'admin@nios.ac.in',
     
     'applicationEnv' => 'PROD',
-    'cacheBustingTimestamp' => '2019110901',
+    'cacheBustingTimestamp' => '2019110910',
     'master.password' => 'ispl@nios!@12',
     
     'paginationLimit' => 100,
@@ -97,13 +97,13 @@ return [
     ],
     'csc.wallet' => [
         'clientId' => 'e3aa5a67-ba10-4e6e-a821-501b3f4826d1', //'fc65ca98-b68c-487d-b41b-90d03045a022',
-        'clientSecret' => 'TQgeYU7swIJc', //'OWSFMwmCh9zK',
-        'clientToken' => 'rYIV5F66JixnogTf', //'kkMlW8miPcvK3qSQ',
+        'clientSecret' => '3HNRlCO7PUkE', //'TQgeYU7swIJc', //'OWSFMwmCh9zK',
+        'clientToken' => 'HOqX8D3hOkvtSy6B', //'rYIV5F66JixnogTf', //'kkMlW8miPcvK3qSQ',
         'responseType' => 'code',
         'productId' => '9920326969',
-        'redirectUrl' => $httpProtocol.'://' .$domain.'/payment/csc-connect-response',
-        'surlFee' => $httpProtocol.'://' .$domain.'/payment/csc-wallet-success',
-        'furlFee' => $httpProtocol.'://' .$domain.'/payment/csc-wallet-failed'
+        'redirectUrl' => $httpProtocol.'://' .$domain.'/payment/csc/connect-response', // /payment/csc-connect-response
+        'surlFee' => $httpProtocol.'://' .$domain.'/payment/csc/success',       // /payment/csc-wallet-success
+        'furlFee' => $httpProtocol.'://' .$domain.'/payment/csc/failed'         // /payment/csc-wallet-failed
     ],
     
     'payment.gateway.env' => 'dev',

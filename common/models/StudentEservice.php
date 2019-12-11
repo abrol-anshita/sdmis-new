@@ -170,13 +170,22 @@ class StudentEservice extends BaseStudentEservice
                     if (in_array($eserviceId , Eservice::autoApprovedEservices())) {
                         $model->status = self::STATUS_APPROVED;
                     }
-                    $exists = self::findByStudentId($studentId, [
+//                    $existsPending = self::findByStudentId($studentId, [
+//                        'eserviceId' => $val->eservice_id,
+//                        'inRequestStatus' => [self::IS_NOT_PROCESS],
+//                        'existOnly' => true
+//                    ]);
+//                    if($existsPending && !in_array($model->eservice_id, [Eservice::ADD_SUBJECT, Eservice::CHANGE_SUBJECT])){
+//                        return false;
+//                    }
+                    
+                    $existSameEntry = self::findByStudentId($studentId, [
                         'eserviceId' => $val->eservice_id,
-                        'inRequestStatus' => [self::IS_NOT_PROCESS],
+                        'studentFeeId' => $studentFeeId,
                         'existOnly' => true
                     ]);
-                    if($exists){
-                        return;
+                    if($existSameEntry){
+                        return false;
                     }
                     if ($model->save()) {
                         $studentEserviceId = $model->id;
@@ -246,7 +255,11 @@ class StudentEservice extends BaseStudentEservice
         $data = array();
         $data['studentId'] = $studentId;
         $data['subjectCode'] = $subjectCode;
-        StudentSubject::saveRecord($data);
+        if(empty($data['subjectCode'])){
+            return;
+        }
+        $studentSubjectModel = new StudentSubject();
+        $studentSubjectModel->saveRecord($data);
     }
 
     public static function changeSubjects($model, $studentId)
@@ -452,8 +465,11 @@ class StudentEservice extends BaseStudentEservice
         $block_1_codes = array(\common\models\Block::STREAM_1BLOCK_1_CODE,
             \common\models\Block::STREAM_3BLOCK_1_CODE,
             \common\models\Block::STREAM_4BLOCK_1_CODE,
+            \common\models\Block::STREAM_5BLOCK_1_CODE,
             \common\models\Block::STREAM_2_BLOCK);
-
+        if(in_array($courseCode, [Course::OBE_LEVEL_A, Course::OBE_LEVEL_B, Course::OBE_LEVEL_C])){
+            $courseCode = Course::SECONDARY;
+        }
         $block_2_codes = array(\common\models\Block::STREAM_1BLOCK_2_CODE,
             \common\models\Block::STREAM_3BLOCK_2_CODE,
             \common\models\Block::STREAM_4BLOCK_2_CODE);

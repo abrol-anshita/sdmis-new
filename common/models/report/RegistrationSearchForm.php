@@ -17,13 +17,15 @@ class RegistrationSearchForm extends \yii\base\Model
     public $block_code;
     public $type;
     public $group_by_payment;
+    public $from_date;
+    public $to_date;
     /**
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['account_head', 'sep_account_head', 'type'], 'string'],
+            [['account_head', 'sep_account_head', 'type', 'from_date', 'to_date'], 'string'],
             [['course_code', 'stream_code', 'block_code', 'regional_code', 'group_by_regional', 'group_by_payment'], 'integer'],
         ];
     }
@@ -85,6 +87,20 @@ class RegistrationSearchForm extends \yii\base\Model
         
         if(empty($groupBy)) {
             $groupBy = ['student.stream_code', 'student.block_code'];
+        }
+        
+        if (!empty($this->from_date) && !empty($this->to_date)) {
+            $fromDate = date('Y-m-d', strtotime($this->from_date));
+            $toDate = date('Y-m-d', strtotime($this->to_date));
+            $query->andWhere("DATE(FROM_UNIXTIME(transaction.`created_on`)) BETWEEN '{$fromDate}' AND '{$toDate}'");
+        }
+
+        if (!empty($this->from_date) && empty($this->to_date)) {
+            $query->andWhere('transaction.created_on >= :fromTimestamp', [':fromTimestamp' => strtotime($this->from_date)]);
+        }
+        
+        if (empty($this->from_date) && !empty($this->to_date)) {
+            $query->andWhere('transaction.created_on <= :toTimestamp', [':toTimestamp' => strtotime($this->to_date)]);
         }
         
         if(!empty($orderBy)) {

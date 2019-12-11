@@ -29,7 +29,7 @@ $form = ActiveForm::begin([
                     $form->field($model, 'management_name', [
                         'options' => ['class' => 'form-group ' . $disableClassP1],
                         'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                    ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field'])
+                    ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-alphabet'])
                     ->label('<span class="is__form__label--title">Name of Trust/Society</span>');
             ?>
         </div>
@@ -66,7 +66,7 @@ $form = ActiveForm::begin([
                     $form->field($model, 'registration_period', [
                         'options' => ['class' => 'form-group ' . $disableClassP1],
                         'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                    ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field'])
+                    ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-number'])
                     ->label('<span class="is__form__label--title">Period of Registration</span>');
             ?>
         </div>

@@ -317,11 +317,17 @@ $this->registerJs('CropController.crop();');
                             <span class="is__review-section__list--field">Year of Passing</span>
                             <span class="is__review-section__list--detail"><?= $model->x_passing_year; ?></span>
                         </li>
+                        <?php if(!empty($model->x_passing_month)): ?>
+                            <li>
+                                <span class="is__review-section__list--field">Month of Passing</span>
+                                <span class="is__review-section__list--detail"><?= $model->x_passing_month == \common\models\Block::STREAM_1BLOCK_1_CODE ? 'April' : 'October'; ?></span>
+                            </li>
+                        <?php endif;?>
                         <li>
                             <span class="is__review-section__list--field">Roll Number</span>
                             <span class="is__review-section__list--detail"><?= $model->x_roll_number; ?></span>
                         </li> 
-                        <li class="single">
+                        <li>
                             <span class="is__review-section__list--field">Board</span>
                             <span class="is__review-section__list--detail"><?= \common\models\Board::getName($model->x_board); ?></span>
                         </li>

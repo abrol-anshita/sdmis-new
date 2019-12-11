@@ -186,7 +186,7 @@ class StudentEserviceSearch extends StudentEservice {
          // Verifier Data Restrictions
         if (  Yii::$app->user->hasStudentEserviceApproverRole() && !empty($this->regional_code)) {
             $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
-            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
+            //$query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
             $query->andWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
         }
         
@@ -206,12 +206,12 @@ class StudentEserviceSearch extends StudentEservice {
         // Asst SSS & SO SSS can see ony not approved list
         if (Yii::$app->user->hasAsstSSSRole() || Yii::$app->user->hasSOSSSRole()) {
             $query->andWhere('student_eservice.status !=:status', [':status' => StudentEservice::STATUS_APPROVED]);
-            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
+            //$query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
             $query->andWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
         }
        
         if (Yii::$app->user->hasJDSSSRole()) {
-            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE, \common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE]]);
+            //$query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE, \common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE]]);
             $query->andWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
         }
         

@@ -790,6 +790,8 @@ class Transaction extends BaseTransaction
                 if (!empty($model->requested_data)) {
                     $requestedData = \yii\helpers\Json::decode($model->requested_data);
                     $odeData = !empty($requestedData['onDemandData']) ? $requestedData['onDemandData'] : [];
+                }elseif (!empty($studentFeesModel->other_details)) {
+                    $odeData = \yii\helpers\Json::decode($studentFeesModel->other_details);
                 }else{
                     $transactionDetailModel = TransactionDetail::findByTransactionId($transactionId);
                     if(!empty($transactionDetailModel)){

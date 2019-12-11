@@ -10,6 +10,8 @@ namespace ai\controllers\common;
 class UploadFileController extends \ai\controllers\ApiController
 {
 
+    public $extensions = ['jpg', 'jpeg', 'pdf'];
+
     /**
      * Access Control
      *
@@ -35,7 +37,7 @@ class UploadFileController extends \ai\controllers\ApiController
     public function actionUpload()
     {
         $response = [
-            'success' => 0, 
+            'success' => 0,
             'url' => ''
         ];
         if (\Yii::$app->request->isPost) {
@@ -46,6 +48,10 @@ class UploadFileController extends \ai\controllers\ApiController
             $fileName = time() . '_' . $file->name;
             $filePath = $uploadDir . '/' . $fileName;
             $extension = $file->extension;
+
+            if (!\yii\helpers\ArrayHelper::isIn($extension, $this->extensions)) {
+                throw new \components\exceptions\AppException("File type should be jpg or pdf");
+            }
 
             //saving the file to temporary folder
             if ($file->saveAs($filePath)) {

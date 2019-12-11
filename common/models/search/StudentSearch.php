@@ -54,6 +54,7 @@ class StudentSearch extends \common\models\Student
     public $verified_by;
     public $approved_by;
     public $applied_eservice;
+    public $result_status;
     
     public $paid = FALSE;
     public $approved = FALSE;
@@ -88,7 +89,7 @@ class StudentSearch extends \common\models\Student
     {
         return [
             [['name', 'father_name', 'mother_name', 'email', 'reference_no', 'enrollment_no', 'mobile_no', 'from_date', 'to_date', 'publisher_download_date', 'exam_from_date', 'exam_to_date', 'aadhaar_number', 'transaction_id', 'transaction_date'], 'string'],
-            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 'previous_board', 'short_fee','part_admission', 'doc_status', 'admission_type', 'academic_year_code', 'verified_by', 'approved_by', 'applied_eservice'], 'integer']
+            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 'previous_board', 'short_fee','part_admission', 'doc_status', 'admission_type', 'academic_year_code', 'verified_by', 'approved_by', 'applied_eservice', 'result_status'], 'integer']
         ];
     }
 
@@ -168,9 +169,22 @@ class StudentSearch extends \common\models\Student
             }
         }
 
-        if (Yii::$app->user->hasMPDDRole()) {
+        if (Yii::$app->user->hasMPDDRole() 
+                || Yii::$app->user->hasAdmissionVerifierRole() 
+                || Yii::$app->user->hasAdmissionApproverRole()) {
             $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
             $query->andWhere('student.reference_no IS NOT NULL ');
+        }
+        
+        if (Yii::$app->user->hasAdmissionVerifierRole() 
+                || Yii::$app->user->hasAdmissionApproverRole()) {
+            
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);            
+            if(empty($userConnectionModel) || empty($userConnectionModel['stream'])){
+                throw new \components\exceptions\AppException('No streams are assigned to you. Please contact the administrator');
+            }
+            $stream = explode(',', $userConnectionModel['stream']);
+            $query->andFilterWhere(['in', 'student.stream_code', $stream]);
         }
         
         if (Yii::$app->user->hasAccountantRole()) {
@@ -207,6 +221,9 @@ class StudentSearch extends \common\models\Student
         if(isset($this->applied_eservice) && $this->applied_eservice == self::APPLIED_ESERVICE_YES) {
             $query->innerJoin('student_eservice', 'student_eservice.student_id = student.id');
             $query->groupBy('student_eservice.student_id');
+        }
+        if(!empty($this->result_status)) {
+            $query->andWhere('student.is_result = :resultStatus', [':resultStatus' => $this->result_status]);
         }
         
         if(isset($this->doc_status) && $this->doc_status == self::NO_DOCUMENT_YES) {
@@ -375,7 +392,7 @@ class StudentSearch extends \common\models\Student
                 $query->andFilterWhere(['student.stream_code' => \common\models\Stream::STREAM_1CODE]);
             }
             else {
-                $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
+                $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE, \common\models\Stream::STREAM_5CODE]]);
                 $query->andFilterWhere(['student.study_center_id' => $this->study_center_id]);
             }
             if ($this->approved) {
@@ -494,6 +511,17 @@ class StudentSearch extends \common\models\Student
             self::IS_OBE => 'Is OBE',
             self::IS_APPLIED_ESERVICE => 'Applied E-Service',
             self::IS_UPGRADED => 'Upgrated 10 to 12',
+        ];
+    }
+    
+    public static function getResultStatus()
+    {
+        return [
+            Student::IS_RESULT_PASS => 'Passed',
+            Student::IS_RESULT_PASS_ATTEMPTED => 'Passed Attempted',
+            Student::IS_RESULT_FAIL => 'Failed',
+            Student::IS_RESULT_FAIL_ATTEMPTED => 'Failed Attempted',
+            Student::IS_RESULT_BLOCKED_YES => 'Blocked',
         ];
     }
 

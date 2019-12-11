@@ -220,7 +220,7 @@ class StudentFee extends BaseStudentFee
                     'isToc' => 1
         ]);
 
-        $onDemandSubjects = \common\models\ExamOnDemand::findByStudentId($studentModel->id, [
+        $onDemandSubjects = \common\models\StudentExamOndemand::findByStudentId($studentModel->id, [
                     'resultCount' => 'all'
         ]);
 

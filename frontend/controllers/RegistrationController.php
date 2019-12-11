@@ -454,7 +454,10 @@ class RegistrationController extends AppController
                     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ]);
         $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters($this->studentId);
-        $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($this->studentId);
+        $studentExamCentes = \common\models\StudentExamOndemand::getSelectedCenters($this->studentId);
+        if($this->_studentModel->pay_status == Student::PAY_STATUS_PAID){
+            $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($this->studentId);
+        }
         $studentDocuments = \common\models\StudentDocument::getDocuments($this->studentId);
         $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($this->studentId);
         $studentAddress = \common\models\StudentAddress::getStudentAddress($this->studentId);
@@ -760,7 +763,7 @@ class RegistrationController extends AppController
 
             $studentExamDates = [];
             if (!empty(Yii::$app->student->identity->id)) {
-                $studentExamDates = \common\models\ExamOnDemand::getStudentExamDates($postData['examCenterId']);
+                $studentExamDates = \common\models\StudentExamOndemand::getStudentExamDates($postData['examCenterId']);
             }
 
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -821,7 +824,7 @@ class RegistrationController extends AppController
         $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId, [
                     'notToc' => true
         ]);
-        $appliedSubjects = \yii\helpers\ArrayHelper::getColumn(\common\models\ExamOnDemand::findByStudentId($this->studentId, [
+        $appliedSubjects = \yii\helpers\ArrayHelper::getColumn(\common\models\StudentExamOndemand::findByStudentId($this->studentId, [
                             'resultCount' => 'all'
                         ]), 'subject_code');
         $list = [];
@@ -895,7 +898,7 @@ class RegistrationController extends AppController
             'subjectCode' => $postData['subjectCode'],
             'proposeDate' => $proposeDate,
         ];
-        $isSaved = (new \common\models\ExamOnDemand)->saveRecord($params);
+        $isSaved = (new \common\models\StudentExamOndemand)->saveRecord($params);
         if ($isSaved) {
             return [
                 'status' => 1,
@@ -917,7 +920,7 @@ class RegistrationController extends AppController
         }
         Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
         $id = Yii::$app->security->validateData($postData['id'], Yii::$app->params['hashKey']);
-        $model = \common\models\ExamOnDemand::findById($id, [
+        $model = \common\models\StudentExamOndemand::findById($id, [
                     'studentId' => $this->studentId,
                     'resultFormat' => 'object'
         ]);
@@ -943,7 +946,7 @@ class RegistrationController extends AppController
     {
         if (Yii::$app->request->isAjax) {
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            $examSubjects = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
+            $examSubjects = \common\models\StudentExamOndemand::findByStudentId($this->studentId, [
                         'resultCount' => 'all'
             ]);
             if (!empty($examSubjects)) {
@@ -1399,7 +1402,9 @@ class RegistrationController extends AppController
             return $this->redirect(['home']);
         }
 
-        if (!Student::isOndemandEligible(Yii::$app->student->identity->id) || $this->_studentModel->pay_status != Student::PAY_STATUS_PAID) {
+        if (!Student::isOndemandEligible(Yii::$app->student->identity->id) 
+                || $this->_studentModel->pay_status != Student::PAY_STATUS_PAID
+                || !in_array($this->_studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
 
@@ -1752,7 +1757,8 @@ class RegistrationController extends AppController
         }
         return $this->render('exam/_registration', [
                     'model' => $model,
-                    'type' => Student::EXAM_REGISRTATION
+                    'type' => Student::EXAM_REGISRTATION,
+                    'activeExamBlock' => $activeExamBlock
         ]);
     }
 
@@ -1784,14 +1790,14 @@ class RegistrationController extends AppController
 
     public function actionExamFeeReceipt()
     {
+        $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
+        if (empty($activeExamBlock)) {
+            throw new \components\exceptions\AppException('Oops!! No active exam block found');
+        }
         $model = new \frontend\models\RegistrationForm;
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
-//            $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
-//            if (empty($activeExamBlock)) {
-//                throw new \components\exceptions\AppException('Oops!! No active exam block found');
-//            }
             $studentModel = \common\models\Student::findByKeys([
                         'enrollmentNumber' => $model->enrolment_no
             ]);
@@ -1804,8 +1810,8 @@ class RegistrationController extends AppController
                         'resultCount' => ModelCache::RETURN_ALL,
                         'joinWithSubject' => 'innerJoin',
                         'orderBy' => ['subject.name' => SORT_ASC],
-                        'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE), //$activeExamBlock['academicYearCode'],
-                        'blockCode' => \common\models\Block::BLOCK_2CODE, //$activeExamBlock['blockCode']
+                        'academicYearCode' => $activeExamBlock['academicYearCode'],
+                        'blockCode' => $activeExamBlock['blockCode']
             ]);
             if (empty($examSubjects)) {
                 $this->setErrorMessage('You have not submitted the exam subjects.');
@@ -1817,7 +1823,7 @@ class RegistrationController extends AppController
                 return $this->refresh();
             }
             $studentExamFee = StudentFee::getStudentExamFeeByStudentId($studentModel['id'], [
-                        'createdOn' => strtotime('2019-05-21') //strtotime($activeExamBlock['examStartDate'])
+                        'createdOn' => strtotime($activeExamBlock['examStartDate'])
             ]);
             if (empty($studentExamFee)) {
                 $this->setErrorMessage('No exam fee found.');
@@ -1839,7 +1845,8 @@ class RegistrationController extends AppController
         return $this->render('exam/_registration', [
                     'model' => $model,
                     'receipt' => true,
-                    'type' => Student::EXAM_REGISRTATION
+                    'type' => Student::EXAM_REGISRTATION,
+                    'activeExamBlock' => $activeExamBlock
         ]);
     }
 

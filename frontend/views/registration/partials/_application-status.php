@@ -164,6 +164,14 @@ $eserviceList = \common\models\Eservice::getList();
                                 <span class="is__review-section__list--field">Medium of Study</span>
                                 <span class="is__review-section__list--detail"><?= \common\models\Medium::getName($studentModel['medium_code']); ?> </span>
                             </li> 
+                            <li>
+                                <span class="is__review-section__list--field">Book Status</span>
+                                <span class="is__review-section__list--detail"><?= !empty($studentModel['is_books_sent']) ? 'Sent' : 'Not Sent'; ?> </span>
+                            </li> 
+                            <li>
+                                <span class="is__review-section__list--field">Book Tracking No.</span>
+                                <span class="is__review-section__list--detail"><?= !empty($studentModel['tracking_no']) ? $studentModel['tracking_no'] : ''; ?> </span>
+                            </li> 
                         </ul>  
                     </div>
                     <?php if ($studentModel['course_code'] == \common\models\Course::SENIOR_SECONDARY) { ?>
@@ -174,11 +182,17 @@ $eserviceList = \common\models\Eservice::getList();
                                     <span class="is__review-section__list--field">Year of Passing</span>
                                     <span class="is__review-section__list--detail"><?= $studentModel['x_passing_year']; ?></span>
                                 </li>
+                                <?php if(!empty($studentModel['x_passing_month'])): ?>
+                                    <li>
+                                        <span class="is__review-section__list--field">Month of Passing</span>
+                                        <span class="is__review-section__list--detail"><?= $studentModel['x_passing_month'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? 'April' : 'October'; ?></span>
+                                    </li>
+                                <?php endif;?>
                                 <li>
                                     <span class="is__review-section__list--field">Roll Number</span>
                                     <span class="is__review-section__list--detail"><?= $studentModel['x_roll_number']; ?></span>
                                 </li> 
-                                <li class="single">
+                                <li>
                                     <span class="is__review-section__list--field">Board</span>
                                     <span class="is__review-section__list--detail"><?= \common\models\Board::getName($studentModel['x_board']); ?></span>
                                 </li>

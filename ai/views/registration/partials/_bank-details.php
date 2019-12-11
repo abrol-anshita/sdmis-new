@@ -28,7 +28,7 @@ $form = ActiveForm::begin([
                     $form->field($model, 'bank_account_holder_name', [
                         'options' => ['class' => 'form-group ' . $disableClassP1],
                         'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                    ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field'])
+                    ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-alphabet'])
                     ->label('<span class="is__form__label--title">Bank Account Holder Name</span>');
             ?>
         </div>
@@ -37,7 +37,7 @@ $form = ActiveForm::begin([
                     $form->field($model, 'bank_name', [
                         'options' => ['class' => 'form-group ' . $disableClassP1],
                         'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                    ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field'])
+                    ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-alphabet'])
                     ->label('<span class="is__form__label--title">Bank Name</span>');
             ?>
         </div>
@@ -68,7 +68,7 @@ $form = ActiveForm::begin([
             <div class="col-12">
                 <div class="is__button__container is__button__container--right">
                     <a id="state-reset" href="<?= yii\helpers\Url::toRoute(['registration/society-details']) ?>" class="button button--right-res-full button--small button--radius blue" name="button">Back</a>
-<?= Html::submitButton('Next', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'submitButton']) ?>
+                    <?= Html::submitButton('Next', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'submitButton']) ?>
                 </div>
             </div>
         </div>

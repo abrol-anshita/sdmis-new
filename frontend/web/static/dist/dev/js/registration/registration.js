@@ -207,6 +207,18 @@ RegistrationController.CreateUpdate = (function ($) {
         });
         $('#registrationform-previous_qualification').trigger('change');
         
+        $('#registrationform-x_board').on('change', function(){
+            var val = $(this).val();
+            if (val == 9901) {
+                $('#examMonth').removeClass('d-none');
+            } else {
+                $('#examMonth').addClass('d-none');
+                $('#registrationform-x_passing_month').val('');
+                $('#registrationform-x_passing_month').trigger('chosen:updated');
+            }
+        });
+        $('#registrationform-x_board').trigger('change');
+        
         var selfCertificate = $('#registrationform-is_self_certificate').val();
         selfCertificate == 1 ? $("#is_self_certificate").prop("checked", true) : $("#is_self_certificate").prop("checked", false);
         
@@ -2058,7 +2070,7 @@ RegistrationController.CreateUpdate = (function ($) {
     function updateReviewFormUrl() {
         $(".is__review-section__payment-mode input[name='paymentMethod']").click(function(){
             if($('input:radio[name=paymentMethod]:checked').val() == "CSC"){
-                $('#ReviewDetailForm').attr('action', '/payment/csc-connect');
+                $('#ReviewDetailForm').attr('action', '/payment/csc/connect');
                 $('.info-csc-wallet').removeClass('hide');
             }
             else {

@@ -169,7 +169,7 @@ use common\models\Student;
                                             <?php if (Yii::$app->student->isGuest): ?>
                                                 <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/exam']); ?>"> 
-                                                        Pay Exam Fee Oct-Nov 2019 (RW Cases & RC Jammu Only)
+                                                        Pay Exam Fee April-May 2020
                                                     </a> 
                                                 </li>
                                                 <li class="">

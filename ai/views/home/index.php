@@ -11,12 +11,52 @@ use yii\helpers\Url;
             <div class="streams__wrapper-banner"> 
                 <div class="banner--item">
                     <figure>
-                        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-1.jpg" class="img-fluid">
+                        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-12.jpg" class="img-fluid">
                     </figure>
                 </div>
                 <div class="banner--item">
                     <figure>
-                        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-2.jpg" class="img-fluid">
+                        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-3.jpg" class="img-fluid">
+                    </figure>
+                </div>
+                <div class="banner--item">
+                    <figure>
+                        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-4.jpg" class="img-fluid">
+                    </figure>
+                </div>
+                <div class="banner--item">
+                    <figure>
+                        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-5.jpg" class="img-fluid">
+                    </figure>
+                </div>
+                <div class="banner--item">
+                    <figure>
+                        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-6.jpeg" class="img-fluid">
+                    </figure>
+                </div>
+                <div class="banner--item">
+                    <figure>
+                        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-7.jpeg" class="img-fluid">
+                    </figure>
+                </div>
+                <div class="banner--item">
+                    <figure>
+                        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-8.jpeg" class="img-fluid">
+                    </figure>
+                </div>
+                <div class="banner--item">
+                    <figure>
+                        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-9.jpeg" class="img-fluid">
+                    </figure>
+                </div>
+                <div class="banner--item">
+                    <figure>
+                        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-10.jpg" class="img-fluid">
+                    </figure>
+                </div>
+                <div class="banner--item">
+                    <figure>
+                        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-11.jpg" class="img-fluid">
                     </figure>
                 </div>
             </div>

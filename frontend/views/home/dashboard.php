@@ -98,8 +98,8 @@ $this->title = 'Dashboard';
                                                                     </p>
                                                                     <p><strong>Phone No:</strong> <?= $studyCenterModel['phone_no'] ?> <?= $studyCenterModel['mobile_no'] ?></p>
                                                                     <p><strong>Email:</strong> <?= $studyCenterModel['email'] ?></p>
-                                                                    <?php if(!empty($trackingNo)): ?>
-                                                                        <p><strong>Study Material Tracking Id:</strong> <?= $trackingNo; ?></p>
+                                                                    <?php if(!empty($studentModel->tracking_no)): ?>
+                                                                        <p><strong>Study Material Tracking Id:</strong> <?= $studentModel->tracking_no; ?></p>
                                                                     <?php endif; ?>
                                                                 <?php endif; ?>
                                                             <?php endif; ?>
@@ -158,7 +158,7 @@ $this->title = 'Dashboard';
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul> 
-                                                <li><span class="pending--document"><?= !empty($blockDateModel) && !empty($blockDateModel['last_verification_date']) ? 'Last Date: '.date('d-m-Y', strtotime($blockDateModel['last_verification_date'].' -1 day')) : '';?></li>
+                                                <li><span class="pending--document"><?= !in_array(Yii::$app->student->identity->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE]) && !empty($blockDateModel) && !empty($blockDateModel['last_verification_date']) ? 'Last Date: '.date('d-m-Y', strtotime($blockDateModel['last_verification_date'].' -1 day')) : '';?></li>
                                                 <li><span class="pending--document"><?= \common\models\StudentDocument::getDocumentCount($studentModel->id);?></span>Documents Uploaded</li>
                                                 <li><span class="pending--document"><a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/registration/document-upload']) ?>"><span class="fa fa-eye"></span>View Documents</a></li>
                                             </ul>
@@ -202,16 +202,15 @@ $this->title = 'Dashboard';
                                                         <li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet_2019_overseas.pdf" target="_blank"><strong>Date Sheet (Overseas)<span class="new--highlighterV2">New</span></strong></a></li>
                                                     <?php endif;?>
                                                     <?php if(StudentExamSubject::hasPaymentAccess($studentModel->id) 
-                                                            && StudentExamSubject::checkExamSubjects($studentModel->id)): ?>
-                                                        <li><a href="<?php echo Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid])?>"><strong>Pay Public Exam Fee Oct. 2019 (RW Cases Only)<span class="new--highlighterV2">New</span></strong></a></li>
+                                                            && StudentExamSubject::checkExamSubjects($studentModel->id)):  ?>
+                                                        <li><a href="<?php echo Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid])?>"><strong>Pay Public Exam Fee April. 2020 <span class="new--highlighterV2">New</span></strong></a></li>
                                                     <?php endif; ?>
                                                         <?php // if(common\models\StudentRecheckSubject::checkResult($studentModel->enrollment_no)): ?>
                                                         <!--<li><a href="<?php // echo Url::toRoute(['/home/view-recheck-fee', 'guid' => $studentModel->guid])?>"><strong>Recheck/Revaluation<span class="new--highlighterV2">New</span></strong></a></li>-->
                                                     <?php // endif; ?>
-                                                    <?php // if(common\models\StudentRecheckSubject::checkResult($studentModel->enrollment_no) 
-//                                                            && Student::isTmaEligible($studentModel->id)): ?>
-                                                        <!--<li><a href="<?php //echo Url::toRoute(['/home/pay-tma-fee', 'guid' => $studentModel->guid])?>"><strong>Apply for TMA<span class="new--highlighterV2">New</span></strong></a></li>-->
-                                                    <?php // endif; ?>
+                                                    <?php if(common\models\StudentRecheckSubject::checkResult($studentModel->enrollment_no) && Student::isTmaEligible($studentModel->id)): ?>
+                                                        <li><a href="<?php echo Url::toRoute(['/home/pay-tma-fee', 'guid' => $studentModel->guid])?>"><strong>Apply for TMA<span class="new--highlighterV2">New</span></strong></a></li>
+                                                    <?php endif; ?>
                                                 </ul>
                                             </div>
                                         </div>
@@ -240,9 +239,10 @@ $this->title = 'Dashboard';
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-                                                <li><a class="counters__wrapper__main--tile__action--item" href="javascript:;">Public Exam Results</a></li> 
-                                                <li><a class="counters__wrapper__main--tile__action--item" href="javascript:;">On Demand Exam Results</a></li> 
-                                            </ul> 
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="https://results.nios.ac.in/" target="_blank">Public Exam Results</a></li> 
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="https://results.nios.ac.in/" target="_blank">On Demand Exam Results</a></li> 
+                                            </ul>
+                                            <a class="counters__wrapper__main--tile__action--item" href="https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx" target="_blank"><span class="fa fa-link"></span>Track Marksheet</a>
                                         </div>
                                     </div>
                                   <?php //print_r($studentModel);exit; ?>
@@ -327,36 +327,40 @@ $this->title = 'Dashboard';
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
                                                 <!--                                                <li>Dispatched</li> -->
-                                                <?php if(!empty($trackingNo)): ?>
-                                                    <li>Tracking Id- <?= $trackingNo; ?></li>
+                                                <?php if(!empty($studentModel->tracking_no)): ?>
+                                                    <li>Tracking Id- <?= $studentModel->tracking_no; ?></li>
                                                 <?php endif; ?>
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="https://www.nios.ac.in/online-course-material.aspx" target="_blank">Download Study Material</a></li>
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="https://nios.ac.in/student-information-section/question-paper-of-previous-year-examination-academic.aspx" target="_blank">Sample Question Papers</a></li>
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/price-listV2.pdf" target="_blank">Book Price List</a></li> 
                                             </ul>
-                                            <a class="counters__wrapper__main--tile__action--item" href="https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx" target="_blank"><span class="fa fa-link"></span>Track Here</a>
+                                            <?php if($studentModel->stream_code == Stream::STREAM_1CODE): ?>
+                                                <a class="counters__wrapper__main--tile__action--item" href="https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx" target="_blank"><span class="fa fa-link"></span>Track Here</a>
+                                            <?php endif; ?>
                                         </div>
                                     </div>
-                                    <div class="counters__wrapper__main--tile clr9">
-                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-leanpub"></span></div>
-                                        <div class="counters__wrapper__main--tile--title">
-                                            Tutor Mark Assignment
+                                    <?php if($studentModel->stream_code == Stream::STREAM_1CODE): ?>
+                                        <div class="counters__wrapper__main--tile clr9">
+                                            <div class="counters__wrapper__main--tile--icon"><span class="fa fa-leanpub"></span></div>
+                                            <div class="counters__wrapper__main--tile--title">
+                                                Tutor Mark Assignment
+                                            </div>
+                                            <div class="counters__wrapper__main--tile__action">
+                                                <ul>
+                                                    <li class="secondary_course"><a class="counters__wrapper__main--tile__action--item" href="javascript:;" data-toggle="modal" data-target="#tmaStatus"><span class="fa fa-book"></span>TMA Status</a></li> 
+                                                    <li class="secondary_course"><a class="counters__wrapper__main--tile__action--item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/tma/Tutor_Marked_Assignment_(TMA)_Secondary_Course_2018_19.pdf"><span class="fa fa-book"></span>TMA for Secondary Course</a></li> 
+                                                    <li class="sr_secondary_course"><a class="counters__wrapper__main--tile__action--item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/tma/Tutor_Marked_Assignment_(TMA)_SR_Secondary_2018_19.pdf"><span class="fa fa-book"></span>TMA for Sr. Secondary Course</a></li> 
+                                                </ul>
+                                            </div>
                                         </div>
-                                        <div class="counters__wrapper__main--tile__action">
-                                            <ul>
-                                                <li class="secondary_course"><a class="counters__wrapper__main--tile__action--item" href="javascript:;" data-toggle="modal" data-target="#tmaStatus"><span class="fa fa-book"></span>TMA Status</a></li> 
-                                                <li class="secondary_course"><a class="counters__wrapper__main--tile__action--item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/tma/Tutor_Marked_Assignment_(TMA)_Secondary_Course_2018_19.pdf"><span class="fa fa-book"></span>TMA for Secondary Course</a></li> 
-                                                <li class="sr_secondary_course"><a class="counters__wrapper__main--tile__action--item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/tma/Tutor_Marked_Assignment_(TMA)_SR_Secondary_2018_19.pdf"><span class="fa fa-book"></span>TMA for Sr. Secondary Course</a></li> 
-                                            </ul>
-                                        </div>
-                                    </div>
+                                    <?php endif; ?>
                                     <div class="counters__wrapper__main--tile swayam">  
                                         <div class="counters__wrapper__main--tile--title">
                                             Swayam
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-                                                <li><a class="counters__wrapper__main--tile__action--item" target="_blank" href="https://swayam.gov.in/">Free Online Education</a></li> 
+                                                <li><a class="counters__wrapper__main--tile__action--item" target="_blank" href="https://swayam.gov.in/NIOS">Free Online Education</a></li> 
                                             </ul> 
                                         </div>
                                         <div class="swyam--icon">
@@ -372,7 +376,17 @@ $this->title = 'Dashboard';
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="javascript:;">Link Digilocker</a></li> 
                                             </ul> 
                                         </div>
-                                    </div> 
+                                    </div>
+                                    <div class="counters__wrapper__main--tile swayam">  
+                                        <div class="counters__wrapper__main--tile--title">
+                                            E-Library/E-Resources
+                                        </div>
+                                        <div class="counters__wrapper__main--tile__action">
+                                            <ul>
+                                                <li><a class="counters__wrapper__main--tile__action--item" target="_blank" href="http://220.156.188.239:8080/jopacv11/html/SearchForm">Click Here</a></li> 
+                                            </ul> 
+                                        </div>
+                                    </div>
                                 </div>
                             </div> 
                         </div> 

@@ -4,8 +4,12 @@ use yii\helpers\Url;
 use yii\bootstrap\ActiveForm;
 use common\models\Student;
 
+$title = '';
 if ($type == Student::EXAM_REGISRTATION) {
-    $this->title = !empty($receipt) ? 'Download Fee Receipt' : 'Registration for Oct-Nov 2019 Examination (RW Cases & RC Jammu Only)';
+    if(!empty($activeExamBlock)){
+        $title = $activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? "April-May ". $activeExamBlock['academicYearCode'] : "Oct-Nov ". $activeExamBlock['academicYearCode'];
+    }
+    $this->title = !empty($receipt) ? 'Download Fee Receipt' : "Registration for {$title}  Examination";
 }
 
 if ($type == Student::PE_RECHECK_REGISRTATION) {
@@ -66,7 +70,7 @@ $form = ActiveForm::begin([
                                         <?php if ($type == Student::EXAM_REGISRTATION): ?>
                                             <div class="page__head m-0 mb-4"> 
                                                 <div class="page__head-detail">
-                                                    <span>The schedule for registration and payment of examination fee for Secondary and Senior Secondary examination to be conducted during October-November 2019 is as under:</span> 
+                                                    <span>The schedule for registration and payment of examination fee for Secondary and Senior Secondary examination to be conducted during <?= $title; ?> is as under:</span> 
                                                 </div> 
                                             </div> 
                                             <div class="data--table">
@@ -74,28 +78,48 @@ $form = ActiveForm::begin([
                                                     <tbody>  
                                                         <tr>
                                                             <td>(1)</td> 
-                                                            <td>For RW Cases</td> 
-                                                            <td><strong>13th August, 2019 to 20th August, 2019 (without late fee)</strong></td>  
+                                                            <td>For fresh and unsuccessful learners of previous examination </td> 
+                                                            <td>Without late fee </td> 
+                                                            <td><strong>21st Nov. 2019 to 25th Dec. 2019.</strong></td>  
                                                         </tr>
                                                         <tr>
                                                             <td>(2)</td> 
-                                                            <td>For fresh and unsuccessful learners of previous Examination</td> 
-                                                            <td><strong>21st May, 2019 to 26th June, 2019 (without late fee)</strong></td>  
+                                                            <td>For unsuccessful learners of Oct. 2019 examination</td> 
+                                                            <td>Without late fee</td> 
+                                                            <td><strong>13th Dec. 2019 to 25th Dec. 2019.</strong></td>  
                                                         </tr>
                                                         <tr>
                                                             <td>(3)</td> 
-                                                            <td>For learners who have been unsucessful in the preceding examination i.e April-May, 2019 Examination</td> 
-                                                            <td><strong>07th June, 2019 to 26th June, 2019 (without late fee).</strong></td>  
+                                                            <td>For all learners</td> 
+                                                            <td>With late fee Rs. 100/- per subject</td> 
+                                                            <td><strong>26th Dec. 2019 to 02nd Jan. 2020.</strong></td>  
                                                         </tr>
                                                         <tr>
                                                             <td>(4)</td> 
-                                                            <td>For all learners with late fee of Rs. 100/- per subject</td> 
-                                                            <td><strong>27th June, 2019 to 06th July, 2019 (with late fee).</strong></td>  
+                                                            <td>For all learners</td> 
+                                                            <td>With consolidate late fee Rs. 1500/-</td> 
+                                                            <td><strong>03rd Jan. 2020 to 10th Jan. 2020.</strong></td>  
+                                                        </tr> 
+                                                    </tbody>
+                                                </table>
+                                            </div> 
+                                            <div class="data--table">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>  
+                                                        <tr>
+                                                            <td>(1)</td> 
+                                                            <td>Examination Fee </td> 
+                                                            <td>Rs. 250/- per subject (Theory) </td> 
                                                         </tr>
                                                         <tr>
-                                                            <td>(5)</td> 
-                                                            <td>For all learners with consolidated late fee of Rs. 1500/- per learner</td> 
-                                                            <td><strong>07th July, 2019 to 31th July, 2019 (with consolidated late fee).</strong></td>  
+                                                            <td>(2)</td> 
+                                                            <td>Additional fee for Practicals in subjects having both theory and practicals</td> 
+                                                            <td>Rs. 120/- per subject</td>  
+                                                        </tr> 
+                                                        <tr>
+                                                            <td>(3)</td> 
+                                                            <td>Note: </td> 
+                                                            <td>Additional Rs. 50/- will be charged for each transaction</td>  
                                                         </tr> 
                                                     </tbody>
                                                 </table>

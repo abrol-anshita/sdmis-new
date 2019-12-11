@@ -13,6 +13,7 @@ use Yii;
  * @property int $exam_center_code
  * @property int $study_center_id
  * @property string $public_exam_center_code
+ * @property string $stream
  *
  * @property ExamCenter $examCenterCode
  * @property Regional $regionalCode
@@ -37,6 +38,7 @@ class UserConnection extends \yii\db\ActiveRecord
         return [
             [['user_id', 'regional_code', 'exam_center_code', 'study_center_id'], 'integer'],
             [['public_exam_center_code'], 'string', 'max' => 6],
+            [['stream'], 'string', 'max' => 20],
             [['exam_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => ExamCenter::className(), 'targetAttribute' => ['exam_center_code' => 'code']],
             [['regional_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::className(), 'targetAttribute' => ['regional_code' => 'code']],
             [['study_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_id' => 'id']],
@@ -56,6 +58,7 @@ class UserConnection extends \yii\db\ActiveRecord
             'exam_center_code' => Yii::t('app', 'Exam Center Code'),
             'study_center_id' => Yii::t('app', 'Study Center ID'),
             'public_exam_center_code' => Yii::t('app', 'Public Exam Center Code'),
+            'stream' => Yii::t('app', 'Stream'),
         ];
     }
 

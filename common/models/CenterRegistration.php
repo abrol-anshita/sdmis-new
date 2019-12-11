@@ -15,6 +15,8 @@ use common\models\base\CenterRegistration as BaseCenterRegistration;
  */
 class CenterRegistration extends BaseCenterRegistration implements IdentityInterface
 {
+    public $medium;
+    
     const PAY_STATUS_PAID = 1;
     const PAY_STATUS_UNPAID = 0;
     
@@ -71,6 +73,20 @@ class CenterRegistration extends BaseCenterRegistration implements IdentityInter
     }
     
     /**
+     * rule
+     * @return type
+     */
+    public function rules()
+    {
+        $baseRules = parent::rules();
+        $myRules = [
+            [['medium'], 'required'],
+        ];
+
+        return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
+    }
+
+    /**
      * after save
      * @param type $insert
      * @param type $changedAttributes
@@ -82,6 +98,16 @@ class CenterRegistration extends BaseCenterRegistration implements IdentityInter
             $this->generateApplicationNo();
         }
         
+        if (!empty($this->medium)) {
+            CenterRegistrationCourseTradeMedium::deleteAll(['AND', 'center_registration_id = :centerRegistrationId', ['IS', 'course_code', new \yii\db\Expression('null')], ['IS', 'trade_id', new \yii\db\Expression('null')]], [':centerRegistrationId' => $this->id]);
+            foreach ($this->medium as $value) {
+                $mediumModel = new CenterRegistrationCourseTradeMedium;
+                $mediumModel->center_registration_id = $this->id;
+                $mediumModel->medium_code = (int) $value;
+                $mediumModel->save();
+            }
+        }
+
         return parent::afterSave($insert, $changedAttributes);
     }
     
@@ -419,7 +445,7 @@ class CenterRegistration extends BaseCenterRegistration implements IdentityInter
             return 1;
         }
 
-        $result = self::checkUniqueAiCenter([
+        /*$result = self::checkUniqueAiCenter([
             'countryCode' => $centerData['country_code'],
             'stateCode' => $centerData['state_code'],
             'districtCode' => $centerData['district_code'],
@@ -427,13 +453,14 @@ class CenterRegistration extends BaseCenterRegistration implements IdentityInter
 
         if ($result === true) {
             return 3;
-        }
+        }*/
 
         $centerModel = new CenterRegistration();
         $centerModel->isNewRecord = TRUE;
         $centerModel->email = $centerData['email'];
         $centerModel->mobile_no = $centerData['mobile'];
         $centerModel->category = $centerData['category'];
+        $centerModel->medium = $centerData['medium'];
         $centerModel->special_category = $centerData['special_category'];
         $centerModel->school_level = $centerData['school_level'];
         $centerModel->gender = $centerData['gender'];
@@ -462,7 +489,6 @@ class CenterRegistration extends BaseCenterRegistration implements IdentityInter
         if ($centerModel->validate() && $centerModel->save()) {
             Yii::$app->email->sendAiRegistrationSuccessEmail($centerModel->id);
             Yii::$app->user->login($centerModel, 3600 * 60 * 60);
-            CenterRegistrationCourseTradeMedium::addMedium($centerModel->id, $centerData['medium']);
             CenterRegistrationActivity::saveApplicationStatus($centerModel->id, CenterRegistrationActivity::APPLICATION_STATUS_PENDING);
         }
 

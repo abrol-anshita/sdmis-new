@@ -4,6 +4,7 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use \yii\helpers\Url;
 use common\models\Student;
+use yii\bootstrap\ActiveForm;
 
 $studyCenterIsNodal = (isset($isNodal)) ? true : false;
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
@@ -30,6 +31,7 @@ if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Y
             if(\Yii::$app->user->hasAdminRole() ){
                 $actionDropdown .= "<option value='assignVerifier'>Assign Verifier</option>";
                 $actionDropdown .= "<option value='assignApprover'>Assign Approver</option>";
+                $actionDropdown .= "<option value='downloadAddress'>Download Address</option>";
             }
             $actionDropdown .= "</select>"
             . "</div>"
@@ -319,6 +321,17 @@ $this->registerJs('CommonStudentController.listing();');
                                     },
                                 ],
                                 [
+                                    'attribute' => 'tracking_no',
+                                    'label' => 'Book Tracking No',
+                                    'format' => 'raw',
+                                    'filter' => false,
+                                    'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMPDDRole()),
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        return !empty($model->tracking_no) ? $model->tracking_no : '';
+                                    },
+                                ],
+                                [
                                     'attribute' => 'admin_action',
                                     'filter' => false,
                                     'format' => 'raw',
@@ -408,7 +421,7 @@ $this->registerJs('CommonStudentController.listing();');
                 ?>
             </div>
         </section>
-    </div> 
+    </div>
 </div>
 
 <div id="exportModal" class="modal modal__wrapper fade">
@@ -446,3 +459,14 @@ $this->registerJs('CommonStudentController.listing();');
         </div>
     </div>
 </div>
+<?php
+    $form = ActiveForm::begin([
+        'id' => 'indexForm',
+        'action' => ['/student/download-address'],
+        'options' => [
+            'autocomplete' => 'off'
+        ],
+    ]);
+?>
+<?= Html::hiddenInput('studentIds', '', ['id' => 'selectedStudents'])?>
+<?php ActiveForm::end(); ?>

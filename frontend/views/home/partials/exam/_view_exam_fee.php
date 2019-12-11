@@ -3,8 +3,16 @@
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
+use common\models\Stream;
+use common\models\BlockDate;
 
 $this->title = 'Exam Fee Details';
+
+$title = '';
+$activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
+if(!empty($activeExamBlock)){
+    $title = $activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? "April-May ". $activeExamBlock['academicYearCode'] : "Oct-Nov ". $activeExamBlock['academicYearCode'];
+}
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -25,7 +33,7 @@ $form = ActiveForm::begin([
                         <div class="inner__wrapper static__inner">
                             <div class="row">
                                 <div class="col-12">
-                                    <div class="inner__wrapper__head text-center">Exam Fees Details for Oct-Nov 2019</div>
+                                    <div class="inner__wrapper__head text-center">Exam Fees Details for <?= $title;?> 2020</div>
                                     <div class="inner__wrapper__main">
                                         <div class="page__head m-0 mb-4"> 
                                             <div class="page__head-applied">
@@ -50,7 +58,17 @@ $form = ActiveForm::begin([
                                                     <tr>
                                                         <td><strong>Mother's Name</strong></td>  
                                                         <td><?= $studentModel->mother_name; ?></td>  
-                                                    </tr> 
+                                                    </tr>
+                                                    <tr>
+                                                        <td><strong>Xth Passing Year</strong></td>  
+                                                        <td><?= $studentModel->x_passing_year; ?></td>  
+                                                    </tr>
+                                                    <?php if(!empty($studentModel->x_passing_month)): ?>
+                                                        <tr>
+                                                            <td><strong>Xth Passing Month</strong></td>  
+                                                            <td><?= $studentModel->x_passing_month == \common\models\Block::STREAM_1BLOCK_1_CODE ? 'April' : 'October'; ?></td>  
+                                                        </tr>
+                                                    <?php endif;?>
                                                     <tr>
                                                         <td colspan="2" valign="middle" style="background: #efefef; line-height: 2.6;"><strong>The Subjects for which you have applied for Examination are. </strong><span><a id="edit-subject" class="button button--right-res-full button--small button--radius blue" name="button" href="<?= Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid]) ?>"><span class="fa fa-pencil mr-1"></span>Edit Subjects</a></span></td>   
                                                     </tr> 

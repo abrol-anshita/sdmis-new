@@ -1,6 +1,7 @@
 <?php
 use common\models\User;
 use common\models\Role;
+use common\models\search\StudentSearch;
 
 $this->registerJs('CommonStudentController.createUpdate();');
 $searchParams = Yii::$app->request->queryParams;
@@ -407,6 +408,16 @@ $form = yii\bootstrap\ActiveForm::begin([
                         ])
                         ->dropDownList(
                                 [1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Is Applied Eservice']
+                        )->label(FALSE);
+                ?>
+            </li>
+            <li data-index='36'>
+                <?=
+                        $form->field($model, 'result_status', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                                StudentSearch::getResultStatus(), ['class' => 'chzn-select', 'prompt' => 'Result Status']
                         )->label(FALSE);
                 ?>
             </li>

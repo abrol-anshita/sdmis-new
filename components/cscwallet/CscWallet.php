@@ -178,7 +178,7 @@ class CscWallet extends Component
 
     public function get_status($tid, $csc_txn)
     {
-        if (!isset($this->merchant_id)) {
+        if (!isset($this->merchantKey)) {
             throw new \components\exceptions\AppException("Merchant ID not set. Please call set_mid first.");
         }
         $data = [
@@ -186,6 +186,21 @@ class CscWallet extends Component
             'csc_txn' => $csc_txn
         ];
         $result = $this->_call_cscwallet_api('transaction/status', $data);
+
+        echo json_encode($result);
+        return 1;
+    }
+    
+    public function get_reverse($tid, $merchant_txn_datetime)
+    {
+        if (!isset($this->merchantKey)) {
+            throw new \components\exceptions\AppException("Merchant ID not set. Please call set_mid first.");
+        }
+        $data = [
+            'merchant_txn' => $tid,
+            'merchant_txn_datetime' => $merchant_txn_datetime
+        ];
+        $result = $this->_call_cscwallet_api('transaction/reverse', $data);
 
         echo json_encode($result);
         return 1;
@@ -232,19 +247,19 @@ class CscWallet extends Component
 
     public function recon_log($tid, $csc_txn, $cscuser_id, $product_id, $txn_amount, $merchant_date, $merchant_txn_status, $merchant_reciept)
     {
-        if (!isset($this->merchant_id)) {
+        if (!isset($this->merchantKey)) {
             throw new \components\exceptions\AppException("Merchant ID not set. Please call set_mid first.");
         }
         $data = [
             'merchant_txn' => $tid,
             'csc_txn' => $csc_txn,
-            'refund_reference' => $refund_reference,
-            'cscuser_id' => $cscuser_id,
+//            'refund_reference' => $refund_reference,
+            'csc_id' => $cscuser_id,
             'product_id' => $product_id,
             'txn_amount' => $txn_amount,
-            'merchant_date' => $merchant_date,
+            'merchant_txn_datetime' => $merchant_date,
             'merchant_txn_status' => $merchant_txn_status,
-            'merchant_reciept' => $merchant_reciept
+            'merchant_receipt_no' => $merchant_reciept
         ];
         $result = $this->_call_cscwallet_api('recon/log', $data);
 
@@ -254,18 +269,18 @@ class CscWallet extends Component
 
     private function _call_cscwallet_api($method, $data)
     {
-        $data['merchant_id'] = $this->merchant_id;
+        $data['merchant_id'] = $this->merchantKey;
         $message_text = '';
         foreach ($data as $p => $v) {
             $message_text .= $p . '=' . $v . '|';
         }
         $message_cipher = $this->cscObj->encrypt_message_for_wallet($message_text, FALSE);
         $json_data_array = array(
-            'merchant_id' => $this->merchant_id,
+            'merchant_id' => $this->merchantKey,
             'request_data' => $message_cipher
         );
         $json_data = json_encode($json_data_array);
-        $url = 'http://bridgeapi.csccloud.in/v1/' . trim($method, '/') . '/format/json';
+        $url = 'https://bridge.csccloud.in/v2/' . trim($method, '/');
         //$url = 'http://bridgeapi.csccloud.in/v1/' . trim($method, '/') . '/format/serialized';
         //echo print_r($this->_do_curl_req($url, $json_data, false));
         return $this->_do_curl_req($url, $json_data, false);
@@ -275,11 +290,13 @@ class CscWallet extends Component
     {
         if (!$headers)
             $headers = array('Content-Type: application/json');
-
-        if (isset($this->junk))
+        
+        if (isset($this->junk)){
             $url = $this->junk;
+        }
+        
         $curl = curl_init();
-
+        
         curl_setopt_array($curl, [
             CURLOPT_RETURNTRANSFER => 1,
             CURLOPT_URL => $url,
@@ -307,24 +324,24 @@ class CscWallet extends Component
 
     private function _parse_api_resp_to_array($serv_resp)
     {
-        if (!$serv_resp)
-            return null;
-        $vals = (array) json_decode($serv_resp);
-        $ret = array();
-        if (TRUE || count($vals) > 0) {
-            foreach ($vals as $k => $v) {
-                if ($k) {
-                    if ($k == "response_data") {
-                        if (trim($v)) {
-                            $_POST['bridgeResponseMessage'] = $v;
-                            $v = $this->get_bridge_message();
-                        }
-                    }
-                    $ret[trim($k)] = trim($v);
-                }
+        $xml_response = simplexml_load_string($serv_resp);
+        if($xml_response->response_data == "NA"){
+            return $xml_response;
+        }
+        $p = $this->decrypt($xml_response->response_data);
+        $p = explode('|', $p);
+        $fine_params = [];
+        foreach ($p as $param) {
+            if(empty($param)){
+                continue;
+            }
+            
+            $param = explode('=', $param);
+            if (isset($param[0])) {
+                $fine_params[$param[0]] = $param[1];
             }
         }
-        return $ret;
+        return $fine_params;
     }
 
     private function _parse_serialized_api_resp_to_array($serv_resp)

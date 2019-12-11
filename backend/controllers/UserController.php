@@ -60,12 +60,13 @@ class UserController extends AdminController
 
         // Bind User Role Also
         $params = [
-            'selectCols' => ['regional_code', 'exam_center_code', 'public_exam_center_code', 'study_center_id'],
+            'selectCols' => ['regional_code', 'exam_center_code', 'public_exam_center_code', 'study_center_id', 'stream'],
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ];
         $userConnectionModel = \common\models\UserConnection::findByUserId($userModel->id, $params);
         if($userConnectionModel !== NULL) {
             $model->attributes = $userConnectionModel->attributes;
+            $model->stream = explode(',', $userConnectionModel->stream);
         }
         $model->attributes = $userModel->attributes;
 
@@ -211,5 +212,15 @@ class UserController extends AdminController
         return $this->render('partials/_ai_password_reset_form', [
             'model' => $model
         ]);
+    }
+    
+    public function actionAutoLogin($guid)
+    {
+        $user = $this->findByModel($guid);
+        if(empty($user)){
+            throw new \components\exceptions\AppException("Sorry, You are trying to access user doesn't exists or deleted.");
+        }
+        Yii::$app->user->login($user, 3600 * 24 * 30);
+        return $this->redirect(\Yii::$app->homeUrl);
     }
 }

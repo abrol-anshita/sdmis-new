@@ -50,9 +50,11 @@ $form = ActiveForm::begin([
                         <label>Document Type</label>
                         <select class="chzn-search chznSearchSingle document-type">
                             <option value=""> Select Document Type </option>
-                            <?php foreach (\common\models\CenterRegistrationDocument::getTypeDropdown() as $id => $name): ?>
-                                <option value="<?= $id ?>"> <?= $name ?> </option>
-                            <?php endforeach; ?>
+                            <?php 
+                            $i = 1;
+                            foreach (\common\models\CenterRegistrationDocument::getTypeDropdown() as $id => $name): ?>
+                                <option value="<?= $id ?>"> <?= $i . '. '. $name ?> </option>
+                            <?php $i++; endforeach; ?>
                         </select>
                     </div>
                 </div>
@@ -60,7 +62,7 @@ $form = ActiveForm::begin([
                     <div class="form-group field-registrationform- required">
                         <label>&nbsp;&nbsp;</label>
                         <div class="custom-upload">
-                            <input type="text" class="form-control is__form__field inputUploadDoc" placeholder="Upload your file" name="Upload your file"><label>
+                            <input type="text" class="form-control is__form__field inputUploadDoc" placeholder="Upload your file (type: jpg,pdf)" name="Upload your file"><label>
                                 <span class="custom-upload--button" data-cls="regDynamicDocs">
                                     <i class="fa fa-upload"></i> Browse…<input type="hidden" name="file" value="">
                                     <input type="file"  class="d-none upload docFileUpload" accept="image/x-png,image/jpeg" name="file" >
@@ -85,7 +87,7 @@ $form = ActiveForm::begin([
                             <?php if (!empty($documents)): ?>
                                 <?php foreach ($documents as $uploadedDocument): ?>
                                     <tr>
-                                        <td><?= \common\models\CenterRegistrationDocument::getTypeName($uploadedDocument['type']) ?></td>
+                                        <td><?= \common\models\CenterRegistrationDocument::getDropdownTypeName($uploadedDocument['type']) ?></td>
                                         <td><a href="<?= $uploadedDocument['cdnPath'] ?>" target="_blank"><img height="50" width="50" class="img-doc" src="<?= $uploadedDocument['cdnPath'] ?>"/></a></td>
                                         <td><a href="javascript:;" class="deleteDocs" data-id="<?= $uploadedDocument['id'] ?>" style="color:red;" title="Remove Document"><i class="fa fa-close"></i></a></td>
                                     </tr> 

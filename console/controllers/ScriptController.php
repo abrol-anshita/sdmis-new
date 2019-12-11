@@ -377,22 +377,85 @@ class ScriptController extends \yii\console\Controller
         echo $count . ' Transactions Processed';
     }
     
-    public function actionTestCache()
+    public function actionTest()
     {
-        $verifierId = \common\models\User::getVerifier();
-        pr($verifierId);
-        \common\models\StudentEservice::processAfterEServicePayment([
-            'studentFeeId' => 3114033,
-            'studentId' => 1107572
-        ]);
-        die('here');
-        $academicYears = \common\models\AcademicYear::getAcademicYearDropdown([
-            'disallowStatus' => true,
-            'forceCache' => true,
-            'cacheTime' => \common\models\caching\ModelCache::CACHE_FOR_1HR
-        ]);
+//        try{
+//            $transaction = Yii::$app->db->beginTransaction();
+//                \common\models\StudentEservice::processAfterEServicePayment([
+//                    'studentFeeId' => 1628862,
+//                    'studentId' => 498176
+//                ]);
+//            \common\models\Student::processAfterRegistrationPayment([
+//                    'studentId' => 1543403, 
+//                    'studentFeeId' => 3329415
+//            ]);
+//            $transaction->commit();
+//        } catch (\Exception $ex) {
+//            $transaction->rollBack();
+//            throw new \components\exceptions\AppException($ex->getMessage());
+//        }
+//        die;
+//        $verifier = \common\models\User::getVerifier(1);
+//        pr($verifier);
+//        try {
+//            $transaction = Yii::$app->db->beginTransaction();
+//            Transaction::processAfterTransaction(62103, 2525343);
+//        }catch (\Exception $ex) {
+//            $transaction->rollBack();
+//            throw new \components\exceptions\AppException($ex->getMessage());
+//        }
+//        \common\models\StudentEservice::processAfterEServicePayment([
+//                            'studentFeeId' => 1628862,
+//                            'studentId' => 498176
+//                        ]);
+//        die('single case ended');
         
-        print"<pre>";var_dump($academicYears);die;
+        $data = \common\models\StudentFee::find()
+                ->select(['student_fee.id', 'student_fee.student_id', 'student_fee.other_details'])
+                ->leftJoin('student_eservice', 'student_fee.student_id = student_eservice.student_id AND student_fee.id = student_eservice.student_fees_id')
+                ->where(['student_fee.`module`' => 'E_SERVICES', 'student_fee.`status`' => 1])
+                ->andWhere('student_eservice.student_id IS NULL')
+                ->andWhere('student_eservice.student_fees_id IS NULL')
+                ->andWhere(['like', 'student_fee.`other_details`', '"eservice_id":26'])
+                ->asArray()
+                ->all();
+        $i = 0;
+//        pr(count($data));
+        try {
+            $transaction = Yii::$app->db->beginTransaction();
+            if(!empty($data)){
+                foreach ($data as $key => $value) {
+                    if(!empty($value['other_details'])){
+                        echo $value['id'].' ---'.$value['student_id']."\n";
+                        \common\models\StudentEservice::processAfterEServicePayment([
+                            'studentFeeId' => $value['id'],
+                            'studentId' => $value['student_id']
+                        ]);
+                        $i++;
+                    }
+                }
+                $transaction->commit();
+            }
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+        
+        echo $i.' Records updated !!';
+        
+//        $academicYears = \common\models\AcademicYear::getAcademicYearDropdown([
+//            'disallowStatus' => true,
+//            'forceCache' => true,
+//            'cacheTime' => \common\models\caching\ModelCache::CACHE_FOR_1HR
+//        ]);
+//        
+//        print"<pre>";var_dump($academicYears);die;
+//
+//        $cscObj =  new \components\cscwallet\CscWallet(['paymentMethod' => \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET]);
+//        $result = $cscObj->get_status('5672e6bc9d60f2f9ead3', '9287153321722112');
+//        pr($result);
+
     }
 
 }

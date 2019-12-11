@@ -959,6 +959,31 @@ var CommonStudentController = (function ($) {
                 }
             });
         },
+        downloadAddress: function(students){
+            var  message = 'Please click on Submit to download correspondance address.';
+                
+            bootbox.confirm({
+                title: "Download Address",
+                message: message,
+                className: "modal__wrapper",
+                buttons: {
+                    confirm: {
+                        label: 'Submit',
+                        className: 'button blue small'
+                    },
+                    cancel: {
+                        label: 'Cancel',
+                        className: 'button grey small'
+                    }
+                },
+                callback: function (result) {
+                    if (result == true) {
+                        $('#selectedStudents').val(students);
+                        $('#indexForm').submit();
+                    }
+                }
+            });
+        },
         buldIdCard: function (students) {
             bootbox.confirm({
                 title: "Confirm",
@@ -1374,6 +1399,9 @@ CommonStudentController.Listing = (function ($) {
             }
             else if (selected === 'assignApprover') {
                 CommonStudentController.getUser(students, selected);
+            }
+            else if (selected === 'downloadAddress') {
+                CommonStudentController.downloadAddress(students, selected);
             }
             
         });

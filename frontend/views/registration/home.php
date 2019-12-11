@@ -62,13 +62,13 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                 <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_3CODE, 'block_code' => $odeblockCode]) ?>">On-Demand ( Dec 2019 to March 2020)</a>
                             </div>
                             <div class="quick__links-items item--main">
-                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet_2019_india.pdf" target="_blank">Oct-Nov Exam Date Sheet India  </a>
+                                <a href="<?= Url::toRoute(['/registration/exam']); ?>" target="_blank">Pay Exam Fee April-May 2020</a>
                             </div>
                             <div class="quick__links-items item--main">
-                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet_2019_overseas.pdf" target="_blank">Oct-Nov Exam Date Sheet Overseas</a>
+                                <a href="<?= Url::toRoute(['/registration/tma']); ?>" target="_blank">TMA Late Fee Submission</a>
                             </div>
                             <div class="quick__links-items item--main">
-                                <a href="<?= Url::toRoute(['search/hall-ticket']); ?>" target="_blank">Theory & Practical Hall Ticket Sept/Oct 2019</a>
+                                <a href="https://www.mygov.in/task/pariksha-pe-charcha-2020" target="_blank">Pariksha Pe Charcha 2.0</a>
                             </div>
                         </div>
                     <?php endif; ?>
@@ -86,6 +86,21 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                 <!-- Main Menu end -->
 
                 <div class="streams__wrapper-banner">
+                    <div class="banner--item">
+                        <figure>
+                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-swayam.jpg" class="img-fluid">
+                        </figure>
+                    </div>
+                    <div class="banner--item">
+                        <figure>
+                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/pariksha-banner2020.jpg" class="img-fluid">
+                        </figure>
+                    </div>
+                    <div class="banner--item">
+                        <figure>
+                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/ExamFee_April2020.jpg" class="img-fluid">
+                        </figure>
+                    </div>
                     <div class="banner--item">
                         <figure>
                             <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/swach-bharat.jpg" class="img-fluid">
@@ -1701,7 +1716,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
         <a href="https://results.nios.ac.in/" target="_blank" class="letter">Results</a>
     </div>
     <div class="nd1 nds" data-toggle="tooltip" data-placement="top" data-original-title="Admission Status">
-        <a href="/registration/check-admission-status" class="letter">Status</a>
+        <a href="/registration/check-admission-status" class="letter">Adm. Status</a>
     </div>
     <div id="floating-button">
         <p class="plus">Menu</p>

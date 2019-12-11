@@ -373,10 +373,10 @@ class HomeController extends AppController
         }
 
         $studentId = $studentModel->id;
-        $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
-        if (empty($result['data']) && empty($studentModel->test_enrollment_no)) {
-            throw new \components\exceptions\AppException("No Public Exam Result with RW Case found with enrollment no {$studentModel->enrollment_no}!!");
-        }
+//        $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
+//        if (empty($result['data']) && empty($studentModel->test_enrollment_no)) {
+//            throw new \components\exceptions\AppException("No Public Exam Result with RW Case found with enrollment no {$studentModel->enrollment_no}!!");
+//        }
         if (!StudentExamSubject::hasPaymentAccess($studentId)) {
             throw new \components\exceptions\AppException('Oops!! You are not authorised to perform this action');
         }
@@ -423,10 +423,10 @@ class HomeController extends AppController
 
         $studentId = $studentModel->id;
         
-        $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
-        if (empty($result['data']) && empty($studentModel->test_enrollment_no)) {
-            throw new \components\exceptions\AppException("No Public Exam Result with RW Case found with enrollment no {$studentModel->enrollment_no}!!");
-        }
+//        $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
+//        if (empty($result['data']) && empty($studentModel->test_enrollment_no)) {
+//            throw new \components\exceptions\AppException("No Public Exam Result with RW Case found with enrollment no {$studentModel->enrollment_no}!!");
+//        }
         
         if (!StudentExamSubject::hasPaymentAccess($studentId)) {
             throw new \components\exceptions\AppException('Oops!! You are not authorised to perform this action');
@@ -479,8 +479,21 @@ class HomeController extends AppController
                 throw new \components\exceptions\AppException('Please select atleast one subject.');
             }
             $totalSelectedSubject = count($selectedSubjects);
-            if ($studentModel->x_passing_year == \common\models\AcademicYear::ACADEMIC_YEAR_2018 && $totalSelectedSubject > StudentSubject::MAX_EXAM_SUBJECT_2018) {
-                throw new \components\exceptions\AppException('You can select ' . StudentSubject::MAX_EXAM_SUBJECT_2018 . ' subjects only.');
+            if(!empty($examSubjects)){
+                $totalSelectedSubject += count($examSubjects);
+            }
+            
+            if($studentModel->course_code == \common\models\Course::SENIOR_SECONDARY){
+                $year = $activeExamBlock['academicYearCode'] - $studentModel->x_passing_year;
+                if ($year < Student::YEAR_GAP && $totalSelectedSubject > StudentSubject::MAX_EXAM_SUBJECT_2018) {
+                    throw new \components\exceptions\AppException('You can select ' . StudentSubject::MAX_EXAM_SUBJECT_2018 . ' subjects only.');
+                }
+                if (!empty($studentModel->x_passing_month) 
+                        && $year == Student::YEAR_GAP 
+                        && $studentModel->x_passing_month > $activeExamBlock['blockCode'] 
+                        && $totalSelectedSubject > StudentSubject::MAX_EXAM_SUBJECT_2018) {
+                    throw new \components\exceptions\AppException('You can select ' . StudentSubject::MAX_EXAM_SUBJECT_2018 . ' subjects only.');
+                } 
             }
             $selectedCourseGroups = [];
             $examSubjectGroups = StudentExamSubject::getExamSubjectGroups();
@@ -891,7 +904,7 @@ class HomeController extends AppController
         if (!Student::isTmaEligible($studentId)) {
             throw new \components\exceptions\AppException("You are not allowed to pay TMA fee.");
         }
-        $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
+        $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no, false, false);
         if (empty($result['data'])) {
             throw new \components\exceptions\AppException("No public exam result found with enrollment no {$studentModel->enrollment_no}!!");
         }

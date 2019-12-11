@@ -620,6 +620,15 @@ $form = ActiveForm::begin([
                                                             ->label('<span class="is__form__label--title">Board</span>');
                                                     ?>
                                                 </div>
+                                                <div id="examMonth" class="col-12 col-md-6 d-none">
+                                                    <?=
+                                                            $form->field($model, 'x_passing_month', [
+                                                                'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                                'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                            ->dropDownList(RegistrationForm::getExamMonth(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Month'])
+                                                            ->label('<span class="is__form__label--title">Month of Passing</span>');
+                                                    ?>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>

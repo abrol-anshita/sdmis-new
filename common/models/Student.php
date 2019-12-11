@@ -56,7 +56,7 @@ class Student extends BaseStudent implements IdentityInterface
     const RECHECK_REGISRTATION = 2;
     const TMA_REGISRTATION = 3;
     const PE_RECHECK_REGISRTATION = 4;
-    const TMA_END_DATE = '2019-07-15';
+    const TMA_END_DATE = '2019-12-31';
     const SPECIAL_CATEGORY_GENERAL = 0;
     const SPECIAL_CATEGORY_JAIL = 1;
     const SPECIAL_CATEGORY_NEPIA = 2;
@@ -73,10 +73,13 @@ class Student extends BaseStudent implements IdentityInterface
     const TOC_FEE_DUE = 1;
     const APRIL_EXAM_END_DATE = '03-31';
     const OCTOBER_EXAM_END_DATE = '09-30';
+    const APRIL_EXAM_START_DATE = '04-01';
+    const OCTOBER_EXAM_START_DATE = '10-01';
     const RESULT_DECLARED = 1;
     const RESULT_NOT_DECLARED = 2;
     const CHANGE_EXAM_CENTER_START_DATE = '2019-09-18';
     const CHANGE_EXAM_CENTER_END_DATE = '2019-09-24';
+    const YEAR_GAP = 2;
     
     public $jobError;
 
@@ -350,6 +353,14 @@ class Student extends BaseStudent implements IdentityInterface
 
             if (isset($params['StudentFeeStatus'])) {
                 $modelAQ->andWhere('student_fee.status =:studentFeeStatus', [':studentFeeStatus' => $params['StudentFeeStatus']]);
+            }
+            
+            if (isset($params['studentFeeAcademicYear'])) {
+                $modelAQ->andWhere('student_fee.academic_year_code =:studentFeeAcademicYear', [':studentFeeAcademicYear' => $params['studentFeeAcademicYear']]);
+            }
+            
+            if (isset($params['studentFeeAccountSubHead'])) {
+                $modelAQ->andWhere('student_fee.account_sub_head =:studentFeeAccountSubHead', [':studentFeeAccountSubHead' => $params['studentFeeAccountSubHead']]);
             }
         }
         
@@ -1334,18 +1345,18 @@ class Student extends BaseStudent implements IdentityInterface
             'selectCols' => [new \yii\db\Expression("regional.code, CONCAT(regional.code,'-',regional.name) AS regional, COUNT(DISTINCT CASE WHEN existing_learner = " . self::IS_EXISTING_LEARNER_YES . " THEN student.`id` END) AS old_student, COUNT(DISTINCT CASE WHEN existing_learner = " . self::IS_EXISTING_LEARNER_NO . " THEN student.`id` END) AS new_student, COUNT(DISTINCT student.`id`) AS total, SUM(student_fee.total_fee) AS total_fee")],
             'joinRegional' => 'innerJoin',
             'joinStudentFee' => 'innerJoin',
-            'groupBy' => 'regional_code',
+            'groupBy' => ["regional.code", "CONCAT(regional.code,'-',regional.name)"],
             'resultCount' => caching\ModelCache::RETURN_ALL,
             'forceCache' => true,
             'cacheTime' => \common\components\caching\base\Cache::CACHE_FOR_1HR 
         ];
 
-        if (isset($params['type']) && $params['type'] == 'archieve') {
+        /*if (isset($params['type']) && $params['type'] == 'archieve') {
             $queryParams['joinStudentExamSubjectArchieve'] = 'innerJoin';
         }
         else {
             $queryParams['joinStudentExamSubject'] = 'innerJoin';
-        }
+        }*/
         
         if(isset($params['regionalCode'])){
             $queryParams['selectCols'] = [new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name) AS studyCenterName, COUNT(DISTINCT CASE WHEN existing_learner = " . self::IS_EXISTING_LEARNER_YES . " THEN student.`id` END) AS old_student, COUNT(DISTINCT CASE WHEN existing_learner = " . self::IS_EXISTING_LEARNER_NO . " THEN student.`id` END) AS new_student, COUNT(DISTINCT student.`id`) AS total, SUM(student_fee.total_fee) AS total_fee")];
@@ -1815,17 +1826,27 @@ class Student extends BaseStudent implements IdentityInterface
         ]);
 
         $studentModel->pay_status = Student::PAY_STATUS_PAID;
-        if (!$studentModel->save(TRUE, ['pay_status'])) {
+        $studentModel->verified_by = User::getVerifier($studentModel->stream_code);
+        if (!$studentModel->save(TRUE, ['pay_status', 'verified_by'])) {
             return FALSE;
         }
-
+        
         $studentFeesModel = StudentFee::findById($params['studentFeeId'], [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
 
         if (!empty($studentFeesModel)) {
             $studentFeesModel->status = StudentFee::STATUS_PAID;
-            $studentFeesModel->save(TRUE, ['status']);
+            if(in_array($studentModel->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])){
+                $studentExamOnDemandModel = StudentExamOndemand::findByStudentId($params['studentId'], [
+                            'resultCount' => caching\ModelCache::RETURN_ALL,
+                ]);
+                
+                if(!empty($studentExamOnDemandModel)){
+                    $studentFeesModel->other_details = \yii\helpers\Json::encode($studentExamOnDemandModel);
+                }
+            }
+            $studentFeesModel->save(TRUE, ['status', 'other_details']);
         }
 
         if ($studentModel->stream_code < Stream::STREAM_3CODE) {
@@ -2095,7 +2116,6 @@ class Student extends BaseStudent implements IdentityInterface
         $studentModel->pay_status = $studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES ? self::PAY_STATUS_PAID : self::PAY_STATUS_UNPAID;
         $studentModel->application_status = $studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES ? self::APPLICATION_STATUS_APPROVED : self::APPLICATION_STATUS_PENDING;
         $studentModel->master_name = \components\Helper::convertParamsToString($nameParams);
-        $studentModel->verified_by = User::getVerifier();
         if ($studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES) {
             $existingStudent = ExistingStudent::findByEnrollmentNo($studentModel->enrollment_no);
             if (!empty($existingStudent)) {
@@ -2786,6 +2806,8 @@ class Student extends BaseStudent implements IdentityInterface
             if(empty($activeExamBlock)){
                 return false;
             }
+            $yearfrom = substr($blockDateModel['exam_valid_from'], 0, 4);
+            $dateMonthfrom = substr($blockDateModel['exam_valid_from'], -5);
             $yearUpto = substr($blockDateModel['exam_valid_upto'], 0, 4);
             $dateMonthUpto = substr($blockDateModel['exam_valid_upto'], -5);
             if($activeExamBlock['academicYearCode'] == $yearUpto){
@@ -2796,6 +2818,16 @@ class Student extends BaseStudent implements IdentityInterface
                 if($activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_2_CODE 
                         && $dateMonthUpto == self::OCTOBER_EXAM_END_DATE){
                     return false;
+                }
+            }
+            if($activeExamBlock['academicYearCode'] == $yearfrom){
+                if($activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE 
+                        && $dateMonthfrom == self::APRIL_EXAM_START_DATE){
+                    return true;
+                }
+                if($activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_2_CODE 
+                        && $dateMonthfrom == self::OCTOBER_EXAM_START_DATE){
+                    return true;
                 }
             }
         }

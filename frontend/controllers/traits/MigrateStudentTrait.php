@@ -141,9 +141,9 @@ trait MigrateStudentTrait
         $studentModel->application_for = $studentExistingData->application_for;
         $studentModel->is_toc = Student::IS_TOC_NO;
         $studentModel->previous_board = \common\models\Board::NIOS_BOARD_CODE;
-        $studentModel->previous_year_of_passing = (string)$studentExistingData->academic_year_code;
+        $studentModel->previous_year_of_passing = NULL; //(string)$studentExistingData->academic_year_code;
         $studentModel->previous_roll_number = $studentExistingData->enrollment_no;
-        $studentModel->x_passing_year = (string)$studentExistingData->academic_year_code;
+        $studentModel->x_passing_year = NULL; //(string)$studentExistingData->academic_year_code;
         $studentModel->x_roll_number = $studentExistingData->enrollment_no;
         $studentModel->x_board = \common\models\Board::NIOS_BOARD_CODE;
         $studentModel->is_enrolled_in_science = $studentExistingData->is_enrolled_in_science;

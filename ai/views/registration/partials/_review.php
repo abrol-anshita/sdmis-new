@@ -94,12 +94,12 @@ $form = ActiveForm::begin([
         </div>
         <div class="col-12 col-md-4">
             <?=
-                    $form->field($model, 'medium', [
-                        'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                        'options' => ['class' => 'form-group ' . $disableClassP1],
-                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                    ->dropDownList(\common\models\Medium::getStudyMediumDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Medium'])
-                    ->label('<span class="is__form__label--title">Study Medium</span>');
+                $form->field($model, 'medium', [
+                    'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                    'options' => ['class' => 'form-group ' . $disableClassP1],
+                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                ->dropDownList(\common\models\Medium::getStudyMediumDropdown(), ['class' => 'chzn-multi chznSearchSingle', 'multiple' => 'multiple'])
+                ->label('<span class="is__form__label--title">Study Medium</span>');
             ?>
         </div>
         <div class="col-12 col-md-4">
@@ -149,7 +149,7 @@ $form = ActiveForm::begin([
                             $form->field($model, 'name', [
                                 'options' => ['class' => 'form-group ' . $disableClassP1],
                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                            ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field'])
+                            ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-alphabet'])
                             ->label('<span class="is__form__label--title">Name of the School</span>');
                     ?>
                 </div>
@@ -158,7 +158,7 @@ $form = ActiveForm::begin([
                             $form->field($model, 'principal_name', [
                                 'options' => ['class' => 'form-group ' . $disableClassP1],
                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                            ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field'])
+                            ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-alphabet'])
                             ->label('<span class="is__form__label--title">Name of the Principal (as coordinator)</span>');
                     ?>
                 </div>
@@ -167,7 +167,7 @@ $form = ActiveForm::begin([
                             $form->field($model, 'viceprincipal_name', [
                                 'options' => ['class' => 'form-group ' . $disableClassP1],
                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                            ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field'])
+                            ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-alphabet'])
                             ->label('<span class="is__form__label--title">Name of the Vice Principal (as coordinator)</span>
                                             <span class="is__form__label--info" data-toggle="tooltip" title="In case the Principal is not available"><i class="fa fa-question-circle-o"></i></span>');
                     ?>
@@ -177,7 +177,7 @@ $form = ActiveForm::begin([
                             $form->field($model, 'coordinator_name', [
                                 'options' => ['class' => 'form-group ' . $disableClassP1],
                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                            ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field'])
+                            ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-alphabet'])
                             ->label('<span class="is__form__label--title">Name of the Second signatory (Vice Principal/PGT)</span>');
                     ?>
                 </div>
@@ -524,7 +524,7 @@ $form = ActiveForm::begin([
                         $form->field($model, 'management_name', [
                             'options' => ['class' => 'form-group ' . $disableClassP1],
                             'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                        ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field'])
+                        ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-alphabet'])
                         ->label('<span class="is__form__label--title">Name of Trust/Society</span>');
                 ?>
             </div>
@@ -654,7 +654,7 @@ $form = ActiveForm::begin([
                         $form->field($model, 'bank_account_holder_name', [
                             'options' => ['class' => 'form-group ' . $disableClassP1],
                             'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                        ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field'])
+                        ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-alphabet'])
                         ->label('<span class="is__form__label--title">Bank Account Holder Name</span>');
                 ?>
             </div>
@@ -663,7 +663,7 @@ $form = ActiveForm::begin([
                         $form->field($model, 'bank_name', [
                             'options' => ['class' => 'form-group ' . $disableClassP1],
                             'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                        ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field'])
+                        ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-alphabet'])
                         ->label('<span class="is__form__label--title">Bank Name</span>');
                 ?>
             </div>
@@ -715,7 +715,7 @@ $form = ActiveForm::begin([
                     <div class="form-group field-registrationform- required">
                         <label>&nbsp;&nbsp;</label>
                         <div class="custom-upload">
-                            <input type="text" class="form-control is__form__field inputUploadDoc" placeholder="Upload your file" name="Upload your file"><label>
+                            <input type="text" class="form-control is__form__field inputUploadDoc" placeholder="Upload your file (type: jpg,pdf)" name="Upload your file"><label>
                                 <span class="custom-upload--button" data-cls="regDynamicDocs">
                                     <i class="fa fa-upload"></i> Browse…<input type="hidden" name="file" value="">
                                     <input type="file"  class="d-none upload docFileUpload" accept="image/x-png,image/jpeg" name="file" >
@@ -742,7 +742,7 @@ $form = ActiveForm::begin([
                             <?php if (!empty($documents)): ?>
                                 <?php foreach ($documents as $uploadedDocument): ?>
                                     <tr>
-                                        <td><?= \common\models\CenterRegistrationDocument::getTypeName($uploadedDocument['type']) ?></td>
+                                        <td><?= \common\models\CenterRegistrationDocument::getDropdownTypeName($uploadedDocument['type']) ?></td>
                                         <td><a href="<?= $uploadedDocument['cdnPath'] ?>" target="_blank"><img height="50" width="50" class="img-doc" src="<?= $uploadedDocument['cdnPath'] ?>"/></a></td>
                                         <td><a href="javascript:;" class="deleteDocs" data-id="<?= $uploadedDocument['id'] ?>" style="color:red;" title="Remove Document"><i class="fa fa-close"></i></a></td>
                                     </tr> 
@@ -777,6 +777,7 @@ $form = ActiveForm::begin([
                 <div class="is__button__container is__button__container--right">
                     <button type="button" id="state-reset" class="button button--right-res-full button--small button--radius blue" name="button">Reset</button>
                     <?php if (empty($disableClassP1) && $model->form_step == \ai\models\form\RegistrationForm::FORM_STEP_6): ?>
+                        <?= Html::submitButton('Update', ['class' => 'button button--right-res-full button--small button--radius blue']) ?>
                         <a href="<?= yii\helpers\Url::toRoute(['registration/payment']) ?>" class="button button--right-res-full button--small button--radius blue">Payment</a>
                     <?php elseif (empty($disableClassP1) && !empty($disableClass)): ?>
                         <?= Html::submitButton('Submit', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'submitButton']) ?>
