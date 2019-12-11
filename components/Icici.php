@@ -16,18 +16,18 @@ namespace components;
 class Icici extends \yii\base\Component
 {
 
-    public $merchantKey = '100011';
-    public $aesKey = '1234567891234567';
+    public $merchantKey = '242198';
+    public $aesKey = '2415800721901001';
     public $submerchantKey = '1234';
     public $returnUrl;
-    public $environment = 'DEV'; //PROD
+    public $environment = 'PROD'; //PROD
     public $payMode;
     public $defaultStatus;
     public $verifyUrl = 'https://eazypay.icicibank.com/EazyPGVerify';
     public $response;
     public $postData;
     public $url;
-    public $referenceNo = '8001';
+    public $referenceNo;
     public $amount;
 
     public function __construct($config = [])

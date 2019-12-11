@@ -177,6 +177,19 @@ class BasePaymentController extends \frontend\controllers\AppController
                 'udf3' => $this->_studentModel->father_name
             ];
         }
+        
+        if($this->integration === self::GATEWAY_ICICI){
+            $requestedParams = [
+                'referenceno' => $orderId,
+                'txn_amount' => $amount,
+                'returnurl' => $this->obj->response,
+                'productinfo' => $this->appModule,
+                'firstname' => $this->_studentModel->name,
+                'param_1' => $this->_studentModel->stream_code,
+                'param_2' => $this->_studentModel->course_code,
+                'param_3' => $this->_studentModel->father_name
+            ];
+        }
 
         if($this->integration === self::GATEWAY_CSC){
             if (empty($params['csc'])) {
@@ -336,7 +349,7 @@ class BasePaymentController extends \frontend\controllers\AppController
         if (in_array($this->_studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])) {
             \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId, $this->_studentModel->stream_code, $this->_studentModel->block_code, $this->_studentModel->academic_year_code);
         }
-
+        
         if (in_array($this->_studentModel->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])) {
             \common\models\StudentExamOndemand::checkStudentExamSubjects($this->studentId);
         }
