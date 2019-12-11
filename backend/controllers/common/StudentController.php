@@ -304,7 +304,9 @@ class StudentController extends \backend\controllers\AdminController
                 && !Yii::$app->user->hasVerifierRole() 
                 && !Yii::$app->user->hasOnDemandCheckerRole()
                 && !Yii::$app->user->hasNepiaMakerRole()
-                && !Yii::$app->user->hasNepiaCheckerRole()) {
+                && !Yii::$app->user->hasNepiaCheckerRole()
+                && !Yii::$app->user->hasAdmissionVerifierRole()
+                && !Yii::$app->user->hasAdmissionApproverRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 
