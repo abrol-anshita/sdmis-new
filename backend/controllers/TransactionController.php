@@ -9,6 +9,9 @@
 namespace backend\controllers;
 
 use Yii;
+use common\models\Transaction;
+use common\models\StudentFee;
+use components\exceptions\AppException;
 
 /**
  * Description of TransactionController
@@ -40,11 +43,50 @@ class TransactionController extends AdminController
             $payu = new \components\PayuMoney(['paymentMethod' => $method]);
             $payu->verifyPayment($txnId);
             $response = $payu->response;
+            if(!empty($response) && in_array($method, [StudentFee::PAYMENT_MODE_UBI, StudentFee::PAYMENT_MODE_IDBI, StudentFee::PAYMENT_MODE_HDFC])){
+                $responseData = $response['transaction_details'][$txnId];
+                $this->updateTransaction($responseData);
+            }
         }
 
         return $this->render('index', [
                     'transaction' => $response
         ]);
+    }
+    
+    private function updateTransaction($gatewayResponse)
+    {
+        if($gatewayResponse['status'] == Transaction::PAYMENT_SUCCESS){
+            $transaction = \Yii::$app->db->beginTransaction();
+            try{
+                $transactionModel = Transaction::findByTransactionId($gatewayResponse['txnid'], [
+                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                ]);
+                $transactionModel->status = Transaction::TYPE_STATUS_PAID;
+                $transactionModel->is_consumed = Transaction::IS_CONSUMED_YES;
+                $transactionModel->response_amount = !empty($gatewayResponse['transaction_amount']) ? $gatewayResponse['transaction_amount'] : NULL;
+                $transactionModel->gateway_id = !empty($gatewayResponse['mihpayid']) ? $gatewayResponse['mihpayid'] : NULL;
+                $transactionModel->failed_msg = !empty($gatewayResponse['field9']) ? $gatewayResponse['field9'] : NULL;
+                if ($transactionModel->save()) {
+                    $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transactionModel->id, [
+                                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                    ]);
+                    if ($transactionDetails !== null) {
+                        $transactionDetails->response_data = \yii\helpers\Json::encode($gatewayResponse);
+                        $transactionDetails->save(true, ['response_data']);
+                    }
+                    if ($transactionModel->status == Transaction::TYPE_STATUS_PAID) {
+                        //After Success Payment Perform some action
+                        Transaction::processAfterTransaction($transactionModel->student_id, $transactionModel->id);
+                    }
+                }
+                $transaction->commit();
+                
+            } catch (\Exception $ex) {
+                $transaction->rollBack();
+                throw new AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
+            }
+        }
     }
 
 }
