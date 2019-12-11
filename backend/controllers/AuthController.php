@@ -205,13 +205,18 @@ class AuthController extends AdminController
         $this->layout = false;
         $queryParams = Yii::$app->request->queryParams;
         
-        $records = [];
-        if(!empty($queryParams)) {
+        $records = $activeExamBlock = [];
+        if(empty($queryParams)) {
+            $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
+            $records = $this->__commonRcWiseActiveReport($activeExamBlock);
+        }
+        else {
             $records = $this->__commonRcWiseReport($queryParams);
         }
 
         return $this->render('rc-wise-examination-fee-report.php', [
-                    'records' => $records
+                    'records' => $records,
+                    'activeExamBlock' => $activeExamBlock
         ]);
     }
 
@@ -220,18 +225,39 @@ class AuthController extends AdminController
         $this->layout = false;
         $queryParams = Yii::$app->request->queryParams;
         
-        $records = [];
-        if(!empty($queryParams)) {
+        $records = $activeExamBlock = [];
+        if(empty($queryParams)) {
+            $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
+            $records = $this->__commonRcWiseActiveReport($activeExamBlock);
+        }
+        else {
             $records = $this->__commonRcWiseReport($queryParams);
         }
 
         return $this->render('rc-wise-examination-fee-report.php', [
-                    'records' => $records
+                    'records' => $records,
+                    'activeExamBlock' => $activeExamBlock
         ]);
+    }
+    
+    private function __commonRcWiseActiveReport($activeExamBlock)
+    {
+        $currentAccountHead = \common\models\AccountHead::getPublicExamAccountHeadData([]);
+        
+        $params = [];
+        $params['type'] = 'current';
+        $params['studentExamSubjectYear'] = $activeExamBlock['academicYearCode'];
+        $params['studentExamSubjectBlock'] = $activeExamBlock['blockCode'];
+        $params['studentFeeAcademicYear'] = date('Y');
+        $params['studentFeeAccountSubHead'] = $currentAccountHead['accountSubHead'];
+
+        $params['StudentFeeModule'] = \common\models\StudentFee::MODULE_EXAM_FEE;
+        $params['StudentFeeStatus'] = \common\models\StudentFee::STATUS_PAID;
+        return \common\models\Student::getStudentFeeGroupByRegion($params);
     }
 
     private function __commonRcWiseReport($queryParams = [])
-    {
+    {        
         $params = [];
 
         $params['type'] = isset($queryParams['type']) ? $queryParams['type'] : 'current';
@@ -243,18 +269,20 @@ class AuthController extends AdminController
             $params['regionalCode'] = $queryParams['regionalCode'];
         }
 
-        if (isset($queryParams['academicYear']) && !empty($queryParams['academicYear'])) {
-            $params['studentFeeAcademicYear'] = $queryParams['academicYear'];
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['studentExamSubjectYear'] = $queryParams['academicYearCode'];
         }
 
         if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
             $params['studentExamSubjectBlock'] = $queryParams['blockCode'];
         }
         
-        if (isset($queryParams['accountSubHead']) && !empty($queryParams['accountSubHead'])) {
-            $params['studentFeeAccountSubHead'] = $queryParams['accountSubHead'];
+        if($queryParams['blockCode'] == \common\models\Block::BLOCK_1CODE)
+            $params['studentFeeAcademicYear'] = ($queryParams['academicYearCode']-1);
+        else {
+            $params['studentFeeAcademicYear'] = $queryParams['academicYearCode'];
         }
-
+        
         if (isset($queryParams['column']) && !empty($queryParams['column'])) {
             $params['orderBy'] = $queryParams['column'];
             $params['orderDirection'] = ($queryParams['order'] == 'SORT_ASC') ? SORT_ASC : SORT_DESC;
@@ -262,11 +290,17 @@ class AuthController extends AdminController
         else {
             $params['orderBy'] = ['regional_code' => SORT_ASC];
         }
-
+        
+        $getAccountHead = [];
+        if($queryParams['blockCode'] == \common\models\Block::BLOCK_1CODE)
+            $getAccountHead = \common\models\AccountHead::getPublicExamAccountHeadData([], ['publicBlock' => \common\models\Block::BLOCK_2CODE]);
+        else {
+            $getAccountHead = \common\models\AccountHead::getPublicExamAccountHeadData([], ['publicBlock' => \common\models\Block::BLOCK_1CODE]);
+        }
+        
+        $params['studentFeeAccountSubHead'] = $getAccountHead['accountSubHead'];
         $params['StudentFeeModule'] = \common\models\StudentFee::MODULE_EXAM_FEE;
         $params['StudentFeeStatus'] = \common\models\StudentFee::STATUS_PAID;
-        $params['forceCache'] = true;
-        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
         return \common\models\Student::getStudentFeeGroupByRegion($params);
     }
 
