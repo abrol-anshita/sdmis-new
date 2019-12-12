@@ -159,7 +159,14 @@ class BasePaymentController extends \frontend\controllers\AppController
             'status' => Transaction::TYPE_STATUS_FOR_CREATED,
             'amount' => $amount,
         ];
-
+        
+        if($this->integration === self::GATEWAY_CSC){
+            $connectResponseData = Yii::$app->session->get($this->studentId.'_connectResponseData');
+            if(!empty($connectResponseData)){
+                $transactionData['requested_data'] = $connectResponseData;
+                Yii::$app->session->remove($this->studentId.'_connectResponseData');
+            }
+        }
         $transactionId = $transactionModel->createTransaction($transactionData);
         if (!$transactionId) {
             throw new AppException("Sorry, While processing payment has been raise error. Please try again.");
@@ -530,7 +537,8 @@ class BasePaymentController extends \frontend\controllers\AppController
         if(!$state || $state != $this->_studentModel->guid ){
             throw new AppException("Oops! STATE mismatch.");
         }
-        
+        $connectResponseData = [];
+        $connectResponseData['code'] = $code;
         //fetch token
         $postData = [
             'code' => $code,
@@ -539,7 +547,7 @@ class BasePaymentController extends \frontend\controllers\AppController
             'client_id' => $this->obj->clientId,
             'client_secret' => $this->obj->connectEncrypt($this->obj->clientSecret)
         ];        
-
+        
         $token_resp = $this->obj->fetch_data($this->obj->tokenEndpointUrl, $postData, false);
         $token_resp_data = (array) \yii\helpers\Json::decode($token_resp);
         
@@ -560,7 +568,11 @@ class BasePaymentController extends \frontend\controllers\AppController
             $this->setErrorMessage('Invalid CSC Login!');
             return $this->redirect(['/home/dashboard']);
         }
-       
+        $connectResponseData['token_resp_data'] = $token_resp_data;
+        $connectResponseData['user_resp_data'] = $response;
+        if(!empty($connectResponseData)){
+            Yii::$app->session->set($this->studentId.'_connectResponseData', \yii\helpers\Json::encode($connectResponseData));
+        }
         return $this->redirect(['request', 'csc' => $response['User']['username']]);
     }
     
