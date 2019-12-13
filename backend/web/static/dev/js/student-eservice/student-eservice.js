@@ -671,6 +671,29 @@ var StudentEserviceController = (function($) {
             }).on('clearDate', function(selected) {
                 $('.from__date').datepicker('setEndDate', null);
             });
+        },
+        
+        approvedFromDatePicker: function() {
+            $(".approved_from__date").datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true
+            }).on('changeDate', function(selected) {
+                var startDate = new Date(selected.date.valueOf());
+                $('.approved_to__date').datepicker('setStartDate', startDate);
+            }).on('clearDate', function(selected) {
+                $('.approved_to__date').datepicker('setStartDate', null);
+            });
+        },
+        approvedToDatePicker: function() {
+            $(".approved_to__date").datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true
+            }).on('changeDate', function(selected) {
+                var endDate = new Date(selected.date.valueOf());
+                $('.approved_from__date').datepicker('setEndDate', endDate);
+            }).on('clearDate', function(selected) {
+                $('.approved_from__date').datepicker('setEndDate', null);
+            });
         }
     };
 }(jQuery));
