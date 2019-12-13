@@ -101,6 +101,7 @@ return [
         'clientToken' => 'HOqX8D3hOkvtSy6B', //'rYIV5F66JixnogTf', //'kkMlW8miPcvK3qSQ',
         'responseType' => 'code',
         'productId' => '9920326969',
+        'productIdExam' => '9920366142',
         'redirectUrl' => $httpProtocol.'://' .$domain.'/payment/csc/connect-response', // /payment/csc-connect-response
         'surlFee' => $httpProtocol.'://' .$domain.'/payment/csc/success',       // /payment/csc-wallet-success
         'furlFee' => $httpProtocol.'://' .$domain.'/payment/csc/failed'         // /payment/csc-wallet-failed
