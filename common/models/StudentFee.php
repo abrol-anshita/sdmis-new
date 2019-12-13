@@ -1227,7 +1227,7 @@ class StudentFee extends BaseStudentFee
         }
     }
     
-    public static function calculatePublicExamRecheckFee($studentId)
+    public static function calculatePublicExamRecheckFee($studentId, $params = [])
     {
         $studentModel = Student::findById($studentId, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
@@ -1283,12 +1283,14 @@ class StudentFee extends BaseStudentFee
             $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['total_unit_fee'] = 50;
             $total_fee += $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['unit_fee'];
         }
-            $model = new StudentFee();
-            $model->student_id = $studentModel->id;
-            $model->stream_code = $studentModel->stream_code;
-            $model->module = self::MODULE_RECHECK_FEE;
-            $model->total_fee = $total_fee;
-
+        $model = new StudentFee();
+        $model->student_id = $studentModel->id;
+        $model->stream_code = $studentModel->stream_code;
+        $model->module = self::MODULE_RECHECK_FEE;
+        $model->total_fee = $total_fee;
+        $model->academic_year_code = $academicYearCode;
+        $model->account_head = $params['accountHead'];
+        $model->account_sub_head = $params['accountSubHead'];
         if ($model->save()) {
             foreach ($studentFeeDetail as $key => $value) {
                 $feeDetailsModel = new StudentFeeDetail();

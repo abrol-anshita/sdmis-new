@@ -644,7 +644,7 @@ class HomeController extends AppController
     
     public function actionViewPublicExamRecheck($guid)
     {
-        throw new \components\exceptions\AppException('Recheck/Re-evaluation of public exam is now closed!!');
+//        throw new \components\exceptions\AppException('Recheck/Re-evaluation of public exam is now closed!!');
         $studentModel = Student::findByGuid($guid, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
@@ -652,7 +652,20 @@ class HomeController extends AppController
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No student found!!');
         }
-
+        $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
+        if (empty($result['data'])) {
+            throw new \components\exceptions\AppException("No public exam result found with enrollment no {$studentModel->enrollment_no}!!");
+        }
+        if(empty($result['data']['account_sub_head'])){
+            throw new \components\exceptions\AppException("Account Sub Head is missing in the result enrollment no {$studentModel->enrollment_no}!!");
+        }
+        $accountSubHead = $result['data']['account_sub_head'];
+        $isAccountHeadExist = \common\models\AccountHead::findByCode($accountSubHead, [
+            'existOnly' => true
+        ]);
+        if(!$isAccountHeadExist){
+            throw new \components\exceptions\AppException("Invalid account head/subhead");
+        }
         $studentId = $studentModel->id;
         $blockCode = Block::getActiveBlock(Stream::STREAM_1CODE);
         $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
@@ -678,7 +691,10 @@ class HomeController extends AppController
         foreach ($recheckSubjects as $key => $subject) {
             $subjectList[$subject['type']][] = $subject['subjectName'] . '(' . $subject['subject_code'] . ')';
         }
-        $feeId = StudentFee::calculatePublicExamRecheckFee($studentId);
+        $feeId = StudentFee::calculatePublicExamRecheckFee($studentId, [
+            'accountHead' => (int)substr($accountSubHead, 0, 2),
+            'accountSubHead' => (int)$accountSubHead
+        ]);
         if(empty($feeId)){
             throw new \components\exceptions\AppException('Oops something went wrong while calculating the public exam recheck/re-evaluation fee');
         }
@@ -695,7 +711,7 @@ class HomeController extends AppController
 
     public function actionPayPublicExamRecheck($guid)
     {
-        throw new \components\exceptions\AppException('Recheck/Re-evaluation of public exam is now closed!!');
+//        throw new \components\exceptions\AppException('Recheck/Re-evaluation of public exam is now closed!!');
         $studentModel = Student::findByGuid($guid, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
