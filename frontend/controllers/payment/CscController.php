@@ -49,6 +49,9 @@ class CscController extends BasePaymentController
      */
     public function actionConnect()
     {
+        if(Yii::$app->student->isGuest){
+            return $this->redirect(['/auth/login']);
+        }
         return parent::actionConnect();
     }
     
