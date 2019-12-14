@@ -367,9 +367,9 @@ class HomeController extends AppController
         $studentModel = Student::findByGuid($guid, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-        if(Yii::$app->student->isGuest){
-            Yii::$app->student->login($studentModel, 3600 * 24 * 30);
-        }
+//        if(Yii::$app->student->isGuest){
+//            Yii::$app->student->login($studentModel, 3600 * 24 * 30);
+//        }
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No student found!!');
         }
@@ -419,9 +419,9 @@ class HomeController extends AppController
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
         
-        if(Yii::$app->student->isGuest){
-            Yii::$app->student->login($studentModel, 3600 * 24 * 30);
-        }
+//        if(Yii::$app->student->isGuest){
+//            Yii::$app->student->login($studentModel, 3600 * 24 * 30);
+//        }
 
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No student found!!');
