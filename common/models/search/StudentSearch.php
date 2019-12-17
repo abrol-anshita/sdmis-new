@@ -441,8 +441,14 @@ class StudentSearch extends \common\models\Student
             ['like', 'student.name', $this->name],
         ]);
         
-        if(isset($this->enrollment_no) && !empty($this->enrollment_no)) {
-           $query->andWhere(['like', 'student.enrollment_no', $this->enrollment_no]); 
+        if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasNodalCenterRole()) {
+            if(isset($this->enrollment_no) && !empty($this->enrollment_no)) {
+                $query->andWhere('student.enrollment_no = :enrollmentNo', [':enrollmentNo' => $this->enrollment_no]);
+            }
+        }else{
+            if(isset($this->enrollment_no) && !empty($this->enrollment_no)) {
+                $query->andWhere(['like', 'student.enrollment_no', $this->enrollment_no]); 
+            }
         }
         
         $query->andFilterWhere(['or',
