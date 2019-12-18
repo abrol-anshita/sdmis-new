@@ -154,7 +154,8 @@ $streamCodes = [
         <?php elseif ($model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED): ?>
             <a href="javascript:void(0);" class="button blue small pull-right">Provisional Admission Confirmed</a>
         <?php elseif ($model->application_status == Student::APPLICATION_STATUS_REJECTED): ?>
-            <a href="javascript:void(0);" class="button blue small pull-right confirmAdmission" data-guid='<?= $model->guid ?>'>Re Confirm Admission</a>
+            <a href="javascript:void(0);" class="button blue small pull-right unrejectAdmission" data-guid='<?= $model->guid ?>'>Un Reject Admission</a>
+            <a href="javascript:void(0);" class="button blue small pull-right confirmAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Re Confirm Admission</a>
             <a href="javascript:void(0);" class="button red small pull-right has-margin-right-10">Admission Rejected</a>
         <?php else: ?>
             <?php if(in_array($model->stream_code, $streamCodes)):?>

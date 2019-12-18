@@ -647,7 +647,7 @@ class StudentController extends \backend\controllers\AdminController
     public function actionUnRejectAdmission()
     {
         $postParams = Yii::$app->request->post();
-        if (!isset($postParams['guid']) || empty($postParams['guid'])) {
+        if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {
             throw new \components\exceptions\AppException("Oops! You trying to update student doesn't exist.");
         }
 
@@ -655,7 +655,7 @@ class StudentController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
-        $model = $this->findByModel($postParams['guid']);
+        $model = $this->findByModel($postParams['studentGuid']);
         $this->__validateAccess($model);
         
         if($model->application_status == Student::APPLICATION_STATUS_PENDING) {
