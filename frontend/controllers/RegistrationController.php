@@ -1874,7 +1874,7 @@ class RegistrationController extends AppController
     
     public function actionPublicExamRecheckReval()
     {
-        throw new \components\exceptions\AppException('Recheck/Re-evaluation of public exam is now closed!!');
+//        throw new \components\exceptions\AppException('Recheck/Re-evaluation of public exam is now closed!!');
         $model = new \frontend\models\RegistrationForm;
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         Yii::$app->session->remove('enrollmentNo');

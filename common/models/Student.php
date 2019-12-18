@@ -508,6 +508,36 @@ class Student extends BaseStudent implements IdentityInterface
                 $modelAQ->andWhere('student_exam_subject.block_code =:studentExamSubjectBlock', [':studentExamSubjectBlock' => $params['studentExamSubjectBlock']]);
             }
         }
+        
+        if (isset($params['joinStudentExamSubjectAsSubQuery'])) {
+
+            $subQuery = StudentExamSubject::find()->select('student_exam_subject.student_id')->distinct();
+
+            if (isset($params['studentExamSubjectYear'])) {
+                $subQuery->andWhere('student_exam_subject.academic_year_code =:studentExamSubjectYear', [':studentExamSubjectYear' => $params['studentExamSubjectYear']]);
+            }
+
+            if (isset($params['studentExamSubjectBlock'])) {
+                $subQuery->andWhere('student_exam_subject.block_code =:studentExamSubjectBlock', [':studentExamSubjectBlock' => $params['studentExamSubjectBlock']]);
+            }
+
+            $modelAQ->{$params['joinStudentExamSubjectAsSubQuery']}(['ses' => $subQuery], 'ses.student_id = student.id');
+        }
+        
+        if (isset($params['joinStudentExamSubjectArchieveAsSubQuery'])) {
+
+            $subQuery = StudentExamSubjectArchieve::find()->select('student_exam_subject_archieve.student_id')->distinct();
+
+            if (isset($params['studentExamSubjectYear'])) {
+                $subQuery->andWhere('student_exam_subject_archieve.academic_year_code =:studentExamSubjectYear', [':studentExamSubjectYear' => $params['studentExamSubjectYear']]);
+            }
+
+            if (isset($params['studentExamSubjectBlock'])) {
+                $subQuery->andWhere('student_exam_subject_archieve.block_code =:studentExamSubjectBlock', [':studentExamSubjectBlock' => $params['studentExamSubjectBlock']]);
+            }
+
+            $modelAQ->{$params['joinStudentExamSubjectArchieveAsSubQuery']}(['ses' => $subQuery], 'ses.student_id = student.id');
+        }
 
         if (isset($params['joinStudentExamSubjectArchieve'])) {
             $modelAQ->{$params['joinStudentExamSubjectArchieve']}('student_exam_subject_archieve', 'student_exam_subject_archieve.student_id = student.id');
@@ -1351,17 +1381,17 @@ class Student extends BaseStudent implements IdentityInterface
             'cacheTime' => \common\components\caching\base\Cache::CACHE_FOR_1HR 
         ];
 
-        /*if (isset($params['type']) && $params['type'] == 'archieve') {
-            $queryParams['joinStudentExamSubjectArchieve'] = 'innerJoin';
+        if (isset($params['type']) && $params['type'] == 'archieve') {
+            $queryParams['joinStudentExamSubjectArchieveAsSubQuery'] = 'innerJoin';
         }
         else {
-            $queryParams['joinStudentExamSubject'] = 'innerJoin';
-        }*/
+            $queryParams['joinStudentExamSubjectAsSubQuery'] = 'innerJoin';
+        }
         
         if(isset($params['regionalCode'])){
             $queryParams['selectCols'] = [new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name) AS studyCenterName, COUNT(DISTINCT CASE WHEN existing_learner = " . self::IS_EXISTING_LEARNER_YES . " THEN student.`id` END) AS old_student, COUNT(DISTINCT CASE WHEN existing_learner = " . self::IS_EXISTING_LEARNER_NO . " THEN student.`id` END) AS new_student, COUNT(DISTINCT student.`id`) AS total, SUM(student_fee.total_fee) AS total_fee")];
-            $queryParams['groupBy'] = 'study_center_id';
             $queryParams['joinStudyCenter'] = 'innerJoin';
+            $queryParams['groupBy'] = ["study_center.code", "CONCAT(study_center.code,'-',study_center.name)"];
         }
 
         unset($params['type']);
@@ -2550,9 +2580,9 @@ class Student extends BaseStudent implements IdentityInterface
             if (!empty($blockCode)) {
                 $studentModel->block_code = $blockCode;
             }
-            if($streamCode == Stream::STREAM_2CODE && $studentModel->stream_code == Stream::STREAM_1CODE){
-                $studentModel->block_code = Block::STREAM_1BLOCK_1_CODE;
-            }
+//            if($streamCode == Stream::STREAM_2CODE && $studentModel->stream_code == Stream::STREAM_1CODE){
+//                $studentModel->block_code = Block::STREAM_1BLOCK_1_CODE;
+//            }
             
             $studentModel->academic_year_code = AcademicYear::getActiveAcademicYearCode($studentModel->stream_code);
             if ($studentModel->pay_status == self::PAY_STATUS_PAID) {

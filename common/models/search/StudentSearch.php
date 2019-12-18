@@ -321,6 +321,12 @@ class StudentSearch extends \common\models\Student
                 $query->andWhere(['NOT IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
             }
         }
+        
+        if (Yii::$app->user->hasAdmissionVerifierRole() || Yii::$app->user->hasAdmissionApproverRole()) {
+            if ($this->approved) {
+                $query->andWhere(['IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
+            }
+        }
 
         if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE]]);
@@ -435,8 +441,14 @@ class StudentSearch extends \common\models\Student
             ['like', 'student.name', $this->name],
         ]);
         
-        if(isset($this->enrollment_no) && !empty($this->enrollment_no)) {
-           $query->andWhere(['like', 'student.enrollment_no', $this->enrollment_no]); 
+        if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasNodalCenterRole()) {
+            if(isset($this->enrollment_no) && !empty($this->enrollment_no)) {
+                $query->andWhere('student.enrollment_no = :enrollmentNo', [':enrollmentNo' => $this->enrollment_no]);
+            }
+        }else{
+            if(isset($this->enrollment_no) && !empty($this->enrollment_no)) {
+                $query->andWhere(['like', 'student.enrollment_no', $this->enrollment_no]); 
+            }
         }
         
         $query->andFilterWhere(['or',

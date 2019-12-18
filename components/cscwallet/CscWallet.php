@@ -47,6 +47,10 @@ class CscWallet extends Component
         $this->surlFee = Yii::$app->params['csc.wallet']['surlFee'];
         $this->furlFee = Yii::$app->params['csc.wallet']['furlFee'];
         $this->productId = Yii::$app->params['csc.wallet']['productId'];
+        
+        if(!empty($config['appModule']) && $config['appModule'] == \common\models\StudentFee::MODULE_EXAM_FEE){
+            $this->productId = Yii::$app->params['csc.wallet']['productIdExam'];
+        }
 
         $this->defaultParameters = $this->initParams();
     }

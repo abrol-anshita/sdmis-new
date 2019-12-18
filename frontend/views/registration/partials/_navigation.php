@@ -208,11 +208,11 @@ use common\models\Student;
                                                         Recheck/Re-evaluation (On Demand Only)
                                                     </a> 
                                                 </li>
-<!--                                                <li class="">
-                                                    <a href="<?php //echo Url::toRoute(['/registration/public-exam-recheck-reval']); ?>"> 
-                                                        Recheck/Re-evaluation (Public Exam April-May 2019)
+                                                <li class="">
+                                                    <a href="<?= Url::toRoute(['/registration/public-exam-recheck-reval']); ?>"> 
+                                                        Recheck/Re-evaluation (Public Exam Oct-Nov 2019)
                                                     </a> 
-                                                </li>-->
+                                                </li>
                                                 <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/tma']); ?>"> 
                                                         TMA Late Fee Submission

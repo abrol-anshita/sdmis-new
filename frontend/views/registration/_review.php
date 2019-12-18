@@ -496,7 +496,7 @@ $form = ActiveForm::begin([
                                     <div class="radio pull-left">
                                         <label>
                                             <input class="payu" name="paymentMethod" id="exampleRadios4" value="<?= \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET ?>" type="radio" checked>
-                                            <input class="payu" name="appModule" value="REGISTRATION" type="hidden">
+                                            <input class="payu" name="appModule" value="<?= \common\models\StudentFee::MODULE_REGISTRATION?>" type="hidden">
                                             <span for="exampleRadios4">CSC WALLET</span>
                                         </label>
                                     </div>

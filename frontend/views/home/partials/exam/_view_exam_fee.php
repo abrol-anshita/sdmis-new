@@ -13,6 +13,7 @@ $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
 if(!empty($activeExamBlock)){
     $title = $activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? "April-May ". $activeExamBlock['academicYearCode'] : "Oct-Nov ". $activeExamBlock['academicYearCode'];
 }
+$this->registerJs('RegistrationController.createUpdate();');
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -148,7 +149,17 @@ $form = ActiveForm::begin([
                                                         </label>
                                                     </div>
                                                 </li>
+                                                <li class="is__form is__form__check-inc">
+                                                    <div class="radio pull-left">
+                                                        <label>
+                                                            <input class="payu" name="paymentMethod" id="exampleRadios4" value="<?= \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET ?>" type="radio">
+                                                            <span for="exampleRadios4">CSC WALLET</span>
+                                                        </label>
+                                                    </div>
+                                                    <input class="payu" name="appModule" value="<?= \common\models\StudentFee::MODULE_EXAM_FEE; ?>" type="hidden">
+                                                </li>
                                             </ul>
+                                            <p class="info-csc-wallet-exam hide">NOTE: Rs. 30 would be paid by citizen as facilitation charge to VLE.</p>
                                         </div>
                                         <input type="hidden" id="guid" name="guid" value="<?= $studentModel->guid; ?>">
                                         <input type="hidden" id="guid" name="feeId" value="<?= $studentFeeModel['id']; ?>">

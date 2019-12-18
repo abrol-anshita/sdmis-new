@@ -148,7 +148,9 @@ class BasePaymentController extends \frontend\controllers\AppController
         }
 
         
-        $this->__initPaymentClient($this->paymentMethod);
+        $this->__initPaymentClient($this->paymentMethod, [
+            'appModule' => $module
+        ]);
         $transactionModel = new Transaction;
         $orderId = $transactionModel->createTransactionId();
        
@@ -161,7 +163,14 @@ class BasePaymentController extends \frontend\controllers\AppController
             'status' => Transaction::TYPE_STATUS_FOR_CREATED,
             'amount' => $amount,
         ];
-
+        
+        if($this->integration === self::GATEWAY_CSC){
+            $connectResponseData = Yii::$app->session->get($this->studentId.'_connectResponseData');
+            if(!empty($connectResponseData)){
+                $transactionData['requested_data'] = $connectResponseData;
+                Yii::$app->session->remove($this->studentId.'_connectResponseData');
+            }
+        }
         $transactionId = $transactionModel->createTransaction($transactionData);
         if (!$transactionId) {
             throw new AppException("Sorry, While processing payment has been raise error. Please try again.");
@@ -378,13 +387,13 @@ class BasePaymentController extends \frontend\controllers\AppController
         }
     }
 
-    private function __initPaymentClient($paymentMethod)
+    private function __initPaymentClient($paymentMethod, $params = [])
     {
         if ($this->integration === self::GATEWAY_PAYU) {
             $this->_setPayuConfig($paymentMethod);
         }
         else if ($this->integration === self::GATEWAY_CSC) {
-            $this->_setCscConfig($paymentMethod);
+            $this->_setCscConfig($paymentMethod, $params);
         }
         else if ($this->integration === self::GATEWAY_ICICI) {
             $this->_setIciciConfig($paymentMethod);
@@ -410,9 +419,13 @@ class BasePaymentController extends \frontend\controllers\AppController
     /**
      * Set csc-wallet configuration
      */
-    private function _setCscConfig($paymentMethod)
+    private function _setCscConfig($paymentMethod, $params = [])
     {
-        $this->obj = new \components\cscwallet\CscWallet(['paymentMethod' => $paymentMethod]);
+        $dataParams = ['paymentMethod' => $paymentMethod];
+        if(!empty($params) && !empty($params['appModule'])){
+            $dataParams['appModule'] = $params['appModule'];
+        }
+        $this->obj = new \components\cscwallet\CscWallet($dataParams);
     }
     
     private function _encryptIciciRequest()
@@ -570,9 +583,11 @@ class BasePaymentController extends \frontend\controllers\AppController
             throw new AppException('Before payment please select a payment method.');
         }
         Yii::$app->session->set($this->studentId . '-csc-details', $this->postParams);
-        Yii::$app->session->set('appModule', $this->appModule);
+        Yii::$app->session->set($this->studentId . 'appModule', $this->appModule);
 
-        $this->__initPaymentClient($this->postParams['paymentMethod']);
+        $this->__initPaymentClient($this->postParams['paymentMethod'], [
+            'appModule' => $this->appModule
+        ]);
         
         $authParameters = "response_type=".Yii::$app->params['csc.wallet']['responseType']."&client_id=".$this->obj->clientId."&redirect_uri=".$this->obj->cscConnectRedirectUrl."&state=".$this->_studentModel->guid;
         $url = $this->obj->authorizationEndpointUrl . "?" . $authParameters;
@@ -592,13 +607,31 @@ class BasePaymentController extends \frontend\controllers\AppController
         if (empty($code) || empty($state)) {
             throw new AppException("Oops! We are unable to process this payment due to invalid response from csc connect.");
         }
+        if(empty($this->_studentModel)){
+            $studentModel = Student::findByGuid($state, [
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            if(empty($studentModel)){
+                throw new AppException("Oops! STATE mismatch.");
+            }
+            $this->studentId = $studentModel->id;
+            $this->_studentModel = $studentModel;
+        }
         
-        $this->__initPaymentClient(\common\models\StudentFee::PAYMENT_MODE_CSC_WALLET);
+        $appModule = Yii::$app->session->get($this->studentId.'appModule');
+        if(empty($appModule)){
+            $this->setErrorMessage('Invalid module name!');
+            return $this->redirect(['/home/dashboard']);
+        }
+        $this->__initPaymentClient(\common\models\StudentFee::PAYMENT_MODE_CSC_WALLET, [
+            'appModule' => $appModule
+        ]);
         
         if(!$state || $state != $this->_studentModel->guid ){
             throw new AppException("Oops! STATE mismatch.");
         }
-        
+        $connectResponseData = [];
+        $connectResponseData['code'] = $code;
         //fetch token
         $postData = [
             'code' => $code,
@@ -607,7 +640,7 @@ class BasePaymentController extends \frontend\controllers\AppController
             'client_id' => $this->obj->clientId,
             'client_secret' => $this->obj->connectEncrypt($this->obj->clientSecret)
         ];        
-
+        
         $token_resp = $this->obj->fetch_data($this->obj->tokenEndpointUrl, $postData, false);
         $token_resp_data = (array) \yii\helpers\Json::decode($token_resp);
         
@@ -628,7 +661,11 @@ class BasePaymentController extends \frontend\controllers\AppController
             $this->setErrorMessage('Invalid CSC Login!');
             return $this->redirect(['/home/dashboard']);
         }
-       
+        $connectResponseData['token_resp_data'] = $token_resp_data;
+        $connectResponseData['user_resp_data'] = $response;
+        if(!empty($connectResponseData)){
+            Yii::$app->session->set($this->studentId.'_connectResponseData', \yii\helpers\Json::encode($connectResponseData));
+        }
         return $this->redirect(['request', 'csc' => $response['User']['username']]);
     }
     
@@ -639,7 +676,10 @@ class BasePaymentController extends \frontend\controllers\AppController
      */
     public function actionCscSuccess()
     {
-        $this->__initPaymentClient(\common\models\StudentFee::PAYMENT_MODE_CSC_WALLET);
+        $appModule = Yii::$app->session->get($this->studentId.'appModule');
+        $this->__initPaymentClient(\common\models\StudentFee::PAYMENT_MODE_CSC_WALLET, [
+            'appModule' => $appModule
+        ]);
         $bridge_message = $this->obj->get_bridge_message();
         $finalParams = explode('|', $bridge_message);
         

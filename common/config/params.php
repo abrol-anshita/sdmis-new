@@ -34,7 +34,7 @@ return [
     'email.fromEmail' => 'admin@nios.ac.in',
     
     'applicationEnv' => 'PROD',
-    'cacheBustingTimestamp' => '2019110910',
+    'cacheBustingTimestamp' => '2019110913',
     'master.password' => 'ispl@nios!@12',
     
     'paginationLimit' => 100,
@@ -101,6 +101,7 @@ return [
         'clientToken' => 'HOqX8D3hOkvtSy6B', //'rYIV5F66JixnogTf', //'kkMlW8miPcvK3qSQ',
         'responseType' => 'code',
         'productId' => '9920326969',
+        'productIdExam' => '9920366142',
         'redirectUrl' => $httpProtocol.'://' .$domain.'/payment/csc/connect-response', // /payment/csc-connect-response
         'surlFee' => $httpProtocol.'://' .$domain.'/payment/csc/success',       // /payment/csc-wallet-success
         'furlFee' => $httpProtocol.'://' .$domain.'/payment/csc/failed'         // /payment/csc-wallet-failed

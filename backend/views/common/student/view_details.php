@@ -47,6 +47,7 @@ if ($model->application_status == \common\models\Student::APPLICATION_STATUS_APP
 
 $this->registerJs('CommonStudentController.docRequiredAdmission();');
 $this->registerJs('CommonStudentController.rejectAdmission();');
+$this->registerJs('CommonStudentController.UnRejectAdmission();');
 $this->registerJs('CommonStudentController.createUpdate();');
 $this->registerJs('CommonStudentController.markToc();');
 $this->registerJs('CommonStudentController.markTocFee();');
@@ -147,7 +148,7 @@ $this->registerJs('CropController.crop();');
             <?php endif; ?>
 
 
-            <?php if ($model->application_status !== common\models\Student::APPLICATION_STATUS_APPROVED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_REJECTED && $model->application_status !== \common\models\Student::APPLICATION_PERMANENTLY_REJECTED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED): ?>
+            <?php if ($model->application_status !== common\models\Student::APPLICATION_STATUS_APPROVED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED): ?>
                 <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
             <?php endif; ?>
             <?php
@@ -263,7 +264,8 @@ $this->registerJs('CropController.crop();');
                 </li>
                 <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasVerifierRole() 
                         || Yii::$app->user->hasMakerRole()|| Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole() 
-                        || Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole()): ?>
+                        || Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole()
+                        || Yii::$app->user->hasAdmissionVerifierRole() || Yii::$app->user->hasAdmissionApproverRole()): ?>
                     <li>
                         <span class="is__review-section__list--field">Date of Birth</span>
                         <span class="is__review-section__list--detail"><?= date('d-m-Y', strtotime($model->date_of_birth)) ?></span>

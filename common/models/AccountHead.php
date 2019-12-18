@@ -166,10 +166,17 @@ class AccountHead extends BaseAccountHead
     {
         $list = [];
         $list['accountHead'] = self::TYPE_PUBLIC_EXAMINATION;
-        $publicBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
-        if(empty($publicBlock)){
-            throw new \components\exceptions\AppException('Oops !! No public exam active block found.');
+        
+        if(!isset($params['publicBlock'])) {
+            $publicBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
+            if(empty($publicBlock)){
+                throw new \components\exceptions\AppException('Oops !! No public exam active block found.');
+            }
         }
+        else {
+            $publicBlock = $params['publicBlock'];
+        }
+        
         $examFor = NULL;
         if($publicBlock == Block::BLOCK_1CODE){
             $examFor = self::OCTOBER_PUBLIC_EXAM;

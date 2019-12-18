@@ -13,7 +13,7 @@ if ($type == Student::EXAM_REGISRTATION) {
 }
 
 if ($type == Student::PE_RECHECK_REGISRTATION) {
-    $this->title = 'Re-check/Re-evaluate public exam result April-May 2019';
+    $this->title = 'Re-check/Re-evaluate public exam result Oct-Nov 2019';
 }
 
 if(!empty($onDemand) && $onDemand == true){
