@@ -83,16 +83,16 @@ return [
     ],
     'icici' => [
         'url' => 'https://eazypay.icicibank.com/EazyPG',
-        'merchantKey' => '166859',
+        'merchantKey' => '242198',
         'submerchantKey' => '1234',
         'paymentMode' => '9',
         'defaultStatus' => '2',
-        'returnPath' => $domain.'/payment/icici-response',
+        'returnPath' => $httpProtocol.'://' .$domain.'/payment/icici/response',
         'dev' => [
             'aesKey' => '1234567891234567'
         ],
         'prod' => [
-            'aesKey' => '1615802168501001'
+            'aesKey' => '2415800721901001'
         ]
     ],
     'csc.wallet' => [
