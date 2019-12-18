@@ -264,7 +264,7 @@ class BasePaymentController extends \frontend\controllers\AppController
 
         if ($this->integration === self::GATEWAY_ICICI) {
                 $this->obj->referenceNo = $orderId;
-                $this->obj->amount = $amount;
+                $this->obj->amount = (int)$amount;
                 $this->_encryptIciciRequest();
                 
             return $this->renderPartial('icici-redirect', [
