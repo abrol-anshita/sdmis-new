@@ -16,16 +16,19 @@ namespace components;
 class Icici extends \yii\base\Component
 {
 
-    public $merchantKey;
-    public $aesKey;
-    public $submerchantKey;
-    public $url;
-    public $environment = 'dev'; //PROD
-    public $paymentMode;
+    public $merchantKey = '242198';
+    public $aesKey = '2415800721901001';
+    public $submerchantKey = '1234';
+    public $returnUrl;
+    public $environment = 'PROD'; //PROD
+    public $payMode;
     public $defaultStatus;
     public $verifyUrl = 'https://eazypay.icicibank.com/EazyPGVerify';
     public $response;
     public $postData;
+    public $url;
+    public $referenceNo;
+    public $amount;
 
     public function __construct($config = [])
     {
@@ -34,16 +37,20 @@ class Icici extends \yii\base\Component
 
     public function initParams($config)
     {
-        $this->environment = \Yii::$app->params['icici.enabled.payment.gateway'];
-        $this->merchantKey = $config['merchantKey'];
-        $this->submerchantKey = $config['submerchantKey'];
-        $this->aesKey = $config[\Yii::$app->params['icici.enabled.payment.gateway']]['aesKey'];
-        $this->url = $config['url'];
-        $this->paymentMode = $config['paymentMode'];
-        $this->defaultStatus = $config['defaultStatus'];
-        $this->response = $config['returnPath'];
+        if(!isset($config['paymentMethod']) || empty($config['paymentMethod'])) {
+            throw new exceptions\AppException("Invalid ICICI Payment Method.");
+        }
+        
+        //$this->environment = \Yii::$app->params['icici.enabled.payment.gateway'];
+        //$this->merchantKey = \Yii::$app->params['icici']['merchantKey'];
+        //$this->submerchantKey = \Yii::$app->params['icici']['submerchantKey'];
+//        $this->aesKey = \Yii::$app->params['icici'][\Yii::$app->params['icici.enabled.payment.gateway']]['aesKey'];
+        $this->url = \Yii::$app->params['icici']['url'];
+        $this->payMode = \Yii::$app->params['icici']['paymentMode'];
+        $this->defaultStatus = \Yii::$app->params['icici']['defaultStatus'];
+        $this->response = \Yii::$app->params['rootHttpPath'] . '/payment/icici/response';
     }
-
+    
     public function aes128Encrypt($str, $key)
     {
         $block = mcrypt_get_block_size('rijndael_128', 'ecb');
@@ -51,7 +58,7 @@ class Icici extends \yii\base\Component
         $str .=str_repeat(chr($pad), $pad);
         return base64_encode(mcrypt_encrypt(MCRYPT_RIJNDAEL_128, $key, $str, MCRYPT_MODE_ECB));
     }
-
+    
     public function retrieveTransactionDetail($transactionId, $params = [])
     {
         $retreiveUrl = $this->verifyUrl . '?ezpaytranid=&amount=&paymentmode=&merchantid=&trandate=&pgreferenceno=' . $transactionId;

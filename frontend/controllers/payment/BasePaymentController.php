@@ -142,16 +142,18 @@ class BasePaymentController extends \frontend\controllers\AppController
 
     protected function __initTransaction($studentFeeId, $amount, $module, $params = [])
     {
+
         if ($amount == 0 || empty($amount)) {
             throw new AppException("Sorry, you can not initiate 0 Rs transaction.");
         }
+
         
         $this->__initPaymentClient($this->paymentMethod, [
             'appModule' => $module
         ]);
         $transactionModel = new Transaction;
         $orderId = $transactionModel->createTransactionId();
-
+       
         // Create Order In Table while generate transaction
         $transactionData = [
             'transaction_id' => $orderId,
@@ -182,6 +184,19 @@ class BasePaymentController extends \frontend\controllers\AppController
                 'udf1' => $this->_studentModel->stream_code,
                 'udf2' => $this->_studentModel->course_code,
                 'udf3' => $this->_studentModel->father_name
+            ];
+        }
+        
+        if($this->integration === self::GATEWAY_ICICI){
+            $requestedParams = [
+                'referenceno' => $orderId,
+                'txn_amount' => $amount,
+                'returnurl' => $this->obj->response,
+                'productinfo' => $this->appModule,
+                'firstname' => $this->_studentModel->name,
+                'param_1' => $this->_studentModel->stream_code,
+                'param_2' => $this->_studentModel->course_code,
+                'param_3' => $this->_studentModel->father_name
             ];
         }
 
@@ -246,6 +261,18 @@ class BasePaymentController extends \frontend\controllers\AppController
             ]);
         }
         
+
+        if ($this->integration === self::GATEWAY_ICICI) {
+                $this->obj->referenceNo = $orderId;
+                $this->obj->amount = $amount;
+                $this->_encryptIciciRequest();
+                
+            return $this->renderPartial('icici-redirect', [
+                        'action' => Yii::$app->params['icici']['url'],
+                        'paramList' => $this->obj->postData
+		]);
+                    
+        }
         if($this->integration === self::GATEWAY_CSC){
             if (!empty($requestedParams['onDemandData'])) {
                 unset($requestedParams['onDemandData']);
@@ -259,6 +286,7 @@ class BasePaymentController extends \frontend\controllers\AppController
             return $this->renderPartial('csc-redirect', [
                         'encText' => $encText,
                         'frac' => $frac
+
             ]);
         }
     }
@@ -330,7 +358,7 @@ class BasePaymentController extends \frontend\controllers\AppController
         if (in_array($this->_studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])) {
             \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId, $this->_studentModel->stream_code, $this->_studentModel->block_code, $this->_studentModel->academic_year_code);
         }
-
+        
         if (in_array($this->_studentModel->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])) {
             \common\models\StudentExamOndemand::checkStudentExamSubjects($this->studentId);
         }
@@ -367,8 +395,19 @@ class BasePaymentController extends \frontend\controllers\AppController
         else if ($this->integration === self::GATEWAY_CSC) {
             $this->_setCscConfig($paymentMethod, $params);
         }
+        else if ($this->integration === self::GATEWAY_ICICI) {
+            $this->_setIciciConfig($paymentMethod);
+        }
     }
 
+     /**
+     * Set payu configuration
+     */
+    private function _setIciciConfig($paymentMethod)
+    {
+        $this->obj = new \components\Icici(['paymentMethod' => $paymentMethod]);
+    }
+    
     /**
      * Set payu configuration
      */
@@ -387,6 +426,35 @@ class BasePaymentController extends \frontend\controllers\AppController
             $dataParams['appModule'] = $params['appModule'];
         }
         $this->obj = new \components\cscwallet\CscWallet($dataParams);
+    }
+    
+    private function _encryptIciciRequest()
+    {
+        $mandatory_fields = $this->obj->referenceNo . "|" . $this->obj->submerchantKey . "|" . $this->obj->amount;
+        $course = \Yii::$app->student->identity->course_code;
+        
+        $optional_fields = $this->obj->referenceNo . "|" . \Yii::$app->student->identity->id . "|" . $course . "|" . \Yii::$app->student->identity->stream_code;
+        
+        //Start Encrypted Form 
+        $enc_ref_no = $this->obj->aes128Encrypt($this->obj->referenceNo, $this->obj->aesKey);
+        $enc_amount = $this->obj->aes128Encrypt($this->obj->amount, $this->obj->aesKey);
+        $enc_submerchant_id = $this->obj->aes128Encrypt($this->obj->submerchantKey, $this->obj->aesKey);
+        $enc_return_url = $this->obj->aes128Encrypt($this->obj->response, $this->obj->aesKey);
+        $enc_paymode = $this->obj->aes128Encrypt($this->obj->payMode, $this->obj->aesKey);
+        $enc_mandacory_fields = $this->obj->aes128Encrypt($mandatory_fields, $this->obj->aesKey);
+        $enc_optional_fields = $this->obj->aes128Encrypt($optional_fields, $this->obj->aesKey);
+        
+        $postParams['merchantid'] = $this->obj->merchantKey;
+        $postParams['optional fields'] = $enc_optional_fields;
+        $postParams['Reference No'] = $enc_ref_no;
+        $postParams['transaction amount'] = $enc_amount;
+        $postParams['submerchantid'] = $enc_submerchant_id;
+        $postParams['returnurl'] = $enc_return_url;
+        $postParams['paymode'] = $enc_paymode;
+        $postParams['mandatory fields'] = $enc_mandacory_fields;
+        
+        $this->obj->postData = $postParams;
+        //$this->obj->getPaymentUrl($postParams);
     }
 
     protected function findStudentModel($guid)

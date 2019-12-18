@@ -106,6 +106,10 @@ class RegistrationController extends AppController
         }
         return $this->render('home');
     }
+    
+    public function actionTest(){
+        return $this->render('_test-icici');
+    }
 
     public function actionIndex()
     {
