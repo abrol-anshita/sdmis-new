@@ -640,6 +640,50 @@ class StudentController extends \backend\controllers\AdminController
 
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
+    
+    /**
+     * Un-reject admissions | Set the application state to pending.
+     */
+    public function actionUnRejectAdmission()
+    {
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['guid']) || empty($postParams['guid'])) {
+            throw new \components\exceptions\AppException("Oops! You trying to update student doesn't exist.");
+        }
+
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $model = $this->findByModel($postParams['guid']);
+        $this->__validateAccess($model);
+        
+        if($model->application_status == Student::APPLICATION_STATUS_PENDING) {
+           throw new \components\exceptions\AppException("Oops! Student has been already pending."); 
+        }
+         
+        try {
+            if ($model->application_status == Student::APPLICATION_STATUS_REJECTED || $model->application_status == Student::APPLICATION_PERMANENTLY_REJECTED) {
+                $model->application_status = Student::APPLICATION_STATUS_PENDING;
+                $model->save(TRUE, ['application_status']);
+            }
+
+            $message = !empty($postParams['message']) ? $postParams['message'] : 'Admission Un-rejected.';
+
+            $data = [
+                'student_id' => $model->id,
+                'type' => \common\models\Notification::TYPE_UNREJECT_ADMISSION,
+                'message' => $message,
+                'user_created_by' => Yii::$app->user->id
+            ];
+            (new \common\models\Notification)->saveNotification($data);
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
 
     /**
      * Reject Application due to missing documents or fees
