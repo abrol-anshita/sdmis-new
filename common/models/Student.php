@@ -2580,9 +2580,9 @@ class Student extends BaseStudent implements IdentityInterface
             if (!empty($blockCode)) {
                 $studentModel->block_code = $blockCode;
             }
-            if($streamCode == Stream::STREAM_2CODE && $studentModel->stream_code == Stream::STREAM_1CODE){
-                $studentModel->block_code = Block::STREAM_1BLOCK_1_CODE;
-            }
+//            if($streamCode == Stream::STREAM_2CODE && $studentModel->stream_code == Stream::STREAM_1CODE){
+//                $studentModel->block_code = Block::STREAM_1BLOCK_1_CODE;
+//            }
             
             $studentModel->academic_year_code = AcademicYear::getActiveAcademicYearCode($studentModel->stream_code);
             if ($studentModel->pay_status == self::PAY_STATUS_PAID) {
