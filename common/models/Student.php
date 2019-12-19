@@ -2270,12 +2270,12 @@ class Student extends BaseStudent implements IdentityInterface
 
             $model->enrollment_no = NULL;
             $model->application_status = Student::APPLICATION_PERMANENTLY_REJECTED;
-            if ($model->stream_code !== Stream::STREAM_1CODE && $model->stream_code !== Stream::STREAM_2CODE) {
+            if ($model->stream_code !== Stream::STREAM_1CODE && $model->stream_code !== Stream::STREAM_2CODE && $model->stream_code !== Stream::STREAM_5CODE) {
                 $model->study_center_id = NULL;
             }
             if ($model->save(TRUE, ['enrollment_no', 'application_status', ['study_center_id']])) {
 
-                if ($model->stream_code !== Stream::STREAM_1CODE && $model->stream_code !== Stream::STREAM_2CODE) {
+                if ($model->stream_code !== Stream::STREAM_1CODE && $model->stream_code !== Stream::STREAM_2CODE && $model->stream_code !== Stream::STREAM_5CODE) {
                     self::rejectOnDemandAdmission($model->id);
                 }
                 else {
