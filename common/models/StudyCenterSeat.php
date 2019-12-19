@@ -197,12 +197,32 @@ class StudyCenterSeat extends BaseStudyCenterSeat
             }
             
             $streamCode = $studentModel['stream_code'];
-            if($streamCode == Stream::STREAM_1CODE){
+            $blockCode = $studentModel['block_code'];
+            $academicYear = $studentModel['academic_year_code'];
+            $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
+            $activeAcademicYear = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
+            $increasePreference1 = false;
+            
+            if($activeBlock == \common\models\Block::STREAM_1BLOCK_1_CODE){
+                if(($blockCode == \common\models\Block::STREAM_1BLOCK_1_CODE && $academicYear == $activeAcademicYear)
+                        || ($blockCode == \common\models\Block::STREAM_1BLOCK_2_CODE && $academicYear == ($activeAcademicYear - 1))){
+                    $increasePreference1 = true;
+                }
+            }
+            
+            if($activeBlock == \common\models\Block::STREAM_1BLOCK_2_CODE){
+                if(($blockCode == \common\models\Block::STREAM_1BLOCK_1_CODE && $academicYear == $activeAcademicYear)
+                        || ($blockCode == \common\models\Block::STREAM_1BLOCK_2_CODE && $academicYear == $activeAcademicYear)){
+                    $increasePreference1 = true;
+                }
+            }
+            if($studentModel['stream_code'] == Stream::STREAM_1CODE && $increasePreference1 == true){
                 $blockCode = $studentModel['block_code'];
                 $seatModel = self::findByStudyCenterId($studyCenterId, [
                             'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT,
                             'streamCode' => $streamCode,
-                            'blockCode' => $blockCode
+                            'blockCode' => $blockCode,
+                            'academicYearCode' => $academicYear
                 ]);
 
                 if (empty($seatModel)) {
