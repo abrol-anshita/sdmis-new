@@ -1879,10 +1879,10 @@ class Student extends BaseStudent implements IdentityInterface
             $studentFeesModel->save(TRUE, ['status', 'other_details']);
         }
 
-        if ($studentModel->stream_code < Stream::STREAM_3CODE) {
+        if (in_array($studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])) {
             StudyCenterSeat::calculateSeats($studentModel->id, $studentModel->stream_code, $studentModel->block_code, $studentModel->academic_year_code);
         }
-        else {
+        elseif(in_array($studentModel->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])){
             ExamOnDemand::calculateSeats($studentModel->id);
             if ($studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
                 $studentModel->application_status = Student::APPLICATION_STATUS_APPROVED;
