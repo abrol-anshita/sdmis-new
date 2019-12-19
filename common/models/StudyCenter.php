@@ -658,7 +658,8 @@ class StudyCenter extends BaseStudyCenter {
         $studentModel = Student::findByGuid($studentGuid, $studentParams);
         
         $params = [
-            'selectCols' => 'study_center.*, study_center_seat.seats_available, study_center_seat.seats_consumed, study_center_seat.preference1',
+            'selectCols' => ['study_center.*', 'study_center_seat.seats_available', 'study_center_seat.seats_consumed', 
+                new \yii\db\Expression('CASE  WHEN `study_center_seat`.`preference1` < 0 THEN 0 ELSE `study_center_seat`.`preference1` END preference1')],
             'joinWithStudyCenterSeat' => 'leftJoin',
             'joinWithStudyCenterCourse' => 'innerJoin',
             'joinWithStudyCenterMedium' => 'innerJoin',
