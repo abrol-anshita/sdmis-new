@@ -430,12 +430,10 @@ class BasePaymentController extends \frontend\controllers\AppController
     
     private function _encryptIciciRequest()
     {
-        $mandatory_fields = $this->obj->referenceNo . "|" . $this->obj->submerchantKey . 
-                "|" . $this->obj->amount. "|". $this->obj->referenceNo. "|". $this->appModule. 
-                "|". $this->_studentModel->name. "|". $this->_studentModel->stream_code. 
-                "|". $this->_studentModel->course_code. "|". $this->_studentModel->father_name;
+        $mandatory_fields = $this->obj->referenceNo . "|" . $this->obj->submerchantKey . "|" . $this->obj->amount;
         
-        $optional_fields = $this->obj->referenceNo . "|" . \Yii::$app->student->identity->id . "|" . $this->_studentModel->course_code . "|" . \Yii::$app->student->identity->stream_code;
+        $optional_fields = $this->obj->referenceNo. "|". $this->appModule. "|". $this->_studentModel->name. "|". $this->_studentModel->stream_code. 
+                "|". $this->_studentModel->course_code. "|". $this->_studentModel->father_name;
         
         //Start Encrypted Form 
         $enc_ref_no = $this->obj->aes128Encrypt($this->obj->referenceNo, $this->obj->aesKey);
