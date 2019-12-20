@@ -9,9 +9,9 @@ use common\models\Student;
 
 $queryParam = Yii::$app->request->queryParams;
 $academicList = common\models\AcademicYear::getAcademicYearsForFilter();
+$regionalCentre = \common\models\Regional::getRegionalCenterDropdown();
 
-$this->title = "Study Center Dril Down Report";
-
+$this->title = "Study Centre wise approved data";
 $this->registerJs("$(document).ready(function () {
     $('select').on('change', '', function (e) {
         $('#sc-wise-report').submit();
@@ -43,18 +43,17 @@ $this->registerJs("$(document).ready(function () {
                                         <option value="">All Stream</option>
                                         <option value="11" <?= (isset($queryParam['stream']) && $queryParam['stream'] == 11) ? 'selected' : '' ?>>Stream 1 - Block 1</option>
                                         <option value="12" <?= (isset($queryParam['stream']) && $queryParam['stream'] == 12) ? 'selected' : '' ?>>Stream 1 - Block 2</option>
-                                        <option value="<?= Stream::STREAM_2CODE ?>" <?= (isset($queryParam['stream']) && $queryParam['stream'] == Stream::STREAM_2CODE) ? 'selected' : '' ?>>Stream 2</option>
-                                        <option value="<?= Stream::STREAM_3CODE ?>" <?= (isset($queryParam['stream']) && $queryParam['stream'] == Stream::STREAM_3CODE) ? 'selected' : '' ?>>On-Demand</option>
                                         <option value="<?= Stream::STREAM_5CODE ?>" <?= (isset($queryParam['stream']) && $queryParam['stream'] == Stream::STREAM_5CODE) ? 'selected' : '' ?>>OBE</option>
                                     </select>                
                                 </div>
                             </li>
                             <li>
                                 <div class="form-group">
-                                    <select name="course" class="form-control">
-                                        <option value="">Select Course</option>
-                                        <option value="<?= Course::SECONDARY ?>" <?= (isset($queryParam['course']) && $queryParam['course'] == Course::SECONDARY) ? 'selected' : '' ?>>Secondary</option>
-                                        <option value="<?= Course::SENIOR_SECONDARY ?>" <?= (isset($queryParam['course']) && $queryParam['course'] == Course::SENIOR_SECONDARY) ? 'selected' : '' ?>>Senior Secondary</option>
+                                    <select name="regionalCode" class="form-control">
+                                        <option value="">Please Select</option>
+                                        <?php foreach ($regionalCentre as $key => $value): ?>
+                                            <option value="<?= $key ?>" <?= (isset($queryParam['regionalCode']) && $queryParam['regionalCode'] == $key) ? 'selected' : '' ?>><?= $key.'-'.$value ?></option>
+                                        <?php endforeach; ?>
                                     </select>                
                                 </div>
                             </li>
@@ -62,11 +61,12 @@ $this->registerJs("$(document).ready(function () {
                                 <div class="form-group">
                                     <select name="column" class="form-control">
                                         <option value="">Select Column</option>
-                                        <option value="<?= 'study_centre' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'study_centre') ? 'selected' : '' ?>>STUDY CENTRE</option>
-                                        <option value="<?= 'study_centre_pincode' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'study_centre_pincode') ? 'selected' : '' ?>>STUDY CENTRE PINCODE</option>
-                                        <option value="<?= 'stream_code' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'stream_code') ? 'selected' : '' ?>>STREAM CODE</option>
-                                        <option value="<?= 'block_code' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'block_code') ? 'selected' : '' ?>>BLOCK CODE</option>                  
-                                        <option value="<?= 'course_code' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'course_code') ? 'selected' : '' ?>>COURSE</option>
+                                        <option value="<?= 'ai_code' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'ai_code') ? 'selected' : '' ?>>AI CODE</option>
+                                        <option value="<?= 'ai_name' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'ai_name') ? 'selected' : '' ?>>AI NAME</option>
+                                        <option value="<?= 'district_code' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'district_code') ? 'selected' : '' ?>>DISTRICT</option>
+                                        <option value="<?= 'state_code' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'state_code') ? 'selected' : '' ?>>STATE</option>
+                                        <option value="<?= 'secondary' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'secondary') ? 'selected' : '' ?>>SECONDARY</option>
+                                        <option value="<?= 'sec_secondary' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'sec_secondary') ? 'selected' : '' ?>>SENIOR SECONDARY</option>
                                         <option value="<?= 'total' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'total') ? 'selected' : '' ?>>TOTAL</option>
                                     </select>                
                                 </div>
@@ -79,7 +79,6 @@ $this->registerJs("$(document).ready(function () {
                                     </select>                
                                 </div>
                             </li>
-                            <li class="action-btn"><a href="<?= \yii\helpers\Url::toRoute(['auth/sc-wise-dril-down-report']) ?>" class="btn button blue">Reset</a></li>
                         </ul>
                     </form>
                 </div>
@@ -88,13 +87,12 @@ $this->registerJs("$(document).ready(function () {
                         <thead>
                             <tr>
                                 <th>SR NO.</th>
-                                <th>ACADEMIC YEAR CODE</th>
-                                <th>REGIONAL CENTRE</th>
-                                <th>STUDY CENTRE</th>
-                                <th>STUDY CENTRE PINCODE</th>
-                                <th>STREAM</th>
-                                <th>BLOCK</th>
-                                <th>COURSE</th>
+                                <th>AI CODE</th>
+                                <th>AI NAME</th>
+                                <th>DISTRICT</th>
+                                <th>STATE</th>                                
+                                <th>SECONDARY</th>
+                                <th>SENIOR SECONDARY</th>
                                 <th>TOTAL STUDENT</th>
                             </tr>
                         </thead>
@@ -103,31 +101,34 @@ $this->registerJs("$(document).ready(function () {
                             <?php
                             if (!empty($records)):
                                 $count = 1;
-                                $grandTotal = 0;
+                                $grandTotal = $sec = $sr = 0 ;
                                 foreach ($records as $key => $record):
                                     $grandTotal += $record['total'];
+                                    $sec += $record['secondary'];
+                                    $sr += $record['sec_secondary'];
                             ?>
                                     <tr>
                                         <td align="right"><?= $count++; ?></td>
-                                        <td><?= $record['academicYearCode']; ?></td>
-                                        <td><?= $record['regional']; ?></td>
-                                        <td><?= $record['study_centre']; ?></td>
-                                        <td align="right"><?= (empty($record['study_centre_pincode']) || $record['study_centre_pincode'] == 'NULL') ? '-' : $record['study_centre_pincode']; ?></td>
-                                        <td><?= Stream::getStreamName($record['stream_code']); ?></td>
-                                        <td><?= \common\models\Block::getNameByCode($record['block_code']); ?></td>
-                                        <td><?= Course::getNameByCode($record['course_code']); ?></td>
+                                        <td><?= $record['ai_code']; ?></td>
+                                        <td><?= $record['ai_name']; ?></td>
+                                        <td><?= \common\models\location\District::getName($record['district_code']); ?></td>
+                                        <td><?= \common\models\location\State::getName($record['state_code']); ?></td>
+                                        <td><?= $record['secondary']; ?></td>
+                                        <td><?= $record['sec_secondary']; ?></td>
                                         <td align="right"><?= $record['total']; ?></td>
                                     </tr>
                                     <?php
                                 endforeach;
                                 ?>
                                     <tr>
-                                        <td bgcolor="#e6fff3" align="center" colspan="8">GRAND TOTAL</td>
+                                        <td bgcolor="#e6fff3" align="center" colspan="5">GRAND TOTAL</td>
+                                        <td bgcolor="#e6fff3" align="right"><?= $sec; ?></td>
+                                        <td bgcolor="#e6fff3" align="right"><?= $sr; ?></td>
                                         <td bgcolor="#e6fff3" align="right"><?= $grandTotal; ?></td>
                                     </tr>
                             <?php else: ?>
                                 <tr>
-                                    <td colspan="9" align="center" class="total-highlight"><strong>No Record Found!</strong></td>
+                                    <td colspan="8" align="center" class="total-highlight"><strong>No Record Found!</strong></td>
                                 </tr>
                             <?php endif; ?>
                         </tbody>
