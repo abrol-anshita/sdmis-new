@@ -64,7 +64,6 @@
                 color: #023e86;
                 font-size: 22px;
                 line-height: 2.1rem;
-                border-bottom: 1px solid #ddd;
             }
             .body-content__wrapper .table-customized {
                 border: 1px solid #dee2e6;
@@ -110,14 +109,6 @@
                 height: 38px;
                 cursor: pointer;
             }
-            .withFixHeight {
-                height: calc(100vh - 264px);
-                overflow: scroll;
-            }  
-            .withFixFormHeight {
-                height: calc(100vh - 102px);
-                overflow: auto;
-            }  
             @media screen and (max-width: 567px) {
                 .body-content__wrapper .filters ul {
                     -webkit-flex-direction: column;

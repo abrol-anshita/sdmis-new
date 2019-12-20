@@ -1355,7 +1355,7 @@ class Student extends BaseStudent implements IdentityInterface
     public static function getStudentGroupByRegion($params = [])
     {
         $queryParams = [
-            'selectCols' => [new \yii\db\Expression("concat(regional.code,'-',regional.name) as regional, count(id) as total, SUM(CASE WHEN pay_status = " . self::PAY_STATUS_PAID . " THEN 1 ELSE 0 END) as paid, SUM(CASE WHEN application_status = " . self::APPLICATION_STATUS_APPROVED . " THEN 1 ELSE 0 END) as approved, SUM(CASE WHEN pay_status = " . self::PAY_STATUS_UNPAID . "  THEN 1 ELSE 0 END) as unpaid"
+            'selectCols' => [new \yii\db\Expression("regional.code as regionalCode, concat(regional.code,'-',regional.name) as regional, count(id) as total, SUM(CASE WHEN pay_status = " . self::PAY_STATUS_PAID . " THEN 1 ELSE 0 END) as paid, SUM(CASE WHEN application_status = " . self::APPLICATION_STATUS_APPROVED . " THEN 1 ELSE 0 END) as approved, SUM(CASE WHEN pay_status = " . self::PAY_STATUS_UNPAID . "  THEN 1 ELSE 0 END) as unpaid"
                         . ", SUM(CASE WHEN pay_status = " . self::PAY_STATUS_PAID . " and application_status = " . self::APPLICATION_STATUS_REJECTED . " THEN 1 ELSE 0 END) as rejected, SUM(CASE WHEN application_status = " . self::APPLICATION_STATUS_VERIFIED . " THEN 1 ELSE 0 END) as verified"
                         . ", round(( SUM(CASE WHEN application_status = " . self::APPLICATION_STATUS_APPROVED . " THEN 1 ELSE 0 END)/SUM(CASE WHEN pay_status = " . self::PAY_STATUS_PAID . " THEN 1 ELSE 0 END) * 100 ),0) AS approved_percentage, round(( SUM(CASE WHEN application_status = " . self::APPLICATION_STATUS_VERIFIED . " THEN 1 ELSE 0 END)/SUM(CASE WHEN pay_status = " . self::PAY_STATUS_PAID . " THEN 1 ELSE 0 END) * 100 ),0) AS verified_percentage"
                         . ", SUM(CASE WHEN pay_status = " . self::PAY_STATUS_PAID . " and application_status = " . self::APPLICATION_STATUS_DOC_REQUIRED . " THEN 1 ELSE 0 END) as doc_required"
@@ -1363,6 +1363,24 @@ class Student extends BaseStudent implements IdentityInterface
                         . ", SUM(CASE WHEN pay_status = " . self::PAY_STATUS_PAID . " and application_status = " . self::APPLICATION_STATUS_PROVISIONAL_APPROVED . " THEN 1 ELSE 0 END) as provisional_approved")],
             'joinRegional' => 'innerJoin',
             'groupBy' => 'regional_code',
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+
+        return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+    }
+    
+    /**
+     * Approved Student Group By StudyCentre
+     * @param type $params
+     * @return type
+     */
+    public static function getApprovedStudentGroupByStudyCenter($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [new \yii\db\Expression("student.academic_year_code as academicYearCode, CONCAT(regional.code,'-',regional.name) AS regional, CONCAT(study_center.code,'-',study_center.name) AS study_centre, study_center.pincode study_centre_pincode, student.stream_code, student.block_code, student.course_code, COUNT(student.id) total")],
+            'joinRegional' => 'innerJoin',
+            'joinStudyCenter' => 'innerJoin',
+            'groupBy' => ["student.academic_year_code", "CONCAT(regional.code,'-',regional.name)", "study_center.code", "study_center.name", "study_center.pincode", "student.stream_code", "student.block_code", "student.course_code"],
             'resultCount' => caching\ModelCache::RETURN_ALL
         ];
 
