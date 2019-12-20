@@ -2075,6 +2075,9 @@ RegistrationController.CreateUpdate = (function ($) {
                 
                 $('#PayExamFeeForm').attr('action', '/payment/csc/connect');
                 $('.info-csc-wallet-exam').removeClass('hide');
+            }else if($('input:radio[name=paymentMethod]:checked').val() == "ICICI"){
+                $('#ReviewDetailForm').attr('action', '/payment/icici/registration');
+                $('.info-csc-wallet').addClass('hide');
             }
             else {
                 $('#ReviewDetailForm').attr('action', '/payment/payu/registration');
