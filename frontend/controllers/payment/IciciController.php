@@ -14,7 +14,7 @@ use yii\helpers\ArrayHelper;
 class IciciController extends BasePaymentController
 {
     protected $integration = 'icici';
-    
+
     public function beforeAction($action)
     {
         $this->paymentMethod = Yii::$app->request->post('paymentMethod');
@@ -31,24 +31,18 @@ class IciciController extends BasePaymentController
         return parent::actionRequest();
     }
     
-    public function actionResponse($postParams = null)
+    public function actionResponse()
     {
         $postParams = Yii::$app->request->post();
-        print"<pre>";print_r($postParams);die;
         if (empty($postParams)) {
             throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
         }
-        
-        return parent::actionSuccess($postParams);
+        if($postParams['Response_Code'] == self::ICICI_SUCCESS_CODE){
+            $postParams['status'] = self::PAYMENT_SUCCESS;
+            return parent::actionSuccess($postParams);
+        }else{
+            $postParams['status'] = 'failure';
+            return parent::actionFailed($postParams);
+        }
     }
-    
-//    public function actionFailed($postParams = null)
-//    {
-//        $postParams = Yii::$app->request->post();
-//        if (empty($postParams)) {
-//            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
-//        }
-//        
-//        return parent::actionFailed($postParams);
-//    }
 }

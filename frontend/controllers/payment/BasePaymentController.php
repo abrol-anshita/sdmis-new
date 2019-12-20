@@ -31,6 +31,7 @@ class BasePaymentController extends \frontend\controllers\AppController
     const GATEWAY_CSC = 'csc';
     const GATEWAY_ICICI = 'icici';
     const PAYMENT_SUCCESS = 'success';
+    const ICICI_SUCCESS_CODE = 'E000';
 
     public function beforeAction($action)
     {
@@ -102,6 +103,13 @@ class BasePaymentController extends \frontend\controllers\AppController
                 }
                 $this->__responseTransaction($responseTransactionId, strtolower($postParams['txn_status_message']), $postParams);
             }
+            elseif ($this->integration === self::GATEWAY_ICICI) {
+                $responseTransactionId = isset($postParams["ReferenceNo"]) ? $postParams["ReferenceNo"] : null;
+                if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
+                    throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+                }
+                $this->__responseTransaction($responseTransactionId, $postParams['status'], $postParams);
+            }
         }
         catch (\Exception $ex) {
             throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
@@ -131,6 +139,13 @@ class BasePaymentController extends \frontend\controllers\AppController
                     throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
                 }
                 $this->__responseTransaction($responseTransactionId, 'failure', $postParams);
+            }
+            elseif ($this->integration === self::GATEWAY_ICICI) {
+                $responseTransactionId = isset($postParams["ReferenceNo"]) ? $postParams["ReferenceNo"] : null;
+                if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
+                    throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+                }
+                $this->__responseTransaction($responseTransactionId, $postParams['status'], $postParams);
             }
         }
         catch (\Exception $ex) {
@@ -326,6 +341,11 @@ class BasePaymentController extends \frontend\controllers\AppController
                 $transactionModel->response_amount = !empty($responseParams['txn_amount']) ? $responseParams['txn_amount'] : NULL;
                 $transactionModel->gateway_id = !empty($responseParams['csc_txn']) ? $responseParams['csc_txn'] : NULL;
                 $transactionModel->failed_msg = !empty($responseParams['status_message']) ? $responseParams['status_message'] : NULL;
+            }
+            if ($this->integration == self::GATEWAY_ICICI) {
+                $transactionModel->response_amount = !empty($responseParams['Total_Amount']) ? $responseParams['Total_Amount'] : NULL;
+                $transactionModel->gateway_id = !empty($responseParams['Unique_Ref_Number']) ? $responseParams['Unique_Ref_Number'] : NULL;
+                $transactionModel->failed_msg = !empty($responseParams['status']) ? $responseParams['status'] : NULL;
             }
             if ($transactionModel->save()) {
                 $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transactionModel->id, [
