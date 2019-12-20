@@ -99,7 +99,7 @@ class AuthController extends AdminController
 
     public function actionRcWiseReport()
     {
-        $this->layout = false;
+        $this->layout = "public-report";
 
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
@@ -156,6 +156,70 @@ class AuthController extends AdminController
         return $this->render('rc-wise-report.php', [
                     'records' => $records,
                     'nonAllocated' => $nonAllocated
+        ]);
+    }
+    
+    public function actionScWiseDrilDownReport()
+    {
+        $this->layout = "public-report";
+
+        $queryParams = Yii::$app->request->queryParams;
+        $params = [];
+
+        if (isset($queryParams['stream']) && !empty($queryParams['stream'])) {
+            if ($queryParams['stream'] == \common\models\Stream::STREAM_3CODE) {
+                $params['inStreamCode'] = [
+                    \common\models\Stream::STREAM_3CODE,
+                    \common\models\Stream::STREAM_4CODE
+                ];
+            }
+            else {
+                $params['streamCode'] = $queryParams['stream'];
+                if ($params['streamCode'] == 11) {
+                    $params['streamCode'] = \common\models\Stream::STREAM_1CODE;
+                    $params['blockCode'] = \common\models\Block::BLOCK_1CODE;
+                }
+                // Stream 1 Block 2
+                if ($params['streamCode'] == 12) {
+                    $params['streamCode'] = \common\models\Stream::STREAM_1CODE;
+                    $params['blockCode'] = \common\models\Block::BLOCK_2CODE;
+                }
+            }
+        }
+
+        if (isset($queryParams['course']) && !empty($queryParams['course'])) {
+            $params['courseCode'] = $queryParams['course'];
+        }
+
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = $queryParams['academicYearCode'];
+        }
+
+        if (isset($queryParams['existingLearner']) && !empty($queryParams['existingLearner'])) {
+            $params['existingLearner'] = ($queryParams['existingLearner'] == 2) ? \common\models\Student::IS_EXISTING_LEARNER_NO : $queryParams['existingLearner'];
+        }
+
+        if (isset($queryParams['column']) && !empty($queryParams['column'])) {
+            $params['orderBy'] = $queryParams['column'];
+            $params['orderDirection'] = ($queryParams['order'] == 'SORT_ASC') ? SORT_ASC : SORT_DESC;
+        }
+        else {
+            $params['orderBy'] = ['study_center.name' => SORT_ASC];
+        }
+        
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $params['regionalCode'] = $queryParams['regionalCode'];
+        }
+        
+        $params['applicationStatus'] = Student::APPLICATION_STATUS_APPROVED;
+        $params['payStatus'] = Student::PAY_STATUS_PAID;
+        
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+        $records = \common\models\Student::getApprovedStudentGroupByStudyCenter($params);
+        
+        return $this->render('sc-wise-dril-down-report.php', [
+                    'records' => $records
         ]);
     }
 
