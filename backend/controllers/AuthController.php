@@ -187,16 +187,8 @@ class AuthController extends AdminController
             }
         }
 
-        if (isset($queryParams['course']) && !empty($queryParams['course'])) {
-            $params['courseCode'] = $queryParams['course'];
-        }
-
         if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
             $params['academicYearCode'] = $queryParams['academicYearCode'];
-        }
-
-        if (isset($queryParams['existingLearner']) && !empty($queryParams['existingLearner'])) {
-            $params['existingLearner'] = ($queryParams['existingLearner'] == 2) ? \common\models\Student::IS_EXISTING_LEARNER_NO : $queryParams['existingLearner'];
         }
 
         if (isset($queryParams['column']) && !empty($queryParams['column'])) {
@@ -207,16 +199,18 @@ class AuthController extends AdminController
             $params['orderBy'] = ['study_center.name' => SORT_ASC];
         }
         
-        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
-            $params['regionalCode'] = $queryParams['regionalCode'];
-        }
-        
         $params['applicationStatus'] = Student::APPLICATION_STATUS_APPROVED;
         $params['payStatus'] = Student::PAY_STATUS_PAID;
         
         $params['forceCache'] = true;
         $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
-        $records = \common\models\Student::getApprovedStudentGroupByStudyCenter($params);
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $params['regionalCode'] = $queryParams['regionalCode'];
+            $records = \common\models\Student::getApprovedStudentGroupByStudyCenter($params);
+        }
+        else {
+            $records = [];
+        }
         
         return $this->render('sc-wise-dril-down-report.php', [
                     'records' => $records
