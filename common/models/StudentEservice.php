@@ -467,9 +467,9 @@ class StudentEservice extends BaseStudentEservice
             \common\models\Block::STREAM_4BLOCK_1_CODE,
             \common\models\Block::STREAM_5BLOCK_1_CODE,
             \common\models\Block::STREAM_2_BLOCK);
-        if(in_array($courseCode, [Course::OBE_LEVEL_A, Course::OBE_LEVEL_B, Course::OBE_LEVEL_C])){
-            $courseCode = Course::SECONDARY;
-        }
+//        if(in_array($courseCode, [Course::OBE_LEVEL_A, Course::OBE_LEVEL_B, Course::OBE_LEVEL_C])){
+//            $courseCode = Course::SECONDARY;
+//        }
         $block_2_codes = array(\common\models\Block::STREAM_1BLOCK_2_CODE,
             \common\models\Block::STREAM_3BLOCK_2_CODE,
             \common\models\Block::STREAM_4BLOCK_2_CODE);
@@ -477,12 +477,26 @@ class StudentEservice extends BaseStudentEservice
             $dayMonth = \common\models\Block::BLOCK_1_DAYMONTH;
             $year = $academicYearCode - 14;
         }
-
+        
+        if (in_array($blockCode, $block_1_codes) && $courseCode == Course::OBE_LEVEL_A) {
+            $dayMonth = \common\models\Block::BLOCK_1_DAYMONTH;
+            $year = $academicYearCode - 8;
+        }
+        
+        if (in_array($blockCode, $block_1_codes) && $courseCode == Course::OBE_LEVEL_B) {
+            $dayMonth = \common\models\Block::BLOCK_1_DAYMONTH;
+            $year = $academicYearCode - 10;
+        }
+        
+        if (in_array($blockCode, $block_1_codes) && $courseCode == Course::OBE_LEVEL_C) {
+            $dayMonth = \common\models\Block::BLOCK_1_DAYMONTH;
+            $year = $academicYearCode - 13;
+        }
+        
         if (in_array($blockCode, $block_2_codes) && $courseCode == \common\models\Course::SECONDARY) {
             $dayMonth = \common\models\Block::BLOCK_2_DAYMONTH;
             $year = $academicYearCode - 13;
         }
-
         
         if (in_array($blockCode, $block_1_codes) && $courseCode == \common\models\Course::SENIOR_SECONDARY) {
             $dayMonth = \common\models\Block::BLOCK_1_DAYMONTH;
@@ -494,6 +508,7 @@ class StudentEservice extends BaseStudentEservice
             $year = $academicYearCode - 14;
         }
         $dobDate = $dayMonth . "-" . $year;
+        
         return $dobDate;
     }
 
