@@ -7,6 +7,8 @@ $form = \yii\bootstrap\ActiveForm::begin([
 ]);
 $this->registerJs('StudentEserviceController.fromDatePicker();');
 $this->registerJs('StudentEserviceController.toDatePicker();');
+$this->registerJs('StudentEserviceController.approvedFromDatePicker();');
+$this->registerJs('StudentEserviceController.approvedToDatePicker();');
 $this->registerJs('StudentEserviceController.exportReport();');
 $eserviceList = common\models\Eservice::getList([
                     'forceCache' => TRUE,
@@ -93,6 +95,7 @@ if(Yii::$app->user->hasEvalVerifierRole()
             ])->label(FALSE);
             ?>
         </li>
+        
         <li>
             <?=
                     $form->field($model, 'academic_year_code', [
@@ -160,6 +163,24 @@ if(Yii::$app->user->hasEvalVerifierRole()
                     )->label(FALSE);
             ?>
         </li>
+         <li>
+            <?=
+            $form->field($model, 'approved_from_date')->textInput([
+                'class' => 'c9n-ippt approved_from__date',
+                'placeholder' => 'Approved From Date',
+                'autocomplete' => 'off'
+            ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'approved_to_date')->textInput([
+                'class' => 'c9n-ippt approved_to__date',
+                'placeholder' => 'Approved To Date',
+                'autocomplete' => 'off'
+            ])->label(FALSE);
+            ?>
+        </li>
         <li>
             <?=
             $form->field($model, 'student_name')->textInput([
@@ -187,6 +208,7 @@ if(Yii::$app->user->hasEvalVerifierRole()
             ])->label(FALSE);
             ?>
         </li>
+        
        
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>

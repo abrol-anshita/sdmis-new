@@ -32,6 +32,8 @@ class StudentEserviceSearch extends StudentEservice {
     public $result_status;
     public $application_status;
     public $result_declared;
+    public $approved_from_date;
+    public $approved_to_date;
     
     
     public $approved = FALSE;
@@ -41,7 +43,7 @@ class StudentEserviceSearch extends StudentEservice {
     public function rules() {
         return [
             [['eservice_id', 'status', 'delivery_mode', 'academic_year_code', 'stream_code', 'block_code', 'course_code', 'request_year', 'regional_code', 'result_status', 'application_status', 'result_declared'], 'integer'],
-            [['created_on', 'request_id','from_date', 'to_date'], 'safe'],
+            [['created_on', 'request_id','from_date', 'to_date','approved_from_date', 'approved_to_date'], 'safe'],
             [['reference_no', 'enrollment_no', 'student_name'], 'string'],
         ];
     }
@@ -112,6 +114,19 @@ class StudentEserviceSearch extends StudentEservice {
         if(!empty($this->to_date)){
             $toDate = strtotime($this->to_date);
             $query->andWhere('student_eservice.created_on <= :toDate', [':toDate' => $toDate]);
+        }
+        
+         if(!empty($this->approved_from_date)){
+            $query->innerJoin('student_activity', 'student_eservice.id = student_activity.student_eservice_id');
+            $approvedFromDate = strtotime($this->approved_from_date);
+            $query->andWhere('student_activity.created_on >= :approvedFromDate', [':approvedFromDate' => $approvedFromDate]);
+            $query->andWhere('student_eservice.status =:status', [':status' => StudentEservice::STATUS_APPROVED]);
+        }
+        
+        if(!empty($this->approved_to_date)){
+            $approvedToDate = strtotime($this->approved_to_date);
+            $query->andWhere('student_activity.created_on <= :approvedToDate', [':approvedToDate' => $approvedToDate]);
+            $query->andWhere('student_eservice.status =:status', [':status' => StudentEservice::STATUS_APPROVED]);
         }
         
         if(!empty($this->request_year)){
