@@ -421,6 +421,15 @@ $form = yii\bootstrap\ActiveForm::begin([
                         )->label(FALSE);
                 ?>
             </li>
+            <li data-index='37'>
+                <?=
+                $form->field($model, 'master_name')->textInput([
+                    'class' => 'c9n-ippt',
+                    'placeholder' => 'Student Master Name',
+                    'autocomplete' => 'off'
+                ])->label(FALSE);
+                ?>
+            </li>
         <?php endif; ?>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
