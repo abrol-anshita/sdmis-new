@@ -132,18 +132,18 @@ class EserviceController extends AppController
                         'notToc' => 1
             ]);
             // Extra fees in case of Part Admission or Stream 2
-            if(!empty($subjects) && count($subjects) <= \common\models\StudentSubject::PART_ADMISSION_SUBJACT
-                    && in_array(Yii::$app->student->identity->stream_code, [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE])){
-                $total_fees = 0;
-                foreach($eserviceFees as $key => $val){
-                    if($key == 'eservice_fee'){
-                        $eserviceFees[$key]['unitRate'] = $eserviceFees[$key]['unitRate'] + 400;
-                        $eserviceFees[$key]['totalFee'] = $eserviceFees[$key]['unitRate'] * $eserviceFees[$key]['noOfUnits'];
-                    }
-                    $total_fees = $total_fees + $eserviceFees[$key]['totalFee'];
-                    $eserviceFees['totalFees'] = $total_fees;
-                }
-            }
+//            if(!empty($subjects) && count($subjects) <= \common\models\StudentSubject::PART_ADMISSION_SUBJACT
+//                    && in_array(Yii::$app->student->identity->stream_code, [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE])){
+//                $total_fees = 0;
+//                foreach($eserviceFees as $key => $val){
+//                    if($key == 'eservice_fee'){
+//                        $eserviceFees[$key]['unitRate'] = $eserviceFees[$key]['unitRate'] + 400;
+//                        $eserviceFees[$key]['totalFee'] = $eserviceFees[$key]['unitRate'] * $eserviceFees[$key]['noOfUnits'];
+//                    }
+//                    $total_fees = $total_fees + $eserviceFees[$key]['totalFee'];
+//                    $eserviceFees['totalFees'] = $total_fees;
+//                }
+//            }
 
             // Save Student Fee & Student Fee Detail
             $feesData = array();
