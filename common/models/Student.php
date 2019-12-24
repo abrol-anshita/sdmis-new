@@ -52,6 +52,7 @@ class Student extends BaseStudent implements IdentityInterface
     const IS_RESULT_ATTEMPTED = 4;
     const IS_RESULT_PASS_ATTEMPTED = 5;
     const IS_RESULT_FAIL_ATTEMPTED = 6;
+    const IS_RESULT_ONDEMAND_BLOCKED = 7;
     const EXAM_REGISRTATION = 1;
     const RECHECK_REGISRTATION = 2;
     const TMA_REGISRTATION = 3;
@@ -2358,6 +2359,9 @@ class Student extends BaseStudent implements IdentityInterface
     {
         $studentModel = self::findById($studentId);
         if ($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES) {
+            return false;
+        }
+        if ($studentModel['is_result'] == Student::IS_RESULT_ONDEMAND_BLOCKED) {
             return false;
         }
         if ($studentModel['stream_code']  == Stream::STREAM_5CODE) {
