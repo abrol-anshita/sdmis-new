@@ -13,9 +13,9 @@ $regionalCentre = \common\models\Regional::getRegionalCenterDropdown();
 
 $this->title = "Study Centre wise approved data";
 $this->registerJs("$(document).ready(function () {
-    $('select').on('change', '', function (e) {
+    /*$('select').on('change', '', function (e) {
         $('#sc-wise-report').submit();
-    });
+    });*/
 })");
 ?>
 <div class="container">
@@ -29,7 +29,7 @@ $this->registerJs("$(document).ready(function () {
                         <ul>
                             <li>
                                 <div class="form-group">
-                                    <select name="academicYearCode" class="form-control">
+                                    <select name="academicYearCode" class="form-control" required="required">
                                         <option value="">Academic Year</option>
                                         <?php foreach ($academicList as $year => $text): ?>
                                             <option value="<?= $year ?>" <?= (isset($queryParam['academicYearCode']) && $queryParam['academicYearCode'] == $year) ? 'selected' : '' ?>><?= $text ?></option>
@@ -39,7 +39,7 @@ $this->registerJs("$(document).ready(function () {
                             </li>
                             <li>
                                 <div class="form-group">
-                                    <select name="stream" class="form-control">
+                                    <select name="stream" class="form-control" required="required">
                                         <option value="">All Stream</option>
                                         <option value="11" <?= (isset($queryParam['stream']) && $queryParam['stream'] == 11) ? 'selected' : '' ?>>Stream 1 - Block 1</option>
                                         <option value="12" <?= (isset($queryParam['stream']) && $queryParam['stream'] == 12) ? 'selected' : '' ?>>Stream 1 - Block 2</option>
@@ -49,7 +49,7 @@ $this->registerJs("$(document).ready(function () {
                             </li>
                             <li>
                                 <div class="form-group">
-                                    <select name="regionalCode" class="form-control">
+                                    <select name="regionalCode" class="form-control" required="required">
                                         <option value="">Please Select</option>
                                         <?php foreach ($regionalCentre as $key => $value): ?>
                                             <option value="<?= $key ?>" <?= (isset($queryParam['regionalCode']) && $queryParam['regionalCode'] == $key) ? 'selected' : '' ?>><?= $key.'-'.$value ?></option>
@@ -79,6 +79,8 @@ $this->registerJs("$(document).ready(function () {
                                     </select>                
                                 </div>
                             </li>
+                            <li class="action-btn"><input type="submit" value="Search" class="btn button" /></li>
+                            <li class="action-btn"><a href="<?= \yii\helpers\Url::toRoute(['auth/sc-wise-dril-down-report']) ?>" class="btn button blue">Reset</a></li>
                         </ul>
                     </form>
                 </div>
