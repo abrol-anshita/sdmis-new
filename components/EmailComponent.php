@@ -89,6 +89,40 @@ class EmailComponent extends \yii\base\Component
 
         return $this->__sendEmail($emailParams);
     }
+    
+    public function resetAdminPasswordEmail($userId)
+    {
+        $userModel = $this->findUserModel($userId);
+        if ($userModel === FALSE) {
+            return FALSE;
+        }
+
+        $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
+                    'service' => MessageTemplate::SERVICE_RESET_PASSWORD
+        ]);
+
+        if ($templateModel === NULL) {
+            return FALSE;
+        }
+
+        $resetPasswordLink = Yii::$app->urlManager->createAbsoluteUrl(['/auth/reset-password', 'token' => $userModel->password_reset_token]);
+        $templateParams = [
+            'name' => $userModel->firstname,
+            'staticPath' => $this->staticPath,
+            'content' => $templateModel['template'],
+            'resetLink' => $resetPasswordLink
+        ];
+
+        $emailParams = [
+            'toName' => $userModel->firstname,
+            'toEmail' => $userModel->email,
+            'template' => $this->_buildTemplate($templateParams),
+            'subject' => $templateModel['title'],
+            'bccEmail' => $templateModel['bcc_email']
+        ];
+
+        return $this->__sendEmail($emailParams);
+    }
 
     public function sendRegistrationOtpEmail($email, $studentName, $otp)
     {
@@ -394,6 +428,20 @@ class EmailComponent extends \yii\base\Component
         }
 
         return $studentModel;
+    }
+    
+    private function findUserModel($userId)
+    {
+        if (empty($userId)) {
+            return FALSE;
+        }
+
+        $userModel = \common\models\User::findById($userId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        if ($userModel == NULL) {
+            return FALSE;
+        }
+
+        return $userModel;
     }
 
     private function findNotificationModel($commentId)

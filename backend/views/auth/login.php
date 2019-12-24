@@ -62,9 +62,9 @@ $this->params['breadcrumbs'][] = $this->title;
                 'options' => ['tag' => 'div', 'class' => 'custom-checkbox pull-left'],
                 'template' => "<label>\n{input}\n<span for='RememberMe'>Remember Me</span></label>\n{hint}\n{error}"
             ])->checkbox(['id' => 'RememberMe', 'hidefocus' => true], false)
-            ?>   
+            ?>
         </div>
-      
+        <?= \yii\bootstrap\Html::a('Reset Password', ['/auth/request-password-reset'], ['class' => 'pull-right']); ?>
     </div>
     <div class="form-actions">
         <?= Html::submitButton('<i class="fa fa-check"></i>Login', ['class' => 'button blue  button-block  button-medium', 'name' => 'login-button']) ?>
