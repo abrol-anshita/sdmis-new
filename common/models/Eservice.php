@@ -211,6 +211,7 @@ class Eservice extends BaseEservice {
             $totalFees = $totalFees + Eservice::TRANSCRIPT_POSTAL_FEE;
         }
         
+        //Application Fee for all eservices except Divyang
         if($eserviceId != Eservice::DIVYANG){
             $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['totalFee'] = Eservice::APPLICATION_FEE;
             $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['unitRate'] = Eservice::APPLICATION_FEE;
@@ -458,9 +459,9 @@ class Eservice extends BaseEservice {
         if(empty($params['academicCode']) || empty($params['streamCode']) || empty($params['blockCode'])){
              throw new \components\exceptions\AppException('Invalid Request!!', 403);
         }
-        $eserviceId = $params['eserviceId'];
+        //$eserviceId = $params['eserviceId'];
         $result = $params['result'];
-        $streamCode = $params['streamCode'];
+       // $streamCode = $params['streamCode'];
         
         if($result == Student::IS_RESULT_BLOCKED_NO || empty($result)){
             $isValid = true;

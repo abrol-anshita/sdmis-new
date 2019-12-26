@@ -19,6 +19,7 @@ if(Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()|| Yii::
 $actionDropdown = "<div class='cog-select'>"
         . "<select class='chzn-select selectAction' data-role='$role'>"
         . "<option value='approve'>Approve Request</option>"
+        . "<option value='reject'>Reject Request</option>"
         . "<option value='sendMessage'>Send Message</option>"
         . "<option value='sendEmail'>Send Email</option>"
         . "</select>"
@@ -36,6 +37,7 @@ $actionDropdown = "<div class='cog-select'>"
 $this->registerJs('StudentEserviceController.rejectEservice();');
 $this->registerJs('StudentEserviceController.confirmEservice();');
 $this->registerJs('StudentEserviceController.bulkApprove();');
+
 //$this->registerJs('StudentEserviceController.sendMessage();');
 //$this->registerJs('StudentEserviceController.sendEmail();');
 
