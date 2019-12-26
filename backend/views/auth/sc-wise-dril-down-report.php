@@ -11,7 +11,7 @@ $queryParam = Yii::$app->request->queryParams;
 $academicList = common\models\AcademicYear::getAcademicYearsForFilter();
 $regionalCentre = \common\models\Regional::getRegionalCenterDropdown();
 
-$this->title = "Study Centre wise approved data";
+$this->title = "AI wise students";
 $this->registerJs("$(document).ready(function () {
     /*$('select').on('change', '', function (e) {
         $('#sc-wise-report').submit();
