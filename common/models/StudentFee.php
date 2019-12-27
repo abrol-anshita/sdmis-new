@@ -959,7 +959,18 @@ class StudentFee extends BaseStudentFee
         $list = [];
         $lateFees = 0;
         $lateDays = self::_calculateExamFeeLateDays();
-
+        
+        // Late fee exemption of studentnts of jammu and kashmir;
+        $studentAddress = StudentAddress::getStudentAddress($studentId);
+        if(!empty($studentAddress) && !empty($studentAddress['correspondenceAddress']) && !empty($studentModel->study_center_id)){
+            $addressPincode = !empty($studentAddress['correspondenceAddress']['pincode']) ? substr($studentAddress['correspondenceAddress']['pincode'], 0, 2) : '';
+            $studyCenterModel = StudyCenter::findById($studentModel->study_center_id);
+            $aiPincode = !empty($studyCenterModel) && !empty($studyCenterModel['pincode']) ? substr($studyCenterModel['pincode'], 0, 2) : '';
+            if(!empty($addressPincode) && in_array($addressPincode, ['18', '19']) && !empty($aiPincode) && in_array($aiPincode, ['18', '19'])){
+                $lateDays = 0;
+            }
+        }
+        
         foreach ($feeDetail as $value) {
             if ($value['fee_type'] == FeeDetail::PUBLIC_EXAM_FEE_PER_SUBJECT) {
                 $list[$value['fee_type']][] = $amount = ($value['amount'] * $totalExamSubjects);
