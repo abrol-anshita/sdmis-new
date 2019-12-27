@@ -362,6 +362,11 @@ use common\models\Student;
                                             Study Centre Counter List
                                         </a> 
                                     </li>
+                                    <li class="">
+                                        <a href="https://sdmisadmin.nios.ac.in/auth/sc-wise-dril-down-report" target="_blank" > 
+                                            AI Wise Students
+                                        </a> 
+                                    </li>
                                 </ul>
                             </li>
                         </ul>
