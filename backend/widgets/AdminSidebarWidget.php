@@ -1002,6 +1002,12 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/report/public-exam/admission-course-wise']),
                         'name' => 'Admission Report',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/sc-wise-dril-down-report']),
+                        'name' => 'AI wise students',
+                        'target' => '_blank',
                     ]
                 ]
             ],
