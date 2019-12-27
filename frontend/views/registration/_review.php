@@ -10,7 +10,7 @@ $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
 $this->registerJs('CropController.crop();');
 $isExistingLearner = !Yii::$app->student->isGuest && Yii::$app->student->identity->existing_learner == Student::IS_EXISTING_LEARNER_YES ? true : false;
-$action = ['/payment/payu/registration'];
+$action = ['/payment/icici/registration'];
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -521,7 +521,15 @@ $form = ActiveForm::begin([
                                 <li class="is__form is__form__check-inc">
                                     <div class="radio pull-left">
                                         <label>
-                                            <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_HDFC ?>" type="radio" checked>
+                                            <input class="payu" name="paymentMethod" id="exampleRadios5" value="<?= \common\models\StudentFee::PAYMENT_MODE_ICICI ?>" type="radio" checked>
+                                            <span for="exampleRadios4">ICICI</span>
+                                        </label>
+                                    </div>
+                                </li>
+                                <li class="is__form is__form__check-inc">
+                                    <div class="radio pull-left">
+                                        <label>
+                                            <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_HDFC ?>" type="radio" >
                                             <span for="exampleRadios2">HDFC</span>
                                         </label>
                                     </div>
@@ -547,14 +555,6 @@ $form = ActiveForm::begin([
                                         <label>
                                             <input class="payu" name="paymentMethod" id="exampleRadios4" value="<?= \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET ?>" type="radio">
                                             <span for="exampleRadios4">CSC WALLET</span>
-                                        </label>
-                                    </div>
-                                </li>
-                                <li class="is__form is__form__check-inc">
-                                    <div class="radio pull-left">
-                                        <label>
-                                            <input class="payu" name="paymentMethod" id="exampleRadios5" value="<?= \common\models\StudentFee::PAYMENT_MODE_ICICI ?>" type="radio">
-                                            <span for="exampleRadios4">ICICI</span>
                                         </label>
                                     </div>
                                 </li>
