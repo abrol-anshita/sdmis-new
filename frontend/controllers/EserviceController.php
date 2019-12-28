@@ -432,6 +432,7 @@ class EserviceController extends AppController
                             Eservice::GUARDIAN_NAME_CHANGE,
                             Eservice::GUARDIAN_NAME_CORRECTION]);
         
+        //Check whether request is already approved
         if(!in_array($eserviceModel['id'], [Eservice::GUARDIAN_NAME_CHANGE,Eservice::GUARDIAN_NAME_CORRECTION])){
             $previousApprovedRequest = StudentEservice::checkOnceApprovedRequest(Yii::$app->student->identity->id, $eserviceModel['id']);
             if($previousApprovedRequest >= 1){
@@ -440,6 +441,8 @@ class EserviceController extends AppController
         }
         $previous_name = $this->fetchPreviousDetails($eserviceModel['id']);
         $mobile_no = Yii::$app->student->identity->mobile_no;
+        
+        // Label for Supporting Document
         $label = "DOB Cerificate / School TC / Any Other Valid Govt ID proof";
         if(Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY 
                 && $eserviceModel['id'] != Eservice::GUARDIAN_NAME_CHANGE 
@@ -456,6 +459,7 @@ class EserviceController extends AppController
             if ($model->validate()) {
                 $media_id = $model->uploadFile();
                 
+                // Newspaper Cutting & Photo identity for Name Change
                 if($eserviceModel['id'] == Eservice::NAME_CHANGE){
                     $model->supporting_document_2 = UploadedFile::getInstance($model, 'supporting_document_2');
                     $news_paper_id = $model->uploadNewspaper();
@@ -467,7 +471,6 @@ class EserviceController extends AppController
                     $eserviceId = $model->correction_type;
                     $noOfUnits = 1;
                     $params = [];
-                    $studentData = [];
                     $comments = '';
                     if($eserviceId == Eservice::NAME_CHANGE){
                         $postParams['CorrectionForm']['newspaper'] = $news_paper_id;
@@ -475,8 +478,8 @@ class EserviceController extends AppController
                         $comments = json_encode($postParams['CorrectionForm']);
                     }
                     $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+                    
                     // Save Student Fee & Student Fee Detail
-                    $feesData = array();
                     $feesData = $eserviceFees;
                     $feesData[\common\models\FeeDetail::CORRECTION_FEE] = $eserviceFees['eservice_fee'];
                     unset($feesData['eservice_fee']);
@@ -492,6 +495,8 @@ class EserviceController extends AppController
                     $feesData['otherDetails'] = json_encode($studentEservices);
                     $feesData['eserviceId'] = $eserviceId;
                     $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+                    
+                    // Set Fee Data in Session
                     $params['student_fee_id'] = $studentFeeId;
                     $params['no_of_units'] = $noOfUnits;
                     $params['payment_method'] = $postParams['paymentMethod'];
@@ -501,7 +506,6 @@ class EserviceController extends AppController
                 }else{
                     $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
                 }
-                
             }
             
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
@@ -520,26 +524,26 @@ class EserviceController extends AppController
     
     private function fetchPreviousDetails($eserviceId){
         
-        $previous_name = '';
+        $previous_detail = '';
         if(in_array($eserviceId, [Eservice::NAME_CORRECTION,Eservice::NAME_CHANGE])){
-            $previous_name = Yii::$app->student->identity->name;
+            $previous_detail = Yii::$app->student->identity->name;
         }
         
         if(in_array($eserviceId, [Eservice::FATHER_NAME_CORRECTION, Eservice::FATHER_NAME_CHANGE])){
-            $previous_name =  Yii::$app->student->identity->father_name;
+            $previous_detail =  Yii::$app->student->identity->father_name;
         }
         
         if(in_array($eserviceId, [Eservice::MOTHER_NAME_CORRECTION, Eservice::MOTHER_NAME_CHANGE])){
-            $previous_name = Yii::$app->student->identity->mother_name;
+            $previous_detail = Yii::$app->student->identity->mother_name;
         }
         if(in_array($eserviceId, [Eservice::GUARDIAN_NAME_CHANGE,Eservice::GUARDIAN_NAME_CORRECTION])){
-            $previous_name = Yii::$app->student->identity->guardian_name;
+            $previous_detail = Yii::$app->student->identity->guardian_name;
         }
         
         if(in_array($eserviceId, [Eservice::DOB_CORRECTION, Eservice::DOB_CHANGE])){
-            $previous_name = Yii::$app->student->identity->date_of_birth;
+            $previous_detail = Yii::$app->student->identity->date_of_birth;
         }
-        return $previous_name;
+        return $previous_detail;
     }
     
     private function setSession($params){
@@ -1470,11 +1474,13 @@ class EserviceController extends AppController
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         
+        //Unpaid students cannot apply for eservices
         $payStatus = Yii::$app->student->identity->pay_status;
         if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         
+        //Rejected Students can't apply eservices
         $applicationStatus = Yii::$app->student->identity->application_status;
         if ($applicationStatus == \common\models\Student::APPLICATION_STATUS_REJECTED || $applicationStatus == \common\models\Student::APPLICATION_PERMANENTLY_REJECTED ) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);

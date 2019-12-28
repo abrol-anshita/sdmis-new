@@ -160,7 +160,6 @@ class StudentEservice extends BaseStudentEservice
                     $model->media_id = isset($val->media_id) ? $val->media_id : '';
                     $model->previous_media_id = isset($val->previous_media_id) ? $val->previous_media_id : '';
                     $model->comments = isset($val->comments) ? $val->comments : '';
-                    $model->document = isset($val->document) ? $val->document : '';
                     $model->delivery_mode = isset($val->delivery_mode) ? $val->delivery_mode : '';
                     $model->student_fees_id = $studentFeeId;
                     $model->document = isset($val->document) ? $val->document : '';
@@ -974,11 +973,11 @@ class StudentEservice extends BaseStudentEservice
     public static function checkOnceApprovedRequest($studentId, $eserviceId){
         $params['studentId']= $studentId;
         $params['eserviceId'] = $eserviceId;
-        $params['inRequestStatus'] = [
-                StudentEservice::STATUS_APPROVED,
-                //StudentEservice::STATUS_REJECTED
-            ];
-        //$params['requestStatus'] = StudentEservice::STATUS_APPROVED;
+//        $params['inRequestStatus'] = [
+//                StudentEservice::STATUS_APPROVED,
+//                //StudentEservice::STATUS_REJECTED
+//            ];
+        $params['requestStatus'] = StudentEservice::STATUS_APPROVED;
         $params['resultCount'] =   ModelCache::RETURN_ALL;
         $params['countOnly'] = TRUE;
         $result = self::findByParams($params);
