@@ -15,6 +15,7 @@ use common\models\ExamBlockDate;
 use common\models\AcademicYear;
 use common\models\caching\ModelCache;
 use common\models\Eservice;
+use common\models\Block;
 
 /**
  * Trait contains all the functions to migrate student from 10th to 12th.
@@ -54,12 +55,12 @@ trait MigrateStudentTrait
         }
     }
 
-    private function _copyBasicDetails($studentModel, $studentExistingData)
+    private function _copyBasicDetails($studentModel, $studentExistingData, $params = [])
     {
-        $studentModel->academic_year_code = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
-        $studentModel->stream_code = Stream::STREAM_1CODE;
-        $studentModel->block_code = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);
-        $studentModel->course_code = \common\models\Course::SENIOR_SECONDARY;
+        $studentModel->academic_year_code = !empty($params['academicYearCode']) ? $params['academicYearCode'] : AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
+        $studentModel->stream_code = !empty($params['streamCode']) ? $params['streamCode'] : Stream::STREAM_1CODE;
+        $studentModel->block_code = !empty($params['blockCode']) ? $params['blockCode'] : \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);
+        $studentModel->course_code = !empty($params['courseCode']) ? $params['courseCode'] : \common\models\Course::SENIOR_SECONDARY;
         $studentModel->regional_code = $studentExistingData->regional_code;
         $studentModel->identity_type = $studentExistingData->identity_type;
         $studentModel->identity_no = $studentExistingData->identity_no;
@@ -411,6 +412,66 @@ trait MigrateStudentTrait
 
             return $data;
         }
+    }
+    
+    public function actionReRegister()
+    {
+        $result = Student::isReRegisterAllowed($this->studentId);
+        if($result['status'] == false){
+            throw new \components\exceptions\AppException('You are not allowed to re-register.');
+        }
+
+        $model = new \frontend\models\ChangeDetailsForm;
+        if(Yii::$app->request->isPost){
+            $postData = Yii::$app->request->post();
+            $model->load($postData);
+            $academicYearCode = AcademicYear::getActiveAcademicYearCode($model->stream_code);
+            $blockCode = Block::getActiveBlock($model->stream_code);
+            if(empty($academicYearCode) || empty($blockCode)){
+                throw new \components\exceptions\AppException('Active academic year or block is missing.');
+            }
+            
+
+            $transaction = Yii::$app->db->beginTransaction();
+            try {
+                $oldStudentModel = Student::findById($this->studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                ]);
+
+                $oldStudentModel->master_name = $this->_studentModel->master_name.'R';
+                $oldStudentModel->save(true, ['master_name']);
+            
+                $studentModel = new Student;
+                $this->_copyBasicDetails($studentModel, $this->_studentModel, [
+                    'streamCode' => $model->stream_code,
+                    'blockCode' => $blockCode,
+                    'academicYearCode' => $academicYearCode,
+                    'courseCode' => $this->_studentModel->course_code
+                ]);
+                $this->_copyOtherDetails($studentModel, $this->_studentModel);
+                if(!$studentModel->validate()){
+                    throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($studentModel->getErrors()));
+                    $transaction->rollBack();
+                }
+                $studentModel->save();
+                $this->_copyAddressDetails($studentModel->id);
+                $this->_copyDocument($studentModel->id);
+                $this->_updateParent($studentModel->id);
+                $transaction->commit();
+                $this->setSuccessMessage('Your details have been successfully copied. Please go to your dashboard and fill the other form details');
+                return $this->redirect(['/home/dashboard']);
+            }
+            catch (\Exception $ex) {
+                $transaction->rollBack();
+                throw new \components\exceptions\AppException($ex->getMessage());
+            }
+        }
+        
+        return $this->render('re-register/index', [
+            'model' => $model, 
+            'streamCode' => $this->_studentModel->stream_code,
+            'courseCode' => $this->_studentModel->course_code
+        ]);
     }
 
 }

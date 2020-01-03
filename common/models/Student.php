@@ -110,7 +110,7 @@ class Student extends BaseStudent implements IdentityInterface
             'dob' => date('Y-m-d', strtotime($this->date_of_birth)),
             'gender' => strtolower($this->gender),
         ]);
-        if($this->master_name != $newStudentDataString){
+        if($insert && $this->master_name != $newStudentDataString){
             $this->master_name = $newStudentDataString;
             $this->save(true, ['master_name']);
         }
@@ -3052,6 +3052,28 @@ class Student extends BaseStudent implements IdentityInterface
         $params['resultCount'] = ModelCache::RETURN_ALL;
         $params['limit'] = 10;
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['notDocumentType' => $type], $params));
+    }
+    
+    public static function isReRegisterAllowed($studentId)
+    {
+        $studentModel = self::findById($studentId);
+        $activeAcademicYear = AcademicYear::getActiveAcademicYearCode($studentModel['stream_code']);
+        $activeBlock = Block::getActiveBlock($studentModel['stream_code']);
+        $data = [
+            'status' => false,
+            'message' => '',
+        ];
+        $yearDiff = $activeAcademicYear - $studentModel['academic_year_code'];
+        if ($yearDiff < 5) {
+            $data['message'] = 'You are not allowed to re-register.';
+        }else if ($yearDiff == 5 && $activeBlock == $studentModel['block_code']) {
+            $data['message'] = 'You are not allowed to re-register.';
+        }
+        
+        if ($data['status'] == false && empty($data['message'])) {
+            $data['status'] = true;
+        }
+        return $data;
     }
 
 }
