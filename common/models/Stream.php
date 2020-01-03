@@ -142,7 +142,7 @@ class Stream extends BaseStream
             $streamList[$blockDate->stream_code] = Stream::getStreamName($blockDate->stream_code);
         }
         foreach ($streamList as $code => $value) {
-            if ($params['streamCode'] == $code) {
+            if (!empty($params['streamCode']) && $params['streamCode'] == $code) {
                 unset($streamList[$code]);
             }
             if($params['courseCode'] == Course::SECONDARY){

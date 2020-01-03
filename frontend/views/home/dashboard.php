@@ -29,6 +29,7 @@ if(!empty($studentModel->existing_learner)) {
 }
 $result = Student::isChangeAllowed($studentModel->id);
 $resultChangeStream = Student::isStreamChangeAllowed($studentModel->id);
+$reRegister = Student::isReRegisterAllowed($studentModel->id);
 $trackingNo = common\models\StudentBookTrack::getTrackingNo($studentModel->id);
 $this->registerJs("RegistrationController.changeDetails()");
 
@@ -67,6 +68,9 @@ $this->title = 'Dashboard';
                                     <div class="page__head-action">
                                         <?php if (($result['status'] === true && empty($result['message'])) || (($resultChangeStream['status'] === true && empty($resultChangeStream['message'])))): ?>
                                             <a class="btn btn-info white--color btn-sm changeDetails" href="<?= \yii\helpers\Url::toRoute(['/home/change-details']) ?>">Change Details</a>
+                                        <?php endif; ?>
+                                        <?php if (($reRegister['status'] === true && empty($reRegister['message']) && empty($studentModel->parent_child_id))): ?>
+                                            <a class="btn btn-info white--color btn-sm" href="<?= \yii\helpers\Url::toRoute(['/home/re-register']) ?>">Re-Register</a>
                                         <?php endif; ?>
                                         <a href="javascript:;" class="btn btn-danger white--color btn-sm" data-toggle="modal" data-target="#myDetail">My Details</a>  
                                     </div>

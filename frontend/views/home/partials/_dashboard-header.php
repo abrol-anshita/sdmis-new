@@ -40,13 +40,13 @@ $studentData = Yii::$app->student->identity;
         <?php if ($studentData->course_code == common\models\Course::SECONDARY 
                 && !empty($studentData->parent_child_id)): ?>
             <li>
-                <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student-login']) ?>"><span class="fa fa-link"></span> Go to Sr. Secondary</a>
+                <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student-login']) ?>"><span class="fa fa-link"></span> Go to Other Dashboard</a>
             </li>
         <?php endif; ?>
         <?php if ($studentData->course_code == common\models\Course::SENIOR_SECONDARY 
                 && !empty($studentData->parent_child_id)): ?>
             <li>
-                <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student-login']) ?>"><span class="fa fa-link"></span> Go to Secondary</a>
+                <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student-login']) ?>"><span class="fa fa-link"></span> Go to Other Dashboard</a>
             </li>
         <?php endif; ?>
         <li class="menu-icon">
