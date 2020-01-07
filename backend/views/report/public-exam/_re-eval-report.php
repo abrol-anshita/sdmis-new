@@ -63,7 +63,7 @@ $this->title = 'Re-evaluation Report';
                                                     <td><?= $report['subjectName'] ?></td>
                                                     <td><?= $report['exam_date'] ?></td>
                                                     <td><?= $report['block_code'] ?></td>
-                                                    <td><?= $report['exam_month'] ?></td>
+                                                    <td><?= $report['block_code'] == common\models\Block::STREAM_1BLOCK_1_CODE ? 4 : 10; ?></td>
                                                     <td><?= $report['dateofapplication'] ?></td>
                                                     <td><?= $report['total_fee'] ?></td>
                                                 </tr>

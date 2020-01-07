@@ -14,6 +14,7 @@ use Yii;
  * @property int $subject_code
  * @property int $exam_type
  * @property int $type
+ * @property string $exam_date
  * @property int $created_on
  * @property int $modified_on
  *
@@ -40,6 +41,7 @@ class StudentRecheckSubject extends \yii\db\ActiveRecord
         return [
             [['student_id', 'subject_code'], 'required'],
             [['student_id', 'academic_year_code', 'block_code', 'subject_code', 'exam_type', 'type', 'created_on', 'modified_on'], 'integer'],
+            [['exam_date'], 'safe'],
             [['student_id', 'subject_code', 'academic_year_code', 'block_code'], 'unique', 'targetAttribute' => ['student_id', 'subject_code', 'academic_year_code', 'block_code']],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
             [['block_code'], 'exist', 'skipOnError' => true, 'targetClass' => Block::className(), 'targetAttribute' => ['block_code' => 'code']],
@@ -61,6 +63,7 @@ class StudentRecheckSubject extends \yii\db\ActiveRecord
             'subject_code' => Yii::t('app', 'Subject Code'),
             'exam_type' => Yii::t('app', 'Exam Type'),
             'type' => Yii::t('app', 'Type'),
+            'exam_date' => Yii::t('app', 'Exam Date'),
             'created_on' => Yii::t('app', 'Created On'),
             'modified_on' => Yii::t('app', 'Modified On'),
         ];
