@@ -555,6 +555,34 @@ class AuthController extends AdminController
                     'aiName' => $studyCenterModel->name
         ]);
     }
+    
+    public function actionNonFunctionalRenewalReceipt($code)
+    {
+        $this->layout = false;
+        $scParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
+        $studyCenterModel = \common\models\StudyCenter::findByCode($code, $scParams);
+        $isRequired = $studyCenterModel->renewal_required;
+        if (!$isRequired) {
+            throw new \components\exceptions\AppException("Oops! You are not eligible for this action");
+        }
+        
+        $otherTmaFee = \common\models\OtherFee::getRenewalFeesByReferenceId($studyCenterModel->id);
+        if (empty($otherTmaFee)) {
+            $this->setErrorMessage('No Renewal fee found.');
+            return $this->refresh();
+        }
+
+        $transaction = \common\models\OtherTransaction::findByReferenceId($studyCenterModel->id, [
+                    'otherFeeId' => $otherTmaFee['id'],
+                    'payStatus' => \common\models\OtherTransaction::TYPE_STATUS_PAID,
+        ]);
+        
+        return $this->render('@common/views/receipt/renewal-payment-receipt.php', [
+                    'receipt' => true,
+                    'paymentDetails' => $transaction,
+                    'studyCenterModel' => $studyCenterModel
+        ]);
+    }
 
     private function setSession($params)
     {

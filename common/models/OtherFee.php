@@ -151,7 +151,34 @@ class OtherFee extends BaseOtherFee
             return $model->id;
         }
     }
-
+    
+    public static function getRenewalFeesByReferenceId($referenceId)
+    {
+        $list = [];
+        $data = self::findByReferenceId($referenceId, [
+                    'module' => self::MODULE_RENEWAL,
+        ]);
+        if (empty($data)) {
+            return $list;
+        }
+        $feeDetails = OtherFeeDetail::findByOtherFeesId($data['id'], [
+                    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+        ]);
+        $list['totalFees'] = $data['total_fee'];
+        $total = 0;
+        foreach ($feeDetails as $key => $value) {
+            if ($value['component_type'] == OtherFeeDetail::RENEWAL_FEE) {
+                $list['applicationFees'] = $value['component_amount'];
+            }
+            else {
+                $total += $value['component_amount'];
+            }
+        }
+        $list['registrationFees'] = $total;
+        $list['id'] = $data['id'];
+        return $list;
+    }
+    
     public static function getStudentFees($studentId)
     {
         $list = [];

@@ -46,7 +46,8 @@ $this->title ="List of AIs with Renewal Fees due";
                                                 'module' => OtherFee::MODULE_RENEWAL
                                             ];
                                             if (OtherFee::checkOtherFeeStatus($params)) {
-                                                echo "<a href='javascipt:;' class='button  button--small green text'>Paid</a>";
+                                                echo "<a href='javascipt:;' class='button  button--small green text'>Paid</a>".
+                                                "&nbsp;<a target='_blank' href='" . yii\helpers\Url::toRoute('/auth/non-functional-renewal-receipt') . "?code=" . $record['code'] . "' class='button  button--small peach text'><i class='fa fa-download'></i>Receipt</a>";
                                             }
                                             else {
                                                 ?>
