@@ -146,5 +146,16 @@ class SearchController extends AppController
                     'model' => $model
         ]);
     }
+    
+    public function actionTestCscWallet()
+    {
+        $dataParams = [
+            'paymentMethod' => \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET,
+            'appModule' => \common\models\StudentFee::MODULE_EXAM_FEE
+        ];
+        $cscObj = new \components\cscwallet\CscWallet($dataParams);
+        $result = $cscObj->get_status('ae95c7eefd8af016df6a');
+        pr($result);
+    }
 
 }

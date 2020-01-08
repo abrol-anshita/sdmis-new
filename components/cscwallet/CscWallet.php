@@ -13,7 +13,6 @@ class CscWallet extends Component
     private $merchantKey = '99203';
     private $publicKey = 'LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0NCk1JR2ZNQTBHQ1NxR1NJYjNEUUVCQVFVQUE0R05BRENCaVFLQmdRRExZc214QTA4MzUycU15b3RRNjZGRWplRWkNCjBoQlg0UlV1ZndPS29yY1hRK3BIdFBiREIzOVRlRWhPbVMyY3UrakJzaW9qQkt5a080OVpMakF2UGlTQk5DcngNClR5VnhSak9DQis3azRVYTEwYmJtbERDYjVROVk4RklmYy9QSko0Y2FyeGRvSng0anR2VDlWVGs1QWtDTWdPTEkNCmd0T3BZb0JpL2xaWG95WmR3d0lEQVFBQg0KLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0t';
     private $privateKey = 'LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tDQpNSUlDZGdJQkFEQU5CZ2txaGtpRzl3MEJBUUVGQUFTQ0FtQXdnZ0pjQWdFQUFvR0JBTHJWR0pSdHlXOFc5ekorDQp5dDN4NW5Hbnh1RTQvTzNNNGdrYlRZeURVWk9iZ3JsY2VBaU9hTTVNc3gvdUtud2Yza1dKK3lCbVhrY2RRVzVnDQp1dys4VmIxcDNyR3U3d0xOTkNST3AwaXRZWk1HSmFFRXR5Y2xuTXRLM1JzelNrdmNwc0JSV3pLc0JvYnBucG5nDQptdG5pcXJZODBkeVZlZVorZkpsZ1pHVXUvMlMzQWdNQkFBRUNnWUVBdGpQbFliTmpzNlA0OVZTenNSa2N2SkI3DQpvdDk1d3N1QlVKSkE0WnliYk5GRy9sQlFleit1dENvV3NqZ0pWTDJiZmNPZmxheGZtd2pMNjhJSUM4T0c5S05wDQoyK3ljRmFpSm1ieXljcUhNYU9CWHpUNlU2WWQ0MWZTRDhoWDA5WlZCUGJDdXcxTTV6S2VwU0kzMlBhUkZQSy9NDQoya01IMTBzamExcGpyZ2ZBaWxrQ1FRRHEyYWFvYm15Vm5OTU44cEJCbk5wQ25XREdTa0pocTJ2OUVWa1Q3Z25LDQpwVU9jOERpTFdoSTZDTlRwenUrQTUxRGQvS1pnRTJKN0R5cGl5UTRJTzRtdEFrRUF5NmhyZUhzdnRoa1h1NzZVDQptbkdZRW9WWlFaMzR6Wmd5aFlnM1VHOVdma1VLQjNnT0I5NFFUOFJjSCtLZHNoS3EvQ1A2aEJNeWRtM1A1aTdODQpuMnc4Y3dKQWNoZ2haa3lYUml3MVFONXFCT1pPQnZUc1VnazdyTFdhTmcwYWlKc3BlS0RIYzFRbE5GWWk2cnpsDQpxMTFVYi94eEJoZTdRSXZLV1Z5cHkrby9mZkptMVFKQU1STDBVcVBjYTFUQWswenBJZzRkUnRrN0dNU29IMko5DQpTZy80eERrUDduMVVYVmhnaVNUSmFXODNnN2RucUhFM0ltckpBdXBkVG94SGZIL3FyRys0WVFKQWVFRXdCeG5uDQpHM0wyTE5iS0o2WXF2QTZvOG9NaDlwcEpQNjVmMXowcEJQTktUZzRPQmF0cHozUFhHcmNiV09vV1RKNC84WXhRDQpoaWhTb3Bod3hXSEdydz09DQotLS0tLUVORCBQUklWQVRFIEtFWS0tLS0t';
-    
     public $clientId;
     public $clientSecret;
     public $clientToken;
@@ -23,22 +22,21 @@ class CscWallet extends Component
     public $surlFee;
     public $furlFee;
     public $productId;
-       
     public $authorizationEndpointUrl = "https://connect.csc.gov.in/account/authorize"; //"https://connectuat.csccloud.in/account";
     public $tokenEndpointUrl = "https://connect.csc.gov.in/account/token";
     public $resourceUrl = "https://connect.csc.gov.in/account/resource";
 
     public function __construct($config = [])
     {
-        if(!isset($config['paymentMethod']) || empty($config['paymentMethod'])) {
+        if (!isset($config['paymentMethod']) || empty($config['paymentMethod'])) {
             throw new exceptions\AppException("Invalid Payu Payment Method.");
         }
-        
+
         $this->cscObj = new CscBridge([
             'publicKey' => $this->publicKey,
             'privateKey' => $this->privateKey
         ]);
-        
+
         $this->paymentMethod = $config['paymentMethod'];
         $this->clientId = Yii::$app->params['csc.wallet']['clientId'];
         $this->clientSecret = Yii::$app->params['csc.wallet']['clientSecret'];
@@ -47,8 +45,8 @@ class CscWallet extends Component
         $this->surlFee = Yii::$app->params['csc.wallet']['surlFee'];
         $this->furlFee = Yii::$app->params['csc.wallet']['furlFee'];
         $this->productId = Yii::$app->params['csc.wallet']['productId'];
-        
-        if(!empty($config['appModule']) && $config['appModule'] == \common\models\StudentFee::MODULE_EXAM_FEE){
+
+        if (!empty($config['appModule']) && $config['appModule'] == \common\models\StudentFee::MODULE_EXAM_FEE) {
             $this->productId = Yii::$app->params['csc.wallet']['productIdExam'];
         }
 
@@ -180,21 +178,53 @@ class CscWallet extends Component
         return 1;
     }
 
-    public function get_status($tid, $csc_txn)
+    public function get_status($tid)
     {
         if (!isset($this->merchantKey)) {
             throw new \components\exceptions\AppException("Merchant ID not set. Please call set_mid first.");
         }
         $data = [
+            'merchant_id' => $this->merchantKey,
             'merchant_txn' => $tid,
-            'csc_txn' => $csc_txn
+            'csc_txn' => 'N'
         ];
+        $message_cipher = $this->cscObj->encrypt_message_for_wallet("merchant_id={$data['merchant_id']}|merchant_txn={$data['merchant_txn']}|csc_txn={$data['csc_txn']}|", FALSE);
+        $json_data_array = array(
+            'merchant_id' => $this->merchantKey,
+            'request_data' => $message_cipher
+        );
+
+        $post = json_encode($json_data_array);
+        // cURL Request starts here
+        $ch = curl_init();
+        $headers = array('Content-Type: application/json');
+        curl_setopt_array($ch, array(
+            CURLOPT_RETURNTRANSFER => 1,
+            CURLOPT_URL => "https://bridge.csccloud.in/v2/transaction/status",
+            CURLOPT_VERBOSE => true,
+            CURLOPT_HEADER => false,
+            CURLOPT_HTTPHEADER => $headers,
+            CURLINFO_HEADER_OUT => false,
+            CURLOPT_USERAGENT => 'Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.0)',
+            CURLOPT_POST => 1,
+            CURLOPT_POSTFIELDS => $post
+        ));
+        $server_output = curl_exec($ch);
+        $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        if ($server_output) {
+            $xml_response = $this->_parse_api_resp_to_array($server_output);
+            $xml_response = (array) $xml_response;
+            echo '<pre>';
+            print_r($xml_response);die;
+            print_r($p);die;
+        }
+        die('here');
         $result = $this->_call_cscwallet_api('transaction/status', $data);
 
         echo json_encode($result);
         return 1;
     }
-    
+
     public function get_reverse($tid, $merchant_txn_datetime)
     {
         if (!isset($this->merchantKey)) {
@@ -294,13 +324,13 @@ class CscWallet extends Component
     {
         if (!$headers)
             $headers = array('Content-Type: application/json');
-        
-        if (isset($this->junk)){
+
+        if (isset($this->junk)) {
             $url = $this->junk;
         }
-        
+
         $curl = curl_init();
-        
+
         curl_setopt_array($curl, [
             CURLOPT_RETURNTRANSFER => 1,
             CURLOPT_URL => $url,
@@ -329,17 +359,17 @@ class CscWallet extends Component
     private function _parse_api_resp_to_array($serv_resp)
     {
         $xml_response = simplexml_load_string($serv_resp);
-        if($xml_response->response_data == "NA"){
+        if ($xml_response->response_data == "NA") {
             return $xml_response;
         }
         $p = $this->decrypt($xml_response->response_data);
         $p = explode('|', $p);
         $fine_params = [];
         foreach ($p as $param) {
-            if(empty($param)){
+            if (empty($param)) {
                 continue;
             }
-            
+
             $param = explode('=', $param);
             if (isset($param[0])) {
                 $fine_params[$param[0]] = $param[1];
@@ -385,7 +415,7 @@ class CscWallet extends Component
     {
         return $this->cscObj->encrypt_message_for_wallet($message_text, FALSE);
     }
-    
+
     /**
      * 
      * @param type $url
@@ -402,15 +432,15 @@ class CscWallet extends Component
         curl_setopt($curl, CURLINFO_HEADER_OUT, false);
         curl_setopt($curl, CURLOPT_USERAGENT, 'Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.0)');
         curl_setopt($curl, CURLOPT_POST, 1);
-        
-        if ($post && is_array($post) && count($post) > 0){
+
+        if ($post && is_array($post) && count($post) > 0) {
             curl_setopt($curl, CURLOPT_POSTFIELDS, $post);
         }
 
         if ($heads && is_array($heads) && count($heads) > 0) {
             curl_setopt($curl, CURLOPT_HTTPHEADER, $heads);
         }
-        
+
         $result = curl_exec($curl);
         if (curl_errno($curl)) {
             throw new exceptions\AppException(curl_error($curl));
@@ -420,9 +450,8 @@ class CscWallet extends Component
 
         return $result;
     }
-    
-    
-    public function connectEncrypt($in_t) 
+
+    public function connectEncrypt($in_t)
     {
         $key = $this->clientToken;
         $pre = ":";
@@ -434,7 +463,7 @@ class CscWallet extends Component
         $dec = @mcrypt_encrypt(MCRYPT_RIJNDAEL_128, $key, $ptext, MCRYPT_MODE_CBC, $iv);
         return bin2hex($dec);
     }
-    
+
     public function createTransactionId()
     {
         // Generate random transaction id
