@@ -91,7 +91,7 @@ class OtherFee extends BaseOtherFee
 
     public static function checkOtherFeeStatus($params)
     {
-        $otherFeeModel = self::findByStudentId($params['referenceId'], [
+        $otherFeeModel = self::findByReferenceId($params['referenceId'], [
                     'module' => $params['module'],
                     'referenceType' => $params['referenceType'],
                     'payStatus' => self::STATUS_PAID

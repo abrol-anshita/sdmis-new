@@ -4,6 +4,7 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 
+$this->title = "Renewal Fee Details";
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -20,7 +21,7 @@ $form = ActiveForm::begin([
         <div class="col-md-12 col-xs-12"> 
             <div class="body-content__wrapper withFixFormHeight">
                 <div class="content-wrap">
-                    <h3 class="main-title text-center has-margin-bottom-20 has-padding-bottom-15"> Renewal Fee Details </h3>
+                    <h3 class="main-title text-center has-margin-bottom-20 has-padding-bottom-15"> <?= $this->title ?> </h3>
                     <div class="row">
                         <div class="col-md-12 col-sm-6 col-xs-12">
                             <label>AI Code : <?= $code ?></label> 
