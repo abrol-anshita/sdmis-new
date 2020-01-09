@@ -61,14 +61,22 @@ class Icici extends \yii\base\Component
     
     public function retrieveTransactionDetail($transactionId, $params = [])
     {
-        $retreiveUrl = $this->verifyUrl . '?ezpaytranid=&amount=&paymentmode=&merchantid=&trandate=&pgreferenceno=' . $transactionId;
+        $retreiveUrl = $this->verifyUrl . "?ezpaytranid=&amount=&paymentmode=&merchantid={$this->merchantKey}&trandate=&pgreferenceno={$transactionId}";
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, $retreiveUrl);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, TRUE);
         curl_setopt($ch, CURLOPT_HEADER, FALSE);
         $response = curl_exec($ch);
         curl_close($ch);
-        $this->response = $response;
+        if(!empty($response)){
+            $data = [];
+            $response = explode('&', $response);
+            foreach ($response as $key => $value) {
+                $arr = explode('=', $value);
+                $data[$arr[0]] = $arr[1];
+            }
+        }
+        return $data;
     }
     
     public function getPaymentUrl($params = [])

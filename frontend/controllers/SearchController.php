@@ -157,5 +157,12 @@ class SearchController extends AppController
         $result = $cscObj->get_status('ae95c7eefd8af016df6a');
         pr($result);
     }
+    
+    public function actionTestIcici()
+    {
+        $cscObj = new \components\Icici(['paymentMethod' => \common\models\StudentFee::PAYMENT_MODE_ICICI]);
+        $result = $cscObj->retrieveTransactionDetail('ff3b5d743182f479fa26');
+        pr($result);
+    }
 
 }
