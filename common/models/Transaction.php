@@ -34,8 +34,13 @@ class Transaction extends BaseTransaction
     const PAYMENT_TYPE_UBI = 'UBI';
     const PAYMENT_TYPE_IDBI = 'IDBI';
     const PAYMENT_TYPE_HDFC = 'HDFC';
+    const PAYMENT_TYPE_ICICI = 'ICICI';
     
     const PAYMENT_SUCCESS = 'success';
+    
+    const ICICI_SUCCESS_1 = 'Success';
+    const ICICI_SUCCESS_2 = 'RIP';
+    const ICICI_SUCCESS_3 = 'SIP';
     
     const IS_CONSUMED_YES = 1;
     const IS_CONSUMED_NO = 0;
@@ -491,7 +496,11 @@ class Transaction extends BaseTransaction
         }
 
         try {
-            $this->processPayuScheduler($transactionIds, $paymentApi);
+            if($paymentApi == self::PAYMENT_TYPE_ICICI){
+                $this->processIciciScheduler($transactionIds, $paymentApi);
+            }else{
+                $this->processPayuScheduler($transactionIds, $paymentApi);
+            }
         }
         catch (\Exception $ex) {
             $this->schedulerJobError = 'Transaction Error - ' . $ex->getMessage();
@@ -550,7 +559,6 @@ class Transaction extends BaseTransaction
                     'gateway_id' => $response['mihpayid'],
                     'response_amount' => $response['amt'],
                     'status' => self::TYPE_STATUS_PAID,
-                    'response' => \yii\helpers\Json::encode($response),
                     'is_processed' => self::IS_PROCESSED,
                     'is_consumed' => self::IS_CONSUMED_YES
                 ];
@@ -584,6 +592,83 @@ class Transaction extends BaseTransaction
             }
         }
         
+        return TRUE;
+    }
+    
+    /**
+     * Payment Verification by ICICI
+     * 
+     * @param type $transactionIds
+     * @param type $paymentApi
+     * @return boolean
+     */
+    public function processIciciScheduler($transactionIds, $paymentApi)
+    {
+        $transactionModel = Transaction::findByParams([
+                    'selectCols' => [
+                        'transaction.id', 'transaction.transaction_id'
+                    ],
+                    //'inIds' => $transactionIds,
+                    'id' => $transactionIds,
+                    'resultCount' => caching\ModelCache::RETURN_ALL
+        ]);
+
+        if ($transactionModel == NULL || empty($transactionModel)) {
+            throw new \components\exceptions\AppException('Sorry, Transaction Model cannot be null');
+        }
+
+        $Obj = new \components\Icici(['paymentMethod' => $paymentApi]);
+        $pendingTransactionIds = \yii\helpers\ArrayHelper::getColumn($transactionModel, 'transaction_id');
+        
+        foreach ($pendingTransactionIds as $key => $pendingTransactionId) {
+            $response = $Obj->retrieveTransactionDetail($pendingTransactionId);
+            // empty ICICI response
+            if (empty($response)) {
+                Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id =:id', [':id' => $transactionIds]);
+                continue;
+            }
+            if (isset($response['status']) && in_array($response['status'], [self::ICICI_SUCCESS_1, self::ICICI_SUCCESS_2, self::ICICI_SUCCESS_3])) {
+                $model = Transaction::findByParams(['transactionId' => $response['pgreferenceno']]);
+                if ($model === NULL) {
+                    continue;
+                }
+                
+                $updateAttr = [
+                    'gateway_id' => $response['ezpaytranid'],
+                    'response_amount' => $response['amount'],
+                    'status' => self::TYPE_STATUS_PAID,
+                    'is_processed' => self::IS_PROCESSED,
+                    'is_consumed' => self::IS_CONSUMED_YES
+                ];
+                
+                Transaction::updateAll($updateAttr, 'id=:id', [':id' => $model['id']]);
+
+                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($model['id'], [
+                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                ]);
+
+                if (!empty($transactionDetails)) {
+                    $transactionDetails->response_data = \yii\helpers\Json::encode($response);
+                    $transactionDetails->save(true, ['response_data']);
+                }
+
+                try {
+                     
+                    self::processAfterTransaction($model['student_id'], $model['id']);
+                }
+                catch (\Exception $ex) {
+                    \Yii::error('SQS Transaction Error - ' . $model['id'] . ':' . $ex->getMessage());
+                    $this->updateFailedTransaction($model['id'],  $ex->getMessage());
+                    continue;
+                }
+            }
+            else {
+                Transaction::updateAll([
+                    'status' => self::TYPE_STATUS_FAILED,
+                    'is_processed' => self::IS_PROCESSED
+                ], 'transaction_id =:transactionId', [':transactionId' => $pendingTransactionId]);
+            }
+        }
         return TRUE;
     }
 
