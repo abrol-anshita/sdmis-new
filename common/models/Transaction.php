@@ -443,7 +443,7 @@ class Transaction extends BaseTransaction
             $params = [
                 'selectCols' => 'transaction.id',
                 'isProcessed' => self::IS_NOT_PROCESS,
-                'notRecheckProcessed' => self::IS_PROCESSED_RECHECK,
+              //  'notRecheckProcessed' => self::IS_PROCESSED_RECHECK,
                 'inPayStatus' => [
                     self::TYPE_STATUS_FOR_CREATED,
                     self::TYPE_STATUS_PENDING,
@@ -464,7 +464,7 @@ class Transaction extends BaseTransaction
                 'orderBy' => [
                     'id' => SORT_DESC
                 ],
-                'greaterCreatedOn' => strtotime('-2 months'), //(time() - 1800),
+                //'greaterCreatedOn' => strtotime('-2 months'), //(time() - 1800),
                 'resultCount' => caching\ModelCache::RETURN_ALL,
 
             ];
