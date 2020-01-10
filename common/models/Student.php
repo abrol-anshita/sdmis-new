@@ -1683,7 +1683,7 @@ class Student extends BaseStudent implements IdentityInterface
         $data['student_document'] = [];
         $data['student_notification'] = [];
         $data['student_media'] = [];
-        $data['student_document_archive'];
+        $data['student_document_archive'] = [];
         if (!empty($studentDocumentModels)) {
             $data['student_document'] = \yii\helpers\ArrayHelper::toArray($studentDocumentModels);
             $studentNotificationModels = \common\models\Notification::findByStudentId($model->id, [
@@ -1877,6 +1877,16 @@ class Student extends BaseStudent implements IdentityInterface
         if (!empty($studentBookTrack)) {
             $data['student_book_track'] = \yii\helpers\ArrayHelper::toArray($studentBookTrack);
             \common\models\StudentBookTrack::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+        
+        $studentExamOndemand = \common\models\StudentExamOndemand::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_exam_ondemand'] = [];
+        if (!empty($studentExamOndemand)) {
+            $data['student_exam_ondemand'] = \yii\helpers\ArrayHelper::toArray($studentExamOndemand);
+            \common\models\StudentExamOndemand::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
 
         return $data;

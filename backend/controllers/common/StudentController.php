@@ -416,6 +416,13 @@ class StudentController extends \backend\controllers\AdminController
         if ($model->pay_status == \common\models\Student::PAY_STATUS_UNPAID) {
             $transaction = \Yii::$app->db->beginTransaction();
             try {
+                $childStudentModel = Student::findByParentChildId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                ]);
+                if(!empty($childStudentModel)){
+                    $childStudentModel->parent_child_id = NULL;
+                    $childStudentModel->save(true, ['parent_child_id']);
+                }
                 $model->getAllStudentRelatedData($model);
                 $model->delete();
                 $this->setSuccessMessage('Student deleted successfully.');
