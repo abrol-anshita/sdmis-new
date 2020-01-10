@@ -1683,6 +1683,7 @@ class Student extends BaseStudent implements IdentityInterface
         $data['student_document'] = [];
         $data['student_notification'] = [];
         $data['student_media'] = [];
+        $data['student_document_archive'];
         if (!empty($studentDocumentModels)) {
             $data['student_document'] = \yii\helpers\ArrayHelper::toArray($studentDocumentModels);
             $studentNotificationModels = \common\models\Notification::findByStudentId($model->id, [
@@ -1702,6 +1703,24 @@ class Student extends BaseStudent implements IdentityInterface
                         $result = Yii::$app->amazons3->deleteFile($mediaModel->cdn_path);
                     }
                     $mediaModel->delete();
+                }
+            }
+            $studentDocumentArchive = \common\models\StudentDocumentArchive::findByStudentId($model->id, [
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                        'resultCount' => 'all'
+            ]);
+            if(!empty($studentDocumentArchive)){
+                $data['student_document_archive'] = \yii\helpers\ArrayHelper::toArray($studentDocumentArchive);
+                foreach ($studentDocumentArchive as $key => $studentDocumentArchiveModel) {
+                    $mediaModel = \common\models\Media::find()->where('id=:id', [':id' => $studentDocumentArchiveModel['media_id']])->one();
+                    $data['student_media'][] = \yii\helpers\ArrayHelper::toArray($mediaModel);
+                    $studentDocArchive = \common\models\StudentDocumentArchive::deleteAll('id =:id', [':id' => $studentDocumentArchiveModel['id']]);
+                    if ($studentDocArchive) {
+                        if ($model->pay_status == \common\models\Student::PAY_STATUS_UNPAID) {
+                            $result = Yii::$app->amazons3->deleteFile($mediaModel->cdn_path);
+                        }
+                        $mediaModel->delete();
+                    }
                 }
             }
         }
@@ -1848,6 +1867,16 @@ class Student extends BaseStudent implements IdentityInterface
         if (!empty($studentConnection)) {
             $data['student_connection'] = \yii\helpers\ArrayHelper::toArray($studentConnection);
             \common\models\StudentConnection::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+        
+        $studentBookTrack = \common\models\StudentBookTrack::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_book_track'] = [];
+        if (!empty($studentBookTrack)) {
+            $data['student_book_track'] = \yii\helpers\ArrayHelper::toArray($studentBookTrack);
+            \common\models\StudentBookTrack::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
 
         return $data;
