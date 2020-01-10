@@ -199,16 +199,28 @@ $form = \yii\bootstrap\ActiveForm::begin([
             </li>
         <?php endif; ?>
         <?php if (!empty($isRecheckReval)): ?>
-            <li>
-                <?=
-                        $form->field($model, 'regional_code', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList(
-                                common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
-                        )->label(FALSE);
-                ?>
-            </li>
+            <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+                <li>
+                    <?=
+                            $form->field($model, 'state_code', [
+                                'template' => "{label}\n{input}\n{hint}\n{error}",
+                            ])
+                            ->dropDownList(
+                                    common\models\location\State::getStateDropdown(), ['class' => 'chzn-select state', 'prompt' => 'Select State']
+                            )->label(FALSE);
+                    ?>
+                </li>
+                <li>
+                    <?=
+                            $form->field($model, 'district_code', [
+                                'template' => "{label}\n{input}\n{hint}\n{error}",
+                            ])
+                            ->dropDownList(
+                                    common\models\location\District::getDistrictDropdown(), ['class' => 'chzn-select district', 'prompt' => 'Select District']
+                            )->label(FALSE);
+                    ?>
+                </li>
+            <?php endif; ?>
             <li>
                 <?=
                         $form->field($model, 'exam_type', [

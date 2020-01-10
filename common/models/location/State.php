@@ -100,7 +100,7 @@ class State extends BaseState
         if (isset($params['isAadhaarState'])) {
             $modelAQ->andWhere('state.is_aadhaar_state = :isAadhaarState', [':isAadhaarState' => $params['isAadhaarState']]);
         }
-        
+
         return (new \common\models\caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 

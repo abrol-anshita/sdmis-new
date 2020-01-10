@@ -1,5 +1,6 @@
 <?php
 $this->title = 'Re-evaluation Report';
+$this->registerJs("ReportController.summary()");
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">

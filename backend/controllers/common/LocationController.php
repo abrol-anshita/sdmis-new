@@ -26,12 +26,19 @@ class LocationController extends \backend\controllers\AdminController
     public function actionGetState()
     {
         $countryCode = Yii::$app->request->post('countrycode');
-        if (empty($countryCode)) {
+        $regionalCode = Yii::$app->request->post('regionalCode');
+        if (empty($countryCode) && empty($regionalCode)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
-
-        $stateModel = \common\models\location\State::getStateDropdown(['countryCode' => $countryCode]);
-
+        $params = [];
+        if(!empty($regionalCode)){
+            $reqionalModel = \common\models\Regional::findByCode($regionalCode);
+            $countryCode = $reqionalModel['country_code'];
+            $params['code'] = $reqionalModel['state_code'];
+        }
+        $params['countryCode'] = $countryCode;
+        $stateModel = \common\models\location\State::getStateDropdown($params);
+        
         $template = $this->renderPartial('/common/location/_dropdown.php', ['dropdownArr' => $stateModel, 'prompt' => 'Select State']);
 
         return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);

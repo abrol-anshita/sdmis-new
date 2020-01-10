@@ -76,6 +76,7 @@ class PublicExamSearch extends \yii\base\Model {
                 ->select($selectParams)
                 ->innerJoin('regional', 'regional.code = student.regional_code')
                 ->innerJoin('student_recheck_subject', 'student_recheck_subject.student_id = student.id')
+                ->innerJoin('study_center', 'study_center.id = student.study_center_id')
                 ->innerJoin("(SELECT student_fee.id fees_id, student_id,student_fee.total_fee FROM student_fee JOIN student_fee_detail  ON (student_fee.id = student_fee_detail.student_fees_id )
                     WHERE `component_type` = 3 AND unit_rate = 300 AND module = 'RECHECK_FEE' AND `status` = 1) sf", 'sf.student_id = student.id'
                 )
@@ -124,6 +125,12 @@ class PublicExamSearch extends \yii\base\Model {
             $blockCode = $this->exam_month == \common\models\PublicExamAttendance::APRIL_EXAM ? \common\models\Block::STREAM_1BLOCK_1_CODE : \common\models\Block::STREAM_1BLOCK_2_CODE;
             $query->andWhere('student_recheck_subject.block_code = :blockCode', [':blockCode' => $blockCode]);
         }
+        if (!empty($this->state_code)) {
+            $query->andWhere('study_center.state_code = :stateCode', [':stateCode' => $this->state_code]);
+        }
+        if (!empty($this->district_code)) {
+            $query->andWhere('study_center.district_code = :districtCode', [':districtCode' => $this->district_code]);
+        }
 
         return $report = $query->asArray()->all();
     }
@@ -144,6 +151,7 @@ class PublicExamSearch extends \yii\base\Model {
                 ->select($selectParams)
                 ->innerJoin('regional', 'regional.code = student.regional_code')
                 ->innerJoin('student_recheck_subject', 'student_recheck_subject.student_id = student.id')
+                ->innerJoin('study_center', 'study_center.id = student.study_center_id')
                 ->innerJoin("(SELECT student_fee.id fees_id, student_id,student_fee.total_fee FROM student_fee JOIN student_fee_detail  ON (student_fee.id = student_fee_detail.student_fees_id )
                     WHERE `component_type` = 4 AND module = 'RECHECK_FEE' AND `status` = 1) sf", 'sf.student_id = student.id'
                 )
@@ -191,6 +199,12 @@ class PublicExamSearch extends \yii\base\Model {
         if (!empty($this->exam_month) && $this->exam_type == StudentRecheckSubject::TYPE_PUBLIC_EXAM) {
             $blockCode = $this->exam_month == \common\models\PublicExamAttendance::APRIL_EXAM ? \common\models\Block::STREAM_1BLOCK_1_CODE : \common\models\Block::STREAM_1BLOCK_2_CODE;
             $query->andWhere('student_recheck_subject.block_code = :blockCode', [':blockCode' => $blockCode]);
+        }
+        if (!empty($this->state_code)) {
+            $query->andWhere('study_center.state_code = :stateCode', [':stateCode' => $this->state_code]);
+        }
+        if (!empty($this->district_code)) {
+            $query->andWhere('study_center.district_code = :districtCode', [':districtCode' => $this->district_code]);
         }
         
         return $report = $query->asArray()->all();
