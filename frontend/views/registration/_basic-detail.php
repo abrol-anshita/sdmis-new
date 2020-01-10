@@ -464,7 +464,7 @@ $form = ActiveForm::begin([
                                                         ->label('<span class="is__form__label--title">Type of Disability (If any)</span>');
                                                 ?>
                                             </div>
-                                            <?php if ($model->is_special_category != Student::SPECIAL_CATEGORY_NEPIA) { ?>
+                                            <?php // if ($model->is_special_category != Student::SPECIAL_CATEGORY_NEPIA) { ?>
                                                 <div class="col-12 col-md-6">
                                                     <?=
                                                             $form->field($model, 'ex_serviceman', [
@@ -474,7 +474,7 @@ $form = ActiveForm::begin([
                                                             ->label('<span class="is__form__label--title">Ex-Serviceman</span>');
                                                     ?>
                                                 </div>
-                                            <?php } ?>
+                                            <?php // } ?>
                                             <div class="col-12 col-md-6">
                                                 <?=
                                                         $form->field($model, 'study_medium', [
