@@ -13,7 +13,7 @@ use common\models\Permission;
 class UserController extends AdminController
 {
     public function beforeAction($action)
-    {
+    {      
         if (!in_array($action->id, ['reset-study-center-password', 'profile'])  && !Yii::$app->user->hasModulePermission(Permission::USER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }

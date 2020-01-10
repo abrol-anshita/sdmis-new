@@ -79,7 +79,7 @@ $form = ActiveForm::begin([
         ?>
     </div>
 </div>
-<?php if (\Yii::$app->user->hasAdminRole()): ?>
+<?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
     <div class="row">
         <?php if (!$profile): ?>
             <div class="col-md-6 col-sm-6 col-xs-12">

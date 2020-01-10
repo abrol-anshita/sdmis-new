@@ -346,6 +346,13 @@ class AdminSidebarWidget extends Widget
                 ]
             ];
         }
+        if (Yii::$app->user->hasModulePermission(Permission::USER)) {
+            $this->menu['user'] = [
+                'icon' => 'fa fa-users',
+                'url' => Url::toRoute(['/user/index']),
+                'name' => 'User Manager'
+            ];
+        }
         if (Yii::$app->user->hasModulePermission(Permission::STUDY_CENTER)) {
             $this->menu['study-center'] = [
                 'icon' => 'fa fa-tachometer',
