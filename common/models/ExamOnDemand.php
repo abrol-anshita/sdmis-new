@@ -329,7 +329,7 @@ class ExamOnDemand extends BaseExamOnDemand
                     $examCenterCalendarModel->seats_consume += 1;
                     $examCenterCalendarModel->save(TRUE, ['seats_consume']);
                 }
-                    
+
                 $examOnDemand = new ExamOnDemand();
                 $examOnDemand->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode($streamCode);
                 $examOnDemand->block_code = \common\models\Block::getActiveBlock($streamCode);
@@ -337,10 +337,10 @@ class ExamOnDemand extends BaseExamOnDemand
                 $examOnDemand->student_id = $student->student_id;
                 $examOnDemand->subject_code = $student->subject_code;
                 $examOnDemand->proposed_date = $student->proposed_date;
-                if($seatAvailable > $seatConsumed){
+                if ($seatAvailable > $seatConsumed) {
                     $examOnDemand->confirm_date = $student->proposed_date;
                 }
-                if($examOnDemand->save()){
+                if ($examOnDemand->save()) {
                     $student->delete();
                 }
             }
@@ -547,7 +547,15 @@ class ExamOnDemand extends BaseExamOnDemand
             $model->proposed_date = $data['proposeDate'];
             $model->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode($streamCode);
             $model->block_code = \common\models\Block::getActiveBlock($streamCode);
-            if(!empty($data['confirmDate'])){
+            if (!empty($data['confirmDate'])) {
+                $confirmDateExists = ExamOnDemand::find()->where([
+                            'student_id' => $data['studentId'],
+                            'confirm_date' => $data['confirmDate'],
+                        ])->exists();
+
+                if ($confirmDateExists) {
+                    return;
+                }
                 $model->confirm_date = $data['confirmDate'];
             }
             if (!$model->save()) {
