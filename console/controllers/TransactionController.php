@@ -79,5 +79,21 @@ class TransactionController extends \yii\console\Controller
             }
         }
     }
+    
+    public function actionProcessRecheck()
+    {
+        $records = (new \yii\db\Query())->select(['*'])->from('tr_test')->all();
+        $transaction = Yii::$app->db->beginTransaction();
+        try{
+            foreach ($records as $key => $record) {
+                $transaxtionObj = new Transaction();
+                $transaxtionObj->processScheduler($record['transaction_id'], $record['type']);
+            }
+            $transaction->commit();
+        } catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
 
 }
