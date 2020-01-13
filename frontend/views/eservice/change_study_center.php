@@ -94,7 +94,7 @@ $form = ActiveForm::begin([
                                             </div>
                                         </div>
                                         
-                                        <div class="row  ">
+                                        <div class="row hide scLocation">
                                             <div class="col-12 col-md-4">
                                                 <?=
                                                         $form->field($model, 'study_center_country', [
