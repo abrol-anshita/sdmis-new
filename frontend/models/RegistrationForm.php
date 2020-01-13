@@ -1950,6 +1950,11 @@ class RegistrationForm extends \yii\base\Model
                 throw new \components\exceptions\AppException("You can not apply in more than {$tocSubjectLimit} TOC subjects.");
             }
         }
+        
+        if(!empty($this->previous_passing_year) && !empty($studentModel->x_passing_year) 
+                && $this->previous_passing_year == $studentModel->x_passing_year){
+            throw new \components\exceptions\AppException("Previous passing year can not be same as Xth passing year");
+        }
         return true;
     }
 
