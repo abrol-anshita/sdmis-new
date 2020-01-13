@@ -32,6 +32,51 @@ var EserviceController = (function ($) {
                 run_clock('clockdiv',deadline);
             }
         },
+        changeStudyCenter: function(){
+            $('#changestudycenter-study_center_country').on('change', function () {
+                var country = $(this).val();
+                if (!country) {
+                    $('#changestudycenter-study_center_state').html('');
+                    $('#changestudycenter-study_center_state').trigger('chosen:updated');
+
+                    $('#changestudycenter-study_center_district').html('');
+                    $('#changestudycenter-study_center_district').trigger('chosen:updated');
+                    return false;
+                }
+                $.ajax({
+                    url: staticPath + '/registration/get-state',
+                    method: 'post',
+                    data: {country: country, showStudyCenter: showStudyCenter},
+                    success: function (data) {
+                        $('select#changestudycenter-study_center_state').html(data);
+                        $('#changestudycenter-study_center_state').trigger('chosen:updated');
+                    }
+                });
+            });
+            $('#changestudycenter-study_center_country').trigger('change');
+            $('#changestudycenter-study_center_state').on('change', function () {
+                var state = $(this).val();
+                alert(state);
+                if (!state) {
+                    $('#changestudycenter-study_center_district').html('');
+                    $('#changestudycenter-study_center_district').trigger('chosen:updated');
+                    return false;
+                }
+                var district = $('#changestudycenter-study_center_district').val();
+                $.ajax({
+                    url: staticPath + '/registration/get-district',
+                    method: 'post',
+                    data: {state: state},
+                    success: function (data) {
+                        $('select#changestudycenter-study_center_district').html(data);
+                        if(district){
+                            $('#changestudycenter-study_center_district').val(district);
+                        }
+                        $('#changestudycenter-study_center_district').trigger('chosen:updated');
+                    }
+                });
+            });
+        }
     };
 }(jQuery));
 EserviceController.CreateUpdate = (function ($) {
@@ -44,6 +89,7 @@ EserviceController.CreateUpdate = (function ($) {
         getSendOtp();
         showAddress();
         checkNumber();
+        EserviceController.changeStudyCenter();
         $("#changeaddress-state").trigger("change");
         prev_dob = $(".previous_dob").val();
         start_date = $(".start_date").val();

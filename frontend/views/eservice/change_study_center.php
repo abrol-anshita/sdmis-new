@@ -10,6 +10,7 @@ $disableCountry = '';
 if(!empty($model->study_center_country)){
     $disableCountry = 'disabled';
 }
+$this->registerJs("EserviceController.createUpdate()");
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -93,7 +94,7 @@ $form = ActiveForm::begin([
                                             </div>
                                         </div>
                                         
-                                        <div class="row hide scLocation">
+                                        <div class="row  ">
                                             <div class="col-12 col-md-4">
                                                 <?=
                                                         $form->field($model, 'study_center_country', [
