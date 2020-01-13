@@ -963,6 +963,9 @@ class EserviceController extends AppController
         $eserviceId = $eserviceModel['id'];
         $title = 'Change Study Center';
         $model = new \frontend\models\eservices\ChangeStudyCenter;
+        if(!empty($this->_studentModel->study_center_country)){
+            $model->study_center_country = $this->_studentModel->study_center_country;
+        }
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
             $postParams = Yii::$app->request->post();
             $model->load(Yii::$app->request->post());

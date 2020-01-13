@@ -6,6 +6,10 @@ use yii\bootstrap\ActiveForm;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('EserviceController.createUpdate();');
+$disableCountry = '';
+if(!empty($model->study_center_country)){
+    $disableCountry = 'disabled';
+}
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -93,6 +97,7 @@ $form = ActiveForm::begin([
                                             <div class="col-12 col-md-4">
                                                 <?=
                                                         $form->field($model, 'study_center_country', [
+                                                            'options' => ['class' => "form-group {$disableCountry}"],
                                                             'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                             'labelOptions' => ['class' => 'is__form__label ']])
                                                         ->dropDownList(\common\models\location\Country::getCountryDropdown(), ['class' => 'chzn-search chznSearchSingle study_center_country', 'prompt' => 'Select Country'])
