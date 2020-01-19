@@ -408,6 +408,7 @@ EserviceController.CreateUpdate = (function ($) {
 
         
         $('#GenerateOTP').on('click', function () {
+            $(this).attr("disabled", "disabled");
             $.ajax({
                 url: 'send-otp',
                 method: 'post',
