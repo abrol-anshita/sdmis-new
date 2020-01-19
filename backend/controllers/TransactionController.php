@@ -39,18 +39,25 @@ class TransactionController extends AdminController
                 $this->setErrorMessage('Transaction Id or payment method cannot be empty.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['transaction/index']));
             }
-
-            $payu = new \components\PayuMoney(['paymentMethod' => $method]);
-            $payu->verifyPayment($txnId);
-            $response = $payu->response;
-            if(!empty($response) && in_array($method, [StudentFee::PAYMENT_MODE_UBI, StudentFee::PAYMENT_MODE_IDBI, StudentFee::PAYMENT_MODE_HDFC])){
-                $responseData = $response['transaction_details'][$txnId];
-                $this->updateTransaction($responseData);
+            if($method == \common\models\Transaction::PAYMENT_TYPE_ICICI){
+                $icici = new \components\Icici(['paymentMethod' => $method]);
+                $response = $icici->retrieveTransactionDetail($txnId);
+                $this->updateIciciTransaction($response);
+            }else{
+                $payu = new \components\PayuMoney(['paymentMethod' => $method]);
+                $payu->verifyPayment($txnId);
+                $response = $payu->response;
+                if(!empty($response) && in_array($method, [StudentFee::PAYMENT_MODE_UBI, StudentFee::PAYMENT_MODE_IDBI, StudentFee::PAYMENT_MODE_HDFC])){
+                    $responseData = $response['transaction_details'][$txnId];
+                    $this->updateTransaction($responseData);
+                }
             }
+            
         }
 
         return $this->render('index', [
-                    'transaction' => $response
+                    'transaction' => $response,
+                    'method' => $method
         ]);
     }
     
@@ -67,6 +74,44 @@ class TransactionController extends AdminController
                 $transactionModel->response_amount = !empty($gatewayResponse['transaction_amount']) ? $gatewayResponse['transaction_amount'] : NULL;
                 $transactionModel->gateway_id = !empty($gatewayResponse['mihpayid']) ? $gatewayResponse['mihpayid'] : NULL;
                 $transactionModel->failed_msg = !empty($gatewayResponse['field9']) ? $gatewayResponse['field9'] : NULL;
+                if ($transactionModel->save()) {
+                    $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transactionModel->id, [
+                                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                    ]);
+                    if ($transactionDetails !== null) {
+                        $transactionDetails->response_data = \yii\helpers\Json::encode($gatewayResponse);
+                        $transactionDetails->save(true, ['response_data']);
+                    }
+                    if ($transactionModel->status == Transaction::TYPE_STATUS_PAID) {
+                        //After Success Payment Perform some action
+                        Transaction::processAfterTransaction($transactionModel->student_id, $transactionModel->id);
+                    }
+                }
+                $transaction->commit();
+                
+            } catch (\Exception $ex) {
+                $transaction->rollBack();
+                throw new AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
+            }
+        }
+    }
+    
+    private function updateIciciTransaction($gatewayResponse)
+    {
+        if (isset($gatewayResponse['status']) && in_array($gatewayResponse['status'], [Transaction::ICICI_SUCCESS_1, Transaction::ICICI_SUCCESS_2, Transaction::ICICI_SUCCESS_3])){
+            $transaction = \Yii::$app->db->beginTransaction();
+            try{
+                $transactionModel = Transaction::findByTransactionId($gatewayResponse['pgreferenceno'], [
+                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                ]);
+                if(empty($transactionModel)){
+                    return false;
+                }
+                $transactionModel->status = Transaction::TYPE_STATUS_PAID;
+                $transactionModel->is_consumed = Transaction::IS_CONSUMED_YES;
+                $transactionModel->response_amount = !empty($gatewayResponse['amount']) ? $gatewayResponse['amount'] : NULL;
+                $transactionModel->gateway_id = !empty($gatewayResponse['ezpaytranid']) ? $gatewayResponse['ezpaytranid'] : NULL;
+                $transactionModel->failed_msg = !empty($gatewayResponse['status']) ? $gatewayResponse['status'] : NULL;
                 if ($transactionModel->save()) {
                     $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transactionModel->id, [
                                 'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT

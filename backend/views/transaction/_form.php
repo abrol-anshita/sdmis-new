@@ -28,8 +28,9 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 \common\models\Transaction::PAYMENT_TYPE_UBI => 'UBI',
                 \common\models\Transaction::PAYMENT_TYPE_IDBI => 'IDBI',
                 \common\models\Transaction::PAYMENT_TYPE_HDFC => 'HDFC',
+                \common\models\Transaction::PAYMENT_TYPE_ICICI => 'ICICI',
                     ], [
-                'class' => 'chzn-select',
+                'class' => 'chzn-select', 'prompt' => 'Select Gateway'
             ]);
             ?>
         </div>

@@ -17,7 +17,7 @@ $this->registerJs('ExamCenterController.calendar();');
                         <div id="transactionTab" class="tab-pane fade active in">
                             <?= $this->render('_form.php') ?>
 
-                            <?php if (!empty($transaction)): ?>
+                            <?php if (!empty($transaction) && $method != \common\models\Transaction::PAYMENT_TYPE_ICICI): ?>
                                 <div class="is__review-container">
                                     <div class="is__review-section">
                                         <div class="is__review-section--title"><span class="text">Transaction Details</span></div> 
@@ -31,6 +31,20 @@ $this->registerJs('ExamCenterController.calendar();');
                                                 <?php endforeach; ?>
                                             <?php endforeach; ?>
 
+                                        </ul>
+                                    </div>    
+                                </div>
+                            <?php else: ?>
+                                <div class="is__review-container">
+                                    <div class="is__review-section">
+                                        <div class="is__review-section--title"><span class="text">Transaction Details</span></div> 
+                                        <ul class="is__review-section__list">
+                                            <?php foreach ($transaction as $transKey => $trans): ?>
+                                                <li>
+                                                    <span class="is__review-section__list--field"><?= $transKey ?> </span>
+                                                    <span class="is__review-section__list--detail"><?= $trans ?></span>
+                                                </li>
+                                            <?php endforeach; ?>
                                         </ul>
                                     </div>    
                                 </div>

@@ -192,13 +192,19 @@ trait StudentExportTrait {
         $studentIds = explode(',', $postData['studentIds']);
         $addressList = [];
         $headerFields = [
-            'Sl. No.', 'House/Door/Flat No', 'Street/Locality/Area Name', 'Village/Ward No/Landmark', 'State/UT', 'District', 'Pincode', 'Telephone'
+            'Sl. No.', 'Reference No', 'Enrollment No', 'Student Name', 'Father Name', 'Mother Name', 'House/Door/Flat No', 'Street/Locality/Area Name', 'Village/Ward No/Landmark', 'State/UT', 'District', 'Pincode', 'Telephone'
         ];
         $output = "";
         try {
             foreach ($studentIds as $key => $studentId) {
                 $address = \common\models\StudentAddress::getStudentAddress($studentId);
-                if(!empty($address) && $address['correspondenceAddress']){
+                if(!empty($address) && !empty($address['correspondenceAddress'])){
+                    $studentModel = \common\models\Student::findById($studentId);
+                    $address['correspondenceAddress']['reference_no'] = $studentModel['reference_no'];
+                    $address['correspondenceAddress']['enrollment_no'] = $studentModel['enrollment_no'];
+                    $address['correspondenceAddress']['name'] = $studentModel['name'];
+                    $address['correspondenceAddress']['father_name'] = $studentModel['father_name'];
+                    $address['correspondenceAddress']['mother_name'] = $studentModel['mother_name'];
                     $addressList[] = $address['correspondenceAddress'];
                 }
             }
@@ -209,6 +215,11 @@ trait StudentExportTrait {
             $i = 1;
             foreach ($addressList as $key => $value) {
                 $output .= '"' . $i++ . '",';
+                $output .= '"' . $value['reference_no'] . '",';
+                $output .= '"' . $value['enrollment_no'] . '",';
+                $output .= '"' . $value['name'] . '",';
+                $output .= '"' . $value['father_name'] . '",';
+                $output .= '"' . $value['mother_name'] . '",';
                 $output .= '"' . $value['house_number'] . '",';
                 $output .= '"' . $value['street'] . '",';
                 $output .= '"' . $value['village'] . '",';
