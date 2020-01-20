@@ -406,9 +406,11 @@ EserviceController.CreateUpdate = (function ($) {
 
         });
 
-        
+        window.lockOtpRequest = false;
         $('#GenerateOTP').on('click', function () {
-            $(this).attr("disabled", "disabled");
+            if (window.lockOtpRequest) {
+                return;
+            }
             $.ajax({
                 url: 'send-otp',
                 method: 'post',
@@ -430,9 +432,16 @@ EserviceController.CreateUpdate = (function ($) {
                     if (data.status == 0) {
                         alert(data.message);
                     }
+                },
+                beforeSend: function (xhr) {
+                    // lock request for 1500ms to avoid ajax duplication
+                    window.lockOtpRequest = true;
+                    setTimeout(function () {
+                        window.lockOtpRequest = false;
+                    }, 1500);
                 }
             });
-
+            
         });
 
         $('#ShowModal').on('click', '#ModalSubmit', function () {
