@@ -32,6 +32,7 @@ class TransactionController extends AdminController
     public function actionIndex()
     {
         $response = [];
+        $method = NULL;
         if (Yii::$app->request->isPost) {
             $txnId = Yii::$app->request->post('txnid');
             $method = Yii::$app->request->post('method');
