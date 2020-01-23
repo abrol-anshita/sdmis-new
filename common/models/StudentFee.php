@@ -1043,7 +1043,7 @@ class StudentFee extends BaseStudentFee
         }
         $model->account_head = $accountHeadArr['accountHead'];
         $model->account_sub_head = $accountHeadArr['accountSubHead'];
-        $academicYearCode = AcademicYear::getActiveAcademicYearCode($studentModel->stream_code);
+        $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
         $model->academic_year_code = $academicYearCode;
         if ($model->save()) {
             foreach ($feesData as $key => $value) {
