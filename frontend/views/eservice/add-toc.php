@@ -15,7 +15,8 @@ $form = \yii\bootstrap\ActiveForm::begin([
         ]);
 
 $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code,[
-                'tradeIsNull' => TRUE
+                'tradeIsNull' => TRUE,
+                'isToc' => \common\models\Subject::IS_TOC_YES
     ]);
 $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
 if(Yii::$app->student->identity->existing_learner == 1 && Yii::$app->student->identity->stream_code >= 3) {

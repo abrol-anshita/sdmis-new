@@ -13,7 +13,8 @@ $studentModel = Yii::$app->student->identity;
 $courseGroups = CourseGroup::getCourseGroupDropDown($studentModel->course_code);
 $yesNo = frontend\models\RegistrationForm::getYesNO();
 $courseList = \common\models\Subject::getSubjectDropdown($studentModel->course_code, [
-    'tradeIsNull' => 1
+    'tradeIsNull' => 1,
+    'isToc' => \common\models\Subject::IS_TOC_YES
 ]);
 $itiLabel = '';
 if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI){
@@ -21,7 +22,7 @@ if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI){
     unset($yesNo[0]);
     $courseList = \common\models\Subject::getSubjectDropdown($studentModel->course_code, [
         'tradeId' => $studentModel->trade_id,
-        'isItiToc' => 1
+        'isItiToc' => \common\models\Subject::IS_TOC_YES
     ]);
 }
 ?>

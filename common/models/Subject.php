@@ -19,6 +19,8 @@ class Subject extends BaseSubject
     const IS_ON_DEMAND_YES = 1;
     const IS_PILOT_YES = 1;
     const IS_PILOT_NO = 0;
+    const IS_TOC_YES = 1;
+    const IS_TOC_NO = 0;
 
     public function rules() 
     {
@@ -99,6 +101,9 @@ class Subject extends BaseSubject
         if(isset($params['isItiToc'])){
             $modelAQ->andWhere($tableName.'.is_iti_toc =:isItiToc', [':isItiToc' => $params['isItiToc']]);
         }
+        if(isset($params['isToc'])){
+            $modelAQ->andWhere($tableName.'.is_toc =:isToc', [':isToc' => $params['isToc']]);
+        }
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
@@ -142,6 +147,9 @@ class Subject extends BaseSubject
         }
         if(!empty($options['isItiToc'])){
             $params['isItiToc'] = $options['isItiToc'];
+        }
+        if(!empty($options['isToc'])){
+            $params['isToc'] = $options['isToc'];
         }
         if(!empty($options['tradeIsNull'])){
             $params['tradeIsNull'] = 1;
