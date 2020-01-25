@@ -342,6 +342,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/exam-on-demand/create']),
                         'name' => 'Book OnDemand',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['https://results.nios.ac.in/home/bulk-rw-letter']),
+                        'name' => 'Bulk RW Letter',
                     ]
                 ]
             ];
@@ -730,6 +735,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/exam-on-demand/create']),
                         'name' => 'Book OnDemand',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['https://results.nios.ac.in/home/bulk-rw-letter']),
+                        'name' => 'Bulk RW Letter',
                     ]
                 ]
             ],
