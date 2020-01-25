@@ -121,6 +121,28 @@ $form = ActiveForm::begin([
     </div>
 </div>
 <div class="row">
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+                $form->field($model, 'is_toc', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        ['0' => 'No', '1' => 'Yes'], ['class' => 'chzn-select']
+                )->label('Is TOC');
+        ?>
+    </div>
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+                $form->field($model, 'is_iti_toc', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        ['0' => 'No', '1' => 'Yes'], ['class' => 'chzn-select']
+                )->label('Is ITI TOC');
+        ?>
+    </div>
+</div>
+<div class="row">
     <div class="col-md-12 col-xs-12">
         <div class="form-group">
             <div class="grouping equal-button grouping__leftAligned">

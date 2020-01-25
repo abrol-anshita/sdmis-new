@@ -93,6 +93,26 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         },
                                     ],
                                     [
+                                        'attribute' => 'is_toc',
+                                        'label' => 'Is Toc',
+                                        'format' => 'raw',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return ($model->is_toc) ? 'Yes' : 'No';
+                                        },
+                                    ],
+                                    [
+                                        'attribute' => 'is_iti_toc',
+                                        'label' => 'Is ITI Toc',
+                                        'format' => 'raw',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return ($model->is_iti_toc) ? 'Yes' : 'No';
+                                        },
+                                    ],
+                                    [
                                         'attribute' => 'is_active',
                                         'label' => 'Status',
                                         'format' => 'raw',
