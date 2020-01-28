@@ -188,7 +188,6 @@ use Yii;
  * @property Trade $trade
  * @property User $verifiedBy
  * @property Board $xBoard
- * @property Block $xPassingMonth
  * @property StudyCenter $studyCenter
  * @property ListType $employment
  * @property StudentActivity[] $studentActivities
@@ -200,6 +199,7 @@ use Yii;
  * @property StudentEservice[] $studentEservices
  * @property StudentEservice[] $studentEservices0
  * @property StudentEservice[] $studentEservices1
+ * @property StudentExamOndemand[] $studentExamOndemands
  * @property StudentExamSubject[] $studentExamSubjects
  * @property Subject[] $subjectCodes
  * @property StudentFee[] $studentFees
@@ -291,7 +291,6 @@ class Student extends \yii\db\ActiveRecord
             [['trade_id'], 'exist', 'skipOnError' => true, 'targetClass' => Trade::className(), 'targetAttribute' => ['trade_id' => 'id']],
             [['verified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['verified_by' => 'id']],
             [['x_board'], 'exist', 'skipOnError' => true, 'targetClass' => Board::className(), 'targetAttribute' => ['x_board' => 'code']],
-            [['x_passing_month'], 'exist', 'skipOnError' => true, 'targetClass' => Block::className(), 'targetAttribute' => ['x_passing_month' => 'code']],
             [['study_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_id' => 'id']],
             [['employment_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['employment_id' => 'id']],
         ];
@@ -818,14 +817,6 @@ class Student extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getXPassingMonth()
-    {
-        return $this->hasOne(Block::className(), ['code' => 'x_passing_month']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
     public function getStudyCenter()
     {
         return $this->hasOne(StudyCenter::className(), ['id' => 'study_center_id']);
@@ -909,6 +900,14 @@ class Student extends \yii\db\ActiveRecord
     public function getStudentEservices1()
     {
         return $this->hasMany(StudentEservice::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentExamOndemands()
+    {
+        return $this->hasMany(StudentExamOndemand::className(), ['student_id' => 'id']);
     }
 
     /**

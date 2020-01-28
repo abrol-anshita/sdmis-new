@@ -387,7 +387,7 @@ class RegistrationForm extends \yii\base\Model
                 , 'on' => self::SCENARIO_SECOND_STEP
             ],
             [['x_passing_month'], 'required', 'when' => function ($model) {
-                    return $model->x_board == \common\models\Board::NIOS_BOARD_CODE;
+                    return ($model->x_board == \common\models\Board::NIOS_BOARD_CODE && $model->course_code == \common\models\Course::SENIOR_SECONDARY);
                 }, 'whenClient' => "function (attribute, value) {
                 return $('#registrationform-x_board').val() == '9901';
                 }"
