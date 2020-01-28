@@ -844,7 +844,12 @@ class StudentFee extends BaseStudentFee
         }
         $model->account_head = $accountHeadArr['accountHead'];
         $model->account_sub_head = $accountHeadArr['accountSubHead'];
-        $academicYearCode = AcademicYear::getActiveAcademicYearCode(Yii::$app->student->identity->stream_code);
+        if(in_array(Yii::$app->student->identity->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])){
+            $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
+        }else{
+            $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_3CODE);
+        }
+        
         $model->academic_year_code = $academicYearCode;
         
         if ($model->save()) {
@@ -1564,7 +1569,11 @@ class StudentFee extends BaseStudentFee
             }
             $model->account_head = $accountHeadArr['accountHead'];
             $model->account_sub_head = $accountHeadArr['accountSubHead'];
-            $academicYearCode = AcademicYear::getActiveAcademicYearCode($studentModel->stream_code);
+            if(in_array($studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])){
+                $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
+            }else{
+                $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_3CODE);
+            }
             $model->academic_year_code = $academicYearCode;
         
             if ($model->save()) {
