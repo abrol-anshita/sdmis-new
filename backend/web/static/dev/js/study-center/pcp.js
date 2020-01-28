@@ -222,7 +222,11 @@ var sectionAjaxForm = function (elem, $modal, message) {
             if (data.success == '1') { 
                 $(elem).trigger('reset');
                 $modal.modal('hide');
-                $().General_ShowNotification({message: message});
+                bootbox.alert({
+                    title: "Alert",
+                    className: "modal__wrapper",
+                    message: message
+                });
                 $.pjax.reload({container: '#pcpBatchList', async: false});
             }
             else {
