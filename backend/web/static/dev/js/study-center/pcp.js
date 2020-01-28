@@ -223,6 +223,7 @@ var sectionAjaxForm = function (elem, $modal, message) {
                 $(elem).trigger('reset');
                 $modal.modal('hide');
                 $().General_ShowNotification({message: message});
+                $.pjax.reload({container: '#pcpBatchList', async: false});
             }
             else {
                 $.each(data.errors, function(key, val) {
