@@ -9,7 +9,7 @@ if ($type == Student::EXAM_REGISRTATION) {
     if(!empty($activeExamBlock)){
         $title = $activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? "April-May ". $activeExamBlock['academicYearCode'] : "Oct-Nov ". $activeExamBlock['academicYearCode'];
     }
-    $this->title = !empty($receipt) ? 'Download Fee Receipt' : "Registration for {$title}  Examination";
+    $this->title = !empty($receipt) ? 'Download Fee Receipt' : "Registration for {$title}  Examination ";
 }
 
 if ($type == Student::PE_RECHECK_REGISRTATION) {
