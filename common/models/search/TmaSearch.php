@@ -70,6 +70,7 @@ class TmaSearch extends StudentSubject
                 ->andWhere('student.academic_year_code >= :code',[':code' => date('Y') - 5])
                 ->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_1CODE])
                 ->andWhere('student_subject.is_transfer_of_credit = :toc', [':toc' => \common\models\StudentSubject::IS_TOC_NO])
+                //->andWhere('student_subject.tma_status = 0')
                 ->innerJoin('student', 'student.id = student_subject.student_id')
                 ->innerJoin('subject', 'subject.code = student_subject.subject_code')
                 ->innerJoin('course', 'course.code = student.course_code')

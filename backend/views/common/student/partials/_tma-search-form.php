@@ -18,6 +18,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                             'forceCache' => TRUE,
                             'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY,
                             'startCode' => date('Y') - 5,
+                            'currentActive' =>true,
                         ]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
                 )->label(FALSE);
             ?>
