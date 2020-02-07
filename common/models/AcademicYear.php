@@ -157,6 +157,10 @@ class AcademicYear extends BaseAcademicYear
     public static function getAllAcademicYears($params = [])
     {
         $params['currentCode'] = self::ACADEMIC_YEAR_2018; //AcademicYear::getActiveAcademicYearCode();
+        
+        if(isset($params['currentActive']) && $params['currentActive'] == true){
+           $params['currentCode'] = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE); 
+        }
         $academicYearModel = self::findByParams(\yii\helpers\ArrayHelper::merge([
                             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
                             'resultCount' => caching\ModelCache::RETURN_ALL

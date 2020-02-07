@@ -23,7 +23,7 @@ trait StudentTmaTrait
 {
     public function actionTmaList()
     {
-        $this->_checkTMAEntry();
+        //$this->_checkTMAEntry();
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->study_center_id = $this->studyCenterId;
@@ -36,7 +36,7 @@ trait StudentTmaTrait
 
     public function actionUpdateTmaMarks(){
         // Stopping TMA Entry for AIs for the time being
-        $this->_checkTMAEntry();
+       //$this->_checkTMAEntry();
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['subjectCode']) || empty($postParams['subjectCode'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
@@ -86,7 +86,7 @@ trait StudentTmaTrait
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
         
-        $this->_checkTMAEntry();
+        //$this->_checkTMAEntry();
         
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['students']) || empty($postParams['students'])) {
