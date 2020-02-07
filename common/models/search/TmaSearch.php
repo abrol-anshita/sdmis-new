@@ -124,6 +124,7 @@ class TmaSearch extends StudentSubject
             $query->innerJoin('student_exam_subject', 'student.id = student_exam_subject.student_id and student_exam_subject.subject_code = student_subject.subject_code');
            // $query ->andWhere('student.academic_year_code=:academicYearCode', [':academicYearCode' => $this->academic_year_code]);
            $query->andWhere('student_exam_subject.academic_year_code =:academicYearCode', [':academicYearCode' => $current_academic_code]);
+           $query->andWhere('student_exam_subject.block_code =:blockCode', [':blockCode' => $current_block]);
         }else{
            $query ->andWhere('student.academic_year_code=:academicYearCode', [':academicYearCode' => $current_academic_code]);
         }
