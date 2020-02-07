@@ -67,7 +67,7 @@ class TmaSearch extends StudentSubject
                 ->andWhere(new \yii\db\Expression("NOT(student.academic_year_code = 2014 and student.block_code = 11)"))
                 ->andWhere(new \yii\db\Expression("NOT(student.academic_year_code = ".$current_academic_code." and student.block_code = ".$current_block.")"))
                 ->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED])
-                ->andWhere('student.academic_year_code >= :code',[':code' => date('Y') - 5])
+                //->andWhere('student.academic_year_code >= :code',[':code' => date('Y') - 5])
                 ->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_1CODE])
                 ->andWhere('student_subject.is_transfer_of_credit = :toc', [':toc' => \common\models\StudentSubject::IS_TOC_NO])
                 //->andWhere('student_subject.tma_status = 0')
@@ -118,6 +118,14 @@ class TmaSearch extends StudentSubject
             if (!empty($this->study_center_id)) {
                 $query->andWhere('student.study_center_id =:studyCenterId', [':studyCenterId' => $this->study_center_id]);
             }
+        }
+        
+        if (!empty($this->academic_year_code) && $this->academic_year_code < $current_academic_code) {
+            $query->innerJoin('student_exam_subject', 'student.id = student_exam_subject.student_id and student_exam_subject.subject_code = student_subject.subject_code');
+           // $query ->andWhere('student.academic_year_code=:academicYearCode', [':academicYearCode' => $this->academic_year_code]);
+           $query->andWhere('student_exam_subject.academic_year_code =:academicYearCode', [':academicYearCode' => $current_academic_code]);
+        }else{
+           $query ->andWhere('student.academic_year_code=:academicYearCode', [':academicYearCode' => $current_academic_code]);
         }
         
          // Verifier Data Restrictions
