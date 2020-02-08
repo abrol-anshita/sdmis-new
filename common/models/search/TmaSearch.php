@@ -64,7 +64,6 @@ class TmaSearch extends StudentSubject
                         . 'subject.name as subject_name, student_subject.subject_code, student_subject.tma_marks,student_subject.tma_revised_marks,'
                         . ' subject.tma_max_marks as tma_max_marks, student_subject.tma_status')
                 ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO])
-                ->andWhere(new \yii\db\Expression("NOT(student.academic_year_code = 2014 and student.block_code = 11)"))
                 ->andWhere(new \yii\db\Expression("NOT(student.academic_year_code = ".$current_academic_code." and student.block_code = ".$current_block.")"))
                 ->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED])
                 //->andWhere('student.academic_year_code >= :code',[':code' => date('Y') - 5])
@@ -101,8 +100,8 @@ class TmaSearch extends StudentSubject
         // grid filtering conditions
 
         $query->andFilterWhere(['like', 'student.course_code', $this->course_code])
-            ->andFilterWhere(['like', 'student.enrollment_no', $this->enrollment_no])
-            ->andFilterWhere(['like', 'student.reference_no', $this->reference_no])
+            ->andFilterWhere(['student.enrollment_no' => $this->enrollment_no])
+            ->andFilterWhere(['student.reference_no' => $this->reference_no])
             ->andFilterWhere(['like', 'student.name', $this->name])
             ->andFilterWhere(['like', 'student.father_name', $this->father_name])
             ->andFilterWhere(['like', 'student.mother_name', $this->mother_name])
@@ -132,12 +131,12 @@ class TmaSearch extends StudentSubject
          // Verifier Data Restrictions
         if ( Yii::$app->user->hasRcExaminationRole()) {
             $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
-            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE]]);
+            //$query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE]]);
         }
         
         if ( Yii::$app->user->hasAllRcExaminationRole()) {
             $query->andWhere('student.regional_code IS NOT NULL');
-            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE]]);
+            //$query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE]]);
         }
         
         if (Yii::$app->user->hasStudyCenterRole()) {
@@ -151,7 +150,7 @@ class TmaSearch extends StudentSubject
                 $query->andWhere('student.study_center_id =:studyCenterId AND student.study_center_id IS NOT NULL', [':studyCenterId' => $this->study_center_id]);
             }
             
-            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE]]);
+           // $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE]]);
         }
       
         if($dataArr && Yii::$app->user->hasStudyCenterRole() ) {
