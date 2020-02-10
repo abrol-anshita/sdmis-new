@@ -7,6 +7,7 @@ use yii\base\Model;
 use yii\data\ActiveDataProvider;
 use common\models\StudentSubject;
 use common\models\Student;
+use common\models\Block;
 
 /**
  * TmaSearch represents the model behind the search form of `TMA`.
@@ -57,7 +58,16 @@ class TmaSearch extends StudentSubject
     public function search($params, $options = [], $dataArr = false)
     {
         $current_academic_code = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
-        $current_block = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
+        $current_block = Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
+        
+          if($current_block == Block::STREAM_1BLOCK_1_CODE){
+            $blockCode = Block::STREAM_1BLOCK_2_CODE;
+            $academicCode = $$current_academic_codecurrentAcademicYear;
+          }
+          if($current_block == Block::STREAM_1BLOCK_2_CODE){
+            $blockCode = Block::STREAM_1BLOCK_1_CODE;
+            $academicCode = $current_academic_code + 1;
+          }
         $query = StudentSubject::find()
                 ->select('student_subject.student_id,student.name, student.father_name, student.mother_name,' 
                         . ' student.enrollment_no, student.reference_no, student.course_code, course.name as course_name,'
@@ -122,8 +132,8 @@ class TmaSearch extends StudentSubject
         if (!empty($this->academic_year_code) && $this->academic_year_code < $current_academic_code) {
             $query->innerJoin('student_exam_subject', 'student.id = student_exam_subject.student_id and student_exam_subject.subject_code = student_subject.subject_code');
            // $query ->andWhere('student.academic_year_code=:academicYearCode', [':academicYearCode' => $this->academic_year_code]);
-           $query->andWhere('student_exam_subject.academic_year_code =:academicYearCode', [':academicYearCode' => $current_academic_code]);
-           $query->andWhere('student_exam_subject.block_code =:blockCode', [':blockCode' => $current_block]);
+           $query->andWhere('student_exam_subject.academic_year_code =:academicYearCode', [':academicYearCode' => $academicCode]);
+           $query->andWhere('student_exam_subject.block_code =:blockCode', [':blockCode' => $blockCode]);
         }else{
            $query ->andWhere('student.academic_year_code=:academicYearCode', [':academicYearCode' => $current_academic_code]);
         }
