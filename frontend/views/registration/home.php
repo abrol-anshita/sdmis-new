@@ -61,14 +61,20 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                 <?php $odeblockCode = \common\models\Block::getActiveBlock(Stream::STREAM_3CODE);?>
                                 <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_3CODE, 'block_code' => $odeblockCode]) ?>">On-Demand ( Dec 2019 to March 2020)</a>
                             </div>
-                            <div class="quick__links-items item--main">
+<!--                            <div class="quick__links-items item--main">
                                 <a href="<?= Url::toRoute(['/registration/exam']); ?>" target="_blank">Pay Exam Fee April-May 2020</a>
-                            </div>
+                            </div>-->
                             <div class="quick__links-items item--main">
                                 <a href="<?= Url::toRoute(['/registration/tma']); ?>" target="_blank">TMA Late Fee Submission</a>
                             </div>
                             <div class="quick__links-items item--main">
                                 <a href="https://www.mygov.in/task/pariksha-pe-charcha-2020" target="_blank">Pariksha Pe Charcha 2.0</a>
+                            </div>
+                            <div class="quick__links-items item--main">
+                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/Datesheet_India_April2020.pdf" target="_blank">Datesheet April 2020(India)</a>
+                            </div>
+                            <div class="quick__links-items item--main">
+                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/Datesheet_Overseas_April2020.pdf" target="_blank">Datesheet April 2020(Overseas)</a>
                             </div>
                         </div>
                     <?php endif; ?>
