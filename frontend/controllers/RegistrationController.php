@@ -1867,7 +1867,7 @@ class RegistrationController extends AppController
             $studentModel = \common\models\Student::findByEnrollment($model->enrolment_no);
 
             if (!empty($studentModel)) {
-                return $this->redirect(['/home/view-recheck-fee', 'guid' => $studentModel['guid']]);
+                return $this->redirect(['/home/pay-recheck-fee', 'guid' => $studentModel['guid']]);
             }
             Yii::$app->session->set('enrollmentNo', $model->enrolment_no);
             return $this->redirect(['exam-registration', 'type' => Student::RECHECK_REGISRTATION]);

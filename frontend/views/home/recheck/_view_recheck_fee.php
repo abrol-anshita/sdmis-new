@@ -97,7 +97,7 @@ $form = ActiveForm::begin([
                                                     <?php endif; ?> 
                                                     <tr>
                                                         <td><strong>Total Fees</strong></td>  
-                                                        <td><?= $fee['totalFees']; ?></td>  
+                                                        <td><?= $studentFeeModel['total_fee']; ?></td>  
                                                     </tr>
                                                 </tbody>
                                             </table>

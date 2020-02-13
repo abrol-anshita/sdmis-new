@@ -901,6 +901,17 @@ class Transaction extends BaseTransaction
                 if (Yii::$app->id == "app-frontend") {
                     Yii::$app->email->sendTransactionSuccessEmail($model->id);
                 }
+            }elseif ($studentFeesModel->module == StudentFee::MODULE_RECHECK_FEE) {
+                $submittedSubjects = \yii\helpers\Json::decode($studentFeesModel->other_details);
+                if(!empty($submittedSubjects)){
+                    StudentRecheckSubject::saveData($submittedSubjects, $studentId, [
+                        'feeId' => $studentFeesModel->id
+                    ]);
+                }
+                
+                if (Yii::$app->id == "app-frontend") {
+                    Yii::$app->email->sendTransactionSuccessEmail($model->id);
+                }
             }
         }
         

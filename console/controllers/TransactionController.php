@@ -13,6 +13,10 @@ use common\models\Transaction;
  */
 class TransactionController extends \yii\console\Controller
 {
+    public function actionIndex()
+    {
+        Transaction::processAfterTransaction(306597, 3211979);
+    }
 
     public function actionProcessRefund()
     {
