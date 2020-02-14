@@ -1155,7 +1155,7 @@ class RegistrationController extends AppController
         $data = Student::idCard($this->_studentModel);
 
         $this->layout = false;
-        return $this->render('id-card', [
+        return $this->render('@common/views/receipt/id-card', [
                     'document' => $data['document'],
                     'subjects' => $data['subjects'],
                     'model' => $this->_studentModel,
