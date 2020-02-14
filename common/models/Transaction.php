@@ -904,11 +904,19 @@ class Transaction extends BaseTransaction
             }elseif ($studentFeesModel->module == StudentFee::MODULE_RECHECK_FEE) {
                 $data = \yii\helpers\Json::decode($studentFeesModel->other_details);
                 if(!empty($data['submittedSubjects'])){
-                    StudentRecheckSubject::saveData($data['submittedSubjects'], $studentId, [
-                        'feeId' => $studentFeesModel->id,
-                        'examYear' => $data['examYear'],
-                        'accountSubHead' => $studentFeesModel->account_sub_head
-                    ]);
+                    if(!empty($data['publicExam']) && $data['publicExam'] == true){
+                        StudentRecheckSubject::savePublicExamData($data['submittedSubjects'], $studentId, [
+                            'feeId' => $studentFeesModel->id,
+                            'examYear' => $data['examYear'],
+                            'accountSubHead' => $studentFeesModel->account_sub_head
+                        ]);
+                    }else{
+                        StudentRecheckSubject::saveData($data['submittedSubjects'], $studentId, [
+                            'feeId' => $studentFeesModel->id,
+                            'examYear' => $data['examYear'],
+                            'accountSubHead' => $studentFeesModel->account_sub_head
+                        ]);
+                    }
                 }
                 
                 if (Yii::$app->id == "app-frontend") {

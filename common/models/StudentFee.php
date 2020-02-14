@@ -1253,24 +1253,20 @@ class StudentFee extends BaseStudentFee
         if(empty($blockCode) || empty($academicYearCode)){
             throw new \components\exceptions\AppException("Oops!! no active public exam block or academic year found");
         }
-        $recheckSubjects = StudentRecheckSubject::findByStudentId($studentId, [
-                    'academicYearCode' => $academicYearCode,
-                    'blockCode' => $blockCode,
-                    'examType' => StudentRecheckSubject::TYPE_PUBLIC_EXAM,
-                    'type' => StudentRecheckSubject::TYPE_RECHECK,
-                    'resultCount' => ModelCache::RETURN_ALL
-        ]);
-
-        $revaluationSubjects = StudentRecheckSubject::findByStudentId($studentId, [
-                    'academicYearCode' => $academicYearCode,
-                    'blockCode' => $blockCode,
-                    'examType' => StudentRecheckSubject::TYPE_PUBLIC_EXAM,
-                    'type' => StudentRecheckSubject::TYPE_REVALUATE,
-                    'resultCount' => ModelCache::RETURN_ALL
-        ]);
-
-        if (empty($recheckSubjects) && empty($revaluationSubjects)) {
+        
+        $recheckSubjects = [];
+        $revaluationSubjects = [];
+        
+        if(empty($params['submittedSubjects'])){
             throw new \components\exceptions\AppException('Please select subjects for Rechecking or revaluation');
+        }
+        
+        foreach ($params['submittedSubjects'] as $subjectCode => $type) {
+            if($type == StudentRecheckSubject::TYPE_RECHECK){
+                $recheckSubjects[] = $subjectCode;
+            }elseif($type == StudentRecheckSubject::TYPE_REVALUATE){
+                $revaluationSubjects[] = $subjectCode;
+            }
         }
 
         $totalRecheckSubject = !empty($recheckSubjects) ? count($recheckSubjects) : 0;
@@ -1298,15 +1294,41 @@ class StudentFee extends BaseStudentFee
             $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['total_unit_fee'] = 50;
             $total_fee += $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['unit_fee'];
         }
-        $model = new StudentFee();
-        $model->student_id = $studentModel->id;
-        $model->stream_code = $studentModel->stream_code;
-        $model->module = self::MODULE_RECHECK_FEE;
+        
+        $accountHead = (int)substr($params['accountSubHead'], 0, 2);
+        $accountSubHead = (int)$params['accountSubHead'];
+        if(empty($accountSubHead) || empty($accountHead)){
+            throw new \components\exceptions\AppException('Account head/Sub head can not be empty !!');
+        }
+        $model = self::find()->where(['student_id' => $studentModel->id,
+                    'module' => self::MODULE_RECHECK_FEE,
+                    'account_head' => $accountHead,
+                    'account_sub_head' => $accountSubHead,
+                    'status' => self::STATUS_UNPAID
+                ])->one();
+        
+        if (empty($model)) {
+            $model = new StudentFee();
+            $model->student_id = $studentModel->id;
+            $model->stream_code = $studentModel->stream_code;
+            $model->module = self::MODULE_RECHECK_FEE;
+        }
         $model->total_fee = $total_fee;
         $model->academic_year_code = $academicYearCode;
-        $model->account_head = $params['accountHead'];
-        $model->account_sub_head = $params['accountSubHead'];
+        $model->account_head = $accountHead;
+        $model->account_sub_head = $accountSubHead;
+        $model->other_details = \yii\helpers\Json::encode(['submittedSubjects' => $params['submittedSubjects'], 'examYear' => $params['examYear'], 'publicExam' => true]);
         if ($model->save()) {
+            $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [
+                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                        'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            ]);
+            if (!empty($feeDetails)) {
+                foreach ($feeDetails as $key => $value) {
+                    $value->delete();
+                }
+            }
+            
             foreach ($studentFeeDetail as $key => $value) {
                 $feeDetailsModel = new StudentFeeDetail();
                 $feeDetailsModel->student_fees_id = $model->id;

@@ -183,7 +183,7 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
         return true;
     }
 
-    public static function savePublicExamData($submittedSubjects, $studentId)
+    public static function savePublicExamData($submittedSubjects, $studentId, $params = [])
     {
         if (empty($submittedSubjects) || empty($studentId)) {
             return false;
@@ -204,19 +204,6 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
             throw new \components\exceptions\AppException("Oops!! no active public exam block or academic year found");
         }
 
-        $studentRecheckSubjects = self::findByStudentId($studentId, [
-                    'academicYearCode' => $academicYearCode,
-                    'blockCode' => $blockCode,
-                    'examType' => \common\models\StudentRecheckSubject::TYPE_PUBLIC_EXAM,
-                    'resultCount' => ModelCache::RETURN_ALL,
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-        ]);
-        if (!empty($studentRecheckSubjects)) {
-            foreach ($studentRecheckSubjects as $key => $value) {
-                $value->delete();
-            }
-        }
-
         foreach ($submittedSubjects as $subjectCode => $type) {
             $model = new StudentRecheckSubject;
             $model->student_id = $studentId;
@@ -225,6 +212,15 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
             $model->subject_code = $subjectCode;
             $model->exam_type = self::TYPE_PUBLIC_EXAM;
             $model->type = $type;
+            $examDate = ExamDatesheet::findBySubjectCode($subjectCode, [
+                'examYear' => $params['examYear'],
+                'isOverseas' => $studentModel->regional_code == 108 ? 1 : 0
+            ]);
+            
+            if(!empty($examDate)){
+                $model->exam_date = substr($examDate['start_datetime'], 0, 10);
+            }
+            $model->student_fees_id = !empty($params['feeId']) ? $params['feeId'] : NULL;
             $model->save();
         }
         return true;
