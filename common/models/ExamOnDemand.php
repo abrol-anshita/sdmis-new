@@ -638,5 +638,35 @@ class ExamOnDemand extends BaseExamOnDemand
             }
         }
     }
+    
+    public static function getExamDate($studentId, $params = [])
+    {
+        if(empty($params['accountSubHead']) || empty($params['examYear'])){
+            return NULL;
+        }
+        
+        $month = substr($params['accountSubHead'], 3, 2);
+        $block = substr($params['accountSubHead'], 2, 1);
+        if($block == 1){
+            $confirFromDate = $params['examYear']. '-' .$month. '-' .'01';
+            $confirToDate = $params['examYear']. '-' . $month. '-' .'15';
+        }elseif ($block == 2) {
+            $confirFromDate = $params['examYear']. '-' .$month. '-'. '16';
+            $confirToDate = date("Y-m-t", strtotime($confirFromDate));
+        }
+        
+        $odeRecords = self::findByStudentId($studentId, [
+            'subjectCode' => $params['subjectCode'],
+            'confirmFromDate' => $confirFromDate,
+            'confirmToDate' => $confirToDate,
+            'confirmDateIsNotNull' => true
+        ]);
+        
+        if(empty($odeRecords)){
+            return NULL;
+        }
+        
+        return $odeRecords['confirm_date'];
+    }
 
 }

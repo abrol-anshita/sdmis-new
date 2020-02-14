@@ -16,10 +16,9 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
 
     const TYPE_ONDEMAND_EXAM = 1;
     const TYPE_PUBLIC_EXAM = 2;
-    
     const TYPE_RECHECK = 3;
     const TYPE_REVALUATE = 4;
-    
+
     /**
      * @inheritdoc
      */
@@ -35,7 +34,7 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
             ]
         ];
     }
-    
+
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -79,7 +78,7 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
         if (isset($params['type'])) {
             $modelAQ->andWhere($tableName . '.type =:type', [':type' => $params['type']]);
         }
-        
+
         if (isset($params['examType'])) {
             $modelAQ->andWhere($tableName . '.exam_type =:examType', [':examType' => $params['examType']]);
         }
@@ -101,21 +100,23 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
     {
         $enrollmentNo = trim($enrollmentNo);
         $str = "?enrollmentNo={$enrollmentNo}";
-        if(!empty($publicExam)){
+        if (!empty($publicExam)) {
             $str .= "&publicExam=1";
-        }else{
+        }
+        else {
             $str .= "&publicExam=0";
         }
-        if(!empty($ondemand)){
+        if (!empty($ondemand)) {
             $str .= "&ondemand=1";
-        }else{
+        }
+        else {
             $str .= "&ondemand=0";
         }
 
         $curl = curl_init();
-        
+
         curl_setopt_array($curl, array(
-            CURLOPT_URL => "https://results.nios.ac.in/home/get-result".$str,
+            CURLOPT_URL => "https://results.nios.ac.in/home/get-result" . $str,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => "",
             CURLOPT_MAXREDIRS => 10,
@@ -140,25 +141,26 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
             return \yii\helpers\Json::decode($response);
         }
     }
-    
+
     public static function saveData($submittedSubjects, $studentId, $params = [])
     {
-        if(empty($submittedSubjects) || empty($studentId)){
+        if (empty($submittedSubjects) || empty($studentId)) {
             return false;
         }
-        
+
         $studentModel = Student::findById($studentId, [
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-        
-        if(empty($studentModel)){
+
+        if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No student found!!');
         }
-        
+
         $streamCode = \common\models\Stream::STREAM_1CODE;
-        if($studentModel->course_code == \common\models\Course::SECONDARY){
+        if ($studentModel->course_code == \common\models\Course::SECONDARY) {
             $streamCode = \common\models\Stream::STREAM_3CODE;
-        }else{
+        }
+        else {
             $streamCode = \common\models\Stream::STREAM_4CODE;
         }
         
@@ -170,46 +172,51 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
             $model->subject_code = $subjectCode;
             $model->exam_type = self::TYPE_ONDEMAND_EXAM;
             $model->type = $type;
-            $model->student_fees_id = !empty($params['feeId']) ? $params['feeId'] : NULL;
+            $model->exam_date = ExamOnDemand::getExamDate($studentId, [
+                                    'subjectCode' => $subjectCode,
+                                    'examYear' => $params['examYear'],
+                                    'accountSubHead' => $params['accountSubHead']
+                                ]);
+            $model->student_fees_id = !empty($params['feeId']) ? $params['feeId'] : NULL;            
             $model->save();
         }
         return true;
     }
-    
+
     public static function savePublicExamData($submittedSubjects, $studentId)
     {
-        if(empty($submittedSubjects) || empty($studentId)){
+        if (empty($submittedSubjects) || empty($studentId)) {
             return false;
         }
-        
+
         $studentModel = Student::findById($studentId, [
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-        
-        if(empty($studentModel)){
+
+        if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No student found!!');
         }
-        
+
         $blockCode = Block::getActiveBlock(Stream::STREAM_1CODE);
         $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
-        
-        if(empty($blockCode) || empty($academicYearCode)){
+
+        if (empty($blockCode) || empty($academicYearCode)) {
             throw new \components\exceptions\AppException("Oops!! no active public exam block or academic year found");
         }
-        
+
         $studentRecheckSubjects = self::findByStudentId($studentId, [
-            'academicYearCode' => $academicYearCode,
-            'blockCode' => $blockCode,
-            'examType' => \common\models\StudentRecheckSubject::TYPE_PUBLIC_EXAM,
-            'resultCount' => ModelCache::RETURN_ALL,
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'academicYearCode' => $academicYearCode,
+                    'blockCode' => $blockCode,
+                    'examType' => \common\models\StudentRecheckSubject::TYPE_PUBLIC_EXAM,
+                    'resultCount' => ModelCache::RETURN_ALL,
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);
-        if(!empty($studentRecheckSubjects)){
+        if (!empty($studentRecheckSubjects)) {
             foreach ($studentRecheckSubjects as $key => $value) {
                 $value->delete();
             }
         }
-        
+
         foreach ($submittedSubjects as $subjectCode => $type) {
             $model = new StudentRecheckSubject;
             $model->student_id = $studentId;
@@ -222,11 +229,11 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
         }
         return true;
     }
-    
+
     public static function checkResult($enrollmentNo)
     {
         $data = self::getResult($enrollmentNo);
-        if(!empty($data)){
+        if (!empty($data)) {
             return true;
         }
         return false;

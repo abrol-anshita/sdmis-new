@@ -578,7 +578,7 @@ class HomeController extends AppController
         }
         
         $subjectList = [];
-        foreach ($recheckSubjects as $subjectCode => $type) {
+        foreach ($recheckSubjects['submittedSubjects'] as $subjectCode => $type) {
             $subjectList[$type][] = Subject::getName($subjectCode) . '(' . $subjectCode . ')';
         }
 
@@ -615,7 +615,7 @@ class HomeController extends AppController
         if (empty($result['data'])) {
             throw new \components\exceptions\AppException("No exam result found with enrollment no {$studentModel->enrollment_no}!!");
         }
-        
+
         $studentFeeModel = StudentFee::findByStudentId($studentId, [
             'academicYearCode' => AcademicYear::getActiveAcademicYearCode($streamCode),
             'module' => StudentFee::MODULE_RECHECK_FEE,
@@ -626,8 +626,10 @@ class HomeController extends AppController
         $recheckSubjects = [];
         if(!empty($studentFeeModel) && !empty($studentFeeModel['other_details'])){
             $submittedSubjects = \yii\helpers\Json::decode($studentFeeModel['other_details']);
-            foreach ($submittedSubjects as $subjectCode => $type) {
-                $recheckSubjects[$subjectCode] = $type;
+            if(!empty($submittedSubjects['submittedSubjects'])){
+                foreach ($submittedSubjects['submittedSubjects'] as $subjectCode => $type) {
+                    $recheckSubjects[$subjectCode] = $type;
+                }
             }
         }
         
@@ -644,9 +646,11 @@ class HomeController extends AppController
         if(!empty($paidFeeModels)){
             foreach ($paidFeeModels as $key => $paidFeeModel) {
                 $submittedSubjects = \yii\helpers\Json::decode($paidFeeModel['other_details']);
-                foreach ($submittedSubjects as $subjectCode => $type) {
-                    $paidSubjects[] = $subjectCode;
-                }
+                if(!empty($submittedSubjects['submittedSubjects'])){
+                    foreach ($submittedSubjects['submittedSubjects'] as $subjectCode => $type) {
+                        $paidSubjects[] = $subjectCode;
+                    }
+                } 
             }
         }
         
@@ -659,6 +663,7 @@ class HomeController extends AppController
 
             $studentFeeId = StudentFee::calculateOnDemandRecheckFee($studentId, [
                 'accountSubHead' => $result['data']['account_sub_head'],
+                'examYear' => $result['data']['year'],
                 'submittedSubjects' => $submittedSubjects
             ]);
 

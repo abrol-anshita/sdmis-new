@@ -1217,7 +1217,7 @@ class StudentFee extends BaseStudentFee
         $model->academic_year_code = AcademicYear::getActiveAcademicYearCode($streamCode);
         $model->account_head = $accountHead;
         $model->account_sub_head = $accountSubHead;
-        $model->other_details = \yii\helpers\Json::encode($params['submittedSubjects']);
+        $model->other_details = \yii\helpers\Json::encode(['submittedSubjects' => $params['submittedSubjects'], 'examYear' => $params['examYear']]);
         if ($model->save()) {
             $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,

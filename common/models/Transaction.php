@@ -902,10 +902,12 @@ class Transaction extends BaseTransaction
                     Yii::$app->email->sendTransactionSuccessEmail($model->id);
                 }
             }elseif ($studentFeesModel->module == StudentFee::MODULE_RECHECK_FEE) {
-                $submittedSubjects = \yii\helpers\Json::decode($studentFeesModel->other_details);
-                if(!empty($submittedSubjects)){
-                    StudentRecheckSubject::saveData($submittedSubjects, $studentId, [
-                        'feeId' => $studentFeesModel->id
+                $data = \yii\helpers\Json::decode($studentFeesModel->other_details);
+                if(!empty($data['submittedSubjects'])){
+                    StudentRecheckSubject::saveData($data['submittedSubjects'], $studentId, [
+                        'feeId' => $studentFeesModel->id,
+                        'examYear' => $data['examYear'],
+                        'accountSubHead' => $studentFeesModel->account_sub_head
                     ]);
                 }
                 
