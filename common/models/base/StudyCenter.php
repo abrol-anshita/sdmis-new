@@ -55,6 +55,7 @@ use Yii;
  * @property string $bank_name
  * @property string $bank_account_number
  * @property string $ifsc_code
+ * @property int $old_rc
  *
  * @property PcpBatch[] $pcpBatches
  * @property Result[] $results
@@ -89,7 +90,7 @@ class StudyCenter extends \yii\db\ActiveRecord
     {
         return [
             [['code', 'guid', 'state_code', 'district_code'], 'required'],
-            [['category', 'regional_center_code', 'country_code', 'state_code', 'district_code', 'is_nodal', 'is_science', 'jail', 'type', 'gender_for', 'is_disabled', 'is_army', 'command_id', 'is_email_verified', 'is_mobile_verified', 'is_active', 'is_deleted', 'is_spqem', 'is_practical_centre', 'study_center_type', 'renewal_required', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
+            [['category', 'regional_center_code', 'country_code', 'state_code', 'district_code', 'is_nodal', 'is_science', 'jail', 'type', 'gender_for', 'is_disabled', 'is_army', 'command_id', 'is_email_verified', 'is_mobile_verified', 'is_active', 'is_deleted', 'is_spqem', 'is_practical_centre', 'study_center_type', 'renewal_required', 'created_by', 'modified_by', 'created_on', 'modified_on', 'old_rc'], 'integer'],
             [['code', 'nodal_center_code', 'pincode'], 'string', 'max' => 6],
             [['ai_code'], 'string', 'max' => 9],
             [['guid'], 'string', 'max' => 36],
@@ -162,6 +163,7 @@ class StudyCenter extends \yii\db\ActiveRecord
             'bank_name' => Yii::t('app', 'Bank Name'),
             'bank_account_number' => Yii::t('app', 'Bank Account Number'),
             'ifsc_code' => Yii::t('app', 'Ifsc Code'),
+            'old_rc' => Yii::t('app', 'Old Rc'),
         ];
     }
 
