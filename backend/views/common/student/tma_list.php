@@ -33,7 +33,7 @@ $actionDropdown = "<div class='cog-select'>"
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
                                 <div class="section-head">
-                                    <div class="section-head--title">Note: TMA Marks will be added on Entry itself</div>
+                                    <div class="section-head--title">Note: TMA Marks will be added on Entry itself. <br>For Previous Year Students, Please choose academic year first</div>
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                                     </div>

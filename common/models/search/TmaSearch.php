@@ -62,17 +62,16 @@ class TmaSearch extends StudentSubject
         
           if($current_block == Block::STREAM_1BLOCK_1_CODE){
             $blockCode = Block::STREAM_1BLOCK_2_CODE;
-            $academicCode = $$current_academic_codecurrentAcademicYear;
+            $academicCode = $current_academic_code;
           }
           if($current_block == Block::STREAM_1BLOCK_2_CODE){
             $blockCode = Block::STREAM_1BLOCK_1_CODE;
             $academicCode = $current_academic_code + 1;
           }
         $query = StudentSubject::find()
-                ->select('student_subject.student_id,student.name, student.father_name, student.mother_name,' 
-                        . ' student.enrollment_no, student.reference_no, student.course_code, course.name as course_name,'
-                        . 'subject.name as subject_name, student_subject.subject_code, student_subject.tma_marks,student_subject.tma_revised_marks,'
-                        . ' subject.tma_max_marks as tma_max_marks, student_subject.tma_status')
+                ->select('student_subject.student_id,'
+                        . ' student_subject.subject_code, student_subject.tma_marks,student_subject.tma_revised_marks,'
+                        . '  student_subject.tma_status')
                 ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO])
                 ->andWhere(new \yii\db\Expression("NOT(student.academic_year_code = ".$current_academic_code." and student.block_code = ".$current_block.")"))
                 ->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED])
@@ -80,12 +79,12 @@ class TmaSearch extends StudentSubject
                 ->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_1CODE])
                 ->andWhere('student_subject.is_transfer_of_credit = :toc', [':toc' => \common\models\StudentSubject::IS_TOC_NO])
                 //->andWhere('student_subject.tma_status = 0')
-                ->innerJoin('student', 'student.id = student_subject.student_id')
-                ->innerJoin('subject', 'subject.code = student_subject.subject_code')
-                ->innerJoin('course', 'course.code = student.course_code')
-                ;
+                ->innerJoin('student', 'student.id = student_subject.student_id');
+                          
 
         if($dataArr){
+           $query ->innerJoin('subject', 'subject.code = student_subject.subject_code');
+             $query->innerJoin('course', 'course.code = student.course_code');
             $query->select('course.name as course_name, student.enrollment_no, student.name, subject.name as subject_name, '
                     . 'subject.tma_max_marks as tma_max_marks,student_subject.tma_marks,student_subject.tma_revised_marks, '
                     . 'CASE WHEN(student_subject.tma_status = 1) THEN "AI Freeze" WHEN(student_subject.tma_status = 2) THEN "RC Freeze" ELSE "Pending"  END  as status');
@@ -115,7 +114,7 @@ class TmaSearch extends StudentSubject
             ->andFilterWhere(['like', 'student.name', $this->name])
             ->andFilterWhere(['like', 'student.father_name', $this->father_name])
             ->andFilterWhere(['like', 'student.mother_name', $this->mother_name])
-            ->andFilterWhere(['student.academic_year_code' => $this->academic_year_code])
+           // ->andFilterWhere(['student.academic_year_code' => $this->academic_year_code])
             ->andFilterWhere(['student.block_code' => $this->block_code])
             ->andFilterWhere(['student_subject.subject_code'=> $this->subject_code])
             ->andFilterWhere(['student_subject.tma_status'=> $this->tma_status]);
@@ -131,7 +130,6 @@ class TmaSearch extends StudentSubject
         
         if (!empty($this->academic_year_code) && $this->academic_year_code < $current_academic_code) {
             $query->innerJoin('student_exam_subject', 'student.id = student_exam_subject.student_id and student_exam_subject.subject_code = student_subject.subject_code');
-           // $query ->andWhere('student.academic_year_code=:academicYearCode', [':academicYearCode' => $this->academic_year_code]);
            $query->andWhere('student_exam_subject.academic_year_code =:academicYearCode', [':academicYearCode' => $academicCode]);
            $query->andWhere('student_exam_subject.block_code =:blockCode', [':blockCode' => $blockCode]);
         }else{
@@ -141,12 +139,10 @@ class TmaSearch extends StudentSubject
          // Verifier Data Restrictions
         if ( Yii::$app->user->hasRcExaminationRole()) {
             $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
-            //$query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE]]);
         }
         
         if ( Yii::$app->user->hasAllRcExaminationRole()) {
             $query->andWhere('student.regional_code IS NOT NULL');
-            //$query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE]]);
         }
         
         if (Yii::$app->user->hasStudyCenterRole()) {
@@ -160,7 +156,6 @@ class TmaSearch extends StudentSubject
                 $query->andWhere('student.study_center_id =:studyCenterId AND student.study_center_id IS NOT NULL', [':studyCenterId' => $this->study_center_id]);
             }
             
-           // $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE]]);
         }
       
         if($dataArr && Yii::$app->user->hasStudyCenterRole() ) {
