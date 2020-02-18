@@ -82,6 +82,11 @@ class Student extends BaseStudent implements IdentityInterface
     const CHANGE_EXAM_CENTER_END_DATE = '2019-09-24';
     const YEAR_GAP = 2;
     
+    const TMA_CURRENT_SESSION = 1; 
+    const TMA_PREVIOUS_YEAR = 2; 
+    const TMA_LATE_FEE = 3; 
+    
+    
     public $jobError;
 
     /**
