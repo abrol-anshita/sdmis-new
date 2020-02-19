@@ -55,7 +55,7 @@ class TmaSearch extends StudentSubject
      *
      * @return ActiveDataProvider
      */
-    public function search($params, $options = [], $dataArr = false)
+    public function search($params,$type, $options = [], $dataArr = false)
     {
         $current_academic_code = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
         $current_block = Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
@@ -114,7 +114,7 @@ class TmaSearch extends StudentSubject
             ->andFilterWhere(['like', 'student.name', $this->name])
             ->andFilterWhere(['like', 'student.father_name', $this->father_name])
             ->andFilterWhere(['like', 'student.mother_name', $this->mother_name])
-           // ->andFilterWhere(['student.academic_year_code' => $this->academic_year_code])
+            ->andFilterWhere(['student.academic_year_code' => $this->academic_year_code])
             ->andFilterWhere(['student.block_code' => $this->block_code])
             ->andFilterWhere(['student_subject.subject_code'=> $this->subject_code])
             ->andFilterWhere(['student_subject.tma_status'=> $this->tma_status]);
@@ -127,13 +127,20 @@ class TmaSearch extends StudentSubject
                 $query->andWhere('student.study_center_id =:studyCenterId', [':studyCenterId' => $this->study_center_id]);
             }
         }
-        
-        if (!empty($this->academic_year_code) && $this->academic_year_code < $current_academic_code) {
-            $query->innerJoin('student_exam_subject', 'student.id = student_exam_subject.student_id and student_exam_subject.subject_code = student_subject.subject_code');
+      
+        if ($type == Student::TMA_PREVIOUS_YEAR) {
+           $query->innerJoin('student_exam_subject', 'student.id = student_exam_subject.student_id and student_exam_subject.subject_code = student_subject.subject_code');
            $query->andWhere('student_exam_subject.academic_year_code =:academicYearCode', [':academicYearCode' => $academicCode]);
            $query->andWhere('student_exam_subject.block_code =:blockCode', [':blockCode' => $blockCode]);
-        }else{
-           $query ->andWhere('student.academic_year_code=:academicYearCode', [':academicYearCode' => $current_academic_code]);
+           //echo $query->createCommand()->rawSql;exit;
+        }
+        
+        if($type == Student::TMA_CURRENT_SESSION){
+            $query ->andWhere('student.academic_year_code=:academicYearCode', [':academicYearCode' => $current_academic_code]);
+        }
+        
+        if($type == Student::TMA_LATE_FEE){
+            $query ->andWhere('student_subject.is_tma=:isTMA', [':isTMA' => 1]);
         }
         
          // Verifier Data Restrictions

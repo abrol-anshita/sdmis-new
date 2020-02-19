@@ -145,15 +145,25 @@ class AdminSidebarWidget extends Widget
                     ]
                 ]
             ],
-            'student' => [
+            'TMA Marking' => [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
-                'name' => 'Student Manager',
+                'name' => 'TMA Manager',
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/modules/maker/tma-list']),
-                        'name' => 'TMA Marking',
+                        'name' => 'Current Session Students',
+                    ],
+                     [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/maker/tma-archived-list']),
+                        'name' => 'Previous Year Students',
+                    ],
+                     [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/maker/tma-late-fee-list']),
+                        'name' => 'Late Fee Students',
                     ],
                    
                 ]
@@ -196,15 +206,25 @@ class AdminSidebarWidget extends Widget
                     ]
                 ]
             ],
-            'student' => [
+            'TMA Marking' => [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
-                'name' => 'Student Manager',
+                'name' => 'TMA Manager',
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/modules/maker/tma-list']),
-                        'name' => 'TMA Marking',
+                        'name' => 'Current Session Students',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/maker/tma-archived-list']),
+                        'name' => 'Previous Year Students',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/maker/tma-late-fee-list']),
+                        'name' => 'Late Fee Students',
                     ],
                    
                 ]
@@ -343,6 +363,29 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/exam-on-demand/create']),
                         'name' => 'Book OnDemand',
                     ]
+                ]
+            ];
+            $this->menu['tma-marking'] = [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'TMA Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student/tma-list']),
+                        'name' => 'Current Session Students',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student/tma-archived-list']),
+                        'name' => 'Previous Year Students',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student/tma-late-fee-list']),
+                        'name' => 'Late Fee Students',
+                    ],
+                   
                 ]
             ];
         }
@@ -721,16 +764,34 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/student/recheck-fee-paid']),
                         'name' => 'Recheck/Re-eval Fee Paid',
                     ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/student/tma-list']),
-                        'name' => 'TMA List',
-                    ],
+                   
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/exam-on-demand/create']),
                         'name' => 'Book OnDemand',
                     ]
+                ]
+            ],
+             'tma-marking' => [
+                'icon' => 'fa fa-list',
+                'url' => 'javascript:void()',
+                'name' => 'TMA Marking',
+                'children' => [
+                     [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student/tma-list']),
+                        'name' => 'Current Session Students',
+                    ],
+                     [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student/tma-archived-list']),
+                        'name' => 'Previous Year Students',
+                    ],
+                     [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student/tma-late-fee-list']),
+                        'name' => 'Late Fee  Students',
+                    ],
                 ]
             ],
             'public-exam' => [
@@ -1447,11 +1508,29 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/modules/study-center/approved']),
                         'name' => 'Approved',
-                    ],
+                    ]
+                    
+                ]
+            ],
+            'tma-marking' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'TMA Manager',
+                'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/modules/study-center/tma-list']),
-                        'name' => 'TMA Marking',
+                        'name' => 'Current Session Students',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/study-center/tma-archived-list']),
+                        'name' => 'Previous Year Students',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/study-center/tma-late-fee-list']),
+                        'name' => 'Late Fee Students',
                     ],
                 ]
             ],

@@ -21,16 +21,48 @@ use common\models\caching\ModelCache;
  */
 trait StudentTmaTrait
 {
+    
     public function actionTmaList()
+    {
+        //$this->_checkTMAEntry();
+        $current_academic_code = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
+        $searchModel = new \common\models\search\TmaSearch();
+        $searchModel->regional_code = $this->regionalCode;
+        $searchModel->study_center_id = $this->studyCenterId;
+        $searchModel->academic_year_code = $current_academic_code;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams, Student::TMA_CURRENT_SESSION);
+        return $this->render('tma_list', [
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider,
+                    'type' => Student::TMA_CURRENT_SESSION
+        ]);
+    }
+    
+    public function actionTmaArchivedList()
     {
         //$this->_checkTMAEntry();
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->study_center_id = $this->studyCenterId;
-        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams, Student::TMA_PREVIOUS_YEAR);
         return $this->render('tma_list', [
                     'searchModel' => $searchModel,
-                    'dataProvider' => $dataProvider
+                    'dataProvider' => $dataProvider,
+                    'type' => Student::TMA_PREVIOUS_YEAR
+        ]);
+    }
+    
+    public function actionTmaLateFeeList()
+    {
+        //$this->_checkTMAEntry();
+        $searchModel = new \common\models\search\TmaSearch();
+        $searchModel->regional_code = $this->regionalCode;
+        $searchModel->study_center_id = $this->studyCenterId;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams, Student::TMA_LATE_FEE);
+        return $this->render('tma_list', [
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider,
+                    'type' => Student::TMA_LATE_FEE
         ]);
     }
 
@@ -188,7 +220,7 @@ trait StudentTmaTrait
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->study_center_id = $this->studyCenterId;
         
-        $exportData = $searchModel->search(\Yii::$app->request->queryParams, [], true);
+        $exportData = $searchModel->search(\Yii::$app->request->queryParams, Student::TMA_CURRENT_SESSION,[], true);
         $headerFields = ['S.No.','Course Code','Enrollment No','Student Name', 'Subject', 'Max Marks', 'Awarded Marks',
             'Revised Marks', 'TMA Status'
             ];
@@ -237,7 +269,7 @@ trait StudentTmaTrait
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->study_center_id = $this->studyCenterId;
         
-        $data = $searchModel->search(\Yii::$app->request->queryParams, [], true);
+        $data = $searchModel->search(\Yii::$app->request->queryParams, Student::TMA_CURRENT_SESSION,[], true);
        
         return $this->render('/student/tma_report', [
                     'data' => $data,

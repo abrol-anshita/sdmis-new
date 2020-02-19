@@ -1,4 +1,5 @@
 <?php
+
 $tmaStatusList = common\models\StudentSubject::getTmaStatusList();
 $searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
@@ -6,23 +7,27 @@ $form = \yii\bootstrap\ActiveForm::begin([
             'action' => (isset($url) && !empty($url)) ? yii\helpers\Url::toRoute([$url]) : '',
             'method' => 'GET',
         ]);
+$academicYearList = \common\models\AcademicYear::getAllAcademicYears([
+                            'forceCache' => TRUE,
+                            'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY,
+                            'startCode' => date('Y') - 5,
+                        ]);
+
+
 ?>
 <div class="filters-wrapper" <?= (isset($searchParams['TmaSearch']) && !empty($searchParams['TmaSearch'])) ? "style='display:block;'" : "" ?>>
     <ul>
+       <?php if($type != \common\models\Student::TMA_CURRENT_SESSION): ?>
         <li>
             <?=
                 $form->field($model, 'academic_year_code', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
-                ->dropDownList(\common\models\AcademicYear::getAllAcademicYears([
-                            'forceCache' => TRUE,
-                            'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY,
-                            'startCode' => date('Y') - 5,
-                            'currentActive' =>true,
-                        ]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                ->dropDownList($academicYearList, ['class' => 'chzn-select', 'prompt' => 'Select Academic Year','disabled']
                 )->label(FALSE);
             ?>
         </li> 
+        <?php endif; ?>
         <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
             <li>
                 <?=
@@ -148,12 +153,14 @@ $form = \yii\bootstrap\ActiveForm::begin([
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li> 
+        <?php if($type == \common\models\Student::TMA_CURRENT_SESSION):?>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Export', ['class' => 'button blue small tma_export']) ?>
         </li>
          <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Print', ['class' => 'button blue small tma_report']) ?>
         </li>
+          <?php endif; ?>
     </ul>
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>
