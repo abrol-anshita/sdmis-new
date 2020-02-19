@@ -1138,7 +1138,7 @@ class RegistrationController extends AppController
 
         $data = Student::hallTicket($this->_studentModel);
         $this->layout = false;
-        return $this->render('hall-ticket', [
+        return $this->render('@common/views/receipt/hall-ticket', [
                     'examOnDemandModel' => $data['onDemand'],
                     'photo' => $data['photo'],
                     'studentModel' => $this->_studentModel,
