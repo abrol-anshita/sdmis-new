@@ -1950,6 +1950,7 @@ class RegistrationController extends AppController
                         'studentId' => $studentModel['id'],
                         'module' => StudentFee::MODULE_TMA_FEE
             ]);
+            
             if (empty($tmaFeeStatusPaid)) {
                 $this->setErrorMessage('You have not paid the TMA fee.');
                 return $this->refresh();
@@ -1964,13 +1965,12 @@ class RegistrationController extends AppController
                         'payStatus' => \common\models\Transaction::TYPE_STATUS_PAID,
             ]);
 
-            return $this->render('@common/views/receipt/_exam-fee-receipt.php', [
+            return $this->render('@common/views/receipt/tma_receipt.php', [
                         'studentModel' => $studentModel,
                         'studentFee' => $studentTmaFee,
                         'subjects' => $tmaSubjects,
-                        'transaction' => $transaction,
-                        'type' => Student::TMA_REGISRTATION
-            ]);
+                        'transaction' => $transaction
+                    ]);
         }
         return $this->render('exam/_registration', [
                     'model' => $model,

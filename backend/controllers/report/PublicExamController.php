@@ -349,10 +349,10 @@ class PublicExamController extends \backend\controllers\AdminController
                     'payStatus' => \common\models\Transaction::TYPE_STATUS_PAID,
         ]);
 
-        return $this->render('partials/_tma-fee-receipt.php', [
+        return $this->renderPartial('@common/views/receipt/tma_receipt.php', [
                     'studentModel' => $studentModel,
-                    'studentTmaFee' => $studentTmaFee,
-                    'tmaSubjects' => $tmaSubjects,
+                    'studentFee' => $studentTmaFee,
+                    'subjects' => $tmaSubjects,
                     'transaction' => $transaction
         ]);
     }
