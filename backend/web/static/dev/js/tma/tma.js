@@ -135,6 +135,16 @@ var TmaController = (function ($) {
                var querystring = window.location.search;
                window.location =  'export-tma' + querystring;
             });
+            $('.tma_previous_export').click(function (e) {
+               e.preventDefault();
+               var querystring = window.location.search;
+               window.location =  'export-previous-tma' + querystring;
+            });
+            $('.tma_late_export').click(function (e) {
+               e.preventDefault();
+               var querystring = window.location.search;
+               window.location =  'export-late-tma' + querystring;
+            });
         },
         
          printReport: function(){
@@ -142,6 +152,20 @@ var TmaController = (function ($) {
                e.preventDefault();
                var querystring = window.location.search;
                var url = 'tma-report' + querystring;
+               window.open(url,'_blank');
+               //window.location =  baseHttpPath + '/student/tma-report' + querystring;
+            });
+            $('.tma_previous_report').click(function (e) {
+               e.preventDefault();
+               var querystring = window.location.search;
+               var url = 'tma-previous-report' + querystring;
+               window.open(url,'_blank');
+               //window.location =  baseHttpPath + '/student/tma-report' + querystring;
+            });
+            $('.tma_late_report').click(function (e) {
+               e.preventDefault();
+               var querystring = window.location.search;
+               var url = 'tma-late-report' + querystring;
                window.open(url,'_blank');
                //window.location =  baseHttpPath + '/student/tma-report' + querystring;
             });

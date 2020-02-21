@@ -207,7 +207,22 @@ trait StudentTmaTrait
     */
     public function actionExportTma()
     {
-          if (!Yii::$app->user->hasAdminRole()
+       $this->exportTma(Student::TMA_CURRENT_SESSION);
+    }
+    
+    public function actionExportPreviousTma()
+    {
+       $this->exportTma(Student::TMA_PREVIOUS_YEAR);
+    }
+    
+    public function actionExportLateTma()
+    {
+       $this->exportTma(Student::TMA_LATE_FEE);
+    }
+    
+    private function exportTma($type)
+    {
+        if (!Yii::$app->user->hasAdminRole()
                 && !Yii::$app->user->hasStudyCenterRole()
                 && !Yii::$app->user->hasRcExaminationRole()
                 && !Yii::$app->user->hasSubAdminRole()) {
@@ -220,7 +235,7 @@ trait StudentTmaTrait
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->study_center_id = $this->studyCenterId;
         
-        $exportData = $searchModel->search(\Yii::$app->request->queryParams, Student::TMA_CURRENT_SESSION,[], true);
+        $exportData = $searchModel->search(\Yii::$app->request->queryParams, $type,[], true);
         $headerFields = ['S.No.','Course Code','Enrollment No','Student Name', 'Subject', 'Max Marks', 'Awarded Marks',
             'Revised Marks', 'TMA Status'
             ];
@@ -248,14 +263,36 @@ trait StudentTmaTrait
 		fpassthru($fileObj);
 		exit();
     }
-    
-    
      
       /**
     * Provides TMA report
     */
     public function actionTmaReport()
     {
+        $data = $this->_tmaReport(Student::TMA_CURRENT_SESSION);
+        return $this->render('/student/tma_report', [
+                    'data' => $data,
+        ]);
+    }
+    
+     public function actionTmaPreviousReport()
+    {
+        $data = $this->_tmaReport(Student::TMA_PREVIOUS_YEAR);
+        return $this->render('/student/tma_report', [
+                    'data' => $data,
+        ]);
+    }
+    
+     public function actionTmaLateReport()
+    {
+        $data = $this->_tmaReport(Student::TMA_LATE_FEE);
+        return $this->render('/student/tma_report', [
+                    'data' => $data,
+        ]);
+    }
+    
+    
+    private function _tmaReport($type){
         if (!Yii::$app->user->hasAdminRole()
                 && !Yii::$app->user->hasStudyCenterRole()
                 && !Yii::$app->user->hasRcExaminationRole()
@@ -269,13 +306,10 @@ trait StudentTmaTrait
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->study_center_id = $this->studyCenterId;
         
-        $data = $searchModel->search(\Yii::$app->request->queryParams, Student::TMA_CURRENT_SESSION,[], true);
-       
-        return $this->render('/student/tma_report', [
-                    'data' => $data,
-        ]);
+        $data = $searchModel->search(\Yii::$app->request->queryParams, $type,[], true);
+       return $data;
+        
     }
-    
     
     private function _checkTMAEntry(){
         $entryOpen = true;
