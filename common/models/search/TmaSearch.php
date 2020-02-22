@@ -63,10 +63,12 @@ class TmaSearch extends StudentSubject
           if($current_block == Block::STREAM_1BLOCK_1_CODE){
             $blockCode = Block::STREAM_1BLOCK_2_CODE;
             $academicCode = $current_academic_code;
+            $previousAcademicCode = $current_academic_code - 1;
           }
           if($current_block == Block::STREAM_1BLOCK_2_CODE){
             $blockCode = Block::STREAM_1BLOCK_1_CODE;
             $academicCode = $current_academic_code + 1;
+            $previousAcademicCode = $current_academic_code;
           }
         $query = StudentSubject::find()
                 ->select('student_subject.student_id,'
@@ -132,6 +134,7 @@ class TmaSearch extends StudentSubject
            $query->innerJoin('student_exam_subject', 'student.id = student_exam_subject.student_id and student_exam_subject.subject_code = student_subject.subject_code');
            $query->andWhere('student_exam_subject.academic_year_code =:academicYearCode', [':academicYearCode' => $academicCode]);
            $query->andWhere('student_exam_subject.block_code =:blockCode', [':blockCode' => $blockCode]);
+           $query->andWhere(new \yii\db\Expression("NOT(student.academic_year_code = ".$previousAcademicCode." and student.block_code = ".$blockCode.")"));
            //echo $query->createCommand()->rawSql;exit;
         }
         
@@ -153,15 +156,15 @@ class TmaSearch extends StudentSubject
         }
         
         if (Yii::$app->user->hasStudyCenterRole()) {
-            $studyCenterModel = \common\models\StudyCenter::findById($this->study_center_id);
-            if($studyCenterModel['is_nodal'] == \common\models\StudyCenter::IS_NODAL_CENTER_YES){
-                 $query->innerJoin('study_center', 'student.study_center_id = study_center.id');
-                $query->andWhere(['study_center.nodal_center_code' => $studyCenterModel['nodal_center_code']]);
-            }
-               
-            else{
+//            $studyCenterModel = \common\models\StudyCenter::findById($this->study_center_id);
+//            if($studyCenterModel['is_nodal'] == \common\models\StudyCenter::IS_NODAL_CENTER_YES){
+//                 $query->innerJoin('study_center', 'student.study_center_id = study_center.id');
+//                $query->andWhere(['study_center.nodal_center_code' => $studyCenterModel['nodal_center_code']]);
+//            }
+//               
+//            else{
                 $query->andWhere('student.study_center_id =:studyCenterId AND student.study_center_id IS NOT NULL', [':studyCenterId' => $this->study_center_id]);
-            }
+         //   }
             
         }
       
