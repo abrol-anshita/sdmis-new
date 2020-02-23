@@ -916,9 +916,9 @@ class HomeController extends AppController
     {
         $currentDateTime = date('Y-m-d H:i:s');
         $endDateTime = date('Y-m-d 24:00:00', strtotime(Student::TMA_END_DATE));
-        if ($endDateTime < $currentDateTime) {
-            throw new \components\exceptions\AppException('TMA Fee has been closed !!');
-        }
+//        if ($endDateTime < $currentDateTime) {
+//            throw new \components\exceptions\AppException('TMA Fee has been closed !!');
+//        }
 
         $feeId = Yii::$app->security->validateData($feeId, Yii::$app->params['hashKey']);
 
@@ -961,9 +961,9 @@ class HomeController extends AppController
     {
         $currentDateTime = date('Y-m-d H:i:s');
         $endDateTime = date('Y-m-d 24:00:00', strtotime(Student::TMA_END_DATE));
-        if ($endDateTime < $currentDateTime) {
-            throw new \components\exceptions\AppException('TMA Fee has been closed !!');
-        }
+//        if ($endDateTime < $currentDateTime) {
+//            throw new \components\exceptions\AppException('TMA Fee has been closed !!');
+//        }
 
         $studentModel = Student::findByGuid($guid, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
