@@ -9,7 +9,7 @@
                     <div class="error__theme__content">
                         <h2>Success</h2>
                         <p>Your payment is successful</p>
-                        <a href="/payment/payment-receipt?transationId=<?=$transactionId;?>" target="_blank" style="text-align: center;" class="show text__blue has-margin-top-20 text-center;">Click here to see the receipt</a>
+                        <a href="/payment/payment-receipt?transationId=<?=$transactionId;?>" target="_blank" style="text-align: center;" class="show text__blue has-margin-top-20 text-center">Click here to see the receipt</a>
                     </div>
 <!--                    <div class="error__theme__action">
                         <a href="javascript:;"><i class="fa fa-home"></i> Home</a>
