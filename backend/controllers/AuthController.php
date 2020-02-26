@@ -420,6 +420,7 @@ class AuthController extends AdminController
     public function actionAddStudyCenterUser()
     {
         $successCount = 0;
+        $messages = [];
         $query = "select id, code, name, email   from study_center where category = 1 and is_deleted = 0 and id not in(select study_center_id from user_connection inner join user on user.id = user_connection.user_id where role_id = 12);";
         $studyCenters = Yii::$app->db->createCommand($query)->queryAll();
 
@@ -432,12 +433,25 @@ class AuthController extends AdminController
             if (!empty($userConnectionExist)) {
                 continue;
             }
+            
+            $email = $studyCenter['email'];
+            if (!$this->validEmail($email)) {
+                $email = 'ai' . strtolower($studyCenter['code']) . '@nios.ac.in';
+            }
+            
+            $emailExist = \common\models\User::findByEmail($email, [
+                'countOnly' => true
+            ]);
+            
+            if($emailExist > 0) {
+                $email = 'ai' . strtolower($studyCenter['code']) . '@nios.ac.in';
+            }
 
             $model = new \frontend\modules\admin\models\UserForm;
             $model->username = 'ai' . strtolower($studyCenter['code']);
             $model->firstname = (!empty($studyCenter['name'])) ? $studyCenter['name'] : 'N/A';
             $model->lastname = 'N/A';
-            $model->email = ($this->validEmail($studyCenter['email'])) ? $studyCenter['email'] : 'ai' . strtolower($studyCenter['code']) . '@nios.ac.in';
+            $model->email = $email;
             $model->status = \common\models\caching\ModelCache::IS_ACTIVE_YES;
             $model->password = 'ai' . $studyCenter['id'] . '@2019';
             $model->verifypassword = $model->password;
@@ -448,12 +462,13 @@ class AuthController extends AdminController
                 $successCount++;
             }
             else {
-                echo '<pre>';
-                print_r($model->errors);
-                die;
+                $messages[] = \components\Helper::convertModelErrorsToString($model->errors);
             }
         }
-        echo "{$successCount} public study center users added";
+        echo "{$successCount} public study center users added <br/>";
+        foreach ($messages as $message) {
+            echo $message.'<br/>';
+        }
         exit();
     }
     

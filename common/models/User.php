@@ -319,6 +319,11 @@ class User extends BaseUser implements IdentityInterface
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
+    
+    public static function findByEmail($email, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['email' => $email], $params));
+    }
 
     private static function findByParams($params = [])
     {
