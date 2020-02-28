@@ -1190,7 +1190,7 @@ class StudentController extends \backend\controllers\AdminController
             'paidOnly' => true 
         ]);
         $studentAddress = \common\models\StudentAddress::getStudentAddress($model->id);
-        return $this->renderAjax('/common/student/_print-form', [
+        return $this->renderAjax('@common/views/receipt/_print-form', [
                     'student' => $model,
                     'subjects' => $subjects,
                     'studentPreviousSubjects' => $studentPreviousSubjects,

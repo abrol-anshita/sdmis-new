@@ -334,6 +334,6 @@ class PaymentController extends HomeController
         $studyCenterDetails = StudyCenter::findById($paymentDetails['reference_id'],
                 ['selectCols' => ['code', 'name']]
         );
-        return $this->renderPartial('partials/_payment-receipt', ['paymentDetails' => $paymentDetails, 'studyCenterDetails' => $studyCenterDetails]);
+        return $this->renderPartial('@common/views/receipt/_payment-receipt', ['paymentDetails' => $paymentDetails, 'studyCenterDetails' => $studyCenterDetails]);
     }
 }

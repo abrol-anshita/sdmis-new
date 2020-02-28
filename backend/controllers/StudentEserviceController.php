@@ -72,7 +72,10 @@ class StudentEserviceController extends AdminController
     public function actionPrintForm($guid)
     {
         $paymentDetails = \common\models\StudentEservice::getTransactionDetails($guid);
-        return $this->renderPartial('print-receipt', ['paymentDetails' => $paymentDetails]);
+        $eservicemodel = StudentEservice::findByGuid($guid);
+        
+        $studentmodel = \common\models\Student::findById($eservicemodel['student_id']);
+        return $this->renderPartial('print-receipt', ['paymentDetails' => $paymentDetails, 'studentModel' => $studentmodel]);
     }
 
     public function actionView($guid)

@@ -1,5 +1,5 @@
 <?=
-$this->render('@frontend/views/registration/hall-ticket', [
+$this->render('@common/views/receipt/hall-ticket', [
     'studentModel' => $model,
     'examOnDemandModel' => $examOnDemandModel,
     'photo' => $photo,

@@ -1,6 +1,6 @@
 <?=
 
-$this->render('@frontend/views/registration/id-card', [
+$this->render('@common/views/receipt/id-card', [
     'model' => $model,
     'document' => $document,
     'subjects' => $subjects,
