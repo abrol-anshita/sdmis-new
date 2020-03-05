@@ -218,5 +218,6 @@ return [
     'sr.secondary.dob' => '31-07-2004',
     'block2.secondary.dob' => '31-01-2006',
     'block2.sr.secondary.dob' => '31-01-2005',
-    'practical.attendance.url' => "http://examsapi.nios.ac.in/v1/student/get-attendance"
+    'practical.attendance.url' => "http://examsapi.nios.ac.in/v1/student/get-attendance",
+    'update.examai.password' => "https://examsapi.nios.ac.in/v1/user/update-password"
 ];

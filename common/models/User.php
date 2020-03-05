@@ -151,6 +151,16 @@ class User extends BaseUser implements IdentityInterface
         return parent::afterValidate();
     }
     
+    public function afterSave($insert, $changedAttributes) 
+    {
+        if(!$insert) {
+            if($this->role_id == Role::ROLE_STUDYCENTER && array_key_exists('password_hash', $changedAttributes)){
+                $this->updateExamCentrePassword($this->username, $changedAttributes['password_hash']);
+            }
+        }
+        return parent::afterSave($insert, $changedAttributes);
+    }
+    
     public static function cleanUsername($username)
     {
         return preg_replace("/[". self::USERNAME_REGEX ."]/", '', strtolower($username));
@@ -613,6 +623,30 @@ class User extends BaseUser implements IdentityInterface
             }
         }
         
+    }
+    
+    public function updateExamCentrePassword($username, $password)
+    {
+        $curl = curl_init();
+        curl_setopt_array($curl, array(
+          CURLOPT_URL => Yii::$app->params['update.examai.password'],
+          CURLOPT_RETURNTRANSFER => true,
+          CURLOPT_ENCODING => "",
+          CURLOPT_MAXREDIRS => 10,
+          CURLOPT_TIMEOUT => 0,
+          CURLOPT_FOLLOWLOCATION => true,
+          CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+          CURLOPT_CUSTOMREQUEST => "POST",
+          CURLOPT_POSTFIELDS => "username={$username}&password={$password}",
+          CURLOPT_HTTPHEADER => array(
+            "Content-Type: application/x-www-form-urlencoded"
+          ),
+        ));
+
+        $response = curl_exec($curl);
+        curl_close($curl);
+        echo $response;
+        return true;
     }
     
 }
