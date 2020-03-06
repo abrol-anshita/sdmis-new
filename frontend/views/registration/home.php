@@ -67,14 +67,17 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                             <div class="quick__links-items item--main">
                                 <a href="<?= Url::toRoute(['/registration/tma']); ?>" target="_blank">TMA Late Fee Submission</a>
                             </div>
-                            <div class="quick__links-items item--main">
+<!--                            <div class="quick__links-items item--main">
                                 <a href="https://www.mygov.in/task/pariksha-pe-charcha-2020" target="_blank">Pariksha Pe Charcha 2.0</a>
-                            </div>
+                            </div>-->
                             <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheetIndia.pdf" target="_blank">Datesheet April 2020(India)</a>
                             </div>
                             <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheetOverseas.pdf" target="_blank">Datesheet April 2020(Overseas)</a>
+                            </div>
+                            <div class="quick__links-items item--main">
+                                <a href="<?= Url::toRoute(['/search']) ?>" target="_blank">Public Exam Hall Ticket (Practical) March-April-2020</a> 
                             </div>
                         </div>
                     <?php endif; ?>

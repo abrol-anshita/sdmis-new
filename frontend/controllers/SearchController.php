@@ -14,10 +14,6 @@ class SearchController extends AppController
 {
     public function beforeAction($action)
     {
-        $token = Yii::$app->request->get('token');
-        if($token != 'ispl'){
-            throw new \components\exceptions\AppException('Hall ticket comming soon....');
-        }
         return parent::beforeAction($action);
     }
 

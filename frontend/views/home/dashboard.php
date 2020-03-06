@@ -196,7 +196,7 @@ $this->title = 'Dashboard';
                                             </div>
                                             <div class="counters__wrapper__main--tile__action">
                                                 <ul>
-                                                    <!--<li><a href="<?php //echo Url::toRoute(['/search/hall-ticket']) ?>" target="_blank"><strong>Hall Ticket(Theory & Practical Exam)<span class="new--highlighterV2">New</span></strong></a></li>-->
+                                                    <li><a href="<?= Url::toRoute(['/search/hall-ticket']) ?>" target="_blank"><strong>Hall Ticket(Practical)<span class="new--highlighterV2">New</span></strong></a></li>
                                                     <?php 
 //                                                    $examFeeStatusPaid = StudentFee::checkStudentFeeStatus([
 //                                                                'studentId' => $studentModel->id,
@@ -204,8 +204,8 @@ $this->title = 'Dashboard';
 //                                                    ]); 
                                                     ?>
                                                     <?php //if($examFeeStatusPaid): ?>
-                                                        <li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/Datesheet_India_April2020.pdf" target="_blank"><strong>Date Sheet (India)<span class="new--highlighterV2">New</span></strong></a></li>
-                                                        <li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/Datesheet_Overseas_April2020.pdf" target="_blank"><strong>Date Sheet (Overseas)<span class="new--highlighterV2">New</span></strong></a></li>
+                                                        <li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheetIndia.pdf" target="_blank"><strong>Date Sheet (India)<span class="new--highlighterV2">New</span></strong></a></li>
+                                                        <li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheetOverseas.pdf" target="_blank"><strong>Date Sheet (Overseas)<span class="new--highlighterV2">New</span></strong></a></li>
                                                     <?php //endif;?>
                                                     <?php if(StudentExamSubject::hasPaymentAccess($studentModel->id) 
                                                             && StudentExamSubject::checkExamSubjects($studentModel->id)):  ?>
