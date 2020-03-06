@@ -192,6 +192,7 @@ $params = $encrypt->getData();
                         </table>
                     </td>
                 </tr>
+                <?php if (!empty($student['subjects'])): ?>
                 <tr>
                     <td>
                         <table  cellspacing="0" style="width:100%; margin-top: 20px;  border: solid 0.264583333mm #000000;">
@@ -204,14 +205,17 @@ $params = $encrypt->getData();
                         </table>
                     </td>
                 </tr>
-                <tr>
-                    <td style="padding-top:5mm; padding-bottom:4mm"><table  cellspacing="0" style="width:100%;  border: solid 0.264583333mm #000000;">
-                            <tr>
-                                <td align="center"  style="width:14%; font-size:9pt; font-weight:bold; padding:2mm; text-align:center;">Subject Code</td>
-                                <td align="center" style="width:40%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Subject Name</td>
-                                <td align="center" style="width:22%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Date of Exam</td>
-                            </tr> 
-                            <?php if (!empty($student['subjects'])): ?>
+                <?php endif;?>
+                
+                <?php if (!empty($student['subjects'])): ?>
+                    <tr>
+                        <td style="padding-top:5mm; padding-bottom:4mm">
+                            <table  cellspacing="0" style="width:100%;  border: solid 0.264583333mm #000000;">
+                                <tr>
+                                    <td align="center"  style="width:14%; font-size:9pt; font-weight:bold; padding:2mm; text-align:center;">Subject Code</td>
+                                    <td align="center" style="width:40%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Subject Name</td>
+                                    <td align="center" style="width:22%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Date of Exam</td>
+                                </tr> 
                                 <?php foreach ($student['subjects'] as $key => $value): ?>
                                      <?php 
                                         if(!empty($value['restricted_category'])){
@@ -224,10 +228,11 @@ $params = $encrypt->getData();
                                         <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $value['date'] ?></td>
                                     </tr>
                                 <?php endforeach;?>
-                            <?php endif; ?>
-                        </table>
-                    </td>
-                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                <?php endif; ?>
+                
                 <?php if (!empty($restrictedSubjects)): ?>
                 <tr>
                     <td style="padding-top:5mm; padding-bottom:4mm"><table  cellspacing="0" style="width:100%;  border: solid 0.264583333mm #000000;">
