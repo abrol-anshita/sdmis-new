@@ -154,7 +154,7 @@ class User extends BaseUser implements IdentityInterface
     public function afterSave($insert, $changedAttributes) 
     {
         if(!$insert) {
-            if($this->role_id == Role::ROLE_STUDYCENTER && array_key_exists('password_hash', $changedAttributes)){
+            if(in_array($this->role_id, [Role::ROLE_STUDYCENTER, Role::ROLE_NODAL_CENTER]) && array_key_exists('password_hash', $changedAttributes)){
                 $this->updateExamCentrePassword($this->username, $changedAttributes['password_hash']);
             }
         }
