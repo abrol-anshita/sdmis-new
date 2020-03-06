@@ -15,7 +15,7 @@ use components\Security;
 //if (!components\Helper::isUrlExist($studentPhoto)) {
 //    $studentPhoto = Yii::$app->params['staticHttpPath'].'/dist/images/avatar.png';
 //}
-$studyCenterModel = common\models\StudyCenter::findByCode($student['examCenter']['code']);
+
 if(!empty($student['enrollmentNo'])){
     $params ['enrollmentNo'] = $student['enrollmentNo'];
 }
@@ -204,8 +204,8 @@ $params = $encrypt->getData();
                                 <td align="center"  style="width:130px; border-right: 1px solid #000000;  font-size:9pt; font-weight:bold; padding:1mm; text-align:center;">Exam Centre<br>Address</td>
                                 <td align="center"  style="width:81.5%; font-size:9pt; line-height:1.5;  padding:1mm; text-align:left;">
                                     <span class="center-number"><?= $student['examCenter']['code'] ?></span><br>
-                                    <?php if(!empty($studyCenterModel)): ?>
-                                        <span class="address" style="font-weight: bold;"><?= $studyCenterModel['name'].', ' ?> <?= $studyCenterModel['address1'].', ' ?> <?= (!empty($studyCenterModel['address2'])) ? $studyCenterModel['address2'].', ' : '' ?><?= (!empty($studyCenterModel['address3'])) ? $studyCenterModel['address3'].', ' : '' ?><?= (!empty($studyCenterModel['district_code'])) ? \common\models\location\District::getName($studyCenterModel['district_code']).', ' : '' ?><?= (!empty($studyCenterModel['state_code'])) ? \common\models\location\State::getName($studyCenterModel['state_code']).', ' : '' ?><?= (!empty($student['pincode'])) ? '  ' . $student['pincode'].', ' : '' ?></span>
+                                    <?php if(!empty($student['examCenter'])): ?>
+                                        <span class="address" style="font-weight: bold;"><?= $student['examCenter']['name'].', ' ?> <?= $student['examCenter']['address1'].', ' ?> <?= (!empty($student['examCenter']['address2'])) ? $student['examCenter']['address2'].', ' : '' ?><?= (!empty($student['examCenter']['address3'])) ? $student['examCenter']['address3'].', ' : '' ?><?= (!empty($student['examCenter']['district'])) ? $student['examCenter']['district'].', ' : '' ?><?= (!empty($student['examCenter']['state'])) ? $student['examCenter']['state'].', ' : '' ?><?= (!empty($student['examCenter']['pincode'])) ? '  ' . $student['examCenter']['pincode'].', ' : '' ?></span>
                                     <?php endif; ?> 
                                 </td>
                             </tr> 
