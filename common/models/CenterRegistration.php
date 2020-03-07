@@ -48,6 +48,8 @@ class CenterRegistration extends BaseCenterRegistration implements IdentityInter
     const SCHOOL_LEVEL_SECONDARY = 1;
     const SCHOOL_LEVEL_SENIOR_SECONDARY = 2;
     const SCHOOL_LEVEL_BOTH = 3;
+    const SCHOOL_LEVEL_ELEMENTARY = 4;
+    const SCHOOL_LEVEL_ANY_OTHER = 5;
     
     const AFFILIATION_LEVEL_SECONDARY = 1;
     const AFFILIATION_LEVEL_SENIOR_SECONDARY = 2;
@@ -562,6 +564,34 @@ class CenterRegistration extends BaseCenterRegistration implements IdentityInter
             CenterRegistration::SCHOOL_LEVEL_SECONDARY => 'Secondary',
             CenterRegistration::SCHOOL_LEVEL_SENIOR_SECONDARY => 'SeniorSecondary',
             CenterRegistration::SCHOOL_LEVEL_BOTH => 'Both',
+        ];
+    }
+    
+    /**
+     * School level Vocational
+     * @return type
+     */
+    public static function getLevelOfSchoolForVoactional()
+    {
+        return [
+            CenterRegistration::SCHOOL_LEVEL_SECONDARY => 'Secondary',
+            CenterRegistration::SCHOOL_LEVEL_SENIOR_SECONDARY => 'SeniorSecondary',
+            CenterRegistration::SCHOOL_LEVEL_BOTH => 'Both',
+            CenterRegistration::SCHOOL_LEVEL_ANY_OTHER => 'Any Other'
+        ];
+    }
+    
+    /**
+     * School level OBE
+     * @return type
+     */
+    public static function getLevelOfSchoolForOBE()
+    {
+        return [
+            CenterRegistration::SCHOOL_LEVEL_SECONDARY => 'Secondary',
+            CenterRegistration::SCHOOL_LEVEL_SENIOR_SECONDARY => 'SeniorSecondary',
+            CenterRegistration::SCHOOL_LEVEL_BOTH => 'Both',
+            CenterRegistration::SCHOOL_LEVEL_ELEMENTARY => 'Upto Elementary'
         ];
     }
     

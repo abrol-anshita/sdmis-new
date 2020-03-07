@@ -7,8 +7,13 @@ use common\models\CenterRegistration;
 $category = CenterRegistration::getCategory();
 $specialCategory = CenterRegistration::getType();
 
+$schoolLevelArr = CenterRegistration::getLevelOfSchool();
+if ($model->category == CenterRegistration::CATEGORY_VOCATIONAL) {
+    $schoolLevelArr = CenterRegistration::getLevelOfSchoolForVoactional();
+}
 if ($model->category == CenterRegistration::CATEGORY_OBE) {
     unset($specialCategory[CenterRegistration::TYPE_IS_NEPIA]);
+    $schoolLevelArr = CenterRegistration::getLevelOfSchoolForOBE();
 }
 
 $disableClass = $disableClassP1 = '';
@@ -88,7 +93,7 @@ $form = ActiveForm::begin([
                         'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                         'options' => ['class' => 'form-group ' . $disableClassP1],
                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                    ->dropDownList(CenterRegistration::getLevelOfSchool(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Level'])
+                    ->dropDownList($schoolLevelArr, ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Level'])
                     ->label('<span class="is__form__label--title">Level of school</span>');
             ?>
         </div>
@@ -335,7 +340,7 @@ $form = ActiveForm::begin([
                             'options' => ['class' => 'form-group ' . $disableClassP1],
                             'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
                         ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-number'])
-                        ->label('<span class="is__form__label--title">Boys (Secondary)</span>');
+                        ->label('<span class="is__form__label--title sec_boys_label">Boys (Secondary)</span>');
                 ?>
             </div>
             <div id="" class="col-12 col-md-3 secondary secondary-girls">
@@ -344,7 +349,7 @@ $form = ActiveForm::begin([
                             'options' => ['class' => 'form-group ' . $disableClassP1],
                             'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
                         ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-number'])
-                        ->label('<span class="is__form__label--title">Girls (Secondary)</span>');
+                        ->label('<span class="is__form__label--title sec_girls_label">Girls (Secondary)</span>');
                 ?>
             </div>
             <div id="" class="col-12 col-md-3 senior-secondary senior-secondary-boys">
@@ -353,7 +358,7 @@ $form = ActiveForm::begin([
                             'options' => ['class' => 'form-group ' . $disableClassP1],
                             'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
                         ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-number'])
-                        ->label('<span class="is__form__label--title">Boys (Senior Secondary)</span>');
+                        ->label('<span class="is__form__label--title srsec_boys_label">Boys (Senior Secondary)</span>');
                 ?>
             </div>
             <div id="" class="col-12 col-md-3 senior-secondary  senior-secondary-girls">
@@ -362,7 +367,7 @@ $form = ActiveForm::begin([
                             'options' => ['class' => 'form-group ' . $disableClassP1],
                             'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
                         ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field only-number'])
-                        ->label('<span class="is__form__label--title">Girls (Senior Secondary)</span>');
+                        ->label('<span class="is__form__label--title srsec_girls_labele">Girls (Senior Secondary)</span>');
                 ?>
             </div>
             <div class="col-12">

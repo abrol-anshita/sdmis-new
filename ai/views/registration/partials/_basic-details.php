@@ -7,8 +7,13 @@ use common\models\CenterRegistration;
 $category = CenterRegistration::getCategory();
 $specialCategory = CenterRegistration::getType();
 
+$schoolLevelArr = CenterRegistration::getLevelOfSchool();
+if ($model->category == CenterRegistration::CATEGORY_VOCATIONAL) {
+    $schoolLevelArr = CenterRegistration::getLevelOfSchoolForVoactional();
+}
 if ($model->category == CenterRegistration::CATEGORY_OBE) {
     unset($specialCategory[CenterRegistration::TYPE_IS_NEPIA]);
+    $schoolLevelArr = CenterRegistration::getLevelOfSchoolForOBE();
 }
 ?>
 <?php
@@ -60,7 +65,7 @@ $form = ActiveForm::begin([
                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                             'options' => ['class' => 'form-group ' . $disableClassP1],
                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                        ->dropDownList(CenterRegistration::getLevelOfSchool(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Level'])
+                        ->dropDownList($schoolLevelArr, ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Level'])
                         ->label('<span class="is__form__label--title">Level of school</span>');
                 ?>
             </div>

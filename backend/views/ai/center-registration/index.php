@@ -142,6 +142,23 @@ $actionDropdown = "<div class='cog-select'>"
                                                 },
                                             ],
                                             [
+                                                'attribute' => 'pay_status',
+                                                'label' => 'Payment Status',
+                                                'format' => 'raw',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    if ($model->pay_status == \common\models\CenterRegistration::PAY_STATUS_PAID) {
+                                                        return '<div class="check-status green__color">Paid</div>';
+                                                    }
+                                                    else {
+                                                        return '<div class="check-status red__color">Unpaid</div>';
+                                                    }
+
+                                                    return '-';
+                                                },
+                                            ],
+                                            [
                                                 'header' => 'Action',
                                                 'class' => 'yii\grid\ActionColumn',
                                                 'template' => '{delete}',

@@ -98,6 +98,23 @@ var RegistrationController = (function ($) {
                     $(".secondary-boys").addClass('d-none');
                     $(".senior-secondary-boys").addClass('d-none');
                 }
+            } else if (data == 4 || data == 5) {
+                if (gender == 1) {
+                    $(".secondary-girls").addClass('d-none');
+                    $(".senior-secondary-boys").addClass('d-none');
+                    $(".senior-secondary-girls").addClass('d-none');
+                    $(".sec_boys_label").text("Total No. of Boys");
+                } else if (gender == 2) {
+                    $(".secondary-boys").addClass('d-none');
+                    $(".senior-secondary-boys").addClass('d-none');
+                    $(".senior-secondary-girls").addClass('d-none');
+                    $(".sec_girls_label").text("Total No. of Girls");
+                } else {
+                    $(".senior-secondary-girls").addClass('d-none');
+                    $(".senior-secondary-boys").addClass('d-none');
+                    $(".sec_boys_label").text("Total No. of Boys");
+                    $(".sec_girls_label").text("Total No. of Girls");
+                }
             }
         },
         uploadDocument: function () {
