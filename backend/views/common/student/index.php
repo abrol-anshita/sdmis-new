@@ -32,6 +32,7 @@ if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Y
                 $actionDropdown .= "<option value='assignVerifier'>Assign Verifier</option>";
                 $actionDropdown .= "<option value='assignApprover'>Assign Approver</option>";
                 $actionDropdown .= "<option value='downloadAddress'>Download Address</option>";
+                
             }
             $actionDropdown .= "</select>"
             . "</div>"
@@ -355,11 +356,12 @@ $this->registerJs('CommonStudentController.listing();');
                                         'login' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
                                         'processPayment' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
                                         'processReference' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() ||  Yii::$app->user->hasOnDemandMakerRole()),
+                                         'result_entry' => (Yii::$app->user->hasAdminRole()) ,
                                     ],
                                     'template' => '<div class="dropdown scrolling__element--dropdown">'
                                     . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
                                     . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
-                                    . '{view}{bookStatus}{hall-ticket}{id-card}{transaction}{print}{login}{processPayment}{processReference}{delete}'
+                                    . '{view}{bookStatus}{hall-ticket}{id-card}{transaction}{print}{login}{processPayment}{processReference}{delete}{result_entry}'
                                     . '</ul>'
                                     . '</div>',
                                     'buttons' => [
@@ -404,6 +406,13 @@ $this->registerJs('CommonStudentController.listing();');
                                         },
                                         'delete' => function ($url, $model, $key) {
                                             return '<li class="red"><a href="' . yii\helpers\Url::toRoute(['delete', 'guid' => $model->guid]) . '" class ="deleteRecord"><i class="icon fa fa-trash"></i> Delete</a></li>';
+                                        },
+                                          'result_entry' => function ($url, $model, $key) {
+                                             if($model->stream_code == \common\models\Stream::STREAM_5CODE && $model->exam_result == 0 && $model->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE)){
+                                            return '<li><a href="'. yii\helpers\Url::toRoute(['result-entry', 'guid' => $model->guid] ).'"><i class="icon fa fa-laptop"></i> Result Entry</a></li>';
+                                             }else{
+                                                 return '';
+                                             }
                                         },
                                     ],
                                     'headerOptions' => [
