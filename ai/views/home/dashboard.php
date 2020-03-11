@@ -37,8 +37,13 @@ if(!empty($action)) {
                                         <div class="counters__wrapper__main--tile--title">
                                             Application Number
                                         </div>
-                                        <div class="counters__wrapper__main--tile--title">
-                                            <?= $model->application_no ?>
+                                        <div class="counters__wrapper__main--tile__action">
+                                            <ul>
+                                                <li><?= $model->application_no ?> </li>
+                                            </ul>
+                                            <?php if(Yii::$app->user->identity->pay_status == common\models\CenterRegistration::PAY_STATUS_PAID): ?>
+                                                <a target="_blank" class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['registration/print-form', 'guid' => Yii::$app->user->identity->guid]) ?>"><span class="fa fa-print"></span>Print Form</a>
+                                            <?php endif; ?>
                                         </div>
                                     </div>
                                     <div class="counters__wrapper__main--tile clr8"> 

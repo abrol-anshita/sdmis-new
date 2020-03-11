@@ -2,6 +2,7 @@
 use common\models\CenterRegistration;
 $this->title = 'View Center Registration';
 
+$this->registerJs('CenterRegistrationController.view();');
 $centerMedium = \common\models\CenterRegistrationCourseTradeMedium::findByCenterRegistrationId($model->id);
 $centerLab = \common\models\CenterRegistrationLab::findByCenterRegistrationId($model->id, [
     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
@@ -16,7 +17,12 @@ $centerLab = \common\models\CenterRegistrationLab::findByCenterRegistrationId($m
                 <section class="widget__wrapper">
                     <div class="is__review-container">
                         <div class="is__review-section">
-                            <div class="is__review-section--title"><span class="text">Basic Details</span> </div> 
+                            <div class="is__review-section--title">
+                                <span class="text">Basic Details</span>
+                                <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+                                    <a class="icon has-margin-right-20" href="<?= \yii\helpers\Url::toRoute(['change-password', 'guid' => $model->guid]) ?>"><span class="fa fa-key"></span></a>
+                                <?php endif; ?>
+                            </div> 
                             <ul class="is__review-section__list">
                                 <li>
                                     <span class="is__review-section__list--field">Category</span>
@@ -28,7 +34,7 @@ $centerLab = \common\models\CenterRegistrationLab::findByCenterRegistrationId($m
                                 </li>
                                 <li>
                                     <span class="is__review-section__list--field">Level of school</span>
-                                    <span class="is__review-section__list--detail"><?= $model->regional_center_code ?></span>
+                                    <span class="is__review-section__list--detail"><?= CenterRegistration::getLevelOfSchoolName($model->school_level) ?></span>
                                 </li>
                                 <li>
                                     <span class="is__review-section__list--field">Study Medium</span>
@@ -40,7 +46,7 @@ $centerLab = \common\models\CenterRegistrationLab::findByCenterRegistrationId($m
                                 </li>
                                 <li>
                                     <span class="is__review-section__list--field">With Science</span>
-                                    <span class="is__review-section__list--detail"><?= CenterRegistration::getSelectOptionName($model->is_science) ?></span>
+                                    <span class="is__review-section__list--detail"><?= empty($model->is_science) ? 'No' : 'Yes' ?></span>
                                 </li>
                             </ul>
                             <div class="is__review-section--title"><span class="text">Address</span></div>
@@ -157,7 +163,7 @@ $centerLab = \common\models\CenterRegistrationLab::findByCenterRegistrationId($m
                                 <?php foreach ($centerLab as $lab): ?>
                                 <li class="fourth vertical">
                                     <span class="is__review-section__list--field"><?= \common\models\CenterRegistrationLab::getLabName($lab['lab_type']) ?></span>
-                                    <span class="is__review-section__list--detail"><?= CenterRegistration::getSelectOptionName($lab['is_available']) ?></span>
+                                    <span class="is__review-section__list--detail"><?= empty($lab['is_available']) ? 'No' : 'Yes' ?></span>
                                 </li>
                                 <?php endforeach; ?>
                             </ul>
@@ -236,6 +242,8 @@ $centerLab = \common\models\CenterRegistrationLab::findByCenterRegistrationId($m
                                 </li>
                             </ul>
                         </div>
+                        <?= $this->render('partials/_fee-details', ['model' => $model]) ?>
+                        <?= $this->render('partials/_transaction-details', ['model' => $model]) ?>
                     </div>
                 </section>
             </div>

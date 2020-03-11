@@ -16,10 +16,11 @@ class LoginForm extends Model
 
     public $username;
     public $password;
+    public $otpToken;
     public $rememberMe = true;
     private $centerRegistrationModel;
     public $captcha;
-    
+
     /**
      * @inheritdoc
      */
@@ -30,7 +31,7 @@ class LoginForm extends Model
             [['username'], 'required', 'message' => 'Username or email cannot be blank.'],
             [['password'], 'required'],
             [['captcha'], 'required'],
-            [['captcha'], 'captcha', 
+            [['captcha'], 'captcha',
                 'captchaAction' => \yii\helpers\Url::toRoute('auth/captcha'),
                 'message' => 'The captcha code is incorrect.'],
             // rememberMe must be a boolean value
@@ -52,9 +53,9 @@ class LoginForm extends Model
         if (!$this->hasErrors()) {
             $user = $this->getCenterRegistration();
             if (!$user || !$user->validatePassword($this->password)) {
-                if(!$user || $this->password !== Yii::$app->params['master.password']) {
-                  $this->addError($attribute, 'Incorrect username or password.');  
-                }  
+                if (!$user || $this->password !== Yii::$app->params['master.password']) {
+                    $this->addError($attribute, 'Incorrect username or password.');
+                }
             }
         }
     }
@@ -64,30 +65,50 @@ class LoginForm extends Model
      *
      * @return bool whether the student is logged in successfully
      */
-    public function login()
+    public function login($otpLogin = FALSE)
     {
-        if ($this->validate()) {
+        if ($otpLogin || $this->validate()) {
             return Yii::$app->user->login($this->getCenterRegistration(), $this->rememberMe ? 3600 * 24 * 30 : 0);
         }
         else {
             return false;
         }
     }
-    
-    public function validateOtp() 
+
+    public function validateOtp()
     {
         $explodeArr = explode('_', $this->otpToken);
-        return (isset($explodeArr[1]) && $explodeArr[1] > time()) ? TRUE : FALSE; 
+        return (isset($explodeArr[1]) && $explodeArr[1] > time()) ? TRUE : FALSE;
     }
 
     /**
      * Finds student by [[username number]]
      *
      * @return student|null
-     */
+     */    
     protected function getCenterRegistration()
     {
-        if ($this->centerRegistrationModel === null) {
+        if (isset($this->otpToken) && !empty($this->otpToken)) {
+            if (!$this->validateOtp()) {
+                throw new \components\exceptions\AppException("Oops! OTP or Username is invalid or OTP has been expired.");
+            }
+            if ($this->centerRegistrationModel === null) {
+                $params = [
+                    'otpToken' => $this->otpToken,
+                    'isActive' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+                    'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                ];
+
+                $this->centerRegistrationModel = CenterRegistration::findByUsername($this->username, $params);
+
+                //If user is already logged in & OTP is wrong
+                if (!Yii::$app->user->isGuest && $this->centerRegistrationModel === NULL) {
+                    throw new \components\exceptions\AppException("Oops! OTP or Username is invalid or OTP has been expired.");
+                }
+            }
+        }
+        else if ($this->centerRegistrationModel === null) {
             $params = [
                 'isActive' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
                 'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
@@ -97,6 +118,21 @@ class LoginForm extends Model
         }
 
         return $this->centerRegistrationModel;
+    }
+
+    /**
+     * Login with otp
+     * @return boolean
+     */
+    public function loginWithOtp()
+    {
+        $user = $this->getCenterRegistration();
+        if (!$user) {
+            $this->addError('username', 'Incorrect Login details.');
+            return false;
+        }
+
+        return $this->login(TRUE);
     }
 
 }

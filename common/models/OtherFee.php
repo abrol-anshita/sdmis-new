@@ -179,12 +179,10 @@ class OtherFee extends BaseOtherFee
         return $list;
     }
     
-    public static function getStudentFees($studentId)
+    public static function getOtherFees($referenceId, $params = [])
     {
         $list = [];
-        $data = self::findByStudentId($studentId, [
-                    'module' => self::MODULE_REGISTRATION,
-        ]);
+        $data = self::findByStudentId($referenceId, $params);
         if (empty($data)) {
             return $list;
         }
@@ -194,7 +192,7 @@ class OtherFee extends BaseOtherFee
         $list['totalFees'] = $data['total_fee'];
         $total = 0;
         foreach ($feeDetails as $key => $value) {
-            if ($value['component_type'] == FeeDetail::APPLICATION_FORM_FEE) {
+            if ($value['component_type'] == OtherFeeDetail::APPLICATION_FORM_FEE) {
                 $list['applicationFees'] = $value['component_amount'];
             }
             else {
@@ -206,22 +204,20 @@ class OtherFee extends BaseOtherFee
         return $list;
     }
 
-    public static function getStudentFeesByStudentId($studentId)
+    public static function getOtherFeesByReferenceId($referenceId, $params = [])
     {
         $list = [];
-        $data = self::findByStudentId($studentId, [
-                    'module' => self::MODULE_REGISTRATION,
-        ]);
+        $data = self::findByReferenceId($referenceId, $params);
         if (empty($data)) {
             return $list;
         }
-        $feeDetails = StudentFeeDetail::findByStudentFeesId($data['id'], [
+        $feeDetails = OtherFeeDetail::findByOtherFeesId($data['id'], [
                     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
         ]);
         $list['totalFees'] = $data['total_fee'];
         $total = 0;
         foreach ($feeDetails as $key => $value) {
-            if ($value['component_type'] == FeeDetail::APPLICATION_FORM_FEE) {
+            if ($value['component_type'] == OtherFeeDetail::APPLICATION_FORM_FEE) {
                 $list['applicationFees'] = $value['component_amount'];
             }
             else {

@@ -161,22 +161,33 @@ $actionDropdown = "<div class='cog-select'>"
                                             [
                                                 'header' => 'Action',
                                                 'class' => 'yii\grid\ActionColumn',
-                                                'template' => '{delete}',
+                                                'visibleButtons'=>[
+                                                    'view' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
+                                                    'delete' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
+                                                    'print' => (Yii::$app->user->hasSuperAdminRole() || Yii::$app->user->hasAdminRole()),
+                                                    'login' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole())
+                                                ],
+                                                'template' => '<div class="dropdown scrolling__element--dropdown">'
+                                                . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
+                                                . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
+                                                . '{view}{print}{login}{delete}'
+                                                . '</ul>'
+                                                . '</div>',
                                                 'buttons' => [
-                                                    'update' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['ai/center-registration/edit', 'guid' => $model->guid]), [
-                                                                    'title' => Yii::t('yii', 'Update'),
-                                                                    'class' => 'update'
-                                                        ]);
+                                                    'view' => function ($url, $model, $key) {
+                                                        return '<li><a href="'. yii\helpers\Url::toRoute(['view', 'guid' => $model->guid]).'"><i class="icon fa fa-eye"></i> View Details</a></li>';
+                                                    },
+                                                    'print' => function ($url, $model, $key) {
+                                                        return '<li><a href="' . yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]) . '" target ="_blank"><i class="icon fa fa-print"></i> Print</a></li>';
+                                                    },
+                                                    'transaction' => function ($url, $model, $key) {
+                                                        return '<li><a href="' . yii\helpers\Url::toRoute(['view-transaction', 'guid' => $model->guid]) . '"><i class="icon fa fa-inr"></i> Transaction</a></li>';
+                                                    },
+                                                    'login' => function ($url, $model, $key) {
+                                                        return '<li><a href="' . yii\helpers\Url::toRoute(['auto-login', 'guid' => $model->guid]) . '" target ="_blank"><i class="icon fa fa-key"></i> Auto Login</a></li>';
                                                     },
                                                     'delete' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['ai/center-registration/delete', 'guid' => $model->guid]), [
-                                                                    'title' => Yii::t('yii', 'Delete'),
-                                                                    'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
-                                                                    'data-method' => 'post',
-                                                                    'data-pjax' => '0',
-                                                                    'class' => 'delete'
-                                                        ]);
+                                                        return '<li class="red"><a href="' . yii\helpers\Url::toRoute(['delete', 'guid' => $model->guid]) . '" class ="deleteRecord"><i class="icon fa fa-trash"></i> Delete</a></li>';
                                                     },
                                                 ],
                                                 'headerOptions' => [
@@ -184,9 +195,9 @@ $actionDropdown = "<div class='cog-select'>"
                                                     'class' => 'scrolling__element head'
                                                 ],
                                                 'contentOptions' => [
-                                                    'class' => 'scrolling__element'
+                                                    'class' => 'scrolling__element no-padding'
                                                 ]
-                                            ],
+                                            ]
                                         ],
                             ]);
 

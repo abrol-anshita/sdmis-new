@@ -6,7 +6,6 @@ use yii\bootstrap\ActiveForm;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
-
 ?>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -70,28 +69,28 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             <td valign="top" align="left" style="width:80%;"><table  cellspacing="0" cellpadding="0" style="width: 100%; border: solid 0.264583333mm #000000;" align="center">
                                                     <tbody>
                                                         <tr>
-                                                            <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; ">Code</td>
-                                                            <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $centerRegistrationModel->code; ?></td>
+                                                            <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; ">Application No</td>
+                                                            <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $centerRegistrationModel->application_no; ?></td>
                                                         </tr>
-                                                        <tr>
+                                                        <!--<tr>
                                                             <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Reference Code</td>
                                                             <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= $centerRegistrationModel->reference_code; ?></td>
-                                                        </tr>
+                                                        </tr>-->
                                                         <tr>
                                                             <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">School Name</td>
                                                             <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= $centerRegistrationModel->name; ?></td>
                                                         </tr>
-                                                        <?php if(!empty($paymentDetails['request_id'])): ?>
+                                                        <?php if (!empty($paymentDetails['request_id'])): ?>
                                                             <tr>
                                                                 <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Request Id</td>
                                                                 <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= $paymentDetails['request_id']; ?></td>
                                                             </tr>
                                                         <?php endif; ?>
-                                                        
-                                                        <?php if(!empty($paymentDetails['eservice_id'])): ?>
+
+                                                        <?php if (!empty($paymentDetails['eservice_id'])): ?>
                                                             <tr>
-                                                              <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">E-Service Type</td>
-                                                              <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= $typesList[$paymentDetails['eservice_id']]; ?></td>
+                                                                <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">E-Service Type</td>
+                                                                <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= $typesList[$paymentDetails['eservice_id']]; ?></td>
                                                             </tr>
                                                         <?php endif; ?>
                                                         <tr>
@@ -122,50 +121,52 @@ $this->registerJs('RegistrationController.createUpdate();');
                                                             <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Amout Paid (Rs.)</td>
                                                             <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= $paymentDetails['amount']; ?></td>
                                                         </tr>
-                                                        
-                                                        <?php if(!empty($paymentDetails['previous_details']) && !in_array($paymentDetails['eservice_id'], array(common\models\Eservice::CHANGE_PERMANENT_ADDRESS, common\models\Eservice::CHANGE_CORRESPONDENCE_ADDRESS))): ?>
+
+                                                        <?php if (!empty($paymentDetails['previous_details']) && !in_array($paymentDetails['eservice_id'], array(common\models\Eservice::CHANGE_PERMANENT_ADDRESS, common\models\Eservice::CHANGE_CORRESPONDENCE_ADDRESS))): ?>
                                                             <tr>
-                                                              <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Previous Details</td>
-                                                              <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;">
-                                                                 <?php if( in_array($paymentDetails['eservice_id'], array(
-                                                                        \common\models\Eservice::RELIGION_CHANGE , common\models\Eservice::PREV_QUALIFICATION_CHANGE,
-                                                                     common\models\Eservice::DISABILITY_CHANGE, common\models\Eservice::SOCIAL_CATEGORY_CHANGE))) : 
-                                                                            echo \common\models\ListType::getListTypeName($paymentDetails['previous_details']);
-                                                                        elseif($paymentDetails['eservice_id'] == common\models\Eservice::STUDY_MEDIUM_CHANGE) :
-                                                                            echo \common\models\Medium::getName($paymentDetails['previous_details']);
-                                                                        elseif($paymentDetails['eservice_id'] == common\models\Eservice::STUDY_CENTER_CHANGE) :
-                                                                            echo \common\models\StudyCenter::getCode($paymentDetails['previous_details']);
-                                                                        else:
-                                                                            echo  $paymentDetails['previous_details']; 
-                                                                        endif;
-                                                                ?>
-                                                              </td>
+                                                                <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Previous Details</td>
+                                                                <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;">
+                                                                    <?php
+                                                                    if (in_array($paymentDetails['eservice_id'], array(
+                                                                                \common\models\Eservice::RELIGION_CHANGE, common\models\Eservice::PREV_QUALIFICATION_CHANGE,
+                                                                                common\models\Eservice::DISABILITY_CHANGE, common\models\Eservice::SOCIAL_CATEGORY_CHANGE))) :
+                                                                        echo \common\models\ListType::getListTypeName($paymentDetails['previous_details']);
+                                                                    elseif ($paymentDetails['eservice_id'] == common\models\Eservice::STUDY_MEDIUM_CHANGE) :
+                                                                        echo \common\models\Medium::getName($paymentDetails['previous_details']);
+                                                                    elseif ($paymentDetails['eservice_id'] == common\models\Eservice::STUDY_CENTER_CHANGE) :
+                                                                        echo \common\models\StudyCenter::getCode($paymentDetails['previous_details']);
+                                                                    else:
+                                                                        echo $paymentDetails['previous_details'];
+                                                                    endif;
+                                                                    ?>
+                                                                </td>
                                                             </tr>
-                                                            <?php endif; ?>
-                                                            <?php if(!empty($paymentDetails['updated_details']) && !in_array($paymentDetails['eservice_id'], array(common\models\Eservice::CHANGE_PERMANENT_ADDRESS, common\models\Eservice::CHANGE_CORRESPONDENCE_ADDRESS))): ?>
+                                                        <?php endif; ?>
+                                                        <?php if (!empty($paymentDetails['updated_details']) && !in_array($paymentDetails['eservice_id'], array(common\models\Eservice::CHANGE_PERMANENT_ADDRESS, common\models\Eservice::CHANGE_CORRESPONDENCE_ADDRESS))): ?>
                                                             <tr>
-                                                              <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Updated Details</td>
-                                                              <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;">
-                                                                <?php if( in_array($paymentDetails['eservice_id'], array(
-                                                                        \common\models\Eservice::RELIGION_CHANGE,  common\models\Eservice::PREV_QUALIFICATION_CHANGE,
-                                                                    common\models\Eservice::DISABILITY_CHANGE, common\models\Eservice::SOCIAL_CATEGORY_CHANGE))) : echo \common\models\ListType::getListTypeName($paymentDetails['updated_details']);
-                                                                        elseif($paymentDetails['eservice_id'] == common\models\Eservice::STUDY_MEDIUM_CHANGE) :
-                                                                            echo \common\models\Medium::getName($paymentDetails['updated_details']);
-                                                                        elseif($paymentDetails['eservice_id'] == common\models\Eservice::STUDY_CENTER_CHANGE) :
-                                                                            echo \common\models\StudyCenter::getCode($paymentDetails['updated_details']);
-                                                                        else:
-                                                                            echo  $paymentDetails['updated_details']; 
-                                                                        endif;
-                                                                ?>
-                                                              </td>
+                                                                <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Updated Details</td>
+                                                                <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;">
+                                                                    <?php
+                                                                    if (in_array($paymentDetails['eservice_id'], array(
+                                                                                \common\models\Eservice::RELIGION_CHANGE, common\models\Eservice::PREV_QUALIFICATION_CHANGE,
+                                                                                common\models\Eservice::DISABILITY_CHANGE, common\models\Eservice::SOCIAL_CATEGORY_CHANGE))) : echo \common\models\ListType::getListTypeName($paymentDetails['updated_details']);
+                                                                    elseif ($paymentDetails['eservice_id'] == common\models\Eservice::STUDY_MEDIUM_CHANGE) :
+                                                                        echo \common\models\Medium::getName($paymentDetails['updated_details']);
+                                                                    elseif ($paymentDetails['eservice_id'] == common\models\Eservice::STUDY_CENTER_CHANGE) :
+                                                                        echo \common\models\StudyCenter::getCode($paymentDetails['updated_details']);
+                                                                    else:
+                                                                        echo $paymentDetails['updated_details'];
+                                                                    endif;
+                                                                    ?>
+                                                                </td>
                                                             </tr>
-                                                            <?php endif; ?>
-                                                            <?php if(!empty($paymentDetails['delivery_mode'])): ?>
-                                                             <tr>
-                                                              <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Delivery Mode</td>
-                                                              <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= $deliveryModes[$paymentDetails['delivery_mode']]; ?></td>
+                                                        <?php endif; ?>
+<?php if (!empty($paymentDetails['delivery_mode'])): ?>
+                                                            <tr>
+                                                                <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Delivery Mode</td>
+                                                                <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= $deliveryModes[$paymentDetails['delivery_mode']]; ?></td>
                                                             </tr>
-                                                            <?php endif; ?>
+<?php endif; ?>
                                                     </tbody>
                                                 </table></td>
                                             <td valign="top" align="left" style="width:10%;"></td>

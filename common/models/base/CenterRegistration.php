@@ -76,6 +76,7 @@ use Yii;
  * @property int $is_mobile_verified
  * @property int $pay_status
  * @property int $form_step
+ * @property string $otp_token
  * @property int $is_active
  * @property int $is_deleted
  * @property int $created_by
@@ -119,6 +120,7 @@ class CenterRegistration extends \yii\db\ActiveRecord
             [['name', 'principal_name', 'viceprincipal_name', 'coordinator_name', 'management_name'], 'string', 'max' => 100],
             [['email'], 'string', 'max' => 50],
             [['registration_no', 'affiliation_no', 'certificate_enclosed'], 'string', 'max' => 20],
+            [['otp_token'], 'string', 'max' => 43],
             [['guid'], 'unique'],
             [['code'], 'unique'],
             [['country_code', 'state_code', 'district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['country_code' => 'country_code', 'state_code' => 'state_code', 'district_code' => 'code']],
@@ -201,6 +203,7 @@ class CenterRegistration extends \yii\db\ActiveRecord
             'is_mobile_verified' => 'Is Mobile Verified',
             'pay_status' => 'Pay Status',
             'form_step' => 'Form Step',
+            'otp_token' => 'Otp Token',
             'is_active' => 'Is Active',
             'is_deleted' => 'Is Deleted',
             'created_by' => 'Created By',

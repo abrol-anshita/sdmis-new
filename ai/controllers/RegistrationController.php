@@ -48,7 +48,7 @@ class RegistrationController extends AppController
 
         return \yii\helpers\ArrayHelper::merge($controllerBehaviors, parent::behaviors());
     }
-    
+
     public function beforeAction($action)
     {
         $parentAction = parent::beforeAction($action);
@@ -56,11 +56,11 @@ class RegistrationController extends AppController
             $this->centerRegistrationId = Yii::$app->user->identity->id;
             $this->_centerRegistrationModel = Yii::$app->user->identity;
         }
-        
+
         if (Yii::$app->user->isGuest && in_array($action->id, ['other-details', 'society-details', 'bank-details', 'upload-document', 'review', 'payment'])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action without login ', 403);
         }
-        
+
         return $parentAction;
     }
 
@@ -68,7 +68,7 @@ class RegistrationController extends AppController
     {
         return $this->render('index');
     }
-    
+
     /**
      * step-1
      * @param type $category
@@ -78,8 +78,8 @@ class RegistrationController extends AppController
     public function actionBasicDetails($category = NULL, $type = NULL)
     {
         $model = new RegistrationForm;
-        
-        if($this->centerRegistrationId) {
+
+        if ($this->centerRegistrationId) {
             $model->loadDetails();
         }
 
@@ -108,7 +108,7 @@ class RegistrationController extends AppController
                     'model' => $model
         ]);
     }
-    
+
     /**
      * step-2
      * @return type
@@ -133,7 +133,7 @@ class RegistrationController extends AppController
                     'model' => $model
         ]);
     }
-    
+
     /**
      * step-3
      * @return type
@@ -161,7 +161,7 @@ class RegistrationController extends AppController
                     'model' => $model
         ]);
     }
-    
+
     /**
      * step-4
      * @return type
@@ -189,7 +189,7 @@ class RegistrationController extends AppController
                     'model' => $model
         ]);
     }
-    
+
     /**
      * step-5
      * @return type
@@ -215,7 +215,7 @@ class RegistrationController extends AppController
                     'model' => $model
         ]);
     }
-    
+
     /**
      * step-6
      * @return type
@@ -246,7 +246,7 @@ class RegistrationController extends AppController
                     'model' => $model
         ]);
     }
-    
+
     /**
      * payment process
      * @return type
@@ -256,12 +256,76 @@ class RegistrationController extends AppController
         $model = CenterRegistration::findById(Yii::$app->user->identity->id, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-        
+
         $calculateFees = \common\models\OtherFee::calculateAccreditationRegistrationFees();
         return $this->render('payment', [
-            'model' => $model,
-            'calculateFees' => $calculateFees
+                    'model' => $model,
+                    'calculateFees' => $calculateFees
         ]);
+    }
+
+    /**
+     * Change Password
+     * @param type $guid
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionChangePassword($guid)
+    {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $model = new \ai\models\form\UpdatePasswordForm($guid);
+        if (Yii::$app->request->isPost) {
+            $model->load(Yii::$app->request->post());
+            if ($model->validate() && $model->resetPassword()) {
+                Yii::$app->session->setFlash('success', 'Password has been changed successfully.');
+                return $this->redirect(['view', 'guid' => $guid]);
+            }
+            else {
+                Yii::$app->session->setFlash('error', \yii\helpers\Html::errorSummary($model, ['header' => '']));
+            }
+        }
+        return $this->render('change_password', [
+                    'model' => $model,
+                    'guid' => $guid
+        ]);
+    }
+
+    /**
+     * view data
+     * @param type $guid
+     * @return type
+     */
+    public function actionPrintForm($guid)
+    {
+        $model = $this->__validateModel(['guid' => $guid], TRUE);
+        return $this->renderAjax('@common/views/ai/receipt/_print-form', ['model' => $model]);
+    }
+
+    /**
+     * get model
+     * @param type $params
+     * @param type $isObject
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    private function __validateModel($params = [], $isObject = FALSE)
+    {
+        $model = NULL;
+        $queryParams = [];
+        if ($isObject) {
+            $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
+        }
+        if (isset($params['guid']) && $params['guid']) {
+            $model = \common\models\CenterRegistration::findByGuid($params['guid'], $queryParams);
+        }
+
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        return $model;
     }
 
 }

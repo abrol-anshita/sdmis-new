@@ -596,13 +596,28 @@ class CenterRegistration extends BaseCenterRegistration implements IdentityInter
     }
     
     /**
+     * School level
+     * @return type
+     */
+    public static function getAllLevelOfSchool()
+    {
+        return [
+            CenterRegistration::SCHOOL_LEVEL_SECONDARY => 'Secondary',
+            CenterRegistration::SCHOOL_LEVEL_SENIOR_SECONDARY => 'SeniorSecondary',
+            CenterRegistration::SCHOOL_LEVEL_BOTH => 'Both',
+            CenterRegistration::SCHOOL_LEVEL_ANY_OTHER => 'Any Other',
+            CenterRegistration::SCHOOL_LEVEL_ELEMENTARY => 'Upto Elementary'
+        ];
+    }
+    
+    /**
      * name school level
      * @param type $code
      * @return string
      */
     public static function getLevelOfSchoolName($code)
     {
-        $data = self::getLevelOfSchool($code);
+        $data = self::getAllLevelOfSchool($code);
         if(!empty($data)){
             return $data[$code];
         }
