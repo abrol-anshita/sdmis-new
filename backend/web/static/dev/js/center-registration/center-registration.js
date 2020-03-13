@@ -3,6 +3,9 @@ var CenterRegistrationController = (function ($) {
         summary: function () {
             CenterRegistrationController.Summary.init();
         },
+        view: function () {
+            CenterRegistrationController.View.init();
+        },
         getState: function () {
             $('.country').on('change', function (e) {
                 e.preventDefault();
@@ -28,7 +31,7 @@ var CenterRegistrationController = (function ($) {
                         $().ShowFlashMessages({type: 'error', message: jqXHR.responseText});
                     },
                     beforeSend: function (jqXHR, settings) {
-                         $().showScreenLoader();
+                        $().showScreenLoader();
                     },
                     complete: function (jqXHR, textStatus) {
                         $().hideScreenLoader();
@@ -36,7 +39,7 @@ var CenterRegistrationController = (function ($) {
                 });
             });
         },
-        getDistrict: function () { 
+        getDistrict: function () {
             $('.state').on('change', function (e) {
                 e.preventDefault();
                 var elem = $(this);
@@ -87,7 +90,7 @@ var CenterRegistrationController = (function ($) {
                 callback: function (result) {
                     if (result == true) {
                         var url = baseHttpPath + '/ai/center-registration/bulk-status-update';
-                        
+
                         $.ajax({
                             type: 'POST',
                             url: url,
@@ -132,6 +135,58 @@ var CenterRegistrationController = (function ($) {
                 }
             });
         },
+        changeIsConsumed: function () {
+            $('.isConsumed').on('change', function (e) {
+                var elem = $(this);
+                var isConsumedStatus = $(this).val();
+                var transactionId = elem.data('transaction_id');
+
+                var message = '<div class="form-group has-margin-top-20">' +
+                        '<p class="form-conrol message"> Are you sure you want to change consumed status ?</p>' +
+                        '</div>';
+
+                bootbox.confirm({
+                    title: "Change Consumed Status",
+                    message: message,
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Change',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            $.ajax({
+                                type: 'POST',
+                                url: baseHttpPath + '/ai/center-registration/change-is-consumed',
+                                data: {transactionId: transactionId, isConsumedStatus: isConsumedStatus, _csrf: yii.getCsrfToken()},
+                                success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                        window.location = window.location;
+                                    }
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                },
+                                beforeSend: function (jqXHR, settings) {
+                                    $().showScreenLoader();
+                                },
+                                complete: function (jqXHR, textStatus) {
+                                    $().hideScreenLoader();
+                                }
+                            });
+                        } else {
+                            window.location = window.location;
+                        }
+                    }
+                });
+            });
+        },
     };
 }(jQuery));
 
@@ -139,7 +194,7 @@ CenterRegistrationController.Summary = (function ($) {
     var attachEvents = function () {
         CenterRegistrationController.getState();
         CenterRegistrationController.getDistrict();
-        
+
         $('.triggerAction').on('click', function (e) {
             e.preventDefault();
             var elem = $(this);
@@ -152,11 +207,22 @@ CenterRegistrationController.Summary = (function ($) {
                 $().General_ShowErrorMessage({message: "Oops! no records selected for perform this action."});
                 return;
             }
-            
+
             var selected = $('.selectAction :selected').val();
             CenterRegistrationController.bulkUpdateStatus(centers, selected);
-            
+
         });
+    };
+    return {
+        init: function () {
+            attachEvents();
+        }
+    };
+}(jQuery));
+
+CenterRegistrationController.View = (function ($) {
+    var attachEvents = function () {
+        CenterRegistrationController.changeIsConsumed();
     };
     return {
         init: function () {

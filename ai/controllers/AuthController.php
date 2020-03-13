@@ -57,11 +57,21 @@ class AuthController extends AppController
      */
     public function actionLogin()
     {
-        if (!Yii::$app->user->isGuest) {
+        $getParams = Yii::$app->request->get();
+        if (!Yii::$app->user->isGuest && empty($getParams['otp'])) {
             return $this->redirect(\yii\helpers\Url::toRoute('home/dashboard'));
         }
 
-        $model = new \ai\models\form\LoginForm;
+        $model = new \ai\models\form\LoginForm();
+        if (!empty($getParams['otp']) && !empty($getParams['email'])) {
+            $model->username = $getParams['email'];
+            $model->otpToken = $getParams['otp'];
+            if ((!\Yii::$app->user->isGuest && Yii::$app->user->identity->email == $model->username) || $model->loginWithOtp()) {
+                \common\models\CenterRegistration::updateAll(['otp_token' => NULL], 'id=:id', [':id' => \Yii::$app->user->id]);
+                return $this->redirect(['home/dashboard']);
+            }
+        }
+        
         if ($model->load(Yii::$app->request->post()) && $model->login()) {
             return $this->redirect(\yii\helpers\Url::toRoute('home/dashboard'));
         }

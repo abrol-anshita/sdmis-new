@@ -54,6 +54,17 @@ class CenterRegistrationController extends \backend\controllers\AdminController
     }
     
     /**
+     * view data
+     * @param type $guid
+     * @return type
+     */
+    public function actionPrintForm($guid)
+    {
+        $model = $this->__validateModel(['guid' => $guid], TRUE);
+        return $this->renderAjax('@common/views/ai/receipt/_print-form', ['model' => $model]);
+    }
+    
+    /**
      * delete center
      * @param type $guid
      * @return type
@@ -154,4 +165,78 @@ class CenterRegistrationController extends \backend\controllers\AdminController
 
         return \components\Helper::outputJsonResponse(['success' => 1, 'failedMessages' => $messages]);
     }
+    
+    /**
+     * Change is consumed
+     * @return type
+     */
+    public function actionChangeIsConsumed()
+    {
+        $transactionId = Yii::$app->request->post('transactionId');
+        $isConsumedStatus = Yii::$app->request->post('isConsumedStatus');
+        if(empty($transactionId) || $isConsumedStatus == NULL){
+            return \components\Helper::outputJsonResponse(['success' => 0, 'message' => 'Invalid data.']);
+        }
+        $result = \common\models\OtherTransaction::changeISConsumed($transactionId, $isConsumedStatus);
+        if($result){
+            return \components\Helper::outputJsonResponse(['success' => 1]);
+        }
+        return \components\Helper::outputJsonResponse(['success' => 0, 'message' => 'Something went wrong while saving data']);
+    }
+    
+    /**
+     * Change Password
+     * @param type $guid
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionChangePassword($guid)
+    {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $model = new \ai\models\form\UpdatePasswordForm($guid);
+        if (Yii::$app->request->isPost) {
+            $model->load(Yii::$app->request->post());
+            if ($model->validate() && $model->resetPassword()) {
+                Yii::$app->session->setFlash('success', 'Password has been changed successfully.');
+                return $this->redirect(['view', 'guid' => $guid]);
+            }
+            else {
+                Yii::$app->session->setFlash('error', \yii\helpers\Html::errorSummary($model, ['header' => '']));
+            }
+        }
+        return $this->render('change_password', [
+                    'model' => $model,
+                    'guid' => $guid
+        ]);
+    }
+    
+    /**
+     * Auto Login
+     * @param type $guid
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionAutoLogin($guid)
+    {
+        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
+        $model = \common\models\CenterRegistration::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $valid = time() + (5 * 60); //5 min
+        $token = md5(Yii::$app->security->generateRandomString(32)) . '_' . $valid;
+
+        \common\models\CenterRegistration::updateAll(['otp_token' => $token], 'id=:id', [':id' => $model->id]);
+
+        $redirectUrl = Yii::$app->params['aiDomain'] . '/auth/login?otp=' . $token . '&email=' . $model->email;
+        return $this->redirect($redirectUrl);
+    }
+
 }
