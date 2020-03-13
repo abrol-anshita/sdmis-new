@@ -56,6 +56,7 @@ class StudentSearch extends \common\models\Student
     public $applied_eservice;
     public $result_status;
     public $master_name;
+    public $e_service_id;
     
     public $paid = FALSE;
     public $approved = FALSE;
@@ -90,7 +91,10 @@ class StudentSearch extends \common\models\Student
     {
         return [
             [['name', 'father_name', 'mother_name', 'email', 'reference_no', 'enrollment_no', 'mobile_no', 'from_date', 'to_date', 'publisher_download_date', 'exam_from_date', 'exam_to_date', 'aadhaar_number', 'transaction_id', 'transaction_date', 'master_name'], 'string'],
-            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 'previous_board', 'short_fee','part_admission', 'doc_status', 'admission_type', 'academic_year_code', 'verified_by', 'approved_by', 'applied_eservice', 'result_status'], 'integer']
+            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 
+                'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 
+                'previous_board', 'short_fee','part_admission', 'doc_status', 'admission_type', 'academic_year_code', 
+                'verified_by', 'approved_by', 'applied_eservice', 'result_status', 'e_service_id'], 'integer']
         ];
     }
 
@@ -437,6 +441,11 @@ class StudentSearch extends \common\models\Student
         if(isset($this->to_date) && !empty($this->to_date)) {
            $query->andWhere('student.created_on <= :toDate', [':toDate' => strtotime(date('Y-m-d 23:59:59', strtotime($this->to_date)))]);
          }
+         
+        if(!empty($this->e_service_id)) {
+            $query->innerJoin('student_eservice', 'student_eservice.student_id = student.id');
+            $query->andWhere('student_eservice.eservice_id = :eServiceId', [':eServiceId' => $this->e_service_id]); 
+        }
                 
         $query->andFilterWhere(['or',
             ['like', 'student.name', $this->name],

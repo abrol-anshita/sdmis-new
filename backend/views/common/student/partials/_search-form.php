@@ -23,8 +23,6 @@ $form = yii\bootstrap\ActiveForm::begin([
                     ])
                     ->dropDownList(\common\models\AcademicYear::getAcademicYearDropdown([
                                 'disallowStatus' => true,
-//                                'forceCache' => TRUE,
-//                                'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY,
                                 'isAllowFilter' => 1]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
                     )->label(FALSE);
             ?>
@@ -428,6 +426,16 @@ $form = yii\bootstrap\ActiveForm::begin([
                     'placeholder' => 'Student Master Name',
                     'autocomplete' => 'off'
                 ])->label(FALSE);
+                ?>
+            </li>
+            <li data-index='38'>
+                <?=
+                        $form->field($model, 'e_service_id', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                                \common\models\Eservice::getEserviceDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select E-service']
+                        )->label(FALSE);
                 ?>
             </li>
         <?php endif; ?>
