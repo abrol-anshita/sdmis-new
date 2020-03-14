@@ -41,6 +41,16 @@ $form = \yii\bootstrap\ActiveForm::begin([
         </li>
         <li>
             <?=
+                    $form->field($model, 'pay_status', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                            [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select Payment Status']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
             $form->field($model, 'name')->textInput([
                 'placeholder' => 'Search'
             ])->label(FALSE)

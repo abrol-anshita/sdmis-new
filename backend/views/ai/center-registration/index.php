@@ -72,15 +72,6 @@ $actionDropdown = "<div class='cog-select'>"
                                                 }
                                             ],
                                             [
-                                                'attribute' => 'code',
-                                                'format' => 'raw',
-                                                'filter' => false,
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                    return '<a href="'.\yii\helpers\Url::toRoute(['ai/center-registration/view', 'guid' => $model->guid]).'" class="link-blue" target="_blank">'.$model->code.'</a>';
-                                                }
-                                            ],
-                                            [
                                                 'attribute' => 'name',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
@@ -103,6 +94,7 @@ $actionDropdown = "<div class='cog-select'>"
                                             [
                                                 'attribute' => 'state_code',
                                                 'label' => 'State',
+                                                'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return $model->countryCode->stateCode->name;
                                                 }
@@ -110,12 +102,13 @@ $actionDropdown = "<div class='cog-select'>"
                                             [
                                                 'attribute' => 'district_code',
                                                 'label' => 'District',
+                                                'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return $model->countryCode->name;
                                                 }
                                             ],
                                             [
-                                                'attribute' => 'is_active',
+                                                'attribute' => 'application_status',
                                                 'label' => 'Application Status',
                                                 'format' => 'raw',
                                                 'filter' => false,
