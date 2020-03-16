@@ -54,7 +54,7 @@ $form = ActiveForm::begin([
     </ul>
     <div class="is__review-section--title"><span class="text">Subject Details</span></div>
     <div class="table__structure">
-        <div class="table-responsive">
+        <div class=''>
             <table class="table">
                 <thead>
                     <tr>
@@ -82,7 +82,7 @@ $form = ActiveForm::begin([
                             <td><?= ++$key; ?></td>
                             <td>Talent 1</td>
                             <td><?=
-                                        $form->field($model, 'subjects[175]', [
+                                        $form->field($model, 'subjects[3144]', [
                                             'template' => "{label}\n{input}\n{hint}\n{error}",
                                         ])
                                         ->dropDownList($talents, ['class' => 'chzn-select', 'prompt' => 'Select Talent 1']
@@ -93,7 +93,7 @@ $form = ActiveForm::begin([
                             <td><?= ++$key; ?></td>
                             <td>Talent 2</td>
                             <td><?=
-                                        $form->field($model, 'subjects[176]', [
+                                        $form->field($model, 'subjects[3145]', [
                                             'template' => "{label}\n{input}\n{hint}\n{error}",
                                         ])
                                         ->dropDownList($talents, ['class' => 'chzn-select', 'prompt' => 'Select Talent 2']

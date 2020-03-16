@@ -19,10 +19,10 @@ class StudentResult extends BaseStudentResult
     const GRADE_D = 4;
     const GRADE_E = 5;
     
-    const RESULT_PASS = 1;
-    const RESULT_PART_PASS = 2;
-    const RESULT_REAPPEAR = 3;
-    const RESULT_ABSENT = 4;
+//    const RESULT_PASS = 1;
+//    const RESULT_PART_PASS = 2;
+//    const RESULT_REAPPEAR = 3;
+//    const RESULT_ABSENT = 4;
 
     const TALENT_PAINTING = 1;
     const TALENT_SINGING = 2;
@@ -59,10 +59,10 @@ class StudentResult extends BaseStudentResult
     public static function getResultDropDown()
     {
         return [
-            self::RESULT_PASS => 'P-Pass',
-            self::RESULT_PART_PASS => 'PP-Part Pass',
-            self::RESULT_REAPPEAR => 'R-Reappear',
-            self::RESULT_ABSENT => 'Ab-Absent',
+            Student::IS_RESULT_PASS => 'P-Pass',
+            Student::IS_RESULT_PART_PASS => 'PP-Part Pass',
+            Student::IS_RESULT_FAIL => 'R-Reappear',
+            Student::IS_RESULT_ABSENT => 'Ab-Absent',
         ];
     }
     
