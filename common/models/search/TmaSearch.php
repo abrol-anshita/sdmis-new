@@ -61,7 +61,7 @@ class TmaSearch extends StudentSubject
         $current_block = Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
         
           if($current_block == Block::STREAM_1BLOCK_1_CODE){
-            $blockCode = Block::STREAM_1BLOCK_2_CODE;
+            $blockCode = Block::STREAM_1BLOCK_1_CODE;
             $academicCode = $current_academic_code;
             $previousAcademicCode = $current_academic_code - 1;
           }
