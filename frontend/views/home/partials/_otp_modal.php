@@ -12,8 +12,16 @@
                         <div class="col-12">
                             <div class="form-group">
                                 <label class="is__form__label is__form__label__with-info is__form__label__with-info--widthAuto">
+                                    <span class="is__form__label--title">Email OTP</span>
+                                </label>
+                                <input id="emailOtp" type="text" class="form-control is__form__field" placeholder="Enter email OTP" aria-required="true">
+                                <p id="emailMessage" class="help-block"></p>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-group">
+                                <label class="is__form__label is__form__label__with-info is__form__label__with-info--widthAuto">
                                     <span class="is__form__label--title">Mobile OTP</span>
-                                    
                                 </label>
                                 <input id="mobileOtp" type="text" class="form-control is__form__field" placeholder="Enter mobile OTP" aria-required="true">
                                 <p id="mobileMessage" class="help-block"></p>

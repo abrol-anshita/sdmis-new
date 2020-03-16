@@ -336,11 +336,11 @@ trait MigrateStudentTrait
     public function actionSendOtp()
     {
         try {
-            if(isset($_POST['mobile']) && !empty($_POST['mobile'])){
-                 $sendOtp = $this->generateAndSendOtp($_POST['mobile']);
-            }else{
-                $sendOtp = $this->generateAndSendOtp(Yii::$app->student->identity->mobile_no);
-           }
+            $sendOtp = $this->generateAndSendOtp([
+                'name' => Yii::$app->student->identity->name,
+                'email' => 'insphere.nitish@gmail.com',
+                'mobile' => '7827220604',
+            ]);
         }
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException("While sending email or otp raise error.");
@@ -349,21 +349,29 @@ trait MigrateStudentTrait
         return \components\Helper::outputJsonResponse([
                     'status' => 1,
                     'modal' => $this->renderAjax('partials/_otp_modal'),
+                    'emailOtpId' => $sendOtp['emailOtpId'],
                     'mobileOtpId' => $sendOtp['mobileOtpId'],
                     'message' => 'Otp Send successfully to Mobile: ' . Yii::$app->student->identity->mobile_no 
         ]);
     }
     
-    private function generateAndSendOtp($mobile)
+    private function generateAndSendOtp($params = [])
     {
+        //Send OTP in email
+        if (!empty($params['email'])) {
+            $emailOtpLogModel = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::EMAIL_OTP, $params['email']);
+            Yii::$app->email->sendRegistrationOtpEmail($params['email'], $params['name'], $emailOtpLogModel->otp);
+        }
+        
         // Send OTP in mobile
-        if ($mobile) {
-            $mobileOtpModel = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP, $mobile);
-            \Yii::$app->sms->send($mobile, ['otp' => $mobileOtpModel->otp]);
+        if (!empty($params['mobile'])) {
+            $mobileOtpModel = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP, $params['mobile']);
+            \Yii::$app->sms->send($params['mobile'], ['otp' => $mobileOtpModel->otp]);
         }
 
         return [
             'status' => 1,
+            'emailOtpId' => !empty($emailOtpLogModel->id) ? $emailOtpLogModel->id : 0,
             'mobileOtpId' => !empty($mobileOtpModel->id) ? $mobileOtpModel->id : 0
         ];
     }
