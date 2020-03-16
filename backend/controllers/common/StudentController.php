@@ -39,6 +39,7 @@ class StudentController extends \backend\controllers\AdminController
     use \backend\controllers\traits\StudentMessageTrait;
     use \backend\controllers\traits\StudentStudyCenterTrait;
     use \backend\controllers\traits\StudentTmaTrait;
+    use \backend\controllers\traits\StudentResultEntryTrait;
 
     
     public function beforeAction($action)
