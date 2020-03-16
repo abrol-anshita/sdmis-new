@@ -219,6 +219,10 @@ return [
     'sr.secondary.dob' => '31-07-2004',
     'block2.secondary.dob' => '31-01-2006',
     'block2.sr.secondary.dob' => '31-01-2005',
-    'practical.attendance.url' => "http://examsapi.nios.ac.in/v1/student/get-attendance",
-    'update.examai.password' => "https://examsapi.nios.ac.in/v1/user/update-password"
+    'practical.attendance.url' => "https://examsapi.nios.ac.in/v1/student/get-attendance",
+    'update.examai.password' => "https://examsapi.nios.ac.in/v1/user/update-password",
+    'exam.centre.details' => "https://examsapi.nios.ac.in/v1/exam-center/get-name",
+    'public.exam.label' => 'March/April 2020',
+    'public.exam.year' => '2020',
+    'public.exam.block' => '11'
 ];

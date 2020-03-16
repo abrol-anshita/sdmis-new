@@ -78,8 +78,8 @@ class Student extends BaseStudent implements IdentityInterface
     const OCTOBER_EXAM_START_DATE = '10-01';
     const RESULT_DECLARED = 1;
     const RESULT_NOT_DECLARED = 2;
-    const CHANGE_EXAM_CENTER_START_DATE = '2019-09-18';
-    const CHANGE_EXAM_CENTER_END_DATE = '2019-09-24';
+    const CHANGE_EXAM_CENTER_START_DATE = '2020-03-16';
+    const CHANGE_EXAM_CENTER_END_DATE = '2020-03-31';
     const YEAR_GAP = 2;
     
     const TMA_CURRENT_SESSION = 1; 
@@ -3025,7 +3025,8 @@ class Student extends BaseStudent implements IdentityInterface
             ];
         }
         $studentEserviceModel = StudentEservice::findByStudentId($studentId, [
-            'eserviceId' => Eservice::CHANGE_EXAM_CENTER
+            'eserviceId' => Eservice::CHANGE_EXAM_CENTER,
+            'createdOn' => strtotime(self::CHANGE_EXAM_CENTER_START_DATE)
         ]);
         if(!empty($studentEserviceModel)){
             return [
@@ -3033,7 +3034,7 @@ class Student extends BaseStudent implements IdentityInterface
                 'message' => 'You have already applied for change of exam centre.'
             ];
         }
-        $subHead = AccountHead::TYPE_PUBLIC_EXAMINATION. '1'. AccountHead::OCTOBER_PUBLIC_EXAM . AccountHead::SUB_REGISTRATION;
+        $subHead = AccountHead::TYPE_PUBLIC_EXAMINATION. '1'. AccountHead::APRIL_PUBLIC_EXAM . AccountHead::SUB_REGISTRATION;
         $params = [
             'module' => StudentFee::MODULE_EXAM_FEE,
             'accountHead' => AccountHead::TYPE_PUBLIC_EXAMINATION,
@@ -3064,13 +3065,6 @@ class Student extends BaseStudent implements IdentityInterface
             return [
                 'status' => false,
                 'message' => 'You are not eligible for change of exam centre. Please contact your regional centre for your queries regarding change of exam centre'
-            ];
-        }
-
-        if($centerData['distance'] == NULL || $centerData['distance'] <= 50){
-            return [
-                'status' => false,
-                'message' => 'You are not eligible for change of exam centre as the distance between your exam centre and study centre is less than 50KM.'
             ];
         }
         

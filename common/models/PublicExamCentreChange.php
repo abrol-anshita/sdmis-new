@@ -74,8 +74,8 @@ class PublicExamCentreChange extends BasePublicExamCentreChange
         foreach ($data as $key => $value) {
             $model = PublicExamCentreChange::find()->where([
                 'exam_year' => $value['exam_year'],
-                'exam_block_code' => $value['exam_block_code'],
-                'regional_center_code' => $value['regional_center_code'],
+                'exam_block_code' => $value['exam_block'],
+                'regional_center_code' => $value['regional_centre_code'],
                 'exam_centre_id' => $value['exam_centre_id'],
                 'exam_sub_centre_code' => $value['exam_sub_centre_code'],
                 'course_code' => $value['course_code'],
@@ -86,7 +86,9 @@ class PublicExamCentreChange extends BasePublicExamCentreChange
                 $model = new PublicExamCentreChange();
             }
             $model->setAttributes($value);
-            $model->updated_no_of_students = $value['updated_no_of_student'];
+            $model->exam_block_code = $value['exam_block'];
+            $model->regional_center_code = $value['regional_centre_code'];
+            $model->updated_no_of_students = $value['no_of_students'];
             if(!$model->save()){
                 throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($model->getErrors()));
             }

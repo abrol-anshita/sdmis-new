@@ -21,6 +21,7 @@ class ChangeExamCenterModel extends \yii\base\Model
     public $updatedRecords;
     public $mobile_no;
     public $mobile_verified;
+    public $supporting_document;
 
     /**
      * {@inheritdoc}
@@ -28,12 +29,13 @@ class ChangeExamCenterModel extends \yii\base\Model
     public function rules()
     {
         return [
-            [['exam_center_id'], 'required', 'message' => 'Exam Centre can\'t be blank'],
+            [['exam_center_id', 'supporting_document'], 'required', 'message' => 'Exam Centre can\'t be blank'],
             [['exam_center_id', 'current_exam_center_id', 'student_id', 'mobile_no', 'mobile_verified'], 'integer'],
+            [['supporting_document'], 'file', 'extensions' => ['pdf'], 'maxSize' => 1024 * 1024],
         ];
     }
 
-    public function save()
+    public function save($params = [])
     {
         try {
             $transaction = Yii::$app->db->beginTransaction();
@@ -52,7 +54,7 @@ class ChangeExamCenterModel extends \yii\base\Model
             $model->student_id = $this->student_id;
             $model->updated_details = $this->exam_center_id;
             $model->previous_details = $this->current_exam_center_id;
-            $model->media_id = NULL;
+            $model->media_id = $params['mediaId'];
             $model->previous_media_id = NULL;
             $model->comments = NULL;
             $model->document = NULL;
@@ -140,8 +142,8 @@ class ChangeExamCenterModel extends \yii\base\Model
         $updateArray = [];
         foreach ($studentSubjects as $subjectCode) {
             $publicExamCenterChangeAQ = \common\models\PublicExamCentreChange::find()->where([
-                'exam_year' => 2019,
-                'exam_block_code' => 12,
+                'exam_year' => Yii::$app->params['public.exam.year'],
+                'exam_block_code' => Yii::$app->params['public.exam.block'],
                 'exam_centre_id' => $this->exam_center_id,
                 'subject_code' => $subjectCode,
             ]);
@@ -168,8 +170,8 @@ class ChangeExamCenterModel extends \yii\base\Model
             new \yii\db\Expression('SUM(updated_no_of_students) updated_no_of_students'),
             new \yii\db\Expression('SUM(requested_no_student) requested_no_student'),
                 ])->where([
-            'exam_year' => 2019,
-            'exam_block_code' => 12,
+            'exam_year' => Yii::$app->params['public.exam.year'],
+            'exam_block_code' => Yii::$app->params['public.exam.block'],
             'exam_centre_id' => $this->exam_center_id,
             'course_code' => $this->examCenterData['course'],
         ])->groupBy(['course_code']);
@@ -197,6 +199,29 @@ class ChangeExamCenterModel extends \yii\base\Model
         return [
             'status' => true,
         ];
+    }
+    
+    public function uploadFile() 
+    {
+        $studentId = Yii::$app->student->identity->id;
+        $response = [];
+        if (\Yii::$app->request->isPost) {
+            $uploadDir = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
+            if (!empty($this->supporting_document)) {
+                $extension = $this->supporting_document->extension;
+                $fileName = time() . '_' . $this->supporting_document->baseName;
+                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
+                //saving the file to temporary folder
+                if ($this->supporting_document->saveAs($filePath)) {
+                    $result = \common\models\Media::saveOnS3($fileName . '.' . $extension, $extension);
+                    if (!empty($result['media'])) {
+                        $mediaId = $result['media']['orig'];
+                        return $mediaId;
+                    }
+                } 
+            }
+        }
+        return 0;
     }
 
 }

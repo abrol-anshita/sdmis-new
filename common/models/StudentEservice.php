@@ -100,6 +100,10 @@ class StudentEservice extends BaseStudentEservice
             $modelAQ->andWhere($tableName . '.updated_details =:updatedDetails', [':updatedDetails' => $params['updatedDetails']]);
         }
         
+        if (isset($params['createdOn'])) {
+            $modelAQ->andWhere($tableName . '.created_on >=:createdOn', [':createdOn' => $params['createdOn']]);
+        }
+        
 //        echo $modelAQ->createCommand()->rawSql; die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -1134,7 +1138,7 @@ class StudentEservice extends BaseStudentEservice
     {
         $curl = curl_init();
         curl_setopt_array($curl, array(
-          CURLOPT_URL => 'http://examsapi.nios.ac.in/v1/exam-center/get-name',
+          CURLOPT_URL => Yii::$app->params['exam.centre.details'],
           CURLOPT_RETURNTRANSFER => true,
           CURLOPT_SSL_VERIFYHOST => false,
           CURLOPT_SSL_VERIFYPEER => false,

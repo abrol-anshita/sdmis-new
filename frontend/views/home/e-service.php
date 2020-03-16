@@ -131,7 +131,7 @@ $urls = common\models\Eservice::getURL();
                                             </ul>
                                         </div>
                                     </div> 
-<!--                                    <div class="counters__wrapper__main--tile clr6"> 
+                                    <div class="counters__wrapper__main--tile clr6"> 
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-edit"></span></div>
                                         <div class="counters__wrapper__main--tile--title">
                                             Exam Centre
@@ -141,7 +141,7 @@ $urls = common\models\Eservice::getURL();
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="<?= Url::toRoute(['home/change-exam-center'])?>">Change Exam centre</a></li> 
                                             </ul>
                                         </div>
-                                    </div> -->
+                                    </div> 
                                 </div>
                             </div> 
                         </div> 

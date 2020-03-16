@@ -16,6 +16,7 @@ use common\models\AcademicYear;
 use common\models\caching\ModelCache;
 use common\models\Eservice;
 use common\models\Block;
+use yii\web\UploadedFile;
 
 /**
  * Trait contains all the functions to migrate student from 10th to 12th.
@@ -316,7 +317,9 @@ trait MigrateStudentTrait
         
         if(Yii::$app->request->isPost && $model->load(Yii::$app->request->post())){
             $result = $model->validateData();
-            if($result['status'] == true && $model->save()){
+            $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
+            $mediaId = $model->uploadFile();
+            if($result['status'] == true && $model->save(['mediaId' => $mediaId])){
                 $this->setSuccessMessage('Your change of exam centre request is successfully registered.');
                 return $this->redirect(['/home/dashboard']);
             }
@@ -338,7 +341,6 @@ trait MigrateStudentTrait
             }else{
                 $sendOtp = $this->generateAndSendOtp(Yii::$app->student->identity->mobile_no);
            }
-            
         }
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException("While sending email or otp raise error.");
