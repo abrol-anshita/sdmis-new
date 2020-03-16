@@ -338,8 +338,8 @@ trait MigrateStudentTrait
         try {
             $sendOtp = $this->generateAndSendOtp([
                 'name' => Yii::$app->student->identity->name,
-                'email' => 'insphere.nitish@gmail.com',
-                'mobile' => '7827220604',
+                'email' => Yii::$app->student->identity->email,
+                'mobile' => Yii::$app->student->identity->mobile_no,
             ]);
         }
         catch (\Exception $ex) {
