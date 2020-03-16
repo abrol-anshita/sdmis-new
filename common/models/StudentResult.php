@@ -83,36 +83,4 @@ class StudentResult extends BaseStudentResult
         ];
     }
 
-    public static function saveData($studentId, $params = [])
-    {
-        $queryParams = [
-            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
-            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
-        ];
-        $previousSubjectModels = StudentPreviousSubject::findByStudentId($studentId, $queryParams);
-        foreach ($previousSubjectModels as $previousSubjectModel) {
-            $previousSubjectModel->delete();
-        }
-        $previousSubjects = $params['previousSubjects'];
-        if(empty($previousSubjects)){
-            return;
-        }
-        foreach ($previousSubjects as $subjectCode => $previousSubject) {
-            $previousSubjectModel = new StudentPreviousSubject();
-            $previousSubjectModel->student_id = $studentId;
-            $previousSubjectModel->subject_code = $subjectCode;
-            $previousSubjectModel->subject_name = Subject::getName($subjectCode);
-            $previousSubjectModel->is_transfer_of_credit = !empty($previousSubject['is_toc']) ? self::IS_TOC_YES : self::IS_TOC_NO;
-            $previousSubjectModel->transfer_of_credit_thory_mark = !empty($previousSubject['theory']) ? $previousSubject['theory'] : NULL;
-            $previousSubjectModel->transfer_of_credit_practical_mark = !empty($previousSubject['practical']) ? $previousSubject['practical'] : NULL;
-            $previousSubjectModel->transfer_of_credit_status = self::TOC_STATUS_APPLIED;
-            $previousSubjectModel->transfer_of_credit_status = self::TOC_STATUS_APPLIED;
-            $previousSubjectModel->modified_by = $studentId;
-            $previousSubjectModel->created_by = $studentId;
-            if(!$previousSubjectModel->validate()){
-                throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($previousSubjectModel->getErrors()));
-            }
-            $previousSubjectModel->save();
-        }
-    }
 }
