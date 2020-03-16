@@ -138,7 +138,7 @@ $urls = common\models\Eservice::getURL();
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-                                                <li><a class="counters__wrapper__main--tile__action--item" href="<?= Url::toRoute(['home/change-exam-center'])?>">Change Exam centre</a></li> 
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="javascript;:" data-toggle="modal" data-target="#exampleModal">Change Exam centre</a></li> 
                                             </ul>
                                         </div>
                                     </div> 
@@ -150,4 +150,37 @@ $urls = common\models\Eservice::getURL();
             </div>
         </div>
     </div>
-</div> 
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Change Exam Centre</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+          <p>Change of exam centre request will be accepted on the basis of the following mandatory requirements:</p>
+          <ul>
+              <li>1. Availability of seats in the selected exam centre.</li>
+              <li>2. Availability of Question Papers in the selected exam centre for the subjects opted by the examinee.</li>
+              <li>3. Supporting documents for the reason of change of exam centre.</li>
+              <li>4. Verification and recommendation by the concerned Regional Centre.</li>
+              <li>5. On payment of the required fee (Rs. 1500/-) for Change of Examination Centre for Public Examination.</li>
+          </ul>
+          <p>
+            <strong>NOTE:</strong> 
+            The provision of change of exam centre is available through the examinees dashboard only.
+            In extreme circumstances and due to unavoidable reasons of the learner, if need be, the change of examination centre within the region as well as outside the region before the commencement of Public/Practical Examination of NIOS, has to be recommended to the Department of Evaluation, NIOS for approval of the Director (Evaluation), NIOS.
+          </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <a href="<?= Url::toRoute(['home/change-exam-center'])?>" class="btn btn-primary">Proceed</a>
+      </div>
+    </div>
+  </div>
+</div>
