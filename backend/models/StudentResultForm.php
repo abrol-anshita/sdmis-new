@@ -14,7 +14,9 @@ class StudentResultForm extends Model
     public $talent1;
     public $talent2;
     public $subjects;
-    
+    public $virtue1;
+    public $virtue2;
+    public $virtue3;
 
 
     /**

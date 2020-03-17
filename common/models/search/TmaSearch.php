@@ -139,6 +139,7 @@ class TmaSearch extends StudentSubject
         }
         
         if($type == Student::TMA_CURRENT_SESSION){
+            $current_academic_code = $current_academic_code -1;
             $query ->andWhere('student.academic_year_code=:academicYearCode', [':academicYearCode' => $current_academic_code]);
         }
         
