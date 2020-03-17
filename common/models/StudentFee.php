@@ -132,7 +132,7 @@ class StudentFee extends BaseStudentFee
         $days = 0;
         $blockDateModel = \common\models\BlockDate::findByBlockCode($studentModel->block_code, [
                     'streamCode' => $studentModel->stream_code,
-                    'academicYearCode' => AcademicYear::getActiveAcademicYearCode($studentModel->stream_code),
+                    'academicYearCode' => $studentModel->academic_year_code,
         ]);
 
         if (empty($blockDateModel)) {
