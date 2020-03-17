@@ -53,6 +53,9 @@ class Student extends BaseStudent implements IdentityInterface
     const IS_RESULT_PASS_ATTEMPTED = 5;
     const IS_RESULT_FAIL_ATTEMPTED = 6;
     const IS_RESULT_ONDEMAND_BLOCKED = 7;
+    const IS_RESULT_PART_PASS = 8;
+    const IS_RESULT_ABSENT = 9;
+    
     const EXAM_REGISRTATION = 1;
     const RECHECK_REGISRTATION = 2;
     const TMA_REGISRTATION = 3;

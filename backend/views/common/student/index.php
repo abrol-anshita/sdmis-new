@@ -356,7 +356,7 @@ $this->registerJs('CommonStudentController.listing();');
                                         'login' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
                                         'processPayment' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
                                         'processReference' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() ||  Yii::$app->user->hasOnDemandMakerRole()),
-                                         'result_entry' => (Yii::$app->user->hasAdminRole()) ,
+                                         'result_entry' => (Yii::$app->user->hasAdminRole() ||Yii::$app->user->hasStudyCenterRole()) ,
                                     ],
                                     'template' => '<div class="dropdown scrolling__element--dropdown">'
                                     . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
@@ -408,7 +408,7 @@ $this->registerJs('CommonStudentController.listing();');
                                             return '<li class="red"><a href="' . yii\helpers\Url::toRoute(['delete', 'guid' => $model->guid]) . '" class ="deleteRecord"><i class="icon fa fa-trash"></i> Delete</a></li>';
                                         },
                                           'result_entry' => function ($url, $model, $key) {
-                                             if($model->stream_code == \common\models\Stream::STREAM_5CODE && $model->exam_result == 0 && $model->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE)){
+                                             if($model->stream_code == \common\models\Stream::STREAM_5CODE && $model->is_result == 0 && $model->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE)){
                                             return '<li><a href="'. yii\helpers\Url::toRoute(['result-entry', 'guid' => $model->guid] ).'"><i class="icon fa fa-laptop"></i> Result Entry</a></li>';
                                              }else{
                                                  return '';

@@ -27,10 +27,12 @@ trait StudentResultEntryTrait
         $model = new \backend\models\StudentResultForm();
         $stdParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
         $student = Student::findByGuid($guid, $stdParams);
+        $studentId = $student->id;
         if (Yii::$app->request->isPost) {
             $request = Yii::$app->request->post();
             $subjects = $request['StudentResultForm']['subjects'];
-            if ($student->exam_result == 0) {
+            $overallResult = $request['StudentResultForm']['result'];
+            if ($student->is_result == 0) {
                $transaction = \Yii::$app->db->beginTransaction();
                 try {
                     foreach ($subjects as $key => $val) {
@@ -41,7 +43,10 @@ trait StudentResultEntryTrait
                         $result->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
                         $result->save();
                     }
-                    $student->exam_result = 1;
+                    $student = \common\models\Student::findByGuid($guid, $stdParams);
+                   
+                    $student->is_result = $overallResult;
+                    $student->modified_by = Yii::$app->user->id;
                     $student->save();
                     $transaction->commit();
                     Yii::$app->session->setFlash('success', 'Result Entered successfully.');
