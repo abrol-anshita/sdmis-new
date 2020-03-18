@@ -156,7 +156,7 @@ class ChangeExamCenterModel extends \yii\base\Model
                 break;
             }
             $qp = ceil(($changeData->updated_no_of_students * 1.1) / 15) * 15;
-            if (($changeData->updated_no_of_students + $changeData->requested_no_student) > $qp) {
+            if (($changeData->updated_no_of_students + $changeData->requested_no_student + 10) > $qp) {
                 $qpAvailable = false;
                 break;
             }
@@ -184,7 +184,7 @@ class ChangeExamCenterModel extends \yii\base\Model
         
         $ab = ceil(($changeDataAB->updated_no_of_students * 1.1) / 200) * 200;
         
-        if(($changeDataAB->updated_no_of_students + $changeDataAB->requested_no_student) > $ab){
+        if(($changeDataAB->updated_no_of_students + $changeDataAB->requested_no_student + 10) > $ab){
             $abAvailable = false;
         }
         
