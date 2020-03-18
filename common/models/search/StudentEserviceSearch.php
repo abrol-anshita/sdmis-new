@@ -105,6 +105,7 @@ class StudentEserviceSearch extends StudentEservice {
             $query->innerJoin('eservice', 'eservice.id = student_eservice.eservice_id');
         }
        
+        $query->andWhere('student_eservice.student_fees_id IS NOT NULL');
         
         if(!empty($this->from_date)){
             $fromDate = strtotime($this->from_date);

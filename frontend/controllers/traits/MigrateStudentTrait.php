@@ -495,5 +495,37 @@ trait MigrateStudentTrait
             'courseCode' => $this->_studentModel->course_code
         ]);
     }
+    
+    public function actionPayChangeExamCenterFee()
+    {
+        $studentEservice = \common\models\StudentEservice::findByStudentId($this->studentId, [
+            'eserviceId' => Eservice::CHANGE_EXAM_CENTER,
+            'studentFeeIdIsNull' => true,
+            'createdOn' => strtotime(Student::CHANGE_EXAM_CENTER_START_DATE)
+        ]);
+        
+        if(empty($studentEservice)){
+            return $this->redirect(['dashboard']);
+        }
+        
+        $hallTicketModel = new \frontend\models\HallTicketForm();
+        $hallTicketModel->roll_number = $this->_studentModel->enrollment_no;
+        $centerData = $hallTicketModel->getCenterData();
+        
+        $studentFee = StudentFee::calculateChangeExamCentreFee($this->studentId, [
+            'eserviceType' => Eservice::CHANGE_EXAM_CENTER,
+            'currentExamCenter' => $studentEservice['previous_details'],
+            'changeExamCentre' => $studentEservice['updated_details'],
+            'mediaId' => $studentEservice['media_id'],
+            'updatedRecords' => []
+        ]);
+        
+        return $this->render('exam-center/_view.php', [
+            'model' => $this->_studentModel,
+            'studentFee' => $studentFee,
+            'centerData' => $centerData,
+            'selectedCentreId' => $studentEservice['updated_details']
+        ]);
+    }
 
 }

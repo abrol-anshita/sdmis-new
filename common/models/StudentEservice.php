@@ -104,6 +104,10 @@ class StudentEservice extends BaseStudentEservice
             $modelAQ->andWhere($tableName . '.created_on >=:createdOn', [':createdOn' => $params['createdOn']]);
         }
         
+        if (isset($params['studentFeeIdIsNull'])) {
+            $modelAQ->andWhere($tableName . '.student_fees_id IS NULL');
+        }
+        
 //        echo $modelAQ->createCommand()->rawSql; die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
