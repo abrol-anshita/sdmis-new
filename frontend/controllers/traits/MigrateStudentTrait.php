@@ -319,12 +319,24 @@ trait MigrateStudentTrait
             $result = $model->validateData();
             $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
             $mediaId = $model->uploadFile();
-            if($result['status'] == true && $model->save(['mediaId' => $mediaId])){
-                $this->setSuccessMessage('Your change of exam centre request is successfully registered.');
+            if($result['status'] == true && !empty($mediaId)){
+                $studentFee = StudentFee::calculateChangeExamCentreFee($this->studentId, [
+                    'eserviceType' => Eservice::CHANGE_EXAM_CENTER,
+                    'currentExamCenter' => $model->current_exam_center_id,
+                    'changeExamCentre' => $model->exam_center_id,
+                    'mediaId' => $mediaId,
+                    'updatedRecords' => $model->updatedRecords
+                ]);
+                return $this->render('exam-center/_view.php', [
+                    'model' => $this->_studentModel,
+                    'studentFee' => $studentFee,
+                    'centerData' => $isEligibleForChange['centerData'],
+                    'selectedCentreId' => $model->exam_center_id
+                ]);
+            }else{
+                $this->setErrorMessage($result['message']);
                 return $this->redirect(['/home/dashboard']);
             }
-            $this->setErrorMessage($result['message']);
-            return $this->redirect(['/home/dashboard']);
         }
         
         return $this->render('exam-center/_change-exam-center.php', [

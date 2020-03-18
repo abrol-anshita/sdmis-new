@@ -1656,5 +1656,108 @@ class StudentFee extends BaseStudentFee
         
         return self::addFees($list, $studentModel);
     }
+    
+    
+    public static function calculateChangeExamCentreFee($studentId, $params = [])
+    {
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if (empty($studentModel)) {
+            throw new \components\exceptions\AppException('No Student Found with the given Id', 404);
+        }
+        
+        $accountHeadArr = AccountHead::getEserviceAccountHeadData($studentModel, [
+                'eserviceId' => $params['eserviceType']
+            ]);
+        if(empty($accountHeadArr)){
+            throw new \components\exceptions\AppException('Oops !! account head data is missing');
+        }
+        
+        $model = self::findByStudentId($studentId, [
+            'module' => self::MODULE_E_SERVICES,
+            'accountHead' => AccountHead::TYPE_E_SERVICES,
+            'accountSubHead' => $accountHeadArr['accountSubHead'],
+            'payStatus' => self::STATUS_UNPAID,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        $totalFees = 0;
+        $list = [];
+
+        $list[FeeDetail::CHANGE_EXAMC_ENTER][] = $amount = FeeDetail::CHANGE_EXAM_CENTER_FEE;
+        $list[FeeDetail::CHANGE_EXAMC_ENTER][] = FeeDetail::CHANGE_EXAM_CENTER_FEE;
+        $list[FeeDetail::CHANGE_EXAMC_ENTER][] = 1;
+        $totalFees += $amount;
+
+
+        $list[FeeDetail::APPLICATION_FORM_FEE][] = $amount = FeeDetail::ONLINE_PROCESSING_FEE;
+        $list[FeeDetail::APPLICATION_FORM_FEE][] = FeeDetail::ONLINE_PROCESSING_FEE;
+        $list[FeeDetail::APPLICATION_FORM_FEE][] = 1;
+        $totalFees += $amount;
+
+        $list['totalFees'] = $totalFees;
+
+        if (!empty($list)) {
+            if(empty($model)){
+                $model = new StudentFee();
+            }
+            $model->student_id = $studentModel->id;
+            $model->stream_code = $studentModel->stream_code;
+            $model->module = self::MODULE_E_SERVICES;
+            $model->total_fee = $list['totalFees'];
+            $temp = array();
+            $temp['eservice_id'] = $params['eserviceType'];
+            $temp['student_id'] = $studentModel->id;
+            $temp['pay_status'] = $studentModel->pay_status;
+            $temp['total_fee'] = 0;
+            $temp['media_id'] = $params['mediaId'];
+            if(!empty($list['totalFees'])){
+                $temp['total_fee'] = $list['totalFees'];
+            }
+            $temp['previous_details'] = $params['currentExamCenter'];
+            $temp['updated_details'] = (string)$params['changeExamCentre'];
+            $temp['updatedRecords'] = $params['updatedRecords'];
+            $studentEservices[] = $temp;
+            $model->other_details = json_encode($studentEservices);
+            $model->account_head = $accountHeadArr['accountHead'];
+            $model->account_sub_head = $accountHeadArr['accountSubHead'];
+            if(in_array($studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])){
+                $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
+            }else{
+                $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_3CODE);
+            }
+            $model->academic_year_code = $academicYearCode;
+        
+            if ($model->save()) {
+                $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [
+                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                        'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+                ]);
+                if (!empty($feeDetails)) {
+                    foreach ($feeDetails as $key => $value) {
+                        $value->delete();
+                    }
+                }
+                
+                foreach ($list as $key => $value) {
+                    if (array_key_exists($key, \common\models\FeeDetail::getFeeType())) {
+                        $feeDetailsModel = new StudentFeeDetail();
+                        $feeDetailsModel->student_fees_id = $model->id;
+                        $feeDetailsModel->component_type = (string) $key;
+                        $feeDetailsModel->component_amount = $value[0];
+                        $feeDetailsModel->unit_rate = $value[1];
+                        $feeDetailsModel->no_of_unit = $value[2];
+                        $feeDetailsModel->save();
+                    }
+                }
+                return [
+                    'studentFeeId' => $model->id,
+                    'totalFees' => $model->total_fee
+                ];
+            }
+        }
+    }
 
 }

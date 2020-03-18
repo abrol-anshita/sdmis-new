@@ -15,7 +15,7 @@ class TransactionController extends \yii\console\Controller
 {
     public function actionIndex()
     {
-        Transaction::processAfterTransaction(186193, 3215017);
+        Transaction::processAfterTransaction(1419814, 3296694);
     }
 
     public function actionProcessRefund()

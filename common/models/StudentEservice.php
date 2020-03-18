@@ -225,12 +225,26 @@ class StudentEservice extends BaseStudentEservice
 //                        if($eserviceId == Eservice::STUDY_CENTER_CHANGE){
 //                            self::allocateStudyCenter($val, $studentId);
 //                        }
+                        if ($eserviceId == Eservice::CHANGE_EXAM_CENTER && !empty($val->updatedRecords)) {
+                            self::UpdateChangeExamCenterModel($val->updatedRecords);
+                        }
                         self::sendReceiptEmail($studentEserviceId, $eserviceId);
                     }
                 }
                 catch (Exception $ex) {
                     return false;
                 }
+            }
+        }
+    }
+    
+    public static function UpdateChangeExamCenterModel($params = [])
+    {
+        foreach ($params as $id) {
+            $publicExamCenterChangeModel = \common\models\PublicExamCentreChange::find()->where(['id' => $id])->one();
+            if(!empty($publicExamCenterChangeModel)){
+                $publicExamCenterChangeModel->requested_no_student = $publicExamCenterChangeModel->requested_no_student + 1;
+                $publicExamCenterChangeModel->save(true, ['requested_no_student']);
             }
         }
     }

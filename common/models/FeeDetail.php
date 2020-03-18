@@ -82,7 +82,8 @@ class FeeDetail extends BaseFeeDetail
     const LEVEL_A_FEE_AMOUNT = 300;
     const LEVEL_B_FEE_AMOUNT = 500;
     const LEVEL_C_FEE_AMOUNT = 800;
-    
+    const CHANGE_EXAM_CENTER_FEE = 1500;
+   
     //recheck : 300 : reval - 800
     
     /**
