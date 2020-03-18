@@ -29,7 +29,7 @@ trait StudentTmaTrait
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->study_center_id = $this->studyCenterId;
-        $searchModel->academic_year_code = $current_academic_code;
+        $searchModel->academic_year_code = $current_academic_code - 1;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams, Student::TMA_CURRENT_SESSION);
         return $this->render('tma_list', [
                     'searchModel' => $searchModel,
