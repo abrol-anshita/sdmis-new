@@ -6,6 +6,8 @@ use yii\helpers\Url;
 use common\models\ExamOnDemand;
 use common\models\Stream;
 use common\models\BlockDate;
+use common\models\Eservice;
+use common\models\StudentEservice;
 
 $icardFlag = true;
 $studentModel = Yii::$app->student->identity;
@@ -31,6 +33,14 @@ $result = Student::isChangeAllowed($studentModel->id);
 $resultChangeStream = Student::isStreamChangeAllowed($studentModel->id);
 $reRegister = Student::isReRegisterAllowed($studentModel->id);
 $trackingNo = common\models\StudentBookTrack::getTrackingNo($studentModel->id);
+
+$changeExamCentreFeeEligible = StudentEservice::findByStudentId($studentModel->id, [
+    'eserviceId' => Eservice::CHANGE_EXAM_CENTER,
+    'studentFeeIdIsNull' => true,
+    'createdOn' => strtotime(Student::CHANGE_EXAM_CENTER_START_DATE),
+    'existOnly' => true
+]);
+
 $this->registerJs("RegistrationController.changeDetails()");
 
 $this->title = 'Dashboard';
@@ -260,6 +270,9 @@ $this->title = 'Dashboard';
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
+                                                <?php if($changeExamCentreFeeEligible): ?>
+                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/pay-change-exam-center-fee'])?>">Pay Change Exam Centre Fee <span class="new--highlighterV2">New</span></a></li>
+                                                <?php endif; ?>
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/e-services'])?>">Apply <span class="new--highlighterV2">New</span></a></li> 
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/student-eservices'])?>">My Request <span class="new--highlighterV2">New</span></a></li> 
                                             </ul> 

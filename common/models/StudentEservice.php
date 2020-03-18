@@ -185,7 +185,11 @@ class StudentEservice extends BaseStudentEservice
 //                    if($existsPending && !in_array($model->eservice_id, [Eservice::ADD_SUBJECT, Eservice::CHANGE_SUBJECT])){
 //                        return false;
 //                    }
-                    
+                    if ($eserviceId == Eservice::CHANGE_EXAM_CENTER) {
+                        self::updateExistingChangeExamCenter($studentId, [
+                            'studentFeeId' => $studentFeeId,
+                        ]);
+                    }
                     $existSameEntry = self::findByStudentId($studentId, [
                         'eserviceId' => $val->eservice_id,
                         'studentFeeId' => $studentFeeId,
@@ -242,8 +246,28 @@ class StudentEservice extends BaseStudentEservice
         }
     }
     
+    public static function updateExistingChangeExamCenter($studentId, $params = [])
+    {
+        $model = self::findByStudentId($studentId, [
+            'eserviceId' => Eservice::CHANGE_EXAM_CENTER,
+            'studentFeeIdIsNull' => true,
+            'createdOn' => strtotime(Student::CHANGE_EXAM_CENTER_START_DATE),
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        if(empty($model)){
+            return;
+        }
+        
+        $model->student_fees_id = $params['studentFeeId'];
+        $model->save(true, ['student_fees_id']);
+    }
+
     public static function UpdateChangeExamCenterModel($params = [])
     {
+        if(empty($params)){
+            return;
+        }
+        
         foreach ($params as $id) {
             $publicExamCenterChangeModel = \common\models\PublicExamCentreChange::find()->where(['id' => $id])->one();
             if(!empty($publicExamCenterChangeModel)){
