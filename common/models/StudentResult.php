@@ -18,16 +18,41 @@ class StudentResult extends BaseStudentResult
     const GRADE_C = 3;
     const GRADE_D = 4;
     const GRADE_E = 5;
+    const GRADE_ABSENT = 6;
     
 //    const RESULT_PASS = 1;
 //    const RESULT_PART_PASS = 2;
 //    const RESULT_REAPPEAR = 3;
 //    const RESULT_ABSENT = 4;
 
-    const TALENT_PAINTING = 1;
+    const TALENT_POETRY = 1;
     const TALENT_SINGING = 2;
-    const TALENT_DANCING = 3;
-    const TALENT_MUSIC  = 4;
+    const TALENT_DANCE = 3;
+    const TALENT_INSTRUMENTAL_MUSIC  = 4;
+    const TALENT_ACTING = 5;
+    const TALENT_MIMICRY = 6;
+    const TALENT_CREATIVITY = 7;
+    const TALENT_PAINTING = 8;
+    const TALENT_OTHERS = 9;
+    
+    const VIRTUE_CLEANLINESS = 1;
+    const VIRTUE_RESPECT = 2;
+    const VIRTUE_COOPERATION = 3;
+    const VIRTUE_DISCIPLINE = 4;
+    const VIRTUE_PATRIOTISM = 5;
+    const VIRTUE_TOLERANCE = 6;
+    const VIRTUE_COURAGE = 7;
+    const VIRTUE_DEDICATION = 8;
+    const VIRTUE_GRATITUDE = 9;
+    const VIRTUE_SELF_RELIANCE = 10;
+    const VIRTUE_RESPONSITBILTY = 11;
+    const VIRTUE_ORDERLINESS = 12;
+    const VIRTUE_SELF_RESPECT = 13;
+    const VIRTUE_SERVICE = 14;
+    const VIRTUE_SIMPLICITY = 15;
+    const VIRTUE_OTHERS = 16;
+    
+    
     
     /**
      * @inheritdoc
@@ -53,6 +78,7 @@ class StudentResult extends BaseStudentResult
             self::GRADE_C => 'C',
             self::GRADE_D => 'D',
             self::GRADE_E => 'E',
+            self::GRADE_ABSENT => 'Absent'
         ];
     }
     
@@ -69,13 +95,40 @@ class StudentResult extends BaseStudentResult
     public static function getTalentDropDown()
     {
         return [
-            self::TALENT_PAINTING => 'Painting',
+            self::TALENT_POETRY => 'Poetry',
             self::TALENT_SINGING => 'Singing',
-            self::TALENT_DANCING => 'Dancing',
-            self::TALENT_MUSIC => 'Music',
+            self::TALENT_DANCE => 'Dance',
+            self::TALENT_INSTRUMENTAL_MUSIC  => 'Instrumental Music',
+            self::TALENT_ACTING =>'Acting',
+            self::TALENT_MIMICRY => 'Mimicry',
+            self::TALENT_CREATIVITY => 'Creativity',
+            self::TALENT_PAINTING => 'Painting',
+            self::TALENT_OTHERS => 'Others'
         ];
     }
 
+     public static function getVirtueDropDown()
+    {
+        return [
+            self::VIRTUE_CLEANLINESS => 'Cleanliness',
+            self::VIRTUE_RESPECT => 'Respect for Elders',
+            self::VIRTUE_COOPERATION => 'Co-operation',
+            self::VIRTUE_DISCIPLINE  => 'Discipline',
+            self::VIRTUE_PATRIOTISM =>'Patriotism',
+            self::VIRTUE_TOLERANCE => 'Tolerance',
+            self::VIRTUE_COURAGE => 'Courage',
+            self::VIRTUE_DEDICATION => 'Dedication',
+            self::VIRTUE_GRATITUDE => 'Gratitude',
+            self::VIRTUE_SELF_RELIANCE => 'Self Reliance',
+            self::VIRTUE_RESPONSITBILTY => 'Sense of Responsibilty',
+            self::VIRTUE_ORDERLINESS => 'Orderliness',
+            self::VIRTUE_SELF_RESPECT => 'Self Respect',
+            self::VIRTUE_SERVICE => 'Service',
+            self::VIRTUE_SIMPLICITY => "Simplicity",
+            self::VIRTUE_OTHERS => 'Others'
+        ];
+    }
+    
     public static function primaryKey()
     {
         return [

@@ -56,10 +56,12 @@ $this->registerJs('CropController.crop();');
 <section class="widget__wrapper">
     <div class="is__review-container">
         <?php if (!empty(\Yii::$app->session->has('backUrl'))): ?> 
+        
             <div class="fullwidth">
                 <a class="button blue pull-right small" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
             </div> 
         <?php endif; ?>
+       
         <div class="is__review-section has-margin-top-20">
             <?php if (!Yii::$app->user->hasStudyCenterRole()): ?>
                 <div class="is__review-section--title"><span class="text">DOCUMENTS</span>
@@ -67,6 +69,8 @@ $this->registerJs('CropController.crop();');
                         <a class="icon" href="<?= \yii\helpers\Url::toRoute(['document-archive', 'guid' => $model->guid]) ?>">Document Archive <span class="fa fa-archive"></span></a>
                     <?php endif; ?>
                 </div>
+            
+            
                 <?php if (!Yii::$app->user->hasStudyCenterRole() && !Yii::$app->user->hasNodalCenterRole() && !Yii::$app->user->hasMPDDRole() && !Yii::$app->user->hasAccountantRole()): ?>
                     <?php if (!empty($studentDocuments)): ?>
                         <ul class="is__review-section__img-wrap">
@@ -147,7 +151,6 @@ $this->registerJs('CropController.crop();');
                 <?php endif; ?>
             <?php endif; ?>
 
-
             <?php if ($model->application_status !== common\models\Student::APPLICATION_STATUS_APPROVED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED): ?>
                 <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
             <?php endif; ?>
@@ -182,6 +185,11 @@ $this->registerJs('CropController.crop();');
                 </div>
 
             <?php endif; ?> 
+                         <?php if ((Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasAdminRole()) && $model->stream_code == common\models\Stream::STREAM_5CODE): ?>
+            <div class="action-btn">
+                <a  class="button blue small pull-right" href="<?= yii\helpers\Url::toRoute(['result-entry', 'guid' => $model->guid] )?>"> Result Entry</a>
+            </div>
+        <?php endif; ?>
              <?= $this->render('partials/_admission-details', ['model' => $model]) ?>
             <div class="clearfix"></div>
             <div class="is__review-section--title has-margin-top-10"><span class="text">Basic Details </span>
