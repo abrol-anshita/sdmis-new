@@ -367,7 +367,7 @@ trait MigrateStudentTrait
                     'modal' => $this->renderAjax('partials/_otp_modal'),
                     'emailOtpId' => $sendOtp['emailOtpId'],
                     'mobileOtpId' => $sendOtp['mobileOtpId'],
-                    'message' => 'Otp Send successfully to Mobile: ' . Yii::$app->student->identity->mobile_no 
+                    'message' => 'Otp Send successfully to Mobile: ' . Yii::$app->student->identity->mobile_no. ' and email: '.$email 
         ]);
     }
     
