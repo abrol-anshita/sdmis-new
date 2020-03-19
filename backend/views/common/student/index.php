@@ -408,7 +408,7 @@ $this->registerJs('CommonStudentController.listing();');
                                             return '<li class="red"><a href="' . yii\helpers\Url::toRoute(['delete', 'guid' => $model->guid]) . '" class ="deleteRecord"><i class="icon fa fa-trash"></i> Delete</a></li>';
                                         },
                                           'result_entry' => function ($url, $model, $key) {
-                                             if($model->stream_code == \common\models\Stream::STREAM_5CODE && $model->is_result == 0 && $model->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE)){
+                                             if($model->stream_code == \common\models\Stream::STREAM_5CODE  ){
                                             return '<li><a href="'. yii\helpers\Url::toRoute(['result-entry', 'guid' => $model->guid] ).'"><i class="icon fa fa-laptop"></i> Result Entry</a></li>';
                                              }else{
                                                  return '';
