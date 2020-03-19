@@ -75,7 +75,7 @@ class TmaSearch extends StudentSubject
                         . ' student_subject.subject_code, student_subject.tma_marks,student_subject.tma_revised_marks,'
                         . '  student_subject.tma_status')
                 ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO])
-                ->andWhere(new \yii\db\Expression("NOT(student.academic_year_code = ".$current_academic_code." and student.block_code = ".$current_block.")"))
+                //->andWhere(new \yii\db\Expression("NOT(student.academic_year_code = ".$current_academic_code." and student.block_code = ".$current_block.")"))
                 ->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED])
                 //->andWhere('student.academic_year_code >= :code',[':code' => date('Y') - 5])
                 ->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_1CODE])
@@ -139,8 +139,7 @@ class TmaSearch extends StudentSubject
         }
         
         if($type == Student::TMA_CURRENT_SESSION){
-            $current_academic_code = $current_academic_code -1;
-            $query ->andWhere('student.academic_year_code=:academicYearCode', [':academicYearCode' => $current_academic_code]);
+            $query ->andWhere('student.block_code=:blockCode', [':blockCode' => $blockCode]);
         }
         
         if($type == Student::TMA_LATE_FEE){
