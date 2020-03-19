@@ -347,10 +347,14 @@ trait MigrateStudentTrait
     
     public function actionSendOtp()
     {
+        $email = Yii::$app->student->identity->email;
+        if(!empty(Yii::$app->student->identity->parent_child_id)){
+            $email = Yii::$app->student->identity->alternate_email;
+        }
         try {
             $sendOtp = $this->generateAndSendOtp([
                 'name' => Yii::$app->student->identity->name,
-                'email' => Yii::$app->student->identity->email,
+                'email' => $email,
                 'mobile' => Yii::$app->student->identity->mobile_no,
             ]);
         }
