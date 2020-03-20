@@ -75,7 +75,7 @@ $form = ActiveForm::begin([
                                             </div>
                                         </div>  
                                     </div>
-                                    <div class="row scLocation">
+                                    <div class="row scLocation hide">
                                         <div class="col-12 col-md-12">
                                             <?=
                                                     $form->field($model, 'regional_center_code', [
