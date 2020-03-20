@@ -20,10 +20,11 @@ class StudentResult extends BaseStudentResult
     const GRADE_E = 5;
     const GRADE_ABSENT = 6;
     
-//    const RESULT_PASS = 1;
-//    const RESULT_PART_PASS = 2;
-//    const RESULT_REAPPEAR = 3;
-//    const RESULT_ABSENT = 4;
+    const TALENT1_CODE = 3144;
+    const TALENT2_CODE = 3148;
+    const VIRTUE1_CODE = 3146;
+    const VIRTUE2_CODE = 3147;
+    const VIRTUE3_CODE = 3145;
 
     const TALENT_POETRY = 1;
     const TALENT_SINGING = 2;
@@ -129,11 +130,49 @@ class StudentResult extends BaseStudentResult
         ];
     }
     
-    public static function primaryKey()
+//    public static function primaryKey()
+//    {
+//        return [
+//            'student_id', 'subject_code'
+//        ];
+//    }
+    
+     private static function findByParams($params = [])
     {
-        return [
-            'student_id', 'subject_code'
-        ];
+        $modelAQ = self::find();
+        $tableName = self::tableName();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        else {
+            $modelAQ->select($tableName . '.*');
+        }
+
+        if (isset($params['id'])) {
+            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+        }
+
+        if (isset($params['studentId'])) {
+            $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
+        }
+
+        if (isset($params['createdOn'])) {
+            $modelAQ->andWhere(['>=', $tableName . '.created_on', $params['createdOn']]);
+        }
+
+        //echo $modelAQ->createCommand()->rawSql; die;
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+
+    public static function findById($id, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+    }
+
+    public static function findByStudentId($studentId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
     }
 
 }

@@ -74,7 +74,7 @@ $form = ActiveForm::begin([
                                         $form->field($model, 'subjects[' . $subject->subject_code . ']', [
                                             'template' => "{label}\n{input}\n{hint}\n{error}",
                                         ])
-                                        ->dropDownList($grades, ['class' => 'chzn-select', 'prompt' => 'Select Grade']
+                                        ->dropDownList($grades, [ 'value' => isset($selectedGrades[$subject->subject_code])? $selectedGrades[$subject->subject_code] :'', 'class' => 'chzn-select', 'prompt' => 'Select Grade']
                                         )->label('');
                                 ?></td>
                         </tr>
@@ -83,21 +83,22 @@ $form = ActiveForm::begin([
                         <td><?= ++$key; ?></td>
                         <td>Talent 1</td>
                         <td><?=
-                                    $form->field($model, 'subjects[3144]', [
+                                    $form->field($model, 'subjects['.StudentResult::TALENT1_CODE.']', [
                                         'template' => "{label}\n{input}\n{hint}\n{error}",
                                     ])
-                                    ->dropDownList($talents, ['class' => 'chzn-select', 'prompt' => 'Select Talent 1']
+                                    ->dropDownList($talents, ['value' => isset($selectedGrades[StudentResult::TALENT1_CODE])? $selectedGrades[StudentResult::TALENT1_CODE] :'','class' => 'chzn-select', 'prompt' => 'Select Talent 1']
                                     )->label('');
                             ?></td>                               
                     </tr>
                     <tr>
                         <td><?= ++$key; ?></td>
                         <td>Talent 2</td>
+                       
                         <td><?=
-                                    $form->field($model, 'subjects[3145]', [
+                                    $form->field($model, 'subjects['.StudentResult::TALENT2_CODE.']', [
                                         'template' => "{label}\n{input}\n{hint}\n{error}",
                                     ])
-                                    ->dropDownList($virtues, ['class' => 'chzn-select', 'prompt' => 'Select Talent 2']
+                                    ->dropDownList($talents, ['value' => isset($selectedGrades[StudentResult::TALENT2_CODE])? $selectedGrades[StudentResult::TALENT2_CODE] :'','class' => 'chzn-select', 'prompt' => 'Select Talent 2']
                                     )->label('');
                             ?></td>                               
                     </tr>
@@ -105,10 +106,10 @@ $form = ActiveForm::begin([
                         <td><?= ++$key; ?></td>
                         <td>Virtue 1</td>
                         <td><?=
-                                    $form->field($model, 'subjects[3146]', [
+                                    $form->field($model, 'subjects['.StudentResult::VIRTUE1_CODE.']', [
                                         'template' => "{label}\n{input}\n{hint}\n{error}",
                                     ])
-                                    ->dropDownList($virtues, ['class' => 'chzn-select', 'prompt' => 'Select Virtue 1']
+                                    ->dropDownList($virtues, ['value' => isset($selectedGrades[StudentResult::VIRTUE1_CODE])? $selectedGrades[StudentResult::VIRTUE1_CODE] :'','class' => 'chzn-select', 'prompt' => 'Select Virtue 1']
                                     )->label('');
                             ?></td>                               
                     </tr>
@@ -116,10 +117,10 @@ $form = ActiveForm::begin([
                         <td><?= ++$key; ?></td>
                         <td>Virtue 2</td>
                         <td><?=
-                                    $form->field($model, 'subjects[3147]', [
+                                    $form->field($model, 'subjects['.StudentResult::VIRTUE2_CODE.']', [
                                         'template' => "{label}\n{input}\n{hint}\n{error}",
                                     ])
-                                    ->dropDownList($virtues, ['class' => 'chzn-select', 'prompt' => 'Select Virtue 2']
+                                    ->dropDownList($virtues, ['value' => isset($selectedGrades[StudentResult::VIRTUE2_CODE])? $selectedGrades[StudentResult::VIRTUE2_CODE] :'','class' => 'chzn-select', 'prompt' => 'Select Virtue 2']
                                     )->label('');
                             ?></td>                               
                     </tr>
@@ -127,10 +128,10 @@ $form = ActiveForm::begin([
                         <td><?= ++$key; ?></td>
                         <td>Virtue 3</td>
                         <td><?=
-                                    $form->field($model, 'subjects[3148]', [
+                                    $form->field($model, 'subjects['.StudentResult::VIRTUE3_CODE.']', [
                                         'template' => "{label}\n{input}\n{hint}\n{error}",
                                     ])
-                                    ->dropDownList($talents, ['class' => 'chzn-select', 'prompt' => 'Select Virtue 3']
+                                    ->dropDownList($virtues, ['value' => isset($selectedGrades[StudentResult::VIRTUE3_CODE])? $selectedGrades[StudentResult::VIRTUE3_CODE] :'','class' => 'chzn-select', 'prompt' => 'Select Virtue 3']
                                     )->label('');
                             ?></td>                               
                     </tr>
@@ -141,7 +142,7 @@ $form = ActiveForm::begin([
                                     $form->field($model, 'result', [
                                         'template' => "{label}\n{input}\n{hint}\n{error}",
                                     ])
-                                    ->dropDownList($resultGrades, ['class' => 'chzn-select', 'prompt' => 'Select Result']
+                                    ->dropDownList($resultGrades, ['value'=> $result,'class' => 'chzn-select', 'prompt' => 'Select Result']
                                     )->label('');
 //                                        yii\bootstrap\Html::dropDownList("result", NULL, $resultGrades, [
 //                                            'class' => 'main__subject_single chznSearchSingle chzn-search result_grade',

@@ -1,6 +1,8 @@
 <?=
 $this->render('/common/student/obe_result_entry.php', [
     'model' => $model,
-    'student' => $student
+    'student' => $student,
+    'result' => $result,
+    'selectedGrades' => $selectedGrades
 ]);
 ?>
