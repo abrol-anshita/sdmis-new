@@ -13,7 +13,7 @@ use common\models\Eservice;
  */
 class ChangeExamCenterModel extends \yii\base\Model
 {
-
+    public $regional_center_code;
     public $examCenterData = [];
     public $current_exam_center_id;
     public $exam_center_id;
@@ -29,7 +29,7 @@ class ChangeExamCenterModel extends \yii\base\Model
     public function rules()
     {
         return [
-            [['exam_center_id', 'supporting_document'], 'required', 'message' => 'Exam Centre can\'t be blank'],
+            [['exam_center_id', 'supporting_document', 'regional_center_code'], 'required'],
             [['exam_center_id', 'current_exam_center_id', 'student_id', 'mobile_no', 'mobile_verified'], 'integer'],
             [['supporting_document'], 'file', 'extensions' => ['pdf'], 'maxSize' => 1024 * 1024],
         ];

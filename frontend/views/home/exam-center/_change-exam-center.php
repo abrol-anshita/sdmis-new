@@ -75,7 +75,17 @@ $form = ActiveForm::begin([
                                             </div>
                                         </div>  
                                     </div>
-                                    <div class="row scLocation hide">
+                                    <div class="row scLocation">
+                                        <div class="col-12 col-md-12">
+                                            <?=
+                                                    $form->field($model, 'regional_center_code', [
+                                                        'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                        'options' => ['class' => 'form-group'],
+                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    ->dropDownList(\common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Regional Center'])
+                                                    ->label('<span class="is__form__label--title">Regional Centre</span>');
+                                            ?>
+                                        </div>
                                         <div class="col-12 col-md-12">
                                             <?=
                                                     $form->field($model, 'exam_center_id', [
