@@ -223,5 +223,16 @@ class ChangeExamCenterModel extends \yii\base\Model
         }
         return 0;
     }
+    
+    public static function getCenterData($enrollmentNo, $params = [])
+    {
+        $hallTicketModel = new \frontend\models\HallTicketForm();
+        $hallTicketModel->roll_number = $enrollmentNo;
+        if(!empty($params['regionalCenterCode'])){
+            $hallTicketModel->regional_center_code = $params['regionalCenterCode'];
+        }
+        $centerData = $hallTicketModel->getCenterData();
+        return $centerData;
+    }
 
 }

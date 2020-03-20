@@ -76,6 +76,28 @@ var EserviceController = (function ($) {
                     }
                 });
             });
+        },
+        getExamCenter: function () {
+            $('.js-regionalCenter').on('change', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var regionalCenterCode = elem.val();
+                if (regionalCenterCode === "") {
+                    return;
+                }
+
+                $.ajax({type: 'post',
+                    url: baseHttpPath + '/home/get-exam-centre',
+                    dataType: 'json',
+                    data: {regionalCenterCode: regionalCenterCode, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $('.js-examCenter').html(data.template);
+                            $(".js-examCenter").trigger("chosen:updated");
+                        }
+                    },
+                });
+            });
         }
     };
 }(jQuery));
@@ -90,6 +112,7 @@ EserviceController.CreateUpdate = (function ($) {
         showAddress();
         checkNumber();
         EserviceController.changeStudyCenter();
+        EserviceController.getExamCenter();
         $("#changeaddress-state").trigger("change");
         prev_dob = $(".previous_dob").val();
         start_date = $(".start_date").val();

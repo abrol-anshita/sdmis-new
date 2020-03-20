@@ -3063,18 +3063,9 @@ class Student extends BaseStudent implements IdentityInterface
             ];
         }
         
-        $centerData = $hallTicketModel->getCenterData();
-        if(empty($centerData)){
-            return [
-                'status' => false,
-                'message' => 'You are not eligible for change of exam centre. Please contact your regional centre for your queries regarding change of exam centre'
-            ];
-        }
-        
         return [
             'status' => true,
-            'message' => NULL,
-            'centerData' => $centerData
+            'message' => NULL
         ];
     }
     

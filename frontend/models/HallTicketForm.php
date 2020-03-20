@@ -18,6 +18,7 @@ class HallTicketForm extends \yii\base\Model
 
     public $roll_number;
     public $type;
+    public $regional_center_code;
 
     const TYPE_THEORY = 1;
     const TYPE_PRACTICAL = 2;
@@ -35,7 +36,7 @@ class HallTicketForm extends \yii\base\Model
     {
         return [
             [['roll_number', 'type'], 'required'],
-            [['type'], 'integer'],
+            [['type', 'regional_center_code'], 'integer'],
         ];
     }
     
@@ -161,7 +162,7 @@ class HallTicketForm extends \yii\base\Model
           CURLOPT_TIMEOUT => 30,
           CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
           CURLOPT_CUSTOMREQUEST => "POST",
-          CURLOPT_POSTFIELDS => "enrollment=".$this->roll_number,
+          CURLOPT_POSTFIELDS => "enrollment=".$this->roll_number."&regionalCentreCode=".$this->regional_center_code,
         ));
 
         $response = curl_exec($curl);

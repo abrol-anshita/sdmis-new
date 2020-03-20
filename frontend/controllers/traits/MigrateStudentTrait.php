@@ -17,6 +17,7 @@ use common\models\caching\ModelCache;
 use common\models\Eservice;
 use common\models\Block;
 use yii\web\UploadedFile;
+use frontend\models\ChangeExamCenterModel;
 
 /**
  * Trait contains all the functions to migrate student from 10th to 12th.
@@ -303,19 +304,27 @@ trait MigrateStudentTrait
     
     public function actionChangeExamCenter()
     {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
+        
         $isEligibleForChange = Student::isEligibleForExamCenterChange($this->studentId);
         if($isEligibleForChange['status'] == false){
             $this->setErrorMessage($isEligibleForChange['message']);
             return $this->redirect(['/home/dashboard']);
         }
-        
-        $model = new \frontend\models\ChangeExamCenterModel();
-        $model->current_exam_center_id = $isEligibleForChange['centerData']['id'];
+
+        $model = new ChangeExamCenterModel();
+        $centerData = ChangeExamCenterModel::getCenterData($this->_studentModel->enrollment_no);
+        $model->current_exam_center_id = $centerData['id'];
         $model->student_id = $this->studentId;
-        $model->examCenterData = $isEligibleForChange['centerData'];
+        $model->examCenterData = $centerData;
         $model->mobile_no = $this->_studentModel->mobile_no;
         
         if(Yii::$app->request->isPost && $model->load(Yii::$app->request->post())){
+            $centerData = ChangeExamCenterModel::getCenterData($this->_studentModel->enrollment_no, [
+                'regionalCenterCode' => $model->regional_center_code
+            ]);
+            $model->examCenterData = $centerData;
             $result = $model->validateData();
             $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
             $mediaId = $model->uploadFile();
@@ -330,7 +339,7 @@ trait MigrateStudentTrait
                 return $this->render('exam-center/_view.php', [
                     'model' => $this->_studentModel,
                     'studentFee' => $studentFee,
-                    'centerData' => $isEligibleForChange['centerData'],
+                    'centerData' => $centerData,
                     'selectedCentreId' => $model->exam_center_id
                 ]);
             }else{
@@ -341,10 +350,35 @@ trait MigrateStudentTrait
         
         return $this->render('exam-center/_change-exam-center.php', [
             'model' => $model,
-            'centerData' => $isEligibleForChange['centerData']
+            'centerData' => $centerData
         ]);
     }
     
+    
+    public function actionGetExamCentre()
+    {
+        $postData = Yii::$app->request->post();
+        if(empty($postData) || empty($postData['regionalCenterCode'])){
+            return \components\Helper::outputJsonResponse(['success' => 0]);
+        }
+        
+        $centerData = ChangeExamCenterModel::getCenterData($this->_studentModel->enrollment_no, [
+            'regionalCenterCode' => $postData['regionalCenterCode']
+        ]);
+        $centerList = [];
+        if(!empty($centerData) &&  !empty($centerData['listOfExamCenters'])){
+            $centerList = yii\helpers\ArrayHelper::map($centerData['listOfExamCenters'], 'id', 'name');
+        }
+        
+        if(empty($centerList)){
+            return  \components\Helper::outputJsonResponse(['success' => 0]);
+        }
+        asort($centerList);
+        $template = $this->renderPartial('exam-center/_dropdown.php', ['dropdownArr' => $centerList, 'prompt' => 'Select Exam Centre']);
+        return  \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
+    }
+
+
     public function actionSendOtp()
     {
         $email = Yii::$app->student->identity->email;

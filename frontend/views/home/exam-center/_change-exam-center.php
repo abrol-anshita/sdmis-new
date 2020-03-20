@@ -82,7 +82,7 @@ $form = ActiveForm::begin([
                                                         'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                         'options' => ['class' => 'form-group'],
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList(\common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Regional Center'])
+                                                    ->dropDownList(\common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-search chznSearchSingle js-regionalCenter', 'prompt' => 'Select Regional Center'])
                                                     ->label('<span class="is__form__label--title">Regional Centre</span>');
                                             ?>
                                         </div>
@@ -92,7 +92,7 @@ $form = ActiveForm::begin([
                                                         'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                         'options' => ['class' => 'form-group'],
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList($centerList, ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Exam Center'])
+                                                    ->dropDownList($centerList, ['class' => 'chzn-search chznSearchSingle js-examCenter', 'prompt' => 'Select Exam Center'])
                                                     ->label('<span class="is__form__label--title">Exam Centre</span>');
                                             ?>
                                         </div>
