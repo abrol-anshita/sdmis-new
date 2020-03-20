@@ -27,21 +27,21 @@ use common\models\Student;
                                                 <?php $blockCode = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);?>
                                                 <?php $blockName = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode) : '';  ?>
                                                 <li>
-                                                    <a href="javascript:;"> 
-                                                        Stream 1 (Block 1 Closed)
+                                                    <a href="<?= $blockCode == Block::BLOCK_1CODE ? Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode]) : 'javascript:;'?>"> 
+                                                        Stream 1 ( Block 1 <?= $blockCode == Block::BLOCK_1CODE ? 'Open' : 'Closed' ;?> ) 
                                                     </a>
                                                 </li>
                                                 <li>
-                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode])?>"> 
-                                                        Stream 1 (<?= $blockName;?> Open) 
+                                                    <a href="<?= $blockCode == Block::BLOCK_2CODE ? Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode]) : 'javascript:;'?>"> 
+                                                        Stream 1 ( Block 2 <?= $blockCode == Block::BLOCK_2CODE ? 'Open' : 'Closed' ;?> ) 
                                                     </a>
                                                 </li>
-                                                
+                                                                                               
                                                 <?php $blockCode2 = \common\models\Block::getActiveBlock(Stream::STREAM_2CODE);?>
                                                 <?php $blockName2 = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode2) : '';  ?>
                                                 <li>
                                                     <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_2CODE, 'block_code' => $blockCode2])?>"> 
-                                                        Stream 2 (Closed) 
+                                                        Stream 2 (<?= !empty($blockCode2) ? 'Open' : 'Closed'?>) 
                                                     </a>
                                                 </li> 
                                                 <li>
