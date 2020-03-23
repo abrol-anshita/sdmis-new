@@ -57,10 +57,10 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                 <?php $blockName2 = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode) : '';  ?>
                                 <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_2CODE, 'block_code' => $blockCode2]) ?>">Stream 2 (Oct. 2019 Closed)</a>
                             </div>-->
-                            <div class="quick__links-items item--main">
+<!--                            <div class="quick__links-items item--main">
                                 <?php $odeblockCode = \common\models\Block::getActiveBlock(Stream::STREAM_3CODE);?>
                                 <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_3CODE, 'block_code' => $odeblockCode]) ?>">On-Demand ( Dec 2019 to March 2020)</a>
-                            </div>
+                            </div>-->
 <!--                            <div class="quick__links-items item--main">
                                 <a href="<?= Url::toRoute(['/registration/exam']); ?>" target="_blank">Pay Exam Fee April-May 2020</a>
                             </div>-->
@@ -77,7 +77,10 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheetOverseas.pdf" target="_blank">Datesheet April 2020(Overseas)</a>
                             </div>
                             <div class="quick__links-items item--main">
-                                <a href="<?= Url::toRoute(['/search']) ?>" target="_blank">Public Exam Hall Ticket (Theory & Practical) March-April-2020</a> 
+                                <a href="<?= Url::toRoute(['/search']) ?>" target="_blank">Public Exam Hall Ticket March-April-2020</a> 
+                            </div>
+                            <div class="quick__links-items item--main">
+                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/Uninterrupted_teaching_learning_for_learners_CM.JPG" target="_blank">Uninterrupted Teaching</a> 
                             </div>
                         </div>
                     <?php endif; ?>
