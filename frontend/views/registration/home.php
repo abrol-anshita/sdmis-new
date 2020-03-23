@@ -77,10 +77,10 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheetOverseas.pdf" target="_blank">Datesheet April 2020(Overseas)</a>
                             </div>
                             <div class="quick__links-items item--main">
-                                <a href="<?= Url::toRoute(['/search']) ?>" target="_blank">Public Exam Hall Ticket March-April-2020</a> 
+                                <a href="<?= Url::toRoute(['/search']) ?>" target="_blank">Public Exam Hall Ticket (Theory & Practical) <?= \Yii::$app->params['public.exam.label'] ?></a>
                             </div>
                             <div class="quick__links-items item--main">
-                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/Uninterrupted_teaching_learning_for_learners_CM.JPG" target="_blank">Uninterrupted Teaching</a> 
+                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/Uninterrupted_teaching_learning_for_learners_CM.JPG" target="_blank">Uninterrupted Teaching</a>
                             </div>
                         </div>
                     <?php endif; ?>
