@@ -1423,6 +1423,34 @@ var CommonStudentController = (function ($) {
                     }
                 });
             });
+        },
+        shortFee : function(){
+            var accountHead = $('.account-head');
+            accountHead.on('change',function(){
+                $('.short-fee-type').addClass('hide');
+                $('.public-exam-month').addClass('hide');
+                $('.e-service').addClass('hide');
+                var elem = $(this);
+                if(elem.val() == 13){
+                    $('.short-fee-type').removeClass('hide');
+                    $('.public-exam-month').removeClass('hide');
+                }
+                else if(elem.val() == 15){
+                    $('.short-fee-type').removeClass('hide');
+                    $('.e-service').removeClass('hide');
+                }
+                else{
+                    $('.public-exam-month').val('');
+                    $('.public-exam-month').trigger('chosen:updated'); 
+                    $('.short-fee-type').val('');
+                    $('.short-fee-type').trigger('chosen:updated');
+                    $('.e-service').val('');
+                    $('.e-service').trigger('chosen:updated'); 
+                }
+            });
+            if(accountHead.val() != ""){
+                accountHead.trigger('change');       
+            } 
         }
     };
 }(jQuery));

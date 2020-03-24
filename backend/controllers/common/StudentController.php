@@ -10,6 +10,7 @@ use common\models\Stream;
 use common\models\Permission;
 use common\models\StudentActivity;
 use components\Security;
+use common\models\AccountHead;
 
 /**
  * Description of StudentController
@@ -354,9 +355,18 @@ class StudentController extends \backend\controllers\AdminController
                     'module' => \common\models\StudentFee::MODULE_SHORT_FEE,
                     'payStatus' => 0
         ]);
-
+        
         if (!empty($studentFeeModel)) {
             $feeModel->amount = $studentFeeModel['total_fee'];
+            $feeModel->account_head = $studentFeeModel['account_head'];
+            if($feeModel->account_head == AccountHead::TYPE_PUBLIC_EXAMINATION){
+                $feeModel->public_exam_month = substr($studentFeeModel['account_sub_head'],3,2);
+                $feeModel->short_fee_type = substr($studentFeeModel['account_sub_head'],5,1);
+            }
+            if($feeModel->account_head == AccountHead::TYPE_E_SERVICES){
+                $feeModel->e_service = (substr($studentFeeModel['account_sub_head'],3,1) == 0) ? substr($studentFeeModel['account_sub_head'],4,1) : substr($studentFeeModel['account_sub_head'],3,2);
+                $feeModel->short_fee_type = substr($studentFeeModel['account_sub_head'],5,1);
+            }
         }
 
         if (Yii::$app->request->isPost) {

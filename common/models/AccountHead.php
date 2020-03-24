@@ -19,10 +19,11 @@ class AccountHead extends BaseAccountHead
     const TYPE_RESULT = 14;
     const TYPE_E_SERVICES = 15;
     const SUB_REGISTRATION = 1;
-    const SHORT_FEE = 2;
+    const DOMESTIC_SHORT_FEE = 2;
+    const FOREIGN_SHORT_FEE = 4;
     const FOREIGN_REGISTRATION = 3;
-    const OCTOBER_PUBLIC_EXAM = '10';
-    const APRIL_PUBLIC_EXAM = '04';
+    const OCTOBER_PUBLIC_EXAM = 10;
+    const APRIL_PUBLIC_EXAM = 04;
 
 
     public function behaviors()
@@ -123,24 +124,28 @@ class AccountHead extends BaseAccountHead
 
     public static function getShortFeeAccountHeadData($studentModel, $params = [])
     {
-        $list = [];
-        $list['accountHead'] = NULL;
-        if (in_array($studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])) {
-            $list['accountHead'] = self::TYPE_REGISTRATION;
-        }elseif (in_array($studentModel->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])) {
-            $list['accountHead'] = self::TYPE_ON_DEMAND;
+        $accountSubHead = NULL;
+        if(isset($params['accountHead'])) {
+            $shortFeeType = (isset($params['shortFeeType']) && !empty($params['shortFeeType'])) ? $params['shortFeeType'] : self::DOMESTIC_SHORT_FEE ;
+            if($params['accountHead'] == self::TYPE_REGISTRATION || $params['accountHead'] == self::TYPE_ON_DEMAND){
+                $accountSubHead = $params['accountHead'] . $studentModel->block_code . 1 . $shortFeeType;
+            }
+            if($params['accountHead'] == self::TYPE_PUBLIC_EXAMINATION){
+                $publicExamMonth = (isset($params['publicExamMonth'])) ? $params['publicExamMonth'] : self::APRIL_PUBLIC_EXAM;
+                $accountSubHead = $params['accountHead'] .  1 . $publicExamMonth . $shortFeeType;
+            }
+            if($params['accountHead'] == self::TYPE_E_SERVICES){
+                $eserviceCode = (isset($params['eservice']) && count($params['eservice']) <= 1) ? '00' . $params['eservice'] : 0 . $params['eservice'];
+                $accountSubHead = $params['accountHead'] . $eserviceCode . $shortFeeType;
+            }
         }
-
-        $accountSubHeadCode = $list['accountHead'] . $studentModel->block_code . 1 . self::SHORT_FEE;
-        $isSubHeadExist = AccountHead::findByCode($accountSubHeadCode, [
+        $isSubHeadExist = AccountHead::findByCode($accountSubHead, [
                     'existOnly' => TRUE
         ]);
         if (!$isSubHeadExist) {
             throw new \components\exceptions\AppException('Oops !! No Sub heads found.');
         }
-        $list['accountSubHead'] = $accountSubHeadCode;
-
-        return $list;
+        return $accountSubHead;
     }
 
     public static function getOnDemandBookAccountHeadData($studentModel, $params = [])
