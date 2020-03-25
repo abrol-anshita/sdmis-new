@@ -22,9 +22,30 @@ class AccountHead extends BaseAccountHead
     const DOMESTIC_SHORT_FEE = 2;
     const FOREIGN_SHORT_FEE = 4;
     const FOREIGN_REGISTRATION = 3;
-    const OCTOBER_PUBLIC_EXAM = 10;
-    const APRIL_PUBLIC_EXAM = 04;
-
+    const OCTOBER_PUBLIC_EXAM = '10';
+    const APRIL_PUBLIC_EXAM = '04';
+    
+    //SubAccountHead For Result
+    const RECHECK_ON_DEMAND_JAN_A_SHORT_FEE = 141012;
+    const RECHECK_ON_DEMAND_FEB_A_SHORT_FEE = 141022;
+    const RECHECK_ON_DEMAND_MAR_A_SHORT_FEE = 141032;
+    const RECHECK_PUBLIC_APRIL_SHORT_FEE = 141042;
+    const RECHECK_PUBLIC_APRIL_FOREIGN_SHORT_FEE = 141044;
+    const RECHECK_ON_DEMAND_JUN_A_SHORT_FEE = 141062;
+    const RECHECK_ON_DEMAND_JUL_A_SHORT_FEE = 141072;
+    const RECHECK_ON_DEMAND_AUG_A_SHORT_FEE = 141082;
+    const RECHECK_ON_DEMAND_SEP_A_SHORT_FEE = 141092;
+    const RECHECK_PUBLIC_OCTOBER_SHORT_FEE = 141102;
+    const RECHECK_PUBLIC_OCTOBER_FOREIGN_SHORT_FEE = 141104;
+    const RECHECK_ON_DEMAND_DEC_A_SHORT_FEE = 141122;
+    const RECHECK_ON_DEMAND_JAN_B_SHORT_FEE = 142012;
+    const RECHECK_ON_DEMAND_FEB_B_SHORT_FEE = 142022;
+    const RECHECK_ON_DEMAND_MAR_B_SHORT_FEE = 142032;
+    const RECHECK_ON_DEMAND_JUN_B_SHORT_FEE = 142062;
+    const RECHECK_ON_DEMAND_JUL_B_SHORT_FEE = 142072;
+    const RECHECK_ON_DEMAND_AUG_B_SHORT_FEE = 142082;
+    const RECHECK_ON_DEMAND_SEP_B_SHORT_FEE = 142092;
+    const RECHECK_ON_DEMAND_DEC_B_SHORT_FEE = 142122;
 
     public function behaviors()
     {
@@ -138,6 +159,10 @@ class AccountHead extends BaseAccountHead
                 $eserviceCode = (isset($params['eservice']) && count($params['eservice']) <= 1) ? '00' . $params['eservice'] : 0 . $params['eservice'];
                 $accountSubHead = $params['accountHead'] . $eserviceCode . $shortFeeType;
             }
+            if($params['accountHead'] == self::TYPE_RESULT){
+                $subAccountHeadCode = (isset($params['result_account_sub_head'])) ? $params['result_account_sub_head'] : '';
+                $accountSubHead = $subAccountHeadCode;
+            }
         }
         $isSubHeadExist = AccountHead::findByCode($accountSubHead, [
                     'existOnly' => TRUE
@@ -249,6 +274,32 @@ class AccountHead extends BaseAccountHead
             self::TYPE_PUBLIC_EXAMINATION => 'Public Examination',
             self::TYPE_RESULT => 'Result',
             self::TYPE_E_SERVICES => 'E-Services',
+        ];
+    }
+    
+    public static function getResultSubAccountHead()
+    {
+        return [
+            self::RECHECK_ON_DEMAND_JAN_A_SHORT_FEE => 'RECHEK/REVAL ODE JAN A',
+            self::RECHECK_ON_DEMAND_FEB_A_SHORT_FEE => 'RECHEK/REVAL ODE FEB A',
+            self::RECHECK_ON_DEMAND_MAR_A_SHORT_FEE => 'RECHEK/REVAL ODE MAR A',
+            self::RECHECK_PUBLIC_APRIL_SHORT_FEE => 'RECHEK/REVAL PUBLIC APR',
+            self::RECHECK_PUBLIC_APRIL_FOREIGN_SHORT_FEE => 'RECHEK/REVAL PUBLIC APR FOREIGN',
+            self::RECHECK_ON_DEMAND_JUN_A_SHORT_FEE => 'RECHEK/REVAL ODE JUN A',
+            self::RECHECK_ON_DEMAND_JUL_A_SHORT_FEE => 'RECHEK/REVAL ODE JUL A',
+            self::RECHECK_ON_DEMAND_AUG_A_SHORT_FEE => 'RECHEK/REVAL ODE AUG A',
+            self::RECHECK_ON_DEMAND_SEP_A_SHORT_FEE => 'RECHEK/REVAL ODE SEP A',
+            self::RECHECK_PUBLIC_OCTOBER_SHORT_FEE => 'RECHEK/REVAL PUBLIC OCT',
+            self::RECHECK_PUBLIC_OCTOBER_FOREIGN_SHORT_FEE => 'RECHEK/REVAL PUBLIC OCT FOREIGN',
+            self::RECHECK_ON_DEMAND_DEC_A_SHORT_FEE => 'RECHEK/REVAL ODE DEC A',
+            self::RECHECK_ON_DEMAND_JAN_B_SHORT_FEE => 'RECHEK/REVAL ODE JAN B',
+            self::RECHECK_ON_DEMAND_FEB_B_SHORT_FEE => 'RECHEK/REVAL ODE FEB B',
+            self::RECHECK_ON_DEMAND_MAR_B_SHORT_FEE => 'RECHEK/REVAL ODE MAR B',
+            self::RECHECK_ON_DEMAND_JUN_B_SHORT_FEE => 'RECHEK/REVAL ODE JUN B',
+            self::RECHECK_ON_DEMAND_JUL_B_SHORT_FEE => 'RECHEK/REVAL ODE JUL B',
+            self::RECHECK_ON_DEMAND_AUG_B_SHORT_FEE => 'RECHEK/REVAL ODE AUG B',
+            self::RECHECK_ON_DEMAND_SEP_B_SHORT_FEE => 'RECHEK/REVAL ODE SEP B',
+            self::RECHECK_ON_DEMAND_DEC_B_SHORT_FEE => 'RECHEK/REVAL ODE DEC B',
         ];
     }
      

@@ -30,6 +30,7 @@ class ShortFee extends \yii\base\Model
     public $public_exam_month;
     public $e_service;
     public $comment;
+    public $result_account_sub_head;
 
     /**
      * @return array the validation rules.
@@ -38,7 +39,7 @@ class ShortFee extends \yii\base\Model
     {
         return [
             [['student_id', 'amount'], 'required'],
-            [['student_id', 'stream_code','account_head','short_fee_type','public_exam_month','e_service'], 'integer'],
+            [['student_id', 'stream_code','account_head','short_fee_type','public_exam_month','e_service','result_account_sub_head'], 'integer'],
             [['amount'], 'number'],
             [['comment'], 'string']
         ];
@@ -79,6 +80,9 @@ class ShortFee extends \yii\base\Model
             }  
             if ($this->account_head == AccountHead::TYPE_E_SERVICES) {
                 $params['eservice'] = $this->e_service;
+            } 
+            if ($this->account_head == AccountHead::TYPE_RESULT) {
+                $params['result_account_sub_head'] = $this->result_account_sub_head;
             }  
             $studentFeeModel->account_head= $this->account_head;
             $accountSubHead = AccountHead::getShortFeeAccountHeadData($studentModel,$params);

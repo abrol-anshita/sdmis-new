@@ -3,9 +3,17 @@
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use \common\models\AccountHead;
+use common\models\Stream;
 
 $this->title = 'Short Fee';
 $this->registerJs('CommonStudentController.shortFee();');
+$accountHeadArr = AccountHead::getParentCodes();
+if (in_array($model->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])) {
+    unset($accountHeadArr[AccountHead::TYPE_ON_DEMAND]);
+}elseif (in_array($model->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])) {
+    unset($accountHeadArr[AccountHead::TYPE_REGISTRATION]);
+}
+
 ?>
 <div class="page-main-content">
     <div class="container">
@@ -28,7 +36,7 @@ $this->registerJs('CommonStudentController.shortFee();');
                             <?=
                             $form->field($model, 'account_head',[
                                 'template' => "{label}\n{input}\n{hint}\n{error}",
-                            ])->dropDownList(AccountHead::getParentCodes(),[
+                            ])->dropDownList($accountHeadArr,[
                                 'class' => 'chzn-select account-head',
                                 'prompt' => 'Select Account Head'
                             ]);
@@ -61,6 +69,16 @@ $this->registerJs('CommonStudentController.shortFee();');
                             ])->dropDownList(\common\models\Eservice::getEserviceDropdown() ,[
                                 'class' => 'chzn-select',
                                 'prompt' => 'Select E-Services'
+                            ]);
+                            ?>
+                        </div>
+                        <div class="col-md-12 col-sm-12 col-xs-12 result hide">
+                            <?=
+                            $form->field($model, 'result_account_sub_head',[
+                                'template' => "{label}\n{input}\n{hint}\n{error}",
+                            ])->dropDownList(AccountHead::getResultSubAccountHead() ,[
+                                'class' => 'chzn-select',
+                                'prompt' => 'Select Result Account SubHead'
                             ]);
                             ?>
                         </div>

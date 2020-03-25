@@ -367,6 +367,9 @@ class StudentController extends \backend\controllers\AdminController
                 $feeModel->e_service = (substr($studentFeeModel['account_sub_head'],3,1) == 0) ? substr($studentFeeModel['account_sub_head'],4,1) : substr($studentFeeModel['account_sub_head'],3,2);
                 $feeModel->short_fee_type = substr($studentFeeModel['account_sub_head'],5,1);
             }
+            if($feeModel->account_head == AccountHead::TYPE_RESULT){
+                $feeModel->result_account_sub_head = $studentFeeModel['account_sub_head'];
+            }
         }
 
         if (Yii::$app->request->isPost) {

@@ -1430,22 +1430,42 @@ var CommonStudentController = (function ($) {
                 $('.short-fee-type').addClass('hide');
                 $('.public-exam-month').addClass('hide');
                 $('.e-service').addClass('hide');
+                $('.result').addClass('hide');
                 var elem = $(this);
                 if(elem.val() == 13){
                     $('.short-fee-type').removeClass('hide');
                     $('.public-exam-month').removeClass('hide');
+                    $('#shortfee-e_service').val('');
+                    $('#shortfee-e_service').trigger('chosen:updated'); 
+                    $('#shortfee-result_account_sub_head').val('');
+                    $('#shortfee-result_account_sub_head').trigger('chosen:updated');
+                } 
+                else if(elem.val() == 14){
+                    $('.result').removeClass('hide');
+                    $('#shortfee-public_exam_month').val('');
+                    $('#shortfee-public_exam_month').trigger('chosen:updated'); 
+                    $('#shortfee-short_fee_type').val('');
+                    $('#shortfee-short_fee_type').trigger('chosen:updated');
+                    $('#shortfee-e_service').val('');
+                    $('#shortfee-e_service').trigger('chosen:updated'); 
                 }
                 else if(elem.val() == 15){
                     $('.short-fee-type').removeClass('hide');
                     $('.e-service').removeClass('hide');
+                    $('#shortfee-public_exam_month').val('');
+                    $('#shortfee-public_exam_month').trigger('chosen:updated');
+                    $('#shortfee-result_account_sub_head').val('');
+                    $('#shortfee-result_account_sub_head').trigger('chosen:updated');
                 }
                 else{
-                    $('.public-exam-month').val('');
-                    $('.public-exam-month').trigger('chosen:updated'); 
-                    $('.short-fee-type').val('');
-                    $('.short-fee-type').trigger('chosen:updated');
-                    $('.e-service').val('');
-                    $('.e-service').trigger('chosen:updated'); 
+                    $('#shortfee-public_exam_month').val('');
+                    $('#shortfee-public_exam_month').trigger('chosen:updated'); 
+                    $('#shortfee-short_fee_type').val('');
+                    $('#shortfee-short_fee_type').trigger('chosen:updated');
+                    $('#shortfee-e_service').val('');
+                    $('#shortfee-e_service').trigger('chosen:updated'); 
+                    $('#shortfee-result_account_sub_head').val('');
+                    $('#shortfee-result_account_sub_head').trigger('chosen:updated'); 
                 }
             });
             if(accountHead.val() != ""){
