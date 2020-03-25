@@ -769,6 +769,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/exam-on-demand/create']),
                         'name' => 'Book OnDemand',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student/result-summary']),
+                        'name' => 'OBE Result Summary',
                     ]
                 ]
             ],
@@ -1511,6 +1516,11 @@ class AdminSidebarWidget extends Widget
                     ]
                     
                 ]
+            ],
+             'result-summary' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/modules/study-center/result-summary']),
+                'name' => 'Result Summary'
             ],
             'tma-marking' => [
                 'icon' => 'fa fa-graduation-cap',

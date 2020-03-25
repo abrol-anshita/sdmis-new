@@ -130,6 +130,20 @@ class StudentResult extends BaseStudentResult
         ];
     }
     
+    public static function getTalentSubjectCodes()
+    {
+        return [
+            self::TALENT1_CODE, self::TALENT2_CODE
+        ];
+    }
+    
+    public static function getVirtueSubjectCodes()
+    {
+        return [
+            self::VIRTUE1_CODE, self::VIRTUE2_CODE, self::VIRTUE3_CODE
+        ];
+    }
+    
 //    public static function primaryKey()
 //    {
 //        return [

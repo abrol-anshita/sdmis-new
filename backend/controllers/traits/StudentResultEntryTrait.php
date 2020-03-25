@@ -77,4 +77,29 @@ trait StudentResultEntryTrait
         ]);
     }
 
+    public function actionResultSummary(){
+          try {
+            $model = new \common\models\search\StudentResultSearch;
+            $model->regional_code = $this->regionalCode;
+            $model->study_center_id = $this->studyCenterId;
+            $requestParams = \Yii::$app->request->queryParams;
+            $dataProvider = $model->search($requestParams); 
+            
+            return $this->render('result-summary' , [
+                        'searchModel' => $model,
+                        'dataProvider' => $dataProvider
+            ]);
+        }
+        catch (\Exception $ex) { 
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    
+    public function actionResultDetails($guid)
+    {
+        $model = $this->findByModel($guid);
+        return $this->render('result-details', [
+                    'model' => $model
+        ]);
+    }
 }
