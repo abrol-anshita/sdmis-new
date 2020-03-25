@@ -8,7 +8,7 @@ use common\models\Stream;
 $this->title = 'Short Fee';
 $this->registerJs('CommonStudentController.shortFee();');
 $accountHeadArr = AccountHead::getParentCodes();
-if (in_array($model->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])) {
+if (in_array($model->stream_code, [Stream::STREAM_5CODE])) {
     unset($accountHeadArr[AccountHead::TYPE_ON_DEMAND]);
 }elseif (in_array($model->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])) {
     unset($accountHeadArr[AccountHead::TYPE_REGISTRATION]);
