@@ -1423,6 +1423,43 @@ var CommonStudentController = (function ($) {
                     }
                 });
             });
+        },
+        shortFee : function(){
+            var accountHead = $('.account-head');
+            accountHead.on('change',function(){
+                $('.short-fee-type').addClass('hide');
+                $('.public-exam-month').addClass('hide');
+                $('.e-service').addClass('hide');
+                $('.result').addClass('hide');
+                var elem = $(this);
+                if(elem.val() == 13){
+                    $('.short-fee-type').removeClass('hide');
+                    $('.public-exam-month').removeClass('hide');
+                    $('#shortfee-e_service').val('').trigger('chosen:updated'); 
+                    $('#shortfee-result_account_sub_head').val('').trigger('chosen:updated');
+                } 
+                else if(elem.val() == 14){
+                    $('.result').removeClass('hide');
+                    $('#shortfee-public_exam_month').val('').trigger('chosen:updated'); 
+                    $('#shortfee-short_fee_type').val('').trigger('chosen:updated');
+                    $('#shortfee-e_service').val('').trigger('chosen:updated'); 
+                }
+                else if(elem.val() == 15){
+                    $('.short-fee-type').removeClass('hide');
+                    $('.e-service').removeClass('hide');
+                    $('#shortfee-public_exam_month').val('').trigger('chosen:updated');
+                    $('#shortfee-result_account_sub_head').val('').trigger('chosen:updated');
+                }
+                else{
+                    $('#shortfee-public_exam_month').val('').trigger('chosen:updated'); 
+                    $('#shortfee-short_fee_type').val('').trigger('chosen:updated');
+                    $('#shortfee-e_service').val('').trigger('chosen:updated'); 
+                    $('#shortfee-result_account_sub_head').val('').trigger('chosen:updated'); 
+                }
+            });
+            if(accountHead.val() != ""){
+                accountHead.trigger('change');       
+            } 
         }
     };
 }(jQuery));

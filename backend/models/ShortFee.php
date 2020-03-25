@@ -25,7 +25,12 @@ class ShortFee extends \yii\base\Model
     public $student_id;
     public $amount;
     public $stream_code;
+    public $account_head;
+    public $short_fee_type;
+    public $public_exam_month;
+    public $e_service;
     public $comment;
+    public $result_account_sub_head;
 
     /**
      * @return array the validation rules.
@@ -33,10 +38,28 @@ class ShortFee extends \yii\base\Model
     public function rules()
     {
         return [
-            [['student_id', 'amount'], 'required'],
-            [['student_id', 'stream_code'], 'integer'],
+            [['student_id', 'amount','account_head'], 'required'],
+            [['student_id', 'stream_code','account_head','short_fee_type','public_exam_month','e_service','result_account_sub_head'], 'integer'],
             [['amount'], 'number'],
-            [['comment'], 'string']
+            [['comment'], 'string'],
+            [['short_fee_type', 'public_exam_month'], 'required', 'when' => function ($model) {
+                return ($model->account_head == AccountHead::TYPE_PUBLIC_EXAMINATION) ? TRUE : FALSE;
+            }, 
+            'whenClient' => "function (attribute, value) {
+                return ($('#shortfee-account_head').val() == '13');
+            }"],   
+            [['result_account_sub_head'], 'required', 'when' => function ($model) {
+                return ($model->account_head == AccountHead::TYPE_RESULT) ? TRUE : FALSE;
+            }, 
+            'whenClient' => "function (attribute, value) {
+                return ($('#shortfee-account_head').val() == '14');
+            }"],   
+            [['short_fee_type', 'e_service'], 'required', 'when' => function ($model) {
+                return ($model->account_head == AccountHead::TYPE_E_SERVICES) ? TRUE : FALSE;
+            }, 
+            'whenClient' => "function (attribute, value) {
+                return ($('#shortfee-account_head').val() == '15');
+            }"],           
         ];
     }
 
@@ -63,16 +86,29 @@ class ShortFee extends \yii\base\Model
             $studentModel = \common\models\Student::findById($this->student_id, [
                 'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
-            $accountHeadArr = AccountHead::getShortFeeAccountHeadData($studentModel);
-            if (empty($accountHeadArr)) {
+            if (empty($this->account_head)) {
                 throw new \components\exceptions\AppException('Oops !! account head data is missing');
             }
-            $studentFeeModel->account_head = $accountHeadArr['accountHead'];
-            $studentFeeModel->account_sub_head = $accountHeadArr['accountSubHead'];
+            $params = [
+                'accountHead' => $this->account_head,
+                'shortFeeType' => $this->short_fee_type
+            ];
+            if ($this->account_head == AccountHead::TYPE_PUBLIC_EXAMINATION) {
+                $params['publicExamMonth'] = $this->public_exam_month;
+            }  
+            if ($this->account_head == AccountHead::TYPE_E_SERVICES) {
+                $params['eservice'] = $this->e_service;
+            } 
+            if ($this->account_head == AccountHead::TYPE_RESULT) {
+                $params['result_account_sub_head'] = $this->result_account_sub_head;
+            }  
+            $studentFeeModel->account_head= $this->account_head;
+            $accountSubHead = AccountHead::getShortFeeAccountHeadData($studentModel,$params);
+            $studentFeeModel->account_sub_head = $accountSubHead;
             $academicYearCode = \common\models\AcademicYear::getActiveAcademicYearCode($this->stream_code);
             $studentFeeModel->academic_year_code = $academicYearCode;
             if (!$studentFeeModel->save()) {
-                throw $ex;
+                print_r($studentFeeModel->getErrors());die;
             }
 
             if (!empty($this->comment)) {
@@ -83,8 +119,6 @@ class ShortFee extends \yii\base\Model
                 $notification->type = 'SHORT_FEE';
                 $notification->save();
             }
-
-            //print_r($studentFeeModel->errors); die;
 
             $transaction->commit();
             return true;
