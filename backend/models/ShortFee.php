@@ -38,10 +38,28 @@ class ShortFee extends \yii\base\Model
     public function rules()
     {
         return [
-            [['student_id', 'amount'], 'required'],
+            [['student_id', 'amount','account_head'], 'required'],
             [['student_id', 'stream_code','account_head','short_fee_type','public_exam_month','e_service','result_account_sub_head'], 'integer'],
             [['amount'], 'number'],
-            [['comment'], 'string']
+            [['comment'], 'string'],
+            [['short_fee_type', 'public_exam_month'], 'required', 'when' => function ($model) {
+                return ($model->account_head == AccountHead::TYPE_PUBLIC_EXAMINATION) ? TRUE : FALSE;
+            }, 
+            'whenClient' => "function (attribute, value) {
+                return ($('#shortfee-account_head').val() == '13');
+            }"],   
+            [['result_account_sub_head'], 'required', 'when' => function ($model) {
+                return ($model->account_head == AccountHead::TYPE_RESULT) ? TRUE : FALSE;
+            }, 
+            'whenClient' => "function (attribute, value) {
+                return ($('#shortfee-account_head').val() == '14');
+            }"],   
+            [['short_fee_type', 'e_service'], 'required', 'when' => function ($model) {
+                return ($model->account_head == AccountHead::TYPE_E_SERVICES) ? TRUE : FALSE;
+            }, 
+            'whenClient' => "function (attribute, value) {
+                return ($('#shortfee-account_head').val() == '15');
+            }"],           
         ];
     }
 
