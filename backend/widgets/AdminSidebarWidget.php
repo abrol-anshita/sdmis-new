@@ -168,6 +168,11 @@ class AdminSidebarWidget extends Widget
                    
                 ]
             ],
+              'result-summary' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/modules/maker/result-summary']),
+                'name' => 'Result Summary'
+            ],
             'public-exam-attendance' => [
                 'icon' => 'fa fa-list',
                 'url' => Url::toRoute(['/modules/regional/public-exam-center']),
@@ -228,6 +233,11 @@ class AdminSidebarWidget extends Widget
                     ],
                    
                 ]
+            ],
+              'result-summary' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/modules/maker/result-summary']),
+                'name' => 'Result Summary'
             ],
             'public-exam-attendance' => [
                 'icon' => 'fa fa-list',
