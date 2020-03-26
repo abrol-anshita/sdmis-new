@@ -71,7 +71,7 @@ $form = yii\bootstrap\ActiveForm::begin([
         </li>
        
       
-        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+       <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
             <li  data-index='6'>
                 <?=
                         $form->field($model, 'study_center_id', [
@@ -79,7 +79,27 @@ $form = yii\bootstrap\ActiveForm::begin([
                         ])
                         ->dropDownList(common\models\StudyCenter::getStudyCenterDropdown([
                                     'forceCache' => TRUE,
-                                    'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
+                                    'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY,
+                                    'studyCenterCategory' => \common\models\StudyCenter::CATEGORY_OBE
+                                ]), ['class' => 'chzn-select dropdownStudyCenter', 'prompt' => 'Select Study Center']
+                        )->label(FALSE);
+                ?>
+            </li>
+
+       
+        <?php endif; ?>
+            
+        <?php if ( \Yii::$app->user->hasRcExaminationRole() ): ?>
+            <li  data-index='6'>
+                <?=
+                        $form->field($model, 'study_center_id', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(common\models\StudyCenter::getStudyCenterDropdown([
+                                    'forceCache' => TRUE,
+                                    'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY,
+                                    'studyCenterCategory' => \common\models\StudyCenter::CATEGORY_OBE,
+                                    'regionalCenterCode' => $model->regional_code
                                 ]), ['class' => 'chzn-select dropdownStudyCenter', 'prompt' => 'Select Study Center']
                         )->label(FALSE);
                 ?>
