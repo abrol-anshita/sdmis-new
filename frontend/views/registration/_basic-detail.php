@@ -40,7 +40,6 @@ if($model->course_code == Course::SECONDARY){
         $initialDate = '31-01-'. ($model->academic_year - 14);
     }
 }
-
 ?>
 <?php
 $form = ActiveForm::begin([
