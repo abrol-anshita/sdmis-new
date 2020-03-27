@@ -30,16 +30,17 @@ if($model->is_special_category == Student::SPECIAL_CATEGORY_ITI){
     unset($yesNo[1]);
 }
 if($model->course_code == Course::SECONDARY){
-    $initialDate = date('Y-m-d', strtotime(Yii::$app->params['secondary.dob']));
+    $initialDate = '31-07-'. ($model->academic_year - 14); 
     if($model->stream_code == Stream::STREAM_1CODE && $model->block_code == Block::STREAM_1BLOCK_2_CODE){
-        $initialDate = date('Y-m-d', strtotime(Yii::$app->params['block2.secondary.dob']));
+        $initialDate = '31-01-'. ($model->academic_year - 13);
     }
 }else{
-    $initialDate = date('Y-m-d', strtotime(Yii::$app->params['sr.secondary.dob']));
+    $initialDate = '31-07-'. ($model->academic_year - 15);
     if($model->stream_code == Stream::STREAM_1CODE && $model->block_code == Block::STREAM_1BLOCK_2_CODE){
-        $initialDate = date('Y-m-d', strtotime(Yii::$app->params['block2.sr.secondary.dob']));
+        $initialDate = '31-01-'. ($model->academic_year - 14);
     }
 }
+
 ?>
 <?php
 $form = ActiveForm::begin([

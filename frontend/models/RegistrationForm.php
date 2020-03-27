@@ -860,7 +860,8 @@ class RegistrationForm extends \yii\base\Model
             'dob' => $this->date_of_birth,
             'streamCode' => $this->stream_code,
             'blockCode' => $this->block_code,
-            'courseCode' => $this->course_code
+            'courseCode' => $this->course_code,
+            'academicYearCode' => $this->academic_year
         ]);
 
         if(Yii::$app->student->isGuest){
