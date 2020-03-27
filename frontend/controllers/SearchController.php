@@ -158,7 +158,7 @@ class SearchController extends AppController
             'appModule' => \common\models\StudentFee::MODULE_EXAM_FEE
         ];
         $cscObj = new \components\cscwallet\CscWallet($dataParams);
-        $result = $cscObj->get_status('ae95c7eefd8af016df6a');
+        $result = $cscObj->get_status('3d6892977e2cd561e9a6');
         pr($result);
     }
     
