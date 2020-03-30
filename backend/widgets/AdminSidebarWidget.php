@@ -774,6 +774,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/student/result-summary']),
                         'name' => 'OBE Result Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['address-export/index']),
+                        'name' => 'Address Export',
                     ]
                 ]
             ],
