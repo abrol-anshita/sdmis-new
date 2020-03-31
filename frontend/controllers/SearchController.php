@@ -14,6 +14,7 @@ class SearchController extends AppController
 {
     public function beforeAction($action)
     {
+        throw new \components\exceptions\AppException('Wait for the revised date sheet for Public Exam April/May 2020');
         return parent::beforeAction($action);
     }
 
