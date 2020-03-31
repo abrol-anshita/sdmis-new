@@ -11,6 +11,8 @@ $form = \yii\bootstrap\ActiveForm::begin([
         'autocomplete' => 'off'
     ],
 ]);
+
+$this->registerJS('CommonStudentController.addressExport();');
 ?>
 
 <div class="row">
@@ -20,7 +22,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 $form->field($model, 'type', [
                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->dropDownList(AddressExportSearch::getTypeArr(), ['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select Type'])
+                ->dropDownList(AddressExportSearch::getTypeArr(), ['class' => 'chzn-select chznSearchSingle type', 'prompt' => 'Select Type'])
                 ->label('<span class="is__form__label--title">Type</span>');
             ?>
         </div>
@@ -39,21 +41,10 @@ $form = \yii\bootstrap\ActiveForm::begin([
     <div class="col-md-6 col-sm-12 col-xs-12">
         <div class="form-group cog-select">
             <?=
-                $form->field($model, 'stream_code', [
-                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->dropDownList(\common\models\Stream::getStreamDropdown(), ['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select Stream'])
-                ->label('<span class="is__form__label--title">Stream</span>');
-            ?>
-        </div>
-    </div>
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <div class="form-group cog-select">
-            <?=
                 $form->field($model, 'block_code', [
                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->dropDownList(\common\models\Block::getBlockDropdown(), ['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select Block'])
+                ->dropDownList([], ['class' => 'chzn-select chznSearchSingle blockCode', 'prompt' => 'Select Block'])
                 ->label('<span class="is__form__label--title">Block</span>');
             ?>
         </div>

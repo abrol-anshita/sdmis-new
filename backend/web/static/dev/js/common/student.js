@@ -1423,7 +1423,38 @@ var CommonStudentController = (function ($) {
                     }
                 });
             });
+        },
+        addressExport : function(){
+            var type = $('.type');
+            type.on('change',function(){
+                var elem = $(this);
+                $.ajax({
+                type: 'POST',
+                url: baseHttpPath + '/address-export/get-block-code-arr',
+                dataType: 'json',
+                data: {type: elem.val()},
+                success: function (data, textStatus, jqXHR) {
+                    if (data.success == "1") {
+                        $('.blockCode').html(data.template);
+                        $('.blockCode').trigger("chosen:updated");
+                    }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                },
+                beforeSend: function (jqXHR, settings) {
+                    $().showScreenLoader();
+                },
+                complete: function (jqXHR, textStatus) {
+                    $().hideScreenLoader();
+                }
+            });
+        });
+            if(type.val() != ""){
+                type.trigger('change');       
+            } 
         }
+        
     };
 }(jQuery));
 

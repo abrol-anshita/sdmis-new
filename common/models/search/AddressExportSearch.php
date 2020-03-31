@@ -6,6 +6,7 @@ use yii\base\Model;
 use yii\data\ActiveDataProvider;
 use common\models\Student;
 use common\models\Stream;
+use common\models\Block;
 
 class AddressExportSearch extends Student
 {
@@ -26,7 +27,7 @@ class AddressExportSearch extends Student
     {
         return [
             [['type','academic_year_code'],'required'],
-            [['block_code'],'integer'],
+            [['block_code'],'integer'],   
         ];
     }    
     /**
@@ -59,14 +60,27 @@ class AddressExportSearch extends Student
         ]);
         
         if($this->type == self::TYPE_REGISTRATION){
-            $query->andFilterWhere(['IN', 'stream_code',[Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE]]); 
+            $query->andWhere(['IN', 'student.stream_code',[Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE]]); 
+            $query->andWhere(['student.block_code' => $this->block_code]);
+        }
+        
+        if($this->type == self::TYPE_PUBLIC_EXAM){
+            $query->innerJoin('student_exam_subject','student.id = student_exam_subject.student_id');
+            $query->andWhere(['IN', 'student.stream_code',[Stream::STREAM_1CODE, Stream::STREAM_2CODE]]);
+            $query->andWhere(['student_exam_subject.block_code' => $this->block_code]); 
+        }
+        
+        if($this->type == self::TYPE_ON_DEMAND){
+            $blockCode = ($this->block_code == Block::STREAM_3BLOCK_1_CODE) ? [Block::STREAM_3BLOCK_1_CODE,Block::STREAM_4BLOCK_1_CODE] : [Block::STREAM_3BLOCK_2_CODE,Block::STREAM_4BLOCK_2_CODE];
+            $query->andWhere(['IN', 'student.stream_code',[Stream::STREAM_3CODE, Stream::STREAM_4CODE]]); 
+            $query->andWhere(['IN','student.block_code',$blockCode]); 
+            
         }
         
         $query->andFilterWhere([
-            'academic_year_code' => $this->academic_year_code,
-            'block_code' => $this->block_code
+            'student.academic_year_code' => $this->academic_year_code,
         ]);
-        
+
         if (isset($isArray)&& !empty($isArray)) {
             return $query->asArray()->all();
         }

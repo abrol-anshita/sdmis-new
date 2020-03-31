@@ -175,5 +175,13 @@ class StudentExamSubject extends BaseStudentExamSubject
         }
         return false;
     }
+    
+    public static function getExamMonthArr()
+    {
+        return[
+          self::APRIL_EXAM => 'April',
+          self::OCTOBER_EXAM => 'October'
+        ];
+    }
 
 }
