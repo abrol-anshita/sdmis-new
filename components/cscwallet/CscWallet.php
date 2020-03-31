@@ -188,7 +188,7 @@ class CscWallet extends Component
             'merchant_txn' => $tid,
             'csc_txn' => 'N'
         ];
-        $message_cipher = $this->statusEncrypt("merchant_id={$data['merchant_id']}|merchant_txn={$data['merchant_txn']}|csc_txn={$data['csc_txn']}|", $this->publicKey);
+        $message_cipher = $this->cscObj->encrypt_message_for_wallet("merchant_id={$data['merchant_id']}|merchant_txn={$data['merchant_txn']}|csc_txn={$data['csc_txn']}|", FALSE);
         $json_data_array = array(
             'merchant_id' => $this->merchantKey,
             'request_data' => $message_cipher
@@ -212,8 +212,7 @@ class CscWallet extends Component
         $server_output = curl_exec($ch);
         $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         if ($server_output) {
-            $xml_response = $this->statusDecrypt($server_output, $this->publicKey);
-            pr($xml_response);
+            $xml_response = $this->_parse_api_resp_to_array($server_output);
             $xml_response = (array) $xml_response;
             echo '<pre>';
             print_r($xml_response);die;
