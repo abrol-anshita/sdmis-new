@@ -1,5 +1,6 @@
 <?php
 use yii\helpers\Url;
+use common\models\search\AddressExportSearch;
 
 $form = \yii\bootstrap\ActiveForm::begin([
     'id' => 'AddressExportForm',
@@ -16,40 +17,44 @@ $form = \yii\bootstrap\ActiveForm::begin([
     <div class="col-md-6 col-sm-12 col-xs-12">
         <div class="form-group cog-select">          
             <?=
-            yii\bootstrap\Html::dropDownList('type', NULL, ['0' => 'By Registeration'], [
-                'prompt' => 'Select Type',
-                'class' => 'chzn-select',
-            ]);
+                $form->field($model, 'type', [
+                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                ->dropDownList(AddressExportSearch::getTypeArr(), ['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select Type'])
+                ->label('<span class="is__form__label--title">Type</span>');
             ?>
         </div>
     </div>
     <div class="col-md-6 col-sm-12 col-xs-12">
         <div class="form-group cog-select">
             <?=
-            yii\bootstrap\Html::dropDownList('academic_year_code', NULL, \common\models\AcademicYear::getAcademicYearDropdown(), [
-                'prompt' => 'Select Academic Year',
-                'class' => 'chzn-select',
-            ]);
+                $form->field($model, 'academic_year_code', [
+                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                ->dropDownList(\common\models\AcademicYear::getAcademicYearDropdown(), ['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select Academic Year'])
+                ->label('<span class="is__form__label--title">Academic Year</span>');
             ?>
         </div>
     </div>
     <div class="col-md-6 col-sm-12 col-xs-12">
         <div class="form-group cog-select">
             <?=
-            yii\bootstrap\Html::dropDownList('stream_code', NULL, \common\models\Stream::getStreamDropdown(), [
-                'prompt' => 'Select Stream',
-                'class' => 'chzn-select',
-            ]);
+                $form->field($model, 'stream_code', [
+                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                ->dropDownList(\common\models\Stream::getStreamDropdown(), ['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select Stream'])
+                ->label('<span class="is__form__label--title">Stream</span>');
             ?>
         </div>
     </div>
     <div class="col-md-6 col-sm-12 col-xs-12">
         <div class="form-group cog-select">
             <?=
-            yii\bootstrap\Html::dropDownList('block_code', NULL, \common\models\Block::getBlockDropdown(), [
-                'prompt' => 'Select Block',
-                'class' => 'chzn-select',
-            ]);
+                $form->field($model, 'block_code', [
+                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                ->dropDownList(\common\models\Block::getBlockDropdown(), ['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select Block'])
+                ->label('<span class="is__form__label--title">Block</span>');
             ?>
         </div>
     </div>
