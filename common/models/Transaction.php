@@ -464,7 +464,9 @@ class Transaction extends BaseTransaction
                 'orderBy' => [
                     'id' => SORT_DESC
                 ],
-                //'greaterCreatedOn' => strtotime('-2 months'), //(time() - 1800),
+                'greaterCreatedOn' => strtotime('-2 months'),
+                'lessCreatedOn' => strtotime('-4 hours'),
+                
                 'resultCount' => caching\ModelCache::RETURN_ALL,
 
             ];

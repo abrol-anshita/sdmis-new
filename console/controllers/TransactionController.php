@@ -15,7 +15,9 @@ class TransactionController extends \yii\console\Controller
 {
     public function actionIndex()
     {
-        Transaction::processAfterTransaction(1428948, 3296860);
+//        Transaction::processAfterTransaction(1428948, 3296860);
+        $model = new Transaction();
+        $model->createSchedulerJob('UBI');
     }
 
     public function actionProcessRefund()
