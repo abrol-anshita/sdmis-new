@@ -163,7 +163,8 @@ class Block extends BaseBlock
         $blocks = self::findByParams($params);
         $block = [];
         foreach ($blocks as $list) {
-            if ($list['stream_code'] == \common\models\Stream::STREAM_1CODE) {
+            if ($list['stream_code'] == \common\models\Stream::STREAM_1CODE 
+                    || (!empty($args['streamName']) && $args['streamName'] == true)) {
                 $block[$list['code']] = $list['stream'] ." - ". $list['block'];
             }
             else {

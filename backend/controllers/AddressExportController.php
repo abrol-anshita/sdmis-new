@@ -80,7 +80,8 @@ class AddressExportController extends AdminController
         }
         $params = [];
         if ($type == AddressExportSearch::TYPE_REGISTRATION) {
-            $params['inStreamCode'] = [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE];
+            $params['inStreamCode'] = [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_3CODE, Stream::STREAM_4CODE, Stream::STREAM_5CODE];
+            $params['streamName'] = true;
         }
         $defaultArr = Block::getBlockStreamDropdown($params);
         if ($type == AddressExportSearch::TYPE_ON_DEMAND) {
