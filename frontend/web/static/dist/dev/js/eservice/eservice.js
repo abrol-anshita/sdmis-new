@@ -43,6 +43,7 @@ var EserviceController = (function ($) {
                     $('#changestudycenter-study_center_district').trigger('chosen:updated');
                     return false;
                 }
+                var showStudyCenter = true;
                 $.ajax({
                     url: staticPath + '/registration/get-state',
                     method: 'post',
@@ -56,7 +57,6 @@ var EserviceController = (function ($) {
             $('#changestudycenter-study_center_country').trigger('change');
             $('#changestudycenter-study_center_state').on('change', function () {
                 var state = $(this).val();
-                alert(state);
                 if (!state) {
                     $('#changestudycenter-study_center_district').html('');
                     $('#changestudycenter-study_center_district').trigger('chosen:updated');

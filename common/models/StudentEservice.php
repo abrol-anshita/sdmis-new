@@ -1094,7 +1094,7 @@ class StudentEservice extends BaseStudentEservice
     }
     
     
-    private function _studyCenterAdditionalValidation($studentCategory, $studyCenterType, $studyCenterCategory){
+    private static function _studyCenterAdditionalValidation($studentCategory, $studyCenterType, $studyCenterCategory){
          // Jail to Jail Only
         if($studentCategory == Student::SPECIAL_CATEGORY_JAIL && $studyCenterType == StudyCenter::TYPE_IS_JAIL){
             return TRUE;

@@ -969,8 +969,9 @@ class EserviceController extends AppController
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
             $postParams = Yii::$app->request->post();
             $model->load(Yii::$app->request->post());
-            
+            $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
             if ($model->validate()) {
+                    $media_id = $model->uploadFile();
                     if(!isset($postParams['study_center_id'])){
                         throw new \components\exceptions\AppException('Need to choose one study center', 403);
                     }
@@ -993,6 +994,7 @@ class EserviceController extends AppController
                     $temp = array();
                     $temp['eservice_id'] = $eserviceId;
                     $temp['student_id'] = Yii::$app->student->identity->id;
+                    $temp['media_id'] = $media_id;
                     $temp['previous_details'] = (string)Yii::$app->student->identity->study_center_id;
                     $temp['updated_details'] = $postParams['study_center_id'];
                     $studentEservices[] = $temp;
