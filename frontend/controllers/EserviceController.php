@@ -952,7 +952,7 @@ class EserviceController extends AppController
         $streamCode = Yii::$app->student->identity->stream_code;
         $mobile_no = Yii::$app->student->identity->mobile_no;
          
-        if(!in_array($streamCode, array( \common\models\Stream::STREAM_1CODE,  \common\models\Stream::STREAM_2CODE))){
+        if(!in_array($streamCode, array( \common\models\Stream::STREAM_1CODE,  \common\models\Stream::STREAM_2CODE, \common\models\Stream::STREAM_5CODE))){
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         

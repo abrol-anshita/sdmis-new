@@ -469,11 +469,11 @@ EserviceController.CreateUpdate = (function ($) {
         });
 
         $('#ShowModal').on('click', '#ModalSubmit', function () {
-            var emailOtp = $('#emailOtp').val().trim();
+            var emailOtp = $('#emailOtp').val();
             var emailOtpId = $('#ShowModal').data('email');
             var mobileOtp = $('#mobileOtp').val().trim();
             var mobileOtpId = $('#ShowModal').data('mobile');
-            if (!mobileOtp || !emailOtp) {
+            if (!mobileOtp) {
                 return false;
             }
             $.ajax({
