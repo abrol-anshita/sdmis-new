@@ -11,20 +11,23 @@ use common\models\Stream;
 
 class AddressExportController extends AdminController
 {
+
     public function actionIndex()
     {
         $searchModel = new AddressExportSearch;
         return $this->render('address-export', [
-            'model' => $searchModel,
+                    'model' => $searchModel,
         ]);
     }
 
     public function actionExport()
     {
-       $searchModel = new AddressExportSearch;
-        try {          
-            $records = $searchModel->search(\Yii::$app->request->queryParams,TRUE);
-            if(empty($records)){
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
+        $searchModel = new AddressExportSearch;
+        try {
+            $records = $searchModel->search(\Yii::$app->request->queryParams, TRUE);
+            if (empty($records)) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'No students to export address'));
             }
             $filename = "Address_Details" . time() . '.csv';
@@ -46,28 +49,28 @@ class AddressExportController extends AdminController
                     $output .= '"' . $data['reference_no'] . '",';
                     $output .= '"' . $data['enrollment_no'] . '",';
                     $output .= '"' . $data['name'] . '",';
-                    
-                    $addressData = StudentAddress::getStudentAddress($data['id']); 
-                    if(!empty($addressData)){
+
+                    $addressData = StudentAddress::getStudentAddress($data['id']);
+                    if (!empty($addressData)) {
                         $address = (isset($addressData['permanentAddress']) && !empty($addressData['permanentAddress'])) ? $addressData['permanentAddress'] : $addressData['correspondanceAddress'];
                         $district = \common\models\location\District::getName($address['district_code']);
                         $state = \common\models\location\State::getName($address['state_code']);
-                        $studentAddress = $address['house_number'].' '.$address['street'].' '.$address['village'].', '.$district.', '.$state.', '.$address['pincode'];
+                        $studentAddress = $address['house_number'] . ' ' . $address['street'] . ' ' . $address['village'] . ', ' . $district . ', ' . $state . ', ' . $address['pincode'];
                         $output .= '"' . $studentAddress . '",';
                     }
                     $output .= "\r\n";
                 }
             }
             header('Content0-type: text/csv');
-            header('Content-Disposition: attachment; filename='.$filename);
+            header('Content-Disposition: attachment; filename=' . $filename);
             echo $output;
             Yii::$app->end();
         }
-        catch (\Exception $ex) { 
-           throw new \components\exceptions\AppException($ex->getMessage());
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
-    
+
     public function actionGetBlockCodeArr()
     {
         $type = Yii::$app->request->post('type');
@@ -76,18 +79,19 @@ class AddressExportController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
         $params = [];
-        if($type == AddressExportSearch::TYPE_REGISTRATION){
+        if ($type == AddressExportSearch::TYPE_REGISTRATION) {
             $params['inStreamCode'] = [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE];
         }
         $defaultArr = Block::getBlockStreamDropdown($params);
-        if($type == AddressExportSearch::TYPE_ON_DEMAND){
-            $defaultArr = [Block::STREAM_3BLOCK_1_CODE => 'Block 1',Block::STREAM_3BLOCK_2_CODE => 'Block 2'];
+        if ($type == AddressExportSearch::TYPE_ON_DEMAND) {
+            $defaultArr = [Block::STREAM_3BLOCK_1_CODE => 'Block 1', Block::STREAM_3BLOCK_2_CODE => 'Block 2'];
         }
-        if($type == AddressExportSearch::TYPE_PUBLIC_EXAM){
+        if ($type == AddressExportSearch::TYPE_PUBLIC_EXAM) {
             $defaultArr = StudentExamSubject::getExamMonthArr();
         }
         $template = $this->renderPartial('/common/api/_dropdown.php', ['dropdownArr' => $defaultArr, 'prompt' => 'Select Block']);
-        
-        return \components\Helper::outputJsonResponse(['success' => 1,'template' => $template]);
+
+        return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
     }
+
 }

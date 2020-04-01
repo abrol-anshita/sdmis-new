@@ -88,7 +88,7 @@ class AddressExportSearch extends Student
         return $dataProvider;
     }
     
-    public function getTypeArr()
+    public static function getTypeArr()
     {
         return [
             self::TYPE_REGISTRATION => 'Registration',
