@@ -34,7 +34,7 @@ class DobCorrectionForm extends Model
             [['correction_type', 'previous_details', 'new_details', 'start_date', 'end_date', 'mobile_verified'], 'required'],
             [['supporting_document'],
                 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
-            ['new_details', 'validateCorrection'],
+            ['new_details', 'validateCorrection'], 
         ];
     }
 
