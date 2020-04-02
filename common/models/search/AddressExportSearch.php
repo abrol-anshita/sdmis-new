@@ -48,7 +48,7 @@ class AddressExportSearch extends Student
      */
     public function search($params, $isArray = false)
     {
-        $query = Student::find()
+        $query = Student::find()->joinWith('studentAddresses')
                 ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
         $this->load($params);
         
