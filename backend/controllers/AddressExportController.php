@@ -49,14 +49,24 @@ class AddressExportController extends AdminController
                     $output .= '"' . $data['reference_no'] . '",';
                     $output .= '"' . $data['enrollment_no'] . '",';
                     $output .= '"' . $data['name'] . '",';
-
-                    $addressData = StudentAddress::getStudentAddress($data['id']);
-                    if (!empty($addressData)) {
-                        $address = (isset($addressData['permanentAddress']) && !empty($addressData['permanentAddress'])) ? $addressData['permanentAddress'] : $addressData['correspondanceAddress'];
-                        $district = \common\models\location\District::getName($address['district_code']);
-                        $state = \common\models\location\State::getName($address['state_code']);
-                        $studentAddress = $address['house_number'] . ' ' . $address['street'] . ' ' . $address['village'] . ', ' . $district . ', ' . $state . ', ' . $address['pincode'];
-                        $output .= '"' . $studentAddress . '",';
+                    
+                    if(isset($data['studentAddresses']) && !empty($data['studentAddresses'])){
+                        $data['permanent_address'] = $data['correspondance_address'] = [];
+                        foreach ($data['studentAddresses'] as $address){
+                            if($address['address_type'] == 0){
+                                $data['permanent_address'] = $address;
+                            }
+                            else{
+                                 $data['correspondance_address'] = $address;
+                            }
+                        }
+                        $addressData = ($data['same_as_permanent_address'] == 1) ? $data['permanent_address'] : $data['correspondance_address'];
+                        if (!empty($addressData)) {
+                            $district = \common\models\location\District::getName($addressData['district_code']);
+                            $state = \common\models\location\State::getName($addressData['state_code']);
+                            $studentAddress = $addressData['house_number'] . ' ' . $addressData['street'] . ' ' . $addressData['village'] . ', ' . $district . ', ' . $state . ', ' . $addressData['pincode'];
+                            $output .= '"' . $studentAddress . '",';
+                        }
                     }
                     $output .= "\r\n";
                 }
