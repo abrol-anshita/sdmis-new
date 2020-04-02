@@ -914,8 +914,8 @@ class HomeController extends AppController
 
     public function actionViewTmaFee($guid, $feeId)
     {
-        $currentDateTime = date('Y-m-d H:i:s');
-        $endDateTime = date('Y-m-d 24:00:00', strtotime(Student::TMA_END_DATE));
+//        $currentDateTime = date('Y-m-d H:i:s');
+//        $endDateTime = date('Y-m-d 24:00:00', strtotime(Student::TMA_END_DATE));
 //        if ($endDateTime < $currentDateTime) {
 //            throw new \components\exceptions\AppException('TMA Fee has been closed !!');
 //        }
@@ -959,8 +959,8 @@ class HomeController extends AppController
 
     public function actionPayTmaFee($guid)
     {
-        $currentDateTime = date('Y-m-d H:i:s');
-        $endDateTime = date('Y-m-d 24:00:00', strtotime(Student::TMA_END_DATE));
+//        $currentDateTime = date('Y-m-d H:i:s');
+//        $endDateTime = date('Y-m-d 24:00:00', strtotime(Student::TMA_END_DATE));
 //        if ($endDateTime < $currentDateTime) {
 //            throw new \components\exceptions\AppException('TMA Fee has been closed !!');
 //        }
@@ -978,10 +978,6 @@ class HomeController extends AppController
         if (!Student::isTmaEligible($studentId)) {
             throw new \components\exceptions\AppException("You are not allowed to pay TMA fee.");
         }
-        $result = StudentRecheckSubject::getResult($studentModel->enrollment_no, false, false);
-        if (empty($result['data'])) {
-            throw new \components\exceptions\AppException("No public exam result found with enrollment no {$studentModel->enrollment_no}!!");
-        }
 
         $tmaFeeStatusPaid = StudentFee::checkStudentFeeStatus([
                     'studentId' => $studentId,
@@ -995,6 +991,16 @@ class HomeController extends AppController
             ]);
             $tmaSubjects = \yii\helpers\ArrayHelper::getColumn($tmaSubjects, 'subject_code');
         }
+        
+        $studentSubjects = \common\models\StudentSubject::findByStudentId($studentId, [
+                    'selectCols' => [
+                        'student_subject.*',
+                        'subject.name'
+                    ],
+                    'joinWithSubject' => 'innerJoin',
+                    'isTma' => StudentSubject::IS_TMA_NO,
+                    'resultCount' => ModelCache::RETURN_ALL
+        ]);
 
         if (Yii::$app->request->isPost) {
             $postData = Yii::$app->request->post();
@@ -1016,7 +1022,7 @@ class HomeController extends AppController
         return $this->render('tma/_tma_fee_form', [
                     'tmaSubjects' => $tmaSubjects,
                     'studentModel' => $studentModel,
-                    'result' => $result['data']
+                    'studentSubjects' => $studentSubjects
         ]);
     }
     

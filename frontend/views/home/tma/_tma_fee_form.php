@@ -52,7 +52,7 @@ $form = ActiveForm::begin([
                                                             <td>
                                                                 <?php
                                                                 foreach ($tmaSubjects as $subject) {
-                                                                    echo common\models\Subject::getName($subject)."-".$subject . "<br/> ";
+                                                                    echo common\models\Subject::getName($subject) . "-" . $subject . "<br/> ";
                                                                 }
                                                                 ?>
                                                             </td>
@@ -88,185 +88,33 @@ $form = ActiveForm::begin([
                                                                                         <tr>
                                                                                             <th>Subject Code</th>
                                                                                             <th>Subject Name</th>
-                                                                                            <th>Theory</th>
-                                                                                            <th>Practical</th>
+                                                                                            <th>TMA Marks</th>
                                                                                             <th>TMA</th>
-                                                                                            <th>Total</th>
-                                                                                            <th>Result</th>
-                                                                                            <th>TMA</th>
-                                                                                            
+
                                                                                         </tr>
                                                                                     </thead>
                                                                                     <tbody>
-                                                                                        <?php if ($result['OLSUB1'] > 0 && !in_array($result['OLSUB1'], $tmaSubjects)): ?>
-                                                                                            <tr>
-                                                                                                <td><?= Html::encode($result['OLSUB1']) ?></td>
-                                                                                                <td><?= Html::encode($result['SUBNAME1']) ?></td>
-                                                                                                <td align="right" style="text-align: right;"><?= Html::encode($result['TH1']) ?></td>
-                                                                                                <td align="right" style="text-align: right;"><?= Html::encode($result['PR1']) ?></td>
-                                                                                                <td align="right" style="text-align: right;"><?= Html::encode($result['TMA1']) ?></td>
-                                                                                                <td align="right" style="text-align: right;"><?= Html::encode($result['OLTOT1']) ?></td>
-                                                                                                <td><?= Html::encode($result['OLRES1']) ?></td>
-                                                                                                <td>
-                                                                                                    <?php $tma1 = trim($result['TMA1']); ?>
-                                                                                                    <?php if(!empty($result['TH1']) && (empty($tma1) || $tma1 == 'AB')): ?>
-                                                                                                        <div class="form-group section__inline">
-                                                                                                            <div class="checkbox pull-left">
-                                                                                                                <label>
-                                                                                                                    <input class="checkbox__subject" name="TmaFeeForm[subject][]" id="<?= 'checkBoxSubject-' . $result['OLSUB1']; ?>" value="<?= $result['OLSUB1']; ?>" type="checkbox" <?= in_array($result['OLSUB1'], $tmaSubjects) ? 'checked' : '' ?>>
-                                                                                                                    <span for="subject"></span>
-                                                                                                                </label>
-                                                                                                            </div>  
-                                                                                                        </div>
-                                                                                                    <?php endif;?>
-                                                                                                </td>
-                                                                                            </tr>
-                                                                                        <?php endif; ?>
-                                                                                        <?php if ($result['OLSUB2'] > 0 && !in_array($result['OLSUB2'], $tmaSubjects)): ?>
-                                                                                            <tr>
-                                                                                                <td><?= Html::encode($result['OLSUB2']) ?></td>
-                                                                                                <td><?= Html::encode($result['SUBNAME2']) ?></td>
-                                                                                                <td align="right" style="text-align: right;"><?= Html::encode($result['TH2']) ?></td>
-                                                                                                <td align="right" style="text-align: right;"><?= Html::encode($result['PR2']) ?></td>
-                                                                                                <td align="right" style="text-align: right;"><?= Html::encode($result['TMA2']) ?></td>
-                                                                                                <td align="right" style="text-align: right;"><?= Html::encode($result['OLTOT2']) ?></td>
-                                                                                                <td><?= Html::encode($result['OLRES2']) ?></td>
-                                                                                                <td>
-                                                                                                    <?php $tma2 = trim($result['TMA2']); ?>
-                                                                                                    <?php if(!empty($result['TH2']) && (empty($tma2) || $tma2 == 'AB')): ?>
-                                                                                                        <div class="form-group section__inline">
-                                                                                                            <div class="checkbox pull-left">
-                                                                                                                <label>
-                                                                                                                    <input class="checkbox__subject" name="TmaFeeForm[subject][]" id="<?= 'checkBoxSubject-' . $result['OLSUB2']; ?>" value="<?= $result['OLSUB2']; ?>" type="checkbox" <?= in_array($result['OLSUB2'], $tmaSubjects) ? 'checked' : '' ?>>
-                                                                                                                    <span for="subject"></span>
-                                                                                                                </label>
-                                                                                                            </div>  
-                                                                                                        </div>
-                                                                                                    <?php endif;?>
-                                                                                                </td>
-                                                                                            </tr>
-                                                                                        <?php endif; ?>
-                                                                                        <?php if ($result['OLSUB3'] > 0 && !in_array($result['OLSUB3'], $tmaSubjects)): ?>
-                                                                                            <tr>
-                                                                                                <td><?= Html::encode($result['OLSUB3']) ?></td>
-                                                                                                <td><?= Html::encode($result['SUBNAME3']) ?></td>
-                                                                                                <td align="right" style="text-align: right;"><?= Html::encode($result['TH3']) ?></td>
-                                                                                                <td align="right" style="text-align: right;"><?= Html::encode($result['PR3']) ?></td>
-                                                                                                <td align="right" style="text-align: right;"><?= Html::encode($result['TMA3']) ?></td>
-                                                                                                <td align="right" style="text-align: right;"><?= Html::encode($result['OLTOT3']) ?></td>
-                                                                                                <td><?= Html::encode($result['OLRES3']) ?></td>
-                                                                                                <td>
-                                                                                                    <?php $tma3 = trim($result['TMA3']); ?>
-                                                                                                    <?php if(!empty($result['TH3']) && (empty($tma3) || $tma3 == 'AB')): ?>
-                                                                                                        <div class="form-group section__inline">
-                                                                                                            <div class="checkbox pull-left">
-                                                                                                                <label>
-                                                                                                                    <input class="checkbox__subject" name="TmaFeeForm[subject][]" id="<?= 'checkBoxSubject-' . $result['OLSUB3']; ?>" value="<?= $result['OLSUB3']; ?>" type="checkbox" <?= in_array($result['OLSUB3'], $tmaSubjects) ? 'checked' : '' ?>>
-                                                                                                                    <span for="subject"></span>
-                                                                                                                </label>
-                                                                                                            </div>  
-                                                                                                        </div>
-                                                                                                    <?php endif;?>
-                                                                                                </td>
-                                                                                            </tr>
-                                                                                        <?php endif; ?>
-                                                                                        <?php if ($result['OLSUB4'] > 0 && !in_array($result['OLSUB4'], $tmaSubjects)): ?>
-                                                                                            <tr>
-                                                                                                <td><?= Html::encode($result['OLSUB4']) ?></td>
-                                                                                                <td><?= Html::encode($result['SUBNAME4']) ?></td>
-                                                                                                <td align="right" style="text-align: right;"><?= Html::encode($result['TH4']) ?></td>
-                                                                                                <td align="right" style="text-align: right;"><?= Html::encode($result['PR4']) ?></td>
-                                                                                                <td align="right" style="text-align: right;"><?= Html::encode($result['TMA4']) ?></td>
-                                                                                                <td align="right" style="text-align: right;"><?= Html::encode($result['OLTOT4']) ?></td>
-                                                                                                <td><?= Html::encode($result['OLRES4']) ?></td>
-                                                                                                <td>
-                                                                                                    <?php $tma4 = trim($result['TMA4']); ?>
-                                                                                                    <?php if(!empty($result['TH4']) && (empty($tma4) || $tma4 == 'AB')): ?>
-                                                                                                        <div class="form-group section__inline">
-                                                                                                            <div class="checkbox pull-left">
-                                                                                                                <label>
-                                                                                                                    <input class="checkbox__subject" name="TmaFeeForm[subject][]" id="<?= 'checkBoxSubject-' . $result['OLSUB4']; ?>" value="<?= $result['OLSUB4']; ?>" type="checkbox" <?= in_array($result['OLSUB4'], $tmaSubjects) ? 'checked' : '' ?>>
-                                                                                                                    <span for="subject"></span>
-                                                                                                                </label>
-                                                                                                            </div>  
-                                                                                                        </div>
-                                                                                                    <?php endif;?>
-                                                                                                </td>
-                                                                                            </tr>
-                                                                                        <?php endif; ?>
-                                                                                        <?php if ($result['OLSUB5'] > 0 && !in_array($result['OLSUB5'], $tmaSubjects)): ?>
-                                                                                            <tr>
-                                                                                                <td><?= Html::encode($result['OLSUB5']) ?></td>
-                                                                                                <td><?= Html::encode($result['SUBNAME5']) ?></td>
-                                                                                                <td align="right" style="text-align: right;"><?= Html::encode($result['TH5']) ?></td>
-                                                                                                <td align="right" style="text-align: right;"><?= Html::encode($result['PR5']) ?></td>
-                                                                                                <td align="right" style="text-align: right;"><?= Html::encode($result['TMA5']) ?></td>
-                                                                                                <td align="right" style="text-align: right;"><?= Html::encode($result['OLTOT5']) ?></td>
-                                                                                                <td><?= Html::encode($result['OLRES5']) ?></td>
-                                                                                                <td>
-                                                                                                    <?php $tma5 = trim($result['TMA5']); ?>
-                                                                                                    <?php if(!empty($result['TH5']) && (empty($tma5) || $tma5 == 'AB')): ?>
-                                                                                                        <div class="form-group section__inline">
-                                                                                                            <div class="checkbox pull-left">
-                                                                                                                <label>
-                                                                                                                    <input class="checkbox__subject" name="TmaFeeForm[subject][]" id="<?= 'checkBoxSubject-' . $result['OLSUB5']; ?>" value="<?= $result['OLSUB5']; ?>" type="checkbox" <?= in_array($result['OLSUB5'], $tmaSubjects) ? 'checked' : '' ?>>
-                                                                                                                    <span for="subject"></span>
-                                                                                                                </label>
-                                                                                                            </div>  
-                                                                                                        </div>
-                                                                                                    <?php endif;?>
-                                                                                                </td>
-                                                                                            </tr>
-                                                                                        <?php endif; ?>
-                                                                                        <?php if ($result['OLSUB6'] > 0 && !in_array($result['OLSUB6'], $tmaSubjects)): ?>
-                                                                                            <tr>
-                                                                                                <td><?= Html::encode($result['OLSUB6']) ?></td>
-                                                                                                <td><?= Html::encode($result['SUBNAME6']) ?></td>
-                                                                                                <td align="right" style="text-align: right;"><?= Html::encode($result['TH6']) ?></td>
-                                                                                                <td align="right" style="text-align: right;"><?= Html::encode($result['PR6']) ?></td>
-                                                                                                <td align="right" style="text-align: right;"><?= Html::encode($result['TMA6']) ?></td>
-                                                                                                <td align="right" style="text-align: right;"><?= Html::encode($result['OLTOT6']) ?></td>
-                                                                                                <td><?= Html::encode($result['OLRES6']) ?></td>
-                                                                                                <td>
-                                                                                                    <?php $tma6 = trim($result['TMA6']); ?>
-                                                                                                    <?php if(!empty($result['TH6']) && (empty($tma6) || $tma6 == 'AB')): ?>
-                                                                                                        <div class="form-group section__inline">
-                                                                                                            <div class="checkbox pull-left">
-                                                                                                                <label>
-                                                                                                                    <input class="checkbox__subject" name="TmaFeeForm[subject][]" id="<?= 'checkBoxSubject-' . $result['OLSUB6']; ?>" value="<?= $result['OLSUB6']; ?>" type="checkbox" <?= in_array($result['OLSUB6'], $tmaSubjects) ? 'checked' : '' ?>>
-                                                                                                                    <span for="subject"></span>
-                                                                                                                </label>
-                                                                                                            </div>  
-                                                                                                        </div>
-                                                                                                    <?php endif;?>
-                                                                                                    
-                                                                                                </td>
-                                                                                            </tr>
-                                                                                        <?php endif; ?>
-                                                                                        <?php if ($result['OLSUB7'] > 0 && !in_array($result['OLSUB7'], $tmaSubjects)): ?>
-                                                                                            <tr>
-                                                                                                <td><?= Html::encode($result['OLSUB7']) ?></td>
-                                                                                                <td><?= Html::encode($result['SUBNAME7']) ?></td>
-                                                                                                <td align="right" style="text-align: right;"><?= Html::encode($result['TH7']) ?></td>
-                                                                                                <td align="right" style="text-align: right;"><?= Html::encode($result['PR7']) ?></td>
-                                                                                                <td align="right" style="text-align: right;"><?= Html::encode($result['TMA7']) ?></td>
-                                                                                                <td align="right" style="text-align: right;"><?= Html::encode($result['OLTOT7']) ?></td>
-                                                                                                <td><?= Html::encode($result['OLRES7']) ?></td>
-                                                                                                <td>
-                                                                                                    <?php $tma7 = trim($result['TMA7']); ?>
-                                                                                                    <?php if(!empty($result['TH7']) && (empty($tma7) || $tma7 == 'AB')): ?>
-                                                                                                        <div class="form-group section__inline">
-                                                                                                            <div class="checkbox pull-left">
-                                                                                                                <label>
-                                                                                                                    <input class="checkbox__subject" name="TmaFeeForm[subject][]" id="<?= 'checkBoxSubject-' . $result['OLSUB7']; ?>" value="<?= $result['OLSUB7']; ?>" type="checkbox" <?= in_array($result['OLSUB7'], $tmaSubjects) ? 'checked' : '' ?>>
-                                                                                                                    <span for="subject"></span>
-                                                                                                                </label>
-                                                                                                            </div>  
-                                                                                                        </div>
-                                                                                                    <?php endif;?>
-                                                                                                </td>
-                                                                                            </tr>
-                                                                                        <?php endif; ?>
+                                                                                        <?php foreach ($studentSubjects as $studentSubject): ?>
+                                                                                            <?php if (!in_array($studentSubject['subject_code'], $tmaSubjects)): ?>
+                                                                                                <tr>
+                                                                                                    <td><?= Html::encode($studentSubject['subject_code']) ?></td>
+                                                                                                    <td><?= Html::encode(strtoupper($studentSubject['name'])) ?></td>
+                                                                                                    <td><?= Html::encode(strtoupper($studentSubject['tma_marks'])) ?></td>
+                                                                                                    <td>
+                                                                                                        <?php if (empty($studentSubject['tma_marks'])): ?>
+                                                                                                            <div class="form-group section__inline">
+                                                                                                                <div class="checkbox pull-left">
+                                                                                                                    <label>
+                                                                                                                        <input class="checkbox__subject" name="TmaFeeForm[subject][]" id="<?= 'checkBoxSubject-' . $studentSubject['subject_code']; ?>" value="<?= $studentSubject['subject_code']; ?>" type="checkbox" <?= in_array($studentSubject['subject_code'], $tmaSubjects) ? 'checked' : '' ?>>
+                                                                                                                        <span for="subject"></span>
+                                                                                                                    </label>
+                                                                                                                </div>  
+                                                                                                            </div>
+                                                                                                        <?php endif; ?>
+                                                                                                    </td>
+                                                                                                </tr>
+                                                                                            <?php endif; ?>
+                                                                                        <?php endforeach; ?>
                                                                                     </tbody>
                                                                                 </table>
                                                                             </div>
