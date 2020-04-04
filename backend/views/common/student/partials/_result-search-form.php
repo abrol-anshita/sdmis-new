@@ -111,6 +111,12 @@ $form = yii\bootstrap\ActiveForm::begin([
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>
+         <li class="action-button">
+            <?= \yii\helpers\Html::submitButton('Export', ["class" => "button blue small obe_result_export"]) ?>
+        </li>
+         <li class="action-button">
+            <?= \yii\helpers\Html::submitButton('Print', ["class" => "button blue small obe_result_print"]) ?>
+        </li>
         <li class="action-button">
             <a href="<?= yii\helpers\Url::toRoute(['/' . Yii::$app->request->getPathInfo()]) ?>" class="button grey small has-margin-left-10">Reset</a>
         </li>

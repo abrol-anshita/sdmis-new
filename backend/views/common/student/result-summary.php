@@ -17,6 +17,7 @@ if(!empty(\Yii::$app->request->queryParams)) {
 }
 
 $this->registerJs('CommonStudentController.listing();');
+$this->registerJs('ObeResultController.createUpdate();');
 ?>
 <div class="row">
     <div class="col-md-12 col-sm-12 col-xs-12">
