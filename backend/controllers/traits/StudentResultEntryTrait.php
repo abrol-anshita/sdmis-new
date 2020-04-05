@@ -102,4 +102,96 @@ trait StudentResultEntryTrait
                     'model' => $model
         ]);
     }
+    
+    public function actionObeResultReport(){
+        if (!Yii::$app->user->hasAdminRole()
+                && !Yii::$app->user->hasStudyCenterRole()
+                && !Yii::$app->user->hasRcExaminationRole()
+                && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        $this->layout = false;
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
+        $params = array();
+        $searchModel = new \common\models\search\StudentResultSearch();
+        $model->regional_code = $this->regionalCode;
+        $model->study_center_id = $this->studyCenterId;
+        $data = $searchModel->search(\Yii::$app->request->queryParams,true);
+        return $this->render('/student/obe_result_report', [
+                    'data' => $data,
+        ]);
+    }
+    
+   public function actionObeResultExport()
+    {
+        $grades = StudentResult::getGradeDropDown();
+        $subjects = \common\models\Subject::getSubjectDropdown();
+        $talents = StudentResult::getTalentDropDown();
+        $virtues = StudentResult::getVirtueDropDown();
+        $results = StudentResult::getResultDropDown();
+        if (!Yii::$app->user->hasAdminRole()
+                && !Yii::$app->user->hasStudyCenterRole()
+                && !Yii::$app->user->hasRcExaminationRole()
+                && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        
+        ini_set('memory_limit', '-1');
+        set_time_limit(-1);
+        $searchModel = new \common\models\search\StudentResultSearch();
+        $searchModel->regional_code = $this->regionalCode;
+        $searchModel->study_center_id = $this->studyCenterId;
+        
+        $exportData = $searchModel->search(\Yii::$app->request->queryParams, true);
+        $headerFields = ['S.No.','Enrollment No','Student Name', 'Reference No',
+            'Subject 1', 'Grade', 'Subject 2', 'Grade','Subject 3', 'Grade','Subject 4', 'Grade',
+            'Subject 5', 'Grade','Subject 6', 'Grade','Subject 7', 'Grade',
+             'Talent 1', 'Talent 2', 'Virtue 1', 'Virtue 2', 'Virtue 3', 'Result'
+            ];
+       		
+		$delimiter = ",";
+		$filename = "obe_result_" . time() . ".csv";
+		
+    
+		//create a file pointer
+		$fileObj = fopen('php://memory', 'w');
+		fputcsv($fileObj, $headerFields, $delimiter);
+        
+        $i = 1;
+        foreach($exportData as $data) {
+            $data['subject1'] = !empty($data['subject1'])? $subjects[$data['subject1']]: '';
+            $data['subject2'] = !empty($data['subject2'])? $subjects[$data['subject2']]: '';
+            $data['subject3'] = !empty($data['subject3'])? $subjects[$data['subject3']]: '';
+            $data['subject4'] = !empty($data['subject4'])? $subjects[$data['subject4']]: '';
+            $data['subject5'] = !empty($data['subject5'])? $subjects[$data['subject5']]: '';
+            $data['subject6'] = !empty($data['subject6'])? $subjects[$data['subject6']]: '';
+            $data['subject7'] = !empty($data['subject7'])? $subjects[$data['subject7']]: '';
+            $data['grade1'] = !empty($data['grade1'])? $grades[$data['grade1']]: '';
+            $data['grade2'] = !empty($data['grade2'])? $grades[$data['grade2']]: '';
+            $data['grade3'] = !empty($data['grade3'])? $grades[$data['grade3']]: '';
+            $data['grade4'] = !empty($data['grade4'])? $grades[$data['grade4']]: '';
+            $data['grade5'] = !empty($data['grade5'])? $grades[$data['grade5']]: '';
+            $data['grade6'] = !empty($data['grade6'])? $grades[$data['grade6']]: '';
+            $data['grade7'] = !empty($data['grade7'])? $grades[$data['grade7']]: '';
+            $data['talent1'] = !empty($data['talent1'])? $talents[$data['talent1']]: '';
+            $data['talent2'] = !empty($data['talent2'])? $talents[$data['talent2']]: '';
+            $data['virtue1'] = !empty($data['virtue1'])? $virtues[$data['virtue1']]: '';
+            $data['virtue2'] = !empty($data['virtue2'])? $virtues[$data['virtue2']]: '';
+            $data['virtue3'] = !empty($data['virtue3'])? $virtues[$data['virtue3']]: '';
+            $data['is_result'] = !empty($data['is_result'])? $results[$data['is_result']]: '';
+            array_unshift($data, $i);
+            fputcsv($fileObj, $data, $delimiter);
+            $i++;
+        }
+		
+		fseek($fileObj, 0);
+		header('Content-Type: text/csv');
+		header('Content-Disposition: attachment; filename="' . $filename . '";');
+		
+		//output all remaining data on a file pointer
+		fpassthru($fileObj);
+		exit();
+    }
+     
 }
