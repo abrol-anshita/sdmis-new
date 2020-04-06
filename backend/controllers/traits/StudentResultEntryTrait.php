@@ -113,10 +113,10 @@ trait StudentResultEntryTrait
         $this->layout = false;
         ini_set("memory_limit", "-1");
         set_time_limit(0);
-        $params = array();
+        
         $searchModel = new \common\models\search\StudentResultSearch();
-        $model->regional_code = $this->regionalCode;
-        $model->study_center_id = $this->studyCenterId;
+        $searchModel->regional_code = $this->regionalCode;
+        $searchModel->study_center_id = $this->studyCenterId;
         $data = $searchModel->search(\Yii::$app->request->queryParams,true);
         return $this->render('/student/obe_result_report', [
                     'data' => $data,
