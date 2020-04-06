@@ -416,7 +416,8 @@ class StudentController extends \backend\controllers\AdminController
         }
         $model->date_of_birth = date('d-m-Y', strtotime($studentModel->date_of_birth));
         return $this->render('update', [
-                    'model' => $model
+                    'model' => $model,
+                    'studentModel' => $studentModel
         ]);
     }
 

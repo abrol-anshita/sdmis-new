@@ -10,6 +10,7 @@ $this->title = "Update Student";
                 <section class="widget__wrapper">
                     <?=  $this->render('partials/_edit-basic-detail.php', [
                     'model' => $model,
+                    'studentModel' => $studentModel
                     ]); 
                     ?>
                 </section>

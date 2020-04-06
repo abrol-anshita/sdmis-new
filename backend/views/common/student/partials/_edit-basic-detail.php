@@ -2,8 +2,23 @@
 
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
+use common\models\Course;
+use common\models\Stream;
+use common\models\Block;
 
 $this->registerJs('CommonStudentController.createUpdate();');
+
+if($studentModel->course_code == Course::SECONDARY){
+    $initialDate = '31-07-'. ($studentModel->academic_year_code - 14); 
+    if($studentModel->stream_code == Stream::STREAM_1CODE && $studentModel->block_code == Block::STREAM_1BLOCK_2_CODE){
+        $initialDate = '31-01-'. ($model->academic_year_code - 13);
+    }
+}else{
+    $initialDate = '31-07-'. ($studentModel->academic_year_code - 15);
+    if($studentModel->stream_code == Stream::STREAM_1CODE && $studentModel->block_code == Block::STREAM_1BLOCK_2_CODE){
+        $initialDate = '31-01-'. ($studentModel->academic_year_code - 14);
+    }
+}
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -45,7 +60,7 @@ $form = ActiveForm::begin([
         <?=
                 $form->field($model, 'date_of_birth', [
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                ->textInput(['maxlength' => true, 'class' => 'date_of_birth form-control is__form__field', 'placeholder' => 'dd-mm-yyyy', 'data-course' => $model->course_code])
+                ->textInput(['maxlength' => true, 'class' => 'date_of_birth form-control is__form__field', 'placeholder' => 'dd-mm-yyyy', 'data-course' => $model->course_code, 'data-initial' => date('d-m-Y', strtotime($initialDate))])
                 ->label('<span class="is__form__label--title">Date of Birth</span>');
         ?>
     </div>
