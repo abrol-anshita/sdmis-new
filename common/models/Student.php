@@ -3018,10 +3018,8 @@ class Student extends BaseStudent implements IdentityInterface
         if(empty($studentModel)){
             throw new \components\exceptions\AppException("Invalid student details");
         }
-        $currentDate = date('Y-m-d');
-        $validFrom = date('Y-m-d', strtotime(self::CHANGE_EXAM_CENTER_START_DATE));
-        $validUpto = date('Y-m-d', strtotime(self::CHANGE_EXAM_CENTER_END_DATE));
-        if ($currentDate < $validFrom || $currentDate > $validUpto) {
+        $eserviceModel = Eservice::findById(Eservice::CHANGE_EXAM_CENTER);
+        if(!$eserviceModel['is_active']){
             return [
                 'status' => false,
                 'message' => 'Change of exam center is now closed.'
