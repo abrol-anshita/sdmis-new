@@ -2164,7 +2164,8 @@ class Student extends BaseStudent implements IdentityInterface
             'dob' => $studentData['dob'],
             'streamCode' => $studentData['streamCode'],
             'blockCode' => $studentData['blockCode'],
-            'courseCode' => $studentData['courseCode']
+            'courseCode' => $studentData['courseCode'],
+            'academicYearCode' => $studentData['academicYearCode']
         ]);
 
         if ($result === true) {
