@@ -347,9 +347,9 @@ class Enrollment
         while (true) {
             $params = [
                 //'courseCode' => $studentModel->course_code,
-                'studyCenterId' => $studyCenterId,
+//                'studyCenterId' => $studyCenterId,
                 'streamCode' => $studentModel->stream_code,
-                'blockCode' => $studentModel->block_code,
+//                'blockCode' => $studentModel->block_code,
                 'academicYearCode' => $studentModel->academic_year_code,
                 'enrollmentNumber' => $enrollment,
                 'existOnly' => TRUE
