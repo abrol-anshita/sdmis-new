@@ -29,6 +29,17 @@ $yesNo = frontend\models\RegistrationForm::getYesNO();
 if($model->is_special_category == Student::SPECIAL_CATEGORY_ITI){
     unset($yesNo[1]);
 }
+if($model->course_code == Course::SECONDARY){
+    $initialDate = '31-07-'. ($model->academic_year - 14); 
+    if($model->stream_code == Stream::STREAM_1CODE && $model->block_code == Block::STREAM_1BLOCK_2_CODE){
+        $initialDate = '31-01-'. ($model->academic_year - 13);
+    }
+}else{
+    $initialDate = '31-07-'. ($model->academic_year - 15);
+    if($model->stream_code == Stream::STREAM_1CODE && $model->block_code == Block::STREAM_1BLOCK_2_CODE){
+        $initialDate = '31-01-'. ($model->academic_year - 14);
+    }
+}
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -110,7 +121,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'date_of_birth', [
                                                         'options' => ['class' => 'form-group ' . $disableClassEl . $disableClass],
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                                                    ->textInput(['maxlength' => true, 'class' => 'date_of_birth form-control is__form__field', 'placeholder' => 'dd-mm-yyyy', 'data-course' => $courseCode, 'data-block' => $blockCode])
+                                                    ->textInput(['maxlength' => true, 'class' => 'date_of_birth form-control is__form__field', 'placeholder' => 'dd-mm-yyyy', 'data-course' => $courseCode, 'data-block' => $blockCode, 'data-initial' => date('d-m-Y', strtotime($initialDate))])
                                                     ->label('<span class="is__form__label--title">Date of Birth</span>
                                                 <span class="is__form__label--info" data-toggle="tooltip" title="For Secondary Course, You should be minimim 14 years of age. For Senior Seconday, You should be minimun 15 years of age"><i class="fa fa-question-circle-o"></i></span>');
                                             ?>
