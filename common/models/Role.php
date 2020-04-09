@@ -48,6 +48,7 @@ class Role extends BaseRole
     const ROLE_ESApprover_Eval = 33;
     const ROLE_ADMISSION_VERIFIER = 34;
     const ROLE_ADMISSION_APPROVER = 35;
+    const ROLE_COORDINATOR = 36;
 
     
     
@@ -188,7 +189,8 @@ class Role extends BaseRole
             self::ROLE_ESVerifier_Eval => "Eval Verifier",
             self::ROLE_ESApprover_Eval => "Eval Approver",
             self::ROLE_ADMISSION_VERIFIER => "Admission Verifier",
-            self::ROLE_ADMISSION_APPROVER => "Admission Approver"
+            self::ROLE_ADMISSION_APPROVER => "Admission Approver",
+            self::ROLE_COORDINATOR => "Co-ordinator"
                
         ];
     }

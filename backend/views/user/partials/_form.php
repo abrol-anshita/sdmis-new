@@ -187,6 +187,15 @@ $form = ActiveForm::begin([
                 ?>
             </div>
         </div>
+        <div class="col-md-6 col-sm-6 col-xs-12 co-ordinator <?= (isset($model->co_ordinator_rc) && !empty($model->co_ordinator_rc)) ? '' : 'hide' ?>"">
+            <?=
+                    $form->field($model, 'co_ordinator_rc', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                        'labelOptions' => ['class' => 'is__form__label ']])
+                    ->dropDownList(common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-multi chzn-search', 'multiple' => 'multiple'])
+                    ->label('Regional Center');
+            ?>
+        </div>
     </div>
 <?php endif; ?>
 <div class="row">

@@ -36,6 +36,9 @@ var UserController = (function ($) {
                     $('.capacity').removeClass('hide');
                     $('.stream').removeClass('hide');
                 }
+                else if (roleId == '36') {
+                    $('.co-ordinator').removeClass('hide');
+                }
             });
         }
     };

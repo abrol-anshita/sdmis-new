@@ -59,15 +59,28 @@ class UserController extends AdminController
         $model->setScenario(\backend\models\UserForm::SCENARIO_USER_UPDATE);
 
         // Bind User Role Also
-        $params = [
+        if($userModel->role_id == \common\models\Role::ROLE_COORDINATOR){
+            $params = [
+            'selectCols' => ['regional_code'],
+                'resultCount' => ModelCache::RETURN_ALL
+            ];
+            $userConnectionModel = \common\models\UserConnection::findByUserId($userModel->id, $params);
+            if(!empty($userConnectionModel)){
+                $regionalCenter = \yii\helpers\ArrayHelper::getColumn($userConnectionModel, 'regional_code');
+            }
+            $model->co_ordinator_rc = $regionalCenter;
+        }else{
+            $params = [
             'selectCols' => ['regional_code', 'exam_center_code', 'public_exam_center_code', 'study_center_id', 'stream'],
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-        ];
-        $userConnectionModel = \common\models\UserConnection::findByUserId($userModel->id, $params);
-        if($userConnectionModel !== NULL) {
-            $model->attributes = $userConnectionModel->attributes;
-            $model->stream = explode(',', $userConnectionModel->stream);
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ];
+            $userConnectionModel = \common\models\UserConnection::findByUserId($userModel->id, $params);
+            if($userConnectionModel !== NULL) {
+                $model->attributes = $userConnectionModel->attributes;
+                $model->stream = explode(',', $userConnectionModel->stream);
+            }
         }
+        
         $model->attributes = $userModel->attributes;
 
         if (Yii::$app->request->isPost) {
