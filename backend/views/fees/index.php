@@ -47,6 +47,13 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 ],
                                 'columns' => [
                                     [
+                                        'attribute' => 'admission_type',
+                                        'label' => 'Admission Type',
+                                        'value' => function ($data) {
+                                            return $data->admission_type == 1 ? 'Domestic' : 'Foreign';
+                                        }
+                                    ],
+                                    [
                                         'attribute' => 'academic_year_code',
                                         'label' => 'Academic Year',
                                         'value' => function ($data) {

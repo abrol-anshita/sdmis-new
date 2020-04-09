@@ -78,4 +78,12 @@ class Fee extends BaseFee
     {
         return self::findByParams($params);
     }
+    
+    public static function getAdmissionType()
+    {
+        return [
+            1 => 'Domestic',
+            2 => 'Foreign'
+        ];
+    }
 }
