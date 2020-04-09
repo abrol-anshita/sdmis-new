@@ -125,7 +125,7 @@ class FeeDetail extends BaseFeeDetail
                 'targetAttribute' => ['fee_type', 'fee_id'], 
                 'comboNotUnique' => 'You have already entered this fee type',
                 'when' => function($model){
-                    return $model->fee_type !== self::LATE_FEE;
+                    return $model->fee_type != self::LATE_FEE;
                 }, 'whenClient' => "function (attribute, value) {
                     return $('#feedetail-fee_type').val() != '11';
                 }"
