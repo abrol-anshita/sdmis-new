@@ -603,14 +603,81 @@ class RegistrationForm extends \yii\base\Model
         ];
     }
 
-    public function resetStateData()
+    public function setStateData()
     {
-        Yii::$app->session->remove('state_code');
-        Yii::$app->session->remove('identity_type');
-        Yii::$app->session->remove('identity_no');
-        Yii::$app->session->remove('course_code');
-        Yii::$app->session->remove('existing_learner');
-        Yii::$app->session->remove('enrolment_no');
+        $stateList = [];
+        if (!empty(Yii::$app->request->get('stream_code'))) {
+            $stateList['stream_code'] = Yii::$app->request->get('stream_code');
+            $this->stream_code = Yii::$app->request->get('stream_code');
+        }
+        if (!empty(Yii::$app->request->get('block_code'))) {
+            $stateList['block_code'] = Yii::$app->request->get('block_code');
+            $this->block_code = Yii::$app->request->get('block_code');
+        }
+        if (!empty(Yii::$app->request->get('is_special_category'))) {
+            $stateList['is_special_category'] = Yii::$app->request->get('is_special_category');
+            $this->is_special_category = Yii::$app->request->get('is_special_category');
+        }
+        Yii::$app->session->set('stateList', $stateList);
+    }
+    
+    public function setIndexData()
+    {
+        $stateList = Yii::$app->session->get('stateList');
+        
+        $indexList = [];
+        
+        $indexList['stream_code'] = $stateList['stream_code'];
+        $indexList['block_code'] = $stateList['block_code'];
+        
+        if ($stateList['stream_code'] < Stream::STREAM_3CODE) {
+            $this->existing_learner = 0;
+            $this->enrolment_no = NULL;
+        }
+        if (!empty($stateList['is_special_category']) && $stateList['is_special_category'] != Student::SPECIAL_CATEGORY_NEPIA) {
+            $this->command_id = NULL;
+        }
+        
+        if ($stateList['stream_code'] == Stream::STREAM_3CODE && $this->course_code == \common\models\Course::SENIOR_SECONDARY) {
+            $indexList['stream_code'] = Stream::STREAM_4CODE;
+        }
+        else if ($stateList['stream_code'] == Stream::STREAM_4CODE && $this->course_code == \common\models\Course::SECONDARY) {
+            $indexList['stream_code'] = Stream::STREAM_3CODE;
+        }
+
+        if ($stateList['stream_code'] >= Stream::STREAM_3CODE) {
+            $blockCode = \common\models\Block::getActiveBlock($stateList['stream_code']);
+            if (empty($blockCode)) {
+                throw new \components\exceptions\AppException('Block Date data not found !!');
+            }
+            $indexList['block_code'] = $blockCode;
+        }
+        $indexList['state_code'] = $this->state_code;
+        $indexList['identity_type'] = $this->identity_type;
+        $indexList['identity_no'] = $this->identity_no;
+        $indexList['course_code'] = $this->course_code;
+        $indexList['existing_learner'] = $this->existing_learner;
+        $indexList['enrolment_no'] = $this->enrolment_no;
+        $indexList['filled_state'] = 1;
+        $indexList['is_special_category'] = $this->is_special_category;
+        $indexList['command_id'] = $this->command_id;
+        $indexList['other_identity_name'] = $this->other_identity_name;
+        Yii::$app->session->set('indexList', $indexList);
+    }
+    
+    public function setBasicDetailAttributes($list)
+    {
+        $this->stream_code = $list['stream_code'];
+        $this->block_code = $list['block_code'];
+        $this->state_code = $list['state_code'];
+        $this->identity_type = $list['identity_type'];
+        $this->identity_no = $list['identity_no'];
+        $this->course_code = $list['course_code'];
+        $this->existing_learner = $list['existing_learner'];
+        $this->enrolment_no = $list['enrolment_no'];
+        $this->is_special_category = $list['is_special_category'];
+        $this->command_id = $list['command_id'];
+        $this->other_identity_name = $list['other_identity_name'];
     }
 
     public function loadBasicDetails($guid = NULL)
