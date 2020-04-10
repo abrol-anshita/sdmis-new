@@ -9,6 +9,7 @@ use Yii;
  *
  * @property int $id
  * @property int $academic_year_code
+ * @property int $admission_type
  * @property int $account_head
  * @property int $account_sub_head
  * @property int $student_id
@@ -18,6 +19,8 @@ use Yii;
  * @property string $other_details
  * @property int $status
  * @property int $created_on
+ * @property int $is_offline
+ * @property int $is_flagged 1. identical_other_details, 2. different other_details
  * @property int $created_by
  * @property int $modified_on
  * @property int $modified_by
@@ -30,6 +33,7 @@ use Yii;
  * @property Stream $streamCode
  * @property Student $student
  * @property StudentFeeDetail[] $studentFeeDetails
+ * @property StudentRecheckSubject[] $studentRecheckSubjects
  * @property Transaction[] $transactions
  */
 class StudentFee extends \yii\db\ActiveRecord
@@ -49,7 +53,7 @@ class StudentFee extends \yii\db\ActiveRecord
     {
         return [
             [['academic_year_code', 'account_head', 'account_sub_head', 'student_id', 'stream_code', 'module'], 'required'],
-            [['academic_year_code', 'account_head', 'account_sub_head', 'student_id', 'stream_code', 'status', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['academic_year_code', 'admission_type', 'account_head', 'account_sub_head', 'student_id', 'stream_code', 'status', 'created_on', 'is_offline', 'is_flagged', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['module'], 'string'],
             [['total_fee'], 'number'],
             [['other_details'], 'string', 'max' => 2000],
@@ -70,6 +74,7 @@ class StudentFee extends \yii\db\ActiveRecord
         return [
             'id' => Yii::t('app', 'ID'),
             'academic_year_code' => Yii::t('app', 'Academic Year Code'),
+            'admission_type' => Yii::t('app', 'Admission Type'),
             'account_head' => Yii::t('app', 'Account Head'),
             'account_sub_head' => Yii::t('app', 'Account Sub Head'),
             'student_id' => Yii::t('app', 'Student ID'),
@@ -79,6 +84,8 @@ class StudentFee extends \yii\db\ActiveRecord
             'other_details' => Yii::t('app', 'Other Details'),
             'status' => Yii::t('app', 'Status'),
             'created_on' => Yii::t('app', 'Created On'),
+            'is_offline' => Yii::t('app', 'Is Offline'),
+            'is_flagged' => Yii::t('app', 'Is Flagged'),
             'created_by' => Yii::t('app', 'Created By'),
             'modified_on' => Yii::t('app', 'Modified On'),
             'modified_by' => Yii::t('app', 'Modified By'),
@@ -147,6 +154,14 @@ class StudentFee extends \yii\db\ActiveRecord
     public function getStudentFeeDetails()
     {
         return $this->hasMany(StudentFeeDetail::className(), ['student_fees_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentRecheckSubjects()
+    {
+        return $this->hasMany(StudentRecheckSubject::className(), ['student_fees_id' => 'id']);
     }
 
     /**

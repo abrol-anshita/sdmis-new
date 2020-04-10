@@ -10,6 +10,7 @@ use Yii;
  * @property int $id
  * @property string $gateway_id
  * @property string $transaction_id
+ * @property int $admission_type
  * @property int $student_id
  * @property int $student_fees_id
  * @property string $type
@@ -47,7 +48,7 @@ class Transaction extends \yii\db\ActiveRecord
     {
         return [
             [['transaction_id', 'student_id', 'student_fees_id', 'type'], 'required'],
-            [['student_id', 'student_fees_id', 'is_consumed', 'is_processed', 'beanstalk_job_id', 'created_on', 'modified_on'], 'integer'],
+            [['admission_type', 'student_id', 'student_fees_id', 'is_consumed', 'is_processed', 'beanstalk_job_id', 'created_on', 'modified_on'], 'integer'],
             [['type', 'response', 'requested_data', 'failed_msg'], 'string'],
             [['amount', 'response_amount'], 'number'],
             [['gateway_id', 'transaction_id'], 'string', 'max' => 100],
@@ -67,6 +68,7 @@ class Transaction extends \yii\db\ActiveRecord
             'id' => Yii::t('app', 'ID'),
             'gateway_id' => Yii::t('app', 'Gateway ID'),
             'transaction_id' => Yii::t('app', 'Transaction ID'),
+            'admission_type' => Yii::t('app', 'Admission Type'),
             'student_id' => Yii::t('app', 'Student ID'),
             'student_fees_id' => Yii::t('app', 'Student Fees ID'),
             'type' => Yii::t('app', 'Type'),
