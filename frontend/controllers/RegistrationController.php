@@ -139,28 +139,16 @@ class RegistrationController extends AppController
         if (!empty($this->_studentModel->guid)) {
             $model->loadBasicDetails();
             $model->loadAddressDetails($this->studentId);
-        }
-        else {
+        }else {
             $model->setBasicDetailAttributes($indexList);
-            $model->permanent_state = $indexList['state_code'];
-            $model->academic_year = \common\models\AcademicYear::getActiveAcademicYearCode($model->stream_code);
-            
-            if ($model->is_special_category == Student::SPECIAL_CATEGORY_NEPIA || $model->is_special_category == Student::SPECIAL_CATEGORY_JAIL) {
-                $model->email_verified = 1;
-                $model->mobile_verified = 1;
-                $model->ex_serviceman = 0;
-            }
-
-            if ($model->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
-                $model->loadExistingData();
-            }
         }
+        
         if ($model->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
             $model->scenario = RegistrationForm::SCENARIO_EXISTING_LEARNER;
-        }
-        else {
+        }else {
             $model->scenario = RegistrationForm::SCENARIO_SECOND_STEP;
         }
+        
         $model->form_step = !Yii::$app->student->isGuest ? $this->_studentModel->form_step : 0;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
@@ -176,7 +164,7 @@ class RegistrationController extends AppController
             }
             $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
         }
-        return $this->render('_basic-detail', ['model' => $model, 'courseCode' => Yii::$app->session->get('course_code')]);
+        return $this->render('_basic-detail', ['model' => $model, 'courseCode' => $indexList['course_code']]);
     }
 
     public function actionOptionalDetail()

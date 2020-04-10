@@ -21,9 +21,9 @@ if ($model->is_special_category != Student::SPECIAL_CATEGORY_NEPIA && $model->is
     $disableClass = !empty($model->email_verified) && !empty($model->mobile_verified) ? ' disabled' : '';
 }
 $disableClassAddr = !empty($model->same_as_permanent_address) ? ' disabled' : '';
-$courseCode = Yii::$app->student->isGuest ? Yii::$app->session->get('course_code') : Yii::$app->student->identity->course_code;
-$streamCode = Yii::$app->student->isGuest ? Yii::$app->session->get('stream_code') : Yii::$app->student->identity->stream_code;
-$blockCode = Yii::$app->student->isGuest ? Yii::$app->session->get('block_code') : Yii::$app->student->identity->block_code;
+$courseCode = Yii::$app->student->isGuest ? $model->course_code : Yii::$app->student->identity->course_code;
+$streamCode = Yii::$app->student->isGuest ? $model->stream_code : Yii::$app->student->identity->stream_code;
+$blockCode = Yii::$app->student->isGuest ? $model->block_code : Yii::$app->student->identity->block_code;
 $model->declaration = $model->form_step >= 1 ? 1 : 0;
 $yesNo = frontend\models\RegistrationForm::getYesNO();
 if($model->is_special_category == Student::SPECIAL_CATEGORY_ITI){

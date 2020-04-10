@@ -678,6 +678,17 @@ class RegistrationForm extends \yii\base\Model
         $this->is_special_category = $list['is_special_category'];
         $this->command_id = $list['command_id'];
         $this->other_identity_name = $list['other_identity_name'];
+        $this->permanent_state = $list['state_code'];
+        $this->academic_year = \common\models\AcademicYear::getActiveAcademicYearCode($this->stream_code);
+
+        if ($this->is_special_category == Student::SPECIAL_CATEGORY_NEPIA || $this->is_special_category == Student::SPECIAL_CATEGORY_JAIL) {
+            $this->email_verified = 1;
+            $this->mobile_verified = 1;
+            $this->ex_serviceman = 0;
+        }
+        if ($this->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
+            $this->loadExistingData();
+        }
     }
 
     public function loadBasicDetails($guid = NULL)
