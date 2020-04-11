@@ -205,12 +205,12 @@ class RegistrationForm extends \yii\base\Model
         return [
             [['email', 'name', 'father_name', 'mother_name'], 'filter', 'filter' => 'trim'],
             [['state_code', 'course_code', 'identity_type', 'stream_code', 'identity_no'], 'required', 'on' => self::SCENARIO_FIRST_STEP],
-//            ['identity_no', 'required', 'when' => function ($model) {
-//                    return $model->identity_type !== 'aadhar';
-//                }, 'whenClient' => "function (attribute, value) {
-//                return $('#registrationform-identity_type').val() !== 'aadhar';
-//                }", 'on' => self::SCENARIO_FIRST_STEP
-//            ],
+            ['study_center_country', 'required', 'when' => function ($model) {
+                    return $model->stream_code == Stream::STREAM_1CODE;
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-stream_code').val() == '1';
+                }", 'on' => self::SCENARIO_FIRST_STEP
+            ],
             ['existing_learner', 'required', 'when' => function ($model) {
                     return $model->stream_code == '3';
                 }, 'whenClient' => "function (attribute, value) {

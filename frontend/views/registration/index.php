@@ -54,6 +54,17 @@ $form = ActiveForm::begin([
                             <div class="card-body">
                                 <div class="is__form white--bg">
                                     <div class="row">
+                                        <?php if($model->stream_code == Stream::STREAM_1CODE): ?>
+                                            <div class="col-12 col-md-4">
+                                                <?=
+                                                        $form->field($model, 'study_center_country', [
+                                                            'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
+                                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                        ->dropDownList(\common\models\location\Country::getCountryDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Country']
+                                                        )->label('<span class="is__form__label--title">Country</span>');
+                                                ?>
+                                            </div>
+                                        <?php endif;?>
                                         <div class="col-12 col-md-4">
                                             <?=
                                                     $form->field($model, 'state_code', [
@@ -61,7 +72,7 @@ $form = ActiveForm::begin([
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                     ->dropDownList(\common\models\location\State::getStateDropdown([
                                                                 'isPermanent' => 1
-                                                            ]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select State/UT']
+                                                            ]), ['class' => 'chzn-search chznSearchSingle js-state', 'prompt' => 'Select State/UT']
                                                     )->label('<span class="is__form__label--title">State/UT</span>');
                                             ?>
                                         </div>
