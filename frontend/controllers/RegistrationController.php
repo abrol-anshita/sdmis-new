@@ -377,7 +377,11 @@ class RegistrationController extends AppController
         $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($this->studentId);
         $studentAddress = \common\models\StudentAddress::getStudentAddress($this->studentId);
         if ($this->_studentModel->pay_status != 1) {
-            $fees = \common\models\StudentFee::calculateStudentFees($this->studentId);
+            if($this->_studentModel->admission_type == Student::ADMISSION_TYPE_DOMESTIC){
+                $fees = \common\models\StudentFee::calculateStudentFees($this->studentId);
+            }elseif($this->_studentModel->admission_type == Student::ADMISSION_TYPE_FOREIGN){
+                $fees = \common\models\StudentFee::calculateInternationalStudentFees($this->studentId);
+            }
         }
         $studentFees = \common\models\StudentFee::getStudentFees($this->studentId);
         return $this->render('_review', [

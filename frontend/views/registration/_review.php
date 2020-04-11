@@ -11,6 +11,7 @@ $this->registerJs('RegistrationController.createUpdate();');
 $this->registerJs('CropController.crop();');
 $isExistingLearner = !Yii::$app->student->isGuest && Yii::$app->student->identity->existing_learner == Student::IS_EXISTING_LEARNER_YES ? true : false;
 $action = ['/payment/icici/registration'];
+$sign = Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_DOMESTIC ? '&#8377;' : '&#36;';
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -433,15 +434,15 @@ $form = ActiveForm::begin([
                         <ul class="is__review-section__list">
                             <li class="third">
                                 <span class="is__review-section__list--field">Registration Fees</span>
-                                <span class="is__review-section__list--detail"><?=  !empty($studentFees['registrationFees']) ? $studentFees['registrationFees'] . '.00' : '' ?></span>
+                                <span class="is__review-section__list--detail"><?=  !empty($studentFees['registrationFees']) ? $sign.' '.$studentFees['registrationFees'] . '.00' : '' ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Online Application Fees</span>
-                                <span class="is__review-section__list--detail"><?= !empty($studentFees['applicationFees']) ? $studentFees['applicationFees'] : '' ?></span>
+                                <span class="is__review-section__list--detail"><?= !empty($studentFees['applicationFees']) ? $sign.' '.$studentFees['applicationFees'] : '' ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Total Fees</span>
-                                <span class="is__review-section__list--detail"><?= !empty($studentFees['totalFees']) ? $studentFees['totalFees'] : '' ?></span>
+                                <span class="is__review-section__list--detail"><?= !empty($studentFees['totalFees']) ? $sign.' '.$studentFees['totalFees'] : '' ?></span>
                             </li> 
                         </ul>
 
