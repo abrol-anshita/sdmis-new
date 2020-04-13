@@ -68,5 +68,42 @@ class UploadFileController extends \backend\controllers\AdminController
 
         return \components\Helper::outputJsonResponse($response);
     }
+    
+    public function actionUploadAwardEntry()
+    {
+        $response = [
+            'success' => 0, 
+            'url' => ''
+        ];
+        if (\Yii::$app->request->isPost) {
+
+            $file = \yii\web\UploadedFile::getInstanceByName('file');
+
+            $uploadDir = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
+            $fileName = time() . '_' . $file->name;
+            $filePath = $uploadDir . '/' . $fileName;
+            $extension = $file->extension;
+
+            //saving the file to temporary folder
+            if ($file->saveAs($filePath)) {
+
+                $options = [
+                    'ProcessLocalFile' => true,
+                    'RenameFile' => true,
+                ];
+                $filePath = \Yii::getAlias('@webroot') . \Yii::$app->params['upload.baseHttpPath.relative'] . '/' . \Yii::$app->params['upload.dir.tempFolderName'] . '/' . $fileName;
+
+                $model = new \common\models\OndemandAwardMedia;
+                $awsResponse = $model->processLocalFileAndCreateNewMedia($filePath, $options);
+
+                $response = ['success' => 1, 'extension' => $extension, 'fileName' => $file->name, 'media' => $awsResponse];
+            }
+            else {
+                $response = ['success' => 0, 'error' => 'Unable to saving image or file.'];
+            }
+        }
+        print'<pre>';print_r($response);die;
+        return \components\Helper::outputJsonResponse($response);
+    }
 
 }
