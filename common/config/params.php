@@ -80,6 +80,10 @@ return [
         'HDFC' => [
             'merchantKey' => 'IewMtu',
             'merchantSalt' => 'yJ8OC2bS'
+        ],
+        'IHDFC' => [
+            'merchantKey' => 'QsA1dS',
+            'merchantSalt' => 'Iy9nLMbe'
         ]
     ],
     'icici' => [
