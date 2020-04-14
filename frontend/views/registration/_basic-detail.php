@@ -17,7 +17,7 @@ $disableClassEl = '';
 $disableClass = '';
 $disableClassAddr = '';
 $disableClassEl = $model->existing_learner == Student::IS_EXISTING_LEARNER_YES ? ' disabled' : '';
-if ($model->is_special_category != Student::SPECIAL_CATEGORY_NEPIA && $model->is_special_category != Student::SPECIAL_CATEGORY_JAIL) {
+if ($model->is_special_category != Student::SPECIAL_CATEGORY_NEPIA && $model->is_special_category != Student::SPECIAL_CATEGORY_JAIL && !empty(Yii::$app->student->identity->guid)) {
     $disableClass = !empty($model->email_verified) && !empty($model->mobile_verified) ? ' disabled' : '';
 }
 $disableClassAddr = !empty($model->same_as_permanent_address) ? ' disabled' : '';

@@ -17,6 +17,7 @@ use common\models\ExamBlockDate;
 use common\models\StudentSubject;
 use common\models\StudentAddress;
 use common\models\Course;
+use common\models\location\State;
 
 /**
  * Description of RegistrationController
@@ -108,17 +109,29 @@ class RegistrationController extends AppController
         if (Yii::$app->session->has('indexList')) {
             Yii::$app->session->remove('indexList');
         }
+        
+        $token = null;
+        $countryCode = null;
+        $aviUserInfo = $this->_validateAiRegistration();
+        if (!empty($aviUserInfo)) {
+            $token = $aviUserInfo['token'];
+            $countryCode = $aviUserInfo['country_code'];
+        }
 
         $model->scenario = RegistrationForm::SCENARIO_FIRST_STEP;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             if ($model->validate()) {
+                $stateModel = State::findByCode($model->state_code);
+                if($stateModel['country_code'] != $countryCode){
+                    throw new \components\exceptions\AppException('Invalid state selected');
+                }
                 $model->setIndexData();
                 return $this->redirect(['basic-detail']);
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
-        return $this->render('index', ['model' => $model]);
+        return $this->render('index', ['model' => $model, 'token' => $token, 'countryCode' => $countryCode]);
     }
 
     public function actionBasicDetail()
@@ -134,7 +147,7 @@ class RegistrationController extends AppController
         if (!Yii::$app->student->isGuest && $this->_studentModel->pay_status == Student::PAY_STATUS_PAID && !Student::isAppliedForChange($this->_studentModel->id)) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
-
+        
         $model = new \frontend\models\RegistrationForm;
         if (!empty($this->_studentModel->guid)) {
             $model->loadBasicDetails();
@@ -1915,6 +1928,40 @@ class RegistrationController extends AppController
                     'status' => 0,
                     'guidlines' => NULL,
         ]);
+    }
+    
+    private function _validateAiRegistration()
+    {
+        $token = Yii::$app->request->get('token');
+        if (!empty($token)) {
+
+            $userModel = \common\models\User::findByToken($token);
+            if (empty($userModel) || $userModel['api_auth_token_expiry'] < time()) {
+                throw new \components\exceptions\AppException('Sorry, Token has been exipred. Please try again', 403);
+            }
+
+            $connection = \common\models\UserConnection::findByUserId($userModel['id'], ['notNullstudyCenterId' => true]);
+            if (empty($connection)) {
+                throw new \components\exceptions\AppException("Invalid argument passed.", 403);
+            }
+            
+            $studyCenterModel = \common\models\StudyCenter::findById($connection['study_center_id']);
+            
+            if($studyCenterModel['country_code'] == \common\models\location\Country::INDIA_COUNTRY){
+                throw new \components\exceptions\AppException("Study Center country code is India.", 403);
+            }
+
+            return [
+                'id' => $userModel['id'],
+                'guid' => $userModel['guid'],
+                'token' => $userModel['api_auth_token'],
+                'expiry' => $userModel['api_auth_token_expiry'],
+                'studyCenterId' => $connection['study_center_id'],
+                'country_code' => $studyCenterModel['country_code'],
+            ];
+        }
+
+        return false;
     }
 
 }

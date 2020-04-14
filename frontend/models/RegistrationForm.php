@@ -10,6 +10,7 @@ use common\models\Student;
 use common\models\caching\ModelCache;
 use common\models\StudentAddress;
 use common\models\ExistingStudent;
+use common\models\location\Country;
 
 /**
  * Description of RegistrationForm
@@ -205,12 +206,12 @@ class RegistrationForm extends \yii\base\Model
         return [
             [['email', 'name', 'father_name', 'mother_name'], 'filter', 'filter' => 'trim'],
             [['state_code', 'course_code', 'identity_type', 'stream_code', 'identity_no'], 'required', 'on' => self::SCENARIO_FIRST_STEP],
-            ['study_center_country', 'required', 'when' => function ($model) {
-                    return $model->stream_code == Stream::STREAM_1CODE;
-                }, 'whenClient' => "function (attribute, value) {
-                return $('#registrationform-stream_code').val() == '1';
-                }", 'on' => self::SCENARIO_FIRST_STEP
-            ],
+//            ['study_center_country', 'required', 'when' => function ($model) {
+//                    return $model->stream_code == Stream::STREAM_1CODE;
+//                }, 'whenClient' => "function (attribute, value) {
+//                return $('#registrationform-stream_code').val() == '1';
+//                }", 'on' => self::SCENARIO_FIRST_STEP
+//            ],
             ['existing_learner', 'required', 'when' => function ($model) {
                     return $model->stream_code == '3';
                 }, 'whenClient' => "function (attribute, value) {
@@ -680,12 +681,15 @@ class RegistrationForm extends \yii\base\Model
         $this->other_identity_name = $list['other_identity_name'];
         $this->permanent_state = $list['state_code'];
         $this->academic_year = \common\models\AcademicYear::getActiveAcademicYearCode($this->stream_code);
-
-        if ($this->is_special_category == Student::SPECIAL_CATEGORY_NEPIA || $this->is_special_category == Student::SPECIAL_CATEGORY_JAIL) {
+        
+        $stateModel = State::findByCode($list['state_code']);
+        if ($this->is_special_category == Student::SPECIAL_CATEGORY_NEPIA || $this->is_special_category == Student::SPECIAL_CATEGORY_JAIL
+                || $stateModel['country_code'] != \common\models\location\Country::INDIA_COUNTRY) {
             $this->email_verified = 1;
             $this->mobile_verified = 1;
             $this->ex_serviceman = 0;
         }
+        
         if ($this->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
             $this->loadExistingData();
         }
@@ -1086,6 +1090,15 @@ class RegistrationForm extends \yii\base\Model
         
         if (empty($student->trade_id)) {
             $student->trade_id = NULL;
+        }
+        
+        if(!empty($this->state_code)){
+            $stateModel = State::findByCode($this->state_code);
+            if($stateModel['country_code'] != Country::INDIA_COUNTRY){
+                $student->admission_type = student::ADMISSION_TYPE_FOREIGN;
+            }else{
+                $student->admission_type = student::ADMISSION_TYPE_DOMESTIC;
+            }
         }
 
         if (empty($student->guid)) {

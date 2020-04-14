@@ -9,9 +9,13 @@ use common\models\Student;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
-$filled_state = Yii::$app->session->get('filled_state');
-$streamCode = Yii::$app->session->get('stream_code');
-$blockCode = Yii::$app->session->get('block_code');
+$countryDropDownList = \common\models\location\Country::getCountryDropdown();
+if(!empty($token) && !empty($countryCode)){
+    $countryDropDownList = [
+        $countryCode => $countryDropDownList[$countryCode]
+    ];
+}
+
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -54,13 +58,13 @@ $form = ActiveForm::begin([
                             <div class="card-body">
                                 <div class="is__form white--bg">
                                     <div class="row">
-                                        <?php if($model->stream_code == Stream::STREAM_1CODE): ?>
+                                        <?php if($model->stream_code == Stream::STREAM_1CODE  && !empty($token)): ?>
                                             <div class="col-12 col-md-4">
                                                 <?=
                                                         $form->field($model, 'study_center_country', [
                                                             'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                        ->dropDownList(\common\models\location\Country::getCountryDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Country']
+                                                        ->dropDownList($countryDropDownList, ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Country']
                                                         )->label('<span class="is__form__label--title">Country</span>');
                                                 ?>
                                             </div>
