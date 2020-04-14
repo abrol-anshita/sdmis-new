@@ -27,6 +27,7 @@ class StudentFee extends BaseStudentFee
     const PAYMENT_MODE_IDBI = 'IDBI';
     const PAYMENT_MODE_ICICI = 'ICICI';
     const PAYMENT_MODE_HDFC = 'HDFC';
+    const PAYMENT_MODE_IHDFC = 'IHDFC';
     const PAYMENT_MODE_CSC_WALLET = 'CSC';
 
     /**
@@ -187,7 +188,8 @@ class StudentFee extends BaseStudentFee
             $fees = \common\models\Fee::findByKeys([
                         'academicYearCode' => $studentModel->academic_year_code,
                         'streamCode' => $streamCode,
-                        'courseCode' => $studentModel->course_code
+                        'courseCode' => $studentModel->course_code,
+                        'admissionType' => $studentModel->admission_type
             ]);
         }
 
@@ -550,6 +552,7 @@ class StudentFee extends BaseStudentFee
         $model->account_head = $accountHeadArr['accountHead'];
         $model->account_sub_head = $accountHeadArr['accountSubHead'];
         $model->academic_year_code = $studentModel->academic_year_code;
+        $model->admission_type = $studentModel->admission_type;
         
         $studentEservice = StudentEservice::findByStudentId($studentModel->id, [
             'eserviceId' => Eservice::CHANGE_STREAM,
@@ -1758,6 +1761,104 @@ class StudentFee extends BaseStudentFee
                 ];
             }
         }
+    }
+    
+    public static function calculateInternationalStudentFees($studentId)
+    {
+        $studentModel = Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if (empty($studentModel)) {
+            throw new \components\exceptions\AppException('No Student Found with the given Id', 404);
+        }
+
+        $fees = \common\models\Fee::findByKeys([
+                    'academicYearCode' => $studentModel->academic_year_code,
+                    'streamCode' => $studentModel->stream_code,
+                    'courseCode' => $studentModel->course_code,
+                    'admissionType' => $studentModel->admission_type
+        ]);
+
+        if (empty($fees)) {
+            throw new \components\exceptions\AppException('Fees data Not found !!');
+        }
+
+        $feeDetail = \common\models\FeeDetail::findByFeeId($fees['id'], [
+                    'resultCount' => 'all'
+        ]);
+
+        if (empty($feeDetail)) {
+            throw new \components\exceptions\AppException('Fees Detail data Not found !!');
+        }
+
+        $subjects = \common\models\StudentSubject::getStudentSubject($studentModel->id, [
+            'notToc' => 1
+        ]);
+        $practicalSubjects = \common\models\StudentSubject::getStudentPracticalSubject($studentModel->id, [
+            'notToc' => 1
+        ]);
+
+        $previousSubjects = \common\models\StudentPreviousSubject::findByKeys($studentModel->id, [
+                    'selectCols' => 'student_previous_subject.subject_code, student_previous_subject.subject_name',
+                    'resultCount' => 'all',
+                    'isToc' => 0
+        ]);
+        $previousTocSubjects = \common\models\StudentPreviousSubject::findByKeys($studentModel->id, [
+                    'selectCols' => 'student_previous_subject.subject_code, student_previous_subject.subject_name',
+                    'resultCount' => 'all',
+                    'isToc' => 1
+        ]);
+
+        if (empty($subjects)) {
+            throw new \components\exceptions\AppException('Subjects Not found !!');
+        }
+        $mainSubjectsCount = count($subjects);
+        $previousSubjectsCount = count($previousSubjects);
+        $previousTocSubjectsCount = count($previousTocSubjects);
+        $practicalSubjectsCount = count($practicalSubjects);
+        $changeSubjectCount = count(array_diff_key($subjects, $previousSubjects));
+        $additionalSubjectCount = $mainSubjectsCount - 5;
+        $totalSubjectCount = $mainSubjectsCount + $previousTocSubjectsCount;
+        $lateDays = self::calculateLateDays($studentId);
+        $countExamCenterChange = 0;
+        $list = [];
+        $totalFees = 0;
+        $lateFees = 0;
+
+        foreach ($feeDetail as $value) {
+            if ($value['fee_type'] == FeeDetail::GEN_CATEGORY_MALE_FEE && $studentModel->gender == 'male' && ($studentModel->social_class_id == 1 || $studentModel->social_class_id == 4)) {
+                $list[$value['fee_type']][] = $amount = ($value['amount']);
+                $list[$value['fee_type']][] = $value['amount'];
+                $list[$value['fee_type']][] = 1;
+                $totalFees += $amount;
+            }
+
+            if ($value['fee_type'] == FeeDetail::GEN_CATEGORY_MALE_FEE_ADDITIONAL_SUBJECT && $additionalSubjectCount > 0 && $studentModel->gender == 'male' && ($studentModel->social_class_id == 1 || $studentModel->social_class_id == 4)) {
+                $list[$value['fee_type']][] = $amount = ($value['amount'] * $additionalSubjectCount);
+                $list[$value['fee_type']][] = $value['amount'];
+                $list[$value['fee_type']][] = $additionalSubjectCount;
+                $totalFees += $amount;
+            }
+
+            if ($value['fee_type'] == FeeDetail::APPLICATION_FORM_FEE) {
+                $list[$value['fee_type']][] = $amount = $value['amount'];
+                $list[$value['fee_type']][] = $value['amount'];
+                $list[$value['fee_type']][] = 1;
+                $totalFees += $amount;
+            }
+            if ($value['fee_type'] == FeeDetail::LATE_FEE && $lateDays > 0 && $lateDays <= $value['no_of_days']) {
+                if ($lateFees === 0) {
+                    $list[$value['fee_type']][] = $amount = $value['amount'];
+                    $list[$value['fee_type']][] = $value['amount'];
+                    $list[$value['fee_type']][] = 1;
+                    $totalFees += $amount;
+                    $lateFees = $amount;
+                }
+            }
+        }
+        $list['totalFees'] = $totalFees;
+        return self::addFees($list, $studentModel);
     }
 
 }

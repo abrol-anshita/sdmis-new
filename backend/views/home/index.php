@@ -18,6 +18,12 @@ if (!Yii::$app->user->hasStudyCenterRole()) {
                                 Practical Award Entry
                                 <a onclick="return confirm('Dear User, you will be redirected to the Exam Portal for further processing of Practical Awards. Kindly re-login on the exam portal.?');" class="text__cyan" href="https://examsadmin.nios.ac.in/auth/login" target="_blank">Click Here</a> 
                             </p>
+                            <?php if(Yii::$app->user->isForeignStudyCenter()): ?>
+                                <p class="text-center">
+                                    Register Student
+                                    <a class="text__cyan" href="<?= Yii::$app->params['domain'].'/auth/impersonate?guid='.Yii::$app->user->identity->guid ?>" target="_blank">Click Here</a> 
+                                </p>
+                            <?php endif;?>
                             <?php endif; ?>
                         </div>
                         <div class="col-xs-12">

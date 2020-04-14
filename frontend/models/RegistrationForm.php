@@ -10,6 +10,7 @@ use common\models\Student;
 use common\models\caching\ModelCache;
 use common\models\StudentAddress;
 use common\models\ExistingStudent;
+use common\models\location\Country;
 
 /**
  * Description of RegistrationForm
@@ -205,10 +206,10 @@ class RegistrationForm extends \yii\base\Model
         return [
             [['email', 'name', 'father_name', 'mother_name'], 'filter', 'filter' => 'trim'],
             [['state_code', 'course_code', 'identity_type', 'stream_code', 'identity_no'], 'required', 'on' => self::SCENARIO_FIRST_STEP],
-//            ['identity_no', 'required', 'when' => function ($model) {
-//                    return $model->identity_type !== 'aadhar';
+//            ['study_center_country', 'required', 'when' => function ($model) {
+//                    return $model->stream_code == Stream::STREAM_1CODE;
 //                }, 'whenClient' => "function (attribute, value) {
-//                return $('#registrationform-identity_type').val() !== 'aadhar';
+//                return $('#registrationform-stream_code').val() == '1';
 //                }", 'on' => self::SCENARIO_FIRST_STEP
 //            ],
             ['existing_learner', 'required', 'when' => function ($model) {
@@ -603,14 +604,95 @@ class RegistrationForm extends \yii\base\Model
         ];
     }
 
-    public function resetStateData()
+    public function setStateData()
     {
-        Yii::$app->session->remove('state_code');
-        Yii::$app->session->remove('identity_type');
-        Yii::$app->session->remove('identity_no');
-        Yii::$app->session->remove('course_code');
-        Yii::$app->session->remove('existing_learner');
-        Yii::$app->session->remove('enrolment_no');
+        $stateList = [];
+        if (!empty(Yii::$app->request->get('stream_code'))) {
+            $stateList['stream_code'] = Yii::$app->request->get('stream_code');
+            $this->stream_code = Yii::$app->request->get('stream_code');
+        }
+        if (!empty(Yii::$app->request->get('block_code'))) {
+            $stateList['block_code'] = Yii::$app->request->get('block_code');
+            $this->block_code = Yii::$app->request->get('block_code');
+        }
+        if (!empty(Yii::$app->request->get('is_special_category'))) {
+            $stateList['is_special_category'] = Yii::$app->request->get('is_special_category');
+            $this->is_special_category = Yii::$app->request->get('is_special_category');
+        }
+        Yii::$app->session->set('stateList', $stateList);
+    }
+    
+    public function setIndexData()
+    {
+        $stateList = Yii::$app->session->get('stateList');
+        
+        $indexList = [];
+        
+        $indexList['stream_code'] = $stateList['stream_code'];
+        $indexList['block_code'] = $stateList['block_code'];
+        
+        if ($stateList['stream_code'] < Stream::STREAM_3CODE) {
+            $this->existing_learner = 0;
+            $this->enrolment_no = NULL;
+        }
+        if (!empty($stateList['is_special_category']) && $stateList['is_special_category'] != Student::SPECIAL_CATEGORY_NEPIA) {
+            $this->command_id = NULL;
+        }
+        
+        if ($stateList['stream_code'] == Stream::STREAM_3CODE && $this->course_code == \common\models\Course::SENIOR_SECONDARY) {
+            $indexList['stream_code'] = Stream::STREAM_4CODE;
+        }
+        else if ($stateList['stream_code'] == Stream::STREAM_4CODE && $this->course_code == \common\models\Course::SECONDARY) {
+            $indexList['stream_code'] = Stream::STREAM_3CODE;
+        }
+
+        if ($stateList['stream_code'] >= Stream::STREAM_3CODE) {
+            $blockCode = \common\models\Block::getActiveBlock($stateList['stream_code']);
+            if (empty($blockCode)) {
+                throw new \components\exceptions\AppException('Block Date data not found !!');
+            }
+            $indexList['block_code'] = $blockCode;
+        }
+        $indexList['state_code'] = $this->state_code;
+        $indexList['identity_type'] = $this->identity_type;
+        $indexList['identity_no'] = $this->identity_no;
+        $indexList['course_code'] = $this->course_code;
+        $indexList['existing_learner'] = $this->existing_learner;
+        $indexList['enrolment_no'] = $this->enrolment_no;
+        $indexList['filled_state'] = 1;
+        $indexList['is_special_category'] = $this->is_special_category;
+        $indexList['command_id'] = $this->command_id;
+        $indexList['other_identity_name'] = $this->other_identity_name;
+        Yii::$app->session->set('indexList', $indexList);
+    }
+    
+    public function setBasicDetailAttributes($list)
+    {
+        $this->stream_code = $list['stream_code'];
+        $this->block_code = $list['block_code'];
+        $this->state_code = $list['state_code'];
+        $this->identity_type = $list['identity_type'];
+        $this->identity_no = $list['identity_no'];
+        $this->course_code = $list['course_code'];
+        $this->existing_learner = $list['existing_learner'];
+        $this->enrolment_no = $list['enrolment_no'];
+        $this->is_special_category = $list['is_special_category'];
+        $this->command_id = $list['command_id'];
+        $this->other_identity_name = $list['other_identity_name'];
+        $this->permanent_state = $list['state_code'];
+        $this->academic_year = \common\models\AcademicYear::getActiveAcademicYearCode($this->stream_code);
+        
+        $stateModel = State::findByCode($list['state_code']);
+        if ($this->is_special_category == Student::SPECIAL_CATEGORY_NEPIA || $this->is_special_category == Student::SPECIAL_CATEGORY_JAIL
+                || $stateModel['country_code'] != \common\models\location\Country::INDIA_COUNTRY) {
+            $this->email_verified = 1;
+            $this->mobile_verified = 1;
+            $this->ex_serviceman = 0;
+        }
+        
+        if ($this->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
+            $this->loadExistingData();
+        }
     }
 
     public function loadBasicDetails($guid = NULL)
@@ -1008,6 +1090,15 @@ class RegistrationForm extends \yii\base\Model
         
         if (empty($student->trade_id)) {
             $student->trade_id = NULL;
+        }
+        
+        if(!empty($this->state_code)){
+            $stateModel = State::findByCode($this->state_code);
+            if($stateModel['country_code'] != Country::INDIA_COUNTRY){
+                $student->admission_type = student::ADMISSION_TYPE_FOREIGN;
+            }else{
+                $student->admission_type = student::ADMISSION_TYPE_DOMESTIC;
+            }
         }
 
         if (empty($student->guid)) {

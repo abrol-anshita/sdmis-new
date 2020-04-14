@@ -213,5 +213,21 @@ class User extends \yii\web\User
     {
         return !empty($this->getIdentity()) &&($this->getIdentity()->role_id == Role::ROLE_ADMISSION_APPROVER) ? TRUE : FALSE;
     }
+    
+    public function isForeignStudyCenter()
+    {
+        $userConnection = \common\models\UserConnection::findByUserId($this->getId());
+        if(empty($userConnection) || empty($userConnection['study_center_id'])){
+            return false;
+        }
+        
+        $studyCenterModel = \common\models\StudyCenter::findById($userConnection['study_center_id']);
+
+        if($studyCenterModel['regional_center_code'] != \common\models\Regional::REGION_CODE_FOREIGN){
+            return false;
+        }
+        
+        return true;
+    }
 
 }

@@ -89,6 +89,9 @@ class Student extends BaseStudent implements IdentityInterface
     const TMA_PREVIOUS_YEAR = 2; 
     const TMA_LATE_FEE = 3; 
     
+    const ADMISSION_TYPE_DOMESTIC = 1;
+    const ADMISSION_TYPE_FOREIGN = 2;
+    
     
     public $jobError;
 
@@ -2231,6 +2234,12 @@ class Student extends BaseStudent implements IdentityInterface
                 else {
                     $studentModel->is_result = self::IS_RESULT_BLOCKED_NO;
                 }
+            }
+        }
+        if(!empty($studentData['stateCode'])){
+            $stateModel = location\State::findByCode($studentData['stateCode']);
+            if(!empty($stateModel) && $stateModel['country_code'] != location\Country::INDIA_COUNTRY){
+                $studentModel->admission_type = self::ADMISSION_TYPE_FOREIGN;
             }
         }
 
