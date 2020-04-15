@@ -83,7 +83,10 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/Uninterrupted_teaching_learning_for_learners_CM.JPG" target="_blank">Uninterrupted Teaching</a>
                             </div>
                             <div class="quick__links-items item--main">
-                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/Notification_Exam-2.jpg" target="_blank">Examination Notice</a>
+                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/Notification_Exam-2.jpg" target="_blank">Exam Notice 1</a>
+                            </div>
+                            <div class="quick__links-items item--main">
+                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/ExamNotification13of2020.JPG" target="_blank">Exam Notice 2</a>
                             </div>
                         </div>
                     <?php endif; ?>
@@ -101,6 +104,11 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                 <!-- Main Menu end -->
 
                 <div class="streams__wrapper-banner">
+                    <div class="banner--item">
+                        <figure> 
+                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/IMG-20200414-WA0017.jpg" class="img-fluid">
+                        </figure>
+                    </div>
                     <div class="banner--item">
                         <figure> 
                             <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/1585630717148.JPEG" class="img-fluid">
