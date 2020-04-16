@@ -123,7 +123,7 @@ class RegistrationController extends AppController
             $model->load(Yii::$app->request->post());
             if ($model->validate()) {
                 $stateModel = State::findByCode($model->state_code);
-                if($stateModel['country_code'] != $countryCode){
+                if(!empty($token) && $stateModel['country_code'] != $countryCode){
                     throw new \components\exceptions\AppException('Invalid state selected');
                 }
                 $model->setIndexData();
