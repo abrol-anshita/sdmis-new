@@ -12,7 +12,7 @@ $this->registerJs('CropController.crop();');
 $studentModel = Yii::$app->student->identity;
 $isExistingLearner = !Yii::$app->student->isGuest && $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES ? true : false;
 $action = $studentModel->admission_type == Student::ADMISSION_TYPE_DOMESTIC ? ['/payment/icici/registration'] : '/payment/payu/registration';
-$sign = $studentModel->admission_type == Student::ADMISSION_TYPE_DOMESTIC ? '&#8377;' : '&#36;';
+//$sign = $studentModel->admission_type == Student::ADMISSION_TYPE_DOMESTIC ? '&#8377;' : '&#36;';
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -435,15 +435,15 @@ $form = ActiveForm::begin([
                         <ul class="is__review-section__list">
                             <li class="third">
                                 <span class="is__review-section__list--field">Registration Fees</span>
-                                <span class="is__review-section__list--detail"><?=  !empty($studentFees['registrationFees']) ? $sign.' '.$studentFees['registrationFees'] . '.00' : '' ?></span>
+                                <span class="is__review-section__list--detail"><?=  !empty($studentFees['registrationFees']) ? Student::currencySign($studentModel->admission_type).' '.$studentFees['registrationFees'] . '.00' : '' ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Online Application Fees</span>
-                                <span class="is__review-section__list--detail"><?= !empty($studentFees['applicationFees']) ? $sign.' '.$studentFees['applicationFees'] : '' ?></span>
+                                <span class="is__review-section__list--detail"><?= !empty($studentFees['applicationFees']) ? Student::currencySign($studentModel->admission_type).' '.$studentFees['applicationFees'] : '' ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Total Fees</span>
-                                <span class="is__review-section__list--detail"><?= !empty($studentFees['totalFees']) ? $sign.' '.$studentFees['totalFees'] : '' ?></span>
+                                <span class="is__review-section__list--detail"><?= !empty($studentFees['totalFees']) ? Student::currencySign($studentModel->admission_type).' '.$studentFees['totalFees'] : '' ?></span>
                             </li> 
                         </ul>
 
@@ -455,7 +455,7 @@ $form = ActiveForm::begin([
                             <?php if (!empty($studentDocuments)): ?>
                                 <?php foreach ($studentDocuments as $value): ?>
                                     <li>
-                                        <a href="javascript:;">
+                       v                 <a href="javascript:;">
                                             <figure data-fancybox="gallery" href="<?= $value['cdn_path'] ?>">
                                                 <img src="<?= $value['cdn_path'] ?>" alt="image" />
                                                 <span class="croppingImages" data-id="<?= $value['mediaId'] ?>" data-studentguid="<?= $studentModel->guid ?>" title="Resize or Crop Media" data-path="<?= $value['cdn_path'] ?>" style="height: 25px; width: 25px;background-color: #e73c51;border-radius: 50%;display: inline-block;cursor: pointer;position: absolute; right: 10px; top: 5px;"><i class="fa fa-crop" style="color: #fff;left: 5px;top: 3px;position: relative;"></i></span>
@@ -594,7 +594,7 @@ $form = ActiveForm::begin([
                                                     <td><?= $value['gateway_id']; ?></td>
                                                     <td><?= ($value['module'] == \common\models\StudentFee::MODULE_RECHECK_FEE) ? 'RECHECK/RE-EVALUATION' : $value['module']; ?> <?= !empty($value['eservice_id']) ? ' ('.common\models\Eservice::getName($value['eservice_id']).')' : ''?></td>
                                                     <td><?= $value['type'] ?></td>
-                                                    <td><?= $value['amount'] ?></td>
+                                                    <td><?= Student::currencySign($studentModel->admission_type).$value['amount'] ?></td>
                                                     <td><?= $value['payment_mode'] ?></td>
                                                     <td><?= $value['status'] ?></td>
                                                     <td><?= $value['is_consumed'] == 1 ? 'Yes' : 'No' ?></td>

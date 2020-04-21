@@ -26,7 +26,7 @@ $this->registerJs('ExamCenterController.calendar();');
                                                 <?php foreach ($transactionData as $transKey => $trans): ?>
                                                     <li>
                                                         <span class="is__review-section__list--field"><?= $transKey ?> </span>
-                                                        <span class="is__review-section__list--detail"><?= $trans ?></span>
+                                                        <span class="is__review-section__list--detail"><?php  if(in_array($transKey ,['transaction_amount','amt', 'net_amount_debit','additional_charges', 'disc'])){ echo common\models\Student::currencySign($admission_type); } echo  $trans ?></span>
                                                     </li>
                                                 <?php endforeach; ?>
                                             <?php endforeach; ?>

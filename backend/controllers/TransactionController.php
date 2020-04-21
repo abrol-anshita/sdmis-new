@@ -36,6 +36,7 @@ class TransactionController extends AdminController
         if (Yii::$app->request->isPost) {
             $txnId = Yii::$app->request->post('txnid');
             $method = Yii::$app->request->post('method');
+            $transactionModel = Transaction::findByTransactionId($txnId);
             if (empty($txnId) || empty($method)) {
                 $this->setErrorMessage('Transaction Id or payment method cannot be empty.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['transaction/index']));
@@ -58,7 +59,8 @@ class TransactionController extends AdminController
 
         return $this->render('index', [
                     'transaction' => $response,
-                    'method' => $method
+                    'method' => $method,
+                    'admission_type'=> $transactionModel['admission_type']
         ]);
     }
     
