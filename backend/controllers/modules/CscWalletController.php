@@ -5,6 +5,7 @@ namespace backend\controllers\modules;
 use Yii;
 use common\models\ExamCenter;
 use common\models\caching\ModelCache;
+use backend\models\RefundForm;
 
 /**
  * Description of CscWalletController
@@ -92,6 +93,19 @@ class CscWalletController extends \backend\controllers\AdminController
         }
 
         return $this->render('index');
+    }
+    
+    public function actionProcessRefund()
+    {
+        $model = new RefundForm;
+        
+        if($model->load(Yii::$app->request->post()) && $model->validate()){
+            pr($model);
+        }
+        
+        return $this->render('process-refund', [
+            'model' => $model
+        ]);
     }
 
 }
