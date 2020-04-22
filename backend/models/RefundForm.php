@@ -23,7 +23,7 @@ class RefundForm extends Model
     public function rules()
     {
         return [
-            [['transaction_id', 'csc_transaction_id', 'csc_id'], 'required'],
+            [['transaction_id', 'csc_transaction_id'], 'required'],
             [['transaction_id', 'csc_transaction_id', 'csc_id'], 'string'],
         ];
     }

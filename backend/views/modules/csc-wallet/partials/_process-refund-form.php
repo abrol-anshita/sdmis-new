@@ -15,7 +15,7 @@ use yii\bootstrap\ActiveForm;
         <?=
                 $form->field($model, 'csc_transaction_id', [
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->passwordInput(['placeholder' => 'CSC Txn Id', 'class' => 'form-control is__form__field'])
+                ->textInput(['placeholder' => 'CSC Txn Id', 'class' => 'form-control is__form__field'])
                 ->label('<label class="is__form__label">CSC Txn Id</label>');
         ?>
     </div>
@@ -23,7 +23,7 @@ use yii\bootstrap\ActiveForm;
         <?=
                 $form->field($model, 'transaction_id', [
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->passwordInput(['placeholder' => 'Merchamt Txn Id', 'class' => 'form-control is__form__field'])
+                ->textInput(['placeholder' => 'Merchamt Txn Id', 'class' => 'form-control is__form__field'])
                 ->label('<label class="is__form__label">Merchamt Txn Id</label>');
         ?>
     </div>
@@ -31,7 +31,7 @@ use yii\bootstrap\ActiveForm;
         <?=
                 $form->field($model, 'csc_id', [
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->passwordInput(['placeholder' => 'CSC Id', 'class' => 'form-control is__form__field'])
+                ->textInput(['placeholder' => 'CSC Id', 'class' => 'form-control is__form__field'])
                 ->label('<label class="is__form__label">CSC Id</label>');
         ?>
     </div>
