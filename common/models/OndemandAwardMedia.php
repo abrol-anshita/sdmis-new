@@ -11,6 +11,11 @@ class OndemandAwardMedia extends BaseOndemandAwardMedia
     /**
      * @inheritdoc
      */
+    
+    const TYPE_IMAGE = 'image';
+    const TYPE_VIDEO = 'video';
+    const TYPE_ATTACHMENT = 'attachment';
+    
     public function behaviors()
     {
         return [
@@ -74,7 +79,7 @@ class OndemandAwardMedia extends BaseOndemandAwardMedia
                     $this->uploadFile($file, $options);
                 }
             }
-
+                
             foreach ($this->uploadResponse as $imagePrefix => $image) {
 
                 if (isset($options['mediaModel']) && $options['mediaModel'] instanceof OndemandAwardMedia) {
@@ -89,7 +94,7 @@ class OndemandAwardMedia extends BaseOndemandAwardMedia
                     }
                 }
                 else {
-                    $mediaModel = new OndemandAwardMedia;
+                    $mediaModel = new Media;
                     $mediaModel->isNewRecord = TRUE;
                 }
 

@@ -15,6 +15,7 @@ return [
     //Upload Settings
     'upload.ai.dir' => dirname(__FILE__) . '/../../ai/web/uploads',
     'upload.dir' => dirname(__FILE__) . '/../../frontend/web/uploads',
+    'upload.dir.back' => dirname(__FILE__) . '/../../backend/web/uploads',
     'upload.dir.tempFolderName' => 'temp',
     'upload.dir.paperFolderName' => 'paper',
     'upload.baseHttpPath' => $httpProtocol.'://' . $domain . '/uploads',
