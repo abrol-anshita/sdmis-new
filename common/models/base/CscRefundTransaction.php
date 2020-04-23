@@ -14,7 +14,7 @@ use Yii;
  * @property int $student_id
  * @property string $amount
  * @property string $response_amount
- * @property string $status
+ * @property int $status
  * @property string $response
  * @property int $created_on
  * @property int $modified_on
@@ -38,11 +38,10 @@ class CscRefundTransaction extends \yii\db\ActiveRecord
     {
         return [
             [['gateway_id', 'transaction_id', 'csc_id'], 'required'],
-            [['student_id', 'created_on', 'modified_on'], 'integer'],
+            [['student_id', 'status', 'created_on', 'modified_on'], 'integer'],
             [['amount', 'response_amount'], 'number'],
             [['response'], 'string'],
             [['gateway_id', 'transaction_id', 'csc_id'], 'string', 'max' => 100],
-            [['status'], 'string', 'max' => 50],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
         ];
     }

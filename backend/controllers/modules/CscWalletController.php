@@ -100,7 +100,15 @@ class CscWalletController extends \backend\controllers\AdminController
         $model = new RefundForm;
         
         if($model->load(Yii::$app->request->post()) && $model->validate()){
-            pr($model);
+            $result = $model->processData();
+            
+            if($result['status'] == false){
+                $this->setErrorMessage($result['message']);
+            }
+            if($result['status'] == true){
+                $this->setSuccessMessage($result['message']);
+            }
+            return $this->refresh();
         }
         
         return $this->render('process-refund', [

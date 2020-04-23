@@ -12,6 +12,25 @@ use common\models\base\CscRefundTransaction as BaseCscRefundTransaction;
  */
 class CscRefundTransaction extends BaseCscRefundTransaction
 {
+    const STATUS_NOT_REFUNDED = 0;
+    const STATUS_REFUNDED = 1;
+    
+    /**
+     * @inheritdoc
+     */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
+                ],
+            ]
+        ];
+    }
+    
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -45,5 +64,14 @@ class CscRefundTransaction extends BaseCscRefundTransaction
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['gatewayId' => $gatewayId], $params));
     }
     
+    public function saveRecord($params)
+    {
+        $model = new CscRefundTransaction;
+        $model->attributes = $params;
+        if(!$model->save()){
+            throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($model->getErrors()));
+        }
+        return $model;
+    }
     
 }

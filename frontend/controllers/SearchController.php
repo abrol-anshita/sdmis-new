@@ -178,7 +178,7 @@ class SearchController extends AppController
         
         $params = [
             'csc_txn' => '9331180924487882',
-            'merchant_txn' => 'ae95c7eefd8af016df6a',
+            'merchant_txn' => '96a532b5c63ff0381b8e',
             'amount' => '1410.00'
         ];
         $result = $cscObj->refund_log($params);

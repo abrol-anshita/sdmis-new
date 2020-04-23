@@ -10,6 +10,7 @@ use yii\bootstrap\ActiveForm;
         'class' => 'widget__wrapper-searchFilter',
         'autocomplete' => 'off'
     ]]); ?>
+<?= $this->render('/layouts/partials/flash-message.php') ?>
 <div class="row">
     <div class="col-md-4 col-sm-12">
         <?=
@@ -27,12 +28,20 @@ use yii\bootstrap\ActiveForm;
                 ->label('<label class="is__form__label">Merchamt Txn Id</label>');
         ?>
     </div>
-    <div class="col-md-4 col-sm-12">
+    <div class="col-md-2 col-sm-12">
         <?=
                 $form->field($model, 'csc_id', [
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                 ->textInput(['placeholder' => 'CSC Id', 'class' => 'form-control is__form__field'])
                 ->label('<label class="is__form__label">CSC Id</label>');
+        ?>
+    </div>
+    <div class="col-md-2 col-sm-12">
+        <?=
+                $form->field($model, 'amount', [
+                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                ->textInput(['placeholder' => 'Transaction Amount', 'class' => 'form-control is__form__field'])
+                ->label('<label class="is__form__label">Transaction Amount</label>');
         ?>
     </div>
 </div>
