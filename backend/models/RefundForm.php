@@ -29,7 +29,7 @@ class RefundForm extends Model
         return [
             [['transaction_id', 'csc_transaction_id'], 'required'],
             [['transaction_id', 'csc_transaction_id', 'csc_id', 'amount'], 'string'],
-            [['transaction_id', 'csc_transaction_id', 'csc_id'], 'trim'],
+            [['transaction_id', 'csc_transaction_id', 'csc_id'], 'trim'], 
         ];
     }
     
