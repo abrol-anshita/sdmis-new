@@ -2,6 +2,8 @@
 
 namespace backend\controllers\common;
 
+use Yii;
+
 /**
  * Description of UploadFileController
  *
@@ -38,7 +40,7 @@ class UploadFileController extends \backend\controllers\AdminController
             'success' => 0, 
             'url' => ''
         ];
-        if (\Yii::$app->request->isPost) {
+        if (Yii::$app->request->isPost) {
 
             $file = \yii\web\UploadedFile::getInstanceByName('file');
 
@@ -58,7 +60,20 @@ class UploadFileController extends \backend\controllers\AdminController
 
                 $model = new \common\models\Media;
                 $awsResponse = $model->processLocalFileAndCreateNewMedia($filePath, $options);
+                
+                
+                $handle = fopen($file, "r");
+                if ($handle) {
+                    while (($line = fgets($handle)) !== false) {
+                        print_r($line); die;
+                    }
 
+                    fclose($handle);
+                } else {
+                    // error opening the file.
+                }
+                
+                
                 $response = ['success' => 1, 'extension' => $extension, 'fileName' => $file->name, 'media' => $awsResponse];
             }
             else {
@@ -66,6 +81,30 @@ class UploadFileController extends \backend\controllers\AdminController
             }
         }
 
+        return \components\Helper::outputJsonResponse($response);
+    }
+    
+    public function actionUploadAwardEntry()
+    {
+        $response = [
+            'success' => 0, 
+            'url' => ''
+        ];
+        if (Yii::$app->request->isPost) {
+            $file = \yii\web\UploadedFile::getInstanceByName('file');
+            $uploadDir = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
+            $extension = $file->extension;
+            $fileName = time() . '_' . $file->baseName;
+            $filePath = $uploadDir . '/' . $fileName;
+            if ($file->saveAs($filePath)) {
+                $result = \common\models\Media::saveOnS3($fileName . '.' . $extension, $extension);
+                pr($result);
+                $response = ['success' => 1, 'extension' => $extension, 'fileName' => $file->name, 'media' => $result];
+            }
+            else {
+                $response = ['success' => 0, 'error' => 'Unable to saving image or file.'];
+            }
+        }
         return \components\Helper::outputJsonResponse($response);
     }
 

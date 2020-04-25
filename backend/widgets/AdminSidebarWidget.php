@@ -948,6 +948,18 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/student-eservice/index']),
                 'name' => 'Student E-Services'
             ],
+            'award-entry' => [
+                'icon' => 'fa fa-trophy',
+                'url' => 'javascript:void()',
+                'name' => 'Award Entry',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/award-entry/import']),
+                        'name' => 'Import',
+                    ],
+                ]
+            ],
             'master' => [
                 'icon' => 'fa fa-server',
                 'url' => 'javascript:void()',

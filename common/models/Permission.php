@@ -52,6 +52,9 @@ class Permission extends BasePermission
     const ESERVICE = 'ESERVICE';
     const ESERVICE_DETAIL = 'ESERVICE_DETAIL';
     const STUDENT_ESERVICE = 'STUDENT_ESERVICE';
+    
+    const AWARD_ENTRY = 'AWARD_ENTRY';
+    const IMPORT_AWARD_ENTRY = 'IMPORT_AWARD_ENTRY';
 
    
    
@@ -143,7 +146,8 @@ class Permission extends BasePermission
             self::REGIONAL_CENTER => 'Regional Center',
             self::STUDY_CENTER => 'Study Center',
             self::FEES => 'Fees',
-            self::STUDENT_ESERVICE =>'Student Eservices'
+            self::STUDENT_ESERVICE =>'Student Eservices',
+            self::AWARD_ENTRY => 'Award Entry'
         ];
     }
 
