@@ -215,5 +215,39 @@ class AuthController extends AppController
         print "<pre>";
         print_r($result);die;
     }
+    
+    public function actionImpersonate($guid, $studentguid = null)
+    {
+        if (empty($guid)) {
+            throw new \components\exceptions\AppException("Invalid Request.");
+        }
+
+        $user = \common\models\User::findByGuid($guid);
+        if (empty($user)) {
+            throw new \components\exceptions\AppException("Oops! You trying to access user doesn't exists.");
+        }
+        
+        $token = \common\models\User::setApiAuthToken($user['id']);
+        
+        Yii::$app->student->logout();
+        if (!empty($studentguid)) {
+            $model = \common\models\Student::findByGuid($studentguid, [
+                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            if (empty($model)) {
+                throw new \components\exceptions\AppException("Invalid Request.");
+            }
+            Yii::$app->student->login($model, 3600 * 60 * 60);
+        }
+        $streamCode = \common\models\Stream::STREAM_1CODE;
+        $blockCode = \common\models\Block::getActiveBlock($streamCode);
+        
+        if(empty($blockCode)){
+            throw new \components\exceptions\AppException('No Active block found for stream 1');
+        }
+        
+        $redirectUrl = Yii::$app->params['domain'] . "/registration/index?stream_code=$streamCode&block_code=$blockCode&token=$token";
+        return $this->redirect($redirectUrl);
+    }
 
 }

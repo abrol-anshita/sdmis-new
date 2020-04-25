@@ -54,6 +54,11 @@ class UserConnection extends BaseUserConnection
         if (isset($params['studyCenterId'])) {
             $modelAQ->andWhere($tableName . '.study_center_id =:studyCenterId', [':studyCenterId' => $params['studyCenterId']]);
         }
+        
+        if (isset($params['notNullstudyCenterId'])) {
+            $modelAQ->andWhere($tableName . '.study_center_id IS NOT NULL');
+        }
+        
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 

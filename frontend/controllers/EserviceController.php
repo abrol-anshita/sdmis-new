@@ -8,6 +8,7 @@ use yii\helpers\ArrayHelper;
 use yii\web\UploadedFile;
 use common\models\caching\ModelCache;
 use common\models\StudentEservice;
+use common\models\Student;
 
 /**
  * Description of EServiceControoler
@@ -29,9 +30,9 @@ class EserviceController extends AppController
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
 
-//        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->existing_learner == 1) {
-//            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-//        }
+        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
         
         if (!Yii::$app->student->isGuest) {
             $this->studentId = Yii::$app->student->identity->id;

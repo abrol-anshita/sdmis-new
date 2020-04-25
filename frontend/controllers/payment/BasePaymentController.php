@@ -177,6 +177,7 @@ class BasePaymentController extends \frontend\controllers\AppController
             'student_id' => $this->_studentModel->id,
             'status' => Transaction::TYPE_STATUS_FOR_CREATED,
             'amount' => $amount,
+            'admission_type' => $this->_studentModel->admission_type
         ];
         
         if($this->integration === self::GATEWAY_CSC){

@@ -227,6 +227,34 @@ class User extends BaseUser implements IdentityInterface
         $expire = Yii::$app->params['user.passwordResetTokenExpire'];
         return $timestamp + $expire >= time();
     }
+    
+    /**
+     * Generate OTP Token for a user
+     * 
+     * @param int $userId
+     * @param int $otpTimeOut minutes
+     */
+    public static function setApiAuthToken($userId, $otpTimeOut = 30)
+    {
+        $userModel = User::findOne($userId);
+
+        //Generate OTP to use in login to admin module
+        if ($userModel !== NULL) {
+            $token = Yii::$app->security->generateRandomString();
+            $userModel->api_auth_token = $token;
+            $userModel->api_auth_token_expiry = time() + (60 * $otpTimeOut);
+            $userModel->save(FALSE, ['api_auth_token', 'api_auth_token_expiry']);
+
+            return $token;
+        }
+
+        return false;
+    }
+    
+    public static function findByToken($token, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['apiAuthToken' => $token], $params));
+    }
 
     /**
      * {@inheritdoc}
@@ -384,6 +412,10 @@ class User extends BaseUser implements IdentityInterface
             if (isset($params['stream'])) {
                 $modelAQ->andWhere(['like', 'user_connection.stream', $params['stream']]);
             }
+        }
+        
+        if (isset($params['apiAuthToken'])) {
+            $modelAQ->andWhere('user.api_auth_token =:apiAuthToken', [':apiAuthToken' => $params['apiAuthToken']]);
         }
         
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);

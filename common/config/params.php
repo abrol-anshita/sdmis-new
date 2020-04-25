@@ -36,7 +36,7 @@ return [
     'email.fromEmail' => 'admin@nios.ac.in',
     
     'applicationEnv' => 'PROD',
-    'cacheBustingTimestamp' => '2019122819',
+    'cacheBustingTimestamp' => '2019122821',
     'master.password' => 'ispl@nios!@12',
     
     'paginationLimit' => 100,
@@ -81,6 +81,10 @@ return [
         'HDFC' => [
             'merchantKey' => 'IewMtu',
             'merchantSalt' => 'yJ8OC2bS'
+        ],
+        'IHDFC' => [
+            'merchantKey' => 'QsA1dS',
+            'merchantSalt' => 'Iy9nLMbe'
         ]
     ],
     'icici' => [

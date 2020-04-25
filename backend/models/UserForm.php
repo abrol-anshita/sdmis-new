@@ -32,6 +32,7 @@ class UserForm extends \yii\base\Model
     public $student_capacity;
     public $stream;
     public $is_overflow;
+    public $co_ordinator_rc;
     
     const SCENARIO_USER_UPDATE = 'update';
     const SCENARIO_CHANGE_PASSWORD = 'changePassword';
@@ -52,11 +53,19 @@ class UserForm extends \yii\base\Model
                             || $model->role_id == '10') ? TRUE : FALSE;
             },
             'whenClient' => "function (attribute, value) {
-                return ($('#userform-regional_code').val() == '4' 
-                || $('#userform-regional_code').val() == '9'
-                || $('#userform-regional_code').val() == '10') ? true : false;
+                return ($('#userform-role_id').val() == '4' 
+                || $('#userform-role_id').val() == '9'
+                || $('#userform-role_id').val() == '10') ? true : false;
             }"
             , 'except' => self::SCENARIO_USER_UPDATE],
+                    
+            ['co_ordinator_rc', 'required', 'when' => function ($model) {
+                    return ($model->role_id == '36') ? TRUE : FALSE;
+            },
+            'whenClient' => "function (attribute, value) {
+                return ($('#userform-role_id').val() == '36') ? true : false;
+            }", 
+                'except' => self::SCENARIO_USER_UPDATE],
                     
             ['exam_center_code', 'required', 'when' => function ($model) {
                 return ($model->role_id == '3') ? TRUE : FALSE;
@@ -93,7 +102,7 @@ class UserForm extends \yii\base\Model
             ['email', 'email'],
             ['password', 'string', 'min' => 6],
             [['verifypassword'], 'compare', 'compareAttribute' => 'password', 'skipOnEmpty' => false, 'message' => 'Verify Password should exactly match Password'],
-            [['stream'], 'safe']
+            [['stream', 'co_ordinator_rc'], 'safe']
         ];
     }
     
@@ -181,6 +190,16 @@ class UserForm extends \yii\base\Model
                 \common\models\UserConnection::deleteAll(['user_id' => $model->id]);
                 $stream = implode(',', $this->stream);
                 (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'stream' => $stream]);
+            }
+            
+            if (($this->role_id == \common\models\Role::ROLE_COORDINATOR)) {
+                //Delete Attach Role Before adding new Role
+                \common\models\UserConnection::deleteAll(['user_id' => $model->id]);
+                if(!empty($this->co_ordinator_rc)){
+                    foreach ($this->co_ordinator_rc as $key => $regionalCenter) {
+                        (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'regional_code' => $regionalCenter]);
+                    }
+                }
             }
 
             $transaction->commit();

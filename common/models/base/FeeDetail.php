@@ -41,7 +41,7 @@ class FeeDetail extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['fee_id', 'fee_type_id', 'amount', 'created_by'], 'required'],
+            [['fee_id', 'amount', 'created_by'], 'required'],
             [['fee_id', 'fee_type', 'no_of_days', 'display_order', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['fee_type_id'], 'string'],
             [['amount'], 'number'],

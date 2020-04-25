@@ -16,6 +16,8 @@ use Yii;
  * @property string $access_token
  * @property string $password_hash
  * @property string $password_reset_token
+ * @property string $api_auth_token
+ * @property string $api_auth_token_expiry
  * @property string $firstname
  * @property string $lastname
  * @property string $email
@@ -58,6 +60,8 @@ use Yii;
  * @property ExamCenter[] $examCenters
  * @property ExamCenter[] $examCenters0
  * @property ExamCenterCalendar[] $examCenterCalendars
+ * @property ExamDatesheet[] $examDatesheets
+ * @property ExamDatesheet[] $examDatesheets0
  * @property ExaminationPaper[] $examinationPapers
  * @property Fee[] $fees
  * @property Fee[] $fees0
@@ -134,7 +138,7 @@ class User extends \yii\db\ActiveRecord
             [['guid', 'role_id', 'username', 'auth_key', 'password_hash', 'firstname', 'email'], 'required'],
             [['ref_id', 'role_id', 'status', 'student_capacity', 'student_count', 'verifier_clock', 'approver_clock', 'is_overflow', 'is_deleted', 'last_login', 'created_by', 'modified_by', 'modified_on', 'created_on'], 'integer'],
             [['guid'], 'string', 'max' => 36],
-            [['username', 'password_hash', 'password_reset_token', 'firstname', 'lastname', 'email'], 'string', 'max' => 255],
+            [['username', 'password_hash', 'password_reset_token', 'api_auth_token', 'api_auth_token_expiry', 'firstname', 'lastname', 'email'], 'string', 'max' => 255],
             [['auth_key', 'access_token'], 'string', 'max' => 32],
             [['username'], 'unique'],
             [['email'], 'unique'],
@@ -159,6 +163,8 @@ class User extends \yii\db\ActiveRecord
             'access_token' => Yii::t('app', 'Access Token'),
             'password_hash' => Yii::t('app', 'Password Hash'),
             'password_reset_token' => Yii::t('app', 'Password Reset Token'),
+            'api_auth_token' => Yii::t('app', 'Api Auth Token'),
+            'api_auth_token_expiry' => Yii::t('app', 'Api Auth Token Expiry'),
             'firstname' => Yii::t('app', 'Firstname'),
             'lastname' => Yii::t('app', 'Lastname'),
             'email' => Yii::t('app', 'Email'),
@@ -383,6 +389,22 @@ class User extends \yii\db\ActiveRecord
     public function getExamCenterCalendars()
     {
         return $this->hasMany(ExamCenterCalendar::className(), ['created_by' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getExamDatesheets()
+    {
+        return $this->hasMany(ExamDatesheet::className(), ['created_by' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getExamDatesheets0()
+    {
+        return $this->hasMany(ExamDatesheet::className(), ['modified_by' => 'id']);
     }
 
     /**

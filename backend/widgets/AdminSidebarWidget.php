@@ -1520,6 +1520,11 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/modules/csc-wallet/index']),
                 'name' => 'MIS CSC Wallet'
             ],
+            'process-refund' => [
+                'icon' => 'fa fa-money',
+                'url' => Url::toRoute(['/modules/csc-wallet/process-refund']),
+                'name' => 'Process Refund'
+            ],
         ];
     }
     

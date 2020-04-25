@@ -168,5 +168,21 @@ class SearchController extends AppController
         $result = $cscObj->retrieveTransactionDetail('51d4b969351cabf53720');
         pr($result);
     }
+    
+    public function actionWalletRefund()
+    {
+        $dataParams = [
+            'paymentMethod' => \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET,
+        ];
+        $cscObj = new \components\cscwallet\CscWallet($dataParams);
+        
+        $params = [
+            'csc_txn' => '9331180924487882',
+            'merchant_txn' => '96a532b5c63ff0381b8e',
+            'amount' => '1410.00'
+        ];
+        $result = $cscObj->refund_log($params);
+        pr($result);
+    }
 
 }

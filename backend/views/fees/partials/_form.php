@@ -3,6 +3,7 @@
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
+use common\models\Fee;
 
 /* @var $this yii\web\View */
 /* @var $model common\models\Fees */
@@ -18,7 +19,16 @@ $form = ActiveForm::begin([
         ]);
 ?>
 <div class="row">
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    <div class="col-md-4 col-sm-4 col-xs-12">
+        <?=
+            $form->field($model, 'admission_type', [
+                'template' => "{label}\n{input}\n{hint}\n{error}",
+            ])
+            ->dropDownList(common\models\Fee::getAdmissionType(), ['class' => 'chzn-select', 'prompt' => 'Select Admission Type']
+            )->label('Type');
+        ?>
+    </div>
+    <div class="col-md-4 col-sm-4 col-xs-12">
         <?=
             $form->field($model, 'academic_year_code', [
                 'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -27,7 +37,7 @@ $form = ActiveForm::begin([
             )->label('Academic Year');
         ?>
     </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    <div class="col-md-4 col-sm-4 col-xs-12">
         <?=
             $form->field($model, 'stream_code', [
                 'template' => "{label}\n{input}\n{hint}\n{error}",

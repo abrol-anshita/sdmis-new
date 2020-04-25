@@ -60,6 +60,10 @@ class Fee extends BaseFee
         if (isset($params['courseCode'])) {
             $modelAQ->andWhere($tableName.'.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
         }
+        
+        if (isset($params['admissionType'])) {
+            $modelAQ->andWhere($tableName.'.admission_type =:admissionType', [':admissionType' => $params['admissionType']]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -77,5 +81,13 @@ class Fee extends BaseFee
     public static function findByKeys($params = [])
     {
         return self::findByParams($params);
+    }
+    
+    public static function getAdmissionType()
+    {
+        return [
+            1 => 'Domestic',
+            2 => 'Foreign'
+        ];
     }
 }

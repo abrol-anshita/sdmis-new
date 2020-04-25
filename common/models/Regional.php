@@ -15,6 +15,7 @@ class Regional extends BaseRegional
     
     const REGION_CODE_107 = 107;
     const REGION_CODE_HYDERABAD = 101;
+    const REGION_CODE_FOREIGN = 108;
     /**
      * @inheritdoc
      */

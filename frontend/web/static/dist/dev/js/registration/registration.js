@@ -1907,6 +1907,9 @@ RegistrationController.CreateUpdate = (function ($) {
                 success: function (data) {
                     $('select#registrationform-study_center_state').html(data);
                     $('#registrationform-study_center_state').trigger('chosen:updated');
+                    
+                    $('.js-state').html(data);
+                    $('.js-state').trigger('chosen:updated');
                 }
             });
         });

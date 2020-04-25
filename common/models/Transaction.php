@@ -44,6 +44,7 @@ class Transaction extends BaseTransaction
     
     const IS_CONSUMED_YES = 1;
     const IS_CONSUMED_NO = 0;
+    const IS_CONSUMED_REFUND = 2;
     
     const LIMIT = 200;
 
@@ -184,6 +185,10 @@ class Transaction extends BaseTransaction
         if (isset($params['isConsumed'])) {
             $modelAQ->andWhere($tableName . '.is_consumed =:isConsumed', [':isConsumed' => $params['isConsumed']]);
         }
+        
+        if (isset($params['gatewayId'])) {
+            $modelAQ->andWhere($tableName . '.gateway_id =:gatewayId', [':gatewayId' => $params['gatewayId']]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
 
@@ -217,6 +222,11 @@ class Transaction extends BaseTransaction
     public static function findByIsProcessed($isProcessed, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['isProcessed' => $isProcessed], $params));
+    }
+    
+    public static function findByGatewayId($gatewayId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['gatewayId' => $gatewayId], $params));
     }
 
     public function createTransactionId()

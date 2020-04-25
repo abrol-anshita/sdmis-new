@@ -195,34 +195,8 @@ class CscWallet extends Component
         );
 
         $post = json_encode($json_data_array);
-        // cURL Request starts here
-        $ch = curl_init();
-        $headers = array('Content-Type: application/json');
-        curl_setopt_array($ch, array(
-            CURLOPT_RETURNTRANSFER => 1,
-            CURLOPT_URL => "https://bridge.csccloud.in/v2/transaction/status",
-            CURLOPT_VERBOSE => true,
-            CURLOPT_HEADER => false,
-            CURLOPT_HTTPHEADER => $headers,
-            CURLINFO_HEADER_OUT => false,
-            CURLOPT_USERAGENT => 'Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.0)',
-            CURLOPT_POST => 1,
-            CURLOPT_POSTFIELDS => $post
-        ));
-        $server_output = curl_exec($ch);
-        $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        if ($server_output) {
-            $xml_response = $this->_parse_api_resp_to_array($server_output);
-            $xml_response = (array) $xml_response;
-            echo '<pre>';
-            print_r($xml_response);die;
-            print_r($p);die;
-        }
-        die('here');
-        $result = $this->_call_cscwallet_api('transaction/status', $data);
-
-        echo json_encode($result);
-        return 1;
+        
+        return $this->_call_cscwallet_api('transaction/status', $data);
     }
 
     public function get_reverse($tid, $merchant_txn_datetime)
@@ -240,27 +214,25 @@ class CscWallet extends Component
         return 1;
     }
 
-    public function refund_log($tid, $csc_txn, $product_id, $merchant_txn_status, $merchant_reference, $refund_deduction, $refund_mode, $refund_type, $refund_trigger, $refund_reason)
+    public function refund_log($params)
     {
-        if (!isset($this->merchant_id)) {
+        if (!isset($this->merchantKey)) {
             throw new \components\exceptions\AppException("Merchant ID not set. Please call set_mid first.");
         }
         $data = [
-            'merchant_txn' => $tid,
-            'csc_txn' => $csc_txn,
-            'product_id' => $product_id,
-            'merchant_txn_status' => $merchant_txn_status,
-            'merchant_reference' => $merchant_reference,
-            'refund_deduction' => $refund_deduction,
-            'refund_mode' => $refund_mode,
-            'refund_type' => $refund_type,
-            'refund_trigger' => $refund_trigger,
-            'refund_reason' => $refund_reason
+            'csc_txn' => $params['csc_txn'],
+            'merchant_txn' => $params['merchant_txn'],
+            'merchant_txn_param' => 'N',
+            'merchant_txn_status' => 'S',
+            'merchant_reference' => rand(0, 999999),
+            'refund_deduction' => $params['amount'],
+            'refund_mode' => 'F',
+            'refund_type' => 'R',
+            'refund_trigger' => 'M',
+            'refund_reason' => 'unable to deliver service',
         ];
-        $result = $this->_call_cscwallet_api('refund/log', $data);
-
-        echo json_encode($result);
-        return 1;
+        
+        return $this->_call_cscwallet_api('refund/log', $data);
     }
 
     public function refund_status($tid, $csc_txn, $refund_reference)
@@ -303,7 +275,7 @@ class CscWallet extends Component
 
     private function _call_cscwallet_api($method, $data)
     {
-        $data['merchant_id'] = $this->merchantKey;
+        $data = array_merge(['merchant_id' => $this->merchantKey], $data);
         $message_text = '';
         foreach ($data as $p => $v) {
             $message_text .= $p . '=' . $v . '|';
@@ -315,8 +287,6 @@ class CscWallet extends Component
         );
         $json_data = json_encode($json_data_array);
         $url = 'https://bridge.csccloud.in/v2/' . trim($method, '/');
-        //$url = 'http://bridgeapi.csccloud.in/v1/' . trim($method, '/') . '/format/serialized';
-        //echo print_r($this->_do_curl_req($url, $json_data, false));
         return $this->_do_curl_req($url, $json_data, false);
     }
 
@@ -372,7 +342,7 @@ class CscWallet extends Component
 
             $param = explode('=', $param);
             if (isset($param[0])) {
-                $fine_params[$param[0]] = $param[1];
+                $fine_params[$param[0]] = !empty($param[1]) ? $param[1] : $param[0];
             }
         }
         return $fine_params;
@@ -481,7 +451,6 @@ class CscWallet extends Component
     
     function statusDecrypt($ciphertext, $key) 
     {
-        pr($ciphertext);
         $iv = "0000000000000000";
         $method = 'AES-256-CBC'; // AES-128-CBC
         $dec = base64_decode($ciphertext);
