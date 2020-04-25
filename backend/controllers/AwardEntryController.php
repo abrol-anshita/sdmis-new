@@ -34,21 +34,18 @@ class AwardEntryController extends AdminController
         if (!Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-//        ini_set("memory_limit", "-1");
-//        set_time_limit(0);
-//        $results = [];
-//        $model = new \backend\models\ImportForm();
-//        if (Yii::$app->request->isPost) {
-//            if ($model->upload()) {
-//                $studyCenterWorker = new \common\components\workers\StudyCenterWorker($model->file);
-//                $results = $studyCenterWorker->import();
-//            }
-//        }
-//        return $this->render('import', [
-//                    'model' => $model,
-//                    'results' => $results
-//        ]);
-        return $this->render('import');
+        $model = new \backend\models\UploadAwardForm;
+        if (Yii::$app->request->isPost) {
+            $model->course_code = $courseCode;
+            if ($model->load(Yii::$app->request->post()) && $model->save()) {
+                $this->setSuccessMessage('Secondary Examination Paper uploaded successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['modules/examiner/summary']));
+            }
+        }
+        
+        return $this->render('import', [
+            'model' => $model
+        ]);
     }
 
     public function actionSave($guid = NULL)

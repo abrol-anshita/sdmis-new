@@ -21,7 +21,7 @@ return [
     'upload.baseHttpPath' => $httpProtocol.'://' . $domain . '/uploads',
     'upload.baseHttpPath.relative' => '/uploads',
     'upload.deletelocalfile.afterUploadToS3' => true,
-    'upload.uploadToS3' => FALSE,
+    'upload.uploadToS3' => true,
     'staticHttpPath' => $httpProtocol.'://'.$domain.'/static',
     'newStaticHttpPath' => $httpProtocol.'://'.$domain.'/new-static',
     'rootHttpPath' => $httpProtocol.'://'.$domain,

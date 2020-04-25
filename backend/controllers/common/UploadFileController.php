@@ -2,6 +2,8 @@
 
 namespace backend\controllers\common;
 
+use Yii;
+
 /**
  * Description of UploadFileController
  *
@@ -38,7 +40,7 @@ class UploadFileController extends \backend\controllers\AdminController
             'success' => 0, 
             'url' => ''
         ];
-        if (\Yii::$app->request->isPost) {
+        if (Yii::$app->request->isPost) {
 
             $file = \yii\web\UploadedFile::getInstanceByName('file');
 
@@ -88,41 +90,21 @@ class UploadFileController extends \backend\controllers\AdminController
             'success' => 0, 
             'url' => ''
         ];
-        if (\Yii::$app->request->isPost) {
-
+        if (Yii::$app->request->isPost) {
             $file = \yii\web\UploadedFile::getInstanceByName('file');
-            $uploadDir = \Yii::$app->params['upload.dir.back'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
-            
-                $extension = $file->extension;
-                $fileName = time() . '_' . $file->baseName;
-                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
-//            $fileName = time() . '_' . $file->name;
-//            $filePath = $uploadDir . '/' . $fileName .'.' . $file->extension;
-//            $extension = $file->extension;
-            
-            //saving the file to temporary folder
+            $uploadDir = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
+            $extension = $file->extension;
+            $fileName = time() . '_' . $file->baseName;
+            $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
             if ($file->saveAs($filePath)) {
-                
-//                $options = [
-//                    'ProcessLocalFile' => true,
-//                    'RenameFile' => true,
-//                ];
                 $result = \common\models\Media::saveOnS3($fileName . '.' . $extension, $extension);
-                print_r($result); die;
-                
-                $filePath = \Yii::getAlias('@webroot') . \Yii::$app->params['upload.baseHttpPath.relative'] . '/' . \Yii::$app->params['upload.dir.tempFolderName'] . '/' . $fileName;
-
-                $model = new \common\models\OndemandAwardMedia;
-                $awsResponse = $model->processLocalFileAndCreateNewMedia($filePath, $options);
-
-                
-                $response = ['success' => 1, 'extension' => $extension, 'fileName' => $file->name, 'media' => $awsResponse];
+                pr($result);
+                $response = ['success' => 1, 'extension' => $extension, 'fileName' => $file->name, 'media' => $result];
             }
             else {
                 $response = ['success' => 0, 'error' => 'Unable to saving image or file.'];
             }
         }
-        print'<pre>';print_r($response);die;
         return \components\Helper::outputJsonResponse($response);
     }
 
