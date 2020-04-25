@@ -30,7 +30,7 @@ $this->registerJs('ExaminerController.upload()');
 
                                                 <?=
                                                 $form->field($model, "file", [
-                                                    'template' => "{label}\n<div class='custom-upload'><input  type='text' class='showFile' placeholder='Upload only pdf file...' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i>Browse… 
+                                                    'template' => "{label}\n<div class='custom-upload'><input  type='text' class='showFile' placeholder='Upload only DBF file...' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i>Browse… 
                                                 {input}</span></label></div>\n{error}",
                                                 ])->fileInput(['class' => 'hide filepicker'])->label('Select File')
                                                 ?>
