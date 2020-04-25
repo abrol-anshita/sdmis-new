@@ -23,7 +23,7 @@ class UploadAwardForm extends Model
     public function rules()
     {
         return [
-            [['file'], 'file', 'extensions' => 'dbf, DBF', 'maxSize' => 5242880, 'tooBig'=>'The file size is too big. its size cannot exceed 5 mb.'],
+            [['file'], 'file', 'extensions' => ['dbf', 'DBF'], 'maxSize' => 10* 1024 * 1024, 'tooBig'=>'The file size is too big. its size cannot exceed 5 mb.'],
         ];
     }
     
@@ -32,24 +32,26 @@ class UploadAwardForm extends Model
 
         $transaction = \Yii::$app->db->beginTransaction();
         try {
-            foreach ($this->subjects as $subject) {
-                $this->subject_id = $subject;
-                $this->file = \yii\web\UploadedFile::getInstances($this, "file");
-                $uploadDir = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.paperFolderName'];
-                $fileName = time() . '_' . $file->name;
-                $filePath = $uploadDir . '/' . $fileName;
-                if ($file->saveAs($filePath)) {
-                    $result = $this->saveOnS3($fileName . '.' . $extension, $extension);
-                    if (!empty($result['media'])) {
-                        $mediaId = $result['media']['orig'];
-                        $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::CATEGORY_CERTIFICATE, $mediaId);
-                        if ($val) {
-                            $response[] = ['Saved category certificate file.'];
-                        }
-                    }
+            $this->file = \yii\web\UploadedFile::getInstance($this, 'file');
+            $uploadDir = \Yii::$app->params['upload.dir.back'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
+            $extension = $this->file->extension;
+            $fileName = time() . '_' . $this->file->baseName;
+            $filePath = $uploadDir . '/' . $fileName. '.' . $extension;
+            if ($this->file->saveAs($filePath)) {
+                $result = $this->saveOnS3($fileName . '.' . $extension, $extension);
+                
+                if (empty($result['media'])) {
+                    throw new \components\exceptions\AppException('Something went wrong while uploading file');
                 }
+                $data = [
+                    'media_id' => $result['media']['orig'],
+                    'filename' => $result['fileName'],
+//                    'created_by' => Yii::$app->user->identity->id,
+//                    'modified_by' => Yii::$app->user->identity->id,
+                ];
+                $ondemandAwardMedia = new \common\models\OndemandAwardMedia;
+                $ondemandAwardMedia->saveRecord($data);
             }
-
             $transaction->commit();
             return TRUE;
         }

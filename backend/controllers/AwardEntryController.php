@@ -36,10 +36,9 @@ class AwardEntryController extends AdminController
         }
         $model = new \backend\models\UploadAwardForm;
         if (Yii::$app->request->isPost) {
-            $model->course_code = $courseCode;
             if ($model->load(Yii::$app->request->post()) && $model->save()) {
-                $this->setSuccessMessage('Secondary Examination Paper uploaded successfully.');
-                return $this->redirect(\yii\helpers\Url::toRoute(['modules/examiner/summary']));
+                $this->setSuccessMessage('File uploaded successfully.');
+                return $this->refresh();
             }
         }
         

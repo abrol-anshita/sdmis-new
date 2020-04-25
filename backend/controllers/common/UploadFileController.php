@@ -95,7 +95,7 @@ class UploadFileController extends \backend\controllers\AdminController
             $uploadDir = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
             $extension = $file->extension;
             $fileName = time() . '_' . $file->baseName;
-            $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
+            $filePath = $uploadDir . '/' . $fileName;
             if ($file->saveAs($filePath)) {
                 $result = \common\models\Media::saveOnS3($fileName . '.' . $extension, $extension);
                 pr($result);

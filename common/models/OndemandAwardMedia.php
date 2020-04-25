@@ -215,5 +215,16 @@ class OndemandAwardMedia extends BaseOndemandAwardMedia
     {
         return \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
     }
-
+    
+    public function saveRecord($data)
+    {
+        try{
+            $this->attributes = $data;
+            if(!$this->save()){
+                throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($this->getErrors()));
+            }
+        } catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
 }
