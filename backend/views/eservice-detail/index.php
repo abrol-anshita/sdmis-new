@@ -40,6 +40,9 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'attribute' => 'fee'
                                     ],
                                     [
+                                        'attribute' => 'international_fee'
+                                    ],
+                                    [
                                         'attribute' => 'with_effect_date'
                                     ],
                                     [
