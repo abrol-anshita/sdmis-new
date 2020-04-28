@@ -32,7 +32,7 @@ class OndemandAward extends BaseOndemandAward
         $model->subject_code = $data['sub'];
         $model->exam_date = $data['exam_date'];
         $model->sheet_serial_no = $data['serial'];
-        $model->fictitious_rllno = $data['roll'];
+        $model->fictitious_rollno = $data['roll'];
         
         if($model->save()){
             return 1;

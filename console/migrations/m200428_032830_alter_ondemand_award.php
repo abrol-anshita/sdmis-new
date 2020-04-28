@@ -12,7 +12,7 @@ class m200428_032830_alter_ondemand_award extends Migration
      */
     public function safeUp()
     {
-        $this->db->createCommand("ALTER TABLE `nios_v5_local`.`ondemand_award`   
+        $this->db->createCommand("ALTER TABLE `ondemand_award`   
   DROP INDEX `on_demand_award_composite`,
   ADD  UNIQUE INDEX `on_demand_award_composite` (`academic_year_code`, `subject_code`, `block_code`, `regional_code`, `exam_date`, `sheet_serial_no`, `fictitious_rllno`);
 ")->execute();
