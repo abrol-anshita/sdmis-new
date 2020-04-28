@@ -500,9 +500,9 @@
 
                                             <table width="100%" cellpadding="0" cellspacing="0" class="detailTable threeColumn">
                                                 <tr>
-                                                    <td><strong>Registration Fees</strong> <span>: <?= $studentFees['registrationFees'] . '.00' ?></span></td>
-                                                    <td><strong>Online Application Fees</strong> <span>: <?= $studentFees['applicationFees'] ?></span></td>
-                                                    <td><strong>Total Fees</strong> <span>: <?= $studentFees['totalFees'] ?></span></td>
+                                                    <td><strong>Registration Fees</strong> <span>: <?= \common\models\Student::currencySign($student->admission_type) .$studentFees['registrationFees'] . '.00' ?></span></td>
+                                                    <td><strong>Online Application Fees</strong> <span>: <?= \common\models\Student::currencySign($student->admission_type) .$studentFees['applicationFees'] ?></span></td>
+                                                    <td><strong>Total Fees</strong> <span>: <?= \common\models\Student::currencySign($student->admission_type) .$studentFees['totalFees'] ?></span></td>
                                                 </tr>
                                             </table>
                                         </td>
@@ -539,7 +539,7 @@
                                                                 <td><?= $i++; ?></td>
                                                                 <td><?= $value['transaction_id']; ?></td>
                                                                 <td><?= $value['type']; ?></td>
-                                                                <td><?= $value['amount'] ?></td>
+                                                                <td><?= \common\models\Student::currencySign($student->admission_type) .$value['amount'] ?></td>
                                                                 <td><?= $value['payment_mode'] ?></td>
                                                                 <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
                                                             </tr>

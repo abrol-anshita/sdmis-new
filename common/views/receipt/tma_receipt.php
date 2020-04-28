@@ -115,7 +115,7 @@ $title = '';
                                                                                 Total Exam Fee
                                                                             </td>
                                                                             <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;">
-                                                                                <?= !empty($studentFee['fees']) ? $studentFee['fees'] : ''; ?>
+                                                                                <?= !empty($studentFee['fees']) ? Student::currencySign($studentModel['admission_type']) . $studentFee['fees'] : ''; ?>
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
@@ -123,7 +123,7 @@ $title = '';
                                                                                 Online Processing Fee
                                                                             </td>
                                                                             <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;">
-                                                                                <?= !empty($studentFee['applicationFees']) ? (int) $studentFee['applicationFees'] : ''; ?>
+                                                                                <?= !empty($studentFee['applicationFees']) ? Student::currencySign($studentModel['admission_type']) .(int) $studentFee['applicationFees'] : ''; ?>
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
@@ -131,7 +131,7 @@ $title = '';
                                                                                 Total Fees
                                                                             </td>
                                                                             <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;">
-                                                                                <?= !empty($studentFee['totalFees']) ? (int) $studentFee['totalFees'] : ''; ?>
+                                                                                <?= !empty($studentFee['totalFees']) ? Student::currencySign($studentModel['admission_type']) . (int) $studentFee['totalFees'] : ''; ?>
                                                                             </td>
                                                                         </tr>
                                                                     </tbody>

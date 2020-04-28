@@ -3116,4 +3116,13 @@ class Student extends BaseStudent implements IdentityInterface
         return $data;
     }
 
+    public static function currencySign($addmissionType) 
+    {
+        if($addmissionType == self::ADMISSION_TYPE_DOMESTIC)
+        {
+            echo '&#8377;';
+        }else{
+            echo '&#36;';
+        }
+    }
 }

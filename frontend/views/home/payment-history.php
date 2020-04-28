@@ -30,7 +30,7 @@ $this->title = 'Payment History';
                                                                     </tr>
                                                                     <tr class="<?= $paymentDetail['status'] == common\models\Transaction::TYPE_STATUS_PAID ? 'bg-success' : ''?>">
                                                                         <td>Date:<br><strong><?= date('d-m-Y', $paymentDetail['modified_on'])?></strong></td>
-                                                                        <td>Amount:<br><strong><?= $paymentDetail['amount']?></strong></td>
+                                                                        <td>Amount:<br><strong><?= $studentModel->currencySign($studentModel->admission_type).$paymentDetail['amount']?></strong></td>
                                                                         <td>Status:<br><strong><?= $paymentDetail['status']?></strong></td>
                                                                     </tr>
                                                                 <?php endforeach; ?>
