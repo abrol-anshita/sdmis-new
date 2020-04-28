@@ -25,16 +25,16 @@ class UploadAwardForm extends Model
     public function rules()
     {
         return [
-            [['block_code'], 'integer'],
+            [['block_code'], 'required'],
             [['file'], 'file', 'extensions' => ['dbf', 'DBF'], 'maxSize' => 10* 1024 * 1024, 'tooBig'=>'The file size is too big. its size cannot exceed 5 mb.'],
         ];
     }
     
     public function save()
     {
-        $blockCode = $this->block_code;
         $transaction = \Yii::$app->db->beginTransaction();
         try {
+            $blockCode = $this->block_code;
             $this->file = \yii\web\UploadedFile::getInstance($this, 'file');
             $uploadDir = \Yii::$app->params['upload.dir.back'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
             $extension = $this->file->extension;
@@ -79,17 +79,14 @@ class UploadAwardForm extends Model
         return $response = ['success' => 1, 'extension' => $extension, 'fileName' => $fileName, 'media' => $awsResponse];
     }
     
-    public function importRecords($mediaModel, $awardMediaId, $blockCode){
-        
-        $uploadDir = @Yii::getAlias('@result') . "/web/uploads/temp";
+    private function importRecords($mediaModel, $awardMediaId, $blockCode)
+    {
+        $uploadDir = Yii::getAlias('@backend') . "/web/uploads/temp";
         $imgAbsoluteLocalPath = $uploadDir . "/" . $mediaModel['filename'];
-
         \components\Helper::DownloadRemoteFile($mediaModel['cdn_path'], $imgAbsoluteLocalPath);
-
-
         $path = $imgAbsoluteLocalPath;
+        
         $table = new \common\components\xbase\Table($path);
-
         $tableColumns = $table->getColumns();
         $columns = array_keys($tableColumns);
         $successCount = 0;
@@ -128,10 +125,7 @@ class UploadAwardForm extends Model
                 }else{
                     $failCount++;
                 }
-            }
-
-
-                                                              
+            }                                                   
         }
         
         $totalCount = $successCount + $failCount;
@@ -150,62 +144,5 @@ class UploadAwardForm extends Model
         if($awardMediaModel->save()){
             return true;
         }
-        
-
-    } 
-    
-    
-    
-    
-    
-    
-    public function actionCheckFile(){
-        //phpinfo(); 
-        
-//        $file = fopen("http://backend.nios.com/uploads/temp/1587642851_AWD10.DBF","r");
-//        echo fgets($file);
-//        fclose($file);
-//        
-//        die;
-        $path = \Yii::getAlias('@backend') . '/web/uploads/temp/1587642851_AWD10.DBF';
-        //die($path);
-        $table = new \common\components\xbase\Table($path);
-
-        $tableColumns = $table->getColumns();
-        $columns = array_keys($tableColumns);
-
-        print_r($columns); 
-//        $type = HallTicketCenter::TYPE_PRACTICAL;
-//        $findColumn = 'cent_nox';
-//        if (\yii\helpers\ArrayHelper::isIn($findColumn, $columns)) {
-//            $type = HallTicketCenter::TYPE_THEORY;
-//        }
-        $i = 0;
-        while ($record = $table->nextRecord()) {
-
-          
-            $i++;
-           
-//            $model = new HallTicketCenter;
-//            $model->isNewRecord = TRUE;
-//            if ($type == HallTicketCenter::TYPE_THEORY) {
-//                $model->TYPE = HallTicketCenter::TYPE_THEORY;
-                foreach ($columns as $column) {
-                    echo $record->{$column}.'-';
-                }
-                break;
-//            }
-//            else {
-//                $center = (string) $record->cent;
-//                Yii::$app->db->createCommand("DELETE FROM hall_ticket_center WHERE CENT='$center'")->execute();
-//
-//                $model->TYPE = HallTicketCenter::TYPE_PRACTICAL;
-//                foreach ($columns as $column) {
-//                    $model->{strtoupper($column)} = (string) $record->{$column};
-//                }
-//            }                                                               
-        }
-        echo $i;
-
     }
 }
