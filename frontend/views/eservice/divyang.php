@@ -3,6 +3,7 @@
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
+use common\models\Student;
 
 $this->registerJs('EserviceController.createUpdate();');
 $this->title = $title;

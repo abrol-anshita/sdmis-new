@@ -2,6 +2,8 @@
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
+use common\models\Student;
+
 $this->registerJs('EserviceController.createUpdate();');
 $this->title = $title;
 ?>
@@ -94,30 +96,41 @@ $form = ActiveForm::begin([
                             <div class="card-body">
                                 <div class="is__form white--bg">
                                     <ul class="is__review-section__payment-mode">
-                                        <li class="is__form is__form__check-inc">
-                                            <div class="radio pull-left">
-                                                <label>
-                                                    <input name="paymentMethod" id="exampleRadios1" value="<?= \common\models\StudentFee::PAYMENT_MODE_UBI ?>" type="radio" checked>
-                                                    <span for="exampleRadios1">UBI</span>
-                                                </label>
-                                            </div>
-                                        </li>
-                                        <li class="is__form is__form__check-inc">
-                                            <div class="radio pull-left">
-                                                <label>
-                                                    <input name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFee::PAYMENT_MODE_IDBI ?>" type="radio">
-                                                    <span for="exampleRadios2">IDBI</span>
-                                                </label>
-                                            </div>
-                                        </li>
-                                        <li class="is__form is__form__check-inc">
-                                            <div class="radio pull-left">
-                                                <label>
-                                                    <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_HDFC ?>" type="radio">
-                                                    <span for="exampleRadios2">HDFC</span>
-                                                </label>
-                                            </div>
-                                        </li>
+                                        <?php if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN ): ?>
+                                            <li class="is__form is__form__check-inc">
+                                                <div class="radio pull-left">
+                                                    <label>
+                                                        <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_IHDFC ?>" type="radio" checked>
+                                                        <span for="exampleRadios2">HDFC</span>
+                                                    </label>
+                                                </div>
+                                            </li>
+                                        <?php else: ?>
+                                            <li class="is__form is__form__check-inc">
+                                                <div class="radio pull-left">
+                                                    <label>
+                                                        <input name="paymentMethod" id="exampleRadios1" value="<?= \common\models\StudentFee::PAYMENT_MODE_UBI ?>" type="radio" checked>
+                                                        <span for="exampleRadios1">UBI</span>
+                                                    </label>
+                                                </div>
+                                            </li>
+                                            <li class="is__form is__form__check-inc">
+                                                <div class="radio pull-left">
+                                                    <label>
+                                                        <input name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFee::PAYMENT_MODE_IDBI ?>" type="radio">
+                                                        <span for="exampleRadios2">IDBI</span>
+                                                    </label>
+                                                </div>
+                                            </li>
+                                            <li class="is__form is__form__check-inc">
+                                                <div class="radio pull-left">
+                                                    <label>
+                                                        <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_HDFC ?>" type="radio">
+                                                        <span for="exampleRadios2">HDFC</span>
+                                                    </label>
+                                                </div>
+                                            </li>
+                                        <?php endif;?>
                                     </ul>
                                 </div>
                             </div>

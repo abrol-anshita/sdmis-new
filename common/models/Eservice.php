@@ -25,6 +25,7 @@ class Eservice extends BaseEservice {
     const POSTAL_FEE = 50;
     const TRANSCRIPT_POSTAL_FEE = 1250;
     const APPLICATION_FEE = 50;
+    const INTERNATIONAL_APPLICATION_FEE = 5;
     const NAME_CORRECTION = 7;
     const NAME_CHANGE = 8;
     const FATHER_NAME_CORRECTION = 9;
@@ -155,7 +156,7 @@ class Eservice extends BaseEservice {
     public static function getAllEservices($params = []) {
         $queryParams = [
             'selectCols' => [
-                'title', 'eservice.id', 'eservice_detail.fee', 'eservice.guid', 'eservice.is_active',  'eservice.is_deleted'
+                'title', 'eservice.id', 'eservice_detail.fee', 'eservice_detail.international_fee', 'eservice.guid', 'eservice.is_active',  'eservice.is_deleted'
             ],
            // 'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
            // 'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
@@ -188,11 +189,28 @@ class Eservice extends BaseEservice {
         return $data;
     }
 
-    public static function calculateEserviceFees($eserviceId, $noOfUnits, $deliveryType = null) {
+    public static function calculateEserviceFees($eserviceId, $noOfUnits, $deliveryType = null, $params = []) 
+    {
+        $admissionType = Student::ADMISSION_TYPE_DOMESTIC;
+        if(!empty($params) && !empty($params['studentModel'])){
+            $admissionType = $params['studentModel']->admission_type;
+        }
+        
         $feeDetails = EserviceDetail::findByEserviceId($eserviceId, ['joinEServiceDetail' => true]);
-        $totalFees = $noOfUnits * $feeDetails['fee'];
+        $fee = $feeDetails['fee'];
+        $applicationFee = Eservice::APPLICATION_FEE;
+        
+        if($admissionType == Student::ADMISSION_TYPE_FOREIGN){
+            $fee = $feeDetails['international_fee'];
+            $applicationFee = Eservice::INTERNATIONAL_APPLICATION_FEE;
+        }
+        if(empty($fee)){
+            throw new \components\exceptions\AppException('No fee details found');
+        }
+        
+        $totalFees = $noOfUnits * $fee;
         $eserviceFeeDetails['eservice_fee']['totalFee'] = $totalFees;
-        $eserviceFeeDetails['eservice_fee']['unitRate'] = $feeDetails['fee'];
+        $eserviceFeeDetails['eservice_fee']['unitRate'] = $fee;
         $eserviceFeeDetails['eservice_fee']['noOfUnits'] = $noOfUnits;
         
         //Postal Fee
@@ -213,10 +231,10 @@ class Eservice extends BaseEservice {
         
         //Application Fee for all eservices except Divyang
         if($eserviceId != Eservice::DIVYANG){
-            $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['totalFee'] = Eservice::APPLICATION_FEE;
-            $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['unitRate'] = Eservice::APPLICATION_FEE;
+            $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['totalFee'] = $applicationFee;
+            $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['unitRate'] = $applicationFee;
             $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['noOfUnits'] = 1;
-            $totalFees = $totalFees + Eservice::APPLICATION_FEE;
+            $totalFees = $totalFees + $applicationFee;
         }
         
         $eserviceFeeDetails['totalFees'] = $totalFees;

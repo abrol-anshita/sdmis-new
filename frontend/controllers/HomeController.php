@@ -77,7 +77,7 @@ class HomeController extends AppController
 
     public function actionPrintForm()
     {
-        if (Yii::$app->student->identity->pay_status !== Student::PAY_STATUS_PAID) {
+        if ($this->_studentModel->pay_status !== Student::PAY_STATUS_PAID) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action', 401);
         }
         $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
@@ -135,7 +135,7 @@ class HomeController extends AppController
 
     public function actionNotification()
     {
-        $comments = \common\models\Notification::getStudentAllOtherComments(Yii::$app->student->identity->id);
+        $comments = \common\models\Notification::getStudentAllOtherComments($this->_studentModel->id);
         return $this->render('notification', [
                     'comments' => $comments
         ]);
@@ -191,12 +191,12 @@ class HomeController extends AppController
 
     public function actionEServices()
     {
-        $payStatus = Yii::$app->student->identity->pay_status;
+        $payStatus = $this->_studentModel->pay_status;
         if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
             throw new \components\exceptions\AppException('You are not allowed to access this url. ', 403);
         }
         
-        $applicationStatus = Yii::$app->student->identity->application_status;
+        $applicationStatus = $this->_studentModel->application_status;
         if ($applicationStatus == \common\models\Student::APPLICATION_STATUS_REJECTED || $applicationStatus == \common\models\Student::APPLICATION_PERMANENTLY_REJECTED ) {
             throw new \components\exceptions\AppException('You are not allowed to access this url. ', 403);
         }
@@ -347,12 +347,12 @@ class HomeController extends AppController
 
     public function actionStudentEservices()
     {
-        $payStatus = Yii::$app->student->identity->pay_status;
+        $payStatus = $this->_studentModel->pay_status;
         if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
             throw new \components\exceptions\AppException('You are not allowed to access this url.', 403);
         }
         
-        $applicationStatus = Yii::$app->student->identity->application_status;
+        $applicationStatus = $this->_studentModel->application_status;
         if ($applicationStatus == \common\models\Student::APPLICATION_STATUS_REJECTED || $applicationStatus == \common\models\Student::APPLICATION_PERMANENTLY_REJECTED ) {
             throw new \components\exceptions\AppException('You are not allowed to access this url.', 403);
         }

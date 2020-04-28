@@ -855,6 +855,7 @@ class StudentFee extends BaseStudentFee
         }
         
         $model->academic_year_code = $academicYearCode;
+        $model->admission_type = Yii::$app->student->identity->admission_type;
         
         if ($model->save()) {
             $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [
