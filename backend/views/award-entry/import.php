@@ -27,6 +27,17 @@ $this->registerJs('ExaminerController.upload()');
                                     <div class="col-md-12 col-sm-12 col-xs-12">
                                         <div class="row">
                                             <div class="col-md-6 col-sm-12">
+                                                <?=
+                                                        $form->field($model, 'block_code', [
+                                                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                                                        ])
+                                                        ->dropDownList(common\models\Block::getOdeBlock(), ['class' => 'chzn-select', 'prompt' => 'Select Block ']
+                                                        )->label('Select Block');
+                                                ?>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 col-sm-12">
 
                                                 <?=
                                                 $form->field($model, "file", [
@@ -36,6 +47,7 @@ $this->registerJs('ExaminerController.upload()');
                                                 ?>
                                             </div>
                                         </div>
+
                                     </div>
                                 </div>
                                 <div class="row has-margin-top-20">
