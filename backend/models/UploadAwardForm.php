@@ -13,7 +13,6 @@ use common\models\OndemandAwardMedia;
 use components\exceptions\AppException;
 use yii\web\UploadedFile;
 use common\models\Media;
->>>>>>> award_entry_import
 
 /**
  * Description of UploadAwardForm
