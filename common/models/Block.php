@@ -224,4 +224,14 @@ class Block extends BaseBlock
         }
         return $blockModel['reference_code'];
     }
+    
+    public static function getOdeBlock()
+    {
+        return [
+            self::STREAM_3BLOCK_1_CODE => 'Stream 3 Block 1',
+            self::STREAM_3BLOCK_2_CODE => 'Stream 3 Block 2',
+            self::STREAM_4BLOCK_1_CODE => 'Stream 4 Block 1',
+            self::STREAM_4BLOCK_2_CODE => 'Stream 4 Block 2',
+        ];
+    }
 }

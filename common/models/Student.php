@@ -2120,17 +2120,28 @@ class Student extends BaseStudent implements IdentityInterface
         }
         $dob = date('Y-m-d', strtotime($params['dob']));
         
-        if($params['courseCode'] == Course::SECONDARY){
-            $maxDate = '31-07-'. ($params['academicYearCode'] - 14); 
-            if($params['streamCode'] == Stream::STREAM_1CODE && $params['blockCode'] == Block::STREAM_1BLOCK_2_CODE){
-                $maxDate = '31-01-'. ($params['academicYearCode'] - 13);
+        if($params['streamCode'] < Stream::STREAM_5CODE){
+            if($params['courseCode'] == Course::SECONDARY){
+                $maxDate = '31-07-'. ($params['academicYearCode'] - 14); 
+                if($params['streamCode'] == Stream::STREAM_1CODE && $params['blockCode'] == Block::STREAM_1BLOCK_2_CODE){
+                    $maxDate = '31-01-'. ($params['academicYearCode'] - 13);
+                }
+            }else{
+                $maxDate = '31-07-'. ($params['academicYearCode'] - 15);
+                if($params['streamCode'] == Stream::STREAM_1CODE && $params['blockCode'] == Block::STREAM_1BLOCK_2_CODE){
+                    $maxDate = '31-01-'. ($params['academicYearCode'] - 14);
+                }
             }
         }else{
-            $maxDate = '31-07-'. ($params['academicYearCode'] - 15);
-            if($params['streamCode'] == Stream::STREAM_1CODE && $params['blockCode'] == Block::STREAM_1BLOCK_2_CODE){
-                $maxDate = '31-01-'. ($params['academicYearCode'] - 14);
+            if($params['courseCode'] == Course::OBE_LEVEL_A){
+                $maxDate = '31-03-'. ($params['academicYearCode'] - 7); 
+            }elseif($params['courseCode'] == Course::OBE_LEVEL_B){
+                $maxDate = '31-03-'. ($params['academicYearCode'] - 9);
+            }elseif($params['courseCode'] == Course::OBE_LEVEL_C){
+                $maxDate = '31-03-'. ($params['academicYearCode'] - 12);
             }
         }
+        
         $maxDate = date('Y-m-d', strtotime($maxDate));
         
         if ($dob > $maxDate) {

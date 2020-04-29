@@ -15,10 +15,10 @@ use Yii;
  * @property string $exam_date
  * @property int $sheet_serial_no
  * @property int $fictitious_rllno
- * @property int|null $created_on
- * @property int|null $modified_on
- * @property int|null $created_by
- * @property int|null $modified_by
+ * @property int $created_on
+ * @property int $modified_on
+ * @property int $created_by
+ * @property int $modified_by
  *
  * @property AcademicYear $academicYearCode
  * @property Block $blockCode
@@ -46,7 +46,7 @@ class OndemandAward extends \yii\db\ActiveRecord
             [['academic_year_code', 'block_code', 'regional_code', 'subject_code', 'exam_date', 'sheet_serial_no', 'fictitious_rllno'], 'required'],
             [['academic_year_code', 'block_code', 'regional_code', 'subject_code', 'sheet_serial_no', 'fictitious_rllno', 'created_on', 'modified_on', 'created_by', 'modified_by'], 'integer'],
             [['exam_date'], 'safe'],
-            [['academic_year_code', 'block_code', 'regional_code', 'subject_code', 'exam_date', 'sheet_serial_no'], 'unique', 'targetAttribute' => ['academic_year_code', 'block_code', 'regional_code', 'subject_code', 'exam_date', 'sheet_serial_no']],
+            [['academic_year_code', 'subject_code', 'block_code', 'regional_code', 'exam_date', 'sheet_serial_no', 'fictitious_rllno'], 'unique', 'targetAttribute' => ['academic_year_code', 'subject_code', 'block_code', 'regional_code', 'exam_date', 'sheet_serial_no', 'fictitious_rllno']],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
             [['block_code'], 'exist', 'skipOnError' => true, 'targetClass' => Block::className(), 'targetAttribute' => ['block_code' => 'code']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
@@ -78,8 +78,6 @@ class OndemandAward extends \yii\db\ActiveRecord
     }
 
     /**
-     * Gets query for [[AcademicYearCode]].
-     *
      * @return \yii\db\ActiveQuery
      */
     public function getAcademicYearCode()
@@ -88,8 +86,6 @@ class OndemandAward extends \yii\db\ActiveRecord
     }
 
     /**
-     * Gets query for [[BlockCode]].
-     *
      * @return \yii\db\ActiveQuery
      */
     public function getBlockCode()
@@ -98,8 +94,6 @@ class OndemandAward extends \yii\db\ActiveRecord
     }
 
     /**
-     * Gets query for [[CreatedBy]].
-     *
      * @return \yii\db\ActiveQuery
      */
     public function getCreatedBy()
@@ -108,8 +102,6 @@ class OndemandAward extends \yii\db\ActiveRecord
     }
 
     /**
-     * Gets query for [[ModifiedBy]].
-     *
      * @return \yii\db\ActiveQuery
      */
     public function getModifiedBy()
@@ -118,8 +110,6 @@ class OndemandAward extends \yii\db\ActiveRecord
     }
 
     /**
-     * Gets query for [[RegionalCode]].
-     *
      * @return \yii\db\ActiveQuery
      */
     public function getRegionalCode()
@@ -128,8 +118,6 @@ class OndemandAward extends \yii\db\ActiveRecord
     }
 
     /**
-     * Gets query for [[SubjectCode]].
-     *
      * @return \yii\db\ActiveQuery
      */
     public function getSubjectCode()

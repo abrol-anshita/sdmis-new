@@ -6,6 +6,8 @@ use Yii;
 use common\models\Permission;
 use common\models\AcademicYear;
 use common\models\caching\ModelCache;
+use common\models\Stream;
+use common\models\Course;
 
 class AwardEntryController extends AdminController
 {
@@ -41,7 +43,7 @@ class AwardEntryController extends AdminController
                 return $this->refresh();
             }
         }
-        
+
         return $this->render('import', [
             'model' => $model
         ]);
@@ -140,4 +142,5 @@ class AwardEntryController extends AdminController
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
+      
 }

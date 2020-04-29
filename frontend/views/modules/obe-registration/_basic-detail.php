@@ -29,17 +29,15 @@ $yesNo = frontend\models\RegistrationForm::getYesNO();
 if($model->is_special_category == Student::SPECIAL_CATEGORY_ITI){
     unset($yesNo[1]);
 }
-if($model->course_code == Course::SECONDARY){
-    $initialDate = '31-07-'. ($model->academic_year - 14); 
-    if($model->stream_code == Stream::STREAM_1CODE && $model->block_code == Block::STREAM_1BLOCK_2_CODE){
-        $initialDate = '31-01-'. ($model->academic_year - 13);
-    }
-}else{
-    $initialDate = '31-07-'. ($model->academic_year - 15);
-    if($model->stream_code == Stream::STREAM_1CODE && $model->block_code == Block::STREAM_1BLOCK_2_CODE){
-        $initialDate = '31-01-'. ($model->academic_year - 14);
-    }
+
+if($model->course_code == Course::OBE_LEVEL_A){
+    $initialDate = '31-03-'. ($model->academic_year - 7); 
+}elseif($model->course_code == Course::OBE_LEVEL_B){
+    $initialDate = '31-03-'. ($model->academic_year - 9);
+}elseif($model->course_code == Course::OBE_LEVEL_C){
+    $initialDate = '31-03-'. ($model->academic_year - 12);
 }
+
 ?>
 <?php
 $form = ActiveForm::begin([

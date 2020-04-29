@@ -4,6 +4,7 @@ namespace backend\models;
 
 use Yii;
 use yii\base\Model;
+use common\models\Course;
 
 /**
  * Description of UploadAwardForm
@@ -16,6 +17,7 @@ class UploadAwardForm extends Model
      * @var UploadedFile|Null file attribute
      */
     public $file;
+    public $block_code;
     
     /**
      * @return array the validation rules.
@@ -23,15 +25,16 @@ class UploadAwardForm extends Model
     public function rules()
     {
         return [
+            [['block_code'], 'required'],
             [['file'], 'file', 'extensions' => ['dbf', 'DBF'], 'maxSize' => 10* 1024 * 1024, 'tooBig'=>'The file size is too big. its size cannot exceed 5 mb.'],
         ];
     }
     
     public function save()
     {
-
         $transaction = \Yii::$app->db->beginTransaction();
         try {
+            $blockCode = $this->block_code;
             $this->file = \yii\web\UploadedFile::getInstance($this, 'file');
             $uploadDir = \Yii::$app->params['upload.dir.back'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
             $extension = $this->file->extension;
@@ -50,7 +53,9 @@ class UploadAwardForm extends Model
 //                    'modified_by' => Yii::$app->user->identity->id,
                 ];
                 $ondemandAwardMedia = new \common\models\OndemandAwardMedia;
-                $ondemandAwardMedia->saveRecord($data);
+                $awardMediaId = $ondemandAwardMedia->saveRecord($data);
+                $mediaModel = \common\models\Media::findById($data['media_id']);
+                $importRecords = $this->importRecords($mediaModel, $awardMediaId, $blockCode);
             }
             $transaction->commit();
             return TRUE;
@@ -72,5 +77,72 @@ class UploadAwardForm extends Model
         $model = new \common\models\Media;
         $awsResponse = $model->processLocalFileAndCreateNewMedia($filePath, $options);
         return $response = ['success' => 1, 'extension' => $extension, 'fileName' => $fileName, 'media' => $awsResponse];
+    }
+    
+    private function importRecords($mediaModel, $awardMediaId, $blockCode)
+    {
+        $uploadDir = Yii::getAlias('@backend') . "/web/uploads/temp";
+        $imgAbsoluteLocalPath = $uploadDir . "/" . $mediaModel['filename'];
+        \components\Helper::DownloadRemoteFile($mediaModel['cdn_path'], $imgAbsoluteLocalPath);
+        $path = $imgAbsoluteLocalPath;
+        
+        $table = new \common\components\xbase\Table($path);
+        $tableColumns = $table->getColumns();
+        $columns = array_keys($tableColumns);
+        $successCount = 0;
+        $failCount = 0;
+        $col_count = count($columns);
+        while ($record = $table->nextRecord()) {
+            
+            $rec['regional_code'] = str_replace('R', '1',$record->region );
+            $rec['sub'] =  substr($record->sub, -3);
+            $rec['exam_date'] =  $record->date;
+            $rec['serial'] =  $record->serial;
+            $rec['academic_year'] = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);    
+            //$blockCode = 41; // post block_code here
+            
+            $subject_record = \common\models\Subject::findByCode($rec['sub']);
+            $courseCode = $subject_record['course_code'];
+            if($courseCode == Course::SECONDARY)
+            {
+                if ($blockCode != 31 or $blockCode != 32){
+                    throw new \components\exceptions\AppException('subject doesn\'t match block ');
+                }
+            }
+            if($courseCode == Course::SENIOR_SECONDARY)
+            {
+                if ($blockCode != 41 or $blockCode != 42){
+                    throw new \components\exceptions\AppException('subject doesn\'t match block ');
+                }
+            }      
+            for($i = 4; $i <$col_count; $i++)
+            {
+                $rec['roll'] = $record->{$columns[$i]} ;
+
+                $response  = \common\models\OndemandAward::saveRecord($rec);
+                if($response == 1){
+                    $successCount++;
+                }else{
+                    $failCount++;
+                }
+            }                                                   
+        }
+        
+        $totalCount = $successCount + $failCount;
+        
+        $awardMediaModel = \common\models\OndemandAwardMedia::findById($awardMediaId);
+        if(empty($awardMediaModel))
+        {
+            throw new \components\exceptions\AppException('something went wrong while importing');
+        }
+        
+        $awardMediaModel->total_rows = $totalCount;
+        $awardMediaModel->processed_rows = $totalCount;
+        $awardMediaModel->success_rows = $successCount;
+        $awardMediaModel->failed_rows = $failCount;
+        
+        if($awardMediaModel->save()){
+            return true;
+        }
     }
 }

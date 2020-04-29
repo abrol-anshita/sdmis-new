@@ -223,6 +223,7 @@ class OndemandAwardMedia extends BaseOndemandAwardMedia
             if(!$this->save()){
                 throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($this->getErrors()));
             }
+            return $this->id;
         } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
