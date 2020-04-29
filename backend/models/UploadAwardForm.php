@@ -6,6 +6,14 @@ use Yii;
 use yii\base\Model;
 use common\models\Course;
 use common\models\AcademicYear;
+use common\models\Stream;
+use common\models\Block;
+use common\models\Subject;
+use common\models\OndemandAwardMedia;
+use components\exceptions\AppException;
+use yii\web\UploadedFile;
+use common\models\Media;
+>>>>>>> award_entry_import
 
 /**
  * Description of UploadAwardForm
@@ -36,7 +44,7 @@ class UploadAwardForm extends Model
         $transaction = \Yii::$app->db->beginTransaction();
         try {
             $blockCode = $this->block_code;
-            $this->file = \yii\web\UploadedFile::getInstance($this, 'file');
+            $this->file = UploadedFile::getInstance($this, 'file');
             $uploadDir = \Yii::$app->params['upload.dir.back'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
             $extension = $this->file->extension;
             $fileName = time() . '_' . $this->file->baseName;
@@ -45,17 +53,17 @@ class UploadAwardForm extends Model
                 $result = $this->saveOnS3($fileName . '.' . $extension, $extension);
                 
                 if (empty($result['media'])) {
-                    throw new \components\exceptions\AppException('Something went wrong while uploading file');
+                    throw new AppException('Something went wrong while uploading file');
                 }
                 $data = [
                     'media_id' => $result['media']['orig'],
                     'filename' => $result['fileName'],
-//                    'created_by' => Yii::$app->user->identity->id,
-//                    'modified_by' => Yii::$app->user->identity->id,
+                    'created_by' => Yii::$app->user->identity->id,
+                    'modified_by' => Yii::$app->user->identity->id,
                 ];
-                $ondemandAwardMedia = new \common\models\OndemandAwardMedia;
+                $ondemandAwardMedia = new OndemandAwardMedia;
                 $awardMediaId = $ondemandAwardMedia->saveRecord($data);
-                $mediaModel = \common\models\Media::findById($data['media_id']);
+                $mediaModel = Media::findById($data['media_id']);
                 $importRecords = $this->importRecords($mediaModel, $awardMediaId, $blockCode);
             }
             $transaction->commit();
@@ -75,7 +83,7 @@ class UploadAwardForm extends Model
         ];
         $filePath = \Yii::getAlias('@webroot') . \Yii::$app->params['upload.baseHttpPath.relative'] . '/' . \Yii::$app->params['upload.dir.tempFolderName'] . '/' . $fileName;
 
-        $model = new \common\models\Media;
+        $model = new Media;
         $awsResponse = $model->processLocalFileAndCreateNewMedia($filePath, $options);
         return $response = ['success' => 1, 'extension' => $extension, 'fileName' => $fileName, 'media' => $awsResponse];
     }
@@ -100,21 +108,15 @@ class UploadAwardForm extends Model
             $rec['exam_date'] =  $record->date;
             $rec['serial'] =  $record->serial;
             $rec['academic_year'] = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);    
-            //$blockCode = 41; // post block_code here
+            $rec['block_code'] = $blockCode;
             
-            $subject_record = \common\models\Subject::findByCode($rec['sub']);
+            $subject_record = Subject::findByCode($rec['sub']);
             $courseCode = $subject_record['course_code'];
-            if($courseCode == Course::SECONDARY)
-            {
-                if ($blockCode != 31 or $blockCode != 32){
-                    throw new \components\exceptions\AppException('subject doesn\'t match block ');
-                }
+            if($courseCode == Course::SECONDARY && ($blockCode != Block::STREAM_3BLOCK_1_CODE || $blockCode != Block::STREAM_3BLOCK_2_CODE)){
+                throw new \components\exceptions\AppException('subject doesn\'t match block ');
             }
-            if($courseCode == Course::SENIOR_SECONDARY)
-            {
-                if ($blockCode != 41 or $blockCode != 42){
-                    throw new \components\exceptions\AppException('subject doesn\'t match block ');
-                }
+            if($courseCode == Course::SENIOR_SECONDARY && ($blockCode != Block::STREAM_4BLOCK_1_CODE or $blockCode != Block::STREAM_4BLOCK_2_CODE)){
+                throw new \components\exceptions\AppException('subject doesn\'t match block ');
             }      
             for($i = 4; $i <$col_count; $i++)
             {

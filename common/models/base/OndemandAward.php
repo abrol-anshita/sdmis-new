@@ -14,7 +14,8 @@ use Yii;
  * @property int $subject_code
  * @property string $exam_date
  * @property int $sheet_serial_no
- * @property int $fictitious_rllno
+ * @property int $fictitious_rollno
+ * @property double $marks
  * @property int $created_on
  * @property int $modified_on
  * @property int $created_by
@@ -43,10 +44,11 @@ class OndemandAward extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['academic_year_code', 'block_code', 'regional_code', 'subject_code', 'exam_date', 'sheet_serial_no', 'fictitious_rllno'], 'required'],
-            [['academic_year_code', 'block_code', 'regional_code', 'subject_code', 'sheet_serial_no', 'fictitious_rllno', 'created_on', 'modified_on', 'created_by', 'modified_by'], 'integer'],
+            [['academic_year_code', 'block_code', 'regional_code', 'subject_code', 'exam_date', 'sheet_serial_no', 'fictitious_rollno'], 'required'],
+            [['academic_year_code', 'block_code', 'regional_code', 'subject_code', 'sheet_serial_no', 'fictitious_rollno', 'created_on', 'modified_on', 'created_by', 'modified_by'], 'integer'],
             [['exam_date'], 'safe'],
-            [['academic_year_code', 'subject_code', 'block_code', 'regional_code', 'exam_date', 'sheet_serial_no', 'fictitious_rllno'], 'unique', 'targetAttribute' => ['academic_year_code', 'subject_code', 'block_code', 'regional_code', 'exam_date', 'sheet_serial_no', 'fictitious_rllno']],
+            [['marks'], 'number'],
+            [['academic_year_code', 'block_code', 'regional_code', 'subject_code', 'exam_date', 'sheet_serial_no', 'fictitious_rollno'], 'unique', 'targetAttribute' => ['academic_year_code', 'block_code', 'regional_code', 'subject_code', 'exam_date', 'sheet_serial_no', 'fictitious_rollno']],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
             [['block_code'], 'exist', 'skipOnError' => true, 'targetClass' => Block::className(), 'targetAttribute' => ['block_code' => 'code']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
@@ -62,18 +64,19 @@ class OndemandAward extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'academic_year_code' => 'Academic Year Code',
-            'block_code' => 'Block Code',
-            'regional_code' => 'Regional Code',
-            'subject_code' => 'Subject Code',
-            'exam_date' => 'Exam Date',
-            'sheet_serial_no' => 'Sheet Serial No',
-            'fictitious_rllno' => 'Fictitious Rllno',
-            'created_on' => 'Created On',
-            'modified_on' => 'Modified On',
-            'created_by' => 'Created By',
-            'modified_by' => 'Modified By',
+            'id' => Yii::t('app', 'ID'),
+            'academic_year_code' => Yii::t('app', 'Academic Year Code'),
+            'block_code' => Yii::t('app', 'Block Code'),
+            'regional_code' => Yii::t('app', 'Regional Code'),
+            'subject_code' => Yii::t('app', 'Subject Code'),
+            'exam_date' => Yii::t('app', 'Exam Date'),
+            'sheet_serial_no' => Yii::t('app', 'Sheet Serial No'),
+            'fictitious_rollno' => Yii::t('app', 'Fictitious Rollno'),
+            'marks' => Yii::t('app', 'Marks'),
+            'created_on' => Yii::t('app', 'Created On'),
+            'modified_on' => Yii::t('app', 'Modified On'),
+            'created_by' => Yii::t('app', 'Created By'),
+            'modified_by' => Yii::t('app', 'Modified By'),
         ];
     }
 
