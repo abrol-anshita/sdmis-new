@@ -12,7 +12,6 @@ $this->registerJs('CropController.crop();');
 $studentModel = Yii::$app->student->identity;
 $isExistingLearner = !Yii::$app->student->isGuest && $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES ? true : false;
 $action = $studentModel->admission_type == Student::ADMISSION_TYPE_DOMESTIC ? ['/payment/icici/registration'] : '/payment/payu/registration';
-//$sign = $studentModel->admission_type == Student::ADMISSION_TYPE_DOMESTIC ? '&#8377;' : '&#36;';
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -458,7 +457,9 @@ $form = ActiveForm::begin([
                                         <a href="javascript:;">
                                             <figure data-fancybox="gallery" href="<?= $value['cdn_path'] ?>">
                                                 <img src="<?= $value['cdn_path'] ?>" alt="image" />
-                                                <span class="croppingImages" data-id="<?= $value['mediaId'] ?>" data-studentguid="<?= $studentModel->guid ?>" title="Resize or Crop Media" data-path="<?= $value['cdn_path'] ?>" style="height: 25px; width: 25px;background-color: #e73c51;border-radius: 50%;display: inline-block;cursor: pointer;position: absolute; right: 10px; top: 5px;"><i class="fa fa-crop" style="color: #fff;left: 5px;top: 3px;position: relative;"></i></span>
+                                                <?php if($studentModel->application_status == Student::APPLICATION_STATUS_PENDING): ?>
+                                                    <span class="croppingImages" data-id="<?= $value['mediaId'] ?>" data-studentguid="<?= $studentModel->guid ?>" title="Resize or Crop Media" data-path="<?= $value['cdn_path'] ?>" style="height: 25px; width: 25px;background-color: #e73c51;border-radius: 50%;display: inline-block;cursor: pointer;position: absolute; right: 10px; top: 5px;"><i class="fa fa-crop" style="color: #fff;left: 5px;top: 3px;position: relative;"></i></span>
+                                                <?php endif;?>
                                                 <figcaption>
                                                     <?= \common\models\StudentDocument::getTypeName($value['type']); ?>
                                                     <br>

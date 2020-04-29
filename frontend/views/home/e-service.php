@@ -9,7 +9,7 @@ use yii\helpers\Url;
 $this->title = 'E-Services';
 $urls = common\models\Eservice::getURL();
 $studentModel = Yii::$app->student->identity;
-$sign = $studentModel->admission_type == Student::ADMISSION_TYPE_DOMESTIC ? '&#8377;' : '&#36;';
+$sign = Student::currencySign($studentModel->admission_type);
 ?>
 
 
