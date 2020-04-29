@@ -33,6 +33,9 @@ class AwardEntryController extends AdminController
     
     public function actionImport()
     {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
+        
         if (!Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }

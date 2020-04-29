@@ -8,25 +8,25 @@ use Yii;
  * This is the model class for table "ondemand_award_media".
  *
  * @property int $id
- * @property string|null $guid
+ * @property string $guid
  * @property string $filename
- * @property string|null $filepath
- * @property int|null $filesize
- * @property string|null $filetype
- * @property string|null $cdn_path
- * @property int|null $media_id
- * @property int|null $total_rows
- * @property int|null $success_rows
- * @property int|null $processed_rows
- * @property int|null $failed_rows
- * @property int|null $created_on
- * @property int|null $modified_on
- * @property int|null $created_by
- * @property int|null $modified_by
+ * @property string $filepath
+ * @property int $filesize
+ * @property string $filetype
+ * @property string $cdn_path
+ * @property int $media_id
+ * @property int $total_rows
+ * @property int $success_rows
+ * @property int $processed_rows
+ * @property int $failed_rows
+ * @property int $created_on
+ * @property int $modified_on
+ * @property int $created_by
+ * @property int $modified_by
  *
- * @property Student $createdBy
+ * @property User $createdBy
  * @property Media $media
- * @property Student $modifiedBy
+ * @property User $modifiedBy
  */
 class OndemandAwardMedia extends \yii\db\ActiveRecord
 {
@@ -49,9 +49,9 @@ class OndemandAwardMedia extends \yii\db\ActiveRecord
             [['guid'], 'string', 'max' => 36],
             [['filename', 'filepath', 'filetype', 'cdn_path'], 'string', 'max' => 255],
             [['guid'], 'unique'],
-            [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['created_by' => 'id']],
+            [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['media_id'], 'exist', 'skipOnError' => true, 'targetClass' => Media::className(), 'targetAttribute' => ['media_id' => 'id']],
-            [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['modified_by' => 'id']],
+            [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
         ];
     }
 
@@ -61,38 +61,34 @@ class OndemandAwardMedia extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'guid' => 'Guid',
-            'filename' => 'Filename',
-            'filepath' => 'Filepath',
-            'filesize' => 'Filesize',
-            'filetype' => 'Filetype',
-            'cdn_path' => 'Cdn Path',
-            'media_id' => 'Media ID',
-            'total_rows' => 'Total Rows',
-            'success_rows' => 'Success Rows',
-            'processed_rows' => 'Processed Rows',
-            'failed_rows' => 'Failed Rows',
-            'created_on' => 'Created On',
-            'modified_on' => 'Modified On',
-            'created_by' => 'Created By',
-            'modified_by' => 'Modified By',
+            'id' => Yii::t('app', 'ID'),
+            'guid' => Yii::t('app', 'Guid'),
+            'filename' => Yii::t('app', 'Filename'),
+            'filepath' => Yii::t('app', 'Filepath'),
+            'filesize' => Yii::t('app', 'Filesize'),
+            'filetype' => Yii::t('app', 'Filetype'),
+            'cdn_path' => Yii::t('app', 'Cdn Path'),
+            'media_id' => Yii::t('app', 'Media ID'),
+            'total_rows' => Yii::t('app', 'Total Rows'),
+            'success_rows' => Yii::t('app', 'Success Rows'),
+            'processed_rows' => Yii::t('app', 'Processed Rows'),
+            'failed_rows' => Yii::t('app', 'Failed Rows'),
+            'created_on' => Yii::t('app', 'Created On'),
+            'modified_on' => Yii::t('app', 'Modified On'),
+            'created_by' => Yii::t('app', 'Created By'),
+            'modified_by' => Yii::t('app', 'Modified By'),
         ];
     }
 
     /**
-     * Gets query for [[CreatedBy]].
-     *
      * @return \yii\db\ActiveQuery
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(Student::className(), ['id' => 'created_by']);
+        return $this->hasOne(User::className(), ['id' => 'created_by']);
     }
 
     /**
-     * Gets query for [[Media]].
-     *
      * @return \yii\db\ActiveQuery
      */
     public function getMedia()
@@ -101,12 +97,10 @@ class OndemandAwardMedia extends \yii\db\ActiveRecord
     }
 
     /**
-     * Gets query for [[ModifiedBy]].
-     *
      * @return \yii\db\ActiveQuery
      */
     public function getModifiedBy()
     {
-        return $this->hasOne(Student::className(), ['id' => 'modified_by']);
+        return $this->hasOne(User::className(), ['id' => 'modified_by']);
     }
 }

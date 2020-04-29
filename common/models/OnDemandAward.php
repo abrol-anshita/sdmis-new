@@ -23,9 +23,7 @@ class OndemandAward extends BaseOndemandAward
     
     public static function saveRecord($data)
     {
-    
         $model = new OndemandAward;
-        
         $model->academic_year_code = $data['academic_year'];
         $model->block_code = $data['block_code'];
         $model->regional_code = $data['regional_code'];
@@ -35,11 +33,10 @@ class OndemandAward extends BaseOndemandAward
         $model->fictitious_rollno = $data['roll'];
         
         if($model->save()){
-            return 1;
+            return true;
         }else{
-            return 2;
-        }
-        
+            return false;
+        } 
     }
 }
 
