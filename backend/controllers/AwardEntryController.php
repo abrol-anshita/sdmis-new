@@ -8,6 +8,7 @@ use common\models\AcademicYear;
 use common\models\caching\ModelCache;
 use common\models\Stream;
 use common\models\Course;
+use common\models\search\OndemandAwardSearch;
 
 class AwardEntryController extends AdminController
 {
@@ -22,7 +23,7 @@ class AwardEntryController extends AdminController
 
     public function actionIndex()
     {
-        $searchModel = new \common\models\search\AcademicYearSearch;
+        $searchModel = new OndemandAwardSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
         return $this->render('index', [

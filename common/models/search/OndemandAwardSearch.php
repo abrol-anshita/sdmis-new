@@ -1,0 +1,63 @@
+<?php
+
+namespace common\models\search;
+use Yii;
+use yii\base\Model;
+use yii\data\ActiveDataProvider;
+use common\models\OndemandAward;
+/**
+ * Description of OndemandAwardSearch
+ *
+ * @author HP
+ */
+class OndemandAwardSearch extends Model
+{
+    public $academic_year_code;
+    public $block_code;
+    public $regional_code;
+    public $subject_code;
+    public $exam_date;
+    public $sheet_serial_no;
+    public $fictitious_rollno;
+    public $created_on;
+    
+    public function rules()
+    {
+        return[
+            [['exam_date'], 'string'],
+            [['academic_year_code','block_code', 'regional_code', 'subject_code', 'sheet_serial_no', 'fictitious_rollno'],'integer'],
+        ];
+    }
+    
+    public function scenarios()
+    {
+        // bypass scenarios() implementation in the parent class
+        return Model::scenarios();
+    }
+    
+    public function search($params = [])
+    {
+        $query = OndemandAward::find();
+        
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'pagination' => [
+                'pageSize' => Yii::$app->params['paginationLimit']
+            ],
+        ]);
+        
+        $this->load($params);
+        $query->andFilterWhere([
+            'ondemand_award.academic_year_code'=> $this->academic_year_code,
+            'ondemand_award.block_code'=> $this->block_code,
+            'ondemand_award.regional_code'=> $this->regional_code,
+            'ondemand_award.subject_code'=> $this->subject_code,
+            'ondemand_award.exam_date'=> $this->exam_date,
+            'ondemand_award.sheet_serial_no'=> $this->sheet_serial_no,
+            'ondemand_award.fictitious_rollno'=> $this->fictitious_rollno,
+        ]);
+                
+        return $dataProvider;
+    }
+    
+}
