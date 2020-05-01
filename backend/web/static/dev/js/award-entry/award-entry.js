@@ -72,5 +72,37 @@ var AwardEntryController = (function ($) {
             });
 
         },
+        
+        addMarks: function () {
+            $('.add_marks').on('blur', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var marks  = elem.val();
+                var guid = elem.attr('id');
+
+                if (marks === "") {
+                    return false;
+                }
+
+                $.ajax({type: 'post',
+                    url: baseHttpPath + '/award-entry/add-marks',
+                    dataType: 'json',
+                    data: {marks: marks, guid : guid, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        //$.fn.ShowFlashMessages({type: 'error', message: jqXHR.responseText});
+                    },
+                    beforeSend: function (jqXHR, settings) {
+                       // $.fn.showScreenLoader();
+                    },
+                    complete: function (jqXHR, textStatus) {
+                       // $.fn.hideScreenLoader();
+                    }
+                });
+            });
+        }
     };
 }(jQuery));

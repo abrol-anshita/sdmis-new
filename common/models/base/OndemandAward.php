@@ -8,6 +8,7 @@ use Yii;
  * This is the model class for table "ondemand_award".
  *
  * @property int $id
+ * @property string $guid
  * @property int $academic_year_code
  * @property int $block_code
  * @property int $regional_code
@@ -48,7 +49,8 @@ class OndemandAward extends \yii\db\ActiveRecord
             [['academic_year_code', 'block_code', 'regional_code', 'subject_code', 'sheet_serial_no', 'fictitious_rollno', 'created_on', 'modified_on', 'created_by', 'modified_by'], 'integer'],
             [['exam_date'], 'safe'],
             [['marks'], 'number'],
-            [['academic_year_code', 'block_code', 'regional_code', 'subject_code', 'exam_date', 'sheet_serial_no', 'fictitious_rollno'], 'unique', 'targetAttribute' => ['academic_year_code', 'block_code', 'regional_code', 'subject_code', 'exam_date', 'sheet_serial_no', 'fictitious_rollno']],
+            [['guid'], 'string', 'max' => 36],
+            [['academic_year_code', 'subject_code', 'block_code', 'regional_code', 'exam_date', 'sheet_serial_no', 'fictitious_rollno'], 'unique', 'targetAttribute' => ['academic_year_code', 'subject_code', 'block_code', 'regional_code', 'exam_date', 'sheet_serial_no', 'fictitious_rollno']],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
             [['block_code'], 'exist', 'skipOnError' => true, 'targetClass' => Block::className(), 'targetAttribute' => ['block_code' => 'code']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
@@ -64,19 +66,20 @@ class OndemandAward extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => Yii::t('app', 'ID'),
-            'academic_year_code' => Yii::t('app', 'Academic Year Code'),
-            'block_code' => Yii::t('app', 'Block Code'),
-            'regional_code' => Yii::t('app', 'Regional Code'),
-            'subject_code' => Yii::t('app', 'Subject Code'),
-            'exam_date' => Yii::t('app', 'Exam Date'),
-            'sheet_serial_no' => Yii::t('app', 'Sheet Serial No'),
-            'fictitious_rollno' => Yii::t('app', 'Fictitious Rollno'),
-            'marks' => Yii::t('app', 'Marks'),
-            'created_on' => Yii::t('app', 'Created On'),
-            'modified_on' => Yii::t('app', 'Modified On'),
-            'created_by' => Yii::t('app', 'Created By'),
-            'modified_by' => Yii::t('app', 'Modified By'),
+            'id' => 'ID',
+            'guid' => 'Guid',
+            'academic_year_code' => 'Academic Year Code',
+            'block_code' => 'Block Code',
+            'regional_code' => 'Regional Code',
+            'subject_code' => 'Subject Code',
+            'exam_date' => 'Exam Date',
+            'sheet_serial_no' => 'Sheet Serial No',
+            'fictitious_rollno' => 'Fictitious Rollno',
+            'marks' => 'Marks',
+            'created_on' => 'Created On',
+            'modified_on' => 'Modified On',
+            'created_by' => 'Created By',
+            'modified_by' => 'Modified By',
         ];
     }
 
