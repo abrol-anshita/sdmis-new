@@ -112,10 +112,10 @@ class UploadAwardForm extends Model
             $subject_record = Subject::findByCode($rec['sub']);
             $courseCode = $subject_record['course_code'];
             if($courseCode == Course::SECONDARY && ($blockCode != Block::STREAM_3BLOCK_1_CODE || $blockCode != Block::STREAM_3BLOCK_2_CODE)){
-                throw new \components\exceptions\AppException('subject doesn\'t match block ');
+                throw new \components\exceptions\AppException('subject doesn\'t match stream/block code');
             }
-            if($courseCode == Course::SENIOR_SECONDARY && ($blockCode != Block::STREAM_4BLOCK_1_CODE or $blockCode != Block::STREAM_4BLOCK_2_CODE)){
-                throw new \components\exceptions\AppException('subject doesn\'t match block ');
+            if($courseCode == Course::SENIOR_SECONDARY && ($blockCode != Block::STREAM_4BLOCK_1_CODE || $blockCode != Block::STREAM_4BLOCK_2_CODE)){
+                throw new \components\exceptions\AppException('subject doesn\'t match stream/block code');
             }      
             for($i = 4; $i <$col_count; $i++)
             {
