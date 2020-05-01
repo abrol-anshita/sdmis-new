@@ -110,7 +110,7 @@ if ($type == Student::TMA_REGISRTATION) {
                                                                                 Total Exam Fee
                                                                             </td>
                                                                             <td align="right">
-                                                                                <?= !empty($studentFee['fees']) ? $studentFee['fees'] : ''; ?>
+                                                                                <?= !empty($studentFee['fees']) ? Student::currencySign($studentModel['admission_type'])  .$studentFee['fees'] : ''; ?>
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
@@ -118,7 +118,7 @@ if ($type == Student::TMA_REGISRTATION) {
                                                                                 Online Processing Fee
                                                                             </td>
                                                                             <td align="right">
-                                                                                <?= !empty($studentFee['applicationFees']) ? (int) $studentFee['applicationFees'] : ''; ?>
+                                                                                <?= !empty($studentFee['applicationFees']) ? Student::currencySign($studentModel['admission_type']). (int) $studentFee['applicationFees'] : ''; ?>
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
@@ -126,7 +126,7 @@ if ($type == Student::TMA_REGISRTATION) {
                                                                                 Total Fees
                                                                             </td>
                                                                             <td align="right">
-                                                                                <?= !empty($studentFee['totalFees']) ? (int) $studentFee['totalFees'] : ''; ?>
+                                                                                <?= !empty($studentFee['totalFees']) ? Student::currencySign($studentModel['admission_type']) .(int) $studentFee['totalFees'] : ''; ?>
                                                                             </td>
                                                                         </tr>
                                                                     </tbody>

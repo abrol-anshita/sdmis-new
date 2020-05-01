@@ -29,10 +29,6 @@ class EserviceController extends AppController
             'get-study-center', 'change-subject', 'add-toc', 'duplicate-id-card', 'change-address'])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
-
-        if (!Yii::$app->student->isGuest && Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN) {
-            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }
         
         if (!Yii::$app->student->isGuest) {
             $this->studentId = Yii::$app->student->identity->id;
@@ -128,7 +124,9 @@ class EserviceController extends AppController
             
             $noOfUnits = 1;
 
-            $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+            $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                        'studentModel' => $this->_studentModel
+                    ]);
             $subjects = \common\models\StudentSubject::getStudentSubject(Yii::$app->student->identity->id, [
                         'notToc' => 1
             ]);
@@ -262,7 +260,9 @@ class EserviceController extends AppController
                 throw new \components\exceptions\AppException('No student found with the given details !!', 404);
             }
 
-            $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, $model->delivery_type);
+            $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, $model->delivery_type, [
+                        'studentModel' => $this->_studentModel
+                    ]);
             // Save Student Fee & Student Fee Detail
             $feesData = array();
             $feesData = $eserviceFees;
@@ -478,7 +478,9 @@ class EserviceController extends AppController
                         $postParams['CorrectionForm']['photo_identity'] = $photo_proof_id;
                         $comments = json_encode($postParams['CorrectionForm']);
                     }
-                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                        'studentModel' => $this->_studentModel
+                    ]);
                     
                     // Save Student Fee & Student Fee Detail
                     $feesData = $eserviceFees;
@@ -586,7 +588,9 @@ class EserviceController extends AppController
                     $params = [];
                     $studentData = [];
 
-                    $eserviceFees = Eservice::calculateEserviceFees($eserviceModel['id'], $noOfUnits);
+                    $eserviceFees = Eservice::calculateEserviceFees($eserviceModel['id'], $noOfUnits, NULL, [
+                        'studentModel' => $this->_studentModel
+                    ]);
                     
                     if(in_array($eserviceModel['id'], array(Eservice::SOCIAL_CATEGORY_CHANGE, Eservice::DISABILITY_CHANGE, Eservice::GENDER_CHANGE))){
                        $this->_getChangeFees($eserviceId, $eserviceFees,$postParams['OtherDetailsChangeForm']['new_details'] ) ;
@@ -677,7 +681,9 @@ class EserviceController extends AppController
                     $noOfUnits = 1;
                     $params = [];
                     $studentData = [];
-                    $eserviceFees = Eservice::calculateEserviceFees($eserviceModel['id'], $noOfUnits);
+                    $eserviceFees = Eservice::calculateEserviceFees($eserviceModel['id'], $noOfUnits, NULL, [
+                        'studentModel' => $this->_studentModel
+                    ]);
                     
                     if($eserviceId == Eservice::STUDY_MEDIUM_CHANGE){
                         if(!StudentEservice::checkStudyMediumChange(Yii::$app->student->identity->id, $postParams['OtherDetailsForm']['new_details'])){
@@ -819,11 +825,15 @@ class EserviceController extends AppController
                 if($media_id > 0 && $photograph_id > 0){
                     $eserviceId = $model->correction_type;
                     $noOfUnits = 1;
-                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                        'studentModel' => $this->_studentModel
+                    ]);
                     $params = [];
                     $studentData = [];
 
-                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                        'studentModel' => $this->_studentModel
+                    ]);
                     // Save Student Fee & Student Fee Detail
                     $feesData = array();
                     $feesData = $eserviceFees;
@@ -905,7 +915,9 @@ class EserviceController extends AppController
                     $params = [];
                     $studentData = [];
 
-                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                        'studentModel' => $this->_studentModel
+                    ]);
                     // Save Student Fee & Student Fee Detail
                     $feesData = array();
                     $feesData = $eserviceFees;
@@ -986,7 +998,9 @@ class EserviceController extends AppController
                     $params = [];
                     $studentData = [];
 
-                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                        'studentModel' => $this->_studentModel
+                    ]);
                     // Save Student Fee & Student Fee Detail
                     $feesData = array();
                     $feesData = $eserviceFees;
@@ -1104,7 +1118,9 @@ class EserviceController extends AppController
 //                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject']));
 //            }
 //            $noOfUnits = count($newSubjectCodes);
-//            $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+//            $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+//                        'studentModel' => $this->_studentModel
+//                    ]);
 //            
 //            // Save Student Fee & Student Fee Detail
 //            $feesData = array();
@@ -1205,7 +1221,9 @@ class EserviceController extends AppController
             }
             
             $noOfUnits = 1;
-            $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+            $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                        'studentModel' => $this->_studentModel
+                    ]);
             
             // Save Student Fee & Student Fee Detail
             $feesData = array();
@@ -1357,7 +1375,9 @@ class EserviceController extends AppController
                     }
 
                     $noOfUnits = 1;
-                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                        'studentModel' => $this->_studentModel
+                    ]);
 
                     // Save Student Fee & Student Fee Detail
                     $feesData = array();
@@ -1435,7 +1455,9 @@ class EserviceController extends AppController
                         throw new \components\exceptions\AppException('No student found with the given details !!', 404);
                     }
 
-                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                        'studentModel' => $this->_studentModel
+                    ]);
                     // Save Student Fee & Student Fee Detail
                     $feesData = array();
                     $feesData = $eserviceFees;
@@ -1546,7 +1568,9 @@ class EserviceController extends AppController
                 $eserviceId = $eserviceModel['id'];
                 $noOfUnits = 1;
                 $studentData = [];
-                $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+                $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                        'studentModel' => $this->_studentModel
+                    ]);
                 // Save Student Fee & Student Fee Detail
                 $feesData = array();
                 $feesData = $eserviceFees;
@@ -1622,7 +1646,9 @@ class EserviceController extends AppController
                     $noOfUnits = 1;
                     $params = [];
                     $studentData = [];
-                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                        'studentModel' => $this->_studentModel
+                    ]);
                     // Save Student Fee & Student Fee Detail
                     $feesData = array();
                     $feesData = $eserviceFees;
@@ -1773,7 +1799,9 @@ class EserviceController extends AppController
                     if(!StudentEservice::checkBoardChange(Yii::$app->student->identity->id, $postParams['BoardChangeForm']['new_details'])){
                         throw new \components\exceptions\AppException('Not Eligible for chosen board !!', 404);
                     }
-                    $eserviceFees = Eservice::calculateEserviceFees($eserviceModel['id'], $noOfUnits);
+                    $eserviceFees = Eservice::calculateEserviceFees($eserviceModel['id'], $noOfUnits, NULL, [
+                        'studentModel' => $this->_studentModel
+                    ]);
                     
                     // Save Student Fee & Student Fee Detail
                     $feesData = array();
@@ -1841,7 +1869,9 @@ class EserviceController extends AppController
                     $params = [];
                     $studentData = [];
                     $deliveryType = $postParams['TranscriptForm']['delivery_type'];
-                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, $deliveryType);
+                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, $deliveryType, [
+                        'studentModel' => $this->_studentModel
+                    ]);
                     // Save Student Fee & Student Fee Detail
                     $feesData = array();
                     $feesData = $eserviceFees;
@@ -1923,7 +1953,9 @@ class EserviceController extends AppController
            
             $noOfUnits = 1;
 
-            $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+            $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                        'studentModel' => $this->_studentModel
+                    ]);
                       
             // Save Student Fee & Student Fee Detail
             $feesData = array();
@@ -1977,7 +2009,9 @@ class EserviceController extends AppController
         $tocString = trim($tocString, ", ");
         $student = \common\models\Student::findById(Yii::$app->student->identity->id);
         $noOfUnits = count($tocSubjects);
-        $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits);
+        $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                        'studentModel' => $this->_studentModel
+                    ]);
        
         if (empty($student)) {
             throw new \components\exceptions\AppException('No student found with the given details !!', 404);

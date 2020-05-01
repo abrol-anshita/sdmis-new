@@ -12,6 +12,7 @@ use Yii;
  * @property int $eservice_id
  * @property string $with_effect_date
  * @property double $fee
+ * @property double $international_fee
  * @property int $is_active
  * @property int $is_deleted
  * @property int $created_on
@@ -42,7 +43,7 @@ class EserviceDetail extends \yii\db\ActiveRecord
             [['guid', 'eservice_id', 'with_effect_date', 'fee', 'created_by', 'modified_by'], 'required'],
             [['eservice_id', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['with_effect_date'], 'safe'],
-            [['fee'], 'number'],
+            [['fee', 'international_fee'], 'number'],
             [['guid'], 'string', 'max' => 40],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['eservice_id'], 'exist', 'skipOnError' => true, 'targetClass' => Eservice::className(), 'targetAttribute' => ['eservice_id' => 'id']],
@@ -56,17 +57,18 @@ class EserviceDetail extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'guid' => 'Guid',
-            'eservice_id' => 'Eservice ID',
-            'with_effect_date' => 'With Effect Date',
-            'fee' => 'Fee',
-            'is_active' => 'Is Active',
-            'is_deleted' => 'Is Deleted',
-            'created_on' => 'Created On',
-            'created_by' => 'Created By',
-            'modified_on' => 'Modified On',
-            'modified_by' => 'Modified By',
+            'id' => Yii::t('app', 'ID'),
+            'guid' => Yii::t('app', 'Guid'),
+            'eservice_id' => Yii::t('app', 'Eservice ID'),
+            'with_effect_date' => Yii::t('app', 'With Effect Date'),
+            'fee' => Yii::t('app', 'Fee'),
+            'international_fee' => Yii::t('app', 'International Fee'),
+            'is_active' => Yii::t('app', 'Is Active'),
+            'is_deleted' => Yii::t('app', 'Is Deleted'),
+            'created_on' => Yii::t('app', 'Created On'),
+            'created_by' => Yii::t('app', 'Created By'),
+            'modified_on' => Yii::t('app', 'Modified On'),
+            'modified_by' => Yii::t('app', 'Modified By'),
         ];
     }
 

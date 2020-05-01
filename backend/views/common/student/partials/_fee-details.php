@@ -34,7 +34,7 @@ $feeLabels = \common\models\FeeDetail::getFeeType();
                                 <td><?= $i ?></td>
                                 <td><?= $feeLabels[$key] ?> </td>
                                  <td>&nbsp;</td>
-                                <td class="text-right"><?= $studentFeeDetail ?> </td>
+                                 <td class="text-right"><?= common\models\Student::currencySign($model->admission_type).$studentFeeDetail ?> </td>
                             </tr>
                             <?php
                             $i++;
@@ -47,7 +47,7 @@ $feeLabels = \common\models\FeeDetail::getFeeType();
                                 <td><?= ucfirst(strtolower($studentFee['module'])) ?></td>
                                 <td>  <?= ($studentFee['status'] == common\models\StudentFee::STATUS_PAID) ? '<span class="badge badge-success">Paid</span>' :   '<span class="badge badge-danger">Pending</span>';?>
                                 </td>
-                                <td class="text-right"><?= $studentFee['total_fee'] ?></td>
+                                <td class="text-right"><?= common\models\Student::currencySign($model->admission_type).$studentFee['total_fee'] ?></td>
                             </tr>
                         </tfoot>
                     </table>   

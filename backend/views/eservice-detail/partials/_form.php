@@ -28,6 +28,15 @@ $form = ActiveForm::begin([
     </div>
     <div class="col-md-3 col-sm-3 col-xs-12">
         <?=
+        $form->field($model, 'international_fee')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'International Fee'
+        ]);
+        ?>
+    </div>
+    <div class="col-md-3 col-sm-3 col-xs-12">
+        <?=
         $form->field($model, 'with_effect_date')->textInput([
             'autofocus' => false,
             'class'=>'selectdatePicker',

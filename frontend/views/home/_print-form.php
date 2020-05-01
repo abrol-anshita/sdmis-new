@@ -463,9 +463,9 @@ use common\models\Student;
 
                                         <table width="100%" cellpadding="0" cellspacing="0" class="detailTable threeColumn">
                                             <tr>
-                                                <td><strong>Registration Fees</strong> <span>: <?= $studentFees['registrationFees'] . '.00' ?></span></td>
-                                                <td><strong>Online Application Fees</strong> <span>: <?= $studentFees['applicationFees'] ?></span></td>
-                                                <td><strong>Total Fees</strong> <span>: <?= $studentFees['totalFees'] ?></span></td>
+                                                <td><strong>Registration Fees</strong> <span>: <?=  \common\models\student::currencySign(Yii::$app->student->identity->admission_type). $studentFees['registrationFees'] . '.00' ?></span></td>
+                                                <td><strong>Online Application Fees</strong> <span>: <?=  \common\models\student::currencySign(Yii::$app->student->identity->admission_type) .$studentFees['applicationFees'] ?></span></td>
+                                                <td><strong>Total Fees</strong> <span>: <?=  \common\models\student::currencySign(Yii::$app->student->identity->admission_type).$studentFees['totalFees'] ?></span></td>
                                             </tr>
                                         </table>
                                     </td>
@@ -514,7 +514,7 @@ use common\models\Student;
                                                             <td><?= ++$key; ?></td>
                                                             <td><?= $value['transaction_id']; ?></td>
                                                             <td><?= $value['type'] ?></td>
-                                                            <td><?= $value['amount'] ?></td>
+                                                            <td><?=  \common\models\student::currencySign(Yii::$app->student->identity->admission_type).$value['amount'] ?></td>
                                                             <td><?= $value['payment_mode'] ?></td>
                                                             <td><?= $value['status'] ?></td>
                                                             <td><?= $value['is_consumed'] == 1 ? 'Yes' : 'No' ?></td>

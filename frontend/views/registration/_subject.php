@@ -476,7 +476,7 @@ $form = ActiveForm::begin([
                                             <?php
                                             if (!empty($courseGroups)) {
                                                 foreach ($courseGroups as $CourseGroupId => $courseGroup) {
-                                                    if (!in_array($CourseGroupId, [CourseGroup::SECONDARY_PARENT_GROUP, CourseGroup::SR_SECONDARY_PARENT_GROUP])) {
+                                                    if (!in_array($CourseGroupId, [CourseGroup::SECONDARY_PARENT_GROUP, CourseGroup::SR_SECONDARY_PARENT_GROUP, CourseGroup::SEC_ITI_GROUP, CourseGroup::SR_SEC_ITI_GROUP, CourseGroup::SEC_ODE_GROUP, CourseGroup::SR_SEC_ODE_GROUP])) {
                                                         $htmlParams = [
                                                             'class' => 'main__subject_single chzn-search',
                                                             'data-maxLimit' => $courseGroup['maxLimit'],

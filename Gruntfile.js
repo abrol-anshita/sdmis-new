@@ -95,7 +95,8 @@ module.exports = function (grunt) {
                         "backend/web/static/dev/js/study-center/study-center.js",
                         "backend/web/static/dev/js/study-center/pcp.js",
                         "backend/web/static/dev/js/tma/tma.js",
-                         "backend/web/static/dev/js/obe-result/obe-result.js",
+                        "backend/web/static/dev/js/obe-result/obe-result.js",
+                        "backend/web/static/dev/js/award-entry/award-entry.js",
                         "backend/web/static/dev/js/center-registration/center-registration.js"
                     ],
                     'frontend/web/static/dist/deploy/app.min.js': [
