@@ -53,7 +53,7 @@ class UploadAwardForm extends Model
                 
                 if (empty($result['media'])) {
                     throw new AppException('Something went wrong while uploading file');
-                }
+                } 
                 $data = [
                     'media_id' => $result['media']['orig'],
                     'filename' => $result['fileName'],
@@ -111,10 +111,10 @@ class UploadAwardForm extends Model
             
             $subject_record = Subject::findByCode($rec['sub']);
             $courseCode = $subject_record['course_code'];
-            if($courseCode == Course::SECONDARY && ($blockCode != Block::STREAM_3BLOCK_1_CODE || $blockCode != Block::STREAM_3BLOCK_2_CODE)){
+            if($courseCode == Course::SECONDARY && !in_array($blockCode, [Block::STREAM_3BLOCK_1_CODE, Block::STREAM_3BLOCK_2_CODE])){
                 throw new \components\exceptions\AppException('subject doesn\'t match stream/block code');
             }
-            if($courseCode == Course::SENIOR_SECONDARY && ($blockCode != Block::STREAM_4BLOCK_1_CODE || $blockCode != Block::STREAM_4BLOCK_2_CODE)){
+            if($courseCode == Course::SENIOR_SECONDARY && !in_array($blockCode, [Block::STREAM_4BLOCK_1_CODE, Block::STREAM_4BLOCK_2_CODE])){
                 throw new \components\exceptions\AppException('subject doesn\'t match stream/block code');
             }      
             for($i = 4; $i <$col_count; $i++)
