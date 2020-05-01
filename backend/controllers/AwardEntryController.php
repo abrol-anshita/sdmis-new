@@ -170,7 +170,7 @@ class AwardEntryController extends AdminController
             
             $params = [
                 'marks' => $postData['marks'],
-                'id' => $postData['id']
+                'guid' => $postData['guid']
             ];
             
             $addMarks = \common\models\OndemandAward::addMarks($params);

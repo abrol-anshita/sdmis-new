@@ -15,9 +15,10 @@ class OndemandAward extends BaseOndemandAward
                 'class' => \yii\behaviors\TimestampBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_on', 'modified_on'],
-                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on']
-                ]
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
+                ],
             ],
+            \components\behaviors\GuidBehavior::className()
         ];
     }
     
@@ -53,6 +54,10 @@ class OndemandAward extends BaseOndemandAward
             $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
         }
         
+        if (isset($params['guid'])) {
+            $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
+        }
+        
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
 
     }
@@ -62,9 +67,14 @@ class OndemandAward extends BaseOndemandAward
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
     }
     
+    public static function findByGuid($guid, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
+    }
+    
     public static function addMarks($params)
     {
-        $model = self::findById($params['id'], [
+        $model = self::findById($params['guid'], [
             'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
         ]);
         if(empty($model)){ 

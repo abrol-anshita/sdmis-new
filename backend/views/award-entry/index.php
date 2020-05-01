@@ -120,7 +120,7 @@ $this->registerJs('AwardEntryController.addMarks()');
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    return Html::textInput('marks', $model->marks, ['class' =>  'add_marks', 'id' => $model->id]);
+                                                    return Html::textInput('marks', $model->marks, ['class' =>  'add_marks', 'id' => $model->guid]);
                                                 },
                                                 'format' => 'raw',
                                             ],

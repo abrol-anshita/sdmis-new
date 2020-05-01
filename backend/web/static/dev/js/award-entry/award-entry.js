@@ -78,7 +78,7 @@ var AwardEntryController = (function ($) {
                 e.preventDefault();
                 var elem = $(this);
                 var marks  = elem.val();
-                var id = elem.attr('id');
+                var guid = elem.attr('id');
 
                 if (marks === "") {
                     return false;
@@ -87,7 +87,7 @@ var AwardEntryController = (function ($) {
                 $.ajax({type: 'post',
                     url: baseHttpPath + '/award-entry/add-marks',
                     dataType: 'json',
-                    data: {marks: marks, id : id, _csrf: yii.getCsrfToken()},
+                    data: {marks: marks, guid : guid, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                         }
