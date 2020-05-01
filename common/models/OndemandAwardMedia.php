@@ -26,7 +26,7 @@ class OndemandAwardMedia extends BaseOndemandAwardMedia
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on']
                 ]
             ],
-            FileuploadBehavior::className(),
+            \components\behaviors\GuidBehavior::className()
         ];
     }
 
