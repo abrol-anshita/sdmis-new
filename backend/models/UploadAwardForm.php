@@ -53,7 +53,7 @@ class UploadAwardForm extends Model
                 
                 if (empty($result['media'])) {
                     throw new AppException('Something went wrong while uploading file');
-                }
+                } 
                 $data = [
                     'media_id' => $result['media']['orig'],
                     'filename' => $result['fileName'],
