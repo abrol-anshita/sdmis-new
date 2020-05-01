@@ -21,7 +21,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     $form->field($model, 'block_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(common\models\Block::getOdeBlock(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
+                    ->dropDownList(common\models\Block::getOdeBlock(), ['class' => 'chzn-select', 'prompt' => 'Select Block ']
                     )->label(FALSE);
             ?>
         </li>
@@ -30,7 +30,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     $form->field($model, 'subject_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(common\models\Subject::getSubjectDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
+                    ->dropDownList(common\models\Subject::getSubjectDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Subject']
                     )->label(FALSE);
             ?>
         </li>
@@ -39,7 +39,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     $form->field($model, 'regional_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Block']
+                    ->dropDownList(common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional code']
                     )->label(FALSE);
             ?>
         </li>
