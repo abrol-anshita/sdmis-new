@@ -55,8 +55,8 @@ class UploadAwardForm extends Model
                     throw new AppException('Something went wrong while uploading file');
                 }
                 $data = [
-                    'media_id' => 9175541, //$result['media']['orig'],
-                    'filename' => '1587814887_AWD12.dbf', //$result['fileName'],
+                    'media_id' => $result['media']['orig'],
+                    'filename' => $result['fileName'],
                     'created_by' => Yii::$app->user->identity->id,
                     'modified_by' => Yii::$app->user->identity->id,
                 ];
