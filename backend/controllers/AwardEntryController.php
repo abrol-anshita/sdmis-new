@@ -9,6 +9,7 @@ use common\models\caching\ModelCache;
 use common\models\Stream;
 use common\models\Course;
 use common\models\search\OndemandAwardSearch;
+use common\models\search\OndemandAwardMediaSearch;
 
 class AwardEntryController extends AdminController
 {
@@ -145,6 +146,38 @@ class AwardEntryController extends AdminController
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
+    }
+    
+    public function actionMediaIndex()
+    {
+        $searchModel = new OndemandAwardMediaSearch;
+        $dataProvider  = $searchModel->search(\Yii::$app->request->queryParams);
+        
+        return $this->render('media-index', [
+           'searchModel' => $searchModel,
+           'dataProvider' => $dataProvider
+        ]);
+    }
+    
+    public function actionAddMarks()
+    {
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+        
+            if (empty($postData['marks'])) {
+                    throw new \components\exceptions\AppException('Marks cannot be empty');
+            }
+            
+            $params = [
+                'marks' => $postData['marks'],
+                'id' => $postData['id']
+            ];
+            
+            $addMarks = \common\models\OndemandAward::addMarks($params);
+                
+                
+        }
+        
     }
       
 }

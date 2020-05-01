@@ -38,6 +38,46 @@ class OndemandAward extends BaseOndemandAward
             return false;
         } 
     }
+    
+    private static function findByParams($params = [])
+    {
+
+        $modelAQ = OndemandAward::find();
+        $tableName  = self::tableName();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        
+        if (isset($params['id'])) {
+            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+        }
+        
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+
+    }
+    
+    public static function findById($id, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+    }
+    
+    public static function addMarks($params)
+    {
+        $model = self::findById($params['id'], [
+            'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        if(empty($model)){ 
+            return false;
+        }
+        
+        $model->marks = $params['marks'];
+        if($model->save()){
+            return true;
+        }
+        
+        return false;
+    }
 }
 
 

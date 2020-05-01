@@ -4,6 +4,7 @@ use yii\grid\GridView;
 $title = 'Award Entry';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 $actionUrl = 'award-entry/index';
+$this->registerJs('AwardEntryController.addMarks()');
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -119,8 +120,9 @@ $actionUrl = 'award-entry/index';
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    return $model->marks;
-                                                }
+                                                    return Html::textInput('marks', $model->marks, ['class' =>  'add_marks', 'id' => $model->id]);
+                                                },
+                                                'format' => 'raw',
                                             ],
                                             
                                             [
@@ -145,52 +147,11 @@ $actionUrl = 'award-entry/index';
                                                 . '{view}{bookStatus}{hall-ticket}{id-card}{transaction}{print}{login}{processPayment}{processReference}{delete}{result_entry}'
                                                 . '</ul>'
                                                 . '</div>',
-//                                                'buttons' => [
-//                                                    'view' => function ($url, $model, $key) use($actionUrl) {
-//                                                        return '<li><a href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'"><i class="icon fa fa-eye"></i> View Details</a></li>';
-//                                                    },
-//                                                    
-//                                                    'hall-ticket' => function ($url, $model, $key) {
-//                                                        if($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED){
-//                                                            return '<li><a href="' . yii\helpers\Url::toRoute(['hall-ticket', 'guid' => $model->guid]) . '" target="_blank"><i class="icon fa fa-ticket"></i> Hall Ticket</a></li>';
-//                                                        }
-//                                                        return '';
-//                                                    },
-//                                                    'id-card' => function ($url, $model, $key) {
-//                                                        if (in_array($model->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
-//                                                            return '<li><a href="' . yii\helpers\Url::toRoute(['id-card', 'guid' => $model->guid]) . '" target="_blank"><i class="icon fa fa-address-card"></i> I Card</a></li>';
-//                                                        }
-//                                                        return '';
-//                                                    },
-//                                                    'print' => function ($url, $model, $key) {
-//                                                        return '<li><a href="' . yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]) . '" target ="_blank"><i class="icon fa fa-print"></i> Print</a></li>';
-//                                                    },
-//                                                    'transaction' => function ($url, $model, $key) {
-//                                                        return '<li><a href="' . yii\helpers\Url::toRoute(['view-transaction', 'guid' => $model->guid]) . '"><i class="icon fa fa-inr"></i> Transaction</a></li>';
-//                                                    },
-//                                                    'login' => function ($url, $model, $key) {
-//                                                        return '<li><a href="' . yii\helpers\Url::toRoute(['student/auto-login', 'guid' => $model->guid]) . '" target ="_blank"><i class="icon fa fa-key"></i> Auto Login</a></li>';
-//                                                    },
-//                                                    'processPayment' => function ($url, $model, $key) {
-//                                                        return '<li><a href="javascript:;" class="queueTransaction" data-guid="'.$model->guid.'"><i class="icon fa fa-rocket"></i>Update Payment</a></li>';
-//                                                    },
-//                                                    'processReference' => function ($url, $model, $key) {
-//                                                        if($model->pay_status == Student::PAY_STATUS_PAID && $model->reference_no == "" && $model->application_status == Student::APPLICATION_STATUS_PENDING) {
-//                                                            return '<li><a href="javascript:;" class="queueReference" data-guid="'.$model->guid.'"><i class="icon fa fa-exchange"></i>Generate Ref Number</a></li>';
-//                                                        }
-//                                                        return '';
-//                                                    },
-//                                                    'delete' => function ($url, $model, $key) {
-//                                                        return '<li class="red"><a href="' . yii\helpers\Url::toRoute(['delete', 'guid' => $model->guid]) . '" class ="deleteRecord"><i class="icon fa fa-trash"></i> Delete</a></li>';
-//                                                    },
-//                                                      'result_entry' => function ($url, $model, $key) {
-//                                                         if($model->stream_code == \common\models\Stream::STREAM_5CODE  ){
-//                                                        return '<li><a href="'. yii\helpers\Url::toRoute(['result-entry', 'guid' => $model->guid] ).'"><i class="icon fa fa-laptop"></i> Result Entry</a></li>';
-//                                                         }else{
-//                                                             return '';
-//                                                         }
-//                                                    },
-//                                                ],
+                                                'buttons' => [
+                                                    'view' => function  ($url, $model, $key) use($actionUrl) {
+                                                        return '<li  id = "'. $model->id .'" ><input type="text" class="add_marks"></li>';
+                                                    },
+                                               ],
                                                 'headerOptions' => [
                                                     'width' => '15%',
                                                     'class' => 'scrolling__element head'
@@ -211,3 +172,4 @@ $actionUrl = 'award-entry/index';
         </div>
     </section>
 </div>
+
