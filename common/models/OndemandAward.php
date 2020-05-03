@@ -8,6 +8,8 @@ use common\models\base\OndemandAward as BaseOndemandAward;
 
 class OndemandAward extends BaseOndemandAward
 {
+    const THEORY_MARKS = 'theory';
+    const PRACTICAL_MARKS = 'practical';
     public function behaviors()
     {
         return [
@@ -57,6 +59,13 @@ class OndemandAward extends BaseOndemandAward
         if (isset($params['guid'])) {
             $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
         }
+        if (isset($params['subjectCode'])) {
+            $modelAQ->andWhere($tableName . '.subject_code =:subjectCode', [':guid' => $params['subjectCode']]);
+        }
+        if (isset($params['regionalCode'])) {
+            $modelAQ->andWhere($tableName . '.regional_code =:regionalCode', [':guid' => $params['regionalCode']]);
+        }
+        
         
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
 
@@ -77,16 +86,61 @@ class OndemandAward extends BaseOndemandAward
         $model = self::findById($params['guid'], [
             'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
         ]);
+        print_r($model);
         if(empty($model)){ 
             return false;
         }
         
         $model->marks = $params['marks'];
+        $model->practical_marks = $params['practical_marks'];
         if($model->save()){
             return true;
         }
         
         return false;
+    }
+    
+    public static function getSerialDropdown($params)
+    {
+        $params = [
+            'forceCache' => TRUE,
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+        
+        $serials = self::findByParams($params);
+        $serialArr = [];
+        foreach($serials as $list) {
+            $serialArr[$list['sheet_serial_no']] = $list['sheet_serial_no'];
+        }
+        return array_unique($serialArr);
+        
+    }
+    
+    public static function getMarksTypeDropdown()
+    {
+        return [
+            self::THEORY_MARKS => self::THEORY_MARKS,
+            self::PRACTICAL_MARKS => self::PRACTICAL_MARKS,
+        ];
+    }
+    
+    public static function getawardEntryHeader()
+    {
+        return [
+                0 => 'REGION',
+                1 => 'FREG',
+                2 => 'SERIAL',
+                3 => 'SUBJECT',
+                4 => 'PAPER',
+                5 => 'CENTER',
+                6 => 'ROLL01',
+                7 => 'MAXMRK',
+                8 => 'MINMRK',
+                9 => 'MARK',
+                10 => 'ROLLF',
+                11 => 'KVS',
+                12 => 'DateEntry'
+            ];
     }
 }
 

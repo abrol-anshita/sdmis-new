@@ -12,7 +12,9 @@ class m200501_095724_alter_ondemand_award_tbl extends Migration
      */
     public function safeUp()
     {
-
+        $this->db->createCommand("ALTER TABLE `ondemand_award`   
+                                    ADD COLUMN `guid` VARCHAR(36) NULL AFTER `id`;
+                                  ")->execute();
     }
 
     /**
@@ -20,9 +22,6 @@ class m200501_095724_alter_ondemand_award_tbl extends Migration
      */
     public function safeDown()
     {
-        $this->db->createCommand("ALTER TABLE `ondemand_award`   
-                                    ADD COLUMN `guid` VARCHAR(36) NULL AFTER `id`;
-                                  ")->execute();
 
         return false;
     }

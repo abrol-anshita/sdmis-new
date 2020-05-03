@@ -27,27 +27,47 @@ $form = \yii\bootstrap\ActiveForm::begin([
         </li>
         <li>
             <?=
-                    $form->field($model, 'subject_code', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(common\models\Subject::getSubjectDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Subject']
-                    )->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
                     $form->field($model, 'regional_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional code']
+                    ->dropDownList(common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select regional_code', 'prompt' => 'Select Regional code']
                     )->label(FALSE);
             ?>
         </li>
         <li>
             <?=
-            $form->field($model, 'sheet_serial_no')->textInput([
-                'placeholder' => 'Sheet serial no'
-            ])->label(FALSE)
+                    $form->field($model, 'course_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(common\models\course::getCourseDropdown(), ['class' => 'chzn-select course_code', 'prompt' => 'Select Course']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                    $form->field($model, 'subject_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(common\models\Subject::getSubjectDropdown(), ['class' => 'chzn-select subject_code', 'prompt' => 'Select Subject']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'sheet_serial_no', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList($model, ['class' => 'chzn-select sheet_serial_no', 'prompt' => 'Select Serial No']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'marks_type', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(common\models\OndemandAward::getMarksTypeDropdown(), ['class' => 'chzn-select marksType', 'prompt' => 'Select Marks Type']
+                    )->label(FALSE);
             ?>
         </li>
         <li>
@@ -69,6 +89,10 @@ $form = \yii\bootstrap\ActiveForm::begin([
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>
+        <?php $link = '/award-entry/get-award-entry-export'; ?>
+        <li class="action-button">
+                <input type="submit" class="button blue small exportStudent" value="Export" formaction="<?= $link; ?>">
+            </li>
     </ul>
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>

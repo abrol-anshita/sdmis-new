@@ -20,12 +20,15 @@ class OndemandAwardSearch extends Model
     public $sheet_serial_no;
     public $fictitious_rollno;
     public $created_on;
-    
+    public $course_code;
+    public $marks_type;
+
+
     public function rules()
     {
         return[
-            [['exam_date'], 'string'],
-            [['academic_year_code','block_code', 'regional_code', 'subject_code', 'sheet_serial_no', 'fictitious_rollno'],'integer'],
+            [['exam_date', 'marks_type'], 'string'],
+            [['academic_year_code','block_code', 'regional_code', 'course_code', 'subject_code', 'sheet_serial_no', 'fictitious_rollno'],'integer'],
         ];
     }
     

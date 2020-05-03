@@ -10,6 +10,7 @@ use common\models\Stream;
 use common\models\Course;
 use common\models\search\OndemandAwardSearch;
 use common\models\search\OndemandAwardMediaSearch;
+use common\models\OndemandAward;
 
 class AwardEntryController extends AdminController
 {
@@ -167,10 +168,11 @@ class AwardEntryController extends AdminController
             if (empty($postData['marks'])) {
                     throw new \components\exceptions\AppException('Marks cannot be empty');
             }
-            
+            print_r($postData);
             $params = [
                 'marks' => $postData['marks'],
-                'guid' => $postData['guid']
+                'guid' => $postData['guid'],
+                'practical_marks' => $postData['practical_marks']
             ];
             
             $addMarks = \common\models\OndemandAward::addMarks($params);
@@ -178,6 +180,97 @@ class AwardEntryController extends AdminController
                 
         }
         
+    }
+    
+    public function actionGetSubjectCode()
+    {
+        $postData = Yii::$app->request->post();
+        if(empty($postData['courseCode'])){
+            return \components\Helper::outputJsonResponse(['success' => 0]);
+        }
+        
+        $subject = \common\models\Subject::getSubjectDropdown($postData['courseCode']);
+        if(empty($subject)){
+            return \components\Helper::outputJsonResponse(['success' => 0]);
+        }
+        
+        $template = $this->renderAjax('partials/_drop-down.php', ['records' => $subject]);
+        
+        return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
+    }
+    
+    public function actionGetSerialCode()
+    {
+        $postData = Yii::$app->request->post();
+        if(empty($postData['subjectCode'])){
+            return \components\Helper::outputJsonResponse(['success' => 0]);
+        }
+        
+        $serials = \common\models\OndemandAward::getSerialDropdown($postData);
+        if(empty($serials)){
+            return \components\Helper::outputJsonResponse(['success' => 0]);
+        }
+        
+        $template = $this->renderAjax('partials/_drop-down.php', ['records' => $serials]);
+        
+        return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
+    }
+    
+    public function actionGetAwardEntryExport()
+    {
+        try {
+            $model = new OndemandAwardSearch;
+            
+            $OndemandData = $model->search(\Yii::$app->request->queryParams);
+            $model->load(\Yii::$app->request->queryParams);
+            //print_r($model); die;
+            if($model->marks_type == OndemandAward::THEORY_MARKS){
+                $mType = 'marks';
+                $maxMarks = 100;
+                $minMarks = 33;
+            }
+            if($model->marks_type == OndemandAward::PRACTICAL_MARKS){
+                $mType = 'practical_marks';
+                $maxMarks = 20;
+                $minMarks = 7;
+            }
+            
+            
+            $filename = "award_entry_export" . time() . '.csv';
+            $headerFields = OndemandAward::getawardEntryHeader();
+            $output = "";
+            for ($f = 0; $f < count($headerFields); $f++) {
+                $output .= '"' . $headerFields[$f] . '",';
+            }
+            $output .= "\r\n";
+
+            if (!empty($OndemandData)) {
+                $ondemandModel = $OndemandData->getModels();
+                        
+                foreach ($ondemandModel as $record) {
+                    $output .= '"' . $record->regional_code.'-'.$record->regionalCode->name . '",';
+                    $output .= '"",';
+                    $output .= '"' . $record->sheet_serial_no . '",';
+                    $output .= '"' . $record->subject_code.'-'.$record->subjectCode->name . '",';
+                    $output .= '"",';
+                    $output .= '"",';
+                    $output .= '"",';
+                    $output .= '"'. $maxMarks .'",';
+                    $output .= '"'. $minMarks .'",';
+                    $output .= '"' . $record->{$mType} . '",';
+                    $output .= '"' . $record->fictitious_rollno . '",';
+                    $output .= '"",';
+                    $output .= '"' . date('d-m-Y', strtotime($record->modified_on)) . '",';
+                    $output .= "\r\n";
+                }
+            }
+            $response = Yii::$app->getResponse();
+            $response->setDownloadHeaders($filename);
+            $response->content = $output;
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
     }
       
 }

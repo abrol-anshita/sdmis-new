@@ -5,6 +5,8 @@ $title = 'Award Entry';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 $actionUrl = 'award-entry/index';
 $this->registerJs('AwardEntryController.addMarks()');
+$this->registerJs('AwardEntryController.getSubjectCode()');
+$this->registerJs('AwardEntryController.getSerialCode()');
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -116,11 +118,21 @@ $this->registerJs('AwardEntryController.addMarks()');
                                             ],
                                             [
                                                 'attribute' => 'marks',
-                                                'label' => 'Marks',
+                                                'label' => 'Theory Marks',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    return Html::textInput('marks', $model->marks, ['class' =>  'add_marks', 'id' => $model->guid]);
+                                                    return Html::textInput('marks', $model->marks, ['class' =>  'add_marks', 'guid' => $model->guid, 'id' => $model->guid.'mr']);
+                                                },
+                                                'format' => 'raw',
+                                            ],
+                                            [
+                                                'attribute' => 'practical_marks',
+                                                'label' => 'Practical Marks',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return Html::textInput('practical_marks', $model->practical_marks, ['class' =>  'add_marks', 'guid' => $model->guid, 'id' => $model->guid.'pr']);
                                                 },
                                                 'format' => 'raw',
                                             ],

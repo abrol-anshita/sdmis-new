@@ -17,6 +17,7 @@ use Yii;
  * @property int $sheet_serial_no
  * @property int $fictitious_rollno
  * @property double $marks
+ * @property double $practical_marks
  * @property int $created_on
  * @property int $modified_on
  * @property int $created_by
@@ -48,7 +49,7 @@ class OndemandAward extends \yii\db\ActiveRecord
             [['academic_year_code', 'block_code', 'regional_code', 'subject_code', 'exam_date', 'sheet_serial_no', 'fictitious_rollno'], 'required'],
             [['academic_year_code', 'block_code', 'regional_code', 'subject_code', 'sheet_serial_no', 'fictitious_rollno', 'created_on', 'modified_on', 'created_by', 'modified_by'], 'integer'],
             [['exam_date'], 'safe'],
-            [['marks'], 'number'],
+            [['marks', 'practical_marks'], 'number'],
             [['guid'], 'string', 'max' => 36],
             [['academic_year_code', 'subject_code', 'block_code', 'regional_code', 'exam_date', 'sheet_serial_no', 'fictitious_rollno'], 'unique', 'targetAttribute' => ['academic_year_code', 'subject_code', 'block_code', 'regional_code', 'exam_date', 'sheet_serial_no', 'fictitious_rollno']],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
@@ -76,6 +77,7 @@ class OndemandAward extends \yii\db\ActiveRecord
             'sheet_serial_no' => 'Sheet Serial No',
             'fictitious_rollno' => 'Fictitious Rollno',
             'marks' => 'Marks',
+            'practical_marks' => 'Practical Marks',
             'created_on' => 'Created On',
             'modified_on' => 'Modified On',
             'created_by' => 'Created By',
