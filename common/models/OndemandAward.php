@@ -10,6 +10,9 @@ class OndemandAward extends BaseOndemandAward
 {
     const THEORY_MARKS = 'theory';
     const PRACTICAL_MARKS = 'practical';
+    const WITH_MARKS = 1;
+    const WITHOUT_MARKS =0;
+    
     public function behaviors()
     {
         return [
@@ -121,6 +124,14 @@ class OndemandAward extends BaseOndemandAward
         return [
             self::THEORY_MARKS => self::THEORY_MARKS,
             self::PRACTICAL_MARKS => self::PRACTICAL_MARKS,
+        ];
+    }
+    
+    public static function getIfMarksDropdown()
+    {
+        return [
+            self::WITH_MARKS => self::WITH_MARKS,
+            self::WITHOUT_MARKS => self::WITHOUT_MARKS,
         ];
     }
     

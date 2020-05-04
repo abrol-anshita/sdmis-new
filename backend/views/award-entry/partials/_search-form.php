@@ -72,6 +72,15 @@ $form = \yii\bootstrap\ActiveForm::begin([
         </li>
         <li>
             <?=
+            $form->field($model, 'ifMarks', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(common\models\OndemandAward::getIfMarksDropdown(), ['class' => 'chzn-select marksType', 'prompt' => 'Select with Marks']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
             $form->field($model, 'fictitious_rollno')->textInput([
                 'placeholder' => 'Roll no.'
             ])->label(FALSE)

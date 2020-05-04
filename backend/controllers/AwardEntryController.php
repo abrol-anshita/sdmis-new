@@ -292,21 +292,10 @@ class AwardEntryController extends AdminController
             $params = [
                 'regionalCode' => $model->regional_code. '-' .$region['name'],
                 'subjectCode' => $model->subject_code.'-'.$subject['name'],
-                'serial' => $model->sheet_serial_no
+                'serial' => $model->sheet_serial_no,
+                'ifMarks' => $model->ifMarks
             ];
             
-            
-            //print_r($model); die;
-//            if($model->marks_type == OndemandAward::THEORY_MARKS){
-//                $mType = 'marks';
-//                $maxMarks = 100;
-//                $minMarks = 33;
-//            }
-//            if($model->marks_type == OndemandAward::PRACTICAL_MARKS){
-//                $mType = 'practical_marks';
-//                $maxMarks = 20;
-//                $minMarks = 7;
-//            }
 
             if (!empty($OndemandData)) {
                 $ondemandModel = $OndemandData->getModels();

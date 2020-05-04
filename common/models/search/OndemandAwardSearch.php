@@ -22,6 +22,7 @@ class OndemandAwardSearch extends Model
     public $created_on;
     public $course_code;
     public $marks_type;
+    public $ifMarks = false;
 
 
     public function rules()
