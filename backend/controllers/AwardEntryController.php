@@ -272,5 +272,49 @@ class AwardEntryController extends AdminController
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
+    
+    public function actionAwardEntryPrint()
+    {
+            $model = new OndemandAwardSearch;
+            
+            $OndemandData = $model->search(\Yii::$app->request->queryParams);
+            $model->load(\Yii::$app->request->queryParams);
+            
+            if(empty($model->regional_code)){
+                throw new \components\exceptions\AppException('Regional code cannot be empty');
+            }
+            $region = \common\models\Regional::findByCode($model->regional_code, ['selectCols' => 'name']);
+            
+            if(empty($model->subject_code)){
+                throw new \components\exceptions\AppException('Subject code cannot be empty');
+            }
+            $subject = \common\models\Subject::findByCode($model->subject_code, ['selectCols' => 'name']);
+            $params = [
+                'regionalCode' => $model->regional_code. '-' .$region['name'],
+                'subjectCode' => $model->subject_code.'-'.$subject['name'],
+                'serial' => $model->sheet_serial_no
+            ];
+            
+            
+            //print_r($model); die;
+//            if($model->marks_type == OndemandAward::THEORY_MARKS){
+//                $mType = 'marks';
+//                $maxMarks = 100;
+//                $minMarks = 33;
+//            }
+//            if($model->marks_type == OndemandAward::PRACTICAL_MARKS){
+//                $mType = 'practical_marks';
+//                $maxMarks = 20;
+//                $minMarks = 7;
+//            }
+
+            if (!empty($OndemandData)) {
+                $ondemandModel = $OndemandData->getModels();
+                
+            }
+
+        
+        return $this->renderPartial('@common/views/receipt/award-entry-print', ['ondemandModel' => $ondemandModel, 'params' => $params]);
+    }
       
 }

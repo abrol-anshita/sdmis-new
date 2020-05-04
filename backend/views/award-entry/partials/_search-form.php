@@ -89,10 +89,16 @@ $form = \yii\bootstrap\ActiveForm::begin([
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>
-        <?php $link = '/award-entry/get-award-entry-export'; ?>
+        <?php 
+            $exportLink = '/award-entry/get-award-entry-export'; 
+            $printLink = '/award-entry/award-entry-print';
+        ?>
         <li class="action-button">
-                <input type="submit" class="button blue small exportStudent" value="Export" formaction="<?= $link; ?>">
-            </li>
+            <input type="submit" class="button blue small exportStudent" value="Export" formaction="<?= $exportLink; ?>">
+        </li>
+        <li class="action-button">
+            <input type="submit" class="button blue small printReord" value="Print" formaction="<?= $printLink; ?>">
+        </li>
     </ul>
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>
