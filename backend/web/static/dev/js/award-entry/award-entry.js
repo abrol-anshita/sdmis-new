@@ -148,6 +148,9 @@ var AwardEntryController = (function ($) {
                 if (typeof subjectCode === "undefined" || subjectCode === "") {
                     return;
                 }
+                if (typeof regionalCode === "undefined" || regionalCode === "") {
+                    return;
+                }
                 $.ajax({
                     type: 'POST',
                     url: baseHttpPath + '/award-entry/get-serial-code',
@@ -158,6 +161,13 @@ var AwardEntryController = (function ($) {
                             $('.sheet_serial_no').html(data.template);
                             $(".sheet_serial_no").trigger("chosen:updated");
                             $(".chzn-select").chosen({width: '100%'});
+                            
+                            var value = $('.sheet_serial_no').data('value');
+                            if(value){
+                                $('.sheet_serial_no').val(value);
+                                $(".sheet_serial_no").trigger("chosen:updated");
+                                $(".chzn-select").chosen({width: '100%'});
+                            }
                         }
                     },
                     error: function (jqXHR, textStatus, errorThrown) {
@@ -171,6 +181,7 @@ var AwardEntryController = (function ($) {
                     }
                 });
             });
+            $('.subject_code').trigger('change');        
         },
         
     

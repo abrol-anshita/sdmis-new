@@ -189,7 +189,10 @@ class AwardEntryController extends AdminController
             return \components\Helper::outputJsonResponse(['success' => 0]);
         }
         
-        $subject = \common\models\Subject::getSubjectDropdown($postData['courseCode']);
+        $subject = \common\models\Subject::getSubjectDropdown($postData['courseCode'], [
+            'onDemand' => \common\models\Subject::IS_ON_DEMAND_YES,
+            'tradeIsNull' => true
+        ]);
         if(empty($subject)){
             return \components\Helper::outputJsonResponse(['success' => 0]);
         }
@@ -259,7 +262,7 @@ class AwardEntryController extends AdminController
                     $output .= '"' . $record->{$mType} . '",';
                     $output .= '"' . $record->fictitious_rollno . '",';
                     $output .= '"",';
-                    $output .= '"' . date('d-m-Y', strtotime($record->modified_on)) . '",';
+                    $output .= '"' . date('d-m-Y', $record->modified_on) . '",';
                     $output .= "\r\n";
                 }
             }

@@ -107,11 +107,14 @@ class OndemandAward extends BaseOndemandAward
         $param = [
             'subjectCode' => $params['subjectCode'],
             'regionalCode' => $params['regionalCode'],
-            'forceCache' => TRUE,
+            //'forceCache' => TRUE,
             'resultCount' => caching\ModelCache::RETURN_ALL
         ];
         $serials = self::findByParams($param);
         $serialArr = [];
+        if(empty($serials)){
+            return $serialArr;
+        }
         foreach($serials as $list) {
             $serialArr[$list['sheet_serial_no']] = $list['sheet_serial_no'];
         }

@@ -48,7 +48,10 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     $form->field($model, 'subject_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(common\models\Subject::getSubjectDropdown(), ['class' => 'chzn-select subject_code', 'prompt' => 'Select Subject']
+                    ->dropDownList(common\models\Subject::getSubjectDropdown(NULL, [
+                        'onDemand' => \common\models\Subject::IS_ON_DEMAND_YES,
+                        'tradeIsNull' => true
+                    ]), ['class' => 'chzn-select subject_code', 'prompt' => 'Select Subject']
                     )->label(FALSE);
             ?>
         </li>
@@ -57,8 +60,12 @@ $form = \yii\bootstrap\ActiveForm::begin([
             $form->field($model, 'sheet_serial_no', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList($model, ['class' => 'chzn-select sheet_serial_no', 'prompt' => 'Select Serial No']
-                    )->label(FALSE);
+                    ->dropDownList([], [
+                        'class' => 'chzn-select sheet_serial_no', 
+                        'prompt' => 'Select Serial No', 
+                        'autocomplete' => 'off',
+                        'data-value' => $model->sheet_serial_no
+                    ])->label(FALSE);
             ?>
         </li>
         <li>
@@ -66,7 +73,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
             $form->field($model, 'marks_type', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(common\models\OndemandAward::getMarksTypeDropdown(), ['class' => 'chzn-select marksType', 'prompt' => 'Select Marks Type']
+                    ->dropDownList(common\models\OndemandAward::getMarksTypeDropdown(), ['class' => 'chzn-select']
                     )->label(FALSE);
             ?>
         </li>
@@ -75,7 +82,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
             $form->field($model, 'ifMarks', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(common\models\OndemandAward::getIfMarksDropdown(), ['class' => 'chzn-select marksType', 'prompt' => 'Select with Marks']
+                    ->dropDownList(common\models\OndemandAward::getIfMarksDropdown(), ['class' => 'chzn-select']
                     )->label(FALSE);
             ?>
         </li>
@@ -90,7 +97,8 @@ $form = \yii\bootstrap\ActiveForm::begin([
             <?=
             $form->field($model, 'exam_date')->textInput([
                 'placeholder' => 'Exam Date',
-                'class'=>'selectdatePicker'
+                'class'=>'selectdatePicker', 
+                'autocomplete' => 'off'
             ])->label(FALSE)
             ?>
         </li>
