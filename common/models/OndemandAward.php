@@ -63,12 +63,12 @@ class OndemandAward extends BaseOndemandAward
             $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
         }
         if (isset($params['subjectCode'])) {
-            $modelAQ->andWhere($tableName . '.subject_code =:subjectCode', [':guid' => $params['subjectCode']]);
+            $modelAQ->andWhere($tableName . '.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
         }
         if (isset($params['regionalCode'])) {
-            $modelAQ->andWhere($tableName . '.regional_code =:regionalCode', [':guid' => $params['regionalCode']]);
+            $modelAQ->andWhere($tableName . '.regional_code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
         }
-        
+        //echo $modelAQ->createCommand()->getRawSql(); die;
         
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
 
@@ -105,12 +105,13 @@ class OndemandAward extends BaseOndemandAward
     
     public static function getSerialDropdown($params)
     {
-        $params = [
+        $param = [
+            'subjectCode' => $params['subjectCode'],
+            'regionalCode' => $params['regionalCode'],
             'forceCache' => TRUE,
             'resultCount' => caching\ModelCache::RETURN_ALL
         ];
-        
-        $serials = self::findByParams($params);
+        $serials = self::findByParams($param);
         $serialArr = [];
         foreach($serials as $list) {
             $serialArr[$list['sheet_serial_no']] = $list['sheet_serial_no'];
@@ -130,8 +131,8 @@ class OndemandAward extends BaseOndemandAward
     public static function getIfMarksDropdown()
     {
         return [
-            self::WITH_MARKS => self::WITH_MARKS,
-            self::WITHOUT_MARKS => self::WITHOUT_MARKS,
+            self::WITH_MARKS => 'With Marks',
+            self::WITHOUT_MARKS => 'Without Marks',
         ];
     }
     

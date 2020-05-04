@@ -56,10 +56,15 @@ class OndemandAwardSearch extends Model
             'ondemand_award.block_code'=> $this->block_code,
             'ondemand_award.regional_code'=> $this->regional_code,
             'ondemand_award.subject_code'=> $this->subject_code,
-            'ondemand_award.exam_date'=> $this->exam_date,
             'ondemand_award.sheet_serial_no'=> $this->sheet_serial_no,
             'ondemand_award.fictitious_rollno'=> $this->fictitious_rollno,
         ]);
+        
+        if(!empty($this->exam_date)){
+            $query->andFilterWhere([            
+                'ondemand_award.exam_date'=> date('Y-m-d', strtotime($this->exam_date)),
+            ]);
+        }
                 
         return $dataProvider;
     }

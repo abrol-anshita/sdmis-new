@@ -194,7 +194,7 @@ class AwardEntryController extends AdminController
             return \components\Helper::outputJsonResponse(['success' => 0]);
         }
         
-        $template = $this->renderAjax('partials/_drop-down.php', ['records' => $subject]);
+        $template = $this->renderAjax('partials/_drop-down.php', ['records' => $subject, 'selectOption' => 'Subject']);
         
         return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
     }
@@ -205,13 +205,12 @@ class AwardEntryController extends AdminController
         if(empty($postData['subjectCode'])){
             return \components\Helper::outputJsonResponse(['success' => 0]);
         }
-        
+
         $serials = \common\models\OndemandAward::getSerialDropdown($postData);
         if(empty($serials)){
             return \components\Helper::outputJsonResponse(['success' => 0]);
         }
-        
-        $template = $this->renderAjax('partials/_drop-down.php', ['records' => $serials]);
+        $template = $this->renderAjax('partials/_drop-down.php', ['records' => $serials, 'selectOption' => 'Serial no.']);
         
         return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
     }
