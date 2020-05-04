@@ -86,10 +86,9 @@ class OndemandAward extends BaseOndemandAward
     
     public static function addMarks($params)
     {
-        $model = self::findById($params['guid'], [
+        $model = self::findByGuid($params['guid'], [
             'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
         ]);
-        print_r($model);
         if(empty($model)){ 
             return false;
         }

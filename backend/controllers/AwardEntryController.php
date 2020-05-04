@@ -168,7 +168,7 @@ class AwardEntryController extends AdminController
             if (empty($postData['marks'])) {
                     throw new \components\exceptions\AppException('Marks cannot be empty');
             }
-            print_r($postData);
+            //print_r($postData);
             $params = [
                 'marks' => $postData['marks'],
                 'guid' => $postData['guid'],
