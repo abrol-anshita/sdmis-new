@@ -277,35 +277,14 @@ class AwardEntryController extends AdminController
     
     public function actionAwardEntryPrint()
     {
-            $model = new OndemandAwardSearch;
-            
-            $OndemandData = $model->search(\Yii::$app->request->queryParams);
-            $model->load(\Yii::$app->request->queryParams);
-            
-            if(empty($model->regional_code)){
-                throw new \components\exceptions\AppException('Regional code cannot be empty');
-            }
-            $region = \common\models\Regional::findByCode($model->regional_code, ['selectCols' => 'name']);
-            
-            if(empty($model->subject_code)){
-                throw new \components\exceptions\AppException('Subject code cannot be empty');
-            }
-            $subject = \common\models\Subject::findByCode($model->subject_code, ['selectCols' => 'name']);
-            $params = [
-                'regionalCode' => $model->regional_code. '-' .$region['name'],
-                'subjectCode' => $model->subject_code.'-'.$subject['name'],
-                'serial' => $model->sheet_serial_no,
-                'ifMarks' => $model->ifMarks
-            ];
-            
+        $model = new OndemandAwardSearch;
+        $regionalArr = [];
+        $OndemandData = $model->search(\Yii::$app->request->queryParams, true);
+        $records = $model->buildPrintData($OndemandData);
+        $queryData = \Yii::$app->request->queryParams; 
+        $ifMarks = $queryData['OndemandAwardSearch']['ifMarks'];
 
-            if (!empty($OndemandData)) {
-                $ondemandModel = $OndemandData->getModels();
-                
-            }
-
-        
-        return $this->renderPartial('@common/views/receipt/award-entry-print', ['ondemandModel' => $ondemandModel, 'params' => $params]);
+            return $this->renderPartial('@common/views/receipt/award-entry-print_new', ['records' => $records, 'ifMarks'=> $ifMarks]);
     }
       
 }

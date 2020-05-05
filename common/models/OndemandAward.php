@@ -156,6 +156,47 @@ class OndemandAward extends BaseOndemandAward
                 12 => 'DateEntry'
             ];
     }
+    
+    public function getAllSubjectCode($regionalCode)
+    {
+        $records = self::findByParams(\yii\helpers\ArrayHelper::merge(['regionalCode' => $regionalCode], [
+                            'selectCols' => 'subject_code',
+                            'resultCount' => caching\ModelCache::RETURN_ALL
+            ]));
+        if(empty($records)){
+            return false;
+        }
+        $i = 0;
+        $subArr = [];
+        foreach($records as $info){
+            $subArr[$i] = $info['subject_code'];
+            $i++;
+        }
+        
+        return array_unique($subArr);
+    }
+    
+    public function getAllSerial($regionalCode, $subjectCode)
+    {
+        $records = self::findByParams(\yii\helpers\ArrayHelper::merge(['regionalCode' => $regionalCode, 'subjectCode' =>$subjectCode], [
+                            'selectCols' => 'sheet_serial_no',
+                            'resultCount' => caching\ModelCache::RETURN_ALL
+            ]));
+        if(empty($records)){
+            return false;
+        }
+        $i = 0;
+        
+        $serialArr = [];
+        foreach($records as $info){
+            $serialArr[$i] = $info['sheet_serial_no'];
+            $i++;
+        }
+        
+        return array_unique($serialArr);
+            
+        
+    }
 }
 
 

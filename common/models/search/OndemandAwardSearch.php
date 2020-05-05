@@ -39,7 +39,7 @@ class OndemandAwardSearch extends Model
         return Model::scenarios();
     }
     
-    public function search($params = [])
+    public function search($params = [], $print = false)
     {
         $query = OndemandAward::find();
         
@@ -65,8 +65,26 @@ class OndemandAwardSearch extends Model
                 'ondemand_award.exam_date'=> date('Y-m-d', strtotime($this->exam_date)),
             ]);
         }
+        
+        if($print){
+            return $query->asArray()->all();
+        }
                 
         return $dataProvider;
+    }
+    
+    public function buildPrintData($data)
+    {
+       $records = [];
+       if(empty($data)){
+           return $records;
+       }
+       
+       foreach ($data as $key => $value) {
+           $records[$value['regional_code']][$value['subject_code']][$value['sheet_serial_no']][] = ['roll_no' => $value['fictitious_rollno'], 'marks' => $value['marks']];
+       }
+       
+       return $records;
     }
     
 }
