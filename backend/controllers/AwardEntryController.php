@@ -10,13 +10,28 @@ use common\models\Stream;
 use common\models\Course;
 use common\models\search\OndemandAwardSearch;
 use common\models\search\OndemandAwardMediaSearch;
+use common\models\OndemandAward;
+use common\models\Regional;
 
 class AwardEntryController extends AdminController
 {
+    public $regionalCode;
+    
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::AWARD_ENTRY)) {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasVerifierRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
+        if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole()){
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+            $this->regionalCode = $userConnectionModel['regional_code'];
+            if(!in_array($this->regionalCode, [Regional::REGION_CODE_RANCHI, Regional::REGION_CODE_GANDHINAGAR])){
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
         }
 
         return parent::beforeAction($action);
@@ -25,11 +40,23 @@ class AwardEntryController extends AdminController
     public function actionIndex()
     {
         $searchModel = new OndemandAwardSearch;
-        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        if (!empty($this->regionalCode) && $this->regionalCode == Regional::REGION_CODE_GANDHINAGAR) {
+            $searchModel->regional_code = Regional::REGION_CODE_RANCHI;
+        }
+        $queryParams = \Yii::$app->request->queryParams;
+        if(!empty($queryParams)){
+            $queryArray = $queryParams['OndemandAwardSearch'];
+            if(!empty($queryArray['regional_code']) && !empty($this->regionalCode) && $queryArray['regional_code'] == $this->regionalCode){
+                throw new \components\exceptions\AppException('You can not view your own RC award data');
+            }
+        }
+        
+        $dataProvider = $searchModel->search($queryParams);
 
         return $this->render('index', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
+            'dataProvider' => $dataProvider,
+            'regionalCode' => $this->regionalCode
         ]);
     }
     
@@ -167,10 +194,11 @@ class AwardEntryController extends AdminController
             if (empty($postData['marks'])) {
                     throw new \components\exceptions\AppException('Marks cannot be empty');
             }
-            
+            //print_r($postData);
             $params = [
                 'marks' => $postData['marks'],
-                'guid' => $postData['guid']
+                'guid' => $postData['guid'],
+                'practical_marks' => $postData['practical_marks']
             ];
             
             $addMarks = \common\models\OndemandAward::addMarks($params);
@@ -178,6 +206,111 @@ class AwardEntryController extends AdminController
                 
         }
         
+    }
+    
+    public function actionGetSubjectCode()
+    {
+        $postData = Yii::$app->request->post();
+        if(empty($postData['courseCode'])){
+            return \components\Helper::outputJsonResponse(['success' => 0]);
+        }
+        
+        $subject = \common\models\Subject::getSubjectDropdown($postData['courseCode'], [
+            'onDemand' => \common\models\Subject::IS_ON_DEMAND_YES,
+            'tradeIsNull' => true
+        ]);
+        if(empty($subject)){
+            return \components\Helper::outputJsonResponse(['success' => 0]);
+        }
+        
+        $template = $this->renderAjax('partials/_drop-down.php', ['records' => $subject, 'selectOption' => 'Subject']);
+        
+        return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
+    }
+    
+    public function actionGetSerialCode()
+    {
+        $postData = Yii::$app->request->post();
+        if(empty($postData['subjectCode'])){
+            return \components\Helper::outputJsonResponse(['success' => 0]);
+        }
+
+        $serials = \common\models\OndemandAward::getSerialDropdown($postData);
+        if(empty($serials)){
+            return \components\Helper::outputJsonResponse(['success' => 0]);
+        }
+        $template = $this->renderAjax('partials/_drop-down.php', ['records' => $serials, 'selectOption' => 'Serial no.']);
+        
+        return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
+    }
+    
+    public function actionGetAwardEntryExport()
+    {
+        try {
+            $model = new OndemandAwardSearch;
+            
+            $OndemandData = $model->search(\Yii::$app->request->queryParams);
+            $model->load(\Yii::$app->request->queryParams);
+            //print_r($model); die;
+            if($model->marks_type == OndemandAward::THEORY_MARKS){
+                $mType = 'marks';
+                $maxMarks = 100;
+                $minMarks = 33;
+            }
+            if($model->marks_type == OndemandAward::PRACTICAL_MARKS){
+                $mType = 'practical_marks';
+                $maxMarks = 20;
+                $minMarks = 7;
+            }
+            
+            
+            $filename = "award_entry_export" . time() . '.csv';
+            $headerFields = OndemandAward::getawardEntryHeader();
+            $output = "";
+            for ($f = 0; $f < count($headerFields); $f++) {
+                $output .= '"' . $headerFields[$f] . '",';
+            }
+            $output .= "\r\n";
+
+            if (!empty($OndemandData)) {
+                $ondemandModel = $OndemandData->getModels();
+                        
+                foreach ($ondemandModel as $record) {
+                    $output .= '"' . $record->regional_code.'-'.$record->regionalCode->name . '",';
+                    $output .= '"",';
+                    $output .= '"' . $record->sheet_serial_no . '",';
+                    $output .= '"' . $record->subject_code.'-'.$record->subjectCode->name . '",';
+                    $output .= '"",';
+                    $output .= '"",';
+                    $output .= '"",';
+                    $output .= '"'. $maxMarks .'",';
+                    $output .= '"'. $minMarks .'",';
+                    $output .= '"' . $record->{$mType} . '",';
+                    $output .= '"' . $record->fictitious_rollno . '",';
+                    $output .= '"",';
+                    $output .= '"' . date('d-m-Y', $record->modified_on) . '",';
+                    $output .= "\r\n";
+                }
+            }
+            $response = Yii::$app->getResponse();
+            $response->setDownloadHeaders($filename);
+            $response->content = $output;
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    
+    public function actionAwardEntryPrint()
+    {
+        $model = new OndemandAwardSearch;
+        $regionalArr = [];
+        $OndemandData = $model->search(\Yii::$app->request->queryParams, true);
+        $records = $model->buildPrintData($OndemandData);
+        $queryData = \Yii::$app->request->queryParams; 
+        $ifMarks = $queryData['OndemandAwardSearch']['ifMarks'];
+        
+        return $this->renderPartial('@common/views/award-entry/_print', ['records' => $records, 'ifMarks'=> $ifMarks]);
     }
       
 }

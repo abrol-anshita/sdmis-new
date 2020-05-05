@@ -20,12 +20,16 @@ class OndemandAwardSearch extends Model
     public $sheet_serial_no;
     public $fictitious_rollno;
     public $created_on;
-    
+    public $course_code;
+    public $marks_type;
+    public $ifMarks = false;
+
+
     public function rules()
     {
         return[
-            [['exam_date'], 'string'],
-            [['academic_year_code','block_code', 'regional_code', 'subject_code', 'sheet_serial_no', 'fictitious_rollno'],'integer'],
+            [['exam_date', 'marks_type'], 'string'],
+            [['academic_year_code','block_code', 'regional_code', 'course_code', 'subject_code', 'sheet_serial_no', 'fictitious_rollno'],'integer'],
         ];
     }
     
@@ -35,7 +39,7 @@ class OndemandAwardSearch extends Model
         return Model::scenarios();
     }
     
-    public function search($params = [])
+    public function search($params = [], $print = false)
     {
         $query = OndemandAward::find();
         
@@ -52,12 +56,41 @@ class OndemandAwardSearch extends Model
             'ondemand_award.block_code'=> $this->block_code,
             'ondemand_award.regional_code'=> $this->regional_code,
             'ondemand_award.subject_code'=> $this->subject_code,
-            'ondemand_award.exam_date'=> $this->exam_date,
             'ondemand_award.sheet_serial_no'=> $this->sheet_serial_no,
             'ondemand_award.fictitious_rollno'=> $this->fictitious_rollno,
         ]);
-                
+        
+        if(!empty($this->exam_date)){
+            $query->andFilterWhere([            
+                'ondemand_award.exam_date'=> date('Y-m-d', strtotime($this->exam_date)),
+            ]);
+        }
+        
+        $query->orderBy([
+            'subject_code' => SORT_ASC,
+            'sheet_serial_no' => SORT_ASC,
+            'fictitious_rollno' => SORT_ASC
+        ]);
+        
+        if($print){
+            return $query->asArray()->all();
+        }
+        
         return $dataProvider;
+    }
+    
+    public function buildPrintData($data)
+    {
+       $records = [];
+       if(empty($data)){
+           return $records;
+       }
+       
+       foreach ($data as $key => $value) {
+           $records[$value['regional_code']][$value['subject_code']][$value['sheet_serial_no']][] = ['roll_no' => $value['fictitious_rollno'], 'marks' => $value['marks']];
+       }
+       
+       return $records;
     }
     
 }

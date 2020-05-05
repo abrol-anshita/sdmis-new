@@ -8,6 +8,11 @@ use common\models\base\OndemandAward as BaseOndemandAward;
 
 class OndemandAward extends BaseOndemandAward
 {
+    const THEORY_MARKS = 'theory';
+    const PRACTICAL_MARKS = 'practical';
+    const WITH_MARKS = 1;
+    const WITHOUT_MARKS =0;
+    
     public function behaviors()
     {
         return [
@@ -57,6 +62,13 @@ class OndemandAward extends BaseOndemandAward
         if (isset($params['guid'])) {
             $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
         }
+        if (isset($params['subjectCode'])) {
+            $modelAQ->andWhere($tableName . '.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
+        }
+        if (isset($params['regionalCode'])) {
+            $modelAQ->andWhere($tableName . '.regional_code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
+        }
+        //echo $modelAQ->createCommand()->getRawSql(); die;
         
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
 
@@ -74,7 +86,7 @@ class OndemandAward extends BaseOndemandAward
     
     public static function addMarks($params)
     {
-        $model = self::findById($params['guid'], [
+        $model = self::findByGuid($params['guid'], [
             'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
         ]);
         if(empty($model)){ 
@@ -82,11 +94,108 @@ class OndemandAward extends BaseOndemandAward
         }
         
         $model->marks = $params['marks'];
+        $model->practical_marks = $params['practical_marks'];
         if($model->save()){
             return true;
         }
         
         return false;
+    }
+    
+    public static function getSerialDropdown($params)
+    {
+        $param = [
+            'subjectCode' => $params['subjectCode'],
+            'regionalCode' => $params['regionalCode'],
+            //'forceCache' => TRUE,
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+        $serials = self::findByParams($param);
+        $serialArr = [];
+        if(empty($serials)){
+            return $serialArr;
+        }
+        foreach($serials as $list) {
+            $serialArr[$list['sheet_serial_no']] = $list['sheet_serial_no'];
+        }
+        return array_unique($serialArr);
+        
+    }
+    
+    public static function getMarksTypeDropdown()
+    {
+        return [
+            self::THEORY_MARKS => self::THEORY_MARKS,
+            self::PRACTICAL_MARKS => self::PRACTICAL_MARKS,
+        ];
+    }
+    
+    public static function getIfMarksDropdown()
+    {
+        return [
+            self::WITH_MARKS => 'With Marks',
+            self::WITHOUT_MARKS => 'Without Marks',
+        ];
+    }
+    
+    public static function getawardEntryHeader()
+    {
+        return [
+                0 => 'REGION',
+                1 => 'FREG',
+                2 => 'SERIAL',
+                3 => 'SUBJECT',
+                4 => 'PAPER',
+                5 => 'CENTER',
+                6 => 'ROLL01',
+                7 => 'MAXMRK',
+                8 => 'MINMRK',
+                9 => 'MARK',
+                10 => 'ROLLF',
+                11 => 'KVS',
+                12 => 'DateEntry'
+            ];
+    }
+    
+    public function getAllSubjectCode($regionalCode)
+    {
+        $records = self::findByParams(\yii\helpers\ArrayHelper::merge(['regionalCode' => $regionalCode], [
+                            'selectCols' => 'subject_code',
+                            'resultCount' => caching\ModelCache::RETURN_ALL
+            ]));
+        if(empty($records)){
+            return false;
+        }
+        $i = 0;
+        $subArr = [];
+        foreach($records as $info){
+            $subArr[$i] = $info['subject_code'];
+            $i++;
+        }
+        
+        return array_unique($subArr);
+    }
+    
+    public function getAllSerial($regionalCode, $subjectCode)
+    {
+        $records = self::findByParams(\yii\helpers\ArrayHelper::merge(['regionalCode' => $regionalCode, 'subjectCode' =>$subjectCode], [
+                            'selectCols' => 'sheet_serial_no',
+                            'resultCount' => caching\ModelCache::RETURN_ALL
+            ]));
+        if(empty($records)){
+            return false;
+        }
+        $i = 0;
+        
+        $serialArr = [];
+        foreach($records as $info){
+            $serialArr[$i] = $info['sheet_serial_no'];
+            $i++;
+        }
+        
+        return array_unique($serialArr);
+            
+        
     }
 }
 

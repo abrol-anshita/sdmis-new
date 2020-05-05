@@ -6,6 +6,7 @@ use Yii;
 use yii\base\Widget;
 use yii\helpers\Url;
 use common\models\Permission;
+use common\models\Regional;
 
 /**
  * Description of AdminSidebarWidget
@@ -450,6 +451,18 @@ class AdminSidebarWidget extends Widget
                 'icon' => 'fa fa-money',
                 'url' => Url::toRoute(['/transaction/index']),
                 'name' => 'Transaction Status'
+        ];
+        $this->menu['award-entry'] = [
+                'icon' => 'fa fa-trophy',
+                'url' => 'javascript:void()',
+                'name' => 'Award Entry',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/award-entry/index']),
+                        'name' => 'Summary',
+                    ],
+                ]
         ];
         
         $this->menu['report'] = [
@@ -958,6 +971,11 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/award-entry/import']),
                         'name' => 'Import',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/award-entry/index']),
+                        'name' => 'Summary',
+                    ],
                 ]
             ],
             'master' => [
@@ -1196,7 +1214,7 @@ class AdminSidebarWidget extends Widget
     
     private function makerMenu()
     {
-        return $this->menu = [
+        $this->menu = [
              'home' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/home/index']),
@@ -1307,6 +1325,23 @@ class AdminSidebarWidget extends Widget
                 ]
             ],
         ];
+        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+        if(!empty($userConnectionModel) && !empty($userConnectionModel['regional_code']) && 
+                in_array($userConnectionModel['regional_code'], [Regional::REGION_CODE_RANCHI, Regional::REGION_CODE_GANDHINAGAR])){
+                $this->menu['award-entry'] = [
+                        'icon' => 'fa fa-trophy',
+                        'url' => 'javascript:void()',
+                        'name' => 'Award Entry',
+                        'children' => [
+                            [
+                                'icon' => 'fa fa-angle-double-right',
+                                'url' => Url::toRoute(['/award-entry/index']),
+                                'name' => 'Summary',
+                            ],
+                        ]
+                ];
+        }
+        return $this->menu;
     }
     
     private function admissionApproverMenu()
@@ -1426,7 +1461,7 @@ class AdminSidebarWidget extends Widget
 
     private function verifierMenu()
     {
-        return $this->menu = [
+        $this->menu = [
             'home' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/home/index']),
@@ -1466,6 +1501,24 @@ class AdminSidebarWidget extends Widget
 //                'name' => 'Public Exam Attendance'
 //            ],
         ];
+        
+        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+        if(!empty($userConnectionModel) && !empty($userConnectionModel['regional_code']) && 
+                in_array($userConnectionModel['regional_code'], [Regional::REGION_CODE_RANCHI, Regional::REGION_CODE_GANDHINAGAR])){
+                $this->menu['award-entry'] = [
+                        'icon' => 'fa fa-trophy',
+                        'url' => 'javascript:void()',
+                        'name' => 'Award Entry',
+                        'children' => [
+                            [
+                                'icon' => 'fa fa-angle-double-right',
+                                'url' => Url::toRoute(['/award-entry/index']),
+                                'name' => 'Summary',
+                            ],
+                        ]
+                ];
+        }
+        return $this->menu;
     }
     
     private function admissionVerifierMenu()

@@ -1,5 +1,22 @@
 <?php
-$form = \yii\bootstrap\ActiveForm::begin([
+use yii\bootstrap\ActiveForm;
+use common\models\Regional;
+
+$regionalArr = common\models\Regional::getRegionalCenterDropdown();
+
+if(!empty($regionalCode)){
+    if($regionalCode == Regional::REGION_CODE_RANCHI){
+        unset($regionalArr[$regionalCode]);
+    }elseif ($regionalCode == Regional::REGION_CODE_GANDHINAGAR) {
+       $regionalArr = [
+           Regional::REGION_CODE_RANCHI => $regionalArr[Regional::REGION_CODE_RANCHI]
+       ];
+    }
+}
+?>
+
+<?php
+$form = ActiveForm::begin([
             'id' => 'OndemandSearchForm',
             'action' => \yii\helpers\Url::toRoute(['award-entry/index']),
             'method' => 'GET',
@@ -27,27 +44,63 @@ $form = \yii\bootstrap\ActiveForm::begin([
         </li>
         <li>
             <?=
-                    $form->field($model, 'subject_code', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(common\models\Subject::getSubjectDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Subject']
-                    )->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
                     $form->field($model, 'regional_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional code']
+                    ->dropDownList($regionalArr, ['class' => 'chzn-select regional_code', 'prompt' => 'Select Regional code']
                     )->label(FALSE);
             ?>
         </li>
         <li>
             <?=
-            $form->field($model, 'sheet_serial_no')->textInput([
-                'placeholder' => 'Sheet serial no'
-            ])->label(FALSE)
+                    $form->field($model, 'course_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(common\models\course::getCourseDropdown(), ['class' => 'chzn-select course_code', 'prompt' => 'Select Course']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                    $form->field($model, 'subject_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(common\models\Subject::getSubjectDropdown(NULL, [
+                        'onDemand' => \common\models\Subject::IS_ON_DEMAND_YES,
+                        'tradeIsNull' => true
+                    ]), ['class' => 'chzn-select subject_code', 'prompt' => 'Select Subject']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'sheet_serial_no', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList([], [
+                        'class' => 'chzn-select sheet_serial_no', 
+                        'prompt' => 'Select Serial No', 
+                        'autocomplete' => 'off',
+                        'data-value' => $model->sheet_serial_no
+                    ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'marks_type', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(common\models\OndemandAward::getMarksTypeDropdown(), ['class' => 'chzn-select']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'ifMarks', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(common\models\OndemandAward::getIfMarksDropdown(), ['class' => 'chzn-select']
+                    )->label(FALSE);
             ?>
         </li>
         <li>
@@ -61,13 +114,24 @@ $form = \yii\bootstrap\ActiveForm::begin([
             <?=
             $form->field($model, 'exam_date')->textInput([
                 'placeholder' => 'Exam Date',
-                'class'=>'selectdatePicker'
+                'class'=>'selectdatePicker', 
+                'autocomplete' => 'off'
             ])->label(FALSE)
             ?>
         </li>
         
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
+        </li>
+        <?php 
+            $exportLink = '/award-entry/get-award-entry-export'; 
+            $printLink = '/award-entry/award-entry-print';
+        ?>
+        <li class="action-button">
+            <input type="submit" class="button blue small exportStudent" value="Export" formaction="<?= $exportLink; ?>">
+        </li>
+        <li class="action-button">
+            <input type="submit" class="button blue small printReord" value="Print" formaction="<?= $printLink; ?>">
         </li>
     </ul>
 </div>

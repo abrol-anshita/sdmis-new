@@ -77,8 +77,11 @@ var AwardEntryController = (function ($) {
             $('.add_marks').on('blur', function (e) {
                 e.preventDefault();
                 var elem = $(this);
-                var marks  = elem.val();
-                var guid = elem.attr('id');
+                //var marks  = elem.val();
+                var guid = elem.attr('guid');
+                var practical_marks = $('#' + guid + 'pr' ).val();
+                var marks = $('#' + guid + 'mr' ).val();
+                //alert();
 
                 if (marks === "") {
                     return false;
@@ -87,7 +90,7 @@ var AwardEntryController = (function ($) {
                 $.ajax({type: 'post',
                     url: baseHttpPath + '/award-entry/add-marks',
                     dataType: 'json',
-                    data: {marks: marks, guid : guid, _csrf: yii.getCsrfToken()},
+                    data: {marks: marks, practical_marks : practical_marks, guid : guid, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                         }
@@ -103,6 +106,84 @@ var AwardEntryController = (function ($) {
                     }
                 });
             });
-        }
+        },
+        
+        getSubjectCode: function() {
+            $('.course_code').on('change', function (){
+                var elem = $(this);
+                var courseCode = elem.val();
+                if (typeof courseCode === "undefined" || courseCode === "") {
+                    return;
+                }
+                $.ajax({
+                    type: 'POST',
+                    url: baseHttpPath + '/award-entry/get-subject-code',
+                    dataType: 'json',
+                    data: {courseCode: courseCode, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $('.subject_code').html(data.template);
+                            $(".subject_code").trigger("chosen:updated");
+                            $(".chzn-select").chosen({width: '100%'});
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    },
+                    beforeSend: function (jqXHR, settings) {
+                        $().showScreenLoader();
+                    },
+                    complete: function (jqXHR, textStatus) {
+                        $().hideScreenLoader();
+                    }
+                });
+            });
+        },
+        
+        getSerialCode: function() {
+            $('.subject_code').on('change', function (){
+                var elem = $(this);
+                var subjectCode = elem.val();
+                var regionalCode = $('.regional_code').val();
+                if (typeof subjectCode === "undefined" || subjectCode === "") {
+                    return;
+                }
+                if (typeof regionalCode === "undefined" || regionalCode === "") {
+                    return;
+                }
+                $.ajax({
+                    type: 'POST',
+                    url: baseHttpPath + '/award-entry/get-serial-code',
+                    dataType: 'json',
+                    data: {subjectCode: subjectCode, regionalCode : regionalCode, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $('.sheet_serial_no').html(data.template);
+                            $(".sheet_serial_no").trigger("chosen:updated");
+                            $(".chzn-select").chosen({width: '100%'});
+                            
+                            var value = $('.sheet_serial_no').data('value');
+                            if(value){
+                                $('.sheet_serial_no').val(value);
+                                $(".sheet_serial_no").trigger("chosen:updated");
+                                $(".chzn-select").chosen({width: '100%'});
+                            }
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    },
+                    beforeSend: function (jqXHR, settings) {
+                        $().showScreenLoader();
+                    },
+                    complete: function (jqXHR, textStatus) {
+                        $().hideScreenLoader();
+                    }
+                });
+            });
+            $('.subject_code').trigger('change');        
+        },
+        
+    
     };
 }(jQuery));

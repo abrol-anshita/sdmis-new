@@ -5,6 +5,8 @@ $title = 'Award Entry';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 $actionUrl = 'award-entry/index';
 $this->registerJs('AwardEntryController.addMarks()');
+$this->registerJs('AwardEntryController.getSubjectCode()');
+$this->registerJs('AwardEntryController.getSerialCode()');
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -22,7 +24,11 @@ $this->registerJs('AwardEntryController.addMarks()');
                                         <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                                     </div>
                                 </div>
-                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
+                                <?= $this->render('partials/_search-form.php', [
+                                    'model' => $searchModel, 
+                                    'url' => isset($searchUrl) ? $searchUrl : '',
+                                    'regionalCode' => $regionalCode
+                                ]) ?>
                             </div>
                             <?php
                             $actionDropdown = 0; //to be made change
@@ -116,11 +122,27 @@ $this->registerJs('AwardEntryController.addMarks()');
                                             ],
                                             [
                                                 'attribute' => 'marks',
-                                                'label' => 'Marks',
+                                                'label' => 'Theory Marks',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    return Html::textInput('marks', $model->marks, ['class' =>  'add_marks', 'id' => $model->guid]);
+                                                    if(Yii::$app->user->hasVerifierRole()){
+                                                        return Html::textInput('marks', $model->marks, ['class' =>  'add_marks', 'guid' => $model->guid, 'id' => $model->guid.'mr']);
+                                                    }
+                                                    return $model->marks;
+                                                },
+                                                'format' => 'raw',
+                                            ],
+                                            [
+                                                'attribute' => 'practical_marks',
+                                                'label' => 'Practical Marks',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    if(Yii::$app->user->hasVerifierRole()){
+                                                        return Html::textInput('practical_marks', $model->practical_marks, ['class' =>  'add_marks', 'guid' => $model->guid, 'id' => $model->guid.'pr']);
+                                                    }
+                                                    return $model->practical_marks;
                                                 },
                                                 'format' => 'raw',
                                             ],

@@ -62,10 +62,10 @@ class UploadAwardForm extends Model
                 ];
                 $ondemandAwardMedia = new OndemandAwardMedia;
                 $awardMediaId = $ondemandAwardMedia->saveRecord($data);
-                $mediaModel = Media::findById($data['media_id']);
-                $importRecords = $this->importRecords($mediaModel, $awardMediaId, $blockCode);
+                $transaction->commit();
             }
-            $transaction->commit();
+            $mediaModel = Media::findById($data['media_id']);
+            $importRecords = $this->importRecords($mediaModel, $awardMediaId, $blockCode);
             return TRUE;
         }
         catch (\Exception $ex) {
