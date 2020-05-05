@@ -283,8 +283,8 @@ class AwardEntryController extends AdminController
         $records = $model->buildPrintData($OndemandData);
         $queryData = \Yii::$app->request->queryParams; 
         $ifMarks = $queryData['OndemandAwardSearch']['ifMarks'];
-
-            return $this->renderPartial('@common/views/receipt/award-entry-print_new', ['records' => $records, 'ifMarks'=> $ifMarks]);
+        
+        return $this->renderPartial('@common/views/award-entry/_print', ['records' => $records, 'ifMarks'=> $ifMarks]);
     }
       
 }

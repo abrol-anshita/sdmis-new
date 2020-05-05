@@ -66,6 +66,12 @@ class OndemandAwardSearch extends Model
             ]);
         }
         
+        $query->orderBy([
+            'subject_code' => SORT_ASC,
+            'sheet_serial_no' => SORT_ASC,
+            'fictitious_rollno' => SORT_ASC
+        ]);
+        
         if($print){
             return $query->asArray()->all();
         }
