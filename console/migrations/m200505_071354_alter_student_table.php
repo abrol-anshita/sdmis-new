@@ -13,8 +13,7 @@ class m200505_071354_alter_student_table extends Migration
     public function safeUp()
     {
         $this->db->createCommand('ALTER TABLE `student`   
-                                    ADD COLUMN `marksheet_received` TINYINT(1) DEFAULT 0  NULL AFTER `is_toc`;
-                                  pl add migration')->execute();
+                                    ADD COLUMN `marksheet_received` TINYINT(1) DEFAULT 0  NULL AFTER `is_toc`')->execute();
     }
 
     /**
