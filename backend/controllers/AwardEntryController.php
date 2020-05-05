@@ -43,7 +43,15 @@ class AwardEntryController extends AdminController
         if (!empty($this->regionalCode) && $this->regionalCode == Regional::REGION_CODE_GANDHINAGAR) {
             $searchModel->regional_code = Regional::REGION_CODE_RANCHI;
         }
-        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        $queryParams = \Yii::$app->request->queryParams;
+        if(!empty($queryParams)){
+            $queryArray = $queryParams['OndemandAwardSearch'];
+            if(!empty($queryArray['regional_code']) && !empty($this->regionalCode) && $queryArray['regional_code'] == $this->regionalCode){
+                throw new \components\exceptions\AppException('You can not view your own RC award data');
+            }
+        }
+        
+        $dataProvider = $searchModel->search($queryParams);
 
         return $this->render('index', [
             'searchModel' => $searchModel,
