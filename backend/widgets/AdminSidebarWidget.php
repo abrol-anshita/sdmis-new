@@ -451,6 +451,11 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/transaction/index']),
                 'name' => 'Transaction Status'
         ];
+        $this->menu['award-entry'] = [
+                'icon' => 'fa fa-trophy',
+                'url' => Url::toRoute(['/award-entry/index']),
+                'name' => 'Ondemand Award Entry'
+        ];
         
         $this->menu['report'] = [
             'icon' => 'fa fa-list-alt',
@@ -958,6 +963,11 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/award-entry/import']),
                         'name' => 'Import',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/award-entry/index']),
+                        'name' => 'Summary',
+                    ],
                 ]
             ],
             'master' => [
@@ -1274,6 +1284,18 @@ class AdminSidebarWidget extends Widget
                     ],
                 ]
             ],
+            'award-entry' => [
+                'icon' => 'fa fa-trophy',
+                'url' => 'javascript:void()',
+                'name' => 'Award Entry',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/award-entry/index']),
+                        'name' => 'Summary',
+                    ],
+                ]
+            ],
              'report' => [
                 'icon' => 'fa fa-bar-chart',
                 'url' => 'javascript:void()',
@@ -1459,6 +1481,18 @@ class AdminSidebarWidget extends Widget
                 'icon' => 'fa fa-graduation-cap',
                 'url' => Url::toRoute(['/modules/eservice-verifier']),
                 'name' => 'Student E-Services',
+            ],
+            'award-entry' => [
+                'icon' => 'fa fa-trophy',
+                'url' => 'javascript:void()',
+                'name' => 'Award Entry',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/award-entry/index']),
+                        'name' => 'Summary',
+                    ],
+                ]
             ],
 //            'public-exam-attendance' => [
 //                'icon' => 'fa fa-list',
