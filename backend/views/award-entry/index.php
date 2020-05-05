@@ -24,7 +24,11 @@ $this->registerJs('AwardEntryController.getSerialCode()');
                                         <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                                     </div>
                                 </div>
-                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
+                                <?= $this->render('partials/_search-form.php', [
+                                    'model' => $searchModel, 
+                                    'url' => isset($searchUrl) ? $searchUrl : '',
+                                    'regionalCode' => $regionalCode
+                                ]) ?>
                             </div>
                             <?php
                             $actionDropdown = 0; //to be made change

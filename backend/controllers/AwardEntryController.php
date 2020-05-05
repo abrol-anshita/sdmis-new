@@ -11,13 +11,27 @@ use common\models\Course;
 use common\models\search\OndemandAwardSearch;
 use common\models\search\OndemandAwardMediaSearch;
 use common\models\OndemandAward;
+use common\models\Regional;
 
 class AwardEntryController extends AdminController
 {
+    public $regionalCode;
+    
     public function beforeAction($action)
     {
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasVerifierRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
+        if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole()){
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+            $this->regionalCode = $userConnectionModel['regional_code'];
+            if(!in_array($this->regionalCode, [Regional::REGION_CODE_RANCHI, Regional::REGION_CODE_GANDHINAGAR])){
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
         }
 
         return parent::beforeAction($action);
@@ -30,7 +44,8 @@ class AwardEntryController extends AdminController
 
         return $this->render('index', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
+            'dataProvider' => $dataProvider,
+            'regionalCode' => $this->regionalCode
         ]);
     }
     

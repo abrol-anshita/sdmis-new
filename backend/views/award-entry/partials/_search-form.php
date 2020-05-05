@@ -1,5 +1,22 @@
 <?php
-$form = \yii\bootstrap\ActiveForm::begin([
+use yii\bootstrap\ActiveForm;
+use common\models\Regional;
+
+$regionalArr = common\models\Regional::getRegionalCenterDropdown();
+
+if(!empty($regionalCode)){
+    if($regionalCode == Regional::REGION_CODE_RANCHI){
+        unset($regionalArr[$regionalCode]);
+    }elseif ($regionalCode == Regional::REGION_CODE_GANDHINAGAR) {
+       $regionalArr = [
+           Regional::REGION_CODE_RANCHI => $regionalArr[Regional::REGION_CODE_RANCHI]
+       ];
+    }
+}
+?>
+
+<?php
+$form = ActiveForm::begin([
             'id' => 'OndemandSearchForm',
             'action' => \yii\helpers\Url::toRoute(['award-entry/index']),
             'method' => 'GET',
@@ -30,7 +47,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     $form->field($model, 'regional_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select regional_code', 'prompt' => 'Select Regional code']
+                    ->dropDownList($regionalArr, ['class' => 'chzn-select regional_code', 'prompt' => 'Select Regional code']
                     )->label(FALSE);
             ?>
         </li>
