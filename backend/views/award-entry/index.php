@@ -126,7 +126,10 @@ $this->registerJs('AwardEntryController.getSerialCode()');
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    return Html::textInput('marks', $model->marks, ['class' =>  'add_marks', 'guid' => $model->guid, 'id' => $model->guid.'mr']);
+                                                    if(Yii::$app->user->hasVerifierRole()){
+                                                        return Html::textInput('marks', $model->marks, ['class' =>  'add_marks', 'guid' => $model->guid, 'id' => $model->guid.'mr']);
+                                                    }
+                                                    return $model->marks;
                                                 },
                                                 'format' => 'raw',
                                             ],
@@ -136,7 +139,10 @@ $this->registerJs('AwardEntryController.getSerialCode()');
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    return Html::textInput('practical_marks', $model->practical_marks, ['class' =>  'add_marks', 'guid' => $model->guid, 'id' => $model->guid.'pr']);
+                                                    if(Yii::$app->user->hasVerifierRole()){
+                                                        return Html::textInput('practical_marks', $model->practical_marks, ['class' =>  'add_marks', 'guid' => $model->guid, 'id' => $model->guid.'pr']);
+                                                    }
+                                                    return $model->practical_marks;
                                                 },
                                                 'format' => 'raw',
                                             ],

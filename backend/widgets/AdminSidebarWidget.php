@@ -453,8 +453,15 @@ class AdminSidebarWidget extends Widget
         ];
         $this->menu['award-entry'] = [
                 'icon' => 'fa fa-trophy',
-                'url' => Url::toRoute(['/award-entry/index']),
-                'name' => 'Ondemand Award Entry'
+                'url' => 'javascript:void()',
+                'name' => 'Award Entry',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/award-entry/index']),
+                        'name' => 'Summary',
+                    ],
+                ]
         ];
         
         $this->menu['report'] = [
