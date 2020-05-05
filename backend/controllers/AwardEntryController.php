@@ -40,6 +40,9 @@ class AwardEntryController extends AdminController
     public function actionIndex()
     {
         $searchModel = new OndemandAwardSearch;
+        if (!empty($this->regionalCode) && $this->regionalCode == Regional::REGION_CODE_GANDHINAGAR) {
+            $searchModel->regional_code = Regional::REGION_CODE_RANCHI;
+        }
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
         return $this->render('index', [

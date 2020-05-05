@@ -75,7 +75,7 @@ class OndemandAwardSearch extends Model
         if($print){
             return $query->asArray()->all();
         }
-                
+        
         return $dataProvider;
     }
     
