@@ -65,7 +65,7 @@ $form = ActiveForm::begin([
                     $form->field($model, 'subject_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(common\models\Subject::getSubjectDropdown(NULL, [
+                    ->dropDownList(\common\models\Subject::getSubjectDropdown(NULL, [
                         'onDemand' => \common\models\Subject::IS_ON_DEMAND_YES,
                         'tradeIsNull' => true
                     ]), ['class' => 'chzn-select subject_code', 'prompt' => 'Select Subject']
@@ -90,7 +90,7 @@ $form = ActiveForm::begin([
             $form->field($model, 'marks_type', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(common\models\OndemandAward::getMarksTypeDropdown(), ['class' => 'chzn-select']
+                    ->dropDownList(\common\models\OndemandAward::getMarksTypeDropdown(), ['class' => 'chzn-select']
                     )->label(FALSE);
             ?>
         </li>
@@ -99,7 +99,7 @@ $form = ActiveForm::begin([
             $form->field($model, 'ifMarks', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(common\models\OndemandAward::getIfMarksDropdown(), ['class' => 'chzn-select']
+                    ->dropDownList(\common\models\OndemandAward::getIfMarksDropdown(), ['class' => 'chzn-select']
                     )->label(FALSE);
             ?>
         </li>
