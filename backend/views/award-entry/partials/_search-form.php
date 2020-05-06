@@ -56,7 +56,7 @@ $form = ActiveForm::begin([
                     $form->field($model, 'course_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(\common\models\course::getCourseDropdown(), ['class' => 'chzn-select course_code', 'prompt' => 'Select Course']
+                    ->dropDownList(\common\models\Course::getCourseDropdown(), ['class' => 'chzn-select course_code', 'prompt' => 'Select Course']
                     )->label(FALSE);
             ?>
         </li>
