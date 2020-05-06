@@ -34,7 +34,7 @@ class OndemandAward extends BaseOndemandAward
         $model->block_code = $data['block_code'];
         $model->regional_code = $data['regional_code'];
         $model->subject_code = $data['sub'];
-        $model->exam_date = $data['exam_date'];
+        $model->exam_date = date('Y-m-d', strtotime($data['exam_date']));
         $model->sheet_serial_no = $data['serial'];
         $model->fictitious_rollno = $data['roll'];
         

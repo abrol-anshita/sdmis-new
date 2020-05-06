@@ -52,7 +52,7 @@ $this->registerJs('AwardEntryController.getSerialCode()');
                                                 'class' => 'yii\grid\SerialColumn',
                                                 'contentOptions' => function($model) {
                                                    return [
-                                                        //'class' => $model->course_code == common\models\Course::SECONDARY ? 'course-secondary' : 'course-senior-secondary',
+                                                        //'class' => $model->course_code == \common\models\Course::SECONDARY ? 'course-secondary' : 'course-senior-secondary',
                                                     ];
                                                  }
                                             ],
@@ -147,41 +147,41 @@ $this->registerJs('AwardEntryController.getSerialCode()');
                                                 'format' => 'raw',
                                             ],
                                             
-                                            [
-                                                'header' => 'Action',
-                                                'class' => 'yii\grid\ActionColumn',
-//                                                'visibleButtons'=>[
-//                                                    'view' => !Yii::$app->user->hasAccountantRole(),
-//                                                    'delete' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
-//                                                    'hall-ticket' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()),
-//                                                    'id-card' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole(),
-//                                                    'print' => Yii::$app->user->hasSuperAdminRole() || Yii::$app->user->hasAdminRole() ||
-//                                                                Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasOnDemandCheckerRole(),
-//                                                    'transaction' => Yii::$app->user->hasAccountantRole(),
-//                                                    'login' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
-//                                                    'processPayment' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
-//                                                    'processReference' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() ||  Yii::$app->user->hasOnDemandMakerRole()),
-//                                                     'result_entry' => (Yii::$app->user->hasAdminRole() ||Yii::$app->user->hasStudyCenterRole()) ,
+//                                            [
+//                                                'header' => 'Action',
+//                                                'class' => 'yii\grid\ActionColumn',
+////                                                'visibleButtons'=>[
+////                                                    'view' => !Yii::$app->user->hasAccountantRole(),
+////                                                    'delete' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
+////                                                    'hall-ticket' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()),
+////                                                    'id-card' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole(),
+////                                                    'print' => Yii::$app->user->hasSuperAdminRole() || Yii::$app->user->hasAdminRole() ||
+////                                                                Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasOnDemandCheckerRole(),
+////                                                    'transaction' => Yii::$app->user->hasAccountantRole(),
+////                                                    'login' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
+////                                                    'processPayment' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
+////                                                    'processReference' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() ||  Yii::$app->user->hasOnDemandMakerRole()),
+////                                                     'result_entry' => (Yii::$app->user->hasAdminRole() ||Yii::$app->user->hasStudyCenterRole()) ,
+////                                                ],
+//                                                'template' => '<div class="dropdown scrolling__element--dropdown">'
+//                                                . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
+//                                                . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
+//                                                . '{view}{bookStatus}{hall-ticket}{id-card}{transaction}{print}{login}{processPayment}{processReference}{delete}{result_entry}'
+//                                                . '</ul>'
+//                                                . '</div>',
+//                                                'buttons' => [
+//                                                    'view' => function  ($url, $model, $key) use($actionUrl) {
+//                                                        return '<li  id = "'. $model->id .'" ><input type="text" class="add_marks"></li>';
+//                                                    },
+//                                               ],
+//                                                'headerOptions' => [
+//                                                    'width' => '15%',
+//                                                    'class' => 'scrolling__element head'
 //                                                ],
-                                                'template' => '<div class="dropdown scrolling__element--dropdown">'
-                                                . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
-                                                . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
-                                                . '{view}{bookStatus}{hall-ticket}{id-card}{transaction}{print}{login}{processPayment}{processReference}{delete}{result_entry}'
-                                                . '</ul>'
-                                                . '</div>',
-                                                'buttons' => [
-                                                    'view' => function  ($url, $model, $key) use($actionUrl) {
-                                                        return '<li  id = "'. $model->id .'" ><input type="text" class="add_marks"></li>';
-                                                    },
-                                               ],
-                                                'headerOptions' => [
-                                                    'width' => '15%',
-                                                    'class' => 'scrolling__element head'
-                                                ],
-                                                'contentOptions' => [
-                                                    'class' => 'scrolling__element no-padding'
-                                                ]
-                                            ],
+//                                                'contentOptions' => [
+//                                                    'class' => 'scrolling__element no-padding'
+//                                                ]
+//                                            ],
                                         ],
                             ]);
 

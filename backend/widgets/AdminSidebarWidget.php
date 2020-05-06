@@ -976,6 +976,11 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/award-entry/index']),
                         'name' => 'Summary',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/award-entry/media-index']),
+                        'name' => 'Uploaded File Summary',
+                    ],
                 ]
             ],
             'master' => [

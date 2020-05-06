@@ -44,7 +44,7 @@ class AwardEntryController extends AdminController
             $searchModel->regional_code = Regional::REGION_CODE_RANCHI;
         }
         $queryParams = \Yii::$app->request->queryParams;
-        if(!empty($queryParams)){
+        if(!empty($queryParams) && !empty($queryParams['OndemandAwardSearch'])){
             $queryArray = $queryParams['OndemandAwardSearch'];
             if(!empty($queryArray['regional_code']) && !empty($this->regionalCode) && $queryArray['regional_code'] == $this->regionalCode){
                 throw new \components\exceptions\AppException('You can not view your own RC award data');

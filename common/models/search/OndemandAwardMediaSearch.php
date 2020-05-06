@@ -42,7 +42,7 @@ class OndemandAwardMediaSearch extends Model
         
         $this->load($params);
         $query->andFilterWhere(['like', 'ondemand_award_media.filename' , $this->filename]);
-                
+        $query->orderBy(['id' => SORT_DESC]);        
         return $dataProvider;
     }
 }
