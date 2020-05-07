@@ -33,7 +33,7 @@ class CscController extends BasePaymentController
     {
         $appModule = Yii::$app->session->get($this->studentId . 'appModule');
         if(empty($appModule)){
-            $this->setErrorMessage('Invalid module name!');
+            $this->setErrorMessage('Invalid module name at request!');
             return $this->redirect(['/home/dashboard']);
         }
         

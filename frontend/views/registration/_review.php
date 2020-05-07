@@ -558,6 +558,7 @@ $form = ActiveForm::begin([
                                             <span for="exampleRadios4">CSC WALLET</span>
                                         </label>
                                     </div>
+                                    <input class="payu" name="appModule" value="<?= \common\models\StudentFee::MODULE_REGISTRATION; ?>" type="hidden">
                                 </li>
                             </ul>
                             <p class="info-csc-wallet hide">NOTE: Rs. 55 would be paid by citizen as facilitation charge to VLE.</p>
