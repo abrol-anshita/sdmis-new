@@ -39,7 +39,7 @@ class CscController extends BasePaymentController
         
         $this->appModule = $appModule;
         $this->paymentMethod = \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET;
-        $this->postParams = Yii::$app->session->set($this->studentId . '-csc-details');
+        $this->postParams = Yii::$app->session->get($this->studentId . '-csc-details');
         return parent::actionRequest($csc);
     }
     
