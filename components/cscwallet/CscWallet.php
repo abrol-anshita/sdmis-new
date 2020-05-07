@@ -237,7 +237,7 @@ class CscWallet extends Component
 
     public function refund_status($tid, $csc_txn, $refund_reference)
     {
-        if (!isset($this->merchant_id)) {
+        if (!isset($this->merchantKey)) {
             throw new \components\exceptions\AppException("Merchant ID not set. Please call set_mid first.");
         }
         $data = array(
@@ -245,32 +245,17 @@ class CscWallet extends Component
             'csc_txn' => $csc_txn,
             'refund_reference' => $refund_reference
         );
-        $result = $this->_call_cscwallet_api('refund/status', $data);
-
-        echo json_encode($result);
-        return 1;
+        
+        return $this->_call_cscwallet_api('refund/status', $data);
     }
 
-    public function recon_log($tid, $csc_txn, $cscuser_id, $product_id, $txn_amount, $merchant_date, $merchant_txn_status, $merchant_reciept)
+    public function recon_log($params)
     {
         if (!isset($this->merchantKey)) {
             throw new \components\exceptions\AppException("Merchant ID not set. Please call set_mid first.");
         }
-        $data = [
-            'merchant_txn' => $tid,
-            'csc_txn' => $csc_txn,
-//            'refund_reference' => $refund_reference,
-            'csc_id' => $cscuser_id,
-            'product_id' => $product_id,
-            'txn_amount' => $txn_amount,
-            'merchant_txn_datetime' => $merchant_date,
-            'merchant_txn_status' => $merchant_txn_status,
-            'merchant_receipt_no' => $merchant_reciept
-        ];
-        $result = $this->_call_cscwallet_api('recon/log', $data);
-
-        echo json_encode($result);
-        return 1;
+        
+        return $this->_call_cscwallet_api('recon/log', $params);
     }
 
     private function _call_cscwallet_api($method, $data)

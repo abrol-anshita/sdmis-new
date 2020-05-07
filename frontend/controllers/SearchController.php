@@ -155,10 +155,10 @@ class SearchController extends AppController
     {
         $dataParams = [
             'paymentMethod' => \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET,
-            'appModule' => \common\models\StudentFee::MODULE_EXAM_FEE
+            'appModule' => \common\models\StudentFee::MODULE_REGISTRATION
         ];
         $cscObj = new \components\cscwallet\CscWallet($dataParams);
-        $result = $cscObj->get_status('ee7a559244e1d6a2b1a5');
+        $result = $cscObj->get_status('de4b3b0992c3776604e7');
         pr($result);
     }
     
@@ -182,6 +182,28 @@ class SearchController extends AppController
             'amount' => '1410.00'
         ];
         $result = $cscObj->refund_log($params);
+        pr($result);
+    }
+    
+    public function actionReconLog()
+    {
+        $dataParams = [
+            'paymentMethod' => \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET,
+        ];
+        $cscObj = new \components\cscwallet\CscWallet($dataParams);
+        
+        $params = [
+            'merchant_id' => '99203',
+            'product_id' => '9920326969',
+            'csc_id' => '114987600012',
+            'merchant_txn' => 'de4b3b0992c3776604e7',
+            'merchant_txn_datetime' => '2020-05-07 17:36:45',
+            'txn_amount' => '1.00',
+            'csc_txn' => '0128173620300097',
+            'merchant_receipt_no' => 'de4b3b0992c3776604e7',
+            'merchant_txn_status' => 'S'
+        ];
+        $result = $cscObj->recon_log($params);
         pr($result);
     }
 
