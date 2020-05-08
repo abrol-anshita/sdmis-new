@@ -43,12 +43,18 @@ class RefundForm extends Model
         $transactionModel = Transaction::findByGatewayId($this->csc_transaction_id, [
             'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
         ]);
-        
+
         if(!empty($transactionModel)){
             if($transactionModel->is_consumed == Transaction::IS_CONSUMED_YES){
                 return [
                     'status' => false,
                     'message' => 'This transaction is already consumed, hence can not be refunded'
+                ];
+            }
+            if($transactionModel->is_consumed == Transaction::IS_CONSUMED_REFUND){
+                return [
+                    'status' => false,
+                    'message' => 'This transaction is already processed for refund, hence can not be refunded'
                 ];
             }
             $params = [
@@ -59,7 +65,8 @@ class RefundForm extends Model
             $result = $cscObj->refund_log($params);
             if(!empty($result['refund_status']) && $result['refund_status'] == 'Success'){
                 $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND;
-                if($transactionModel->save(true, ['is_consumed'])){
+                $transactionModel->refund_date = date('Y-m-d');
+                if($transactionModel->save(true, ['is_consumed', 'refund_date'])){
                     return [
                         'status' => true,
                         'message' => 'Refund has been successfully processed'
@@ -88,6 +95,12 @@ class RefundForm extends Model
                         'message' => 'This transaction is already consumed, hence can not be refunded'
                     ];
                 }
+                if($transactionModel->is_consumed == Transaction::IS_CONSUMED_REFUND){
+                    return [
+                        'status' => false,
+                        'message' => 'This transaction is already processed for refund, hence can not be refunded'
+                    ];
+                }
                 $params = [
                     'csc_txn' => $this->csc_transaction_id,
                     'merchant_txn' => $this->transaction_id,
@@ -97,7 +110,8 @@ class RefundForm extends Model
                 if(!empty($result['refund_status']) && $result['refund_status'] == 'Success'){
                     $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND;
                     $transactionModel->gateway_id = $this->csc_transaction_id;
-                    if($transactionModel->save(true, ['is_consumed', 'gateway_id'])){
+                    $transactionModel->refund_date = date('Y-m-d');
+                    if($transactionModel->save(true, ['is_consumed', 'gateway_id', 'refund_date'])){
                         return [
                             'status' => true,
                             'message' => 'Refund has been successfully processed'

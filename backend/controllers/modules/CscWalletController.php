@@ -6,6 +6,7 @@ use Yii;
 use common\models\ExamCenter;
 use common\models\caching\ModelCache;
 use backend\models\RefundForm;
+use common\models\search\RefundSummarySearch;
 
 /**
  * Description of CscWalletController
@@ -113,6 +114,28 @@ class CscWalletController extends \backend\controllers\AdminController
         
         return $this->render('process-refund', [
             'model' => $model
+        ]);
+    }
+    
+    public function actionRefundSummary()
+    {
+        $searchModel = new RefundSummarySearch;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+
+        return $this->render('refund-summary', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+    
+    public function actionOtherRefundSummary()
+    {
+        $searchModel = new RefundSummarySearch;
+        $dataProvider = $searchModel->searchOtherTransaction(\Yii::$app->request->queryParams);
+
+        return $this->render('other-refund-summary', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 

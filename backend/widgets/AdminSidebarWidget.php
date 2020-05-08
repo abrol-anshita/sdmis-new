@@ -1583,6 +1583,23 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/modules/csc-wallet/process-refund']),
                 'name' => 'Process Refund'
             ],
+            'refund-summary' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Refund Summary',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/csc-wallet/refund-summary']),
+                        'name' => 'Existing Transactions',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/csc-wallet/other-refund-summary']),
+                        'name' => 'Non Existing Transactions',
+                    ],
+                ]
+            ],
         ];
     }
     

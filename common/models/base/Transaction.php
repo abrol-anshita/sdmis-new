@@ -23,6 +23,7 @@ use Yii;
  * @property int $is_processed
  * @property int $beanstalk_job_id
  * @property string $failed_msg
+ * @property string $refund_date
  * @property int $created_on
  * @property int $modified_on
  *
@@ -51,6 +52,7 @@ class Transaction extends \yii\db\ActiveRecord
             [['admission_type', 'student_id', 'student_fees_id', 'is_consumed', 'is_processed', 'beanstalk_job_id', 'created_on', 'modified_on'], 'integer'],
             [['type', 'response', 'requested_data', 'failed_msg'], 'string'],
             [['amount', 'response_amount'], 'number'],
+            [['refund_date'], 'safe'],
             [['gateway_id', 'transaction_id'], 'string', 'max' => 100],
             [['status'], 'string', 'max' => 50],
             [['beanstalk_job_id'], 'exist', 'skipOnError' => true, 'targetClass' => BeanstalkJob::className(), 'targetAttribute' => ['beanstalk_job_id' => 'id']],
@@ -81,6 +83,7 @@ class Transaction extends \yii\db\ActiveRecord
             'is_processed' => Yii::t('app', 'Is Processed'),
             'beanstalk_job_id' => Yii::t('app', 'Beanstalk Job ID'),
             'failed_msg' => Yii::t('app', 'Failed Msg'),
+            'refund_date' => Yii::t('app', 'Refund Date'),
             'created_on' => Yii::t('app', 'Created On'),
             'modified_on' => Yii::t('app', 'Modified On'),
         ];
