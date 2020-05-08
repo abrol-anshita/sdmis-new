@@ -59,7 +59,7 @@ class CscWallet extends Component
             'merchant_id' => $this->merchantKey,
             'merchant_txn' => 'P121' . time() . rand(10, 99), //'2016-06-21 18:11:58',
             'merchant_txn_date_time' => \components\Helper::convertNetworkTimeZone(time(), 'Y-m-d H:i:s', Yii::$app->timeZone, 'Asia/Kolkata'), //'2016-06-21 18:11:58',
-            'product_id' => '9920326969',
+            'product_id' => $this->productId, //'9920326969',
             'product_name' => 'National Institute of Open Schooling',
             'txn_amount' => '1150',
             'amount_parameter' => 'NA',
