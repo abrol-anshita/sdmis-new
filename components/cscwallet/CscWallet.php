@@ -188,13 +188,6 @@ class CscWallet extends Component
             'merchant_txn' => $tid,
             'csc_txn' => 'N'
         ];
-        $message_cipher = $this->cscObj->encrypt_message_for_wallet("merchant_id={$data['merchant_id']}|merchant_txn={$data['merchant_txn']}|csc_txn={$data['csc_txn']}|", FALSE);
-        $json_data_array = array(
-            'merchant_id' => $this->merchantKey,
-            'request_data' => $message_cipher
-        );
-
-        $post = json_encode($json_data_array);
         
         return $this->_call_cscwallet_api('transaction/status', $data);
     }
