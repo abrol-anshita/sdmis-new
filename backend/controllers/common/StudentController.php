@@ -1756,4 +1756,35 @@ class StudentController extends \backend\controllers\AdminController
         
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
+    
+    public function actionMarksheetStatusUpdate()
+    {
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+            $studentGuid = $postData['studentGuid'];
+            $marksheetStatus = $postData['marksheetStatus']; 
+            $marksheetComment = $postData['marksheetComment'];
+            try {
+                $student = Student::findByGuid($studentGuid, [
+                   'resultFormat' =>  ModelCache::RETURN_TYPE_OBJECT
+                ]);
+                $student->marksheet_received = $marksheetStatus;
+                $student->save(true, ['marksheet_received']);
+                
+                $data = [
+                    'student_id' => $student->id,
+                    'message' => $marksheetComment,
+                    'type' => \common\models\Notification::TYPE_MARKSHEET_RECEVIED,
+                    'user_created_by' => Yii::$app->user->id
+                ];
+
+                (new \common\models\Notification)->saveNotification($data);
+            }
+            catch (\Exception $ex) {
+                throw new \components\exceptions\AppException($ex->getMessage());
+            }
+            return \components\Helper::outputJsonResponse(['success' => 1]);
+        }
+     
+    }
 }

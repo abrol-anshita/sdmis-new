@@ -50,6 +50,7 @@ $this->registerJs('CommonStudentController.rejectAdmission();');
 $this->registerJs('CommonStudentController.UnRejectAdmission();');
 $this->registerJs('CommonStudentController.createUpdate();');
 $this->registerJs('CommonStudentController.markToc();');
+$this->registerJs('CommonStudentController.marksheetTOC();');
 $this->registerJs('CommonStudentController.markTocFee();');
 $this->registerJs('CropController.crop();');
 ?>
@@ -153,7 +154,7 @@ $this->registerJs('CropController.crop();');
 
             <?php if ($model->application_status !== common\models\Student::APPLICATION_STATUS_APPROVED && $model->application_status !== \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED): ?>
                 <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
-            <?php endif; ?>
+            <?php endif; ?>            
             <?php
             if ((Yii::$app->user->hasTocManagerRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandMakerRole()) && $model->is_toc == 1):
                 ?>
@@ -169,6 +170,15 @@ $this->registerJs('CropController.crop();');
                     <a href="javascript:void(0);" class="button green small pull-right has-margin-right-10 markTocFee" data-guid='<?= $model->guid ?>'> Mark TOC Late Fee</a>
                 </div>
             <?php endif; ?>
+            <?php
+            if ((Yii::$app->user->hasTocManagerRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandMakerRole()) && $model->is_toc == 1):
+                if($model->marksheet_received == Student::MARSHEET_RECEIVED_NO):
+            ?>
+
+                <div class="action-btn" data-url="student">
+                    <a href="javascript:void(0);" class="button yellow small pull-right has-margin-right-10 marksheetTOC" data-guid='<?= $model->guid ?>'> marksheet received</a>
+                </div>
+            <?php endif; endif; ?>            
             <?php if (!\Yii::$app->user->hasStudyCenterRole() && !\Yii::$app->user->hasTocManagerRole() && !\Yii::$app->user->hasNodalCenterRole() && !\Yii::$app->user->hasStudentEserviceApproverRole()): ?>
                 <div class="btn-group">
                     <button type="button" class="btn btn-primary">Action</button>
@@ -382,5 +392,9 @@ $this->registerJs('CropController.crop();');
 <?=
 $this->render('partials/_previous-subjects-modal.php', [
     'model' => $model
+]);?>
+<?=$this->render('partials/_toc-marksheet-received-modal.php', [
+    'model' => $model
 ]);
+            
 ?>

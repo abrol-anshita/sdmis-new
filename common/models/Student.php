@@ -16,6 +16,7 @@ use common\models\StudentAddress;
 class Student extends BaseStudent implements IdentityInterface
 {
 
+    public $comment;
     const PAY_STATUS_PAID = 1;
     const PAY_STATUS_UNPAID = 0;
     const APPLICATION_STATUS_PENDING = 0; // 1
@@ -91,6 +92,9 @@ class Student extends BaseStudent implements IdentityInterface
     
     const ADMISSION_TYPE_DOMESTIC = 1;
     const ADMISSION_TYPE_FOREIGN = 2;
+    
+    const MARSHEET_RECEIVED_NO = 0;
+    const MARSHEET_RECEIVED_YES = 1;
     
     
     public $jobError;
@@ -3134,5 +3138,13 @@ class Student extends BaseStudent implements IdentityInterface
         }else{
             return '&#36;';
         }
+    }
+    
+    public static function getMarksheetReceivedDropDropdown()
+    {
+        return [
+                self::MARSHEET_RECEIVED_YES =>'Received',
+                self::MARSHEET_RECEIVED_NO => 'Not Received'
+        ];
     }
 }

@@ -582,18 +582,17 @@ var CommonStudentController = (function ($) {
                         var subjects = new Array();
                         var id = $(this).attr("id");
                         var toc_status = $(this).closest('tr').find('select').val();
-                        subjects.push(id,toc_status);
+                        var comment = $(this).closest('tr').find('textarea').val();
+                        subjects.push(id,toc_status,comment);
                         toc_subjects.push(subjects);
                     });
-                    
                     if (toc_subjects.length == 0) {
                         $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
                                 '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
-                                '<p>Oops! Please Choose Subhects</p>' +
+                                '<p>Oops! Please Choose Subjects</p>' +
                                 '</div>');
                         return;
                     }
-
                     $.ajax({
                         type: 'POST',
                         url: baseHttpPath + '/' + url + '/mark-toc',
@@ -657,6 +656,59 @@ var CommonStudentController = (function ($) {
              });
          });
      },
+     
+     marksheetTOC: function () {
+            $('.marksheetTOC').on('click', function (e) {
+                //alert("click");
+                e.preventDefault();
+                var elem = $(this);
+                var guid = $(elem).data('guid');
+                if (typeof guid === 'undefined' || guid === '') {
+                    return;
+                }
+                var url = $(elem).closest('.action-btn').data('url');
+                if (typeof url === 'undefined' || url === '') {
+                    return;
+                }
+                $('#marksheetReceivedModal').modal('show');
+                
+                $('.marksheetSelectToc').off().on('click', function(){
+                    var marksheetStatus = $('#marksheetStatus').val();
+                    var marksheetComment = $('#marksheetComment').val();
+                    if (typeof marksheetComment === 'undefined' || marksheetComment === '') {
+                         $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
+                                '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
+                                '<p>Please give Comment</p>' +
+                                '</div>');
+                        return;
+                    }
+                    if(typeof marksheetStatus === 'undefined' || marksheetStatus === ''){
+                        return;
+                    }
+                    $.ajax({
+                        type: 'POST',
+                        url: baseHttpPath + '/' + url + '/marksheet-status-update',
+                        dataType: 'json',
+                        data: {studentGuid: guid, marksheetStatus: marksheetStatus, marksheetComment:marksheetComment, _csrf: yii.getCsrfToken()},
+                        success: function (data, textStatus, jqXHR) {
+                            if (data.success == "1") {
+                                window.location = window.location;
+                            }
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            $().General_ShowErrorMessage({message: jqXHR.responseText});
+                        },
+                        beforeSend: function (jqXHR, settings) {
+                            $().showScreenLoader();
+                        },
+                        complete: function (jqXHR, textStatus) {
+                            $().hideScreenLoader();
+                        }
+                    });
+                });
+            });
+        },
+     
         arrayChunks: function (array, size) {
             var results = [];
             while (array.length) {

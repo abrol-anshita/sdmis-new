@@ -57,6 +57,7 @@ class TocManagerController extends StudentController
                 foreach($subjects as $subject){
                     $subjectCode = $subject[0];
                     $tocStatus = $subject[1];
+                    $comment = $subject[2];
                     $params = [
                             'resultCount' => ModelCache::RETURN_ONE,
                             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
@@ -77,6 +78,16 @@ class TocManagerController extends StudentController
                         $studentPreviousSubject->transfer_of_credit_status = isset($tocStatus) && !empty($tocStatus)? $tocStatus : $studentPreviousSubject->transfer_of_credit_status;
                         $studentPreviousSubject->modified_by = Yii::$app->user->id;
                         $studentPreviousSubject->save();
+                    }
+                    if(!empty($comment)){
+                        $data = [
+                                'student_id' => $studentId,
+                                'message' => $comment,
+                                'type' => \common\models\Notification::TYPE_TOC_UPDATE,
+                                'user_created_by' => Yii::$app->user->id
+                            ];
+
+                            (new \common\models\Notification)->saveNotification($data);
                     }
 
                 }

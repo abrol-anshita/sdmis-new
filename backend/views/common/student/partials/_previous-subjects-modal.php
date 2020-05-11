@@ -38,6 +38,7 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
                                 <th>Subject</th>
                                 <th>TOC Status</th>
                                 <th>Action</th>
+                                <th>Comment</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -62,6 +63,15 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
                                                 ->dropDownList([common\models\StudentPreviousSubject::TOC_STATUS_APPROVED => 'Approve', common\models\StudentPreviousSubject::TOC_STATUS_REJECTED => 'Reject'], ['class' => 'chzn-select', 'prompt' => 'Mark TOC']
                                                 )->label(FALSE);
                                         ?></td>
+                                        <td> <?=
+                                                $form->field($model, 'comment',[
+                                                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                                                ])
+                                                ->textarea()
+                                                ->label(FALSE);
+                                            ?>
+                                            
+                                        </td>
                                     </tr>
                                     <?php
                                     $i++;
