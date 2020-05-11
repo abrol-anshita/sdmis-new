@@ -17,7 +17,7 @@ class IciciController extends BasePaymentController
 
     public function beforeAction($action)
     {
-        $this->paymentMethod = Yii::$app->request->post('paymentMethod');
+        $this->paymentMethod = StudentFee::PAYMENT_MODE_ICICI;
         $this->postParams = Yii::$app->request->post();
         if (empty($this->paymentMethod) && ArrayHelper::isIn($action->id, ['registration', 'short-fee', 'ondemand', 'eservice', 'public-exam', 'recheck', 'tma'])) {
             throw new AppException('Please select a payment gateway to pay online.');
