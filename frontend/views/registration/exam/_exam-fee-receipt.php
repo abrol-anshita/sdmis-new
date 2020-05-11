@@ -1,4 +1,6 @@
 <?php
+use common\models\Student;
+
 $this->title = 'Exam Fee Receipt';
 ?>
 <style>
@@ -92,7 +94,7 @@ $this->title = 'Exam Fee Receipt';
                                                                                 Total Exam Fee
                                                                             </td>
                                                                             <td align="right">
-                                                                                <?= !empty($studentExamFee['examFees']) ? $studentExamFee['examFees'] : ''; ?>
+                                                                                <?= !empty($studentExamFee['examFees']) ? Student::currencySign($studentModel['admission_type']) . $studentExamFee['examFees'] : ''; ?>
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
@@ -100,7 +102,7 @@ $this->title = 'Exam Fee Receipt';
                                                                                 Online Processing Fee
                                                                             </td>
                                                                             <td align="right">
-                                                                                <?= !empty($studentExamFee['applicationFees']) ? (int)$studentExamFee['applicationFees'] : ''; ?>
+                                                                                <?= !empty($studentExamFee['applicationFees']) ? Student::currencySign($studentModel['admission_type']) . (int)$studentExamFee['applicationFees'] : ''; ?>
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
@@ -108,7 +110,7 @@ $this->title = 'Exam Fee Receipt';
                                                                                 Total Fees
                                                                             </td>
                                                                             <td align="right">
-                                                                                <?= !empty($studentExamFee['totalFees']) ? (int)$studentExamFee['totalFees'] : ''; ?>
+                                                                                <?= !empty($studentExamFee['totalFees']) ? Student::currencySign($studentModel['admission_type']) . (int)$studentExamFee['totalFees'] : ''; ?>
                                                                             </td>
                                                                         </tr>
                                                                     </tbody>

@@ -369,18 +369,16 @@ class HomeController extends AppController
         $studentModel = Student::findByGuid($guid, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-//        if(Yii::$app->student->isGuest){
-//            Yii::$app->student->login($studentModel, 3600 * 24 * 30);
-//        }
+        
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No student found!!');
         }
 
         $studentId = $studentModel->id;
-        $result = StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
-        if (empty($result['data']) && empty($studentModel->test_enrollment_no)) {
-            throw new \components\exceptions\AppException("No Public Exam Result with RW Case found with enrollment no {$studentModel->enrollment_no}!!");
-        }
+//        $result = StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
+//        if (empty($result['data']) && empty($studentModel->test_enrollment_no)) {
+//            throw new \components\exceptions\AppException("No Public Exam Result with RW Case found with enrollment no {$studentModel->enrollment_no}!!");
+//        }
         if (!StudentExamSubject::hasPaymentAccess($studentId)) {
             throw new \components\exceptions\AppException('Oops!! You are not authorised to perform this action');
         }
@@ -420,10 +418,6 @@ class HomeController extends AppController
         $studentModel = Student::findByGuid($guid, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-        
-//        if(Yii::$app->student->isGuest){
-//            Yii::$app->student->login($studentModel, 3600 * 24 * 30);
-//        }
 
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No student found!!');
@@ -431,10 +425,10 @@ class HomeController extends AppController
 
         $studentId = $studentModel->id;
         
-        $result = StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
-        if (empty($result['data']) && empty($studentModel->test_enrollment_no)) {
-            throw new \components\exceptions\AppException("No Public Exam Result with RW Case found with enrollment no {$studentModel->enrollment_no}!!");
-        }
+//        $result = StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
+//        if (empty($result['data']) && empty($studentModel->test_enrollment_no)) {
+//            throw new \components\exceptions\AppException("No Public Exam Result with RW Case found with enrollment no {$studentModel->enrollment_no}!!");
+//        }
         
         if (!StudentExamSubject::hasPaymentAccess($studentId)) {
             throw new \components\exceptions\AppException('Oops!! You are not authorised to perform this action');

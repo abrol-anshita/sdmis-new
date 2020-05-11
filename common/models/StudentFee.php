@@ -931,9 +931,10 @@ class StudentFee extends BaseStudentFee
         }
 
         $fees = \common\models\Fee::findByKeys([
-//                    'academicYearCode' => $studentModel->academic_year_code,
+                    'academicYearCode' => AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
                     'streamCode' => $studentModel->stream_code,
-                    'courseCode' => $studentModel->course_code
+                    'courseCode' => $studentModel->course_code,
+                    'admissionType' => $studentModel->admission_type
         ]);
 
         if (empty($fees)) {

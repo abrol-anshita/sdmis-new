@@ -5,13 +5,14 @@ use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use common\models\Stream;
 use common\models\BlockDate;
+use common\models\Student;
 
 $this->title = 'Exam Fee Details';
 
 $title = '';
 $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
-if(!empty($activeExamBlock)){
-    $title = $activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? "April-May ". $activeExamBlock['academicYearCode'] : "Oct-Nov ". $activeExamBlock['academicYearCode'];
+if (!empty($activeExamBlock)) {
+    $title = $activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? "April-May " . $activeExamBlock['academicYearCode'] : "Oct-Nov " . $activeExamBlock['academicYearCode'];
 }
 $this->registerJs('RegistrationController.createUpdate();');
 ?>
@@ -34,7 +35,7 @@ $form = ActiveForm::begin([
                         <div class="inner__wrapper static__inner">
                             <div class="row">
                                 <div class="col-12">
-                                    <div class="inner__wrapper__head text-center">Exam Fees Details for <?= $title;?> 2020</div>
+                                    <div class="inner__wrapper__head text-center">Exam Fees Details for <?= $title; ?></div>
                                     <div class="inner__wrapper__main">
                                         <div class="page__head m-0 mb-4"> 
                                             <div class="page__head-applied">
@@ -64,12 +65,12 @@ $form = ActiveForm::begin([
                                                         <td><strong>Xth Passing Year</strong></td>  
                                                         <td><?= $studentModel->x_passing_year; ?></td>  
                                                     </tr>
-                                                    <?php if(!empty($studentModel->x_passing_month)): ?>
+                                                    <?php if (!empty($studentModel->x_passing_month)): ?>
                                                         <tr>
                                                             <td><strong>Xth Passing Month</strong></td>  
                                                             <td><?= $studentModel->x_passing_month == \common\models\Block::STREAM_1BLOCK_1_CODE ? 'April' : 'October'; ?></td>  
                                                         </tr>
-                                                    <?php endif;?>
+                                                    <?php endif; ?>
                                                     <tr>
                                                         <td colspan="2" valign="middle" style="background: #efefef; line-height: 2.6;"><strong>The Subjects for which you have applied for Examination are. </strong><span><a id="edit-subject" class="button button--right-res-full button--small button--radius blue" name="button" href="<?= Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid]) ?>"><span class="fa fa-pencil mr-1"></span>Edit Subjects</a></span></td>   
                                                     </tr> 
@@ -78,12 +79,12 @@ $form = ActiveForm::begin([
                                                         <td colspan="2">
                                                             <?php if (!empty($examSubjects)): ?>
                                                                 <?php foreach ($examSubjects as $subject): ?>
-                                                                    <?= common\models\Subject::getName($subject).' (' .$subject . ')' . "<br>" ?>
+                                                                    <?= common\models\Subject::getName($subject) . ' (' . $subject . ')' . "<br>" ?>
                                                                 <?php endforeach; ?>
                                                             <?php endif; ?>
                                                         </td>   
                                                     </tr>
-                                                    <?php if(!empty($fee)): ?>
+                                                    <?php if (!empty($fee)): ?>
                                                         <tr>
                                                             <td><strong>Exam Fee Details</strong></td>  
                                                             <td>
@@ -94,7 +95,7 @@ $form = ActiveForm::begin([
                                                                                 Total Exam Fee
                                                                             </td>
                                                                             <td align="right">
-                                                                                <?= !empty($fee['examFees']) ? $fee['examFees'] : ''; ?>
+                                                                                <?= !empty($fee['examFees']) ? Student::currencySign($studentModel->admission_type) . $fee['examFees'] : ''; ?>
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
@@ -102,7 +103,7 @@ $form = ActiveForm::begin([
                                                                                 Online Processing Fee
                                                                             </td>
                                                                             <td align="right">
-                                                                                <?= !empty($fee['applicationFees']) ? (int)$fee['applicationFees'] : ''; ?>
+                                                                                <?= !empty($fee['applicationFees']) ? Student::currencySign($studentModel->admission_type) . (int) $fee['applicationFees'] : ''; ?>
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
@@ -110,57 +111,82 @@ $form = ActiveForm::begin([
                                                                                 Total Fees
                                                                             </td>
                                                                             <td align="right">
-                                                                                <?= !empty($fee['totalFees']) ? (int)$fee['totalFees'] : ''; ?>
+                                                                                <?= !empty($fee['totalFees']) ? Student::currencySign($studentModel->admission_type) . (int) $fee['totalFees'] : ''; ?>
                                                                             </td>
                                                                         </tr>
                                                                     </tbody>
-                                                                    
+
                                                                 </table>
                                                             </td>  
                                                         </tr>
-                                                    <?php endif;?>
+                                                    <?php endif; ?>
                                                 </tbody>
                                             </table>
                                         </div>
-                                        <div class="is__review-section">
-                                            <div class="is__review-section--title"><span class="text">Payment Gateways</span></div> 
-                                            <ul class="is__review-section__payment-mode">
-                                                <li class="is__form is__form__check-inc">
-                                                    <div class="radio pull-left">
-                                                        <label>
-                                                            <input name="paymentMethod" id="exampleRadios1" value="<?= \common\models\StudentFee::PAYMENT_MODE_UBI ?>" type="radio" checked>
-                                                            <span for="exampleRadios1">UBI</span>
-                                                        </label>
+                                        <?php if ($studentModel->admission_type == Student::ADMISSION_TYPE_FOREIGN): ?>
+                                            <div class="is__review-section">
+                                                <div class="is__review-section--title"><span class="text">Payment Gateways</span></div>
+                                                <div class="row mt-2">
+                                                    <div class="col-12">
+                                                        <div class="is__form__sub-head bg-warning">
+                                                            <div class="is__form__sub-head--title">
+                                                                Note: These are payment gateways, you can select from multiple banks and multiple mode of payments(Debit Card, Credit Card, Net Banking etc) after selecting one from these payment gateways.
+                                                            </div>
+                                                        </div>
                                                     </div>
-                                                </li>
-                                                <li class="is__form is__form__check-inc">
-                                                    <div class="radio pull-left">
-                                                        <label>
-                                                            <input name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFee::PAYMENT_MODE_IDBI ?>" type="radio">
-                                                            <span for="exampleRadios2">IDBI</span>
-                                                        </label>
-                                                    </div>
-                                                </li>
-                                                <li class="is__form is__form__check-inc">
-                                                    <div class="radio pull-left">
-                                                        <label>
-                                                            <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_HDFC ?>" type="radio">
-                                                            <span for="exampleRadios2">HDFC</span>
-                                                        </label>
-                                                    </div>
-                                                </li>
-                                                <li class="is__form is__form__check-inc">
-                                                    <div class="radio pull-left">
-                                                        <label>
-                                                            <input class="payu" name="paymentMethod" id="exampleRadios4" value="<?= \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET ?>" type="radio">
-                                                            <span for="exampleRadios4">CSC WALLET</span>
-                                                        </label>
-                                                    </div>
-                                                    <input class="payu" name="appModule" value="<?= \common\models\StudentFee::MODULE_EXAM_FEE; ?>" type="hidden">
-                                                </li>
-                                            </ul>
-                                            <p class="info-csc-wallet-exam hide">NOTE: Rs. 30 would be paid by citizen as facilitation charge to VLE.</p>
-                                        </div>
+                                                </div>
+                                                <ul class="is__review-section__payment-mode">
+                                                    <li class="is__form is__form__check-inc">
+                                                        <div class="radio pull-left">
+                                                            <label>
+                                                                <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_IHDFC ?>" type="radio" checked>
+                                                                <span for="exampleRadios2">HDFC</span>
+                                                            </label>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        <?php else: ?>
+                                            <div class="is__review-section">
+                                                <div class="is__review-section--title"><span class="text">Payment Gateways</span></div> 
+                                                <ul class="is__review-section__payment-mode">
+                                                    <li class="is__form is__form__check-inc">
+                                                        <div class="radio pull-left">
+                                                            <label>
+                                                                <input name="paymentMethod" id="exampleRadios1" value="<?= \common\models\StudentFee::PAYMENT_MODE_UBI ?>" type="radio" checked>
+                                                                <span for="exampleRadios1">UBI</span>
+                                                            </label>
+                                                        </div>
+                                                    </li>
+                                                    <li class="is__form is__form__check-inc">
+                                                        <div class="radio pull-left">
+                                                            <label>
+                                                                <input name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFee::PAYMENT_MODE_IDBI ?>" type="radio">
+                                                                <span for="exampleRadios2">IDBI</span>
+                                                            </label>
+                                                        </div>
+                                                    </li>
+                                                    <li class="is__form is__form__check-inc">
+                                                        <div class="radio pull-left">
+                                                            <label>
+                                                                <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_HDFC ?>" type="radio">
+                                                                <span for="exampleRadios2">HDFC</span>
+                                                            </label>
+                                                        </div>
+                                                    </li>
+                                                    <li class="is__form is__form__check-inc">
+                                                        <div class="radio pull-left">
+                                                            <label>
+                                                                <input class="payu" name="paymentMethod" id="exampleRadios4" value="<?= \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET ?>" type="radio">
+                                                                <span for="exampleRadios4">CSC WALLET</span>
+                                                            </label>
+                                                        </div>
+                                                        <input class="payu" name="appModule" value="<?= \common\models\StudentFee::MODULE_EXAM_FEE; ?>" type="hidden">
+                                                    </li>
+                                                </ul>
+                                                <p class="info-csc-wallet-exam hide">NOTE: Rs. 30 would be paid by citizen as facilitation charge to VLE.</p>
+                                            </div>
+                                        <?php endif; ?>
                                         <input type="hidden" id="guid" name="guid" value="<?= $studentModel->guid; ?>">
                                         <input type="hidden" id="guid" name="feeId" value="<?= $studentFeeModel['id']; ?>">
                                         <div class="row">
