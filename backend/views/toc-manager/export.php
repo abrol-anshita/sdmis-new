@@ -1,67 +1,102 @@
 <?php
-use common\models\User;
-use common\models\Role;
-    
-$searchParams = Yii::$app->request->queryParams;
-$form = yii\bootstrap\ActiveForm::begin([
-            'action' => (isset($url) && !empty($url)) ? yii\helpers\Url::toRoute([$url]) : '',
-            'method' => 'GET',
-            'options' => [
-                'autocomplete' => 'off',
-                'id' => 'StudentSearchForm',
-            ]
-        ]);
+$this->title = "Export Toc";
+
 ?>
-    <ul class="studentSummaryFilters">
-        <li data-index='1'>
-            <?=
-                    $form->field($model, 'academic_year_code', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(\common\models\AcademicYear::getAcademicYearDropdown([
-                                'disallowStatus' => true,
-                                'isAllowFilter' => 1]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
-                    )->label(FALSE);
-            ?>
-        </li> 
-        <li data-index='2'> 
-            <?=
-                    $form->field($model, 'stream_code', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(
-                            common\models\Stream::getStreamDropdown([
-                                'showBlock' => TRUE,
-                                'forceCache' => TRUE,
-                                'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
-                            ]), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
-                    )->label(FALSE);
-            ?>
-        </li>
-        <li data-index='3'>
-            <?=
-                    $form->field($model, 'course_code', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(
-                            common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
-                    )->label(FALSE);
-            ?>
-        </li>
-        <li data-index='4'>
-            <?=
-            $form->field($model, 'enrollment_no')->textInput([
-                'class' => 'c9n-ippt',
-                'placeholder' => 'Enrollment Number',
-                'autocomplete' => 'off'
-            ])->label(FALSE);
-            ?>
-        </li>
+<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
+<div class="page-main-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 col-xs-12">
+                <?= $this->render('/layouts/partials/flash-message.php') ?>
+                <section class="widget__wrapper">
+                    <?php
+                        $form = yii\bootstrap\ActiveForm::begin([
+                                    'method' => 'POST',
+                                    'options' => [
+                                        'autocomplete' => 'off',
+                                        'id' => 'StudentSearchForm',
+                                    ]
+                                ]);
+                    ?>
+                    
+                    <div class="row">
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <?=
+                                    $form->field($model, 'academic_year_code')
+                                    ->dropDownList(\common\models\AcademicYear::getAcademicYearDropdown([
+                                                'disallowStatus' => true,
+                                                'isAllowFilter' => 1]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                                    )->label();
+                            ?>
+                        </div>
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <?=
+                                    $form->field($model, 'block_code')
+                                    ->dropDownList(
+                                            common\models\Block::getBlockStreamDropdown([
+                                                'streamName' => TRUE,
+                                                'forceCache' => TRUE,
+                                                'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
+                                            ]), ['class' => 'chzn-select', 'prompt' => 'Select Block']
+                                    )->label();
+                            ?>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <?=
+                                    $form->field($model, 'course_code')
+                                    ->dropDownList(
+                                            common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
+                                    )->label();
+                            ?>
+                        </div>
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <?=
+                                    $form->field($model, 'stream_code')
+                                    ->dropDownList(
+                                            common\models\Stream::getStreamDropdown([
+                                                'forceCache' => TRUE,
+                                                'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
+                                            ]), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
+                                    )->label();
+                            ?>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <?=
+                                $form->field($model, 'enrollment_no')->textInput([
+                                    'class' => 'c9n-ippt',
+                                    'placeholder' => 'Enrollment Number',
+                                    'autocomplete' => 'off'
+                                ])->label();
+                            ?>
+                        </div>
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <?=
+                                    $form->field($model, 'toc_status')
+                                    ->dropDownList([common\models\StudentPreviousSubject::TOC_STATUS_APPROVED => 'Approved', common\models\StudentPreviousSubject::TOC_STATUS_REJECTED => 'Rejetced'], ['class' => 'chzn-select', 'prompt' => 'Select TOC Status']
+                                    )->label();
+                            ?>
+                        </div>
+                    </div>
+                    <div class="row">
+                    <div class="col-md-12 col-xs-12">
+                        <div class="form-group">
+                            <div class="grouping equal-button grouping__leftAligned">
+                                <?= \yii\helpers\Html::submitButton('Export', ['class' => 'button blue small', 'type' => 'submit']) ?>            
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <?php yii\bootstrap\ActiveForm::end(); ?>
+                    
+                </section>
+            </div>
+        </div>
+    </div>
+</div>
 
-        <li class="action-button">
-            <?= \yii\helpers\Html::submitButton('Export', ['class' => 'button blue small', 'type' => 'submit']) ?>
-        </li>
 
-    </ul>
-    
-<?php \yii\bootstrap\ActiveForm::end(); ?>
+ 

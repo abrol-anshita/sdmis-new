@@ -6,6 +6,7 @@ use Yii;
 use common\models\caching\ModelCache;
 use common\models\Permission;
 use backend\models\TocForm;
+use common\models\StudentSubject;
 /**
  * Description of TocaManager
  *
@@ -32,19 +33,44 @@ class TocManagerController extends AdminController
     
     public function actionExport()
     {
-        $model = new TocForm();
-        $requestParams = \Yii::$app->request->queryParams;
-        if(!empty($requestParams)){
-            $params = [
-                'academicYearCode' => $model->academic_year_code,
-                'stream' => $model->stream_code,
-                'course' => $mdoel->course,
-                'tocStatus' => $model->toc_status
-            ];
-            $data = $model->getExportData($params);
+        $model = new TocForm();        
+        if(Yii::$app->request->isPost){
+            $params = Yii::$app->request->post();
+            $records = $model->getExportData($params);
+            if(!empty($records)){
+                $toc_status = $params['TocForm']['toc_status'];
+                if($toc_status == StudentSubject::TOC_STATUS_APPROVED){
+                    $status = 'TOC approved';
+                }else{
+                    $status = 'TOC Rejected';
+                }
+                $subjects = \common\models\Subject::getSubjectDropdown();
+                $output = '';
+                $filename = "student_toc_".time().'.csv';
+                $headerFields = ['ENROL_N','NAME','FATHER NAME','MOTHER NAME','DATE OF BIRTH', 'SUBJECT', 'STATUS'];
+                for ($f = 0; $f < count($headerFields); $f++):
+                    $output .= '"' . $headerFields[$f] . '",';
+                endfor;
+                $output .="\r\n";
+                
+                foreach($records as $data){
+                    $output .= '"'.$data['enrollment_no'].'",';
+                    $output .= '"'.$data['name'].'",';
+                    $output .= '"'.$data['father_name'].'",';
+                    $output .= '"'.$data['mother_name'].'",';
+                    $output .= '"'.$data['date_of_birth'].'",';                    
+                    $output .= '"'.$subjects[$data['subject_code']].'",';
+                    $output .= '"'.$status.'",';
+                    $output .= "\r\n";
+                }
+                
+                header('Content0-type: text/csv');
+                header('Content-Disposition: attachment; filename='.$filename);
+                echo $output;
+                Yii::$app->end();
+            }
         }
-        print_r($data);
-        die;
+        
         return $this->render('export',[
             'model' => $model
         ]);

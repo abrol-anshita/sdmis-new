@@ -22,10 +22,14 @@ class TocForm extends Model
     public $status;
     public $comment;
     public $academic_year_code;
+    public $block_code;
     public $stream_code;
     public $course_code;
     public $toc_status;
     public $is_toc = 1;
+    
+    const TOC_APPROVED = 1;
+    const TOC_REJECTED = 2;
     
     public function rules()
     {
@@ -33,6 +37,7 @@ class TocForm extends Model
             [['file'], 'file', 'extensions' => ['csv', 'CSV']],
             [['enrollment_no', 'comment'], 'string'],
             [['subject_code', 'status', 'academic_year_code', 'stream_code', 'course_code', 'toc_status', 'is_toc'], 'integer'],
+            [['toc_status'], 'required'],
         ];
     }
     
@@ -120,16 +125,41 @@ class TocForm extends Model
          return $info;   
     }
     
-    public function getExportData($params){
+    
+    
+    public function getExportData($params)
+    {
+        $this->load($params);
+        if($this->toc_status == TocForm::TOC_APPROVED){
+            $jointype = 'innerJoin';
+            $joinTable = 'student_subject';
+        }elseif($this->toc_status == TocForm::TOC_REJECTED){
+            $jointype = 'innerJoin';
+            $joinTable = 'student_previous_subject';
+        }
         $query = Student::find()
-                ->select(['id'])
-                ->where('is_toc = :isToc',[':isToc' => $this->is_toc]);
+                ->select(['student.enrollment_no','student.name', 'student.father_name', 'student.mother_name','student.date_of_birth' , $joinTable.'.subject_code'])
+                ->where('student.is_toc = :isToc',[':isToc' => $this->is_toc]);
         
-        if(isset($params['academicYearCode'])){
-            $query->andWhere('student.academic_year_code = :academicYearCode', ['academicYearCode' => $params['academic_year_code']]);
+        if(!empty($this->academic_year_code)){
+            $query->andWhere('student.academic_year_code = :academicYearCode', [':academicYearCode' => $this->academic_year_code]);
+        }
+        if(!empty($this->block_code)) {
+            $query->andWhere('student.block_code = :blockCode', [':blockCode' => $this->block_code]);
+        }
+        if(!empty($this->enrollment_no)){
+            $query->andWhere('student.enrollment_no = :enrollmentNummber', [':enrollmentNummber' => $this->enrollment_no]);
+        }
+        if(!empty($this->stream_code)) {
+            $query->andWhere('student.stream_code = :streamCode', [':streamCode' => $this->stream_code]);
+        }
+        if(!empty($this->course_code)){
+            $query->andWhere('student.course_ocde = :courseCode', [':courseCode' => $this->course_code]);
         }
         
-        
+        $query->andwhere($joinTable.'.transfer_of_credit_status = :tocStatus', [':tocStatus' => $this->toc_status]);
+        $query->{$jointype}($joinTable, $joinTable.'.student_id = student.id');
+       
         
         $model = $query->asArray()->all();
        
