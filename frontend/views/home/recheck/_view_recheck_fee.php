@@ -12,6 +12,7 @@ if(!empty($type) && $type == Student::PE_RECHECK_REGISRTATION){
 }else{
     $editUrl = Url::toRoute(['/home/pay-recheck-fee', 'guid' => $studentModel->guid]);
 }
+$admissionType = $studentModel->admission_type;
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -97,40 +98,56 @@ $form = ActiveForm::begin([
                                                     <?php endif; ?> 
                                                     <tr>
                                                         <td><strong>Total Fees</strong></td>  
-                                                        <td><?= $studentFeeModel['total_fee']; ?></td>  
+                                                        <td><?= Student::currencySign($admissionType) . $studentFeeModel['total_fee']; ?></td>  
                                                     </tr>
                                                 </tbody>
                                             </table>
                                         </div>
-                                        <div class="is__review-section">
-                                            <div class="is__review-section--title"><span class="text">Payment Gateways</span></div> 
-                                            <ul class="is__review-section__payment-mode">
-                                                <li class="is__form is__form__check-inc">
-                                                    <div class="radio pull-left">
-                                                        <label>
-                                                            <input name="paymentMethod" id="exampleRadios1" value="<?= \common\models\StudentFee::PAYMENT_MODE_UBI ?>" type="radio" checked>
-                                                            <span for="exampleRadios1">UBI</span>
-                                                        </label>
-                                                    </div>
-                                                </li>
-                                                <li class="is__form is__form__check-inc">
-                                                    <div class="radio pull-left">
-                                                        <label>
-                                                            <input name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFee::PAYMENT_MODE_IDBI ?>" type="radio">
-                                                            <span for="exampleRadios2">IDBI</span>
-                                                        </label>
-                                                    </div>
-                                                </li>
-                                                <li class="is__form is__form__check-inc">
-                                                    <div class="radio pull-left">
-                                                        <label>
-                                                            <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_HDFC ?>" type="radio">
-                                                            <span for="exampleRadios2">HDFC</span>
-                                                        </label>
-                                                    </div>
-                                                </li>
-                                            </ul>
-                                        </div>
+                                        <?php if ($admissionType == Student::ADMISSION_TYPE_FOREIGN): ?>
+                                            <div class="is__review-section">
+                                                <div class="is__review-section--title"><span class="text">Payment Gateways</span></div>
+                                                <ul class="is__review-section__payment-mode">
+                                                    <li class="is__form is__form__check-inc">
+                                                        <div class="radio pull-left">
+                                                            <label>
+                                                                <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_IHDFC ?>" type="radio" checked>
+                                                                <span for="exampleRadios2">HDFC</span>
+                                                            </label>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        <?php else: ?>
+                                            <div class="is__review-section">
+                                                <div class="is__review-section--title"><span class="text">Payment Gateways</span></div> 
+                                                <ul class="is__review-section__payment-mode">
+                                                    <li class="is__form is__form__check-inc">
+                                                        <div class="radio pull-left">
+                                                            <label>
+                                                                <input name="paymentMethod" id="exampleRadios1" value="<?= \common\models\StudentFee::PAYMENT_MODE_UBI ?>" type="radio" checked>
+                                                                <span for="exampleRadios1">UBI</span>
+                                                            </label>
+                                                        </div>
+                                                    </li>
+                                                    <li class="is__form is__form__check-inc">
+                                                        <div class="radio pull-left">
+                                                            <label>
+                                                                <input name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFee::PAYMENT_MODE_IDBI ?>" type="radio">
+                                                                <span for="exampleRadios2">IDBI</span>
+                                                            </label>
+                                                        </div>
+                                                    </li>
+                                                    <li class="is__form is__form__check-inc">
+                                                        <div class="radio pull-left">
+                                                            <label>
+                                                                <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_HDFC ?>" type="radio">
+                                                                <span for="exampleRadios2">HDFC</span>
+                                                            </label>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        <?php endif; ?>
                                         <input type="hidden" id="guid" name="guid" value="<?= $studentModel->guid; ?>">
                                         <?php if(!empty($feeId)): ?>
                                             <input type="hidden" id="feeId" name="feeId" value="<?= $feeId; ?>">

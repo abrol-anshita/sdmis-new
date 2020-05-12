@@ -1278,25 +1278,35 @@ class StudentFee extends BaseStudentFee
         $totalRevaluationSubject = !empty($revaluationSubjects) ? count($revaluationSubjects) : 0;
         $studentFeeDetail = [];
         $total_fee = 0;
+        $recheckFee = FeeDetail::PUBLIC_EXAM_RECHECK_FEE_PER_SUBJECT;
+        $revalFee = FeeDetail::PUBLIC_EXAM_REVAL_FEE_PER_SUBJECT;
+        $onlineFee = FeeDetail::ONLINE_PROCESSING_FEE;
+        $admissionType = $studentModel->admission_type;
+        if($admissionType == Student::ADMISSION_TYPE_FOREIGN){
+            $recheckFee = FeeDetail::PUBLIC_EXAM_RECHECK_FEE_FOREIGN;
+            $revalFee = FeeDetail::PUBLIC_EXAM_REVAL_FEE_FOREIGN;
+            $onlineFee = FeeDetail::ONLINE_PROCESSING_FEE_FOREIGN;
+        }
+        
         if ($totalRecheckSubject > 0) {
-            $totalRecheckSubjectfee = $totalRecheckSubject * FeeDetail::PUBLIC_EXAM_RECHECK_FEE_PER_SUBJECT;
+            $totalRecheckSubjectfee = $totalRecheckSubject * $recheckFee;
             $studentFeeDetail[StudentRecheckSubject::TYPE_RECHECK]['unit'] = $totalRecheckSubject;
-            $studentFeeDetail[StudentRecheckSubject::TYPE_RECHECK]['unit_fee'] = FeeDetail::PUBLIC_EXAM_RECHECK_FEE_PER_SUBJECT;
+            $studentFeeDetail[StudentRecheckSubject::TYPE_RECHECK]['unit_fee'] = $recheckFee;
             $studentFeeDetail[StudentRecheckSubject::TYPE_RECHECK]['total_unit_fee'] = $totalRecheckSubjectfee;
             $total_fee += $totalRecheckSubjectfee;
         }
 
         if ($totalRevaluationSubject > 0) {
-            $totalRevaluationSubjectfee = $totalRevaluationSubject * FeeDetail::PUBLIC_EXAM_REVAL_FEE_PER_SUBJECT;
+            $totalRevaluationSubjectfee = $totalRevaluationSubject * $revalFee;
             $studentFeeDetail[StudentRecheckSubject::TYPE_REVALUATE]['unit'] = $totalRevaluationSubject;
-            $studentFeeDetail[StudentRecheckSubject::TYPE_REVALUATE]['unit_fee'] = FeeDetail::PUBLIC_EXAM_REVAL_FEE_PER_SUBJECT;
+            $studentFeeDetail[StudentRecheckSubject::TYPE_REVALUATE]['unit_fee'] = $revalFee;
             $studentFeeDetail[StudentRecheckSubject::TYPE_REVALUATE]['total_unit_fee'] = $totalRevaluationSubjectfee;
             $total_fee += $totalRevaluationSubjectfee;
         }
         if (!empty($total_fee)) {
             $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['unit'] = 1;
-            $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['unit_fee'] = 50;
-            $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['total_unit_fee'] = 50;
+            $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['unit_fee'] = $onlineFee;
+            $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['total_unit_fee'] = $onlineFee;
             $total_fee += $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['unit_fee'];
         }
         
@@ -1323,6 +1333,7 @@ class StudentFee extends BaseStudentFee
         $model->account_head = $accountHead;
         $model->account_sub_head = $accountSubHead;
         $model->other_details = \yii\helpers\Json::encode(['submittedSubjects' => $params['submittedSubjects'], 'examYear' => $params['examYear'], 'publicExam' => true]);
+        $model->admission_type = $admissionType;
         if ($model->save()) {
             $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
