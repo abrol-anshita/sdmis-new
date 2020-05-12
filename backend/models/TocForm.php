@@ -8,6 +8,7 @@ use yii\data\ActiveDataProvider;
 use common\models\caching\ModelCache;
 use common\models\StudentPreviousSubject;
 use common\models\Student;
+use common\models\ExamOnDemand;
 
 /**
  * Description of TocForm
@@ -164,6 +165,53 @@ class TocForm extends Model
         $model = $query->asArray()->all();
        
        return $model;
+    }
+    
+    public function getExportRawData($academicYearCode, $blockCode, $fromDate, $toDate, $regionalCode)
+    {
+        $selectCols = ['student.name', 'student.enrollment_no', 'student.reference_no', 'previous_board',
+                    'student.previous_roll_number','previous_year_of_passing', "board.name AS boardName", 
+                    'board.code AS boardCode', 'regional.name AS regionalName', 'regional.code AS regionalCode',
+                    'student_previous_subject.subject_code', 'student_previous_subject.subject_name', 'student_previous_subject.transfer_of_credit_thory_mark', 
+                    'student_previous_subject.transfer_of_credit_practical_mark'];
+        $query = Student::find()
+                ->select($selectCols)
+                ->innerJoin('regional', 'regional.code = student.regional_code')
+                ->innerJoin('student_previous_subject', 'student_previous_subject.student_id = student.id')
+                ->leftJoin('board', 'board.code = student.previous_board')
+                ->where('student.application_status in (1,5)')
+                ->andWhere('student.pay_status = 1')
+                ->andWhere('student.is_active = 1')
+                ->andWhere('student.is_deleted = 0 ')
+                ->andWhere('student_previous_subject.is_transfer_of_credit = 1')
+                ->andWhere('is_nepia = 0')
+                ->andWhere('block_code = :blockCode',[':blockCode' => $blockCode])
+                ->andWhere('academic_year_code = :AcademicYearCode', [':AcademicYearCode' => $academicYearCode]);
+        
+        if(!empty($regionalCode) && $regionalCode != 'NULL'){
+            $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $regionalCode]);
+        }
+        if(($blockCode > 3) && $toDate != 'NULL'){
+            $subQuery = ExamOnDemand::find()->select(['student_id', 'min(confirm_date) as confirm_date'])
+                    ->where('confirm_date <= :toDate', [':toDate' => $toDate])->groupBy(['student_id']);
+            $query->innerJoin(['temp' => $subQuery], 'temp.student_id = student.id');
+        }
+        if(($blockCode > 3) && $fromDate != 'NULL'){
+            array_push($selectCols, 'temp.confirm_date');
+            $query->select($selectCols);
+            $query->andWhere('temp.confirm_date >= :fromDate', [':fromDate' => $fromDate]);
+        }
+        if(($blockCode = 1 OR $blockCode = 2 OR $blockCode = 3) && !empty($fromDate) && $fromDate != 'NULL' ){
+            $query->andWhere('student.created_on >= UNIX_TIMESTAMP(:fromDate)', [':fromDate' => $fromDate]);
+        }
+        if(($blockCode = 1 OR $blockCode = 2 OR $blockCode = 3) && !empty($toDate) && $toDate  != 'NULL'){
+            $query->andWhere('student.created_on >= UNIX_TIMESTAMP(:toDate)', [':toDate' => $toDate]);
+        }
+        
+        $command = $query->createCommand();
+        $data = $command->queryAll();
+        
+        return $data;
     }
     
 }
