@@ -19,6 +19,7 @@ class TocForm extends Model
 {
     public $file;
     public $enrollment_no;
+    public $regional_code;
     public $subject_code;
     public $status;
     public $comment;
@@ -37,8 +38,8 @@ class TocForm extends Model
         return[
             [['file'], 'file', 'extensions' => ['csv', 'CSV']],
             [['enrollment_no', 'comment'], 'string'],
-            [['subject_code', 'status', 'academic_year_code', 'stream_code', 'course_code', 'toc_status', 'is_toc'], 'integer'],
-            [['toc_status'], 'required'],
+            [['subject_code', 'status', 'academic_year_code', 'stream_code', 'course_code', 'toc_status', 'is_toc', 'regional_code'], 'integer'],
+            [['toc_status', 'regional_code'], 'required'],
         ];
     }
     
@@ -64,7 +65,7 @@ class TocForm extends Model
                                 $this->subject_code = $tocEntry[1];
                                 $this->status = $tocEntry[2];
                                 $this->comment = $tocEntry[3];
-
+                                
                                 $studentModel = \common\models\Student::findByEnrollment($this->enrollment_no);
                                 if(empty($studentModel)){
                                     $failedData++;
@@ -140,7 +141,8 @@ class TocForm extends Model
         }
         $query = Student::find()
                 ->select(['student.enrollment_no','student.name', 'student.father_name', 'student.mother_name','student.date_of_birth' , $joinTable.'.subject_code'])
-                ->where('student.is_toc = :isToc',[':isToc' => $this->is_toc]);
+                ->where('student.is_toc = :isToc',[':isToc' => $this->is_toc])
+                ->andWhere('student.regional_code = :regionalCode',[':regionalCode' => $this->regional_code]);
         
         if(!empty($this->academic_year_code)){
             $query->andWhere('student.academic_year_code = :academicYearCode', [':academicYearCode' => $this->academic_year_code]);
@@ -160,11 +162,8 @@ class TocForm extends Model
         
         $query->andwhere($joinTable.'.transfer_of_credit_status = :tocStatus', [':tocStatus' => $this->toc_status]);
         $query->{$jointype}($joinTable, $joinTable.'.student_id = student.id');
-       
-        
-        $model = $query->asArray()->all();
-       
-       return $model;
+
+        return $query->asArray()->all();
     }
     
     public function getExportRawData($academicYearCode, $blockCode, $fromDate, $toDate, $regionalCode)

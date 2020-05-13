@@ -14,6 +14,24 @@ use common\models\StudentSubject;
  */
 class TocManagerController extends AdminController
 {
+    public $regionalCode;
+    
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasVerifierRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
+        if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole()) {
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+            $this->regionalCode = $userConnectionModel['regional_code'];
+        }
+        
+        return parent::beforeAction($action);
+    }
     public function actionImport()
     {
         $model = new TocForm;
@@ -31,9 +49,28 @@ class TocManagerController extends AdminController
         ]);
     }
     
+    public function actionDownloadTemplate()
+    {
+        $output = '';
+        $filename = "student_toc_template_".time().'.csv';
+        $headerFields = ['ENROLLMENT NO','SUBJECT CODE','STATUS(1- Approved, 2- Rejected)','COMMENT'];
+        for ($f = 0; $f < count($headerFields); $f++):
+            $output .= '"' . $headerFields[$f] . '",';
+        endfor;
+        $output .="\r\n";
+        header('Content0-type: text/csv');
+        header('Content-Disposition: attachment; filename='.$filename);
+        print $output;
+        Yii::$app->end();
+    }
+
+
     public function actionExport()
     {
-        $model = new TocForm();        
+        $model = new TocForm();
+        if(!empty($this->regionalCode)){
+            $model->regional_code = $this->regionalCode;
+        }
         if(Yii::$app->request->isPost){
             $params = Yii::$app->request->post();
             $records = $model->getExportData($params);
@@ -66,7 +103,7 @@ class TocManagerController extends AdminController
                 
                 header('Content0-type: text/csv');
                 header('Content-Disposition: attachment; filename='.$filename);
-                echo $output;
+                print $output;
                 Yii::$app->end();
             }
         }

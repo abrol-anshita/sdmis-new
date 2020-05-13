@@ -36,7 +36,6 @@ $this->registerJs('ExaminerController.upload()');
                                                 ?>
                                             </div>
                                         </div>
-
                                     </div>
                                 </div>
                                 <div class="row has-margin-top-20">
@@ -44,6 +43,7 @@ $this->registerJs('ExaminerController.upload()');
                                         <div class="form-group">
                                             <div class="grouping equal-button grouping__leftAligned">
                                                 <?= yii\bootstrap\Html::submitButton("Upload", ['class' => 'button blue small', 'name' => 'button']) ?>
+                                                <?= yii\bootstrap\Html::a("Download Template", ['toc-manager/download-template'], ['class' => 'button blue small', 'name' => 'button']) ?>
                                             </div>
                                         </div>
                                     </div>
