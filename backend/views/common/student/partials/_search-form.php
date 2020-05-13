@@ -448,7 +448,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                                 [
                                     Student::MARSHEET_RECEIVED_YES => 'Received', 
                                     Student::MARSHEET_RECEIVED_NO => 'Not Received'
-                                ], ['class' => 'chzn-select', 'prompt' => 'Marksheet Status']
+                                ], ['class' => 'chzn-select', 'prompt' => 'Failed Marksheet Status']
                         )->label(FALSE);
                 ?>
             </li>
