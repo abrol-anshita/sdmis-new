@@ -399,6 +399,28 @@ class AdminSidebarWidget extends Widget
                    
                 ]
             ];
+            $this->menu['toc-manager'] = [
+                'icon' => 'fa fa-list',
+                'url' => 'javascript:void()',
+                'name' => 'TOC Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/toc-manager/import']),
+                        'name' => 'Import',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/toc-manager/export-raw']),
+                        'name' => 'Export',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/toc-manager/export']),
+                        'name' => 'Export (Result Cell)',
+                    ],
+                ]
+            ];
         }
         if (Yii::$app->user->hasModulePermission(Permission::USER)) {
             $this->menu['user'] = [
@@ -983,6 +1005,28 @@ class AdminSidebarWidget extends Widget
                     ],
                 ]
             ],
+            'toc-manager' => [
+                'icon' => 'fa fa-list',
+                'url' => 'javascript:void()',
+                'name' => 'TOC Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/toc-manager/import']),
+                        'name' => 'Import',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/toc-manager/export-raw']),
+                        'name' => 'Export',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/toc-manager/export']),
+                        'name' => 'Export (Result Cell)',
+                    ],
+                ]
+            ],
             'master' => [
                 'icon' => 'fa fa-server',
                 'url' => 'javascript:void()',
@@ -1251,6 +1295,28 @@ class AdminSidebarWidget extends Widget
 //                        'name' => 'TMA Marking',
 //                    ],
                    
+                ]
+            ],
+            'toc-manager' => [
+                'icon' => 'fa fa-list',
+                'url' => 'javascript:void()',
+                'name' => 'TOC Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/toc-manager/import']),
+                        'name' => 'Import',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/toc-manager/export-raw']),
+                        'name' => 'Export',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/toc-manager/export']),
+                        'name' => 'Export (Result Cell)',
+                    ],
                 ]
             ],
             'public-exam-attendance' => [

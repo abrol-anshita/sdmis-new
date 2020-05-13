@@ -76,6 +76,7 @@ use Yii;
  * @property int $persuing_pilot_licence
  * @property string $application_for
  * @property int $is_toc
+ * @property int $marksheet_received
  * @property int $previous_qualification_status
  * @property int $previous_board
  * @property string $previous_year_of_passing
@@ -140,11 +141,13 @@ use Yii;
  * @property int $is_special_category
  * @property int $parent_child_id
  * @property string $alternate_email
- * @property string $alternate_mobile
+ * @property int $alternate_mobile
  *
  * @property ExamOnDemand[] $examOnDemands
  * @property Notification[] $notifications
  * @property Notification[] $notifications0
+ * @property OndemandAwardMedia[] $ondemandAwardMedia
+ * @property OndemandAwardMedia[] $ondemandAwardMedia0
  * @property PcpBatchStudent[] $pcpBatchStudents
  * @property PcpBatch[] $pcpBatches
  * @property ListType $residencePlace
@@ -203,10 +206,12 @@ use Yii;
  * @property StudentExamOndemand[] $studentExamOndemands
  * @property StudentExamSubject[] $studentExamSubjects
  * @property Subject[] $subjectCodes
+ * @property StudentExamSubjectArchieve[] $studentExamSubjectArchieves
  * @property StudentFee[] $studentFees
  * @property StudentPreviousSubject[] $studentPreviousSubjects
  * @property Subject[] $subjectCodes0
  * @property StudentRecheckSubject[] $studentRecheckSubjects
+ * @property StudentResult[] $studentResults
  * @property StudentStudyCenter[] $studentStudyCenters
  * @property StudentSubject[] $studentSubjects
  * @property Subject[] $subjectCodes1
@@ -230,7 +235,7 @@ class Student extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['admission_type', 'academic_year_code', 'stream_code', 'block_code', 'course_code', 'trade_id', 'regional_code', 'study_center_id', 'existing_learner', 'country_code', 'state_code', 'district_code', 'medium_code', 'cros_country_code', 'cros_state_code', 'cros_district_code', 'cros_pincode', 'same_as_permanent_address', 'social_class_id', 'is_exserviceman', 'disability_id', 'disadvantage_group_id', 'orphan_id', 'mother_tongue_id', 'nationality_id', 'religion_id', 'previous_qualification_id', 'part_admission', 'father_educational_qualification_id', 'mother_educational_qualification_id', 'residence_place_id', 'geographical_area_id', 'employment_id', 'extra_curricular_id', 'annual_family_income_id', 'economically_backward_class_id', 'persuing_pilot_licence', 'is_toc', 'previous_qualification_status', 'previous_board', 'x_passing_year', 'x_passing_month', 'x_board', 'is_enrolled_in_science', 'is_email_verified', 'is_mobile_verified', 'exam_center', 'exam_center_country', 'exam_center_state', 'exam_center_district', 'study_center_country', 'study_center_state', 'study_center_district', 'is_books_sent', 'form_step', 'transaction_id', 'application_status', 'pay_status', 'is_nepia', 'command_id', 'is_army_ward', 'is_active', 'is_deleted', 'is_ftl', 'is_processed', 'beanstalk_job_id', 'is_result', 'verified_by', 'rejected_by', 'approved_by', 'verified_on', 'rejected_on', 'approved_on', 'modified_by', 'created_by', 'modified_on', 'created_on', 'test_district', 'district', 'is_self_certificate', 'is_jail', 'is_exam_fee', 'is_toc_fee_due', 'is_special_category', 'parent_child_id', 'alternate_mobile'], 'integer'],
+            [['admission_type', 'academic_year_code', 'stream_code', 'block_code', 'course_code', 'trade_id', 'regional_code', 'study_center_id', 'existing_learner', 'country_code', 'state_code', 'district_code', 'medium_code', 'cros_country_code', 'cros_state_code', 'cros_district_code', 'cros_pincode', 'same_as_permanent_address', 'social_class_id', 'is_exserviceman', 'disability_id', 'disadvantage_group_id', 'orphan_id', 'mother_tongue_id', 'nationality_id', 'religion_id', 'previous_qualification_id', 'part_admission', 'father_educational_qualification_id', 'mother_educational_qualification_id', 'residence_place_id', 'geographical_area_id', 'employment_id', 'extra_curricular_id', 'annual_family_income_id', 'economically_backward_class_id', 'persuing_pilot_licence', 'is_toc', 'marksheet_received', 'previous_qualification_status', 'previous_board', 'x_passing_year', 'x_passing_month', 'x_board', 'is_enrolled_in_science', 'is_email_verified', 'is_mobile_verified', 'exam_center', 'exam_center_country', 'exam_center_state', 'exam_center_district', 'study_center_country', 'study_center_state', 'study_center_district', 'is_books_sent', 'form_step', 'transaction_id', 'application_status', 'pay_status', 'is_nepia', 'command_id', 'is_army_ward', 'is_active', 'is_deleted', 'is_ftl', 'is_processed', 'beanstalk_job_id', 'is_result', 'verified_by', 'rejected_by', 'approved_by', 'verified_on', 'rejected_on', 'approved_on', 'modified_by', 'created_by', 'modified_on', 'created_on', 'test_district', 'district', 'is_self_certificate', 'is_jail', 'is_exam_fee', 'is_toc_fee_due', 'is_special_category', 'parent_child_id', 'alternate_mobile'], 'integer'],
             [['stream_code', 'course_code', 'name', 'father_name', 'mother_name', 'date_of_birth', 'gender', 'mobile_no', 'master_name'], 'required'],
             [['date_of_birth', 'publisher_download_date', 'registration_date'], 'safe'],
             [['gender', 'publishers_comments'], 'string'],
@@ -303,140 +308,141 @@ class Student extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => Yii::t('app', 'ID'),
-            'guid' => Yii::t('app', 'Guid'),
-            'admission_type' => Yii::t('app', 'Admission Type'),
-            'reference_no' => Yii::t('app', 'Reference No'),
-            'academic_year_code' => Yii::t('app', 'Academic Year Code'),
-            'stream_code' => Yii::t('app', 'Stream Code'),
-            'block_code' => Yii::t('app', 'Block Code'),
-            'course_code' => Yii::t('app', 'Course Code'),
-            'trade_id' => Yii::t('app', 'Trade ID'),
-            'regional_code' => Yii::t('app', 'Regional Code'),
-            'study_center_id' => Yii::t('app', 'Study Center ID'),
-            'identity_type' => Yii::t('app', 'Identity Type'),
-            'identity_no' => Yii::t('app', 'Identity No'),
-            'existing_learner' => Yii::t('app', 'Existing Learner'),
-            'auth_key' => Yii::t('app', 'Auth Key'),
-            'api_auth_token' => Yii::t('app', 'Api Auth Token'),
-            'password_hash' => Yii::t('app', 'Password Hash'),
-            'password_reset_token' => Yii::t('app', 'Password Reset Token'),
-            'enrollment_no' => Yii::t('app', 'Enrollment No'),
-            'name' => Yii::t('app', 'Name'),
-            'father_name' => Yii::t('app', 'Father Name'),
-            'mother_name' => Yii::t('app', 'Mother Name'),
-            'date_of_birth' => Yii::t('app', 'Date Of Birth'),
-            'gender' => Yii::t('app', 'Gender'),
-            'aadhaar_number' => Yii::t('app', 'Aadhaar Number'),
-            'email' => Yii::t('app', 'Email'),
-            'mobile_no' => Yii::t('app', 'Mobile No'),
-            'house_number' => Yii::t('app', 'House Number'),
-            'street' => Yii::t('app', 'Street'),
-            'village' => Yii::t('app', 'Village'),
-            'country_code' => Yii::t('app', 'Country Code'),
-            'state_code' => Yii::t('app', 'State Code'),
-            'district_code' => Yii::t('app', 'District Code'),
-            'medium_code' => Yii::t('app', 'Medium Code'),
-            'std_code' => Yii::t('app', 'Std Code'),
-            'telephone' => Yii::t('app', 'Telephone'),
-            'pincode' => Yii::t('app', 'Pincode'),
-            'cros_house_number' => Yii::t('app', 'Cros House Number'),
-            'cros_street' => Yii::t('app', 'Cros Street'),
-            'cros_village' => Yii::t('app', 'Cros Village'),
-            'cros_country_code' => Yii::t('app', 'Cros Country Code'),
-            'cros_state_code' => Yii::t('app', 'Cros State Code'),
-            'cros_district_code' => Yii::t('app', 'Cros District Code'),
-            'cros_std_code' => Yii::t('app', 'Cros Std Code'),
-            'cros_telephone' => Yii::t('app', 'Cros Telephone'),
-            'cros_pincode' => Yii::t('app', 'Cros Pincode'),
-            'same_as_permanent_address' => Yii::t('app', 'Same As Permanent Address'),
-            'social_class_id' => Yii::t('app', 'Social Class ID'),
-            'is_exserviceman' => Yii::t('app', 'Is Exserviceman'),
-            'disability_id' => Yii::t('app', 'Disability ID'),
-            'disadvantage_group_id' => Yii::t('app', 'Disadvantage Group ID'),
-            'orphan_id' => Yii::t('app', 'Orphan ID'),
-            'guardian_name' => Yii::t('app', 'Guardian Name'),
-            'mother_tongue_id' => Yii::t('app', 'Mother Tongue ID'),
-            'nationality_id' => Yii::t('app', 'Nationality ID'),
-            'religion_id' => Yii::t('app', 'Religion ID'),
-            'previous_qualification_id' => Yii::t('app', 'Previous Qualification ID'),
-            'part_admission' => Yii::t('app', 'Part Admission'),
-            'father_educational_qualification_id' => Yii::t('app', 'Father Educational Qualification ID'),
-            'mother_educational_qualification_id' => Yii::t('app', 'Mother Educational Qualification ID'),
-            'residence_place_id' => Yii::t('app', 'Residence Place ID'),
-            'geographical_area_id' => Yii::t('app', 'Geographical Area ID'),
-            'employment_id' => Yii::t('app', 'Employment ID'),
-            'extra_curricular_id' => Yii::t('app', 'Extra Curricular ID'),
-            'annual_family_income_id' => Yii::t('app', 'Annual Family Income ID'),
-            'economically_backward_class_id' => Yii::t('app', 'Economically Backward Class ID'),
-            'persuing_pilot_licence' => Yii::t('app', 'Persuing Pilot Licence'),
-            'application_for' => Yii::t('app', 'Application For'),
-            'is_toc' => Yii::t('app', 'Is Toc'),
-            'previous_qualification_status' => Yii::t('app', 'Previous Qualification Status'),
-            'previous_board' => Yii::t('app', 'Previous Board'),
-            'previous_year_of_passing' => Yii::t('app', 'Previous Year Of Passing'),
-            'previous_roll_number' => Yii::t('app', 'Previous Roll Number'),
-            'x_passing_year' => Yii::t('app', 'X Passing Year'),
-            'x_passing_month' => Yii::t('app', 'X Passing Month'),
-            'x_roll_number' => Yii::t('app', 'X Roll Number'),
-            'x_board' => Yii::t('app', 'X Board'),
-            'is_enrolled_in_science' => Yii::t('app', 'Is Enrolled In Science'),
-            'is_email_verified' => Yii::t('app', 'Is Email Verified'),
-            'is_mobile_verified' => Yii::t('app', 'Is Mobile Verified'),
-            'exam_center' => Yii::t('app', 'Exam Center'),
-            'exam_center_country' => Yii::t('app', 'Exam Center Country'),
-            'exam_center_state' => Yii::t('app', 'Exam Center State'),
-            'exam_center_district' => Yii::t('app', 'Exam Center District'),
-            'study_center_country' => Yii::t('app', 'Study Center Country'),
-            'study_center_state' => Yii::t('app', 'Study Center State'),
-            'study_center_district' => Yii::t('app', 'Study Center District'),
-            'is_books_sent' => Yii::t('app', 'Is Books Sent'),
-            'publisher_download_date' => Yii::t('app', 'Publisher Download Date'),
-            'publishers_comments' => Yii::t('app', 'Publishers Comments'),
-            'dispatch_date' => Yii::t('app', 'Dispatch Date'),
-            'book_status' => Yii::t('app', 'Book Status'),
-            'post_office' => Yii::t('app', 'Post Office'),
-            'tracking_no' => Yii::t('app', 'Tracking No'),
-            'form_step' => Yii::t('app', 'Form Step'),
-            'transaction_id' => Yii::t('app', 'Transaction ID'),
-            'application_status' => Yii::t('app', 'Application Status'),
-            'pay_status' => Yii::t('app', 'Pay Status'),
-            'registration_date' => Yii::t('app', 'Registration Date'),
-            'is_nepia' => Yii::t('app', 'Is Nepia'),
-            'command_id' => Yii::t('app', 'Command ID'),
-            'is_army_ward' => Yii::t('app', 'Is Army Ward'),
-            'is_active' => Yii::t('app', 'Is Active'),
-            'is_deleted' => Yii::t('app', 'Is Deleted'),
-            'is_ftl' => Yii::t('app', 'Is Ftl'),
-            'is_processed' => Yii::t('app', 'Is Processed'),
-            'beanstalk_job_id' => Yii::t('app', 'Beanstalk Job ID'),
-            'otp_token' => Yii::t('app', 'Otp Token'),
-            'is_result' => Yii::t('app', 'Is Result'),
-            'verified_by' => Yii::t('app', 'Verified By'),
-            'rejected_by' => Yii::t('app', 'Rejected By'),
-            'approved_by' => Yii::t('app', 'Approved By'),
-            'verified_on' => Yii::t('app', 'Verified On'),
-            'rejected_on' => Yii::t('app', 'Rejected On'),
-            'approved_on' => Yii::t('app', 'Approved On'),
-            'modified_by' => Yii::t('app', 'Modified By'),
-            'created_by' => Yii::t('app', 'Created By'),
-            'modified_on' => Yii::t('app', 'Modified On'),
-            'created_on' => Yii::t('app', 'Created On'),
-            'other_docname' => Yii::t('app', 'Other Docname'),
-            'device_type' => Yii::t('app', 'Device Type'),
-            'ip_address' => Yii::t('app', 'Ip Address'),
-            'test_district' => Yii::t('app', 'Test District'),
-            'test_enrollment_no' => Yii::t('app', 'Test Enrollment No'),
-            'district' => Yii::t('app', 'District'),
-            'master_name' => Yii::t('app', 'Master Name'),
-            'is_self_certificate' => Yii::t('app', 'Is Self Certificate'),
-            'is_jail' => Yii::t('app', 'Is Jail'),
-            'is_exam_fee' => Yii::t('app', 'Is Exam Fee'),
-            'is_toc_fee_due' => Yii::t('app', 'Is Toc Fee Due'),
-            'is_special_category' => Yii::t('app', 'Is Special Category'),
-            'parent_child_id' => Yii::t('app', 'Parent Child ID'),
-            'alternate_email' => Yii::t('app', 'Alternate Email'),
-            'alternate_mobile' => Yii::t('app', 'Alternate Mobile'),
+            'id' => 'ID',
+            'guid' => 'Guid',
+            'admission_type' => 'Admission Type',
+            'reference_no' => 'Reference No',
+            'academic_year_code' => 'Academic Year Code',
+            'stream_code' => 'Stream Code',
+            'block_code' => 'Block Code',
+            'course_code' => 'Course Code',
+            'trade_id' => 'Trade ID',
+            'regional_code' => 'Regional Code',
+            'study_center_id' => 'Study Center ID',
+            'identity_type' => 'Identity Type',
+            'identity_no' => 'Identity No',
+            'existing_learner' => 'Existing Learner',
+            'auth_key' => 'Auth Key',
+            'api_auth_token' => 'Api Auth Token',
+            'password_hash' => 'Password Hash',
+            'password_reset_token' => 'Password Reset Token',
+            'enrollment_no' => 'Enrollment No',
+            'name' => 'Name',
+            'father_name' => 'Father Name',
+            'mother_name' => 'Mother Name',
+            'date_of_birth' => 'Date Of Birth',
+            'gender' => 'Gender',
+            'aadhaar_number' => 'Aadhaar Number',
+            'email' => 'Email',
+            'mobile_no' => 'Mobile No',
+            'house_number' => 'House Number',
+            'street' => 'Street',
+            'village' => 'Village',
+            'country_code' => 'Country Code',
+            'state_code' => 'State Code',
+            'district_code' => 'District Code',
+            'medium_code' => 'Medium Code',
+            'std_code' => 'Std Code',
+            'telephone' => 'Telephone',
+            'pincode' => 'Pincode',
+            'cros_house_number' => 'Cros House Number',
+            'cros_street' => 'Cros Street',
+            'cros_village' => 'Cros Village',
+            'cros_country_code' => 'Cros Country Code',
+            'cros_state_code' => 'Cros State Code',
+            'cros_district_code' => 'Cros District Code',
+            'cros_std_code' => 'Cros Std Code',
+            'cros_telephone' => 'Cros Telephone',
+            'cros_pincode' => 'Cros Pincode',
+            'same_as_permanent_address' => 'Same As Permanent Address',
+            'social_class_id' => 'Social Class ID',
+            'is_exserviceman' => 'Is Exserviceman',
+            'disability_id' => 'Disability ID',
+            'disadvantage_group_id' => 'Disadvantage Group ID',
+            'orphan_id' => 'Orphan ID',
+            'guardian_name' => 'Guardian Name',
+            'mother_tongue_id' => 'Mother Tongue ID',
+            'nationality_id' => 'Nationality ID',
+            'religion_id' => 'Religion ID',
+            'previous_qualification_id' => 'Previous Qualification ID',
+            'part_admission' => 'Part Admission',
+            'father_educational_qualification_id' => 'Father Educational Qualification ID',
+            'mother_educational_qualification_id' => 'Mother Educational Qualification ID',
+            'residence_place_id' => 'Residence Place ID',
+            'geographical_area_id' => 'Geographical Area ID',
+            'employment_id' => 'Employment ID',
+            'extra_curricular_id' => 'Extra Curricular ID',
+            'annual_family_income_id' => 'Annual Family Income ID',
+            'economically_backward_class_id' => 'Economically Backward Class ID',
+            'persuing_pilot_licence' => 'Persuing Pilot Licence',
+            'application_for' => 'Application For',
+            'is_toc' => 'Is Toc',
+            'marksheet_received' => 'Marksheet Received',
+            'previous_qualification_status' => 'Previous Qualification Status',
+            'previous_board' => 'Previous Board',
+            'previous_year_of_passing' => 'Previous Year Of Passing',
+            'previous_roll_number' => 'Previous Roll Number',
+            'x_passing_year' => 'X Passing Year',
+            'x_passing_month' => 'X Passing Month',
+            'x_roll_number' => 'X Roll Number',
+            'x_board' => 'X Board',
+            'is_enrolled_in_science' => 'Is Enrolled In Science',
+            'is_email_verified' => 'Is Email Verified',
+            'is_mobile_verified' => 'Is Mobile Verified',
+            'exam_center' => 'Exam Center',
+            'exam_center_country' => 'Exam Center Country',
+            'exam_center_state' => 'Exam Center State',
+            'exam_center_district' => 'Exam Center District',
+            'study_center_country' => 'Study Center Country',
+            'study_center_state' => 'Study Center State',
+            'study_center_district' => 'Study Center District',
+            'is_books_sent' => 'Is Books Sent',
+            'publisher_download_date' => 'Publisher Download Date',
+            'publishers_comments' => 'Publishers Comments',
+            'dispatch_date' => 'Dispatch Date',
+            'book_status' => 'Book Status',
+            'post_office' => 'Post Office',
+            'tracking_no' => 'Tracking No',
+            'form_step' => 'Form Step',
+            'transaction_id' => 'Transaction ID',
+            'application_status' => 'Application Status',
+            'pay_status' => 'Pay Status',
+            'registration_date' => 'Registration Date',
+            'is_nepia' => 'Is Nepia',
+            'command_id' => 'Command ID',
+            'is_army_ward' => 'Is Army Ward',
+            'is_active' => 'Is Active',
+            'is_deleted' => 'Is Deleted',
+            'is_ftl' => 'Is Ftl',
+            'is_processed' => 'Is Processed',
+            'beanstalk_job_id' => 'Beanstalk Job ID',
+            'otp_token' => 'Otp Token',
+            'is_result' => 'Is Result',
+            'verified_by' => 'Verified By',
+            'rejected_by' => 'Rejected By',
+            'approved_by' => 'Approved By',
+            'verified_on' => 'Verified On',
+            'rejected_on' => 'Rejected On',
+            'approved_on' => 'Approved On',
+            'modified_by' => 'Modified By',
+            'created_by' => 'Created By',
+            'modified_on' => 'Modified On',
+            'created_on' => 'Created On',
+            'other_docname' => 'Other Docname',
+            'device_type' => 'Device Type',
+            'ip_address' => 'Ip Address',
+            'test_district' => 'Test District',
+            'test_enrollment_no' => 'Test Enrollment No',
+            'district' => 'District',
+            'master_name' => 'Master Name',
+            'is_self_certificate' => 'Is Self Certificate',
+            'is_jail' => 'Is Jail',
+            'is_exam_fee' => 'Is Exam Fee',
+            'is_toc_fee_due' => 'Is Toc Fee Due',
+            'is_special_category' => 'Is Special Category',
+            'parent_child_id' => 'Parent Child ID',
+            'alternate_email' => 'Alternate Email',
+            'alternate_mobile' => 'Alternate Mobile',
         ];
     }
 
@@ -462,6 +468,22 @@ class Student extends \yii\db\ActiveRecord
     public function getNotifications0()
     {
         return $this->hasMany(Notification::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getOndemandAwardMedia()
+    {
+        return $this->hasMany(OndemandAwardMedia::className(), ['created_by' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getOndemandAwardMedia0()
+    {
+        return $this->hasMany(OndemandAwardMedia::className(), ['modified_by' => 'id']);
     }
 
     /**
@@ -931,6 +953,14 @@ class Student extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
+    public function getStudentExamSubjectArchieves()
+    {
+        return $this->hasMany(StudentExamSubjectArchieve::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
     public function getStudentFees()
     {
         return $this->hasMany(StudentFee::className(), ['student_id' => 'id']);
@@ -958,6 +988,14 @@ class Student extends \yii\db\ActiveRecord
     public function getStudentRecheckSubjects()
     {
         return $this->hasMany(StudentRecheckSubject::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentResults()
+    {
+        return $this->hasMany(StudentResult::className(), ['student_id' => 'id']);
     }
 
     /**

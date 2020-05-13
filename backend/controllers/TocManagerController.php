@@ -1,0 +1,290 @@
+<?php
+
+namespace backend\controllers;
+
+use Yii;
+use common\models\caching\ModelCache;
+use common\models\Permission;
+use backend\models\TocForm;
+use common\models\StudentSubject;
+/**
+ * Description of TocaManager
+ *
+ * @author HP
+ */
+class TocManagerController extends AdminController
+{
+    public $regionalCode;
+    
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasVerifierRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
+        if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole()) {
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+            $this->regionalCode = $userConnectionModel['regional_code'];
+        }
+        
+        return parent::beforeAction($action);
+    }
+    public function actionImport()
+    {
+        $model = new TocForm;
+        
+        if(Yii::$app->request->isPost){
+            if ($model->load(Yii::$app->request->post())) {
+                $tocUpdate =  $model->save();
+                $message = 'success -'.$tocUpdate['success'].' and failed - '.$tocUpdate['failed'];
+                $this->setSuccessMessage($message);
+                return $this->refresh();
+            }
+        }
+        return $this->render('import',[
+            'model' => $model
+        ]);
+    }
+    
+    public function actionDownloadTemplate()
+    {
+        $output = '';
+        $filename = "student_toc_template_".time().'.csv';
+        $headerFields = ['ENROLLMENT NO','SUBJECT CODE','STATUS(1- Approved, 2- Rejected)','COMMENT'];
+        for ($f = 0; $f < count($headerFields); $f++):
+            $output .= '"' . $headerFields[$f] . '",';
+        endfor;
+        $output .="\r\n";
+        header('Content0-type: text/csv');
+        header('Content-Disposition: attachment; filename='.$filename);
+        print $output;
+        Yii::$app->end();
+    }
+
+
+    public function actionExport()
+    {
+        $model = new TocForm();
+        if(!empty($this->regionalCode)){
+            $model->regional_code = $this->regionalCode;
+        }
+        if(Yii::$app->request->isPost){
+            $params = Yii::$app->request->post();
+            $records = $model->getExportData($params);
+            if(!empty($records)){
+                $toc_status = $params['TocForm']['toc_status'];
+                if($toc_status == StudentSubject::TOC_STATUS_APPROVED){
+                    $status = 'TOC approved';
+                }else{
+                    $status = 'TOC Rejected';
+                }
+                $subjects = \common\models\Subject::getSubjectDropdown();
+                $output = '';
+                $filename = "student_toc_".time().'.csv';
+                $headerFields = ['ENROL_N','NAME','FATHER NAME','MOTHER NAME','DATE OF BIRTH', 'SUBJECT', 'STATUS'];
+                for ($f = 0; $f < count($headerFields); $f++):
+                    $output .= '"' . $headerFields[$f] . '",';
+                endfor;
+                $output .="\r\n";
+                
+                foreach($records as $data){
+                    $output .= '"'.$data['enrollment_no'].'",';
+                    $output .= '"'.$data['name'].'",';
+                    $output .= '"'.$data['father_name'].'",';
+                    $output .= '"'.$data['mother_name'].'",';
+                    $output .= '"'.$data['date_of_birth'].'",';                    
+                    $output .= '"'.$subjects[$data['subject_code']].'",';
+                    $output .= '"'.$status.'",';
+                    $output .= "\r\n";
+                }
+                
+                header('Content0-type: text/csv');
+                header('Content-Disposition: attachment; filename='.$filename);
+                print $output;
+                Yii::$app->end();
+            }
+        }
+        
+        return $this->render('export',[
+            'model' => $model
+        ]);
+        
+    }
+    
+    public function actionExportRaw()
+    {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() 
+                && !Yii::$app->user->hasOnDemandMakerRole() && !Yii:: $app->user->hasMakerRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $validate = TRUE;
+        if (Yii::$app->request->isPost) {
+            $postParams = Yii::$app->request->post();
+            $blockCode = $postParams['block_code'];
+            $academicYearCode = $postParams['academic_year_code'];
+            
+            $regionalCode = NULL;
+            if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
+                $regionalCode = isset($postParams['regional_code']) ? $postParams['regional_code'] : NULL ;
+            }
+            
+            if (Yii::$app->user->hasMakerRole()) {
+                $regionalCode = (int) $this->regionalCode;
+            }
+            
+            $fromDate = !empty($postParams['from_date'])? "'".\components\Helper::convertNetworkTimeZone(strtotime($postParams['from_date']), 'Y-m-d', Yii::$app->timeZone, 'UTC') ."'" : "NULL";
+            $toDate = !empty($postParams['to_date'])? "'". \components\Helper::convertNetworkTimeZone(strtotime($postParams['to_date']), 'Y-m-d', Yii::$app->timeZone, 'UTC')."'" : "NULL";
+            $academicYearModel = \common\models\AcademicYear::findByCode($academicYearCode);
+            if ($academicYearModel == NULL) {
+                $validate = FALSE;
+                $this->setErrorMessage("Oops! You are trying to export invalid academic year data.");
+            }
+            
+            $blockModel = \common\models\Block::findByCode($blockCode);
+            if ($blockModel == NULL) {
+                $validate = FALSE;
+                $this->setErrorMessage("Oops! You are trying to export invalid block data.");
+            }
+
+            if ($validate) {
+                if (\yii\helpers\ArrayHelper::isIn($blockCode, [\common\models\BLOCK::STREAM_1BLOCK_1_CODE, \common\models\Block::STREAM_1BLOCK_2_CODE, \common\models\Block::STREAM_2_BLOCK])) {
+                    $allowExamDate = FALSE;
+                }
+                else {
+                    $allowExamDate = TRUE;
+                }
+                $exportData = $this->getTOCData($academicYearCode, $blockCode, $fromDate, $toDate, $regionalCode, $allowExamDate);
+                
+                if(!empty($exportData)) {
+                   $this->exportTocData($exportData, $allowExamDate); 
+                }
+                else {
+                    $this->setErrorMessage("Oops! No record found.");
+                }
+            }
+        }
+        return $this->render('export-raw', ['tab' => 'tocTab']);
+    }
+    
+    private function getTOCData($academicYearCode, $blockCode, $fromDate, $toDate, $regionalCode, $allowExamDate = FALSE)
+    {
+        if(empty($regionalCode)){
+            $regionalCode = 'NULL';
+        }
+        
+        $studentModel = TocForm::getExportRawData($academicYearCode, $blockCode, $fromDate, $toDate, $regionalCode);
+       
+//        $query = "call sp_toc_export({$fromDate}, {$toDate}, '{$blockCode}', '{$academicYearCode}', $regionalCode)";
+//        $studentModel = YII::$app->db->createCommand($query)->queryAll();
+   
+        if ($studentModel == NULL || empty($studentModel)) {
+            $this->setErrorMessage("Sorry, No Student toc records found.");
+            return FALSE;
+        }
+
+        $studentArr = $this->setTOCRecords($studentModel, $allowExamDate);
+        return $studentArr;
+    }
+    
+    private function setTOCRecords($studentModel, $allowExamDate = false){
+        $studentArr = [];
+        foreach ($studentModel as $student) {
+            if (!\yii\helpers\ArrayHelper::keyExists($student['enrollment_no'], $studentArr)) {
+                $studentArr[$student['enrollment_no']] = [
+                    'name' => $student['name'],
+                    'enrollment_no' => $student['enrollment_no'],
+                    'reference_no' => $student['reference_no'],
+                    'regionalCode' => $student['regionalCode'],
+                    'regionalName' => $student['regionalName'],
+                    'boardName' => $student['boardName'],
+                    'boardCode' => $student['boardCode'],
+                    'previous_board' => $student['previous_board'],
+                    'previous_roll_number' => $student['previous_roll_number'],
+                    'previous_year_of_passing' => $student['previous_year_of_passing'],
+                ];
+            }
+            if($allowExamDate){
+                $studentArr[$student['enrollment_no']]['confirm_date'] = $student['confirm_date'];
+            }
+            
+
+            $studentArr[$student['enrollment_no']]['toc'][$student['subject_code']] = [
+                'subject_code' => $student['subject_code'],
+                'subject_name' => $student['subject_name'],
+                'transfer_of_credit_thory_mark' => $student['transfer_of_credit_thory_mark'],
+                'transfer_of_credit_practical_mark' => $student['transfer_of_credit_practical_mark'],
+                'total' => number_format(($student['transfer_of_credit_thory_mark'] + $student['transfer_of_credit_practical_mark']), 2)
+            ];
+        }
+        return $studentArr;
+    }
+    
+    private function exportTocData($students, $allowExamDate)
+    {
+        try {
+
+            $output = "";
+            $headerFields = [ 
+                'SL','OLROLL', 'REF_NO','NAME', 'R_CODE', 'BOARD_CODE', 'BOARD NAME', 'OLD_ROLL','YR_PASS'
+                ];
+            
+            if($allowExamDate) {
+               $headerFields[] =  'EXAM DATE';
+            }
+            
+            $headerSubjectFields = [
+                'OLSUB1', 'SUBNAME1', 'OLMR11', 'OLMR31', 'OLTOT1',
+                'OLSUB2', 'SUBNAME2', 'OLMR12', 'OLMR32', 'OLTOT2',
+                'OLSUB3', 'SUBNAME3', 'OLMR13', 'OLMR33', 'OLTOT3',
+                'OLSUB4', 'SUBNAME4', 'OLMR14', 'OLMR34', 'OLTOT4',
+                'OLSUB5', 'SUBNAME5', 'OLMR15', 'OLMR35', 'OLTOT5',
+            ];
+
+            $headerFields = \yii\helpers\ArrayHelper::merge($headerFields, $headerSubjectFields);
+            for ($f = 0; $f < count($headerFields); $f++) {
+                $output .= '"' . $headerFields[$f] . '",';
+            }
+            $output .= "\r\n";
+            $i = 1;
+            
+            foreach ($students as $student) {
+                $output .= '"' . $i . '",';
+                $output .= '"' . $student['enrollment_no'] . '",';
+                $output .= '"' . $student['reference_no'] . '",';
+                $output .= '"' . $student['name'] . '",';
+                $output .= '"' . $student['regionalCode'].  '",';
+                $output .= '"' . $student['boardCode'].  '",';
+                $output .= '"' . $student['boardName'] .  '",';
+                $output .= '"' . $student['previous_roll_number']. '",';
+                $output .= '"' . $student['previous_year_of_passing'] . '",';
+                if($allowExamDate) {
+                     $output .= '"' . $student['confirm_date'] . '",';
+                }
+                if(!empty($student['toc'])) {
+                    foreach($student['toc'] as $subject) {
+                        $output .= '"' . $subject['subject_code'] . '",';
+                        $output .= '"' . $subject['subject_name'] . '",';
+                        $output .= '"' . $subject['transfer_of_credit_thory_mark'] . '",';
+                        $output .= '"' . $subject['transfer_of_credit_practical_mark'] . '",';
+                        $output .= '"' . $subject['total'] . '",';
+                    }
+                }
+                $output .= "\r\n";
+                $i++;
+            }
+
+            $filename = "toc_students_" . time() . '.csv';
+            header('Content0-type: text/csv');
+            header('Content-Disposition: attachment; filename=' . $filename);
+            print $output;
+            exit;
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+}
