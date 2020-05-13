@@ -160,7 +160,7 @@ $this->registerJs('CropController.crop();');
                 ?>
 
                 <div class="action-btn" data-url="modules/toc-manager">
-                    <a href="javascript:void(0);" class="button yellow small pull-right has-margin-right-10 markTOC" data-guid='<?= $model->guid ?>'> Mark TOC</a>
+                    <a href="javascript:void(0);" class="button red small pull-right has-margin-right-10 markTOC" data-guid='<?= $model->guid ?>'> Mark TOC</a>
                 </div>
             <?php endif; ?>
             <?php
@@ -176,7 +176,7 @@ $this->registerJs('CropController.crop();');
             ?>
 
                 <div class="action-btn" data-url="student">
-                    <a href="javascript:void(0);" class="button yellow small pull-right has-margin-right-10 marksheetTOC" data-guid='<?= $model->guid ?>'> marksheet received</a>
+                    <a href="javascript:void(0);" class="button blue small pull-right has-margin-right-10 marksheetTOC" data-guid='<?= $model->guid ?>'> Marksheet Status</a>
                 </div>
             <?php endif; endif; ?>            
             <?php if (!\Yii::$app->user->hasStudyCenterRole() && !\Yii::$app->user->hasTocManagerRole() && !\Yii::$app->user->hasNodalCenterRole() && !\Yii::$app->user->hasStudentEserviceApproverRole()): ?>

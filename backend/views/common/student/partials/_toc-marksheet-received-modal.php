@@ -33,7 +33,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                         $form->field($model,'marksheet_received', [
                                             'template' => "{label}\n{input}\n{hint}\n{error}",
                                         ])
-                                        ->dropDownList([common\models\Student::MARSHEET_RECEIVED_YES => 'received', common\models\Student::MARSHEET_RECEIVED_NO => 'not received'], ['class' => 'chzn-select',  'id' => 'marksheetStatus']
+                                        ->dropDownList([common\models\Student::MARSHEET_RECEIVED_YES => 'Received', common\models\Student::MARSHEET_RECEIVED_NO => 'Not Received'], ['class' => 'chzn-select',  'id' => 'marksheetStatus']
                                         )->label(FALSE);
                                 ?></td>
                                 <td>
