@@ -106,7 +106,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                 <div class="streams__wrapper-banner">
                     <div class="banner--item">
                         <figure>
-                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/pariksha-banner20201.jpg" class="img-fluid">
+                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/IMG-20200513-WA0015.jpg" class="img-fluid">
                         </figure>
                     </div>
 <!--                    <div class="banner--item">
@@ -172,7 +172,6 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                             <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-yoga-teacher.jpg" class="img-fluid">
                         </figure>
                     </div>-->
-
                 </div>
                 <?php $blockCode = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE); ?>
                 <?php $blockName = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode) : '';  ?>
