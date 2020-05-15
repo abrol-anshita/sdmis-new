@@ -739,4 +739,13 @@ class StudyCenterController extends StudentController
         ]);
     }
     
+    private function setSession($params)
+    {
+        if (!Yii::$app->session->getIsActive()) {
+            Yii::$app->session->open();
+        }
+        Yii::$app->session['renewalFeeParams'] = $params;
+        Yii::$app->session->close();
+    }
+    
 }
