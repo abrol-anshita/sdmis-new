@@ -13,6 +13,7 @@ if(!empty($type) && $type == Student::PE_RECHECK_REGISRTATION){
     $editUrl = Url::toRoute(['/home/pay-recheck-fee', 'guid' => $studentModel->guid]);
 }
 $admissionType = $studentModel->admission_type;
+$this->registerJs('RegistrationController.createUpdate();');
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -142,6 +143,14 @@ $form = ActiveForm::begin([
                                                             <label>
                                                                 <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_HDFC ?>" type="radio">
                                                                 <span for="exampleRadios2">HDFC</span>
+                                                            </label>
+                                                        </div>
+                                                    </li>
+                                                    <li class="is__form is__form__check-inc">
+                                                        <div class="radio pull-left">
+                                                            <label>
+                                                                <input name="paymentMethod" id="exampleRadios4" value="<?= \common\models\StudentFee::PAYMENT_MODE_ICICI ?>" type="radio">
+                                                                <span for="exampleRadios2">ICICI</span>
                                                             </label>
                                                         </div>
                                                     </li>

@@ -37,6 +37,18 @@ class IciciController extends BasePaymentController
         return parent::actionRequest();
     }
     
+    public function actionPublicExam()
+    {
+        $this->appModule = StudentFee::MODULE_EXAM_FEE;
+        return parent::actionRequest();
+    }
+
+    public function actionRecheck()
+    {
+        $this->appModule = StudentFee::MODULE_RECHECK_FEE;
+        return parent::actionRequest();
+    }
+    
     public function actionResponse()
     {
         $postParams = Yii::$app->request->post();
