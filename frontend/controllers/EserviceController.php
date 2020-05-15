@@ -713,7 +713,11 @@ class EserviceController extends AppController
                     $params['payment_method'] = $postParams['paymentMethod'];
                     $params['fees'] = $eserviceFees['totalFees'];
                     $this->setSession($params);
-                    $this->redirect('/payment/payu/eservice');
+                    if($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI){
+                        $this->redirect('/payment/icici/eservice');
+                    }else{
+                        $this->redirect('/payment/payu/eservice');
+                    }
                 }else{
                     $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
                 }
