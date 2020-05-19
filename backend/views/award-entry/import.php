@@ -28,6 +28,15 @@ $this->registerJs('ExaminerController.upload()');
                                         <div class="row">
                                             <div class="col-md-6 col-sm-12">
                                                 <?=
+                                                        $form->field($model, 'academic_year_code', [
+                                                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                                                        ])
+                                                        ->dropDownList(common\models\AcademicYear::getAcademicYearDropdown(['disallowStatus' => true]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year ']
+                                                        )->label('Select Academic Year');
+                                                ?>
+                                            </div>
+                                            <div class="col-md-6 col-sm-12">
+                                                <?=
                                                         $form->field($model, 'block_code', [
                                                             'template' => "{label}\n{input}\n{hint}\n{error}",
                                                         ])

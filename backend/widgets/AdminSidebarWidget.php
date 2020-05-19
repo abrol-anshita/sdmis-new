@@ -481,6 +481,11 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/award-entry/import']),
+                        'name' => 'Import',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/award-entry/index']),
                         'name' => 'Summary',
                     ],

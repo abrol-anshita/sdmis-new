@@ -26,6 +26,7 @@ class UploadAwardForm extends Model
      */
     public $file;
     public $block_code;
+    public $academic_year_code;
     
     /**
      * @return array the validation rules.
@@ -33,7 +34,7 @@ class UploadAwardForm extends Model
     public function rules()
     {
         return [
-            [['block_code'], 'required'],
+            [['block_code', 'academic_year_code'], 'required'],
             [['file'], 'file', 'extensions' => ['dbf', 'DBF'], 'maxSize' => 10* 1024 * 1024, 'tooBig'=>'The file size is too big. its size cannot exceed 5 mb.'],
         ];
     }
@@ -106,7 +107,7 @@ class UploadAwardForm extends Model
             $rec['sub'] =  substr($record->sub, -3);
             $rec['exam_date'] =  $record->date;
             $rec['serial'] =  $record->serial;
-            $rec['academic_year'] = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);    
+            $rec['academic_year'] = $this->academic_year_code;    
             $rec['block_code'] = $blockCode;
             
             $subject_record = Subject::findByCode($rec['sub']);
