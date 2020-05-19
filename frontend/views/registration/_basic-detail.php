@@ -491,7 +491,7 @@ $form = ActiveForm::begin([
                                                         $form->field($model, 'study_medium', [
                                                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                        ->dropDownList(['2' =>'english'], ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Study Medium'])
+                                                        ->dropDownList(\common\models\CourseMedium::getMediumDropdown($model->course_code), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Study Medium'])
                                                         ->label('<span class="is__form__label--title">Medium of Study</span>');
                                                 ?>
                                             </div>
