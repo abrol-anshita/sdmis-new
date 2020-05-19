@@ -437,4 +437,13 @@ class StudentSubject extends BaseStudentSubject
         
         return $list;
     }
+    
+    public static function getTocStatus()
+    {
+        return [
+            self::TOC_STATUS_APPLIED => 'Applied',
+            self::TOC_STATUS_APPROVED => 'Approved',
+            self::TOC_STATUS_REJECTED => 'Rejected'
+        ];
+    }
 }

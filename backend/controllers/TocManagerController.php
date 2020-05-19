@@ -7,6 +7,7 @@ use common\models\caching\ModelCache;
 use common\models\Permission;
 use backend\models\TocForm;
 use common\models\StudentSubject;
+use common\models\search\TocSearch;
 /**
  * Description of TocaManager
  *
@@ -32,6 +33,24 @@ class TocManagerController extends AdminController
         
         return parent::beforeAction($action);
     }
+    
+    public function actionIndex()
+    {
+        $searchModel = new TocSearch;
+        if (!empty($this->regionalCode)) {
+            $searchModel->regional_code = $this->regionalCode;
+        }
+        
+        $queryParams = \Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($queryParams);
+
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'regionalCode' => $this->regionalCode
+        ]);
+    }
+
     public function actionImport()
     {
         $model = new TocForm;
