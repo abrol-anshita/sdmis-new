@@ -3,6 +3,7 @@
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use yii\helpers\Url;
+use common\models\AcademicYear;
 
 /* @var $this yii\web\View */
 /* @var $model common\models\BlockDate */
@@ -16,6 +17,15 @@ for ($i=1; $i<=12; $i++){
 
 for ($i=2010; $i<=2026; $i++){
     $year[$i] = $i;
+}
+$isEditable = false;
+if($model->isNewRecord){
+    $isEditable = true;
+}elseif(!empty ($model->academic_year_code)){
+    $activeAcademicYear = !empty($model->stream_code) ? AcademicYear::getActiveAcademicYearCode($model->stream_code) : NULL;
+    if(($model->academic_year_code == $activeAcademicYear) || ($model->academic_year_code == ($activeAcademicYear - 1))){
+        $isEditable = true;
+    }
 }
 ?>
 <?php
@@ -199,7 +209,7 @@ $form = ActiveForm::begin([
         ?>
     </div>
 </div>
-<?php if(!empty($model->academic_year_code) && $model->academic_year_code >= date('Y')): ?>
+<?php if($isEditable): ?>
 <div class="row">
     
     <div class="col-md-12 col-sm-12 col-xs-12">
