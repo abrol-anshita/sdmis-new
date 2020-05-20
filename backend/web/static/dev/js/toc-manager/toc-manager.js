@@ -1,0 +1,114 @@
+var TocController = (function ($) {
+    return {
+        summary: function () {
+            TocController.Summary.init();
+        },
+        addMarks: function () {
+            $('.add_marks').on('blur', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var studentId = elem.attr('studentId');
+                var subjectCode = elem.attr('subjectCode');
+                var type = elem.attr('type');
+                var marks = elem.val();
+                var prevMarks = elem.attr('prevMarks');
+
+                if (marks === "" || marks == prevMarks) {
+                    return false;
+                }
+
+                $.ajax({type: 'post',
+                    url: baseHttpPath + '/toc-manager/add-marks',
+                    dataType: 'json',
+                    data: {marks: marks, studentId : studentId, subjectCode: subjectCode, type: type, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                        elem.val(prevMarks)
+                    },
+                    beforeSend: function (jqXHR, settings) {
+                        $().showScreenLoader();
+                    },
+                    complete: function (jqXHR, textStatus) {
+                        $().hideScreenLoader();
+                    }
+                });
+            });
+        },
+        updateStatus: function () {
+            $('.toc-status').on('change', function (e) {
+                var elem = $(this);
+                var studentId = elem.attr('studentId');
+                var subjectCode = elem.attr('subjectCode');
+                var status = elem.val();
+
+                if (status === "") {
+                    return false;
+                }
+                
+                bootbox.confirm({
+                title: "Confirm",
+                message: 'Do you really want to change status?',
+                className: "modal__wrapper",
+                buttons: {
+                    confirm: {
+                        label: 'Yes',
+                        className: 'button blue small'
+                    },
+                    cancel: {
+                        label: 'Cancel',
+                        className: 'button grey small'
+                    }
+                },
+                callback: function (result) {
+                        if (result == true) {
+                            $.ajax({type: 'post',
+                                url: baseHttpPath + '/toc-manager/update-status',
+                                dataType: 'json',
+                                data: {status: status, studentId : studentId, subjectCode: subjectCode, _csrf: yii.getCsrfToken()},
+                                success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                    }
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                    window.location = window.location;
+                                },
+                                beforeSend: function (jqXHR, settings) {
+                                    $().showScreenLoader();
+                                },
+                                complete: function (jqXHR, textStatus) {
+                                    $().hideScreenLoader();
+                                }
+                            });
+                        }
+                    }
+                });
+                
+            });
+        },
+        uploadFile : function(){
+            $('.upload').on('click', function(){
+                $('#prevSubjectsModal').modal();
+                $('.student').val($(this).attr('studentId'));
+            });
+        }
+    };
+}(jQuery));
+
+TocController.Summary = (function ($) {
+    var attachEvents = function () {
+       TocController.addMarks();
+       TocController.updateStatus();
+       TocController.uploadFile();
+    };
+    return {
+        init: function () {
+            attachEvents();
+        }
+    };
+}(jQuery));

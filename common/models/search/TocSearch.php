@@ -5,7 +5,8 @@ namespace common\models\search;
 use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use common\models\StudentSubject;
+use common\models\StudentPreviousSubject;
+use common\models\StudentDocument;
 
 /**
  * Description of TocSearch
@@ -36,11 +37,18 @@ class TocSearch extends Model
     {
         $this->load($params);
         
-        $query = StudentSubject::find();
-//                ->where('student_subject.is_transfer_of_credit =:isToc', [
-//            ':isToc' => StudentSubject::IS_TOC_YES
-//        ]);
-        $query->innerJoin('student', 'student.id = student_subject.student_id');
+        $query = StudentPreviousSubject::find()
+                ->select([
+                    'student_previous_subject.*',
+                    'media.cdn_path cdn_path'
+                ])
+                ->where('student_previous_subject.is_transfer_of_credit =:isToc', [
+            ':isToc' => StudentPreviousSubject::IS_TOC_YES
+        ]);
+        $query->innerJoin('student', 'student.id = student_previous_subject.student_id');
+        $query->innerJoin('student_document', 'student_document.student_id = student.id');
+        $query->innerJoin('media', 'media.id = student_document.media_id');
+        $query->andWhere('student_document.type =:type', [':type' => StudentDocument::PREV_CERTIFICATE]);
         
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -49,7 +57,9 @@ class TocSearch extends Model
             ],
         ]);
         
-        
+        if(!empty($this->block_code)){
+            $this->stream_code = substr($this->block_code, 0, 1);
+        }
         $query->andFilterWhere([
             'student.academic_year_code'=> $this->academic_year_code,
             'student.regional_code'=> $this->regional_code,
@@ -57,9 +67,9 @@ class TocSearch extends Model
             'student.block_code'=> $this->block_code,
             'student.regional_code'=> $this->regional_code,
             'student.course_code'=> $this->course_code,
-            'student_subject.subject_code'=> $this->subject_code,
+            'student_previous_subject.subject_code'=> $this->subject_code,
             'student.enrollment_no'=> $this->enrollment_no,
-            'student_subject.status'=> $this->status,
+            'student_previous_subject.status'=> $this->status,
         ]);
         
         $query->orderBy([
@@ -68,9 +78,9 @@ class TocSearch extends Model
             'student.regional_code' => SORT_ASC,
             'student.stream_code' => SORT_ASC,
             'student.block_code' => SORT_ASC,
-            'student_subject.subject_code' => SORT_ASC
+            'student_previous_subject.subject_code' => SORT_ASC
         ]);
-        
+
         if($print){
             return $query->asArray()->all();
         }

@@ -6,9 +6,8 @@ use common\models\StudentSubject;
 $this->title = 'TOC Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 $actionUrl = 'award-entry/index';
-$this->registerJs('AwardEntryController.addMarks()');
-$this->registerJs('AwardEntryController.getSubjectCode()');
-$this->registerJs('AwardEntryController.getSerialCode()');
+$this->registerJs('TocController.summary()');
+$this->registerJs('CommonStudentController.getSubject()');
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -64,29 +63,48 @@ $this->registerJs('AwardEntryController.getSerialCode()');
                                                 'label' => 'Academic Year', 
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
+                                                'format' => 'raw',
                                                 'value' => function($model){
-                                                    return !empty($model->student->academicYearCode) ? $model->student->academicYearCode->name : '';
+                                                    $str = !empty($model->student->academicYearCode) ? $model->student->academicYearCode->name."<br>" : '';
+                                                    $str .= $model->student->stream_code. ' - ' . substr($model->student->block_code, -1);
+                                                    return $str;
                                                 }
                                                 
-                                            ], 
-                                            [
-                                                'attribute' => 'block_code',
-                                                'label' => 'Block', 
-                                                'filter' => false,
-                                                'format' => 'raw', 
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function($model) {
-                                                 return !empty($model->student->blockCode) ? 'Stream '. $model->student->blockCode->stream_code. ' ' . $model->student->blockCode->name : '';
-                                                }
                                             ],
                                             [
                                                 'attribute' => 'regional_code',
-                                                'label' => 'Regional code',
+                                                'label' => 'RC',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function($model){
-                                                    return !empty($model->student->regionalCode) ? $model->student->regional_code.'-'.$model->student->regionalCode->name : '';
+                                                    return !empty($model->student->regionalCode) ? $model->student->regional_code : '';
                                                 }
+                                            ],
+                                            [
+                                                'attribute' => 'enrollment_no',
+                                                'label' => 'Enrollment/Course', 
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'format' => 'raw',
+                                                'value' => function($model){
+                                                    $str = !empty($model->student->enrollment_no) ? $model->student->enrollment_no."<br>" : '';
+                                                    $str .= $model->student->courseCode->name;
+                                                    return $str;
+                                                }
+                                                
+                                            ],
+                                            [
+                                                'attribute' => 'prev_details',
+                                                'label' => 'Prev. Details', 
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'format' => 'raw',
+                                                'value' => function($model){
+                                                    $str = !empty($model->student->previous_board) ? $model->student->previous_board."<br>" : '';
+                                                    $str .= $model->student->previous_year_of_passing. " - ". $model->student->previous_roll_number;
+                                                    return $str;
+                                                }
+                                                
                                             ],
                                             [
                                                 'attribute' => 'subject_code',
@@ -98,12 +116,19 @@ $this->registerJs('AwardEntryController.getSerialCode()');
                                                 }
                                             ],
                                             [
-                                                'attribute' => 'transfer_of_credit_theory_mark',
+                                                'attribute' => 'transfer_of_credit_thory_mark',
                                                 'label' => 'Theory Marks',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    return Html::textInput('marks', $model->transfer_of_credit_theory_mark, ['class' =>  'add_marks', 'guid' => $model->student_id, 'id' => $model->student_id.'mr']);
+                                                    return Html::textInput('marks', $model->transfer_of_credit_thory_mark, [
+                                                        'class' =>  'add_marks form-control', 
+                                                        'prevMarks' => $model->transfer_of_credit_thory_mark, 
+                                                        'studentId' => $model->student_id, 
+                                                        'subjectCode' => $model->subject_code, 
+                                                        'type' => StudentSubject::TYPE_THEORY, 
+                                                        'id' => $model->student_id.$model->subject_code.'mr'
+                                                    ]);
                                                 },
                                                 'format' => 'raw',
                                             ],
@@ -113,7 +138,14 @@ $this->registerJs('AwardEntryController.getSerialCode()');
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    return Html::textInput('practical_marks', $model->transfer_of_credit_practical_mark, ['class' =>  'add_marks', 'guid' => $model->student_id, 'id' => $model->student_id.'pr']);
+                                                    return Html::textInput('practical_marks', $model->transfer_of_credit_practical_mark, [
+                                                        'class' =>  'add_marks form-control',
+                                                        'prevMarks' => $model->transfer_of_credit_practical_mark,
+                                                        'studentId' => $model->student_id, 
+                                                        'subjectCode' => $model->subject_code, 
+                                                        'type' => StudentSubject::TYPE_PRACTICAL, 
+                                                        'id' => $model->student_id.$model->subject_code.'pr'
+                                                    ]);
                                                 },
                                                 'format' => 'raw',
                                             ],
@@ -123,9 +155,41 @@ $this->registerJs('AwardEntryController.getSerialCode()');
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    return Html::dropDownList('status', $model->transfer_of_credit_status, StudentSubject::getTocStatus(), ['class' =>  'add_marks', 'guid' => $model->student_id, 'id' => $model->student_id.'pr']);
+                                                    return Html::dropDownList('status', $model->transfer_of_credit_status, StudentSubject::getTocStatus(), ['class' =>  'toc-status form-control','studentId' => $model->student_id, 'subjectCode' => $model->subject_code, 'id' => $model->student_id.$model->subject_code.'status']);
                                                 },
                                                 'format' => 'raw',
+                                            ],
+                                            [
+                                                'header' => 'Action',
+                                                'class' => 'yii\grid\ActionColumn',
+                                                'template' => '{upload} {view}',
+                                                'buttons' => [
+                                                    'upload' => function ($url, $model, $key) {
+                                                        return Html::button('<i class="fa fa-upload"></i>', [
+                                                            'title' => Yii::t('yii', 'Upload Marksheet'),
+                                                            'class' => 'icon upload',
+                                                            'studentId' => $model->student_id
+                                                        ]);
+                                                    },
+                                                    'view' => function ($url, $model, $key) {
+                                                        return Html::button('<i class="fa fa-eye"></i>', [
+                                                            'title' => Yii::t('yii', 'View Marksheet'),
+                                                            'class' => 'icon view',
+                                                            'href' => $model->cdn_path,
+                                                            'data' => [
+                                                                'fancybox' => 'gallery'
+                                                            ]
+                                                            
+                                                        ]);
+                                                    },
+                                                ],
+                                                'headerOptions' => [
+                                                    'width' => '15%',
+                                                    'class' => 'scrolling__element head'
+                                                ],
+                                                'contentOptions' => [
+                                                    'class' => 'scrolling__element'
+                                                ]
                                             ],
                                         ],
                             ]);
@@ -139,4 +203,8 @@ $this->registerJs('AwardEntryController.getSerialCode()');
         </div>
     </section>
 </div>
-
+<?=
+    $this->render('partials/_upload-file-modal.php', [
+       'model' => $model
+    ]);
+?>

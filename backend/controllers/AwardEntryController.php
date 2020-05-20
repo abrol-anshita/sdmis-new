@@ -191,21 +191,17 @@ class AwardEntryController extends AdminController
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
         
-            if (empty($postData['marks'])) {
-                    throw new \components\exceptions\AppException('Marks cannot be empty');
+            if (empty($postData['marks']) && empty($postData['practical_marks'])) {
+                throw new \components\exceptions\AppException('Marks cannot be empty');
             }
-            //print_r($postData);
             $params = [
                 'marks' => $postData['marks'],
                 'guid' => $postData['guid'],
                 'practical_marks' => $postData['practical_marks']
             ];
             
-            $addMarks = \common\models\OndemandAward::addMarks($params);
-                
-                
+            $addMarks = \common\models\OndemandAward::addMarks($params);  
         }
-        
     }
     
     public function actionGetSubjectCode()

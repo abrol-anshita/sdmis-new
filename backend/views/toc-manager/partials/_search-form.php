@@ -18,7 +18,7 @@ if(!empty($regionalCode)){
 <?php
 $form = ActiveForm::begin([
             'id' => 'OndemandSearchForm',
-            'action' => \yii\helpers\Url::toRoute(['award-entry/index']),
+            'action' => \yii\helpers\Url::toRoute(['toc-manager/index']),
             'method' => 'GET',
         ]);
 ?>
@@ -29,7 +29,7 @@ $form = ActiveForm::begin([
                     $form->field($model, 'academic_year_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(common\models\AcademicYear::getAcademicYearDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                    ->dropDownList(common\models\AcademicYear::getAcademicYearDropdown(['disallowStatus' => true]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
                     )->label(FALSE);
             ?>               
         </li>
@@ -38,7 +38,7 @@ $form = ActiveForm::begin([
                     $form->field($model, 'block_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(common\models\Block::getOdeBlock(), ['class' => 'chzn-select', 'prompt' => 'Select Block ']
+                    ->dropDownList(common\models\Block::getBlockStreamDropdown([ 'streamName' => true ]), ['class' => 'chzn-select', 'prompt' => 'Select Block ']
                     )->label(FALSE);
             ?>
         </li>
@@ -66,7 +66,6 @@ $form = ActiveForm::begin([
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(\common\models\Subject::getSubjectDropdown(NULL, [
-                        'onDemand' => \common\models\Subject::IS_ON_DEMAND_YES,
                         'tradeIsNull' => true
                     ]), ['class' => 'chzn-select subject_code', 'prompt' => 'Select Subject']
                     )->label(FALSE);

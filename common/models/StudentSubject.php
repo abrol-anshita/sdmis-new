@@ -41,6 +41,8 @@ class StudentSubject extends BaseStudentSubject
     const TMA_STATUS_AI_FREEZE = 1;
     const TMA_STATUS_RC_FREEZE = 2;
     const PART_ADMISSION_SUBJACT = 4;
+    const TYPE_THEORY = 1;
+    const TYPE_PRACTICAL = 2;
     
     /**
      * @inheritdoc

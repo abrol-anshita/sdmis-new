@@ -18,7 +18,8 @@ class StudentPreviousSubject extends BaseStudentPreviousSubject
     const TOC_STATUS_APPLIED = 0;
     const TOC_STATUS_APPROVED = 1;
     const TOC_STATUS_REJECTED = 2;
-
+    
+    public $cdn_path;
     /**
      * @inheritdoc
      */
