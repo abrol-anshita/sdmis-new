@@ -195,7 +195,7 @@ return [
         'identity_type' => 'Identity Type',
         'identity_no' => 'Identity No',
         'is_nepia' => 'Is Nepia',
-        'is_army_ward' => 'Is Army Ward',      
+        'is_army_ward' => 'Is Army Ward',       
     ],
     'existing.learner.exam.date' => "+1 days",
     'nonexisting.learner.exam.date' => "+6 days",
