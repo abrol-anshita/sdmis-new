@@ -36,6 +36,7 @@ class StudentSubject extends BaseStudentSubject
     const TOC_STATUS_APPLIED = 0; 
     const TOC_STATUS_APPROVED = 1; 
     const TOC_STATUS_REJECTED = 2; 
+    const TOC_STATUS_VERIFIED = 3; 
     
     const TMA_STATUS_PENDING = 0;
     const TMA_STATUS_AI_FREEZE = 1;
@@ -444,8 +445,17 @@ class StudentSubject extends BaseStudentSubject
     {
         return [
             self::TOC_STATUS_APPLIED => 'Applied',
+            self::TOC_STATUS_VERIFIED => 'Verified',
             self::TOC_STATUS_APPROVED => 'Approved',
             self::TOC_STATUS_REJECTED => 'Rejected'
+        ];
+    }
+    
+    public static function getMakerTocStatus()
+    {
+        return [
+            self::TOC_STATUS_APPLIED => 'Applied',
+            self::TOC_STATUS_VERIFIED => 'Verified',
         ];
     }
 }

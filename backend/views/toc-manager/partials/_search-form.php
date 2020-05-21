@@ -1,6 +1,7 @@
 <?php
 use yii\bootstrap\ActiveForm;
 use common\models\Regional;
+use common\models\StudentSubject;
 
 $regionalArr = common\models\Regional::getRegionalCenterDropdown();
 
@@ -42,15 +43,17 @@ $form = ActiveForm::begin([
                     )->label(FALSE);
             ?>
         </li>
-        <li>
-            <?=
-                    $form->field($model, 'regional_code', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList($regionalArr, ['class' => 'chzn-select regional_code', 'prompt' => 'Select Regional code']
-                    )->label(FALSE);
-            ?>
-        </li>
+        <?php if(!Yii::$app->user->hasMakerRole()): ?>
+            <li>
+                <?=
+                        $form->field($model, 'regional_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList($regionalArr, ['class' => 'chzn-select regional_code', 'prompt' => 'Select Regional code']
+                        )->label(FALSE);
+                ?>
+            </li>
+        <?php endif; ?>
         <li>
             <?=
                 $form->field($model, 'enrollment_no')->textInput([
@@ -78,6 +81,15 @@ $form = ActiveForm::begin([
                     ->dropDownList(\common\models\Subject::getSubjectDropdown(NULL, [
                         'tradeIsNull' => true
                     ]), ['class' => 'chzn-select subject_code', 'prompt' => 'Select Subject']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                    $form->field($model, 'status', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList($statusList, ['class' => 'chzn-select subject_code', 'prompt' => 'Select TOC Status']
                     )->label(FALSE);
             ?>
         </li>

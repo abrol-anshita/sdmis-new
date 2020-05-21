@@ -64,14 +64,13 @@ class TocSearch extends Model
         }
         $query->andFilterWhere([
             'student.academic_year_code'=> $this->academic_year_code,
-            'student.regional_code'=> $this->regional_code,
             'student.stream_code'=> $this->stream_code,
             'student.block_code'=> $this->block_code,
             'student.regional_code'=> $this->regional_code,
             'student.course_code'=> $this->course_code,
             'student_previous_subject.subject_code'=> $this->subject_code,
             'student.enrollment_no'=> $this->enrollment_no,
-            'student_previous_subject.status'=> $this->status,
+            'student_previous_subject.transfer_of_credit_status'=> $this->status,
         ]);
         
         $query->orderBy([
@@ -82,11 +81,11 @@ class TocSearch extends Model
             'student.block_code' => SORT_ASC,
             'student_previous_subject.subject_code' => SORT_ASC
         ]);
-
+        
         if($print){
             return $query->asArray()->all();
         }
-        
+
         return $dataProvider;
     }
 

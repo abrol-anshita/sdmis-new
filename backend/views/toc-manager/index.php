@@ -9,6 +9,10 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 $actionUrl = 'award-entry/index';
 $this->registerJs('TocController.summary()');
 $this->registerJs('CommonStudentController.getSubject()');
+$statusList = StudentSubject::getTocStatus();
+if(Yii::$app->user->hasMakerRole()){
+    $statusList = StudentSubject::getMakerTocStatus();
+}
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -29,7 +33,8 @@ $this->registerJs('CommonStudentController.getSubject()');
                                 <?= $this->render('partials/_search-form.php', [
                                     'model' => $searchModel, 
                                     'url' => isset($searchUrl) ? $searchUrl : '',
-                                    'regionalCode' => $regionalCode
+                                    'regionalCode' => $regionalCode,
+                                    'statusList' => $statusList
                                 ]) ?>
                             </div>
                             <?php
@@ -155,8 +160,8 @@ $this->registerJs('CommonStudentController.getSubject()');
                                                 'label' => 'TOC Status',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                    return Html::dropDownList('status', $model->transfer_of_credit_status, StudentSubject::getTocStatus(), ['class' =>  'toc-status form-control','studentId' => $model->student_id, 'subjectCode' => $model->subject_code, 'id' => $model->student_id.$model->subject_code.'status']);
+                                                'value' => function ($model) use($statusList){
+                                                    return Html::dropDownList('status', $model->transfer_of_credit_status, $statusList, ['class' =>  'toc-status form-control','studentId' => $model->student_id, 'subjectCode' => $model->subject_code, 'id' => $model->student_id.$model->subject_code.'status']);
                                                 },
                                                 'format' => 'raw',
                                             ],
