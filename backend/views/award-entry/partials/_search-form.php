@@ -123,6 +123,9 @@ $form = ActiveForm::begin([
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>
+        <li class="action-button">
+            <a href="<?= yii\helpers\Url::toRoute(['/award-entry/index']) ?>" class="button grey small">Reset</a>
+        </li>
         <?php 
             $exportLink = '/award-entry/get-award-entry-export'; 
             $printLink = '/award-entry/award-entry-print';
