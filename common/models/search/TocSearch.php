@@ -7,6 +7,7 @@ use yii\base\Model;
 use yii\data\ActiveDataProvider;
 use common\models\StudentPreviousSubject;
 use common\models\StudentDocument;
+use common\models\Student;
 
 /**
  * Description of TocSearch
@@ -49,6 +50,7 @@ class TocSearch extends Model
         $query->innerJoin('student_document', 'student_document.student_id = student.id');
         $query->innerJoin('media', 'media.id = student_document.media_id');
         $query->andWhere('student_document.type =:type', [':type' => StudentDocument::PREV_CERTIFICATE]);
+        $query->andWhere('student.application_status =:applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
         
         $dataProvider = new ActiveDataProvider([
             'query' => $query,

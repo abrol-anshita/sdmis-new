@@ -56,6 +56,7 @@ $form = ActiveForm::begin([
                 $form->field($model, 'enrollment_no')->textInput([
                     'autofocus' => false,
                     'class' => 'c9n-ippt',
+                    'autocomplete' => 'off',
                     'placeholder' => 'Enrollment No'
                 ])->label(FALSE);;
             ?>
