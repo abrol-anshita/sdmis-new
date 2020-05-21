@@ -7,6 +7,10 @@ use common\models\caching\ModelCache;
 use common\models\Permission;
 use backend\models\TocForm;
 use common\models\StudentSubject;
+use common\models\search\TocSearch;
+use common\models\StudentPreviousSubject;
+use backend\models\UploadMarkshhetForm;
+
 /**
  * Description of TocaManager
  *
@@ -32,6 +36,126 @@ class TocManagerController extends AdminController
         
         return parent::beforeAction($action);
     }
+    
+    public function actionIndex()
+    {
+        $searchModel = new TocSearch;
+        $model = new UploadMarkshhetForm;
+        if (!empty($this->regionalCode)) {
+            $searchModel->regional_code = $this->regionalCode;
+        }
+        
+        $queryParams = \Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($queryParams);
+
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'regionalCode' => $this->regionalCode,
+            'model' => $model
+        ]);
+    }
+    
+    public function actionUploadFile()
+    {
+        $model = new UploadMarkshhetForm;
+        if (Yii::$app->request->isPost) {
+            if ($model->load(Yii::$app->request->post()) && $model->save()) {
+                $this->setSuccessMessage('File uploaded successfully.');
+                return $this->redirect(Yii::$app->request->referrer);
+            }
+        }
+    }
+
+
+    public function actionAddMarks()
+    {
+        $postData = Yii::$app->request->post();
+        try{
+            if (empty($postData['marks'])) {
+                throw new \components\exceptions\AppException('Marks cannot be empty');
+            }
+            $studentSubject = StudentSubject::findByStudentId($postData['studentId'], [
+                'subjectCode' => $postData['subjectCode'],
+                'isToc' => StudentSubject::IS_TOC_YES,
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            if(empty($studentSubject)){
+                throw new \components\exceptions\AppException('No subject with TOC yes found for subject code-'.$postData['subjectCode']);
+            }
+
+            $studentPreviousSubject = StudentPreviousSubject::findByStudentId($postData['studentId'], [
+                'subjectCode' => $postData['subjectCode'],
+                'isToc' => StudentPreviousSubject::IS_TOC_YES,
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            if(empty($studentPreviousSubject)){
+                throw new \components\exceptions\AppException('No previous subject with TOC yes found for subject code-'.$postData['subjectCode']);
+            }
+            
+            if($postData['type'] == StudentSubject::TYPE_THEORY){
+                $studentSubject->transfer_of_credit_theory_mark = $postData['marks'];
+                $studentPreviousSubject->transfer_of_credit_thory_mark = $postData['marks'];
+                $studentSubject->save(true, ['transfer_of_credit_theory_mark']);
+                $studentPreviousSubject->save(true, ['transfer_of_credit_thory_mark']);
+            }else{
+                $studentSubject->transfer_of_credit_practical_mark = $postData['marks'];
+                $studentPreviousSubject->transfer_of_credit_practical_mark = $postData['marks'];
+                $studentSubject->save(true, ['transfer_of_credit_practical_mark']);
+                $studentPreviousSubject->save(true, ['transfer_of_credit_practical_mark']);
+            }
+        } catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+        return \components\Helper::outputJsonResponse([
+            'success' => 1
+        ]);
+    }
+    
+    public function actionUpdateStatus()
+    {
+        $postData = Yii::$app->request->post();
+        
+        try{
+            if (empty($postData['status'])) {
+                throw new \components\exceptions\AppException('status cannot be empty');
+            }
+            $studentSubject = StudentSubject::findByStudentId($postData['studentId'], [
+                'subjectCode' => $postData['subjectCode'],
+                'isToc' => StudentSubject::IS_TOC_YES,
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if(empty($studentSubject)){
+                throw new \components\exceptions\AppException('No subject with TOC yes found for subject code-'.$postData['subjectCode']);
+            }
+
+            $studentPreviousSubject = StudentPreviousSubject::findByStudentId($postData['studentId'], [
+                'subjectCode' => $postData['subjectCode'],
+                'isToc' => StudentPreviousSubject::IS_TOC_YES,
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            if(empty($studentPreviousSubject)){
+                throw new \components\exceptions\AppException('No previous subject with TOC yes found for subject code-'.$postData['subjectCode']);
+            }
+            
+            $studentPreviousSubject->transfer_of_credit_status = $postData['status'];
+            if($studentPreviousSubject->save(true, ['transfer_of_credit_status'])){
+                if($postData['status'] == StudentSubject::TOC_STATUS_REJECTED){
+                    $studentSubject->delete();
+                }else{
+                    $studentSubject->transfer_of_credit_status = $postData['status'];
+                    $studentSubject->save(true, ['transfer_of_credit_status']);
+                }
+            }
+        } catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+        return \components\Helper::outputJsonResponse([
+            'success' => 1
+        ]);
+    }
+
     public function actionImport()
     {
         $model = new TocForm;

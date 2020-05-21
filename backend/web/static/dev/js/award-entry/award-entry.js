@@ -81,9 +81,8 @@ var AwardEntryController = (function ($) {
                 var guid = elem.attr('guid');
                 var practical_marks = $('#' + guid + 'pr' ).val();
                 var marks = $('#' + guid + 'mr' ).val();
-                //alert();
 
-                if (marks === "") {
+                if (marks === "" && practical_marks === "") {
                     return false;
                 }
 

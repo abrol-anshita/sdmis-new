@@ -1,0 +1,213 @@
+<?php
+use yii\helpers\Html;
+use yii\grid\GridView;
+use common\models\StudentSubject;
+use common\models\Student;
+
+$this->title = 'TOC Manager';
+$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
+$actionUrl = 'award-entry/index';
+$this->registerJs('TocController.summary()');
+$this->registerJs('CommonStudentController.getSubject()');
+?>
+<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
+<div class="page-main-content">
+    <section class="container" >
+        <div class="content-wrap">
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <?= $this->render('/layouts/partials/flash-message.php') ?>
+                    <section class="widget__wrapper">
+                        <div class="table__structure table__structure-scrollable">
+                            <div class="table__structure__head">
+                                <div class="section-head">
+                                    <div class="section-head--title"><?= $this->title; ?></div>
+                                    <div class="section-head__optionSets">
+                                        <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
+                                    </div>
+                                </div>
+                                <?= $this->render('partials/_search-form.php', [
+                                    'model' => $searchModel, 
+                                    'url' => isset($searchUrl) ? $searchUrl : '',
+                                    'regionalCode' => $regionalCode
+                                ]) ?>
+                            </div>
+                            <?php
+                            $actionDropdown = 0; //to be made change
+                            $gridView = GridView::begin([
+                                        'tableOptions' => [
+                                            'class' => 'table'
+                                        ],
+                                        'dataProvider' => $dataProvider,
+                                        'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
+                                        'layout' => "<div class='table--additionalOptions'></div><div class='table__bottom-section table__bottom-section--border-bottom'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>\n<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                                        'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
+                                        'emptyTextOptions' => ['class' => 'empty text-center'],
+                                        'pager' => [
+                                            'prevPageLabel' => 'Previous',
+                                            'nextPageLabel' => 'Next',
+                                            'firstPageLabel' => '<<',
+                                            'lastPageLabel' => '>>',
+                                        ],
+                                        'columns' => [
+                                            [
+                                                'class' => 'yii\grid\SerialColumn',
+                                                'contentOptions' => function($model) {
+                                                   return [
+                                                        //'class' => $model->course_code == \common\models\Course::SECONDARY ? 'course-secondary' : 'course-senior-secondary',
+                                                    ];
+                                                 }
+                                            ],
+
+                                            [
+                                                'attribute' => 'academic_year_code',
+                                                'label' => 'Academic Year', 
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'format' => 'raw',
+                                                'value' => function($model){
+                                                    $str = !empty($model->student->academicYearCode) ? $model->student->academicYearCode->name."<br>" : '';
+                                                    $str .= $model->student->stream_code. ' - ' . substr($model->student->block_code, -1);
+                                                    return $str;
+                                                }
+                                                
+                                            ],
+                                            [
+                                                'attribute' => 'regional_code',
+                                                'label' => 'RC',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function($model){
+                                                    return !empty($model->student->regionalCode) ? $model->student->regional_code : '';
+                                                }
+                                            ],
+                                            [
+                                                'attribute' => 'enrollment_no',
+                                                'label' => 'Enrollment/Course', 
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'format' => 'raw',
+                                                'value' => function($model){
+                                                    $str = !empty($model->student->enrollment_no) ? $model->student->enrollment_no."<br>" : '';
+                                                    $str .= $model->student->courseCode->name;
+                                                    return $str;
+                                                }
+                                                
+                                            ],
+                                            [
+                                                'attribute' => 'prev_details',
+                                                'label' => 'Prev. Details', 
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'format' => 'raw',
+                                                'value' => function($model){
+                                                    $str = !empty($model->student->previous_board) ? $model->student->previous_board."<br>" : '';
+                                                    $str .= $model->student->previous_year_of_passing. " - ". $model->student->previous_roll_number;
+                                                    return $str;
+                                                }
+                                                
+                                            ],
+                                            [
+                                                'attribute' => 'subject_code',
+                                                'label' => 'Subject',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return !empty($model->subjectCode) ? $model->subject_code.'-'.$model->subjectCode->name : ''    ;
+                                                }
+                                            ],
+                                            [
+                                                'attribute' => 'transfer_of_credit_thory_mark',
+                                                'label' => 'Theory Marks',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return Html::textInput('marks', $model->transfer_of_credit_thory_mark, [
+                                                        'class' =>  'add_marks form-control', 
+                                                        'prevMarks' => $model->transfer_of_credit_thory_mark, 
+                                                        'studentId' => $model->student_id, 
+                                                        'subjectCode' => $model->subject_code, 
+                                                        'type' => StudentSubject::TYPE_THEORY, 
+                                                        'id' => $model->student_id.$model->subject_code.'mr'
+                                                    ]);
+                                                },
+                                                'format' => 'raw',
+                                            ],
+                                            [
+                                                'attribute' => 'transfer_of_credit_practical_mark',
+                                                'label' => 'Practical Marks',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return Html::textInput('practical_marks', $model->transfer_of_credit_practical_mark, [
+                                                        'class' =>  'add_marks form-control',
+                                                        'prevMarks' => $model->transfer_of_credit_practical_mark,
+                                                        'studentId' => $model->student_id, 
+                                                        'subjectCode' => $model->subject_code, 
+                                                        'type' => StudentSubject::TYPE_PRACTICAL, 
+                                                        'id' => $model->student_id.$model->subject_code.'pr'
+                                                    ]);
+                                                },
+                                                'format' => 'raw',
+                                            ],
+                                            [
+                                                'attribute' => 'status',
+                                                'label' => 'TOC Status',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return Html::dropDownList('status', $model->transfer_of_credit_status, StudentSubject::getTocStatus(), ['class' =>  'toc-status form-control','studentId' => $model->student_id, 'subjectCode' => $model->subject_code, 'id' => $model->student_id.$model->subject_code.'status']);
+                                                },
+                                                'format' => 'raw',
+                                            ],
+                                            [
+                                                'header' => 'Action',
+                                                'class' => 'yii\grid\ActionColumn',
+                                                'template' => '{upload} {view}',
+                                                'buttons' => [
+                                                    'upload' => function ($url, $model, $key) {
+                                                        if($model->student->marksheet_received == Student::MARSHEET_RECEIVED_NO){
+                                                            return Html::button('<i class="fa fa-upload"></i>', [
+                                                                'title' => Yii::t('yii', 'Upload Marksheet'),
+                                                                'class' => 'icon upload',
+                                                                'studentId' => $model->student_id
+                                                            ]);
+                                                        }
+                                                    },
+                                                    'view' => function ($url, $model, $key) {
+                                                        return Html::button('<i class="fa fa-eye"></i>', [
+                                                            'title' => Yii::t('yii', 'View Marksheet'),
+                                                            'class' => 'icon view',
+                                                            'href' => $model->cdn_path,
+                                                            'data' => [
+                                                                'fancybox' => 'gallery'
+                                                            ]
+                                                            
+                                                        ]);
+                                                    },
+                                                ],
+                                                'headerOptions' => [
+                                                    'width' => '15%',
+                                                    'class' => 'scrolling__element head'
+                                                ],
+                                                'contentOptions' => [
+                                                    'class' => 'scrolling__element'
+                                                ]
+                                            ],
+                                        ],
+                            ]);
+
+                            $gridView->end();
+                            ?>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<?=
+    $this->render('partials/_upload-file-modal.php', [
+       'model' => $model
+    ]);
+?>

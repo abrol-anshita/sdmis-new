@@ -1542,7 +1542,38 @@ var CommonStudentController = (function ($) {
         if(type.val() != ""){
             type.trigger('change');
         } 
-        }
+        },
+        getSubject: function() {
+            $('.course_code').on('change', function (){
+                var elem = $(this);
+                var courseCode = elem.val();
+                if (typeof courseCode === "undefined" || courseCode === "") {
+                    return;
+                }
+                $.ajax({
+                    type: 'POST',
+                    url: baseHttpPath + '/common/dropdown-list/get-subject',
+                    dataType: 'json',
+                    data: {courseCode: courseCode, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $('.subject_code').html(data.template);
+                            $(".subject_code").trigger("chosen:updated");
+                            $(".chzn-select").chosen({width: '100%'});
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    },
+                    beforeSend: function (jqXHR, settings) {
+                        $().showScreenLoader();
+                    },
+                    complete: function (jqXHR, textStatus) {
+                        $().hideScreenLoader();
+                    }
+                });
+            });
+        },
         
     };
 }(jQuery));

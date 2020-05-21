@@ -41,6 +41,8 @@ class StudentSubject extends BaseStudentSubject
     const TMA_STATUS_AI_FREEZE = 1;
     const TMA_STATUS_RC_FREEZE = 2;
     const PART_ADMISSION_SUBJACT = 4;
+    const TYPE_THEORY = 1;
+    const TYPE_PRACTICAL = 2;
     
     /**
      * @inheritdoc
@@ -436,5 +438,14 @@ class StudentSubject extends BaseStudentSubject
         }
         
         return $list;
+    }
+    
+    public static function getTocStatus()
+    {
+        return [
+            self::TOC_STATUS_APPLIED => 'Applied',
+            self::TOC_STATUS_APPROVED => 'Approved',
+            self::TOC_STATUS_REJECTED => 'Rejected'
+        ];
     }
 }

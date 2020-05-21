@@ -1,0 +1,91 @@
+<?php
+
+namespace common\models\search;
+
+use Yii;
+use yii\base\Model;
+use yii\data\ActiveDataProvider;
+use common\models\StudentPreviousSubject;
+use common\models\StudentDocument;
+
+/**
+ * Description of TocSearch
+ *
+ * @author Nitish
+ */
+class TocSearch extends Model
+{
+
+    public $academic_year_code;
+    public $stream_code;
+    public $block_code;
+    public $regional_code;
+    public $enrollment_no;
+    public $course_code;
+    public $subject_code;
+    public $status;
+
+    public function rules()
+    {
+        return [
+            [['academic_year_code', 'stream_code', 'block_code', 'regional_code', 'course_code', 'subject_code', 'status'], 'integer'],
+            [['enrollment_no'], 'string']
+        ];
+    }
+
+    public function search($params = [], $print = false)
+    {
+        $this->load($params);
+        
+        $query = StudentPreviousSubject::find()
+                ->select([
+                    'student_previous_subject.*',
+                    'media.cdn_path cdn_path'
+                ])
+                ->where('student_previous_subject.is_transfer_of_credit =:isToc', [
+            ':isToc' => StudentPreviousSubject::IS_TOC_YES
+        ]);
+        $query->innerJoin('student', 'student.id = student_previous_subject.student_id');
+        $query->innerJoin('student_document', 'student_document.student_id = student.id');
+        $query->innerJoin('media', 'media.id = student_document.media_id');
+        $query->andWhere('student_document.type =:type', [':type' => StudentDocument::PREV_CERTIFICATE]);
+        
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'pagination' => [
+                'pageSize' => Yii::$app->params['paginationLimit']
+            ],
+        ]);
+        
+        if(!empty($this->block_code)){
+            $this->stream_code = substr($this->block_code, 0, 1);
+        }
+        $query->andFilterWhere([
+            'student.academic_year_code'=> $this->academic_year_code,
+            'student.regional_code'=> $this->regional_code,
+            'student.stream_code'=> $this->stream_code,
+            'student.block_code'=> $this->block_code,
+            'student.regional_code'=> $this->regional_code,
+            'student.course_code'=> $this->course_code,
+            'student_previous_subject.subject_code'=> $this->subject_code,
+            'student.enrollment_no'=> $this->enrollment_no,
+            'student_previous_subject.status'=> $this->status,
+        ]);
+        
+        $query->orderBy([
+            'student.created_on' => SORT_DESC,
+            'student.academic_year_code' => SORT_ASC,
+            'student.regional_code' => SORT_ASC,
+            'student.stream_code' => SORT_ASC,
+            'student.block_code' => SORT_ASC,
+            'student_previous_subject.subject_code' => SORT_ASC
+        ]);
+
+        if($print){
+            return $query->asArray()->all();
+        }
+        
+        return $dataProvider;
+    }
+
+}
