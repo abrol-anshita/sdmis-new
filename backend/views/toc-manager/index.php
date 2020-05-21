@@ -168,7 +168,7 @@ if(Yii::$app->user->hasJDSSSRole()){
                                                 },
                                                 'format' => 'raw',
                                             ],
-                                            [
+                                            [ 
                                                 'header' => 'Action',
                                                 'class' => 'yii\grid\ActionColumn',
                                                 'template' => '{upload} {view}',
