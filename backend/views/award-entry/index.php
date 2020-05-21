@@ -126,7 +126,7 @@ $this->registerJs('AwardEntryController.getSerialCode()');
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    if(Yii::$app->user->hasVerifierRole()){
+                                                    if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasVerifierRole()){
                                                         return Html::textInput('marks', $model->marks, ['class' =>  'add_marks', 'guid' => $model->guid, 'id' => $model->guid.'mr']);
                                                     }
                                                     return $model->marks;
@@ -139,7 +139,7 @@ $this->registerJs('AwardEntryController.getSerialCode()');
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    if(Yii::$app->user->hasVerifierRole()){
+                                                    if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasVerifierRole()){
                                                         return Html::textInput('practical_marks', $model->practical_marks, ['class' =>  'add_marks', 'guid' => $model->guid, 'id' => $model->guid.'pr']);
                                                     }
                                                     return $model->practical_marks;
