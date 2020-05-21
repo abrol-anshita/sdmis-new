@@ -53,6 +53,15 @@ $form = ActiveForm::begin([
         </li>
         <li>
             <?=
+                $form->field($model, 'enrollment_no')->textInput([
+                    'autofocus' => false,
+                    'class' => 'c9n-ippt',
+                    'placeholder' => 'Enrollment No'
+                ])->label(FALSE);;
+            ?>
+        </li>
+        <li>
+            <?=
                     $form->field($model, 'course_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
