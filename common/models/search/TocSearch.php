@@ -8,6 +8,8 @@ use yii\data\ActiveDataProvider;
 use common\models\StudentPreviousSubject;
 use common\models\StudentDocument;
 use common\models\Student;
+use common\models\StudentSubject;
+use common\models\Stream;
 
 /**
  * Description of TocSearch
@@ -42,10 +44,7 @@ class TocSearch extends Model
                 ->select([
                     'student_previous_subject.*',
                     'media.cdn_path cdn_path'
-                ])
-                ->where('student_previous_subject.is_transfer_of_credit =:isToc', [
-            ':isToc' => StudentPreviousSubject::IS_TOC_YES
-        ]);
+                ])->where('student_previous_subject.is_transfer_of_credit =:isToc', [':isToc' => StudentPreviousSubject::IS_TOC_YES]);
         $query->innerJoin('student', 'student.id = student_previous_subject.student_id');
         $query->innerJoin('student_document', 'student_document.student_id = student.id');
         $query->innerJoin('media', 'media.id = student_document.media_id');
@@ -81,6 +80,16 @@ class TocSearch extends Model
             'student.block_code' => SORT_ASC,
             'student_previous_subject.subject_code' => SORT_ASC
         ]);
+        if(Yii::$app->user->hasMakerRole()){
+            $query->andWhere(['IN','student_previous_subject.transfer_of_credit_status', array_keys(StudentSubject::getMakerTocStatus())]);
+        }
+        if(Yii::$app->user->hasJDSSSRole()){
+            $query->andWhere(['IN','student_previous_subject.transfer_of_credit_status', array_keys(StudentSubject::getJDSSSTocStatus())]);
+        }
+        
+        if (Yii::$app->user->hasOnDemandMakerRole()) {
+            $query->andWhere('student.stream_code >=:streamCode', [':streamCode' => Stream::STREAM_3CODE]);
+        }
         
         if($print){
             return $query->asArray()->all();

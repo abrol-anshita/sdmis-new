@@ -406,8 +406,8 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/toc-manager/import']),
-                        'name' => 'Import',
+                        'url' => Url::toRoute(['/toc-manager/index']),
+                        'name' => 'Summary',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
@@ -640,7 +640,28 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/ondemand/eservice-maker']),
                 'name' => 'Student E-Services',
             ],
-           
+            'toc-manager' => [
+                'icon' => 'fa fa-list',
+                'url' => 'javascript:void()',
+                'name' => 'TOC Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/toc-manager/index']),
+                        'name' => 'Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/toc-manager/export-raw']),
+                        'name' => 'Export',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/toc-manager/export']),
+                        'name' => 'Export (Result Cell)',
+                    ],
+                ]
+            ],
         ];
     }
     
@@ -1022,8 +1043,8 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/toc-manager/import']),
-                        'name' => 'Import',
+                        'url' => Url::toRoute(['/toc-manager/index']),
+                        'name' => 'Summary',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
@@ -1314,8 +1335,8 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/toc-manager/import']),
-                        'name' => 'Import',
+                        'url' => Url::toRoute(['/toc-manager/index']),
+                        'name' => 'Summary',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
@@ -1864,6 +1885,18 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/modules/eservice-maker']),
                 'name' => 'Student E-Services',
             ],
+            'toc-manager' => [
+                'icon' => 'fa fa-list',
+                'url' => 'javascript:void()',
+                'name' => 'TOC Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/toc-manager/index']),
+                        'name' => 'Summary',
+                    ],
+                ]
+            ]
         ];
     }
     

@@ -458,4 +458,13 @@ class StudentSubject extends BaseStudentSubject
             self::TOC_STATUS_VERIFIED => 'Verified',
         ];
     }
+    
+    public static function getJDSSSTocStatus()
+    {
+        return [
+            self::TOC_STATUS_VERIFIED => 'Verified',
+            self::TOC_STATUS_APPROVED => 'Approved',
+            self::TOC_STATUS_REJECTED => 'Rejected'
+        ];
+    }
 }

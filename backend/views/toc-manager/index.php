@@ -13,6 +13,9 @@ $statusList = StudentSubject::getTocStatus();
 if(Yii::$app->user->hasMakerRole()){
     $statusList = StudentSubject::getMakerTocStatus();
 }
+if(Yii::$app->user->hasJDSSSRole()){
+    $statusList = StudentSubject::getJDSSSTocStatus();
+}
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
