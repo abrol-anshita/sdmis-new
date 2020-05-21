@@ -2,6 +2,7 @@
 use yii\helpers\Html;
 use yii\grid\GridView;
 use common\models\StudentSubject;
+use common\models\Student;
 
 $this->title = 'TOC Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
@@ -165,11 +166,13 @@ $this->registerJs('CommonStudentController.getSubject()');
                                                 'template' => '{upload} {view}',
                                                 'buttons' => [
                                                     'upload' => function ($url, $model, $key) {
-                                                        return Html::button('<i class="fa fa-upload"></i>', [
-                                                            'title' => Yii::t('yii', 'Upload Marksheet'),
-                                                            'class' => 'icon upload',
-                                                            'studentId' => $model->student_id
-                                                        ]);
+                                                        if($model->student->marksheet_received == Student::MARSHEET_RECEIVED_NO){
+                                                            return Html::button('<i class="fa fa-upload"></i>', [
+                                                                'title' => Yii::t('yii', 'Upload Marksheet'),
+                                                                'class' => 'icon upload',
+                                                                'studentId' => $model->student_id
+                                                            ]);
+                                                        }
                                                     },
                                                     'view' => function ($url, $model, $key) {
                                                         return Html::button('<i class="fa fa-eye"></i>', [

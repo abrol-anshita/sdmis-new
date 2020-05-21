@@ -6,6 +6,7 @@ use Yii;
 use yii\base\Model;
 use yii\web\UploadedFile;
 use common\models\Media;
+use common\models\Student;
 
 /**
  * Description of UploadMarkshhetForm
@@ -50,6 +51,11 @@ class UploadMarkshhetForm extends Model
                 }
                 $mediaId = $result['media']['orig'];
                 \common\models\StudentDocument::SaveDocument($this->student_id, \common\models\StudentDocument::PREV_CERTIFICATE, $mediaId);
+                $studentModel = Student::findById($this->student_id, [
+                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                ]);
+                $studentModel->marksheet_received = Student::MARSHEET_RECEIVED_YES;
+                $studentModel->save(true, ['marksheet_received']);
                 $transaction->commit();
             }
             return TRUE;
