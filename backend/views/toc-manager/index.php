@@ -174,7 +174,7 @@ if(Yii::$app->user->hasJDSSSRole()){
                                                 'template' => '{upload} {view}',
                                                 'buttons' => [
                                                     'upload' => function ($url, $model, $key) {
-                                                        if($model->student->marksheet_received == Student::MARSHEET_RECEIVED_NO){
+                                                        if($model->student->marksheet_received == Student::MARSHEET_RECEIVED_NO && (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole())){
                                                             return Html::button('<i class="fa fa-upload"></i>', [
                                                                 'title' => Yii::t('yii', 'Upload Marksheet'),
                                                                 'class' => 'icon upload',
