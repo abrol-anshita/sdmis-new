@@ -52,7 +52,7 @@ class BannerController extends AdminController
             if(!empty($model->file)){
                 $model->media_id = $model->saveMedia();
             }
-            if ($model->validate() && $model->save()) {
+            if ($model->save(false)) {
                 $this->setSuccessMessage('Banner Data saved successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['banner/index']));
             }
