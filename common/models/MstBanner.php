@@ -64,6 +64,14 @@ class MstBanner extends BaseMstBanner
         if (isset($params['mediaId'])) {
             $modelAQ->andWhere($tableName . '.media_id =:mediaId', [':mediaId' => $params['mediaId']]);
         }
+        
+        if (isset($params['status'])) {
+            $modelAQ->andWhere($tableName . '.is_active =:status', [':status' => $params['status']]);
+        }
+        
+        if(isset($params['joinMedia'])){
+            $modelAQ->innerJoin('media', 'media.id = mst_banner.media_id');
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -113,5 +121,19 @@ class MstBanner extends BaseMstBanner
         $awsResponse = $model->processLocalFileAndCreateNewMedia($filePath, $options);
         
         return $response = ['success' => 1, 'extension' => $extension, 'fileName' => $fileName, 'media' => $awsResponse];
+    }
+    
+    public static function getBannerDropdown($mediaId = NULL, $params = [])
+    {
+        $queryParams = [
+            'selectCols' => ['media.cdn_path'],
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'joinMedia' => true,
+            'status' => caching\ModelCache::IS_ACTIVE_YES
+        ];
+        if(!empty($mediaId)){
+            $queryParams['mediaId'] = $mediaId;
+        }
+        return self::findByParams($queryParams);
     }
 }

@@ -103,76 +103,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                 <!-- End Navigation section -->
                 <!-- Main Menu end -->
 
-                <div class="streams__wrapper-banner">
-                    <div class="banner--item">
-                        <figure>
-                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/IMG-20200521-WA0053.jpg" class="img-fluid">
-                        </figure>
-                    </div>
-<!--                    <div class="banner--item">
-                        <figure> 
-                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/NIOs_Covid.jpg" class="img-fluid">
-                        </figure>
-                    </div>
-                    <div class="banner--item">
-                        <figure> 
-                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/notification-banner.jpg" class="img-fluid">
-                        </figure>
-                    </div>
-                    <div class="banner--item">
-                        <figure>
-                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-swayam.jpg" class="img-fluid">
-                        </figure>
-                    </div>
-                    <div class="banner--item">
-                        <figure>
-                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/pariksha-banner2020.jpg" class="img-fluid">
-                        </figure>
-                    </div>
-                    <div class="banner--item">
-                        <figure>
-                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/ExamFee_April2020.jpg" class="img-fluid">
-                        </figure>
-                    </div>
-                    <div class="banner--item">
-                        <figure>
-                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/swach-bharat.jpg" class="img-fluid">
-                        </figure>
-                    </div>
-                    <div class="banner--item">
-                        <a href="/home/fake-website-lists">
-                            <figure>
-                                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/fake-website-banner.jpg" class="img-fluid">
-                            </figure>
-                        </a>
-
-                    </div>
-                    <div class="banner--item">
-                        <figure>
-                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-3.jpg" class="img-fluid">
-                        </figure>
-                    </div>
-                    <div class="banner--item">
-                        <figure>
-                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-ondemand-exam.jpg" class="img-fluid">
-                        </figure>
-                    </div>
-                    <div class="banner--item">
-                        <figure>
-                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-eservicesV2.jpg" class="img-fluid">
-                        </figure>
-                    </div>
-                    <div class="banner--item">
-                        <figure>
-                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-our-priority.jpg" class="img-fluid">
-                        </figure>
-                    </div>
-                    <div class="banner--item">
-                        <figure>
-                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/banner/banner-yoga-teacher.jpg" class="img-fluid">
-                        </figure>
-                    </div>-->
-                </div>
+                <?= $this->render('partials/_banner.php') ?>
                 <?php $blockCode = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE); ?>
                 <?php $blockName = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode) : '';  ?>
                 <div class="streams__wrapper-stream">
