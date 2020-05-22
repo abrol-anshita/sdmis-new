@@ -67,40 +67,39 @@ if(Yii::$app->user->hasJDSSSRole()){
                                                  }
                                             ],
 
+//                                            [
+//                                                'attribute' => 'academic_year_code',
+//                                                'label' => 'Academic Year', 
+//                                                'filter' => false,
+//                                                'sortLinkOptions' => ['class' => 'sort'],
+//                                                'format' => 'raw',
+//                                                'value' => function($model){
+//                                                    $str = !empty($model->student->academicYearCode) ? $model->student->academicYearCode->name."<br>" : '';
+//                                                    $str .= $model->student->stream_code. ' - ' . substr($model->student->block_code, -1);
+//                                                    return $str;
+//                                                }
+//                                                
+//                                            ],
+//                                            [
+//                                                'attribute' => 'regional_code',
+//                                                'label' => 'RC',
+//                                                'filter' => false,
+//                                                'sortLinkOptions' => ['class' => 'sort'],
+//                                                'value' => function($model){
+//                                                    return !empty($model->student->regionalCode) ? $model->student->regional_code : '';
+//                                                }
+//                                            ],
                                             [
-                                                'attribute' => 'academic_year_code',
-                                                'label' => 'Academic Year', 
+                                                'attribute' => 'reference_no',
+                                                'label' => 'Reference No',
                                                 'filter' => false,
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'format' => 'raw',
-                                                'value' => function($model){
-                                                    $str = !empty($model->student->academicYearCode) ? $model->student->academicYearCode->name."<br>" : '';
-                                                    $str .= $model->student->stream_code. ' - ' . substr($model->student->block_code, -1);
-                                                    return $str;
-                                                }
-                                                
-                                            ],
-                                            [
-                                                'attribute' => 'regional_code',
-                                                'label' => 'RC',
-                                                'filter' => false,
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function($model){
-                                                    return !empty($model->student->regionalCode) ? $model->student->regional_code : '';
-                                                }
+                                                'sortLinkOptions' => ['class' => 'sort']
                                             ],
                                             [
                                                 'attribute' => 'enrollment_no',
-                                                'label' => 'Enrollment/Course', 
+                                                'label' => 'Enrollment No', 
                                                 'filter' => false,
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'format' => 'raw',
-                                                'value' => function($model){
-                                                    $str = !empty($model->student->enrollment_no) ? $model->student->enrollment_no."<br>" : '';
-                                                    $str .= $model->student->courseCode->name;
-                                                    return $str;
-                                                }
-                                                
+                                                'sortLinkOptions' => ['class' => 'sort']
                                             ],
                                             [
                                                 'attribute' => 'prev_details',
@@ -136,7 +135,7 @@ if(Yii::$app->user->hasJDSSSRole()){
                                                         'studentId' => $model->student_id, 
                                                         'subjectCode' => $model->subject_code, 
                                                         'type' => StudentSubject::TYPE_THEORY, 
-                                                        'id' => $model->student_id.$model->subject_code.'mr'
+                                                        'id' => $model->student_id.$model->subject_code.'_th'
                                                     ]);
                                                 },
                                                 'format' => 'raw',
@@ -153,10 +152,21 @@ if(Yii::$app->user->hasJDSSSRole()){
                                                         'studentId' => $model->student_id, 
                                                         'subjectCode' => $model->subject_code, 
                                                         'type' => StudentSubject::TYPE_PRACTICAL, 
-                                                        'id' => $model->student_id.$model->subject_code.'pr'
+                                                        'id' => $model->student_id.$model->subject_code.'_pr'
                                                     ]);
                                                 },
                                                 'format' => 'raw',
+                                            ],
+                                            [
+                                                'attribute' => 'total_marks',
+                                                'label' => 'Total Marks',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'format' => 'raw',
+                                                'value' => function ($model) {
+                                                    $string = $model->student_id.$model->subject_code.'_tot';
+                                                    return "<span id= $string >".($model->transfer_of_credit_thory_mark + $model->transfer_of_credit_practical_mark)."</span>";
+                                                }
                                             ],
                                             [
                                                 'attribute' => 'status',

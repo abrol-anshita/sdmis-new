@@ -23,7 +23,8 @@ var TocController = (function ($) {
                     data: {marks: marks, studentId : studentId, subjectCode: subjectCode, type: type, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
-                            
+                            elem.attr('prevMarks', marks);
+                            TocController.calculateSum(type, marks, studentId, subjectCode)
                         }
                     },
                     error: function (jqXHR, textStatus, errorThrown) {
@@ -90,6 +91,19 @@ var TocController = (function ($) {
                 });
                 
             });
+        },
+        calculateSum : function(type, marks, studentId, subjectCode){
+            if(type == 1){
+                var theory_marks = marks;
+                var practical_marks = $('#'+studentId+subjectCode+'_pr').val();
+            }else if(type == 2){
+                var theory_marks = $('#'+studentId+subjectCode+'_th').val();
+                var practical_marks = marks;
+            }
+            theory_marks = parseInt(theory_marks);
+            practical_marks = parseInt(practical_marks);
+            var total = theory_marks+practical_marks;
+            $('#'+studentId+subjectCode+'_tot').html(total);
         },
         uploadFile : function(){
             $('.upload').on('click', function(){

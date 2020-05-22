@@ -20,6 +20,11 @@ class StudentPreviousSubject extends BaseStudentPreviousSubject
     const TOC_STATUS_REJECTED = 2;
     
     public $cdn_path;
+    public $reference_no;
+    public $enrollment_no;
+    public $total_marks;
+
+
     /**
      * @inheritdoc
      */

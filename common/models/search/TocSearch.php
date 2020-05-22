@@ -24,6 +24,7 @@ class TocSearch extends Model
     public $block_code;
     public $regional_code;
     public $enrollment_no;
+    public $reference_no;
     public $course_code;
     public $subject_code;
     public $status;
@@ -32,7 +33,7 @@ class TocSearch extends Model
     {
         return [
             [['academic_year_code', 'stream_code', 'block_code', 'regional_code', 'course_code', 'subject_code', 'status'], 'integer'],
-            [['enrollment_no'], 'string']
+            [['enrollment_no', 'reference_no'], 'string']
         ];
     }
 
@@ -43,7 +44,9 @@ class TocSearch extends Model
         $query = StudentPreviousSubject::find()
                 ->select([
                     'student_previous_subject.*',
-                    'media.cdn_path cdn_path'
+                    'media.cdn_path cdn_path',
+                    'student.reference_no reference_no',
+                    'student.enrollment_no enrollment_no'
                 ])->where('student_previous_subject.is_transfer_of_credit =:isToc', [':isToc' => StudentPreviousSubject::IS_TOC_YES]);
         $query->innerJoin('student', 'student.id = student_previous_subject.student_id');
         $query->innerJoin('student_document', 'student_document.student_id = student.id');
@@ -56,6 +59,19 @@ class TocSearch extends Model
             'pagination' => [
                 'pageSize' => Yii::$app->params['paginationLimit']
             ],
+            'sort' => [
+                'attributes' => [
+                    'reference_no', 'enrollment_no', 'subject_code',
+                    'reference_no' => [
+                        'asc' => ['student.reference_no' => SORT_ASC],
+                        'desc' => ['student.reference_no' => SORT_DESC],
+                    ],
+                    'enrollment_no' => [
+                        'asc' => ['student.enrollment_no' => SORT_ASC],
+                        'desc' => ['student.enrollment_no' => SORT_DESC],
+                    ]
+                ]
+            ]
         ]);
         
         if(!empty($this->block_code)){
@@ -69,6 +85,7 @@ class TocSearch extends Model
             'student.course_code'=> $this->course_code,
             'student_previous_subject.subject_code'=> $this->subject_code,
             'student.enrollment_no'=> $this->enrollment_no,
+            'student.reference_no'=> $this->reference_no,
             'student_previous_subject.transfer_of_credit_status'=> $this->status,
         ]);
         
@@ -94,7 +111,7 @@ class TocSearch extends Model
         if($print){
             return $query->asArray()->all();
         }
-
+        
         return $dataProvider;
     }
 
