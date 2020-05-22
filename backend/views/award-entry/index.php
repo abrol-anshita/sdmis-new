@@ -133,19 +133,19 @@ $this->registerJs('AwardEntryController.getSerialCode()');
                                                 },
                                                 'format' => 'raw',
                                             ],
-                                            [
-                                                'attribute' => 'practical_marks',
-                                                'label' => 'Practical Marks',
-                                                'filter' => false,
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                    if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasVerifierRole()){
-                                                        return Html::textInput('practical_marks', $model->practical_marks, ['class' =>  'add_marks', 'guid' => $model->guid, 'id' => $model->guid.'pr']);
-                                                    }
-                                                    return $model->practical_marks;
-                                                },
-                                                'format' => 'raw',
-                                            ],
+//                                            [
+//                                                'attribute' => 'practical_marks',
+//                                                'label' => 'Practical Marks',
+//                                                'filter' => false,
+//                                                'sortLinkOptions' => ['class' => 'sort'],
+//                                                'value' => function ($model) {
+//                                                    if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasVerifierRole()){
+//                                                        return Html::textInput('practical_marks', $model->practical_marks, ['class' =>  'add_marks', 'guid' => $model->guid, 'id' => $model->guid.'pr']);
+//                                                    }
+//                                                    return $model->practical_marks;
+//                                                },
+//                                                'format' => 'raw',
+//                                            ],
                                             
 //                                            [
 //                                                'header' => 'Action',
