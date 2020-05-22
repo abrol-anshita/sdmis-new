@@ -58,7 +58,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($model) {
                                             if ($model->media_id) {
-                                                return Html::a("<span class='fa fa-image'><span class='title'></span>", $model->media->cdn_path, ['class' => 'media', 'title' => $model->media->filename, 'data-fancybox' => 'gallery']);
+                                                return Html::a("<span class='fa fa-image'><span class='title'></span>", $model->media->cdn_path, ['class' => 'media', 'title' => $model->media->filename, 'data-fancybox' => '']);
                                             }
                                         },
                                     ],

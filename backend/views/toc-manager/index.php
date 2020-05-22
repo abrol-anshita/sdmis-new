@@ -188,7 +188,7 @@ if(Yii::$app->user->hasJDSSSRole()){
                                                             'class' => 'icon view',
                                                             'href' => $model->cdn_path,
                                                             'data' => [
-                                                                'fancybox' => 'gallery'
+                                                                'fancybox' => ''
                                                             ]
                                                             
                                                         ]);
