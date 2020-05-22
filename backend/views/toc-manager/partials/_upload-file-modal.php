@@ -2,6 +2,8 @@
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\bootstrap\ActiveForm;
+use common\models\Student;
+
 ?>
 <div id="prevSubjectsModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel">
     <div class="modal-dialog">
@@ -15,8 +17,7 @@ use yii\bootstrap\ActiveForm;
                     $form = ActiveForm::begin([
                         'id' => 'UploadFile',
                         'action' => Url::toRoute(['/toc-manager/upload-file']),
-                        'method' => 'post',
-                        'options' => ['enctype' => 'multipart/form-data']
+                        'method' => 'post'
                     ]);
                 ?>
                 <div class="row">
@@ -24,10 +25,12 @@ use yii\bootstrap\ActiveForm;
                         <div class="row">
                             <div class="col-md-6 col-sm-12">
                                 <?=
-                                $form->field($model, "file", [
-                                    'template' => "{label}\n<div class='custom-upload'><input  type='text' class='showFile' placeholder='Upload only image file...' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i>Browse… 
-                                                {input}</span></label></div>\n{error}",
-                                ])->fileInput(['class' => 'hide filepicker'])->label('Select File')
+                                        $form->field($model, 'status', [
+                                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                                        ])
+                                        ->dropDownList(
+                                                [Student::MARSHEET_RECEIVED_YES => 'Received', Student::MARSHEET_RECEIVED_NO => 'Not Received'], ['class' => 'chzn-select', 'prompt' => 'select status' ]
+                                        )->label('Status');
                                 ?>
                             </div>
                         </div>
@@ -40,7 +43,7 @@ use yii\bootstrap\ActiveForm;
                     <div class="col-md-12 col-xs-12">
                         <div class="form-group">
                             <div class="grouping equal-button grouping__leftAligned">
-                                <?= yii\bootstrap\Html::submitButton("Upload", ['class' => 'button blue small', 'name' => 'button']) ?>
+                                <?= yii\bootstrap\Html::submitButton("Submit", ['class' => 'button blue small', 'name' => 'button']) ?>
                             </div>
                         </div>
                     </div>

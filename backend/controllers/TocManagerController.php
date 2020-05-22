@@ -62,7 +62,7 @@ class TocManagerController extends AdminController
         $model = new UploadMarkshhetForm;
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->save()) {
-                $this->setSuccessMessage('File uploaded successfully.');
+                $this->setSuccessMessage('Failed marksheet status updated successfully.');
                 return $this->redirect(Yii::$app->request->referrer);
             }
         }

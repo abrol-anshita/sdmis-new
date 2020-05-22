@@ -20,13 +20,16 @@ class UploadMarkshhetForm extends Model
      */
     public $file;
     public $student_id;
+    public $status;
+    
     /**
      * @return array the validation rules.
      */
     public function rules()
     {
         return [
-            [['student_id'], 'integer'],
+            [['student_id', 'status'], 'required'],
+            [['student_id', 'status'], 'integer'],
             [['file'], 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
         ];
     }
@@ -35,29 +38,15 @@ class UploadMarkshhetForm extends Model
     {
         $transaction = \Yii::$app->db->beginTransaction();
         try {
-            $this->file = UploadedFile::getInstance($this, 'file');
-            if(empty($this->file) || empty($this->student_id)){
+            if(empty($this->student_id)){
                 return false;
             }
-            $uploadDir = \Yii::$app->params['upload.dir.back'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
-            $extension = $this->file->extension;
-            $fileName = time() . '_' . $this->file->baseName;
-            $filePath = $uploadDir . '/' . $fileName. '.' . $extension;
-            if ($this->file->saveAs($filePath)) {
-                $result = $this->saveOnS3($fileName . '.' . $extension, $extension);
-                
-                if (empty($result['media'])) {
-                    throw new AppException('Something went wrong while uploading file');
-                }
-                $mediaId = $result['media']['orig'];
-                \common\models\StudentDocument::SaveDocument($this->student_id, \common\models\StudentDocument::PREV_CERTIFICATE, $mediaId);
-                $studentModel = Student::findById($this->student_id, [
-                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
-                ]);
-                $studentModel->marksheet_received = Student::MARSHEET_RECEIVED_YES;
-                $studentModel->save(true, ['marksheet_received']);
-                $transaction->commit();
-            }
+            $studentModel = Student::findById($this->student_id, [
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            $studentModel->marksheet_received = $this->status;
+            $studentModel->save(true, ['marksheet_received']);
+            $transaction->commit();
             return TRUE;
         }
         catch (\Exception $ex) {
