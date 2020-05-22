@@ -1,0 +1,116 @@
+<?php
+
+namespace common\models;
+
+use Yii;
+use common\models\base\MstBanner as BaseMstBanner;
+use common\models\Media;
+
+/**
+ * Description of MstBanner
+ *
+ * @author Nitish
+ */
+class MstBanner extends BaseMstBanner
+{
+    public $file;
+    
+    public function rules()
+    {
+        $rules = [
+            ['file', 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
+        ];
+        
+        return array_merge($rules, parent::rules());
+    }
+    /**
+     * @inheritdoc
+     */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_on', 'modified_on'],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on']
+                ]
+            ],
+            \components\behaviors\GuidBehavior::className()
+        ];
+    }
+    
+    private static function findByParams($params = [])
+    {
+        $modelAQ = self::find();
+        $tableName = self::tableName();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        else {
+            $modelAQ->select($tableName . '.*');
+        }
+
+        if (isset($params['id'])) {
+            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+        }
+
+        if (isset($params['guid'])) {
+            $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
+        }
+        
+        if (isset($params['mediaId'])) {
+            $modelAQ->andWhere($tableName . '.media_id =:mediaId', [':mediaId' => $params['mediaId']]);
+        }
+
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+
+    public static function findById($id, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+    }
+    public static function findByGuid($guid, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
+    }
+    public static function findByMediaId($mediaId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['mediaId' => $mediaId], $params));
+    }
+    
+    public function saveMedia()
+    {
+        try {
+            $uploadDir = \Yii::$app->params['upload.dir.back'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
+            $extension = $this->file->extension;
+            $fileName = time() . '_' . $this->file->baseName;
+            $filePath = $uploadDir . '/' . $fileName. '.' . $extension;
+            if ($this->file->saveAs($filePath)) {
+                $result = $this->saveOnS3($fileName . '.' . $extension, $extension);
+                if (empty($result['media'])) {
+                    throw new AppException('Something went wrong while uploading file');
+                }
+                return $result['media']['orig'];
+            }
+            return TRUE;
+        }
+        catch (\Exception $ex) {
+            throw $ex;
+        }
+    }
+    
+    private function saveOnS3($fileName, $extension)
+    {
+        $options = [
+            'ProcessLocalFile' => true,
+            'RenameFile' => true
+        ];
+        $filePath = \Yii::getAlias('@webroot') . \Yii::$app->params['upload.baseHttpPath.relative'] . '/' . \Yii::$app->params['upload.dir.tempFolderName'] . '/' . $fileName;
+        $model = new Media;
+        $awsResponse = $model->processLocalFileAndCreateNewMedia($filePath, $options);
+        
+        return $response = ['success' => 1, 'extension' => $extension, 'fileName' => $fileName, 'media' => $awsResponse];
+    }
+}
