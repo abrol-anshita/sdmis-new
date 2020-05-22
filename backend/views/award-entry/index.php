@@ -57,26 +57,26 @@ $this->registerJs('AwardEntryController.getSerialCode()');
                                                  }
                                             ],
 
-                                            [
-                                                'attribute' => 'academic_year_code',
-                                                'label' => 'Academic Year', 
-                                                'filter' => false,
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function($model){
-                                                    return !empty($model->academicYearCode) ? $model->academicYearCode->name : '';
-                                                }
-                                                
-                                            ], 
-                                            [
-                                                'attribute' => 'block_code',
-                                                'label' => 'Block', 
-                                                'filter' => false,
-                                                'format' => 'raw', 
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function($model) {
-                                                 return !empty($model->blockCode) ? 'Stream '. $model->blockCode->stream_code. ' ' . $model->blockCode->name : '';
-                                                }
-                                            ],
+//                                            [
+//                                                'attribute' => 'academic_year_code',
+//                                                'label' => 'Academic Year', 
+//                                                'filter' => false,
+//                                                'sortLinkOptions' => ['class' => 'sort'],
+//                                                'value' => function($model){
+//                                                    return !empty($model->academicYearCode) ? $model->academicYearCode->name : '';
+//                                                }
+//                                                
+//                                            ], 
+//                                            [
+//                                                'attribute' => 'block_code',
+//                                                'label' => 'Block', 
+//                                                'filter' => false,
+//                                                'format' => 'raw', 
+//                                                'sortLinkOptions' => ['class' => 'sort'],
+//                                                'value' => function($model) {
+//                                                 return !empty($model->blockCode) ? 'Stream '. $model->blockCode->stream_code. ' ' . $model->blockCode->name : '';
+//                                                }
+//                                            ],
                                             [
                                                 'attribute' => 'regional_code',
                                                 'label' => 'Regional code',
@@ -96,15 +96,15 @@ $this->registerJs('AwardEntryController.getSerialCode()');
                                                 }
                                             ],
 
-                                            [
-                                                'attribute' => 'exam_date',
-                                                'label' => 'Exam Date',
-                                                'filter' => false,
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                    return $model->exam_date;
-                                                }
-                                            ],
+//                                            [
+//                                                'attribute' => 'exam_date',
+//                                                'label' => 'Exam Date',
+//                                                'filter' => false,
+//                                                'sortLinkOptions' => ['class' => 'sort'],
+//                                                'value' => function ($model) {
+//                                                    return $model->exam_date;
+//                                                }
+//                                            ],
 
                                             [
                                                 'attribute' => 'sheet_serial_no',
@@ -115,7 +115,7 @@ $this->registerJs('AwardEntryController.getSerialCode()');
                                             ],
                                             [
                                                 'attribute' => 'fictitious_rollno',
-                                                'label' => 'Roll no',
+                                                'label' => 'Fictitious Roll no',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                
