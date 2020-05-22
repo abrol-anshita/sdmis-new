@@ -17,12 +17,13 @@ class MstBanner extends BaseMstBanner
     
     public function rules()
     {
-        $rules = [
-            ['file', 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
+        $baseRules = parent::rules();
+        $myRules = [
+            [['file'], 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
         ];
-        
-        return array_merge($rules, parent::rules());
+        return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
     }
+    
     /**
      * @inheritdoc
      */
