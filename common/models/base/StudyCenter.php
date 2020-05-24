@@ -55,12 +55,17 @@ use Yii;
  * @property string $bank_name
  * @property string $bank_account_number
  * @property string $ifsc_code
+ * @property int $media_id1
+ * @property int $media_id2
  * @property int $old_rc
  *
  * @property PcpBatch[] $pcpBatches
  * @property Result[] $results
+ * @property ResultArchieve[] $resultArchieves
  * @property Student[] $students
  * @property StudentStudyCenter[] $studentStudyCenters
+ * @property Media $mediaId1
+ * @property Media $mediaId2
  * @property Country $countryCode
  * @property District $districtCode
  * @property Regional $regionalCenterCode
@@ -90,7 +95,7 @@ class StudyCenter extends \yii\db\ActiveRecord
     {
         return [
             [['code', 'guid', 'state_code', 'district_code'], 'required'],
-            [['category', 'regional_center_code', 'country_code', 'state_code', 'district_code', 'is_nodal', 'is_science', 'jail', 'type', 'gender_for', 'is_disabled', 'is_army', 'command_id', 'is_email_verified', 'is_mobile_verified', 'is_active', 'is_deleted', 'is_spqem', 'is_practical_centre', 'study_center_type', 'renewal_required', 'created_by', 'modified_by', 'created_on', 'modified_on', 'old_rc'], 'integer'],
+            [['category', 'regional_center_code', 'country_code', 'state_code', 'district_code', 'is_nodal', 'is_science', 'jail', 'type', 'gender_for', 'is_disabled', 'is_army', 'command_id', 'is_email_verified', 'is_mobile_verified', 'is_active', 'is_deleted', 'is_spqem', 'is_practical_centre', 'study_center_type', 'renewal_required', 'created_by', 'modified_by', 'created_on', 'modified_on', 'media_id1', 'media_id2', 'old_rc'], 'integer'],
             [['code', 'nodal_center_code', 'pincode'], 'string', 'max' => 6],
             [['ai_code'], 'string', 'max' => 9],
             [['guid'], 'string', 'max' => 36],
@@ -102,6 +107,8 @@ class StudyCenter extends \yii\db\ActiveRecord
             [['guid'], 'unique'],
             [['code'], 'unique'],
             [['code', 'country_code', 'state_code', 'district_code'], 'unique', 'targetAttribute' => ['code', 'country_code', 'state_code', 'district_code']],
+            [['media_id1'], 'exist', 'skipOnError' => true, 'targetClass' => Media::className(), 'targetAttribute' => ['media_id1' => 'id']],
+            [['media_id2'], 'exist', 'skipOnError' => true, 'targetClass' => Media::className(), 'targetAttribute' => ['media_id2' => 'id']],
             [['country_code'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['country_code' => 'code']],
             [['district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['district_code' => 'code']],
             [['regional_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::className(), 'targetAttribute' => ['regional_center_code' => 'code']],
@@ -163,6 +170,8 @@ class StudyCenter extends \yii\db\ActiveRecord
             'bank_name' => Yii::t('app', 'Bank Name'),
             'bank_account_number' => Yii::t('app', 'Bank Account Number'),
             'ifsc_code' => Yii::t('app', 'Ifsc Code'),
+            'media_id1' => Yii::t('app', 'Media Id1'),
+            'media_id2' => Yii::t('app', 'Media Id2'),
             'old_rc' => Yii::t('app', 'Old Rc'),
         ];
     }
@@ -186,6 +195,14 @@ class StudyCenter extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
+    public function getResultArchieves()
+    {
+        return $this->hasMany(ResultArchieve::className(), ['study_center_code' => 'code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
     public function getStudents()
     {
         return $this->hasMany(Student::className(), ['study_center_id' => 'id']);
@@ -197,6 +214,22 @@ class StudyCenter extends \yii\db\ActiveRecord
     public function getStudentStudyCenters()
     {
         return $this->hasMany(StudentStudyCenter::className(), ['study_center_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getMediaId1()
+    {
+        return $this->hasOne(Media::className(), ['id' => 'media_id1']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getMediaId2()
+    {
+        return $this->hasOne(Media::className(), ['id' => 'media_id2']);
     }
 
     /**

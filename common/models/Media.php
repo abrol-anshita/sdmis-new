@@ -222,5 +222,21 @@ class Media extends BaseMedia
     {
         return \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
     }
+    
+    /**
+     * get cdn_path
+     * @param type $id
+     * @param type $params
+     * @return string
+     */
+    public static function getCdnPathById($id, $params = [])
+    {
+        $data = self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+
+        if (!empty($data)) {
+            return $data['cdn_path'];
+        }
+        return '';
+    }
 
 }

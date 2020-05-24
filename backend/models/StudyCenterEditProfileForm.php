@@ -5,6 +5,8 @@ use Yii;
 use yii\base\Model;
 use common\models\StudyCenter;
 use components\Security;
+use yii\web\UploadedFile;
+use common\models\Media;
 
 /**
  * Description of Study Center form
@@ -38,6 +40,8 @@ class StudyCenterEditProfileForm extends Model
     public $type;
     public $is_army;
     public $command_id;
+    public $media_id1;
+    public $media_id2;
 
     /**
      * @inheritdoc
@@ -52,6 +56,7 @@ class StudyCenterEditProfileForm extends Model
             [['bank_account_holder_name', 'bank_name'], 'string', 'max' => 40],
             [['bank_account_number'], 'string', 'max' => 20],
             [['ifsc_code'], 'string', 'max' => 11],
+            [['media_id1', 'media_id2'], 'file', 'extensions' => ['png', 'jpg', 'jpeg'], 'maxSize' => 1024 * 1024],
             
         ];
     }
@@ -64,12 +69,20 @@ class StudyCenterEditProfileForm extends Model
             $model = StudyCenter::findById($this->id, [
                 'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
-            
+            $this->media_id1 = UploadedFile::getInstance($this, 'media_id1');
+            $this->media_id2 = UploadedFile::getInstance($this, 'media_id2');
+            if (!empty($this->media_id1)) {
+                $model->media_id1 = $this->saveMedia($this->media_id1);
+            }
+            if (!empty($this->media_id2)) {
+                $model->media_id2 = $this->saveMedia($this->media_id2);
+            }
+
             $model->bank_account_holder_name = $this->encrypt($this->bank_account_holder_name);
             $model->bank_name = $this->encrypt($this->bank_name);
             $model->bank_account_number = $this->encrypt($this->bank_account_number);
             $model->ifsc_code = $this->encrypt($this->ifsc_code);
-            $model->save(TRUE, ['bank_account_holder_name', 'bank_name', 'bank_account_number', 'ifsc_code']);
+            $model->save(TRUE, ['bank_account_holder_name', 'bank_name', 'bank_account_number', 'ifsc_code', 'media_id1', 'media_id2']);
 
             $transaction->commit();
             return true;
@@ -125,5 +138,28 @@ class StudyCenterEditProfileForm extends Model
         $this->bank_account_holder_name = $this->decrypt($model['bank_account_holder_name']);
         $this->bank_account_number = $this->decrypt($model['bank_account_number']);
         $this->ifsc_code = $this->decrypt($model['ifsc_code']);
+        $this->media_id1 = $model['media_id1'];
+        $this->media_id2 = $model['media_id2'];
+    }
+    
+    public function saveMedia($file)
+    {
+        try {
+            $uploadDir = \Yii::$app->params['upload.dir.back'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
+            $extension = $file->extension;
+            $fileName = time() . '_' . $file->baseName;
+            $filePath = $uploadDir . '/' . $fileName. '.' . $extension;
+            if ($file->saveAs($filePath)) {
+                $result = Media::saveOnS3($fileName . '.' . $extension, $extension);
+                if (empty($result['media'])) {
+                    throw new AppException('Something went wrong while uploading file');
+                }
+                return $result['media']['orig'];
+            }
+            return TRUE;
+        }
+        catch (\Exception $ex) {
+            throw $ex;
+        }
     }
 }
