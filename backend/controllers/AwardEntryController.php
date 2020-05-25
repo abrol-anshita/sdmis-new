@@ -83,7 +83,7 @@ class AwardEntryController extends AdminController
 
     public function actionSave($guid = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::ACADEMIC_YEAR)) {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         

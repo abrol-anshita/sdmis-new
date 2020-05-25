@@ -336,10 +336,10 @@ class OndemandAwardMedia extends BaseOndemandAwardMedia
         $model->processed_rows = $totalCount;
         $model->success_rows = $successCount;
         $model->failed_rows = $failCount;
+        $model->save(true, ['total_rows', 'processed_rows', 'success_rows', 'failed_rows']);
         
-        if($model->save(true, ['total_rows', 'processed_rows', 'success_rows', 'failed_rows'])){
-            @unlink($imgAbsoluteLocalPath);
-            return true;
-        }
+        @unlink($imgAbsoluteLocalPath);
+        
+        return true;
     }
 }
