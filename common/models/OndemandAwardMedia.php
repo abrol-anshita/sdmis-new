@@ -278,7 +278,7 @@ class OndemandAwardMedia extends BaseOndemandAwardMedia
             $this->schedulerJobError = 'Invalid award media Id';
             return false;
         }
-
+        
         $media = Media::findById($model->media_id);
         if (empty($media)) {
             $this->schedulerJobError = 'Invalid media Id';
@@ -308,12 +308,12 @@ class OndemandAwardMedia extends BaseOndemandAwardMedia
             $subject_record = Subject::findByCode($rec['sub']);
             $courseCode = $subject_record['course_code'];
             
-            if($courseCode == Course::SECONDARY && !in_array($blockCode, [Block::STREAM_3BLOCK_1_CODE, Block::STREAM_3BLOCK_2_CODE])){
+            if($courseCode == Course::SECONDARY && !in_array($model->block_code, [Block::STREAM_3BLOCK_1_CODE, Block::STREAM_3BLOCK_2_CODE])){
                 $this->schedulerJobError = 'subject doesn\'t match stream/block code';
                 return false;
             }
             
-            if($courseCode == Course::SENIOR_SECONDARY && !in_array($blockCode, [Block::STREAM_4BLOCK_1_CODE, Block::STREAM_4BLOCK_2_CODE])){
+            if($courseCode == Course::SENIOR_SECONDARY && !in_array($model->block_code, [Block::STREAM_4BLOCK_1_CODE, Block::STREAM_4BLOCK_2_CODE])){
                 $this->schedulerJobError = 'subject doesn\'t match stream/block code';
                 return false;
             }
@@ -322,7 +322,7 @@ class OndemandAwardMedia extends BaseOndemandAwardMedia
             {
                 $rec['roll'] = $record->{$columns[$i]} ;
                 $response  = \common\models\OndemandAward::saveRecord($rec);
-                if($response == 1){
+                if($response){
                     $successCount++;
                 }else{
                     $failCount++;
@@ -338,6 +338,7 @@ class OndemandAwardMedia extends BaseOndemandAwardMedia
         $model->failed_rows = $failCount;
         
         if($model->save(true, ['total_rows', 'processed_rows', 'success_rows', 'failed_rows'])){
+            @unlink($imgAbsoluteLocalPath);
             return true;
         }
     }
