@@ -109,6 +109,25 @@ $form = ActiveForm::begin([
         ])->label('IFSC Code');
         ?>
     </div>
+    <div class="col-md-6 col-sm-12">
+        <?=
+            $form->field($model, 'media_id1', [
+                'template' => "{label}\n<div class='custom-upload'><input  type='text' class='showFile' placeholder='Upload only Image file...' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i>Browse… 
+            {input}</span></label></div>\n{error}",
+            ])->fileInput(['class' => 'hide filepicker'])->label('Upload Passbook')
+        ?>
+        <?= !empty($model->media_id1) ? '<p class="text-right"><a data-fancybox="gallery" href="'.common\models\Media::getCdnPathById($model->media_id1).'">View Passbook</a></p>' : ''; ?>
+    </div>
+    <div class="col-md-6 col-sm-12">
+        <?=
+            $form->field($model, 'media_id2', [
+                'template' => "{label}\n<div class='custom-upload'><input  type='text' class='showFile' placeholder='Upload only Image file...' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i>Browse… 
+            {input}</span></label></div>\n{error}",
+            ])->fileInput(['class' => 'hide filepicker'])->label('Select File')
+        ?>
+        <?= !empty($model->media_id2) ? '<p class="text-right"><a data-fancybox="gallery" href="'.common\models\Media::getCdnPathById($model->media_id2).'">View</a></p>' : ''; ?>
+    </div>
+    
 </div>
 
 <div class="row">
