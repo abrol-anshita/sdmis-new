@@ -71,6 +71,15 @@ $actionUrl = 'award-entry/index';
                                                 }
                                             ],
                                             [
+                                                'attribute' => 'processed_rows',
+                                                'label' => 'Proccessed Rows',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return $model->processed_rows;
+                                                }
+                                            ],      
+                                            [
                                                 'attribute' => 'success_rows',
                                                 'label' => 'Success Rows',
                                                 'filter' => false,
@@ -79,16 +88,7 @@ $actionUrl = 'award-entry/index';
                                                     return $model->success_rows;
                                                 }
                                             ],
-                                            [
-                                                'attribute' => 'processed_rows',
-                                                'label' => 'Proccessed Rows',
-                                                'filter' => false,
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                    return $model->processed_rows;
-                                                }
-                                            ],
-
+                                            
                                             [
                                                 'attribute' => 'failed_rows',
                                                 'label' => 'Failed Rows',
