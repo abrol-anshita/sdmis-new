@@ -88,7 +88,7 @@ class AwardEntryController extends AdminController
         }
         
         if($guid !== NULL) {
-            $model = AcademicYear::findByGuid($guid, [
+            $model = OndemandAward::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
             
@@ -96,26 +96,19 @@ class AwardEntryController extends AdminController
                 throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
             }
             $model->modified_by = Yii::$app->user->id;
-            $code = $model->code;
-            $model->from_date = date('d-m-Y', strtotime($model->from_date));
-            $model->to_date = date('d-m-Y', strtotime($model->to_date));
         }
         else {
-            $model = new AcademicYear;
+            $model = new OndemandAward;
             $model->created_by = Yii::$app->user->id;
             $model->modified_by = Yii::$app->user->id;
+            $model->exam_date = date('Y-m-d');
         }        
         
         if (Yii::$app->request->isPost) {
             $postParms = Yii::$app->request->post();
-            if($guid !== NULL) {
-                $postParms['AcademicYear']['code'] = $code;
-                $postParms['AcademicYear']['from_date'] = date('Y-m-d', strtotime($postParms['AcademicYear']['from_date']));
-                $postParms['AcademicYear']['to_date'] = date('Y-m-d', strtotime($postParms['AcademicYear']['to_date']));
-            }
             if ($model->load($postParms) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('Academic Year saved successfully.');
-                return $this->redirect(\yii\helpers\Url::toRoute(['academic-year/index']));
+                return $this->redirect(\yii\helpers\Url::toRoute(['award-entry/index']));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
@@ -191,13 +184,12 @@ class AwardEntryController extends AdminController
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
         
-            if (empty($postData['marks']) && empty($postData['practical_marks'])) {
+            if (empty($postData['marks'])) {
                 throw new \components\exceptions\AppException('Marks cannot be empty');
             }
             $params = [
                 'marks' => $postData['marks'],
                 'guid' => $postData['guid'],
-                'practical_marks' => $postData['practical_marks']
             ];
             
             $addMarks = \common\models\OndemandAward::addMarks($params);  

@@ -21,7 +21,12 @@ $this->registerJs('AwardEntryController.getSerialCode()');
                                 <div class="section-head">
                                     <div class="section-head--title"><?= $this->title; ?></div>
                                     <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
+                                        <div class="section-head__optionSets--filter" style="flex: none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
+                                        <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
+                                            <div class="section-head__optionSets--addButton">
+                                                <a class="" href="<?= yii\helpers\Url::toRoute(['award-entry/save']) ?>"><i class="fa fa-plus"></i> New</a>
+                                            </div>
+                                        <?php endif; ?>
                                     </div>
                                 </div>
                                 <?= $this->render('partials/_search-form.php', [

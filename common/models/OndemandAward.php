@@ -94,7 +94,6 @@ class OndemandAward extends BaseOndemandAward
         }
         
         $model->marks = $params['marks'];
-        $model->practical_marks = $params['practical_marks'];
         if($model->save()){
             return true;
         }
