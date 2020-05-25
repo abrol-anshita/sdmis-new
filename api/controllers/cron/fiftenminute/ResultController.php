@@ -14,6 +14,7 @@ class ResultController extends \api\controllers\cron\CronController
     public function actionIndex()
     {
         (new \result\models\ResultBasket)->createSchedulerJob();
+        (new \common\models\OndemandAwardMedia)->createSchedulerJob();
         return "success";
     }
 }

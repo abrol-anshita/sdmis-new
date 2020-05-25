@@ -56,6 +56,8 @@ class UploadAwardForm extends Model
                     throw new AppException('Something went wrong while uploading file');
                 } 
                 $data = [
+                    'academic_year_code' => $this->academic_year_code,
+                    'block_code' => $this->block_code,
                     'media_id' => $result['media']['orig'],
                     'filename' => $result['fileName'],
                     'created_by' => Yii::$app->user->identity->id,
@@ -65,8 +67,6 @@ class UploadAwardForm extends Model
                 $awardMediaId = $ondemandAwardMedia->saveRecord($data);
                 $transaction->commit();
             }
-            $mediaModel = Media::findById($data['media_id']);
-            $importRecords = $this->importRecords($mediaModel, $awardMediaId, $blockCode);
             return TRUE;
         }
         catch (\Exception $ex) {

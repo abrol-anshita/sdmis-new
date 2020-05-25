@@ -19,6 +19,10 @@ use common\models\Transaction;
  */
 class ScriptController extends \yii\console\Controller
 {
+    public function actionIndex()
+    {
+        (new \common\models\OndemandAwardMedia)->createSchedulerJob();
+    }
 
     public function actionGenerateReferenceNo()
     {

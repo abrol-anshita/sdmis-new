@@ -4,6 +4,7 @@ namespace common\models;
 
 use Yii;
 use components\behaviors\FileuploadBehavior;
+use yii\helpers\ArrayHelper;
 use common\models\base\OndemandAwardMedia as BaseOndemandAwardMedia;
 
 class OndemandAwardMedia extends BaseOndemandAwardMedia
@@ -15,6 +16,15 @@ class OndemandAwardMedia extends BaseOndemandAwardMedia
     const TYPE_IMAGE = 'image';
     const TYPE_VIDEO = 'video';
     const TYPE_ATTACHMENT = 'attachment';
+    
+    const IS_NOT_PROCESS = 0;
+    const IS_PROCESSED = 1;
+    const IS_READY_TO_PROCESS = 2;
+    const IS_PROCESSED_FAILED = -1;
+    const RETRY_IS_PROCESSED_FAILED = -2;
+    const LIMIT = 200;
+    
+    public $schedulerJobError;
     
     public function behaviors()
     {
@@ -150,32 +160,23 @@ class OndemandAwardMedia extends BaseOndemandAwardMedia
 
     private static function findByParams($params = [])
     {
-
         $modelAQ = OndemandAwardMedia::find();
-
+        
         if (isset($params['selectCols']) && !empty($params['selectCols'])) {
             $modelAQ->select($params['selectCols']);
         }
         else {
-            $modelAQ->select('media.*');
+            $modelAQ->select(self::tableName().'.*');
         }
 
         if (isset($params['id'])) {
-            $modelAQ->andWhere('media.id =:id', [':id' => $params['id']]);
-        }
-
-        if (isset($params['mediaType'])) {
-            $modelAQ->andWhere('media.media_type =:mediaType', [':mediaType' => $params['mediaType']]);
-        }
-
-        if (isset($params['search']) && !empty($params['search'])) {
-            $modelAQ->andFilterWhere(['LIKE', 'caption', $params['search']]);
+            $modelAQ->andWhere(self::tableName().'.id =:id', [':id' => $params['id']]);
         }
         
-        if (isset($params['isResult'])) {
-            $modelAQ->andWhere('media.is_result =:isResult', [':isResult' => $params['isResult']]);
+        if (array_key_exists('isProcessed', $params)) {
+            $modelAQ->andWhere(self::tableName().'.is_processed =:isProcessed', [':isProcessed' => $params['isProcessed']]);
         }
-
+        
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
@@ -226,6 +227,118 @@ class OndemandAwardMedia extends BaseOndemandAwardMedia
             return $this->id;
         } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    
+    public function createSchedulerJob()
+    {
+        try {
+            $params = [
+                'selectCols' => 'id',
+                'isProcessed' => self::IS_NOT_PROCESS,
+                'limit' => self::LIMIT,
+                'orderBy' => [
+                    'id' => SORT_ASC
+                ],
+                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+            ];
+            
+            $model = self::findByParams($params);
+            
+            if ($model == NULL) {
+                return FALSE;
+            }
+
+            $awardData = ArrayHelper::getColumn($model, 'id');
+
+            //update flag for processing
+            foreach ($awardData as $olroll) {
+                $beanstalkJobId = \common\models\BeanstalkJob::createOdeAwardJob(['awardData' => $olroll]);
+                if(empty($beanstalkJobId)){
+                    throw new \components\exceptions\AppException('Beanstalk Job can not be created');
+                }
+                self::updateAll([
+                    'is_processed' => self::IS_READY_TO_PROCESS,
+                    'beanstalk_job_id' => $beanstalkJobId
+                        ], 'id=:id', [':id' => $olroll]);
+            }
+        }
+        catch (\Exception $ex) {
+            \Yii::error('ODE Award Job Error - ' . $ex->getMessage());
+        }
+        return TRUE;
+    }
+    
+    public function downloadAndProcessResultFile($odeAwardMediaId)
+    {
+        $model = self::findById($odeAwardMediaId, [
+            'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        if (empty($model)) {
+            $this->schedulerJobError = 'Invalid award media Id';
+            return false;
+        }
+
+        $media = Media::findById($model->media_id);
+        if (empty($media)) {
+            $this->schedulerJobError = 'Invalid media Id';
+            return false;
+        }
+        
+        $uploadDir = Yii::getAlias('@backend') . "/web/uploads/temp";
+        $imgAbsoluteLocalPath = $uploadDir . "/" . $media['filename'];
+        \components\Helper::DownloadRemoteFile($media['cdn_path'], $imgAbsoluteLocalPath);
+        $path = $imgAbsoluteLocalPath;
+        
+        $table = new \common\components\xbase\Table($path);
+        $tableColumns = $table->getColumns();
+        $columns = array_keys($tableColumns);
+        $successCount = 0;
+        $failCount = 0;
+        $col_count = count($columns);
+        while ($record = $table->nextRecord()) {
+            
+            $rec['regional_code'] = str_replace('R', '1',$record->region );
+            $rec['sub'] =  substr($record->sub, -3);
+            $rec['exam_date'] =  $record->date;
+            $rec['serial'] =  $record->serial;
+            $rec['academic_year'] = $model->academic_year_code;    
+            $rec['block_code'] = $model->block_code;
+            
+            $subject_record = Subject::findByCode($rec['sub']);
+            $courseCode = $subject_record['course_code'];
+            
+            if($courseCode == Course::SECONDARY && !in_array($blockCode, [Block::STREAM_3BLOCK_1_CODE, Block::STREAM_3BLOCK_2_CODE])){
+                $this->schedulerJobError = 'subject doesn\'t match stream/block code';
+                return false;
+            }
+            
+            if($courseCode == Course::SENIOR_SECONDARY && !in_array($blockCode, [Block::STREAM_4BLOCK_1_CODE, Block::STREAM_4BLOCK_2_CODE])){
+                $this->schedulerJobError = 'subject doesn\'t match stream/block code';
+                return false;
+            }
+            
+            for($i = 4; $i <$col_count; $i++)
+            {
+                $rec['roll'] = $record->{$columns[$i]} ;
+                $response  = \common\models\OndemandAward::saveRecord($rec);
+                if($response == 1){
+                    $successCount++;
+                }else{
+                    $failCount++;
+                }
+            }                                                   
+        }
+        
+        $totalCount = $successCount + $failCount;
+        
+        $model->total_rows = $totalCount;
+        $model->processed_rows = $totalCount;
+        $model->success_rows = $successCount;
+        $model->failed_rows = $failCount;
+        
+        if($model->save(true, ['total_rows', 'processed_rows', 'success_rows', 'failed_rows'])){
+            return true;
         }
     }
 }

@@ -94,6 +94,9 @@ class QueueWorkerController extends \yii\console\Controller
                             case BeanstalkJob::MEDIA_PROCESS_SCHEDULER:
                                 self::processMediaScheduler($body, $messageId);
                                 break;
+                            case BeanstalkJob::ODE_AWARD_SCHEDULER:
+                                self::processUploadedOdeAwardFile($body, $messageId);
+                                break;
                             default:
                                 throw new \components\exceptions\LogException("Invalid SQS Queue Message Tube Name : " . $tube);
                         }
@@ -203,6 +206,36 @@ class QueueWorkerController extends \yii\console\Controller
             if (!$resultModel->downloadAndProcessResultFile($data['resultData']['id'])) {
                 BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
                 BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $resultModel->schedulerJobError);
+                return self::JOB_ERROR;
+            }
+            BeanstalkJob::setJobAsCompleted($jobId, $beanstalkJobId);
+        }
+        catch (\Exception $ex) {
+            BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $ex->getMessage());
+            BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
+            return self::JOB_ERROR;
+        }
+
+        return self::JOB_SUCCESS;
+    }
+    
+    private static function processUploadedOdeAwardFile($data, $jobId)
+    {
+        if (empty($data) || empty($jobId)) {
+            return self::JOB_ERROR;
+        }
+
+        if (!isset($data['awardData']) || empty($data['awardData'])) {
+            return self::JOB_ERROR;
+        }
+
+        $beanstalkJobId = isset($data['beanstalkJobId']) ? $data['beanstalkJobId'] : NULL;
+        try {
+
+            $ondemandAwardMedia = new \common\models\OndemandAwardMedia;
+            if (!$ondemandAwardMedia->downloadAndProcessResultFile($data['awardData'])) {
+                BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
+                BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $ondemandAwardMedia->schedulerJobError);
                 return self::JOB_ERROR;
             }
             BeanstalkJob::setJobAsCompleted($jobId, $beanstalkJobId);
