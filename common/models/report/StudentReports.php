@@ -647,7 +647,7 @@ class StudentReports extends yii\base\Model
             $query->groupBy($groupBy);
             $query->orderBy($orderBy);
         $query->select($selectCols);
-        $query->andWhere('student.pay_status = :paid', [':paid' => $this->active]);
+        $query->andWhere('student.application_status = :approved', [':approved' => $this->active]);
         
 //         echo $query->createCommand()->getRawSql(); die;
         
@@ -710,7 +710,7 @@ class StudentReports extends yii\base\Model
             $query->groupBy($groupBy);
             $query->orderBy($orderBy);
         $query->select($selectCols);
-        $query->andWhere('student.pay_status = :paid', [':paid' => $this->active]);
+        $query->andWhere('student.application_status = :approved', [':approved' => $this->active]);
         
         //echo $query->createCommand()->getRawSql(); die;
         $records = $query->asArray()->all();
@@ -765,7 +765,7 @@ class StudentReports extends yii\base\Model
         }
 
         $query->select($selectCols);
-        $query->andWhere('student.pay_status = :paid', [':paid' => $this->active]);
+        $query->andWhere('student.application_status = :approved', [':approved' => $this->active]);
         
         //echo $query->createCommand()->getRawSql(); die;
         $records = $query->asArray()->all();
@@ -830,7 +830,7 @@ class StudentReports extends yii\base\Model
             $query->groupBy($groupBy);
             $query->orderBy($orderBy);
         $query->select($selectCols);
-        $query->andWhere('student.pay_status = :paid', [':paid' => $this->active]);
+        $query->andWhere('student.application_status = :approved', [':approved' => $this->active]);
         
         //echo $query->createCommand()->getRawSql(); die;
         $records = $query->asArray()->all();
@@ -898,7 +898,7 @@ class StudentReports extends yii\base\Model
             $query->groupBy($groupBy);
             $query->orderBy($orderBy);
         $query->select($selectCols);
-        $query->andWhere('student.pay_status = :paid', [':paid' => $this->active]);
+        $query->andWhere('student.application_status = :approved', [':approved' => $this->active]);
         
         //echo $query->createCommand()->getRawSql(); die;
         $records = $query->asArray()->all();
@@ -971,7 +971,7 @@ class StudentReports extends yii\base\Model
             $query->groupBy($groupBy);
             $query->orderBy($orderBy);
         $query->select($selectCols);
-        $query->andWhere('student.pay_status = :paid', [':paid' => $this->active]);
+        $query->andWhere('student.application_status = :approved', [':approved' => $this->active]);
         
         //echo $query->createCommand()->getRawSql(); die;
         $records = $query->asArray()->all();
