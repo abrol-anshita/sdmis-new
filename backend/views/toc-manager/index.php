@@ -62,6 +62,15 @@ if(Yii::$app->user->hasJDSSSRole()){
                                                 'class' => 'yii\grid\SerialColumn'
                                             ],
                                             [
+                                                'attribute' => 'regional_code',
+                                                'label' => 'RC',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function($model){
+                                                    return !empty($model->student->regionalCode) ? $model->student->regional_code : '';
+                                                }
+                                            ],
+                                            [
                                                 'attribute' => 'reference_no',
                                                 'label' => 'Reference No',
                                                 'filter' => false,
