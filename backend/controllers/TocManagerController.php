@@ -6,6 +6,7 @@ use Yii;
 use common\models\caching\ModelCache;
 use common\models\Permission;
 use backend\models\TocForm;
+use common\models\Student;
 use common\models\StudentSubject;
 use common\models\search\TocSearch;
 use common\models\StudentPreviousSubject;
@@ -148,6 +149,84 @@ class TocManagerController extends AdminController
                     $studentSubject->transfer_of_credit_status = $postData['status'];
                     $studentSubject->save(true, ['transfer_of_credit_status']);
                 }
+            }
+        } catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+        return \components\Helper::outputJsonResponse([
+            'success' => 1
+        ]);
+    }
+    
+    public function actionUpdateBoard()
+    {
+        $postData = Yii::$app->request->post();
+        try{
+            if (empty($postData['board'])) {
+                throw new \components\exceptions\AppException('board cannot be empty');
+            }
+            $studentModel = Student::findById($postData['studentId'], [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if(empty($studentModel)){
+                throw new \components\exceptions\AppException('Invalid Student Id');
+            }
+            $studentModel->previous_board = $postData['board'];
+            if(!$studentModel->save(true, ['previous_board'])){
+                throw new \components\exceptions\AppException('Board details can not be saved');
+            }
+        } catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+        return \components\Helper::outputJsonResponse([
+            'success' => 1
+        ]);
+    }
+    
+    public function actionUpdateYear()
+    {
+        $postData = Yii::$app->request->post();
+        try{
+            if (empty($postData['year'])) {
+                throw new \components\exceptions\AppException('Year cannot be empty');
+            }
+            $studentModel = Student::findById($postData['studentId'], [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if(empty($studentModel)){
+                throw new \components\exceptions\AppException('Invalid Student Id');
+            }
+            $studentModel->previous_year_of_passing = $postData['year'];
+            if(!$studentModel->save(true, ['previous_year_of_passing'])){
+                throw new \components\exceptions\AppException('Previous year can not be saved');
+            }
+        } catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+        return \components\Helper::outputJsonResponse([
+            'success' => 1
+        ]);
+    }
+    
+    public function actionUpdateRollNo()
+    {
+        $postData = Yii::$app->request->post();
+        try{
+            if (empty($postData['roll_no'])) {
+                throw new \components\exceptions\AppException('Roll No cannot be empty');
+            }
+            $studentModel = Student::findById($postData['studentId'], [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if(empty($studentModel)){
+                throw new \components\exceptions\AppException('Invalid Student Id');
+            }
+            $studentModel->previous_roll_number = $postData['roll_no'];
+            if(!$studentModel->save(true, ['previous_roll_number'])){
+                throw new \components\exceptions\AppException('Previous roll no can not be saved');
             }
         } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());

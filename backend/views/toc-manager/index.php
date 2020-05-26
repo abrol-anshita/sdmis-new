@@ -59,36 +59,8 @@ if(Yii::$app->user->hasJDSSSRole()){
                                         ],
                                         'columns' => [
                                             [
-                                                'class' => 'yii\grid\SerialColumn',
-                                                'contentOptions' => function($model) {
-                                                   return [
-                                                        //'class' => $model->course_code == \common\models\Course::SECONDARY ? 'course-secondary' : 'course-senior-secondary',
-                                                    ];
-                                                 }
+                                                'class' => 'yii\grid\SerialColumn'
                                             ],
-
-//                                            [
-//                                                'attribute' => 'academic_year_code',
-//                                                'label' => 'Academic Year', 
-//                                                'filter' => false,
-//                                                'sortLinkOptions' => ['class' => 'sort'],
-//                                                'format' => 'raw',
-//                                                'value' => function($model){
-//                                                    $str = !empty($model->student->academicYearCode) ? $model->student->academicYearCode->name."<br>" : '';
-//                                                    $str .= $model->student->stream_code. ' - ' . substr($model->student->block_code, -1);
-//                                                    return $str;
-//                                                }
-//                                                
-//                                            ],
-//                                            [
-//                                                'attribute' => 'regional_code',
-//                                                'label' => 'RC',
-//                                                'filter' => false,
-//                                                'sortLinkOptions' => ['class' => 'sort'],
-//                                                'value' => function($model){
-//                                                    return !empty($model->student->regionalCode) ? $model->student->regional_code : '';
-//                                                }
-//                                            ],
                                             [
                                                 'attribute' => 'reference_no',
                                                 'label' => 'Reference No',
@@ -102,17 +74,44 @@ if(Yii::$app->user->hasJDSSSRole()){
                                                 'sortLinkOptions' => ['class' => 'sort']
                                             ],
                                             [
-                                                'attribute' => 'prev_details',
-                                                'label' => 'Prev. Details', 
+                                                'attribute' => 'prev_board',
+                                                'label' => 'Prev. Board',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) use($statusList){
+                                                    return Html::dropDownList('prev_board', $model->student->previous_board, \common\models\Board::getBoardDropdown(), [
+                                                            'class' =>  'prev-board form-control',
+                                                            'studentId' => $model->student_id, 
+                                                    ]);
+                                                },
                                                 'format' => 'raw',
-                                                'value' => function($model){
-                                                    $str = !empty($model->student->previous_board) ? $model->student->previous_board."<br>" : '';
-                                                    $str .= $model->student->previous_year_of_passing. " - ". $model->student->previous_roll_number;
-                                                    return $str;
-                                                }
-                                                
+                                            ],
+                                            [
+                                                'attribute' => 'prev_year',
+                                                'label' => 'Prev. Exam Year',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) use($statusList){
+                                                    return Html::dropDownList('prev_year', $model->student->previous_year_of_passing, \frontend\models\RegistrationForm::getYear(), [
+                                                            'class' =>  'prev-year form-control',
+                                                            'studentId' => $model->student_id, 
+                                                    ]);
+                                                },
+                                                'format' => 'raw',
+                                            ],
+                                            [
+                                                'attribute' => 'prev_roll',
+                                                'label' => 'Prev. Roll No',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) use($statusList){
+                                                    return Html::textInput('prev_roll', $model->student->previous_roll_number, [
+                                                        'class' =>  'prev-roll form-control', 
+                                                        'studentId' => $model->student_id,
+                                                        'prevRoll' => $model->student->previous_roll_number,
+                                                    ]);
+                                                },
+                                                'format' => 'raw',
                                             ],
                                             [
                                                 'attribute' => 'subject_code',
