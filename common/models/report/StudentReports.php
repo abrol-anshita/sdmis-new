@@ -6,6 +6,9 @@ use Yii;
 use yii\base\Model;
 use common\models\Student;
 use common\models\StudentFee;
+use common\models\Course;
+use common\models\Medium;
+use common\models\StudyCenter;
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -45,14 +48,32 @@ class StudentReports extends yii\base\Model
     public $block_code;
     public $eservice_id;
     public $eservice_status;
+    public $selection_type;
+    public $selection_wise;
+    public $stream_arr;
+    public $active = 1;
+    const WHOLE = 'complete';
+    const STREAM_WISE  = 'stream';
+    const CATEGORY_WISE = 'category';
+    const RELIGION_WISE = 'religion';
+    const REGION_WISE = 'region';
+    const MEDIUM_WISE = 'medium';
+    const STATE_WISE = 'state';
+    const SUBJECT_WISE_SECONDARY = 'secondary_subject';
+    const SUBJECT_WISE_SR_SECONDARY = 'sr_secondary_subject';
+    const REGION_WISE_STUDY_CENTER = 'region_study_center';
+    const REGION_STATE_WISE_STUDY_CENTER = 'region_state_study_center';
+    const COURSE = 'course';
+    const GENDER = 'gender';
+    const COURSE_GENDER = 'course_gender';
 
     public function rules()
     {
         return [
             [['state_code', 'district_code', 'course_code', 'regional_code', 'study_center_id', 'subject_code', 'is_practical',
             'academic_year_code', 'stream__block_code', 'exam_type', 'is_special_category', 'block_code', 'religion_id', 
-                'social_class_id', 'disability_id', 'eservice_id', 'eservice_status'], 'integer'],
-            [['sort', 'sort_type', 'enrollment_no', 'from_date', 'to_date', 'stream_code'], 'string']
+                'social_class_id', 'disability_id', 'eservice_id', 'eservice_status','stream_arr'], 'integer'],
+            [['sort', 'sort_type', 'enrollment_no', 'from_date', 'to_date', 'stream_code', 'selection_type', 'selection_wise'], 'string']
         ];
     }
 
@@ -384,5 +405,590 @@ class StudentReports extends yii\base\Model
         
         return $query->asArray()->all();
     }
+    
+    public function getReportsByDropdown()
+    {
+        return [
+            StudentReports::WHOLE => 'Aggregate',
+            StudentReports::STREAM_WISE => 'Stream Wise',
+            StudentReports::CATEGORY_WISE => 'Category Wise',
+            StudentReports::RELIGION_WISE => 'Religion Wise',
+            StudentReports::REGION_WISE => 'Region Wise',
+            StudentReports::MEDIUM_WISE => 'Medium Wise',
+            StudentReports::STATE_WISE => 'State Wise', 
+            StudentReports::SUBJECT_WISE_SECONDARY => 'Subject Wise Seconday',
+            StudentReports::SUBJECT_WISE_SR_SECONDARY => 'Subjct Wise Senior Secondary',
+                ];
+    }
+    
+    public function getReportWiseDropdown()
+    {
+        return [
+            StudentReports::COURSE => 'Course Wise',
+            StudentReports::GENDER => 'Gender Wise',
+            StudentReports::COURSE_GENDER => 'Course Gender Wise',            
+        ];
+    }
+    
+    public function getSerachStudyCenterDropdown()
+    {
+        return [
+            StudentReports::REGION_WISE_STUDY_CENTER => 'Region Wise Study Center',
+            StudentReports::REGION_STATE_WISE_STUDY_CENTER => 'Region State Wise Study Center'
+        ];
+    }
 
+    public function getStudentReports($params)
+    {
+        $this->load($params);
+        $secondary = Course::SECONDARY;
+        $sen_secondary = Course::SENIOR_SECONDARY;
+        if($this->selection_type == StudentReports::SUBJECT_WISE_SECONDARY || $this->selection_type == StudentReports::SUBJECT_WISE_SR_SECONDARY){
+            $report = $this->getStudentSubjectCourseWise();
+            return $report;
+        }
+        $groupBy = '';
+        $query = Student::find();
+        $selectCols = [
+            new \yii\db\Expression("count(CASE WHEN gender = 'male' AND student.course_code =  {$secondary} THEN 1 END) sec_male"),
+            new \yii\db\Expression("count(CASE WHEN gender = 'female' AND student.course_code =  {$secondary} THEN 1 END) sec_female"),
+            new \yii\db\Expression("count(CASE WHEN gender = 'male' AND student.course_code =  {$sen_secondary} THEN 1 END) sen_male"),
+            new \yii\db\Expression("count(CASE WHEN gender = 'female' AND student.course_code =  {$sen_secondary} THEN 1 END) sen_female"),
+        ];
+        if($this->selection_type == StudentReports::STREAM_WISE){
+            $groupBy = [
+                'student.stream_code'
+            ];
+            $selectCols[] = 'stream.name AS stream';
+            $query->innerJoin('stream', 'stream.code = student.stream_code');
+            $query->groupBy($groupBy);
+        }
+        if($this->selection_type == StudentReports::CATEGORY_WISE){
+            $groupBy = [
+                'student.social_class_id'
+            ];
+            $selectCols[] = 'list_type.name AS category';
+            $query->innerJoin('list_type', 'list_type.id = student.social_class_id');
+            $query->groupBy($groupBy);
+        }
+        if($this->selection_type == StudentReports::RELIGION_WISE){
+            $groupBy = [
+                'student.religion_id'
+            ];
+            $selectCols[] = 'list_type.name AS religion';
+            $query->innerJoin('list_type', 'list_type.id = student.religion_id');
+            $query->groupBy($groupBy);
+        }
+        if($this->selection_type == StudentReports::REGION_WISE){
+            $groupBy = [
+                'student.regional_code'
+            ];
+            $selectCols[] = new \yii\db\Expression("CONCAT(regional.code, '-' ,regional.name) AS region");
+            $query->innerJoin('regional', 'regional.code = student.regional_code');
+            $query->groupBy($groupBy);
+        }
+        if($this->selection_type == StudentReports::MEDIUM_WISE){
+            $groupBy = [
+                'student.medium_code'
+            ];
+            $selectCols[] = 'medium.name AS medium';
+            $query->innerJoin('medium', 'medium.code = student.medium_code');
+            $query->groupBy($groupBy);
+        }
+        if($this->selection_type == StudentReports::STATE_WISE){
+            $groupBy = [
+                'student.state_code'
+            ];
+            $selectCols[] = 'state.name AS state';
+            $query->innerJoin('state', 'state.code = student.state_code');
+            $query->groupBy($groupBy);
+        }
+
+        
+        
+                $query->select($selectCols);
+                $query->where('academic_year_code = :academicYearCode', [':academicYearCode' => $this->academic_year_code])
+                ->andWhere('student.pay_status = :paid', [':paid' => $this->active]);
+ //       echo $query->createCommand()->getRawSql(); die;
+        return $query->asArray()->all();
+    }
+    
+    private function getStudentSubjectCourseWise()
+    {
+        $secondary = Course::SECONDARY;
+        $sen_secondary = Course::SENIOR_SECONDARY;
+        $query = \common\models\StudentSubject::find()
+                ->innerJoin('student', 'student.id = student_subject.student_id')
+                ->innerJoin('subject', 'subject.code = student_subject.subject_code')
+                ->groupBy('subjectName');
+        $selectCols = [
+            new \yii\db\Expression("count(CASE WHEN student.gender = 'male' THEN 1 END) male"),
+            new \yii\db\Expression("count(CASE WHEN student.gender = 'female' THEN 1 END) female"),
+            new \yii\db\Expression("CONCAT(subject.code, '-', subject.name) subjectName"),
+            
+            
+        ];
+        $mediums = Medium::getStudyMediumDropdown();
+        foreach ($mediums as $key => $value) {
+            $selectCols[] = new \yii\db\Expression("count(CASE WHEN medium_code = {$key} THEN 1 END) {$value}");
+        }
+        
+        $query->select($selectCols)
+                ->where('academic_year_code = :academicYearCode', [':academicYearCode' => $this->academic_year_code])
+                ->andWhere('student.pay_status = :paid', [':paid' => $this->active]);
+        if($this->selection_type == StudentReports::SUBJECT_WISE_SECONDARY){
+            $query->andWhere('student.course_code = :courseCode', [':courseCode' => $secondary ]);
+        }elseif($this->selection_type == StudentReports::SUBJECT_WISE_SR_SECONDARY){
+            $query->andWhere('student.course_code = :courseCode', [':courseCode' => $sen_secondary ]);
+        }
+        //echo $query->createCommand()->getRawSql(); die;
+        return $query->asArray()->all();
+        
+    }
+    
+    public function getStudyCenterListCount($params)
+    {
+        $academic = StudyCenter::CATEGORY_ACADEMIC;
+        $vocational = StudyCenter::CATEGORUY_VOCATIONAL;
+        $obe = StudyCenter::CATEGORY_OBE;
+        $jail = StudyCenter::TYPE_IS_JAIL;
+        $minority = StudyCenter::TYPE_IS_SPQEM;
+        $this->load($params);
+        $selectCols = [
+            new \yii\db\Expression("CONCAT(regional.code, '-' ,regional.name) AS region"),
+            new \yii\db\Expression("count(CASE WHEN study_center.category = {$academic} THEN study_center.code END) acTotal"),
+            new \yii\db\Expression("count(CASE WHEN study_center.category = {$academic} AND study_center.study_center_type = {$jail} THEN study_center.code END) acJail"),
+            new \yii\db\Expression("count(CASE WHEN study_center.category = {$academic} AND study_center.study_center_type = {$minority} THEN study_center.code END) acMinority"),
+            new \yii\db\Expression("count(CASE WHEN study_center.category = {$vocational} THEN study_center.code END) vocTotal"),
+            new \yii\db\Expression("count(CASE WHEN study_center.category = {$vocational} AND study_center.study_center_type = {$jail} THEN study_center.code END) vocJail"),
+            new \yii\db\Expression("count(CASE WHEN study_center.category = {$vocational} AND study_center.study_center_type = {$minority} THEN study_center.code END) vocMinority"),
+            new \yii\db\Expression("count(CASE WHEN study_center.category = {$obe} THEN study_center.code END) obeTotal"),
+            new \yii\db\Expression("count(CASE WHEN study_center.category = {$obe} AND study_center.study_center_type = {$jail} THEN study_center.code END) obeJail"),
+            new \yii\db\Expression("count(CASE WHEN study_center.category = {$obe} AND study_center.study_center_type = {$minority} THEN study_center.code END) obeMinority"),
+        
+        ];
+        $query = StudyCenter::find()
+                ->innerJoin('regional', 'regional.code = study_center.regional_center_code')
+                ->where('study_center.is_active = :active', [':active' => $this->active])
+                ->groupBy('study_center.regional_center_code');
+        
+        if($this->selection_type == StudentReports::REGION_STATE_WISE_STUDY_CENTER){
+            $selectCols[] = 'state.name AS state';
+            $query->innerJoin('state', 'state.code = study_center.state_code');
+        }
+        
+        $query->select($selectCols);
+//        echo $query->createCommand()->getRawSql(); die;
+        return $query->asArray()->all();
+    }
+    
+    public function getNewReport($params)
+    {
+        $this->load($params);
+        $secondary = Course::SECONDARY;
+        $sen_secondary = Course::SENIOR_SECONDARY;
+        $query = Student::find();
+        $selectCols = [
+            'student.academic_year_code as academic',
+            'student.stream_code as stream',
+            'block.name as block',
+            new \yii\db\Expression("CONCAT(regional.code, '-' ,regional.name) AS region"),
+            
+        ];
+        
+        if($this->selection_wise == StudentReports::COURSE){
+            $selectCols[] = new \yii\db\Expression("count(CASE WHEN student.course_code =  {$secondary} THEN 1 END) secondary");
+            $selectCols[] = new \yii\db\Expression("count(CASE WHEN student.course_code =  {$sen_secondary} THEN 1 END) sr_secondary");
+            
+        }
+        if($this->selection_wise == StudentReports::GENDER){
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'male' THEN 1 END) male");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'female' THEN 1 END) female");
+            
+        }
+        if($this->selection_wise == StudentReports::COURSE_GENDER){
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'male' AND student.course_code =  {$secondary} THEN 1 END) sec_male");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'female' AND student.course_code =  {$secondary} THEN 1 END) sec_female");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'male' AND student.course_code =  {$sen_secondary} THEN 1 END) sen_male");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'female' AND student.course_code =  {$sen_secondary} THEN 1 END) sen_female");
+            
+        }
+
+        if(!empty($this->academic_year_code)){
+            $academicYearCode = implode("','", $this->academic_year_code);
+            
+            $query->andWhere( "student.academic_year_code IN ('{$academicYearCode}') ");
+        }
+        if(!empty($this->regional_code)){
+            $regionalCode = implode("','", $this->regional_code);
+            $query->andWhere("student.regional_code IN ('{$regionalCode}')");
+        }
+        if(!empty($this->stream_arr)){
+            $streamCode = implode("','", $this->stream_arr);
+            $query->andWhere("student.stream_code IN ('{$streamCode}')");
+        }
+            
+        $groupBy = [
+                'student.academic_year_code',
+                'student.regional_code',
+                'student.stream_code',
+                'student.block_code',
+                //'student.social_class_id',
+            ];
+        $orderBy = [
+                'student.academic_year_code' => SORT_ASC,
+                'student.regional_code' => SORT_ASC,
+                'student.stream_code' => SORT_ASC,
+                'student.block_code' => SORT_ASC,
+//                'student.social_class_id' => SORT_ASC,
+            ];
+            $query->innerJoin('regional', 'regional.code = student.regional_code');
+            $query->innerJoin('block', 'block.code = student.block_code');
+            $query->groupBy($groupBy);
+            $query->orderBy($orderBy);
+        $query->select($selectCols);
+        $query->andWhere('student.pay_status = :paid', [':paid' => $this->active]);
+        
+//         echo $query->createCommand()->getRawSql(); die;
+        
+        $records = $query->asArray()->all();
+        $arr = [];
+        if(!empty($records)){
+            
+            foreach ($records as $record){
+                $arr[$record['academic']][$record['region']][$record['stream']][$record['block']][] = $record;
+            }
+        }
+        return $arr;
+    }
+    
+    public function getAcademicReportData()
+    {
+        $secondary = Course::SECONDARY;
+        $sen_secondary = Course::SENIOR_SECONDARY;
+        $query = Student::find();
+        $selectCols = [
+            'student.academic_year_code as academic',
+        ];
+        if($this->selection_wise == StudentReports::COURSE){
+            $selectCols[] = new \yii\db\Expression("count(CASE WHEN student.course_code =  {$secondary} THEN 1 END) secondary");
+            $selectCols[] = new \yii\db\Expression("count(CASE WHEN student.course_code =  {$sen_secondary} THEN 1 END) sr_secondary");
+            
+        }
+        if($this->selection_wise == StudentReports::GENDER){
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'male' THEN 1 END) male");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'female' THEN 1 END) female");
+            
+        }
+        if($this->selection_wise == StudentReports::COURSE_GENDER){
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'male' AND student.course_code =  {$secondary} THEN 1 END) sec_male");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'female' AND student.course_code =  {$secondary} THEN 1 END) sec_female");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'male' AND student.course_code =  {$sen_secondary} THEN 1 END) sen_male");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'female' AND student.course_code =  {$sen_secondary} THEN 1 END) sen_female");
+            
+        }
+
+        if(!empty($this->academic_year_code)){
+            $academicYearCode = implode("','", $this->academic_year_code);
+            
+            $query->andWhere( "student.academic_year_code IN ('{$academicYearCode}') ");
+        }
+        if(!empty($this->regional_code)){
+            $regionalCode = implode("','", $this->regional_code);
+            $query->andWhere("student.regional_code IN ('{$regionalCode}')");
+        }
+        if(!empty($this->stream_arr)){
+            $streamCode = implode("','", $this->stream_arr);
+            $query->andWhere("student.stream_code IN ('{$streamCode}')");
+        }
+        $groupBy = [
+                'student.academic_year_code',
+            ];
+        $orderBy = [
+                'student.academic_year_code' => SORT_ASC,
+            ];
+            $query->groupBy($groupBy);
+            $query->orderBy($orderBy);
+        $query->select($selectCols);
+        $query->andWhere('student.pay_status = :paid', [':paid' => $this->active]);
+        
+        //echo $query->createCommand()->getRawSql(); die;
+        $records = $query->asArray()->all();
+        $arr = [];
+        if(!empty($records)){
+            foreach ($records as $record){
+                $arr[$record['academic']] = $record;
+            }
+        }
+        return $arr;
+    }
+    
+    public function getTotalReportData()
+    {
+        $secondary = Course::SECONDARY;
+        $sen_secondary = Course::SENIOR_SECONDARY;
+        $query = Student::find();
+        $selectCols = [];
+        if(empty($this->selection_wise)){
+            $this->selection_wise = StudentReports::COURSE;
+        }
+        if($this->selection_wise == StudentReports::COURSE){
+            $selectCols[] = new \yii\db\Expression("count(CASE WHEN student.course_code =  {$secondary} THEN 1 END) secondary");
+            $selectCols[] = new \yii\db\Expression("count(CASE WHEN student.course_code =  {$sen_secondary} THEN 1 END) sr_secondary");
+            
+        }
+        if($this->selection_wise == StudentReports::GENDER){
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'male' THEN 1 END) male");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'female' THEN 1 END) female");
+            
+        }
+        if($this->selection_wise == StudentReports::COURSE_GENDER){
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'male' AND student.course_code =  {$secondary} THEN 1 END) sec_male");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'female' AND student.course_code =  {$secondary} THEN 1 END) sec_female");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'male' AND student.course_code =  {$sen_secondary} THEN 1 END) sen_male");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'female' AND student.course_code =  {$sen_secondary} THEN 1 END) sen_female");
+            
+        }
+
+        if(!empty($this->academic_year_code)){
+            $academicYearCode = implode("','", $this->academic_year_code);
+            
+            $query->andWhere( "student.academic_year_code IN ('{$academicYearCode}') ");
+        }
+        if(!empty($this->regional_code)){
+            $regionalCode = implode("','", $this->regional_code);
+            $query->andWhere("student.regional_code IN ('{$regionalCode}')");
+        }
+        if(!empty($this->stream_arr)){
+            $streamCode = implode("','", $this->stream_arr);
+            $query->andWhere("student.stream_code IN ('{$streamCode}')");
+        }
+        $groupBy = [
+                'student.academic_year_code',
+            ];
+        $orderBy = [
+                'student.academic_year_code' => SORT_ASC,
+            ];
+            $query->groupBy($groupBy);
+            $query->orderBy($orderBy);
+        $query->select($selectCols);
+        $query->andWhere('student.pay_status = :paid', [':paid' => $this->active]);
+        
+        //echo $query->createCommand()->getRawSql(); die;
+        $records = $query->asArray()->all();
+        $arr = [];
+        if(!empty($records)){
+            foreach ($records as $record){
+                $arr = $record;
+            }
+        }
+        return $arr;
+    }
+    
+    public function getRegionalReportData()
+    {
+        $secondary = Course::SECONDARY;
+        $sen_secondary = Course::SENIOR_SECONDARY;
+        $query = Student::find();
+        $selectCols = [
+            'student.academic_year_code as academic',
+            new \yii\db\Expression("CONCAT(regional.code, '-' ,regional.name) AS region"),            
+        ];
+        if($this->selection_wise == StudentReports::COURSE){
+            $selectCols[] = new \yii\db\Expression("count(CASE WHEN student.course_code =  {$secondary} THEN 1 END) secondary");
+            $selectCols[] = new \yii\db\Expression("count(CASE WHEN student.course_code =  {$sen_secondary} THEN 1 END) sr_secondary");
+            
+        }
+        if($this->selection_wise == StudentReports::GENDER){
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'male' THEN 1 END) male");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'female' THEN 1 END) female");
+            
+        }
+        if($this->selection_wise == StudentReports::COURSE_GENDER){
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'male' AND student.course_code =  {$secondary} THEN 1 END) sec_male");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'female' AND student.course_code =  {$secondary} THEN 1 END) sec_female");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'male' AND student.course_code =  {$sen_secondary} THEN 1 END) sen_male");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'female' AND student.course_code =  {$sen_secondary} THEN 1 END) sen_female");
+            
+        }
+
+        if(!empty($this->academic_year_code)){
+            $academicYearCode = implode("','", $this->academic_year_code);
+            
+            $query->andWhere( "student.academic_year_code IN ('{$academicYearCode}') ");
+        }
+        if(!empty($this->regional_code)){
+            $regionalCode = implode("','", $this->regional_code);
+            $query->andWhere("student.regional_code IN ('{$regionalCode}')");
+        }
+        if(!empty($this->stream_arr)){
+            $streamCode = implode("','", $this->stream_arr);
+            $query->andWhere("student.stream_code IN ('{$streamCode}')");
+        }
+        $groupBy = [
+                'student.academic_year_code',
+                'student.regional_code',
+            ];
+        $orderBy = [
+                'student.academic_year_code' => SORT_ASC,
+                'student.regional_code' => SORT_ASC,
+            ];
+            $query->innerJoin('regional', 'regional.code = student.regional_code');
+            $query->groupBy($groupBy);
+            $query->orderBy($orderBy);
+        $query->select($selectCols);
+        $query->andWhere('student.pay_status = :paid', [':paid' => $this->active]);
+        
+        //echo $query->createCommand()->getRawSql(); die;
+        $records = $query->asArray()->all();
+        $arr = [];
+        if(!empty($records)){
+            foreach ($records as $record){
+                $arr[$record['academic']][$record['region']] = $record;
+            }
+        }
+        return $arr;
+    }
+    
+    public function getStreamReportData()
+    {
+        $secondary = Course::SECONDARY;
+        $sen_secondary = Course::SENIOR_SECONDARY;
+        $query = Student::find();
+        $selectCols = [
+            'student.academic_year_code as academic',
+            new \yii\db\Expression("CONCAT(regional.code, '-' ,regional.name) AS region"),
+            'student.stream_code as stream',
+        ];
+        if($this->selection_wise == StudentReports::COURSE){
+            $selectCols[] = new \yii\db\Expression("count(CASE WHEN student.course_code =  {$secondary} THEN 1 END) secondary");
+            $selectCols[] = new \yii\db\Expression("count(CASE WHEN student.course_code =  {$sen_secondary} THEN 1 END) sr_secondary");
+            
+        }
+        if($this->selection_wise == StudentReports::GENDER){
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'male' THEN 1 END) male");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'female' THEN 1 END) female");
+            
+        }
+        if($this->selection_wise == StudentReports::COURSE_GENDER){
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'male' AND student.course_code =  {$secondary} THEN 1 END) sec_male");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'female' AND student.course_code =  {$secondary} THEN 1 END) sec_female");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'male' AND student.course_code =  {$sen_secondary} THEN 1 END) sen_male");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'female' AND student.course_code =  {$sen_secondary} THEN 1 END) sen_female");
+            
+        }
+
+        if(!empty($this->academic_year_code)){
+            $academicYearCode = implode("','", $this->academic_year_code);
+            
+            $query->andWhere( "student.academic_year_code IN ('{$academicYearCode}') ");
+        }
+        if(!empty($this->regional_code)){
+            $regionalCode = implode("','", $this->regional_code);
+            $query->andWhere("student.regional_code IN ('{$regionalCode}')");
+        }
+        if(!empty($this->stream_arr)){
+            $streamCode = implode("','", $this->stream_arr);
+            $query->andWhere("student.stream_code IN ('{$streamCode}')");
+        }
+        $groupBy = [
+                'student.academic_year_code',
+                'student.regional_code',
+                'student.stream_code',
+            ];
+        $orderBy = [
+                'student.academic_year_code' => SORT_ASC,
+                'student.regional_code' => SORT_ASC,
+                'student.stream_code' => SORT_ASC,
+            ];
+            $query->innerJoin('regional', 'regional.code = student.regional_code');
+            $query->groupBy($groupBy);
+            $query->orderBy($orderBy);
+        $query->select($selectCols);
+        $query->andWhere('student.pay_status = :paid', [':paid' => $this->active]);
+        
+        //echo $query->createCommand()->getRawSql(); die;
+        $records = $query->asArray()->all();
+        $arr = [];
+        if(!empty($records)){
+            foreach ($records as $record){
+                $arr[$record['academic']][$record['region']][$record['stream']] = $record;
+            }
+        }
+        return $arr;
+    }
+    
+    public function getblockReportData()
+    {
+        $secondary = Course::SECONDARY;
+        $sen_secondary = Course::SENIOR_SECONDARY;
+        $query = Student::find();
+        $selectCols = [
+            'student.academic_year_code as academic',
+            new \yii\db\Expression("CONCAT(regional.code, '-' ,regional.name) AS region"),
+            'student.stream_code as stream',
+            'block.name as block',
+        ];
+        if($this->selection_wise == StudentReports::COURSE){
+            $selectCols[] = new \yii\db\Expression("count(CASE WHEN student.course_code =  {$secondary} THEN 1 END) secondary");
+            $selectCols[] = new \yii\db\Expression("count(CASE WHEN student.course_code =  {$sen_secondary} THEN 1 END) sr_secondary");
+            
+        }
+        if($this->selection_wise == StudentReports::GENDER){
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'male' THEN 1 END) male");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'female' THEN 1 END) female");
+            
+        }
+        if($this->selection_wise == StudentReports::COURSE_GENDER){
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'male' AND student.course_code =  {$secondary} THEN 1 END) sec_male");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'female' AND student.course_code =  {$secondary} THEN 1 END) sec_female");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'male' AND student.course_code =  {$sen_secondary} THEN 1 END) sen_male");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'female' AND student.course_code =  {$sen_secondary} THEN 1 END) sen_female");
+            
+        }
+
+        if(!empty($this->academic_year_code)){
+            $academicYearCode = implode("','", $this->academic_year_code);
+            
+            $query->andWhere( "student.academic_year_code IN ('{$academicYearCode}') ");
+        }
+        if(!empty($this->regional_code)){
+            $regionalCode = implode("','", $this->regional_code);
+            $query->andWhere("student.regional_code IN ('{$regionalCode}')");
+        }
+        if(!empty($this->stream_arr)){
+            $streamCode = implode("','", $this->stream_arr);
+            $query->andWhere("student.stream_code IN ('{$streamCode}')");
+        }
+        $groupBy = [
+                'student.academic_year_code',
+                'student.regional_code',
+                'student.stream_code',
+                'student.block_code',
+            ];
+        $orderBy = [
+                'student.academic_year_code' => SORT_ASC,
+                'student.regional_code' => SORT_ASC,
+                'student.stream_code' => SORT_ASC,
+                'student.block_code' =>SORT_ASC,
+            ];
+            $query->innerJoin('regional', 'regional.code = student.regional_code');
+            $query->innerJoin('block', 'block.code = student.block_code');
+
+            $query->groupBy($groupBy);
+            $query->orderBy($orderBy);
+        $query->select($selectCols);
+        $query->andWhere('student.pay_status = :paid', [':paid' => $this->active]);
+        
+        //echo $query->createCommand()->getRawSql(); die;
+        $records = $query->asArray()->all();
+        $arr = [];
+        if(!empty($records)){
+                
+            foreach ($records as $record){
+                $arr[$record['academic']][$record['region']][$record['stream']][$record['block']] = $record;
+            }
+        }
+        return $arr;
+    }
 }
