@@ -763,14 +763,7 @@ class StudentReports extends yii\base\Model
             $streamCode = implode("','", $this->stream_arr);
             $query->andWhere("student.stream_code IN ('{$streamCode}')");
         }
-        $groupBy = [
-                'student.academic_year_code',
-            ];
-        $orderBy = [
-                'student.academic_year_code' => SORT_ASC,
-            ];
-            $query->groupBy($groupBy);
-            $query->orderBy($orderBy);
+
         $query->select($selectCols);
         $query->andWhere('student.pay_status = :paid', [':paid' => $this->active]);
         

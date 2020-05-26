@@ -149,7 +149,7 @@
                         <th>
                             <table class="searchtable table table-bordered table-striped">
                                 <tr>
-                                    <th colspan="3">SECONDARY </th>
+                                    <th colspan="3">TOTAL </th>
                                 </tr>
                                 
                             </table>
@@ -157,7 +157,7 @@
                                                                                     <th class="js-showColoumns" style="display:none">
                                     <table class="searchtable table table-bordered table-striped">
                                         <tr>
-                                            <th colspan="3">SENIOR SECONDARY</th>
+                                            <th colspan="3">SECONDARY</th>
                                         </tr>
                                         
                                     </table>
@@ -165,7 +165,7 @@
                                                             <th class="js-showColoumns" style="display:none">
                                     <table class="searchtable table table-bordered table-striped">
                                         <tr>
-                                            <th colspan="3">Total</th>
+                                            <th colspan="3">SENIOR SECONDARY</th>
                                         </tr>
                                         
                                     </table>
@@ -177,6 +177,14 @@
                                             <tr class="levelone">
                             <td><a class="js-showClassWise" href="javascript:;">Total <i class="fa fa-chevron-right" aria-hidden="true"></i></a></td>
                             <td>
+                                    <table class="searchtable table table-bordered table-striped">
+                                        <tr>
+                                            <td><?=$totalReport['secondary'] + $totalReport['sr_secondary'];?></td>
+                                        </tr>
+                                    </table>
+
+                                </td>
+                            <td class="js-showColoumns" style="display:none">
                                 <table class="searchtable table table-bordered table-striped">
                                     <tr>
                                         <td><?=$totalReport['secondary'];?></td>
@@ -192,14 +200,7 @@
                                     </table>
 
                                 </td>
-                                                            <td class="js-showColoumns" style="display:none">
-                                    <table class="searchtable table table-bordered table-striped">
-                                        <tr>
-                                            <td><?=$totalReport['secondary'] + $totalReport['sr_secondary'];?></td>
-                                        </tr>
-                                    </table>
-
-                                </td>
+                                                            
                                                             
                                                         <td class="text-c"><a class="js-showAllColoumns" href="javascript:;"><i class="fa fa-plus" aria-hidden="true"></i></a></td>
                         </tr> 
@@ -216,7 +217,15 @@
                     ?>
                             <tr class="leveltwo"  style="display:none;">
                                         <td><a class="js-classWiseClick" data-num="<?=$dataNum;?>" href="javascript:;"><?=$academic;?> <i class="fa fa-chevron-right" aria-hidden="true"></i></a></td>
+                                        
                                         <td>
+                                                <table class="searchtable table table-bordered table-striped">
+                                                    <tr>
+                                                    <td><?=$academicYearReport[$academic]['secondary'] + $academicYearReport[$academic]['sr_secondary'] ;?></td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                            <td class="js-showColoumns" style="display:none">
                                             <table class="searchtable table table-bordered table-striped">
                                                 <tr>
                                                     <td><?=$academicYearReport[$academic]['secondary'];?></td>
@@ -230,13 +239,7 @@
                                                 </tr>
                                                 </table>
                                             </td>
-                                                                            <td class="js-showColoumns" style="display:none">
-                                                <table class="searchtable table table-bordered table-striped">
-                                                    <tr>
-                                                    <td><?=$academicYearReport[$academic]['secondary'] + $academicYearReport[$academic]['sr_secondary'] ;?></td>
-                                                    </tr>
-                                                </table>
-                                            </td>
+                                                                            
                                             <td  class="text-c"><a class="js-showAllColoumns" href="javascript:;"><i class="fa fa-plus" aria-hidden="true"></i></a></td>
                             </tr>                                
                     
@@ -247,7 +250,16 @@
                                             <tr class="levelthree js-sectionWise<?=$dataNum;?>" data-sec="<?=$dataSec;?>" style="display:none">
                                         <td><a class="js-showEnrollWise" data-sec="<?=$dataSec;?>" href="javascript:;"><?=$regional;?>
                                                 <i class="fa fa-chevron-right" aria-hidden="true"></i></a></td>
+                                        
                                         <td>
+                                                <table class="searchtable table table-bordered table-striped">
+                                                    <tr>
+                                                        <td><?=$regionalReport[$academic][$regional]['secondary'] + $regionalReport[$academic][$regional]['sr_secondary']; ?></td>
+                                                    </tr>
+                                                </table>
+                                            </td>        
+                                                
+                                                <td class="js-showColoumns" style="display:none">
                                             <table class="searchtable table table-bordered table-striped">
                                                 <tr>
                                                     <td><?=$regionalReport[$academic][$regional]['secondary']; ?></td>
@@ -261,13 +273,7 @@
                                                     </tr>
                                                 </table>
                                             </td>
-                                                                                    <td class="js-showColoumns" style="display:none">
-                                                <table class="searchtable table table-bordered table-striped">
-                                                    <tr>
-                                                        <td><?=$regionalReport[$academic][$regional]['secondary'] + $regionalReport[$academic][$regional]['sr_secondary']; ?></td>
-                                                    </tr>
-                                                </table>
-                                            </td>
+                                                                                    
                                                                                     
                                             <td  class="text-c"><a class="js-showAllColoumns" href="javascript:;"><i class="fa fa-plus" aria-hidden="true"></i></a></td>
                                     </tr>
@@ -280,6 +286,13 @@
                                                     <i class="fa fa-chevron-right" aria-hidden="true"></i></a>    
                                                 </td>
                                                 <td>
+                                                        <table class="searchtable table table-bordered table-striped">
+                                                            <tr>
+                                                                <td><?=$streamReport[$academic][$regional][$stream]['secondary'] + $streamReport[$academic][$regional][$stream]['sr_secondary'];?></td>
+                                                            </tr>
+                                                        </table>
+                                                </td>
+                                                                                                    <td class="js-showColoumns" style="display:none">
                                                     <table class="searchtable table table-bordered table-striped">
                                                         <tr>
                                                             <td><?=$streamReport[$academic][$regional][$stream]['secondary'];?></td>
@@ -293,13 +306,7 @@
                                                             </tr>
                                                         </table>
                                                     </td>
-                                                                                                    <td class="js-showColoumns" style="display:none">
-                                                        <table class="searchtable table table-bordered table-striped">
-                                                            <tr>
-                                                                <td><?=$streamReport[$academic][$regional][$stream]['secondary'] + $streamReport[$academic][$regional][$stream]['sr_secondary'];?></td>
-                                                            </tr>
-                                                        </table>
-                                                    </td>
+                                                                                                    
                                                     <td  class="text-c"><a class="js-showAllColoumns" href="javascript:;"><i class="fa fa-plus" aria-hidden="true"></i></a></td>
                                             </tr>
                     <?php
@@ -311,6 +318,13 @@
                                                     </a>
                                                 </td>
                                                 <td>
+                                                        <table class="searchtable table table-bordered table-striped">
+                                                            <tr>
+                                                                <td><?=$blockReport[$academic][$regional][$stream][$block]['secondary'] + $blockReport[$academic][$regional][$stream][$block]['sr_secondary'];?></td>
+                                                            </tr>
+                                                        </table>
+                                                    </td>
+                                                <td class="js-showColoumns" style="display:none">
                                                     <table class="searchtable table table-bordered table-striped">
                                                         <tr>
                                                             <td><?=$blockReport[$academic][$regional][$stream][$block]['secondary'];?></td>
@@ -324,13 +338,7 @@
                                                             </tr>
                                                         </table>
                                                     </td>
-                                                                                                    <td class="js-showColoumns" style="display:none">
-                                                        <table class="searchtable table table-bordered table-striped">
-                                                            <tr>
-                                                                <td><?=$blockReport[$academic][$regional][$stream][$block]['secondary'] + $blockReport[$academic][$regional][$stream][$block]['sr_secondary'];?></td>
-                                                            </tr>
-                                                        </table>
-                                                    </td>
+                                                                                                    
                                                     <td  class="text-c"><a class="js-showAllColoumns" href="javascript:;"><i class="fa fa-plus" aria-hidden="true"></i></a></td>
                                             </tr>
                     <?php
