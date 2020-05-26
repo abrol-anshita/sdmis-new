@@ -240,7 +240,7 @@ class StudentReportsController extends \backend\controllers\AdminController
         $regionalReport = '';
         $streamReport = '';
         $blockReport = '';
-        $renderFile = 'partials/_course_report.php';
+        $renderFile = 'partials/_course_WISE.php';
         if(Yii::$app->request->post()){
             $postParams = Yii::$app->request->post();
             $reports = $model->getNewReport($postParams);
