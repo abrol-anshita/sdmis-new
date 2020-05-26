@@ -111,6 +111,12 @@ var TocController = (function ($) {
                 $('.student').val($(this).attr('studentId'));
             });
         },
+        addComment : function(){
+            $('.add-comment').on('click', function(){
+                $('#commentModal').modal();
+                $('.student').val($(this).attr('studentId'));
+            });
+        },
         previousDetailsChange: function(){
             $('.prev-board').on('change', function (e) {
                 var elem = $(this);
@@ -252,6 +258,7 @@ TocController.Summary = (function ($) {
        TocController.updateStatus();
        TocController.uploadFile();
        TocController.previousDetailsChange();
+       TocController.addComment();
     };
     return {
         init: function () {

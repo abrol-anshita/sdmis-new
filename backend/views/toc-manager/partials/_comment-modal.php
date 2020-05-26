@@ -5,17 +5,17 @@ use yii\bootstrap\ActiveForm;
 use common\models\Student;
 
 ?>
-<div id="prevSubjectsModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel">
+<div id="commentModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-                <h4 class="modal-title">Failed Marksheet Status</h4>
+                <h4 class="modal-title">Add Comment</h4>
             </div>
             <div class="modal-body">
                 <?php
                     $form = ActiveForm::begin([
-                        'id' => 'UploadFile',
+                        'id' => 'addComment',
                         'action' => Url::toRoute(['/toc-manager/add-comment']),
                         'method' => 'post'
                     ]);

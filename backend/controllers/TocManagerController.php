@@ -71,6 +71,17 @@ class TocManagerController extends AdminController
             }
         }
     }
+    
+    public function actionAddComment()
+    {
+        $model = new CommentModelForm;
+        if (Yii::$app->request->isPost) {
+            if ($model->load(Yii::$app->request->post()) && $model->save()) {
+                $this->setSuccessMessage('Comment added successfully.');
+                return $this->redirect(Yii::$app->request->referrer);
+            }
+        }
+    }
 
 
     public function actionAddMarks()

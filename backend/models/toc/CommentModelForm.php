@@ -34,15 +34,19 @@ class CommentModelForm extends Model
     {
         $transaction = \Yii::$app->db->beginTransaction();
         try {
-            if(empty($this->student_id)){
+            if(empty($this->student_id) || empty($this->comment)){
                 return false;
             }
-            $studentModel = Student::findById($this->student_id, [
-                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
-            ]);
-            $studentModel->marksheet_received = $this->status;
-            $studentModel->save(true, ['marksheet_received']);
+            $data = [
+                'student_id' => $this->student_id,
+                'message' => $this->comment,
+                'type' => \common\models\Notification::TYPE_TOC_UPDATE,
+                'user_created_by' => Yii::$app->user->id
+            ];
+            (new \common\models\Notification)->saveNotification($data);
+            
             $transaction->commit();
+            
             return TRUE;
         }
         catch (\Exception $ex) {

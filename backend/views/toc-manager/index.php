@@ -208,7 +208,7 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                         return '<li><a href="' . $model->cdn_path . '" class="view" title="View Marksheet" data-fancybox><i class="icon fa fa-eye"></i> View Marksheet</a></li>';
                                                     },
                                                     'comment' => function ($url, $model, $key) {
-                                                        return '<li><a href="javascript:void(0);" class="comment" title="Add Comment" studentId="'. $model->student_id .'"><i class="icon fa fa-list"></i> Add Comment</a></li>';
+                                                        return '<li><a href="javascript:void(0);" class="add-comment" title="Add Comment" studentId="'. $model->student_id .'"><i class="icon fa fa-list"></i> Add Comment</a></li>';
                                                     },
                                                 ],
                                                 'headerOptions' => [
