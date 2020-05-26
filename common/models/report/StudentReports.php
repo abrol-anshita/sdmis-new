@@ -591,7 +591,7 @@ class StudentReports extends yii\base\Model
         $selectCols = [
             'student.academic_year_code as academic',
             'student.stream_code as stream',
-            'student.block_code as block',
+            'block.name as block',
             new \yii\db\Expression("CONCAT(regional.code, '-' ,regional.name) AS region"),
             
         ];
@@ -643,7 +643,7 @@ class StudentReports extends yii\base\Model
 //                'student.social_class_id' => SORT_ASC,
             ];
             $query->innerJoin('regional', 'regional.code = student.regional_code');
-            //$query->innerJoin('list_type', 'list_type.id = student.social_class_id');
+            $query->innerJoin('block', 'block.code = student.block_code');
             $query->groupBy($groupBy);
             $query->orderBy($orderBy);
         $query->select($selectCols);
@@ -927,7 +927,7 @@ class StudentReports extends yii\base\Model
             'student.academic_year_code as academic',
             new \yii\db\Expression("CONCAT(regional.code, '-' ,regional.name) AS region"),
             'student.stream_code as stream',
-            'student.block_code as block',
+            'block.name as block',
         ];
         if($this->selection_wise == StudentReports::COURSE){
             $selectCols[] = new \yii\db\Expression("count(CASE WHEN student.course_code =  {$secondary} THEN 1 END) secondary");
@@ -973,6 +973,8 @@ class StudentReports extends yii\base\Model
                 'student.block_code' =>SORT_ASC,
             ];
             $query->innerJoin('regional', 'regional.code = student.regional_code');
+            $query->innerJoin('block', 'block.code = student.block_code');
+
             $query->groupBy($groupBy);
             $query->orderBy($orderBy);
         $query->select($selectCols);

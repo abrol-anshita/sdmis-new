@@ -343,7 +343,7 @@
                                                 foreach ($strReport as $block => $blkReport) {
                     ?>
                                             <tr class="levelfive js-blockWise<?=$dataStr;?> js-strBlkWise<?=$dataNum;?>-<?=$dataStr;?>" data-str="<?=$datablk;?>" style="display:none">
-                                                <td><a class="js-showBlockWise" data-str="<?=$datablk;?>" href="javascript:;">block <?=$block;?>
+                                                <td><a class="js-showBlockWise" data-str="<?=$datablk;?>" href="javascript:;"><?=$block;?>
                                                     </a>
                                                 </td>
                                                 <td>
