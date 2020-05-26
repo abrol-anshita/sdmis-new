@@ -1,6 +1,6 @@
 <?php
 
-namespace backend\models;
+namespace backend\models\toc;
 
 use Yii;
 use yii\base\Model;

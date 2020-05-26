@@ -10,7 +10,8 @@ use common\models\Student;
 use common\models\StudentSubject;
 use common\models\search\TocSearch;
 use common\models\StudentPreviousSubject;
-use backend\models\UploadMarkshhetForm;
+use backend\models\toc\UploadMarkshhetForm;
+use backend\models\toc\CommentModelForm;
 
 /**
  * Description of TocaManager
@@ -43,6 +44,7 @@ class TocManagerController extends AdminController
     {
         $searchModel = new TocSearch;
         $model = new UploadMarkshhetForm;
+        $commentModel = new CommentModelForm;
         if (!empty($this->regionalCode)) {
             $searchModel->regional_code = $this->regionalCode;
         }
@@ -54,7 +56,8 @@ class TocManagerController extends AdminController
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
             'regionalCode' => $this->regionalCode,
-            'model' => $model
+            'model' => $model,
+            'commentModel' => $commentModel
         ]);
     }
     

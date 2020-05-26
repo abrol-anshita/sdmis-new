@@ -236,3 +236,8 @@ $this->render('partials/_upload-file-modal.php', [
     'model' => $model
 ]);
 ?>
+<?=
+$this->render('partials/_comment-modal.php', [
+    'model' => $commentModel
+]);
+?>
