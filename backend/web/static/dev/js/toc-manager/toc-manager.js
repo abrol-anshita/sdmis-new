@@ -23,7 +23,12 @@ var TocController = (function ($) {
                     data: {marks: marks, studentId : studentId, subjectCode: subjectCode, type: type, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
-                            elem.attr('prevMarks', marks);
+                            if(marks == 'null'){
+                                elem.attr('prevMarks', '');
+                                elem.val('');
+                            }else{
+                                elem.attr('prevMarks', marks);
+                            }
                             TocController.calculateSum(type, marks, studentId, subjectCode)
                         }
                     },
@@ -98,7 +103,7 @@ var TocController = (function ($) {
                 var practical_marks = $('#'+studentId+subjectCode+'_pr').val();
             }else if(type == 2){
                 var theory_marks = $('#'+studentId+subjectCode+'_th').val();
-                var practical_marks = marks;
+                var practical_marks = marks == 'null' ? '0' : marks;
             }
             theory_marks = parseInt(theory_marks);
             practical_marks = parseInt(practical_marks);

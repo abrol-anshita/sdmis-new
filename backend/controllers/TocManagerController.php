@@ -115,8 +115,8 @@ class TocManagerController extends AdminController
                 $studentSubject->save(true, ['transfer_of_credit_theory_mark']);
                 $studentPreviousSubject->save(true, ['transfer_of_credit_thory_mark']);
             }else{
-                $studentSubject->transfer_of_credit_practical_mark = $postData['marks'];
-                $studentPreviousSubject->transfer_of_credit_practical_mark = $postData['marks'];
+                $studentSubject->transfer_of_credit_practical_mark = $postData['marks'] == 'null' ? NULL : $postData['marks'];
+                $studentPreviousSubject->transfer_of_credit_practical_mark = $postData['marks'] == 'null' ? NULL : $postData['marks'];
                 $studentSubject->save(true, ['transfer_of_credit_practical_mark']);
                 $studentPreviousSubject->save(true, ['transfer_of_credit_practical_mark']);
             }

@@ -28,11 +28,12 @@ class TocSearch extends Model
     public $course_code;
     public $subject_code;
     public $status;
+    public $marksheet_status;
 
     public function rules()
     {
         return [
-            [['academic_year_code', 'stream_code', 'block_code', 'regional_code', 'course_code', 'subject_code', 'status'], 'integer'],
+            [['academic_year_code', 'stream_code', 'block_code', 'regional_code', 'course_code', 'subject_code', 'status', 'marksheet_status'], 'integer'],
             [['enrollment_no', 'reference_no'], 'string']
         ];
     }
@@ -83,6 +84,7 @@ class TocSearch extends Model
             'student.block_code'=> $this->block_code,
             'student.regional_code'=> $this->regional_code,
             'student.course_code'=> $this->course_code,
+            'student.marksheet_received'=> $this->marksheet_status,
             'student_previous_subject.subject_code'=> $this->subject_code,
             'student.enrollment_no'=> $this->enrollment_no,
             'student.reference_no'=> $this->reference_no,

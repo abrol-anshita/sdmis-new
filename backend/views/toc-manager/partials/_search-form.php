@@ -2,8 +2,9 @@
 use yii\bootstrap\ActiveForm;
 use common\models\Regional;
 use common\models\StudentSubject;
+use common\models\Student;
 
-$regionalArr = common\models\Regional::getRegionalCenterDropdown();
+$regionalArr = Regional::getRegionalCenterDropdown();
 
 if(!empty($regionalCode)){
     if($regionalCode == Regional::REGION_CODE_RANCHI){
@@ -100,6 +101,15 @@ $form = ActiveForm::begin([
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList($statusList, ['class' => 'chzn-select subject_code', 'prompt' => 'Select TOC Status']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                    $form->field($model, 'marksheet_status', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList([Student::MARSHEET_RECEIVED_YES => 'Received', Student::MARSHEET_RECEIVED_NO => 'Not Received'], ['class' => 'chzn-select subject_code', 'prompt' => 'Select Marksheet Status']
                     )->label(FALSE);
             ?>
         </li>
