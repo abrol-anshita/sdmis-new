@@ -71,6 +71,11 @@ class StudyCenterEditProfileForm extends Model
             ]);
             $this->media_id1 = UploadedFile::getInstance($this, 'media_id1');
             $this->media_id2 = UploadedFile::getInstance($this, 'media_id2');
+            
+            if(empty($model->media_id1) && empty($this->media_id1)) {
+                $this->addError('media_id1', 'Copy of passbook can not be blank.');
+                return false;
+            }
             if (!empty($this->media_id1)) {
                 $model->media_id1 = $this->saveMedia($this->media_id1);
             }
