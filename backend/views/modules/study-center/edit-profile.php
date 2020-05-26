@@ -110,22 +110,43 @@ $form = ActiveForm::begin([
         ?>
     </div>
     <div class="col-md-6 col-sm-12">
-        <?=
+        <?php if (empty($model->media_id1)): ?>
+            <?=
             $form->field($model, 'media_id1', [
                 'template' => "{label}\n<div class='custom-upload'><input  type='text' class='showFile' placeholder='Upload only Image file...' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i>Browse… 
             {input}</span></label></div>\n{error}",
-            ])->fileInput(['class' => 'hide filepicker'])->label('Upload Passbook')
-        ?>
-        <?= !empty($model->media_id1) ? '<p class="text-right"><a data-fancybox="gallery" href="'.common\models\Media::getCdnPathById($model->media_id1).'">View Passbook</a></p>' : ''; ?>
+            ])->fileInput(['class' => 'hide filepicker'])->label('Copy of passbook')
+            ?>
+        <?php else:
+            $cdn = common\models\Media::getCdnPathById($model->media_id1);
+            ?>
+            <div class="form-group">
+                <label class="control-label">Copy of passbook</label>
+                <figure data-fancybox="gallery" href="<?= $cdn ?>">
+                    <img height="100" width="200" src="<?= $cdn ?>" alt="image">
+                </figure>
+            </div>
+        <?php endif; ?>
     </div>
     <div class="col-md-6 col-sm-12">
-        <?=
+        <?php if (empty($model->media_id2)): ?>
+            <?=
             $form->field($model, 'media_id2', [
                 'template' => "{label}\n<div class='custom-upload'><input  type='text' class='showFile' placeholder='Upload only Image file...' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i>Browse… 
             {input}</span></label></div>\n{error}",
             ])->fileInput(['class' => 'hide filepicker'])->label('Select File')
-        ?>
-        <?= !empty($model->media_id2) ? '<p class="text-right"><a data-fancybox="gallery" href="'.common\models\Media::getCdnPathById($model->media_id2).'">View</a></p>' : ''; ?>
+            ?>
+        <?php
+        else:
+            $cdn = common\models\Media::getCdnPathById($model->media_id2);
+            ?>
+            <div class="form-group">
+                <label class="control-label">Other Media</label>
+                <figure data-fancybox="gallery" href="<?= $cdn ?>">
+                    <img height="100" width="200" src="<?= $cdn ?>" alt="image">
+                </figure>
+            </div>
+        <?php endif; ?>
     </div>
     
 </div>
