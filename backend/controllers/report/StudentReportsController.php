@@ -226,4 +226,135 @@ class StudentReportsController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
+    
+    public function actionAdmission()
+    {
+        $model = new StudentReports;
+        $reports = [];
+        $totalReport=$model->getTotalReportData();;
+        
+        
+        
+        
+        $academicYearReport = '';
+        $regionalReport = '';
+        $streamReport = '';
+        $blockReport = '';
+        $renderFile = 'partials/_course_report.php';
+        if(Yii::$app->request->post()){
+            $postParams = Yii::$app->request->post();
+            $reports = $model->getNewReport($postParams);
+            if(!empty($reports)){
+                $totalReport = $model->getTotalReportData();
+                $academicYearReport = $model->getAcademicReportData();
+                $regionalReport = $model->getRegionalReportData();
+                $streamReport = $model->getStreamReportData();
+                $blockReport = $model->getblockReportData();
+            }
+//            if($model->selection_type == StudentReports::WHOLE){
+//                $renderFile = 'partials/_whole_student_report.php';
+//                $title = "Student Report";
+//            }
+//            if($model->selection_type == StudentReports::STREAM_WISE){
+//                $renderFile = 'partials/_stream_student_report.php';
+//            }
+//            if($model->selection_type == StudentReports::CATEGORY_WISE){
+//                $renderFile = 'partials/_category_student_report.php';
+//            }
+//            if($model->selection_type == StudentReports::RELIGION_WISE){
+//                $renderFile = 'partials/_religion_student_report.php';
+//            }
+//            if($model->selection_type == StudentReports::REGION_WISE){
+//                $renderFile = 'partials/_regional_student_report.php';
+//            }
+//            if($model->selection_type == StudentReports::MEDIUM_WISE){
+//                $renderFile = 'partials/_medium_student_report.php';
+//            }
+//            if($model->selection_type == StudentReports::STATE_WISE){
+//                $renderFile = 'partials/_state_student_report.php';
+//            }
+//            if($model->selection_type == StudentReports::SUBJECT_WISE_SECONDARY){
+//                $renderFile = 'partials/_subject_secondary_report.php';
+//            }
+//            if($model->selection_type == StudentReports::SUBJECT_WISE_SR_SECONDARY){
+//                $renderFile = 'partials/_subject_sen_secondary_report.php';
+//            }
+            if($model->selection_wise == StudentReports::COURSE){
+                $renderFile = 'partials/_course_wise.php';
+            }
+            if($model->selection_wise == StudentReports::GENDER){
+                $renderFile = 'partials/_gender_wise.php';
+            }
+            if($model->selection_wise == StudentReports::COURSE_GENDER){
+                $renderFile = 'partials/_course_gender_wise.php';
+            }
+        }
+        
+        
+        return $this->render('student-reports',[
+            'reports' => $reports,
+            'model' => $model,
+            'renderFile' => $renderFile,
+            'totalReport' => $totalReport,
+            'academicYearReport' => $academicYearReport,
+            'regionalReport' => $regionalReport, 
+            'streamReport' => $streamReport,
+            'blockReport' =>$blockReport,
+            
+        ]);
+    }
+    
+    public function actionStudyCenterListCount()
+    {
+        $model = new StudentReports;
+        $reports = [];
+        $reports = $model->getStudyCenterListCount($postParams = 0);
+            print_($reports);
+        if(Yii::$app->request->post()){
+            $postParams = Yii::$app->request->post();
+            $reports = $model->getStudyCenterListCount($postParams);
+            
+        }
+        
+    }
+
+
+
+
+
+
+    public function actionExportAdmission()
+    {
+        $model = new StudentReports;
+        $reports = [];
+        $renderFile = 'partials/_whole_student_report.php';
+        if(Yii::$app->request->post()){
+            $postParams = Yii::$app->request->post();
+            $reports = $model->getStudentReports($postParams);
+            if($model->selection_type == StudentReports::WHOLE){
+                $renderFile = 'partials/_whole_student_report.php';
+            }
+            if($model->selection_type == StudentReports::STREAM_WISE){
+                $renderFile = 'partials/_stream_student_report.php';
+            }
+            if($model->selection_type == StudentReports::CATEGORY_WISE){
+                $renderFile = 'partials/_category_student_report.php';
+            }
+            if($model->selection_type == StudentReports::RELIGION_WISE){
+                $renderFile = 'partials/_religion_student_report.php';
+            }
+            if($model->selection_type == StudentReports::REGION_WISE){
+                $renderFile = 'partials/_regional_student_report.php';
+            }
+            if($model->selection_type == StudentReports::MEDIUM_WISE){
+                $renderFile = 'partials/_medium_student_report.php';
+            }
+            if($model->selection_type == StudentReports::STATE_WISE){
+                $renderFile = 'partials/_state_student_report.php';
+            }
+        }
+        print_r($reports); die;
+    }
+    
+    
 }
