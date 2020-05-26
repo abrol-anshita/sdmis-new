@@ -34,15 +34,17 @@ $this->title = 'Student Reports';
                                 ?>
                             </div>
                             </div>
-                            <?= 
-                                    $this->render($renderFile, [
-                                        'reports' => $reports,
-                                        'totalReport' => $totalReport,
-                                        'academicYearReport' => $academicYearReport,
-                                        'regionalReport' => $regionalReport, 
-                                        'streamReport' => $streamReport,
-                                        'blockReport' =>$blockReport,
-                                    ]);
+                            <?php
+                                    if(!empty($renderFile)){
+                                    echo   $this->render($renderFile, [
+                                            'reports' => $reports,
+                                            'totalReport' => $totalReport,
+                                            'academicYearReport' => $academicYearReport,
+                                            'regionalReport' => $regionalReport, 
+                                            'streamReport' => $streamReport,
+                                            'blockReport' =>$blockReport,
+                                        ]);
+                                    }
                             ?>
                     </section>
                 </div> 
