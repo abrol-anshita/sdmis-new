@@ -29,11 +29,13 @@ class TocSearch extends Model
     public $subject_code;
     public $status;
     public $marksheet_status;
+    public $eservice_id;
 
     public function rules()
     {
         return [
-            [['academic_year_code', 'stream_code', 'block_code', 'regional_code', 'course_code', 'subject_code', 'status', 'marksheet_status'], 'integer'],
+            [['academic_year_code', 'stream_code', 'block_code', 'regional_code', 'course_code', 'subject_code', 'status', 
+                'marksheet_status', 'eservice_id'], 'integer'],
             [['enrollment_no', 'reference_no'], 'string']
         ];
     }
@@ -112,10 +114,15 @@ class TocSearch extends Model
             $query->andWhere('student.stream_code >=:streamCode', [':streamCode' => Stream::STREAM_3CODE]);
         }
         
+        if(!empty($this->eservice_id)){
+            $query->innerJoin('student_eservice', 'student_eservice.student_id = student.id');
+            $query->andWhere('student_eservice.eservice_id = :eserviceId', [':eserviceId' => $this->eservice_id]);
+        }
+        
         if($print){
             return $query->asArray()->all();
         }
-        
+
         return $dataProvider;
     }
 

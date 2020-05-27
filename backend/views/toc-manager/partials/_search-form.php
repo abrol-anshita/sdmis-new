@@ -3,6 +3,7 @@ use yii\bootstrap\ActiveForm;
 use common\models\Regional;
 use common\models\StudentSubject;
 use common\models\Student;
+use common\models\Eservice;
 
 $regionalArr = Regional::getRegionalCenterDropdown();
 
@@ -92,6 +93,16 @@ $form = ActiveForm::begin([
                     ->dropDownList(\common\models\Subject::getSubjectDropdown(NULL, [
                         'tradeIsNull' => true
                     ]), ['class' => 'chzn-select subject_code', 'prompt' => 'Select Subject']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                    $form->field($model, 'eservice_id', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                            Eservice::getEserviceDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select E-service']
                     )->label(FALSE);
             ?>
         </li>
