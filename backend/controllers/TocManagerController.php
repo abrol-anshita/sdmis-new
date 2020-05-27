@@ -411,7 +411,6 @@ class TocManagerController extends AdminController
     
     private function exportTxt($records)
     {
-//        pr($records);
         if(!empty($records)){
             $list = [];
             foreach ($records as $record) {
@@ -457,7 +456,8 @@ class TocManagerController extends AdminController
             header('Content0-type: text/plain');
             header('Content-Disposition: attachment; filename='.$filename);
             print $output;
-            Yii::$app->end();        }
+            Yii::$app->end();        
+        }
     }
 
 
