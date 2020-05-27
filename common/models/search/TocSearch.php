@@ -101,12 +101,14 @@ class TocSearch extends Model
         ]);
         if(Yii::$app->user->hasMakerRole()){
             $query->andWhere(['IN','student_previous_subject.transfer_of_credit_status', array_keys(StudentSubject::getMakerTocStatus())]);
+            $query->andWhere(['IN','student.stream_code', [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE]]);
         }
         if(Yii::$app->user->hasJDSSSRole()){
             $query->andWhere(['IN','student_previous_subject.transfer_of_credit_status', array_keys(StudentSubject::getJDSSSTocStatus())]);
         }
         
         if (Yii::$app->user->hasOnDemandMakerRole()) {
+            $query->andWhere(['IN','student_previous_subject.transfer_of_credit_status', array_keys(StudentSubject::getMakerTocStatus())]);
             $query->andWhere('student.stream_code >=:streamCode', [':streamCode' => Stream::STREAM_3CODE]);
         }
         

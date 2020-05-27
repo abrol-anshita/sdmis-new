@@ -4,6 +4,8 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use common\models\StudentSubject;
 use common\models\Student;
+use common\models\Board;
+use frontend\models\RegistrationForm;
 
 $this->title = 'TOC Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
@@ -11,7 +13,7 @@ $actionUrl = 'award-entry/index';
 $this->registerJs('TocController.summary()');
 $this->registerJs('CommonStudentController.getSubject()');
 $statusList = StudentSubject::getTocStatus();
-if (Yii::$app->user->hasMakerRole()) {
+if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole()) {
     $statusList = StudentSubject::getMakerTocStatus();
 }
 if (Yii::$app->user->hasJDSSSRole()) {
@@ -90,40 +92,80 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                 'label' => 'Prev. Board',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) use($statusList) {
-                                                    return Html::dropDownList('prev_board', $model->student->previous_board, \common\models\Board::getBoardDropdown(), [
-                                                                'class' => 'prev-board form-control',
-                                                                'studentId' => $model->student_id,
-                                                    ]);
-                                                },
                                                 'format' => 'raw',
+                                                'value' => function ($model) {
+                                                    if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole()) {
+                                                        if ($model->transfer_of_credit_status == StudentSubject::TOC_STATUS_APPLIED) {
+                                                            return Html::dropDownList('prev_board', $model->student->previous_board, Board::getBoardDropdown(), [
+                                                                        'class' => 'prev-board form-control',
+                                                                        'studentId' => $model->student_id,
+                                                            ]);
+                                                        }
+                                                        else {
+                                                            return !empty(Board::getBoardDropdown()[$model->student->previous_board]) ? Board::getBoardDropdown()[$model->student->previous_board] : '';
+                                                        }
+                                                    }
+                                                    else {
+                                                        return Html::dropDownList('prev_board', $model->student->previous_board, Board::getBoardDropdown(), [
+                                                                    'class' => 'prev-board form-control',
+                                                                    'studentId' => $model->student_id,
+                                                        ]);
+                                                    }
+                                                }
                                             ],
                                             [
                                                 'attribute' => 'prev_year',
                                                 'label' => 'Prev. Exam Year',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) use($statusList) {
-                                                    return Html::dropDownList('prev_year', $model->student->previous_year_of_passing, \frontend\models\RegistrationForm::getYear(), [
-                                                                'class' => 'prev-year form-control',
-                                                                'studentId' => $model->student_id,
-                                                    ]);
-                                                },
                                                 'format' => 'raw',
+                                                'value' => function ($model) {
+                                                    if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole()) {
+                                                        if ($model->transfer_of_credit_status == StudentSubject::TOC_STATUS_APPLIED) {
+                                                            return Html::dropDownList('prev_year', $model->student->previous_year_of_passing, RegistrationForm::getYear(), [
+                                                                        'class' => 'prev-year form-control',
+                                                                        'studentId' => $model->student_id,
+                                                            ]);
+                                                        }
+                                                        else {
+                                                            return !empty(RegistrationForm::getYear()[$model->student->previous_year_of_passing]) ? RegistrationForm::getYear()[$model->student->previous_year_of_passing] : '';
+                                                        }
+                                                    }
+                                                    else {
+                                                        return Html::dropDownList('prev_year', $model->student->previous_year_of_passing, RegistrationForm::getYear(), [
+                                                                    'class' => 'prev-year form-control',
+                                                                    'studentId' => $model->student_id,
+                                                        ]);
+                                                    }
+                                                }
                                             ],
                                             [
                                                 'attribute' => 'prev_roll',
                                                 'label' => 'Prev. Roll No',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) use($statusList) {
-                                                    return Html::textInput('prev_roll', $model->student->previous_roll_number, [
-                                                                'class' => 'prev-roll form-control',
-                                                                'studentId' => $model->student_id,
-                                                                'prevRoll' => $model->student->previous_roll_number,
-                                                    ]);
-                                                },
                                                 'format' => 'raw',
+                                                'value' => function ($model) {
+                                                    if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole()) {
+                                                        if ($model->transfer_of_credit_status == StudentSubject::TOC_STATUS_APPLIED) {
+                                                            return Html::textInput('prev_roll', $model->student->previous_roll_number, [
+                                                                        'class' => 'prev-roll form-control',
+                                                                        'studentId' => $model->student_id,
+                                                                        'prevRoll' => $model->student->previous_roll_number,
+                                                            ]);
+                                                        }
+                                                        else {
+                                                            return $model->student->previous_roll_number;
+                                                        }
+                                                    }
+                                                    else {
+                                                        return Html::textInput('prev_roll', $model->student->previous_roll_number, [
+                                                                    'class' => 'prev-roll form-control',
+                                                                    'studentId' => $model->student_id,
+                                                                    'prevRoll' => $model->student->previous_roll_number,
+                                                        ]);
+                                                    }
+                                                }
                                             ],
                                             [
                                                 'attribute' => 'subject_code',
@@ -139,34 +181,68 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                 'label' => 'Theory Marks',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                    return Html::textInput('marks', $model->transfer_of_credit_thory_mark, [
-                                                                'class' => 'add_marks form-control',
-                                                                'prevMarks' => $model->transfer_of_credit_thory_mark,
-                                                                'studentId' => $model->student_id,
-                                                                'subjectCode' => $model->subject_code,
-                                                                'type' => StudentSubject::TYPE_THEORY,
-                                                                'id' => $model->student_id . $model->subject_code . '_th'
-                                                    ]);
-                                                },
                                                 'format' => 'raw',
+                                                'value' => function ($model) {
+                                                    if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole()) {
+                                                        if ($model->transfer_of_credit_status == StudentSubject::TOC_STATUS_APPLIED) {
+                                                            return Html::textInput('marks', $model->transfer_of_credit_thory_mark, [
+                                                                        'class' => 'add_marks form-control',
+                                                                        'prevMarks' => $model->transfer_of_credit_thory_mark,
+                                                                        'studentId' => $model->student_id,
+                                                                        'subjectCode' => $model->subject_code,
+                                                                        'type' => StudentSubject::TYPE_THEORY,
+                                                                        'id' => $model->student_id . $model->subject_code . '_th'
+                                                            ]);
+                                                        }
+                                                        else {
+                                                            return $model->transfer_of_credit_thory_mark;
+                                                        }
+                                                    }
+                                                    else {
+                                                        return Html::textInput('marks', $model->transfer_of_credit_thory_mark, [
+                                                                    'class' => 'add_marks form-control',
+                                                                    'prevMarks' => $model->transfer_of_credit_thory_mark,
+                                                                    'studentId' => $model->student_id,
+                                                                    'subjectCode' => $model->subject_code,
+                                                                    'type' => StudentSubject::TYPE_THEORY,
+                                                                    'id' => $model->student_id . $model->subject_code . '_th'
+                                                        ]);
+                                                    }
+                                                }
                                             ],
                                             [
                                                 'attribute' => 'transfer_of_credit_practical_mark',
                                                 'label' => 'Practical Marks',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                    return Html::textInput('practical_marks', $model->transfer_of_credit_practical_mark, [
-                                                                'class' => 'add_marks form-control',
-                                                                'prevMarks' => $model->transfer_of_credit_practical_mark,
-                                                                'studentId' => $model->student_id,
-                                                                'subjectCode' => $model->subject_code,
-                                                                'type' => StudentSubject::TYPE_PRACTICAL,
-                                                                'id' => $model->student_id . $model->subject_code . '_pr'
-                                                    ]);
-                                                },
                                                 'format' => 'raw',
+                                                'value' => function ($model) {
+                                                    if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole()) {
+                                                        if ($model->transfer_of_credit_status == StudentSubject::TOC_STATUS_APPLIED) {
+                                                            return Html::textInput('practical_marks', $model->transfer_of_credit_practical_mark, [
+                                                                        'class' => 'add_marks form-control',
+                                                                        'prevMarks' => $model->transfer_of_credit_practical_mark,
+                                                                        'studentId' => $model->student_id,
+                                                                        'subjectCode' => $model->subject_code,
+                                                                        'type' => StudentSubject::TYPE_PRACTICAL,
+                                                                        'id' => $model->student_id . $model->subject_code . '_pr'
+                                                            ]);
+                                                        }
+                                                        else {
+                                                            return $model->transfer_of_credit_practical_mark;
+                                                        }
+                                                    }
+                                                    else {
+                                                        return Html::textInput('practical_marks', $model->transfer_of_credit_practical_mark, [
+                                                                    'class' => 'add_marks form-control',
+                                                                    'prevMarks' => $model->transfer_of_credit_practical_mark,
+                                                                    'studentId' => $model->student_id,
+                                                                    'subjectCode' => $model->subject_code,
+                                                                    'type' => StudentSubject::TYPE_PRACTICAL,
+                                                                    'id' => $model->student_id . $model->subject_code . '_pr'
+                                                        ]);
+                                                    }
+                                                }
                                             ],
                                             [
                                                 'attribute' => 'total_marks',
@@ -184,10 +260,32 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                 'label' => 'TOC Status',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) use($statusList) {
-                                                    return Html::dropDownList('status', $model->transfer_of_credit_status, $statusList, ['class' => 'toc-status form-control', 'studentId' => $model->student_id, 'subjectCode' => $model->subject_code, 'id' => $model->student_id . $model->subject_code . 'status']);
-                                                },
                                                 'format' => 'raw',
+                                                'value' => function ($model) use($statusList) {
+                                                    if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole()) {
+                                                        if ($model->transfer_of_credit_status == StudentSubject::TOC_STATUS_APPLIED) {
+                                                            return Html::dropDownList('status', $model->transfer_of_credit_status, $statusList, [
+                                                                'class' => 'toc-status form-control', 
+                                                                'studentId' => $model->student_id, 
+                                                                'subjectCode' => $model->subject_code, 
+                                                                'id' => $model->student_id . $model->subject_code . 'status'
+                                                            ]);
+                                                        }
+                                                        else {
+                                                            return !empty($statusList[$model->transfer_of_credit_status]) ? 
+                                                                    $statusList[$model->transfer_of_credit_status] : 
+                                                                    '';
+                                                        }
+                                                    }
+                                                    else {
+                                                        return Html::dropDownList('status', $model->transfer_of_credit_status, $statusList, [
+                                                            'class' => 'toc-status form-control', 
+                                                            'studentId' => $model->student_id, 
+                                                            'subjectCode' => $model->subject_code, 
+                                                            'id' => $model->student_id . $model->subject_code . 'status'
+                                                        ]);
+                                                    }
+                                                }
                                             ],
                                             [
                                                 'header' => 'Action',
@@ -201,14 +299,14 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                 'buttons' => [
                                                     'upload' => function ($url, $model, $key) {
                                                         if ($model->student->marksheet_received == Student::MARSHEET_RECEIVED_NO) {
-                                                            return '<li><a href="javascript:void(0);" class="upload" title="Marksheet Status" studentId="'.$model->student_id.'"><i class="icon fa fa-upload"></i> Marksheet Status</a></li>';
+                                                            return '<li><a href="javascript:void(0);" class="upload" title="Marksheet Status" studentId="' . $model->student_id . '"><i class="icon fa fa-upload"></i> Marksheet Status</a></li>';
                                                         }
                                                     },
                                                     'view' => function ($url, $model, $key) {
                                                         return '<li><a href="' . $model->cdn_path . '" class="view" title="View Marksheet" data-fancybox><i class="icon fa fa-eye"></i> View Marksheet</a></li>';
                                                     },
                                                     'comment' => function ($url, $model, $key) {
-                                                        return '<li><a href="javascript:void(0);" class="add-comment" title="Add Comment" studentId="'. $model->student_id .'"><i class="icon fa fa-list"></i> Add Comment</a></li>';
+                                                        return '<li><a href="javascript:void(0);" class="add-comment" title="Add Comment" studentId="' . $model->student_id . '"><i class="icon fa fa-list"></i> Add Comment</a></li>';
                                                     },
                                                 ],
                                                 'headerOptions' => [
