@@ -12,6 +12,9 @@ use common\models\search\TocSearch;
 use common\models\StudentPreviousSubject;
 use backend\models\toc\UploadMarkshhetForm;
 use backend\models\toc\CommentModelForm;
+use common\models\Board;
+use frontend\models\RegistrationForm;
+use common\models\Subject;
 
 /**
  * Description of TocaManager
@@ -61,6 +64,81 @@ class TocManagerController extends AdminController
         ]);
     }
     
+    public function actionExportList()
+    {
+        $postData = Yii::$app->request->post();
+        
+        if(empty($postData['studentIds'])){
+            throw new \components\exceptions\AppException('You have not selected any students for export');
+        }
+        $studentData = \yii\helpers\Json::decode("[".$postData['studentIds']."]");
+        $records = [];
+        foreach ($studentData as $key => $value) {
+            $model = StudentPreviousSubject::findByStudentId($value['student_id'], [
+                'selectCols' => [
+                    'student_previous_subject.*', 
+                    'student.regional_code', 
+                    'student.reference_no', 
+                    'student.enrollment_no',
+                    'student.previous_board',
+                    'student.previous_year_of_passing',
+                    'student.previous_roll_number'
+                ],
+                'subjectCode' => $value['subject_code'],
+                'joinStudent' => TRUE
+            ]);
+            $records[] = $model;
+        }
+        $boardList = Board::getBoardDropdown();
+        $yearList = RegistrationForm::getYear();
+        $statusList = StudentSubject::getTocStatus();
+        $subjectList = Subject::getSubjectDropdown();
+        $filename = "TocList" . time() . '.csv';
+        $headerFields = [
+            0  => 'RC',
+            1  => 'Reference No',
+            2  => 'Enrollment No',
+            3  => 'Prev. Board',
+            4  => 'Prev. Year',
+            5  => 'Prev. Roll No',
+            6  => 'Subject Code',
+            7  => 'Subject Name',
+            8  => 'Theory Marks',
+            9  => 'Practical Marks',
+            10 => 'Total Marks',
+            11 => 'TOC Status',
+        ];
+
+        $output = "";
+        for ($f = 0; $f < count($headerFields); $f++) {
+            $output .= '"' . $headerFields[$f] . '",';
+        }
+        
+        $output .= "\r\n";
+        if(!empty($records)){
+            foreach ($records as $record) {
+                $output .= '"' . $record['regional_code'] . '",';
+                $output .= '"' . $record['reference_no'] . '",';
+                $output .= '"' . $record['enrollment_no'] . '",';
+                $output .= '"' . $boardList[$record['previous_board']] . '",';
+                $output .= '"' . $yearList[$record['previous_year_of_passing']] . '",';
+                $output .= '"' . $record['previous_roll_number'] . '",';
+                $output .= '"' . $record['subject_code'] . '",';
+                $output .= '"' . $subjectList[$record['subject_code']] . '",';
+                $output .= '"' . $record['transfer_of_credit_thory_mark'] . '",';
+                $output .= '"' . $record['transfer_of_credit_practical_mark'] . '",';
+                $output .= '"' . ($record['transfer_of_credit_thory_mark'] + $record['transfer_of_credit_practical_mark']) . '",';
+                $output .= '"' . $statusList[$record['transfer_of_credit_status']] . '",';
+                $output .= "\r\n";
+            }
+        }
+        $response = Yii::$app->getResponse();
+        $response->setDownloadHeaders($filename);
+        $response->content = $output;
+        
+    }
+
+
     public function actionUploadFile()
     {
         $model = new UploadMarkshhetForm;

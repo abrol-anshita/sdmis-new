@@ -6,6 +6,7 @@ use common\models\StudentSubject;
 use common\models\Student;
 use common\models\Board;
 use frontend\models\RegistrationForm;
+use yii\bootstrap\ActiveForm;
 
 $this->title = 'TOC Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
@@ -65,6 +66,17 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                         'columns' => [
                                             [
                                                 'class' => 'yii\grid\SerialColumn'
+                                            ],
+                                            [
+                                                'class' => 'yii\grid\CheckboxColumn',
+                                                'name' => 'id',
+                                                'checkboxOptions' => ['class' => 'checkboxMessages', 'label' => '<span></span>', 'labelOptions' => ['class' => 'custom-checkbox']],
+                                                'visible' => (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()),
+                                                'header' => Html::checkBox('id_all', false, [
+                                                    'class' => 'select-on-check-all',
+                                                    'label' => '<span></span>',
+                                                    'labelOptions' => ['class' => 'custom-checkbox']
+                                                ]),
                                             ],
                                             [
                                                 'attribute' => 'regional_code',
@@ -339,3 +351,14 @@ $this->render('partials/_comment-modal.php', [
     'model' => $commentModel
 ]);
 ?>
+<?php
+    $form = ActiveForm::begin([
+        'id' => 'exportForm',
+        'action' => ['/toc-manager/export-list'],
+        'options' => [
+            'autocomplete' => 'off'
+        ],
+    ]);
+?>
+<?= Html::hiddenInput('studentIds', '', ['id' => 'selectedStudents'])?>
+<?php ActiveForm::end(); ?>

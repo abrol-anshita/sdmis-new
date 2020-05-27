@@ -63,6 +63,9 @@ class StudentPreviousSubject extends BaseStudentPreviousSubject
         if (isset($params['isToc'])) {
             $modelAQ->andWhere($tableName . '.is_transfer_of_credit =:isToc', [':isToc' => $params['isToc']]);
         }
+        if (isset($params['joinStudent'])) {
+            $modelAQ->innerJoin('student', 'student.id = student_previous_subject.student_id');
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }

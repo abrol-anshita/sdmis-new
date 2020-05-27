@@ -253,6 +253,23 @@ var TocController = (function ($) {
                     }
                 });
             });
+        },
+        exportList : function(){
+            $('.export').on('click', function(e){
+                e.preventDefault();
+                var elem = $(this);
+                var students = [];
+                $('.checkboxMessages:checked').each(function () {
+                    students.push(this.value);
+                });
+
+                if (students.length <= 0) {
+                    $().General_ShowErrorMessage({message: "Oops! no students selected for perform this action."});
+                    return;
+                }
+                $('#selectedStudents').val(students);
+                $('#exportForm').submit();
+            })
         }
     };
 }(jQuery));
@@ -264,6 +281,7 @@ TocController.Summary = (function ($) {
        TocController.uploadFile();
        TocController.previousDetailsChange();
        TocController.addComment();
+       TocController.exportList();
     };
     return {
         init: function () {

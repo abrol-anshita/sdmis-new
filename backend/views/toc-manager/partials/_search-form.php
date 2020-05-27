@@ -130,15 +130,8 @@ $form = ActiveForm::begin([
         <li class="action-button">
             <a href="<?= yii\helpers\Url::toRoute(['/toc-manager/index']) ?>" class="button grey small">Reset</a>
         </li>
-        <?php 
-            $exportLink = '/award-entry/get-award-entry-export'; 
-            $printLink = '/award-entry/award-entry-print';
-        ?>
         <li class="action-button">
-            <input type="submit" class="button blue small exportStudent" value="Export" formaction="<?= $exportLink; ?>">
-        </li>
-        <li class="action-button">
-            <input type="submit" class="button blue small printReord" value="Print" formaction="<?= $printLink; ?>">
+            <a href="javascript:;" class="button blue small export">Export</a>
         </li>
     </ul>
 </div>
