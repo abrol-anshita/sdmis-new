@@ -9,6 +9,7 @@ use common\models\caching\ModelCache;
 use common\models\StudentPreviousSubject;
 use common\models\Student;
 use common\models\ExamOnDemand;
+use common\models\StudentSubject;
 
 /**
  * Description of TocForm
@@ -28,10 +29,16 @@ class TocForm extends Model
     public $stream_code;
     public $course_code;
     public $toc_status;
-    public $is_toc = 1;
+    public $is_toc = StudentSubject::IS_TOC_YES;
+    public $type;
+
+
+    const TOC_APPROVED = StudentSubject::TOC_STATUS_APPROVED;
+    const TOC_REJECTED = StudentSubject::TOC_STATUS_REJECTED;
     
-    const TOC_APPROVED = 1;
-    const TOC_REJECTED = 2;
+    const TYPE_CSV = 1;
+    const TYPE_TXT = 2;
+    
     
     public function rules()
     {
@@ -39,7 +46,7 @@ class TocForm extends Model
             [['file'], 'file', 'extensions' => ['csv', 'CSV']],
             [['enrollment_no', 'comment'], 'string'],
             [['subject_code', 'status', 'academic_year_code', 'stream_code', 'course_code', 'toc_status', 'is_toc', 'regional_code'], 'integer'],
-            [['toc_status', 'regional_code'], 'required'],
+            [['toc_status', 'regional_code', 'type'], 'required'],
         ];
     }
     
@@ -132,17 +139,23 @@ class TocForm extends Model
     public function getExportData($params)
     {
         $this->load($params);
-        if($this->toc_status == TocForm::TOC_APPROVED){
-            $jointype = 'innerJoin';
-            $joinTable = 'student_subject';
-        }elseif($this->toc_status == TocForm::TOC_REJECTED){
-            $jointype = 'innerJoin';
-            $joinTable = 'student_previous_subject';
-        }
-        $query = Student::find()
-                ->select(['student.enrollment_no','student.name', 'student.father_name', 'student.mother_name','student.date_of_birth' , $joinTable.'.subject_code'])
-                ->where('student.is_toc = :isToc',[':isToc' => $this->is_toc])
-                ->andWhere('student.regional_code = :regionalCode',[':regionalCode' => $this->regional_code]);
+        $query = StudentPreviousSubject::find()
+                ->select([
+                    'student.reference_no',
+                    'student.enrollment_no',
+                    'student.name',
+                    'student.previous_board',
+                    'student.previous_year_of_passing',
+                    'student.previous_roll_number',
+                    'student_previous_subject.student_id',
+                    'student_previous_subject.subject_code',
+                    'student_previous_subject.transfer_of_credit_thory_mark',
+                    'student_previous_subject.transfer_of_credit_practical_mark',
+                    'student_previous_subject.transfer_of_credit_status'
+                ])
+                ->andwhere('student_previous_subject.transfer_of_credit_status = :tocStatus', [':tocStatus' => $this->toc_status]);
+        $query->innerJoin('student', 'student.id = student_previous_subject.student_id');
+        $query->andWhere('student.regional_code = :regionalCode',[':regionalCode' => $this->regional_code]);
         
         if(!empty($this->academic_year_code)){
             $query->andWhere('student.academic_year_code = :academicYearCode', [':academicYearCode' => $this->academic_year_code]);
@@ -159,9 +172,6 @@ class TocForm extends Model
         if(!empty($this->course_code)){
             $query->andWhere('student.course_ocde = :courseCode', [':courseCode' => $this->course_code]);
         }
-        
-        $query->andwhere($joinTable.'.transfer_of_credit_status = :tocStatus', [':tocStatus' => $this->toc_status]);
-        $query->{$jointype}($joinTable, $joinTable.'.student_id = student.id');
 
         return $query->asArray()->all();
     }

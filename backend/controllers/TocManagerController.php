@@ -370,30 +370,29 @@ class TocManagerController extends AdminController
         if(Yii::$app->request->isPost){
             $params = Yii::$app->request->post();
             $records = $model->getExportData($params);
+            if($params['TocForm']['type'] == TocForm::TYPE_TXT){
+                return $this->exportTxt($records);
+            }
             if(!empty($records)){
-                $toc_status = $params['TocForm']['toc_status'];
-                if($toc_status == StudentSubject::TOC_STATUS_APPROVED){
-                    $status = 'TOC approved';
-                }else{
-                    $status = 'TOC Rejected';
-                }
+                $statusList = StudentSubject::getTocStatus();
                 $subjects = \common\models\Subject::getSubjectDropdown();
                 $output = '';
                 $filename = "student_toc_".time().'.csv';
-                $headerFields = ['ENROL_N','NAME','FATHER NAME','MOTHER NAME','DATE OF BIRTH', 'SUBJECT', 'STATUS'];
+                $headerFields = ['REF_N', 'ENROL_N', 'SUBJECT_CODE', 'SUBJECT', 'TH_MARKS', 'PR_MARKS', 'TOTAL', 'STATUS'];
                 for ($f = 0; $f < count($headerFields); $f++):
                     $output .= '"' . $headerFields[$f] . '",';
                 endfor;
                 $output .="\r\n";
                 
                 foreach($records as $data){
-                    $output .= '"'.$data['enrollment_no'].'",';
-                    $output .= '"'.$data['name'].'",';
-                    $output .= '"'.$data['father_name'].'",';
-                    $output .= '"'.$data['mother_name'].'",';
-                    $output .= '"'.$data['date_of_birth'].'",';                    
+                    $output .= '"'.$data['reference_no'].'",';
+                    $output .= '"'.$data['enrollment_no'].'",';                  
+                    $output .= '"'.$data['subject_code'].'",';
                     $output .= '"'.$subjects[$data['subject_code']].'",';
-                    $output .= '"'.$status.'",';
+                    $output .= '"'.$data['transfer_of_credit_thory_mark'].'",';
+                    $output .= '"'.$data['transfer_of_credit_practical_mark'].'",';
+                    $output .= '"'.($data['transfer_of_credit_thory_mark'] + $data['transfer_of_credit_practical_mark']).'",';
+                    $output .= '"'.$statusList[$data['transfer_of_credit_status']].'",';
                     $output .= "\r\n";
                 }
                 
@@ -410,6 +409,58 @@ class TocManagerController extends AdminController
         
     }
     
+    private function exportTxt($records)
+    {
+//        pr($records);
+        if(!empty($records)){
+            $list = [];
+            foreach ($records as $record) {
+                $list[$record['student_id']]['reference_no'] = $record['reference_no'];
+                $list[$record['student_id']]['enrollment_no'] = $record['enrollment_no'];
+                $list[$record['student_id']]['previous_board'] = $record['previous_board'];
+                $list[$record['student_id']]['previous_year_of_passing'] = $record['previous_year_of_passing'];
+                $list[$record['student_id']]['previous_roll_number'] = $record['previous_roll_number'];
+                $list[$record['student_id']]['name'] = $record['name'];
+                $list[$record['student_id']]['subjectList'][] = [
+                    'subject_code' => $record['subject_code'],
+                    'theory_marks' => $record['transfer_of_credit_thory_mark'],
+                    'practical_mark' => $record['transfer_of_credit_practical_mark']
+                ];
+            }
+            $output = "";
+            $filename = "student_toc_".time().'.txt';
+            $output .= "SLNO. ENROL       NAME                        SUB1  TH1  PR1  TOT1  SUB2  TH2  PR2  TOT2  SUB3  TH3  PR3  TOT3  SUB4  TH4  PR4  TOT4"."\n";
+            $output .= "            OLD ROLL/BOARD/YEAR                                                                                                     "."\n";
+            $output .= "------------------------------------------------------------------------------------------------------------------------------------"."\n";
+            $i = 0;
+            foreach ($list as $key => $value) {
+                $totalSpace = 46;
+                $firstLine = str_pad(++$i, 4, '0', STR_PAD_LEFT). "  " . $value['enrollment_no']. " ". $value['name'];
+                $whiteSpac = ($totalSpace-strlen($firstLine));
+                $output .= $firstLine;
+                for($j = 0; $j < $whiteSpac; $j++){
+                    $output .= " ";
+                }
+                foreach ($value['subjectList'] as $key => $val) {
+                    if($key > 0){
+                        $output .= "   ";
+                    }
+                    $practicalMarks = !empty($val['practical_mark']) ? (int)$val['practical_mark'] : '  ';
+                    $output .= $val['subject_code']. "   ". (int)$val['theory_marks']. "   ". $practicalMarks. "   " .str_pad(((int)$val['theory_marks']+(int)$val['practical_mark']), 3, '0', STR_PAD_LEFT);
+                }
+                $output .= "\n";
+                $output .= $value['reference_no']. "   ". $value['previous_roll_number']. "  " .$value['previous_board']. "  ".$value['previous_year_of_passing'];
+                $output .= "\n";
+                $output .= "\n";
+            }
+            $output .="\n";
+            header('Content0-type: text/plain');
+            header('Content-Disposition: attachment; filename='.$filename);
+            print $output;
+            Yii::$app->end();        }
+    }
+
+
     public function actionExportRaw()
     {
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() 

@@ -1,4 +1,6 @@
 <?php
+use backend\models\TocForm;
+
 $this->title = "Export Toc";
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
@@ -86,6 +88,13 @@ $this->title = "Export Toc";
                                     <?=
                                             $form->field($model, 'toc_status')
                                             ->dropDownList([common\models\StudentPreviousSubject::TOC_STATUS_APPROVED => 'Approved', common\models\StudentPreviousSubject::TOC_STATUS_REJECTED => 'Rejetced'], ['class' => 'chzn-select', 'prompt' => 'Select TOC Status']
+                                            )->label();
+                                    ?>
+                                </div>
+                                <div class="col-md-3 col-sm-6 col-xs-12">
+                                    <?=
+                                            $form->field($model, 'type')
+                                            ->dropDownList([TocForm::TYPE_CSV => 'CSV', TocForm::TYPE_TXT => 'TXT'], ['class' => 'chzn-select']
                                             )->label();
                                     ?>
                                 </div>
