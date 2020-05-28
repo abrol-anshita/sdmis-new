@@ -208,9 +208,6 @@ class TocManagerController extends AdminController
     private function updateStatus($studentId, $params = [])
     {
         try{
-            if (empty($params['status'])) {
-                throw new \components\exceptions\AppException('status cannot be empty');
-            }
             $studentSubject = StudentSubject::findByStudentId($studentId, [
                 'subjectCode' => $params['subjectCode'],
                 'isToc' => StudentSubject::IS_TOC_YES,
