@@ -114,6 +114,8 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                             return Html::dropDownList('prev_board', $model->student->previous_board, Board::getBoardDropdown(), [
                                                                         'class' => 'prev-board form-control',
                                                                         'studentId' => $model->student_id,
+                                                                        'disabled' => true,
+                                                                        'id' => $model->student_id.$model->subject_code.'_board'
                                                             ]);
                                                         }
                                                         else {
@@ -124,6 +126,8 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                         return Html::dropDownList('prev_board', $model->student->previous_board, Board::getBoardDropdown(), [
                                                                     'class' => 'prev-board form-control',
                                                                     'studentId' => $model->student_id,
+                                                                    'disabled' => true,
+                                                                    'id' => $model->student_id.$model->subject_code.'_board'
                                                         ]);
                                                     }
                                                 }
@@ -140,6 +144,8 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                             return Html::dropDownList('prev_year', $model->student->previous_year_of_passing, RegistrationForm::getYear(), [
                                                                         'class' => 'prev-year form-control',
                                                                         'studentId' => $model->student_id,
+                                                                        'disabled' => true,
+                                                                        'id' => $model->student_id.$model->subject_code.'_year'
                                                             ]);
                                                         }
                                                         else {
@@ -150,6 +156,8 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                         return Html::dropDownList('prev_year', $model->student->previous_year_of_passing, RegistrationForm::getYear(), [
                                                                     'class' => 'prev-year form-control',
                                                                     'studentId' => $model->student_id,
+                                                                    'disabled' => true,
+                                                                    'id' => $model->student_id.$model->subject_code.'_year'
                                                         ]);
                                                     }
                                                 }
@@ -167,6 +175,8 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                                         'class' => 'prev-roll form-control',
                                                                         'studentId' => $model->student_id,
                                                                         'prevRoll' => $model->student->previous_roll_number,
+                                                                        'disabled' => true,
+                                                                        'id' => $model->student_id.$model->subject_code.'_roll_no'
                                                             ]);
                                                         }
                                                         else {
@@ -178,6 +188,8 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                                     'class' => 'prev-roll form-control',
                                                                     'studentId' => $model->student_id,
                                                                     'prevRoll' => $model->student->previous_roll_number,
+                                                                    'disabled' => true,
+                                                                    'id' => $model->student_id.$model->subject_code.'_roll_no'
                                                         ]);
                                                     }
                                                 }
@@ -203,6 +215,7 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                         if ($model->transfer_of_credit_status == StudentSubject::TOC_STATUS_APPLIED) {
                                                             return Html::textInput('marks', $model->transfer_of_credit_thory_mark, [
                                                                         'class' => 'add_marks form-control',
+                                                                        'disabled' => true,
                                                                         'prevMarks' => $model->transfer_of_credit_thory_mark,
                                                                         'studentId' => $model->student_id,
                                                                         'subjectCode' => $model->subject_code,
@@ -217,6 +230,7 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                     else {
                                                         return Html::textInput('marks', $model->transfer_of_credit_thory_mark, [
                                                                     'class' => 'add_marks form-control',
+                                                                    'disabled' => true,
                                                                     'prevMarks' => $model->transfer_of_credit_thory_mark,
                                                                     'studentId' => $model->student_id,
                                                                     'subjectCode' => $model->subject_code,
@@ -237,6 +251,7 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                         if ($model->transfer_of_credit_status == StudentSubject::TOC_STATUS_APPLIED) {
                                                             return Html::textInput('practical_marks', $model->transfer_of_credit_practical_mark, [
                                                                         'class' => 'add_marks form-control',
+                                                                        'disabled' => true,
                                                                         'prevMarks' => $model->transfer_of_credit_practical_mark,
                                                                         'studentId' => $model->student_id,
                                                                         'subjectCode' => $model->subject_code,
@@ -251,6 +266,7 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                     else {
                                                         return Html::textInput('practical_marks', $model->transfer_of_credit_practical_mark, [
                                                                     'class' => 'add_marks form-control',
+                                                                    'disabled' => true,
                                                                     'prevMarks' => $model->transfer_of_credit_practical_mark,
                                                                     'studentId' => $model->student_id,
                                                                     'subjectCode' => $model->subject_code,
@@ -281,7 +297,8 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                     if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole()) {
                                                         if ($model->transfer_of_credit_status == StudentSubject::TOC_STATUS_APPLIED) {
                                                             return Html::dropDownList('status', $model->transfer_of_credit_status, $statusList, [
-                                                                'class' => 'toc-status form-control', 
+                                                                'class' => 'toc-status form-control',
+                                                                'disabled' => true,
                                                                 'studentId' => $model->student_id, 
                                                                 'subjectCode' => $model->subject_code, 
                                                                 'id' => $model->student_id . $model->subject_code . 'status'
@@ -295,7 +312,8 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                     }
                                                     else {
                                                         return Html::dropDownList('status', $model->transfer_of_credit_status, $statusList, [
-                                                            'class' => 'toc-status form-control', 
+                                                            'class' => 'toc-status form-control',
+                                                            'disabled' => true,
                                                             'studentId' => $model->student_id, 
                                                             'subjectCode' => $model->subject_code, 
                                                             'id' => $model->student_id . $model->subject_code . 'status'
@@ -309,10 +327,16 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                 'template' => '<div class="dropdown scrolling__element--dropdown">'
                                                 . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
                                                 . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
-                                                . '{upload}{view}{comment}'
+                                                . '{editRow}{saveRow}{upload}{view}{comment}'
                                                 . '</ul>'
                                                 . '</div>',
                                                 'buttons' => [
+                                                    'editRow' => function ($url, $model, $key) {
+                                                        return '<li><a href="javascript:void(0);" class="edit-row" title="Edit Row" id="' . $model->student_id.$model->subject_code . '_edit" subjectCode="' . $model->subject_code . '" studentId="' . $model->student_id . '"><i class="icon fa fa-pencil"></i> Edit Row</a></li>';
+                                                    },
+                                                    'saveRow' => function ($url, $model, $key) {
+                                                        return '<li><a href="javascript:void(0);" class="save-row hide" title="Save Row" id="' . $model->student_id.$model->subject_code . '_save" subjectCode="' . $model->subject_code . '" studentId="' . $model->student_id . '"><i class="icon fa fa-save"></i> Save Row</a></li>';
+                                                    },
                                                     'upload' => function ($url, $model, $key) {
                                                         if ($model->student->marksheet_received == Student::MARSHEET_RECEIVED_NO) {
                                                             return '<li><a href="javascript:void(0);" class="upload" title="Marksheet Status" studentId="' . $model->student_id . '"><i class="icon fa fa-upload"></i> Marksheet Status</a></li>';

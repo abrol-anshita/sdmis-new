@@ -165,100 +165,92 @@ class TocManagerController extends AdminController
     }
 
 
-    public function actionAddMarks()
+    private function addMarks($studentId, $params = [])
     {
-        $postData = Yii::$app->request->post();
         try{
-            if (empty($postData['marks'])) {
+            if (empty($params['marks'])) {
                 throw new \components\exceptions\AppException('Marks cannot be empty');
             }
-            $studentSubject = StudentSubject::findByStudentId($postData['studentId'], [
-                'subjectCode' => $postData['subjectCode'],
+            $studentSubject = StudentSubject::findByStudentId($studentId, [
+                'subjectCode' => $params['subjectCode'],
                 'isToc' => StudentSubject::IS_TOC_YES,
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
             if(empty($studentSubject)){
-                throw new \components\exceptions\AppException('No subject with TOC yes found for subject code-'.$postData['subjectCode']);
+                throw new \components\exceptions\AppException('No subject with TOC yes found for subject code-'.$params['subjectCode']);
             }
 
-            $studentPreviousSubject = StudentPreviousSubject::findByStudentId($postData['studentId'], [
-                'subjectCode' => $postData['subjectCode'],
+            $studentPreviousSubject = StudentPreviousSubject::findByStudentId($studentId, [
+                'subjectCode' => $params['subjectCode'],
                 'isToc' => StudentPreviousSubject::IS_TOC_YES,
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
             if(empty($studentPreviousSubject)){
-                throw new \components\exceptions\AppException('No previous subject with TOC yes found for subject code-'.$postData['subjectCode']);
+                throw new \components\exceptions\AppException('No previous subject with TOC yes found for subject code-'.$params['subjectCode']);
             }
             
-            if($postData['type'] == StudentSubject::TYPE_THEORY){
-                $studentSubject->transfer_of_credit_theory_mark = $postData['marks'];
-                $studentPreviousSubject->transfer_of_credit_thory_mark = $postData['marks'];
+            if($params['type'] == StudentSubject::TYPE_THEORY){
+                $studentSubject->transfer_of_credit_theory_mark = $params['marks'];
+                $studentPreviousSubject->transfer_of_credit_thory_mark = $params['marks'];
                 $studentSubject->save(true, ['transfer_of_credit_theory_mark']);
                 $studentPreviousSubject->save(true, ['transfer_of_credit_thory_mark']);
             }else{
-                $studentSubject->transfer_of_credit_practical_mark = $postData['marks'] == 'null' ? NULL : $postData['marks'];
-                $studentPreviousSubject->transfer_of_credit_practical_mark = $postData['marks'] == 'null' ? NULL : $postData['marks'];
+                $studentSubject->transfer_of_credit_practical_mark = $params['marks'] == 'null' ? NULL : $params['marks'];
+                $studentPreviousSubject->transfer_of_credit_practical_mark = $params['marks'] == 'null' ? NULL : $params['marks'];
                 $studentSubject->save(true, ['transfer_of_credit_practical_mark']);
                 $studentPreviousSubject->save(true, ['transfer_of_credit_practical_mark']);
             }
         } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
-        return \components\Helper::outputJsonResponse([
-            'success' => 1
-        ]);
     }
     
-    public function actionUpdateStatus()
+    private function updateStatus($studentId, $params = [])
     {
-        $postData = Yii::$app->request->post();
-        
         try{
-            if (empty($postData['status'])) {
+            if (empty($params['status'])) {
                 throw new \components\exceptions\AppException('status cannot be empty');
             }
-            $studentSubject = StudentSubject::findByStudentId($postData['studentId'], [
-                'subjectCode' => $postData['subjectCode'],
+            $studentSubject = StudentSubject::findByStudentId($studentId, [
+                'subjectCode' => $params['subjectCode'],
                 'isToc' => StudentSubject::IS_TOC_YES,
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
             
             if(empty($studentSubject)){
-                throw new \components\exceptions\AppException('No subject with TOC yes found for subject code-'.$postData['subjectCode']);
+                throw new \components\exceptions\AppException('No subject with TOC yes found for subject code-'.$params['subjectCode']);
             }
 
-            $studentPreviousSubject = StudentPreviousSubject::findByStudentId($postData['studentId'], [
-                'subjectCode' => $postData['subjectCode'],
+            $studentPreviousSubject = StudentPreviousSubject::findByStudentId($studentId, [
+                'subjectCode' => $params['subjectCode'],
                 'isToc' => StudentPreviousSubject::IS_TOC_YES,
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
             if(empty($studentPreviousSubject)){
-                throw new \components\exceptions\AppException('No previous subject with TOC yes found for subject code-'.$postData['subjectCode']);
+                throw new \components\exceptions\AppException('No previous subject with TOC yes found for subject code-'.$params['subjectCode']);
             }
             
-            $studentPreviousSubject->transfer_of_credit_status = $postData['status'];
+            $studentPreviousSubject->transfer_of_credit_status = $params['status'];
             if($studentPreviousSubject->save(true, ['transfer_of_credit_status'])){
-                if($postData['status'] == StudentSubject::TOC_STATUS_REJECTED){
+                if($params['status'] == StudentSubject::TOC_STATUS_REJECTED){
                     $studentSubject->delete();
                 }else{
-                    $studentSubject->transfer_of_credit_status = $postData['status'];
+                    $studentSubject->transfer_of_credit_status = $params['status'];
                     $studentSubject->save(true, ['transfer_of_credit_status']);
                 }
             }
         } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
-        return \components\Helper::outputJsonResponse([
-            'success' => 1
-        ]);
     }
     
-    public function actionUpdateBoard()
+    public function actionUpdateDetails()
     {
         $postData = Yii::$app->request->post();
+//        pr($postData);
         try{
-            if (empty($postData['board'])) {
-                throw new \components\exceptions\AppException('board cannot be empty');
+            if (empty($postData['board']) || empty($postData['year']) || empty($postData['roll_no'])) {
+                throw new \components\exceptions\AppException('previous details cannot be empty');
             }
             $studentModel = Student::findById($postData['studentId'], [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
@@ -267,36 +259,35 @@ class TocManagerController extends AdminController
             if(empty($studentModel)){
                 throw new \components\exceptions\AppException('Invalid Student Id');
             }
+            
             $studentModel->previous_board = $postData['board'];
-            if(!$studentModel->save(true, ['previous_board'])){
-                throw new \components\exceptions\AppException('Board details can not be saved');
-            }
-        } catch (\Exception $ex) {
-            throw new \components\exceptions\AppException($ex->getMessage());
-        }
-        return \components\Helper::outputJsonResponse([
-            'success' => 1
-        ]);
-    }
-    
-    public function actionUpdateYear()
-    {
-        $postData = Yii::$app->request->post();
-        try{
-            if (empty($postData['year'])) {
-                throw new \components\exceptions\AppException('Year cannot be empty');
-            }
-            $studentModel = Student::findById($postData['studentId'], [
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
-            
-            if(empty($studentModel)){
-                throw new \components\exceptions\AppException('Invalid Student Id');
-            }
             $studentModel->previous_year_of_passing = $postData['year'];
-            if(!$studentModel->save(true, ['previous_year_of_passing'])){
-                throw new \components\exceptions\AppException('Previous year can not be saved');
+            $studentModel->previous_roll_number = $postData['roll_no'];
+            if(!$studentModel->save(true, ['previous_board', 'previous_year_of_passing', 'previous_roll_number'])){
+                throw new \components\exceptions\AppException('Previous details can not be saved');
             }
+            
+            $theoryParams = [
+                'marks' => $postData['th'],
+                'type' =>  StudentSubject::TYPE_THEORY,
+                'subjectCode' => $postData['subjectCode']
+            ];
+            
+            $this->addMarks($postData['studentId'], $theoryParams);
+            
+            $practicalParams = [
+                'marks' => !empty($postData['pr']) ? $postData['pr'] : 'null',
+                'type' =>  StudentSubject::TYPE_PRACTICAL,
+                'subjectCode' => $postData['subjectCode']
+            ];
+            $this->addMarks($postData['studentId'], $practicalParams);
+            
+            $statusParams = [
+                'status' => $postData['status'],
+                'subjectCode' => $postData['subjectCode']
+            ];
+            $this->updateStatus($postData['studentId'], $statusParams);
+            
         } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
@@ -305,32 +296,6 @@ class TocManagerController extends AdminController
         ]);
     }
     
-    public function actionUpdateRollNo()
-    {
-        $postData = Yii::$app->request->post();
-        try{
-            if (empty($postData['roll_no'])) {
-                throw new \components\exceptions\AppException('Roll No cannot be empty');
-            }
-            $studentModel = Student::findById($postData['studentId'], [
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
-            
-            if(empty($studentModel)){
-                throw new \components\exceptions\AppException('Invalid Student Id');
-            }
-            $studentModel->previous_roll_number = $postData['roll_no'];
-            if(!$studentModel->save(true, ['previous_roll_number'])){
-                throw new \components\exceptions\AppException('Previous roll no can not be saved');
-            }
-        } catch (\Exception $ex) {
-            throw new \components\exceptions\AppException($ex->getMessage());
-        }
-        return \components\Helper::outputJsonResponse([
-            'success' => 1
-        ]);
-    }
-
     public function actionImport()
     {
         $model = new TocForm;

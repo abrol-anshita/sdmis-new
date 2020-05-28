@@ -16,33 +16,14 @@ var TocController = (function ($) {
                 if (marks === "" || marks == prevMarks) {
                     return false;
                 }
-
-                $.ajax({type: 'post',
-                    url: baseHttpPath + '/toc-manager/add-marks',
-                    dataType: 'json',
-                    data: {marks: marks, studentId : studentId, subjectCode: subjectCode, type: type, _csrf: yii.getCsrfToken()},
-                    success: function (data, textStatus, jqXHR) {
-                        if (data.success == "1") {
-                            if(marks == 'null'){
-                                elem.attr('prevMarks', '');
-                                elem.val('');
-                            }else{
-                                elem.attr('prevMarks', marks);
-                            }
-                            TocController.calculateSum(type, marks, studentId, subjectCode)
-                        }
-                    },
-                    error: function (jqXHR, textStatus, errorThrown) {
-                        $().General_ShowErrorMessage({message: jqXHR.responseText});
-                        elem.val(prevMarks)
-                    },
-                    beforeSend: function (jqXHR, settings) {
-                        $().showScreenLoader();
-                    },
-                    complete: function (jqXHR, textStatus) {
-                        $().hideScreenLoader();
-                    }
-                });
+                
+                if(marks == 'null'){
+                    elem.attr('prevMarks', '');
+                    elem.val('');
+                }else{
+                    elem.attr('prevMarks', marks);
+                }
+                TocController.calculateSum(type, marks, studentId, subjectCode)
             });
         },
         updateStatus: function () {
@@ -97,7 +78,7 @@ var TocController = (function ($) {
                 
             });
         },
-        calculateSum : function(type, marks, studentId, subjectCode){
+        calculateSum: function(type, marks, studentId, subjectCode){
             if(type == 1){
                 var theory_marks = marks;
                 var practical_marks = $('#'+studentId+subjectCode+'_pr').val();
@@ -110,151 +91,44 @@ var TocController = (function ($) {
             var total = theory_marks+practical_marks;
             $('#'+studentId+subjectCode+'_tot').html(total);
         },
-        uploadFile : function(){
+        uploadFile: function(){
             $('.upload').on('click', function(){
                 $('#prevSubjectsModal').modal();
                 $('.student').val($(this).attr('studentId'));
             });
         },
-        addComment : function(){
+        addComment: function(){
             $('.add-comment').on('click', function(){
                 $('#commentModal').modal();
                 $('.student').val($(this).attr('studentId'));
             });
         },
-        previousDetailsChange: function(){
-            $('.prev-board').on('change', function (e) {
-                var elem = $(this);
-                var studentId = elem.attr('studentId');
-                var board = elem.val();
-                if (board === "" || studentId === "") {
-                    return false;
-                }
-                
-                bootbox.confirm({
-                title: "Confirm",
-                message: 'Do you really want to change previous board ?',
-                className: "modal__wrapper",
-                buttons: {
-                    confirm: {
-                        label: 'Yes',
-                        className: 'button blue small'
-                    },
-                    cancel: {
-                        label: 'Cancel',
-                        className: 'button grey small'
+        changeDetails: function(studentId, subjectCode, board, year, roll_no, th, pr, status){
+            if(!studentId || !board || !year || !roll_no){
+                return false;
+            }
+            $.ajax({type: 'post',
+                url: baseHttpPath + '/toc-manager/update-details',
+                dataType: 'json',
+                data: {studentId : studentId, subjectCode:subjectCode, board: board, year: year, roll_no: roll_no, th: th, pr: pr, status: status, _csrf: yii.getCsrfToken()},
+                success: function (data, textStatus, jqXHR) {
+                    if (data.success == "1") {
+                        window.location = window.location;
                     }
                 },
-                callback: function (result) {
-                        if (result == true) {
-                            $.ajax({type: 'post',
-                                url: baseHttpPath + '/toc-manager/update-board',
-                                dataType: 'json',
-                                data: {board: board, studentId : studentId, _csrf: yii.getCsrfToken()},
-                                success: function (data, textStatus, jqXHR) {
-                                    if (data.success == "1") {
-                                        window.location = window.location;
-                                    }
-                                },
-                                error: function (jqXHR, textStatus, errorThrown) {
-                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
-                                    window.location = window.location;
-                                },
-                                beforeSend: function (jqXHR, settings) {
-                                    $().showScreenLoader();
-                                },
-                                complete: function (jqXHR, textStatus) {
-                                    $().hideScreenLoader();
-                                }
-                            });
-                        }
-                    }
-                });
-            });
-            
-            $('.prev-year').on('change', function (e) {
-                var elem = $(this);
-                var studentId = elem.attr('studentId');
-                var year = elem.val();
-                if (year === "" || studentId === "") {
-                    return false;
+                error: function (jqXHR, textStatus, errorThrown) {
+                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    window.location = window.location;
+                },
+                beforeSend: function (jqXHR, settings) {
+                    $().showScreenLoader();
+                },
+                complete: function (jqXHR, textStatus) {
+                    $().hideScreenLoader();
                 }
-                
-                bootbox.confirm({
-                    title: "Confirm",
-                    message: 'Do you really want to change previous year ?',
-                    className: "modal__wrapper",
-                    buttons: {
-                        confirm: {
-                            label: 'Yes',
-                            className: 'button blue small'
-                        },
-                        cancel: {
-                            label: 'Cancel',
-                            className: 'button grey small'
-                        }
-                    },
-                    callback: function (result) {
-                        if (result == true) {
-                            $.ajax({type: 'post',
-                                url: baseHttpPath + '/toc-manager/update-year',
-                                dataType: 'json',
-                                data: {year: year, studentId : studentId, _csrf: yii.getCsrfToken()},
-                                success: function (data, textStatus, jqXHR) {
-                                    if (data.success == "1") {
-                                        window.location = window.location;
-                                    }
-                                },
-                                error: function (jqXHR, textStatus, errorThrown) {
-                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
-                                    window.location = window.location;
-                                },
-                                beforeSend: function (jqXHR, settings) {
-                                    $().showScreenLoader();
-                                },
-                                complete: function (jqXHR, textStatus) {
-                                    $().hideScreenLoader();
-                                }
-                            });
-                        }
-                    }
-                });
-            });
-            
-            $('.prev-roll').on('blur', function (e) {
-                e.preventDefault();
-                var elem = $(this);
-                var studentId = elem.attr('studentId');
-                var roll_no = elem.val();
-                var prevRoll = elem.attr('prevRoll');
-
-                if (roll_no === "" || roll_no == prevRoll) {
-                    return false;
-                }
-
-                $.ajax({type: 'post',
-                    url: baseHttpPath + '/toc-manager/update-roll-no',
-                    dataType: 'json',
-                    data: {roll_no: roll_no, studentId : studentId, _csrf: yii.getCsrfToken()},
-                    success: function (data, textStatus, jqXHR) {
-                        if (data.success == "1") {
-                            window.location = window.location;
-                        }
-                    },
-                    error: function (jqXHR, textStatus, errorThrown) {
-                        $().General_ShowErrorMessage({message: jqXHR.responseText});
-                        elem.val(prevRoll)
-                    },
-                    beforeSend: function (jqXHR, settings) {
-                        $().showScreenLoader();
-                    },
-                    complete: function (jqXHR, textStatus) {
-                        $().hideScreenLoader();
-                    }
-                });
             });
         },
-        exportList : function(){
+        exportList: function(){
             $('.export').on('click', function(e){
                 e.preventDefault();
                 var elem = $(this);
@@ -270,18 +144,71 @@ var TocController = (function ($) {
                 $('#selectedStudents').val(students);
                 $('#exportForm').submit();
             })
-        }
+        },
+        editRow: function(){
+            $('.edit-row').on('click', function(){
+               var elem = $(this);
+               var studentId = elem.attr('studentId');
+               var SubjectCode = elem.attr('subjectCode');
+               var compositKey = studentId + SubjectCode;
+               elem.addClass('hide');
+               elem.closest('tr').addClass('bg__green');
+               $('#'+compositKey+'_save').removeClass('hide');
+               $('#'+compositKey+'_board').removeAttr('disabled');
+               $('#'+compositKey+'_year').removeAttr('disabled');
+               $('#'+compositKey+'_roll_no').removeAttr('disabled');
+               $('#'+compositKey+'_th').removeAttr('disabled');
+               $('#'+compositKey+'_pr').removeAttr('disabled');
+               $('#'+compositKey+'status').removeAttr('disabled');
+            });
+        },
+        
+        saveRow: function(){
+            $('.save-row').on('click', function(){
+                var elem = $(this);
+                var studentId = elem.attr('studentId');
+                var subjectCode = elem.attr('subjectCode');
+                var compositKey = studentId + subjectCode;
+                bootbox.confirm({
+                    title: "Confirm",
+                    message: 'Do you really want to change the row details ?',
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Yes',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            var board = $('#'+compositKey+'_board').val();
+                            var year = $('#'+compositKey+'_year').val();
+                            var roll_no= $('#'+compositKey+'_roll_no').val();
+                            var th = $('#'+compositKey+'_th').val();
+                            var pr = $('#'+compositKey+'_pr').val();
+                            var status = $('#'+compositKey+'status').val();
+                            TocController.changeDetails(studentId, subjectCode, board, year, roll_no, th, pr, status);
+                        }
+                    }
+                });
+           });
+        } 
     };
 }(jQuery));
 
 TocController.Summary = (function ($) {
     var attachEvents = function () {
        TocController.addMarks();
-       TocController.updateStatus();
+//       TocController.updateStatus();
        TocController.uploadFile();
-       TocController.previousDetailsChange();
        TocController.addComment();
        TocController.exportList();
+       TocController.editRow();
+       TocController.saveRow();
     };
     return {
         init: function () {
