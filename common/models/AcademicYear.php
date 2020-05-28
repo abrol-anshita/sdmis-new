@@ -132,6 +132,9 @@ class AcademicYear extends BaseAcademicYear
         $academicYearArr = [];
         foreach ($academicYearModel as $academicYear) {
             $academicYearArr[$academicYear['code']] = $academicYear['name'];
+            if($academicYear['is_active'] == caching\ModelCache::IS_ACTIVE_YES){
+                break;
+            }
         }
       
         return $academicYearArr;
