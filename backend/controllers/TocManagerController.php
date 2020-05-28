@@ -456,7 +456,7 @@ class TocManagerController extends AdminController
             header('Content0-type: text/plain');
             header('Content-Disposition: attachment; filename='.$filename);
             print $output;
-            Yii::$app->end();        
+            exit;        
         }
     }
 

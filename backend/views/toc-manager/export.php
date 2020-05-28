@@ -28,7 +28,7 @@ $this->title = "Export Toc";
                                     <div class="col-md-3 col-sm-6 col-xs-12">
                                         <?=
                                                 $form->field($model, 'regional_code')
-                                                ->dropDownList(\common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional Centre']
+                                                ->dropDownList(\common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'All RC']
                                                 )->label();
                                         ?>
                                     </div>

@@ -46,7 +46,7 @@ class TocForm extends Model
             [['file'], 'file', 'extensions' => ['csv', 'CSV']],
             [['enrollment_no', 'comment'], 'string'],
             [['subject_code', 'status', 'academic_year_code', 'stream_code', 'course_code', 'toc_status', 'is_toc', 'regional_code'], 'integer'],
-            [['toc_status', 'regional_code', 'type'], 'required'],
+            [['toc_status', 'type'], 'required'],
         ];
     }
     
@@ -152,11 +152,12 @@ class TocForm extends Model
                     'student_previous_subject.transfer_of_credit_thory_mark',
                     'student_previous_subject.transfer_of_credit_practical_mark',
                     'student_previous_subject.transfer_of_credit_status'
-                ])
-                ->andwhere('student_previous_subject.transfer_of_credit_status = :tocStatus', [':tocStatus' => $this->toc_status]);
+                ])->andwhere('student_previous_subject.transfer_of_credit_status = :tocStatus', [':tocStatus' => $this->toc_status]);
         $query->innerJoin('student', 'student.id = student_previous_subject.student_id');
-        $query->andWhere('student.regional_code = :regionalCode',[':regionalCode' => $this->regional_code]);
-        
+        $query->orderBy(['student.reference_no' => SORT_ASC]);
+        if(!empty($this->regional_code)){
+            $query->andWhere('student.regional_code = :regionalCode',[':regionalCode' => $this->regional_code]);
+        }
         if(!empty($this->academic_year_code)){
             $query->andWhere('student.academic_year_code = :academicYearCode', [':academicYearCode' => $this->academic_year_code]);
         }
