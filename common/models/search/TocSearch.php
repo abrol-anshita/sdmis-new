@@ -95,14 +95,6 @@ class TocSearch extends Model
             'student_previous_subject.transfer_of_credit_status'=> $this->status,
         ]);
         
-        $query->orderBy([
-            'student.created_on' => SORT_DESC,
-            'student.academic_year_code' => SORT_ASC,
-            'student.regional_code' => SORT_ASC,
-            'student.stream_code' => SORT_ASC,
-            'student.block_code' => SORT_ASC,
-            'student_previous_subject.subject_code' => SORT_ASC
-        ]);
         if(Yii::$app->user->hasMakerRole()){
             $query->andWhere(['IN','student_previous_subject.transfer_of_credit_status', array_keys(StudentSubject::getMakerTocStatus())]);
             $query->andWhere(['IN','student.stream_code', [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE]]);
