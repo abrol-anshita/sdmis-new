@@ -207,7 +207,7 @@ class TocManagerController extends AdminController
     
     private function updateStatus($studentId, $params = [])
     {
-        try{
+        try{ 
             $studentSubject = StudentSubject::findByStudentId($studentId, [
                 'subjectCode' => $params['subjectCode'],
                 'isToc' => StudentSubject::IS_TOC_YES,
