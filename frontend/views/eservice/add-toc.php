@@ -31,6 +31,13 @@ foreach($subjects as $key => $val){
         unset($newSubjects[$key]);
     }
 }
+if(!empty($rejectedToc)){
+    foreach($rejectedToc as $code){
+        if(isset($newSubjects[$code])){
+            unset($newSubjects[$code]);
+        }
+    }
+}
 $disabled = false;
 if($model->is_toc == 1){
     $disabled = 'true';

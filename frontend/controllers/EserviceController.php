@@ -1348,9 +1348,13 @@ class EserviceController extends AppController
         
         $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($this->studentId);
         $tocSubjects = [];
+        $rejectedToc = [];
         if ($previousSubjects !== NULL) {
             foreach ($previousSubjects as $value) {
                 $tocSubjects[$value['subject_code']] = $value['subject_name']. '-'. $value['subject_code'];
+                if($value['transfer_of_credit_status'] == \common\models\StudentSubject::TOC_STATUS_REJECTED){
+                    $rejectedToc[] = $value['subject_code'];
+                }
             }
         }
         $tocSubjectsCount = count($tocAppliedSubjects);
@@ -1459,7 +1463,8 @@ class EserviceController extends AppController
                     'model' => $model,
                     'student' => $student,
                     'registeredSubjects' => $registeredSubjects,
-                    'mobile_no' => $mobileNo
+                    'mobile_no' => $mobileNo,
+                    'rejectedToc' => $rejectedToc
         ]);
     }
     
