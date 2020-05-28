@@ -105,6 +105,9 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'format' => 'raw',
+                                                'headerOptions' => [
+                                                    'width' => '18%'
+                                                ],
                                                 'value' => function ($model) {
                                                     if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole()) {
                                                         if ($model->transfer_of_credit_status == StudentSubject::TOC_STATUS_APPLIED) {
@@ -184,13 +187,14 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                 'label' => 'Subject',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
+                                                'format' => 'raw',
                                                 'value' => function ($model) {
-                                                    return !empty($model->subjectCode) ? $model->subject_code . '-' . $model->subjectCode->name : '';
+                                                    return !empty($model->subjectCode) ? '<span title="'.$model->subjectCode->name.'">'.$model->subject_code.'</span>' : '';
                                                 }
                                             ],
                                             [
                                                 'attribute' => 'transfer_of_credit_thory_mark',
-                                                'label' => 'Theory Marks',
+                                                'label' => 'TH',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'format' => 'raw',
@@ -224,7 +228,7 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                             ],
                                             [
                                                 'attribute' => 'transfer_of_credit_practical_mark',
-                                                'label' => 'Practical Marks',
+                                                'label' => 'PR',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'format' => 'raw',
@@ -258,7 +262,7 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                             ],
                                             [
                                                 'attribute' => 'total_marks',
-                                                'label' => 'Total Marks',
+                                                'label' => 'TOT',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'format' => 'raw',

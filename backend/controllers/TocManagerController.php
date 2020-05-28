@@ -51,8 +51,11 @@ class TocManagerController extends AdminController
         if (!empty($this->regionalCode)) {
             $searchModel->regional_code = $this->regionalCode;
         }
-        
+        $searchModel->blank_grid = false;
         $queryParams = \Yii::$app->request->queryParams;
+        if(empty($queryParams)){
+            $searchModel->blank_grid = true;
+        }
         $dataProvider = $searchModel->search($queryParams);
 
         return $this->render('index', [

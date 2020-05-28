@@ -10,6 +10,7 @@ use common\models\StudentDocument;
 use common\models\Student;
 use common\models\StudentSubject;
 use common\models\Stream;
+use common\models\AcademicYear;
 
 /**
  * Description of TocSearch
@@ -30,12 +31,13 @@ class TocSearch extends Model
     public $status;
     public $marksheet_status;
     public $eservice_id;
+    public $blank_grid;
 
     public function rules()
     {
         return [
             [['academic_year_code', 'stream_code', 'block_code', 'regional_code', 'course_code', 'subject_code', 'status', 
-                'marksheet_status', 'eservice_id'], 'integer'],
+                'marksheet_status', 'eservice_id', 'blank_grid'], 'integer'],
             [['enrollment_no', 'reference_no'], 'string']
         ];
     }
@@ -122,7 +124,9 @@ class TocSearch extends Model
         if($print){
             return $query->asArray()->all();
         }
-
+        if($this->blank_grid){
+            $query->andWhere('student.academic_year_code =:academicYearCode', [':academicYearCode' => AcademicYear::ACADEMIC_YEAR_2001]);
+        }
         return $dataProvider;
     }
 
