@@ -43,6 +43,7 @@ $this->title = 'Student Reports';
                                             'regionalReport' => $regionalReport, 
                                             'streamReport' => $streamReport,
                                             'blockReport' =>$blockReport,
+                                            'addSelect' => $addSelect,
                                         ]);
                                     }
                             ?>

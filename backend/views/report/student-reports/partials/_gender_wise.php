@@ -280,7 +280,7 @@
                                             foreach ($rcReport as $stream => $strReport){
                     ?>
                                     <tr class="levelfour js-studentWise<?=$dataSec;?>" data-str="<?=$dataStr;?>" style="display:none">
-                                                <td><a class="js-showStreamWise" data-str="<?=$dataStr;?>" href="javascript:;">Stream <?=$stream;?>
+                                                <td><a class="js-showStreamWise" data-str="<?=$dataStr;?>" href="javascript:;"><?=$stream;?>
                                                         <i class="fa fa-chevron-right" aria-hidden="true"></i></a> 
                                                 </td>
                                                 <td>
@@ -392,7 +392,7 @@
             var sec = $(this).attr('data-sec');
             $(".js-studentWise" + sec).toggle(500);
             $(this).find('i').toggleClass('fa-chevron-right fa-chevron-down');
-            
+            $(".js-rcData" + sec ).hide(500);
         });
         $('.js-showStreamWise').click(function () {
             var str = $(this).attr('data-str');

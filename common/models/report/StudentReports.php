@@ -58,14 +58,16 @@ class StudentReports extends yii\base\Model
     const RELIGION_WISE = 'religion';
     const REGION_WISE = 'region';
     const MEDIUM_WISE = 'medium';
-    const STATE_WISE = 'state';
-    const SUBJECT_WISE_SECONDARY = 'secondary_subject';
-    const SUBJECT_WISE_SR_SECONDARY = 'sr_secondary_subject';
+    const NATIONAL_STATE_WISE = 'state';
+    const INTERNATIONAL_STATE_WISE = 'in_state';  
+    const DISABILITY_WISE = 'disability';
     const REGION_WISE_STUDY_CENTER = 'region_study_center';
     const REGION_STATE_WISE_STUDY_CENTER = 'region_state_study_center';
     const COURSE = 'course';
     const GENDER = 'gender';
     const COURSE_GENDER = 'course_gender';
+    const NATIONAL_COUNTRY_CODE = 91;
+    const NOT_APPLICABLE = 33;
 
     public function rules()
     {
@@ -413,11 +415,11 @@ class StudentReports extends yii\base\Model
             StudentReports::STREAM_WISE => 'Stream Wise',
             StudentReports::CATEGORY_WISE => 'Category Wise',
             StudentReports::RELIGION_WISE => 'Religion Wise',
-            StudentReports::REGION_WISE => 'Region Wise',
             StudentReports::MEDIUM_WISE => 'Medium Wise',
-            StudentReports::STATE_WISE => 'State Wise', 
-            StudentReports::SUBJECT_WISE_SECONDARY => 'Subject Wise Seconday',
-            StudentReports::SUBJECT_WISE_SR_SECONDARY => 'Subjct Wise Senior Secondary',
+            StudentReports::DISABILITY_WISE => 'Disability Wise',
+            StudentReports::NATIONAL_STATE_WISE => 'National State Wise', 
+            StudentReports::INTERNATIONAL_STATE_WISE => 'International State Wise', 
+            
                 ];
     }
     
@@ -590,12 +592,69 @@ class StudentReports extends yii\base\Model
         $query = Student::find();
         $selectCols = [
             'student.academic_year_code as academic',
-            'student.stream_code as stream',
+            'stream.name as stream',
             'block.name as block',
             new \yii\db\Expression("CONCAT(regional.code, '-' ,regional.name) AS region"),
             
         ];
+        $groupBy = [
+                'student.academic_year_code',
+                'student.regional_code',
+                'student.stream_code',
+                'student.block_code',
+                //'student.social_class_id',
+            ];
+        $orderBy = [
+                'student.academic_year_code' => SORT_ASC,
+                'student.regional_code' => SORT_ASC,
+                'student.stream_code' => SORT_ASC,
+                'student.block_code' => SORT_ASC,
+//                'student.social_class_id' => SORT_ASC,
+            ];
+        if($this->selection_type == StudentReports::CATEGORY_WISE){
+            $groupBy[] ='student.social_class_id';
+            $orderBy['student.social_class_id'] = SORT_ASC;
+            $selectCols[] = 'list_type.name AS addName';
+            $query->innerJoin('list_type', 'list_type.id = student.social_class_id');
+            $query->groupBy($groupBy);
+        }
+        if($this->selection_type == StudentReports::RELIGION_WISE){
+            $groupBy = 'student.religion_id';
+            $orderBy['student.religion_id'] = SORT_ASC;
+            $selectCols[] = 'list_type.name AS addName';
+            $query->innerJoin('list_type', 'list_type.id = student.religion_id');
+            $query->groupBy($groupBy);
+        }
         
+        if($this->selection_type == StudentReports::MEDIUM_WISE){
+            $groupBy = 'student.medium_code';
+            $selectCols[] = 'medium.name AS addName';
+            $orderBy['student.medium_code'] = SORT_ASC;
+            $query->innerJoin('medium', 'medium.code = student.medium_code');
+            $query->groupBy($groupBy);
+        }
+        if($this->selection_type == StudentReports::INTERNATIONAL_STATE_WISE){
+            $groupBy = 'student.state_code';
+            $selectCols[] = 'state.name AS addName';
+            $query->innerJoin('state', 'state.code = student.state_code');
+            $query->andWhere('state.country_code <> :national', [":national" => StudentReports::NATIONAL_COUNTRY_CODE]);
+            $query->groupBy($groupBy);
+        }
+        if($this->selection_type == StudentReports::NATIONAL_STATE_WISE){
+            $groupBy = 'student.state_code';
+            $selectCols[] = 'state.name AS addName';
+            $query->innerJoin('state', 'state.code = student.state_code');
+            $query->andWhere('state.country_code = :national', [":national" => StudentReports::NATIONAL_COUNTRY_CODE]);
+            $query->groupBy($groupBy);
+        }
+        if($this->selection_type == StudentReports::DISABILITY_WISE){
+            $groupBy = 'student.disability_id';
+            $orderBy['student.disability_id'] = SORT_ASC;
+            $selectCols[] = 'list_type.name AS addName';
+            $query->innerJoin('list_type', 'list_type.id = student.disability_id');
+            $query->andWhere('student.disability_id != :notApplicable', [':notApplicable' => StudentReports::NOT_APPLICABLE ]);
+            $query->groupBy($groupBy);
+        }
         if($this->selection_wise == StudentReports::COURSE){
             $selectCols[] = new \yii\db\Expression("count(CASE WHEN student.course_code =  {$secondary} THEN 1 END) secondary");
             $selectCols[] = new \yii\db\Expression("count(CASE WHEN student.course_code =  {$sen_secondary} THEN 1 END) sr_secondary");
@@ -628,22 +687,10 @@ class StudentReports extends yii\base\Model
             $query->andWhere("student.stream_code IN ('{$streamCode}')");
         }
             
-        $groupBy = [
-                'student.academic_year_code',
-                'student.regional_code',
-                'student.stream_code',
-                'student.block_code',
-                //'student.social_class_id',
-            ];
-        $orderBy = [
-                'student.academic_year_code' => SORT_ASC,
-                'student.regional_code' => SORT_ASC,
-                'student.stream_code' => SORT_ASC,
-                'student.block_code' => SORT_ASC,
-//                'student.social_class_id' => SORT_ASC,
-            ];
+        
             $query->innerJoin('regional', 'regional.code = student.regional_code');
             $query->innerJoin('block', 'block.code = student.block_code');
+            $query->innerJoin('stream', 'stream.code = student.stream_code');
             $query->groupBy($groupBy);
             $query->orderBy($orderBy);
         $query->select($selectCols);
@@ -654,10 +701,22 @@ class StudentReports extends yii\base\Model
         $records = $query->asArray()->all();
         $arr = [];
         if(!empty($records)){
-            
-            foreach ($records as $record){
-                $arr[$record['academic']][$record['region']][$record['stream']][$record['block']][] = $record;
+            if($this->selection_type == StudentReports::WHOLE){
+                foreach ($records as $record){
+                    $arr[$record['academic']][$record['region']][$record['stream']][$record['block']][] = $record;
+                }
             }
+            if($this->selection_type == StudentReports::STREAM_WISE){
+                foreach ($records as $record){
+                    $arr[$record['academic']][$record['stream']][$record['block']][$record['region']][] = $record;
+                }
+            }
+            if(empty($arr)){
+                foreach ($records as $record){
+                    $arr[$record['academic']][$record['addName']][$record['region']][$record['stream']][$record['block']] = $record;
+                }   
+            }
+            
         }
         return $arr;
     }
@@ -670,6 +729,17 @@ class StudentReports extends yii\base\Model
         $selectCols = [
             'student.academic_year_code as academic',
         ];
+        if($this->selection_type == StudentReports::INTERNATIONAL_STATE_WISE){
+            $query->innerJoin('state', 'state.code = student.state_code');
+            $query->andWhere('state.country_code <> :national', [":national" => StudentReports::NATIONAL_COUNTRY_CODE]);
+        }
+        if($this->selection_type == StudentReports::NATIONAL_STATE_WISE){
+            $query->innerJoin('state', 'state.code = student.state_code');
+            $query->andWhere('state.country_code = :national', [":national" => StudentReports::NATIONAL_COUNTRY_CODE]);
+        }
+        if($this->selection_type == StudentReports::DISABILITY_WISE){
+            $query->andWhere('student.disability_id != :notApplicable', [':notApplicable' => StudentReports::NOT_APPLICABLE ]);
+        }
         if($this->selection_wise == StudentReports::COURSE){
             $selectCols[] = new \yii\db\Expression("count(CASE WHEN student.course_code =  {$secondary} THEN 1 END) secondary");
             $selectCols[] = new \yii\db\Expression("count(CASE WHEN student.course_code =  {$sen_secondary} THEN 1 END) sr_secondary");
@@ -732,6 +802,17 @@ class StudentReports extends yii\base\Model
         if(empty($this->selection_wise)){
             $this->selection_wise = StudentReports::COURSE;
         }
+        if($this->selection_type == StudentReports::INTERNATIONAL_STATE_WISE){
+            $query->innerJoin('state', 'state.code = student.state_code');
+            $query->andWhere('state.country_code <> :national', [":national" => StudentReports::NATIONAL_COUNTRY_CODE]);
+        }
+        if($this->selection_type == StudentReports::NATIONAL_STATE_WISE){
+            $query->innerJoin('state', 'state.code = student.state_code');
+            $query->andWhere('state.country_code = :national', [":national" => StudentReports::NATIONAL_COUNTRY_CODE]);
+        }
+        if($this->selection_type == StudentReports::DISABILITY_WISE){
+            $query->andWhere('student.disability_id != :notApplicable', [':notApplicable' => StudentReports::NOT_APPLICABLE ]);
+        }
         if($this->selection_wise == StudentReports::COURSE){
             $selectCols[] = new \yii\db\Expression("count(CASE WHEN student.course_code =  {$secondary} THEN 1 END) secondary");
             $selectCols[] = new \yii\db\Expression("count(CASE WHEN student.course_code =  {$sen_secondary} THEN 1 END) sr_secondary");
@@ -778,15 +859,65 @@ class StudentReports extends yii\base\Model
         return $arr;
     }
     
-    public function getRegionalReportData()
+    public function getSelectiontypeReportData()
     {
         $secondary = Course::SECONDARY;
         $sen_secondary = Course::SENIOR_SECONDARY;
         $query = Student::find();
         $selectCols = [
             'student.academic_year_code as academic',
-            new \yii\db\Expression("CONCAT(regional.code, '-' ,regional.name) AS region"),            
         ];
+        $groupBy = [
+                'student.academic_year_code',
+            ];
+        $orderBy = [
+                'student.academic_year_code' => SORT_ASC,
+            ];
+        
+        if($this->selection_type == StudentReports::CATEGORY_WISE){
+            $groupBy[] ='student.social_class_id';
+            $orderBy['student.social_class_id'] = SORT_ASC;
+            $selectCols[] = 'list_type.name AS addName';
+            $query->innerJoin('list_type', 'list_type.id = student.social_class_id');
+            $query->groupBy($groupBy);
+        }
+        if($this->selection_type == StudentReports::RELIGION_WISE){
+            $groupBy = 'student.religion_id';
+            $orderBy['student.religion_id'] = SORT_ASC;
+            $selectCols[] = 'list_type.name AS addName';
+            $query->innerJoin('list_type', 'list_type.id = student.religion_id');
+            $query->groupBy($groupBy);
+        }
+        
+        if($this->selection_type == StudentReports::MEDIUM_WISE){
+            $groupBy = 'student.medium_code';
+            $selectCols[] = 'medium.name AS addName';
+            $orderBy['student.medium_code'] = SORT_ASC;
+            $query->innerJoin('medium', 'medium.code = student.medium_code');
+            $query->groupBy($groupBy);
+        }
+        if($this->selection_type == StudentReports::INTERNATIONAL_STATE_WISE){
+            $groupBy = 'student.state_code';
+            $selectCols[] = 'state.name AS addName';
+            $query->innerJoin('state', 'state.code = student.state_code');
+            $query->andWhere('state.country_code <> :national', [":national" => StudentReports::NATIONAL_COUNTRY_CODE]);
+            $query->groupBy($groupBy);
+        }
+        if($this->selection_type == StudentReports::NATIONAL_STATE_WISE){
+            $groupBy = 'student.state_code';
+            $selectCols[] = 'state.name AS addName';
+            $query->innerJoin('state', 'state.code = student.state_code');
+            $query->andWhere('state.country_code = :national', [":national" => StudentReports::NATIONAL_COUNTRY_CODE]);
+            $query->groupBy($groupBy);
+        }
+        if($this->selection_type == StudentReports::DISABILITY_WISE){
+            $groupBy = 'student.disability_id';
+            $orderBy['student.disability_id'] = SORT_ASC;
+            $selectCols[] = 'list_type.name AS addName';
+            $query->innerJoin('list_type', 'list_type.id = student.disability_id');
+            $query->andWhere('student.disability_id != :notApplicable', [':notApplicable' => StudentReports::NOT_APPLICABLE ]);
+            $query->groupBy($groupBy);
+        }
         if($this->selection_wise == StudentReports::COURSE){
             $selectCols[] = new \yii\db\Expression("count(CASE WHEN student.course_code =  {$secondary} THEN 1 END) secondary");
             $selectCols[] = new \yii\db\Expression("count(CASE WHEN student.course_code =  {$sen_secondary} THEN 1 END) sr_secondary");
@@ -818,6 +949,32 @@ class StudentReports extends yii\base\Model
             $streamCode = implode("','", $this->stream_arr);
             $query->andWhere("student.stream_code IN ('{$streamCode}')");
         }
+        
+            $query->groupBy($groupBy);
+            $query->orderBy($orderBy);
+        $query->select($selectCols);
+        $query->andWhere('student.application_status = :approved', [':approved' => $this->active]);
+        
+//        echo $query->createCommand()->getRawSql(); die;
+        $records = $query->asArray()->all();
+        $arr = [];
+        if(!empty($records)){
+                foreach ($records as $record){
+                    $arr[$record['academic']][$record['addName']] = $record;
+                }
+        }
+        return $arr;
+    }
+    
+    public function getRegionalReportData()
+    {
+        $secondary = Course::SECONDARY;
+        $sen_secondary = Course::SENIOR_SECONDARY;
+        $query = Student::find();
+        $selectCols = [
+            'student.academic_year_code as academic',
+            new \yii\db\Expression("CONCAT(regional.code, '-' ,regional.name) AS region"),            
+        ];
         $groupBy = [
                 'student.academic_year_code',
                 'student.regional_code',
@@ -826,6 +983,92 @@ class StudentReports extends yii\base\Model
                 'student.academic_year_code' => SORT_ASC,
                 'student.regional_code' => SORT_ASC,
             ];
+        if($this->selection_type == StudentReports::STREAM_WISE){
+            $selectCols[] = 'stream.name as stream';
+            $selectCols[] = 'block.name as block';
+            $groupBy[] = 'student.stream_code';
+            $groupBy[] = 'student.block_code';
+            $orderBy['student.stream_code'] = SORT_ASC;
+            $orderBy['student.block_code'] = SORT_ASC;
+            $query->innerJoin('stream', 'stream.code = student.stream_code');
+            $query->innerJoin('block', 'block.code = student.block_code');
+        }
+        if($this->selection_type == StudentReports::CATEGORY_WISE){
+            $groupBy[] ='student.social_class_id';
+            $orderBy['student.social_class_id'] = SORT_ASC;
+            $selectCols[] = 'list_type.name AS addName';
+            $query->innerJoin('list_type', 'list_type.id = student.social_class_id');
+            $query->groupBy($groupBy);
+        }
+        if($this->selection_type == StudentReports::RELIGION_WISE){
+            $groupBy = 'student.religion_id';
+            $orderBy['student.religion_id'] = SORT_ASC;
+            $selectCols[] = 'list_type.name AS addName';
+            $query->innerJoin('list_type', 'list_type.id = student.religion_id');
+            $query->groupBy($groupBy);
+        }
+        
+        if($this->selection_type == StudentReports::MEDIUM_WISE){
+            $groupBy = 'student.medium_code';
+            $selectCols[] = 'medium.name AS addName';
+            $orderBy['student.medium_code'] = SORT_ASC;
+            $query->innerJoin('medium', 'medium.code = student.medium_code');
+            $query->groupBy($groupBy);
+        }
+        if($this->selection_type == StudentReports::INTERNATIONAL_STATE_WISE){
+            $groupBy = 'student.state_code';
+            $selectCols[] = 'state.name AS addName';
+            $query->innerJoin('state', 'state.code = student.state_code');
+            $query->andWhere('state.country_code <> :national', [":national" => StudentReports::NATIONAL_COUNTRY_CODE]);
+            $query->groupBy($groupBy);
+        }
+        if($this->selection_type == StudentReports::NATIONAL_STATE_WISE){
+            $groupBy = 'student.state_code';
+            $selectCols[] = 'state.name AS addName';
+            $query->innerJoin('state', 'state.code = student.state_code');
+            $query->andWhere('state.country_code = :national', [":national" => StudentReports::NATIONAL_COUNTRY_CODE]);
+            $query->groupBy($groupBy);
+        }
+        if($this->selection_type == StudentReports::DISABILITY_WISE){
+            $groupBy = 'student.disability_id';
+            $orderBy['student.disability_id'] = SORT_ASC;
+            $selectCols[] = 'list_type.name AS addName';
+            $query->innerJoin('list_type', 'list_type.id = student.disability_id');
+            $query->andWhere('student.disability_id != :notApplicable', [':notApplicable' => StudentReports::NOT_APPLICABLE ]);
+            $query->groupBy($groupBy);
+        }
+        if($this->selection_wise == StudentReports::COURSE){
+            $selectCols[] = new \yii\db\Expression("count(CASE WHEN student.course_code =  {$secondary} THEN 1 END) secondary");
+            $selectCols[] = new \yii\db\Expression("count(CASE WHEN student.course_code =  {$sen_secondary} THEN 1 END) sr_secondary");
+            
+        }
+        if($this->selection_wise == StudentReports::GENDER){
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'male' THEN 1 END) male");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'female' THEN 1 END) female");
+            
+        }
+        if($this->selection_wise == StudentReports::COURSE_GENDER){
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'male' AND student.course_code =  {$secondary} THEN 1 END) sec_male");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'female' AND student.course_code =  {$secondary} THEN 1 END) sec_female");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'male' AND student.course_code =  {$sen_secondary} THEN 1 END) sen_male");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'female' AND student.course_code =  {$sen_secondary} THEN 1 END) sen_female");
+            
+        }
+
+        if(!empty($this->academic_year_code)){
+            $academicYearCode = implode("','", $this->academic_year_code);
+            
+            $query->andWhere( "student.academic_year_code IN ('{$academicYearCode}') ");
+        }
+        if(!empty($this->regional_code)){
+            $regionalCode = implode("','", $this->regional_code);
+            $query->andWhere("student.regional_code IN ('{$regionalCode}')");
+        }
+        if(!empty($this->stream_arr)){
+            $streamCode = implode("','", $this->stream_arr);
+            $query->andWhere("student.stream_code IN ('{$streamCode}')");
+        }
+        
             $query->innerJoin('regional', 'regional.code = student.regional_code');
             $query->groupBy($groupBy);
             $query->orderBy($orderBy);
@@ -836,8 +1079,20 @@ class StudentReports extends yii\base\Model
         $records = $query->asArray()->all();
         $arr = [];
         if(!empty($records)){
-            foreach ($records as $record){
-                $arr[$record['academic']][$record['region']] = $record;
+            if($this->selection_type == StudentReports::WHOLE){
+                foreach ($records as $record){
+                    $arr[$record['academic']][$record['region']] = $record;
+                }
+            }
+            if($this->selection_type == StudentReports::STREAM_WISE){
+                foreach ($records as $record){
+                    $arr[$record['academic']][$record['stream']][$record['block']][$record['region']] = $record;
+                }
+            }
+            if(empty($arr)){
+                foreach ($records as $record){
+                    $arr[$record['academic']][$record['addName']][$record['region']] = $record;
+                }
             }
         }
         return $arr;
@@ -850,9 +1105,80 @@ class StudentReports extends yii\base\Model
         $query = Student::find();
         $selectCols = [
             'student.academic_year_code as academic',
+            'stream.name as stream',
             new \yii\db\Expression("CONCAT(regional.code, '-' ,regional.name) AS region"),
-            'student.stream_code as stream',
         ];
+        $groupBy = [
+                'student.academic_year_code',
+                'student.stream_code',
+                'student.regional_code',    
+            ];
+        $orderBy = [
+                'student.academic_year_code' => SORT_ASC,
+                'student.stream_code' => SORT_ASC,
+                'studenT.regional_code' => SORT_ASC,
+            ];
+        if($this->selection_type != StudentReports::STREAM_WISE){
+            $query->innerJoin('regional', 'regional.code = student.regional_code');                 
+        }
+        if($this->selection_type == StudentReports::STREAM_WISE){
+            $selectCols = [
+            'student.academic_year_code as academic',
+            'stream.name as stream',
+        ];
+        $groupBy = [
+                'student.academic_year_code',
+                'student.stream_code',
+            ];
+        $orderBy = [
+                'student.academic_year_code' => SORT_ASC,
+                'student.stream_code' => SORT_ASC,
+            ];
+        }
+        if($this->selection_type == StudentReports::CATEGORY_WISE){
+            $groupBy[] ='student.social_class_id';
+            $orderBy['student.social_class_id'] = SORT_ASC;
+            $selectCols[] = 'list_type.name AS addName';
+            $query->innerJoin('list_type', 'list_type.id = student.social_class_id');
+            $query->groupBy($groupBy);
+        }
+        if($this->selection_type == StudentReports::RELIGION_WISE){
+            $groupBy = 'student.religion_id';
+            $orderBy['student.religion_id'] = SORT_ASC;
+            $selectCols[] = 'list_type.name AS addName';
+            $query->innerJoin('list_type', 'list_type.id = student.religion_id');
+            $query->groupBy($groupBy);
+        }
+        
+        if($this->selection_type == StudentReports::MEDIUM_WISE){
+            $groupBy = 'student.medium_code';
+            $selectCols[] = 'medium.name AS addName';
+            $orderBy['student.medium_code'] = SORT_ASC;
+            $query->innerJoin('medium', 'medium.code = student.medium_code');
+            $query->groupBy($groupBy);
+        }
+        if($this->selection_type == StudentReports::INTERNATIONAL_STATE_WISE){
+            $groupBy = 'student.state_code';
+            $selectCols[] = 'state.name AS addName';
+            $query->innerJoin('state', 'state.code = student.state_code');
+            $query->andWhere('state.country_code <> :national', [":national" => StudentReports::NATIONAL_COUNTRY_CODE]);
+            $query->groupBy($groupBy);
+        }
+        if($this->selection_type == StudentReports::NATIONAL_STATE_WISE){
+            $groupBy = 'student.state_code';
+            $selectCols[] = 'state.name AS addName';
+            $query->innerJoin('state', 'state.code = student.state_code');
+            $query->andWhere('state.country_code = :national', [":national" => StudentReports::NATIONAL_COUNTRY_CODE]);
+            $query->groupBy($groupBy);
+        }
+        if($this->selection_type == StudentReports::DISABILITY_WISE){
+            $groupBy = 'student.disability_id';
+            $orderBy['student.disability_id'] = SORT_ASC;
+            $selectCols[] = 'list_type.name AS addName';
+            $query->innerJoin('list_type', 'list_type.id = student.disability_id');
+            $query->andWhere('student.disability_id != :notApplicable', [':notApplicable' => StudentReports::NOT_APPLICABLE ]);
+            $query->groupBy($groupBy);
+        }
         if($this->selection_wise == StudentReports::COURSE){
             $selectCols[] = new \yii\db\Expression("count(CASE WHEN student.course_code =  {$secondary} THEN 1 END) secondary");
             $selectCols[] = new \yii\db\Expression("count(CASE WHEN student.course_code =  {$sen_secondary} THEN 1 END) sr_secondary");
@@ -884,29 +1210,33 @@ class StudentReports extends yii\base\Model
             $streamCode = implode("','", $this->stream_arr);
             $query->andWhere("student.stream_code IN ('{$streamCode}')");
         }
-        $groupBy = [
-                'student.academic_year_code',
-                'student.regional_code',
-                'student.stream_code',
-            ];
-        $orderBy = [
-                'student.academic_year_code' => SORT_ASC,
-                'student.regional_code' => SORT_ASC,
-                'student.stream_code' => SORT_ASC,
-            ];
-            $query->innerJoin('regional', 'regional.code = student.regional_code');
+        
             $query->groupBy($groupBy);
             $query->orderBy($orderBy);
         $query->select($selectCols);
+        $query->innerJoin('stream', 'stream.code = student.stream_code');
         $query->andWhere('student.application_status = :approved', [':approved' => $this->active]);
         
         //echo $query->createCommand()->getRawSql(); die;
         $records = $query->asArray()->all();
         $arr = [];
         if(!empty($records)){
-            foreach ($records as $record){
-                $arr[$record['academic']][$record['region']][$record['stream']] = $record;
+            if($this->selection_type == StudentReports::WHOLE){
+                foreach ($records as $record){
+                    $arr[$record['academic']][$record['region']][$record['stream']] = $record;
+                }
             }
+            if($this->selection_type == StudentReports::STREAM_WISE){
+                foreach ($records as $record){
+                    $arr[$record['academic']][$record['stream']] = $record;
+                }
+            }
+            if(empty($arr)){
+                foreach ($records as $record){
+                    $arr[$record['academic']][$record['addName']][$record['region']][$record['stream']] = $record;
+                }
+            }
+            
         }
         return $arr;
     }
@@ -918,10 +1248,26 @@ class StudentReports extends yii\base\Model
         $query = Student::find();
         $selectCols = [
             'student.academic_year_code as academic',
-            new \yii\db\Expression("CONCAT(regional.code, '-' ,regional.name) AS region"),
-            'student.stream_code as stream',
+            'stream.name as stream',
             'block.name as block',
         ];
+        $groupBy = [
+                'student.academic_year_code',
+                'student.stream_code',
+                'student.block_code',
+            ];
+        $orderBy = [
+                'student.academic_year_code' => SORT_ASC,
+                'student.stream_code' => SORT_ASC,
+                'student.block_code' =>SORT_ASC,
+            ];
+        if($this->selection_type != StudentReports::STREAM_WISE){
+            $selectCols[] =  new \yii\db\Expression("CONCAT(regional.code, '-' ,regional.name) AS region");  
+            $groupBy[] = 'student.regional_code';
+            $orderBy['student.regional_code'] = SORT_ASC;
+            $query->innerJoin('regional', 'regional.code = student.regional_code');                 
+        }
+        
         if($this->selection_wise == StudentReports::COURSE){
             $selectCols[] = new \yii\db\Expression("count(CASE WHEN student.course_code =  {$secondary} THEN 1 END) secondary");
             $selectCols[] = new \yii\db\Expression("count(CASE WHEN student.course_code =  {$sen_secondary} THEN 1 END) sr_secondary");
@@ -953,21 +1299,9 @@ class StudentReports extends yii\base\Model
             $streamCode = implode("','", $this->stream_arr);
             $query->andWhere("student.stream_code IN ('{$streamCode}')");
         }
-        $groupBy = [
-                'student.academic_year_code',
-                'student.regional_code',
-                'student.stream_code',
-                'student.block_code',
-            ];
-        $orderBy = [
-                'student.academic_year_code' => SORT_ASC,
-                'student.regional_code' => SORT_ASC,
-                'student.stream_code' => SORT_ASC,
-                'student.block_code' =>SORT_ASC,
-            ];
-            $query->innerJoin('regional', 'regional.code = student.regional_code');
+        
             $query->innerJoin('block', 'block.code = student.block_code');
-
+            $query->innerJoin('stream', 'stream.code = student.stream_code');
             $query->groupBy($groupBy);
             $query->orderBy($orderBy);
         $query->select($selectCols);
@@ -977,10 +1311,16 @@ class StudentReports extends yii\base\Model
         $records = $query->asArray()->all();
         $arr = [];
         if(!empty($records)){
-                
-            foreach ($records as $record){
-                $arr[$record['academic']][$record['region']][$record['stream']][$record['block']] = $record;
+            if($this->selection_type == StudentReports::WHOLE){
+                foreach ($records as $record){
+                    $arr[$record['academic']][$record['region']][$record['stream']][$record['block']] = $record;
+                }
             }
+            if($this->selection_type == StudentReports::STREAM_WISE){
+                foreach ($records as $record){
+                    $arr[$record['academic']][$record['stream']][$record['block']] = $record;
+                }
+            }    
         }
         return $arr;
     }
