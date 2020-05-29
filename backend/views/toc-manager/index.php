@@ -134,7 +134,7 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                             ],
                                             [
                                                 'attribute' => 'prev_year',
-                                                'label' => 'Prev. Exam Year',
+                                                'label' => 'Prev. Year',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'format' => 'raw',
