@@ -206,7 +206,7 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                             ],
                                             [
                                                 'attribute' => 'transfer_of_credit_thory_mark',
-                                                'label' => 'TH',
+                                                'label' => 'Theory',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'format' => 'raw',
@@ -242,7 +242,7 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                             ],
                                             [
                                                 'attribute' => 'transfer_of_credit_practical_mark',
-                                                'label' => 'PR',
+                                                'label' => 'Practical',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'format' => 'raw',
