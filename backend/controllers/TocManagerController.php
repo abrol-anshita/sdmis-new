@@ -55,6 +55,7 @@ class TocManagerController extends AdminController
         $queryParams = \Yii::$app->request->queryParams;
         if(empty($queryParams)){
             $searchModel->blank_grid = true;
+            $this->setSuccessMessage('Please select the filters to view TOC data');
         }
         $dataProvider = $searchModel->search($queryParams);
 
