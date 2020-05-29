@@ -29,7 +29,7 @@ $form = ActiveForm::begin([
                     $form->field($model, 'academic_year_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(common\models\AcademicYear::getAcademicYearDropdown(['disallowStatus' => true]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                    ->dropDownList(common\models\AcademicYear::getAcademicYearDropdown(['disallowStatus' => true]), ['class' => 'chzn-select academic-year', 'prompt' => 'Select Academic Year']
                     )->label(FALSE);
             ?>               
         </li>
@@ -38,7 +38,7 @@ $form = ActiveForm::begin([
                     $form->field($model, 'block_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(common\models\Block::getOdeBlock(), ['class' => 'chzn-select', 'prompt' => 'Select Block ']
+                    ->dropDownList(common\models\Block::getOdeBlock(), ['class' => 'chzn-select block', 'prompt' => 'Select Block ']
                     )->label(FALSE);
             ?>
         </li>
@@ -106,7 +106,7 @@ $form = ActiveForm::begin([
         <li>
             <?=
             $form->field($model, 'fictitious_rollno')->textInput([
-                'placeholder' => 'Roll no.'
+                'placeholder' => 'Fictitious Roll No.'
             ])->label(FALSE)
             ?>
         </li>

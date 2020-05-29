@@ -120,7 +120,7 @@ $this->registerJs('AwardEntryController.getSerialCode()');
                                             ],
                                             [
                                                 'attribute' => 'fictitious_rollno',
-                                                'label' => 'Fictitious Roll no',
+                                                'label' => 'Fictitious Roll No',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                
@@ -132,7 +132,12 @@ $this->registerJs('AwardEntryController.getSerialCode()');
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasVerifierRole()){
-                                                        return Html::textInput('marks', $model->marks, ['class' =>  'add_marks', 'guid' => $model->guid, 'id' => $model->guid.'mr']);
+                                                        return Html::textInput('marks', $model->marks, [
+                                                            'class' =>  'add_marks', 
+                                                            'guid' => $model->guid, 
+                                                            'id' => $model->guid.'mr',
+                                                            'prevMarks' => $model->marks
+                                                        ]);
                                                     }
                                                     return $model->marks;
                                                 },

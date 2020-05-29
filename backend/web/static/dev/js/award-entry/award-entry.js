@@ -81,6 +81,7 @@ var AwardEntryController = (function ($) {
                 var guid = elem.attr('guid');
                 var practical_marks = $('#' + guid + 'pr' ).val();
                 var marks = $('#' + guid + 'mr' ).val();
+                var prevMarks = elem.attr('prevMarks');
 
                 if (marks === "" && practical_marks === "") {
                     return false;
@@ -92,16 +93,20 @@ var AwardEntryController = (function ($) {
                     data: {marks: marks, practical_marks : practical_marks, guid : guid, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
+                            if(marks == 'null'){
+                                elem.val('');
+                            }
                         }
                     },
                     error: function (jqXHR, textStatus, errorThrown) {
-                        //$.fn.ShowFlashMessages({type: 'error', message: jqXHR.responseText});
+                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                        elem.val(prevMarks);
                     },
                     beforeSend: function (jqXHR, settings) {
-                       // $.fn.showScreenLoader();
+                       $().showScreenLoader();
                     },
                     complete: function (jqXHR, textStatus) {
-                       // $.fn.hideScreenLoader();
+                       $().hideScreenLoader();
                     }
                 });
             });
@@ -144,6 +149,8 @@ var AwardEntryController = (function ($) {
                 var elem = $(this);
                 var subjectCode = elem.val();
                 var regionalCode = $('.regional_code').val();
+                var academicYearCode = $('.academic-year').val();
+                var blockCode = $('.block').val();
                 if (typeof subjectCode === "undefined" || subjectCode === "") {
                     return;
                 }
@@ -154,7 +161,7 @@ var AwardEntryController = (function ($) {
                     type: 'POST',
                     url: baseHttpPath + '/award-entry/get-serial-code',
                     dataType: 'json',
-                    data: {subjectCode: subjectCode, regionalCode : regionalCode, _csrf: yii.getCsrfToken()},
+                    data: {subjectCode: subjectCode, regionalCode : regionalCode, academicYearCode: academicYearCode, blockCode: blockCode, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $('.sheet_serial_no').html(data.template);

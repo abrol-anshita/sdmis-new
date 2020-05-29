@@ -11,7 +11,7 @@ class OndemandAward extends BaseOndemandAward
     const THEORY_MARKS = 'theory';
     const PRACTICAL_MARKS = 'practical';
     const WITH_MARKS = 1;
-    const WITHOUT_MARKS =0;
+    const WITHOUT_MARKS = 0;
     
     public function behaviors()
     {
@@ -68,7 +68,12 @@ class OndemandAward extends BaseOndemandAward
         if (isset($params['regionalCode'])) {
             $modelAQ->andWhere($tableName . '.regional_code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
         }
-        //echo $modelAQ->createCommand()->getRawSql(); die;
+        if (isset($params['academicYearCode'])) {
+            $modelAQ->andWhere($tableName . '.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
+        }
+        if (isset($params['blockCode'])) {
+            $modelAQ->andWhere($tableName . '.block_code =:blockCode', [':blockCode' => $params['blockCode']]);
+        }
         
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
 
@@ -103,13 +108,11 @@ class OndemandAward extends BaseOndemandAward
     
     public static function getSerialDropdown($params)
     {
-        $param = [
-            'subjectCode' => $params['subjectCode'],
-            'regionalCode' => $params['regionalCode'],
+        $queryParam = [
             //'forceCache' => TRUE,
             'resultCount' => caching\ModelCache::RETURN_ALL
         ];
-        $serials = self::findByParams($param);
+        $serials = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParam, $params));
         $serialArr = [];
         if(empty($serials)){
             return $serialArr;
@@ -125,7 +128,7 @@ class OndemandAward extends BaseOndemandAward
     {
         return [
             self::THEORY_MARKS => self::THEORY_MARKS,
-            self::PRACTICAL_MARKS => self::PRACTICAL_MARKS,
+//            self::PRACTICAL_MARKS => self::PRACTICAL_MARKS,
         ];
     }
     

@@ -187,12 +187,19 @@ class AwardEntryController extends AdminController
             if (empty($postData['marks'])) {
                 throw new \components\exceptions\AppException('Marks cannot be empty');
             }
+            if ($postData['marks'] > 100) {
+                throw new \components\exceptions\AppException('Marks cannot be greater than 100');
+            }
             $params = [
-                'marks' => $postData['marks'],
+                'marks' => $postData['marks'] == 'null' ? NULL : $postData['marks'],
                 'guid' => $postData['guid'],
             ];
             
-            $addMarks = \common\models\OndemandAward::addMarks($params);  
+            $addMarks = \common\models\OndemandAward::addMarks($params);
+            
+            return \components\Helper::outputJsonResponse([
+                'success' => 1
+            ]);
         }
     }
     
