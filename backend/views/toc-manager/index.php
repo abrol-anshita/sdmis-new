@@ -93,7 +93,7 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort']
                                             ],
-                                            [
+                                            [ 
                                                 'attribute' => 'enrollment_no',
                                                 'label' => 'Enrollment No',
                                                 'filter' => false,
