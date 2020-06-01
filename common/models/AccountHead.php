@@ -19,8 +19,8 @@ class AccountHead extends BaseAccountHead
     const TYPE_RESULT = 14;
     const TYPE_E_SERVICES = 15;
     const SUB_REGISTRATION = 1;
-    const DOMESTIC_SHORT_FEE = 2;
-    const FOREIGN_SHORT_FEE = 4;
+    const DOMESTIC_SHORT_FEE = 1;
+    const FOREIGN_SHORT_FEE = 3;
     const FOREIGN_REGISTRATION = 3;
     const OCTOBER_PUBLIC_EXAM = '10';
     const APRIL_PUBLIC_EXAM = '04';
@@ -156,7 +156,7 @@ class AccountHead extends BaseAccountHead
                 $accountSubHead = $params['accountHead'] .  1 . $publicExamMonth . $shortFeeType;
             }
             if($params['accountHead'] == self::TYPE_E_SERVICES){
-                $eserviceCode = (isset($params['eservice']) && count($params['eservice']) <= 1) ? '00' . $params['eservice'] : 0 . $params['eservice'];
+                $eserviceCode = str_pad($params['eservice'], 3, '0', STR_PAD_LEFT);
                 $accountSubHead = $params['accountHead'] . $eserviceCode . $shortFeeType;
             }
             if($params['accountHead'] == self::TYPE_RESULT){

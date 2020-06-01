@@ -101,7 +101,7 @@ class ShortFee extends \yii\base\Model
             } 
             if ($this->account_head == AccountHead::TYPE_RESULT) {
                 $params['result_account_sub_head'] = $this->result_account_sub_head;
-            }  
+            }
             $studentFeeModel->account_head= $this->account_head;
             $accountSubHead = AccountHead::getShortFeeAccountHeadData($studentModel,$params);
             $studentFeeModel->account_sub_head = $accountSubHead;
