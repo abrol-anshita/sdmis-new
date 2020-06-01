@@ -331,7 +331,7 @@ class OndemandAwardMedia extends BaseOndemandAwardMedia
                     $failCount++;
                 }
             }
-        }
+        } 
         
         $totalCount = $successCount + $failCount;
         
