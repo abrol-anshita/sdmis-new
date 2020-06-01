@@ -1,7 +1,7 @@
 <?php
 use yii\helpers\Html;
 use yii\grid\GridView;
-$title = 'Award Entry';
+$this->title = 'On Demand Award Entry Media';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 $actionUrl = 'award-entry/index';
 ?>
@@ -16,7 +16,7 @@ $actionUrl = 'award-entry/index';
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
                                 <div class="section-head">
-                                    <div class="section-head--title"><?= $title ?></div>
+                                    <div class="section-head--title"><?= $this->title ?></div>
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                                     </div>
