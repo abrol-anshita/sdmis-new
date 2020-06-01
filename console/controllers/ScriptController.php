@@ -22,7 +22,7 @@ class ScriptController extends \yii\console\Controller
     public function actionIndex()
     {
 //        (new \common\models\OndemandAwardMedia)->createSchedulerJob();
-        (new \common\models\OndemandAwardMedia)->downloadAndProcessResultFile(7);
+        (new \common\models\OndemandAwardMedia)->downloadAndProcessResultFile(2);
     }
 
     public function actionGenerateReferenceNo()

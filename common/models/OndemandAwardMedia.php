@@ -320,14 +320,17 @@ class OndemandAwardMedia extends BaseOndemandAwardMedia
             
             for($i = 4; $i <$col_count; $i++)
             {
-                $rec['roll'] = $record->{$columns[$i]} ;
+                $rec['roll'] = $record->{$columns[$i]};
+                if(empty($rec['roll']) || !is_numeric($rec['roll'])){
+                    continue;
+                }
                 $response  = \common\models\OndemandAward::saveRecord($rec);
                 if($response){
                     $successCount++;
                 }else{
                     $failCount++;
                 }
-            }                                                   
+            }
         }
         
         $totalCount = $successCount + $failCount;
