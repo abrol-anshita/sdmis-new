@@ -475,13 +475,18 @@
             $(".js-addSelectHide" + sec).hide(500);
             $(".js-studentWise" + sec).find('i').removeClass('fa-chevron-down');
             $(".js-studentWise" + sec).find('i').addClass('fa-chevron-right');
-            
+            $(".js-showStreamWise").find('i').removeClass('fa-chevron-down');
+            $(".js-showStreamWise").find('i').addClass('fa-chevron-right');
+            $(".js-addSelectHide" + sec).find('i').removeClass('fa-chevron-down');
+            $(".js-addSelectHide" + sec).find('i').addClass('fa-chevron-right');
         });
         $('.js-showStreamWise').click(function () {
             var rc = $(this).attr('data-rc');
             $(".js-studentWise" + rc).toggle(500);
             $(this).find('i').toggleClass('fa-chevron-right fa-chevron-down');
             $(".js-regionalHide" + rc).hide(500);
+            $(".js-regionalHide" + rc).find('i').removeClass('fa-chevron-down');
+            $(".js-regionalHide" + rc).find('i').addClass('fa-chevron-right');
         });
         $('.js-showBlockWise').click(function () {
             var str = $(this).attr('data-str');

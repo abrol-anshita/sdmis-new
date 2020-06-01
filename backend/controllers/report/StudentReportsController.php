@@ -258,7 +258,7 @@ class StudentReportsController extends \backend\controllers\AdminController
                     $streamReport = $model->getblockReportData();
                     $blockReport = $model->getRegionalReportData();
                 }
-                if($model->selection_type != StudentReports::STREAM_WISE || $model->selection_type == StudentReports::WHOLE){
+                if($model->selection_type != StudentReports::STREAM_WISE && $model->selection_type != StudentReports::WHOLE){
                     $addSelect = $model->getSelectiontypeReportData();
                     $regionalReport = $model->getRegionalReportData();
                     $streamReport = $model->getStreamReportData();

@@ -309,7 +309,7 @@
                                         if(!empty($rcReport)){
                                             foreach ($rcReport as $stream => $strReport){
                     ?>
-                                    <tr class="levelfour js-studentWise<?=$dataSec;?>" data-str="<?=$dataStr;?>" style="display:none">
+                                    <tr class="levelfour js-studentWise<?=$dataSec;?>  js-strYearData<?=$dataNum;?>" data-str="<?=$dataStr;?>" style="display:none">
                                                 <td><a class="js-showStreamWise" data-str="<?=$dataStr;?>" href="javascript:;"><?=$stream;?>
                                                         <i class="fa fa-chevron-right" aria-hidden="true"></i></a> 
                                                 </td>
@@ -347,7 +347,7 @@
                                             if(!empty($strReport)){
                                                 foreach ($strReport as $block => $blkReport) {
                     ?>
-                                            <tr class="levelfive js-blockWise<?=$dataStr;?> js-strBlkWise<?=$dataNum;?>-<?=$dataStr;?>" data-str="<?=$datablk;?>" style="display:none">
+                                            <tr class="levelfive js-blockWise<?=$dataStr;?> js-strYearData<?=$dataNum;?> js-rcData<?=$dataSec?>" data-str="<?=$datablk;?>" style="display:none">
                                                 <td><a class="js-showBlockWise" data-str="<?=$datablk;?>" href="javascript:;"><?=$block;?>
                                                     </a>
                                                 </td>
@@ -425,10 +425,12 @@
             $(".js-sectionWise" + num).toggle(500);
             $(this).find('i').toggleClass('fa-chevron-right fa-chevron-down');
             var getEnrollClass = $(".js-sectionWise" + num).attr('data-sec');
-            $(".js-strBlkWise" + num + "-" + getEnrollClass).hide(500);
+            $(".js-strYearData" + num).hide(500);
             $(".js-studentWise" + getEnrollClass).hide(500);
             $(".js-sectionWise" + num).find('i').removeClass('fa-chevron-down');
             $(".js-sectionWise" + num).find('i').addClass('fa-chevron-right');
+            $(".js-strYearData" + num).find('i').removeClass('fa-chevron-down');
+            $(".js-strYearData" + num).find('i').addClass('fa-chevron-right');
         });
         $('.js-showEnrollWise').click(function () {
             var sec = $(this).attr('data-sec');

@@ -385,7 +385,7 @@
             $(".js-sectionWise" + num).toggle(500);
             $(this).find('i').toggleClass('fa-chevron-right fa-chevron-down');
             var getEnrollClass = $(".js-sectionWise" + num).attr('data-sec');
-            $(".js-strYeardata" + num ).hide(500);
+            $(".js-strYearData" + num ).hide(500);
             $(".js-studentWise" + getEnrollClass).hide(500);
             $(".js-sectionWise" + num).find('i').removeClass('fa-chevron-down');
             $(".js-sectionWise" + num).find('i').addClass('fa-chevron-right');
