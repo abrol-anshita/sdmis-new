@@ -460,10 +460,11 @@ class PublicExamSearch extends \yii\base\Model {
             return [
                 0 => 'Regional Center',
                 1 => 'Course Name',
-                2 => 'Subject Name',
-                3 => 'Enrollment No',
-                4 => 'Fee Date',
-                5 => 'Total Fee',
+                2 => 'Subject Code',
+                3 => 'Subject Name',
+                4 => 'Enrollment No',
+                5 => 'Fee Date',
+                6 => 'Total Fee',
             ];
         }
         if ($type == self::TYPE_RECHECK_FEE) {

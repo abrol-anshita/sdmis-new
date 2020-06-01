@@ -300,8 +300,10 @@ class PublicExamController extends \backend\controllers\AdminController
 
             if (!empty($studentData)) {
                 foreach ($studentData as $student) {
+                    $subjectCode = explode("-", $student['subjectName']);
                     $output .= '"' . $student['regional'] . '",';
                     $output .= '"' . $student['courseName'] . '",';
+                    $output .= '"' . $subjectCode[1] . '",';
                     $output .= '"' . $student['subjectName'] . '",';
                     $output .= '"' . $student['enrollmentNo'] . '",';
                     $output .= '"' . date('d-m-Y', $student['feeDate']) . '",';
