@@ -22,6 +22,7 @@ class StudentPreviousSubject extends BaseStudentPreviousSubject
     public $cdn_path;
     public $reference_no;
     public $enrollment_no;
+    public $marksheet_received;
     public $total_marks;
 
 

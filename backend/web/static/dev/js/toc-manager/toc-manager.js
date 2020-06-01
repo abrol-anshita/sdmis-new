@@ -196,7 +196,58 @@ var TocController = (function ($) {
                     }
                 });
            });
-        } 
+        },
+        marksheetStatus: function(){
+            $('.updateMarksheetStatus').on('click', function (e) {
+                var elem = $(this);
+                var studentId = elem.attr('studentId');
+                var url = elem.data('url');
+
+                if (url === "") {
+                    return false;
+                }
+                
+                bootbox.confirm({
+                    title: "Confirm",
+                    message: 'Do you really want to change marksheet status?',
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Yes',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            $.ajax({type: 'post',
+                                url: baseHttpPath + url,
+                                dataType: 'json',
+                                data: {studentId : studentId, _csrf: yii.getCsrfToken()},
+                                success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                        window.location = window.location;
+                                    }
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                },
+                                beforeSend: function (jqXHR, settings) {
+                                    $().showScreenLoader();
+                                },
+                                complete: function (jqXHR, textStatus) {
+                                    $().hideScreenLoader();
+                                }
+                            });
+                        }
+                    }
+                });
+                
+            });
+        }
     };
 }(jQuery));
 
@@ -209,6 +260,7 @@ TocController.Summary = (function ($) {
        TocController.exportList();
        TocController.editRow();
        TocController.saveRow();
+       TocController.marksheetStatus();
     };
     return {
         init: function () {

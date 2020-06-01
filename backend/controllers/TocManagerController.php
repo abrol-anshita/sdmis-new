@@ -154,6 +154,26 @@ class TocManagerController extends AdminController
         }
     }
     
+    public function actionMarksheetStatus($studentId = NULL)
+    {
+        try{
+            $studentModel = Student::findById($studentId, [
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+
+            if ($studentModel === NULL) {
+                throw new \components\exceptions\AppException("Invalid Student!");
+            }
+            $status = ($studentModel->marksheet_received == student::MARSHEET_RECEIVED_YES) ? 0 : 1;
+            $studentModel->marksheet_received = $status;
+            $studentModel->save(true, ['marksheet_received']);
+            
+            return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
+        } catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    
     public function actionAddComment()
     {
         $model = new CommentModelForm;

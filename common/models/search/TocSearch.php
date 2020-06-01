@@ -51,7 +51,8 @@ class TocSearch extends Model
                     'student_previous_subject.*',
                     'media.cdn_path cdn_path',
                     'student.reference_no reference_no',
-                    'student.enrollment_no enrollment_no'
+                    'student.enrollment_no enrollment_no',
+                    'student.marksheet_received marksheet_received'
                 ])->where('student_previous_subject.is_transfer_of_credit =:isToc', [':isToc' => StudentPreviousSubject::IS_TOC_YES]);
         $query->innerJoin('student', 'student.id = student_previous_subject.student_id');
         $query->innerJoin('student_document', 'student_document.student_id = student.id');

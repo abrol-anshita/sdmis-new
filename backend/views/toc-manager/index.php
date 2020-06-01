@@ -93,7 +93,7 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort']
                                             ],
-                                            [ 
+                                            [
                                                 'attribute' => 'enrollment_no',
                                                 'label' => 'Enrollment No',
                                                 'filter' => false,
@@ -115,7 +115,7 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                                         'class' => 'prev-board form-control',
                                                                         'studentId' => $model->student_id,
                                                                         'disabled' => true,
-                                                                        'id' => $model->student_id.$model->subject_code.'_board'
+                                                                        'id' => $model->student_id . $model->subject_code . '_board'
                                                             ]);
                                                         }
                                                         else {
@@ -127,7 +127,7 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                                     'class' => 'prev-board form-control',
                                                                     'studentId' => $model->student_id,
                                                                     'disabled' => true,
-                                                                    'id' => $model->student_id.$model->subject_code.'_board'
+                                                                    'id' => $model->student_id . $model->subject_code . '_board'
                                                         ]);
                                                     }
                                                 }
@@ -145,7 +145,7 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                                         'class' => 'prev-year form-control',
                                                                         'studentId' => $model->student_id,
                                                                         'disabled' => true,
-                                                                        'id' => $model->student_id.$model->subject_code.'_year'
+                                                                        'id' => $model->student_id . $model->subject_code . '_year'
                                                             ]);
                                                         }
                                                         else {
@@ -157,7 +157,7 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                                     'class' => 'prev-year form-control',
                                                                     'studentId' => $model->student_id,
                                                                     'disabled' => true,
-                                                                    'id' => $model->student_id.$model->subject_code.'_year'
+                                                                    'id' => $model->student_id . $model->subject_code . '_year'
                                                         ]);
                                                     }
                                                 }
@@ -176,7 +176,7 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                                         'studentId' => $model->student_id,
                                                                         'prevRoll' => $model->student->previous_roll_number,
                                                                         'disabled' => true,
-                                                                        'id' => $model->student_id.$model->subject_code.'_roll_no'
+                                                                        'id' => $model->student_id . $model->subject_code . '_roll_no'
                                                             ]);
                                                         }
                                                         else {
@@ -189,7 +189,7 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                                     'studentId' => $model->student_id,
                                                                     'prevRoll' => $model->student->previous_roll_number,
                                                                     'disabled' => true,
-                                                                    'id' => $model->student_id.$model->subject_code.'_roll_no'
+                                                                    'id' => $model->student_id . $model->subject_code . '_roll_no'
                                                         ]);
                                                     }
                                                 }
@@ -201,7 +201,7 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'format' => 'raw',
                                                 'value' => function ($model) {
-                                                    return !empty($model->subjectCode) ? '<span title="'.$model->subjectCode->name.'">'.$model->subject_code.'</span>' : '';
+                                                    return !empty($model->subjectCode) ? '<span title="' . $model->subjectCode->name . '">' . $model->subject_code . '</span>' : '';
                                                 }
                                             ],
                                             [
@@ -288,6 +288,21 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                 }
                                             ],
                                             [
+                                                'attribute' => 'marksheet_received',
+                                                'label' => 'Mrksht. Stat.',
+                                                'format' => 'raw',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    if ($model->marksheet_received) {
+                                                        return Html::a("<span class='badge badge-success'><span class='title'>Yes</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateMarksheetStatus', 'title' => 'Yes', 'data-url' => yii\helpers\Url::toRoute(['toc-manager/marksheet-status', 'studentId' => $model->student_id])]);
+                                                    }
+                                                    else {
+                                                        return Html::a("<span class='badge badge-danger'><span class='title'>No</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateMarksheetStatus', 'title' => 'No', 'data-url' => yii\helpers\Url::toRoute(['toc-manager/marksheet-status', 'studentId' => $model->student_id])]);
+                                                    }
+                                                },
+                                            ],
+                                            [
                                                 'attribute' => 'status',
                                                 'label' => 'TOC Status',
                                                 'filter' => false,
@@ -297,56 +312,82 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                     if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole()) {
                                                         if ($model->transfer_of_credit_status == StudentSubject::TOC_STATUS_APPLIED) {
                                                             return Html::dropDownList('status', $model->transfer_of_credit_status, $statusList, [
-                                                                'class' => 'toc-status form-control',
-                                                                'disabled' => true,
-                                                                'studentId' => $model->student_id, 
-                                                                'subjectCode' => $model->subject_code, 
-                                                                'id' => $model->student_id . $model->subject_code . 'status'
+                                                                        'class' => 'toc-status form-control',
+                                                                        'disabled' => true,
+                                                                        'studentId' => $model->student_id,
+                                                                        'subjectCode' => $model->subject_code,
+                                                                        'id' => $model->student_id . $model->subject_code . 'status'
                                                             ]);
                                                         }
                                                         else {
-                                                            return !empty($statusList[$model->transfer_of_credit_status]) ? 
-                                                                    $statusList[$model->transfer_of_credit_status] : 
+                                                            return !empty($statusList[$model->transfer_of_credit_status]) ?
+                                                                    $statusList[$model->transfer_of_credit_status] :
                                                                     '';
                                                         }
                                                     }
                                                     else {
                                                         return Html::dropDownList('status', $model->transfer_of_credit_status, $statusList, [
-                                                            'class' => 'toc-status form-control',
-                                                            'disabled' => true,
-                                                            'studentId' => $model->student_id, 
-                                                            'subjectCode' => $model->subject_code, 
-                                                            'id' => $model->student_id . $model->subject_code . 'status'
+                                                                    'class' => 'toc-status form-control',
+                                                                    'disabled' => true,
+                                                                    'studentId' => $model->student_id,
+                                                                    'subjectCode' => $model->subject_code,
+                                                                    'id' => $model->student_id . $model->subject_code . 'status'
                                                         ]);
                                                     }
                                                 }
                                             ],
+//                                            [
+//                                                'header' => 'Action',
+//                                                'class' => 'yii\grid\ActionColumn',
+//                                                'template' => '<div class="dropdown scrolling__element--dropdown">'
+//                                                . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
+//                                                . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
+//                                                . '{editRow}{saveRow}{upload}{view}{comment}'
+//                                                . '</ul>'
+//                                                . '</div>',
+//                                                'buttons' => [
+//                                                    'editRow' => function ($url, $model, $key) {
+//                                                        return '<li><a href="javascript:void(0);" class="edit-row" title="Edit Row" id="' . $model->student_id . $model->subject_code . '_edit" subjectCode="' . $model->subject_code . '" studentId="' . $model->student_id . '"><i class="icon fa fa-pencil"></i> Edit Row</a></li>';
+//                                                    },
+//                                                    'saveRow' => function ($url, $model, $key) {
+//                                                        return '<li><a href="javascript:void(0);" class="save-row hide" title="Save Row" id="' . $model->student_id . $model->subject_code . '_save" subjectCode="' . $model->subject_code . '" studentId="' . $model->student_id . '"><i class="icon fa fa-save"></i> Save Row</a></li>';
+//                                                    },
+//                                                    'upload' => function ($url, $model, $key) {
+//                                                        if ($model->student->marksheet_received == Student::MARSHEET_RECEIVED_NO) {
+//                                                            return '<li><a href="javascript:void(0);" class="upload" title="Marksheet Status" studentId="' . $model->student_id . '"><i class="icon fa fa-upload"></i> Marksheet Status</a></li>';
+//                                                        }
+//                                                    },
+//                                                    'view' => function ($url, $model, $key) {
+//                                                        return '<li><a href="' . $model->cdn_path . '" class="view" title="View Marksheet" data-fancybox><i class="icon fa fa-eye"></i> View Marksheet</a></li>';
+//                                                    },
+//                                                    'comment' => function ($url, $model, $key) {
+//                                                        return '<li><a href="javascript:void(0);" class="add-comment" title="Add Comment" studentId="' . $model->student_id . '"><i class="icon fa fa-list"></i> Add Comment</a></li>';
+//                                                    },
+//                                                ],
+//                                                'headerOptions' => [
+//                                                    'width' => '15%',
+//                                                    'class' => 'scrolling__element head'
+//                                                ],
+//                                                'contentOptions' => [
+//                                                    'class' => 'scrolling__element no-padding'
+//                                                ]
+//                                            ],
                                             [
                                                 'header' => 'Action',
                                                 'class' => 'yii\grid\ActionColumn',
-                                                'template' => '<div class="dropdown scrolling__element--dropdown">'
-                                                . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
-                                                . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
-                                                . '{editRow}{saveRow}{upload}{view}{comment}'
-                                                . '</ul>'
-                                                . '</div>',
+                                                'template' => '{editRow}{saveRow}{upload}{view}{comment}',
                                                 'buttons' => [
                                                     'editRow' => function ($url, $model, $key) {
-                                                        return '<li><a href="javascript:void(0);" class="edit-row" title="Edit Row" id="' . $model->student_id.$model->subject_code . '_edit" subjectCode="' . $model->subject_code . '" studentId="' . $model->student_id . '"><i class="icon fa fa-pencil"></i> Edit Row</a></li>';
+                                                        return '<a href="javascript:void(0);" class="edit-row update" title="Edit Row" id="' . $model->student_id . $model->subject_code . '_edit" subjectCode="' . $model->subject_code . '" studentId="' . $model->student_id . '"><i class="icon fa fa-pencil"></i></a>';
                                                     },
                                                     'saveRow' => function ($url, $model, $key) {
-                                                        return '<li><a href="javascript:void(0);" class="save-row hide" title="Save Row" id="' . $model->student_id.$model->subject_code . '_save" subjectCode="' . $model->subject_code . '" studentId="' . $model->student_id . '"><i class="icon fa fa-save"></i> Save Row</a></li>';
-                                                    },
-                                                    'upload' => function ($url, $model, $key) {
-                                                        if ($model->student->marksheet_received == Student::MARSHEET_RECEIVED_NO) {
-                                                            return '<li><a href="javascript:void(0);" class="upload" title="Marksheet Status" studentId="' . $model->student_id . '"><i class="icon fa fa-upload"></i> Marksheet Status</a></li>';
-                                                        }
+                                                        return '<a href="javascript:void(0);" class="save-row update hide" title="Save Row" id="' . $model->student_id . $model->subject_code . '_save" subjectCode="' . $model->subject_code . '" studentId="' . $model->student_id . '"><i class="icon fa fa-save"></i></a>';
                                                     },
                                                     'view' => function ($url, $model, $key) {
-                                                        return '<li><a href="' . $model->cdn_path . '" class="view" title="View Marksheet" data-fancybox><i class="icon fa fa-eye"></i> View Marksheet</a></li>';
+                                                        return '<a href="' . $model->cdn_path . '" class="view" title="View Marksheet" data-fancybox><i class="icon fa fa-eye"></i></a>';
                                                     },
                                                     'comment' => function ($url, $model, $key) {
-                                                        return '<li><a href="javascript:void(0);" class="add-comment" title="Add Comment" studentId="' . $model->student_id . '"><i class="icon fa fa-list"></i> Add Comment</a></li>';
+                                                        return '<a href="javascript:void(0);" class="add-comment delete" title="Add Comment" studentId="' . $model->student_id . '"><i class="icon fa fa-list"></i></a>';
                                                     },
                                                 ],
                                                 'headerOptions' => [
@@ -354,7 +395,7 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                     'class' => 'scrolling__element head'
                                                 ],
                                                 'contentOptions' => [
-                                                    'class' => 'scrolling__element no-padding'
+                                                    'class' => 'scrolling__element'
                                                 ]
                                             ],
                                         ],
@@ -380,13 +421,13 @@ $this->render('partials/_comment-modal.php', [
 ]);
 ?>
 <?php
-    $form = ActiveForm::begin([
-        'id' => 'exportForm',
-        'action' => ['/toc-manager/export-list'],
-        'options' => [
-            'autocomplete' => 'off'
-        ],
-    ]);
+$form = ActiveForm::begin([
+            'id' => 'exportForm',
+            'action' => ['/toc-manager/export-list'],
+            'options' => [
+                'autocomplete' => 'off'
+            ],
+        ]);
 ?>
-<?= Html::hiddenInput('studentIds', '', ['id' => 'selectedStudents'])?>
+<?= Html::hiddenInput('studentIds', '', ['id' => 'selectedStudents']) ?>
 <?php ActiveForm::end(); ?>
