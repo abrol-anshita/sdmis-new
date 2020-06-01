@@ -1432,9 +1432,9 @@ class AdminSidebarWidget extends Widget
                 ]
             ],
         ];
-        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-        if(!empty($userConnectionModel) && !empty($userConnectionModel['regional_code']) && 
-                in_array($userConnectionModel['regional_code'], [Regional::REGION_CODE_RANCHI, Regional::REGION_CODE_GANDHINAGAR])){
+//        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+//        if(!empty($userConnectionModel) && !empty($userConnectionModel['regional_code']) && 
+//                in_array($userConnectionModel['regional_code'], [Regional::REGION_CODE_RANCHI, Regional::REGION_CODE_GANDHINAGAR])){
                 $this->menu['award-entry'] = [
                         'icon' => 'fa fa-trophy',
                         'url' => 'javascript:void()',
@@ -1447,7 +1447,7 @@ class AdminSidebarWidget extends Widget
                             ],
                         ]
                 ];
-        }
+//        }
         return $this->menu;
     }
     
@@ -1609,9 +1609,9 @@ class AdminSidebarWidget extends Widget
 //            ],
         ];
         
-        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-        if(!empty($userConnectionModel) && !empty($userConnectionModel['regional_code']) && 
-                in_array($userConnectionModel['regional_code'], [Regional::REGION_CODE_RANCHI, Regional::REGION_CODE_GANDHINAGAR])){
+//        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+//        if(!empty($userConnectionModel) && !empty($userConnectionModel['regional_code']) && 
+//                in_array($userConnectionModel['regional_code'], [Regional::REGION_CODE_RANCHI, Regional::REGION_CODE_GANDHINAGAR])){
                 $this->menu['award-entry'] = [
                         'icon' => 'fa fa-trophy',
                         'url' => 'javascript:void()',
@@ -1624,7 +1624,7 @@ class AdminSidebarWidget extends Widget
                             ],
                         ]
                 ];
-        }
+//        }
         return $this->menu;
     }
     

@@ -29,9 +29,9 @@ class AwardEntryController extends AdminController
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
             $this->regionalCode = $userConnectionModel['regional_code'];
-            if(!in_array($this->regionalCode, [Regional::REGION_CODE_RANCHI, Regional::REGION_CODE_GANDHINAGAR])){
-                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-            }
+//            if(!in_array($this->regionalCode, [Regional::REGION_CODE_RANCHI, Regional::REGION_CODE_GANDHINAGAR])){
+//                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+//            }
         }
 
         return parent::beforeAction($action);
@@ -40,9 +40,10 @@ class AwardEntryController extends AdminController
     public function actionIndex()
     {
         $searchModel = new OndemandAwardSearch;
-        if (!empty($this->regionalCode) && $this->regionalCode == Regional::REGION_CODE_GANDHINAGAR) {
-            $searchModel->regional_code = Regional::REGION_CODE_RANCHI;
-        }
+//        if (!empty($this->regionalCode) && $this->regionalCode == Regional::REGION_CODE_GANDHINAGAR) {
+//            $searchModel->regional_code = Regional::REGION_CODE_RANCHI;
+            $searchModel->regional_code = $this->regionalCode;
+//        }
         $queryParams = \Yii::$app->request->queryParams;
         if(!empty($queryParams) && !empty($queryParams['OndemandAwardSearch'])){
             $queryArray = $queryParams['OndemandAwardSearch'];
