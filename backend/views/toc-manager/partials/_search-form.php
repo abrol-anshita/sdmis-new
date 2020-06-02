@@ -102,7 +102,7 @@ $form = ActiveForm::begin([
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
-                            Eservice::getEserviceDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select E-service']
+                            Eservice::getEserviceDropdown(['id' => Eservice::ADD_TOC]), ['class' => 'chzn-select', 'prompt' => 'Select E-service']
                     )->label(FALSE);
             ?>
         </li>
