@@ -70,24 +70,25 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
 <!--                            <div class="quick__links-items item--main">
                                 <a href="https://www.mygov.in/task/pariksha-pe-charcha-2020" target="_blank">Pariksha Pe Charcha 2.0</a>
                             </div>-->
-<!--                            <div class="quick__links-items item--main">
-                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheetIndia.pdf" target="_blank">Datesheet April 2020(India)</a>
+                            <div class="quick__links-items item--main">
+                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet-2020_JULY-AUGUST.pdf" target="_blank">Datesheet April 2020(India)</a>
                             </div>
+<!--
                             <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheetOverseas.pdf" target="_blank">Datesheet April 2020(Overseas)</a>
                             </div>-->
                             <div class="quick__links-items item--main">
                                 <a href="<?= Url::toRoute(['/search']) ?>" target="_blank">Public Exam Hall Ticket (Theory & Practical) <?= \Yii::$app->params['public.exam.label'] ?></a>
                             </div>
-                            <div class="quick__links-items item--main">
+<!--                            <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/Uninterrupted_teaching_learning_for_learners_CM.JPG" target="_blank">Uninterrupted Teaching</a>
-                            </div>
+                            </div>-->
 <!--                            <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/Notification_Exam-2.jpg" target="_blank">Exam Notice 1</a>
                             </div>-->
-                            <div class="quick__links-items item--main">
+<!--                            <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/ExamNotification13of2020.JPG" target="_blank">Exam Notice 2</a>
-                            </div>
+                            </div>-->
                             <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/notifica.pdf" target="_blank">Exam Fee Notice</a>
                             </div>
