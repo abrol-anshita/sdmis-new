@@ -214,8 +214,8 @@ $this->title = 'Dashboard';
 //                                                    ]); 
                                                     ?>
                                                     <?php //if($examFeeStatusPaid): ?>
-                                                        <li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheetIndia.pdf" target="_blank"><strong>Date Sheet (India)<span class="new--highlighterV2">New</span></strong></a></li>
-                                                        <li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheetOverseas.pdf" target="_blank"><strong>Date Sheet (Overseas)<span class="new--highlighterV2">New</span></strong></a></li>
+                                                        <li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet-2020_JULY-AUGUST.pdf" target="_blank"><strong>Date Sheet (India)<span class="new--highlighterV2">New</span></strong></a></li>
+                                                        <!--<li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheetOverseas.pdf" target="_blank"><strong>Date Sheet (Overseas)<span class="new--highlighterV2">New</span></strong></a></li>-->
                                                     <?php //endif;?>
                                                     <?php if(StudentExamSubject::hasPaymentAccess($studentModel->id) 
                                                             && StudentExamSubject::checkExamSubjects($studentModel->id)):  ?>

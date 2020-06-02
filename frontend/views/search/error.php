@@ -15,7 +15,7 @@ $this->title = 'Examination Notice';
     </figure>
     <div class="error__theme__content">
         <h2></h2>
-        <p><?= nl2br(Html::encode('Wait for the revised date sheet for Public Exam '. Yii::$app->params['public.exam.label'])) ?></p>
+        <p><?= nl2br(Html::encode('Revised Hall Ticket will be released soon ')) ?></p>
         
     </div>
     <div class="error__theme__action">
