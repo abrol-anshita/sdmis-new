@@ -146,7 +146,7 @@ class SearchController extends AppController
                 }
             }
         }
-        return $this->render('_hall-ticket-search', [
+        return $this->render('error.php', [
                     'model' => $model
         ]);
     }
