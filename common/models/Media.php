@@ -206,7 +206,7 @@ class Media extends BaseMedia
             $imgAbsoluteLocalPath = $uploadDir . "/" . $mediaModel['filename'];
 
             //Download File Locally
-            \components\Helper::DownloadRemoteFile($mediaModel['cdn_path'], $imgAbsoluteLocalPath);
+            \components\Helper::DownloadRemoteFile(Yii::$app->amazons3->getPrivateMediaUrl($mediaModel['cdn_path']), $imgAbsoluteLocalPath);
         }
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());

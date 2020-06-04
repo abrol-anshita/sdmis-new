@@ -142,8 +142,8 @@ $form = ActiveForm::begin([
             ?>
             <div class="form-group">
                 <label class="control-label">Other Media</label>
-                <figure data-fancybox="gallery" href="<?= $cdn ?>">
-                    <img height="100" width="200" src="<?= $cdn ?>" alt="image">
+                <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($cdn) ?>">
+                    <img height="100" width="200" src="<?= Yii::$app->amazons3->getPrivateMediaUrl($cdn) ?>" alt="image">
                 </figure>
             </div>
         <?php endif; ?>

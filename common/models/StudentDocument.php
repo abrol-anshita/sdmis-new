@@ -256,7 +256,7 @@ class StudentDocument extends BaseStudentDocument
         $studentDocumentModel = self::findByStudentId($studentId, $options);
         
         if(!empty($studentDocumentModel)){
-            return $studentDocumentModel->media->cdn_path;
+            return Yii::$app->amazons3->getPrivateMediaUrl($studentDocumentModel->media->cdn_path);
         }
         
         if($options['type'] == self::PHOTO) {

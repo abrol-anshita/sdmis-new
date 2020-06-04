@@ -164,7 +164,7 @@ class ResultBasket extends BaseResultBasket
         $imgAbsoluteLocalPath = $uploadDir . "/" . $media['filename'];
 
         //Download File Locally
-        \components\Helper::DownloadRemoteFile($media['cdn_path'], $imgAbsoluteLocalPath);
+        \components\Helper::DownloadRemoteFile(Yii::$app->amazons3->getPrivateMediaUrl($media['cdn_path']), $imgAbsoluteLocalPath);
 
         $table = new \common\components\xbase\Table($imgAbsoluteLocalPath);
 
