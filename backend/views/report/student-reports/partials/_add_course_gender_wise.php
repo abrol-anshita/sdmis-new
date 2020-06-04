@@ -191,9 +191,9 @@
                             <td>
                                     <table class="searchtable table table-bordered table-striped">
                                         <tr>
-                                        <td width="33.33%"><?=$totalReport['sec_male'] + $totalReport['sen_male'];?></td>
-                                        <td width="33.33%"><?=$totalReport['sec_female'] + $totalReport['sen_female'];?></td>
-                                        <td width="33.33%"><?=$totalReport['sec_male'] + $totalReport['sec_female'] + $totalReport['sen_male'] + $totalReport['sen_female'];?></td>
+                                        <td width="33.33%"><?=$reports['sec_male'] + $reports['sen_male'];?></td>
+                                        <td width="33.33%"><?=$reports['sec_female'] + $reports['sen_female'];?></td>
+                                        <td width="33.33%"><?=$reports['sec_male'] + $reports['sec_female'] + $reports['sen_male'] + $reports['sen_female'];?></td>
                                         </tr>
                                     </table>
 
@@ -201,9 +201,9 @@
                                                             <td class="js-showColoumns" style="display:none">
                                 <table class="searchtable table table-bordered table-striped">
                                     <tr>
-                                        <td width="33.33%"><?=$totalReport['sec_male'];?></td>
-                                        <td width="33.33%"><?=$totalReport['sec_female'];?></td>
-                                        <td width="33.33%"><?=$totalReport['sec_male'] + $totalReport['sec_female'];?></td>
+                                        <td width="33.33%"><?=$reports['sec_male'];?></td>
+                                        <td width="33.33%"><?=$reports['sec_female'];?></td>
+                                        <td width="33.33%"><?=$reports['sec_male'] + $reports['sec_female'];?></td>
                                         
                                     </tr>
                                 </table>
@@ -211,9 +211,9 @@
                                                             <td class="js-showColoumns" style="display:none">
                                     <table class="searchtable table table-bordered table-striped">
                                         <tr>
-                                            <td width="33.33%"><?=$totalReport['sen_male'];?></td>
-                                        <td width="33.33%"><?=$totalReport['sen_female'];?></td>
-                                        <td width="33.33%"><?=$totalReport['sen_male'] + $totalReport['sen_female'];?></td>
+                                            <td width="33.33%"><?=$reports['sen_male'];?></td>
+                                        <td width="33.33%"><?=$reports['sen_female'];?></td>
+                                        <td width="33.33%"><?=$reports['sen_male'] + $reports['sen_female'];?></td>
                                         </tr>
                                     </table>
 
@@ -223,14 +223,14 @@
                     
                     <!--for class Row-->
                     <?php
-                        if(!empty($reports)){
+                        if(!empty($reports['academicYear'])){
                             $dataNum = 1;
                             $dataRc = 1;
                             $dataSec = 1;
                             $dataStr = 1;
                             $datablk = 1;
                             
-                            foreach ($reports as $academic => $acReport) {
+                            foreach ($reports['academicYear'] as $academic => $acReport) {
                     ?>
                             <tr class="leveltwo"  style="display:none;">
                                         <td><a class="js-classWiseClick" data-num="<?=$dataNum;?>" href="javascript:;"><?=$academic;?> <i class="fa fa-chevron-right" aria-hidden="true"></i></a></td>
@@ -238,35 +238,35 @@
                                         <td>
                                                 <table class="searchtable table table-bordered table-striped">
                                                     <tr>
-                                                    <td width="33.33%"><?=$academicYearReport[$academic]['sec_male'] + $academicYearReport[$academic]['sen_male'];?></td>
-                                                    <td width="33.33%"><?=$academicYearReport[$academic]['sec_female'] + $academicYearReport[$academic]['sen_female'];?></td>
-                                                    <td width="33.33%"><?=$academicYearReport[$academic]['sec_male'] + $academicYearReport[$academic]['sec_female'] +$academicYearReport[$academic]['sen_male'] + $academicYearReport[$academic]['sen_female'] ;?></td>
+                                                    <td width="33.33%"><?=$acReport['sec_male'] + $acReport['sen_male'];?></td>
+                                                    <td width="33.33%"><?=$acReport['sec_female'] + $acReport['sen_female'];?></td>
+                                                    <td width="33.33%"><?=$acReport['sec_male'] + $acReport['sec_female'] +$acReport['sen_male'] + $acReport['sen_female'] ;?></td>
                                                     </tr>
                                                 </table>
                                             </td>
                                                                             <td class="js-showColoumns" style="display:none">
                                             <table class="searchtable table table-bordered table-striped">
                                                 <tr>
-                                                    <td width="33.33%"><?=$academicYearReport[$academic]['sec_male'];?></td>
-                                                    <td width="33.33%"><?=$academicYearReport[$academic]['sec_female'];?></td>
-                                                    <td width="33.33%"><?=$academicYearReport[$academic]['sec_male'] + $academicYearReport[$academic]['sec_female'];?></td>
+                                                    <td width="33.33%"><?=$acReport['sec_male'];?></td>
+                                                    <td width="33.33%"><?=$acReport['sec_female'];?></td>
+                                                    <td width="33.33%"><?=$acReport['sec_male'] + $acReport['sec_female'];?></td>
                                                 </tr>
                                             </table>
                                         </td>
                                                                             <td class="js-showColoumns" style="display:none">
                                                 <table class="searchtable table table-bordered table-striped">
                                                     <tr>
-                                                    <td width="33.33%"><?=$academicYearReport[$academic]['sen_male'];?></td>
-                                                    <td width="33.33%"><?=$academicYearReport[$academic]['sen_female'];?></td>
-                                                    <td width="33.33%"><?=$academicYearReport[$academic]['sen_male'] + $academicYearReport[$academic]['sen_female'];?></td>
+                                                    <td width="33.33%"><?=$acReport['sen_male'];?></td>
+                                                    <td width="33.33%"><?=$acReport['sen_female'];?></td>
+                                                    <td width="33.33%"><?=$acReport['sen_male'] + $acReport['sen_female'];?></td>
                                                 </tr>
                                                 </table>
                                             </td>                                    
                                             <td  class="text-c"><a class="js-showAllColoumns" href="javascript:;"><i class="fa fa-plus" aria-hidden="true"></i></a></td>
                             </tr>                                
                     <?php
-                            if(!empty($acReport)){
-                                foreach ($acReport as $addName => $addReports) {
+                            if(!empty($acReport['addRecord'])){
+                                foreach ($acReport['addRecord'] as $addName => $addReports) {
                     ?>
                                             <tr class="levelthree js-sectionWise<?=$dataNum;?>" data-sec="<?=$dataSec;?>" style="display:none">
                                         <td><a class="js-showEnrollWise" data-sec="<?=$dataSec;?>" href="javascript:;"><?=$addName;?>
@@ -275,9 +275,9 @@
                                         <td>
                                                 <table class="searchtable table table-bordered table-striped">
                                                     <tr>
-                                                        <td width="33.33%"><?=$addSelect[$academic][$addName]['sec_male'] + $addSelect[$academic][$addName]['sen_male']; ?></td>
-                                                        <td width="33.33%"><?=$addSelect[$academic][$addName]['sec_female'] + $addSelect[$academic][$addName]['sen_female']; ?></td>
-                                                        <td width="33.33%"><?=$addSelect[$academic][$addName]['sec_male'] + $addSelect[$academic][$addName]['sen_male'] + $addSelect[$academic][$addName]['sec_female'] + $addSelect[$academic][$addName]['sen_female']; ?></td>
+                                                        <td width="33.33%"><?=$addReports['sec_male'] + $addReports['sen_male']; ?></td>
+                                                        <td width="33.33%"><?=$addReports['sec_female'] + $addReports['sen_female']; ?></td>
+                                                        <td width="33.33%"><?=$addReports['sec_male'] + $addReports['sen_male'] + $addReports['sec_female'] + $addReports['sen_female']; ?></td>
                                                     </tr>
                                                 </table>
                                             </td>        
@@ -285,18 +285,18 @@
                                                 <td class="js-showColoumns" style="display:none">
                                             <table class="searchtable table table-bordered table-striped">
                                                 <tr>
-                                                    <td width="33.33%"><?=$addSelect[$academic][$addName]['sec_male']; ?></td>
-                                                    <td width="33.33%"><?=$addSelect[$academic][$addName]['sec_female']; ?></td>
-                                                    <td width="33.33%"><?=$addSelect[$academic][$addName]['sec_male']+ $addSelect[$academic][$addName]['sec_female']; ?></td>
+                                                    <td width="33.33%"><?=$addReports['sec_male']; ?></td>
+                                                    <td width="33.33%"><?=$addReports['sec_female']; ?></td>
+                                                    <td width="33.33%"><?=$addReports['sec_male']+ $addReports['sec_female']; ?></td>
                                                 </tr>
                                             </table>
                                         </td>
                                                                                     <td class="js-showColoumns" style="display:none">
                                                 <table class="searchtable table table-bordered table-striped">
                                                     <tr>
-                                                        <td width="33.33%"><?=$addSelect[$academic][$addName]['sen_male']; ?></td>
-                                                        <td width="33.33%"><?=$addSelect[$academic][$addName]['sen_female']; ?></td>
-                                                        <td width="33.33%"><?=$addSelect[$academic][$addName]['sen_male']+ $addSelect[$academic][$addName]['sen_female']; ?></td>
+                                                        <td width="33.33%"><?=$addReports['sen_male']; ?></td>
+                                                        <td width="33.33%"><?=$addReports['sen_female']; ?></td>
+                                                        <td width="33.33%"><?=$addReports['sen_male']+ $addReports['sen_female']; ?></td>
                                                     </tr>
                                                 </table>
                                             </td>
@@ -305,8 +305,8 @@
                                             <td  class="text-c"><a class="js-showAllColoumns" href="javascript:;"><i class="fa fa-plus" aria-hidden="true"></i></a></td>
                                     </tr>
                     <?php
-                            if(!empty($addReports)){
-                                foreach ($addReports as $regional => $rcReport) {
+                            if(!empty($addReports['regional'])){
+                                foreach ($addReports['regional'] as $regional => $rcReport) {
                    ?>
                                             <tr class="levelfour js-regionalWise<?=$dataSec;?> js-acYearHide<?=$dataNum?>" data-rc="<?=$dataRc;?>" style="display:none">
                                         <td><a class="js-showStreamWise" data-rc="<?=$dataRc;?>" href="javascript:;"><?=$regional;?>
@@ -315,35 +315,35 @@
                                         <td>
                                                 <table class="searchtable table table-bordered table-striped">
                                                     <tr>
-                                                        <td width="33.33%"><?=$regionalReport[$academic][$addName][$regional]['sec_male'] + $regionalReport[$academic][$addName][$regional]['sen_male']; ?></td>
-                                                        <td width="33.33%"><?=$regionalReport[$academic][$addName][$regional]['sec_female'] + $regionalReport[$academic][$addName][$regional]['sen_female']; ?></td>
-                                                        <td width="33.33%"><?=$regionalReport[$academic][$addName][$regional]['sec_male'] + $regionalReport[$academic][$addName][$regional]['sec_female'] + $regionalReport[$academic][$addName][$regional]['sen_male'] + $regionalReport[$academic][$addName][$regional]['sen_female']; ?></td>
+                                                        <td width="33.33%"><?=$rcReport['sec_male'] + $rcReport['sen_male']; ?></td>
+                                                        <td width="33.33%"><?=$rcReport['sec_female'] + $rcReport['sen_female']; ?></td>
+                                                        <td width="33.33%"><?=$rcReport['sec_male'] + $rcReport['sec_female'] + $rcReport['sen_male'] + $rcReport['sen_female']; ?></td>
                                                     </tr>
                                                 </table>
                                             </td>
                                                 <td class="js-showColoumns" style="display:none">
                                             <table class="searchtable table table-bordered table-striped">
                                                 <tr>
-                                                    <td width="33.33%"><?=$regionalReport[$academic][$addName][$regional]['sec_male']; ?></td>
-                                                    <td width="33.33%"><?=$regionalReport[$academic][$addName][$regional]['sec_female']; ?></td>
-                                                    <td width="33.33%"><?=$regionalReport[$academic][$addName][$regional]['sec_male'] + $regionalReport[$academic][$addName][$regional]['sec_female']; ?></td>
+                                                    <td width="33.33%"><?=$rcReport['sec_male']; ?></td>
+                                                    <td width="33.33%"><?=$rcReport['sec_female']; ?></td>
+                                                    <td width="33.33%"><?=$rcReport['sec_male'] + $rcReport['sec_female']; ?></td>
                                                 </tr>
                                             </table>
                                         </td>
                                                                                     <td class="js-showColoumns" style="display:none">
                                                 <table class="searchtable table table-bordered table-striped">
                                                     <tr>
-                                                    <td width="33.33%"><?=$regionalReport[$academic][$addName][$regional]['sen_male']; ?></td>
-                                                    <td width="33.33%"><?=$regionalReport[$academic][$addName][$regional]['sen_female']; ?></td>
-                                                    <td width="33.33%"><?=$regionalReport[$academic][$addName][$regional]['sen_male'] + $regionalReport[$academic][$addName][$regional]['sen_female']; ?></td>
+                                                    <td width="33.33%"><?=$rcReport['sen_male']; ?></td>
+                                                    <td width="33.33%"><?=$rcReport['sen_female']; ?></td>
+                                                    <td width="33.33%"><?=$rcReport['sen_male'] + $rcReport['sen_female']; ?></td>
                                                     </tr>
                                                 </table>
                                             </td>                                            
                                             <td  class="text-c"><a class="js-showAllColoumns" href="javascript:;"><i class="fa fa-plus" aria-hidden="true"></i></a></td>
                                     </tr>
                     <?php
-                                        if(!empty($rcReport)){
-                                            foreach ($rcReport as $stream => $strReport){
+                                        if(!empty($rcReport['streamCode'])){
+                                            foreach ($rcReport['streamCode'] as $stream => $strReport){
                     ?>
                                     <tr class="levelfive js-studentWise<?=$dataRc;?>  js-acYearHide<?=$dataNum?> js-addSelectHide<?=$dataSec?>"  style="display:none">
                                                 <td><a class="js-showBlockWise" data-str="<?=$dataStr;?>" href="javascript:;"><?=$stream;?>
@@ -352,35 +352,35 @@
                                                 <td>
                                                         <table class="searchtable table table-bordered table-striped">
                                                             <tr>
-                                                                <td width="33.33%"><?=$streamReport[$academic][$addName][$regional][$stream]['sec_male'] + $streamReport[$academic][$addName][$regional][$stream]['sen_male'];?></td>
-                                                                <td width="33.33%"><?=$streamReport[$academic][$addName][$regional][$stream]['sec_female'] + $streamReport[$academic][$addName][$regional][$stream]['sen_female'];?></td>
-                                                                <td width="33.33%"><?=$streamReport[$academic][$addName][$regional][$stream]['sec_male'] + $streamReport[$academic][$addName][$regional][$stream]['sen_male'] + $streamReport[$academic][$addName][$regional][$stream]['sec_female'] + $streamReport[$academic][$addName][$regional][$stream]['sen_female'];?></td>
+                                                                <td width="33.33%"><?=$strReport['sec_male'] + $strReport['sen_male'];?></td>
+                                                                <td width="33.33%"><?=$strReport['sec_female'] + $strReport['sen_female'];?></td>
+                                                                <td width="33.33%"><?=$strReport['sec_male'] + $strReport['sen_male'] + $strReport['sec_female'] + $strReport['sen_female'];?></td>
                                                             </tr>
                                                         </table>
                                                     </td>
                                                 <td class="js-showColoumns" style="display:none">
                                                     <table class="searchtable table table-bordered table-striped">
                                                         <tr>
-                                                            <td width="33.33%"><?=$streamReport[$academic][$addName][$regional][$stream]['sec_male'];?></td>
-                                                            <td width="33.33%"><?=$streamReport[$academic][$addName][$regional][$stream]['sec_female'];?></td>
-                                                            <td width="33.33%"><?=$streamReport[$academic][$addName][$regional][$stream]['sec_male'] + $streamReport[$academic][$addName][$regional][$stream]['sec_female'];?></td>
+                                                            <td width="33.33%"><?=$strReport['sec_male'];?></td>
+                                                            <td width="33.33%"><?=$strReport['sec_female'];?></td>
+                                                            <td width="33.33%"><?=$strReport['sec_male'] + $strReport['sec_female'];?></td>
                                                         </tr>
                                                     </table>
                                                 </td>
                                                                                                     <td class="js-showColoumns" style="display:none">
                                                         <table class="searchtable table table-bordered table-striped">
                                                             <tr>
-                                                                <td width="33.33%"><?=$streamReport[$academic][$addName][$regional][$stream]['sen_male'];?></td>
-                                                                <td width="33.33%"><?=$streamReport[$academic][$addName][$regional][$stream]['sen_female'];?></td>
-                                                                <td width="33.33%"><?=$streamReport[$academic][$addName][$regional][$stream]['sen_male'] + $streamReport[$academic][$addName][$regional][$stream]['sen_female'];?></td>
+                                                                <td width="33.33%"><?=$strReport['sen_male'];?></td>
+                                                                <td width="33.33%"><?=$strReport['sen_female'];?></td>
+                                                                <td width="33.33%"><?=$strReport['sen_male'] + $strReport['sen_female'];?></td>
                                                             </tr>
                                                         </table>
                                                     </td>                                                    
                                                     <td  class="text-c"><a class="js-showAllColoumns" href="javascript:;"><i class="fa fa-plus" aria-hidden="true"></i></a></td>
                                             </tr>
                     <?php
-                                            if(!empty($strReport)){
-                                                foreach ($strReport as $block => $blkReport) {
+                                            if(!empty($strReport['blockCode'])){
+                                                foreach ($strReport['blockCode'] as $block => $blkReport) {
                     ?>
                                             <tr class="levelsix js-blockWise<?=$dataStr;?> js-acYearHide<?=$dataNum?> js-addSelectHide<?=$dataSec?> js-regionalHide<?=$dataRc?>" data-str="<?=$datablk;?>" style="display:none">
                                                 <td><a class=""  href="javascript:;"><?=$block;?>

@@ -28,8 +28,9 @@ $this->title = 'Student Reports';
                                 </div>
                                 <?=
                                     $this->render('partials/_student_search_form.php', [
-                                    'model' => $model,
-                                    'export' => '/report/student-reports/export-admission',
+                                            'model' => $model,
+                                            'export' => '/report/student-reports/export-admission',
+                                            'print' => '/report/student-reports/print-admission',
                                         ]);
                                 ?>
                             </div>
@@ -38,12 +39,6 @@ $this->title = 'Student Reports';
                                     if(!empty($renderFile)){
                                     echo   $this->render($renderFile, [
                                             'reports' => $reports,
-                                            'totalReport' => $totalReport,
-                                            'academicYearReport' => $academicYearReport,
-                                            'regionalReport' => $regionalReport, 
-                                            'streamReport' => $streamReport,
-                                            'blockReport' =>$blockReport,
-                                            'addSelect' => $addSelect,
                                         ]);
                                     }
                             ?>
