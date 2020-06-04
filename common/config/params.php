@@ -41,7 +41,7 @@ return [
     
     'paginationLimit' => 100,
     
-    'amazons3.key' => 'AKIAYRB2UWTK5UJ25VVN',
+    'amazons3.key' => 'AKIAYRB2UWTK5UJ25VVN', 
     'amazons3.secret' => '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',
     'amazons3.bucket' => 'sdmis',
     'amazons3.region' => 'ap-south-1',
