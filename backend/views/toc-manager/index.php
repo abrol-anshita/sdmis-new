@@ -384,7 +384,7 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                         return '<a href="javascript:void(0);" class="save-row update hide" title="Save Row" id="' . $model->student_id . $model->subject_code . '_save" subjectCode="' . $model->subject_code . '" studentId="' . $model->student_id . '"><i class="icon fa fa-save"></i></a>';
                                                     },
                                                     'view' => function ($url, $model, $key) {
-                                                        return '<a href="' . $model->cdn_path . '" class="view" title="View Marksheet" data-fancybox><i class="icon fa fa-eye"></i></a>';
+                                                        return '<a href="' . Yii::$app->amazons3->getPrivateMediaUrl($model->cdn_path) . '" class="view" title="View Marksheet" data-fancybox><i class="icon fa fa-eye"></i></a>';
                                                     },
                                                     'comment' => function ($url, $model, $key) {
                                                         return '<a href="javascript:void(0);" class="add-comment delete" title="Add Comment" studentId="' . $model->student_id . '"><i class="icon fa fa-list"></i></a>';

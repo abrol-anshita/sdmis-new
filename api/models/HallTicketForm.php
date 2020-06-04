@@ -120,7 +120,7 @@ class HallTicketForm extends Model
             ];
             $documentModel = \common\models\StudentDocument::findByStudentId($studentModel['id'], $params);
             if ($documentModel !== NULL) {
-                return $documentModel['cdn_path'];
+                return Yii::$app->amazons3->getPrivateMediaUrl($documentModel['cdn_path']);
             }
         }
 

@@ -102,7 +102,7 @@ class ApiController extends \backend\controllers\AdminController
         $response = ['success' => 0];
         $mediaIds = $newMediaModel->processRemoteFileAndCreateNewMedia($mediaModel['cdn_path'], $mediaOptions);
         if (isset($mediaIds['orig']) && !empty($mediaIds['orig'])) {
-            $response = ['success' => 1, 'image' => $mediaIds['cdnPath']];
+            $response = ['success' => 1, 'image' => Yii::$app->amazons3->getPrivateMediaUrl($mediaIds['cdnPath'])];
         }
 
         return \components\Helper::outputJsonResponse($response);

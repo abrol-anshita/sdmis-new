@@ -88,7 +88,7 @@ $form = ActiveForm::begin([
                                 <?php foreach ($documents as $uploadedDocument): ?>
                                     <tr>
                                         <td><?= \common\models\CenterRegistrationDocument::getDropdownTypeName($uploadedDocument['type']) ?></td>
-                                        <td><a href="<?= $uploadedDocument['cdnPath'] ?>" target="_blank"><img height="50" width="50" class="img-doc" src="<?= $uploadedDocument['cdnPath'] ?>"/></a></td>
+                                        <td><a href="<?= Yii::$app->amazons3->getPrivateMediaUrl($uploadedDocument['cdnPath']) ?>" target="_blank"><img height="50" width="50" class="img-doc" src="<?= Yii::$app->amazons3->getPrivateMediaUrl($uploadedDocument['cdnPath']) ?>"/></a></td>
                                         <td><a href="javascript:;" class="deleteDocs" data-id="<?= $uploadedDocument['id'] ?>" style="color:red;" title="Remove Document"><i class="fa fa-close"></i></a></td>
                                     </tr> 
                                 <?php endforeach; ?>

@@ -57,55 +57,55 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                 </div>
                 <ul class="is__review-section__img-wrap">
                     <li class="danger">
-                        <figure  data-fancybox="gallery" href="<?= !empty($model->media->cdn_path) ? $model->media->cdn_path : '' ?>">
-                            <img src="<?= !empty($model->media->cdn_path) ? $model->media->cdn_path : ''?>" alt="image">
+                        <figure  data-fancybox="gallery" href="<?= !empty($model->media->cdn_path) ? Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path) : '' ?>">
+                            <img src="<?= !empty($model->media->cdn_path) ? Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path) : ''?>" alt="image">
                             <figcaption>Supporting Document</figcaption>
                         </figure>
                     </li>
                     <?php if(isset($model->previousMedia->cdn_path) && !empty($model->previousMedia->cdn_path)): ?>
                         <li class="danger">
-                            <figure  data-fancybox="gallery" href="<?= $model->previousMedia->cdn_path ?>">
-                                <img src="<?= $model->previousMedia->cdn_path ?>" alt="image">
+                            <figure  data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($model->previousMedia->cdn_path) ?>">
+                                <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($model->previousMedia->cdn_path) ?>" alt="image">
                                  <figcaption>Document</figcaption>
                             </figure>
                         </li>
                     <?php endif; ?>
                     <?php if(isset($metaData->photo) && !empty($metaData->photo)): ?>
                         <li class="danger">
-                            <figure  data-fancybox="gallery" href="<?= $writerPhoto['cdn_path'] ?>">
-                                <img src="<?= $writerPhoto['cdn_path'] ?>" alt="image">
+                            <figure  data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($writerPhoto['cdn_path']) ?>">
+                                <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($writerPhoto['cdn_path']) ?>" alt="image">
                                  <figcaption>Writer Photo</figcaption>
                             </figure>
                         </li>
                     <?php endif; ?>
                     <?php if(isset($metaData->aadhar) && !empty($metaData->aadhar)): ?>
                         <li class="danger">
-                            <figure  data-fancybox="gallery" href="<?= $writerAadhar['cdn_path'] ?>">
-                                <img src="<?= $writerAadhar['cdn_path'] ?>" alt="image">
+                            <figure  data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($writerAadhar['cdn_path']) ?>">
+                                <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($writerAadhar['cdn_path']) ?>" alt="image">
                                  <figcaption>Writer Aadhar</figcaption>
                             </figure>
                         </li>
                     <?php endif; ?>
                     <?php if(isset($metaData->address_proof) && !empty($metaData->address_proof)): ?>
                         <li class="danger">
-                            <figure  data-fancybox="gallery" href="<?= $addressProof['cdn_path'] ?>">
-                                <img src="<?= $addressProof['cdn_path'] ?>" alt="image">
+                            <figure  data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($addressProof['cdn_path']) ?>">
+                                <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($addressProof['cdn_path']) ?>" alt="image">
                                  <figcaption>Address Proof</figcaption>
                             </figure>
                         </li>
                     <?php endif; ?>
                     <?php if(isset($metaData->newspaper) && !empty($metaData->newspaper)): ?>
                         <li class="danger">
-                            <figure  data-fancybox="gallery" href="<?= $newspaperProof['cdn_path'] ?>">
-                                <img src="<?= $newspaperProof['cdn_path'] ?>" alt="image">
+                            <figure  data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($newspaperProof['cdn_path']) ?>">
+                                <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($newspaperProof['cdn_path']) ?>" alt="image">
                                  <figcaption>Newspaper Page</figcaption>
                             </figure>
                         </li>
                     <?php endif; ?>
                     <?php if(isset($metaData->photo_identity) && !empty($metaData->photo_identity)): ?>
                         <li class="danger">
-                            <figure  data-fancybox="gallery" href="<?= $photoIdentityProof['cdn_path'] ?>">
-                                <img src="<?= $photoIdentityProof['cdn_path'] ?>" alt="image">
+                            <figure  data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($photoIdentityProof['cdn_path']) ?>">
+                                <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($photoIdentityProof['cdn_path']) ?>" alt="image">
                                  <figcaption>Photo Identity Proof</figcaption>
                             </figure>
                         </li>
@@ -133,8 +133,8 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                 <ul class="is__review-section__img-wrap">
                      <li>
                         <a href="javascript:;">
-                            <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::PHOTO] ?>">
-                                <img src="<?= $studentDocuments[\common\models\StudentDocument::PHOTO] ?>" alt="image" />
+                            <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::PHOTO]) ?>">
+                                <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::PHOTO]) ?>" alt="image" />
                             </figure>
                         </a>
                     </li>

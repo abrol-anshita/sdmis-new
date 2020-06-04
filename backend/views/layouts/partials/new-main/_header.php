@@ -1,7 +1,7 @@
 <?php
 $profileMedia = Yii::$app->params['newStaticHttpPath'].'/images/icons/avatar.png';
 if(!empty(Yii::$app->user->identity->profile_media_id)) {
-  $profileMedia =   Yii::$app->user->identity->profileMedia->cdn_path;
+  $profileMedia =   Yii::$app->amazons3->getPrivateMediaUrl(Yii::$app->user->identity->profileMedia->cdn_path);
 }
 ?>
 

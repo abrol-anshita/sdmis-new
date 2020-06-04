@@ -41,8 +41,8 @@ $this->registerJs('CommonStudentController.createUpdate();');
                             }
                             ?>
                             <li class="danger">
-                                <figure  data-fancybox="gallery" href="<?= $doc['cdn_path'] ?>">
-                                    <img src="<?= $doc['cdn_path'] ?>" alt="image">
+                                <figure  data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($doc['cdn_path']) ?>">
+                                    <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($doc['cdn_path']) ?>" alt="image">
                                 </figure>
                                 <div class="content-section">
                                     <?php $date = !empty($doc['modified_date']) ? $doc['modified_date'] : $doc['created_on'] ?>

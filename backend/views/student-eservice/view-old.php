@@ -32,15 +32,15 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
             </div>
                 <ul class="is__review-section__img-wrap">
                     <li class="danger">
-                        <figure  data-fancybox="gallery" href="<?= $model->media->cdn_path ?>">
-                            <img src="<?= $model->media->cdn_path ?>" alt="image">
+                        <figure  data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path) ?>">
+                            <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path) ?>" alt="image">
                             <figcaption>Supporting Document</figcaption>
                         </figure>
                     </li>
                     <?php if(isset($model->previousMedia->cdn_path) && !empty($model->previousMedia->cdn_path)): ?>
                     <li class="danger">
-                        <figure  data-fancybox="gallery" href="<?= $model->previousMedia->cdn_path ?>">
-                            <img src="<?= $model->previousMedia->cdn_path ?>" alt="image">
+                        <figure  data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($model->previousMedia->cdn_path) ?>">
+                            <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($model->previousMedia->cdn_path) ?>" alt="image">
                              <figcaption>Document</figcaption>
                         </figure>
                     </li>

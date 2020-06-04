@@ -92,7 +92,7 @@ class UploadAwardForm extends Model
     {
         $uploadDir = Yii::getAlias('@backend') . "/web/uploads/temp";
         $imgAbsoluteLocalPath = $uploadDir . "/" . $mediaModel['filename'];
-        \components\Helper::DownloadRemoteFile($mediaModel['cdn_path'], $imgAbsoluteLocalPath);
+        \components\Helper::DownloadRemoteFile(Yii::$app->amazons3->getPrivateMediaUrl($mediaModel['cdn_path']), $imgAbsoluteLocalPath);
         $path = $imgAbsoluteLocalPath;
         
         $table = new \common\components\xbase\Table($path);

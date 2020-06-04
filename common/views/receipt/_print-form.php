@@ -110,7 +110,7 @@
                                                         <tr>
                                                             <td valign="middle" width="100%" style=" height:108px; border:solid 0.264583333mm #000000; text-align:center; font-size:9px;">
                                                                 <?php if (array_key_exists(\common\models\StudentDocument::PHOTO, $studentDocuments)): ?>
-                                                                    <img src="<?= $studentDocuments[\common\models\StudentDocument::PHOTO] ?>" width="450" height="450" class="possportimg">
+                                                                    <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::PHOTO]) ?>" width="450" height="450" class="possportimg">
                                                                 <?php endif; ?>
 
                                                             </td>
@@ -125,7 +125,7 @@
                                                                                 <tr>
                                                                                     <td height="30" style="border-bottom:solid 0.264583333mm #000000;">
                                                                                         <?php if (array_key_exists(\common\models\StudentDocument::SIGNATURE, $studentDocuments)): ?>
-                                                                                            <img src="<?= $studentDocuments[\common\models\StudentDocument::SIGNATURE] ?>" width="100" height="60" style="margin: 0 auto;display: block;">
+                                                                                            <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::SIGNATURE]) ?>" width="100" height="60" style="margin: 0 auto;display: block;">
                                                                                         <?php endif; ?>
                                                                                     </td>
                                                                                 </tr>
