@@ -41,11 +41,12 @@ return [
     
     'paginationLimit' => 100,
     
-    'amazons3.key' => 'AKIAIXM4YCPKQI23TCWA',//'AKIAJZL7HJBJ7AD24HYDDQ',
-    'amazons3.secret' => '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',//'qG8MUZt9g3qbjNM0w0DDF5Jbc1gTQXeuryCHIqD5a2',
-    'amazons3.bucket' => 'nios-vocational', //'redox-uat',
+    'amazons3.key' => 'AKIAYRB2UWTK5UJ25VVN',
+    'amazons3.secret' => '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',
+    'amazons3.bucket' => 'sdmis',
     'amazons3.region' => 'ap-south-1',
     'enabled.email.api' => 'awsSes', //sendGrid
+    'aws.url.validity.minutes' => 10,
 
     'amazons3.sqs.key' => 'AKIAI5FI6G2CGWMA2YVA ',
     'amazons3.sqs.secret' => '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',

@@ -48,6 +48,21 @@ class AmazonS3 extends Component
 
         parent::init();
     }
+    
+    public function getPrivateMediaUrl($mediaPath)
+    {
+        $parseUrl = parse_url($mediaPath, PHP_URL_PATH);
+        $key = ltrim($parseUrl, "/");
+
+        $url_creator = $this->s3Client->getCommand('GetObject', [
+            'Bucket' => $this->bucket,
+            'Key' => $key
+        ]);
+
+        $minutes  = Yii::$app->params['aws.url.validity.minutes'];
+        $request = $this->s3Client->createPresignedRequest($url_creator, "+$minutes minutes");
+        return (string) $request->getUri();
+    }
 
     public function uploadFile($bucketKeyPath, $absoluteSourceFilePath, $acl = 'public-read')
     {
@@ -58,7 +73,7 @@ class AmazonS3 extends Component
                 'Bucket' => $this->bucket,
                 'Key'    => $bucketKeyPath,
                 'Body'   => $fileContent,
-                'ACL'    => $acl,
+//                'ACL'    => $acl,
                 'CacheControl'  => 'max-age=172800',
                 'ContentType' => mime_content_type($absoluteSourceFilePath)
             ));
