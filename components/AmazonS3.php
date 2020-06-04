@@ -26,6 +26,11 @@ class AmazonS3 extends Component
         
     public function init()
     {
+        $this->key = Yii::$app->params['amazons3.key'];
+        $this->secret = Yii::$app->params['amazons3.secret'];
+        $this->region = Yii::$app->params['amazons3.region'];
+        $this->bucket = Yii::$app->params['amazons3.bucket'];
+        
         $bucketName = $this->bucket;
         if ($this->directory && !empty($this->dirName)) {
             $bucketName = $this->bucket . '/' . $this->dirName;
