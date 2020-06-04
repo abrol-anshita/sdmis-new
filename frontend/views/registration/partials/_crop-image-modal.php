@@ -9,7 +9,7 @@
             </div>
             <div class="modal-body">
                 <div class="img-container">
-                    <img id="cropImageBlock" height="200" src="<?= $media['cdn_path'] ?>" class="img-thumbnail">
+                    <img id="cropImageBlock" height="200" src="<?= Yii::$app->amazons3->getPrivateMediaUrl($media['cdn_path']) ?>" class="img-thumbnail">
                     <input type="hidden" class="cropMediaId" name="cropMediaId" value="<?= $media['id'] ?>"/>
                 </div>
             </div>

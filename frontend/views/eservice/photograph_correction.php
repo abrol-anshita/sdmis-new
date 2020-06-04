@@ -53,8 +53,8 @@ $form = ActiveForm::begin([
                                                 <ul class="is__review-section__img-wrap">
                                                      <li>
                                                         <a href="javascript:;">
-                                                            <figure data-fancybox="gallery" href="<?= $studentDocuments[\common\models\StudentDocument::PHOTO] ?>">
-                                                                <img src="<?= $studentDocuments[\common\models\StudentDocument::PHOTO] ?>" alt="image" />
+                                                            <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::PHOTO]) ?>">
+                                                                <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::PHOTO]) ?>" alt="image" />
                                                             </figure>
                                                         </a>
                                                     </li>
