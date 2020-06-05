@@ -241,15 +241,29 @@ class StudentReportsController extends \backend\controllers\AdminController
         $streamReport = '';
         $blockReport = '';
         $renderFile = '';
+        $addSelect = '';
         if(Yii::$app->request->post()){
             $postParams = Yii::$app->request->post();
             $reports = $model->getNewReport($postParams);
             if(!empty($reports)){
                 $totalReport = $model->getTotalReportData();
                 $academicYearReport = $model->getAcademicReportData();
-                $regionalReport = $model->getRegionalReportData();
-                $streamReport = $model->getStreamReportData();
-                $blockReport = $model->getblockReportData();
+                if($model->selection_type == StudentReports::WHOLE){
+                    $regionalReport = $model->getRegionalReportData();
+                    $streamReport = $model->getStreamReportData();
+                    $blockReport = $model->getblockReportData();
+                }
+                if($model->selection_type == StudentReports::STREAM_WISE){
+                    $regionalReport = $model->getStreamReportData();
+                    $streamReport = $model->getblockReportData();
+                    $blockReport = $model->getRegionalReportData();
+                }
+                if($model->selection_type != StudentReports::STREAM_WISE && $model->selection_type != StudentReports::WHOLE){
+                    $addSelect = $model->getSelectiontypeReportData();
+                    $regionalReport = $model->getRegionalReportData();
+                    $streamReport = $model->getStreamReportData();
+                }
+               
             }
 //            if($model->selection_type == StudentReports::WHOLE){
 //                $renderFile = 'partials/_whole_student_report.php';
@@ -279,17 +293,29 @@ class StudentReportsController extends \backend\controllers\AdminController
 //            if($model->selection_type == StudentReports::SUBJECT_WISE_SR_SECONDARY){
 //                $renderFile = 'partials/_subject_sen_secondary_report.php';
 //            }
-            if($model->selection_wise == StudentReports::COURSE){
-                $renderFile = 'partials/_course_wise.php';
-            }
-            if($model->selection_wise == StudentReports::GENDER){
-                $renderFile = 'partials/_gender_wise.php';
-            }
-            if($model->selection_wise == StudentReports::COURSE_GENDER){
-                $renderFile = 'partials/_course_gender_wise.php';
+            if($model->selection_type == StudentReports::WHOLE || $model->selection_type == StudentReports::STREAM_WISE){
+                if($model->selection_wise == StudentReports::COURSE){
+                    $renderFile = 'partials/_course_wise.php';
+                }
+                if($model->selection_wise == StudentReports::GENDER){
+                    $renderFile = 'partials/_gender_wise.php';
+                }
+                if($model->selection_wise == StudentReports::COURSE_GENDER){
+                    $renderFile = 'partials/_course_gender_wise.php';
+                }
+            }else{
+                if($model->selection_wise == StudentReports::COURSE){
+                    $renderFile = 'partials/_add_course_wise.php';
+                }
+                if($model->selection_wise == StudentReports::GENDER){
+                    $renderFile = 'partials/_add_gender_wise.php';
+                }
+                if($model->selection_wise == StudentReports::COURSE_GENDER){
+                    $renderFile = 'partials/_add_course_gender_wise.php';
+                }
             }
         }
-        
+//        pr($addSelect);
         
         return $this->render('student-reports',[
             'reports' => $reports,
@@ -300,7 +326,7 @@ class StudentReportsController extends \backend\controllers\AdminController
             'regionalReport' => $regionalReport, 
             'streamReport' => $streamReport,
             'blockReport' =>$blockReport,
-            
+            'addSelect' => $addSelect,
         ]);
     }
     
