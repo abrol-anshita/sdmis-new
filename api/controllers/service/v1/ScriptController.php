@@ -4,6 +4,7 @@ namespace api\controllers\service\v1;
 
 use Yii;
 use common\models\Student;
+use common\models\StudentDocument;
 
 /**
  * Description of ScriptController
@@ -41,28 +42,14 @@ class ScriptController extends \api\controllers\service\base\BaseApiController
         $enrollmentNos = explode(',', $student['enrollment_no']);
         $list = [];
         foreach ($enrollmentNos as $key => $enrollmentNo) {
-            $enrollmentNo = trim($enrollmentNo);    
-            $studentPhoto = \frontend\models\HallTicketForm::findStudentPhoto($enrollmentNo);
-            if(empty($studentPhoto)){
-                $studentModel = \common\models\Student::findByEnrollment($enrollmentNo);
-                if (!empty($studentModel)) {
-                    if ($studentModel['course_code'] == \common\models\Course::SECONDARY) {
-                        $studentPhoto = Yii::$app->params['existing_learner.s3.uri'] . Yii::$app->params['existing_learner.s3.sec_photo'] . '/' . strtolower($enrollmentNo) . '.jpg';
-                    }
-                    else {
-                        $studentPhoto = Yii::$app->params['existing_learner.s3.uri'] . Yii::$app->params['existing_learner.s3.sr_sec_photo'] . '/' . strtolower($enrollmentNo) . '.jpg';
-                    }
-                }else{
-                    $existingStudentModel = \common\models\ExistingStudent::findByEnrollmentNo($enrollmentNo);
-                    if (!empty($existingStudentModel)) {
-                        if ($existingStudentModel['COURSE'] == \common\models\ExistingStudent::SECONDARY) {
-                            $studentPhoto = Yii::$app->params['existing_learner.s3.uri'] . Yii::$app->params['existing_learner.s3.sec_photo'] . '/' . strtolower($enrollmentNo) . '.jpg';
-                        }
-                        else {
-                            $studentPhoto = Yii::$app->params['existing_learner.s3.uri'] . Yii::$app->params['existing_learner.s3.sr_sec_photo'] . '/' . strtolower($enrollmentNo) . '.jpg';
-                        }
-                    }
-                }
+            $enrollmentNo = trim($enrollmentNo);
+            $studentModel = Student::findByEnrollment($enrollmentNo);
+            if(!empty($studentModel)){
+                $studentPhoto = StudentDocument::getStudentPhotoForAttendance($studentModel['id'], [
+                    'type' => StudentDocument::PHOTO
+                ]);
+            }else{
+                $studentPhoto = StudentDocument::getExistingStudentPhoto($enrollmentNo);
             }
             $list[$enrollmentNo] = $studentPhoto;
         }

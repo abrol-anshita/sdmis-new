@@ -4,6 +4,8 @@ namespace frontend\controllers;
 
 use Yii;
 use components\Security;
+use common\models\Student;
+use common\models\StudentDocument;
 
 /**
  * Description of SearchController
@@ -112,14 +114,12 @@ class SearchController extends AppController
                     $this->setErrorMessage("Dear learner, your hall ticket will be downloaded only if you have paid exam fee for ".\Yii::$app->params['public.exam.label']." public examination. In case your hall ticket is not generated due to missing photo, kindly contact your Regional Centre immediately.");
                     return $this->refresh();
                 }
-                $studentPhoto = \frontend\models\HallTicketForm::findStudentPhoto($model->roll_number);
-                if(!$studentPhoto) {
-                    if($studentHallTicket['course'] == 'Secondary') {
-                       $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sec_photo'].'/'. strtolower($model->roll_number).'.jpg'; 
-                    }
-                    else {
-                       $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/'.strtolower($model->roll_number).'.jpg'; 
-                    }
+                $studentPhoto = '';
+                $studentModel = Student::findByEnrollment($model->roll_number);
+                if(!empty($studentModel)){
+                    $studentPhoto = StudentDocument::getStudentPhotoForAttendance($studentModel['id'], [
+                        'type' => StudentDocument::PHOTO
+                    ]);
                 }
                 if (!\components\Helper::isUrlExist($studentPhoto)) {
                     $this->setErrorMessage("Dear learner, your photograph is not available with NIOS, hence your Hall Ticket will not be generated. kindly contact your Regional Centre immediately.");

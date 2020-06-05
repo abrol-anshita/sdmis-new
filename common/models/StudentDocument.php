@@ -264,7 +264,10 @@ class StudentDocument extends BaseStudentDocument
             //if(!empty($studentModel->existing_learner)) {
                 $dir = ($studentModel->course_code == Course::SECONDARY) ? \Yii::$app->params['existing_learner.s3.sec_photo'].'/' : \Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/';
                 $photoUrl =  \Yii::$app->params['existing_learner.s3.uri'] . $dir.trim(strtolower($studentModel->enrollment_no)).'.jpg';
-
+                
+                Yii::$app->amazons3->bucket = Yii::$app->params['existing_learner.bucket'];
+                $photoUrl = Yii::$app->amazons3->getPrivateMediaUrl($photoUrl);
+                
                 $header_response = get_headers($photoUrl, 1); 
 
                 if ( $getDefaultPhoto && strpos( $header_response[0], "200" ) != true ){
@@ -345,5 +348,23 @@ class StudentDocument extends BaseStudentDocument
         }
        
         return $studentPhoto;
+    }
+    
+    public static function getExistingStudentPhoto($enrollmentNo, $params = [], $getDefaultPhoto = true)
+    {
+        $existingStudentModel = \common\models\ExistingStudent::findByEnrollmentNo($enrollmentNo);
+        $dir = ($existingStudentModel['COURSE'] == \common\models\ExistingStudent::SECONDARY) ? \Yii::$app->params['existing_learner.s3.sec_photo'].'/' : \Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/';
+        $photoUrl =  \Yii::$app->params['existing_learner.s3.uri'] . $dir.trim(strtolower($enrollmentNo)).'.jpg';
+        
+        Yii::$app->amazons3->bucket = Yii::$app->params['existing_learner.bucket'];
+        $photoUrl = Yii::$app->amazons3->getPrivateMediaUrl($photoUrl);
+        
+        $header_response = get_headers($photoUrl, 1);
+        
+        if ( $getDefaultPhoto && strpos( $header_response[0], "200" ) != true ){
+            return \Yii::$app->params['student.default.photo'];
+        }
+
+        return $photoUrl;
     }
 }
