@@ -699,27 +699,864 @@ class StudentReports extends yii\base\Model
 //         echo $query->createCommand()->getRawSql(); die;
         
         $records = $query->asArray()->all();
-        $arr = [];
         if(!empty($records)){
-            if($this->selection_type == StudentReports::WHOLE){
-                foreach ($records as $record){
-                    $arr[$record['academic']][$record['region']][$record['stream']][$record['block']][] = $record;
-                }
+            if($this->selection_wise == StudentReports::COURSE){
+                $arr = $this->getCourseWiseRecords($records);
             }
-            if($this->selection_type == StudentReports::STREAM_WISE){
-                foreach ($records as $record){
-                    $arr[$record['academic']][$record['stream']][$record['block']][$record['region']][] = $record;
-                }
+            if($this->selection_wise == StudentReports::GENDER){
+                $arr = $this->getGenderWiseRecords($records);
             }
-            if(empty($arr)){
-                foreach ($records as $record){
-                    $arr[$record['academic']][$record['addName']][$record['region']][$record['stream']][$record['block']] = $record;
-                }   
+            if($this->selection_wise == StudentReports::COURSE_GENDER){
+                $arr = $this->getCourseGenderWiseRecords($records);
             }
             
         }
         return $arr;
     }
+    
+    public function getCourseWiseRecords($data)
+    {
+        $records = [];
+        if(!empty($data)){
+            if($this->selection_type == StudentReports::WHOLE){
+                foreach ($data as $key => $value) {
+                    if(!empty($records['secondary'])){
+                        $records['secondary'] = $records['secondary'] + $value['secondary'];
+                    }else{
+                        $records['secondary'] =  $value['secondary'];
+                    }
+
+                    if(!empty($records['sr_secondary'])){
+                        $records['sr_secondary'] = $records['sr_secondary'] + $value['sr_secondary'];
+                    }else{
+                        $records['sr_secondary'] =  $value['sr_secondary'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['secondary'])){
+                        $records['academicYear'][$value['academic']]['secondary'] = $records['academicYear'][$value['academic']]['secondary'] + $value['secondary'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['secondary'] =  $value['secondary'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['sr_secondary'])){
+                        $records['academicYear'][$value['academic']]['sr_secondary'] = $records['academicYear'][$value['academic']]['sr_secondary'] + $value['sr_secondary'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['sr_secondary'] =  $value['sr_secondary'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['region']]['secondary'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['secondary'] = $records['academicYear'][$value['academic']]['regional'][$value['region']]['secondary'] + $value['secondary'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['secondary'] =  $value['secondary'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['region']]['sr_secondary'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['sr_secondary'] = $records['academicYear'][$value['academic']]['regional'][$value['region']]['sr_secondary'] + $value['sr_secondary'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['sr_secondary'] =  $value['sr_secondary'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['secondary'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['secondary'] = $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['secondary'] + $value['secondary'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['secondary'] =  $value['secondary'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['sr_secondary'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['sr_secondary'] = $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['sr_secondary'] + $value['sr_secondary'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['sr_secondary'] =  $value['sr_secondary'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['secondary'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['secondary'] = $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['secondary'] + $value['secondary'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['secondary'] =  $value['secondary'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sr_secondary'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sr_secondary'] = $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sr_secondary'] + $value['sr_secondary'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sr_secondary'] =  $value['sr_secondary'];
+                    }
+                }
+                return $records;
+            }
+            if($this->selection_type == StudentReports::STREAM_WISE){
+                foreach ($data as $key => $value) {
+                    if(!empty($records['secondary'])){
+                        $records['secondary'] = $records['secondary'] + $value['secondary'];
+                    }else{
+                        $records['secondary'] =  $value['secondary'];
+                    }
+
+                    if(!empty($records['sr_secondary'])){
+                        $records['sr_secondary'] = $records['sr_secondary'] + $value['sr_secondary'];
+                    }else{
+                        $records['sr_secondary'] =  $value['sr_secondary'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['secondary'])){
+                        $records['academicYear'][$value['academic']]['secondary'] = $records['academicYear'][$value['academic']]['secondary'] + $value['secondary'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['secondary'] =  $value['secondary'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['sr_secondary'])){
+                        $records['academicYear'][$value['academic']]['sr_secondary'] = $records['academicYear'][$value['academic']]['sr_secondary'] + $value['sr_secondary'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['sr_secondary'] =  $value['sr_secondary'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['stream']]['secondary'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['secondary'] = $records['academicYear'][$value['academic']]['regional'][$value['stream']]['secondary'] + $value['secondary'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['secondary'] =  $value['secondary'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['stream']]['sr_secondary'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['sr_secondary'] = $records['academicYear'][$value['academic']]['regional'][$value['stream']]['sr_secondary'] + $value['sr_secondary'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['sr_secondary'] =  $value['sr_secondary'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['secondary'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['secondary'] = $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['secondary'] + $value['secondary'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['secondary'] =  $value['secondary'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['sr_secondary'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['sr_secondary'] = $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['sr_secondary'] + $value['sr_secondary'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['sr_secondary'] =  $value['sr_secondary'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['secondary'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['secondary'] = $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['secondary'] + $value['secondary'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['secondary'] =  $value['secondary'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['block']]['sr_secondary'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['sr_secondary'] = $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['sr_secondary'] + $value['sr_secondary'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['sr_secondary'] =  $value['sr_secondary'];
+                    }
+                }
+                return $records;
+            }
+            if(empty($records)){
+                foreach ($data as $key => $value) {
+                    if(!empty($records['secondary'])){
+                        $records['secondary'] = $records['secondary'] + $value['secondary'];
+                    }else{
+                        $records['secondary'] =  $value['secondary'];
+                    }
+
+                    if(!empty($records['sr_secondary'])){
+                        $records['sr_secondary'] = $records['sr_secondary'] + $value['sr_secondary'];
+                    }else{
+                        $records['sr_secondary'] =  $value['sr_secondary'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['secondary'])){
+                        $records['academicYear'][$value['academic']]['secondary'] = $records['academicYear'][$value['academic']]['secondary'] + $value['secondary'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['secondary'] =  $value['secondary'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['sr_secondary'])){
+                        $records['academicYear'][$value['academic']]['sr_secondary'] = $records['academicYear'][$value['academic']]['sr_secondary'] + $value['sr_secondary'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['sr_secondary'] =  $value['sr_secondary'];
+                    }
+                    
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['secondary'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['secondary'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['secondary'] + $value['secondary'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['secondary'] =  $value['secondary'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['sr_secondary'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['sr_secondary'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['sr_secondary'] + $value['sr_secondary'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['sr_secondary'] =  $value['sr_secondary'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['secondary'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['secondary'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['secondary'] + $value['secondary'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['secondary'] =  $value['secondary'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['sr_secondary'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['sr_secondary'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['sr_secondary'] + $value['sr_secondary'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['sr_secondary'] =  $value['sr_secondary'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['secondary'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['secondary'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['secondary'] + $value['secondary'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['secondary'] =  $value['secondary'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['sr_secondary'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['sr_secondary'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['sr_secondary'] + $value['sr_secondary'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['sr_secondary'] =  $value['sr_secondary'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['secondary'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['secondary'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['secondary'] + $value['secondary'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['secondary'] =  $value['secondary'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sr_secondary'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sr_secondary'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sr_secondary'] + $value['sr_secondary'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sr_secondary'] =  $value['sr_secondary'];
+                    }
+                }
+                return $records;   
+            }
+            
+        }
+    }
+    public function getGenderWiseRecords($data)
+    {
+        $records = [];
+        if(!empty($data)){
+            if($this->selection_type == StudentReports::WHOLE){
+                foreach ($data as $key => $value) {
+                    if(!empty($records['male'])){
+                        $records['male'] = $records['male'] + $value['male'];
+                    }else{
+                        $records['male'] =  $value['male'];
+                    }
+
+                    if(!empty($records['female'])){
+                        $records['female'] = $records['female'] + $value['female'];
+                    }else{
+                        $records['female'] =  $value['female'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['male'])){
+                        $records['academicYear'][$value['academic']]['male'] = $records['academicYear'][$value['academic']]['male'] + $value['male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['male'] =  $value['male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['female'])){
+                        $records['academicYear'][$value['academic']]['female'] = $records['academicYear'][$value['academic']]['female'] + $value['female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['female'] =  $value['female'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['region']]['male'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['male'] = $records['academicYear'][$value['academic']]['regional'][$value['region']]['male'] + $value['male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['male'] =  $value['male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['region']]['female'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['female'] = $records['academicYear'][$value['academic']]['regional'][$value['region']]['female'] + $value['female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['female'] =  $value['female'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['male'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['male'] = $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['male'] + $value['male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['male'] =  $value['male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['female'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['female'] = $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['female'] + $value['female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['female'] =  $value['female'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['male'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['male'] = $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['male'] + $value['male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['male'] =  $value['male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['female'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['female'] = $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['female'] + $value['female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['female'] =  $value['female'];
+                    }
+                }
+                return $records;
+            }
+            if($this->selection_type == StudentReports::STREAM_WISE){
+                foreach ($data as $key => $value) {
+                    if(!empty($records['male'])){
+                        $records['male'] = $records['male'] + $value['male'];
+                    }else{
+                        $records['male'] =  $value['male'];
+                    }
+
+                    if(!empty($records['female'])){
+                        $records['female'] = $records['female'] + $value['female'];
+                    }else{
+                        $records['female'] =  $value['female'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['male'])){
+                        $records['academicYear'][$value['academic']]['male'] = $records['academicYear'][$value['academic']]['male'] + $value['male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['male'] =  $value['male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['female'])){
+                        $records['academicYear'][$value['academic']]['female'] = $records['academicYear'][$value['academic']]['female'] + $value['female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['female'] =  $value['female'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['stream']]['male'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['male'] = $records['academicYear'][$value['academic']]['regional'][$value['stream']]['male'] + $value['male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['male'] =  $value['male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['stream']]['female'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['female'] = $records['academicYear'][$value['academic']]['regional'][$value['stream']]['female'] + $value['female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['female'] =  $value['female'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['male'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['male'] = $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['male'] + $value['male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['male'] =  $value['male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['female'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['female'] = $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['female'] + $value['female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['female'] =  $value['female'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['male'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['male'] = $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['male'] + $value['male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['male'] =  $value['male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['female'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['female'] = $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['female'] + $value['female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['female'] =  $value['female'];
+                    }
+                }
+                return $records;
+            }
+            if(empty($records)){
+                foreach ($data as $key => $value) {
+                    if(!empty($records['male'])){
+                        $records['male'] = $records['male'] + $value['male'];
+                    }else{
+                        $records['male'] =  $value['male'];
+                    }
+
+                    if(!empty($records['female'])){
+                        $records['female'] = $records['female'] + $value['female'];
+                    }else{
+                        $records['female'] =  $value['female'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['male'])){
+                        $records['academicYear'][$value['academic']]['male'] = $records['academicYear'][$value['academic']]['male'] + $value['male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['male'] =  $value['male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['female'])){
+                        $records['academicYear'][$value['academic']]['female'] = $records['academicYear'][$value['academic']]['female'] + $value['female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['female'] =  $value['female'];
+                    }
+                    
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['male'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['male'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['male'] + $value['male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['male'] =  $value['male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['female'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['female'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['female'] + $value['female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['female'] =  $value['female'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['male'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['male'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['male'] + $value['male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['male'] =  $value['male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['female'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['female'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['female'] + $value['female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['female'] =  $value['female'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['male'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['male'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['male'] + $value['male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['male'] =  $value['male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['female'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['female'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['female'] + $value['female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['female'] =  $value['female'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['male'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['male'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['male'] + $value['male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['male'] =  $value['male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['female'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['female'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['female'] + $value['female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['female'] =  $value['female'];
+                    }
+                }
+                return $records;   
+            }
+            
+        }
+    }
+    public function getCourseGenderWiseRecords($data)
+    {
+        $records = [];
+        if(!empty($data)){
+            if($this->selection_type == StudentReports::WHOLE){
+                foreach ($data as $key => $value) {
+                    if(!empty($records['sec_male'])){
+                        $records['sec_male'] = $records['sec_male'] + $value['sec_male'];
+                    }else{
+                        $records['sec_male'] =  $value['sec_male'];
+                    }
+
+                    if(!empty($records['sec_female'])){
+                        $records['sec_female'] = $records['sec_female'] + $value['sec_female'];
+                    }else{
+                        $records['sec_female'] =  $value['sec_female'];
+                    }
+                    if(!empty($records['sen_male'])){
+                        $records['sen_male'] = $records['sen_male'] + $value['sen_male'];
+                    }else{
+                        $records['sen_male'] =  $value['sen_male'];
+                    }
+
+                    if(!empty($records['sen_female'])){
+                        $records['sen_female'] = $records['sen_female'] + $value['sen_female'];
+                    }else{
+                        $records['sen_female'] =  $value['sen_female'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['sec_male'])){
+                        $records['academicYear'][$value['academic']]['sec_male'] = $records['academicYear'][$value['academic']]['sec_male'] + $value['sec_male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['sec_male'] =  $value['sec_male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['sec_female'])){
+                        $records['academicYear'][$value['academic']]['sec_female'] = $records['academicYear'][$value['academic']]['sec_female'] + $value['sec_female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['sec_female'] =  $value['sec_female'];
+                    }
+                    if(!empty($records['academicYear'][$value['academic']]['sen_male'])){
+                        $records['academicYear'][$value['academic']]['sen_male'] = $records['academicYear'][$value['academic']]['sen_male'] + $value['sen_male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['sen_male'] =  $value['sen_male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['sen_female'])){
+                        $records['academicYear'][$value['academic']]['sen_female'] = $records['academicYear'][$value['academic']]['sen_female'] + $value['sen_female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['sen_female'] =  $value['sen_female'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['region']]['sec_male'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['sec_male'] = $records['academicYear'][$value['academic']]['regional'][$value['region']]['sec_male'] + $value['sec_male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['sec_male'] =  $value['sec_male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['region']]['sec_female'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['sec_female'] = $records['academicYear'][$value['academic']]['regional'][$value['region']]['sec_female'] + $value['sec_female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['sec_female'] =  $value['sec_female'];
+                    }
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['region']]['sen_male'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['sen_male'] = $records['academicYear'][$value['academic']]['regional'][$value['region']]['sen_male'] + $value['sen_male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['sen_male'] =  $value['sen_male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['region']]['sen_female'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['sen_female'] = $records['academicYear'][$value['academic']]['regional'][$value['region']]['sen_female'] + $value['sen_female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['sen_female'] =  $value['sen_female'];
+                    }
+
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['sec_male'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['sec_male'] = $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['sec_male'] + $value['sec_male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['sec_male'] =  $value['sec_male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['sec_female'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['sec_female'] = $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['sec_female'] + $value['sec_female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['sec_female'] =  $value['sec_female'];
+                    }
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['sen_male'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['sen_male'] = $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['sen_male'] + $value['sen_male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['sen_male'] =  $value['sen_male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['sen_female'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['sen_female'] = $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['sen_female'] + $value['sen_female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['sen_female'] =  $value['sen_female'];
+                    }
+
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sec_male'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sec_male'] = $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sec_male'] + $value['sec_male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sec_male'] =  $value['sec_male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sec_female'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sec_female'] = $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sec_female'] + $value['sec_female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sec_female'] =  $value['sec_female'];
+                    }
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sen_male'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sen_male'] = $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sen_male'] + $value['sen_male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sen_male'] =  $value['sen_male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sen_female'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sen_female'] = $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sen_female'] + $value['sen_female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sen_female'] =  $value['sen_female'];
+                    }
+
+                }
+                return $records;
+            }
+            if($this->selection_type == StudentReports::STREAM_WISE){
+                foreach ($data as $key => $value) {
+                    if(!empty($records['sec_male'])){
+                        $records['sec_male'] = $records['sec_male'] + $value['sec_male'];
+                    }else{
+                        $records['sec_male'] =  $value['sec_male'];
+                    }
+
+                    if(!empty($records['sec_female'])){
+                        $records['sec_female'] = $records['sec_female'] + $value['sec_female'];
+                    }else{
+                        $records['sec_female'] =  $value['sec_female'];
+                    }
+                    if(!empty($records['sen_male'])){
+                        $records['sen_male'] = $records['sen_male'] + $value['sen_male'];
+                    }else{
+                        $records['sen_male'] =  $value['sen_male'];
+                    }
+
+                    if(!empty($records['sen_female'])){
+                        $records['sen_female'] = $records['sen_female'] + $value['sen_female'];
+                    }else{
+                        $records['sen_female'] =  $value['sen_female'];
+                    }
+
+
+                    if(!empty($records['academicYear'][$value['academic']]['sec_male'])){
+                        $records['academicYear'][$value['academic']]['sec_male'] = $records['academicYear'][$value['academic']]['sec_male'] + $value['sec_male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['sec_male'] =  $value['sec_male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['sec_female'])){
+                        $records['academicYear'][$value['academic']]['sec_female'] = $records['academicYear'][$value['academic']]['sec_female'] + $value['sec_female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['sec_female'] =  $value['sec_female'];
+                    }
+                    if(!empty($records['academicYear'][$value['academic']]['sen_male'])){
+                        $records['academicYear'][$value['academic']]['sen_male'] = $records['academicYear'][$value['academic']]['sen_male'] + $value['sen_male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['sen_male'] =  $value['sen_male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['sen_female'])){
+                        $records['academicYear'][$value['academic']]['sen_female'] = $records['academicYear'][$value['academic']]['sen_female'] + $value['sen_female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['sen_female'] =  $value['sen_female'];
+                    }
+
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['stream']]['sec_male'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['sec_male'] = $records['academicYear'][$value['academic']]['regional'][$value['stream']]['sec_male'] + $value['sec_male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['sec_male'] =  $value['sec_male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['stream']]['sec_female'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['sec_female'] = $records['academicYear'][$value['academic']]['regional'][$value['stream']]['sec_female'] + $value['sec_female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['sec_female'] =  $value['sec_female'];
+                    }
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['stream']]['sen_male'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['sen_male'] = $records['academicYear'][$value['academic']]['regional'][$value['stream']]['sen_male'] + $value['sen_male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['sen_male'] =  $value['sen_male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['stream']]['sen_female'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['sen_female'] = $records['academicYear'][$value['academic']]['regional'][$value['stream']]['sen_female'] + $value['sen_female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['sen_female'] =  $value['sen_female'];
+                    }
+
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['sec_male'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['sec_male'] = $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['sec_male'] + $value['sec_male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['sec_male'] =  $value['sec_male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['sec_female'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['sec_female'] = $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['sec_female'] + $value['sec_female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['sec_female'] =  $value['sec_female'];
+                    }
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['sen_male'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['sen_male'] = $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['sen_male'] + $value['sen_male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['sen_male'] =  $value['sen_male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['sen_female'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['sen_female'] = $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['sen_female'] + $value['sen_female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['sen_female'] =  $value['sen_female'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['sec_male'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['sec_male'] = $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['sec_male'] + $value['sec_male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['sec_male'] =  $value['sec_male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['sec_female'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['sec_female'] = $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['sec_female'] + $value['sec_female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['sec_female'] =  $value['sec_female'];
+                    }
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['sen_male'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['sen_male'] = $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['sen_male'] + $value['sen_male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['sen_male'] =  $value['sen_male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['sen_female'])){
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['sen_female'] = $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['sen_female'] + $value['sen_female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['regional'][$value['stream']]['streamCode'][$value['block']]['blockCode'][$value['region']]['sen_female'] =  $value['sen_female'];
+                    }
+
+                }
+                return $records;
+            }
+            if(empty($records)){
+                foreach ($data as $key => $value) {
+                    if(!empty($records['sec_male'])){
+                        $records['sec_male'] = $records['sec_male'] + $value['sec_male'];
+                    }else{
+                        $records['sec_male'] =  $value['sec_male'];
+                    }
+
+                    if(!empty($records['sec_female'])){
+                        $records['sec_female'] = $records['sec_female'] + $value['sec_female'];
+                    }else{
+                        $records['sec_female'] =  $value['sec_female'];
+                    }
+                    if(!empty($records['sen_male'])){
+                        $records['sen_male'] = $records['sen_male'] + $value['sen_male'];
+                    }else{
+                        $records['sen_male'] =  $value['sen_male'];
+                    }
+
+                    if(!empty($records['sen_female'])){
+                        $records['sen_female'] = $records['sen_female'] + $value['sen_female'];
+                    }else{
+                        $records['sen_female'] =  $value['sen_female'];
+                    }
+
+
+                    if(!empty($records['academicYear'][$value['academic']]['sec_male'])){
+                        $records['academicYear'][$value['academic']]['sec_male'] = $records['academicYear'][$value['academic']]['sec_male'] + $value['sec_male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['sec_male'] =  $value['sec_male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['sec_female'])){
+                        $records['academicYear'][$value['academic']]['sec_female'] = $records['academicYear'][$value['academic']]['sec_female'] + $value['sec_female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['sec_female'] =  $value['sec_female'];
+                    }
+                    if(!empty($records['academicYear'][$value['academic']]['sen_male'])){
+                        $records['academicYear'][$value['academic']]['sen_male'] = $records['academicYear'][$value['academic']]['sen_male'] + $value['sen_male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['sen_male'] =  $value['sen_male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['sen_female'])){
+                        $records['academicYear'][$value['academic']]['sen_female'] = $records['academicYear'][$value['academic']]['sen_female'] + $value['sen_female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['sen_female'] =  $value['sen_female'];
+                    }
+
+                    
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['sec_male'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['sec_male'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['sec_male'] + $value['sec_male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['sec_male'] =  $value['sec_male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['sec_female'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['sec_female'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['sec_female'] + $value['sec_female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['sec_female'] =  $value['sec_female'];
+                    }
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['sen_male'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['sen_male'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['sen_male'] + $value['sen_male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['sen_male'] =  $value['sen_male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['sen_female'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['sen_female'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['sen_female'] + $value['sen_female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['sen_female'] =  $value['sen_female'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['sec_male'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['sec_male'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['sec_male'] + $value['sec_male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['sec_male'] =  $value['sec_male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['sec_female'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['sec_female'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['sec_female'] + $value['sec_female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['sec_female'] =  $value['sec_female'];
+                    }
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['sen_male'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['sen_male'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['sen_male'] + $value['sen_male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['sen_male'] =  $value['sen_male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['sen_female'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['sen_female'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['sen_female'] + $value['sen_female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['sen_female'] =  $value['sen_female'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['sec_male'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['sec_male'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['sec_male'] + $value['sec_male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['sec_male'] =  $value['sec_male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['sec_female'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['sec_female'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['sec_female'] + $value['sec_female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['sec_female'] =  $value['sec_female'];
+                    }
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['sen_male'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['sen_male'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['sen_male'] + $value['sen_male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['sen_male'] =  $value['sen_male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['sen_female'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['sen_female'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['sen_female'] + $value['sen_female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['sen_female'] =  $value['sen_female'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sec_male'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sec_male'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sec_male'] + $value['sec_male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sec_male'] =  $value['sec_male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sec_female'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sec_female'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sec_female'] + $value['sec_female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sec_female'] =  $value['sec_female'];
+                    }
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sen_male'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sen_male'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sen_male'] + $value['sen_male'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sen_male'] =  $value['sen_male'];
+                    }
+
+                    if(!empty($records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sen_female'])){
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sen_female'] = $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sen_female'] + $value['sen_female'];
+                    }else{
+                        $records['academicYear'][$value['academic']]['addRecord'][$value['addName']]['regional'][$value['region']]['streamCode'][$value['stream']]['blockCode'][$value['block']]['sen_female'] =  $value['sen_female'];
+                    }
+                }
+                return $records;   
+            }
+            
+        }
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     
     public function getAcademicReportData()
     {

@@ -69,6 +69,9 @@ $form = \yii\bootstrap\ActiveForm::begin([
         <li>
             <input type="submit" class="button blue small exportStudent" value="Export" formaction="<?= Url::to([$export]); ?>">            
         </li>
+         <li>
+            <input type="submit" class="button blue small exportStudent" value="Print" formaction="<?= Url::to([$print]); ?>">            
+        </li>
     </ul>
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>

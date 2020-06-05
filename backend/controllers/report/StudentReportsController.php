@@ -231,68 +231,15 @@ class StudentReportsController extends \backend\controllers\AdminController
     {
         $model = new StudentReports;
         $reports = [];
-        $totalReport=$model->getTotalReportData();;
-        
-        
-        
-        
-        $academicYearReport = '';
-        $regionalReport = '';
-        $streamReport = '';
-        $blockReport = '';
         $renderFile = '';
-        $addSelect = '';
+
         if(Yii::$app->request->post()){
             $postParams = Yii::$app->request->post();
             $reports = $model->getNewReport($postParams);
             if(!empty($reports)){
-                $totalReport = $model->getTotalReportData();
-                $academicYearReport = $model->getAcademicReportData();
-                if($model->selection_type == StudentReports::WHOLE){
-                    $regionalReport = $model->getRegionalReportData();
-                    $streamReport = $model->getStreamReportData();
-                    $blockReport = $model->getblockReportData();
-                }
-                if($model->selection_type == StudentReports::STREAM_WISE){
-                    $regionalReport = $model->getStreamReportData();
-                    $streamReport = $model->getblockReportData();
-                    $blockReport = $model->getRegionalReportData();
-                }
-                if($model->selection_type != StudentReports::STREAM_WISE && $model->selection_type != StudentReports::WHOLE){
-                    $addSelect = $model->getSelectiontypeReportData();
-                    $regionalReport = $model->getRegionalReportData();
-                    $streamReport = $model->getStreamReportData();
-                }
-               
+
             }
-//            if($model->selection_type == StudentReports::WHOLE){
-//                $renderFile = 'partials/_whole_student_report.php';
-//                $title = "Student Report";
-//            }
-//            if($model->selection_type == StudentReports::STREAM_WISE){
-//                $renderFile = 'partials/_stream_student_report.php';
-//            }
-//            if($model->selection_type == StudentReports::CATEGORY_WISE){
-//                $renderFile = 'partials/_category_student_report.php';
-//            }
-//            if($model->selection_type == StudentReports::RELIGION_WISE){
-//                $renderFile = 'partials/_religion_student_report.php';
-//            }
-//            if($model->selection_type == StudentReports::REGION_WISE){
-//                $renderFile = 'partials/_regional_student_report.php';
-//            }
-//            if($model->selection_type == StudentReports::MEDIUM_WISE){
-//                $renderFile = 'partials/_medium_student_report.php';
-//            }
-//            if($model->selection_type == StudentReports::STATE_WISE){
-//                $renderFile = 'partials/_state_student_report.php';
-//            }
-//            if($model->selection_type == StudentReports::SUBJECT_WISE_SECONDARY){
-//                $renderFile = 'partials/_subject_secondary_report.php';
-//            }
-//            if($model->selection_type == StudentReports::SUBJECT_WISE_SR_SECONDARY){
-//                $renderFile = 'partials/_subject_sen_secondary_report.php';
-//            }
+            
             if($model->selection_type == StudentReports::WHOLE || $model->selection_type == StudentReports::STREAM_WISE){
                 if($model->selection_wise == StudentReports::COURSE){
                     $renderFile = 'partials/_course_wise.php';
@@ -321,12 +268,6 @@ class StudentReportsController extends \backend\controllers\AdminController
             'reports' => $reports,
             'model' => $model,
             'renderFile' => $renderFile,
-            'totalReport' => $totalReport,
-            'academicYearReport' => $academicYearReport,
-            'regionalReport' => $regionalReport, 
-            'streamReport' => $streamReport,
-            'blockReport' =>$blockReport,
-            'addSelect' => $addSelect,
         ]);
     }
     
@@ -353,34 +294,459 @@ class StudentReportsController extends \backend\controllers\AdminController
     {
         $model = new StudentReports;
         $reports = [];
-        $renderFile = 'partials/_whole_student_report.php';
+        $renderFile = '';
+        $output = "";
         if(Yii::$app->request->post()){
             $postParams = Yii::$app->request->post();
-            $reports = $model->getStudentReports($postParams);
-            if($model->selection_type == StudentReports::WHOLE){
-                $renderFile = 'partials/_whole_student_report.php';
+            $reports = $model->getNewReport($postParams);
+            
+        }
+        $filename = "StudentAdmission" . time() . '.csv';
+        if($model->selection_type == StudentReports::WHOLE || $model->selection_type == StudentReports::STREAM_WISE){
+            if($model->selection_wise == StudentReports::COURSE){
+                $headerFields = [
+                    0 => 'Aggregate',
+                    1 => 'Total',
+                    2 => 'Secondary',
+                    3 => 'SR_Secondary',
+                ];
+
+                $output = "";
+                for ($f = 0; $f < count($headerFields); $f++) {
+                    $output .= '"' . $headerFields[$f] . '",';
+                }
+
+                $output .= "\r\n";
+                if(!empty($reports)){
+                    foreach ($reports['academicYear'] as $academic => $acReport){
+                        $output .= '"' . $academic . '",';
+                        $output .= '"' . ($acReport['secondary'] + $acReport['sr_secondary']) . '",';
+                        $output .= '"' . $acReport['secondary'] . '",';
+                        $output .= '"' . $acReport['sr_secondary'] . '",';
+                        $output .= "\r\n";
+                        if(!empty($acReport['regional'])){
+                            foreach ($acReport['regional'] as $region => $rcReport){
+                                $output .= '"' . $region. '",';
+                                $output .= '"' . ($rcReport['secondary'] + $rcReport['sr_secondary']) . '",';
+                                $output .= '"' . $rcReport['secondary'] . '",';
+                                $output .= '"' . $rcReport['sr_secondary'] . '",';
+                                $output .= "\r\n";
+                                if(!empty($rcReport['streamCode'])){
+                                    foreach ($rcReport['streamCode'] as $stream => $strReport){
+                                        $output .= '"' . $stream. '",';
+                                        $output .= '"' . ($strReport['secondary'] + $strReport['sr_secondary']) . '",';
+                                        $output .= '"' . $strReport['secondary'] . '",';
+                                        $output .= '"' . $strReport['sr_secondary'] . '",';
+                                        $output .= "\r\n";
+                                        if(!empty($strReport['blockCode'])){
+                                            foreach ($strReport['blockCode'] as $block => $blkReport){
+                                                $output .= '"' . $block . '",';
+                                                $output .= '"' . ($blkReport['secondary'] + $blkReport['sr_secondary']) . '",';
+                                                $output .= '"' . $blkReport['secondary'] . '",';
+                                                $output .= '"' . $blkReport['sr_secondary'] . '",';
+                                                $output .= "\r\n";
+
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
-            if($model->selection_type == StudentReports::STREAM_WISE){
-                $renderFile = 'partials/_stream_student_report.php';
+
+            if($model->selection_wise == StudentReports::GENDER){
+                $headerFields = [
+                    0 => 'Aggregate',
+                    1 => 'Total',
+                    2 => 'Male',
+                    3 => 'Female',
+                ];
+
+                $output = "";
+                for ($f = 0; $f < count($headerFields); $f++) {
+                    $output .= '"' . $headerFields[$f] . '",';
+                }
+
+                $output .= "\r\n";
+                if(!empty($reports)){
+                    foreach ($reports['academicYear'] as $academic => $acReport){
+                        $output .= '"' . $academic . '",';
+                        $output .= '"' . $acReport['male'] + $acReport['female'] . '",';
+                        $output .= '"' . $acReport['male'] . '",';
+                        $output .= '"' . $acReport['female'] . '",';
+                        $output .= "\r\n";
+                        if(!empty($acReport['regional'])){
+                            foreach ($acReport['regional'] as $region => $rcReport){
+                                $output .= '"' . $region. '",';
+                                $output .= '"' . $rcReport['male'] + $rcReport['female'] . '",';
+                                $output .= '"' . $rcReport['male'] . '",';
+                                $output .= '"' . $rcReport['female'] . '",';
+                                $output .= "\r\n";
+                                if(!empty($rcReport['streamCode'])){
+                                    foreach ($rcReport['streamCode'] as $stream => $strReport){
+                                        $output .= '"' . $stream. '",';
+                                        $output .= '"' . $strReport['male'] + $strReport['female'] . '",';
+                                        $output .= '"' . $strReport['male'] . '",';
+                                        $output .= '"' . $strReport['female'] . '",';
+                                        $output .= "\r\n";
+                                        if(!empty($strReport['blockCode'])){
+                                            foreach ($strReport['blockCode'] as $block => $blkReport){
+                                                $output .= '"' . $block . '",';
+                                                $output .= '"' . $blkReport['male'] + $blkReport['female'] . '",';
+                                                $output .= '"' . $blkReport['male'] . '",';
+                                                $output .= '"' . $blkReport['female'] . '",';
+                                                $output .= "\r\n";
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
-            if($model->selection_type == StudentReports::CATEGORY_WISE){
-                $renderFile = 'partials/_category_student_report.php';
+
+            if($model->selection_wise == StudentReports::COURSE_GENDER){
+                $headerFields = [
+                    0 => 'Aggregate',
+                    1 => 'Total',
+                    2 => 'MaleTotal',
+                    3 => 'FemaleTotal',
+                    4 => 'SecMale',
+                    5 => 'SecFemale',
+                    6 => 'SecTotal',
+                    7 => 'SrSecMale',
+                    8 => 'SrSecFemale',
+                    9 => 'SrSecTotal',
+                ];
+
+                $output = "";
+                for ($f = 0; $f < count($headerFields); $f++) {
+                    $output .= '"' . $headerFields[$f] . '",';
+                }
+
+                $output .= "\r\n";
+                if(!empty($reports)){
+                    foreach ($reports['academicYear'] as $academic => $acReport){
+                        $output .= '"' . $academic . '",';
+                        $output .= '"' . ($acReport['sec_male'] + $acReport['sec_female'] + $acReport['sen_male'] + $acReport['sen_female']) . '",';
+                        $output .= '"' . ($acReport['sec_male'] + $acReport['sen_male'])  .'",';
+                        $output .= '"' . ($acReport['sec_female'] + $acReport['sen_female'])  .'",';
+                        $output .= '"' . $acReport['sec_male'] . '",';
+                        $output .= '"' . $acReport['sec_female'] . '",';
+                        $output .= '"' . ($acReport['sec_male'] + $acReport['sec_female'])  .'",';
+                        $output .= '"' . $acReport['sen_male'] . '",';
+                        $output .= '"' . $acReport['sen_female'] . '",';
+                        $output .= '"' . ($acReport['sen_male'] + $acReport['sen_female'])  .'",';
+                        $output .= "\r\n";
+                        if(!empty($acReport['regional'])){
+                            foreach ($acReport['regional'] as $region => $rcReport){
+                                $output .= '"' . $region. '",';
+                                $output .= '"' . ($rcReport['sec_male'] + $rcReport['sec_female'] + $rcReport['sen_male'] + $rcReport['sen_female']) . '",';
+                                $output .= '"' . ($rcReport['sec_male'] + $rcReport['sen_male'])  .'",';
+                                $output .= '"' . ($rcReport['sec_female'] + $rcReport['sen_female'])  .'",';
+                                $output .= '"' . $rcReport['sec_male'] . '",';
+                                $output .= '"' . $rcReport['sec_female'] . '",';
+                                $output .= '"' . ($rcReport['sec_male'] + $rcReport['sec_female'])  .'",';
+                                $output .= '"' . $rcReport['sen_male'] . '",';
+                                $output .= '"' . $rcReport['sen_female'] . '",';
+                                $output .= '"' . ($rcReport['sen_male'] + $rcReport['sen_female'])  .'",';
+                                $output .= "\r\n";
+                                if(!empty($rcReport['streamCode'])){
+                                    foreach ($rcReport['streamCode'] as $stream => $strReport){
+                                        $output .= '"' . $stream. '",';
+                                        $output .= '"' . ($strReport['sec_male'] + $strReport['sec_female'] + $strReport['sen_male'] + $strReport['sen_female']) . '",';
+                                        $output .= '"' . ($strReport['sec_male'] + $strReport['sen_male'])  .'",';
+                                        $output .= '"' . ($strReport['sec_female'] + $strReport['sen_female'])  .'",';
+                                        $output .= '"' . $strReport['sec_male'] . '",';
+                                        $output .= '"' . $strReport['sec_female'] . '",';
+                                        $output .= '"' . ($strReport['sec_male'] + $strReport['sec_female'])  .'",';
+                                        $output .= '"' . $strReport['sen_male'] . '",';
+                                        $output .= '"' . $strReport['sen_female'] . '",';
+                                        $output .= '"' . ($strReport['sen_male'] + $strReport['sen_female'])  .'",';
+                                        $output .= "\r\n";
+                                        if(!empty($strReport['blockCode'])){
+                                            foreach ($strReport['blockCode'] as $block => $blkReport){
+                                                $output .= '"' . $block . '",';
+                                                $output .= '"' . ($blkReport['sec_male'] + $blkReport['sec_female'] + $blkReport['sen_male'] + $blkReport['sen_female']) . '",';
+                                                $output .= '"' . ($blkReport['sec_male'] + $blkReport['sen_male'])  .'",';
+                                                $output .= '"' . ($blkReport['sec_female'] + $blkReport['sen_female'])  .'",';
+                                                $output .= '"' . $blkReport['sec_male'] . '",';
+                                                $output .= '"' . $blkReport['sec_female'] . '",';
+                                                $output .= '"' . ($blkReport['sec_male'] + $blkReport['sec_female'])  .'",';
+                                                $output .= '"' . $blkReport['sen_male'] . '",';
+                                                $output .= '"' . $blkReport['sen_female'] . '",';
+                                                $output .= '"' . ($blkReport['sen_male'] + $blkReport['sen_female'])  .'",';
+                                                $output .= "\r\n";
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
-            if($model->selection_type == StudentReports::RELIGION_WISE){
-                $renderFile = 'partials/_religion_student_report.php';
+        }else{
+            if($model->selection_wise == StudentReports::COURSE){
+                $headerFields = [
+                    0 => 'Aggregate',
+                    1 => 'Total',
+                    2 => 'Secondary',
+                    3 => 'SR_Secondary',
+                ];
+
+                $output = "";
+                for ($f = 0; $f < count($headerFields); $f++) {
+                    $output .= '"' . $headerFields[$f] . '",';
+                }
+
+                $output .= "\r\n";
+                if(!empty($reports)){
+                    foreach ($reports['academicYear'] as $academic => $acReport){
+                        $output .= '"' . $academic . '",';
+                        $output .= '"' . ($acReport['secondary'] + $acReport['sr_secondary']) . '",';
+                        $output .= '"' . $acReport['secondary'] . '",';
+                        $output .= '"' . $acReport['sr_secondary'] . '",';
+                        $output .= "\r\n";
+                        if(!empty($acReport['addRecord'])){
+                            foreach ($acReport['addRecord'] as $addName => $addReport){
+                                $output .= '"' . $addName . '",';
+                                $output .= '"' . ($addReport['secondary'] + $addReport['sr_secondary']) . '",';
+                                $output .= '"' . $addReport['secondary'] . '",';
+                                $output .= '"' . $addReport['sr_secondary'] . '",';
+                                $output .= "\r\n";
+                                if(!empty($addReport['regional'])){              
+                                    foreach ($acReport['regional'] as $region => $rcReport){
+                                        $output .= '"' . $region. '",';
+                                        $output .= '"' . ($rcReport['secondary'] + $rcReport['sr_secondary']) . '",';
+                                        $output .= '"' . $rcReport['secondary'] . '",';
+                                        $output .= '"' . $rcReport['sr_secondary'] . '",';
+                                        $output .= "\r\n";
+                                        if(!empty($rcReport['streamCode'])){
+                                            foreach ($rcReport['streamCode'] as $stream => $strReport){
+                                                $output .= '"' . $stream. '",';
+                                                $output .= '"' . ($strReport['secondary'] + $strReport['sr_secondary']) . '",';
+                                                $output .= '"' . $strReport['secondary'] . '",';
+                                                $output .= '"' . $strReport['sr_secondary'] . '",';
+                                                $output .= "\r\n";
+                                                if(!empty($strReport['blockCode'])){
+                                                    foreach ($strReport['blockCode'] as $block => $blkReport){
+                                                        $output .= '"' . $block . '",';
+                                                        $output .= '"' . ($blkReport['secondary'] + $blkReport['sr_secondary']) . '",';
+                                                        $output .= '"' . $blkReport['secondary'] . '",';
+                                                        $output .= '"' . $blkReport['sr_secondary'] . '",';
+                                                        $output .= "\r\n";
+
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
-            if($model->selection_type == StudentReports::REGION_WISE){
-                $renderFile = 'partials/_regional_student_report.php';
+
+            if($model->selection_wise == StudentReports::GENDER){
+                $headerFields = [
+                    0 => 'Aggregate',
+                    1 => 'Total',
+                    2 => 'Male',
+                    3 => 'Female',
+                ];
+
+                $output = "";
+                for ($f = 0; $f < count($headerFields); $f++) {
+                    $output .= '"' . $headerFields[$f] . '",';
+                }
+
+                $output .= "\r\n";
+                if(!empty($reports)){
+                    foreach ($reports['academicYear'] as $academic => $acReport){
+                        $output .= '"' . $academic . '",';
+                        $output .= '"' . $acReport['male'] + $acReport['female'] . '",';
+                        $output .= '"' . $acReport['male'] . '",';
+                        $output .= '"' . $acReport['female'] . '",';
+                        $output .= "\r\n";
+                        if(!empty($acReport['addRecord'])){
+                            foreach ($acReport['addRecord'] as $addName => $addReport){
+                                $output .= '"' . $addName . '",';
+                                $output .= '"' . ($addReport['male'] + $addReport['female']) . '",';
+                                $output .= '"' . $addReport['male'] . '",';
+                                $output .= '"' . $addReport['female'] . '",';
+                                $output .= "\r\n";
+                                if(!empty($addReport['regional'])){
+                                    foreach ($acReport['regional'] as $region => $rcReport){
+                                        $output .= '"' . $region. '",';
+                                        $output .= '"' . $rcReport['male'] + $rcReport['female'] . '",';
+                                        $output .= '"' . $rcReport['male'] . '",';
+                                        $output .= '"' . $rcReport['female'] . '",';
+                                        $output .= "\r\n";
+                                        if(!empty($rcReport['streamCode'])){
+                                            foreach ($rcReport['streamCode'] as $stream => $strReport){
+                                                $output .= '"' . $stream. '",';
+                                                $output .= '"' . $strReport['male'] + $strReport['female'] . '",';
+                                                $output .= '"' . $strReport['male'] . '",';
+                                                $output .= '"' . $strReport['female'] . '",';
+                                                $output .= "\r\n";
+                                                if(!empty($strReport['blockCode'])){
+                                                    foreach ($strReport['blockCode'] as $block => $blkReport){
+                                                        $output .= '"' . $block . '",';
+                                                        $output .= '"' . $blkReport['male'] + $blkReport['female'] . '",';
+                                                        $output .= '"' . $blkReport['male'] . '",';
+                                                        $output .= '"' . $blkReport['female'] . '",';
+                                                        $output .= "\r\n";
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
-            if($model->selection_type == StudentReports::MEDIUM_WISE){
-                $renderFile = 'partials/_medium_student_report.php';
-            }
-            if($model->selection_type == StudentReports::STATE_WISE){
-                $renderFile = 'partials/_state_student_report.php';
+
+            if($model->selection_wise == StudentReports::COURSE_GENDER){
+                $headerFields = [
+                    0 => 'Aggregate',
+                    1 => 'Total',
+                    2 => 'MaleTotal',
+                    3 => 'FemaleTotal',
+                    4 => 'SecMale',
+                    5 => 'SecFemale',
+                    6 => 'SecTotal',
+                    7 => 'SrSecMale',
+                    8 => 'SrSecFemale',
+                    9 => 'SrSecTotal',
+                ];
+
+                $output = "";
+                for ($f = 0; $f < count($headerFields); $f++) {
+                    $output .= '"' . $headerFields[$f] . '",';
+                }
+
+                $output .= "\r\n";
+                if(!empty($reports)){
+                    foreach ($reports['academicYear'] as $academic => $acReport){
+                        $output .= '"' . $academic . '",';
+                        $output .= '"' . ($acReport['sec_male'] + $acReport['sec_female'] + $acReport['sen_male'] + $acReport['sen_female']) . '",';
+                        $output .= '"' . ($acReport['sec_male'] + $acReport['sen_male'])  .'",';
+                        $output .= '"' . ($acReport['sec_female'] + $acReport['sen_female'])  .'",';
+                        $output .= '"' . $acReport['sec_male'] . '",';
+                        $output .= '"' . $acReport['sec_female'] . '",';
+                        $output .= '"' . ($acReport['sec_male'] + $acReport['sec_female'])  .'",';
+                        $output .= '"' . $acReport['sen_male'] . '",';
+                        $output .= '"' . $acReport['sen_female'] . '",';
+                        $output .= '"' . ($acReport['sen_male'] + $acReport['sen_female'])  .'",';
+                        $output .= "\r\n";
+                        if(!empty($acReport['addRecord'])){
+                            foreach ($acReport['addRecord'] as $addName => $addReport){
+                                $output .= '"' . $addName . '",';
+                                $output .= '"' . ($addReport['sec_male'] + $addReport['sec_female'] + $addReport['sen_male'] + $addReport['sen_female']) . '",';
+                                $output .= '"' . ($addReport['sec_male'] + $addReport['sen_male'])  .'",';
+                                $output .= '"' . ($addReport['sec_female'] + $addReport['sen_female'])  .'",';
+                                $output .= '"' . $addReport['sec_male'] . '",';
+                                $output .= '"' . $addReport['sec_female'] . '",';
+                                $output .= '"' . ($addReport['sec_male'] + $addReport['sec_female'])  .'",';
+                                $output .= '"' . $addReport['sen_male'] . '",';
+                                $output .= '"' . $addReport['sen_female'] . '",';
+                                $output .= '"' . ($addReport['sen_male'] + $addReport['sen_female'])  .'",';
+                                $output .= "\r\n";
+                                if(!empty($addReport['regional'])){
+                                    foreach ($acReport['regional'] as $region => $rcReport){
+                                        $output .= '"' . $region. '",';
+                                        $output .= '"' . ($rcReport['sec_male'] + $rcReport['sec_female'] + $rcReport['sen_male'] + $rcReport['sen_female']) . '",';
+                                        $output .= '"' . ($rcReport['sec_male'] + $rcReport['sen_male'])  .'",';
+                                        $output .= '"' . ($rcReport['sec_female'] + $rcReport['sen_female'])  .'",';
+                                        $output .= '"' . $rcReport['sec_male'] . '",';
+                                        $output .= '"' . $rcReport['sec_female'] . '",';
+                                        $output .= '"' . ($rcReport['sec_male'] + $rcReport['sec_female'])  .'",';
+                                        $output .= '"' . $rcReport['sen_male'] . '",';
+                                        $output .= '"' . $rcReport['sen_female'] . '",';
+                                        $output .= '"' . ($rcReport['sen_male'] + $rcReport['sen_female'])  .'",';
+                                        $output .= "\r\n";
+                                        if(!empty($rcReport['streamCode'])){
+                                            foreach ($rcReport['streamCode'] as $stream => $strReport){
+                                                $output .= '"' . $stream. '",';
+                                                $output .= '"' . ($strReport['sec_male'] + $strReport['sec_female'] + $strReport['sen_male'] + $strReport['sen_female']) . '",';
+                                                $output .= '"' . ($strReport['sec_male'] + $strReport['sen_male'])  .'",';
+                                                $output .= '"' . ($strReport['sec_female'] + $strReport['sen_female'])  .'",';
+                                                $output .= '"' . $strReport['sec_male'] . '",';
+                                                $output .= '"' . $strReport['sec_female'] . '",';
+                                                $output .= '"' . ($strReport['sec_male'] + $strReport['sec_female'])  .'",';
+                                                $output .= '"' . $strReport['sen_male'] . '",';
+                                                $output .= '"' . $strReport['sen_female'] . '",';
+                                                $output .= '"' . ($strReport['sen_male'] + $strReport['sen_female'])  .'",';
+                                                $output .= "\r\n";
+                                                if(!empty($strReport['blockCode'])){
+                                                    foreach ($strReport['blockCode'] as $block => $blkReport){
+                                                        $output .= '"' . $block . '",';
+                                                        $output .= '"' . ($blkReport['sec_male'] + $blkReport['sec_female'] + $blkReport['sen_male'] + $blkReport['sen_female']) . '",';
+                                                        $output .= '"' . ($blkReport['sec_male'] + $blkReport['sen_male'])  .'",';
+                                                        $output .= '"' . ($blkReport['sec_female'] + $blkReport['sen_female'])  .'",';
+                                                        $output .= '"' . $blkReport['sec_male'] . '",';
+                                                        $output .= '"' . $blkReport['sec_female'] . '",';
+                                                        $output .= '"' . ($blkReport['sec_male'] + $blkReport['sec_female'])  .'",';
+                                                        $output .= '"' . $blkReport['sen_male'] . '",';
+                                                        $output .= '"' . $blkReport['sen_female'] . '",';
+                                                        $output .= '"' . ($blkReport['sen_male'] + $blkReport['sen_female'])  .'",';
+                                                        $output .= "\r\n";
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
-        print_r($reports); die;
+        
+        $response = Yii::$app->getResponse();
+        $response->setDownloadHeaders($filename);
+        $response->content = $output;
     }
     
-    
+    public function actionPrintAdmission()
+    {
+        $model = new StudentReports;
+        $reports = [];
+        $renderFile = '';
+        $output = "";
+        if(Yii::$app->request->post()){
+            $postParams = Yii::$app->request->post();
+            $reports = $model->getNewReport($postParams);
+        }
+      
+        if($model->selection_type == StudentReports::WHOLE || $model->selection_type == StudentReports::STREAM_WISE){
+            if($model->selection_wise == StudentReports::COURSE){
+            return $this->renderPartial('partials/_admission_course_print', ['reports' => $reports]);
+            }
+            if($model->selection_wise == StudentReports::GENDER){
+            return $this->renderPartial('partials/_admission_gender_print', ['reports' => $reports]);
+            }
+            if($model->selection_wise == StudentReports::COURSE_GENDER){
+            return $this->renderPartial('partials/_admission_course_gender_print', ['reports' => $reports]);
+            }
+        }else{
+            if($model->selection_wise == StudentReports::COURSE){
+            return $this->renderPartial('partials/_admission_add_course_print', ['reports' => $reports]);
+            }
+            if($model->selection_wise == StudentReports::GENDER){
+            return $this->renderPartial('partials/_admission_add_gender_print', ['reports' => $reports]);
+            }
+            if($model->selection_wise == StudentReports::COURSE_GENDER){
+            return $this->renderPartial('partials/_admission_add_course_gender_print', ['reports' => $reports]);
+            }
+        }
+    }
 }

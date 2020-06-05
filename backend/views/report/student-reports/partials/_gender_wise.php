@@ -147,17 +147,9 @@
                     <tr>
                         <th><span style="display:inline-block; width:200px;">Aggregate</span></th>
                         <th>
-                                    <table class="searchtable table table-bordered table-striped">
-                                        <tr>
-                                            <th colspan="3">Total</th>
-                                        </tr>
-                                        
-                                    </table>
-                                </th>
-                                                                                <th class="js-showColoumns" style="display:none">
                             <table class="searchtable table table-bordered table-striped">
                                 <tr>
-                                    <th colspan="3">Male </th>
+                                    <th colspan="3">TOTAL </th>
                                 </tr>
                                 
                             </table>
@@ -165,12 +157,19 @@
                                                                                     <th class="js-showColoumns" style="display:none">
                                     <table class="searchtable table table-bordered table-striped">
                                         <tr>
+                                            <th colspan="3">Male</th>
+                                        </tr>
+                                        
+                                    </table>
+                                </th>
+                                                            <th class="js-showColoumns" style="display:none">
+                                    <table class="searchtable table table-bordered table-striped">
+                                        <tr>
                                             <th colspan="3">Female</th>
                                         </tr>
                                         
                                     </table>
                                 </th>
-                                                            
                                 <th width="10%">Details</th>
                     </tr>
 
@@ -180,7 +179,7 @@
                             <td>
                                     <table class="searchtable table table-bordered table-striped">
                                         <tr>
-                                            <td><?=$totalReport['male'] + $totalReport['female'];?></td>
+                                            <td><?=$reports['male'] + $reports['female'];?></td>
                                         </tr>
                                     </table>
 
@@ -188,7 +187,7 @@
                             <td class="js-showColoumns" style="display:none">
                                 <table class="searchtable table table-bordered table-striped">
                                     <tr>
-                                        <td><?=$totalReport['male'];?></td>
+                                        <td><?=$reports['male'];?></td>
                                         
                                     </tr>
                                 </table>
@@ -196,7 +195,7 @@
                                                             <td class="js-showColoumns" style="display:none">
                                     <table class="searchtable table table-bordered table-striped">
                                         <tr>
-                                            <td ><?=$totalReport['female'];?></td>
+                                            <td ><?=$reports['female'];?></td>
                                         </tr>
                                     </table>
 
@@ -208,34 +207,35 @@
                     
                     <!--for class Row-->
                     <?php
-                        if(!empty($reports)){
+                        if(!empty($reports['academicYear'])){
                             $dataNum = 1;
                             $dataSec = 1;
                             $dataStr = 1;
                             $datablk = 1;
                             
-                            foreach ($reports as $academic => $acReport) {
+                            foreach ($reports['academicYear'] as $academic => $acReport) {
                     ?>
                             <tr class="leveltwo"  style="display:none;">
                                         <td><a class="js-classWiseClick" data-num="<?=$dataNum;?>" href="javascript:;"><?=$academic;?> <i class="fa fa-chevron-right" aria-hidden="true"></i></a></td>
+                                        
                                         <td>
                                                 <table class="searchtable table table-bordered table-striped">
                                                     <tr>
-                                                    <td><?=$academicYearReport[$academic]['male'] + $academicYearReport[$academic]['female'] ;?></td>
+                                                    <td><?=$acReport['male'] + $acReport['female'] ;?></td>
                                                     </tr>
                                                 </table>
                                             </td>
-                                                                            <td class="js-showColoumns" style="display:none">
+                                            <td class="js-showColoumns" style="display:none">
                                             <table class="searchtable table table-bordered table-striped">
                                                 <tr>
-                                                    <td><?=$academicYearReport[$academic]['male'];?></td>
+                                                    <td><?=$acReport['male'];?></td>
                                                 </tr>
                                             </table>
                                         </td>
                                                                             <td class="js-showColoumns" style="display:none">
                                                 <table class="searchtable table table-bordered table-striped">
                                                     <tr>
-                                                    <td><?=$academicYearReport[$academic]['female'];?></td>
+                                                    <td><?=$acReport['female'];?></td>
                                                 </tr>
                                                 </table>
                                             </td>
@@ -244,30 +244,32 @@
                             </tr>                                
                     
                     <?php
-                            if(!empty($acReport)){
-                                foreach ($acReport as $regional => $rcReport) {
+                            if(!empty($acReport['regional'])){
+                                foreach ($acReport['regional'] as $regional => $rcReport) {
                    ?>
                                             <tr class="levelthree js-sectionWise<?=$dataNum;?>" data-sec="<?=$dataSec;?>" style="display:none">
                                         <td><a class="js-showEnrollWise" data-sec="<?=$dataSec;?>" href="javascript:;"><?=$regional;?>
                                                 <i class="fa fa-chevron-right" aria-hidden="true"></i></a></td>
+                                        
                                         <td>
                                                 <table class="searchtable table table-bordered table-striped">
                                                     <tr>
-                                                        <td><?=$regionalReport[$academic][$regional]['male'] + $regionalReport[$academic][$regional]['female']; ?></td>
+                                                        <td><?=$rcReport['male'] + $rcReport['female']; ?></td>
                                                     </tr>
                                                 </table>
-                                            </td>
-                                                                                    <td class="js-showColoumns" style="display:none">
+                                            </td>        
+                                                
+                                                <td class="js-showColoumns" style="display:none">
                                             <table class="searchtable table table-bordered table-striped">
                                                 <tr>
-                                                    <td><?=$regionalReport[$academic][$regional]['male']; ?></td>
+                                                    <td><?=$rcReport['male']; ?></td>
                                                 </tr>
                                             </table>
                                         </td>
                                                                                     <td class="js-showColoumns" style="display:none">
                                                 <table class="searchtable table table-bordered table-striped">
                                                     <tr>
-                                                        <td><?=$regionalReport[$academic][$regional]['female']; ?></td>
+                                                        <td><?=$rcReport['female']; ?></td>
                                                     </tr>
                                                 </table>
                                             </td>
@@ -276,31 +278,31 @@
                                             <td  class="text-c"><a class="js-showAllColoumns" href="javascript:;"><i class="fa fa-plus" aria-hidden="true"></i></a></td>
                                     </tr>
                     <?php
-                                        if(!empty($rcReport)){
-                                            foreach ($rcReport as $stream => $strReport){
+                                        if(!empty($rcReport['streamCode'])){
+                                            foreach ($rcReport['streamCode'] as $stream => $strReport){
                     ?>
                                     <tr class="levelfour js-studentWise<?=$dataSec;?> js-strYearData<?=$dataNum;?>" data-str="<?=$dataStr;?>" style="display:none">
                                                 <td><a class="js-showStreamWise" data-str="<?=$dataStr;?>" href="javascript:;"><?=$stream;?>
-                                                        <i class="fa fa-chevron-right" aria-hidden="true"></i></a> 
+                                                    <i class="fa fa-chevron-right" aria-hidden="true"></i></a>    
                                                 </td>
                                                 <td>
                                                         <table class="searchtable table table-bordered table-striped">
                                                             <tr>
-                                                                <td><?=$streamReport[$academic][$regional][$stream]['male'] + $streamReport[$academic][$regional][$stream]['female'];?></td>
+                                                                <td><?=$strReport['male'] + $strReport['female'];?></td>
                                                             </tr>
                                                         </table>
-                                                    </td>
+                                                </td>
                                                                                                     <td class="js-showColoumns" style="display:none">
                                                     <table class="searchtable table table-bordered table-striped">
                                                         <tr>
-                                                            <td><?=$streamReport[$academic][$regional][$stream]['male'];?></td>
+                                                            <td><?=$strReport['male'];?></td>
                                                         </tr>
                                                     </table>
                                                 </td>
                                                                                                     <td class="js-showColoumns" style="display:none">
                                                         <table class="searchtable table table-bordered table-striped">
                                                             <tr>
-                                                                <td><?=$streamReport[$academic][$regional][$stream]['female'];?></td>
+                                                                <td><?=$strReport['female'];?></td>
                                                             </tr>
                                                         </table>
                                                     </td>
@@ -308,8 +310,8 @@
                                                     <td  class="text-c"><a class="js-showAllColoumns" href="javascript:;"><i class="fa fa-plus" aria-hidden="true"></i></a></td>
                                             </tr>
                     <?php
-                                            if(!empty($strReport)){
-                                                foreach ($strReport as $block => $blkReport) {
+                                            if(!empty($strReport['blockCode'])){
+                                                foreach ($strReport['blockCode'] as $block => $blkReport) {
                     ?>
                                             <tr class="levelfive js-blockWise<?=$dataStr;?> js-strYearData<?=$dataNum;?> js-rcData<?=$dataSec;?>" data-str="<?=$datablk;?>" style="display:none">
                                                 <td><a class="js-showBlockWise" data-str="<?=$datablk;?>" href="javascript:;"><?=$block;?>
@@ -318,21 +320,21 @@
                                                 <td>
                                                         <table class="searchtable table table-bordered table-striped">
                                                             <tr>
-                                                                <td><?=$blockReport[$academic][$regional][$stream][$block]['male'] + $blockReport[$academic][$regional][$stream][$block]['female'];?></td>
+                                                                <td><?=$blkReport['male'] + $blkReport['female'];?></td>
                                                             </tr>
                                                         </table>
                                                     </td>
-                                                                                                    <td class="js-showColoumns" style="display:none">
+                                                <td class="js-showColoumns" style="display:none">
                                                     <table class="searchtable table table-bordered table-striped">
                                                         <tr>
-                                                            <td><?=$blockReport[$academic][$regional][$stream][$block]['male'];?></td>
+                                                            <td><?=$blkReport['male'];?></td>
                                                         </tr>
                                                     </table>
                                                 </td>
                                                                                                     <td class="js-showColoumns" style="display:none">
                                                         <table class="searchtable table table-bordered table-striped">
                                                             <tr>
-                                                                <td><?=$blockReport[$academic][$regional][$stream][$block]['female'];?></td>
+                                                                <td><?=$blkReport['female'];?></td>
                                                             </tr>
                                                         </table>
                                                     </td>
@@ -383,18 +385,21 @@
             $(".js-sectionWise" + num).toggle(500);
             $(this).find('i').toggleClass('fa-chevron-right fa-chevron-down');
             var getEnrollClass = $(".js-sectionWise" + num).attr('data-sec');
-            $(".js-strYearData" + num).hide(500);
+            $(".js-strYearData" + num ).hide(500);
             $(".js-studentWise" + getEnrollClass).hide(500);
             $(".js-sectionWise" + num).find('i').removeClass('fa-chevron-down');
             $(".js-sectionWise" + num).find('i').addClass('fa-chevron-right');
-            $(".js-strYearData" + num).find('i').removeClass('fa-chevron-down');
-            $(".js-strYearData" + num).find('i').addClass('fa-chevron-right');
+            $(".js-strYeardata" + num ).find('i').removeClass('fa-chevron-down');
+            $(".js-strYeardata" + num ).find('i').addClass('fa-chevron-right');
         });
         $('.js-showEnrollWise').click(function () {
             var sec = $(this).attr('data-sec');
             $(".js-studentWise" + sec).toggle(500);
             $(this).find('i').toggleClass('fa-chevron-right fa-chevron-down');
             $(".js-rcData" + sec ).hide(500);
+            $(".js-studentWise" + sec).find('i').removeClass('fa-chevron-down');
+            $(".js-studentWise" + sec).find('i').addClass('fa-chevron-right');
+            
         });
         $('.js-showStreamWise').click(function () {
             var str = $(this).attr('data-str');
