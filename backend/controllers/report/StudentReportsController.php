@@ -237,8 +237,7 @@ class StudentReportsController extends \backend\controllers\AdminController
             $postParams = Yii::$app->request->post();
             $reports = $model->getNewReport($postParams);
             if(!empty($reports)){
-                $totalReport = $model->getTotalReportData();
-                $academicYearReport = $model->getAcademicReportData();
+
             }
             
             if($model->selection_type == StudentReports::WHOLE || $model->selection_type == StudentReports::STREAM_WISE){
