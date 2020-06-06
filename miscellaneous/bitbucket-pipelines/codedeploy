@@ -25,10 +25,10 @@ echo ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
 deploy_groups=()
 if [ "$BITBUCKET_BRANCH" == "master" ]
 then
-    deploy_groups=(NIOS)
+    deploy_groups=(sdmis)
 elif [ "$BITBUCKET_BRANCH" == "uat" ]
 then
-    deploy_groups=(NIOS-UAT)
+    deploy_groups=(sdmis)
 fi
 
 for deploy_group in ${deploy_groups[*]}

@@ -1,8 +1,8 @@
 #!/bin/bash
 
 HTTPD_DIR="/etc/httpd"
-NIOS_DIR="/var/www/nios"
-NIOS_BACKUP_DIR="/var/www/nios_old"
+SDMIS_DIR="/var/www/sdmis"
+SDMIS_BACKUP_DIR="/var/www/sdmis"
 DEPLOYMENT_GROUP_NAME_ENV=$(echo "$DEPLOYMENT_GROUP_NAME" | cut -d- -f1)
 
 #############################
@@ -20,7 +20,7 @@ echo "END: Composer Assets Plugin:" `date +'%H:%M:%S'`
 ############################
 #change directory to application code
 ############################
-cd $NIOS_DIR
+cd $SDMIS_DIR
 
 ####
 #create directories and fix permissions
@@ -84,25 +84,25 @@ echo "END: Create Directories & fix permissions:" `date +'%H:%M:%S'`
 #############################
 
 #If there is no vendor directory, then lets download the vendor from s3 to speed up the composer install
-if [ ! -d $NIOS_DIR/vendor ]; then
+if [ ! -d $SDMIS_DIR/vendor ]; then
     
     #if the vendor directory exists in the previous install then using it
-    if [ -d $NIOS_BACKUP_DIR/vendor ]; then
+    if [ -d $SDMIS_BACKUP_DIR/vendor ]; then
         echo "START: Syncing vendor from previous installation:" `date +'%H:%M:%S'`
-        rsync -azqp $NIOS_BACKUP_DIR/vendor/ vendor/
+        rsync -azqp $SDMIS_BACKUP_DIR/vendor/ vendor/
         echo "END: Syncing vendor from previous installation:" `date +'%H:%M:%S'`
     fi
 fi
 
 #update/install composer packages
 echo "START: Composer Update:" `date +'%H:%M:%S'`
-/usr/bin/composer install --no-interaction --optimize-autoloader --no-progress -d $NIOS_DIR
+/usr/bin/composer install --no-interaction --optimize-autoloader --no-progress -d $SDMIS_DIR
 echo "END: Composer Update:" `date +'%H:%M:%S'`
 
 #############################
 #Yii2 Config Files
 #############################
-aws s3 cp s3://nios-asg-codedeploy/Config/ . --recursive
+aws s3 cp s3://sdmis-code-deploy/Config/ . --recursive
 
 #############################
 #RUNNING DB MIGRATION

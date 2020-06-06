@@ -1,7 +1,7 @@
 #!/bin/bash
 
-NIOS_DIR="/var/www/nios"
-NIOS_BACKUP_DIR="/var/www/nios_old"
+SDMIS_DIR="/var/www/sdmis"
+SDMIS_BACKUP_DIR="/var/www/sdmis_old"
 
 service php-fpm stop
 service httpd stop
@@ -22,8 +22,8 @@ fi
 #CodeDeploy complains in AutoScaling scenario as there is no file overwrite option, when codedeploy is launched automatically from ASG
 #making a backup of the current nios system.
 
-if [ -d $NIOS_BACKUP_DIR ]; then
-    rm -rf $NIOS_BACKUP_DIR
+if [ -d $SDMIS_BACKUP_DIR ]; then
+    rm -rf $SDMIS_BACKUP_DIR
 fi
 
-mv $NIOS_DIR $NIOS_BACKUP_DIR
+mv $SDMIS_DIR $SDMIS_BACKUP_DIR
