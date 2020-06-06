@@ -8,7 +8,7 @@ pipelines:
                     - export BITBUCKET_BRANCH_CHECK=master
                     - bash miscellaneous/bitbucket-pipelines/check
                     - bash miscellaneous/bitbucket-pipelines/prerequisite
-                 #   - bash miscellaneous/bitbucket-pipelines/s3_sync
+                    - bash miscellaneous/bitbucket-pipelines/s3_sync
                     - bash miscellaneous/bitbucket-pipelines/codedeploy
                     
     tags:
@@ -18,7 +18,7 @@ pipelines:
                     - export BITBUCKET_BRANCH_CHECK=master
                     - bash miscellaneous/bitbucket-pipelines/check
                     - bash miscellaneous/bitbucket-pipelines/prerequisite
-                  #  - bash miscellaneous/bitbucket-pipelines/s3_sync
+                    - bash miscellaneous/bitbucket-pipelines/s3_sync
                     - bash miscellaneous/bitbucket-pipelines/codedeploy
     custom:
         push-to-master:
@@ -28,7 +28,7 @@ pipelines:
                     - export BITBUCKET_BRANCH_CHECK=master
                     - bash miscellaneous/bitbucket-pipelines/check
                     - bash miscellaneous/bitbucket-pipelines/prerequisite
-                   # - bash miscellaneous/bitbucket-pipelines/s3_sync
+                    - bash miscellaneous/bitbucket-pipelines/s3_sync
                     - bash miscellaneous/bitbucket-pipelines/codedeploy
                     
         push-to-without-s3-master:

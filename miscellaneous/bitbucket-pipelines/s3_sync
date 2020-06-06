@@ -7,7 +7,7 @@ echo ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;"
 s3_buckets=()
 if [ "$BITBUCKET_BRANCH" == "master" ]
 then
-    s3_buckets=(nios-asg-static)
+    s3_buckets=(sdmis-static)
 fi
 
 for bucket in ${s3_buckets[*]}
