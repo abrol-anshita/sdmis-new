@@ -47,6 +47,10 @@ return [
     'amazons3.region' => 'ap-south-1',
     'enabled.email.api' => 'awsSes', //sendGrid
     'aws.url.validity.minutes' => 10,
+    
+    'asg.amazons3.key' => 'AKIAXRD2RIGV74N2APF6', 
+    'asg.amazons3.secret' => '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',
+    'asg.amazons3.bucket' => 'nios-asg',
 
     'amazons3.sqs.key' => 'AKIAI5FI6G2CGWMA2YVA ',
     'amazons3.sqs.secret' => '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',
@@ -59,10 +63,10 @@ return [
     'student.default.photo' => $httpProtocol.'://'.$domain.'/static/dist/pdf/images/student-img-blank.jpg',
     'student.default.signature' => $httpProtocol.'://'.$domain.'/static/dist/pdf/images/signature-blank.jpg',
     
-    'existing_learner.s3.uri' => 'https://s3.ap-south-1.amazonaws.com/nios-ex-students/',
+    'existing_learner.s3.uri' => 'https://nios-ex-students.s3.ap-south-1.amazonaws.com/existing-students/',
     'existing_learner.bucket' => 'nios-ex-students',
-    'existing_learner.s3.sec_photo' => 'nios-10ph',
-    'existing_learner.s3.sr_sec_photo' => 'nios-12ph',
+    'existing_learner.s3.sec_photo' => 'NIOS10PH',
+    'existing_learner.s3.sr_sec_photo' => 'NIOS12PH',
      
     'payu' => [
         'url' => 'https://secure.payu.in/_payment',
