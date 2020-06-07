@@ -59,6 +59,7 @@ class StudentResultSearch extends \common\models\Student
         ;
 
         $query->innerJoin('student_result', 'student_result.student_id = student.id');
+       
 
         if (isset($params['selectCols'])) {
             $query->select($params['selectCols']);
@@ -67,7 +68,7 @@ class StudentResultSearch extends \common\models\Student
         if ($dataArr) {
             $query = \common\models\StudentResult::find();
             $selectParams = [
-                'student.enrollment_no', 'student.name',  'student.reference_no',
+               'study_center.code','study_center.name as ai_name','study_center.address1','student.enrollment_no', 'student.name',  'student.reference_no',
                 new \yii\db\Expression("MAX(case when num = 1 and t.subject_code not in (3144, 3145,3146,3147,3148)then t.subject_code else '' end) as subject1"),
                 new \yii\db\Expression("MAX(case when num = 1 and t.subject_code not in (3144, 3145,3146,3147,3148)then t.grade else '' end) as grade1"),
                 new \yii\db\Expression("MAX(case when num = 2 and t.subject_code not in (3144, 3145,3146,3147,3148)then t.subject_code else '' end) as subject2"),
@@ -109,6 +110,7 @@ class StudentResultSearch extends \common\models\Student
 
             $query->innerJoin(['t' => $query2], 't.studentId = student_result.student_id');
             $query->innerJoin('student', 'student_result.student_id = student.id');
+            $query->innerJoin('study_center', 'study_center.id = student.study_center_id');
             $query->select($selectParams);
             $query->groupBy('t.student_id');
         }

@@ -144,7 +144,7 @@ trait StudentResultEntryTrait
         $searchModel->study_center_id = $this->studyCenterId;
         
         $exportData = $searchModel->search(\Yii::$app->request->queryParams, true);
-        $headerFields = ['S.No.','Enrollment No','Student Name', 'Reference No',
+        $headerFields = ['S.No.','AI Code','AI Name','AI Address','Enrollment No','Student Name', 'Reference No',
             'Subject 1', 'Grade', 'Subject 2', 'Grade','Subject 3', 'Grade','Subject 4', 'Grade',
             'Subject 5', 'Grade','Subject 6', 'Grade','Subject 7', 'Grade',
              'Talent 1', 'Talent 2', 'Virtue 1', 'Virtue 2', 'Virtue 3', 'Result'

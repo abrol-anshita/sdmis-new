@@ -148,7 +148,9 @@ $results = common\models\StudentResult::getResultDropDown();
                     <table cellspacing="0" style="width:100%;  border: solid 0.264583333mm #000000;">
                         <tr>
                             <td align="center" style="font-size:10pt; font-weight:bold; padding:2mm; text-align:center;">S.No</td>
-                           
+                            <td align="center" style="text-align: left; border-left: solid 0.264583333mm #000000; font-size:10pt;  font-weight:bold; padding:2mm; font-weight:bold;">AI Code</td>
+                            <td align="center" style="text-align: left; border-left: solid 0.264583333mm #000000; font-size:10pt;  font-weight:bold; padding:2mm; font-weight:bold;">AI Name</td>
+                            <td align="center" style="text-align: left; border-left: solid 0.264583333mm #000000; font-size:10pt;  font-weight:bold; padding:2mm; font-weight:bold;">AI Address</td>
                             <td align="center" style="text-align: left; border-left: solid 0.264583333mm #000000; font-size:10pt;  font-weight:bold; padding:2mm; font-weight:bold;">Enrollment No</td>
                             <td align="center" style="text-align: left; border-left: solid 0.264583333mm #000000; font-size:10pt;  font-weight:bold; padding:2mm; font-weight:bold;">Student Name</td>
                             <td align="center" style="text-align: left; border-left: solid 0.264583333mm #000000; font-size:10pt;  font-weight:bold; padding:2mm; font-weight:bold;">Reference No</td>
@@ -176,7 +178,9 @@ $results = common\models\StudentResult::getResultDropDown();
                         <?php $i = 0; foreach($data as $record): $i++; ?>
                         <tr>
                             <td align="center" style="  font-size:10pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $i; ?></td>
-                           
+                            <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $record['code']; ?></td>
+                            <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $record['ai_name']; ?></td>
+                            <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $record['address1']; ?></td>
                             <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $record['enrollment_no']; ?></td>
                             <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $record['name']; ?></td>
                             <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $record['reference_no']; ?></td>
