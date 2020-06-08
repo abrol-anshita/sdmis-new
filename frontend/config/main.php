@@ -15,6 +15,13 @@ return [
         '@bower' => '@vendor/bower-asset',
         '@npm'   => '@vendor/npm-asset',
     ],
+    'on beforeRequest' => function ($event) {
+        if (YII_ENV == "prod" && isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'http') {
+            $redirectUrl = preg_replace('/^http:/i', 'https:', Yii::$app->request->getAbsoluteUrl());
+            \Yii::$app->response->redirect($redirectUrl, 301)->send();
+            \Yii::$app->end();
+        }
+    },
     'components' => [
         'log' => [
             'traceLevel' => YII_DEBUG ? 3 : 0,

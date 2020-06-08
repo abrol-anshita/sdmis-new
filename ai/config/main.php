@@ -13,6 +13,13 @@ return [
     'controllerNamespace' => 'ai\controllers',
     'bootstrap' => ['log'],
     'modules' => [],
+    'on beforeRequest' => function ($event) {
+        if (YII_ENV == "prod" && isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'http') {
+            $redirectUrl = preg_replace('/^http:/i', 'https:', Yii::$app->request->getAbsoluteUrl());
+            \Yii::$app->response->redirect($redirectUrl, 301)->send();
+            \Yii::$app->end();
+        }
+    },
     'aliases' => [
         '@bower' => '@vendor/bower-asset',
         '@npm'   => '@vendor/npm-asset',
