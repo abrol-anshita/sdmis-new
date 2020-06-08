@@ -70,7 +70,7 @@ use yii\helpers\Html;
             <div id="globalLoader" class="loading__wrapper theme3 hide d-print-none">
                 <div class="loading__spinner"> 
                     <div class="loader"> 
-                        <span><img width="24" height="24" src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/loading.svg"></span> 
+                        <span><img width="24" height="24" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/loading.svg"></span> 
                         <span class="text">Please wait ...</span> 
                     </div> 
                 </div>
