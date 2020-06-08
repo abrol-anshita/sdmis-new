@@ -12,6 +12,7 @@ use yii\helpers\Url;
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <?= Html::csrfMetaTags() ?>
+        <?php header( 'X-FRAME-OPTIONS: SAMEORIGIN' ); ?>
         <title><?= Html::encode($this->title) ?> - National Institute of Open Schooling</title>
         <meta name="description" content="<?= Html::encode($this->title) ?>" />
         <link rel="icon" href="<?= Yii::$app->params['staticHttpPath'] ?>/dist/images/favicon/favicon.ico" type="image/x-icon"/>
