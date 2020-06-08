@@ -55,7 +55,8 @@ return [
     'amazons3.sqs.key' => 'AKIAI5FI6G2CGWMA2YVA ',
     'amazons3.sqs.secret' => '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',
     'amazons3.sqs.region' => 'ap-south-1',
-    'amazons3.sqs.url' => 'https://sqs.ap-south-1.amazonaws.com/517800542635/nios-production',
+ //   'amazons3.sqs.url' => 'https://sqs.ap-south-1.amazonaws.com/517800542635/nios-production',
+    'amazons3.sqs.url' => 'https://sqs.ap-south-1.amazonaws.com/586386027733/sdmis-production',
     
     'paper.downloading.time' => '10:00',
     'ondemand.confirm.date.allow' => '10:00',
