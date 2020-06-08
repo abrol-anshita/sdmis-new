@@ -1221,6 +1221,11 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/student-reports/admission']),
+                        'name' => 'Admission Report',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/report/student-reports/regional-center-wise']),
                         'name' => 'Regional Centre And Study Center Wise',
                     ],
