@@ -63,6 +63,7 @@ class StudentReports extends yii\base\Model
     const DISABILITY_WISE = 'disability';
     const REGION_WISE_STUDY_CENTER = 'region_study_center';
     const REGION_STATE_WISE_STUDY_CENTER = 'region_state_study_center';
+    const AGE_RANGE_WISE = 'age_range';
     const COURSE = 'course';
     const GENDER = 'gender';
     const COURSE_GENDER = 'course_gender';
@@ -419,7 +420,7 @@ class StudentReports extends yii\base\Model
             StudentReports::DISABILITY_WISE => 'Disability Wise',
             StudentReports::NATIONAL_STATE_WISE => 'National State Wise', 
             StudentReports::INTERNATIONAL_STATE_WISE => 'International State Wise', 
-            
+            StudentReports::AGE_RANGE_WISE => 'Age Range Wise',
                 ];
     }
     
@@ -653,6 +654,28 @@ class StudentReports extends yii\base\Model
             $selectCols[] = 'list_type.name AS addName';
             $query->innerJoin('list_type', 'list_type.id = student.disability_id');
             $query->andWhere('student.disability_id != :notApplicable', [':notApplicable' => StudentReports::NOT_APPLICABLE ]);
+            $query->groupBy($groupBy);
+        }
+        if($this->selection_type == StudentReports::AGE_RANGE_WISE){
+            $groupBy = new \yii\db\Expression("CASE WHEN ROUND(DATEDIFF(DATE(FROM_UNIXTIME(student.created_on)), date_of_birth)/365, 0) BETWEEN 0 AND 13 THEN 'upto 13'
+                            WHEN ROUND(DATEDIFF(DATE(FROM_UNIXTIME(student.created_on)), date_of_birth)/365, 0) BETWEEN 14 AND 20 THEN '14-20'
+                            WHEN ROUND(DATEDIFF(DATE(FROM_UNIXTIME(student.created_on)), date_of_birth)/365, 0) BETWEEN 21 AND 25 THEN '21-25'
+                            WHEN ROUND(DATEDIFF(DATE(FROM_UNIXTIME(student.created_on)), date_of_birth)/365, 0) BETWEEN 26 AND 30 THEN '26-30'
+                            WHEN ROUND(DATEDIFF(DATE(FROM_UNIXTIME(student.created_on)), date_of_birth)/365, 0) BETWEEN 31 AND 35 THEN '31-35'
+                            WHEN ROUND(DATEDIFF(DATE(FROM_UNIXTIME(student.created_on)), date_of_birth)/365, 0) BETWEEN 36 AND 40 THEN '36-40'
+                            WHEN ROUND(DATEDIFF(DATE(FROM_UNIXTIME(student.created_on)), date_of_birth)/365, 0) BETWEEN 41 AND 45 THEN '41-45'
+                            WHEN ROUND(DATEDIFF(DATE(FROM_UNIXTIME(student.created_on)), date_of_birth)/365, 0) BETWEEN 46 AND 50 THEN '46-50'
+                            WHEN ROUND(DATEDIFF(DATE(FROM_UNIXTIME(student.created_on)), date_of_birth)/365, 0) >50 THEN 'above 50' END");
+            $selectCols[] = new \yii\db\Expression("CASE WHEN ROUND(DATEDIFF(DATE(FROM_UNIXTIME(student.created_on)), date_of_birth)/365, 0) BETWEEN 0 AND 13 THEN 'upto 13'
+                                WHEN ROUND(DATEDIFF(DATE(FROM_UNIXTIME(student.created_on)), date_of_birth)/365, 0) BETWEEN 14 AND 20 THEN '14-20'
+                                WHEN ROUND(DATEDIFF(DATE(FROM_UNIXTIME(student.created_on)), date_of_birth)/365, 0) BETWEEN 21 AND 25 THEN '21-25'
+                                WHEN ROUND(DATEDIFF(DATE(FROM_UNIXTIME(student.created_on)), date_of_birth)/365, 0) BETWEEN 26 AND 30 THEN '26-30'
+                                WHEN ROUND(DATEDIFF(DATE(FROM_UNIXTIME(student.created_on)), date_of_birth)/365, 0) BETWEEN 31 AND 35 THEN '31-35'
+                                WHEN ROUND(DATEDIFF(DATE(FROM_UNIXTIME(student.created_on)), date_of_birth)/365, 0) BETWEEN 36 AND 40 THEN '36-40'
+                                WHEN ROUND(DATEDIFF(DATE(FROM_UNIXTIME(student.created_on)), date_of_birth)/365, 0) BETWEEN 41 AND 45 THEN '41-45'
+                                WHEN ROUND(DATEDIFF(DATE(FROM_UNIXTIME(student.created_on)), date_of_birth)/365, 0) BETWEEN 46 AND 50 THEN '46-50'
+                                WHEN ROUND(DATEDIFF(DATE(FROM_UNIXTIME(student.created_on)), date_of_birth)/365, 0) >50 THEN 'above 50' END addName");
+            $orderBy['addName'] = SORT_ASC;
             $query->groupBy($groupBy);
         }
         if($this->selection_wise == StudentReports::COURSE){
