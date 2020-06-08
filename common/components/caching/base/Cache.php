@@ -42,7 +42,7 @@ class Cache extends \yii\base\Component
     {
         $cachePeriod = ($cachePeriodInSecs == 0) ? $this->cachePeriod : $cachePeriodInSecs;
         $this->cache->set($key, $data);
-        $this->cache->expire($key, $cachePeriod);
+//        $this->cache->expire($key, $cachePeriod);
         return TRUE;
     }
 
