@@ -47,10 +47,6 @@ return [
     'amazons3.region' => 'ap-south-1',
     'enabled.email.api' => 'awsSes', //sendGrid
     'aws.url.validity.minutes' => 10,
-    
-    'asg.amazons3.key' => 'AKIAXRD2RIGV74N2APF6', 
-    'asg.amazons3.secret' => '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',
-    'asg.amazons3.bucket' => 'nios-asg',
 
     'amazons3.sqs.key' => 'AKIAI5FI6G2CGWMA2YVA ',
     'amazons3.sqs.secret' => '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',

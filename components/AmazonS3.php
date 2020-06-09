@@ -58,21 +58,7 @@ class AmazonS3 extends Component
     {
         $parseUrl = parse_url($mediaPath, PHP_URL_PATH);
         $key = ltrim($parseUrl, "/");
-        
-        $ifAsgBucket = strpos($mediaPath, Yii::$app->params['asg.amazons3.bucket']);
-        if($ifAsgBucket){
-            $parseUrl = parse_url($mediaPath, PHP_URL_PATH);
-            $key = ltrim($parseUrl, "/");
-            $this->s3Client = new S3Client(array(
-                'credentials' => array(
-                    'key' => Yii::$app->params['asg.amazons3.key'],
-                    'secret' => Yii::$app->params['asg.amazons3.secret']
-                ),
-                'region' => Yii::$app->params['amazons3.region'],
-                'version' => 'latest'
-            ));
-            $this->bucket = Yii::$app->params['asg.amazons3.bucket'];
-        }
+ 
         $url_creator = $this->s3Client->getCommand('GetObject', [
             'Bucket' => $this->bucket,
             'Key' => $key
