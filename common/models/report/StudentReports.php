@@ -717,7 +717,9 @@ class StudentReports extends yii\base\Model
             $query->groupBy($groupBy);
             $query->orderBy($orderBy);
         $query->select($selectCols);
-        $query->andWhere('student.application_status = :approved', [':approved' => $this->active]);
+        $query->andWhere(['IN', 'student.application_status', [
+                Student::APPLICATION_STATUS_APPROVED, 
+                Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
         
 //         echo $query->createCommand()->getRawSql(); die;
         
