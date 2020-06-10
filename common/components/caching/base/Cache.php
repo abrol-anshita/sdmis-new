@@ -39,7 +39,7 @@ class Cache extends \yii\base\Component
     }
     
     private function setCache($key, $data, $cachePeriodInSecs = 0)
-    {
+    { 
         $cachePeriod = ($cachePeriodInSecs == 0) ? $this->cachePeriod : $cachePeriodInSecs;
         $this->cache->set($key, $data, $cachePeriod);
         return TRUE;
