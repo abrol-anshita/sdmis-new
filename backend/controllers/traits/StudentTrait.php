@@ -433,7 +433,8 @@ trait StudentTrait
     public function actionClearCache()
     {
         try {
-            Yii::$app->cache->executeCommand('FLUSHALL');
+            Yii::$app->cache->flush();
+//            Yii::$app->cache->executeCommand('FLUSHALL');
         } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
