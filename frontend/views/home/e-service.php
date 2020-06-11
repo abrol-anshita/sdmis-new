@@ -194,7 +194,7 @@ $sign = Student::currencySign($studentModel->admission_type);
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-                                                <li><a class="counters__wrapper__main--tile__action--item" href="javascript;:" data-toggle="modal" data-target="#exampleModal">Change Exam centre</a></li> 
+                                                <!--<li><a class="counters__wrapper__main--tile__action--item" href="javascript;:" data-toggle="modal" data-target="#exampleModal">Change Exam centre</a></li>--> 
                                             </ul>
                                         </div>
                                     </div> 

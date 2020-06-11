@@ -314,7 +314,9 @@ trait MigrateStudentTrait
         }
 
         $model = new ChangeExamCenterModel();
-        $centerData = ChangeExamCenterModel::getCenterData($this->_studentModel->enrollment_no);
+        $centerData = ChangeExamCenterModel::getCenterData($this->_studentModel->enrollment_no, [
+            'regionalCenterCode' => $this->_studentModel->regional_code
+        ]);
         $model->current_exam_center_id = $centerData['id'];
         $model->student_id = $this->studentId;
         $model->examCenterData = $centerData;
