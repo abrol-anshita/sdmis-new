@@ -83,68 +83,27 @@ class ObeRegistrationController extends AppController
 
     public function actionIndex()
     {
-        if (!empty(Yii::$app->request->get('stream_code'))) {
-            Yii::$app->session->set('stream_code', Yii::$app->request->get('stream_code'));
-        }
-        if (!empty(Yii::$app->request->get('block_code'))) {
-            Yii::$app->session->set('block_code', Yii::$app->request->get('block_code'));
-        }
-        if (!empty(Yii::$app->request->get('is_special_category'))) {
-            Yii::$app->session->set('is_special_category', Yii::$app->request->get('is_special_category'));
-        }
-        if (empty(Yii::$app->session->get('stream_code')) || empty(Yii::$app->session->get('block_code'))) {
+        if (empty(Yii::$app->request->get('stream_code')) || empty(Yii::$app->request->get('block_code'))) {
             return $this->redirect(['home']);
         }
 
+        $blockCode = \common\models\Block::getActiveBlock(Yii::$app->request->get('stream_code'));
+        if (empty($blockCode) || $blockCode != Yii::$app->request->get('block_code')) {
+            throw new \components\exceptions\AppException('Registration for Stream ' . Yii::$app->request->get('stream_code') . ' Block ' . substr(Yii::$app->request->get('block_code'), -1) . ' is closed now!!');
+        }
+
         $model = new \frontend\models\RegistrationForm;
-        if (!empty(Yii::$app->session->get('course_code')) || !empty(Yii::$app->session->get('state_code'))) {
-            $model->resetStateData();
+        $model->setStateData();
+        
+        if (Yii::$app->session->has('indexList')) {
+            Yii::$app->session->remove('indexList');
         }
-        $model->stream_code = Yii::$app->session->get('stream_code');
-        $model->block_code = Yii::$app->session->get('block_code');
-        if (Yii::$app->session->has('is_special_category') && !empty(Yii::$app->session->get('is_special_category'))) {
-            $model->is_special_category = Yii::$app->session->get('is_special_category');
-        }
-        $model->block_code = Yii::$app->session->get('block_code');
+        
         $model->scenario = RegistrationForm::SCENARIO_FIRST_STEP;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             if ($model->validate()) {
-
-                if (Yii::$app->session->get('stream_code') < Stream::STREAM_3CODE) {
-                    $model->existing_learner = 0;
-                    $model->enrolment_no = NULL;
-                }
-                if (Yii::$app->session->get('is_special_category') != Student::SPECIAL_CATEGORY_NEPIA) {
-                    $model->command_id = NULL;
-                }
-
-                if (Yii::$app->session->get('stream_code') == Stream::STREAM_3CODE && $model->course_code == \common\models\Course::SENIOR_SECONDARY) {
-                    Yii::$app->session->set('stream_code', Stream::STREAM_4CODE);
-                }
-                else if (Yii::$app->session->get('stream_code') == Stream::STREAM_4CODE && $model->course_code == \common\models\Course::SECONDARY) {
-                    Yii::$app->session->set('stream_code', Stream::STREAM_3CODE);
-                }
-
-                if (Yii::$app->session->get('stream_code') >= Stream::STREAM_3CODE) {
-
-                    $blockCode = \common\models\Block::getActiveBlock(Yii::$app->session->get('stream_code'));
-                    if (empty($blockCode)) {
-                        throw new \components\exceptions\AppException('Block Date data not found !!');
-                    }
-                    Yii::$app->session->set('block_code', $blockCode);
-                }
-
-                Yii::$app->session->set('state_code', $model->state_code);
-                Yii::$app->session->set('identity_type', $model->identity_type);
-                Yii::$app->session->set('identity_no', $model->identity_no);
-                Yii::$app->session->set('course_code', $model->course_code);
-                Yii::$app->session->set('existing_learner', $model->existing_learner);
-                Yii::$app->session->set('enrolment_no', $model->enrolment_no);
-                Yii::$app->session->set('filled_state', 1);
-                Yii::$app->session->set('is_special_category', $model->is_special_category);
-                Yii::$app->session->set('command_id', $model->command_id);
-                Yii::$app->session->set('other_identity_name', $model->other_identity_name);
+                $model->setIndexData();
                 return $this->redirect(['basic-detail']);
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
@@ -154,10 +113,12 @@ class ObeRegistrationController extends AppController
 
     public function actionBasicDetail()
     {
-        if (Yii::$app->student->isGuest && empty(Yii::$app->session->get('stream_code'))) {
+        $indexList = Yii::$app->session->get('indexList');
+        
+        if (Yii::$app->student->isGuest && empty($indexList['stream_code'])) {
             return $this->redirect(['home']);
         }
-        if (Yii::$app->student->isGuest && empty(Yii::$app->session->get('course_code')) || Yii::$app->student->isGuest && empty(Yii::$app->session->get('state_code'))) {
+        if ((Yii::$app->student->isGuest && empty($indexList['course_code'])) || (Yii::$app->student->isGuest && empty($indexList['state_code']))) {
             return $this->redirect(['index']);
         }
         if (!Yii::$app->student->isGuest && $this->_studentModel->pay_status == Student::PAY_STATUS_PAID && !Student::isAppliedForChange($this->_studentModel->id)) {
@@ -170,28 +131,7 @@ class ObeRegistrationController extends AppController
             $model->loadAddressDetails($this->studentId);
         }
         else {
-            $model->permanent_state = Yii::$app->session->get('state_code');
-            $model->stream_code = Yii::$app->session->get('stream_code');
-            $model->block_code = Yii::$app->session->get('block_code');
-            $model->state_code = Yii::$app->session->get('state_code');
-            $model->identity_type = Yii::$app->session->get('identity_type');
-            $model->identity_no = Yii::$app->session->get('identity_no');
-            $model->course_code = Yii::$app->session->get('course_code');
-            $model->existing_learner = Yii::$app->session->get('existing_learner');
-            $model->enrolment_no = Yii::$app->session->get('enrolment_no');
-            $model->is_special_category = Yii::$app->session->get('is_special_category');
-            $model->command_id = Yii::$app->session->get('command_id');
-            $model->other_identity_name = Yii::$app->session->get('other_identity_name');
-            $model->academic_year = \common\models\AcademicYear::getActiveAcademicYearCode($model->stream_code);
-            if ($model->is_special_category == Student::SPECIAL_CATEGORY_NEPIA || $model->is_special_category == Student::SPECIAL_CATEGORY_JAIL) {
-                $model->email_verified = 1;
-                $model->mobile_verified = 1;
-                $model->ex_serviceman = 0;
-            }
-
-            if ($model->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
-                $model->loadExistingData();
-            }
+            $model->setBasicDetailAttributes($indexList);
         }
         if ($model->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
             $model->scenario = RegistrationForm::SCENARIO_EXISTING_LEARNER;
@@ -202,9 +142,19 @@ class ObeRegistrationController extends AppController
         $model->form_step = !Yii::$app->student->isGuest ? $this->_studentModel->form_step : 0;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
+            $isCourseChanged = !empty($this->_studentModel) && ($model->course_code != $this->_studentModel->course_code) ? true : false;
+            
+            $redirectUrl = 'subject';
+            if($isCourseChanged && $model->course_code == \common\models\Course::SECONDARY){
+                $model->stream_code = Stream::STREAM_1CODE;
+                $model->block_code = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);
+                $model->is_special_category = 0;
+                $redirectUrl = '/registration/optional-detail';
+            }
+            
             if ($model->validate() && $model->validateBasicDetail()) {
                 $model->postBasicDetails();
-                return $this->redirect(['subject']);
+                return $this->redirect([$redirectUrl]);
             }
             $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
         }

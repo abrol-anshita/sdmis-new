@@ -171,4 +171,14 @@ class Course extends BaseCourse
         }
         return '';
     }
+    
+    public static function getObeChangeCourse()
+    {
+        return [
+            self::OBE_LEVEL_A => 'Level A',
+            self::OBE_LEVEL_B => 'Level B',
+            self::OBE_LEVEL_C => 'Level C',
+            self::SECONDARY => 'Secondary',
+        ];
+    }
 }

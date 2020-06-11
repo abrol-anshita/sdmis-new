@@ -29,7 +29,7 @@ $yesNo = frontend\models\RegistrationForm::getYesNO();
 if($model->is_special_category == Student::SPECIAL_CATEGORY_ITI){
     unset($yesNo[1]);
 }
-
+$initialDate = '31-03-'. ($model->academic_year - 7);
 if($model->course_code == Course::OBE_LEVEL_A){
     $initialDate = '31-03-'. ($model->academic_year - 7); 
 }elseif($model->course_code == Course::OBE_LEVEL_B){
@@ -163,6 +163,18 @@ $form = ActiveForm::begin([
                                                 <span class="is__form__label--info" data-toggle="tooltip" title="Email should be a valid email and unique. It would be used for further updates"><i class="fa fa-question-circle-o"></i></span>');
                                             ?>
                                         </div>
+                                        <?php if (!Yii::$app->student->isGuest): ?>
+                                            <div class="col-12 col-md-4">
+                                                <?=
+                                                    $form->field($model, 'course_code', [
+                                                        'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                        'options' => ['class' => 'form-group'],
+                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    ->dropDownList(\common\models\Course::getObeChangeCourse(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Course'])
+                                                    ->label('<span class="is__form__label--title">Course</span>');
+                                                ?>
+                                            </div>
+                                        <?php endif; ?>
                                         <?php if (!$model->email_verified || !$model->mobile_verified) { ?>
                                             <div class="row vocalBtnAdjust">
                                                 <div class="col-12">

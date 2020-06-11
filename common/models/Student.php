@@ -2118,9 +2118,11 @@ class Student extends BaseStudent implements IdentityInterface
      */
     public static function ValidateDateOfBirth($params)
     {
-        if (empty($params) || empty($params['dob']) || empty($params['streamCode']) || empty($params['blockCode']) || empty($params['courseCode'])) {
+        if (empty($params) || empty($params['dob']) || empty($params['streamCode']) 
+                || empty($params['blockCode']) || empty($params['courseCode'])
+                || empty($params['academicYearCode'])) {
 
-            throw new \components\exceptions\AppException('Invalid.args');
+            throw new \components\exceptions\AppException('Invalid.dob.args');
         }
         $dob = date('Y-m-d', strtotime($params['dob']));
         
@@ -3006,7 +3008,7 @@ class Student extends BaseStudent implements IdentityInterface
         StudentPreviousSubject::deleteAll('student_id =:studentId', [':studentId' => $studentId]);
 
         //Delete Study Center
-        if (in_array($studentModel['stream_code'], [Stream::STREAM_1CODE, Stream::STREAM_2CODE])) {
+        if (in_array($studentModel['stream_code'], [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])) {
             StudentStudyCenter::deleteAll('student_id =:studentId', [':studentId' => $studentId]);
         }
 
