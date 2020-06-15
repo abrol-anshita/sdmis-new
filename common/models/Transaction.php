@@ -48,6 +48,8 @@ class Transaction extends BaseTransaction
     const IS_CONSUMED_YES = 1;
     const IS_CONSUMED_NO = 0;
     const IS_CONSUMED_REFUND = 2;
+    const IS_CONSUMED_REFUND_INITIATED = 3;
+    const IS_CONSUMED_REFUND_REJECTED = 4;
     
     const LIMIT = 200;
 
@@ -321,6 +323,7 @@ class Transaction extends BaseTransaction
             \common\models\StudentFee::PAYMENT_MODE_UBI => 'UBI',
             \common\models\StudentFee::PAYMENT_MODE_IDBI => 'IDBI',
             \common\models\StudentFee::PAYMENT_MODE_HDFC => 'HDFC',
+            \common\models\StudentFee::PAYMENT_MODE_IHDFC => 'INT. HDFC',
             \common\models\StudentFee::PAYMENT_MODE_ICICI => 'ICICI',
             \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET => 'CSC WALLET'
         ];
