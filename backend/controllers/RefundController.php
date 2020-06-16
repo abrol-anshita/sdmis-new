@@ -17,12 +17,44 @@ class RefundController extends AdminController
     public function actionIndex()
     {
         $searchModel = new TransactionSearch;
-        $processRefundForm = new ProcessRefundForm;
         $searchModel->status = Transaction::TYPE_STATUS_PAID;
-        
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         
+        $processRefundForm = new ProcessRefundForm;
+        $processRefundForm->scenario = ProcessRefundForm::SCENARIO_INITIATE_REFUND;
+        
         return $this->render('index', [
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider,
+                    'processRefundForm' => $processRefundForm
+        ]);
+    }
+    
+    public function actionInitiate()
+    {
+        $model = new ProcessRefundForm;
+        $model->scenario = ProcessRefundForm::SCENARIO_INITIATE_REFUND;
+        
+        if (Yii::$app->request->isPost) {
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage('Transaction refund initiated successfully.');
+                return $this->redirect(Yii::$app->request->referrer);
+            }
+            
+            $this->setErrorMessage('Transaction refund initiation failed.');
+            return $this->redirect(Yii::$app->request->referrer);
+        }
+    }
+    
+    public function actionSummary()
+    {
+        $searchModel = new TransactionSearch;
+        $dataProvider = $searchModel->refundSearch(\Yii::$app->request->queryParams);
+        
+        $processRefundForm = new ProcessRefundForm;
+        $processRefundForm->setScenario(ProcessRefundForm::SCENARIO_PROCESS_REFUND);
+        
+        return $this->render('summary', [
                     'searchModel' => $searchModel,
                     'dataProvider' => $dataProvider,
                     'processRefundForm' => $processRefundForm
@@ -32,21 +64,16 @@ class RefundController extends AdminController
     public function actionProcess()
     {
         $model = new ProcessRefundForm;
+        $model->scenario = ProcessRefundForm::SCENARIO_PROCESS_REFUND;
+        
         if (Yii::$app->request->isPost) {
-            if ($model->load(Yii::$app->request->post()) && $model->save()) {
-                $this->setSuccessMessage('Transaction refund initiated successfully.');
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->processRefund()) {
+                $this->setSuccessMessage('Transaction refund processed successfully.');
                 return $this->redirect(Yii::$app->request->referrer);
             }
+            
+            $this->setErrorMessage('Transaction process refund failed.');
+            return $this->redirect(Yii::$app->request->referrer);
         }
-    }
-    
-    public function actionSummary()
-    {
-        $searchModel = new TransactionSearch;
-        $dataProvider = $searchModel->refundSearch(\Yii::$app->request->queryParams);
-        return $this->render('summary', [
-                    'searchModel' => $searchModel,
-                    'dataProvider' => $dataProvider,
-        ]);
     }
 }

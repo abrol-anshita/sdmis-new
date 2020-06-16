@@ -97,6 +97,9 @@ class QueueWorkerController extends \yii\console\Controller
                             case BeanstalkJob::ODE_AWARD_SCHEDULER:
                                 self::processUploadedOdeAwardFile($body, $messageId);
                                 break;
+                            case BeanstalkJob::TRANSACTION_REFUND_SCHEDULER:
+                                self::processTransactionRefund($body, $messageId);
+                                break;
                             default:
                                 throw new \components\exceptions\LogException("Invalid SQS Queue Message Tube Name : " . $tube);
                         }
@@ -236,6 +239,36 @@ class QueueWorkerController extends \yii\console\Controller
             if (!$ondemandAwardMedia->downloadAndProcessResultFile($data['awardData'])) {
                 BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
                 BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $ondemandAwardMedia->schedulerJobError);
+                return self::JOB_ERROR;
+            }
+            BeanstalkJob::setJobAsCompleted($jobId, $beanstalkJobId);
+        }
+        catch (\Exception $ex) {
+            BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $ex->getMessage());
+            BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
+            return self::JOB_ERROR;
+        }
+
+        return self::JOB_SUCCESS;
+    }
+    
+    private static function processTransactionRefund($data, $jobId)
+    {
+        if (empty($data) || empty($jobId)) {
+            return self::JOB_ERROR;
+        }
+
+        if (!isset($data['refundData']) || empty($data['refundData'])) {
+            return self::JOB_ERROR;
+        }
+
+        $beanstalkJobId = isset($data['beanstalkJobId']) ? $data['beanstalkJobId'] : NULL;
+        try {
+
+            $transactionRefundModel = new \common\models\TransactionRefund;
+            if (!$transactionRefundModel->processRefund($data['refundData'])) {
+                BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
+                BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $transactionRefundModel->schedulerJobError);
                 return self::JOB_ERROR;
             }
             BeanstalkJob::setJobAsCompleted($jobId, $beanstalkJobId);

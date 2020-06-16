@@ -97,5 +97,45 @@ class PayuMoney extends \yii\base\Component
             throw new exceptions\AppException('Payu Verify Payment Error - ' . $ex->getMessage());
         }
     }
+    
+    public function refundPayment($payuId, $merchantTxn, $amount)
+    {
+        $command = "cancel_refund_transaction";
+        $hashStr = $this->merchantKey . '|' . $command . '|' . $payuId . '|' . $this->merchantSalt;
+
+        $hash = strtolower(hash('sha512', $hashStr));
+        $postParams = [
+            'key' => $this->merchantKey,
+            'hash' => $hash,
+            'var1' => $payuId,
+            'var2' => $merchantTxn,
+            'var3' => $amount,
+            'command' => $command
+        ];
+        
+        $postQueryString = http_build_query($postParams);
+        $url = $this->verifyPaymentUrl;
+
+        try {
+
+            $curl = curl_init();
+            curl_setopt($curl, CURLOPT_URL, $url);
+            curl_setopt($curl, CURLOPT_POST, 1);
+            curl_setopt($curl, CURLOPT_POSTFIELDS, $postQueryString);
+            curl_setopt($curl, CURLOPT_CONNECTTIMEOUT, 30);
+            curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
+            $this->response = \yii\helpers\Json::decode(curl_exec($curl), TRUE);
+            if (curl_errno($curl)) {
+                throw new exceptions\AppException(curl_error($curl));
+            }
+
+            curl_close($curl);
+        }
+        catch (\Exception $ex) {
+            throw new exceptions\AppException('Payu Refund Payment Error - ' . $ex->getMessage());
+        }
+    }
 
 }

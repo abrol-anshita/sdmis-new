@@ -27,6 +27,7 @@ class BeanstalkJob extends BaseBeanstalkJob
     const RESULT_RETRY_SCHEDULER = 'result-retry-scheduler';
     const MEDIA_PROCESS_SCHEDULER = 'media-process-scheduler';
     const ODE_AWARD_SCHEDULER = 'ode-award-scheduler';
+    const TRANSACTION_REFUND_SCHEDULER = 'transaction-refund-scheduler';
     
     /**
      * @inheritdoc
@@ -190,5 +191,10 @@ class BeanstalkJob extends BaseBeanstalkJob
     public static function createOdeAwardJob($data)
     {
         return self::_createJob(self::ODE_AWARD_SCHEDULER, $data);
+    }
+    
+    public static function createTransactionRefundJob($data)
+    {
+        return self::_createJob(self::TRANSACTION_REFUND_SCHEDULER, $data);
     }
 }

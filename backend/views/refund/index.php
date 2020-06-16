@@ -22,7 +22,7 @@ $this->registerJs("TransactionController.summary()");
                                         <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                                     </div>
                                 </div>
-                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'initiate' => true]) ?>
                             </div>
                             <?php
                             $gridView = GridView::begin([
@@ -90,15 +90,15 @@ $this->registerJs("TransactionController.summary()");
                                                 'header' => 'Action',
                                                 'class' => 'yii\grid\ActionColumn',
                                                 'visibleButtons' => [
-                                                    'delete' => Yii::$app->user->hasAdminRole()
+                                                    'initiate' => true
                                                 ],
                                                 'template' => '{initiate}',
                                                 'buttons' => [
                                                     'initiate' => function ($url, $model, $key) {
-                                                        if(in_array($model->is_consumed, [Transaction::IS_CONSUMED_NO, Transaction::IS_CONSUMED_YES])){
+                                                        if(in_array($model->is_consumed, [Transaction::IS_CONSUMED_NO])){
                                                             return Html::a('<i class="fa fa-reply"></i>',  'javascript:void(0);', [
                                                                         'title' => Yii::t('yii', 'Initiate Refund'),
-                                                                        'class' => 'update, initiate-refund',
+                                                                        'class' => 'update initiate-refund',
                                                                         'transactionId' => $model->id
                                                             ]);
                                                         }
@@ -125,7 +125,7 @@ $this->registerJs("TransactionController.summary()");
     </section>
 </div>
 <?=
-$this->render('partials/_process-modal.php', [
+$this->render('partials/_initiation-modal.php', [
     'model' => $processRefundForm
 ]);
 ?>

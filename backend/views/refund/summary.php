@@ -68,6 +68,19 @@ $this->registerJs("TransactionController.summary()");
                                                 }
                                             ],
                                             [
+                                                'attribute' => 'refund_reference_no',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort']
+                                            ],
+                                            [
+                                                'attribute' => 'refund_date',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function($model){
+                                                    return !empty($model->refund_date) ? date('d-m-Y', strtotime($model->refund_date)) : '';
+                                                }
+                                            ],
+                                            [
                                                 'attribute' => 'student_id',
                                                 'label' => 'Student Name',
                                                 'filter' => false,
@@ -102,16 +115,18 @@ $this->registerJs("TransactionController.summary()");
                                                 'header' => 'Action',
                                                 'class' => 'yii\grid\ActionColumn',
                                                 'visibleButtons' => [
-                                                    'delete' => Yii::$app->user->hasAdminRole()
+                                                    'refund' => true
                                                 ],
-                                                'template' => '{initiate}',
+                                                'template' => '{refund}',
                                                 'buttons' => [
-                                                    'initiate' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-reply"></i>',  'javascript:void(0);', [
-                                                                    'title' => Yii::t('yii', 'Initiate Refund'),
-                                                                    'class' => 'update, initiate-refund',
-                                                                    'transactionId' => $model->id
-                                                        ]);
+                                                    'refund' => function ($url, $model, $key) {
+                                                        if($model->status == TransactionRefund::STATUS_PENDING){
+                                                            return Html::a('<i class="fa fa-reply"></i>',  'javascript:void(0);', [
+                                                                'title' => Yii::t('yii', 'Process Refund'),
+                                                                'class' => 'update process-refund',
+                                                                'transactionRefundId' => $model->id
+                                                            ]);
+                                                        }
                                                     },
                                                 ],
                                                 'headerOptions' => [
@@ -134,3 +149,8 @@ $this->registerJs("TransactionController.summary()");
         </div>
     </section>
 </div>
+<?=
+$this->render('partials/_process-modal.php', [
+    'model' => $processRefundForm
+]);
+?>

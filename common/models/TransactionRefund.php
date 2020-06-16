@@ -4,6 +4,7 @@ namespace common\models;
 
 use Yii;
 use common\models\base\TransactionRefund as BaseTransactionRefund;
+use yii\helpers\ArrayHelper;
 
 /**
  * Description of TransactionRefund
@@ -15,6 +16,15 @@ class TransactionRefund extends BaseTransactionRefund
     const STATUS_PENDING = 0;
     const STATUS_APPROVED = 1;
     const STATUS_REJECTED = 2;
+    
+    const IS_NOT_PROCESS = 0;
+    const IS_PROCESSED = 1;
+    const IS_READY_TO_PROCESS = 2;
+    const IS_PROCESSED_FAILED = -1;
+    const RETRY_IS_PROCESSED_FAILED = -2;
+    const LIMIT = 200;
+    
+    public $schedulerJobError;
     
     /**
      * @inheritdoc
@@ -52,10 +62,25 @@ class TransactionRefund extends BaseTransactionRefund
         if (isset($params['guid'])) {
             $modelAQ->andWhere($tableName.'.guid =:guid', [':guid' => $params['guid']]);
         }
+        
+        if (array_key_exists('refundStatus', $params)) {
+            $modelAQ->andWhere($tableName.'.status =:refundStatus', [':refundStatus' => $params['refundStatus']]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
+    public static function findById($id, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+    }
+    
+    public static function findByGuid($guid, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
+    } 
+
+
     public function saveRecord($data)
     {
         try{
@@ -73,9 +98,135 @@ class TransactionRefund extends BaseTransactionRefund
     {
         return [
             self::STATUS_PENDING => 'Pending',
-            self::STATUS_APPROVED => 'Pending',
+            self::STATUS_APPROVED => 'Approved',
             self::STATUS_REJECTED => 'Rejected'
         ];
+    }
+    
+    public function createSchedulerJob()
+    {
+        try {
+            $params = [
+                'selectCols' => 'id',
+                'isProcessed' => self::IS_NOT_PROCESS,
+                'refundStatus' => self::STATUS_APPROVED,
+                'limit' => self::LIMIT,
+                'orderBy' => [
+                    'id' => SORT_ASC
+                ],
+                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+            ];
+            
+            $model = self::findByParams($params);
+            
+            if ($model == NULL) {
+                return FALSE;
+            }
+
+            $refundIds = ArrayHelper::getColumn($model, 'id');
+
+            //update flag for processing
+            foreach ($refundIds as $id) {
+                $beanstalkJobId = \common\models\BeanstalkJob::createTransactionRefundJob(['refundData' => $id]);
+                if(empty($beanstalkJobId)){
+                    throw new \components\exceptions\AppException('Beanstalk Job can not be created');
+                }
+                self::updateAll([
+                    'is_processed' => self::IS_READY_TO_PROCESS,
+                    'beanstalk_job_id' => $beanstalkJobId
+                        ], 'id=:id', [':id' => $id]);
+            }
+        }
+        catch (\Exception $ex) {
+            \Yii::error('Refund Job Error - ' . $ex->getMessage());
+        }
+        return TRUE;
+    }
+    
+    public function processRefund($refundId)
+    {
+        $model = self::findById($refundId, [
+            'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if (empty($model)) {
+            $this->schedulerJobError = 'Invalid refund Id';
+            return false;
+        }
+        
+        $transactionModel = Transaction::findById($model->transaction_id, [
+            'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if(in_array($transactionModel->type, [Transaction::PAYMENT_TYPE_UBI, Transaction::PAYMENT_TYPE_IDBI, Transaction::PAYMENT_TYPE_HDFC, Transaction::PAYMENT_TYPE_IHDFC])){
+            $payuObj = new \components\PayuMoney(['paymentMethod' => $transactionModel->type]);
+            $payuObj->refundPayment($transactionModel->gateway_id, $transactionModel->transaction_id, $transactionModel->amount);
+            // empty payu response
+            if (empty($payuObj->response)) {
+                TransactionRefund::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id =:id', [':id' => $refundId]);
+                Transaction::updateAll(['is_consumed' => Transaction::IS_CONSUMED_REFUND_FAILED], 'id =:id', [':id' => $transactionModel->id]);
+                
+                throw new \components\exceptions\AppException('No Response Captured from payu');
+            }
+            if($payuObj->response['status'] == 1){
+                $model->refund_reference_no = $payuObj->response['request_id'];
+                $model->refund_date = date('Y-m-d');
+                $model->response = \yii\helpers\Json::encode($payuObj->response);
+                $model->modified_on = time();
+                $model->save(TRUE, ['refund_reference_no', 'refund_date', 'response', 'modified_on']);
+                
+                $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND;
+                $transactionModel->refund_date = date('Y-m-d');
+                $transactionModel->save(TRUE, ['is_consumed', 'refund_date']);
+            }else{
+                $model->refund_reference_no = !empty($payuObj->response['request_id']) ? $payuObj->response['request_id'] : NULL;
+                $model->response = \yii\helpers\Json::encode($payuObj->response);
+                $model->modified_on = time();
+                $model->save(TRUE, ['refund_reference_no', 'response', 'modified_on']);
+                
+                $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND_FAILED;
+                $transactionModel->save(TRUE, ['is_consumed']);
+            }
+            
+            return true;
+            
+        }elseif ($transactionModel->type == Transaction::PAYMENT_TYPE_ICICI) {
+            $Obj = new \components\Icici(['paymentMethod' => $transactionModel->type]);
+        }elseif ($transactionModel->type == Transaction::PAYMENT_TYPE_CSC) {
+            $dataParams = [
+                'paymentMethod' => $transactionModel->type,
+                'appModule' => $transactionModel->studentFees->module
+            ];
+            $cscObj = new \components\cscwallet\CscWallet($dataParams);
+            $params = [
+                'csc_txn' => $transactionModel->gateway_id,
+                'merchant_txn' => $transactionModel->transaction_id,
+                'amount' => $transactionModel->amount
+            ];
+            $result = $cscObj->refund_log($params);
+            if(!empty($result['refund_status']) && $result['refund_status'] == 'Success'){
+                $model->refund_reference_no = !empty($result['refund_reference']) ? $result['refund_reference'] : NULL;
+                $model->refund_date = date('Y-m-d');
+                $model->response = \yii\helpers\Json::encode($result);
+                $model->modified_on = time();
+                $model->save(TRUE, ['refund_reference_no', 'refund_date', 'response', 'modified_on']);
+                
+                $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND;
+                $transactionModel->refund_date = date('Y-m-d');
+                $transactionModel->save(TRUE, ['is_consumed', 'refund_date']);
+            }else{
+                $model->refund_reference_no = !empty($result['refund_reference']) ? $result['refund_reference'] : NULL;
+                $model->response = \yii\helpers\Json::encode($result);
+                $model->modified_on = time();
+                $model->save(TRUE, ['refund_reference_no', 'response', 'modified_on']);
+                
+                $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND_FAILED;
+                $transactionModel->save(TRUE, ['is_consumed']);
+            }
+        }else{
+            $this->schedulerJobError = 'Invalid gateway: '.$transactionModel->type;
+            return false;
+        }
     }
     
 }

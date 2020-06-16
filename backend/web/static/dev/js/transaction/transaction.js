@@ -10,6 +10,14 @@ var TransactionController = (function ($) {
                 $('#processrefundform-transaction_id').val('');
                 $('.transaction').val($(this).attr('transactionId'));
             });
+        },
+        processRefund: function(){
+            $('.process-refund').on('click', function(){
+                $('#processTransactionModal').modal();
+                $('#processrefundform-comment').val('');
+                $('#processrefundform-transaction_refund_id').val('');
+                $('.transaction__refund').val($(this).attr('transactionRefundId'));
+            });
         }
     };
 }(jQuery));
@@ -17,6 +25,7 @@ var TransactionController = (function ($) {
 TransactionController.Summary = (function ($) {
     var attachEvents = function () {
         TransactionController.initialteRefund();
+        TransactionController.processRefund();
     };
     return {
         init: function () {

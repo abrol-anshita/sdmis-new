@@ -50,6 +50,7 @@ class Transaction extends BaseTransaction
     const IS_CONSUMED_REFUND = 2;
     const IS_CONSUMED_REFUND_INITIATED = 3;
     const IS_CONSUMED_REFUND_REJECTED = 4;
+    const IS_CONSUMED_REFUND_FAILED = 5;
     
     const LIMIT = 200;
 

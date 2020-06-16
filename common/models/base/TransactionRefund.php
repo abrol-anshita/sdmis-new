@@ -16,9 +16,11 @@ use Yii;
  * @property int $status
  * @property string $response
  * @property int $is_processed
+ * @property int $beanstalk_job_id
  * @property int $created_on
  * @property int $modified_on
  *
+ * @property BeanstalkJob $beanstalkJob
  * @property Transaction $transaction
  * @property TransactionRefundActivity[] $transactionRefundActivities
  */
@@ -39,12 +41,13 @@ class TransactionRefund extends \yii\db\ActiveRecord
     {
         return [
             [['guid', 'transaction_id'], 'required'],
-            [['transaction_id', 'status', 'is_processed', 'created_on', 'modified_on'], 'integer'],
+            [['transaction_id', 'status', 'is_processed', 'beanstalk_job_id', 'created_on', 'modified_on'], 'integer'],
             [['amount'], 'number'],
             [['refund_date'], 'safe'],
             [['response'], 'string'],
             [['guid'], 'string', 'max' => 36],
             [['refund_reference_no'], 'string', 'max' => 100],
+            [['beanstalk_job_id'], 'exist', 'skipOnError' => true, 'targetClass' => BeanstalkJob::className(), 'targetAttribute' => ['beanstalk_job_id' => 'id']],
             [['transaction_id'], 'exist', 'skipOnError' => true, 'targetClass' => Transaction::className(), 'targetAttribute' => ['transaction_id' => 'id']],
         ];
     }
@@ -64,9 +67,18 @@ class TransactionRefund extends \yii\db\ActiveRecord
             'status' => Yii::t('app', 'Status'),
             'response' => Yii::t('app', 'Response'),
             'is_processed' => Yii::t('app', 'Is Processed'),
+            'beanstalk_job_id' => Yii::t('app', 'Beanstalk Job ID'),
             'created_on' => Yii::t('app', 'Created On'),
             'modified_on' => Yii::t('app', 'Modified On'),
         ];
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getBeanstalkJob()
+    {
+        return $this->hasOne(BeanstalkJob::className(), ['id' => 'beanstalk_job_id']);
     }
 
     /**

@@ -1,4 +1,7 @@
 <?php
+use common\models\Transaction;
+use common\models\TransactionRefund;
+
 $searchParams = Yii::$app->request->queryParams;
 $form = yii\bootstrap\ActiveForm::begin([
     'method' => 'GET',
@@ -6,6 +9,11 @@ $form = yii\bootstrap\ActiveForm::begin([
         'autocomplete' => 'off',
     ],
 ]);
+if(!empty($initiate)){
+    $status = Transaction::getStatusDropdown();
+}else{
+    $status = TransactionRefund::getStatus();
+}
 ?>
 <div class="filters-wrapper" <?= (isset($searchParams['TransactionSearch']) && !empty($searchParams['TransactionSearch'])) ? "style='display:block;'": "" ?>>
     <ul>
@@ -40,8 +48,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                     $form->field($model, 'status', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(
-                            common\models\Transaction::getStatusDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Status']
+                    ->dropDownList($status, ['class' => 'chzn-select', 'prompt' => 'Select Status']
                     )->label(FALSE);
             ?>
         </li>

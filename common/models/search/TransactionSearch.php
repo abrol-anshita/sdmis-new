@@ -106,7 +106,7 @@ class TransactionSearch extends Transaction
         ]);
 
         $this->load($params);
-        
+
         $query->andFilterWhere([
             'transaction.student_id' => $this->student_id,
             'transaction.type' => $this->type,
@@ -115,7 +115,7 @@ class TransactionSearch extends Transaction
         $query->andFilterWhere(['like', 'transaction.amount', $this->amount]);
         $query->andFilterWhere(['like', 'transaction.transaction_id', $this->transaction_id]);
         $query->andFilterWhere(['like', 'transaction.gateway_id', $this->gateway_id]);
-
+        
         return $dataProvider;
     }
 }
