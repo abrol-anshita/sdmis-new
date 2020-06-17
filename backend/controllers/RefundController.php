@@ -14,6 +14,15 @@ use backend\models\refund\ProcessRefundForm;
  */
 class RefundController extends AdminController
 {
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() 
+                && !Yii::$app->user->hasAccountantRole() && !Yii::$app->user->hasAccountsMakerRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        return parent::beforeAction($action);
+    }
+
     public function actionIndex()
     {
         $searchModel = new TransactionSearch;
@@ -48,6 +57,10 @@ class RefundController extends AdminController
     
     public function actionSummary()
     {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasAccountsMakerRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $searchModel = new TransactionSearch;
         $dataProvider = $searchModel->refundSearch(\Yii::$app->request->queryParams);
         
@@ -63,6 +76,10 @@ class RefundController extends AdminController
     
     public function actionProcess()
     {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasAccountsMakerRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $model = new ProcessRefundForm;
         $model->scenario = ProcessRefundForm::SCENARIO_PROCESS_REFUND;
         

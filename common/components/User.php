@@ -214,6 +214,11 @@ class User extends \yii\web\User
         return !empty($this->getIdentity()) &&($this->getIdentity()->role_id == Role::ROLE_ADMISSION_APPROVER) ? TRUE : FALSE;
     }
     
+    public function hasAccountsMakerRole()
+    {
+        return !empty($this->getIdentity()) &&($this->getIdentity()->role_id == Role::ROLE_ACCOUNTS_MAKER) ? TRUE : FALSE;
+    }
+    
     public function isForeignStudyCenter()
     {
         $userConnection = \common\models\UserConnection::findByUserId($this->getId());
