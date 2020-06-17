@@ -20,8 +20,8 @@ class TransactionSearch extends Transaction
     public function rules()
     {
         return [
-            [['student_id', 'created_on', 'modified_on'], 'integer'],
-            [['transaction_id', 'type', 'status', 'amount', 'response' ,'requested_data', 'is_processed', 'beanstalk_job_id', 'failed_msg', 'gateway_id'], 'safe'],
+            [['student_id', 'created_on', 'modified_on', 'is_consumed'], 'integer'],
+            [['transaction_id', 'type', 'status', 'amount', 'response' ,'requested_data', 'is_processed', 'beanstalk_job_id', 'failed_msg', 'gateway_id', 'is_consumed'], 'safe'],
         ];
     }
     /**
@@ -71,6 +71,7 @@ class TransactionSearch extends Transaction
             'student_id' => $this->student_id,
             'type' => $this->type,
             'status' => $this->status,
+            'is_consumed' => $this->is_consumed
         ]);
         $query->andFilterWhere(['like', 'transaction.amount', $this->amount]);
         $query->andFilterWhere(['like', 'transaction.transaction_id', $this->transaction_id]);
@@ -111,6 +112,7 @@ class TransactionSearch extends Transaction
             'transaction.student_id' => $this->student_id,
             'transaction.type' => $this->type,
             'transaction_refund.status' => $this->status,
+            'transaction.is_consumed' => $this->is_consumed
         ]);
         $query->andFilterWhere(['like', 'transaction.amount', $this->amount]);
         $query->andFilterWhere(['like', 'transaction.transaction_id', $this->transaction_id]);

@@ -50,8 +50,27 @@ class TransactionRefundActivity extends BaseTransactionRefundActivity
         if (isset($params['guid'])) {
             $modelAQ->andWhere($tableName.'.guid =:guid', [':guid' => $params['guid']]);
         }
+        
+        if (isset($params['transactionRefundId'])) {
+            $modelAQ->andWhere($tableName.'.transaction_refund_id =:transactionRefundId', [':transactionRefundId' => $params['transactionRefundId']]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+    
+    public static function findById($id, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+    }
+    
+    public static function findByGuid($guid, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
+    } 
+
+    public static function findByTransactionRefundId($transactionRefundId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['transactionRefundId' => $transactionRefundId], $params));
     }
     
     public function saveRecord($data)

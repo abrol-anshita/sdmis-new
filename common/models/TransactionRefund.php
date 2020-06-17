@@ -63,6 +63,10 @@ class TransactionRefund extends BaseTransactionRefund
             $modelAQ->andWhere($tableName.'.guid =:guid', [':guid' => $params['guid']]);
         }
         
+        if (isset($params['transactionId'])) {
+            $modelAQ->andWhere($tableName.'.transaction_id =:transactionId', [':transactionId' => $params['transactionId']]);
+        }
+        
         if (array_key_exists('refundStatus', $params)) {
             $modelAQ->andWhere($tableName.'.status =:refundStatus', [':refundStatus' => $params['refundStatus']]);
         }
@@ -80,7 +84,11 @@ class TransactionRefund extends BaseTransactionRefund
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     } 
 
-
+    public static function findByTransactionId($transactionId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['transactionId' => $transactionId], $params));
+    }
+    
     public function saveRecord($data)
     {
         try{

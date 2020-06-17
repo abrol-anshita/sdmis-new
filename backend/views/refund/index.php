@@ -82,6 +82,14 @@ $this->registerJs("TransactionController.summary()");
                                                 'sortLinkOptions' => ['class' => 'sort']
                                             ],
                                             [
+                                                'attribute' => 'is_consumed',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function($model){
+                                                    return !empty(Transaction::getIsconsumedStatus()[$model->is_consumed]) ? Transaction::getIsconsumedStatus()[$model->is_consumed] : '';
+                                                }
+                                            ],
+                                            [
                                                 'attribute' => 'amount',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort']
@@ -92,7 +100,7 @@ $this->registerJs("TransactionController.summary()");
                                                 'visibleButtons' => [
                                                     'initiate' => true
                                                 ],
-                                                'template' => '{initiate}',
+                                                'template' => '{initiate}{view}',
                                                 'buttons' => [
                                                     'initiate' => function ($url, $model, $key) {
                                                         if(in_array($model->is_consumed, [Transaction::IS_CONSUMED_NO])){
@@ -102,6 +110,12 @@ $this->registerJs("TransactionController.summary()");
                                                                         'transactionId' => $model->id
                                                             ]);
                                                         }
+                                                    },
+                                                    'view' => function ($url, $model, $key) {
+                                                        return Html::a('<i class="fa fa-eye"></i>',  ['view', 'guid' => Yii::$app->security->hashData($model->id, Yii::$app->params['hashKey'])], [
+                                                                    'title' => Yii::t('yii', 'View Details'),
+                                                                    'class' => 'update'
+                                                        ]);
                                                     },
                                                 ],
                                                 'headerOptions' => [

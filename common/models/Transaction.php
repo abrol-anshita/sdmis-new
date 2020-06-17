@@ -1103,4 +1103,16 @@ class Transaction extends BaseTransaction
         }
 
     }
+    
+    public static function getIsconsumedStatus()
+    {
+        return [
+            self::IS_CONSUMED_YES => 'Yes',
+            self::IS_CONSUMED_NO => 'No',
+            self::IS_CONSUMED_REFUND => 'Refunded',
+            self::IS_CONSUMED_REFUND_INITIATED => 'Refund Initiated',
+            self::IS_CONSUMED_REFUND_REJECTED => 'Refund Rejected',
+            self::IS_CONSUMED_REFUND_FAILED => 'Refund Failed',
+        ];
+    }
 }

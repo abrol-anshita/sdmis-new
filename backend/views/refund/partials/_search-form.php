@@ -54,6 +54,15 @@ if(!empty($initiate)){
         </li>
         <li>
             <?=
+                    $form->field($model, 'is_consumed', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(Transaction::getIsconsumedStatus(), ['class' => 'chzn-select', 'prompt' => 'Select Consumed Status']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
             $form->field($model, 'amount')->textInput([
                 'class' => 'c9n-ippt',
                 'placeholder' => 'Amount'

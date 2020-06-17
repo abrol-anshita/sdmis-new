@@ -117,7 +117,7 @@ $this->registerJs("TransactionController.summary()");
                                                 'visibleButtons' => [
                                                     'refund' => true
                                                 ],
-                                                'template' => '{refund}',
+                                                'template' => '{refund}{view}',
                                                 'buttons' => [
                                                     'refund' => function ($url, $model, $key) {
                                                         if($model->status == TransactionRefund::STATUS_PENDING){
@@ -127,6 +127,12 @@ $this->registerJs("TransactionController.summary()");
                                                                 'transactionRefundId' => $model->id
                                                             ]);
                                                         }
+                                                    },
+                                                    'view' => function ($url, $model, $key) {
+                                                        return Html::a('<i class="fa fa-eye"></i>',  ['view-refund', 'guid' => $model->guid], [
+                                                                    'title' => Yii::t('yii', 'View Details'),
+                                                                    'class' => 'update'
+                                                        ]);
                                                     },
                                                 ],
                                                 'headerOptions' => [
