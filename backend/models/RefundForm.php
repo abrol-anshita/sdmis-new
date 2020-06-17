@@ -7,6 +7,8 @@ use Yii;
 use yii\base\Model;
 use common\models\Transaction;
 use common\models\CscRefundTransaction;
+use common\models\TransactionRefund;
+use common\models\TransactionRefundActivity;
 
 /**
  * Description of RefundForm
@@ -57,31 +59,29 @@ class RefundForm extends Model
                     'message' => 'This transaction is already processed for refund, hence can not be refunded'
                 ];
             }
-            $params = [
-                'csc_txn' => $transactionModel->gateway_id,
-                'merchant_txn' => $transactionModel->transaction_id,
-                'amount' => $transactionModel->amount
-            ];
-            $result = $cscObj->refund_log($params);
-            if(!empty($result['refund_status']) && $result['refund_status'] == 'Success'){
-                $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND;
-                $transactionModel->refund_date = date('Y-m-d');
-                if($transactionModel->save(true, ['is_consumed', 'refund_date'])){
-                    return [
-                        'status' => true,
-                        'message' => 'Refund has been successfully processed'
+            
+            $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND_INITIATED;
+            if ($transactionModel->save(TRUE, ['is_consumed'])) {
+                $refundParams = [
+                    'transaction_id' => $this->transaction_id,
+                    'amount' => $transactionModel->amount,
+                    'status' => TransactionRefund::STATUS_PENDING,
+                ];
+                $transactionRefundModel = (new TransactionRefund())->saveRecord($refundParams);
+                if (!empty($transactionRefundModel)) {
+                    $refundActivityParams = [
+                        'transaction_refund_id' => $transactionRefundModel->id,
+                        'status' => $transactionRefundModel->status,
+                        'comments' => 'Transaction Initiated from CSC Admin',
+                        'user_by' => Yii::$app->user->identity->id
                     ];
+                    (new TransactionRefundActivity())->saveRecord($refundActivityParams);
                 }
                 return [
-                    'status' => false,
-                    'message' => 'Something went wrong while saving refund status in transaction'
+                    'status' => true,
+                    'message' => 'Refund has been successfully initiated'
                 ];
             }
-            return [
-                'status' => false,
-                'message' => 'Refund API has sent a non successful case for this transaction'
-            ];
-            
         }else{
             $transactionModel = Transaction::findByTransactionId($this->transaction_id, [
                 'cscId' => $this->csc_id,
@@ -101,31 +101,29 @@ class RefundForm extends Model
                         'message' => 'This transaction is already processed for refund, hence can not be refunded'
                     ];
                 }
-                $params = [
-                    'csc_txn' => $this->csc_transaction_id,
-                    'merchant_txn' => $this->transaction_id,
-                    'amount' => $transactionModel->amount
-                ];
-                $result = $cscObj->refund_log($params);
-                if(!empty($result['refund_status']) && $result['refund_status'] == 'Success'){
-                    $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND;
-                    $transactionModel->gateway_id = $this->csc_transaction_id;
-                    $transactionModel->refund_date = date('Y-m-d');
-                    if($transactionModel->save(true, ['is_consumed', 'gateway_id', 'refund_date'])){
-                        return [
-                            'status' => true,
-                            'message' => 'Refund has been successfully processed'
+                
+                $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND_INITIATED;
+                if ($transactionModel->save(TRUE, ['is_consumed'])) {
+                    $refundParams = [
+                        'transaction_id' => $this->transaction_id,
+                        'amount' => $transactionModel->amount,
+                        'status' => TransactionRefund::STATUS_PENDING,
+                    ];
+                    $transactionRefundModel = (new TransactionRefund())->saveRecord($refundParams);
+                    if (!empty($transactionRefundModel)) {
+                        $refundActivityParams = [
+                            'transaction_refund_id' => $transactionRefundModel->id,
+                            'status' => $transactionRefundModel->status,
+                            'comments' => 'Transaction Initiated from CSC Admin',
+                            'user_by' => Yii::$app->user->identity->id
                         ];
+                        (new TransactionRefundActivity())->saveRecord($refundActivityParams);
                     }
                     return [
-                        'status' => false,
-                        'message' => 'Something went wrong while saving refund status in transaction'
+                        'status' => true,
+                        'message' => 'Refund has been successfully initiated'
                     ];
                 }
-                return [
-                    'status' => false,
-                    'message' => 'Refund API has sent a non successful case for this transaction'
-                ];
             }else{
                 $cscRefundTransaction = CscRefundTransaction::findByGatewayId($this->csc_transaction_id,[
                     'transactionId' => $this->transaction_id,

@@ -46,6 +46,9 @@ class AdminSidebarWidget extends Widget
         else if (Yii::$app->user->hasAccountantRole()) {
             $this->accountantMenu();
         }
+        else if (Yii::$app->user->hasAccountsMakerRole()) {
+            $this->accountsMakerMenu();
+        }
         else if (Yii::$app->user->hasMPDDRole()) {
             $this->mpddMenu();
         }
@@ -419,6 +422,18 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/toc-manager/export']),
                         'name' => 'Export (Result Cell)',
                     ],
+                ]
+            ];
+            $this->menu['refund-manager'] = [
+                'icon' => 'fa fa-list',
+                'url' => 'javascript:void()',
+                'name' => 'Refund Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/refund/index']),
+                        'name' => 'Transaction Summary',
+                    ]
                 ]
             ];
         }
@@ -1058,6 +1073,23 @@ class AdminSidebarWidget extends Widget
                     ],
                 ]
             ],
+            'refund-manager' => [
+                'icon' => 'fa fa-list',
+                'url' => 'javascript:void()',
+                'name' => 'Refund Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/refund/index']),
+                        'name' => 'Transaction Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/refund/summary']),
+                        'name' => 'Refund Summary',
+                    ],
+                ]
+            ],
             'master' => [
                 'icon' => 'fa fa-server',
                 'url' => 'javascript:void()',
@@ -1275,6 +1307,18 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/transaction/index']),
                 'name' => 'Transaction Status'
             ],
+            'refund-manager' => [
+                'icon' => 'fa fa-list',
+                'url' => 'javascript:void()',
+                'name' => 'Refund Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/refund/index']),
+                        'name' => 'Transaction Summary',
+                    ]
+                ]
+            ],
              'report' => [
                 'icon' => 'fa fa-bar-chart',
                 'url' => 'javascript:void()',
@@ -1287,6 +1331,40 @@ class AdminSidebarWidget extends Widget
                     ]
                 ]
             ],
+            
+        ];
+    }
+    
+    private function accountsMakerMenu()
+    {
+        return $this->menu = [
+            'home' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/home/index']),
+                'name' => 'Dashboard'
+            ],
+            'transaction' => [
+                'icon' => 'fa fa-money',
+                'url' => Url::toRoute(['/transaction/index']),
+                'name' => 'Transaction Status'
+            ],
+            'refund-manager' => [
+                'icon' => 'fa fa-list',
+                'url' => 'javascript:void()',
+                'name' => 'Refund Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/refund/index']),
+                        'name' => 'Transaction Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/refund/summary']),
+                        'name' => 'Refund Summary',
+                    ]
+                ]
+            ]
             
         ];
     }
