@@ -88,7 +88,7 @@ $form = ActiveForm::begin([
                                                                                         <tr>
                                                                                             <th>Subject Code</th>
                                                                                             <th>Subject Name</th>
-                                                                                            <th>TMA Marks</th>
+                                                                                            <!--<th>TMA Marks</th>-->
                                                                                             <th>TMA</th>
 
                                                                                         </tr>
@@ -99,7 +99,7 @@ $form = ActiveForm::begin([
                                                                                                 <tr>
                                                                                                     <td><?= Html::encode($studentSubject['subject_code']) ?></td>
                                                                                                     <td><?= Html::encode(strtoupper($studentSubject['name'])) ?></td>
-                                                                                                    <td><?= Html::encode(strtoupper($studentSubject['tma_marks'])) ?></td>
+                                                                                                    <!--<td><?php //echo Html::encode(strtoupper($studentSubject['tma_marks'])) ?></td>-->
                                                                                                     <td>
                                                                                                         <?php if (empty($studentSubject['tma_marks'])): ?>
                                                                                                             <div class="form-group section__inline">
