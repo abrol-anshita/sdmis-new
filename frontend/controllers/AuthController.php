@@ -43,7 +43,7 @@ class AuthController extends AppController
                 'class' => 'yii\web\ErrorAction',
             ],
             'captcha' => [
-                'class' => 'yii\captcha\CaptchaAction',
+                'class' => 'developit\captcha\CaptchaAction',
                 'width' => 150,
                 'height' => 70,
                 //'padding' => 20,
