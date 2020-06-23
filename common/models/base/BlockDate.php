@@ -20,6 +20,10 @@ use Yii;
  * @property string $exam_fee_end_date
  * @property string $exam_fee_extended_date
  * @property string $exam_data_download_date
+ * @property string $last_document_upload_date
+ * @property string $tma_fee_start_date
+ * @property string $tma_fee_end_date
+ * @property string $tma_fee_extended_date
  * @property int $exam_year
  * @property int $exam_month
  * @property string $exam_valid_from
@@ -58,7 +62,7 @@ class BlockDate extends \yii\db\ActiveRecord
         return [
             [['stream_code', 'block_code', 'academic_year_code', 'start_date', 'end_date', 'extension_date', 'last_confirm_date', 'last_payment_date', 'exam_fee_start_date', 'exam_fee_end_date', 'exam_fee_extended_date', 'exam_data_download_date', 'exam_year', 'exam_month', 'exam_valid_from', 'exam_valid_upto'], 'required'],
             [['stream_code', 'block_code', 'academic_year_code', 'exam_year', 'exam_month', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
-            [['start_date', 'end_date', 'extension_date', 'last_confirm_date', 'last_payment_date', 'last_verification_date', 'exam_fee_start_date', 'exam_fee_end_date', 'exam_fee_extended_date', 'exam_data_download_date', 'exam_valid_from', 'exam_valid_upto', 'tma_start_date_ai', 'tma_end_date_ai', 'tma_start_date_rc', 'tma_end_date_rc'], 'safe'],
+            [['start_date', 'end_date', 'extension_date', 'last_confirm_date', 'last_payment_date', 'last_verification_date', 'exam_fee_start_date', 'exam_fee_end_date', 'exam_fee_extended_date', 'exam_data_download_date', 'last_document_upload_date', 'tma_fee_start_date', 'tma_fee_end_date', 'tma_fee_extended_date', 'exam_valid_from', 'exam_valid_upto', 'tma_start_date_ai', 'tma_end_date_ai', 'tma_start_date_rc', 'tma_end_date_rc'], 'safe'],
             [['block_code', 'academic_year_code'], 'unique', 'targetAttribute' => ['block_code', 'academic_year_code']],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
             [['block_code', 'stream_code'], 'exist', 'skipOnError' => true, 'targetClass' => Block::className(), 'targetAttribute' => ['block_code' => 'code', 'stream_code' => 'stream_code']],
@@ -86,6 +90,10 @@ class BlockDate extends \yii\db\ActiveRecord
             'exam_fee_end_date' => Yii::t('app', 'Exam Fee End Date'),
             'exam_fee_extended_date' => Yii::t('app', 'Exam Fee Extended Date'),
             'exam_data_download_date' => Yii::t('app', 'Exam Data Download Date'),
+            'last_document_upload_date' => Yii::t('app', 'Last Document Upload Date'),
+            'tma_fee_start_date' => Yii::t('app', 'Tma Fee Start Date'),
+            'tma_fee_end_date' => Yii::t('app', 'Tma Fee End Date'),
+            'tma_fee_extended_date' => Yii::t('app', 'Tma Fee Extended Date'),
             'exam_year' => Yii::t('app', 'Exam Year'),
             'exam_month' => Yii::t('app', 'Exam Month'),
             'exam_valid_from' => Yii::t('app', 'Exam Valid From'),

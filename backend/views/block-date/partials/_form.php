@@ -209,6 +209,35 @@ $form = ActiveForm::begin([
         ?>
     </div>
 </div>
+<div class="row">
+    <div class="col-md-4 col-sm-4 col-xs-12">
+        <?=
+        $form->field($model, 'tma_fee_start_date')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt from__date',
+            'placeholder' => 'TMA Start Date'
+        ]);
+        ?>
+    </div>
+    <div class="col-md-4 col-sm-4 col-xs-12">
+        <?=
+        $form->field($model, 'tma_fee_end_date')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt to__date',
+            'placeholder' => 'TMA End Date'
+        ]);
+        ?>
+    </div>
+    <div class="col-md-4 col-sm-4 col-xs-12">
+        <?=
+        $form->field($model, 'tma_fee_extended_date')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt to__date',
+            'placeholder' => 'TMA Extension Date'
+        ]);
+        ?>
+    </div>
+</div>
 <?php if($isEditable): ?>
 <div class="row">
     

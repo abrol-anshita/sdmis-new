@@ -374,6 +374,31 @@ class BlockDate extends BaseBlockDate
         return false;
         
     }
+    
+    public static function getActiveTmaFee($streamCode, $params = [])
+    {
+        $blockData = BlockDate::findByStreamCode($streamCode, [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ]);
+        if(empty($blockData)){
+            return false;
+        }
+        $currentDateTime = date('Y-m-d H:i:s');
+        $activeBlock = [];
+        foreach ($blockData as $key => $value) {
+            $startDateTime =  date('Y-m-d 00:00:00', strtotime($value['tma_fee_start_date']));
+            $endDateTime = date('Y-m-d 24:00:00', strtotime($value['tma_fee_extended_date']));
+            if($currentDateTime > $startDateTime && $currentDateTime < $endDateTime){
+                $activeBlock = $value;
+                break;
+            }
+        }
+        if(empty($activeBlock)){
+            return false;
+        }
+        
+        return true;
+    }
 
     
 
