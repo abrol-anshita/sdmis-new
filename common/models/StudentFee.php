@@ -1792,7 +1792,7 @@ class StudentFee extends BaseStudentFee
                     'courseCode' => $studentModel->course_code,
                     'admissionType' => $studentModel->admission_type
         ]);
-
+        
         if (empty($fees)) {
             throw new \components\exceptions\AppException('Fees data Not found !!');
         }
@@ -1800,7 +1800,7 @@ class StudentFee extends BaseStudentFee
         $feeDetail = \common\models\FeeDetail::findByFeeId($fees['id'], [
                     'resultCount' => 'all'
         ]);
-
+        
         if (empty($feeDetail)) {
             throw new \components\exceptions\AppException('Fees Detail data Not found !!');
         }
@@ -1840,14 +1840,14 @@ class StudentFee extends BaseStudentFee
         $lateFees = 0;
 
         foreach ($feeDetail as $value) {
-            if ($value['fee_type'] == FeeDetail::GEN_CATEGORY_MALE_FEE && $studentModel->gender == 'male' && ($studentModel->social_class_id == 1 || $studentModel->social_class_id == 4)) {
+            if ($value['fee_type'] == FeeDetail::GEN_CATEGORY_MALE_FEE) {
                 $list[$value['fee_type']][] = $amount = ($value['amount']);
                 $list[$value['fee_type']][] = $value['amount'];
                 $list[$value['fee_type']][] = 1;
                 $totalFees += $amount;
             }
 
-            if ($value['fee_type'] == FeeDetail::GEN_CATEGORY_MALE_FEE_ADDITIONAL_SUBJECT && $additionalSubjectCount > 0 && $studentModel->gender == 'male' && ($studentModel->social_class_id == 1 || $studentModel->social_class_id == 4)) {
+            if ($value['fee_type'] == FeeDetail::GEN_CATEGORY_MALE_FEE_ADDITIONAL_SUBJECT && $additionalSubjectCount > 0) {
                 $list[$value['fee_type']][] = $amount = ($value['amount'] * $additionalSubjectCount);
                 $list[$value['fee_type']][] = $value['amount'];
                 $list[$value['fee_type']][] = $additionalSubjectCount;
