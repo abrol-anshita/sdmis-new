@@ -227,7 +227,7 @@ class TransactionRefund extends BaseTransactionRefund
                 throw new \components\exceptions\AppException('No Response Captured from ICICI');
             }
             
-            if($Obj->response['Status'] == 'Y'){
+            if(!empty($Obj->response['Status']) && $Obj->response['Status'] == 'Y'){
                 $model->refund_reference_no = !empty($Obj->response['TransactionID']) ? $Obj->response['TransactionID'] : NULL;
                 $model->refund_date = date('Y-m-d');
                 $model->response = \yii\helpers\Json::encode($Obj->response);
