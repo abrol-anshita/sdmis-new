@@ -199,7 +199,53 @@ class TransactionRefund extends BaseTransactionRefund
             return true;
             
         }elseif ($transactionModel->type == Transaction::PAYMENT_TYPE_ICICI) {
+            $transactionDetails = TransactionDetail::findByTransactionId($transactionModel->id);
+            
+            if(empty($transactionDetails)){
+                TransactionRefund::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id =:id', [':id' => $refundId]);
+                Transaction::updateAll(['is_consumed' => Transaction::IS_CONSUMED_REFUND_FAILED], 'id =:id', [':id' => $transactionModel->id]);
+                
+                throw new \components\exceptions\AppException('Transaction details not found');
+            }
+            
+            $requestDetails = \yii\helpers\Json::decode($transactionDetails['request_data']);
+            $responseDetails = \yii\helpers\Json::decode($transactionDetails['response_data']);
+
+            $params = [
+                'payMode' => $responseDetails['Payment_Mode'],
+                'transactionDate' => $responseDetails['Transaction_Date'],
+                'name' => $requestDetails['param_3'],
+                'amount' => $transactionModel->amount
+            ];
             $Obj = new \components\Icici(['paymentMethod' => $transactionModel->type]);
+            $Obj->refund($transactionModel->gateway_id, $params);
+            
+            if(empty($Obj->response)){
+                TransactionRefund::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id =:id', [':id' => $refundId]);
+                Transaction::updateAll(['is_consumed' => Transaction::IS_CONSUMED_REFUND_FAILED], 'id =:id', [':id' => $transactionModel->id]);
+                
+                throw new \components\exceptions\AppException('No Response Captured from ICICI');
+            }
+            
+            if($Obj->response['Status'] == 'Y'){
+                $model->refund_reference_no = !empty($Obj->response['TransactionID']) ? $Obj->response['TransactionID'] : NULL;
+                $model->refund_date = date('Y-m-d');
+                $model->response = \yii\helpers\Json::encode($Obj->response);
+                $model->modified_on = time();
+                $model->save(TRUE, ['refund_reference_no', 'refund_date', 'response', 'modified_on']);
+                
+                $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND;
+                $transactionModel->refund_date = date('Y-m-d');
+                $transactionModel->save(TRUE, ['is_consumed', 'refund_date']);
+            }else{
+                $model->refund_reference_no = !empty($Obj->response['TransactionID']) ? $Obj->response['TransactionID'] : NULL;
+                $model->response = \yii\helpers\Json::encode($Obj->response);
+                $model->modified_on = time();
+                $model->save(TRUE, ['refund_reference_no', 'response', 'modified_on']);
+                
+                $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND_FAILED;
+                $transactionModel->save(TRUE, ['is_consumed']);
+            }
         }elseif ($transactionModel->type == Transaction::PAYMENT_TYPE_CSC) {
             $dataParams = [
                 'paymentMethod' => $transactionModel->type,

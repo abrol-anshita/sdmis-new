@@ -24,6 +24,7 @@ class Icici extends \yii\base\Component
     public $payMode;
     public $defaultStatus;
     public $verifyUrl = 'https://eazypay.icicibank.com/EazyPGVerify';
+    public $refundUrl = 'https://eazypay.icicibank.com/OnlineRefundService/rest/OnlineRefundService/OnlineRefundDetails';
     public $response;
     public $postData;
     public $url;
@@ -86,6 +87,46 @@ class Icici extends \yii\base\Component
             $query .= $key . "=" . $val . "&";
         }
         $this->postData = rtrim($query, "&");
+    }
+    
+    public function refund($transactionId, $params = [])
+    {
+        $inputData = [
+            'Paymode' => $params['payMode'],
+            'TransactionID' => $transactionId,
+            'TransactionDate' => $params['transactionDate'],
+            'MerchantId' => $this->merchantKey,
+            'UserId' => $params['name'],
+            'RefundAmount' => $params['amount'],
+            'signature' => hash("sha512", $this->merchantKey. "|". $transactionId. "|" .$params['amount']),
+        ];
+        
+        $data = [
+            'MerchantId' => $this->merchantKey,
+            'inputdata' => $this->aes128Encrypt(json_encode($inputData), $this->aesKey)
+        ];
+        $data = json_encode($data);
+        
+        try {
+
+            $curl = curl_init();
+            curl_setopt($curl, CURLOPT_URL, $this->refundUrl);
+            curl_setopt($curl, CURLOPT_POST, 1);
+            curl_setopt($curl, CURLOPT_POSTFIELDS, $data);
+            curl_setopt($curl, CURLOPT_CONNECTTIMEOUT, 30);
+            curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
+            $this->response = curl_exec($curl);
+            if (curl_errno($curl)) {
+                throw new exceptions\AppException(curl_error($curl));
+            }
+
+            curl_close($curl);
+        }
+        catch (\Exception $ex) {
+            throw new exceptions\AppException('ICICI Refund Payment Error - ' . $ex->getMessage());
+        }
     }
 
 }

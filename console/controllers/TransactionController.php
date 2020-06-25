@@ -19,7 +19,7 @@ class TransactionController extends \yii\console\Controller
 //        $model = new Transaction();
 //        $model->createSchedulerJob('UBI');
 //        (new \common\models\TransactionRefund)->createSchedulerJob();
-        (new \common\models\TransactionRefund)->processRefund(8);
+        (new \common\models\TransactionRefund)->processRefund(11);
     }
 
     public function actionProcessRefund()
