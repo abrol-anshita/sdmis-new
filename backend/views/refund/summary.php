@@ -68,6 +68,19 @@ $this->registerJs("TransactionController.summary()");
                                                 }
                                             ],
                                             [
+                                                'attribute' => 'student_id',
+                                                'label' => 'Student Name',
+                                                'filter' => false,
+                                                'format' => 'raw',
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()){
+                                                        return '<a href="'.yii\helpers\Url::toRoute(['/student/view-details', 'guid' => $model->transaction->student->guid]).'" class="link-blue" target="_blank">'.strtoupper($model->transaction->student->name).'</a>';
+                                                    }
+                                                    return $model->transaction->student->name;
+                                                }
+                                            ],
+                                            [
                                                 'attribute' => 'refund_reference_no',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort']
