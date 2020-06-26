@@ -168,6 +168,7 @@ class MediaProcess extends BaseMediaProcess
                 $mediaProcessModel->save(TRUE, ['is_processed']);
             }
             catch (\Exception $ex) {
+                $mediaProcessModel->response_error = $ex->getMessage();
                 $mediaProcessModel->is_processed = self::IS_PROCESSED_FAILED;
                 $mediaProcessModel->save(TRUE, ['is_processed']);
             }

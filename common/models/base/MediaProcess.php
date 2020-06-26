@@ -20,6 +20,7 @@ use Yii;
  * @property string $media_path
  * @property int $form_step
  * @property int $is_processed
+ * @property string $response_error
  * @property int $beanstalk_job_id
  * @property int $created_on
  * @property int $modified_on
@@ -27,9 +28,8 @@ use Yii;
  * @property BeanstalkJob $beanstalkJob
  * @property AcademicYear $academicYearCode
  * @property Block $blockCode
- * @property Student $enrollmentNo
- * @property Media $mediaPath
  * @property Course $courseCode
+ * @property Media $mediaPath
  */
 class MediaProcess extends \yii\db\ActiveRecord
 {
@@ -49,6 +49,7 @@ class MediaProcess extends \yii\db\ActiveRecord
         return [
             [['academic_year_code', 'stream_code', 'block_code', 'student_id', 'enrollment_no'], 'required'],
             [['academic_year_code', 'stream_code', 'block_code', 'student_id', 'course_code', 'is_special_category', 'form_step', 'is_processed', 'beanstalk_job_id', 'created_on', 'modified_on'], 'integer'],
+            [['response_error'], 'string'],
             [['enrollment_no'], 'string', 'max' => 12],
             [['type'], 'string', 'max' => 10],
             [['lot'], 'string', 'max' => 50],
@@ -56,9 +57,8 @@ class MediaProcess extends \yii\db\ActiveRecord
             [['beanstalk_job_id'], 'exist', 'skipOnError' => true, 'targetClass' => BeanstalkJob::className(), 'targetAttribute' => ['beanstalk_job_id' => 'id']],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
             [['block_code', 'stream_code'], 'exist', 'skipOnError' => true, 'targetClass' => Block::className(), 'targetAttribute' => ['block_code' => 'code', 'stream_code' => 'stream_code']],
-            [['enrollment_no'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['enrollment_no' => 'enrollment_no']],
-            [['media_path'], 'exist', 'skipOnError' => true, 'targetClass' => Media::className(), 'targetAttribute' => ['media_path' => 'cdn_path']],
             [['course_code'], 'exist', 'skipOnError' => true, 'targetClass' => Course::className(), 'targetAttribute' => ['course_code' => 'code']],
+            [['media_path'], 'exist', 'skipOnError' => true, 'targetClass' => Media::className(), 'targetAttribute' => ['media_path' => 'cdn_path']],
         ];
     }
 
@@ -81,6 +81,7 @@ class MediaProcess extends \yii\db\ActiveRecord
             'media_path' => Yii::t('app', 'Media Path'),
             'form_step' => Yii::t('app', 'Form Step'),
             'is_processed' => Yii::t('app', 'Is Processed'),
+            'response_error' => Yii::t('app', 'Response Error'),
             'beanstalk_job_id' => Yii::t('app', 'Beanstalk Job ID'),
             'created_on' => Yii::t('app', 'Created On'),
             'modified_on' => Yii::t('app', 'Modified On'),
@@ -114,9 +115,9 @@ class MediaProcess extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getEnrollmentNo()
+    public function getCourseCode()
     {
-        return $this->hasOne(Student::className(), ['enrollment_no' => 'enrollment_no']);
+        return $this->hasOne(Course::className(), ['code' => 'course_code']);
     }
 
     /**
@@ -125,13 +126,5 @@ class MediaProcess extends \yii\db\ActiveRecord
     public function getMediaPath()
     {
         return $this->hasOne(Media::className(), ['cdn_path' => 'media_path']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getCourseCode()
-    {
-        return $this->hasOne(Course::className(), ['code' => 'course_code']);
     }
 }
