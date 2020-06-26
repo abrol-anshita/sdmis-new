@@ -103,7 +103,7 @@ $this->registerJs("TransactionController.summary()");
                                                 'template' => '{initiate}{view}',
                                                 'buttons' => [
                                                     'initiate' => function ($url, $model, $key) {
-                                                        if(in_array($model->is_consumed, [Transaction::IS_CONSUMED_NO])){
+                                                        if($model->status == Transaction::TYPE_STATUS_PAID && in_array($model->is_consumed, [Transaction::IS_CONSUMED_NO])){
                                                             return Html::a('<i class="fa fa-reply"></i>',  'javascript:void(0);', [
                                                                         'title' => Yii::t('yii', 'Initiate Refund'),
                                                                         'class' => 'update initiate-refund',
