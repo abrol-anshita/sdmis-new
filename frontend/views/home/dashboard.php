@@ -369,7 +369,7 @@ $this->title = 'Dashboard';
                                                     <li class="secondary_course"><a class="counters__wrapper__main--tile__action--item" href="javascript:;" data-toggle="modal" data-target="#tmaStatus"><span class="fa fa-book"></span>TMA Status</a></li> 
                                                     <li class="secondary_course"><a class="counters__wrapper__main--tile__action--item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/tma/Tutor_Marked_Assignment_(TMA)_Secondary_Course_2018_19.pdf" target="_blank"><span class="fa fa-book"></span>TMA for Secondary Course</a></li> 
                                                     <li class="sr_secondary_course"><a class="counters__wrapper__main--tile__action--item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/tma/Tutor_Marked_Assignment_(TMA)_SR_Secondary_2018_19.pdf" target="_blank"><span class="fa fa-book"></span>TMA for Sr. Secondary Course</a></li> 
-                                                    <li class="sr_secondary_course"><a class="counters__wrapper__main--tile__action--item" href="https://www.nios.ac.in/student-information-section/tutor-mark-assignment-status.aspx" target="_blank"><span class="fa fa-book"></span>Tutor Mark Assignment Info</a></li> 
+                                                    <li class="sr_secondary_course"><a class="counters__wrapper__main--tile__action--item" href="https://nios.ac.in/student-information-section/tutor-mark-assignment-status.aspx" target="_blank"><span class="fa fa-book"></span>Tutor Mark Assignment Info</a></li> 
                                                 </ul>
                                             </div>
                                         </div>
