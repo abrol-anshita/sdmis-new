@@ -1,6 +1,7 @@
 <?php
 use common\models\Transaction;
 use common\models\TransactionRefund;
+use common\models\Regional;
 
 $searchParams = Yii::$app->request->queryParams;
 $form = yii\bootstrap\ActiveForm::begin([
@@ -17,6 +18,16 @@ if(!empty($initiate)){
 ?>
 <div class="filters-wrapper" <?= (isset($searchParams['TransactionSearch']) && !empty($searchParams['TransactionSearch'])) ? "style='display:block;'": "" ?>>
     <ul>
+        <li>
+            <?=
+                    $form->field($model, 'regional_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                    Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional Centre']
+                    )->label(FALSE);
+            ?>
+        </li>
         <li>
             <?=
             $form->field($model, 'transaction_id')->textInput([
@@ -67,6 +78,24 @@ if(!empty($initiate)){
                 'class' => 'c9n-ippt',
                 'placeholder' => 'Amount'
             ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'from_date')->textInput([
+                    'autofocus' => false,
+                    'class' => 'c9n-ippt from__date',
+                    'placeholder' => 'From Date'
+                ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'to_date')->textInput([
+                    'autofocus' => false,
+                    'class' => 'c9n-ippt to__date',
+                    'placeholder' => 'To Date'
+                ])->label(FALSE);
             ?>
         </li>
         <li class="action-button">

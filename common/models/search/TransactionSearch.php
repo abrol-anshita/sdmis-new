@@ -14,14 +14,19 @@ use common\models\TransactionRefund;
  */
 class TransactionSearch extends Transaction
 {   
+    public $from_date;
+    public $to_date;
+    public $regional_code;
+    
     /** 
      ** @inheritdoc
      */
     public function rules()
     {
         return [
-            [['student_id', 'created_on', 'modified_on', 'is_consumed'], 'integer'],
+            [['student_id', 'created_on', 'modified_on', 'is_consumed', 'regional_code'], 'integer'],
             [['transaction_id', 'type', 'status', 'amount', 'response' ,'requested_data', 'is_processed', 'beanstalk_job_id', 'failed_msg', 'gateway_id', 'is_consumed'], 'safe'],
+            [['from_date', 'to_date'], 'string']
         ];
     }
     /**
@@ -73,6 +78,20 @@ class TransactionSearch extends Transaction
             'status' => $this->status,
             'is_consumed' => $this->is_consumed
         ]);
+        
+        if(!empty($this->from_date)){
+            $query->andWhere('transaction.created_on >=:fromDate', [':fromDate' => strtotime($this->from_date)]);
+        }
+        
+        if(!empty($this->to_date)){
+            $query->andWhere('transaction.created_on <=:toDate', [':toDate' => strtotime($this->to_date)]);
+        }
+        
+        if(!empty($this->regional_code)){
+            $query->innerJoin('student', 'student.id = transaction.student_id');
+            $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
+        }
+        
         $query->andFilterWhere(['like', 'transaction.amount', $this->amount]);
         $query->andFilterWhere(['like', 'transaction.transaction_id', $this->transaction_id]);
         $query->andFilterWhere(['like', 'transaction.gateway_id', $this->gateway_id]);
@@ -114,10 +133,24 @@ class TransactionSearch extends Transaction
             'transaction_refund.status' => $this->status,
             'transaction.is_consumed' => $this->is_consumed
         ]);
+        
+        if(!empty($this->from_date)){
+            $query->andWhere('transaction_refund.created_on >=:fromDate', [':fromDate' => strtotime($this->from_date)]);
+        }
+        
+        if(!empty($this->to_date)){
+            $query->andWhere('transaction_refund.created_on <=:toDate', [':toDate' => strtotime($this->to_date)]);
+        }
+        
+        if(!empty($this->regional_code)){
+            $query->innerJoin('student', 'student.id = transaction.student_id');
+            $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
+        }
+        
         $query->andFilterWhere(['like', 'transaction.amount', $this->amount]);
         $query->andFilterWhere(['like', 'transaction.transaction_id', $this->transaction_id]);
         $query->andFilterWhere(['like', 'transaction.gateway_id', $this->gateway_id]);
-        
+
         return $dataProvider;
     }
 }
