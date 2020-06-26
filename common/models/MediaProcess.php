@@ -122,15 +122,14 @@ class MediaProcess extends BaseMediaProcess
 
         $s3Client = new \Aws\S3\S3Client(array(
             'credentials' => array(
-                'key' => 'AKIAJQS7YRKTUGVNLIWA',
-                'secret' => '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'
+                'key' => Yii::$app->params['amazons3.copymedia.key'],
+                'secret' => Yii::$app->params['amazons3.copymedia.secret'],
             ),
-            'region' => 'ap-south-1',
+            'region' =>Yii::$app->params['amazons3.copymedia.region'],
             'version' => 'latest'
         ));
 
-        $destinationBucket = "nios-existing-students";
-
+        $destinationBucket = Yii::$app->params['amazons3.copymedia.bucket'];
         foreach ($mediaResults as $mediaId) {
 
             $mediaProcessModel = MediaProcess::findById($mediaId, ['resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT]);
@@ -148,7 +147,7 @@ class MediaProcess extends BaseMediaProcess
                 $type = $mediaProcessModel->type;
                 $lot = $mediaProcessModel->lot;
                 
-                $destinationPath = 'sdmis-final-photo/';
+                $destinationPath = 'sdmis/';
                 if(!empty($lot)) {
                     $destinationPath .= $lot.'/';
                 }
