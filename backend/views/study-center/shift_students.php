@@ -196,7 +196,7 @@ $this->registerJs('StudyCenterController.listing();');
                                     'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
-                                       return $model->email;
+                                       return \components\Helper::emailMasking($model->email);
                                     },
                                 ],
                                 [

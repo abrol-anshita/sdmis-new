@@ -96,7 +96,7 @@ $centerLab = \common\models\CenterRegistrationLab::findByCenterRegistrationId($m
                                 </li>
                                 <li class="fourth vertical">
                                     <span class="is__review-section__list--field">Email</span>
-                                    <span class="is__review-section__list--detail"><?= $model->email ?></span>
+                                    <span class="is__review-section__list--detail"><?= \components\Helper::emailMasking($model->email); ?></span>
                                 </li>
                                 <li class="fourth vertical">
                                     <span class="is__review-section__list--field">Mobile</span>

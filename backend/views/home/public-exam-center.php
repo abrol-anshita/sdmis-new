@@ -17,7 +17,7 @@ $this->title = 'Dashboard';
                             <?php endif; ?></p>
 
                         <?php if (!empty($publicExamCenterModel['email'])): ?>
-                            <p><a href="javascript:;"><?= $publicExamCenterModel['email'] ?></a></p>
+                        <p><a href="javascript:;"><?= \components\Helper::emailMasking($publicExamCenterModel['email']); ?></a></p>
                         <?php endif; ?>
                     </div>
                     <div class="qr_wrapper-scanqr"> 

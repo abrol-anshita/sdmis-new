@@ -84,7 +84,7 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                     <li>
                         <span class="is__review-section__list--field">Email</span>
                         <span class="is__review-section__list--detail">
-                            <?= $model->student->email ?>
+                            <?= \components\Helper::emailMasking($model->student->email); ?>
                         </span>
                     </li>
                 <?php else: ?>
