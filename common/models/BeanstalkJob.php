@@ -41,6 +41,23 @@ class BeanstalkJob extends BaseBeanstalkJob
                     ActiveRecord::EVENT_BEFORE_INSERT => ['created_at'],
                 ],
             ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['queue_service', 'data', 'logs', 'job_id', 'tube']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'queue_service' => 'cleanEncodeUTF8',
+                        'data' => 'cleanEncodeUTF8',
+                        'logs' => 'cleanEncodeUTF8',
+                        'job_id' => 'cleanEncodeUTF8',
+                        'tube' => 'cleanEncodeUTF8',
+
+                    ],
+                ]
+            ],
         ];
     }
 

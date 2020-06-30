@@ -77,6 +77,25 @@ class ListType extends BaseListType
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['type', 'name', 'description']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'type' => 'cleanEncodeUTF8',
+                        'name' => 'cleanEncodeUTF8',
+                        'description' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'type' => 'cleanEncodeUTF8',
+                        'name' => 'cleanEncodeUTF8',
+                        'description' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
             \components\behaviors\GuidBehavior::className(),
             \components\behaviors\ModelCacheBehavior::className()
         ];

@@ -21,7 +21,26 @@ class DownloadExaminationPaper extends BaseDownloadExaminationPaper
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_on'],
                 ],
-            ]
+            ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['ipaddress', 'useragent', 'origin']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'ipaddress' => 'cleanEncodeUTF8',
+                        'useragent' => 'cleanEncodeUTF8',
+                        'origin' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'ipaddress' => 'cleanEncodeUTF8',
+                        'useragent' => 'cleanEncodeUTF8',
+                        'origin' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
         ];
     }
     

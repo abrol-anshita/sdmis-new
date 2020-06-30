@@ -37,7 +37,24 @@ class ExamOnDemand extends BaseExamOnDemand
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
-            ]
+            ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['attendance', 'remarks']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'attendance' => 'cleanEncodeUTF8',
+                        'remarks' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'attendance' => 'cleanEncodeUTF8',
+                        'remarks' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
         ];
     }
 

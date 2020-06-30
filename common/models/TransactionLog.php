@@ -25,6 +25,23 @@ class TransactionLog extends BaseTransactionLog
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_on'],
                 ],
             ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['request_type', 'log']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'request_type' => 'cleanEncodeUTF8',
+                        'log' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'request_type' => 'cleanEncodeUTF8',
+                        'log' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
         ];
     }
     

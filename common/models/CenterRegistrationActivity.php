@@ -34,7 +34,26 @@ class CenterRegistrationActivity extends BaseCenterRegistrationActivity
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_on'],
                 ],
-            ]
+            ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['device_type', 'ip_address', 'useragent']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'device_type' => 'cleanEncodeUTF8',
+                        'ip_address' => 'cleanEncodeUTF8',
+                        'useragent' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'device_type' => 'cleanEncodeUTF8',
+                        'ip_address' => 'cleanEncodeUTF8',
+                        'useragent' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
         ];
     }
     

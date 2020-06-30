@@ -28,7 +28,32 @@ class StudentAddress extends BaseStudentAddress
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on'],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
-            ]
+            ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['house_number', 'street', 'village', 'pincode', 'std_code', 'telephone']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'house_number' => 'cleanEncodeUTF8',
+                        'street' => 'cleanEncodeUTF8',
+                        'village' => 'cleanEncodeUTF8',
+                        'pincode' => 'cleanEncodeUTF8',
+                        'std_code' => 'cleanEncodeUTF8',
+                        'telephone' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'house_number' => 'cleanEncodeUTF8',
+                        'street' => 'cleanEncodeUTF8',
+                        'village' => 'cleanEncodeUTF8',
+                        'pincode' => 'cleanEncodeUTF8',
+                        'std_code' => 'cleanEncodeUTF8',
+                        'telephone' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
         ];
     }
     

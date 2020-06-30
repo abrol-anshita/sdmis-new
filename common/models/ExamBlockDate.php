@@ -12,6 +12,32 @@ use common\models\base\ExamBlockDate as BaseExamBlockDate;
  */
 class ExamBlockDate extends BaseExamBlockDate
 {
+    public function behaviors() 
+            {
+        return [
+           
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['start_date', 'end_date', 'extension_date']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'start_date' => 'cleanEncodeUTF8',
+                        'end_date' => 'cleanEncodeUTF8',
+                        'extension_date' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'start_date' => 'cleanEncodeUTF8',
+                        'end_date' => 'cleanEncodeUTF8',
+                        'extension_date' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
+        ];
+    }
+    
     private static function findByParams($params = []) 
     {
         $modelAQ = self::find();

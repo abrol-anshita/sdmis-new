@@ -21,7 +21,26 @@ class MessageLog extends BaseMessageLog
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_on'],
                 ],
-            ]
+            ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['type', 'subject', 'message']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'type' => 'cleanEncodeUTF8',
+                        'subject' => 'cleanEncodeUTF8',
+                        'message' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'type' => 'cleanEncodeUTF8',
+                        'subject' => 'cleanEncodeUTF8',
+                        'message' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
         ];
     }
 

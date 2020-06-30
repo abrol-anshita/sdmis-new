@@ -60,6 +60,33 @@ class OtherTransaction extends BaseOtherTransaction
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['type', 'response', 'requested_data', 'failed_msg', 'gateway_id', 'transaction_id', 'status']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'type' => 'cleanEncodeUTF8',
+                        'response' => 'cleanEncodeUTF8',
+                        'requested_data' => 'cleanEncodeUTF8',
+                        'failed_msg' => 'cleanEncodeUTF8',
+                        'gateway_id' => 'cleanEncodeUTF8',
+                        'transaction_id' => 'cleanEncodeUTF8',
+                        'status' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'type' => 'cleanEncodeUTF8',
+                        'response' => 'cleanEncodeUTF8',
+                        'requested_data' => 'cleanEncodeUTF8',
+                        'failed_msg' => 'cleanEncodeUTF8',
+                        'gateway_id' => 'cleanEncodeUTF8',
+                        'transaction_id' => 'cleanEncodeUTF8',
+                        'status' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
         ];
     }
     

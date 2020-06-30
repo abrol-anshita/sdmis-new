@@ -27,7 +27,28 @@ class CscRefundTransaction extends BaseCscRefundTransaction
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
-            ]
+            ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['response', 'gateway_id', 'transaction_id', 'csc_id']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'response' => 'cleanEncodeUTF8',
+                        'gateway_id' => 'cleanEncodeUTF8',
+                        'transaction_id' => 'cleanEncodeUTF8',
+                        'csc_id' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'response' => 'cleanEncodeUTF8',
+                        'gateway_id' => 'cleanEncodeUTF8',
+                        'transaction_id' => 'cleanEncodeUTF8',
+                        'csc_id' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
         ];
     }
     

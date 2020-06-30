@@ -32,6 +32,43 @@ class Regional extends BaseRegional
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['name', 'address1', 'states_covered', 'designation', 'address', 'mobile_no', 'fax_no', 'phone_no', 'email', 'alternet_email', 'area', 'head_name']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'name' => 'cleanEncodeUTF8',
+                        'address1' => 'cleanEncodeUTF8',
+                        'states_covered' => 'cleanEncodeUTF8',
+                        'designation' => 'cleanEncodeUTF8',
+                        'address' => 'cleanEncodeUTF8',
+                        'mobile_no' => 'cleanEncodeUTF8',
+                        'fax_no' => 'cleanEncodeUTF8',
+                        'phone_no' => 'cleanEncodeUTF8',
+                        'email' => 'cleanEncodeUTF8',
+                        'alternet_email' => 'cleanEncodeUTF8',
+                        'area' => 'cleanEncodeUTF8',
+                        'head_name' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'name' => 'cleanEncodeUTF8',
+                        'address1' => 'cleanEncodeUTF8',
+                        'states_covered' => 'cleanEncodeUTF8',
+                        'designation' => 'cleanEncodeUTF8',
+                        'address' => 'cleanEncodeUTF8',
+                        'mobile_no' => 'cleanEncodeUTF8',
+                        'fax_no' => 'cleanEncodeUTF8',
+                        'phone_no' => 'cleanEncodeUTF8',
+                        'email' => 'cleanEncodeUTF8',
+                        'alternet_email' => 'cleanEncodeUTF8',
+                        'area' => 'cleanEncodeUTF8',
+                        'head_name' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
             \components\behaviors\GuidBehavior::className(),
             \components\behaviors\ModelCacheBehavior::className()
         ];

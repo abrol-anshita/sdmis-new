@@ -56,6 +56,25 @@ class MessageTemplate extends BaseMessageTemplate
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['title', 'service', 'bcc_email']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'title' => 'cleanEncodeUTF8',
+                        'service' => 'cleanEncodeUTF8',
+                        'bcc_email' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'title' => 'cleanEncodeUTF8',
+                        'service' => 'cleanEncodeUTF8',
+                        'bcc_email' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
             \components\behaviors\GuidBehavior::className()
         ];
     }

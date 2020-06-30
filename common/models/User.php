@@ -55,6 +55,39 @@ class User extends BaseUser implements IdentityInterface
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['username', 'password_hash', 'password_reset_token', 'api_auth_token', 'api_auth_token_expiry', 'firstname', 'lastname', 'email', 'auth_key', 'access_token']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'username' => 'cleanEncodeUTF8',
+                        'password_hash' => 'cleanEncodeUTF8',
+                        'password_reset_token' => 'cleanEncodeUTF8',
+                        'api_auth_token' => 'cleanEncodeUTF8',
+                        'api_auth_token_expiry' => 'cleanEncodeUTF8',
+                        'firstname' => 'cleanEncodeUTF8',
+                        'lastname' => 'cleanEncodeUTF8',
+                        'email' => 'cleanEncodeUTF8',
+                        'auth_key' => 'cleanEncodeUTF8',
+                        'access_token' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'username' => 'cleanEncodeUTF8',
+                        'password_hash' => 'cleanEncodeUTF8',
+                        'password_reset_token' => 'cleanEncodeUTF8',
+                        'api_auth_token' => 'cleanEncodeUTF8',
+                        'api_auth_token_expiry' => 'cleanEncodeUTF8',
+                        'firstname' => 'cleanEncodeUTF8',
+                        'lastname' => 'cleanEncodeUTF8',
+                        'email' => 'cleanEncodeUTF8',
+                        'auth_key' => 'cleanEncodeUTF8',
+                        'access_token' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
             \components\behaviors\GuidBehavior::className()
         ];
     }
