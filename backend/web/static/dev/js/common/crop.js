@@ -44,7 +44,8 @@ CropController.CropImage = (function ($) {
                     cropper = new Cropper(image, {
                         movable: false,
                         zoomable: false,
-                        scalable: false
+                        scalable: false,
+                        checkCrossOrigin: false
                     });
                 });
             }, 500);
