@@ -90,7 +90,8 @@ class ApiController extends AppController
         $newMediaModel = new \common\models\Media;
         $mediaOptions = [
             'croppingOptions' => $cropOptions,
-            'oldMediaId' => $mediaModel['id']
+            'oldMediaId' => $mediaModel['id'],
+            'downloadPrivateFile' => true
         ];
 
         $response = ['success' => 0];
