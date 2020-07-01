@@ -96,11 +96,12 @@ class ApiController extends \backend\controllers\AdminController
         $newMediaModel = new \common\models\Media;
         $mediaOptions = [
             'croppingOptions' => $cropOptions,
-            'oldMediaId' => $mediaModel['id']
+            'oldMediaId' => $mediaModel['id'],
+            'downloadPrivateFile' => true
         ];
 
         $response = ['success' => 0];
-        $mediaIds = $newMediaModel->processRemoteFileAndCreateNewMedia(Yii::$app->amazons3->getPrivateMediaUrl($mediaModel['cdn_path']), $mediaOptions);
+        $mediaIds = $newMediaModel->processRemoteFileAndCreateNewMedia($mediaModel['cdn_path'], $mediaOptions);
         if (isset($mediaIds['orig']) && !empty($mediaIds['orig'])) {
             $response = ['success' => 1, 'image' => Yii::$app->amazons3->getPrivateMediaUrl($mediaIds['cdnPath'])];
         }

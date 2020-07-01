@@ -69,6 +69,19 @@ class AmazonS3 extends Component
         return (string) $request->getUri();
     }
 
+    public function getS3DocumentObject($mediaPath)
+    {
+        $parseUrl = parse_url($mediaPath, PHP_URL_PATH);
+        $key = ltrim($parseUrl, "/");
+
+        $s3Object = $this->s3Client->getObject([
+            'Bucket' => $this->bucket,
+            'Key' => $key
+        ]);
+
+          return $s3Object;
+    }
+
     public function uploadFile($bucketKeyPath, $absoluteSourceFilePath, $acl = 'public-read')
     {
         try {

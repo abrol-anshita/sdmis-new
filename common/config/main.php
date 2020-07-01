@@ -14,6 +14,9 @@ return [
         }     
     },
     'components' => [
+        'cache' => [
+            'class' => 'yii\caching\FileCache',
+        ],
         'student' => [
             'class' => 'yii\web\User',
             'identityClass' => 'common\models\Student',

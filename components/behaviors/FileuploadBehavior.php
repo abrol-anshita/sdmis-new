@@ -2,6 +2,7 @@
 
 namespace components\behaviors;
 
+use Yii;
 use yii\base\Behavior;
 use yii\helpers\FileHelper;
 use yii\imagine\Image;
@@ -138,8 +139,16 @@ class FileuploadBehavior extends Behavior
             $origLocalAbsFilePath = $this->dirPath . DIRECTORY_SEPARATOR . $uniqueFileName;
 
             //Download File Locally
-            \components\Helper::DownloadRemoteFile($options['LocalFilePath'], $origLocalAbsFilePath);
-            $origFileName = $filePathInfo['basename'];
+            if($options['downloadPrivateFile']) {
+
+                $s3object = Yii::$app->amazons3->getS3DocumentObject($options['LocalFilePath']);
+                file_put_contents($origLocalAbsFilePath, $s3object['Body']->getContents());
+                $origFileName = $filePathInfo['basename'];
+            }
+            else {
+                \components\Helper::DownloadRemoteFile($options['LocalFilePath'], $origLocalAbsFilePath);
+                $origFileName = $filePathInfo['basename'];
+            }
         }
 
         //lets check for EXIF rotation
