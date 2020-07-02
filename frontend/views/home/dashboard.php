@@ -240,7 +240,9 @@ $this->title = 'Dashboard';
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-                                                <li><a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/registration/exam-dates']) ?>"><span class="fa fa-link"></span>Confirm Dates / Re-Book Seats</a></li> 
+                                                <!--Uncomment for normal ODE EXAM-->
+                                                <!--<li><a class="counters__wrapper__main--tile__action--item" href="<?php //echo \yii\helpers\Url::toRoute(['/registration/exam-dates']) ?>"><span class="fa fa-link"></span>Confirm Dates / Re-Book Seats</a></li>--> 
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/registration/verify-application']) ?>"><span class="fa fa-link"></span>Confirm Dates / Re-Book Seats</a></li> 
                                                 <?php if(Student::isHallTicketEligible($studentModel->id)): ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/registration/hall-ticket'])?>" target="_blank"><span class="fa fa-link"></span>Hall Ticket (On Demand)</a></li>
                                                 <?php endif;  ?>
