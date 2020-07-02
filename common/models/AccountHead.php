@@ -178,6 +178,13 @@ class AccountHead extends BaseAccountHead
         $list = [];
         $list['accountHead'] = self::TYPE_ON_DEMAND;
         $blockCode = Block::getActiveBlock($params['streamCode']);
+        
+        // Only for NTA ODE Book
+        if($studentModel->is_nta){
+            $blockCode = $params['streamCode'] == Stream::STREAM_3CODE ? Block::STREAM_3BLOCK_1_CODE : Block::STREAM_4BLOCK_1_CODE;
+        }
+        // Only for NTA ODE Book
+        
         if(empty($blockCode)){
             throw new \components\exceptions\AppException('Oops !! No on demand active block found.');
         }

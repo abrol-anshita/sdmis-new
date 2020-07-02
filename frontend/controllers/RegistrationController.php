@@ -1996,7 +1996,7 @@ class RegistrationController extends AppController
                 return $this->redirect(['exam-dates']);
             }
             
-            $this->setErrorMessage('Your NTA Application number does not matches with NIOS application number. Please contact the administrator for any queries.');
+            $this->setErrorMessage('Your NEET/JEE Application number does not matches with NIOS application number. Please contact the administrator for any queries.');
         }
         
         return $this->render('partials/_verify-application', [

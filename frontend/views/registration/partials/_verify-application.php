@@ -32,7 +32,7 @@ $form = ActiveForm::begin([
                                     <div class="inner__wrapper__main">
                                         <div class="login__content is__form mt-5 mb-5">
 
-                                            <h3 class="login__content-form-title">Enter Your NTA Application No.</h3> 
+                                            <h3 class="login__content-form-title">Enter your NEET/JEE Application number</h3> 
                                             <?=
                                                     $form->field($model, 'enrolment_no', [
                                                         'template' => "{label}\n {input}\n {hint}\n{error}",

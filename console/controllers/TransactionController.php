@@ -15,11 +15,11 @@ class TransactionController extends \yii\console\Controller
 {
     public function actionIndex()
     {
-//        Transaction::processAfterTransaction(1428948, 3296860);
+        Transaction::processAfterTransaction(3426, 3340405);
 //        $model = new Transaction();
 //        $model->createSchedulerJob('UBI');
 //        (new \common\models\TransactionRefund)->createSchedulerJob();
-        (new \common\models\TransactionRefund)->processRefund(11);
+//        (new \common\models\TransactionRefund)->processRefund(11);
     }
 
     public function actionProcessRefund()

@@ -12,6 +12,8 @@ use common\models\base\AcademicYear as BaseAcademicYear;
  */
 class AcademicYear extends BaseAcademicYear
 {
+    const ACADEMIC_YEAR_2020 = 2020;
+    const ACADEMIC_YEAR_2019 = 2019;
     const ACADEMIC_YEAR_2018 = 2018;
     const ACADEMIC_YEAR_2001 = 2001;
 
