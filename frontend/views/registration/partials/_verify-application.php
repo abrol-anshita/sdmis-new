@@ -1,0 +1,60 @@
+<?php
+
+use yii\helpers\Url;
+use yii\bootstrap\ActiveForm;
+use common\models\Student;
+
+$this->title = 'Verify Application No';
+?>
+<?php
+$form = ActiveForm::begin([
+            'id' => 'BasicDetailForm',
+            'options' => [
+                'class' => 'widget__wrapper-searchFilter',
+                'autocomplete' => 'off',
+                'enctype' => 'multipart/form-data'
+            ],
+        ]);
+?>
+<div class="page-bodySection">
+    <div class="student-dashboard">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="student-dashboard__content">
+                        <div class="inner__wrapper static__inner">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="inner__wrapper__head text-center">
+                                        <?= $this->title;?>
+                                    </div>
+                                    <?= $this->render('/layouts/partials/flash-message.php') ?>
+                                    <div class="inner__wrapper__main">
+                                        <div class="login__content is__form mt-5 mb-5">
+
+                                            <h3 class="login__content-form-title">Enter Your NTA Application No.</h3> 
+                                            <?=
+                                                    $form->field($model, 'enrolment_no', [
+                                                        'template' => "{label}\n {input}\n {hint}\n{error}",
+                                                        'options' => ['class' => 'form-group '],
+                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field text-uppercase', 'placeholder' => 'Enter Application No'])
+                                                    ->label('<span class="is__form__label--title">Application No</span>
+                                                <span class="is__form__label--info" data-toggle="tooltip" title=""><i class="fa fa-question-circle-o"></i></span>');
+                                            ?>         
+                                            <div class="is__button__container">
+                                                <button onClick="window.location.reload()" type="reset" class="button button--right-res-full button--small button--radius blue" name="reset-button" href="">Reset</button>            
+                                                <button type="submit" class="button blue button--small button--block button--radius" name="login-button">Submit</button>        
+                                            </div>
+                                        </div>
+                                    </div> 
+                                </div>
+                            </div>
+                        </div>
+                    </div> 
+                </div>   
+            </div>
+        </div>
+    </div>
+</div>
+<?php ActiveForm::end(); ?>
