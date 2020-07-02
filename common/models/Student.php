@@ -2432,6 +2432,15 @@ class Student extends BaseStudent implements IdentityInterface
     public static function isOndemandEligible($studentId)
     {
         $studentModel = self::findById($studentId);
+        
+        // Special Condition for NTA student
+        // Remove it after NTA Date bookings are over.
+        if($studentModel['is_nta'] && in_array($studentModel['application_status'], [self::APPLICATION_STATUS_APPROVED, self::APPLICATION_STATUS_PROVISIONAL_APPROVED])){
+            return true;
+        }else{
+            return false;
+        }
+        
         if ($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES) {
             return false;
         }
