@@ -28,10 +28,10 @@ use common\models\base\BlockDate as BaseBlockDate;
 class BlockDate extends BaseBlockDate
 {
 
-    const ON_DEMAND_END_MONTH = 15;
+    const ON_DEMAND_END_MONTH = 7;
     const MAX_MONTH = 12;
-    const ON_DEMAND_CALENDAR_START_MONTH = 12;
-    const ON_DEMAND_CALENDAR_START_YEAR = 2019;
+    const ON_DEMAND_CALENDAR_START_MONTH = 7;
+    const ON_DEMAND_CALENDAR_START_YEAR = 2020;
 
     public static function primaryKey()
     {

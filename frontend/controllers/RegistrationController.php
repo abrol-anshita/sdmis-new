@@ -1422,6 +1422,13 @@ class RegistrationController extends AppController
 
     public function actionSubmitSubjectConfirmDate()
     {
+        if (!Student::isOndemandEligible($this->_studentModel->id)) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
+        }
+        if (!Student::isEligibleForExam($this->_studentModel->id)) {
+            throw new \components\exceptions\AppException('You are not eligible for On Demand Examination!!');
+        }
+        
         $postData = Yii::$app->request->post();
         if (empty($postData)) {
             throw new \components\exceptions\AppException('Invalid Args supplied !!');
