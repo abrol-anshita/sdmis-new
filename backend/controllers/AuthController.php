@@ -42,7 +42,7 @@ class AuthController extends AdminController
     {
         return [
             'captcha' => [
-                'class' => 'developit\captcha\CaptchaAction',
+                'class' => 'common\components\captcha\CaptchaAction',
                 'width' => 150,
                 'height' => 70,
                 //'padding' => 20,

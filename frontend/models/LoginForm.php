@@ -40,7 +40,7 @@ class LoginForm extends Model
             [['captcha'], 'required'],
             [['captcha'], 'captcha', 
                 'captchaAction' => \yii\helpers\Url::toRoute('auth/captcha'),
-                'message' => 'The captcha code is incorrect.'],
+                'message' => 'The captcha code is incorrect.', 'caseSensitive' => true],
             // rememberMe must be a boolean value
             ['rememberMe', 'boolean'],
             // password is validated by validatePassword()
