@@ -2235,7 +2235,7 @@ class StudentReports extends yii\base\Model
             $selectCols[] = new \yii\db\Expression("CONCAT(subject.code, '-' ,subject.name) AS addName");
             $query->innerJoin('student_subject', 'student_subject.`student_id` = student.id');
             $query->innerJoin('subject', 'subject.code = student_subject.`subject_code`');
-            $query->andWhere('student.subject.is_transfer_of_credit = :isTransfer', [':isTransfer' => $this->is_not]);
+            $query->andWhere('student_subject.is_transfer_of_credit = :isTransfer', [':isTransfer' => $this->is_not]);
             $query->groupBy($groupBy);
        
         
