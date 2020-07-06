@@ -167,5 +167,6 @@ return [
     'exam.centre.details' => "https://examsapi.nios.ac.in/v1/exam-center/get-name",
     'public.exam.label' => 'March/April 2020',
     'public.exam.year' => '2020',
-    'public.exam.block' => '11'
+    'public.exam.block' => '11',
+    'mime.type' => 'image/jpeg, image/png, image/x-png,image/gif, image/webp, image/tiff, image/svg+xml, application/pdf, application/octet-stream',
 ];

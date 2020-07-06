@@ -30,6 +30,12 @@ class BaseApiController extends \yii\rest\Controller
                 'publicExamAuthorization' => TRUE,
             ];
         }
+        $behaviors['verbs'] = [
+            'class' => \yii\filters\VerbFilter::className(),
+            'actions' => [
+                '*' => ['GET', 'POST']
+            ]    
+        ];
 
         return $behaviors;
     }

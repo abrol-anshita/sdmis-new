@@ -2182,241 +2182,68 @@ class RegistrationForm extends \yii\base\Model
         $studentId = Yii::$app->student->identity->id;
         $response = [];
         if (\Yii::$app->request->isPost) {
-            $uploadDir = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
-
             if (!empty($this->category_certificate)) {
-                $extension = $this->category_certificate->extension;
-                $fileName = time() . '_' . $this->category_certificate->baseName;
-                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
-                //saving the file to temporary folder
-                if ($this->category_certificate->saveAs($filePath)) {
-                    $result = self::saveOnS3($fileName . '.' . $extension, $extension);
-                    if (!empty($result['media'])) {
-                        $mediaId = $result['media']['orig'];
-                        $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::CATEGORY_CERTIFICATE, $mediaId);
-                        if ($val) {
-                            $response[] = ['Saved category certificate file.'];
-                        }
-                    }
-                }
-                else {
-                    $response[] = ['Unable to save category certificate file.'];
-                }
+                $this->upload($this->category_certificate, \common\models\StudentDocument::CATEGORY_CERTIFICATE, $studentId);
             }
             if (!empty($this->disability_certificate)) {
-                $extension = $this->disability_certificate->extension;
-                $fileName = time() . '_' . $this->disability_certificate->baseName;
-                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
-                //saving the file to temporary folder
-                if ($this->disability_certificate->saveAs($filePath)) {
-                    $result = self::saveOnS3($fileName . '.' . $extension, $extension);
-                    if (!empty($result['media'])) {
-                        $mediaId = $result['media']['orig'];
-                        $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::DISABILITY_CERTIFICATE, $mediaId);
-                        if ($val) {
-                            $response[] = ['Saved disability certificate file.'];
-                        }
-                    }
-                }
-                else {
-                    $response[] = ['Unable to save disability certificate file.'];
-                }
+                $this->upload($this->disability_certificate, \common\models\StudentDocument::DISABILITY_CERTIFICATE, $studentId);
             }
             if (!empty($this->ex_serviceman_certificate)) {
-                $extension = $this->ex_serviceman_certificate->extension;
-                $fileName = time() . '_' . $this->ex_serviceman_certificate->baseName;
-                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
-                //saving the file to temporary folder
-                if ($this->ex_serviceman_certificate->saveAs($filePath)) {
-                    $result = self::saveOnS3($fileName . '.' . $extension, $extension);
-                    if (!empty($result['media'])) {
-                        $mediaId = $result['media']['orig'];
-                        $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE, $mediaId);
-                        if ($val) {
-                            $response[] = ['Saved ex serviceman certificate file.'];
-                        }
-                    }
-                }
-                else {
-                    $response[] = ['Unable to save ex serviceman certificate file.'];
-                }
+                $this->upload($this->ex_serviceman_certificate, \common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE, $studentId);
             }
             if (!empty($this->photo)) {
-                $extension = $this->photo->extension;
-                $fileName = time() . '_' . $this->photo->baseName;
-                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
-                //saving the file to temporary folder
-                if ($this->photo->saveAs($filePath)) {
-                    $result = self::saveOnS3($fileName . '.' . $extension, $extension);
-                    if (!empty($result['media'])) {
-                        $mediaId = $result['media']['orig'];
-                        $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::PHOTO, $mediaId);
-                        if ($val) {
-                            $response[] = ['Saved photo file.'];
-                        }
-                    }
-                }
-                else {
-                    $response[] = ['Unable to save photo file.'];
-                }
+                $this->upload($this->photo, \common\models\StudentDocument::PHOTO, $studentId);
             }
             if (!empty($this->identity_document)) {
-                $extension = $this->identity_document->extension;
-                $fileName = time() . '_' . $this->identity_document->baseName;
-                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
-                //saving the file to temporary folder
-                if ($this->identity_document->saveAs($filePath)) {
-                    $result = self::saveOnS3($fileName . '.' . $extension, $extension);
-                    if (!empty($result['media'])) {
-                        $mediaId = $result['media']['orig'];
-                        $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::IDENTITY_DOCUMENT, $mediaId);
-                        if ($val) {
-                            $response[] = ['Saved identity document file.'];
-                        }
-                    }
-                }
-                else {
-                    $response[] = ['Unable to save identity document file.'];
-                }
+                $this->upload($this->identity_document, \common\models\StudentDocument::IDENTITY_DOCUMENT, $studentId);
             }
             if (!empty($this->signature)) {
-                $extension = $this->signature->extension;
-                $fileName = time() . '_' . $this->signature->baseName;
-                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
-                //saving the file to temporary folder
-                if ($this->signature->saveAs($filePath)) {
-                    $result = self::saveOnS3($fileName . '.' . $extension, $extension);
-                    if (!empty($result['media'])) {
-                        $mediaId = $result['media']['orig'];
-                        $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::SIGNATURE, $mediaId);
-                        if ($val) {
-                            $response[] = ['Saved signature file.'];
-                        }
-                    }
-                }
-                else {
-                    $response[] = ['Unable to save signature file.'];
-                }
+                $this->upload($this->signature, \common\models\StudentDocument::SIGNATURE, $studentId);
             }
             if (!empty($this->birth_certificate)) {
-                $extension = $this->birth_certificate->extension;
-                $fileName = time() . '_' . $this->birth_certificate->baseName;
-                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
-                //saving the file to temporary folder
-                if ($this->birth_certificate->saveAs($filePath)) {
-                    $result = self::saveOnS3($fileName . '.' . $extension, $extension);
-                    if (!empty($result['media'])) {
-                        $mediaId = $result['media']['orig'];
-                        $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::BIRTH_CERTIFICATE, $mediaId);
-                        if ($val) {
-                            $response[] = ['Saved birth certificate file.'];
-                        }
-                    }
-                }
-                else {
-                    $response[] = ['Unable to save birth certificate file.'];
-                }
+                $this->upload($this->birth_certificate, \common\models\StudentDocument::BIRTH_CERTIFICATE, $studentId);
             }
-
             if (!empty($this->previous_qualification_certificate)) {
-                $extension = $this->previous_qualification_certificate->extension;
-                $fileName = time() . '_' . $this->previous_qualification_certificate->baseName;
-                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
-                //saving the file to temporary folder
-                if ($this->previous_qualification_certificate->saveAs($filePath)) {
-                    $result = self::saveOnS3($fileName . '.' . $extension, $extension);
-                    if (!empty($result['media'])) {
-                        $mediaId = $result['media']['orig'];
-                        $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE, $mediaId);
-                        if ($val) {
-                            $response[] = ['Saved previous qualification certificate file.'];
-                        }
-                    }
-                }
-                else {
-                    $response[] = ['Unable to save previous qualification certificate file.'];
-                }
+                $this->upload($this->previous_qualification_certificate, \common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE, $studentId);
             }
             if (!empty($this->correspondence_certificate)) {
-                $extension = $this->correspondence_certificate->extension;
-                $fileName = time() . '_' . $this->correspondence_certificate->baseName;
-                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
-                //saving the file to temporary folder
-                if ($this->correspondence_certificate->saveAs($filePath)) {
-                    $result = self::saveOnS3($fileName . '.' . $extension, $extension);
-                    if (!empty($result['media'])) {
-                        $mediaId = $result['media']['orig'];
-                        $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE, $mediaId);
-                        if ($val) {
-                            $response[] = ['Saved correspondence certificate file.'];
-                        }
-                    }
-                }
-                else {
-                    $response[] = ['Unable to save correspondence certificate file.'];
-                }
+                $this->upload($this->correspondence_certificate, \common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE, $studentId);
             }
             if (!empty($this->other_certificate)) {
-                $extension = $this->other_certificate->extension;
-                $fileName = time() . '_' . $this->other_certificate->baseName;
-                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
-                //saving the file to temporary folder
-                if ($this->other_certificate->saveAs($filePath)) {
-                    $result = self::saveOnS3($fileName . '.' . $extension, $extension);
-                    if (!empty($result['media'])) {
-                        $mediaId = $result['media']['orig'];
-                        $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::OTHER_CERTIFICATE, $mediaId);
-                        if ($val) {
-                            $response[] = ['Saved other certificate file.'];
-                        }
-                    }
-                }
-                else {
-                    $response[] = ['Unable to save other certificate file.'];
-                }
+                $this->upload($this->other_certificate, \common\models\StudentDocument::OTHER_CERTIFICATE, $studentId);
             }
             if (!empty($this->x_certificate)) {
-                $extension = $this->x_certificate->extension;
-                $fileName = time() . '_' . $this->x_certificate->baseName;
-                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
-                //saving the file to temporary folder
-                if ($this->x_certificate->saveAs($filePath)) {
-                    $result = self::saveOnS3($fileName . '.' . $extension, $extension);
-                    if (!empty($result['media'])) {
-                        $mediaId = $result['media']['orig'];
-                        $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::X_CERTIFICATE, $mediaId);
-                        if ($val) {
-                            $response[] = ['Saved Xth certificate file.'];
-                        }
-                    }
-                }
-                else {
-                    $response[] = ['Unable to save Xth certificate file.'];
-                }
+                $this->upload($this->x_certificate, \common\models\StudentDocument::X_CERTIFICATE, $studentId);
             }
-
             if (!empty($this->previous_marksheet)) {
-                $extension = $this->previous_marksheet->extension;
-                $fileName = time() . '_' . $this->previous_marksheet->baseName;
-                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
-                //saving the file to temporary folder
-                if ($this->previous_marksheet->saveAs($filePath)) {
-                    $result = self::saveOnS3($fileName . '.' . $extension, $extension);
-                    if (!empty($result['media'])) {
-                        $mediaId = $result['media']['orig'];
-                        $val = \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::PREV_CERTIFICATE, $mediaId);
-                        if ($val) {
-                            $response[] = ['Saved Xth certificate file.'];
-                        }
-                    }
-                }
-                else {
-                    $response[] = ['Unable to save Xth certificate file.'];
-                }
+                $this->upload($this->previous_marksheet, \common\models\StudentDocument::PREV_CERTIFICATE, $studentId);
             }
         }
 
         return true;
+    }
+    
+    public function upload($doc, $type, $studentId)
+    {
+        $uploadDir = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
+        $extension = $doc->extension;
+        $fileName = time() . '_' . $doc->baseName;
+        $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
+        
+        // checking content type
+        $fileValidator = new \yii\validators\FileValidator(['mimeTypes' => Yii::$app->params['mime.type']]);
+        if (!$fileValidator->validate($doc, $error)) {
+            throw new \components\exceptions\AppException("Invalid file type.");
+        }
+        
+        //saving the file to temporary folder
+        if ($doc->saveAs($filePath)) {
+            $result = self::saveOnS3($fileName . '.' . $extension, $extension);
+            if (!empty($result['media'])) {
+                $mediaId = $result['media']['orig'];
+                $val = \common\models\StudentDocument::SaveDocument($studentId, $type, $mediaId);
+            }
+        }
     }
 
     public function loadUploads()
