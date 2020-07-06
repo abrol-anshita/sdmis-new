@@ -2,6 +2,8 @@
 use yii\bootstrap\ActiveForm;
 use yii\helpers\Url;
 
+$this->registerJs('ReportController.showSubjectReportData();');
+$this->registerJs('ReportController.getSubject();');
 $searchParams = Yii::$app->request->post();
 
 $form = \yii\bootstrap\ActiveForm::begin([
@@ -9,6 +11,11 @@ $form = \yii\bootstrap\ActiveForm::begin([
             'method' => 'POST',
         ]);
 ?>
+<style>
+    .subject-filters {
+        display: none;
+    }
+</style>
 <div class="filters-wrapper" <?= (isset($searchParams['AccountSearchForm']) && !empty($searchParams['AccountSearchForm'])) ? "style='display:block;'" : "" ?>>
     <ul>
         
@@ -18,18 +25,39 @@ $form = \yii\bootstrap\ActiveForm::begin([
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
-                            common\models\report\StudentReports::getReportsByDropdown(), ['class' => 'chzn-select']
+                            common\models\report\StudentReports::getReportsByDropdown(), ['class' => 'chzn-select report-of' ]
                             )->label(FALSE);
             ?>
         </li>
         
-        <li>
+            <li class=' subject-filters'>
+                <?=
+                        $form->field($model, 'course_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                        \common\models\report\StudentReports::getCourseWiseDropdown(), ['class' => 'chzn-select course-type']
+                        )->label(FALSE);
+                ?>
+            </li>
+
+            <li class=' subject-filters'>
+                <?=
+                        $form->field($model, 'subject_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                        common\models\Subject::getSubjectDropdown(), ['class' => 'chzn-select subject',  'multiple' => 'multiple']
+                        )->label(FALSE);
+                ?>
+            </li>
+        <li class='selection-type'>
             <?=
                     $form->field($model, 'selection_wise', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
-                            common\models\report\StudentReports::getReportWiseDropdown(), ['class' => 'chzn-select']
+                            common\models\report\StudentReports::getReportWiseDropdown(), ['class' => 'chzn-select ']
                             )->label(FALSE);
             ?>
         </li>

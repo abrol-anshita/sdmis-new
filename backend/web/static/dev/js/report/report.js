@@ -69,6 +69,39 @@ var ReportController = (function ($) {
                 });
             });
         },
+        
+        showSubjectReportData : function () {
+            $('.report-of').on('change', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var reportType = elem.val();
+                $('.subject-filters').css('display', 'none');
+                $('.selection-type').css('display', 'block');
+                if(reportType == 'subject'){
+                  $('.subject-filters').css('display', 'block');  
+                $('.selection-type').css('display', 'none');
+                }
+            });
+        },
+        
+        getSubject : function () {
+            $('.course-type').on('change', function (e){
+                e.preventDefault();
+                var elem = $(this);
+                var courseType = elem.val();
+                $.ajax({type: 'post',
+                    url: baseHttpPath + '/report/student-reports/get-subjects',
+                    data: {courseCode: courseType, _csrf: yii.getCsrfToken()},
+                    success: function (data) {
+                        if (data != "") {
+                            $(".subject").html(data);
+                            $(".subject").trigger("chosen:updated");
+                        }
+                    },
+                    
+                });
+            });
+        },
     };
 }(jQuery));
 
@@ -76,6 +109,8 @@ ReportController.Summary = (function ($) {
     var attachEvents = function () {
         ReportController.getState();
         ReportController.getDistrict();
+        ReportController.showSubjectReportData();
+        ReportController.getSubject();
     };
     return {
         init: function () {
