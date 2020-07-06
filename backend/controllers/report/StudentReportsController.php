@@ -235,12 +235,19 @@ class StudentReportsController extends \backend\controllers\AdminController
 
         if(Yii::$app->request->post()){
             $postParams = Yii::$app->request->post();
-            $reports = $model->getNewReport($postParams);
+            if($postParams['StudentReports']['selection_type'] == StudentReports::SUBJECT_WISE){
+                $reports = $model->getStudentSubjectWiseReport($postParams);
+            }else{
+                $reports = $model->getNewReport($postParams);
+            }
+            
             if(!empty($reports)){
 
             }
             
-            if($model->selection_type == StudentReports::WHOLE || $model->selection_type == StudentReports::STREAM_WISE){
+            if($model->selection_type == StudentReports::SUBJECT_WISE){
+                    $renderFile = 'partials/_add_gender_wise.php';
+            }elseif($model->selection_type == StudentReports::WHOLE || $model->selection_type == StudentReports::STREAM_WISE){
                 if($model->selection_wise == StudentReports::COURSE){
                     $renderFile = 'partials/_course_wise.php';
                 }
@@ -299,11 +306,75 @@ class StudentReportsController extends \backend\controllers\AdminController
             $output = "";
             if(Yii::$app->request->post()){
                 $postParams = Yii::$app->request->post();
-                $reports = $model->getNewReport($postParams);
+                if($postParams['StudentReports']['selection_type'] == StudentReports::SUBJECT_WISE){
+                    $reports = $model->getStudentSubjectWiseReport($postParams);
+                }else{
+                    $reports = $model->getNewReport($postParams);
+            }
 
             }
             $filename = "StudentAdmission" . time() . '.csv';
-            if($model->selection_type == StudentReports::WHOLE || $model->selection_type == StudentReports::STREAM_WISE){
+            
+            if($model->selection_type == StudentReports::SUBJECT_WISE){
+                $headerFields = [
+                    0 => 'Aggregate',
+                    1 => 'Total',
+                    2 => 'Male',
+                    3 => 'Female',
+                ];
+
+                $output = "";
+                for ($f = 0; $f < count($headerFields); $f++) {
+                    $output .= '"' . $headerFields[$f] . '",';
+                }
+
+                $output .= "\r\n";
+                if(!empty($reports)){
+                    foreach ($reports['academicYear'] as $academic => $acReport){
+                        $output .= '"' . $academic . '",';
+                        $output .= '"' . ($acReport['male'] + $acReport['female']) . '",';
+                        $output .= '"' . $acReport['male'] . '",';
+                        $output .= '"' . $acReport['female'] . '",';
+                        $output .= "\r\n";
+                        if(!empty($acReport['addRecord'])){
+                            foreach ($acReport['addRecord'] as $addName => $addReport){
+                                $output .= '"' . $addName . '",';
+                                $output .= '"' . ($addReport['male'] + $addReport['female']) . '",';
+                                $output .= '"' . $addReport['male'] . '",';
+                                $output .= '"' . $addReport['female'] . '",';
+                                $output .= "\r\n";
+                                if(!empty($addReport['regional'])){
+                                    foreach ($addReport['regional'] as $region => $rcReport){
+                                        $output .= '"' . $region. '",';
+                                        $output .= '"' . ($rcReport['male'] + $rcReport['female']) . '",';
+                                        $output .= '"' . $rcReport['male'] . '",';
+                                        $output .= '"' . $rcReport['female'] . '",';
+                                        $output .= "\r\n";
+                                        if(!empty($rcReport['streamCode'])){
+                                            foreach ($rcReport['streamCode'] as $stream => $strReport){
+                                                $output .= '"' . $stream. '",';
+                                                $output .= '"' . ($strReport['male'] + $strReport['female']) . '",';
+                                                $output .= '"' . $strReport['male'] . '",';
+                                                $output .= '"' . $strReport['female'] . '",';
+                                                $output .= "\r\n";
+                                                if(!empty($strReport['blockCode'])){
+                                                    foreach ($strReport['blockCode'] as $block => $blkReport){
+                                                        $output .= '"' . $block . '",';
+                                                        $output .= '"' . ($blkReport['male'] + $blkReport['female']) . '",';
+                                                        $output .= '"' . $blkReport['male'] . '",';
+                                                        $output .= '"' . $blkReport['female'] . '",';
+                                                        $output .= "\r\n";
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }elseif($model->selection_type == StudentReports::WHOLE || $model->selection_type == StudentReports::STREAM_WISE){
                 if($model->selection_wise == StudentReports::COURSE){
                     $headerFields = [
                         0 => 'Aggregate',
@@ -730,10 +801,16 @@ class StudentReportsController extends \backend\controllers\AdminController
             $output = "";
             if(Yii::$app->request->post()){
                 $postParams = Yii::$app->request->post();
-                $reports = $model->getNewReport($postParams);
+                if($postParams['StudentReports']['selection_type'] == StudentReports::SUBJECT_WISE){
+                    $reports = $model->getStudentSubjectWiseReport($postParams);
+                }else{
+                    $reports = $model->getNewReport($postParams);
+                }
             }
 
-            if($model->selection_type == StudentReports::WHOLE || $model->selection_type == StudentReports::STREAM_WISE){
+            if($model->selection_type == StudentReports::SUBJECT_WISE){
+                return $this->renderPartial('partials/_admission_add_gender_print', ['reports' => $reports]);
+            }elseif($model->selection_type == StudentReports::WHOLE || $model->selection_type == StudentReports::STREAM_WISE){
                 if($model->selection_wise == StudentReports::COURSE){
                 return $this->renderPartial('partials/_admission_course_print', ['reports' => $reports]);
                 }
@@ -757,6 +834,32 @@ class StudentReportsController extends \backend\controllers\AdminController
         }
         catch (Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    
+    public function actionGetSubjects()
+    {
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+            if (empty($postData['courseCode'])) {
+                throw new \components\exceptions\AppException('Invalid Args supplied !!');
+            }
+            $params = [
+                'courseCode' => $postData['courseCode']
+            ];
+            $subject = \common\models\Subject::getSubjectDropdown($postData['courseCode']);
+            $str = '';
+            if (!empty($subject)) {
+                $str .= "<option value=''>Select Subject</option>";
+                foreach ($subject as $key => $sub) {
+                    $str .= "<option value='" . $key . "'>" . $sub . "</option>";
+                }
+            }
+            else {
+                $str .= "<option value=''>Select Subject</option>";
+            }
+
+            return $str;
         }
     }
 }
