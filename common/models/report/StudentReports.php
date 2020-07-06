@@ -54,6 +54,7 @@ class StudentReports extends yii\base\Model
     public $selection_wise;
     public $stream_arr;
     public $active = 1;
+    public $is_not = 0;
     const WHOLE = 'complete';
     const STREAM_WISE  = 'stream';
     const CATEGORY_WISE = 'category';
@@ -2234,6 +2235,7 @@ class StudentReports extends yii\base\Model
             $selectCols[] = new \yii\db\Expression("CONCAT(subject.code, '-' ,subject.name) AS addName");
             $query->innerJoin('student_subject', 'student_subject.`student_id` = student.id');
             $query->innerJoin('subject', 'subject.code = student_subject.`subject_code`');
+            $query->andWhere('student.subject.is_transfer_of_credit = :isTransfer', [':isTransfer' => $this->is_not]);
             $query->groupBy($groupBy);
        
         
