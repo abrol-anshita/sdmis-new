@@ -784,21 +784,21 @@ class StudentFee extends BaseStudentFee
         $list['totalFees'] = $totalFees;
         
         // Only for NTA ODE Book
-        if(Yii::$app->student->identity->is_nta){
-            $publicexamFee = 0;
-            $ifApplied = \common\models\ExamOnDemand::findByStudentId(Yii::$app->student->identity->id, [
-                        'subjectCode' => $subjectCode,
-                        'confirmFromDate' => '2020-07-01'
-            ]);
-            if(empty($ifApplied)){
-                $publicexamFee = FeeDetail::PUBLIC_EXAM_FEE;
-                if($subject->is_practical == Subject::IS_PRACTICAL_YES){
-                    $publicexamFee += FeeDetail::PUBLIC_EXAM_PRACTICAL_FEE;
-                }
-                
-                $list['totalFees'] = $totalFees - $publicexamFee;
-            }
-        }
+//        if(Yii::$app->student->identity->is_nta){
+//            $publicexamFee = 0;
+//            $ifApplied = \common\models\ExamOnDemand::findByStudentId(Yii::$app->student->identity->id, [
+//                        'subjectCode' => $subjectCode,
+//                        'confirmFromDate' => '2020-07-01'
+//            ]);
+//            if(empty($ifApplied)){
+//                $publicexamFee = FeeDetail::PUBLIC_EXAM_FEE;
+//                if($subject->is_practical == Subject::IS_PRACTICAL_YES){
+//                    $publicexamFee += FeeDetail::PUBLIC_EXAM_PRACTICAL_FEE;
+//                }
+//                
+//                $list['totalFees'] = $totalFees - $publicexamFee;
+//            }
+//        }
         // Only for NTA ODE Book
         
         if (empty($list)) {
@@ -820,9 +820,9 @@ class StudentFee extends BaseStudentFee
         $academicYearCode = AcademicYear::getActiveAcademicYearCode($streamCode);
         
         // Only for NTA ODE Book
-        if(Yii::$app->student->identity->is_nta){
-            $academicYearCode = AcademicYear::ACADEMIC_YEAR_2020;
-        }
+//        if(Yii::$app->student->identity->is_nta){
+//            $academicYearCode = AcademicYear::ACADEMIC_YEAR_2020;
+//        }
         // Only for NTA ODE Book
         
         $model->account_head = $accountHeadArr['accountHead'];

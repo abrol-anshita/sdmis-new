@@ -402,10 +402,10 @@ class ExamOnDemand extends BaseExamOnDemand
                         $studentModel->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode($streamCode);
                         $studentModel->block_code = \common\models\Block::getActiveBlock($streamCode);
                         
-                        if($studentData['is_nta']){
-                            $studentModel->academic_year_code = \common\models\AcademicYear::ACADEMIC_YEAR_2020;
-                            $studentModel->block_code = ($streamCode == Stream::STREAM_3CODE) ? Block::STREAM_3BLOCK_1_CODE : Block::STREAM_4BLOCK_1_CODE;
-                        }
+//                        if($studentData['is_nta']){
+//                            $studentModel->academic_year_code = \common\models\AcademicYear::ACADEMIC_YEAR_2020;
+//                            $studentModel->block_code = ($streamCode == Stream::STREAM_3CODE) ? Block::STREAM_3BLOCK_1_CODE : Block::STREAM_4BLOCK_1_CODE;
+//                        }
                         
                         $studentModel->save(TRUE);
                     }
@@ -572,10 +572,10 @@ class ExamOnDemand extends BaseExamOnDemand
             $model->block_code = \common\models\Block::getActiveBlock($streamCode);
             
             // Only for NTA ODE Book
-            if($studentModel['is_nta']){
-                $model->academic_year_code = \common\models\AcademicYear::ACADEMIC_YEAR_2020;
-                $model->block_code = ($streamCode == Stream::STREAM_3CODE) ? Block::STREAM_3BLOCK_1_CODE : Block::STREAM_4BLOCK_1_CODE;
-            }
+//            if($studentModel['is_nta']){
+//                $model->academic_year_code = \common\models\AcademicYear::ACADEMIC_YEAR_2020;
+//                $model->block_code = ($streamCode == Stream::STREAM_3CODE) ? Block::STREAM_3BLOCK_1_CODE : Block::STREAM_4BLOCK_1_CODE;
+//            }
             // Only for NTA ODE Book
             
             

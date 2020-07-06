@@ -1397,20 +1397,20 @@ class RegistrationController extends AppController
             throw new \components\exceptions\AppException('You are not eligible for On Demand Examination!!');
         }
         
-        if($this->_studentModel->is_nta){
-            $publicExamSubjects = StudentExamSubject::findByStudentId($this->studentId, [
-                'resultCount' => ModelCache::RETURN_ALL
-            ]);
-            
-            if(empty($publicExamSubjects)){
-                throw new \components\exceptions\AppException('You are not eligible for On Demand Examination as you have not applied for public exam '. Yii::$app->params['public.exam.label']);
-            }
-            $examSubjects = ArrayHelper::getColumn($publicExamSubjects, 'subject_code');
-            
-            if(!in_array($subjectCode, $examSubjects)){
-                throw new \components\exceptions\AppException('You can not select this subject as you have not selected it for public exam '. Yii::$app->params['public.exam.label']);
-            }
-        }
+//        if($this->_studentModel->is_nta){
+//            $publicExamSubjects = StudentExamSubject::findByStudentId($this->studentId, [
+//                'resultCount' => ModelCache::RETURN_ALL
+//            ]);
+//            
+//            if(empty($publicExamSubjects)){
+//                throw new \components\exceptions\AppException('You are not eligible for On Demand Examination as you have not applied for public exam '. Yii::$app->params['public.exam.label']);
+//            }
+//            $examSubjects = ArrayHelper::getColumn($publicExamSubjects, 'subject_code');
+//            
+//            if(!in_array($subjectCode, $examSubjects)){
+//                throw new \components\exceptions\AppException('You can not select this subject as you have not selected it for public exam '. Yii::$app->params['public.exam.label']);
+//            }
+//        }
 
         $examOnDemandData = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
                     'subjectCode' => $subjectCode
