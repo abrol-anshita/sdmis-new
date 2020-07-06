@@ -37,6 +37,29 @@ class StudentActivity extends BaseStudentActivity
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_on']
                 ],
             ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['application_type', 'device_type', 'comments', 'ip_address', 'useragent']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'application_type' => 'cleanEncodeUTF8',
+                        'device_type' => 'cleanEncodeUTF8',
+                        'comments' => 'cleanEncodeUTF8',
+                        'ip_address' => 'cleanEncodeUTF8',
+                        'useragent' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'application_type' => 'cleanEncodeUTF8',
+                        'device_type' => 'cleanEncodeUTF8',
+                        'comments' => 'cleanEncodeUTF8',
+                        'ip_address' => 'cleanEncodeUTF8',
+                        'useragent' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
         ];
     }
     

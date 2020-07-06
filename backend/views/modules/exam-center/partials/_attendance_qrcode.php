@@ -14,7 +14,7 @@
                             <?php endif; ?></p>
 
                         <?php if (!empty($examCenterModel['email'])): ?>
-                            <p><a href="javascript:;"><?= $examCenterModel['email'] ?></a></p>
+                        <p><a href="javascript:;"><?= \components\Helper::emailMasking($examCenterModel['email']); ?></a></p>
                         <?php endif; ?>
                     </div>
                     <div class="qr_wrapper-scanqr"> 

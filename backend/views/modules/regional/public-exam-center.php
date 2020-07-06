@@ -69,6 +69,9 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'attribute' => 'email',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return \components\Helper::emailMasking($model->email);
+                                        }
                                     ],
                                     [
                                         'attribute' => 'id',

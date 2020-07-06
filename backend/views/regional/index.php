@@ -74,6 +74,9 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                                 'attribute' => 'email',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return \components\Helper::emailMasking($model->email);
+                                                }
                                             ],
                                             [
                                                 'label' => 'Mobile',
@@ -97,6 +100,9 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                                 'attribute' => 'alternet_email',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                return \components\Helper::emailMasking($model->alternate_email);
+                                                }
                                             ],
                                             [
                                                 'attribute' => 'is_active',

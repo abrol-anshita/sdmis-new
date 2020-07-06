@@ -27,6 +27,25 @@ class PcpCalendar extends BasePcpCalendar
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['start_time', 'end_time', 'tutor_name']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'start_time' => 'cleanEncodeUTF8',
+                        'end_time' => 'cleanEncodeUTF8',
+                        'tutor_name' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'start_time' => 'cleanEncodeUTF8',
+                        'end_time' => 'cleanEncodeUTF8',
+                        'tutor_name' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
             \components\behaviors\GuidBehavior::className()
         ];
     }

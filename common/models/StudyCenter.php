@@ -102,6 +102,61 @@ class StudyCenter extends BaseStudyCenter {
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['code', 'nodal_center_code', 'pincode', 'ai_code', 'name', 'town_name', 'temp', 'school', 'address1', 'address2', 'address3', 'bank_account_holder_name', 'bank_name', 'bank_account_number', 'ifsc_code', 'phone_no', 'std_code', 'email', 'head_name', 'designation', 'mobile_no']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'code' => 'cleanEncodeUTF8',
+                        'nodal_center_code' => 'cleanEncodeUTF8',
+                        'pincode' => 'cleanEncodeUTF8',
+                        'ai_code' => 'cleanEncodeUTF8',
+                        'name' => 'cleanEncodeUTF8',
+                        'town_name' => 'cleanEncodeUTF8',
+                        'temp' => 'cleanEncodeUTF8',
+                        'school' => 'cleanEncodeUTF8',
+                        'address1' => 'cleanEncodeUTF8',
+                        'address2' => 'cleanEncodeUTF8',
+                        'address3' => 'cleanEncodeUTF8',
+                        'bank_account_holder_name' => 'cleanEncodeUTF8',
+                        'bank_name' => 'cleanEncodeUTF8',
+                        'bank_account_number' => 'cleanEncodeUTF8',
+                        'ifsc_code' => 'cleanEncodeUTF8',
+                        'phone_no' => 'cleanEncodeUTF8',
+                        'std_code' => 'cleanEncodeUTF8',
+                        'email' => 'cleanEncodeUTF8',
+                        'head_name' => 'cleanEncodeUTF8',
+                        'designation' => 'cleanEncodeUTF8',
+                        'mobile_no' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'code' => 'cleanEncodeUTF8',
+                        'nodal_center_code' => 'cleanEncodeUTF8',
+                        'pincode' => 'cleanEncodeUTF8',
+                        'ai_code' => 'cleanEncodeUTF8',
+                        'name' => 'cleanEncodeUTF8',
+                        'town_name' => 'cleanEncodeUTF8',
+                        'temp' => 'cleanEncodeUTF8',
+                        'school' => 'cleanEncodeUTF8',
+                        'address1' => 'cleanEncodeUTF8',
+                        'address2' => 'cleanEncodeUTF8',
+                        'address3' => 'cleanEncodeUTF8',
+                        'bank_account_holder_name' => 'cleanEncodeUTF8',
+                        'bank_name' => 'cleanEncodeUTF8',
+                        'bank_account_number' => 'cleanEncodeUTF8',
+                        'ifsc_code' => 'cleanEncodeUTF8',
+                        'phone_no' => 'cleanEncodeUTF8',
+                        'std_code' => 'cleanEncodeUTF8',
+                        'email' => 'cleanEncodeUTF8',
+                        'head_name' => 'cleanEncodeUTF8',
+                        'designation' => 'cleanEncodeUTF8',
+                        'mobile_no' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
             \components\behaviors\GuidBehavior::className()
         ];
     }

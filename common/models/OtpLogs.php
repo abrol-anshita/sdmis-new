@@ -34,7 +34,24 @@ class OtpLogs extends BaseOtpLogs {
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
-            ]
+            ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['otp', 'sent_to']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'otp' => 'cleanEncodeUTF8',
+                        'sent_to' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'otp' => 'cleanEncodeUTF8',
+                        'sent_to' => 'cleanEncodeUTF8', 
+                    ]
+                ]
+            ],
         ];
     }
 

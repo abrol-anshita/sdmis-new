@@ -27,6 +27,23 @@ class ExaminationPaper extends BaseExaminationPaper
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_on'],
                 ],
             ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['filecontent', 'filename']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'filecontent' => 'cleanEncodeUTF8',
+                        'filename' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'filecontent' => 'cleanEncodeUTF8',
+                        'filename' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
             \components\behaviors\GuidBehavior::className()
         ];
     }

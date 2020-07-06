@@ -82,7 +82,7 @@ elseif (Yii::$app->user->hasNepiaCheckerRole()) {
                     <li>
                         <span class="is__review-section__list--field">Email</span>
                         <span class="is__review-section__list--detail">
-                            <?= $model->email ?>
+                            <?= \components\Helper::emailMasking($model->email); ?>
                         </span>
                     </li>
                 <?php else: ?>

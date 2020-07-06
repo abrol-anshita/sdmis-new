@@ -27,6 +27,27 @@ class TransactionRefundActivity extends BaseTransactionRefundActivity
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_on'],
                 ],
             ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['comments', 'device_type', 'ip_address', 'useragent']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'comments' => 'cleanEncodeUTF8',
+                        'device_type' => 'cleanEncodeUTF8',
+                        'ip_address' => 'cleanEncodeUTF8',
+                        'useragent' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'comments' => 'cleanEncodeUTF8',
+                        'device_type' => 'cleanEncodeUTF8',
+                        'ip_address' => 'cleanEncodeUTF8',
+                        'useragent' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
             \components\behaviors\GuidBehavior::className()
         ];
     }

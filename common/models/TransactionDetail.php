@@ -22,6 +22,23 @@ class TransactionDetail extends BaseTransactionDetail
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_on'],
                 ],
             ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['request_data', 'response_data']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'request_data' => 'cleanEncodeUTF8',
+                        'response_data' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'request_data' => 'cleanEncodeUTF8',
+                        'response_data' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
         ];
     }
 

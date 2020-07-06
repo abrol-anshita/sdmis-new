@@ -18,7 +18,30 @@ class PublicExamCenterFaculty extends BasePublicExamCenterFaculty
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_on'],
                 ],
-            ]
+            ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => [ 'auth_token', 'imei', 'email', 'firstname', 'lastname']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'auth_token' => 'cleanEncodeUTF8',
+                        'imei' => 'cleanEncodeUTF8',
+                        'email' => 'cleanEncodeUTF8',
+                        'firstname' => 'cleanEncodeUTF8',
+                        'lastname' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'auth_token' => 'cleanEncodeUTF8',
+                        'imei' => 'cleanEncodeUTF8',
+                        'email' => 'cleanEncodeUTF8',
+                        'firstname' => 'cleanEncodeUTF8',
+                        'lastname' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
         ];
     }
     

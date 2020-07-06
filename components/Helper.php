@@ -443,5 +443,16 @@ class Helper
         $days = (int) $end->diff($start)->format("%a");
         return $days;
     }
+    
+    public static function emailMasking($email)
+    {
+        $maskEmail = '';
+        if(!empty($email)){
+            $splitEmail = explode('@',$email);
+            $emailDomain = preg_replace('/\./', '[dot]', $splitEmail[1], 1);
+            $maskEmail = $splitEmail[0] . '[at]' . $emailDomain;
+        }
+        return $maskEmail;
+    }
 
 }

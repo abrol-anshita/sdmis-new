@@ -25,6 +25,33 @@ class ObeStudent extends BaseObeStudent
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['gender', 'enrollment_no', 'previous_qualification', 'name', 'father_name', 'mother_name', 'guardian_name']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'gender' => 'cleanEncodeUTF8',
+                        'enrollment_no' => 'cleanEncodeUTF8',
+                        'previous_qualification' => 'cleanEncodeUTF8',
+                        'name' => 'cleanEncodeUTF8',
+                        'father_name' => 'cleanEncodeUTF8',
+                        'mother_name' => 'cleanEncodeUTF8',
+                        'guardian_name' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'gender' => 'cleanEncodeUTF8',
+                        'enrollment_no' => 'cleanEncodeUTF8',
+                        'previous_qualification' => 'cleanEncodeUTF8',
+                        'name' => 'cleanEncodeUTF8',
+                        'father_name' => 'cleanEncodeUTF8',
+                        'mother_name' => 'cleanEncodeUTF8',
+                        'guardian_name' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
             \components\behaviors\GuidBehavior::className()
         ];
     }

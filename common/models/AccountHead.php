@@ -57,6 +57,18 @@ class AccountHead extends BaseAccountHead
                    
                 ],
             ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['title']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'title' => 'cleanEncodeUTF8',
+                    ],
+                ]
+            ],
             \components\behaviors\GuidBehavior::className()
         ];
     }

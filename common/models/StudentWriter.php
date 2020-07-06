@@ -26,7 +26,25 @@ class StudentWriter extends BaseStudentWriter
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
-           
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['name', 'father_name', 'mother_name']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'name' => 'cleanEncodeUTF8',
+                        'father_name' => 'cleanEncodeUTF8',
+                        'mother_name' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'name' => 'cleanEncodeUTF8',
+                        'father_name' => 'cleanEncodeUTF8',
+                        'mother_name' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
         ];
     }
     

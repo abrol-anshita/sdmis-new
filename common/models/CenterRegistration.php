@@ -70,6 +70,73 @@ class CenterRegistration extends BaseCenterRegistration implements IdentityInter
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['api_auth_token', 'password_hash', 'password_reset_token', 'address1', 'address2', 'address3', 'management_address', 'other_board_name', 'bank_account_holder_name', 'bank_name', 'bank_account_number', 'ifsc_code', 'application_no', 'reference_code', 'code', 'pincode', 'name', 'principal_name', 'viceprincipal_name', 'coordinator_name', 'management_name', 'email', 'registration_no', 'affiliation_no', 'certificate_enclosed', 'otp_token']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'api_auth_token' => 'cleanEncodeUTF8',
+                        'password_hash' => 'cleanEncodeUTF8',
+                        'password_reset_token' => 'cleanEncodeUTF8',
+                        'address1' => 'cleanEncodeUTF8',
+                        'address2' => 'cleanEncodeUTF8',
+                        'address3' => 'cleanEncodeUTF8',
+                        'management_address' => 'cleanEncodeUTF8',
+                        'other_board_name' => 'cleanEncodeUTF8',
+                        'bank_account_holder_name' => 'cleanEncodeUTF8',
+                        'bank_name' => 'cleanEncodeUTF8',
+                        'bank_account_number' => 'cleanEncodeUTF8',
+                        'ifsc_code' => 'cleanEncodeUTF8',
+                        'application_no' => 'cleanEncodeUTF8',
+                        'reference_code' => 'cleanEncodeUTF8',
+                        'code' => 'cleanEncodeUTF8',
+                        'pincode' => 'cleanEncodeUTF8',
+                        'name' => 'cleanEncodeUTF8',
+                        'principal_name' => 'cleanEncodeUTF8',
+                        'viceprincipal_name' => 'cleanEncodeUTF8',
+                        'coordinator_name' => 'cleanEncodeUTF8',
+                        'management_name' => 'cleanEncodeUTF8',
+                        'email' => 'cleanEncodeUTF8',
+                        'registration_no' => 'cleanEncodeUTF8',
+                        'affiliation_no' => 'cleanEncodeUTF8',
+                        'certificate_enclosed' => 'cleanEncodeUTF8',
+                        'otp_token' => 'cleanEncodeUTF8',
+
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'api_auth_token' => 'cleanEncodeUTF8',
+                        'password_hash' => 'cleanEncodeUTF8',
+                        'password_reset_token' => 'cleanEncodeUTF8',
+                        'address1' => 'cleanEncodeUTF8',
+                        'address2' => 'cleanEncodeUTF8',
+                        'address3' => 'cleanEncodeUTF8',
+                        'management_address' => 'cleanEncodeUTF8',
+                        'other_board_name' => 'cleanEncodeUTF8',
+                        'bank_account_holder_name' => 'cleanEncodeUTF8',
+                        'bank_name' => 'cleanEncodeUTF8',
+                        'bank_account_number' => 'cleanEncodeUTF8',
+                        'ifsc_code' => 'cleanEncodeUTF8',
+                        'application_no' => 'cleanEncodeUTF8',
+                        'reference_code' => 'cleanEncodeUTF8',
+                        'code' => 'cleanEncodeUTF8',
+                        'pincode' => 'cleanEncodeUTF8',
+                        'name' => 'cleanEncodeUTF8',
+                        'principal_name' => 'cleanEncodeUTF8',
+                        'viceprincipal_name' => 'cleanEncodeUTF8',
+                        'coordinator_name' => 'cleanEncodeUTF8',
+                        'management_name' => 'cleanEncodeUTF8',
+                        'email' => 'cleanEncodeUTF8',
+                        'registration_no' => 'cleanEncodeUTF8',
+                        'affiliation_no' => 'cleanEncodeUTF8',
+                        'certificate_enclosed' => 'cleanEncodeUTF8',
+                        'otp_token' => 'cleanEncodeUTF8',
+
+                    ]
+                ]
+            ],
             \components\behaviors\GuidBehavior::className()
         ];
     }

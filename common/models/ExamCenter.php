@@ -34,6 +34,27 @@ class ExamCenter extends BaseExamCenter
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['address', 'name', 'address1', 'address2']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'address' => 'cleanEncodeUTF8',
+                        'name' => 'cleanEncodeUTF8',
+                        'address1' => 'cleanEncodeUTF8',
+                        'address2' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'address' => 'cleanEncodeUTF8',
+                        'name' => 'cleanEncodeUTF8',
+                        'address1' => 'cleanEncodeUTF8',
+                        'address2' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
             \components\behaviors\GuidBehavior::className()
         ];
     }

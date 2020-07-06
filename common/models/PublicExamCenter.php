@@ -26,6 +26,41 @@ class PublicExamCenter extends BasePublicExamCenter
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['code', 'fax', 'mobile', 'name', 'address1', 'address2', 'address3', 'address4', 'email', 'head_name', 'head_desig']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'code' => 'cleanEncodeUTF8',
+                        'fax' => 'cleanEncodeUTF8',
+                        'mobile' => 'cleanEncodeUTF8',
+                        'name' => 'cleanEncodeUTF8',
+                        'address1' => 'cleanEncodeUTF8',
+                        'address2' => 'cleanEncodeUTF8',
+                        'address3' => 'cleanEncodeUTF8',
+                        'address4' => 'cleanEncodeUTF8',
+                        'email' => 'cleanEncodeUTF8',
+                        'head_name' => 'cleanEncodeUTF8',
+                        'head_desig' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'code' => 'cleanEncodeUTF8',
+                        'fax' => 'cleanEncodeUTF8',
+                        'mobile' => 'cleanEncodeUTF8',
+                        'name' => 'cleanEncodeUTF8',
+                        'address1' => 'cleanEncodeUTF8',
+                        'address2' => 'cleanEncodeUTF8',
+                        'address3' => 'cleanEncodeUTF8',
+                        'address4' => 'cleanEncodeUTF8',
+                        'email' => 'cleanEncodeUTF8',
+                        'head_name' => 'cleanEncodeUTF8',
+                        'head_desig' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
             \components\behaviors\GuidBehavior::className()
         ];
     }
