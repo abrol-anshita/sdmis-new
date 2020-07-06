@@ -29,6 +29,10 @@ class User extends BaseUser implements IdentityInterface
     const SEARCH_BY_EMAIL = 'email';
     const USERNAME_REGEX = '^a-zA-Z0-9_-';
     
+    const BACKEND_FIXATION_COOKIE = 'backend_fixation_cookie';
+    const BACKEND_LOGIN_KEY = 'backend_login_authentication';
+    const BACKEND_SESSION_VALUE = 9870011;
+    
     public $reservedUsernames = ['admin'];
     
     public $password;
@@ -367,6 +371,105 @@ class User extends BaseUser implements IdentityInterface
         }
         
         return parent::beforeSave($insert);
+    }
+    
+    public static function beforeUserLogin() 
+    {
+        $session = Yii::$app->session;
+        $session->destroy();
+        $session->open();
+        $session->regenerateID();
+        
+        return true;
+    }
+    
+    public static function afterUserLogin(IdentityInterface $identity)
+    {
+        if ($identity->id > 0) {
+            //Session hijacking prevention logic
+            \Yii::$app->session->set('niosAdmin', 1);
+            self::initSessionHijackingPreventions();
+        }
+        
+        return true;
+    }
+
+    public static function initSessionHijackingPreventions()
+    {
+        $appId = Yii::$app->id;
+        
+        if($appId === '_nios-backend') {
+            self::setSessionHijackingPreventions(self::BACKEND_LOGIN_KEY, self::BACKEND_SESSION_VALUE, self::BACKEND_FIXATION_COOKIE);
+        }
+    }
+    
+    public static function setSessionHijackingPreventions($sessionKey, $sessionValue, $cookieKey)
+    {
+        $cookies = Yii::$app->response->cookies;
+        
+        // Create a cookie and store in session to prevent man in the middle attack
+        $randomSecurityString = Yii::$app->getSecurity()->generateRandomString(32);
+        
+        // Set Network Id in session prevent session hijacking
+        Yii::$app->session->set($sessionKey, $sessionValue);
+        Yii::$app->session->set($cookieKey, $randomSecurityString);
+        
+        $cookieParams = [
+            'name' => $cookieKey,
+            'value' => $randomSecurityString,
+            'expire' => time() + 7 * 24 * 60 * 60
+        ];
+        
+        if (Yii::$app->id == 'app-backend') {
+            $sessionObj = Yii::$app->get('session');
+            $sessionCookieParams = $sessionObj->getCookieParams();
+            $cookieParams['domain'] = $sessionCookieParams['domain'];
+        }
+        
+        $cookies->add(new \yii\web\Cookie($cookieParams));
+        
+        return true;
+    }
+    
+    public static function afterUserLogout(IdentityInterface $identity)
+    {
+        if ($identity->id > 0) {
+            
+            $cookies = Yii::$app->response->cookies;
+            $cookieName = "";
+            if (Yii::$app->id == 'app-backend') {
+                $cookieName = self::BACKEND_FIXATION_COOKIE;
+            }
+            
+            if (!empty($cookieName)) {
+                $cookies->remove($cookieName, true);
+            }
+        }
+        
+        return true;
+    }
+
+    public static function checkSessionHijackingPreventions($sessionKey, $cookieKey, $sessionValueToCheck = 1) 
+    {
+
+        $cookies = Yii::$app->request->cookies;
+        $session = Yii::$app->session;
+        
+        // Check for seesion and cookie key 
+        if(!$session->has($sessionKey) || !$session->has($cookieKey) || !$cookies->has($cookieKey)) {
+            return false;
+        }
+        
+        if ($session->get($sessionKey) != $sessionValueToCheck) {
+            return false;
+        }
+        
+        // check if cookie value and session value are same
+        if($cookies->get($cookieKey)->value != $session->get($cookieKey)) {
+            return false;
+        }
+        
+        return true;
     }
 
     public static function getUserByEmailOrUsername($usernameOrEmail, $field = self::SEARCH_BY_USERNAME, $params =[])

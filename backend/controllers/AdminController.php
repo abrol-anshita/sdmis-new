@@ -3,6 +3,7 @@
 namespace backend\controllers;
 
 use Yii;
+use common\models\User;
 
 /**
  * Description of AdminController
@@ -24,6 +25,14 @@ class AdminController extends \yii\web\Controller
                     [
                         'allow' => true,
                         'roles' => ['@'],
+                        'matchCallback' => function($rule, $action) {
+                            // check session hijacking prevention
+                            if (!\common\models\User::checkSessionHijackingPreventions(User::BACKEND_LOGIN_KEY, User::BACKEND_FIXATION_COOKIE, User::BACKEND_SESSION_VALUE)) {
+                                Yii::$app->user->logout();
+                                return false;
+                            }
+                            return true;
+                        }
                     ],
                 ],
             ],
