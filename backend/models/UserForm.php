@@ -5,6 +5,7 @@ namespace backend\models;
 use Yii;
 use common\models\User;
 use common\models\caching\ModelCache;
+use components\Helper;
 
 /**
  * Description of UserForm
@@ -100,7 +101,7 @@ class UserForm extends \yii\base\Model
             ['username', 'string', 'min' => 4, 'max' => 50],
             ['username', 'match', 'pattern' => '/^[a-zA-Z0-9_]+$/', 'message' => 'Username can only contain alphabets and numbers.'],
             ['email', 'email'],
-            ['password', 'string', 'min' => 6],
+            ['password', 'match', 'pattern' => Helper::passwordRegex(), 'message' => 'Password must be 8 chanacter long, contain at least one lower and upper case chanacter, one special character and a digit.'],
             [['verifypassword'], 'compare', 'compareAttribute' => 'password', 'skipOnEmpty' => false, 'message' => 'Verify Password should exactly match Password'],
             [['stream', 'co_ordinator_rc'], 'safe']
         ];

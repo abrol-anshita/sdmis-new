@@ -4,6 +4,7 @@ namespace backend\models;
 use yii\base\Model;
 use yii\base\InvalidParamException;
 use common\models\User;
+use components\Helper;
 
 /**
  * Password reset form
@@ -45,7 +46,7 @@ class ResetPasswordForm extends Model
     {
         return [
             [['password', 'confirm_password'], 'required'],
-            ['password', 'string', 'min' => 6],
+            ['password', 'match', 'pattern' => Helper::passwordRegex(), 'message' => 'Password must be 8 chanacter long, contain at least one lower and upper case chanacter, one special character and a digit.'],
             ['confirm_password', 'compare', 'compareAttribute' => 'password'],
         ];
     }

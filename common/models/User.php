@@ -183,6 +183,24 @@ class User extends BaseUser implements IdentityInterface
                     return FALSE;
                 }
             }
+        }else {
+           
+            $user = User::findById($this->id);
+            if(!empty($user) && !empty($this->password_hash)) {  
+               
+                if(!empty($user['old_password1']) &&  md5($this->password)  === $user['old_password1']) {
+                    $this->addError('password', 'Sorry,  System cannot be allowed to use last 3 password again.'); 
+                    return FALSE;
+                }
+                if(!empty($user['old_password2'])  &&  md5($this->password)  === $user['old_password2']) {
+                    $this->addError('password', 'Sorry,  System cannot be allowed to use last 3 password again.'); 
+                    return FALSE;
+                }
+                if(!empty($user['old_password3']) &&  md5($this->password)  === $user['old_password3']) {
+                    $this->addError('password', 'Sorry,  System cannot be allowed to use last 3 password again.'); 
+                    return FALSE;
+                }
+            }
         }
 
         return parent::afterValidate();
@@ -193,6 +211,12 @@ class User extends BaseUser implements IdentityInterface
         if(!$insert) {
             if(in_array($this->role_id, [Role::ROLE_STUDYCENTER, Role::ROLE_NODAL_CENTER]) && array_key_exists('password_hash', $changedAttributes)){
                 $this->updateExamCentrePassword($this->username, $changedAttributes['password_hash']);
+            }
+            if (!empty($this->password)) {
+                $this->old_password3 = $this->old_password2;
+                $this->old_password2 = $this->old_password1;
+                $this->old_password1 = md5($this->password);
+                $this->save(true, ['old_password1', 'old_password2', 'old_password3']);
             }
         }
         return parent::afterSave($insert, $changedAttributes);
@@ -617,6 +641,7 @@ class User extends BaseUser implements IdentityInterface
             
             if(isset($attributes['password']) && !empty($attributes['password'])) {
                 $this->setPassword($attributes['password']);
+                $this->password = $attributes['password'];
             }
         }
        

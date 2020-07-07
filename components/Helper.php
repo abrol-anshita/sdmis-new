@@ -454,5 +454,19 @@ class Helper
         }
         return $maskEmail;
     }
+    
+    public static function passwordRegex($minlength = 8, $smallCharac = 'a-z', $minsmallCharaLen = 1, $bigCharac = 'A-Z', $minbigCharaLen = 1, $number = '\d', $minNumberLen = 1, $specialChara = '\W', $specialCharaLen = 1)
+    {
+        $startRegex = '/^\S*';
+        $minimunLength = '(?=\S{' . $minlength . '})';
+        $smallCharacter = '(?=\S*[' . $smallCharac . ']{' . $minsmallCharaLen . '})';
+        $bigCharacter = '(?=\S*[' . $bigCharac . ']{' . $minbigCharaLen . '})';
+        $number = '(?=\S*[' . $number . ']{' . $minNumberLen . '})';
+        $specialCharacter = '(?=\S*[' . $specialChara . ']{' . $specialCharaLen . '})';
+        $endRegex = '\S*$/';
+
+        $finalRegex = $startRegex . $minimunLength . $smallCharacter . $bigCharacter . $number . $specialCharacter . $endRegex;
+        return $finalRegex;
+    }
 
 }
