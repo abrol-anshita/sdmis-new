@@ -9,6 +9,8 @@ use common\models\StudentFee;
 use common\models\Course;
 use common\models\Medium;
 use common\models\StudyCenter;
+use common\models\StudentSubject;
+
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -52,6 +54,7 @@ class StudentReports extends yii\base\Model
     public $selection_wise;
     public $stream_arr;
     public $active = 1;
+    public $is_not = 0;
     const WHOLE = 'complete';
     const STREAM_WISE  = 'stream';
     const CATEGORY_WISE = 'category';
@@ -67,6 +70,7 @@ class StudentReports extends yii\base\Model
     const COURSE = 'course';
     const GENDER = 'gender';
     const COURSE_GENDER = 'course_gender';
+    const SUBJECT_WISE = 'subject';
     const NATIONAL_COUNTRY_CODE = 91;
     const NOT_APPLICABLE = 33;
 
@@ -421,7 +425,8 @@ class StudentReports extends yii\base\Model
             StudentReports::NATIONAL_STATE_WISE => 'National State Wise', 
             StudentReports::INTERNATIONAL_STATE_WISE => 'International State Wise', 
             StudentReports::AGE_RANGE_WISE => 'Age Range Wise',
-                ];
+            StudentReports::SUBJECT_WISE => 'Subject Wise',
+        ];
     }
     
     public function getReportWiseDropdown()
@@ -433,7 +438,15 @@ class StudentReports extends yii\base\Model
         ];
     }
     
-    public function getSerachStudyCenterDropdown()
+    public function getCourseWiseDropdown()
+    {
+        return [
+            Course::SECONDARY => 'Secondary',
+            Course::SENIOR_SECONDARY => 'Sr Secondary',
+        ];
+    }
+
+        public function getSerachStudyCenterDropdown()
     {
         return [
             StudentReports::REGION_WISE_STUDY_CENTER => 'Region Wise Study Center',
@@ -544,7 +557,7 @@ class StudentReports extends yii\base\Model
         }elseif($this->selection_type == StudentReports::SUBJECT_WISE_SR_SECONDARY){
             $query->andWhere('student.course_code = :courseCode', [':courseCode' => $sen_secondary ]);
         }
-        //echo $query->createCommand()->getRawSql(); die;
+        echo $query->createCommand()->getRawSql(); die;
         return $query->asArray()->all();
         
     }
@@ -2184,6 +2197,95 @@ class StudentReports extends yii\base\Model
                 }
             }    
         }
+        return $arr;
+    }
+
+    public function getStudentSubjectWiseReport($params)
+    {
+        $this->load($params);
+        $secondary = Course::SECONDARY;
+        $sen_secondary = Course::SENIOR_SECONDARY;
+        $query = Student::find();
+        $selectCols = [
+            'student.academic_year_code as academic',
+            'stream.name as stream',
+            'block.name as block',
+            new \yii\db\Expression("CONCAT(regional.code, '-' ,regional.name) AS region"),
+            
+        ];
+        $groupBy = [
+                'student.academic_year_code',
+                'student.regional_code',
+                'student.stream_code',
+                'student.block_code',
+                //'student.social_class_id',
+            ];
+        $orderBy = [
+                'student.academic_year_code' => SORT_ASC,
+                'student.regional_code' => SORT_ASC,
+                'student.stream_code' => SORT_ASC,
+                'student.block_code' => SORT_ASC,
+//                'student.social_class_id' => SORT_ASC,
+            ];
+       
+        
+        
+            $groupBy[] ='subject.code';
+            $orderBy['subject.code'] = SORT_ASC;
+            $selectCols[] = new \yii\db\Expression("CONCAT(subject.code, '-' ,subject.name) AS addName");
+            $query->innerJoin('student_subject', 'student_subject.`student_id` = student.id');
+            $query->innerJoin('subject', 'subject.code = student_subject.`subject_code`');
+            $query->andWhere('student_subject.is_transfer_of_credit = :isTransfer', [':isTransfer' => $this->is_not]);
+            $query->groupBy($groupBy);
+       
+        
+        
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'male' THEN 1 END) male");
+            $selectCols[] =  new \yii\db\Expression("count(CASE WHEN gender = 'female' THEN 1 END) female");
+            
+        
+
+        if(!empty($this->academic_year_code)){
+            $academicYearCode = implode("','", $this->academic_year_code);
+            
+            $query->andWhere( "student.academic_year_code IN ('{$academicYearCode}') ");
+        }
+        if(!empty($this->regional_code)){
+            $regionalCode = implode("','", $this->regional_code);
+            $query->andWhere("student.regional_code IN ('{$regionalCode}')");
+        }
+        if(!empty($this->stream_arr)){
+            $streamCode = implode("','", $this->stream_arr);
+            $query->andWhere("student.stream_code IN ('{$streamCode}')");
+        }
+        if(!empty($this->subject_code)){
+            $subjectCode = implode("','", $this->subject_code);
+            $query->andWhere("student_subject.subject_code IN ('{$subjectCode}')");
+        }
+        if(!empty($this->course_code)){
+            $query->andWhere('student.course_code= :CourseCode', [":CourseCode" => $this->course_code]);
+        }
+        
+            $query->innerJoin('regional', 'regional.code = student.regional_code');
+            $query->innerJoin('block', 'block.code = student.block_code');
+            $query->innerJoin('stream', 'stream.code = student.stream_code');
+            $query->groupBy($groupBy);
+            $query->orderBy($orderBy);
+        $query->select($selectCols);
+        $query->andWhere(['IN', 'student.application_status', [
+                Student::APPLICATION_STATUS_APPROVED, 
+                Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
+        
+//         echo $query->createCommand()->getRawSql(); die;
+        
+        $records = $query->asArray()->all();
+        
+            
+          
+                $arr = $this->getGenderWiseRecords($records);
+            
+            
+
         return $arr;
     }
 }
