@@ -29,6 +29,10 @@ class User extends BaseUser implements IdentityInterface
     const SEARCH_BY_EMAIL = 'email';
     const USERNAME_REGEX = '^a-zA-Z0-9_-';
     
+    const BACKEND_FIXATION_COOKIE = 'backend_fixation_cookie';
+    const BACKEND_LOGIN_KEY = 'backend_login_authentication';
+    const BACKEND_SESSION_VALUE = 9870011;
+    
     public $reservedUsernames = ['admin'];
     
     public $password;
@@ -179,6 +183,24 @@ class User extends BaseUser implements IdentityInterface
                     return FALSE;
                 }
             }
+        }else {
+           
+            $user = User::findById($this->id);
+            if(!empty($user) && !empty($this->password_hash)) {  
+               
+                if(!empty($user['old_password1']) &&  md5($this->password)  === $user['old_password1']) {
+                    $this->addError('password', 'Sorry,  System cannot be allowed to use last 3 password again.'); 
+                    return FALSE;
+                }
+                if(!empty($user['old_password2'])  &&  md5($this->password)  === $user['old_password2']) {
+                    $this->addError('password', 'Sorry,  System cannot be allowed to use last 3 password again.'); 
+                    return FALSE;
+                }
+                if(!empty($user['old_password3']) &&  md5($this->password)  === $user['old_password3']) {
+                    $this->addError('password', 'Sorry,  System cannot be allowed to use last 3 password again.'); 
+                    return FALSE;
+                }
+            }
         }
 
         return parent::afterValidate();
@@ -189,6 +211,12 @@ class User extends BaseUser implements IdentityInterface
         if(!$insert) {
             if(in_array($this->role_id, [Role::ROLE_STUDYCENTER, Role::ROLE_NODAL_CENTER]) && array_key_exists('password_hash', $changedAttributes)){
                 $this->updateExamCentrePassword($this->username, $changedAttributes['password_hash']);
+            }
+            if (!empty($this->password)) {
+                $this->old_password3 = $this->old_password2;
+                $this->old_password2 = $this->old_password1;
+                $this->old_password1 = md5($this->password);
+                $this->save(true, ['old_password1', 'old_password2', 'old_password3']);
             }
         }
         return parent::afterSave($insert, $changedAttributes);
@@ -358,6 +386,15 @@ class User extends BaseUser implements IdentityInterface
         $this->password_reset_token = null;
     }
     
+    public function isUserLocked()
+    {
+        if( (int)$this->failed_timestamp > time()) {
+            return TRUE;
+        }
+        
+        return FALSE;
+    }
+    
     public function beforeSave($insert)
     {
         if ($insert) {
@@ -367,6 +404,105 @@ class User extends BaseUser implements IdentityInterface
         }
         
         return parent::beforeSave($insert);
+    }
+    
+    public static function beforeUserLogin() 
+    {
+        $session = Yii::$app->session;
+        $session->destroy();
+        $session->open();
+        $session->regenerateID();
+        
+        return true;
+    }
+    
+    public static function afterUserLogin(IdentityInterface $identity)
+    {
+        if ($identity->id > 0) {
+            //Session hijacking prevention logic
+            \Yii::$app->session->set('niosAdmin', 1);
+            self::initSessionHijackingPreventions();
+        }
+        
+        return true;
+    }
+
+    public static function initSessionHijackingPreventions()
+    {
+        $appId = Yii::$app->id;
+        
+        if($appId === '_nios-backend') {
+            self::setSessionHijackingPreventions(self::BACKEND_LOGIN_KEY, self::BACKEND_SESSION_VALUE, self::BACKEND_FIXATION_COOKIE);
+        }
+    }
+    
+    public static function setSessionHijackingPreventions($sessionKey, $sessionValue, $cookieKey)
+    {
+        $cookies = Yii::$app->response->cookies;
+        
+        // Create a cookie and store in session to prevent man in the middle attack
+        $randomSecurityString = Yii::$app->getSecurity()->generateRandomString(32);
+        
+        // Set Network Id in session prevent session hijacking
+        Yii::$app->session->set($sessionKey, $sessionValue);
+        Yii::$app->session->set($cookieKey, $randomSecurityString);
+        
+        $cookieParams = [
+            'name' => $cookieKey,
+            'value' => $randomSecurityString,
+            'expire' => time() + 7 * 24 * 60 * 60
+        ];
+        
+        if (Yii::$app->id == '_nios-backend') {
+            $sessionObj = Yii::$app->get('session');
+            $sessionCookieParams = $sessionObj->getCookieParams();
+            $cookieParams['domain'] = $sessionCookieParams['domain'];
+        }
+        
+        $cookies->add(new \yii\web\Cookie($cookieParams));
+        
+        return true;
+    }
+    
+    public static function afterUserLogout(IdentityInterface $identity)
+    {
+        if ($identity->id > 0) {
+            
+            $cookies = Yii::$app->response->cookies;
+            $cookieName = "";
+            if (Yii::$app->id == '_nios-backend') {
+                $cookieName = self::BACKEND_FIXATION_COOKIE;
+            }
+            
+            if (!empty($cookieName)) {
+                $cookies->remove($cookieName, true);
+            }
+        }
+        
+        return true;
+    }
+
+    public static function checkSessionHijackingPreventions($sessionKey, $cookieKey, $sessionValueToCheck = 1) 
+    {
+
+        $cookies = Yii::$app->request->cookies;
+        $session = Yii::$app->session;
+        
+        // Check for seesion and cookie key 
+        if(!$session->has($sessionKey) || !$session->has($cookieKey) || !$cookies->has($cookieKey)) {
+            return false;
+        }
+        
+        if ($session->get($sessionKey) != $sessionValueToCheck) {
+            return false;
+        }
+        
+        // check if cookie value and session value are same
+        if($cookies->get($cookieKey)->value != $session->get($cookieKey)) {
+            return false;
+        }
+        
+        return true;
     }
 
     public static function getUserByEmailOrUsername($usernameOrEmail, $field = self::SEARCH_BY_USERNAME, $params =[])
@@ -505,6 +641,7 @@ class User extends BaseUser implements IdentityInterface
             
             if(isset($attributes['password']) && !empty($attributes['password'])) {
                 $this->setPassword($attributes['password']);
+                $this->password = $attributes['password'];
             }
         }
        

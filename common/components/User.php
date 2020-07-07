@@ -15,6 +15,27 @@ class User extends \yii\web\User
 {
 
     private $_userModules;
+    
+    public function beforeLogin( $identity, $cookieBased, $duration )
+    {
+        \common\models\User::beforeUserLogin();
+        
+        return parent::beforeLogin($identity, $cookieBased, $duration);
+    }
+    
+    public function afterLogin( $identity, $cookieBased, $duration )
+    {
+        \common\models\User::afterUserLogin($identity);
+        
+        return parent::afterLogin($identity, $cookieBased, $duration);
+    }
+    
+    public function afterLogout( $identity )
+    {
+        \common\models\User::afterUserLogout($identity);
+        
+        return parent::afterLogout($identity);
+    }
 
     public function hasModulePermission($module)
     {

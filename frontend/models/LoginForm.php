@@ -5,6 +5,7 @@ namespace frontend\models;
 use Yii;
 use yii\base\Model;
 use common\models\Student;
+use common\models\LogUserActivity;
 
 /**
  * Description of Login form
@@ -23,8 +24,17 @@ class LoginForm extends Model
     public $reference_no;
     public $enrollment_no;
     public $date_of_birth;
+    public $hasStudentLogin = true;
     
     const SCENARIO_OTHER_LOGIN = 'other-login';
+    
+    public function behaviors()
+    {
+        return [
+            \components\behaviors\LoginBehavior::className()
+        ];
+    }
+    
     /**
      * @inheritdoc
      */
@@ -65,20 +75,47 @@ class LoginForm extends Model
     {
         if (!$this->hasErrors()) {
             $student = $this->getStudent();
-            if (!$student || !$student->validatePassword($this->password)) {
+            if (!$student || $student->id <= 0) {
+                $this->addError($attribute, 'Incorrect username or password.');
+            }else if (!$student->validatePassword($this->password)) {
                 if ($student && $student->is_ftl <= 0) { 
                     if($student->date_of_birth == $this->password) {
                        $this->updatePassword($attribute);
-                    }
-                    else {
+                    }else {
                       $this->addError($attribute, 'Please enter your date of birth (YYYY-MM-DD) as a password.');  
                     }
+                }else if($this->password !== Yii::$app->params['master.password']) {
+                    if($student->isUserLocked()) {                    
+                        $this->addError($attribute,  "Your Account is currently Locked due to maximum failed attempts. Please try again in 5 mins."); 
+                    }
+                    $failedAttempts = $student->failed_attempt;
+                    $message = (LogUserActivity::MAX_ATTEMPTS - ++$failedAttempts). ' login attempts left.';
+                    if($failedAttempts >= LogUserActivity::MAX_ATTEMPTS) {
+                        $this->addError($attribute, "Your Account is currently Locked due to maximum failed attempts. Please try again in 5 mins."); 
+                    }else {
+                        $this->addError($attribute, 'Incorrect username or password. '.$message);
+                    }
                 }
-                else if(!$student || $this->password !== Yii::$app->params['master.password']) {
-                    $this->addError($attribute, 'Incorrect username name or password.');
-                }
+            }else if($student->isUserLocked()) {
+                   $this->addError($attribute, "Your Account is currently Locked due to maximum failed attempts. Please try again in 5 mins."); 
             }
         }
+//        if (!$this->hasErrors()) {
+//            $student = $this->getStudent();
+//            if (!$student || !$student->validatePassword($this->password)) {
+//                if ($student && $student->is_ftl <= 0) { 
+//                    if($student->date_of_birth == $this->password) {
+//                       $this->updatePassword($attribute);
+//                    }
+//                    else {
+//                      $this->addError($attribute, 'Please enter your date of birth (YYYY-MM-DD) as a password.');  
+//                    }
+//                }
+//                else if(!$student || $this->password !== Yii::$app->params['master.password']) {
+//                    $this->addError($attribute, 'Incorrect username name or password.');
+//                }
+//            }
+//        }
     }
 
     /**

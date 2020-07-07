@@ -4,6 +4,7 @@ namespace frontend\models;
 use Yii;
 use yii\base\Model;
 use common\models\Student;
+use components\Helper;
 
 /**
  * Password reset form
@@ -29,7 +30,7 @@ class ChangePasswordForm extends Model
             [['current_password', 'new_password', 'confirm_new_password'], 'required'],
             ['confirm_new_password', 'compare', 'compareAttribute' => 'new_password'],
             ['current_password', 'validatePassword'],
-            ['new_password', 'string', 'min' => 6],
+            ['new_password', 'match', 'pattern' => Helper::passwordRegex(), 'message' => 'Password must be 8 chanacter long, contain at least one lower and upper case chanacter, one special character and a digit.'],
         ];
     }
 

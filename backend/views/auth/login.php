@@ -20,7 +20,8 @@ $this->params['breadcrumbs'][] = $this->title;
                 ],
     ]);
     ?>
-    <h3 class="login__content-form-title">Login to your account</h3>                        
+    <h3 class="login__content-form-title">Login to your account</h3>
+    <?= Html::activeHiddenInput($model, 'public_token_id') ?>
     <?=
         $form->field($model, 'username', [
             'template' => "{label}\n<div class='input-icon'><i class='fa fa-user'></i>\n{input}\n{hint}\n{error}</div>"
