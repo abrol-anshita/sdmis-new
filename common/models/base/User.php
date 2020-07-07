@@ -15,6 +15,9 @@ use Yii;
  * @property string $auth_key
  * @property string $access_token
  * @property string $password_hash
+ * @property string $old_password1
+ * @property string $old_password2
+ * @property string $old_password3
  * @property string $password_reset_token
  * @property string $api_auth_token
  * @property string $api_auth_token_expiry
@@ -29,6 +32,8 @@ use Yii;
  * @property int $is_overflow
  * @property int $is_deleted
  * @property int $last_login
+ * @property int $failed_attempt
+ * @property int $failed_timestamp
  * @property int $created_by
  * @property int $modified_by
  * @property int $modified_on
@@ -69,12 +74,17 @@ use Yii;
  * @property FeeDetail[] $feeDetails0
  * @property ListType[] $listTypes
  * @property ListType[] $listTypes0
+ * @property LogUserActivity[] $logUserActivities
  * @property Medium[] $media
  * @property Medium[] $media0
  * @property MessageLog[] $messageLogs
  * @property MessageTemplate[] $messageTemplates
  * @property Notification[] $notifications
  * @property Notification[] $notifications0
+ * @property OndemandAward[] $ondemandAwards
+ * @property OndemandAward[] $ondemandAwards0
+ * @property OndemandAwardMedia[] $ondemandAwardMedia
+ * @property OndemandAwardMedia[] $ondemandAwardMedia0
  * @property OtherFee[] $otherFees
  * @property OtherFee[] $otherFees0
  * @property PcpBatch[] $pcpBatches
@@ -114,6 +124,7 @@ use Yii;
  * @property Subject[] $subjects
  * @property Subject[] $subjects0
  * @property Trade[] $trades
+ * @property TransactionRefundActivity[] $transactionRefundActivities
  * @property Role $role
  * @property UserConnection[] $userConnections
  * @property UserPermission[] $userPermissions
@@ -136,9 +147,9 @@ class User extends \yii\db\ActiveRecord
     {
         return [
             [['guid', 'role_id', 'username', 'auth_key', 'password_hash', 'firstname', 'email'], 'required'],
-            [['ref_id', 'role_id', 'status', 'student_capacity', 'student_count', 'verifier_clock', 'approver_clock', 'is_overflow', 'is_deleted', 'last_login', 'created_by', 'modified_by', 'modified_on', 'created_on'], 'integer'],
+            [['ref_id', 'role_id', 'status', 'student_capacity', 'student_count', 'verifier_clock', 'approver_clock', 'is_overflow', 'is_deleted', 'last_login', 'failed_attempt', 'failed_timestamp', 'created_by', 'modified_by', 'modified_on', 'created_on'], 'integer'],
             [['guid'], 'string', 'max' => 36],
-            [['username', 'password_hash', 'password_reset_token', 'api_auth_token', 'api_auth_token_expiry', 'firstname', 'lastname', 'email'], 'string', 'max' => 255],
+            [['username', 'password_hash', 'old_password1', 'old_password2', 'old_password3', 'password_reset_token', 'api_auth_token', 'api_auth_token_expiry', 'firstname', 'lastname', 'email'], 'string', 'max' => 255],
             [['auth_key', 'access_token'], 'string', 'max' => 32],
             [['username'], 'unique'],
             [['email'], 'unique'],
@@ -162,6 +173,9 @@ class User extends \yii\db\ActiveRecord
             'auth_key' => Yii::t('app', 'Auth Key'),
             'access_token' => Yii::t('app', 'Access Token'),
             'password_hash' => Yii::t('app', 'Password Hash'),
+            'old_password1' => Yii::t('app', 'Old Password1'),
+            'old_password2' => Yii::t('app', 'Old Password2'),
+            'old_password3' => Yii::t('app', 'Old Password3'),
             'password_reset_token' => Yii::t('app', 'Password Reset Token'),
             'api_auth_token' => Yii::t('app', 'Api Auth Token'),
             'api_auth_token_expiry' => Yii::t('app', 'Api Auth Token Expiry'),
@@ -176,6 +190,8 @@ class User extends \yii\db\ActiveRecord
             'is_overflow' => Yii::t('app', 'Is Overflow'),
             'is_deleted' => Yii::t('app', 'Is Deleted'),
             'last_login' => Yii::t('app', 'Last Login'),
+            'failed_attempt' => Yii::t('app', 'Failed Attempt'),
+            'failed_timestamp' => Yii::t('app', 'Failed Timestamp'),
             'created_by' => Yii::t('app', 'Created By'),
             'modified_by' => Yii::t('app', 'Modified By'),
             'modified_on' => Yii::t('app', 'Modified On'),
@@ -466,6 +482,14 @@ class User extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
+    public function getLogUserActivities()
+    {
+        return $this->hasMany(LogUserActivity::className(), ['user_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
     public function getMedia()
     {
         return $this->hasMany(Medium::className(), ['created_by' => 'id']);
@@ -509,6 +533,38 @@ class User extends \yii\db\ActiveRecord
     public function getNotifications0()
     {
         return $this->hasMany(Notification::className(), ['user_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getOndemandAwards()
+    {
+        return $this->hasMany(OndemandAward::className(), ['created_by' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getOndemandAwards0()
+    {
+        return $this->hasMany(OndemandAward::className(), ['modified_by' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getOndemandAwardMedia()
+    {
+        return $this->hasMany(OndemandAwardMedia::className(), ['created_by' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getOndemandAwardMedia0()
+    {
+        return $this->hasMany(OndemandAwardMedia::className(), ['modified_by' => 'id']);
     }
 
     /**
@@ -821,6 +877,14 @@ class User extends \yii\db\ActiveRecord
     public function getTrades()
     {
         return $this->hasMany(Trade::className(), ['created_by' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTransactionRefundActivities()
+    {
+        return $this->hasMany(TransactionRefundActivity::className(), ['user_by' => 'id']);
     }
 
     /**

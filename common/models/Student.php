@@ -335,6 +335,15 @@ class Student extends BaseStudent implements IdentityInterface
         $expire = Yii::$app->params['user.passwordResetTokenExpire'];
         return $timestamp + $expire >= time();
     }
+    
+    public function isUserLocked()
+    {
+        if( (int)$this->failed_timestamp > time()) {
+            return TRUE;
+        }
+        
+        return FALSE;
+    }
 
     private static function findByParams($params = [])
     {
