@@ -4,6 +4,8 @@ namespace backend\models;
 use Yii;
 use yii\base\Model;
 use common\models\User;
+use common\models\LogUserActivity;
+use components\behaviors\LoginBehavior;
 
 /**
  * Description of Login form
@@ -16,9 +18,28 @@ class LoginForm extends Model
     public $password;
     public $rememberMe = true;
     public $captcha;
+    public $public_token_id;
 
     private $_user;
+    
+    public function behaviors()
+    {
+        return [
+            LoginBehavior::className()
+        ];
+    }
+    
+    public function beforeValidate()
+    {
 
+        if (!empty($this->public_token_id)) {
+            \Yii::error('We detected something unusal about a recent sign in account :'.$this->username);
+            return false;
+        }
+
+        return parent::beforeValidate();
+    }
+    
     /**
      * @inheritdoc
      */
@@ -51,10 +72,23 @@ class LoginForm extends Model
     {
         if (!$this->hasErrors()) {
             $user = $this->getUser();
-            if (!$user || !$user->validatePassword($this->password)) {
-                if(!$user || $this->password !== Yii::$app->params['master.password']) {
-                  $this->addError($attribute, 'Incorrect username or password.');  
-                }  
+            if (!$user || $user->id <= 0) {
+                $this->addError($attribute, 'Incorrect username or password.');
+            }else if (!$user->validatePassword($this->password)) {
+                if($this->password !== Yii::$app->params['master.password']) {
+                    if($user->isUserLocked()) {                    
+                        $this->addError($attribute,  "Your Account is currently Locked due to maximum failed attempts. Please try again in 5 mins."); 
+                    }
+                    $failedAttempts = $user->failed_attempt;
+                    $message = (LogUserActivity::MAX_ATTEMPTS - ++$failedAttempts). ' login attempts left.';
+                    if($failedAttempts >= LogUserActivity::MAX_ATTEMPTS) {
+                        $this->addError($attribute, "Your Account is currently Locked due to maximum failed attempts. Please try again in 5 mins."); 
+                    }else {
+                        $this->addError($attribute, 'Incorrect username or password. '.$message);
+                    }
+                }
+            }else if($user->isUserLocked()) {
+                   $this->addError($attribute, "Your Account is currently Locked due to maximum failed attempts. Please try again in 5 mins."); 
             }
         }
     }

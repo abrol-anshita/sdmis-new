@@ -362,6 +362,15 @@ class User extends BaseUser implements IdentityInterface
         $this->password_reset_token = null;
     }
     
+    public function isUserLocked()
+    {
+        if( (int)$this->failed_timestamp > time()) {
+            return TRUE;
+        }
+        
+        return FALSE;
+    }
+    
     public function beforeSave($insert)
     {
         if ($insert) {
@@ -420,7 +429,7 @@ class User extends BaseUser implements IdentityInterface
             'expire' => time() + 7 * 24 * 60 * 60
         ];
         
-        if (Yii::$app->id == 'app-backend') {
+        if (Yii::$app->id == '_nios-backend') {
             $sessionObj = Yii::$app->get('session');
             $sessionCookieParams = $sessionObj->getCookieParams();
             $cookieParams['domain'] = $sessionCookieParams['domain'];
@@ -437,7 +446,7 @@ class User extends BaseUser implements IdentityInterface
             
             $cookies = Yii::$app->response->cookies;
             $cookieName = "";
-            if (Yii::$app->id == 'app-backend') {
+            if (Yii::$app->id == '_nios-backend') {
                 $cookieName = self::BACKEND_FIXATION_COOKIE;
             }
             
