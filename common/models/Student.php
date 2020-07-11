@@ -675,6 +675,11 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere($tableName . '.approved_by =:approverId', [':approverId' => $params['approverId']]);
         }
         
+        $rawSql = $modelAQ->createCommand()->getRawSql();
+        if($rawSql == 'SELECT `student`.* FROM `student`'){
+            throw new \components\exceptions\AppException('Student Model parameter empty case.');
+        }
+
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
