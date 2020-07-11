@@ -2656,6 +2656,13 @@ class Student extends BaseStudent implements IdentityInterface
 
     public static function isEligibleForSrSecondary($studentId)
     {
+        if(empty($studentId)){
+            return [
+                'status' => false,
+                'message' => '',
+            ];
+        }
+        
         $studentModel = self::findById($studentId);
         $data = [
             'status' => false,
