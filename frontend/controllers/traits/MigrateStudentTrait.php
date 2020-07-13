@@ -207,6 +207,10 @@ trait MigrateStudentTrait
     
     public function actionMigrateStudentLogin()
     {
+        if(empty($this->studentId)){
+            return $this->redirect(['/home/dashboard']);
+        }
+        
         $studentModel = Student::findById($this->studentId);
         $loginModel = Student::findById($studentModel['parent_child_id'], [
             'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
