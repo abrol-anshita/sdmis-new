@@ -171,7 +171,7 @@ class TocForm extends Model
             $query->andWhere('student.stream_code = :streamCode', [':streamCode' => $this->stream_code]);
         }
         if(!empty($this->course_code)){
-            $query->andWhere('student.course_ocde = :courseCode', [':courseCode' => $this->course_code]);
+            $query->andWhere('student.course_code = :courseCode', [':courseCode' => $this->course_code]);
         }
 
         return $query->asArray()->all();
