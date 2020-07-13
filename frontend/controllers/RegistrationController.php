@@ -1855,6 +1855,8 @@ class RegistrationController extends AppController
 
     public function actionTma()
     {
+        throw new \components\exceptions\AppException('TMA Fee is closed Now');
+        
         $model = new \frontend\models\RegistrationForm;
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         Yii::$app->session->remove('enrollmentNo');
