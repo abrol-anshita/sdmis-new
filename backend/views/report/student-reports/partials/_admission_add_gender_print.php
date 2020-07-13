@@ -137,24 +137,25 @@ $this->title = "Student Admission Report"
                     </table>
                     <!--spacer table end-->
                     <?php if (!empty($reports)): ?>
-                        <table class="qpstatmenttable" style="width:210mm; border:1px #333 solid; border-top:none;" cellpadding="0" cellspacing="0" border="0" >
-                                <tr>
-                                    <td width="5%"><strong>SR. N0.</strong></td>
-                                    
-                                        <td width="25%"><strong>Heading</strong></td>
-                                    
-                                    <td width="10%"><strong>Male</strong></td>
-                                    <td width="10%"><strong>Female</strong></td>
-                                    <td width="10%"><strong>Total</strong></td>
-                                </tr>
+                        
                             <?php 
-                                $i= 1;
+                                
                                 
                                 foreach ($reports['academicYear'] as $academic => $acReport):
-                                
+                                $i= 1;
                             ?>
+                                <table class="qpstatmenttable" style="width:210mm; border:1px #333 solid; border-top:none;" cellpadding="0" cellspacing="0" border="0" >
                                     <tr>
-                                        <td width="5%"><strong><?= $i++; ?></strong></td>
+                                        <td width="5%"><strong>SR. N0.</strong></td>
+
+                                            <td width="25%"><strong>Heading</strong></td>
+
+                                        <td width="10%"><strong>Male</strong></td>
+                                        <td width="10%"><strong>Female</strong></td>
+                                        <td width="10%"><strong>Total</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td width="5%"><strong></strong></td>
                                        
                                             <td width="25%"><strong><?=$academic;?></strong></td>
                                         <td width="10%"><strong><?= $acReport['male']; ?></strong></td>
@@ -174,56 +175,13 @@ $this->title = "Student Admission Report"
                                                 <td width="10%"><strong><?= $addReport['male'] + $addReport['female']; ?></strong></td>
                                             </tr>    
                                     <?php 
-                                           foreach ($addReport['regional'] as $region => $rcReport):
-
-                                                ?>
-                                                        <tr>
-                                                            <td width="5%"><strong><?= $i++; ?></strong></td>
-
-                                                                <td width="25%"><strong><?=$region;?></strong></td>
-                                                            <td width="10%"><strong><?= $rcReport['male']; ?></strong></td>
-                                                            <td width="10%"><strong><?=$rcReport['female']; ?></strong></td>
-                                                            <td width="10%"><strong><?= $rcReport['male'] + $rcReport['female']; ?></strong></td>
-                                                        </tr>    
-                                                <?php 
-                                                
-                                                   foreach ($rcReport['streamCode'] as $stream => $strReport):
-
-                                                    ?>
-                                                            <tr>
-                                                                <td width="5%"><strong><?= $i++; ?></strong></td>
-
-                                                                    <td width="25%"><strong><?=$stream;?></strong></td>
-                                                                <td width="10%"><strong><?= $strReport['male']; ?></strong></td>
-                                                                <td width="10%"><strong><?=$strReport['female']; ?></strong></td>
-                                                                <td width="10%"><strong><?= $strReport['male'] + $strReport['female']; ?></strong></td>
-                                                            </tr>    
-                                                    <?php 
-                                                    
-                                                       foreach ($strReport['blockCode'] as $block => $blkReport):
-                                
-                                                            ?>
-                                                                    <tr>
-                                                                        <td width="5%"><strong><?= $i++; ?></strong></td>
-
-                                                                            <td width="25%"><strong><?=$block;?></strong></td>
-                                                                        <td width="10%"><strong><?= $blkReport['male']; ?></strong></td>
-                                                                        <td width="10%"><strong><?=$blkReport['female']; ?></strong></td>
-                                                                        <td width="10%"><strong><?= $blkReport['male'] + $blkReport['female']; ?></strong></td>
-                                                                    </tr>    
-                                                            <?php 
-
-                                                        endforeach; 
-
-                                                endforeach; 
-
-                                            endforeach; 
                                     
                                     endforeach;
+                                    echo "</table>";
                             endforeach;
                         ?>
                                    
-                        </table>
+                        
                     <?php endif; ?>
                 </td>
             </tr>
