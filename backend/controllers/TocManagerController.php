@@ -121,11 +121,13 @@ class TocManagerController extends AdminController
         $output .= "\r\n";
         if(!empty($records)){
             foreach ($records as $record) {
+                $year = !empty($yearList[$record['previous_year_of_passing']]) ? $yearList[$record['previous_year_of_passing']] : '';
+                
                 $output .= '"' . $record['regional_code'] . '",';
                 $output .= '"' . $record['reference_no'] . '",';
                 $output .= '"' . $record['enrollment_no'] . '",';
                 $output .= '"' . $boardList[$record['previous_board']] . '",';
-                $output .= '"' . $yearList[$record['previous_year_of_passing']] . '",';
+                $output .= '"' . $year . '",';
                 $output .= '"' . $record['previous_roll_number'] . '",';
                 $output .= '"' . $record['subject_code'] . '",';
                 $output .= '"' . $subjectList[$record['subject_code']] . '",';
