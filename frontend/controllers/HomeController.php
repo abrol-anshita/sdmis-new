@@ -907,9 +907,7 @@ class HomeController extends AppController
     }
 
     public function actionViewTmaFee($guid, $feeId)
-    {
-        throw new \components\exceptions\AppException('TMA Fee is closed Now');
-        
+    {        
         $activeTmaFee = \common\models\BlockDate::getActiveTmaFee(\common\models\Stream::STREAM_1CODE);
         if (!$activeTmaFee) {
             throw new \components\exceptions\AppException('TMA Fee has been closed !!');
@@ -953,9 +951,7 @@ class HomeController extends AppController
     }
 
     public function actionPayTmaFee($guid)
-    {
-        throw new \components\exceptions\AppException('TMA Fee is closed Now');
-        
+    {        
         $activeTmaFee = \common\models\BlockDate::getActiveTmaFee(\common\models\Stream::STREAM_1CODE);
         if (!$activeTmaFee) {
             throw new \components\exceptions\AppException('TMA Fee has been closed !!');
