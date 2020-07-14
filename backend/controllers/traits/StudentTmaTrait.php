@@ -236,7 +236,7 @@ trait StudentTmaTrait
         $searchModel->study_center_id = $this->studyCenterId;
         
         $exportData = $searchModel->search(\Yii::$app->request->queryParams, $type,[], true);
-        $headerFields = ['S.No.','Course Code','Enrollment No','Student Name', 'Subject', 'Max Marks', 'Awarded Marks',
+        $headerFields = ['S.No.','Course Code','Enrollment No','Student Name', 'Subject', 'Subject Code', 'Max Marks', 'Awarded Marks',
             'Revised Marks', 'TMA Status'
             ];
        		

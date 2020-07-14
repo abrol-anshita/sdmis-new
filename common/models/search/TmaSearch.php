@@ -87,7 +87,7 @@ class TmaSearch extends StudentSubject
         if($dataArr){
            $query ->innerJoin('subject', 'subject.code = student_subject.subject_code');
              $query->innerJoin('course', 'course.code = student.course_code');
-            $query->select('course.name as course_name, student.enrollment_no, student.name, subject.name as subject_name, '
+            $query->select('course.name as course_name, student.enrollment_no, student.name, subject.name as subject_name, student_subject.subject_code,'
                     . 'subject.tma_max_marks as tma_max_marks,student_subject.tma_marks,student_subject.tma_revised_marks, '
                     . 'CASE WHEN(student_subject.tma_status = 1) THEN "AI Freeze" WHEN(student_subject.tma_status = 2) THEN "RC Freeze" ELSE "Pending"  END  as status');
         }
@@ -177,7 +177,7 @@ class TmaSearch extends StudentSubject
             $query->andWhere('student_subject.tma_status =:tma_status AND student_subject.tma_status IS NOT NULL',[':tma_status' => StudentSubject::TMA_STATUS_RC_FREEZE]);
             return $query->asArray()->all();
         }
-        
+
         if($dataArr) {
             return $query->asArray()->all();
         }
