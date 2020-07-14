@@ -998,6 +998,10 @@ class HomeController extends AppController
             if (empty($postData['TmaFeeForm'])) {
                 throw new \components\exceptions\AppException('Please select atleast one subject.');
             }
+            
+            if (empty($postData['TmaFeeForm']['declaration'])) {
+                throw new \components\exceptions\AppException('Please select declaration check box');
+            }
 
             $selectedSubjects = $postData['TmaFeeForm']['subject'];
             if (empty($selectedSubjects)) {
