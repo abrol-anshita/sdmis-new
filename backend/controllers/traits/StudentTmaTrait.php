@@ -24,7 +24,7 @@ trait StudentTmaTrait
     
     public function actionTmaList()
     {
-        //$this->_checkTMAEntry();
+        $this->_checkTMAEntry();
         $current_academic_code = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
