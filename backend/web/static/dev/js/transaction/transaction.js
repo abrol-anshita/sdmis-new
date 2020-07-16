@@ -48,6 +48,7 @@ TransactionController.Summary = (function ($) {
         TransactionController.initialteRefund();
         TransactionController.processRefund();
         TransactionController.initialiseDate();
+        CommonStudentController.changeIsConsumed();
     };
     return {
         init: function () {

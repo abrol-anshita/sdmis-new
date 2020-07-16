@@ -2,6 +2,9 @@
 use yii\helpers\Html;
 use yii\grid\GridView;
 use common\models\Transaction;
+use common\models\AccountHead;
+
+$accountHeads = AccountHead::getAccountHeadDropdown();
 
 $this->title = 'Transaction Summary';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
@@ -75,6 +78,15 @@ $this->registerJs("TransactionController.summary()");
                                                 }
                                             ],
                                             [
+                                                'attribute' => 'student_fee_id',
+                                                'label' => 'Account Head',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function($model) use($accountHeads){
+                                                    return !empty($accountHeads[$model->studentFees->account_head]) ? $accountHeads[$model->studentFees->account_head] : '';
+                                                }
+                                            ],
+                                            [
                                                 'attribute' => 'type',
                                                 'label' => 'Bank Name',
                                                 'filter' => false,
@@ -87,10 +99,24 @@ $this->registerJs("TransactionController.summary()");
                                             ],
                                             [
                                                 'attribute' => 'is_consumed',
+                                                'label' => 'Is Consumed',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function($model){
-                                                    return !empty(Transaction::getIsconsumedStatus()[$model->is_consumed]) ? Transaction::getIsconsumedStatus()[$model->is_consumed] : '';
+                                                'format' => 'raw',
+                                                'value' => function ($model) {
+                                                    if (in_array($model->is_consumed, [Transaction::IS_CONSUMED_YES, Transaction::IS_CONSUMED_NO])) {
+                                                        return Html::dropDownList('is_consumed', $model->is_consumed, [Transaction::IS_CONSUMED_YES => 'Yes', Transaction::IS_CONSUMED_NO => 'No'], [
+                                                                    'class' => 'isConsumed form-control',
+                                                                    'studentId' => $model->student_id,
+                                                                    'id' => $model->id,
+                                                                    'data' => [
+                                                                        'transaction_id' => $model->id
+                                                                    ]
+                                                        ]);
+                                                    }
+                                                    else {
+                                                        return !empty(Transaction::getIsconsumedStatus()[$model->is_consumed]) ? Transaction::getIsconsumedStatus()[$model->is_consumed] : '';
+                                                    }
                                                 }
                                             ],
                                             [
