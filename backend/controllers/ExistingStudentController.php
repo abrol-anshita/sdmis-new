@@ -85,6 +85,32 @@ class ExistingStudentController extends AdminController
     
     public function actionTmaList()
     {
+        $this->_checkTMAEntry();
+        $searchModel = new \common\models\search\ExistingStudentTmaSearch();
+        $searchModel->regional_code = $this->regionalCode;
+        $searchModel->study_center_id = $this->studyCenterId;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams, Student::TMA_PREVIOUS_YEAR);
+        return $this->render('tma_list', [
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider,
+                    'type' => Student::TMA_PREVIOUS_YEAR
+        ]);
+    }
+    
+    private function _checkTMAEntry()
+    {
+        $entryOpen = true;
+        if (Yii::$app->user->hasStudyCenterRole())
+        {       
+            $entryOpen = \common\models\BlockDate::getAITMAValidity();
+        }
         
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasAllRcExaminationRole())
+        {
+             $entryOpen = \common\models\BlockDate::getRCTMAValidity();
+        }
+        if(!$entryOpen){
+            throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
+        }
     }
 }

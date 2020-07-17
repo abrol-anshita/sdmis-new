@@ -16,6 +16,8 @@ class ExistingStudent extends BaseExistingStudent
     const SENIOR_SECONDARY = 2;
     const EXAM_FEE_YEAR_VALIDITY = 2019;
     const TYPE_RW = 'RW';
+    const IS_TMA_STUDENT_YES = 1;
+    const IS_TMA_STUDENT_NO = 0;
 
     public static function primaryKey()
     {
