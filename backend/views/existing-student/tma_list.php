@@ -20,7 +20,7 @@ $actionDropdown = '';
 if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasStudyCenterRole()) {
     $role = '';
     $actionDropdown = "<div class='cog-select'>"
-            . "<select class='chzn-select selectAction' data-role='$role'>"
+            . "<select class='chzn-select selectAction' data-existing='1' data-role='$role'>"
             . "<option value='freeze'>Freeze Marks</option>"
             . "</select>"
             . "</div>"
@@ -65,7 +65,7 @@ if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasRcExaminationRole() |
                                     'class' => 'yii\grid\CheckboxColumn',
                                     'name' => 'id',
                                     'checkboxOptions' => ['class' => 'checkboxMessages', 'label' => '<span></span>', 'labelOptions' => ['class' => 'custom-checkbox']],
-                                    'visible' => (Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasStudyCenterRole()),
+                                    'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasStudyCenterRole()),
                                     'header' => Html::checkBox('id_all', false, [
                                         'class' => 'select-on-check-all',
                                         'label' => '<span></span>',
@@ -133,7 +133,8 @@ if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasRcExaminationRole() |
                                         }
                                         return '<div class="form-group  field-registrationform-name required"> 
                                                         <input type="text"  maxlength = 2 style ="width:100px" class="tmaMarks form-control is__form__field text-uppercase"  
-                                                        value="' . $marks . '" name="" data-subject-code="' . $data->subject_code . '" 
+                                                        value="' . $marks . '" name="" data-subject-code="' . $data->subject_code . '"
+                                                        isexisting = "1"
                                                         data-student-id="' . $data->existing_student_id . '" data-max-marks="' . $data->subjectCode->tma_max_marks . '" placeholder="Marks" aria-required="true"' . $disabled . '"> 
                                                     </div>';
                                     }

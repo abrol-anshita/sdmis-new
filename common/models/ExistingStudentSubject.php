@@ -71,8 +71,12 @@ class ExistingStudentSubject extends BaseExistingStudentSubject
             $modelAQ->select($tableName . '.*');
         }
 
+        if (isset($params['id'])) {
+            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+        }
+        
         if (isset($params['studentId'])) {
-            $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
+            $modelAQ->andWhere($tableName . '.existing_student_id =:studentId', [':studentId' => $params['studentId']]);
         }
 
         if (isset($params['subjectCode'])) {
@@ -124,7 +128,12 @@ class ExistingStudentSubject extends BaseExistingStudentSubject
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
-    public static function findByStudentId($studentId, $params = [])
+    public static function findById($id, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+    }
+    
+    public static function findByExistingStudentId($studentId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
     }

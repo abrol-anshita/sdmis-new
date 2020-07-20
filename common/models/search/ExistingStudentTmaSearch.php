@@ -63,6 +63,7 @@ class ExistingStudentTmaSearch extends ExistingStudentSubject
     {
         $query = ExistingStudentSubject::find()
                 ->select([
+                    'existing_student_subject.id',
                     'existing_student.ENROL_N AS enrollment_no',
                     'existing_student.ENROL AS reference_no',
                     'existing_student.COURSE AS course_code',
