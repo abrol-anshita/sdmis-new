@@ -8,6 +8,7 @@ use common\models\Student;
 use common\models\StudentSubject;
 use common\models\ExistingStudent;
 use common\models\ExistingStudentSubject;
+use common\models\ExistingStudentSubjectTmaLog;
 use common\models\caching\ModelCache;
 
 /**
@@ -236,14 +237,14 @@ class ExistingStudentController extends AdminController
                 }
                
                 // Saving Logs
-//                (new StudentSubjectTmaLog)->saveLog([
-//                    'existing_student_id' => $studentSubject->existing_student_id,
-//                    'subject_code' => $studentSubject->subject_code,
-//                    'status' =>  StudentSubjectTmaLog::TMA_STATUS_LOCKED,
-//                    'tma_marks' => $tmaMarks,
-//                    'role_id' => Yii::$app->user->identity->role_id,
-//                    'created_by' => Yii::$app->user->id
-//                ]);
+                (new ExistingStudentSubjectTmaLog())->saveLog([
+                    'existing_student_id' => $studentSubject->existing_student_id,
+                    'subject_code' => $studentSubject->subject_code,
+                    'status' =>  ExistingStudentSubjectTmaLog::TMA_STATUS_LOCKED,
+                    'tma_marks' => $tmaMarks,
+                    'role_id' => Yii::$app->user->identity->role_id,
+                    'created_by' => Yii::$app->user->id
+                ]);
                 $transaction->commit();
             }
             catch (\Exception $ex) {
