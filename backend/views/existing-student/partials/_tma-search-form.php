@@ -122,24 +122,14 @@ $academicYearList = \common\models\AcademicYear::getAllAcademicYears([
     <ul>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
-        </li> 
-        <?php if($type == \common\models\Student::TMA_CURRENT_SESSION){
-           $export_class =  'tma_export';
-           $print_class = 'tma_report';
-        }elseif($type == common\models\Student::TMA_PREVIOUS_YEAR){
-            $export_class =  'tma_previous_export';
-            $print_class = 'tma_previous_report';
-        }else{
-            $export_class ='tma_late_export';
-            $print_class = 'tma_late_report';
-        }?>
-
-        <li class="action-button">
-            <?= \yii\helpers\Html::submitButton('Export', ["class" => "button blue small $export_class"]) ?>
         </li>
         <li class="action-button">
-            <?= \yii\helpers\Html::submitButton('Print', ["class" => "button blue small $print_class"]) ?>
+            <?= \yii\helpers\Html::a('Reset', ['/existing-student/tma-list'], ["class" => "button blue small"]) ?>
         </li>
+        <li class="action-button">
+            <?= \yii\helpers\Html::submitButton('Export', ["class" => "button blue small tma_export"]) ?>
+        </li>
+        
           
 
     </ul>

@@ -255,4 +255,62 @@ class ExistingStudentController extends AdminController
 
         return \components\Helper::outputJsonResponse(['success' => 1, 'failedMessages' => $messages]);
     }
+    
+    /**
+    * Exports csv file
+    */
+    public function actionExportTma()
+    {
+       $this->exportTma(Student::TMA_CURRENT_SESSION);
+    }
+    
+    private function exportTma($type)
+    {
+        if (!Yii::$app->user->hasAdminRole()
+                && !Yii::$app->user->hasStudyCenterRole()
+                && !Yii::$app->user->hasRcExaminationRole()
+                && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        
+        ini_set('memory_limit', '-1');
+        set_time_limit(-1);
+        $searchModel = new \common\models\search\ExistingStudentTmaSearch();
+        
+        $exportData = $searchModel->search(\Yii::$app->request->queryParams, true);
+        $headerFields = ['S.No.','Course Code','Enrollment No','Student Name', 'Subject', 'Subject Code', 'Max Marks', 
+            'Awarded Marks', 'Revised Marks', 'TMA Status'];
+       		
+        $delimiter = ",";
+        $filename = "existing_student_tma_report_" . time() . ".csv";
+
+
+        //create a file pointer
+        $fileObj = fopen('php://memory', 'w');
+	fputcsv($fileObj, $headerFields, $delimiter);
+        $i = 0;
+        foreach($exportData as $data) {
+            $export = [
+                'id' => ++$i,
+                'course_code' => $data['course_code'] == ExistingStudent::SECONDARY ? 'Secondary' : 'Sr. Secondary',
+                'enrollment_no' => $data['enrollment_no'],
+                'name' => $data['name'],
+                'subject' => $data['subject_name'],
+                'subject_code' => $data['subject_code'],
+                'tma_max_marks' => $data['tma_max_marks'],
+                'tma_marks' => $data['tma_marks'],
+                'tma_revised_marks' => $data['tma_revised_marks'],
+                'status' => $data['status'],
+            ];
+            fputcsv($fileObj, $export, $delimiter);
+        }
+		
+        fseek($fileObj, 0);
+        header('Content-Type: text/csv');
+        header('Content-Disposition: attachment; filename="' . $filename . '";');
+
+        //output all remaining data on a file pointer
+        fpassthru($fileObj);
+        exit();
+    }
 }
