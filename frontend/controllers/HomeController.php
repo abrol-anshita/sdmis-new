@@ -990,6 +990,7 @@ class HomeController extends AppController
                     ],
                     'joinWithSubject' => 'innerJoin',
                     'isTma' => StudentSubject::IS_TMA_NO,
+                    'notToc' => true,
                     'resultCount' => ModelCache::RETURN_ALL
         ]);
 
