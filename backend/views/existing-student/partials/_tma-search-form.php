@@ -1,0 +1,147 @@
+<?php
+use common\models\ExistingStudent;
+
+$tmaStatusList = common\models\StudentSubject::getTmaStatusList();
+$searchParams = Yii::$app->request->queryParams;
+$form = \yii\bootstrap\ActiveForm::begin([
+            'id' => 'TmaSearchForm',
+            'action' => (isset($url) && !empty($url)) ? yii\helpers\Url::toRoute([$url]) : '',
+            'method' => 'GET',
+        ]);
+$academicYearList = \common\models\AcademicYear::getAllAcademicYears([
+                            'forceCache' => TRUE,
+                            'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY,
+                            'startCode' => date('Y') - 5,
+                        ]);
+
+
+?>
+<div class="filters-wrapper" <?= (isset($searchParams['TmaSearch']) && !empty($searchParams['TmaSearch'])) ? "style='display:block;'" : "" ?>>
+    <ul>
+       <?php if($type != \common\models\Student::TMA_CURRENT_SESSION): ?>
+        <li>
+            <?=
+                $form->field($model, 'academic_year_code', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList($academicYearList, ['class' => 'chzn-select', 'prompt' => 'Select Academic Year','disabled']
+                )->label(FALSE);
+            ?>
+        </li> 
+        <?php endif; ?>
+        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
+            <li>
+                <?=
+                    $form->field($model, 'regional_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(common\models\Regional::getRegionalCenterDropdown([
+                                'forceCache' => TRUE,
+                                'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY]), ['class' => 'chzn-select regionalCenter', 'prompt' => 'Select Regional Center']
+                    )->label(FALSE);
+                ?>
+            </li>
+        <?php endif; ?>
+        <li>
+            <?=
+                $form->field($model, 'course_code', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList([ExistingStudent::SECONDARY => 'Secondary', ExistingStudent::SENIOR_SECONDARY => 'Sr. Secondary'], 
+                        ['class' => 'chzn-select course-code', 'prompt' => 'Select Course']
+                )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'enrollment_no')->textInput([
+                    'class' => 'c9n-ippt',
+                    'placeholder' => 'Enrollment Number',
+                    'autocomplete' => 'off'
+                ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'reference_no')->textInput([
+                    'class' => 'c9n-ippt',
+                    'placeholder' => 'Reference Number',
+                    'autocomplete' => 'off'
+                ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'name')->textInput([
+                    'class' => 'c9n-ippt',
+                    'placeholder' => 'Student Name',
+                    'autocomplete' => 'off'
+                ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'father_name')->textInput([
+                    'class' => 'c9n-ippt',
+                    'placeholder' => 'Father Name',
+                    'autocomplete' => 'off'
+                ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'mother_name')->textInput([
+                    'class' => 'c9n-ippt',
+                    'placeholder' => 'Mother Name',
+                    'autocomplete' => 'off'
+                ])->label(FALSE);
+            ?>
+        </li>
+
+        <li>
+            <?=
+                $form->field($model, 'subject_code', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(common\models\Subject::getSubjectDropdown([
+                        ]), ['class' => 'chzn-select dropdownSubject', 'prompt' => 'Select Subject']
+                )->label(FALSE);
+            ?>
+        </li>
+        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
+            <li>
+                <?=
+                    $form->field($model, 'tma_status', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList($tmaStatusList, ['class' => 'chzn-select', 'prompt' => 'Select TMA Status']
+                    )->label(FALSE);
+                ?>
+            </li>
+        <?php endif; ?></ul>
+    <ul>
+        <li class="action-button">
+            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
+        </li> 
+        <?php if($type == \common\models\Student::TMA_CURRENT_SESSION){
+           $export_class =  'tma_export';
+           $print_class = 'tma_report';
+        }elseif($type == common\models\Student::TMA_PREVIOUS_YEAR){
+            $export_class =  'tma_previous_export';
+            $print_class = 'tma_previous_report';
+        }else{
+            $export_class ='tma_late_export';
+            $print_class = 'tma_late_report';
+        }?>
+
+        <li class="action-button">
+            <?= \yii\helpers\Html::submitButton('Export', ["class" => "button blue small $export_class"]) ?>
+        </li>
+        <li class="action-button">
+            <?= \yii\helpers\Html::submitButton('Print', ["class" => "button blue small $print_class"]) ?>
+        </li>
+          
+
+    </ul>
+</div>
+<?php \yii\bootstrap\ActiveForm::end(); ?>

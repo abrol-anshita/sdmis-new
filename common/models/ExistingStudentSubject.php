@@ -36,6 +36,13 @@ class ExistingStudentSubject extends BaseExistingStudentSubject
     const TYPE_THEORY = 1;
     const TYPE_PRACTICAL = 2;
     
+    public $course_code;
+    public $enrollment_no;
+    public $reference_no;
+    public $name;
+    public $father_name;
+    public $mother_name;
+    
     /**
      * @inheritdoc
      */

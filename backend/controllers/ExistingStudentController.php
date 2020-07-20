@@ -4,6 +4,8 @@ namespace backend\controllers;
 
 use Yii;
 use common\models\Permission;
+use common\models\Student;
+
 /**
  * Description of ExistingStudentController
  *
@@ -87,9 +89,8 @@ class ExistingStudentController extends AdminController
     {
         $this->_checkTMAEntry();
         $searchModel = new \common\models\search\ExistingStudentTmaSearch();
-        $searchModel->regional_code = $this->regionalCode;
-        $searchModel->study_center_id = $this->studyCenterId;
-        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams, Student::TMA_PREVIOUS_YEAR);
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+
         return $this->render('tma_list', [
                     'searchModel' => $searchModel,
                     'dataProvider' => $dataProvider,
