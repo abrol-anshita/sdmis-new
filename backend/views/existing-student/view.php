@@ -93,5 +93,6 @@ else {
                 </li>
             </ul>
         </div>
+        <?= $this->render('partials/_subjects.php', ['student' => $student]) ?>
     </div>
 </section>
