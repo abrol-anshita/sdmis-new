@@ -11,7 +11,8 @@ $this->title = 'TMA Listing';
                     $this->render('/common/student/tma_list.php', [
                         'searchModel' => $searchModel,
                         'dataProvider' => $dataProvider,
-                        'type' => $type
+                        'type' => $type,
+                        'entryOpen' => $entryOpen
                     ]);
                     ?>
                 </div>
