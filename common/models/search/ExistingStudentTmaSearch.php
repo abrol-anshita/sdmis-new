@@ -113,6 +113,11 @@ class ExistingStudentTmaSearch extends ExistingStudentSubject
                 ->andFilterWhere(['existing_student_subject.subject_code' => $this->subject_code])
                 ->andFilterWhere(['existing_student_subject.tma_status' => $this->tma_status]);
         
+        if(!empty($this->regional_code)){
+            $regionalCode = 'REG'. substr($this->regional_code, -2);
+            $query->andWhere('existing_student.REGION =:regionalCode', [':regionalCode' => $regionalCode]);
+        }
+
         if ($isPrint) {
             return $query->asArray()->all();
         }
