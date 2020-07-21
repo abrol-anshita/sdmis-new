@@ -94,9 +94,12 @@ if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasRcExaminationRole() |
                                     'attribute' => 'name',
                                     'label' => 'Student Name',
                                     'filter' => false,
+                                    'format' => 'raw',
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($data) {
-                                        return (isset($data->name)) ? $data->name : '';
+                                        return (isset($data->name)) ? 
+                                            Html::a($data->name, ['/existing-student/view', 'enrollment' => $data->enrollment_no], ['class' => 'link-blue', 'target' => '_blank']) :     
+                                            '';
                                     }
                                 ],
                                 [
