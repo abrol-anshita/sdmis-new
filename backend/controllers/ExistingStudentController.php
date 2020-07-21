@@ -105,7 +105,7 @@ class ExistingStudentController extends AdminController
     
     private function _checkTMAEntry()
     {
-        $entryOpen = true;
+        return $entryOpen = true;
         if (Yii::$app->user->hasStudyCenterRole())
         {       
             $entryOpen = \common\models\BlockDate::getAITMAValidity();
