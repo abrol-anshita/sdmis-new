@@ -168,6 +168,7 @@ class ExistingStudentController extends AdminController
     public function actionBulkFreezeTma()
     {
         if (!Yii::$app->user->hasAdminRole()
+                && !Yii::$app->user->hasSubAdminRole()
                 && !Yii::$app->user->hasStudyCenterRole()
                 && !Yii::$app->user->hasRcExaminationRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
@@ -196,7 +197,7 @@ class ExistingStudentController extends AdminController
             
             $status = StudentSubject::TMA_STATUS_AI_FREEZE;
             
-            if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasStudyCenterRole()){
+            if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudyCenterRole()){
                 if (empty($studentSubject->tma_marks)) {
                     $messages[] = "Student Subject -$studentSubject->existing_student_id , Subject Code :- $studentSubject->subject_code can't be freezed , marks not provided";
                     continue;
@@ -268,6 +269,7 @@ class ExistingStudentController extends AdminController
     private function exportTma($type)
     {
         if (!Yii::$app->user->hasAdminRole()
+                && !Yii::$app->user->hasSubAdminRole()
                 && !Yii::$app->user->hasStudyCenterRole()
                 && !Yii::$app->user->hasRcExaminationRole()
                 && !Yii::$app->user->hasSubAdminRole()) {

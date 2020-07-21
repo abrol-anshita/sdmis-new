@@ -402,6 +402,11 @@ class AdminSidebarWidget extends Widget
                    
                 ]
             ];
+            $this->menu['existing-student-tma'] = [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/existing-student/tma-list']),
+                'name' => 'Existing Student TMA'
+            ];
             $this->menu['toc-manager'] = [
                 'icon' => 'fa fa-list',
                 'url' => 'javascript:void()',
@@ -894,6 +899,11 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Late Fee  Students',
                     ],
                 ]
+            ],
+            'existing-student-tma' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/existing-student/tma-list']),
+                'name' => 'Existing Student TMA'
             ],
             'public-exam' => [
                 'icon' => 'fa fa-list',

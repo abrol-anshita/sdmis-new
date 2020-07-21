@@ -17,7 +17,7 @@ $actionUrl = '';
 Yii::$app->session->set('summaryUrl', Url::current([], TRUE));
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 $actionDropdown = '';
-if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasStudyCenterRole()) {
+if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasStudyCenterRole()) {
     $role = '';
     $actionDropdown = "<div class='cog-select'>"
             . "<select class='chzn-select selectAction' data-existing='1' data-role='$role'>"
@@ -65,7 +65,7 @@ if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasRcExaminationRole() |
                                     'class' => 'yii\grid\CheckboxColumn',
                                     'name' => 'id',
                                     'checkboxOptions' => ['class' => 'checkboxMessages', 'label' => '<span></span>', 'labelOptions' => ['class' => 'custom-checkbox']],
-                                    'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasStudyCenterRole()),
+                                    'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasStudyCenterRole()),
                                     'header' => Html::checkBox('id_all', false, [
                                         'class' => 'select-on-check-all',
                                         'label' => '<span></span>',
@@ -114,7 +114,7 @@ if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasRcExaminationRole() |
                                 [
                                     'attribute' => 'marks',
                                     'format' => 'raw',
-                                    'visible' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasRcExaminationRole(),
+                                    'visible' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasRcExaminationRole(),
                                     'value' => function ($data) {
                                         $marks = $data->tma_marks;
                                         $disabled = '';
