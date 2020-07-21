@@ -314,4 +314,18 @@ class ExistingStudentController extends AdminController
         fpassthru($fileObj);
         exit();
     }
+    
+    public function actionPrintTma()
+    {
+        ini_set('memory_limit', '-1');
+        set_time_limit(-1);
+        $searchModel = new \common\models\search\ExistingStudentTmaSearch();
+        
+        $exportData = $searchModel->search(\Yii::$app->request->queryParams, true);
+        
+        return $this->renderPartial('@common/views/tma/_existing-student-print', [
+            'records' => $exportData
+        ]);
+        
+    }
 }

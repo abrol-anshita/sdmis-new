@@ -1,5 +1,6 @@
 <?php
 use common\models\ExistingStudent;
+use yii\helpers\Url;
 
 $tmaStatusList = common\models\StudentSubject::getTmaStatusList();
 $searchParams = Yii::$app->request->queryParams;
@@ -128,6 +129,9 @@ $academicYearList = \common\models\AcademicYear::getAllAcademicYears([
         </li>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Export', ["class" => "button blue small tma_export"]) ?>
+        </li>
+        <li class="action-button">
+            <input type="submit" class="button blue small" value="<?= 'Print'; ?>" formaction="<?= Url::to(['/existing-student/print-tma']); ?>">
         </li>
         
           
