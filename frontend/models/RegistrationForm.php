@@ -1409,6 +1409,44 @@ class RegistrationForm extends \yii\base\Model
         }
     }
     
+    public static function AddTmaSubject($enrollmentNo)
+    {
+        $studentData = \common\models\ExistingStudent::findByEnrollmentNo($enrollmentNo, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        $studentModel = Student::findByEnrollment($enrollmentNo);
+        
+        if (empty($studentData) || empty($studentModel)) {
+            return;
+        }
+        
+        $existingTmaSubjects = \common\models\ExistingStudentSubject::findByExistingStudentId($studentData->id, [
+            'resultCount' => ModelCache::RETURN_ALL
+        ]);
+        
+        if(empty($existingTmaSubjects)){
+            return;
+        }
+
+        foreach ($existingTmaSubjects as $key => $existingTmaSubject) {
+            $studentSubjectModel = \common\models\StudentSubject::findByStudentId($studentModel['id'], [
+                'subjectCode' => $existingTmaSubject['subject_code'],
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            if(!empty($studentSubjectModel)){
+                $studentSubjectModel->tma_marks = $existingTmaSubject['tma_marks'];
+                $studentSubjectModel->tma_revised_marks = $existingTmaSubject['tma_revised_marks'];
+                $studentSubjectModel->tma_status = $existingTmaSubject['tma_status'];
+                
+                $studentSubjectModel->save(true, ['tma_marks', 'tma_revised_marks', 'tma_status']);
+            }
+        }
+        
+        $studentData->is_tma_student = ExistingStudent::IS_TMA_STUDENT_NO;
+        $studentData->save(true, ['is_tma_student']);
+    }
+    
     public static function AddAddress($enrollmentNo)
     {
         $studentModel = Student::findByEnrollment($enrollmentNo, [
