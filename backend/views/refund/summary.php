@@ -2,6 +2,7 @@
 use yii\helpers\Html;
 use yii\grid\GridView;
 use common\models\TransactionRefund;
+use common\models\Transaction;
 
 $this->title = 'Transaction Refund Summary';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
@@ -109,6 +110,15 @@ $this->registerJs("TransactionController.summary()");
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return $model->transaction->type;
+                                                }
+                                            ],
+                                            [
+                                                'attribute' => 'is_consumed',
+                                                'label' => 'Is Consumed',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return !empty(Transaction::getIsconsumedStatus()[$model->transaction->is_consumed]) ? Transaction::getIsconsumedStatus()[$model->transaction->is_consumed] : '';
                                                 }
                                             ],
                                             [
