@@ -209,8 +209,8 @@ class SearchController extends AppController
     
     public function actionCheckRefund()
     {
-        $payuObj = new \components\PayuMoney(['paymentMethod' => 'HDFC']);
-        $payuObj->checkRefundStatus('10546896841');
+        $payuObj = new \components\PayuMoney(['paymentMethod' => 'UBI']);
+        $payuObj->refundPayment('8811939913', '2c4c3e31d1efd18e43011', '1.00');
         pr($payuObj->response);
     }
 

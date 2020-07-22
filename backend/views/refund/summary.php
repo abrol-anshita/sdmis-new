@@ -69,6 +69,11 @@ $this->registerJs("TransactionController.summary()");
                                                 }
                                             ],
                                             [
+                                                'attribute' => 'amount',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort']
+                                            ],
+                                            [
                                                 'attribute' => 'student_id',
                                                 'label' => 'Student Name',
                                                 'filter' => false,
@@ -128,11 +133,6 @@ $this->registerJs("TransactionController.summary()");
                                                 'value' => function($model){
                                                     return !empty(TransactionRefund::getStatus()[$model->status]) ? TransactionRefund::getStatus()[$model->status] : '';
                                                 }
-                                            ],
-                                            [
-                                                'attribute' => 'amount',
-                                                'filter' => false,
-                                                'sortLinkOptions' => ['class' => 'sort']
                                             ],
                                             [
                                                 'header' => 'Action',
