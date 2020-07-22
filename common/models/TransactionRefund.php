@@ -84,6 +84,10 @@ class TransactionRefund extends BaseTransactionRefund
             $modelAQ->andWhere($tableName.'.transaction_id =:transactionId', [':transactionId' => $params['transactionId']]);
         }
         
+        if (isset($params['isProcessed'])) {
+            $modelAQ->andWhere($tableName.'.is_processed =:isProcessed', [':isProcessed' => $params['isProcessed']]);
+        }
+        
         if (array_key_exists('refundStatus', $params)) {
             $modelAQ->andWhere($tableName.'.status =:refundStatus', [':refundStatus' => $params['refundStatus']]);
         }
