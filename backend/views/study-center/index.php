@@ -231,6 +231,16 @@ if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediatio
                                                 },
                                             ], 
                                             [
+                                                'attribute' => 'renewal_required',
+                                                'label' => 'Renewal Required',
+                                                'format'=>'html',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return ($model->renewal_required== 1) ? '<i class="fa fa-check"></i>' :'<i class="fa fa-close"></i>';
+                                                },
+                                            ], 
+                                            [
                                                 'attribute' => 'address1'
                                             ],
                                             
