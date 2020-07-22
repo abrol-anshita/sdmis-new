@@ -85,11 +85,31 @@ class TransactionRefund extends BaseTransactionRefund
         }
         
         if (isset($params['isProcessed'])) {
-            $modelAQ->andWhere($tableName.'.is_processed =:isProcessed', [':isProcessed' => $params['isProcessed']]);
+            if(is_array($params['isProcessed'])){
+                $modelAQ->andWhere(['IN', $tableName.'.is_processed', $params['isProcessed']]);
+            }else{
+                $modelAQ->andWhere($tableName.'.is_processed =:isProcessed', [':isProcessed' => $params['isProcessed']]);
+            }
         }
         
         if (array_key_exists('refundStatus', $params)) {
             $modelAQ->andWhere($tableName.'.status =:refundStatus', [':refundStatus' => $params['refundStatus']]);
+        }
+        
+        if (isset($params['lessCreatedOn'])) {
+            $modelAQ->andWhere(['<=', $tableName.'.created_on', $params['lessCreatedOn']]);
+        }
+        
+        if (isset($params['greaterCreatedOn'])) {
+            $modelAQ->andWhere(['>=', $tableName.'.created_on', $params['greaterCreatedOn']]);
+        }
+        
+        if (isset($params['lessModifiedOn'])) {
+            $modelAQ->andWhere(['<=', $tableName.'.modified_on', $params['lessModifiedOn']]);
+        }
+        
+        if (isset($params['greaterModifiedOn'])) {
+            $modelAQ->andWhere(['>=', $tableName.'.modified_on', $params['greaterModifiedOn']]);
         }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
@@ -312,6 +332,38 @@ class TransactionRefund extends BaseTransactionRefund
             $this->schedulerJobError = 'Invalid gateway: '.$transactionModel->type;
             return false;
         }
+    }
+    
+    public function createCheckRefundStatus()
+    {
+        try {
+            $params = [
+                'isProcessed' => [self::IS_PROCESSED, self::IS_PROCESSED_FAILED, self::RETRY_IS_PROCESSED_FAILED],
+                'refundStatus' => self::STATUS_APPROVED,
+                'limit' => self::LIMIT,
+                'orderBy' => [
+                    'id' => SORT_ASC
+                ],
+                'lessModifiedOn' => strtotime(date('Y-m-d 23:59:59')),
+                'greaterModifiedOn' => strtotime(date('Y-m-d 00:00:00')),
+                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            ];
+            
+            $models = self::findByParams($params);
+            if ($models == NULL) {
+                return FALSE;
+            }
+
+            //update flag for processing
+            foreach ($models as $model) {
+                
+            }
+        }
+        catch (\Exception $ex) {
+            \Yii::error('Refund Job Error - ' . $ex->getMessage());
+        }
+        return TRUE;
     }
     
 }
