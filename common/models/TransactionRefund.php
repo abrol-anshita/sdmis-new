@@ -179,6 +179,10 @@ class TransactionRefund extends BaseTransactionRefund
             return false;
         }
         
+        if($model->is_processed != self::IS_READY_TO_PROCESS){
+            return false;
+        }
+        
         $transactionModel = Transaction::findById($model->transaction_id, [
             'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
         ]);
