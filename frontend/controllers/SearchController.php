@@ -206,5 +206,12 @@ class SearchController extends AppController
         $result = $cscObj->recon_log($params);
         pr($result);
     }
+    
+    public function actionCheckRefund()
+    {
+        $payuObj = new \components\PayuMoney(['paymentMethod' => 'HDFC']);
+        $payuObj->checkRefundStatus('10546896841');
+        pr($payuObj->response);
+    }
 
 }

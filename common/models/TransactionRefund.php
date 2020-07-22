@@ -197,8 +197,9 @@ class TransactionRefund extends BaseTransactionRefund
                 $model->refund_reference_no = $payuObj->response['request_id'];
                 $model->refund_date = date('Y-m-d');
                 $model->response = \yii\helpers\Json::encode($payuObj->response);
+                $model->is_processed = self::IS_PROCESSED;
                 $model->modified_on = time();
-                $model->save(TRUE, ['refund_reference_no', 'refund_date', 'response', 'modified_on']);
+                $model->save(TRUE, ['refund_reference_no', 'refund_date', 'response', 'is_processed', 'modified_on']);
                 
                 $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND;
                 $transactionModel->refund_date = date('Y-m-d');
@@ -206,8 +207,9 @@ class TransactionRefund extends BaseTransactionRefund
             }else{
                 $model->refund_reference_no = !empty($payuObj->response['request_id']) ? $payuObj->response['request_id'] : NULL;
                 $model->response = \yii\helpers\Json::encode($payuObj->response);
+                $model->is_processed = self::IS_PROCESSED_FAILED;
                 $model->modified_on = time();
-                $model->save(TRUE, ['refund_reference_no', 'response', 'modified_on']);
+                $model->save(TRUE, ['refund_reference_no', 'response', 'is_processed', 'modified_on']);
                 
                 $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND_FAILED;
                 $transactionModel->save(TRUE, ['is_consumed']);
@@ -248,8 +250,9 @@ class TransactionRefund extends BaseTransactionRefund
                 $model->refund_reference_no = !empty($Obj->response['TransactionID']) ? $Obj->response['TransactionID'] : NULL;
                 $model->refund_date = date('Y-m-d');
                 $model->response = \yii\helpers\Json::encode($Obj->response);
+                $model->is_processed = self::IS_PROCESSED;
                 $model->modified_on = time();
-                $model->save(TRUE, ['refund_reference_no', 'refund_date', 'response', 'modified_on']);
+                $model->save(TRUE, ['refund_reference_no', 'refund_date', 'response', 'is_processed', 'modified_on']);
                 
                 $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND;
                 $transactionModel->refund_date = date('Y-m-d');
@@ -257,8 +260,9 @@ class TransactionRefund extends BaseTransactionRefund
             }else{
                 $model->refund_reference_no = !empty($Obj->response['TransactionID']) ? $Obj->response['TransactionID'] : NULL;
                 $model->response = \yii\helpers\Json::encode($Obj->response);
+                $model->is_processed = self::IS_PROCESSED_FAILED;
                 $model->modified_on = time();
-                $model->save(TRUE, ['refund_reference_no', 'response', 'modified_on']);
+                $model->save(TRUE, ['refund_reference_no', 'response', 'is_processed', 'modified_on']);
                 
                 $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND_FAILED;
                 $transactionModel->save(TRUE, ['is_consumed']);
@@ -279,8 +283,9 @@ class TransactionRefund extends BaseTransactionRefund
                 $model->refund_reference_no = !empty($result['refund_reference']) ? $result['refund_reference'] : NULL;
                 $model->refund_date = date('Y-m-d');
                 $model->response = \yii\helpers\Json::encode($result);
+                $model->is_processed = self::IS_PROCESSED;
                 $model->modified_on = time();
-                $model->save(TRUE, ['refund_reference_no', 'refund_date', 'response', 'modified_on']);
+                $model->save(TRUE, ['refund_reference_no', 'refund_date', 'response', 'is_processed', 'modified_on']);
                 
                 $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND;
                 $transactionModel->refund_date = date('Y-m-d');
@@ -288,8 +293,9 @@ class TransactionRefund extends BaseTransactionRefund
             }else{
                 $model->refund_reference_no = !empty($result['refund_reference']) ? $result['refund_reference'] : NULL;
                 $model->response = \yii\helpers\Json::encode($result);
+                $model->is_processed = self::IS_PROCESSED_FAILED;
                 $model->modified_on = time();
-                $model->save(TRUE, ['refund_reference_no', 'response', 'modified_on']);
+                $model->save(TRUE, ['refund_reference_no', 'response', 'is_processed', 'modified_on']);
                 
                 $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND_FAILED;
                 $transactionModel->save(TRUE, ['is_consumed']);
