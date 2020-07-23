@@ -24,7 +24,7 @@ class PayuController extends BasePaymentController
         if (!empty(Yii::$app->session['eserviceParams'])) {
             $this->paymentMethod = Yii::$app->session['eserviceParams']['payment_method'];
         }
-        if(!in_array($this->paymentMethod, [StudentFee::PAYMENT_MODE_UBI, StudentFee::PAYMENT_MODE_IDBI, StudentFee::PAYMENT_MODE_HDFC, StudentFee::PAYMENT_MODE_IHDFC])){
+        if(!in_array($this->paymentMethod, [StudentFee::PAYMENT_MODE_UBI, StudentFee::PAYMENT_MODE_IDBI, StudentFee::PAYMENT_MODE_HDFC, StudentFee::PAYMENT_MODE_IHDFC, StudentFee::PAYMENT_MODE_SYNDICATE])){
             $this->paymentMethod = StudentFee::PAYMENT_MODE_UBI;
         }
         if (empty($this->paymentMethod) && ArrayHelper::isIn($action->id, ['registration', 'short-fee', 'ondemand', 'eservice', 'public-exam', 'recheck', 'tma'])) {

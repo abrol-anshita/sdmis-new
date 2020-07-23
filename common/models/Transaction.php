@@ -35,6 +35,7 @@ class Transaction extends BaseTransaction
     const PAYMENT_TYPE_IDBI = 'IDBI';
     const PAYMENT_TYPE_HDFC = 'HDFC';
     const PAYMENT_TYPE_IHDFC = 'IHDFC';
+    const PAYMENT_MODE_SYNDICATE = 'SYNDICATE';
     const PAYMENT_TYPE_ICICI = 'ICICI';
     const PAYMENT_TYPE_CSC = 'CSC';
     
