@@ -682,6 +682,11 @@ class AdminSidebarWidget extends Widget
                     ],
                 ]
             ],
+            'transaction' => [
+                'icon' => 'fa fa-money',
+                'url' => Url::toRoute(['/transaction/index']),
+                'name' => 'Transaction Status'
+            ],
         ];
     }
     
@@ -709,6 +714,11 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Approved',
                     ]
                 ]
+            ],
+            'transaction' => [
+                'icon' => 'fa fa-money',
+                'url' => Url::toRoute(['/transaction/index']),
+                'name' => 'Transaction Status'
             ],
         ];
     }
@@ -1452,6 +1462,11 @@ class AdminSidebarWidget extends Widget
                 'icon' => 'fa fa-list',
                 'url' => Url::toRoute(['/modules/regional/public-exam-center']),
                 'name' => 'Public Exam Attendance'
+            ],
+            'transaction' => [
+                'icon' => 'fa fa-money',
+                'url' => Url::toRoute(['/transaction/index']),
+                'name' => 'Transaction Status'
             ],
             'reset-password' => [
                 'icon' => 'fa fa-key',
