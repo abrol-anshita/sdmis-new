@@ -347,8 +347,8 @@ class TransactionRefund extends BaseTransactionRefund
                 'orderBy' => [
                     'id' => SORT_ASC
                 ],
-//                'lessModifiedOn' => strtotime(date('Y-m-d 23:59:59')),
-//                'greaterModifiedOn' => strtotime(date('Y-m-d 00:00:00')),
+                'lessModifiedOn' => strtotime(date('Y-m-d 23:59:59')),
+                'greaterModifiedOn' => strtotime(date('Y-m-d 00:00:00')),
                 'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
                 'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ];
