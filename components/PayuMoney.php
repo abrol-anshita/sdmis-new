@@ -100,7 +100,7 @@ class PayuMoney extends \yii\base\Component
         return $this->apiRequest($url, $postQueryString, 'Refund');
     }
     
-    public function checkRefundStatus($payuId)
+    public function checkRefundStatusByPayuId($payuId)
     {
         $command = "check_action_status";
         $hashStr = $this->merchantKey . '|' . $command . '|' . $payuId . '|' . $this->merchantSalt;
@@ -111,6 +111,25 @@ class PayuMoney extends \yii\base\Component
             'hash' => $hash,
             'var1' => $payuId,
             'var2' => 'payuid',
+            'command' => $command
+        ];
+        
+        $postQueryString = http_build_query($postParams);
+        $url = $this->verifyPaymentUrl;
+
+        return $this->apiRequest($url, $postQueryString, 'Refund Check');
+    }
+    
+    public function checkRefundStatusByRequestId($requestId)
+    {
+        $command = "check_action_status";
+        $hashStr = $this->merchantKey . '|' . $command . '|' . $requestId . '|' . $this->merchantSalt;
+
+        $hash = strtolower(hash('sha512', $hashStr));
+        $postParams = [
+            'key' => $this->merchantKey,
+            'hash' => $hash,
+            'var1' => $requestId,
             'command' => $command
         ];
         
