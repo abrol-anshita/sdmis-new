@@ -1,5 +1,6 @@
-
 <?php
+use common\models\Stream;
+
 $this->title = "Dashboard";
 if (!Yii::$app->user->hasStudyCenterRole()) {
     $this->registerJs("HomeController.secondaryDashboard(" . $secondary['graph']['xLabels'] . ", " . $secondary['graph']['graphData'] . ");");
@@ -20,8 +21,12 @@ if (!Yii::$app->user->hasStudyCenterRole()) {
                             </p>
                             <?php if(Yii::$app->user->isForeignStudyCenter()): ?>
                                 <p class="text-center">
-                                    Register Student
-                                    <a class="text__cyan" href="<?= Yii::$app->params['domain'].'/auth/impersonate?guid='.Yii::$app->user->identity->guid ?>" target="_blank">Click Here</a> 
+                                    Register Student For Stream 1
+                                    <a class="text__cyan" href="<?= Yii::$app->params['domain'].'/auth/impersonate?guid='.Yii::$app->user->identity->guid . '&studentguid=&streamCode='. Stream::STREAM_1CODE ?>" target="_blank">Click Here</a> 
+                                </p>
+                                <p class="text-center">
+                                    Register Student For Stream 2
+                                    <a class="text__cyan" href="<?= Yii::$app->params['domain'].'/auth/impersonate?guid='.Yii::$app->user->identity->guid . '&studentguid=&streamCode='. Stream::STREAM_2CODE ?>" target="_blank">Click Here</a> 
                                 </p>
                             <?php endif;?>
                             <?php endif; ?>
