@@ -1916,10 +1916,10 @@ class StudentFee extends BaseStudentFee
             }
         }elseif($studentModel->stream_code == Stream::STREAM_2CODE){
             foreach ($feeDetail as $value) {
-                if ($value['fee_type'] == FeeDetail::GEN_CATEGORY_MALE_FEE) {
-                    $list[$value['fee_type']][] = $amount = ($value['amount']);
+                if ($value['fee_type'] == FeeDetail::REGISTRATION_FEE_PER_SUBJECT) {
+                    $list[$value['fee_type']][] = $amount = ($value['amount'] * $mainSubjectsCount);
                     $list[$value['fee_type']][] = $value['amount'];
-                    $list[$value['fee_type']][] = 1;
+                    $list[$value['fee_type']][] = $mainSubjectsCount;
                     $totalFees += $amount;
                 }
 
