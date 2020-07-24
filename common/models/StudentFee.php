@@ -1881,38 +1881,84 @@ class StudentFee extends BaseStudentFee
         $list = [];
         $totalFees = 0;
         $lateFees = 0;
+        
+        if($studentModel->stream_code == Stream::STREAM_1CODE){
+            foreach ($feeDetail as $value) {
+                if ($value['fee_type'] == FeeDetail::GEN_CATEGORY_MALE_FEE) {
+                    $list[$value['fee_type']][] = $amount = ($value['amount']);
+                    $list[$value['fee_type']][] = $value['amount'];
+                    $list[$value['fee_type']][] = 1;
+                    $totalFees += $amount;
+                }
 
-        foreach ($feeDetail as $value) {
-            if ($value['fee_type'] == FeeDetail::GEN_CATEGORY_MALE_FEE) {
-                $list[$value['fee_type']][] = $amount = ($value['amount']);
-                $list[$value['fee_type']][] = $value['amount'];
-                $list[$value['fee_type']][] = 1;
-                $totalFees += $amount;
-            }
+                if ($value['fee_type'] == FeeDetail::GEN_CATEGORY_MALE_FEE_ADDITIONAL_SUBJECT && $additionalSubjectCount > 0) {
+                    $list[$value['fee_type']][] = $amount = ($value['amount'] * $additionalSubjectCount);
+                    $list[$value['fee_type']][] = $value['amount'];
+                    $list[$value['fee_type']][] = $additionalSubjectCount;
+                    $totalFees += $amount;
+                }
 
-            if ($value['fee_type'] == FeeDetail::GEN_CATEGORY_MALE_FEE_ADDITIONAL_SUBJECT && $additionalSubjectCount > 0) {
-                $list[$value['fee_type']][] = $amount = ($value['amount'] * $additionalSubjectCount);
-                $list[$value['fee_type']][] = $value['amount'];
-                $list[$value['fee_type']][] = $additionalSubjectCount;
-                $totalFees += $amount;
-            }
-
-            if ($value['fee_type'] == FeeDetail::APPLICATION_FORM_FEE) {
-                $list[$value['fee_type']][] = $amount = $value['amount'];
-                $list[$value['fee_type']][] = $value['amount'];
-                $list[$value['fee_type']][] = 1;
-                $totalFees += $amount;
-            }
-            if ($value['fee_type'] == FeeDetail::LATE_FEE && $lateDays > 0 && $lateDays <= $value['no_of_days']) {
-                if ($lateFees === 0) {
+                if ($value['fee_type'] == FeeDetail::APPLICATION_FORM_FEE) {
                     $list[$value['fee_type']][] = $amount = $value['amount'];
                     $list[$value['fee_type']][] = $value['amount'];
                     $list[$value['fee_type']][] = 1;
                     $totalFees += $amount;
-                    $lateFees = $amount;
+                }
+                if ($value['fee_type'] == FeeDetail::LATE_FEE && $lateDays > 0 && $lateDays <= $value['no_of_days']) {
+                    if ($lateFees === 0) {
+                        $list[$value['fee_type']][] = $amount = $value['amount'];
+                        $list[$value['fee_type']][] = $value['amount'];
+                        $list[$value['fee_type']][] = 1;
+                        $totalFees += $amount;
+                        $lateFees = $amount;
+                    }
+                }
+            }
+        }elseif($studentModel->stream_code == Stream::STREAM_2CODE){
+            foreach ($feeDetail as $value) {
+                if ($value['fee_type'] == FeeDetail::GEN_CATEGORY_MALE_FEE) {
+                    $list[$value['fee_type']][] = $amount = ($value['amount']);
+                    $list[$value['fee_type']][] = $value['amount'];
+                    $list[$value['fee_type']][] = 1;
+                    $totalFees += $amount;
+                }
+
+                if ($value['fee_type'] == FeeDetail::PUBLIC_EXAM_FEE_PER_SUBJECT && $mainSubjectsCount > 0) {
+                        $list[$value['fee_type']][] = $amount = ($value['amount'] * $mainSubjectsCount);
+                        $list[$value['fee_type']][] = $value['amount'];
+                        $list[$value['fee_type']][] = $mainSubjectsCount;
+                        $totalFees += $amount;
+                }
+                
+                if ($value['fee_type'] == FeeDetail::PRACTICAL_FEE_PER_SUBJECT && $practicalSubjectsCount > 0) {
+                    $list[$value['fee_type']][] = $amount = ($value['amount'] * $practicalSubjectsCount);
+                    $list[$value['fee_type']][] = $value['amount'];
+                    $list[$value['fee_type']][] = $practicalSubjectsCount;
+                    $totalFees += $amount;
+                }
+
+                if ($value['fee_type'] == FeeDetail::TOC_FEE_PER_SUBJECT && $previousTocSubjectsCount > 0) {
+                    $list[$value['fee_type']][] = $amount = ($value['amount'] * $previousTocSubjectsCount);
+                    $list[$value['fee_type']][] = $value['amount'];
+                    $list[$value['fee_type']][] = $previousTocSubjectsCount;
+                    $totalFees += $amount;
+                }
+                if ($value['fee_type'] == FeeDetail::ADDITIONAL_FEE_PER_SUBJECT && $changeSubjectCount > 0 && $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_NO) {
+                    $list[$value['fee_type']][] = $amount = ($value['amount'] * $changeSubjectCount);
+                    $list[$value['fee_type']][] = $value['amount'];
+                    $list[$value['fee_type']][] = $changeSubjectCount;
+                    $totalFees += $amount;
+                }
+
+                if ($value['fee_type'] == FeeDetail::APPLICATION_FORM_FEE) {
+                    $list[$value['fee_type']][] = $amount = $value['amount'];
+                    $list[$value['fee_type']][] = $value['amount'];
+                    $list[$value['fee_type']][] = 1;
+                    $totalFees += $amount;
                 }
             }
         }
+        
         $list['totalFees'] = $totalFees;
         return self::addFees($list, $studentModel);
     }
