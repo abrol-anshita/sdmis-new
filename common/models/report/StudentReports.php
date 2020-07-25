@@ -737,6 +737,7 @@ class StudentReports extends yii\base\Model
 //         echo $query->createCommand()->getRawSql(); die;
         
         $records = $query->asArray()->all();
+        $arr = '';
         if(!empty($records)){
             if($this->selection_wise == StudentReports::COURSE){
                 $arr = $this->getCourseWiseRecords($records);
