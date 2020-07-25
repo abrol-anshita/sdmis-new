@@ -35,7 +35,7 @@ if($model->selection_type != \common\models\report\StudentReports::SUBJECT_WISE 
 }
 ?>
 
-<div class="filters-wrapper" <?= (isset($searchParams['AccountSearchForm']) && !empty($searchParams['AccountSearchForm'])) ? "style='display:block;'" : "" ?>>
+<div class="filters-wrapper" style='display:block;'>
     <ul>
         
         <li>
@@ -44,8 +44,8 @@ if($model->selection_type != \common\models\report\StudentReports::SUBJECT_WISE 
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
-                            common\models\report\StudentReports::getReportsByDropdown(), ['class' => 'chzn-select report-of' ]
-                            )->label(FALSE);
+                            common\models\report\StudentReports::getReportsByDropdown(), ['prompt'=>'Select Type', 'class' => 'chzn-select report-of' ]
+                            )->label("Select Type");
             ?>
         </li>
         
@@ -56,7 +56,7 @@ if($model->selection_type != \common\models\report\StudentReports::SUBJECT_WISE 
                         ])
                         ->dropDownList(
                         \common\models\report\StudentReports::getCourseWiseDropdown(), ['class' => 'chzn-select course-type', 'prompt' => 'Select Course']
-                        )->label(FALSE);
+                        )->label("Course Code");
                 ?>
             </li>
 
@@ -66,8 +66,8 @@ if($model->selection_type != \common\models\report\StudentReports::SUBJECT_WISE 
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
                         ->dropDownList(
-                        $subjectsList, ['class' => 'chzn-select subject',  'multiple' => 'multiple']
-                        )->label(FALSE);
+                        $subjectsList, ['prompt'=>'Select Subjects', 'class' => 'chzn-select subject',  'multiple' => 'multiple']
+                        )->label("Subject Code");
                 ?>
             </li>
         <li class='selection-type'>
@@ -76,8 +76,8 @@ if($model->selection_type != \common\models\report\StudentReports::SUBJECT_WISE 
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
-                            common\models\report\StudentReports::getReportWiseDropdown(), ['class' => 'chzn-select ']
-                            )->label(FALSE);
+                            common\models\report\StudentReports::getReportWiseDropdown(), ['prompt'=>'Select Sub Type', 'class' => 'chzn-select ']
+                            )->label("Sub Type");
             ?>
         </li>
         <li>
@@ -86,8 +86,8 @@ if($model->selection_type != \common\models\report\StudentReports::SUBJECT_WISE 
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
-                            common\models\AcademicYear::getAcademicYearsForFilter(), ['class' => 'chzn-select',  'multiple' => 'multiple']
-                    )->label(FALSE);
+                            common\models\AcademicYear::getAcademicYearsForFilter(), ['prompt'=>'Select Academic Year', 'class' => 'chzn-select',  'multiple' => 'multiple']
+                    )->label("Academic Year");
             ?>
         </li>
         <li>
@@ -96,8 +96,8 @@ if($model->selection_type != \common\models\report\StudentReports::SUBJECT_WISE 
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
-                            common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-multi chzn-search',  'multiple' => 'multiple']
-                            )->label(FALSE);
+                            common\models\Regional::getRegionalCenterDropdown(), ['prompt'=>'Select Regional Code', 'class' => 'chzn-multi chzn-search',  'multiple' => true]
+                            )->label("Regional Code");
             ?>
         </li>
         <li>
@@ -106,17 +106,16 @@ if($model->selection_type != \common\models\report\StudentReports::SUBJECT_WISE 
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
-                    \common\models\Stream::getStreamDropdown(), ['class' => 'chzn-select', 'multiple' => 'multiple']
-                            )->label(FALSE);
+                    \common\models\Stream::getStreamDropdown(), ['prompt'=>'Select Stream Code','class' => 'chzn-select', 'multiple' => 'multiple']
+                            )->label("Stream Code");
             ?>
         </li>
-        <li class="action-button">
+        <li style="float:right;">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
-        </li>
-        <li>
             <input type="submit" class="button blue small exportStudent" value="Export" formaction="<?= Url::to([$export]); ?>">           
             <input type="submit" class="button blue small exportStudent" value="Print" formaction="<?= Url::to([$print]); ?>">            
         </li>
     </ul>
+    
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>

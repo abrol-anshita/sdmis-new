@@ -572,6 +572,7 @@ class StudentReportsController extends \backend\controllers\AdminController
             $reports = [];
             $renderFile = '';
             $output = "";
+            $paramsVal = "";
             if(Yii::$app->request->post()){
                 $postParams = Yii::$app->request->post();
                 if($postParams['StudentReports']['selection_type'] == StudentReports::SUBJECT_WISE){
@@ -579,29 +580,30 @@ class StudentReportsController extends \backend\controllers\AdminController
                 }else{
                     $reports = $model->getNewReport($postParams);
                 }
+                $paramsVal = $postParams['StudentReports'];
             }
 
             if($model->selection_type == StudentReports::SUBJECT_WISE){
-                return $this->renderPartial('partials/_admission_add_gender_print', ['reports' => $reports]);
+                return $this->renderPartial('partials/_admission_add_gender_print', ['reports' => $reports, 'paramsVal' => $paramsVal]);
             }elseif($model->selection_type == StudentReports::WHOLE || $model->selection_type == StudentReports::STREAM_WISE){
                 if($model->selection_wise == StudentReports::COURSE){
-                return $this->renderPartial('partials/_admission_course_print', ['reports' => $reports]);
+                return $this->renderPartial('partials/_admission_course_print', ['reports' => $reports, 'paramsVal' => $paramsVal]);
                 }
                 if($model->selection_wise == StudentReports::GENDER){
-                return $this->renderPartial('partials/_admission_gender_print', ['reports' => $reports]);
+                return $this->renderPartial('partials/_admission_gender_print', ['reports' => $reports, 'paramsVal' => $paramsVal]);
                 }
                 if($model->selection_wise == StudentReports::COURSE_GENDER){
-                return $this->renderPartial('partials/_admission_course_gender_print', ['reports' => $reports]);
+                return $this->renderPartial('partials/_admission_course_gender_print', ['reports' => $reports, 'paramsVal' => $paramsVal]);
                 }
             }else{
                 if($model->selection_wise == StudentReports::COURSE){
-                return $this->renderPartial('partials/_admission_add_course_print', ['reports' => $reports]);
+                return $this->renderPartial('partials/_admission_add_course_print', ['reports' => $reports, 'paramsVal' => $paramsVal]);
                 }
                 if($model->selection_wise == StudentReports::GENDER){
-                return $this->renderPartial('partials/_admission_add_gender_print', ['reports' => $reports]);
+                return $this->renderPartial('partials/_admission_add_gender_print', ['reports' => $reports, 'paramsVal' => $paramsVal]);
                 }
                 if($model->selection_wise == StudentReports::COURSE_GENDER){
-                return $this->renderPartial('partials/_admission_add_course_gender_print', ['reports' => $reports]);
+                return $this->renderPartial('partials/_admission_add_course_gender_print', ['reports' => $reports, 'paramsVal' => $paramsVal]);
                 }
             }
         }
