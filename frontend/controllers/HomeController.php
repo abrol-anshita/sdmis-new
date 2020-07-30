@@ -609,6 +609,14 @@ class HomeController extends AppController
         if (empty($result['data'])) {
             throw new \components\exceptions\AppException("No exam result found with enrollment no {$studentModel->enrollment_no}!!");
         }
+        
+        if(empty($result['data']['year'])){
+            throw new \components\exceptions\AppException("Year not found in result data !!");
+        }
+        
+        if(empty($result['data']['account_sub_head'])){
+            throw new \components\exceptions\AppException("Sub Head not found in result data !!");
+        }
 
         $studentFeeModel = StudentFee::findByStudentId($studentId, [
             'academicYearCode' => AcademicYear::getActiveAcademicYearCode($streamCode),
