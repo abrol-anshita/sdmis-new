@@ -429,25 +429,6 @@ $form = ActiveForm::begin([
                             <?php } ?>
                         </div>
                     <?php } ?>
-
-                    <div class="is__review-section">
-                        <div class="is__review-section--title"><span class="text">Fee Details</span></div>
-                        <ul class="is__review-section__list">
-                            <li class="third">
-                                <span class="is__review-section__list--field">Registration Fees</span>
-                                <span class="is__review-section__list--detail"><?=  !empty($studentFees['registrationFees']) ? Student::currencySign($studentModel->admission_type).' '.$studentFees['registrationFees'] . '.00' : '' ?></span>
-                            </li>
-                            <li class="third">
-                                <span class="is__review-section__list--field">Online Application Fees</span>
-                                <span class="is__review-section__list--detail"><?= !empty($studentFees['applicationFees']) ? Student::currencySign($studentModel->admission_type).' '.$studentFees['applicationFees'] : '' ?></span>
-                            </li>
-                            <li class="third">
-                                <span class="is__review-section__list--field">Total Fees</span>
-                                <span class="is__review-section__list--detail"><?= !empty($studentFees['totalFees']) ? Student::currencySign($studentModel->admission_type).' '.$studentFees['totalFees'] : '' ?></span>
-                            </li> 
-                        </ul>
-
-                    </div>
                     <?php if ($studentModel->existing_learner != 1) { ?>
                     <div class="is__review-section">
                         <div class="is__review-section--title"><span class="text">Documents</span> <a class="icon" href="<?= Url::toRoute(['document-upload']) ?>"><span class="fa fa-pencil"></span></a></div> 
@@ -482,6 +463,24 @@ $form = ActiveForm::begin([
                         </ul>
                     </div>
                     <?php } ?>
+                    <div class="is__review-section">
+                        <div class="is__review-section--title"><span class="text">Fee Details</span></div>
+                        <ul class="is__review-section__list">
+                            <li class="third">
+                                <span class="is__review-section__list--field">Registration Fees</span>
+                                <span class="is__review-section__list--detail"><?=  !empty($studentFees['registrationFees']) ? Student::currencySign($studentModel->admission_type).' '.$studentFees['registrationFees'] . '.00' : '' ?></span>
+                            </li>
+                            <li class="third">
+                                <span class="is__review-section__list--field">Online Application Fees</span>
+                                <span class="is__review-section__list--detail"><?= !empty($studentFees['applicationFees']) ? Student::currencySign($studentModel->admission_type).' '.$studentFees['applicationFees'] : '' ?></span>
+                            </li>
+                            <li class="third">
+                                <span class="is__review-section__list--field">Total Fees</span>
+                                <span class="is__review-section__list--detail"><?= !empty($studentFees['totalFees']) ? Student::currencySign($studentModel->admission_type).' '.$studentFees['totalFees'] : '' ?></span>
+                            </li> 
+                        </ul>
+
+                    </div>
                     <?php if ($studentModel->pay_status == Student::PAY_STATUS_UNPAID && $studentModel->is_special_category != Student::SPECIAL_CATEGORY_JAIL && $studentModel->is_special_category != Student::SPECIAL_CATEGORY_SPQEM) { ?>
                     <?php if($studentModel->admission_type == Student::ADMISSION_TYPE_FOREIGN ): ?>
                         <div class="is__review-section">

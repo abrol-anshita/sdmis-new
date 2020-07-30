@@ -161,11 +161,11 @@ use common\models\Student;
                                                     Date Sheet
                                                 </a> 
                                             </li> -->
-                                            <li class="">
+<!--                                            <li class="">
                                                 <a href="#feeDetailDateProcess" data-toggle="modal"> 
                                                     Fee Details/Dates/Process
                                                 </a> 
-                                            </li> 
+                                            </li> -->
                                             <?php if (Yii::$app->student->isGuest): ?>
                                                 <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/exam']); ?>"> 
