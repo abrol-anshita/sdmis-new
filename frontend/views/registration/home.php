@@ -232,9 +232,11 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                             <?php endif; ?>
                                         </div>
                                     </div>
+                                    <?php $academicYearCode = \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE); ?>
+                                    <?php $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y'); ?>
                                     <div class="sub-content--area" id="sub13C">
                                         <div class="stream__data">
-                                            <h4>Date of admission (Academic Year 2019-20)</h4>
+                                            <h4>Date of admission (Academic Year <?= $academicYearCode. "-". (substr($academicYearCode, -2) + 1)?>)</h4>
                                             <div class="data--table">
                                                 <table class="table table-bordered table-responsive">
                                                     <tbody>
@@ -245,10 +247,10 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                             <td><strong>Examination in which the students can appear first time </strong></td>
                                                         </tr>
                                                         <tr>
-                                                            <td rowspan="4">Block-1 (April/May, 2020)</td>
+                                                            <td rowspan="4">Block-1 (April/May, <?= $academicYearCode; ?>)</td>
                                                             <td>16th March - 31 July</td>
                                                             <td>Normal Fee</td>
-                                                            <td rowspan="4">April/May, 2020</td>
+                                                            <td rowspan="4">April/May, <?= $academicYearCode; ?></td>
                                                         </tr>
                                                         <tr>
                                                             <td>1 August - 15th August</td>
@@ -263,10 +265,10 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                             <td>with late fee of Rs. 700/-</td>
                                                         </tr>
                                                         <tr>
-                                                            <td rowspan="4">Block-II (October/November, 2020)</td>
+                                                            <td rowspan="4">Block-II (October/November, <?= $academicYearCode; ?>)</td>
                                                             <td>16th Sept. to 31st January</td>
                                                             <td>Normal Fee</td>
-                                                            <td rowspan="4">October/November, 2020</td>
+                                                            <td rowspan="4">October/November, <?= $academicYearCode; ?></td>
                                                         </tr>
                                                         <tr>
                                                             <td>1st February to 15th February</td>
