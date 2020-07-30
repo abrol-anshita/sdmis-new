@@ -311,21 +311,25 @@ class ExistingStudent extends BaseExistingStudent
                 'message' => 'No student found with the enrollment number- ' . $enrollmentNo
             ];
         }
-        $year = $student['YEAR'];
-        $validYear = $year + 5;
-
-        if ($validYear >= date('Y')) {
-            return [
+        return [
                 'status' => 1,
                 'student' => $student
-            ];
-        }
-        else {
-            return [
-                'status' => 0,
-                'message' => 'You are not eligible for eservices <br/>'
-            ];
-        }
+        ];
+//        $year = $student['YEAR'];
+//        $validYear = $year + 5;
+//
+//        if ($validYear >= date('Y')) {
+//            return [
+//                'status' => 1,
+//                'student' => $student
+//            ];
+//        }
+//        else {
+//            return [
+//                'status' => 0,
+//                'message' => 'You are not eligible for eservices <br/>'
+//            ];
+//        }
     }
 
 }
