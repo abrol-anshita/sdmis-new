@@ -130,7 +130,7 @@ $this->registerJs("TransactionController.summary()");
                                                 'visibleButtons' => [
                                                     'initiate' => true
                                                 ],
-                                                'template' => '{initiate}{view}',
+                                                'template' => '{initiate}{view}{schedule}',
                                                 'buttons' => [
                                                     'initiate' => function ($url, $model, $key) {
                                                         if($model->status == Transaction::TYPE_STATUS_PAID && in_array($model->is_consumed, [Transaction::IS_CONSUMED_NO])){
@@ -146,6 +146,17 @@ $this->registerJs("TransactionController.summary()");
                                                                     'title' => Yii::t('yii', 'View Details'),
                                                                     'class' => 'update'
                                                         ]);
+                                                    },
+                                                    'schedule' => function ($url, $model, $key) {
+                                                        if(in_array($model->status, [Transaction::TYPE_STATUS_FAILED, Transaction::TYPE_STATUS_PENDING, Transaction::TYPE_STATUS_FOR_CREATED])){
+                                                            return Html::a('<i class="fa fa-clock-o"></i>', yii\helpers\Url::toRoute(['refund/schedule', 'guid' => Yii::$app->security->hashData($model->id, Yii::$app->params['hashKey'])]), [
+                                                                'title' => Yii::t('yii', 'Schedule'),
+                                                                'data-confirm' => Yii::t('yii', 'Are you sure to schedule this transaction?'),
+                                                                'data-method' => 'post',
+                                                                'data-pjax' => '0',
+                                                                'class' => 'delete'
+                                                            ]);
+                                                        }
                                                     },
                                                 ],
                                                 'headerOptions' => [
