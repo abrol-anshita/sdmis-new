@@ -134,6 +134,15 @@ if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediatio
                                                 },
                                             ],  
                                             [
+                                                'attribute' => 'short_fee',
+                                                'label' => 'Short Fee',
+                                                'format' => 'raw',
+                                                'filter' => false,
+                                                'value' => function ($model) {
+                                                    return "<span class='badge badge-success'><span class='title'><a href=". Url::toRoute(['/study-center/short-fee', 'guid' => $model->guid]) ." target='_blank'>Add</a></span> <i class='fa fa-spin fa-spinner spinner'></i></span>";
+                                                }
+                                            ],  
+                                            [
                                                 'attribute' => 'created_on',
                                                 'label' => 'Date',
                                                 'filter' => false,
