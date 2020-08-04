@@ -80,9 +80,9 @@ class StudyCenterSearch extends StudyCenter
         
         $query ->andWhere(['study_center.is_deleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
         $query->andFilterWhere([
-            'country_code' => $this->country_code,
-            'state_code' => $this->state_code,
-            'district_code' => $this->district_code,
+            'study_center.country_code' => $this->country_code,
+            'study_center.state_code' => $this->state_code,
+            'study_center.district_code' => $this->district_code,
             //'regional_center_code' => $this->regional_center_code,
             'is_science' => $this->is_science,
             'study_center_type' => $this->study_center_type,
@@ -110,7 +110,7 @@ class StudyCenterSearch extends StudyCenter
             }
         }
         
-        if(isset($this->short_fee)) {
+        if(!empty($this->short_fee)) {
             $query->innerJoin('other_fee', 'other_fee.reference_id = study_center.id');
             $query->andWhere('other_fee.module = :feeModule', [':feeModule' => \common\models\OtherFee::MODULE_SHORT_FEE]);
             if($this->short_fee == self::SHORT_FEE_PAID){
