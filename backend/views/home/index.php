@@ -1,10 +1,24 @@
 <?php
+
 use common\models\Stream;
+use common\models\OtherFee;
+use yii\helpers\Url;
 
 $this->title = "Dashboard";
 if (!Yii::$app->user->hasStudyCenterRole()) {
     $this->registerJs("HomeController.secondaryDashboard(" . $secondary['graph']['xLabels'] . ", " . $secondary['graph']['graphData'] . ");");
     $this->registerJs("HomeController.srSecondaryDashboard(" . $srSecondary['graph']['xLabels'] . ", " . $srSecondary['graph']['graphData'] . ");");
+}
+else {
+    $hasShortFee = false;
+    $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+    if(!empty($userConnectionModel['study_center_id'])){
+        $hasShortFee = OtherFee::findByReferenceId($userConnectionModel['study_center_id'], [
+                    'payStatus' => OtherFee::STATUS_UNPAID,
+                    'module' => OtherFee::MODULE_SHORT_FEE,
+                    'existOnly' => true
+        ]);
+    }
 }
 ?>
 <div class="page-main-content">
@@ -13,22 +27,28 @@ if (!Yii::$app->user->hasStudyCenterRole()) {
             <div class="col-md-12 col-xs-12">
                 <div class="counters__wrapper">
                     <div class="row">
+                        <?= $this->render('/layouts/partials/flash-message.php') ?>
                         <div class="col-xs-12">
                             <?php if (Yii::$app->user->hasStudyCenterRole()): ?>
-                            <p class="text-center">
-                                Practical Award Entry
-                                <a onclick="return confirm('Dear User, you will be redirected to the Exam Portal for further processing of Practical Awards. Kindly re-login on the exam portal.?');" class="text__cyan" href="https://examsadmin.nios.ac.in/auth/login" target="_blank">Click Here</a> 
-                            </p>
-                            <?php if(Yii::$app->user->isForeignStudyCenter()): ?>
                                 <p class="text-center">
-                                    Register Student For Stream 1
-                                    <a class="text__cyan" href="<?= Yii::$app->params['domain'].'/auth/impersonate?guid='.Yii::$app->user->identity->guid . '&studentguid=&streamCode='. Stream::STREAM_1CODE ?>" target="_blank">Click Here</a> 
+                                    Practical Award Entry
+                                    <a onclick="return confirm('Dear User, you will be redirected to the Exam Portal for further processing of Practical Awards. Kindly re-login on the exam portal.?');" class="text__cyan" href="https://examsadmin.nios.ac.in/auth/login" target="_blank">Click Here</a> 
                                 </p>
-                                <p class="text-center">
-                                    Register Student For Stream 2
-                                    <a class="text__cyan" href="<?= Yii::$app->params['domain'].'/auth/impersonate?guid='.Yii::$app->user->identity->guid . '&studentguid=&streamCode='. Stream::STREAM_2CODE ?>" target="_blank">Click Here</a> 
-                                </p>
-                            <?php endif;?>
+                                <?php if (Yii::$app->user->isForeignStudyCenter()): ?>
+                                    <p class="text-center">
+                                        Register Student For Stream 1
+                                        <a class="text__cyan" href="<?= Yii::$app->params['domain'] . '/auth/impersonate?guid=' . Yii::$app->user->identity->guid . '&studentguid=&streamCode=' . Stream::STREAM_1CODE ?>" target="_blank">Click Here</a> 
+                                    </p>
+                                    <p class="text-center">
+                                        Register Student For Stream 2
+                                        <a class="text__cyan" href="<?= Yii::$app->params['domain'] . '/auth/impersonate?guid=' . Yii::$app->user->identity->guid . '&studentguid=&streamCode=' . Stream::STREAM_2CODE ?>" target="_blank">Click Here</a> 
+                                    </p>
+                                <?php endif; ?>
+                                <?php if($hasShortFee): ?>
+                                    <p class="text-center">
+                                        <a class="text__cyan" href="<?= Url::toRoute(['modules/study-center/short-fee']) ?>" target="_blank">Pay Short Fee</a>
+                                    </p>
+                                <?php endif;?>    
                             <?php endif; ?>
                         </div>
                         <div class="col-xs-12">

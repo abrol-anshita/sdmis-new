@@ -331,7 +331,7 @@ class OtherFee extends BaseOtherFee
         $studyCenterModel = StudyCenter::findById($params['studyCenterId'], [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-        if (!empty($studyCenterModel)) {
+        if (!empty($studyCenterModel) && $otherFeesModel->module != OtherFee::MODULE_SHORT_FEE) {
             $studyCenterModel->renewal_required = 0;
             $studyCenterModel->save(TRUE, ['renewal_required']);
         }

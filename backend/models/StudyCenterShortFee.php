@@ -5,6 +5,7 @@ namespace backend\models;
 use Yii;
 use yii\base\Model;
 use common\models\OtherFee;
+use common\models\OtherFeeDetail;
 
 /**
  * Description of StudyCenterShortFee
@@ -49,7 +50,7 @@ class StudyCenterShortFee extends Model
             $otherFeeModel->reference_id = $this->study_center_id;
             $otherFeeModel->reference_type = OtherFee::SHORT_FEES;
             $otherFeeModel->module = OtherFee::MODULE_SHORT_FEE;
-            $otherFeeModel->total_fee = $this->amount;
+            $otherFeeModel->total_fee = $this->amount + OtherFeeDetail::ONLINE_FEES;
             $otherFeeModel->modified_by = !$otherFeeModel->isNewRecord ? Yii::$app->user->id : NULL;
             $otherFeeModel->save();
             $transaction->commit();
