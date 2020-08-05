@@ -213,5 +213,34 @@ class SearchController extends AppController
         $payuObj->refundPayment('8811939913', '2c4c3e31d1efd18e43011', '1.00');
         pr($payuObj->response);
     }
+    
+    public function actionProcessOdeRecheck()
+    {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
+        
+        $records = \common\models\StudentFee::find()->select(['student.enrollment_no','student_fee.*'])
+                ->innerJoin('student', 'student.id = student_fee.student_id')
+                ->where(['account_head' => 14, 'status' => 1])
+                ->andWhere(['like', 'other_details', '"examYear":null'])
+                ->all();
+
+        foreach ($records as $key => $record) {
+            $result = \common\models\StudentRecheckSubject::getResult($record->enrollment_no, false, true);
+            $result = $result['data'];
+            if(empty($result) || empty($result['account_sub_head']) || empty($result['year'])){
+                continue;
+            }
+            
+            if($record->account_sub_head == $result['account_sub_head']){
+                $recheckData = \yii\helpers\Json::decode($record->other_details);
+                if(empty($recheckData['examYear'])){
+                    $recheckData['examYear'] = $result['year'];
+                    $record->other_details = \yii\helpers\Json::encode($recheckData);
+                    $record->save(true, ['other_details']);
+                }
+            }            
+        };
+    }
 
 }

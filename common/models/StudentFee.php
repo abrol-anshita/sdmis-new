@@ -30,7 +30,9 @@ class StudentFee extends BaseStudentFee
     const PAYMENT_MODE_IHDFC = 'IHDFC';
     const PAYMENT_MODE_SYNDICATE = 'SYNDICATE';
     const PAYMENT_MODE_CSC_WALLET = 'CSC';
-
+    
+    public $enrollment_no;
+    
     /**
      * @inheritdoc
      */
