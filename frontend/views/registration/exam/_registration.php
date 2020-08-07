@@ -178,6 +178,30 @@ $form = ActiveForm::begin([
                                             </table>
                                             <p style="font-size: 12px; color: #bababa;">*Rs. 50/- will be charged as online processing fee</p>
                                         <?php endif; ?>
+                                            
+                                        <?php if ($type == Student::TMA_REGISRTATION): ?>
+                                            <div class="page__head m-0 mb-4"> 
+                                                <div class="page__head-detail">
+                                                    <span>
+                                                        <strong>As per the directions from Director SSS and Director Evaluation, this is to inform that: </strong>
+                                                    </span> 
+                                                </div> 
+                                            </div> 
+                                            <div class="data--table mb-5">
+                                                <table class="table table-bordered table-responsive"> 
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><strong>1.</strong></td> 
+                                                            <td> The TMAs submitted (with Late Fee) after declaration of notification dated 10th July 2020 shall not be considered for result calculation for the public examination March/April 2020.</td>  
+                                                        </tr> 
+                                                        <tr>
+                                                            <td><strong>2.</strong></td>
+                                                            <td>The TMA submitted after issue of the notification dated 10th July 2020 shall only be reflected as TMA marks as per NIOS norms.</td>
+                                                        </tr>   
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <?php endif; ?>
                                     </div> 
                                 </div>
                             </div>

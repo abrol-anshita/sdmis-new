@@ -263,6 +263,16 @@ $form = ActiveForm::begin([
                 ])->label('Email Id');
         ?>
     </div>
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+                $form->field($model, 'renewal_required', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select']
+                )->label('Is Renewal Required');
+        ?>
+    </div>
  
     <!--<div class="col-md-6 col-sm-6 col-xs-12">
         <?=

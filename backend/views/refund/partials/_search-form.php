@@ -20,6 +20,30 @@ if(!empty($initiate)){
     <ul>
         <li>
             <?=
+            $form->field($model, 'reference_no')->textInput([
+                'class' => 'c9n-ippt',
+                'placeholder' => 'Reference No'
+            ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'enrollment_no')->textInput([
+                'class' => 'c9n-ippt',
+                'placeholder' => 'Enrollment No'
+            ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'email')->textInput([
+                'class' => 'c9n-ippt',
+                'placeholder' => 'Email'
+            ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
                     $form->field($model, 'regional_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])

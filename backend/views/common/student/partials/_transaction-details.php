@@ -14,13 +14,13 @@ $studentTransaction = Transaction::getAllSuccessfulTransaction($model->id);
                         <tr>
                             <th>#</th>
                             <th>Transaction ID</th>
-                            <th>PayU ID</th>
+                            <th>Gateway ID</th>
                             <th>Module</th>
                             <th>Bank</th>
                             <th>Amount</th>
                             <th>Mode</th>
                             <th>Status</th>
-                            <th>Consumed</th>
+                            <th>Is Consumed</th>
                             <th>Transaction Date</th>
                         </tr>
                     </thead>
@@ -31,12 +31,12 @@ $studentTransaction = Transaction::getAllSuccessfulTransaction($model->id);
                                 <td><?= ++$key; ?></td>
                                 <td><?= $value['transaction_id']; ?></td>
                                 <td><?= $value['gateway_id']; ?></td>
-                                <td><td><?= ($value['module'] == \common\models\StudentFee::MODULE_RECHECK_FEE) ? 'RECHECK/RE-EVALUATION' : $value['module']; ?> <?= !empty($value['eservice_id']) ? ' ('.common\models\Eservice::getName($value['eservice_id']).')' : ''?></td>
+                                <td><?= ($value['module'] == \common\models\StudentFee::MODULE_RECHECK_FEE) ? 'RECHECK/RE-EVALUATION' : $value['module']; ?> <?= !empty($value['eservice_id']) ? ' ('.common\models\Eservice::getName($value['eservice_id']).')' : ''?></td>
                                 <td><?= $value['type'] ?></td>
                                 <td><?= common\models\Student::currencySign($model->admission_type).$value['amount'] ?></td>
                                 <td><?= $value['payment_mode'] ?></td>
                                 <td><?= $value['status'] ?></td>
-                                <td><?= Html::dropDownList('is_consumed', $value['is_consumed'], [Transaction::IS_CONSUMED_YES => 'YES', Transaction::IS_CONSUMED_NO => 'NO'], ['class' => 'isConsumed', 'data-transaction_id' => $value['id']]);  ?></td>
+                                <td><?= !empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : '';  ?></td>
                                 <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
                             </tr>
                         <?php endforeach; ?>

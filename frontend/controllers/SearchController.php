@@ -14,6 +14,7 @@ use common\models\StudentDocument;
  */
 class SearchController extends AppController
 {
+
     public function beforeAction($action)
     {
         return parent::beforeAction($action);
@@ -22,26 +23,26 @@ class SearchController extends AppController
     public function actionIndex()
     {
         return $this->redirect(['hall-ticket']);
-        
+
         $model = new \frontend\models\HallTicketForm;
-        if(!\Yii::$app->student->isGuest){
+        if (!\Yii::$app->student->isGuest) {
             $model->roll_number = \Yii::$app->student->identity->enrollment_no;
             $model->type = \frontend\models\HallTicketForm::TYPE_PRACTICAL;
         }
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate()) {
                 $studentHallTicket = $model->search();
-                if(empty($studentHallTicket)){
-                    $this->setErrorMessage("Dear learner, your hall ticket will be downloaded only if you have paid exam fee for ".\Yii::$app->params['public.exam.label']." public examination. In case your hall ticket is not generated due to missing photo, kindly contact your Regional Centre immediately.");
+                if (empty($studentHallTicket)) {
+                    $this->setErrorMessage("Dear learner, your hall ticket will be downloaded only if you have paid exam fee for " . \Yii::$app->params['public.exam.label'] . " public examination. In case your hall ticket is not generated due to missing photo, kindly contact your Regional Centre immediately.");
                     return $this->refresh();
                 }
                 $studentPhoto = \frontend\models\HallTicketForm::findStudentPhoto($model->roll_number);
-                if(!$studentPhoto) {
-                    if($studentHallTicket['course'] == 'Secondary') {
-                       $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sec_photo'].'/'. strtolower($model->roll_number).'.jpg'; 
+                if (!$studentPhoto) {
+                    if ($studentHallTicket['course'] == 'Secondary') {
+                        $studentPhoto = Yii::$app->params['existing_learner.s3.uri'] . Yii::$app->params['existing_learner.s3.sec_photo'] . '/' . strtolower($model->roll_number) . '.jpg';
                     }
                     else {
-                       $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/'.strtolower($model->roll_number).'.jpg'; 
+                        $studentPhoto = Yii::$app->params['existing_learner.s3.uri'] . Yii::$app->params['existing_learner.s3.sr_sec_photo'] . '/' . strtolower($model->roll_number) . '.jpg';
                     }
                 }
                 if (!\components\Helper::isUrlExist($studentPhoto)) {
@@ -63,7 +64,7 @@ class SearchController extends AppController
                                     'studentPhoto' => $studentPhoto
                         ]);
                     }
-                } 
+                }
                 else {
                     $this->setErrorMessage("Sorry, This enrollment number record doesn't exist.");
                 }
@@ -73,17 +74,17 @@ class SearchController extends AppController
                     'model' => $model
         ]);
     }
-    
+
     public function actionQrcode($params)
     {
-        if(empty($params)){
+        if (empty($params)) {
             return;
         }
         $text = "";
         $decrypt = Security::decrypt(Yii::$app->params['hashKey'], $params);
         $params = $decrypt->getData();
         $getParams = unserialize($params);
-        
+
         foreach ($getParams as $key => $value) {
             $text .= "{$key}={$value}|";
         }
@@ -94,31 +95,31 @@ class SearchController extends AppController
         Yii::$app->response->headers->add('Content-Type', $qrcode->getContentType());
 
         return $qrcode
-            ->setText($text)
-            ->setSize(130)
-            ->setMargin(5)
-            ->writeString();
+                        ->setText($text)
+                        ->setSize(130)
+                        ->setMargin(5)
+                        ->writeString();
     }
-    
+
     public function actionHallTicket()
     {
         $model = new \frontend\models\HallTicketForm;
-        if(!\Yii::$app->student->isGuest){
+        if (!\Yii::$app->student->isGuest) {
             $model->roll_number = \Yii::$app->student->identity->enrollment_no;
             $model->type = \frontend\models\HallTicketForm::TYPE_PRACTICAL;
         }
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate()) {
                 $studentHallTicket = $model->search();
-                if(empty($studentHallTicket)){
-                    $this->setErrorMessage("Dear learner, your hall ticket will be downloaded only if you have paid exam fee for ".\Yii::$app->params['public.exam.label']." public examination. In case your hall ticket is not generated due to missing photo, kindly contact your Regional Centre immediately.");
+                if (empty($studentHallTicket)) {
+                    $this->setErrorMessage("Dear learner, your hall ticket will be downloaded only if you have paid exam fee for " . \Yii::$app->params['public.exam.label'] . " public examination. In case your hall ticket is not generated due to missing photo, kindly contact your Regional Centre immediately.");
                     return $this->refresh();
                 }
                 $studentPhoto = '';
                 $studentModel = Student::findByEnrollment($model->roll_number);
-                if(!empty($studentModel)){
+                if (!empty($studentModel)) {
                     $studentPhoto = StudentDocument::getStudentPhotoForAttendance($studentModel['id'], [
-                        'type' => StudentDocument::PHOTO
+                                'type' => StudentDocument::PHOTO
                     ]);
                 }
                 if (!\components\Helper::isUrlExist($studentPhoto)) {
@@ -140,7 +141,7 @@ class SearchController extends AppController
                                     'studentPhoto' => $studentPhoto
                         ]);
                     }
-                } 
+                }
                 else {
                     $this->setErrorMessage("Sorry, This enrollment number record doesn't exist.");
                 }
@@ -150,7 +151,7 @@ class SearchController extends AppController
                     'model' => $model
         ]);
     }
-    
+
     public function actionTestCscWallet()
     {
         $dataParams = [
@@ -161,21 +162,21 @@ class SearchController extends AppController
         $result = $cscObj->get_status('de4b3b0992c3776604e7');
         pr($result);
     }
-    
+
     public function actionTestIcici()
     {
         $cscObj = new \components\Icici(['paymentMethod' => \common\models\StudentFee::PAYMENT_MODE_ICICI]);
         $result = $cscObj->retrieveTransactionDetail('51d4b969351cabf53720');
         pr($result);
     }
-    
+
     public function actionWalletRefund()
     {
         $dataParams = [
             'paymentMethod' => \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET,
         ];
         $cscObj = new \components\cscwallet\CscWallet($dataParams);
-        
+
         $params = [
             'csc_txn' => '9331180924487882',
             'merchant_txn' => '96a532b5c63ff0381b8e',
@@ -184,14 +185,14 @@ class SearchController extends AppController
         $result = $cscObj->refund_log($params);
         pr($result);
     }
-    
+
     public function actionReconLog()
     {
         $dataParams = [
             'paymentMethod' => \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET,
         ];
         $cscObj = new \components\cscwallet\CscWallet($dataParams);
-        
+
         $params = [
             'merchant_id' => '99203',
             'product_id' => '9920326969',
@@ -207,4 +208,10 @@ class SearchController extends AppController
         pr($result);
     }
 
+    public function actionCheckRefund()
+    {
+        $payuObj = new \components\PayuMoney(['paymentMethod' => 'UBI']);
+        $payuObj->refundPayment('8811939913', '2c4c3e31d1efd18e43011', '1.00');
+        pr($payuObj->response);
+    }
 }

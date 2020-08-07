@@ -75,27 +75,8 @@ class PayuMoney extends \yii\base\Component
 
         $postQueryString = http_build_query($postParams);
         $url = $this->verifyPaymentUrl;
-
-        try {
-
-            $curl = curl_init();
-            curl_setopt($curl, CURLOPT_URL, $url);
-            curl_setopt($curl, CURLOPT_POST, 1);
-            curl_setopt($curl, CURLOPT_POSTFIELDS, $postQueryString);
-            curl_setopt($curl, CURLOPT_CONNECTTIMEOUT, 30);
-            curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
-            curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
-            curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
-            $this->response = \yii\helpers\Json::decode(curl_exec($curl), TRUE);
-            if (curl_errno($curl)) {
-                throw new exceptions\AppException(curl_error($curl));
-            }
-
-            curl_close($curl);
-        }
-        catch (\Exception $ex) {
-            throw new exceptions\AppException('Payu Verify Payment Error - ' . $ex->getMessage());
-        }
+        
+        return $this->apiRequest($url, $postQueryString, 'Verify Payment');
     }
     
     public function refundPayment($payuId, $merchantTxn, $amount)
@@ -115,7 +96,51 @@ class PayuMoney extends \yii\base\Component
         
         $postQueryString = http_build_query($postParams);
         $url = $this->verifyPaymentUrl;
+        
+        return $this->apiRequest($url, $postQueryString, 'Refund');
+    }
+    
+    public function checkRefundStatusByPayuId($payuId)
+    {
+        $command = "check_action_status";
+        $hashStr = $this->merchantKey . '|' . $command . '|' . $payuId . '|' . $this->merchantSalt;
 
+        $hash = strtolower(hash('sha512', $hashStr));
+        $postParams = [
+            'key' => $this->merchantKey,
+            'hash' => $hash,
+            'var1' => $payuId,
+            'var2' => 'payuid',
+            'command' => $command
+        ];
+        
+        $postQueryString = http_build_query($postParams);
+        $url = $this->verifyPaymentUrl;
+
+        return $this->apiRequest($url, $postQueryString, 'Refund Check');
+    }
+    
+    public function checkRefundStatusByRequestId($requestId)
+    {
+        $command = "check_action_status";
+        $hashStr = $this->merchantKey . '|' . $command . '|' . $requestId . '|' . $this->merchantSalt;
+
+        $hash = strtolower(hash('sha512', $hashStr));
+        $postParams = [
+            'key' => $this->merchantKey,
+            'hash' => $hash,
+            'var1' => $requestId,
+            'command' => $command
+        ];
+        
+        $postQueryString = http_build_query($postParams);
+        $url = $this->verifyPaymentUrl;
+
+        return $this->apiRequest($url, $postQueryString, 'Refund Check');
+    }
+    
+    private function apiRequest($url, $postQueryString, $type)
+    {
         try {
 
             $curl = curl_init();
@@ -134,7 +159,7 @@ class PayuMoney extends \yii\base\Component
             curl_close($curl);
         }
         catch (\Exception $ex) {
-            throw new exceptions\AppException('Payu Refund Payment Error - ' . $ex->getMessage());
+            throw new exceptions\AppException("Payu {$type} Payment Error - " . $ex->getMessage());
         }
     }
 

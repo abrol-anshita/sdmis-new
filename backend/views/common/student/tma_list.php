@@ -10,7 +10,6 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $params['selectCols'] = array('id', 'guid');
 $tmaStatusList = common\models\StudentSubject::getTmaStatusList();
 $actionUrl = '';
-
 Yii::$app->session->set('summaryUrl', Url::current([], TRUE));
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 $actionDropdown = '';
@@ -34,7 +33,9 @@ $actionDropdown = "<div class='cog-select'>"
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
                                 <div class="section-head">
-                                    <div class="section-head--title">Note: TMA Marks will be added on Entry itself. </div>
+                                    <div class="section-head--title">
+                                       <?php echo $entryOpen ? " Note: TMA Marks will be added on Entry itself.": "Note: TMA Marks entry have been stopped"; ?>
+                                    </div>
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                                     </div>
@@ -111,7 +112,7 @@ $actionDropdown = "<div class='cog-select'>"
                                         'attribute' => 'marks',
                                         'format' => 'raw',
                                         'visible' => Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasRcExaminationRole(),
-                                        'value' => function ($data) {
+                                        'value' => function ($data)use($entryOpen) {
                                             $disabled = '';
                                             if(Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRcExaminationRole()){
                                                 $marks = $data->tma_revised_marks;
@@ -128,6 +129,9 @@ $actionDropdown = "<div class='cog-select'>"
                                                     $disabled = "readOnly = 'true'";
                                                 }
                                                 $marks = $data->tma_marks;
+                                            }
+                                            if(!$entryOpen){
+                                                $disabled = "readOnly = 'true'";
                                             }
                                             return '<div class="form-group  field-registrationform-name required"> 
                                                         <input type="text"  maxlength = 2 style ="width:100px" class="tmaMarks form-control is__form__field text-uppercase"  

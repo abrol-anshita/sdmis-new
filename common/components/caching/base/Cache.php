@@ -93,10 +93,10 @@ class Cache extends \yii\base\Component
     public function removeModelCache()
     {
         if ($this->enableCaching) {
-            $cacheList = $this->getKeys($this->class . "__*");
+            $cacheList = $this->cache->redis->executeCommand("KEYS ". "*". $this->class . "__*");
             if (!empty($cacheList)) {
                 foreach ($cacheList as $key) {
-                    $this->cache->executeCommand("DEL $key");
+                    $this->cache->redis->executeCommand("DEL $key");
                 }
             }
         }

@@ -214,11 +214,29 @@ class Block extends BaseBlock
         }
         return false;
     }
+    
+    public static function getLastActiveBlockDate($streamCode)
+    {
+        $blockData = BlockDate::findByStreamCode($streamCode, [
+            'orderBy' => 'academic_year_code',
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ]);
+        if(empty($blockData)){
+            return false;
+        }
+        return  array_pop($blockData);
+    }
 
     public static function getActiveBlock($streamCode)
     {
         $blockDate = self::getActiveBlockDate($streamCode);
         return !empty($blockDate) ? $blockDate['block_code'] : false;
+    }
+    
+    public static function getLastActiveBlock($streamCode)
+    {
+        $blockDate = self::getLastActiveBlockDate($streamCode);
+        return !empty($blockDate) ? ['blockCode' => $blockDate['block_code'], 'academicYearCode' => $blockDate['academic_year_code']] : false;
     }
     
     public static function getNameByCode($code)

@@ -44,7 +44,23 @@ class LoginBehavior extends \yii\base\Behavior
     public function beforeValidate()
     {
         if(isset($this->owner->hasStudentLogin)  && $this->owner->hasStudentLogin) {
-            $this->user = Student::findByUsername($this->owner->username,['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+            if(!empty($this->owner->username)){
+                $this->user = Student::findByUsername($this->owner->username,['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+            }else{
+                $params = [
+                    'isActive' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+                    'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+                    'dateOfBirth' => date('Y-m-d', strtotime($this->owner->date_of_birth)),
+                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                ];
+                if(!empty($this->owner->reference_no)){
+                    $params['referenceNo'] = $this->owner->reference_no;
+                }
+                if(!empty($this->owner->enrollment_no)){
+                    $params['enrollmentNumber'] = $this->owner->enrollment_no;
+                }
+                $this->user = Student::findByKeys($params);
+            }
             $this->hasStudent = true;
         }
         else {

@@ -609,6 +609,14 @@ class HomeController extends AppController
         if (empty($result['data'])) {
             throw new \components\exceptions\AppException("No exam result found with enrollment no {$studentModel->enrollment_no}!!");
         }
+        
+        if(empty($result['data']['year'])){
+            throw new \components\exceptions\AppException("Year not found in result data !!");
+        }
+        
+        if(empty($result['data']['account_sub_head'])){
+            throw new \components\exceptions\AppException("Sub Head not found in result data !!");
+        }
 
         $studentFeeModel = StudentFee::findByStudentId($studentId, [
             'academicYearCode' => AcademicYear::getActiveAcademicYearCode($streamCode),
@@ -907,7 +915,7 @@ class HomeController extends AppController
     }
 
     public function actionViewTmaFee($guid, $feeId)
-    {
+    {        
         $activeTmaFee = \common\models\BlockDate::getActiveTmaFee(\common\models\Stream::STREAM_1CODE);
         if (!$activeTmaFee) {
             throw new \components\exceptions\AppException('TMA Fee has been closed !!');
@@ -951,7 +959,7 @@ class HomeController extends AppController
     }
 
     public function actionPayTmaFee($guid)
-    {
+    {        
         $activeTmaFee = \common\models\BlockDate::getActiveTmaFee(\common\models\Stream::STREAM_1CODE);
         if (!$activeTmaFee) {
             throw new \components\exceptions\AppException('TMA Fee has been closed !!');
@@ -990,6 +998,7 @@ class HomeController extends AppController
                     ],
                     'joinWithSubject' => 'innerJoin',
                     'isTma' => StudentSubject::IS_TMA_NO,
+                    'notToc' => true,
                     'resultCount' => ModelCache::RETURN_ALL
         ]);
 
@@ -997,6 +1006,10 @@ class HomeController extends AppController
             $postData = Yii::$app->request->post();
             if (empty($postData['TmaFeeForm'])) {
                 throw new \components\exceptions\AppException('Please select atleast one subject.');
+            }
+            
+            if (empty($postData['TmaFeeForm']['declaration'])) {
+                throw new \components\exceptions\AppException('Please select declaration check box');
             }
 
             $selectedSubjects = $postData['TmaFeeForm']['subject'];

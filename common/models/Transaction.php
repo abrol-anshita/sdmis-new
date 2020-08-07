@@ -35,6 +35,7 @@ class Transaction extends BaseTransaction
     const PAYMENT_TYPE_IDBI = 'IDBI';
     const PAYMENT_TYPE_HDFC = 'HDFC';
     const PAYMENT_TYPE_IHDFC = 'IHDFC';
+    const PAYMENT_MODE_SYNDICATE = 'SYNDICATE';
     const PAYMENT_TYPE_ICICI = 'ICICI';
     const PAYMENT_TYPE_CSC = 'CSC';
     
@@ -586,7 +587,7 @@ class Transaction extends BaseTransaction
         $payuObj = new \components\PayuMoney(['paymentMethod' => $paymentApi]);
         $pendingTransactionIds = \yii\helpers\ArrayHelper::getColumn($transactionModel, 'transaction_id');
         $payuObj->verifyPayment($pendingTransactionIds);
-        
+
         // empty payu response
         if (empty($payuObj->response)) {
             Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id =:id', [':id' => $transactionIds]);
@@ -635,7 +636,8 @@ class Transaction extends BaseTransaction
             else {
                 Transaction::updateAll([
                     'status' => self::TYPE_STATUS_FAILED,
-                    'is_processed' => self::IS_PROCESSED
+                    'is_processed' => self::IS_PROCESSED,
+                    'gateway_id' => !empty($response['mihpayid']) ? $response['mihpayid'] : NULL,
                 ], 'transaction_id =:transactionId', [':transactionId' => $txnId]);
             }
         }
@@ -713,7 +715,8 @@ class Transaction extends BaseTransaction
             else {
                 Transaction::updateAll([
                     'status' => self::TYPE_STATUS_FAILED,
-                    'is_processed' => self::IS_PROCESSED
+                    'is_processed' => self::IS_PROCESSED,
+                    'gateway_id' => !empty($response['ezpaytranid']) ? $response['ezpaytranid'] : NULL,
                 ], 'transaction_id =:transactionId', [':transactionId' => $pendingTransactionId]);
             }
         }

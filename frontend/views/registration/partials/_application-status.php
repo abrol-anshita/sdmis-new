@@ -3,6 +3,7 @@
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
+use common\models\Transaction;
 
 $this->title = 'Admission Status';
 $eserviceList = \common\models\Eservice::getList();
@@ -352,7 +353,7 @@ $eserviceList = \common\models\Eservice::getList();
                                                     <td><?= $value['amount'] ?></td>
                                                     <td><?= $value['payment_mode'] ?></td>
                                                     <td><?= $value['status'] ?></td>
-                                                    <td><?= $value['is_consumed'] == 1 ? 'Yes' : 'No' ?></td>
+                                                    <td><?= !empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?></td>
                                                     <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
                                                 </tr>
                                             <?php endforeach; ?>

@@ -179,11 +179,21 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
             $streamCode = \common\models\Stream::STREAM_4CODE;
         }
         
+        $academicYearCode = \common\models\AcademicYear::getActiveAcademicYearCode($streamCode);
+        $blockCode = \common\models\Block::getActiveBlock($streamCode);
+        if(empty($blockCode)){
+            $lastActiveBlock = \common\models\Block::getLastActiveBlock($streamCode);
+            if(!empty($lastActiveBlock)){
+                $academicYearCode = $lastActiveBlock['academicYearCode'];
+                $blockCode = $lastActiveBlock['blockCode'];
+            }
+        }
+        
         foreach ($submittedSubjects as $subjectCode => $type) {
             $model = new StudentRecheckSubject;
             $model->student_id = $studentId;
-            $model->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode($streamCode);
-            $model->block_code = \common\models\Block::getActiveBlock($streamCode);
+            $model->academic_year_code = $academicYearCode;
+            $model->block_code = $blockCode;
             $model->subject_code = $subjectCode;
             $model->exam_type = self::TYPE_ONDEMAND_EXAM;
             $model->type = $type;
@@ -192,7 +202,7 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
                                     'examYear' => $params['examYear'],
                                     'accountSubHead' => $params['accountSubHead']
                                 ]);
-            $model->student_fees_id = !empty($params['feeId']) ? $params['feeId'] : NULL;            
+            $model->student_fees_id = !empty($params['feeId']) ? $params['feeId'] : NULL;
             $model->save();
         }
         return true;

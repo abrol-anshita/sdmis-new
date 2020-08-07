@@ -601,6 +601,9 @@ class StudentReports extends yii\base\Model
     public function getNewReport($params)
     {
         $this->load($params);
+        if(empty($this->selection_type)){
+            $this->selection_type = StudentReports::WHOLE;
+        }
         $secondary = Course::SECONDARY;
         $sen_secondary = Course::SENIOR_SECONDARY;
         $query = Student::find();
@@ -737,6 +740,7 @@ class StudentReports extends yii\base\Model
 //         echo $query->createCommand()->getRawSql(); die;
         
         $records = $query->asArray()->all();
+        $arr = '';
         if(!empty($records)){
             if($this->selection_wise == StudentReports::COURSE){
                 $arr = $this->getCourseWiseRecords($records);

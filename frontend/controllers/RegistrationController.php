@@ -1854,7 +1854,7 @@ class RegistrationController extends AppController
     }
 
     public function actionTma()
-    {
+    {        
         $model = new \frontend\models\RegistrationForm;
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         Yii::$app->session->remove('enrollmentNo');

@@ -13,6 +13,7 @@ class OtherFee extends BaseOtherFee
 {
     const MODULE_RENEWAL = 'RENEWAL_FEES';
     const MODULE_REGISTRATION = 'REGISTRATION';
+    const MODULE_SHORT_FEE = 'SHORT_FEE';
 
     const STATUS_PAID = 1;
     const STATUS_UNPAID = 0;
@@ -24,6 +25,8 @@ class OtherFee extends BaseOtherFee
 
     const STUDY_CENTER_RENEWAL_FEES = 1;
     const ACCREDITATION_REGISTRATION_FEES = 2;
+    const SHORT_FEES = 3;
+    
     /**
      * @inheritdoc
      */
@@ -328,7 +331,7 @@ class OtherFee extends BaseOtherFee
         $studyCenterModel = StudyCenter::findById($params['studyCenterId'], [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-        if (!empty($studyCenterModel)) {
+        if (!empty($studyCenterModel) && $otherFeesModel->module != OtherFee::MODULE_SHORT_FEE) {
             $studyCenterModel->renewal_required = 0;
             $studyCenterModel->save(TRUE, ['renewal_required']);
         }

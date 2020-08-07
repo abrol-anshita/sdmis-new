@@ -7,6 +7,7 @@ use Yii;
 /**
  * This is the model class for table "existing_student".
  *
+ * @property int $id
  * @property string $REGION
  * @property string $AADHAAR
  * @property string $AI_NO1
@@ -112,10 +113,13 @@ use Yii;
  * @property string $ExamValidUpto
  * @property string $ODESValidUpto
  * @property string $PREX
+ * @property int $is_tma_student
  *
  * @property ListType $socialClass
  * @property ListType $disability
  * @property ListType $disadvantagedGroup
+ * @property ExistingStudentSubject[] $existingStudentSubjects
+ * @property Subject[] $subjectCodes
  */
 class ExistingStudent extends \yii\db\ActiveRecord
 {
@@ -133,7 +137,7 @@ class ExistingStudent extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['DTCODE', 'STCODE', 'social_class_id', 'disability_id', 'disadvantaged_group_id', 'is_exserviceman'], 'integer'],
+            [['DTCODE', 'STCODE', 'social_class_id', 'disability_id', 'disadvantaged_group_id', 'is_exserviceman', 'is_tma_student'], 'integer'],
             [['PIN', 'SEX', 'ORPHAN', 'BACK_CLASS', 'COURSE', 'MEDIUM', 'M_TONGUE', 'NATIONAL', 'RELIGION', 'EDU_QUA', 'EDU_QUA_F', 'EDU_QUA_M', 'CTY_VILL', 'GEO_GRA', 'EMP', 'EXTRA_CU', 'INCOME', 'YR_PASS_X', 'ADM_FEE', 'LATE_FEE', 'TOC_FEE', 'TOT_FEE'], 'number'],
             [['BDATE', 'DRAFT_DATE', 'CONF_DATE'], 'safe'],
             [['REGION', 'BOARD_TOC'], 'string', 'max' => 5],
@@ -152,6 +156,7 @@ class ExistingStudent extends \yii\db\ActiveRecord
             [['BOARD', 'DRAFT_NO'], 'string', 'max' => 20],
             [['BNK_NAME'], 'string', 'max' => 60],
             [['RE_ADM', 'OLRES1', 'OLRES2', 'OLRES3', 'OLRES4'], 'string', 'max' => 1],
+            [['ENROL_N'], 'unique'],
             [['social_class_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['social_class_id' => 'id']],
             [['disability_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['disability_id' => 'id']],
             [['disadvantaged_group_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['disadvantaged_group_id' => 'id']],
@@ -164,14 +169,15 @@ class ExistingStudent extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
+            'id' => Yii::t('app', 'ID'),
             'REGION' => Yii::t('app', 'Region'),
             'AADHAAR' => Yii::t('app', 'Aadhaar'),
-            'AI_NO1' => Yii::t('app', 'Ai  No1'),
-            'AI_NO2' => Yii::t('app', 'Ai  No2'),
-            'AI_NO3' => Yii::t('app', 'Ai  No3'),
-            'AINO_N' => Yii::t('app', 'Aino  N'),
+            'AI_NO1' => Yii::t('app', 'Ai No1'),
+            'AI_NO2' => Yii::t('app', 'Ai No2'),
+            'AI_NO3' => Yii::t('app', 'Ai No3'),
+            'AINO_N' => Yii::t('app', 'Aino N'),
             'ENROL' => Yii::t('app', 'Enrol'),
-            'ENROL_N' => Yii::t('app', 'Enrol  N'),
+            'ENROL_N' => Yii::t('app', 'Enrol N'),
             'NAME' => Yii::t('app', 'Name'),
             'FNAME' => Yii::t('app', 'Fname'),
             'MNAME' => Yii::t('app', 'Mname'),
@@ -185,7 +191,7 @@ class ExistingStudent extends \yii\db\ActiveRecord
             'DTCODE' => Yii::t('app', 'Dtcode'),
             'STCODE' => Yii::t('app', 'Stcode'),
             'PIN' => Yii::t('app', 'Pin'),
-            'E_MAIL' => Yii::t('app', 'E  Mail'),
+            'E_MAIL' => Yii::t('app', 'E Mail'),
             'BDATE' => Yii::t('app', 'Bdate'),
             'TELE' => Yii::t('app', 'Tele'),
             'MOBILE' => Yii::t('app', 'Mobile'),
@@ -195,54 +201,54 @@ class ExistingStudent extends \yii\db\ActiveRecord
             'disadvantaged_group_id' => Yii::t('app', 'Disadvantaged Group ID'),
             'is_exserviceman' => Yii::t('app', 'Is Exserviceman'),
             'ORPHAN' => Yii::t('app', 'Orphan'),
-            'BACK_CLASS' => Yii::t('app', 'Back  Class'),
+            'BACK_CLASS' => Yii::t('app', 'Back Class'),
             'COURSE' => Yii::t('app', 'Course'),
             'MEDIUM' => Yii::t('app', 'Medium'),
-            'M_TONGUE' => Yii::t('app', 'M  Tongue'),
+            'M_TONGUE' => Yii::t('app', 'M Tongue'),
             'NATIONAL' => Yii::t('app', 'National'),
             'RELIGION' => Yii::t('app', 'Religion'),
-            'EDU_QUA' => Yii::t('app', 'Edu  Qua'),
-            'EDU_QUA_F' => Yii::t('app', 'Edu  Qua  F'),
-            'EDU_QUA_M' => Yii::t('app', 'Edu  Qua  M'),
-            'CTY_VILL' => Yii::t('app', 'Cty  Vill'),
-            'GEO_GRA' => Yii::t('app', 'Geo  Gra'),
+            'EDU_QUA' => Yii::t('app', 'Edu Qua'),
+            'EDU_QUA_F' => Yii::t('app', 'Edu Qua F'),
+            'EDU_QUA_M' => Yii::t('app', 'Edu Qua M'),
+            'CTY_VILL' => Yii::t('app', 'Cty Vill'),
+            'GEO_GRA' => Yii::t('app', 'Geo Gra'),
             'EMP' => Yii::t('app', 'Emp'),
-            'EXTRA_CU' => Yii::t('app', 'Extra  Cu'),
+            'EXTRA_CU' => Yii::t('app', 'Extra Cu'),
             'INCOME' => Yii::t('app', 'Income'),
             'SUBJECT1' => Yii::t('app', 'Subject1'),
-            'EXT_STAT_1' => Yii::t('app', 'Ext  Stat 1'),
+            'EXT_STAT_1' => Yii::t('app', 'Ext Stat 1'),
             'SUBJECT2' => Yii::t('app', 'Subject2'),
-            'EXT_STAT_2' => Yii::t('app', 'Ext  Stat 2'),
+            'EXT_STAT_2' => Yii::t('app', 'Ext Stat 2'),
             'SUBJECT3' => Yii::t('app', 'Subject3'),
-            'EXT_STAT_3' => Yii::t('app', 'Ext  Stat 3'),
+            'EXT_STAT_3' => Yii::t('app', 'Ext Stat 3'),
             'SUBJECT4' => Yii::t('app', 'Subject4'),
-            'EXT_STAT_4' => Yii::t('app', 'Ext  Stat 4'),
+            'EXT_STAT_4' => Yii::t('app', 'Ext Stat 4'),
             'SUBJECT5' => Yii::t('app', 'Subject5'),
-            'EXT_STAT_5' => Yii::t('app', 'Ext  Stat 5'),
+            'EXT_STAT_5' => Yii::t('app', 'Ext Stat 5'),
             'ADDSUB1' => Yii::t('app', 'Addsub1'),
-            'EXT_STAT_6' => Yii::t('app', 'Ext  Stat 6'),
+            'EXT_STAT_6' => Yii::t('app', 'Ext Stat 6'),
             'ADDSUB2' => Yii::t('app', 'Addsub2'),
-            'EXT_STAT_7' => Yii::t('app', 'Ext  Stat 7'),
-            'YR_PASS_X' => Yii::t('app', 'Yr  Pass  X'),
+            'EXT_STAT_7' => Yii::t('app', 'Ext Stat 7'),
+            'YR_PASS_X' => Yii::t('app', 'Yr Pass X'),
             'ROLLNO' => Yii::t('app', 'Rollno'),
-            'BOARD_CODE' => Yii::t('app', 'Board  Code'),
+            'BOARD_CODE' => Yii::t('app', 'Board Code'),
             'BOARD' => Yii::t('app', 'Board'),
-            'ADM_FEE' => Yii::t('app', 'Adm  Fee'),
-            'LATE_FEE' => Yii::t('app', 'Late  Fee'),
-            'TOC_FEE' => Yii::t('app', 'Toc  Fee'),
-            'TOT_FEE' => Yii::t('app', 'Tot  Fee'),
-            'DRAFT_NO' => Yii::t('app', 'Draft  No'),
-            'DRAFT_DATE' => Yii::t('app', 'Draft  Date'),
-            'BNK_NAME' => Yii::t('app', 'Bnk  Name'),
-            'ISSUE_BANK' => Yii::t('app', 'Issue  Bank'),
-            'MODE_PAY' => Yii::t('app', 'Mode  Pay'),
-            'APPL_STAT' => Yii::t('app', 'Appl  Stat'),
-            'CONF_DATE' => Yii::t('app', 'Conf  Date'),
-            'APL_STAT' => Yii::t('app', 'Apl  Stat'),
-            'RE_ADM' => Yii::t('app', 'Re  Adm'),
-            'OLD_ROLL' => Yii::t('app', 'Old  Roll'),
-            'YR_EXAM' => Yii::t('app', 'Yr  Exam'),
-            'BOARD_TOC' => Yii::t('app', 'Board  Toc'),
+            'ADM_FEE' => Yii::t('app', 'Adm Fee'),
+            'LATE_FEE' => Yii::t('app', 'Late Fee'),
+            'TOC_FEE' => Yii::t('app', 'Toc Fee'),
+            'TOT_FEE' => Yii::t('app', 'Tot Fee'),
+            'DRAFT_NO' => Yii::t('app', 'Draft No'),
+            'DRAFT_DATE' => Yii::t('app', 'Draft Date'),
+            'BNK_NAME' => Yii::t('app', 'Bnk Name'),
+            'ISSUE_BANK' => Yii::t('app', 'Issue Bank'),
+            'MODE_PAY' => Yii::t('app', 'Mode Pay'),
+            'APPL_STAT' => Yii::t('app', 'Appl Stat'),
+            'CONF_DATE' => Yii::t('app', 'Conf Date'),
+            'APL_STAT' => Yii::t('app', 'Apl Stat'),
+            'RE_ADM' => Yii::t('app', 'Re Adm'),
+            'OLD_ROLL' => Yii::t('app', 'Old Roll'),
+            'YR_EXAM' => Yii::t('app', 'Yr Exam'),
+            'BOARD_TOC' => Yii::t('app', 'Board Toc'),
             'OLSUB1' => Yii::t('app', 'Olsub1'),
             'OLMR11' => Yii::t('app', 'Olmr11'),
             'OLMR31' => Yii::t('app', 'Olmr31'),
@@ -263,12 +269,13 @@ class ExistingStudent extends \yii\db\ActiveRecord
             'OLMR34' => Yii::t('app', 'Olmr34'),
             'OLTOT4' => Yii::t('app', 'Oltot4'),
             'OLRES4' => Yii::t('app', 'Olres4'),
-            'TOT_RES' => Yii::t('app', 'Tot  Res'),
+            'TOT_RES' => Yii::t('app', 'Tot Res'),
             'STRM' => Yii::t('app', 'Strm'),
             'YEAR' => Yii::t('app', 'Year'),
             'ExamValidUpto' => Yii::t('app', 'Exam Valid Upto'),
-            'ODESValidUpto' => Yii::t('app', 'Odesvalid Upto'),
+            'ODESValidUpto' => Yii::t('app', 'Odes Valid Upto'),
             'PREX' => Yii::t('app', 'Prex'),
+            'is_tma_student' => Yii::t('app', 'Is Tma Student'),
         ];
     }
 
@@ -294,5 +301,21 @@ class ExistingStudent extends \yii\db\ActiveRecord
     public function getDisadvantagedGroup()
     {
         return $this->hasOne(ListType::className(), ['id' => 'disadvantaged_group_id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getExistingStudentSubjects()
+    {
+        return $this->hasMany(ExistingStudentSubject::className(), ['existing_student_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjectCodes()
+    {
+        return $this->hasMany(Subject::className(), ['code' => 'subject_code'])->viaTable('existing_student_subject', ['existing_student_id' => 'id']);
     }
 }

@@ -31,6 +31,7 @@ use Yii;
  * @property StudentFee $studentFees
  * @property Student $student
  * @property TransactionDetail[] $transactionDetails
+ * @property TransactionRefund[] $transactionRefunds
  */
 class Transaction extends \yii\db\ActiveRecord
 {
@@ -119,5 +120,13 @@ class Transaction extends \yii\db\ActiveRecord
     public function getTransactionDetails()
     {
         return $this->hasMany(TransactionDetail::className(), ['transaction_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTransactionRefunds()
+    {
+        return $this->hasMany(TransactionRefund::className(), ['transaction_id' => 'id']);
     }
 }

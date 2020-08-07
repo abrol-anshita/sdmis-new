@@ -43,7 +43,10 @@ cp $currentDir/conf/composer/auth.json ~/.composer/auth.json
 ###########
 cp -f $CONF_DIR/apache/httpd.conf $HTTPD_DIR/conf/httpd.conf
 cp -f $CONF_DIR/apache/index.php /var/www/html/index.php
-cp -f $CONF_DIR/apache/index.html /var/www/html/index.html
+cp -f $CONF_DIR/apache/.htaccess /var/www/html/.htaccess
+cp -f $CONF_DIR/apache/health-check.php /var/www/html/health-check.php
+
+#cp -f $CONF_DIR/apache/index.html /var/www/html/index.html
 
 #Copy conf.d & conf.modules.d files
 rsync -azq $CONF_DIR/apache/conf.d/ /etc/httpd/conf.d/

@@ -402,6 +402,11 @@ class AdminSidebarWidget extends Widget
                    
                 ]
             ];
+            $this->menu['existing-student-tma'] = [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/existing-student/tma-list']),
+                'name' => 'Existing Student TMA'
+            ];
             $this->menu['toc-manager'] = [
                 'icon' => 'fa fa-list',
                 'url' => 'javascript:void()',
@@ -677,6 +682,11 @@ class AdminSidebarWidget extends Widget
                     ],
                 ]
             ],
+            'transaction' => [
+                'icon' => 'fa fa-money',
+                'url' => Url::toRoute(['/transaction/index']),
+                'name' => 'Transaction Status'
+            ],
         ];
     }
     
@@ -704,6 +714,11 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Approved',
                     ]
                 ]
+            ],
+            'transaction' => [
+                'icon' => 'fa fa-money',
+                'url' => Url::toRoute(['/transaction/index']),
+                'name' => 'Transaction Status'
             ],
         ];
     }
@@ -894,6 +909,11 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Late Fee  Students',
                     ],
                 ]
+            ],
+            'existing-student-tma' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/existing-student/tma-list']),
+                'name' => 'Existing Student TMA'
             ],
             'public-exam' => [
                 'icon' => 'fa fa-list',
@@ -1442,6 +1462,11 @@ class AdminSidebarWidget extends Widget
                 'icon' => 'fa fa-list',
                 'url' => Url::toRoute(['/modules/regional/public-exam-center']),
                 'name' => 'Public Exam Attendance'
+            ],
+            'transaction' => [
+                'icon' => 'fa fa-money',
+                'url' => Url::toRoute(['/transaction/index']),
+                'name' => 'Transaction Status'
             ],
             'reset-password' => [
                 'icon' => 'fa fa-key',

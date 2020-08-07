@@ -4,6 +4,7 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use common\models\Student;
+use common\models\Transaction;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
@@ -422,24 +423,6 @@ $form = ActiveForm::begin([
                         </div>
                     <?php } ?>
 
-                    <div class="is__review-section">
-                        <div class="is__review-section--title"><span class="text">Fee Details</span></div>
-                        <ul class="is__review-section__list">
-                            <li class="third">
-                                <span class="is__review-section__list--field">Registration Fees</span>
-                                <span class="is__review-section__list--detail"><?=  !empty($studentFees['registrationFees']) ? Student::currencySign($studentModel->admission_type). $studentFees['registrationFees'] . '.00' : '' ?></span>
-                            </li>
-                            <li class="third">
-                                <span class="is__review-section__list--field">Online Application Fees</span>
-                                <span class="is__review-section__list--detail"><?= !empty($studentFees['applicationFees']) ? Student::currencySign($studentModel->admission_type). $studentFees['applicationFees'] : '' ?></span>
-                            </li>
-                            <li class="third">
-                                <span class="is__review-section__list--field">Total Fees</span>
-                                <span class="is__review-section__list--detail"><?= !empty($studentFees['totalFees']) ? Student::currencySign($studentModel->admission_type). $studentFees['totalFees'] : '' ?></span>
-                            </li> 
-                        </ul>
-
-                    </div>
                     <?php if ($studentModel->existing_learner != 1) { ?>
                     <div class="is__review-section">
                         <div class="is__review-section--title"><span class="text">Documents</span> <a class="icon" href="<?= Url::toRoute(['document-upload']) ?>"><span class="fa fa-pencil"></span></a></div> 
@@ -470,6 +453,24 @@ $form = ActiveForm::begin([
                         </ul>
                     </div>
                     <?php } ?>
+                    <div class="is__review-section">
+                        <div class="is__review-section--title"><span class="text">Fee Details</span></div>
+                        <ul class="is__review-section__list">
+                            <li class="third">
+                                <span class="is__review-section__list--field">Registration Fees</span>
+                                <span class="is__review-section__list--detail"><?=  !empty($studentFees['registrationFees']) ? Student::currencySign($studentModel->admission_type). $studentFees['registrationFees'] . '.00' : '' ?></span>
+                            </li>
+                            <li class="third">
+                                <span class="is__review-section__list--field">Online Application Fees</span>
+                                <span class="is__review-section__list--detail"><?= !empty($studentFees['applicationFees']) ? Student::currencySign($studentModel->admission_type). $studentFees['applicationFees'] : '' ?></span>
+                            </li>
+                            <li class="third">
+                                <span class="is__review-section__list--field">Total Fees</span>
+                                <span class="is__review-section__list--detail"><?= !empty($studentFees['totalFees']) ? Student::currencySign($studentModel->admission_type). $studentFees['totalFees'] : '' ?></span>
+                            </li> 
+                        </ul>
+
+                    </div>
                     <?php if ($studentModel->pay_status == Student::PAY_STATUS_UNPAID && $studentModel->is_special_category != Student::SPECIAL_CATEGORY_JAIL && $studentModel->is_special_category != Student::SPECIAL_CATEGORY_SPQEM) { ?>
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">Payment Gateways</span></div>
@@ -562,7 +563,7 @@ $form = ActiveForm::begin([
                                                     <td><?= Student::currencySign($studentModel->admission_type). $value['amount'] ?></td>
                                                     <td><?= $value['payment_mode'] ?></td>
                                                     <td><?= $value['status'] ?></td>
-                                                    <td><?= $value['is_consumed'] == 1 ? 'Yes' : 'No' ?></td>
+                                                    <td><?= !empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?></td>
                                                     <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
                                                 </tr>
                                             <?php endforeach; ?>

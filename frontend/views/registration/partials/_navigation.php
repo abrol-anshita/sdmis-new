@@ -161,17 +161,17 @@ use common\models\Student;
                                                     Date Sheet
                                                 </a> 
                                             </li> -->
-                                            <li class="">
+<!--                                            <li class="">
                                                 <a href="#feeDetailDateProcess" data-toggle="modal"> 
                                                     Fee Details/Dates/Process
                                                 </a> 
-                                            </li> 
+                                            </li> -->
                                             <?php if (Yii::$app->student->isGuest): ?>
-                                                <li class="">
+<!--                                                <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/exam']); ?>"> 
                                                         Pay Exam Fee <?= \Yii::$app->params['public.exam.label'] ?>
                                                     </a> 
-                                                </li>
+                                                </li>-->
                                                 <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/exam-fee-receipt']); ?>"> 
                                                         Download Receipt
@@ -179,11 +179,11 @@ use common\models\Student;
                                                 </li>
                                             <?php endif; ?>
                                             <?php if (!Yii::$app->student->isGuest && StudentExamSubject::hasPaymentAccess(Yii::$app->student->identity->id)): ?>
-                                                <li class="">
+<!--                                                <li class="">
                                                     <a href="<?php echo Url::toRoute(['/home/pay-exam-fee', 'guid' => Yii::$app->student->identity->guid]) ?>"> 
                                                         Pay Exam Fee <?= \Yii::$app->params['public.exam.label'] ?>
                                                     </a> 
-                                                </li>
+                                                </li>-->
                                                 <li class="">
                                                     <a href="<?php echo Url::toRoute(['/home/payment-history']) ?>"> 
                                                         Download Receipt
@@ -199,7 +199,7 @@ use common\models\Student;
                                         <ul class="sub-sub-menu"> 
                                             <li class="">
                                                 <a href="https://results.nios.ac.in/" target="_blank"> 
-                                                    Check Result (Oct-Nov 2018)
+                                                    Check Result (March-April 2020)
                                                 </a> 
                                             </li>
                                             <?php if (Yii::$app->student->isGuest): ?>
@@ -208,11 +208,11 @@ use common\models\Student;
                                                         Recheck/Re-evaluation (On Demand Only)
                                                     </a> 
                                                 </li>
-                                                <li class="">
+<!--                                                <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/public-exam-recheck-reval']); ?>"> 
                                                         Recheck/Re-evaluation (Public Exam Oct-Nov 2019)
                                                     </a> 
-                                                </li>
+                                                </li>-->
                                                 <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/tma']); ?>"> 
                                                         TMA Late Fee Submission

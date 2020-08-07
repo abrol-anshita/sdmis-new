@@ -1,7 +1,14 @@
 <?php
 
 
-$this->title = "Student Admission Report"
+$this->title = "Student Admission Report";
+$type = \common\models\report\StudentReports::getReportsByDropdown();
+$courseCode = \common\models\report\StudentReports::getCourseWiseDropdown();
+$subjectsList = \common\models\Subject::getSubjectDropdown();
+$subType = common\models\report\StudentReports::getReportWiseDropdown();
+$academicYearList= common\models\AcademicYear::getAcademicYearsForFilter();
+$regionalList = common\models\Regional::getRegionalCenterDropdown();
+$streamList = common\models\Stream::getStreamDropdown();
 ?>
 <!doctype html>
 <html>
@@ -96,6 +103,9 @@ $this->title = "Student Admission Report"
                 .c-button{
                     display: none
                 }
+                .qpstatmenttable {
+                    page-break-after: always; 
+                }
             }
         </style>
         <script>
@@ -125,6 +135,70 @@ $this->title = "Student Admission Report"
                                     <tr>
                                         <td align="center" width="100%"><strong><?= $this->title; ?> <span></span></strong></td>
                                     </tr>
+                                    <tr>
+                                        <td align="center" width="100%"><strong><?php
+                                            if(!empty($paramsVal['selection_type'])){
+                                                echo "Type = ".$type[$paramsVal['selection_type']]."; &emsp;";
+                                            }
+                                            if($paramsVal['selection_type'] == \common\models\report\StudentReports::SUBJECT_WISE ){
+                                                if(!empty($paramsVal['course_code'])){
+                                                    echo "Course Type = ". $courseCode[$paramsVal['course_code']]. "; &emsp;";
+                                                }
+                                                if(!empty($paramsVal['subject_code'])){
+                                                    echo "Subjects = ";
+                                                    $i = 1;
+                                                    foreach ($paramsVal['subject_code'] as $value) {
+                                                        if($i != 1){
+                                                            echo ", ";
+                                                        }
+                                                        echo $subjectsList[$value];
+                                                        $i++;
+                                                    }
+                                                    echo "; &emsp;";
+                                                }
+                                            }else{
+                                                 if(!empty($paramsVal['selection_wise'])){
+                                                    echo "Sub Type = ". $subType[$paramsVal['selection_wise']]. "; &emsp;";
+                                                }
+                                            }
+                                            if(!empty($paramsVal['academic_year_code'])){
+                                                    echo "Academic Years = ";
+                                                    $i = 1;
+                                                    foreach ($paramsVal['academic_year_code'] as $value) {
+                                                        if($i != 1){
+                                                            echo ", ";
+                                                        }
+                                                        echo $academicYearList[$value];
+                                                        $i++;
+                                                    }
+                                                    echo "; &emsp;";
+                                            }
+                                            if(!empty($paramsVal['regional_code'])){
+                                                    echo "Regional Code = ";
+                                                    $i = 1;
+                                                    foreach ($paramsVal['regional_code'] as $value) {
+                                                        if($i != 1){
+                                                            echo ", ";
+                                                        }
+                                                        echo $regionalList[$value];
+                                                        $i++;
+                                                    }
+                                                    echo "; &emsp;";
+                                            }
+                                            if(!empty($paramsVal['stream_arr'])){
+                                                    echo "Streams = ";
+                                                    $i = 1;
+                                                    foreach ($paramsVal['stream_arr'] as $value) {
+                                                        if($i != 1){
+                                                            echo ", ";
+                                                        }
+                                                        echo $streamList[$value];
+                                                        $i++;
+                                                    }
+                                                    echo "; &emsp;";
+                                            }
+                                        ?><span></span></strong></td>
+                                    </tr>
                                 </table>
                             </td>
                         </tr>
@@ -137,78 +211,37 @@ $this->title = "Student Admission Report"
                     </table>
                     <!--spacer table end-->
                     <?php if (!empty($reports)): ?>
-                        <table class="qpstatmenttable" style="width:210mm; border:1px #333 solid; border-top:none;" cellpadding="0" cellspacing="0" border="0" >
-                                <tr>
-                                    <td width="5%"><strong>SR. N0.</strong></td>
-                                    
-                                        <td width="25%"><strong>Heading</strong></td>
-                                    
-                                    <td width="10%"><strong>Secondary</strong></td>
-                                    <td width="10%"><strong>Senior Secondary</strong></td>
-                                    <td width="10%"><strong>Total</strong></td>
-                                </tr>
+                        
                             <?php 
                                 $i= 1;
                                 
                                 foreach ($reports['academicYear'] as $academic => $acReport):
                                 
                             ?>
+                                <table class="qpstatmenttable" style="width:210mm; border:1px #333 solid; border-top:none;" cellpadding="0" cellspacing="0" border="0" >
                                     <tr>
-                                        <td width="5%"><strong><?= $i++; ?></strong></td>
+                                        <td width="5%" style="border:1px #333 solid;"><strong>SR. N0.</strong></td>
+
+                                            <td width="25%" style="border:1px #333 solid;"><strong>Heading</strong></td>
+
+                                        <td width="10%" style="border:1px #333 solid;"><strong>Secondary</strong></td>
+                                        <td width="10%" style="border:1px #333 solid;"><strong>Senior Secondary</strong></td>
+                                        <td width="10%" style="border:1px #333 solid;"><strong>Total</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td width="5%" style="text-align:right; border:1px #333 solid;"><strong><?= $i++; ?></strong></td>
                                        
-                                            <td width="25%"><strong><?=$academic;?></strong></td>
-                                        <td width="10%"><strong><?= $acReport['secondary']; ?></strong></td>
-                                        <td width="10%"><strong><?=$acReport['sr_secondary']; ?></strong></td>
-                                        <td width="10%"><strong><?= $acReport['secondary'] + $acReport['sr_secondary']; ?></strong></td>
+                                            <td width="25%" style="text-align:right; border:1px #333 solid;"><strong><?=$academic;?></strong></td>
+                                        <td width="10%" style="text-align:right; border:1px #333 solid;"><strong><?= $acReport['secondary']; ?></strong></td>
+                                        <td width="10%" style="text-align:right; border:1px #333 solid;"><strong><?=$acReport['sr_secondary']; ?></strong></td>
+                                        <td width="10%" style="text-align:right; border:1px #333 solid;"><strong><?= $acReport['secondary'] + $acReport['sr_secondary']; ?></strong></td>
                                     </tr>    
+                                </table>
                             <?php 
-                                           foreach ($acReport['regional'] as $region => $rcReport):
-
-                                                ?>
-                                                        <tr>
-                                                            <td width="5%"><strong><?= $i++; ?></strong></td>
-
-                                                                <td width="25%"><strong><?=$region;?></strong></td>
-                                                            <td width="10%"><strong><?= $rcReport['secondary']; ?></strong></td>
-                                                            <td width="10%"><strong><?=$rcReport['sr_secondary']; ?></strong></td>
-                                                            <td width="10%"><strong><?= $rcReport['secondary'] + $rcReport['sr_secondary']; ?></strong></td>
-                                                        </tr>    
-                                                <?php 
-                                                
-                                                   foreach ($rcReport['streamCode'] as $stream => $strReport):
-
-                                                    ?>
-                                                            <tr>
-                                                                <td width="5%"><strong><?= $i++; ?></strong></td>
-
-                                                                    <td width="25%"><strong><?=$stream;?></strong></td>
-                                                                <td width="10%"><strong><?= $strReport['secondary']; ?></strong></td>
-                                                                <td width="10%"><strong><?=$strReport['sr_secondary']; ?></strong></td>
-                                                                <td width="10%"><strong><?= $strReport['secondary'] + $strReport['sr_secondary']; ?></strong></td>
-                                                            </tr>    
-                                                    <?php 
-                                                    
-                                                       foreach ($strReport['blockCode'] as $block => $blkReport):
-                                
-                                                            ?>
-                                                                    <tr>
-                                                                        <td width="5%"><strong><?= $i++; ?></strong></td>
-
-                                                                            <td width="25%"><strong><?=$block;?></strong></td>
-                                                                        <td width="10%"><strong><?= $blkReport['secondary']; ?></strong></td>
-                                                                        <td width="10%"><strong><?=$blkReport['sr_secondary']; ?></strong></td>
-                                                                        <td width="10%"><strong><?= $blkReport['secondary'] + $blkReport['sr_secondary']; ?></strong></td>
-                                                                    </tr>    
-                                                            <?php 
-
-                                                        endforeach; 
-
-                                                endforeach; 
-
-                                            endforeach; 
-                        endforeach; ?>
+                                endforeach; 
+                            ?>
                                    
-                        </table>
+                        
                     <?php endif; ?>
                 </td>
             </tr>

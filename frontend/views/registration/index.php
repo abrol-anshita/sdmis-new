@@ -58,7 +58,7 @@ $form = ActiveForm::begin([
                             <div class="card-body">
                                 <div class="is__form white--bg">
                                     <div class="row">
-                                        <?php if($model->stream_code == Stream::STREAM_1CODE  && !empty($token)): ?>
+                                        <?php if(in_array($model->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE])  && !empty($token)): ?>
                                             <div class="col-12 col-md-4">
                                                 <?=
                                                         $form->field($model, 'study_center_country', [

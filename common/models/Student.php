@@ -675,6 +675,11 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere($tableName . '.approved_by =:approverId', [':approverId' => $params['approverId']]);
         }
         
+        $rawSql = $modelAQ->createCommand()->getRawSql();
+        if($rawSql == 'SELECT `student`.* FROM `student`'){
+            throw new \components\exceptions\AppException('Student Model parameter empty case.');
+        }
+
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -2360,6 +2365,7 @@ class Student extends BaseStudent implements IdentityInterface
             if ($studentModel->existing_learner == self::IS_EXISTING_LEARNER_YES) {
                 \frontend\models\RegistrationForm::AddExamSubject($studentModel->enrollment_no);
                 \frontend\models\RegistrationForm::AddTocSubject($studentModel->enrollment_no);
+                \frontend\models\RegistrationForm::AddTmaSubject($studentModel->enrollment_no);
                 \frontend\models\RegistrationForm::AddAddress($studentModel->enrollment_no);
             }
             Yii::$app->email->sendRegistrationSuccessEmail($studentModel->id, $password);
@@ -2651,6 +2657,13 @@ class Student extends BaseStudent implements IdentityInterface
 
     public static function isEligibleForSrSecondary($studentId)
     {
+        if(empty($studentId)){
+            return [
+                'status' => false,
+                'message' => '',
+            ];
+        }
+        
         $studentModel = self::findById($studentId);
         $data = [
             'status' => false,

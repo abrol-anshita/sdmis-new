@@ -145,6 +145,10 @@ class StudentAddress extends BaseStudentAddress
     
     public static function addPermanentAddress($studentId, $stateCode)
     {
+        if(empty($studentId) || empty($stateCode)){
+            return;
+        }
+        
         $permanentAddress = self::findByStudentId($studentId, [
             'resultType' => ModelCache::RETURN_TYPE_OBJECT,
             'addressType' => self::TYPE_PERMANENT

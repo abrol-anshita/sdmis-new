@@ -1,7 +1,10 @@
 <?php
 use backend\models\TocForm;
+use common\models\StudentSubject;
 
 $this->title = "Export Toc";
+
+$statusList = StudentSubject::getTocStatus();
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -87,7 +90,7 @@ $this->title = "Export Toc";
                                 <div class="col-md-3 col-sm-6 col-xs-12">
                                     <?=
                                             $form->field($model, 'toc_status')
-                                            ->dropDownList([common\models\StudentPreviousSubject::TOC_STATUS_APPROVED => 'Approved', common\models\StudentPreviousSubject::TOC_STATUS_REJECTED => 'Rejetced'], ['class' => 'chzn-select', 'prompt' => 'Select TOC Status']
+                                            ->dropDownList($statusList, ['class' => 'chzn-select', 'prompt' => 'Select TOC Status']
                                             )->label();
                                     ?>
                                 </div>

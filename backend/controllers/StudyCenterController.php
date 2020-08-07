@@ -7,6 +7,8 @@ use common\models\Permission;
 use common\models\StudyCenter;
 use common\models\caching\ModelCache;
 use backend\controllers\AdminController;
+use common\models\OtherFee;
+use common\models\OtherFeeDetail;
 
 /**
  * Description of RegionalCenterController
@@ -636,5 +638,32 @@ class StudyCenterController extends AdminController
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
+    
+    public function actionShortFee($guid)
+    {
+        $studyCenterModel = $this->findByModel($guid);
+        
+        $model = new \backend\models\StudyCenterShortFee;
+        $model->study_center_id = $studyCenterModel->id;
+        
+        $otherFeeModel = OtherFee::findByReferenceId($studyCenterModel->id, [
+                    'payStatus' => OtherFee::STATUS_UNPAID,
+                    'module' => OtherFee::MODULE_SHORT_FEE
+        ]);
+        
+        if(!empty($otherFeeModel)){
+            $model->amount = ($otherFeeModel['total_fee'] - OtherFeeDetail::ONLINE_FEES);
+        }
+        
+        if($model->load(Yii::$app->request->post())){
+            if($model->validate() && $model->save()){
+                return $this->redirect(['study-center/index']);
+            }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
 
+        return $this->render('short-fee.php', [
+            'model' => $model,
+        ]);
+    }
 }

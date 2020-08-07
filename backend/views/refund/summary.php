@@ -2,6 +2,7 @@
 use yii\helpers\Html;
 use yii\grid\GridView;
 use common\models\TransactionRefund;
+use common\models\Transaction;
 
 $this->title = 'Transaction Refund Summary';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
@@ -68,6 +69,11 @@ $this->registerJs("TransactionController.summary()");
                                                 }
                                             ],
                                             [
+                                                'attribute' => 'amount',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort']
+                                            ],
+                                            [
                                                 'attribute' => 'student_id',
                                                 'label' => 'Student Name',
                                                 'filter' => false,
@@ -112,17 +118,21 @@ $this->registerJs("TransactionController.summary()");
                                                 }
                                             ],
                                             [
+                                                'attribute' => 'is_consumed',
+                                                'label' => 'Is Consumed',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return !empty(Transaction::getIsconsumedStatus()[$model->transaction->is_consumed]) ? Transaction::getIsconsumedStatus()[$model->transaction->is_consumed] : '';
+                                                }
+                                            ],
+                                            [
                                                 'attribute' => 'status',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function($model){
                                                     return !empty(TransactionRefund::getStatus()[$model->status]) ? TransactionRefund::getStatus()[$model->status] : '';
                                                 }
-                                            ],
-                                            [
-                                                'attribute' => 'amount',
-                                                'filter' => false,
-                                                'sortLinkOptions' => ['class' => 'sort']
                                             ],
                                             [
                                                 'header' => 'Action',

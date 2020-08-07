@@ -134,6 +134,15 @@ if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediatio
                                                 },
                                             ],  
                                             [
+                                                'attribute' => 'short_fee',
+                                                'label' => 'Short Fee',
+                                                'format' => 'raw',
+                                                'filter' => false,
+                                                'value' => function ($model) {
+                                                    return "<span class='badge badge-success'><span class='title'><a href=". Url::toRoute(['/study-center/short-fee', 'guid' => $model->guid]) ." target='_blank'>Add</a></span> <i class='fa fa-spin fa-spinner spinner'></i></span>";
+                                                }
+                                            ],  
+                                            [
                                                 'attribute' => 'created_on',
                                                 'label' => 'Date',
                                                 'filter' => false,
@@ -228,6 +237,16 @@ if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediatio
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return ($model->is_science== 1) ? '<i class="fa fa-check"></i>' :'<i class="fa fa-close"></i>';
+                                                },
+                                            ], 
+                                            [
+                                                'attribute' => 'renewal_required',
+                                                'label' => 'Renewal Required',
+                                                'format'=>'html',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return ($model->renewal_required== 1) ? '<i class="fa fa-check"></i>' :'<i class="fa fa-close"></i>';
                                                 },
                                             ], 
                                             [

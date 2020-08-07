@@ -151,7 +151,7 @@ class AuthController extends AppController
         $model = new \frontend\models\PasswordResetRequestForm();
         if ($model->load(Yii::$app->request->post()) && $model->validate()) {
             if ($model->sendEmail()) {
-                Yii::$app->session->setFlash('success', 'Check your email for further instructions.');
+                Yii::$app->session->setFlash('success', 'Check your registered email for further instructions.');
             }
             else {
                 Yii::$app->session->setFlash('error', 'Sorry, we are unable to reset password for the provided email address.');
@@ -216,7 +216,7 @@ class AuthController extends AppController
         print_r($result);die;
     }
     
-    public function actionImpersonate($guid, $studentguid = null)
+    public function actionImpersonate($guid, $studentguid = NULL, $streamCode = NULL)
     {
         if (empty($guid)) {
             throw new \components\exceptions\AppException("Invalid Request.");
@@ -239,13 +239,15 @@ class AuthController extends AppController
             }
             Yii::$app->student->login($model, 3600 * 60 * 60);
         }
-        $streamCode = \common\models\Stream::STREAM_1CODE;
+        if(empty($streamCode)){
+            $streamCode = \common\models\Stream::STREAM_1CODE;
+        }
         $blockCode = \common\models\Block::getActiveBlock($streamCode);
         
         if(empty($blockCode)){
             throw new \components\exceptions\AppException('No Active block found for stream 1');
         }
-        
+
         $redirectUrl = Yii::$app->params['domain'] . "/registration/index?stream_code=$streamCode&block_code=$blockCode&token=$token";
         return $this->redirect($redirectUrl);
     }

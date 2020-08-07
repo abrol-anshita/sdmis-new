@@ -23,7 +23,11 @@ class TransactionController extends AdminController
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasAccountantRole() && !Yii::$app->user->hasSubAdminRole()) {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasAccountantRole() 
+                && !Yii::$app->user->hasSubAdminRole()
+                && !Yii::$app->user->hasMakerRole()
+                && !Yii::$app->user->hasNepiaMakerRole()
+                && !Yii::$app->user->hasOnDemandMakerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -60,7 +64,7 @@ class TransactionController extends AdminController
         return $this->render('index', [
                     'transaction' => $response,
                     'method' => $method,
-                    'admission_type'=> $transactionModel['admission_type']
+                    'admission_type'=> !empty($transactionModel['admission_type']) ? $transactionModel['admission_type'] : \common\models\Student::ADMISSION_TYPE_DOMESTIC
         ]);
     }
     

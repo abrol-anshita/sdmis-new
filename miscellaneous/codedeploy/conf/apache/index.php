@@ -1,3 +1,3 @@
 <?php
-header("Location: http://www.nios.ac.in");
+header("Location: https://sdmis.nios.ac.in");
 exit;

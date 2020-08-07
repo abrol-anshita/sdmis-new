@@ -128,5 +128,33 @@ class RefundController extends AdminController
             'transactionRefundModel' => $transactionRefundModel
         ]);
     }
+    
+    public function actionSchedule($guid)
+    {
+        $id = Yii::$app->security->validateData($guid, Yii::$app->params['hashKey']);
+        $transactionModel = Transaction::findById($id, [
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if(empty($transactionModel)){
+            throw new \components\exceptions\AppException("Invalid Transaction");
+        }
+        
+        try{
+            $transactionObj = new Transaction();
+            $result = $transactionObj->processScheduler($transactionModel->id, $transactionModel->type);
+            if($result == true){
+                $this->setSuccessMessage('Transaction has been updated successfully');
+            }else{
+                $this->setErrorMessage($transactionObj->schedulerJobError);
+            }
+            
+            return $this->redirect(Yii::$app->request->referrer);
+        } catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+        
+        
+    }
 
 }

@@ -82,7 +82,7 @@ class PaymentController extends HomeController
         } else {
             $params = null;
         }
-        
+
         $fees = $params['fees'] ;
         //$fees = 1;
         if (empty($fees) || empty($fees)) {
@@ -110,7 +110,7 @@ class PaymentController extends HomeController
                 'key' => $this->payuObj->merchantKey,
                 'txnid' => $orderId,
                 'amount' => $fees,
-                'productinfo' => \common\models\OtherFee::MODULE_RENEWAL,
+                'productinfo' => !empty($params['isShortFee']) ? \common\models\OtherFee::MODULE_SHORT_FEE : \common\models\OtherFee::MODULE_RENEWAL,
                 'firstname' => $this->_studyCenterModel->name,
                 'udf1' => $this->_studyCenterModel->code,
                // 'udf2' => $this->_studentModel->course_code,
@@ -128,7 +128,7 @@ class PaymentController extends HomeController
                 'transaction_id' => $orderId,
                 'type' => $params['payment_method'],
                 'other_fees_id' => $otherFeesId,
-                'reference_type' => OtherFee::STUDY_CENTER_RENEWAL_FEES,
+                'reference_type' => !empty($params['isShortFee']) ? \common\models\OtherFee::SHORT_FEES : OtherFee::STUDY_CENTER_RENEWAL_FEES,
                 'reference_id' => $this->_studyCenterModel->id,
                 'status' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
                 'amount' => $fees,
@@ -279,7 +279,7 @@ class PaymentController extends HomeController
             throw new \components\exceptions\AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
         }
 
-        return $this->redirect(['/home/dashboard']);
+        return $this->redirect(['/home/index']);
     }
 
     

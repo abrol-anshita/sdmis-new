@@ -3,6 +3,7 @@
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
+use common\models\Student;
 
 $this->title = 'Online Admission-NIOS';
 ?>
@@ -30,40 +31,60 @@ $form = ActiveForm::begin([
                             </li>
                             <li class="single">
                                 <span class="is__review-section__list--field">Amount</span>
-                                <span class="is__review-section__list--detail"><?= $shortFee['total_fee']; ?></span>
+                                <span class="is__review-section__list--detail"><?= Student::currencySign(Yii::$app->student->identity->admission_type).$shortFee['total_fee']; ?></span>
                             </li>
                             <?php // if(!empty($comments)): ?>
-<!--                                <li class="single">
-                                    <span class="is__review-section__list--field">Comment</span>
-                                    <span class="is__review-section__list--detail">-->
-                                        <?php //  foreach ($comments as $comment): ?>
-                                            <?php //echo $comment->message; ?>
-                                        <?php // endforeach; ?>
-<!--                                    </span>
-                                </li>-->
+                            <!--                                <li class="single">
+                                                                <span class="is__review-section__list--field">Comment</span>
+                                                                <span class="is__review-section__list--detail">-->
+                            <?php //  foreach ($comments as $comment): ?>
+                            <?php //echo $comment->message; ?>
+                            <?php // endforeach; ?>
+                            <!--                                    </span>
+                                                            </li>-->
                             <?php // endif; ?>
                         </ul>  
                     </div>
                     <?php if ($shortFee['status'] != 1) { ?>
                         <div class="is__review-section">
-                            <div class="is__review-section--title"><span class="text">Payment Mode</span></div> 
+                            <div class="is__review-section--title"><span class="text">Payment Gateways</span></div> 
                             <ul class="is__review-section__payment-mode">
-                                <li class="is__form is__form__check-inc">
-                                    <div class="radio pull-left">
-                                        <label>
-                                            <input name="paymentMethod" id="exampleRadios1" value="<?= \common\models\StudentFee::PAYMENT_MODE_UBI ?>" type="radio" checked>
-                                            <span for="exampleRadios1">UBI</span>
-                                        </label>
-                                    </div>
-                                </li>
-                                <li class="is__form is__form__check-inc">
-                                    <div class="radio pull-left">
-                                        <label>
-                                            <input name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFee::PAYMENT_MODE_IDBI ?>" type="radio">
-                                            <span for="exampleRadios2">IDBI</span>
-                                        </label>
-                                    </div>
-                                </li>
+                                <?php if (Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN): ?>
+                                    <li class="is__form is__form__check-inc">
+                                        <div class="radio pull-left">
+                                            <label>
+                                                <input name="paymentMethod" id="exampleRadios4" value="<?= \common\models\StudentFee::PAYMENT_MODE_SYNDICATE ?>" type="radio" checked>
+                                                <span for="exampleRadios4">SYNDICATE</span>
+                                            </label>
+                                        </div>
+                                    </li>
+                                    <li class="is__form is__form__check-inc">
+                                        <div class="radio pull-left">
+                                            <label>
+                                                <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_IHDFC ?>" type="radio" >
+                                                <span for="exampleRadios2">HDFC</span>
+                                            </label>
+                                        </div>
+                                    </li>
+                                    
+                                <?php else: ?>
+                                    <li class="is__form is__form__check-inc">
+                                        <div class="radio pull-left">
+                                            <label>
+                                                <input name="paymentMethod" id="exampleRadios1" value="<?= \common\models\StudentFee::PAYMENT_MODE_UBI ?>" type="radio" checked>
+                                                <span for="exampleRadios1">UBI</span>
+                                            </label>
+                                        </div>
+                                    </li>
+                                    <li class="is__form is__form__check-inc">
+                                        <div class="radio pull-left">
+                                            <label>
+                                                <input name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFee::PAYMENT_MODE_IDBI ?>" type="radio">
+                                                <span for="exampleRadios2">IDBI</span>
+                                            </label>
+                                        </div>
+                                    </li>
+                                <?php endif; ?>
                             </ul>
                             <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow']) ?>
                         </div>

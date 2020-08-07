@@ -5,6 +5,7 @@ namespace common\models;
 use Yii;
 use common\models\base\TransactionRefund as BaseTransactionRefund;
 use yii\helpers\ArrayHelper;
+use common\models\StudentFee;
 
 /**
  * Description of TransactionRefund
@@ -23,6 +24,8 @@ class TransactionRefund extends BaseTransactionRefund
     const IS_PROCESSED_FAILED = -1;
     const RETRY_IS_PROCESSED_FAILED = -2;
     const LIMIT = 200;
+    
+    const REFUND_SUCCESS = 'success';
     
     public $schedulerJobError;
     
@@ -84,8 +87,32 @@ class TransactionRefund extends BaseTransactionRefund
             $modelAQ->andWhere($tableName.'.transaction_id =:transactionId', [':transactionId' => $params['transactionId']]);
         }
         
+        if (isset($params['isProcessed'])) {
+            if(is_array($params['isProcessed'])){
+                $modelAQ->andWhere(['IN', $tableName.'.is_processed', $params['isProcessed']]);
+            }else{
+                $modelAQ->andWhere($tableName.'.is_processed =:isProcessed', [':isProcessed' => $params['isProcessed']]);
+            }
+        }
+        
         if (array_key_exists('refundStatus', $params)) {
             $modelAQ->andWhere($tableName.'.status =:refundStatus', [':refundStatus' => $params['refundStatus']]);
+        }
+        
+        if (isset($params['lessCreatedOn'])) {
+            $modelAQ->andWhere(['<=', $tableName.'.created_on', $params['lessCreatedOn']]);
+        }
+        
+        if (isset($params['greaterCreatedOn'])) {
+            $modelAQ->andWhere(['>=', $tableName.'.created_on', $params['greaterCreatedOn']]);
+        }
+        
+        if (isset($params['lessModifiedOn'])) {
+            $modelAQ->andWhere(['<=', $tableName.'.modified_on', $params['lessModifiedOn']]);
+        }
+        
+        if (isset($params['greaterModifiedOn'])) {
+            $modelAQ->andWhere(['>=', $tableName.'.modified_on', $params['greaterModifiedOn']]);
         }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
@@ -179,6 +206,10 @@ class TransactionRefund extends BaseTransactionRefund
             return false;
         }
         
+        if($model->is_processed != self::IS_READY_TO_PROCESS){
+            return false;
+        }
+        
         $transactionModel = Transaction::findById($model->transaction_id, [
             'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
         ]);
@@ -197,8 +228,9 @@ class TransactionRefund extends BaseTransactionRefund
                 $model->refund_reference_no = $payuObj->response['request_id'];
                 $model->refund_date = date('Y-m-d');
                 $model->response = \yii\helpers\Json::encode($payuObj->response);
+                $model->is_processed = self::IS_PROCESSED;
                 $model->modified_on = time();
-                $model->save(TRUE, ['refund_reference_no', 'refund_date', 'response', 'modified_on']);
+                $model->save(TRUE, ['refund_reference_no', 'refund_date', 'response', 'is_processed', 'modified_on']);
                 
                 $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND;
                 $transactionModel->refund_date = date('Y-m-d');
@@ -206,8 +238,9 @@ class TransactionRefund extends BaseTransactionRefund
             }else{
                 $model->refund_reference_no = !empty($payuObj->response['request_id']) ? $payuObj->response['request_id'] : NULL;
                 $model->response = \yii\helpers\Json::encode($payuObj->response);
+                $model->is_processed = self::IS_PROCESSED_FAILED;
                 $model->modified_on = time();
-                $model->save(TRUE, ['refund_reference_no', 'response', 'modified_on']);
+                $model->save(TRUE, ['refund_reference_no', 'response', 'is_processed', 'modified_on']);
                 
                 $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND_FAILED;
                 $transactionModel->save(TRUE, ['is_consumed']);
@@ -248,8 +281,9 @@ class TransactionRefund extends BaseTransactionRefund
                 $model->refund_reference_no = !empty($Obj->response['TransactionID']) ? $Obj->response['TransactionID'] : NULL;
                 $model->refund_date = date('Y-m-d');
                 $model->response = \yii\helpers\Json::encode($Obj->response);
+                $model->is_processed = self::IS_PROCESSED;
                 $model->modified_on = time();
-                $model->save(TRUE, ['refund_reference_no', 'refund_date', 'response', 'modified_on']);
+                $model->save(TRUE, ['refund_reference_no', 'refund_date', 'response', 'is_processed', 'modified_on']);
                 
                 $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND;
                 $transactionModel->refund_date = date('Y-m-d');
@@ -257,8 +291,9 @@ class TransactionRefund extends BaseTransactionRefund
             }else{
                 $model->refund_reference_no = !empty($Obj->response['TransactionID']) ? $Obj->response['TransactionID'] : NULL;
                 $model->response = \yii\helpers\Json::encode($Obj->response);
+                $model->is_processed = self::IS_PROCESSED_FAILED;
                 $model->modified_on = time();
-                $model->save(TRUE, ['refund_reference_no', 'response', 'modified_on']);
+                $model->save(TRUE, ['refund_reference_no', 'response', 'is_processed', 'modified_on']);
                 
                 $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND_FAILED;
                 $transactionModel->save(TRUE, ['is_consumed']);
@@ -279,8 +314,9 @@ class TransactionRefund extends BaseTransactionRefund
                 $model->refund_reference_no = !empty($result['refund_reference']) ? $result['refund_reference'] : NULL;
                 $model->refund_date = date('Y-m-d');
                 $model->response = \yii\helpers\Json::encode($result);
+                $model->is_processed = self::IS_PROCESSED;
                 $model->modified_on = time();
-                $model->save(TRUE, ['refund_reference_no', 'refund_date', 'response', 'modified_on']);
+                $model->save(TRUE, ['refund_reference_no', 'refund_date', 'response', 'is_processed', 'modified_on']);
                 
                 $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND;
                 $transactionModel->refund_date = date('Y-m-d');
@@ -288,8 +324,9 @@ class TransactionRefund extends BaseTransactionRefund
             }else{
                 $model->refund_reference_no = !empty($result['refund_reference']) ? $result['refund_reference'] : NULL;
                 $model->response = \yii\helpers\Json::encode($result);
+                $model->is_processed = self::IS_PROCESSED_FAILED;
                 $model->modified_on = time();
-                $model->save(TRUE, ['refund_reference_no', 'response', 'modified_on']);
+                $model->save(TRUE, ['refund_reference_no', 'response', 'is_processed', 'modified_on']);
                 
                 $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND_FAILED;
                 $transactionModel->save(TRUE, ['is_consumed']);
@@ -298,6 +335,100 @@ class TransactionRefund extends BaseTransactionRefund
             $this->schedulerJobError = 'Invalid gateway: '.$transactionModel->type;
             return false;
         }
+    }
+    
+    public function createCheckRefundStatus()
+    {
+        try {
+            $params = [
+                'isProcessed' => [self::IS_PROCESSED, self::IS_PROCESSED_FAILED, self::RETRY_IS_PROCESSED_FAILED],
+                'refundStatus' => self::STATUS_APPROVED,
+                'limit' => self::LIMIT,
+                'orderBy' => [
+                    'id' => SORT_ASC
+                ],
+                'lessModifiedOn' => strtotime(date('Y-m-d 23:59:59', strtotime(date('Y-m-d') .' -1 day'))),
+                'greaterModifiedOn' => strtotime(date('Y-m-d 00:00:00', strtotime(date('Y-m-d') .' -1 day'))),
+                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            ];
+            
+            $models = self::findByParams($params);
+            if (empty($models)) {
+                return FALSE;
+            }
+            
+            foreach ($models as $model) {
+                if(in_array($model->transaction->type, [
+                    StudentFee::PAYMENT_MODE_UBI, 
+                    StudentFee::PAYMENT_MODE_IDBI, 
+                    StudentFee::PAYMENT_MODE_HDFC, 
+                    StudentFee::PAYMENT_MODE_IHDFC])){
+                    
+                    $this->checkPayuRefund($model);
+                }
+            }
+        }
+        catch (\Exception $ex) {
+            \Yii::error('Refund check Error - ' . $ex->getMessage());
+        }
+        return TRUE;
+    }
+    
+    private function checkPayuRefund($model)
+    {
+        $payuObj = new \components\PayuMoney(['paymentMethod' => $model->transaction->type]);
+        $payuObj->checkRefundStatusByPayuId($model->transaction->gateway_id);
+        $response = $payuObj->response;
+        
+        if(empty($response['status']) || empty($response['transaction_details']) || empty($response['transaction_details'][$model->transaction->gateway_id])){
+            return false;
+        }
+
+        $transactionResults = $response['transaction_details'][$model->transaction->gateway_id];
+        
+        foreach ($transactionResults as $key => $transactionResult) {
+            if($transactionResult['action'] == 'refund' && strtolower($transactionResult['status']) == self::REFUND_SUCCESS){
+                $data = [
+                    'status' => 1,
+                    'refund_date' => $transactionResult['value_date'],
+                    'refund_reference_no' => $transactionResult['request_id'],
+                    'response' => \yii\helpers\Json::encode($transactionResult)
+                ];
+                
+                $this->updateAfterRefund($model, $data);
+            }
+        }
+    }
+    
+    private function updateAfterRefund($model, $data)
+    {
+        $transactionModel = Transaction::findById($model->transaction_id, [
+            'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if($data['status'] == 1){
+            $model->refund_reference_no = $data['refund_reference_no'];
+            $model->refund_date = !empty($data['refund_date']) ? $data['refund_date'] : date('Y-m-d');
+            $model->response = $data['response'];
+            $model->is_processed = self::IS_PROCESSED;
+            $model->modified_on = time();
+            $model->save(TRUE, ['refund_reference_no', 'refund_date', 'response', 'is_processed', 'modified_on']);
+
+            $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND;
+            $transactionModel->refund_date = !empty($data['refund_date']) ? $data['refund_date'] : date('Y-m-d');
+            $transactionModel->save(TRUE, ['is_consumed', 'refund_date']);
+        }else{
+            $model->response = $data['response'];
+            $model->is_processed = self::IS_PROCESSED_FAILED;
+            $model->modified_on = time();
+            $model->save(TRUE, ['response', 'is_processed', 'modified_on']);
+
+            $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND_FAILED;
+            $transactionModel->save(TRUE, ['is_consumed']);
+        }
+        
+        return true;
     }
     
 }

@@ -24,23 +24,27 @@ trait StudentTmaTrait
     
     public function actionTmaList()
     {
-        //$this->_checkTMAEntry();
+       // $this->_checkTMAEntry();
+        $entryOpen = $this->_checkEntryOpen();
         $current_academic_code = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->study_center_id = $this->studyCenterId;
-        $searchModel->academic_year_code = $current_academic_code - 1;
+        //echo "<pre>"; print_r($searchModel);exit;
+       // $searchModel->academic_year_code = $current_academic_code - 1;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams, Student::TMA_CURRENT_SESSION);
         return $this->render('tma_list', [
                     'searchModel' => $searchModel,
                     'dataProvider' => $dataProvider,
-                    'type' => Student::TMA_CURRENT_SESSION
+                    'type' => Student::TMA_CURRENT_SESSION,
+                    'entryOpen' => $entryOpen
         ]);
     }
     
     public function actionTmaArchivedList()
     {
-        //$this->_checkTMAEntry();
+       // $this->_checkTMAEntry();
+        $entryOpen = $this->_checkEntryOpen();
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->study_center_id = $this->studyCenterId;
@@ -48,13 +52,15 @@ trait StudentTmaTrait
         return $this->render('tma_list', [
                     'searchModel' => $searchModel,
                     'dataProvider' => $dataProvider,
-                    'type' => Student::TMA_PREVIOUS_YEAR
+                    'type' => Student::TMA_PREVIOUS_YEAR,
+                    'entryOpen' => $entryOpen
         ]);
     }
     
     public function actionTmaLateFeeList()
     {
-        //$this->_checkTMAEntry();
+      //  $this->_checkTMAEntry();
+        $entryOpen = $this->_checkEntryOpen();
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->study_center_id = $this->studyCenterId;
@@ -62,13 +68,14 @@ trait StudentTmaTrait
         return $this->render('tma_list', [
                     'searchModel' => $searchModel,
                     'dataProvider' => $dataProvider,
-                    'type' => Student::TMA_LATE_FEE
+                    'type' => Student::TMA_LATE_FEE,
+                    'entryOpen' => $entryOpen
         ]);
     }
 
     public function actionUpdateTmaMarks(){
         // Stopping TMA Entry for AIs for the time being
-       //$this->_checkTMAEntry();
+        $this->_checkTMAEntry();
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['subjectCode']) || empty($postParams['subjectCode'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
@@ -118,7 +125,7 @@ trait StudentTmaTrait
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
         
-        //$this->_checkTMAEntry();
+        $this->_checkTMAEntry();
         
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['students']) || empty($postParams['students'])) {
@@ -234,9 +241,8 @@ trait StudentTmaTrait
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->study_center_id = $this->studyCenterId;
-        
         $exportData = $searchModel->search(\Yii::$app->request->queryParams, $type,[], true);
-        $headerFields = ['S.No.','Course Code','Enrollment No','Student Name', 'Subject', 'Max Marks', 'Awarded Marks',
+        $headerFields = ['S.No.','Course Code','Enrollment No','Student Name', 'Subject', 'Subject Code', 'Max Marks', 'Awarded Marks',
             'Revised Marks', 'TMA Status'
             ];
        		
@@ -307,7 +313,7 @@ trait StudentTmaTrait
         $searchModel->study_center_id = $this->studyCenterId;
         
         $data = $searchModel->search(\Yii::$app->request->queryParams, $type,[], true);
-       return $data;
+        return $data;
         
     }
     
@@ -325,6 +331,20 @@ trait StudentTmaTrait
         if(!$entryOpen){
             throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
         }
+    }
+    
+    private function _checkEntryOpen(){
+        $entryOpen = true;
+        if (Yii::$app->user->hasStudyCenterRole())
+        {       
+            $entryOpen = \common\models\BlockDate::getAITMAValidity();
+        }
+        
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasAllRcExaminationRole())
+        {
+             $entryOpen = \common\models\BlockDate::getRCTMAValidity();
+        }
+        return $entryOpen;
     }
     
 }

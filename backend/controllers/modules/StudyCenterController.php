@@ -7,6 +7,7 @@ use backend\controllers\common\StudentController;
 use common\models\caching\ModelCache;
 use common\models\OtpLogs;
 use common\models\StudyCenter;
+use common\models\OtherFee;
 
 /**
  * Description of StudyCenterController
@@ -746,6 +747,32 @@ class StudyCenterController extends StudentController
         }
         Yii::$app->session['renewalFeeParams'] = $params;
         Yii::$app->session->close();
+    }
+    
+    public function actionShortFee()
+    {
+        $otherFeeModel = OtherFee::findByReferenceId($this->studyCenterId, [
+                    'payStatus' => OtherFee::STATUS_UNPAID,
+                    'module' => OtherFee::MODULE_SHORT_FEE
+        ]);
+        
+        if (Yii::$app->request->isPost) {
+            $postParams = Yii::$app->request->post();
+            $params = [];
+            $params['other_fee_id'] = $otherFeeModel['id'];
+            $params['no_of_units'] = 1;
+            $params['payment_method'] = $postParams['paymentMethod'];
+            $params['fees'] = $otherFeeModel['total_fee'];
+            $params['study_center_id'] = $this->studyCenterId;
+            $params['isShortFee'] = 1;
+
+            $this->setSession($params);
+            return $this->redirect(['/payment/payu-payment']);
+        }
+        
+        return $this->render('short-fee', [
+            'otherFeeModel' => $otherFeeModel
+        ]);
     }
     
 }

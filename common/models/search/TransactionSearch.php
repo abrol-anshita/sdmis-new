@@ -17,7 +17,11 @@ class TransactionSearch extends Transaction
     public $from_date;
     public $to_date;
     public $regional_code;
-    
+    public $reference_no;
+    public $enrollment_no;
+    public $email;
+
+
     /** 
      ** @inheritdoc
      */
@@ -26,7 +30,7 @@ class TransactionSearch extends Transaction
         return [
             [['student_id', 'created_on', 'modified_on', 'is_consumed', 'regional_code'], 'integer'],
             [['transaction_id', 'type', 'status', 'amount', 'response' ,'requested_data', 'is_processed', 'beanstalk_job_id', 'failed_msg', 'gateway_id', 'is_consumed'], 'safe'],
-            [['from_date', 'to_date'], 'string']
+            [['from_date', 'to_date', 'reference_no', 'enrollment_no', 'email'], 'string']
         ];
     }
     /**
@@ -92,6 +96,21 @@ class TransactionSearch extends Transaction
             $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
         }
         
+        if(!empty($this->reference_no)){
+            $query->innerJoin('student', 'student.id = transaction.student_id');
+            $query->andWhere('student.reference_no =:referenceNo', [':referenceNo' => $this->reference_no]);
+        }
+        
+        if(!empty($this->enrollment_no)){
+            $query->innerJoin('student', 'student.id = transaction.student_id');
+            $query->andWhere('student.enrollment_no =:enrollmentNo', [':enrollmentNo' => $this->enrollment_no]);
+        }
+        
+        if(!empty($this->email)){
+            $query->innerJoin('student', 'student.id = transaction.student_id');
+            $query->andWhere('student.email =:email', [':email' => $this->email]);
+        }
+        
         $query->andFilterWhere(['like', 'transaction.amount', $this->amount]);
         $query->andFilterWhere(['like', 'transaction.transaction_id', $this->transaction_id]);
         $query->andFilterWhere(['like', 'transaction.gateway_id', $this->gateway_id]);
@@ -145,6 +164,21 @@ class TransactionSearch extends Transaction
         if(!empty($this->regional_code)){
             $query->innerJoin('student', 'student.id = transaction.student_id');
             $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
+        }
+        
+        if(!empty($this->reference_no)){
+            $query->innerJoin('student', 'student.id = transaction.student_id');
+            $query->andWhere('student.reference_no =:referenceNo', [':referenceNo' => $this->reference_no]);
+        }
+        
+        if(!empty($this->enrollment_no)){
+            $query->innerJoin('student', 'student.id = transaction.student_id');
+            $query->andWhere('student.enrollment_no =:enrollmentNo', [':enrollmentNo' => $this->enrollment_no]);
+        }
+        
+        if(!empty($this->email)){
+            $query->innerJoin('student', 'student.id = transaction.student_id');
+            $query->andWhere('student.email =:email', [':email' => $this->email]);
         }
         
         $query->andFilterWhere(['like', 'transaction.amount', $this->amount]);

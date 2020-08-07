@@ -99,7 +99,7 @@ $form = ActiveForm::begin([
                                                                                                 <tr>
                                                                                                     <td><?= Html::encode($studentSubject['subject_code']) ?></td>
                                                                                                     <td><?= Html::encode(strtoupper($studentSubject['name'])) ?></td>
-                                                                                                    <!--<td><?php //echo Html::encode(strtoupper($studentSubject['tma_marks'])) ?></td>-->
+                                                                                                    <!--<td><?php //echo Html::encode(strtoupper($studentSubject['tma_marks']))     ?></td>-->
                                                                                                     <td>
                                                                                                         <?php if (empty($studentSubject['tma_marks'])): ?>
                                                                                                             <div class="form-group section__inline">
@@ -117,6 +117,14 @@ $form = ActiveForm::begin([
                                                                                         <?php endforeach; ?>
                                                                                     </tbody>
                                                                                 </table>
+                                                                                <div class="is__form__sub-head--optionSet">
+                                                                                    <div class="checkbox pull-left field-RememberMe">
+                                                                                        <label>
+                                                                                            <input id="declaration" name="TmaFeeForm[declaration]" value="1" type="checkbox">
+                                                                                            <span for="RememberMe">I have read the instructions and agree to the terms and conditions mentioned here.</span>
+                                                                                        </label>
+                                                                                    </div>
+                                                                                </div>
                                                                             </div>
                                                                         </div>                                     
                                                                     </div>
@@ -127,7 +135,28 @@ $form = ActiveForm::begin([
                                                                             <button type="submit" class="button button--right-res-full button--small button--radius blue" name="button">Submit</button>                                            
                                                                         </div>
                                                                     </div>
+                                                                </div>
+                                                                <div class="page__head m-0 mb-4"> 
+                                                                    <div class="page__head-detail">
+                                                                        <span>
+                                                                            <strong>As per the directions from Director SSS and Director Evaluation, this is to inform that: </strong>
+                                                                        </span> 
+                                                                    </div> 
                                                                 </div> 
+                                                                <div class="data--table mb-5">
+                                                                    <table class="table table-bordered table-responsive"> 
+                                                                        <tbody>
+                                                                            <tr>
+                                                                                <td><strong>1.</strong></td> 
+                                                                                <td> The TMAs submitted (with Late Fee) after declaration of notification dated 10th July 2020 shall not be considered for result calculation for the public examination March/April 2020.</td>  
+                                                                            </tr> 
+                                                                            <tr>
+                                                                                <td><strong>2.</strong></td>
+                                                                                <td>The TMA submitted after issue of the notification dated 10th July 2020 shall only be reflected as TMA marks as per NIOS norms.</td>
+                                                                            </tr>   
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>

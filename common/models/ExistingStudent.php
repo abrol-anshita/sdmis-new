@@ -16,6 +16,8 @@ class ExistingStudent extends BaseExistingStudent
     const SENIOR_SECONDARY = 2;
     const EXAM_FEE_YEAR_VALIDITY = 2019;
     const TYPE_RW = 'RW';
+    const IS_TMA_STUDENT_YES = 1;
+    const IS_TMA_STUDENT_NO = 0;
 
     public static function primaryKey()
     {
@@ -309,21 +311,25 @@ class ExistingStudent extends BaseExistingStudent
                 'message' => 'No student found with the enrollment number- ' . $enrollmentNo
             ];
         }
-        $year = $student['YEAR'];
-        $validYear = $year + 5;
-
-        if ($validYear >= date('Y')) {
-            return [
+        return [
                 'status' => 1,
                 'student' => $student
-            ];
-        }
-        else {
-            return [
-                'status' => 0,
-                'message' => 'You are not eligible for eservices <br/>'
-            ];
-        }
+        ];
+//        $year = $student['YEAR'];
+//        $validYear = $year + 5;
+//
+//        if ($validYear >= date('Y')) {
+//            return [
+//                'status' => 1,
+//                'student' => $student
+//            ];
+//        }
+//        else {
+//            return [
+//                'status' => 0,
+//                'message' => 'You are not eligible for eservices <br/>'
+//            ];
+//        }
     }
 
 }

@@ -1,4 +1,7 @@
 <?php
+
+use common\models\StudyCenterSearch;
+
 $searchParams = Yii::$app->request->queryParams;
 $countryDropDownList = common\models\location\Country::getCountryDropdown();
 $stateDropDownList = common\models\location\State::getStateDropdown();
@@ -130,6 +133,17 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 'autocomplete' => 'off'
             ])->label(false)
             ?>
+        </li>
+        <li>
+
+            <?=
+                $form->field($model, 'short_fee', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList([StudyCenterSearch::SHORT_FEE_PAID => 'Paid', StudyCenterSearch::SHORT_FEE_UNPAID => 'Unpaid'], ['class' => 'chzn-select', 'prompt' => 'Short Fee Status']
+                )->label(false)
+            ?>
+
         </li>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>

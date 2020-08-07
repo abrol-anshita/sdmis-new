@@ -29,7 +29,7 @@ var TmaController = (function ($) {
                 });
             });
         },
-         bulkFreeze : function (students, isMakerRole) {
+         bulkFreeze : function (students, isMakerRole, existing) {
             bootbox.confirm({
                 title: "Confirm",
                 message: 'Do you really want to freeze TMA Marks of selected students?',
@@ -46,7 +46,8 @@ var TmaController = (function ($) {
                 },
                 callback: function (result) {
                     if (result == true) {
-                        var url = baseHttpPath + '/student/bulk-freeze-tma';
+                        var freezUrl = existing ? '/existing-student/bulk-freeze-tma' : '/student/bulk-freeze-tma';
+                        var url = baseHttpPath + freezUrl;
                         if(isMakerRole) {
                             url = baseHttpPath + '/ondemand/maker/bulk-confirm-admission'
                         }
@@ -175,6 +176,7 @@ var TmaController = (function ($) {
           $('.tmaMarks').on('change', function(e) {
               e.preventDefault();
               var elem = $(this);
+              var isExisting = elem.attr('isexisting');
               var subjectCode = elem.data('subject-code');
               var studentId = elem.data('student-id');
               var maxMarks = elem.data('max-marks');
@@ -193,7 +195,8 @@ var TmaController = (function ($) {
               if(typeof subjectCode === "undefined" || subjectCode === "") {
                   return;
               }
-              var url = baseHttpPath + '/student/update-tma-marks';
+              var updateUrl = isExisting ? '/existing-student/update-tma-marks' : '/student/update-tma-marks';
+              var url = baseHttpPath + updateUrl;
               $.ajax({
                 type: 'POST',
                 url: url,
@@ -233,7 +236,7 @@ TmaController.Listing = (function ($) {
             $('.checkboxMessages:checked').each(function () {
                 students.push(this.value);
             });
-
+            
 //            var oldStudyCenter = $("#studycentershiftsearch-study_center_id").val();
 //            if (oldStudyCenter === "undefined" || oldStudyCenter === "") {
 //                $().General_ShowErrorMessage({message: "Oops! No study Center selected"});
@@ -245,11 +248,12 @@ TmaController.Listing = (function ($) {
             }
             
             var role = $('.selectAction').data('role');
+            var existing = $('.selectAction').data('existing');
             var isMaker = (role === 'maker') ? 1 : 0;
             
             var selected = $('.selectAction :selected').val();
             if (selected === 'freeze') {
-                TmaController.bulkFreeze(students,  isMaker);
+                TmaController.bulkFreeze(students,  isMaker, existing);
                 return;
             }
             

@@ -31,6 +31,13 @@ $this->title = "Refund Details";
                 <span class="is__review-section__list--field">Refund Date</span>
                 <span class="is__review-section__list--detail"><?= $transactionRefundModel->refund_date; ?></span>
             </li>
+            <?php if(!empty($transactionRefundModel->response)): ?>
+                <?php $response = yii\helpers\Json::decode($transactionRefundModel->response); ?>
+                <li>
+                    <span class="is__review-section__list--field">Refund Message</span>
+                    <span class="is__review-section__list--detail"><?= !empty($response['msg']) ? $response['msg'] : '' ?></span>
+                </li>
+            <?php endif;?>
         </ul>
     </div>
 <?php endif;?>
