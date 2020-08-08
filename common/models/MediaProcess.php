@@ -17,6 +17,8 @@ class MediaProcess extends BaseMediaProcess
     const IS_PROCESSED = 1;
     const IS_READY_TO_PROCESS = 2;
     const IS_PROCESSED_FAILED = -1;
+    const TYPE_PHOTO = 'Photo';
+    const TYPE_SIGNATURE = 'Signature';
     
     public $schedulerJobError;
     
@@ -131,14 +133,18 @@ class MediaProcess extends BaseMediaProcess
 
         $destinationBucket = Yii::$app->params['amazons3.copymedia.bucket'];
         foreach ($mediaResults as $mediaId) {
-
+            
             $mediaProcessModel = MediaProcess::findById($mediaId, ['resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT]);
             if (empty($mediaProcessModel)) {
                 continue;
             }
-
+            
             try {
-
+                
+                if(empty($mediaProcessModel->media_path) && $mediaProcessModel->type == self::TYPE_PHOTO){
+                    $mediaProcessModel->media_path = $this->getExistingStudentPhoto($mediaProcessModel->student_id);
+                }
+                
                 $enrollment = $mediaProcessModel->enrollment_no;
                 $academicYear = $mediaProcessModel->academic_year_code;
                 $stream = preg_replace('/\s+/', '', $mediaProcessModel->blockCode->streamCode->name);
@@ -165,7 +171,7 @@ class MediaProcess extends BaseMediaProcess
                     $mediaProcessModel->is_processed = self::IS_PROCESSED_FAILED;
                 }
 
-                $mediaProcessModel->save(TRUE, ['is_processed']);
+                $mediaProcessModel->save(TRUE, ['is_processed', 'media_path']);
             }
             catch (\Exception $ex) {
                 $mediaProcessModel->response_error = $ex->getMessage();
@@ -174,6 +180,37 @@ class MediaProcess extends BaseMediaProcess
             }
         }
         return true;
+    }
+    
+    private function getExistingStudentPhoto($studentId)
+    {
+        $studentPhoto = StudentDocument::getStudentPhotoForAttendance($studentId, [
+               'type' => StudentDocument::PHOTO,
+               'returnPrivateUrl' => true
+        ]);
+        if(!$studentPhoto){
+            return false;
+        }
+        
+        $filePathInfo = pathinfo($studentPhoto);
+        $localAbsFilePath = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'] . DIRECTORY_SEPARATOR . $filePathInfo['basename'];
+        $s3object = Yii::$app->amazons3->getS3DocumentObject($studentPhoto);
+        file_put_contents($localAbsFilePath, $s3object['Body']->getContents());
+        Yii::$app->amazons3->bucket = Yii::$app->params['amazons3.bucket'];
+
+        $options = [
+            'ProcessLocalFile' => true,
+            'RenameFile' => true
+        ];
+        $model = new \common\models\Media;
+        $awsResponse = $model->processLocalFileAndCreateNewMedia($localAbsFilePath, $options);
+        if (!empty($awsResponse)) {
+            \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::PHOTO, $awsResponse['orig']);
+            
+            return $awsResponse['cdnPath'];
+        }
+        
+        return false;
     }
 
 }

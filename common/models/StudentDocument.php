@@ -256,33 +256,33 @@ class StudentDocument extends BaseStudentDocument
         $studentDocumentModel = self::findByStudentId($studentId, $options);
         
         if(!empty($studentDocumentModel)){
-            return Yii::$app->amazons3->getPrivateMediaUrl($studentDocumentModel->media->cdn_path);
+            return !empty($options['returnPrivateUrl']) ? $studentDocumentModel->media->cdn_path : Yii::$app->amazons3->getPrivateMediaUrl($studentDocumentModel->media->cdn_path);
         }
         
         if($options['type'] == self::PHOTO) {
         
             //if(!empty($studentModel->existing_learner)) {
                 $dir = ($studentModel->course_code == Course::SECONDARY) ? \Yii::$app->params['existing_learner.s3.sec_photo'].'/' : \Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/';
-                $photoUrl =  \Yii::$app->params['existing_learner.s3.uri'] . $dir.trim(strtolower($studentModel->enrollment_no)).'.jpg';
+                $privatePhotoUrl =  \Yii::$app->params['existing_learner.s3.uri'] . $dir.trim(strtolower($studentModel->enrollment_no)).'.jpg';
                 
                 Yii::$app->amazons3->bucket = Yii::$app->params['existing_learner.bucket'];
-                $photoUrl = Yii::$app->amazons3->getPrivateMediaUrl($photoUrl);
+                $photoUrl = Yii::$app->amazons3->getPrivateMediaUrl($privatePhotoUrl);
                 
                 $header_response = get_headers($photoUrl, 1); 
 
                 if ( $getDefaultPhoto && strpos( $header_response[0], "200" ) != true ){
-                    return \Yii::$app->params['student.default.photo'];
+                    return false;
                 }
-
-                return $photoUrl;
+                
+                return !empty($options['returnPrivateUrl']) ? $privatePhotoUrl : $photoUrl;
             //}
         }
         
         if($options['type'] == self::SIGNATURE) {            
-            return \Yii::$app->params['student.default.signature'];
+            return false;
         }
         
-        return \Yii::$app->params['student.default.photo'];
+        return false;
     }
     
     public static function getDocumentStatus($studentId)
