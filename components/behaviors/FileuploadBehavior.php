@@ -102,7 +102,8 @@ class FileuploadBehavior extends Behavior
                 $blockCode = $student['block_code'];
                 $courseCode = $student['course_code'];
                 
-                $this->dirPath = $this->uploadDir . '/' . $academicYear . "/" . $courseCode . "/" . $streamCode . "/" . $blockCode . "/" . $options['folder'];
+                $this->dirPath = $this->appendedDir = $academicYear . "/" . $courseCode . "/" . $streamCode . "/" . $blockCode . "/" . $options['folder'];
+                $this->dirPath = $this->uploadDir. "/". $this->dirPath;
                 $this->createDirectory($this->dirPath);
                 
                 $options['RenameFile'] = false;
