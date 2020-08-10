@@ -93,12 +93,10 @@ class FileuploadBehavior extends Behavior
     public function uploadFile(\yii\web\UploadedFile $attribute, $options = array())
     {
 
-        $renameWithEnrollment = "";
-        if (isset($options['studentId']) && isset($options['folder'])) {
+        if (!empty($options['studentId']) && !empty($options['folder'])) {
             $student  = Student::findById($options['studentId']);
             if (!empty($student) && !empty($student['enrollment_no'])) {
                 //Directory Should be formated.
-                $renameWithEnrollment = $student['enrollment_no'];
                 $academicYear = $student['academic_year_code'];
                 $streamCode = $student['stream_code'];
                 $blockCode = $student['block_code'];
