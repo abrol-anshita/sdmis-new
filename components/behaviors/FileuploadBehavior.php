@@ -104,7 +104,7 @@ class FileuploadBehavior extends Behavior
                 $this->dirPath = $academicYear . "/" . $courseCode . "/" . $streamCode . "/" . $blockCode . "/" . $options['folder'];
                 
                 $options['RenameFile'] = false;
-                $options['uniqueName'] = $student['enrollment_no'].".jpg";
+                $options['uniqueName'] = strtolower($student['enrollment_no']).".jpg";
 
             } else {
                 //lets create the directory structure
