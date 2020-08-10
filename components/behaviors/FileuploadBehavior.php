@@ -8,6 +8,7 @@ use yii\helpers\FileHelper;
 use yii\imagine\Image;
 use \Imagine\Image\Point;
 use \Imagine\Image\Box;
+use common\models\Student;
 use components\exceptions\AppException;
 
 /**
@@ -91,9 +92,31 @@ class FileuploadBehavior extends Behavior
     //https://hotexamples.com/examples/yii.imagine/Image/getImagine/php-image-getimagine-method-examples.html
     public function uploadFile(\yii\web\UploadedFile $attribute, $options = array())
     {
-      
-        //lets create the directory structure
-        $this->_createDirectoryByLimiter();
+
+        $renameWithEnrollment = "";
+        if (isset($options['studentId']) && isset($options['folder'])) {
+            $student  = Student::findById($options['studentId']);
+            if (!empty($student) && !empty($student['enrollment_no'])) {
+                //Directory Should be formated.
+                $renameWithEnrollment = $student['enrollment_no'];
+                $academicYear = $student['academic_year_code'];
+                $streamCode = $student['stream_code'];
+                $blockCode = $student['block_code'];
+                $courseCode = $student['course_code'];
+                $this->dirPath = $academicYear . "/" . $courseCode . "/" . $streamCode . "/" . $blockCode . "/" . $options['folder'];
+                
+                $options['RenameFile'] = false;
+                $options['uniqueName'] = $student['enrollment_no'].".jpg";
+
+            } else {
+                //lets create the directory structure
+                $this->_createDirectoryByLimiter();
+            }
+        } else {
+            //lets create the directory structure
+            $this->_createDirectoryByLimiter();
+        }
+
 
         if (isset($options['appendedDir']) && !empty($options['appendedDir'])) {
             $this->appendedDir = $options['appendedDir'];

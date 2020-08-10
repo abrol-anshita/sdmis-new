@@ -158,7 +158,7 @@ class MediaProcess extends BaseMediaProcess
                     $destinationPath .= $lot.'/';
                 }
                 
-                $destinationPath .= $academicYear . "/" . $stream . "/" . $block . "/" . $course . "/" . $type . "/" . $enrollment . '.jpg';
+                $destinationPath .= $academicYear . "/" . $course . "/" . $stream . "/" . $block . "/" . $type . "/" . $enrollment . '.jpg';
 
                 $s3Results = $s3Client->copyObject([
                     'Bucket' => $destinationBucket,
@@ -200,13 +200,14 @@ class MediaProcess extends BaseMediaProcess
 
         $options = [
             'ProcessLocalFile' => true,
-            'RenameFile' => true
+            'RenameFile' => false,
+            'studentId' => $studentId,
+            'folder' => 'photo',
         ];
         $model = new \common\models\Media;
         $awsResponse = $model->processLocalFileAndCreateNewMedia($localAbsFilePath, $options);
         if (!empty($awsResponse)) {
             \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::PHOTO, $awsResponse['orig']);
-            
             return $awsResponse['cdnPath'];
         }
         
