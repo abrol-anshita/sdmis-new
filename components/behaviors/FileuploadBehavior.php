@@ -101,7 +101,9 @@ class FileuploadBehavior extends Behavior
                 $streamCode = $student['stream_code'];
                 $blockCode = $student['block_code'];
                 $courseCode = $student['course_code'];
-                $this->dirPath = $academicYear . "/" . $courseCode . "/" . $streamCode . "/" . $blockCode . "/" . $options['folder'];
+                
+                $this->dirPath = $this->uploadDir . '/' . $academicYear . "/" . $courseCode . "/" . $streamCode . "/" . $blockCode . "/" . $options['folder'];
+                $this->createDirectory($this->dirPath);
                 
                 $options['RenameFile'] = false;
                 $options['uniqueName'] = strtolower($student['enrollment_no']).".jpg";
