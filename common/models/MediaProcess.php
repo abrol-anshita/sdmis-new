@@ -190,7 +190,7 @@ class MediaProcess extends BaseMediaProcess
     private function getExistingStudentPhoto($studentId, $type)
     {
         $studentPhoto = StudentDocument::getStudentPhotoForAttendance($studentId, [
-               'type' => StudentDocument::PHOTO,
+               'type' => ($type == MediaProcess::TYPE_PHOTO) ? StudentDocument::PHOTO : StudentDocument::SIGNATURE,
                'returnPrivateUrl' => true
         ]);
         if(!$studentPhoto){
@@ -212,7 +212,8 @@ class MediaProcess extends BaseMediaProcess
         $model = new \common\models\Media;
         $awsResponse = $model->processLocalFileAndCreateNewMedia($localAbsFilePath, $options);
         if (!empty($awsResponse)) {
-            \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::PHOTO, $awsResponse['orig']);
+            $docType =  ($type == MediaProcess::TYPE_PHOTO) ? StudentDocument::PHOTO : StudentDocument::SIGNATURE;
+            \common\models\StudentDocument::SaveDocument($studentId, $docType, $awsResponse['orig']);
             return $awsResponse['cdnPath'];
         }
         
