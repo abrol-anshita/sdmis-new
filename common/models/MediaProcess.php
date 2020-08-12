@@ -143,7 +143,7 @@ class MediaProcess extends BaseMediaProcess
             try {
 
                 if (!empty($mediaProcessModel->media_path) && $mediaProcessModel->type == self::TYPE_PHOTO) {
-                    $cdnPath = $this->getExistingStudentPhoto($mediaProcessModel->student_id);
+                    $cdnPath = $this->getExistingStudentPhoto($mediaProcessModel->student_id, $mediaProcessModel->type);
                     if (empty($cdnPath)) {
                         throw new Exception("We are looking media doesn't exist or s3 or uploading issue.");
                     }
@@ -187,7 +187,7 @@ class MediaProcess extends BaseMediaProcess
         return true;
     }
     
-    private function getExistingStudentPhoto($studentId)
+    private function getExistingStudentPhoto($studentId, $type)
     {
         $studentPhoto = StudentDocument::getStudentPhotoForAttendance($studentId, [
                'type' => StudentDocument::PHOTO,
@@ -207,7 +207,7 @@ class MediaProcess extends BaseMediaProcess
             'ProcessLocalFile' => true,
             'RenameFile' => false,
             'studentId' => $studentId,
-            'folder' => 'photo',
+            'folder' => strtolower($type),
         ];
         $model = new \common\models\Media;
         $awsResponse = $model->processLocalFileAndCreateNewMedia($localAbsFilePath, $options);
