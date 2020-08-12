@@ -313,6 +313,11 @@ use common\models\Student;
                                         </ul>
                                     </li>
                                     <li class="">
+                                        <a href="<?= Url::toRoute(['/home/video-gallery']); ?>" target="_blank"> 
+                                            Admission Video Gallery
+                                        </a> 
+                                    </li>
+                                    <li class="">
                                         <a href="<?= Url::toRoute(['/home/fee-related-queries']); ?>" target="_blank"> 
                                             Fee Related Queries
                                         </a> 

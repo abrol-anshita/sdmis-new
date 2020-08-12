@@ -16,6 +16,7 @@ use common\models\Block;
 use common\models\AcademicYear;
 use common\models\Subject;
 use common\models\StudentRecheckSubject;
+use common\models\search\VideoGallerySearch;
 
 /**
  * Description of HomeController
@@ -286,9 +287,15 @@ class HomeController extends AppController
         return $this->render('faqs');
     }
 	
-	public function actionVideoGallery()
+    public function actionVideoGallery()
     {
-        return $this->render('video-gallery');
+        $searchModel = new VideoGallerySearch;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        
+        return $this->render('video-gallery', [
+            'dataProvider' => $dataProvider,
+            'model' => $searchModel
+        ]);
     }
 
 

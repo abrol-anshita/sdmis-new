@@ -1,127 +1,94 @@
 <?php
+
+use yii\helpers\Html;
+use common\models\Course;
+use common\models\Medium;
+
+$courses = Course::getCourseDropdown();
+$mediums = Medium::getStudyMediumDropdown();
+
 $this->title = 'Video Gallery';
 ?>
-
+<?php
+$form = \yii\bootstrap\ActiveForm::begin([
+            'id' => 'VideoGalleryForm',
+            'action' => \yii\helpers\Url::toRoute(['home/video-gallery']),
+            'method' => 'GET',
+        ]);
+?>
 <div class="page-bodySection">
-  <div class="student-dashboard">
-    <div class="container">
-      <div class="row">
-        <div class="col-12">
-          <div class="student-dashboard__content">
-            <div class="inner__wrapper static__inner">
-              <div class="row">
+    <div class="student-dashboard">
+        <div class="container">
+            <div class="row">
                 <div class="col-12">
-                  <div class="inner__wrapper__head text-center"> Video Gallery </div>
-                  <div class="inner__wrapper__main">
-                    <div class="row">
-                      <div class="col-12 col-md-4">
-                        <div class="form-group">
-                          <label class="is__form__label is__form__label__required" for="select-class"><span class="is__form__label--title">Select Class</span></label>
-                          <select id="select-class" class="chzn-search chznSearchSingle showStudyCenter" name="select-class">
-                            <option value="">Select Class</option>
-                            <option value="1">Secondary</option>
-                            <option value="2">Senior Secondary</option>
-                          </select>
-                        </div>
-                      </div>
-                      <div class="col-12 col-md-5">
-                        <div class="form-group">
-                          <label class="is__form__label is__form__label__required" for="select-class"><span class="is__form__label--title">Select Language</span></label>
-                          <select id="select-class" class="chzn-search chznSearchSingle showStudyCenter" name="select-class">
-                            <option value="">Select Language</option>
-                            <option value="1">Hindi</option>
-                            <option value="2">English</option>
-                          </select>
-                        </div>
-                      </div>
-                      <div class="col-12 col-md-3 mt-lg-4">
-                        <div class="is__button__container is__button__container--right"> <a id="state-reset" class="button button--right-res-full button--small button--radius blue" name="button" href="/registration/locate-study-center">Reset</a>
-                          <button type="submit" class="button button--right-res-full button--small button--radius blue" name="button">Submit</button>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="row">
-                    
-                    <div class="col-lg-12">
-                    	<div class="stream__data mt-lg-4"> 
-                                            <h4 class="text-center"><strong style="color:#fb4d66;">Class:</strong> IX /  <strong style="color:#fb4d66;">Subject:</strong> English</h4>
+                    <div class="student-dashboard__content">
+                        <div class="inner__wrapper static__inner">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="inner__wrapper__head text-center"> Video Gallery </div>
+                                    <div class="inner__wrapper__main">
+                                        <div class="row">
+                                            <div class="col-12 col-md-4">
+                                                <?=
+                                                        $form->field($model, 'course_code', [
+                                                            'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                            'options' => ['class' => 'form-group'],
+                                                            'labelOptions' => ['class' => 'is__form__label']])
+                                                        ->dropDownList(\common\models\Course::getCourseDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Course'])
+                                                        ->label('<span class="is__form__label--title">Course</span>');
+                                                ?>
                                             </div>
-                    </div>
-                    
-                    
-                      <div class="col-lg-12">
-                        <div class="galleryWrap videogallery">
-                          <section class="categoriesBox">
-                            <h2 class="text-center"><span>GRADUATION CEREMONY CLASS-3 PART-I (2017-18)</span></h2>
-                            <figure> <a data-fancybox="" href="https://www.youtube.com/watch?v=_sI_Ps7JSEk">
-            <img src="https://img.youtube.com/vi/_sI_Ps7JSEk/mqdefault.jpg">
-        </a>
-                              
-                            </figure>
-                            <div class="galleryPostWrap"> <i class="fa fa-calendar"></i> <span class="marqq">Posted Date :</span> 21 Dec 2018 </div>
-                            
-                          </section>
-                          
-                            <section class="categoriesBox">
-                            <h2 class="text-center"><span>GRADUATION CEREMONY CLASS-3 PART-I (2017-18)</span></h2>
-                            <figure> <a href="photo-gallery-detail.php"><img src="https://img.youtube.com/vi/_sI_Ps7JSEk/mqdefault.jpg"></a>
-                              
-                            </figure>
-                            <div class="galleryPostWrap"> <i class="fa fa-calendar"></i> <span class="marqq">Posted Date :</span> 21 Dec 2018 </div>
-                            
-                          </section>
-                          
-                          
-                            <section class="categoriesBox">
-                            <h2 class="text-center"><span>GRADUATION CEREMONY CLASS-3 PART-I (2017-18)</span></h2>
-                            <figure> <a href="photo-gallery-detail.php"><img src="https://img.youtube.com/vi/_sI_Ps7JSEk/mqdefault.jpg"></a>
-                              
-                            </figure>
-                            <div class="galleryPostWrap"> <i class="fa fa-calendar"></i> <span class="marqq">Posted Date :</span> 21 Dec 2018 </div>
-                            
-                          </section>
-                          
-                          
-                            <section class="categoriesBox">
-                            <h2 class="text-center"><span>GRADUATION CEREMONY CLASS-3 PART-I (2017-18)</span></h2>
-                            <figure> <a href="photo-gallery-detail.php"><img src="https://img.youtube.com/vi/_sI_Ps7JSEk/mqdefault.jpg"></a>
-                              
-                            </figure>
-                            <div class="galleryPostWrap"> <i class="fa fa-calendar"></i> <span class="marqq">Posted Date :</span> 21 Dec 2018 </div>
-                            
-                          </section>
-                          
-                          
-                            <section class="categoriesBox">
-                            <h2 class="text-center"><span>GRADUATION CEREMONY CLASS-3 PART-I (2017-18)</span></h2>
-                            <figure> <a href="photo-gallery-detail.php"><img src="https://img.youtube.com/vi/_sI_Ps7JSEk/mqdefault.jpg"></a>
-                              
-                            </figure>
-                            <div class="galleryPostWrap"> <i class="fa fa-calendar"></i> <span class="marqq">Posted Date :</span> 21 Dec 2018 </div>
-                            
-                          </section>
-                          
-                          
-                            <section class="categoriesBox">
-                            <h2 class="text-center"><span>GRADUATION CEREMONY CLASS-3 PART-I (2017-18)</span></h2>
-                            <figure> <a href="photo-gallery-detail.php"><img src="https://img.youtube.com/vi/_sI_Ps7JSEk/mqdefault.jpg"></a>
-                              
-                            </figure>
-                            <div class="galleryPostWrap"> <i class="fa fa-calendar"></i> <span class="marqq">Posted Date :</span> 21 Dec 2018 </div>
-                            
-                          </section>
-                          
+                                            <div class="col-12 col-md-5">
+                                                <?=
+                                                        $form->field($model, 'medium_code', [
+                                                            'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                            'options' => ['class' => 'form-group'],
+                                                            'labelOptions' => ['class' => 'is__form__label']])
+                                                        ->dropDownList([Medium::HINDI => 'Hindi', Medium::ENGLISH => 'English'], ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Medium'])
+                                                        ->label('<span class="is__form__label--title">Medium</span>');
+                                                ?>
+                                            </div>
+                                            <div class="col-12 col-md-3 mt-lg-4">
+                                                <div class="is__button__container is__button__container--right">
+                                                    <?= Html::submitButton('Submit', ['class' => 'button button--right-res-full button--small button--radius blue']) ?>
+                                                    <?= Html::a('Reset', ['home/video-gallery'], ['class' => 'button button--right-res-full button--small button--radius blue']) ?>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="stream__data mt-lg-4"> 
+                                                    <h4 class="text-center"><strong style="color:#fb4d66;">Class:</strong> <?= !empty($courses[$model->course_code]) ? $courses[$model->course_code] : 'All' ?> /  
+                                                        <strong style="color:#fb4d66;">Medium:</strong> <?= !empty($mediums[$model->medium_code]) ? $mediums[$model->medium_code] : 'All' ?></h4>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <div class="galleryWrap videogallery">
+                                                    <?php $records = $dataProvider->getModels(); ?>
+                                                    <?php if (!empty($records)): ?>
+                                                        <?php foreach ($records as $record): ?>
+                                                            <section class="categoriesBox">
+                                                                <h2 class="text-center"><span><?= $record->title; ?></span></h2>
+                                                                <figure> 
+                                                                    <a data-fancybox="" href="<?= $record->url;?>">
+                                                                        <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($record->media->cdn_path)?>">
+                                                                    </a>
+                                                                </figure>
+                                                                <div class="galleryPostWrap"> <i class="fa fa-calendar"></i> <span class="marqq">Posted Date :</span> <?= date('d-M-Y', $record->created_on); ?> </div>
+                                                            </section>
+                                                        <?php endforeach; ?>
+                                                    <?php endif; ?>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                      </div>
                     </div>
-                  </div>
                 </div>
-              </div>
             </div>
-          </div>
         </div>
-      </div>
     </div>
-  </div>
 </div>
-</div>
+<?php \yii\bootstrap\ActiveForm::end(); ?>

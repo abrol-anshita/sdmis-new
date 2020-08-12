@@ -16,11 +16,13 @@ class VideoGallerySearch extends Model
 {
     public $title;
     public $status;
+    public $medium_code;
+    public $course_code;
     
     public function rules()
     {
         return [
-            ['status', 'integer'],
+            [['status', 'course_code', 'medium_code'], 'integer'],
             ['title', 'string']
         ];
     }
@@ -55,8 +57,11 @@ class VideoGallerySearch extends Model
         $this->load($params);
         
         $query->andFilterWhere([
-            'is_active' => $this->status
+            'is_active' => $this->status,
+            'course_code' => $this->course_code,
+            'medium_code' => $this->medium_code
         ]);
+        
         $query->andFilterWhere(['like', 'video_gallery.title', $this->title]);
         
         return $dataProvider;
