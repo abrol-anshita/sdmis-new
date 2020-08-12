@@ -58,7 +58,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                         <div class="row">
                                             <div class="col-lg-12">
                                                 <div class="stream__data mt-lg-4"> 
-                                                    <h4 class="text-center"><strong style="color:#fb4d66;">Class:</strong> <?= !empty($courses[$model->course_code]) ? $courses[$model->course_code] : 'All' ?> /  
+                                                    <h4 class="text-center"><strong style="color:#fb4d66;">Course:</strong> <?= !empty($courses[$model->course_code]) ? $courses[$model->course_code] : 'All' ?> /  
                                                         <strong style="color:#fb4d66;">Medium:</strong> <?= !empty($mediums[$model->medium_code]) ? $mediums[$model->medium_code] : 'All' ?></h4>
                                                 </div>
                                             </div>
