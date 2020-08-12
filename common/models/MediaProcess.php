@@ -4,6 +4,7 @@ namespace common\models;
 
 use Yii;
 use common\models\base\MediaProcess as BaseMediaProcess;
+use Exception;
 
 /**
  * Description of MediaProcess
@@ -140,9 +141,13 @@ class MediaProcess extends BaseMediaProcess
             }
             
             try {
-                
-                if(empty($mediaProcessModel->media_path) && $mediaProcessModel->type == self::TYPE_PHOTO){
-                    $mediaProcessModel->media_path = $this->getExistingStudentPhoto($mediaProcessModel->student_id);
+
+                if (!empty($mediaProcessModel->media_path) && $mediaProcessModel->type == self::TYPE_PHOTO) {
+                    $cdnPath = $this->getExistingStudentPhoto($mediaProcessModel->student_id);
+                    if (empty($cdnPath)) {
+                        throw new Exception("We are looking media doesn't exist or s3 or uploading issue.");
+                    }
+                    $mediaProcessModel->media_path = $cdnPath;
                 }
                 
                 $enrollment = $mediaProcessModel->enrollment_no;
