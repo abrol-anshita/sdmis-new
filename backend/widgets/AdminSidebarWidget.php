@@ -1159,6 +1159,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/banner/index']),
                         'name' => 'Banner'
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/video-gallery/index']),
+                        'name' => 'Video Gallery'
                     ]
                 ]
             ],
