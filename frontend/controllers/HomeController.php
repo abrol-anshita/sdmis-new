@@ -285,6 +285,12 @@ class HomeController extends AppController
     {
         return $this->render('faqs');
     }
+	
+	public function actionVideoGallery()
+    {
+        return $this->render('video-gallery');
+    }
+
 
     public function actionProDetail()
     {

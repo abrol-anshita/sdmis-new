@@ -11,7 +11,7 @@ $this->title = 'FAQs';
                             <div class="row">
                                 <div class="col-12">
                                     <div class="inner__wrapper__head text-center">
-                                        FAQ's    
+                                        FAQ's 
                                     </div> 
                                     <div class="inner__wrapper__main">
                                         <div class="stream__data"> 
