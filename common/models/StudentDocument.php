@@ -105,6 +105,8 @@ class StudentDocument extends BaseStudentDocument
     
     public static function SaveDocument($studentId, $type, $mediaId)
     {
+        $studentModel = Student::findById($studentId);
+        
         $model = self::findByStudentId($studentId, [
             'type' => $type,
             'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
@@ -113,7 +115,7 @@ class StudentDocument extends BaseStudentDocument
             $model = new \common\models\StudentDocument();
             $model->student_id = $studentId;
             $model->type = $type;
-            if(Yii::$app->student->identity->application_status == \common\models\Student::APPLICATION_STATUS_DOC_REQUIRED){
+            if($studentModel['application_status'] == Student::APPLICATION_STATUS_DOC_REQUIRED){
                 $model->is_approved = self::IS_RE_UPLOADED;
             }else{
                 $model->is_approved = self::IS_APPROVED_NO;
