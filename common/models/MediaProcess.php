@@ -142,7 +142,7 @@ class MediaProcess extends BaseMediaProcess
             
             try {
 
-                if (!empty($mediaProcessModel->media_path) && $mediaProcessModel->type == self::TYPE_PHOTO) {
+                if (empty($mediaProcessModel->media_path) && $mediaProcessModel->type == self::TYPE_PHOTO) {
                     $cdnPath = $this->getExistingStudentPhoto($mediaProcessModel->student_id, $mediaProcessModel->type);
                     if (empty($cdnPath)) {
                         throw new Exception("We are looking media doesn't exist or s3 or uploading issue.");
@@ -189,18 +189,27 @@ class MediaProcess extends BaseMediaProcess
     
     private function getExistingStudentPhoto($studentId, $type)
     {
+        
         $studentPhoto = StudentDocument::getStudentPhotoForAttendance($studentId, [
                'type' => ($type == MediaProcess::TYPE_PHOTO) ? StudentDocument::PHOTO : StudentDocument::SIGNATURE,
                'returnPrivateUrl' => true
         ]);
+
         if(!$studentPhoto){
             return false;
         }
-        
+  
+        \Yii::$app->set('amazons3', [
+            'class' => 'components\AmazonS3',
+        ]);
+
         $filePathInfo = pathinfo($studentPhoto);
         $localAbsFilePath = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'] . DIRECTORY_SEPARATOR . $filePathInfo['basename'];
-        $s3object = Yii::$app->amazons3->getS3DocumentObject($studentPhoto);
+        $s3object = Yii::$app->amazons3->getS3DocumentObject($studentPhoto, true);
+      
+
         file_put_contents($localAbsFilePath, $s3object['Body']->getContents());
+        
         Yii::$app->amazons3->bucket = Yii::$app->params['amazons3.bucket'];
 
         $options = [

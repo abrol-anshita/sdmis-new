@@ -54,23 +54,15 @@ class AmazonS3 extends Component
         parent::init();
     }
     
-    public function getPrivateMediaUrl($mediaPath)
+    public function getPrivateMediaUrl($mediaPath, $lookupExistingStudent = false)
     {
         $parseUrl = parse_url($mediaPath, PHP_URL_PATH);
         $key = ltrim($parseUrl, "/");
  
-        if(!empty(Yii::$app->params['exist.amazons3.bucket']) && strpos($mediaPath, Yii::$app->params['exist.amazons3.bucket'])){
-            $this->s3Client = new S3Client(array(
-                'credentials' => array(
-                    'key' => Yii::$app->params['exist.amazons3.key'],
-                    'secret' => Yii::$app->params['exist.amazons3.secret']
-                ),
-                'region' => Yii::$app->params['exist.amazons3.region'],
-                'version' => 'latest'
-            ));
-            $this->bucket = Yii::$app->params['exist.amazons3.bucket'];
-        }
-        
+        if( $lookupExistingStudent && strpos($mediaPath, Yii::$app->params['existing_learner.bucket'])){
+            $this->bucket = Yii::$app->params['existing_learner.bucket'];
+       }
+
         $url_creator = $this->s3Client->getCommand('GetObject', [
             'Bucket' => $this->bucket,
             'Key' => $key
@@ -81,10 +73,14 @@ class AmazonS3 extends Component
         return (string) $request->getUri();
     }
 
-    public function getS3DocumentObject($mediaPath)
+    public function getS3DocumentObject($mediaPath, $lookupExistingStudent = false)
     {
         $parseUrl = parse_url($mediaPath, PHP_URL_PATH);
         $key = ltrim($parseUrl, "/");
+
+        if( $lookupExistingStudent && strpos($mediaPath, Yii::$app->params['existing_learner.bucket'])){
+            $this->bucket = Yii::$app->params['existing_learner.bucket'];
+       }
 
         $s3Object = $this->s3Client->getObject([
             'Bucket' => $this->bucket,

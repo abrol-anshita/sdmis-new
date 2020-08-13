@@ -266,12 +266,10 @@ class StudentDocument extends BaseStudentDocument
             //if(!empty($studentModel->existing_learner)) {
                 $dir = ($studentModel->course_code == Course::SECONDARY) ? \Yii::$app->params['existing_learner.s3.sec_photo'].'/' : \Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/';
                 $privatePhotoUrl =  \Yii::$app->params['existing_learner.s3.uri'] . $dir.trim(strtolower($studentModel->enrollment_no)).'.jpg';
-                
-                Yii::$app->amazons3->bucket = Yii::$app->params['existing_learner.bucket'];
-                $photoUrl = Yii::$app->amazons3->getPrivateMediaUrl($privatePhotoUrl);
-                
-                $header_response = get_headers($photoUrl, 1); 
 
+                $photoUrl = Yii::$app->amazons3->getPrivateMediaUrl($privatePhotoUrl, true);
+
+                $header_response = get_headers($photoUrl, 1); 
                 if ( $getDefaultPhoto && strpos( $header_response[0], "200" ) != true ){
                     return false;
                 }
