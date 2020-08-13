@@ -145,11 +145,23 @@ class MediaProcess extends BaseMediaProcess
                 if (empty($mediaProcessModel->media_path) && $mediaProcessModel->type == self::TYPE_PHOTO) {
                     $cdnPath = $this->getExistingStudentPhoto($mediaProcessModel->student_id, $mediaProcessModel->type);
                     if (empty($cdnPath)) {
-                        throw new Exception("We are looking media doesn't exist or s3 or uploading issue.");
+                        throw new Exception("We are looking photo doesn't exist on existing student bucket.");
                     }
                     $mediaProcessModel->media_path = $cdnPath;
                 }
-                
+
+                if (empty($mediaProcessModel->media_path) && $mediaProcessModel->type == self::TYPE_SIGNATURE) {
+                    $cdnPath = $this->getExistingStudentPhoto($mediaProcessModel->student_id, $mediaProcessModel->type);
+                    if (empty($cdnPath)) {
+                        throw new Exception("We are looking signature doesn't exist on existing student bucket.");
+                    }
+                    $mediaProcessModel->media_path = $cdnPath;
+                }
+
+                if (empty($mediaProcessModel->media_path)) {
+                    throw new Exception("We are looking media path doesn't exist in our database.");
+                }
+
                 $enrollment = $mediaProcessModel->enrollment_no;
                 $academicYear = $mediaProcessModel->academic_year_code;
                 $stream = preg_replace('/\s+/', '', $mediaProcessModel->blockCode->streamCode->name);
@@ -164,6 +176,9 @@ class MediaProcess extends BaseMediaProcess
                 }
                 
                 $destinationPath .= $academicYear . "/" . $course . "/" . $stream . "/" . $block . "/" . $type . "/" . $enrollment . '.jpg';
+
+
+                print_r($mediaProcessModel->media_path); die;
 
                 $s3Results = $s3Client->copyObject([
                     'Bucket' => $destinationBucket,
