@@ -14,6 +14,7 @@ use Yii;
  * @property string $title
  * @property int $media_id
  * @property string $url
+ * @property int $is_chapter
  * @property int $is_active
  * @property int $created_on
  * @property int $created_by
@@ -43,7 +44,7 @@ class VideoGallery extends \yii\db\ActiveRecord
     {
         return [
             [['course_code', 'medium_code', 'title', 'media_id', 'url'], 'required'],
-            [['course_code', 'medium_code', 'media_id', 'is_active', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['course_code', 'medium_code', 'media_id', 'is_chapter', 'is_active', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['guid'], 'string', 'max' => 36],
             [['title'], 'string', 'max' => 100],
             [['url'], 'string', 'max' => 255],
@@ -69,6 +70,7 @@ class VideoGallery extends \yii\db\ActiveRecord
             'title' => Yii::t('app', 'Title'),
             'media_id' => Yii::t('app', 'Media ID'),
             'url' => Yii::t('app', 'Url'),
+            'is_chapter' => Yii::t('app', 'Is Chapter'),
             'is_active' => Yii::t('app', 'Is Active'),
             'created_on' => Yii::t('app', 'Created On'),
             'created_by' => Yii::t('app', 'Created By'),

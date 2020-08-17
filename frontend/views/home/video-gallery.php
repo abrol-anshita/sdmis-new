@@ -28,7 +28,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                     <div class="inner__wrapper__head text-center"> Video Gallery </div>
                                     <div class="inner__wrapper__main">
                                         <div class="row">
-                                            <div class="col-12 col-md-4">
+                                            <div class="col-12 col-md-3">
                                                 <?=
                                                         $form->field($model, 'course_code', [
                                                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
@@ -38,7 +38,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                                         ->label('<span class="is__form__label--title">Course</span>');
                                                 ?>
                                             </div>
-                                            <div class="col-12 col-md-5">
+                                            <div class="col-12 col-md-4">
                                                 <?=
                                                         $form->field($model, 'medium_code', [
                                                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
@@ -46,6 +46,16 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                                             'labelOptions' => ['class' => 'is__form__label']])
                                                         ->dropDownList([Medium::HINDI => 'Hindi', Medium::ENGLISH => 'English'], ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Medium'])
                                                         ->label('<span class="is__form__label--title">Medium</span>');
+                                                ?>
+                                            </div>
+                                            <div class="col-12 col-md-2">
+                                                <?=
+                                                        $form->field($model, 'is_chapter', [
+                                                            'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                            'options' => ['class' => 'form-group'],
+                                                            'labelOptions' => ['class' => 'is__form__label']])
+                                                        ->dropDownList(['1' => 'Yes', '0' => 'No'], ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select'])
+                                                        ->label('<span class="is__form__label--title">Is Chapter</span>');
                                                 ?>
                                             </div>
                                             <div class="col-12 col-md-3 mt-lg-4">

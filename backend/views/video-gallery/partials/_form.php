@@ -68,6 +68,16 @@ $form = ActiveForm::begin([
     </div>
     <div class="col-md-4 col-sm-12">
         <?=
+                $form->field($model, 'is_chapter', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        ['1' => 'Yes', '0' => 'No'], ['class' => 'chzn-select']
+                )->label('Is Chapter');
+        ?>
+    </div>
+    <div class="col-md-4 col-sm-12">
+        <?=
                 $form->field($model, 'is_active', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
