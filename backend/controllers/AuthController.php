@@ -533,6 +533,11 @@ class AuthController extends AdminController
         $scParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
         $studyCenterModel = \common\models\StudyCenter::findByCode($code, $scParams);
         $isRequired = $studyCenterModel->renewal_required;
+        $isForeignAI = false;
+        if($studyCenterModel->regional_center_code == \common\models\Regional::REGION_CODE_FOREIGN && 
+                $studyCenterModel->country_code != \common\models\location\Country::INDIA_COUNTRY){
+            $isForeignAI = true;
+        }
         if (!$isRequired) {
             throw new \components\exceptions\AppException("Oops! You are not eligible for this action");
         }
@@ -546,7 +551,7 @@ class AuthController extends AdminController
             if ($model->validate()) {
                 $referenceId = $studyCenterModel->id;
                 $params = [];
-                $renewalFees = \common\models\OtherFee::calculateRenewalFees();
+                $renewalFees = \common\models\OtherFee::calculateRenewalFees($isForeignAI);
                 $otherFeeId = \common\models\OtherFee::addRenewalFees($renewalFees, $studyCenterModel->id);
                 $params['other_fee_id'] = $otherFeeId;
                 $params['no_of_units'] = 1;
@@ -567,7 +572,8 @@ class AuthController extends AdminController
         return $this->render('non-functional-renewal-form', [
                     'model' => $model,
                     'code' => $code,
-                    'aiName' => $studyCenterModel->name
+                    'aiName' => $studyCenterModel->name,
+                    'isForeignAI' => $isForeignAI
         ]);
     }
     

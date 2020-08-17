@@ -111,7 +111,7 @@ class PaymentController extends HomeController
                 'txnid' => $orderId,
                 'amount' => $fees,
                 'productinfo' => !empty($params['isShortFee']) ? \common\models\OtherFee::MODULE_SHORT_FEE : \common\models\OtherFee::MODULE_RENEWAL,
-                'firstname' => $this->_studyCenterModel->name,
+                'firstname' => preg_replace("/[^A-Za-z0-9. ]/", '', $this->_studyCenterModel->name),
                 'udf1' => $this->_studyCenterModel->code,
                // 'udf2' => $this->_studentModel->course_code,
                // 'udf3' => $this->_studentModel->father_name
