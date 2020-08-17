@@ -901,16 +901,21 @@ class EserviceController extends AppController
         //Fetching Previous Details
         $previous_dob = $this->fetchPreviousDetails($eserviceId);
         $mobileNo = Yii::$app->student->identity->mobile_no;
+        $blockCode = Yii::$app->student->identity->block_code;
+        $academicYearCode = Yii::$app->student->identity->academic_year_code;
+        $courseCode = Yii::$app->student->identity->course_code;
         if($eserviceId == Eservice::DOB_CORRECTION){
             $startDate =  date("01-m-Y", strtotime($previous_dob));
             $endDate =  date("t-m-Y", strtotime($previous_dob));
             $title = "DOB Correction";
+            
+            if($previous_dob == '1970-01-01'){
+                $endDate = \common\models\StudentEservice::getMinDOBForBlock($blockCode, $academicYearCode, $courseCode);
+                $startDate = '01-01-1900';
+            }
         }
         
         if($eserviceId == Eservice::DOB_CHANGE){
-            $blockCode = Yii::$app->student->identity->block_code;
-            $academicYearCode = Yii::$app->student->identity->academic_year_code;
-            $courseCode = Yii::$app->student->identity->course_code;
             $endDate = \common\models\StudentEservice::getMinDOBForBlock($blockCode, $academicYearCode, $courseCode);
             $startDate = '01-01-1900';
             $title = "DOB Change";
