@@ -3,6 +3,7 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use common\models\Student;
+use common\models\Stream;
 
 $this->registerJs('EserviceController.createUpdate();');
 $this->title = 'Eservice - Add Subject';
@@ -163,7 +164,7 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
                                             'class' => 'c9n-ippt',]);
                                         ?>
                                         <?php 
-                                        if (Yii::$app->student->identity->stream_code < 3) { ?>
+                                        if (in_array(Yii::$app->student->identity->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])) { ?>
                                             <?php   $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code, [
                                                 'tradeIsNull' => TRUE
                                             ]);
