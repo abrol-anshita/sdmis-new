@@ -11,6 +11,7 @@ use Yii;
  * @property string $guid
  * @property int $course_code
  * @property int $medium_code
+ * @property int $subject_code
  * @property string $title
  * @property int $media_id
  * @property string $url
@@ -26,6 +27,7 @@ use Yii;
  * @property Media $media
  * @property Medium $mediumCode
  * @property User $modifiedBy
+ * @property Subject $subjectCode
  */
 class VideoGallery extends \yii\db\ActiveRecord
 {
@@ -44,7 +46,7 @@ class VideoGallery extends \yii\db\ActiveRecord
     {
         return [
             [['course_code', 'medium_code', 'title', 'media_id', 'url'], 'required'],
-            [['course_code', 'medium_code', 'media_id', 'is_chapter', 'is_active', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['course_code', 'medium_code', 'subject_code', 'media_id', 'is_chapter', 'is_active', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['guid'], 'string', 'max' => 36],
             [['title'], 'string', 'max' => 100],
             [['url'], 'string', 'max' => 255],
@@ -54,6 +56,7 @@ class VideoGallery extends \yii\db\ActiveRecord
             [['media_id'], 'exist', 'skipOnError' => true, 'targetClass' => Media::className(), 'targetAttribute' => ['media_id' => 'id']],
             [['medium_code'], 'exist', 'skipOnError' => true, 'targetClass' => Medium::className(), 'targetAttribute' => ['medium_code' => 'code']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
+            [['subject_code'], 'exist', 'skipOnError' => true, 'targetClass' => Subject::className(), 'targetAttribute' => ['subject_code' => 'code']],
         ];
     }
 
@@ -67,6 +70,7 @@ class VideoGallery extends \yii\db\ActiveRecord
             'guid' => Yii::t('app', 'Guid'),
             'course_code' => Yii::t('app', 'Course Code'),
             'medium_code' => Yii::t('app', 'Medium Code'),
+            'subject_code' => Yii::t('app', 'Subject Code'),
             'title' => Yii::t('app', 'Title'),
             'media_id' => Yii::t('app', 'Media ID'),
             'url' => Yii::t('app', 'Url'),
@@ -117,5 +121,13 @@ class VideoGallery extends \yii\db\ActiveRecord
     public function getModifiedBy()
     {
         return $this->hasOne(User::className(), ['id' => 'modified_by']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjectCode()
+    {
+        return $this->hasOne(Subject::className(), ['code' => 'subject_code']);
     }
 }

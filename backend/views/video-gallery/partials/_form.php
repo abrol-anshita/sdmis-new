@@ -5,8 +5,10 @@ use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use common\models\Course;
 use common\models\Medium;
+use common\models\Subject;
 
 $this->registerJs('ExaminerController.upload()');
+$this->registerJs('CommonStudentController.getSubject()');
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -52,7 +54,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        [Course::SECONDARY => 'Secondary', Course::SENIOR_SECONDARY => 'Sr. Secondary'], ['class' => 'chzn-select', 'prompt' => 'Select']
+                        [Course::SECONDARY => 'Secondary', Course::SENIOR_SECONDARY => 'Sr. Secondary'], ['class' => 'chzn-select course_code', 'prompt' => 'Select']
                 )->label('Course');
         ?>
     </div>
@@ -68,12 +70,23 @@ $form = ActiveForm::begin([
     </div>
     <div class="col-md-4 col-sm-12">
         <?=
-                $form->field($model, 'is_chapter', [
+                $form->field($model, 'subject_code', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        ['1' => 'Yes', '0' => 'No'], ['class' => 'chzn-select']
-                )->label('Is Chapter');
+                Subject::getSubjectDropdown(), ['class' => 'chzn-select subject_code', 'prompt' => 'Select']
+                )->label('Subject');
+        ?>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-4 col-sm-12">
+        <?=
+        $form->field($model, 'is_chapter')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Chapter No'
+        ])->label('Chapter No'); 
         ?>
     </div>
     <div class="col-md-4 col-sm-12">
