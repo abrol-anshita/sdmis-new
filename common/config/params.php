@@ -36,7 +36,7 @@ return [
     'email.fromEmail' => 'admin@nios.ac.in',
     
     'applicationEnv' => 'PROD',
-    'cacheBustingTimestamp' => '2019122841',
+    'cacheBustingTimestamp' => '2019122842',
     'master.password' => 'ispl@nios!@12',
     
     'paginationLimit' => 100,
