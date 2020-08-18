@@ -14,20 +14,22 @@ use yii\data\ActiveDataProvider;
  */
 class VideoGallerySearch extends Model
 {
+
     public $title;
     public $status;
     public $medium_code;
     public $course_code;
+    public $subject_code;
     public $is_chapter;
-    
+
     public function rules()
     {
         return [
-            [['status', 'course_code', 'medium_code', 'is_chapter'], 'integer'],
+            [['status', 'course_code', 'medium_code', 'is_chapter', 'subject_code'], 'integer'],
             ['title', 'string']
         ];
     }
-    
+
     /**
      * @inheritdoc
      */
@@ -36,7 +38,7 @@ class VideoGallerySearch extends Model
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-    
+
     /**
      * Creates data provider instance with search query applied
      *
@@ -56,16 +58,38 @@ class VideoGallerySearch extends Model
         ]);
 
         $this->load($params);
-        
+
         $query->andFilterWhere([
             'is_active' => $this->status,
             'course_code' => $this->course_code,
             'medium_code' => $this->medium_code,
             'is_chapter' => $this->is_chapter,
+            'subject_code' => $this->subject_code,
         ]);
-        
+
         $query->andFilterWhere(['like', 'video_gallery.title', $this->title]);
-        
+
         return $dataProvider;
     }
+
+    public function getChapters()
+    {
+        $chapters = VideoGallery::find()->select([
+                    new \yii\db\Expression('DISTINCT is_chapter')
+                ])->asArray()->all();
+        $list = [];
+        if (empty($chapters)) {
+            return $list;
+        }
+
+        $chapters = \yii\helpers\ArrayHelper::getColumn($chapters, 'is_chapter');
+        foreach ($chapters as $key => $chapter) {
+            if ($chapter <= 0) {
+                continue;
+            }
+            $list[$chapter] = "Chapter {$chapter}";
+        }
+        return $list;
+    }
+
 }

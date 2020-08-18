@@ -3,9 +3,12 @@
 use yii\helpers\Html;
 use common\models\Course;
 use common\models\Medium;
+use common\models\Subject;
 
 $courses = Course::getCourseDropdown();
 $mediums = Medium::getStudyMediumDropdown();
+
+$this->registerJs("RegistrationController.getSubject()");
 
 $this->title = 'Video Gallery';
 ?>
@@ -34,11 +37,11 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                             'options' => ['class' => 'form-group'],
                                                             'labelOptions' => ['class' => 'is__form__label']])
-                                                        ->dropDownList(\common\models\Course::getCourseDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Course'])
+                                                        ->dropDownList(\common\models\Course::getCourseDropdown(), ['class' => 'chzn-search chznSearchSingle course_code', 'prompt' => 'Select Course'])
                                                         ->label('<span class="is__form__label--title">Course</span>');
                                                 ?>
                                             </div>
-                                            <div class="col-12 col-md-4">
+                                            <div class="col-12 col-md-3">
                                                 <?=
                                                         $form->field($model, 'medium_code', [
                                                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
@@ -48,17 +51,38 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                                         ->label('<span class="is__form__label--title">Medium</span>');
                                                 ?>
                                             </div>
-                                            <div class="col-12 col-md-2">
+                                            <div class="col-12 col-md-3">
+                                                <?=
+                                                        $form->field($model, 'subject_code', [
+                                                            'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                            'options' => ['class' => 'form-group'],
+                                                            'labelOptions' => ['class' => 'is__form__label']])
+                                                        ->dropDownList(Subject::getSubjectDropdown(), ['class' => 'chzn-search chznSearchSingle subject_code', 'prompt' => 'Select Subject'])
+                                                        ->label('<span class="is__form__label--title">Subject</span>');
+                                                ?>
+                                            </div>
+                                            <div class="col-12 col-md-3">
                                                 <?=
                                                         $form->field($model, 'is_chapter', [
                                                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                             'options' => ['class' => 'form-group'],
                                                             'labelOptions' => ['class' => 'is__form__label']])
-                                                        ->dropDownList(['1' => 'Yes', '0' => 'No'], ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select'])
+                                                        ->dropDownList($model->getChapters(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select'])
                                                         ->label('<span class="is__form__label--title">Is Chapter</span>');
                                                 ?>
                                             </div>
-                                            <div class="col-12 col-md-3 mt-lg-4">
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12 col-md-6">
+                                                <?=
+                                                        $form->field($model, 'title', [
+                                                            'template' => "{label}\n {input}\n {hint}\n{error}",
+                                                            'labelOptions' => ['class' => 'is__form__label']])
+                                                        ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Search By title'])
+                                                        ->label('<span class="is__form__label--title">Title</span>');
+                                                ?>
+                                            </div>
+                                            <div class="col-12 col-md-6 mt-lg-4">
                                                 <div class="is__button__container is__button__container--right">
                                                     <?= Html::submitButton('Submit', ['class' => 'button button--right-res-full button--small button--radius blue']) ?>
                                                     <?= Html::a('Reset', ['home/video-gallery'], ['class' => 'button button--right-res-full button--small button--radius blue']) ?>
@@ -80,8 +104,8 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                                             <section class="categoriesBox">
                                                                 <h2 class="text-center"><span><?= $record->title; ?></span></h2>
                                                                 <figure> 
-                                                                    <a data-fancybox="" href="<?= $record->url;?>">
-                                                                        <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($record->media->cdn_path)?>">
+                                                                    <a data-fancybox="" href="<?= $record->url; ?>">
+                                                                        <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($record->media->cdn_path) ?>">
                                                                     </a>
                                                                 </figure>
                                                                 <div class="galleryPostWrap"> <i class="fa fa-calendar"></i> <span class="marqq">Posted Date :</span> <?= date('d-M-Y', $record->created_on); ?> </div>
