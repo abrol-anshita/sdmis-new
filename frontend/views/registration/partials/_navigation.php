@@ -319,7 +319,7 @@ use common\models\Student;
                                     </li>
                                     <li class="">
                                         <a href="<?= Url::toRoute(['/home/video-gallery']); ?>" target="_blank"> 
-                                            Admission Video Gallery
+                                            Course Video Gallery
                                         </a> 
                                     </li>
                                     <li class="">
