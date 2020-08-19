@@ -465,15 +465,16 @@ class StudyCenterController extends AdminController
         return \components\Helper::outputJsonResponse(['success' => 1, 'failedMessages' => $messages]);
     }
     
-    public function actionStatusActivity($guid)
+    public function actionView($guid)
     {
         $model = StudyCenter::findByGuid($guid);
         $searchModel = new \common\models\search\StudyCenterStatusActivitySearch;
         $searchModel->study_center_id = $model['id'];
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
-        return $this->render('status_log', [
+        return $this->render('view.php', [
                     'searchModel' => $searchModel,
-                    'dataProvider' => $dataProvider
+                    'dataProvider' => $dataProvider,
+                    'model' => $model
         ]);
     }
     

@@ -38,6 +38,10 @@ class OtherTransaction extends BaseOtherTransaction
     
     const IS_CONSUMED_YES = 1;
     const IS_CONSUMED_NO = 0;
+    const IS_CONSUMED_REFUND = 2;
+    const IS_CONSUMED_REFUND_INITIATED = 3;
+    const IS_CONSUMED_REFUND_REJECTED = 4;
+    const IS_CONSUMED_REFUND_FAILED = 5;
     
     const LIMIT = 600;
 
@@ -324,11 +328,10 @@ class OtherTransaction extends BaseOtherTransaction
         ];
     }
     
-    public static function getAllSuccessfulTransaction($referenceId, $params = [])
+    public static function getAllTransaction($referenceId, $params = [])
     {
         $queryParams = [
             'selectCols' => ['other_transaction.*', 'other_fee.module'],
-            'payStatus' => self::TYPE_STATUS_PAID,
             'joinOtherFee' => 'leftJoin',
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ];
@@ -645,5 +648,17 @@ class OtherTransaction extends BaseOtherTransaction
         $transactionModel->is_consumed = $isConsumedStatus;
         
         return $transactionModel->save(true, ['is_consumed']);
+    }
+    
+    public static function getIsconsumedStatus()
+    {
+        return [
+            self::IS_CONSUMED_YES => 'Yes',
+            self::IS_CONSUMED_NO => 'No',
+            self::IS_CONSUMED_REFUND => 'Refunded',
+            self::IS_CONSUMED_REFUND_INITIATED => 'Refund Initiated',
+            self::IS_CONSUMED_REFUND_REJECTED => 'Refund Rejected',
+            self::IS_CONSUMED_REFUND_FAILED => 'Refund Failed',
+        ];
     }
 }
