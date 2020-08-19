@@ -379,6 +379,12 @@ class AdminSidebarWidget extends Widget
                     ]
                 ]
             ];
+            $this->menu['video-gallery'] = [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/video-gallery/index']),
+                    'name' => 'Video Gallery'
+            ];
+            
             $this->menu['tma-marking'] = [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',

@@ -66,6 +66,13 @@ class VideoGallerySearch extends Model
             'is_chapter' => $this->is_chapter,
             'subject_code' => $this->subject_code,
         ]);
+        
+        $query->orderBy([
+            'course_code' => SORT_ASC,
+            'medium_code' => SORT_ASC,
+            'subject_code' => SORT_ASC,
+            'is_chapter' => SORT_ASC,
+        ]);
 
         $query->andFilterWhere(['like', 'video_gallery.title', $this->title]);
 

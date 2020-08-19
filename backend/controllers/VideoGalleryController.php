@@ -15,6 +15,14 @@ use yii\web\UploadedFile;
  */
 class VideoGalleryController extends AdminController
 {
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        return parent::beforeAction($action);
+    }
+
     public function actionIndex()
     {
         $searchModel = new VideoGallerySearch;
