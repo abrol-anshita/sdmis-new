@@ -667,4 +667,44 @@ class StudyCenterController extends AdminController
             'model' => $model,
         ]);
     }
+    
+    public function actionUpdateTransaction($transactionId)
+    {
+        $otherTransaction = \common\models\OtherTransaction::findById($transactionId, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if(empty($otherTransaction)){
+            throw new \components\exceptions\AppException('Invalid transaction Id');
+        }
+        
+        try{
+            $otherTransaction->processScheduler($otherTransaction->id, $otherTransaction->type);
+            $this->setSuccessMessage('Transaction has been successfully updated');
+            
+            return $this->redirect(Yii::$app->request->referrer);
+            
+        } catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    
+    public function actionPrintReceipt($transactionId)
+    {
+        $otherTransaction = \common\models\OtherTransaction::findById($transactionId);
+        
+        if(empty($otherTransaction)){
+            throw new \components\exceptions\AppException('Invalid transaction Id');
+        }
+        
+        $studyCenterModel = StudyCenter::findById($otherTransaction['reference_id'], [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        return $this->renderAjax('@common/views/receipt/renewal-payment-receipt.php', [
+            'receipt' => true,
+            'paymentDetails' => $otherTransaction,
+            'studyCenterModel' => $studyCenterModel
+        ]);
+    }
 }

@@ -438,7 +438,7 @@ class OtherTransaction extends BaseOtherTransaction
         }
         catch (\Exception $ex) {
             $this->schedulerJobError = 'Transaction Error - ' . $ex->getMessage();
-            Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id IN(' . implode(',', $transactionIds) . ')');
+            OtherTransaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id IN(' . implode(',', $transactionIds) . ')');
             return FALSE;
         }
 
@@ -455,14 +455,14 @@ class OtherTransaction extends BaseOtherTransaction
      */
     public function processPayuScheduler($transactionIds, $paymentApi)
     {
-        $transactionModel = Transaction::findByParams([
+        $transactionModel = OtherTransaction::findByParams([
                     'selectCols' => [
-                        'transaction.id', 'transaction.transaction_id'
+                        'other_transaction.id', 'other_transaction.transaction_id'
                     ],
                     'inIds' => $transactionIds,
                     'resultCount' => caching\ModelCache::RETURN_ALL
         ]);
-
+        
         if ($transactionModel == NULL || empty($transactionModel)) {
             throw new \components\exceptions\AppException('Sorry, Transaction Model cannot be null');
         }
@@ -470,10 +470,10 @@ class OtherTransaction extends BaseOtherTransaction
         $payuObj = new \components\PayuMoney(['paymentMethod' => $paymentApi]);
         $pendingTransactionIds = \yii\helpers\ArrayHelper::getColumn($transactionModel, 'transaction_id');
         $payuObj->verifyPayment($pendingTransactionIds);
-        
+
         // empty payu response
         if (empty($payuObj->response)) {
-            Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id IN(' . implode(',', $transactionIds) . ')');
+            OtherTransaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id IN(' . implode(',', $transactionIds) . ')');
             throw new \components\exceptions\AppException('No Response Captured from payu');
         }
 
@@ -481,24 +481,27 @@ class OtherTransaction extends BaseOtherTransaction
 
             if (isset($response['status']) && $response['status'] == self::PAYMENT_SUCCESS) {
                 
-                $model = Transaction::findByParams(['transactionId' => $txnId]);
+                $model = OtherTransaction::findByParams(['transactionId' => $txnId]);
                 if ($model === NULL) {
                     continue;
                 }
 
                 try {
-
                     $updateAttr = [
                         'gateway_id' => $response['mihpayid'],
                         'response_amount' => $response['amt'],
                         'status' => self::TYPE_STATUS_PAID,
                         'response' => \yii\helpers\Json::encode($response),
+                        'is_consumed' => self::IS_CONSUMED_YES,
                         'is_processed' => self::IS_PROCESSED
                     ];
 
-                    Transaction::updateAll($updateAttr, 'id=:id', [':id' => $model['id']]);
-
-                    self::updateStudentFee($model['student_id'], $model['student_fees_id'], $model['id']);
+                    OtherTransaction::updateAll($updateAttr, 'id=:id', [':id' => $model['id']]);
+                    
+                    OtherFee::processAfterSuccessfullPayment([
+                        'studyCenterId' => $model['reference_id'], 
+                        'otherFeeId' => $model['other_fees_id']
+                    ]);
                 }
                 catch (\Exception $ex) {
                     \Yii::error('SQS Transaction Error - ' . $model['id'] . ':' . $ex->getMessage());
@@ -507,7 +510,7 @@ class OtherTransaction extends BaseOtherTransaction
                 }
             }
             else {
-                Transaction::updateAll([
+                OtherTransaction::updateAll([
                     'status' => self::TYPE_STATUS_FAILED,
                     'is_processed' => self::IS_PROCESSED
                 ], 'transaction_id =:transactionId', [':transactionId' => $txnId]);
