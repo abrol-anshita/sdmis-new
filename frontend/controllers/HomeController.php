@@ -73,7 +73,19 @@ class HomeController extends AppController
 
     public function actionDashboard()
     {
+        $this->sendMessage();
         return $this->render('dashboard');
+    }
+    
+    private function sendMessage()
+    {
+        $studentEservice = \common\models\StudentEservice::findByStudentId($this->studentId, [
+            'eserviceId' => \common\models\Eservice::CHANGE_STREAM,
+            'existOnly' => true
+        ]);
+        if($studentEservice && empty($this->_studentModel->reference_no)){
+            $this->setErrorMessage('Dear learner as you have applied for change of stream your previous form data has been cleared. So please fill your form correctly again.');
+        }
     }
 
     public function actionPrintForm()
