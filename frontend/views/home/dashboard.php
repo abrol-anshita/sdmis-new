@@ -394,7 +394,7 @@ $this->title = 'Dashboard';
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-                                                <li><a class="counters__wrapper__main--tile__action--item" href="javascript:;">Link Digilocker</a></li> 
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="https://digilocker.gov.in">Link Digilocker</a></li> 
                                             </ul> 
                                         </div>
                                     </div>
