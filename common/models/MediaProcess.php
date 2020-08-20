@@ -177,9 +177,6 @@ class MediaProcess extends BaseMediaProcess
                 
                 $destinationPath .= $academicYear . "/" . $course . "/" . $stream . "/" . $block . "/" . $type . "/" . $enrollment . '.jpg';
 
-
-                print_r($mediaProcessModel->media_path); die;
-
                 $s3Results = $s3Client->copyObject([
                     'Bucket' => $destinationBucket,
                     'Key' => $destinationPath,
