@@ -2079,6 +2079,9 @@ class EserviceController extends AppController
         $tocString = trim($tocString, ", ");
         $student = \common\models\Student::findById(Yii::$app->student->identity->id);
         $noOfUnits = count($tocSubjects);
+        if($noOfUnits == 0){
+            throw new \components\exceptions\AppException('Please add a TOC Subject first in order to pay TOC late fee', 500);
+        }
         $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
                         'studentModel' => $this->_studentModel
                     ]);
