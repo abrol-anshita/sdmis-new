@@ -3,8 +3,18 @@
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
+use common\models\OtherFeeDetail;
 
 $this->title = "Renewal Fee Details";
+
+$renewalFee = OtherFeeDetail::STUDY_CENTER_RENEWAL_FEES;
+$onlineTransaction = OtherFeeDetail::ONLINE_FEES;
+if($isForeignAI){
+    $renewalFee = OtherFeeDetail::FOREIGN_STUDY_CENTER_RENEWAL_FEES;
+    $onlineTransaction = OtherFeeDetail::FOREIGN_ONLINE_FEES;
+}
+$total = $renewalFee + $onlineTransaction;
+
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -40,7 +50,7 @@ $form = ActiveForm::begin([
                                     'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']
                                 ])
-                                    ->textInput(['placeholder' => 'Renewal Fees', 'class' => 'form-control is__form__field', 'value' => '15000', 'readOnly' => true])
+                                    ->textInput(['placeholder' => 'Renewal Fees', 'class' => 'form-control is__form__field', 'value' => $renewalFee, 'readOnly' => true])
                                     ->label('<label class="is__form__label">Renewal Fees</label>');
                             ?>
                         </div>
@@ -51,7 +61,7 @@ $form = ActiveForm::begin([
                                     'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']
                                 ])
-                                    ->textInput(['placeholder' => 'Online Fees', 'class' => 'form-control is__form__field', 'value' => '50', 'readOnly' => true])
+                                    ->textInput(['placeholder' => 'Online Fees', 'class' => 'form-control is__form__field', 'value' => $onlineTransaction, 'readOnly' => true])
                                     ->label('<label class="is__form__label">Online Fees</label>');
                             ?>
                         </div>
@@ -61,7 +71,7 @@ $form = ActiveForm::begin([
                                     'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']
                                 ])
-                                    ->textInput(['placeholder' => 'Renewal Fees', 'class' => 'form-control is__form__field', 'value' => '15050', 'readOnly' => true])
+                                    ->textInput(['placeholder' => 'Renewal Fees', 'class' => 'form-control is__form__field', 'value' => $total, 'readOnly' => true])
                                     ->label('<label class="is__form__label">Total Fees</label>');
                             ?>
                         </div>
@@ -80,30 +90,49 @@ $form = ActiveForm::begin([
                             <div class="is__review-section--title"><span class="text">Payment Gateways</span></div>
 
                             <ul class="is__review-section__payment-mode">
-                                <li class="is__form is__form__check-inc">
-                                    <div class="radio pull-left">
-                                        <label>
-                                            <input name="paymentMethod" id="exampleRadios1" value="<?= \common\models\StudentFee::PAYMENT_MODE_UBI ?>" type="radio" checked>
-                                            <span for="exampleRadios1">UBI</span>
-                                        </label>
-                                    </div>
-                                </li>
-                                <li class="is__form is__form__check-inc">
-                                    <div class="radio pull-left">
-                                        <label>
-                                            <input name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFee::PAYMENT_MODE_IDBI ?>" type="radio">
-                                            <span for="exampleRadios2">IDBI</span>
-                                        </label>
-                                    </div>
-                                </li>
-                                <li class="is__form is__form__check-inc">
-                                    <div class="radio pull-left">
-                                        <label>
-                                            <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_HDFC ?>" type="radio">
-                                            <span for="exampleRadios2">HDFC</span>
-                                        </label>
-                                    </div>
-                                </li>
+                                <?php if($isForeignAI): ?>
+                                    <li class="is__form is__form__check-inc">
+                                        <div class="radio pull-left">
+                                            <label>
+                                                <input name="paymentMethod" id="exampleRadios1" value="<?= \common\models\StudentFee::PAYMENT_MODE_SYNDICATE ?>" type="radio" checked>
+                                                <span for="exampleRadios1">SYNDICATE</span>
+                                            </label>
+                                        </div>
+                                    </li>
+                                    <li class="is__form is__form__check-inc">
+                                        <div class="radio pull-left">
+                                            <label>
+                                                <input name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFee::PAYMENT_MODE_IHDFC ?>" type="radio" >
+                                                <span for="exampleRadios2">HDFC</span>
+                                            </label>
+                                        </div>
+                                    </li>
+                                <?php else:?>
+                                    <li class="is__form is__form__check-inc">
+                                        <div class="radio pull-left">
+                                            <label>
+                                                <input name="paymentMethod" id="exampleRadios1" value="<?= \common\models\StudentFee::PAYMENT_MODE_UBI ?>" type="radio" checked>
+                                                <span for="exampleRadios1">UBI</span>
+                                            </label>
+                                        </div>
+                                    </li>
+                                    <li class="is__form is__form__check-inc">
+                                        <div class="radio pull-left">
+                                            <label>
+                                                <input name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFee::PAYMENT_MODE_IDBI ?>" type="radio">
+                                                <span for="exampleRadios2">IDBI</span>
+                                            </label>
+                                        </div>
+                                    </li>
+                                    <li class="is__form is__form__check-inc">
+                                        <div class="radio pull-left">
+                                            <label>
+                                                <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_HDFC ?>" type="radio">
+                                                <span for="exampleRadios2">HDFC</span>
+                                            </label>
+                                        </div>
+                                    </li>
+                                <?php endif;?>
                             </ul>
                         </div>
                     </div>

@@ -286,6 +286,11 @@ use common\models\Student;
                                         <a href="javascript:;">Academic Prospectus</a>
                                         <ul class="sub-sub-menu"> 
                                             <li class="">
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/Academic_Prospectus_2020_21.pdf" target="_blank"> 
+                                                   2020-21
+                                                </a> 
+                                            </li>
+                                            <li class="">
                                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/AcademicProspectus-2019_2020.pdf" target="_blank"> 
                                                    2019-20
                                                 </a> 
@@ -311,6 +316,11 @@ use common\models\Student;
                                                 </a> 
                                             </li>
                                         </ul>
+                                    </li>
+                                    <li class="">
+                                        <a href="<?= Url::toRoute(['/home/video-gallery']); ?>" target="_blank"> 
+                                            Course Video Gallery
+                                        </a> 
                                     </li>
                                     <li class="">
                                         <a href="<?= Url::toRoute(['/home/fee-related-queries']); ?>" target="_blank"> 

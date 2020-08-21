@@ -462,5 +462,11 @@ class ScriptController extends \yii\console\Controller
 //        pr($result);
 
     }
+    
+    public function actionTestImage()
+    {
+        $mediaProcessModel = new \common\models\MediaProcess;
+        $mediaProcessModel->processImages([2037144]);
+    }
 
 }

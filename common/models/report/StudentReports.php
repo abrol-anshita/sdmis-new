@@ -23,7 +23,7 @@ use common\models\StudentSubject;
  *
  * @author Pankaj Pathak
  */
-class StudentReports extends yii\base\Model
+class StudentReports extends Model
 {
 
     public $regional_code;

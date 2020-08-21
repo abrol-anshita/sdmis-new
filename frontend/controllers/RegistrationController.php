@@ -41,7 +41,7 @@ class RegistrationController extends AppController
                     'check-existing-student', 'get-district', 'get-district-for-calendar', 'send-otp', 'validate-otp', 're-send-otp', 'get-guidlines',
                     'get-board-detail', 'get-state', 'get-pincode', 'get-exam-center', 'submit-study-center',
                     'remove-study-center', 'check-study-center-status', 'check-student-data', 'check-subject',
-                    'get-nepia-study-center', 'submit-subject-confirm-date', 'get-exam-center-calendar'
+                    'get-nepia-study-center', 'submit-subject-confirm-date', 'get-exam-center-calendar', 'delete-study-center'
                 ]
             ],
             'access' => [
@@ -55,7 +55,7 @@ class RegistrationController extends AppController
                     ],
                     [
                         'actions' => ['home', 'basic-detail', 'optional-detail', 'subject', 'exam-center', 'study-center',
-                            'document-upload', 'review', 'exam-dates', 'book-exam-date', 'get-exam-center-calendar'],
+                            'document-upload', 'review', 'exam-dates', 'book-exam-date', 'get-exam-center-calendar', 'delete-study-center'],
                         'allow' => true,
                         'roles' => ['@'],
                     ],
@@ -2001,6 +2001,46 @@ class RegistrationController extends AppController
         
         return $this->render('partials/_verify-application', [
                     'model' => $model
+        ]);
+    }
+    
+    public function actionDeleteStudyCenter()
+    {
+        $postData = Yii::$app->request->post();
+        if(empty($postData['guid'])){
+            throw new \components\exceptions\AppException('guid can\'t be empty');
+        }
+        
+        $studentModel = Student::findByGuid($postData['guid'], [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if(empty($studentModel)){
+            throw new \components\exceptions\AppException('invalid guid');
+        }
+        
+        $studentStudyCenters = \common\models\StudentStudyCenter::findByStudentId($studentModel->id, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'resultCount' => ModelCache::RETURN_ALL
+        ]);
+        
+        if(empty($studentStudyCenters)){
+            return \components\Helper::outputJsonResponse([
+                'success' => 0
+            ]);
+        }
+        
+        foreach ($studentStudyCenters as $key => $studentStudyCenter) {
+            $studentStudyCenter->delete();
+        }
+        
+        $studentModel->study_center_country = NULL;
+        $studentModel->study_center_state = NULL;
+        $studentModel->study_center_district = NULL;
+        $studentModel->save(true, ['study_center_country', 'study_center_state', 'study_center_district']);
+        
+        return \components\Helper::outputJsonResponse([
+            'success' => 1
         ]);
     }
 

@@ -2,7 +2,7 @@
 
 use yii\grid\GridView;
 use common\models\StudyCenterLog;
-$this->title = 'Status Activity';
+$this->title = 'View Details';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 ?>
    
@@ -24,7 +24,10 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
                                 <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title?></div>
+                                    <div class="section-head--title">Status Activity</div>
+                                    <div class="section-head__optionSets">
+                                        
+                                    </div>
                                 </div>
                             </div>
                             <?php
@@ -114,6 +117,11 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                         </div>
                     </section>
                 </div> 
+            </div>
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <?= $this->render('partials/_transaction-details', ['model' => $model]) ?>
+                </div>
             </div>
         </div>
     </section>

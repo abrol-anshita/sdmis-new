@@ -14,6 +14,9 @@ class OtherFeeDetail extends BaseOtherFeeDetail
     const ACCREDITATION_REGISTRATION_FEES = 20000;
     const ONLINE_FEES = 50;
     
+    const FOREIGN_STUDY_CENTER_RENEWAL_FEES = 500;
+    const FOREIGN_ONLINE_FEES = 20;
+    
    /**
      * @inheritdoc
      */

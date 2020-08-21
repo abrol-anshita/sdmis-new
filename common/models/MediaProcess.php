@@ -4,6 +4,7 @@ namespace common\models;
 
 use Yii;
 use common\models\base\MediaProcess as BaseMediaProcess;
+use Exception;
 
 /**
  * Description of MediaProcess
@@ -17,6 +18,8 @@ class MediaProcess extends BaseMediaProcess
     const IS_PROCESSED = 1;
     const IS_READY_TO_PROCESS = 2;
     const IS_PROCESSED_FAILED = -1;
+    const TYPE_PHOTO = 'Photo';
+    const TYPE_SIGNATURE = 'Signature';
     
     public $schedulerJobError;
     
@@ -131,13 +134,33 @@ class MediaProcess extends BaseMediaProcess
 
         $destinationBucket = Yii::$app->params['amazons3.copymedia.bucket'];
         foreach ($mediaResults as $mediaId) {
-
+            
             $mediaProcessModel = MediaProcess::findById($mediaId, ['resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT]);
             if (empty($mediaProcessModel)) {
                 continue;
             }
-
+            
             try {
+
+                if (empty($mediaProcessModel->media_path) && $mediaProcessModel->type == self::TYPE_PHOTO) {
+                    $cdnPath = $this->getExistingStudentPhoto($mediaProcessModel->student_id, $mediaProcessModel->type);
+                    if (empty($cdnPath)) {
+                        throw new Exception("We are looking photo doesn't exist on existing student bucket.");
+                    }
+                    $mediaProcessModel->media_path = $cdnPath;
+                }
+
+                if (empty($mediaProcessModel->media_path) && $mediaProcessModel->type == self::TYPE_SIGNATURE) {
+                    $cdnPath = $this->getExistingStudentPhoto($mediaProcessModel->student_id, $mediaProcessModel->type);
+                    if (empty($cdnPath)) {
+                        throw new Exception("We are looking signature doesn't exist on existing student bucket.");
+                    }
+                    $mediaProcessModel->media_path = $cdnPath;
+                }
+
+                if (empty($mediaProcessModel->media_path)) {
+                    throw new Exception("We are looking media path doesn't exist in our database.");
+                }
 
                 $enrollment = $mediaProcessModel->enrollment_no;
                 $academicYear = $mediaProcessModel->academic_year_code;
@@ -152,7 +175,7 @@ class MediaProcess extends BaseMediaProcess
                     $destinationPath .= $lot.'/';
                 }
                 
-                $destinationPath .= $academicYear . "/" . $stream . "/" . $block . "/" . $course . "/" . $type . "/" . $enrollment . '.jpg';
+                $destinationPath .= $academicYear . "/" . $course . "/" . $stream . "/" . $block . "/" . $type . "/" . $enrollment . '.jpg';
 
                 $s3Results = $s3Client->copyObject([
                     'Bucket' => $destinationBucket,
@@ -165,7 +188,7 @@ class MediaProcess extends BaseMediaProcess
                     $mediaProcessModel->is_processed = self::IS_PROCESSED_FAILED;
                 }
 
-                $mediaProcessModel->save(TRUE, ['is_processed']);
+                $mediaProcessModel->save(TRUE, ['is_processed', 'media_path']);
             }
             catch (\Exception $ex) {
                 $mediaProcessModel->response_error = $ex->getMessage();
@@ -174,6 +197,48 @@ class MediaProcess extends BaseMediaProcess
             }
         }
         return true;
+    }
+    
+    private function getExistingStudentPhoto($studentId, $type)
+    {
+        
+        $studentPhoto = StudentDocument::getStudentPhotoForAttendance($studentId, [
+               'type' => ($type == MediaProcess::TYPE_PHOTO) ? StudentDocument::PHOTO : StudentDocument::SIGNATURE,
+               'returnPrivateUrl' => true
+        ]);
+
+        if(!$studentPhoto){
+            return false;
+        }
+  
+        \Yii::$app->set('amazons3', [
+            'class' => 'components\AmazonS3',
+        ]);
+
+        $filePathInfo = pathinfo($studentPhoto);
+        $localAbsFilePath = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'] . DIRECTORY_SEPARATOR . $filePathInfo['basename'];
+        $s3object = Yii::$app->amazons3->getS3DocumentObject($studentPhoto, true);
+      
+
+        file_put_contents($localAbsFilePath, $s3object['Body']->getContents());
+        
+        Yii::$app->amazons3->bucket = Yii::$app->params['amazons3.bucket'];
+
+        $options = [
+            'ProcessLocalFile' => true,
+            'RenameFile' => false,
+            'studentId' => $studentId,
+            'folder' => strtolower($type),
+        ];
+        $model = new \common\models\Media;
+        $awsResponse = $model->processLocalFileAndCreateNewMedia($localAbsFilePath, $options);
+        if (!empty($awsResponse)) {
+            $docType =  ($type == MediaProcess::TYPE_PHOTO) ? StudentDocument::PHOTO : StudentDocument::SIGNATURE;
+            \common\models\StudentDocument::SaveDocument($studentId, $docType, $awsResponse['orig']);
+            return $awsResponse['cdnPath'];
+        }
+        
+        return false;
     }
 
 }

@@ -1,0 +1,102 @@
+<?php
+
+namespace common\models\search;
+
+use Yii;
+use yii\base\Model;
+use common\models\VideoGallery;
+use yii\data\ActiveDataProvider;
+
+/**
+ * Description of VideoGallerySearch
+ *
+ * @author Nitish
+ */
+class VideoGallerySearch extends Model
+{
+
+    public $title;
+    public $status;
+    public $medium_code;
+    public $course_code;
+    public $subject_code;
+    public $is_chapter;
+
+    public function rules()
+    {
+        return [
+            [['status', 'course_code', 'medium_code', 'is_chapter', 'subject_code'], 'integer'],
+            ['title', 'string']
+        ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function scenarios()
+    {
+        // bypass scenarios() implementation in the parent class
+        return Model::scenarios();
+    }
+
+    /**
+     * Creates data provider instance with search query applied
+     *
+     * @param array $params
+     *
+     * @return ActiveDataProvider
+     */
+    public function search($params)
+    {
+        $query = VideoGallery::find();
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'pagination' => [
+                'pageSize' => Yii::$app->params['paginationLimit']
+            ]
+        ]);
+
+        $this->load($params);
+
+        $query->andFilterWhere([
+            'is_active' => $this->status,
+            'course_code' => $this->course_code,
+            'medium_code' => $this->medium_code,
+            'is_chapter' => $this->is_chapter,
+            'subject_code' => $this->subject_code,
+        ]);
+        
+        $query->orderBy([
+            'course_code' => SORT_ASC,
+            'medium_code' => SORT_ASC,
+            'subject_code' => SORT_ASC,
+            'is_chapter' => SORT_ASC,
+        ]);
+
+        $query->andFilterWhere(['like', 'video_gallery.title', $this->title]);
+
+        return $dataProvider;
+    }
+
+    public function getChapters()
+    {
+        $chapters = VideoGallery::find()->select([
+                    new \yii\db\Expression('DISTINCT is_chapter')
+                ])->asArray()->all();
+        $list = [];
+        if (empty($chapters)) {
+            return $list;
+        }
+
+        $chapters = \yii\helpers\ArrayHelper::getColumn($chapters, 'is_chapter');
+        foreach ($chapters as $key => $chapter) {
+            if ($chapter <= 0) {
+                continue;
+            }
+            $list[$chapter] = "Chapter {$chapter}";
+        }
+        return $list;
+    }
+
+}

@@ -38,6 +38,10 @@ class OtherTransaction extends BaseOtherTransaction
     
     const IS_CONSUMED_YES = 1;
     const IS_CONSUMED_NO = 0;
+    const IS_CONSUMED_REFUND = 2;
+    const IS_CONSUMED_REFUND_INITIATED = 3;
+    const IS_CONSUMED_REFUND_REJECTED = 4;
+    const IS_CONSUMED_REFUND_FAILED = 5;
     
     const LIMIT = 600;
 
@@ -324,11 +328,10 @@ class OtherTransaction extends BaseOtherTransaction
         ];
     }
     
-    public static function getAllSuccessfulTransaction($referenceId, $params = [])
+    public static function getAllTransaction($referenceId, $params = [])
     {
         $queryParams = [
             'selectCols' => ['other_transaction.*', 'other_fee.module'],
-            'payStatus' => self::TYPE_STATUS_PAID,
             'joinOtherFee' => 'leftJoin',
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ];
@@ -435,7 +438,7 @@ class OtherTransaction extends BaseOtherTransaction
         }
         catch (\Exception $ex) {
             $this->schedulerJobError = 'Transaction Error - ' . $ex->getMessage();
-            Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id IN(' . implode(',', $transactionIds) . ')');
+            OtherTransaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id IN(' . implode(',', $transactionIds) . ')');
             return FALSE;
         }
 
@@ -452,14 +455,14 @@ class OtherTransaction extends BaseOtherTransaction
      */
     public function processPayuScheduler($transactionIds, $paymentApi)
     {
-        $transactionModel = Transaction::findByParams([
+        $transactionModel = OtherTransaction::findByParams([
                     'selectCols' => [
-                        'transaction.id', 'transaction.transaction_id'
+                        'other_transaction.id', 'other_transaction.transaction_id'
                     ],
                     'inIds' => $transactionIds,
                     'resultCount' => caching\ModelCache::RETURN_ALL
         ]);
-
+        
         if ($transactionModel == NULL || empty($transactionModel)) {
             throw new \components\exceptions\AppException('Sorry, Transaction Model cannot be null');
         }
@@ -467,10 +470,10 @@ class OtherTransaction extends BaseOtherTransaction
         $payuObj = new \components\PayuMoney(['paymentMethod' => $paymentApi]);
         $pendingTransactionIds = \yii\helpers\ArrayHelper::getColumn($transactionModel, 'transaction_id');
         $payuObj->verifyPayment($pendingTransactionIds);
-        
+
         // empty payu response
         if (empty($payuObj->response)) {
-            Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id IN(' . implode(',', $transactionIds) . ')');
+            OtherTransaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id IN(' . implode(',', $transactionIds) . ')');
             throw new \components\exceptions\AppException('No Response Captured from payu');
         }
 
@@ -478,24 +481,27 @@ class OtherTransaction extends BaseOtherTransaction
 
             if (isset($response['status']) && $response['status'] == self::PAYMENT_SUCCESS) {
                 
-                $model = Transaction::findByParams(['transactionId' => $txnId]);
+                $model = OtherTransaction::findByParams(['transactionId' => $txnId]);
                 if ($model === NULL) {
                     continue;
                 }
 
                 try {
-
                     $updateAttr = [
                         'gateway_id' => $response['mihpayid'],
                         'response_amount' => $response['amt'],
                         'status' => self::TYPE_STATUS_PAID,
                         'response' => \yii\helpers\Json::encode($response),
+                        'is_consumed' => self::IS_CONSUMED_YES,
                         'is_processed' => self::IS_PROCESSED
                     ];
 
-                    Transaction::updateAll($updateAttr, 'id=:id', [':id' => $model['id']]);
-
-                    self::updateStudentFee($model['student_id'], $model['student_fees_id'], $model['id']);
+                    OtherTransaction::updateAll($updateAttr, 'id=:id', [':id' => $model['id']]);
+                    
+                    OtherFee::processAfterSuccessfullPayment([
+                        'studyCenterId' => $model['reference_id'], 
+                        'otherFeeId' => $model['other_fees_id']
+                    ]);
                 }
                 catch (\Exception $ex) {
                     \Yii::error('SQS Transaction Error - ' . $model['id'] . ':' . $ex->getMessage());
@@ -504,7 +510,7 @@ class OtherTransaction extends BaseOtherTransaction
                 }
             }
             else {
-                Transaction::updateAll([
+                OtherTransaction::updateAll([
                     'status' => self::TYPE_STATUS_FAILED,
                     'is_processed' => self::IS_PROCESSED
                 ], 'transaction_id =:transactionId', [':transactionId' => $txnId]);
@@ -645,5 +651,17 @@ class OtherTransaction extends BaseOtherTransaction
         $transactionModel->is_consumed = $isConsumedStatus;
         
         return $transactionModel->save(true, ['is_consumed']);
+    }
+    
+    public static function getIsconsumedStatus()
+    {
+        return [
+            self::IS_CONSUMED_YES => 'Yes',
+            self::IS_CONSUMED_NO => 'No',
+            self::IS_CONSUMED_REFUND => 'Refunded',
+            self::IS_CONSUMED_REFUND_INITIATED => 'Refund Initiated',
+            self::IS_CONSUMED_REFUND_REJECTED => 'Refund Rejected',
+            self::IS_CONSUMED_REFUND_FAILED => 'Refund Failed',
+        ];
     }
 }

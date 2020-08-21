@@ -273,7 +273,7 @@ if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediatio
                                                             ]);
                                                         },
                                                     'logs' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-eye"></i>', Url::toRoute(['study-center/status-activity', 'guid' => $model->guid]), [
+                                                        return Html::a('<i class="fa fa-eye"></i>', Url::toRoute(['study-center/view', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Status Logs'),
                                                                     'data-pjax' => '0',
                                                                     'class' => 'update'

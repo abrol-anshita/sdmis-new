@@ -73,6 +73,20 @@ class PcpCalendar extends BasePcpCalendar
         if (isset($params['greaterDate'])) {
             $modelAQ->andWhere($tableName.'.date > :greaterDate', [':greaterDate' => date('Y-m-d', strtotime($params['greaterDate']))]);
         }
+        
+        if (isset($params['date'])) {
+            $modelAQ->andWhere($tableName.'.date = :date', [':date' => $params['date']]);
+        }
+        
+        if(isset($params['joinPcpBatch'])){
+            $modelAQ->{$params['joinPcpBatch']}('pcp_batch', 'pcp_batch.id = pcp_calendar.pcp_batch_id');
+            if (isset($params['studyCenterId'])) {
+                $modelAQ->andWhere('pcp_batch.study_center_id = :studyCenterId', [':studyCenterId' => $params['studyCenterId']]);
+            }
+            if (isset($params['subjectCode'])) {
+                $modelAQ->andWhere('pcp_batch.subject_code = :subjectCode', [':subjectCode' => $params['subjectCode']]);
+            }
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -85,6 +99,11 @@ class PcpCalendar extends BasePcpCalendar
     public static function findByPcpBatchId($pcpBatchId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['pcpBatchId' => $pcpBatchId], $params));
+    }
+    
+    public static function findByDate($date, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['date' => $date], $params));
     }
     
 }

@@ -6,6 +6,7 @@ use Yii;
 use backend\models\LoginForm;
 use common\models\caching\ModelCache;
 use common\models\Student;
+use components\Security;
 
 /**
  * Description of AuthController
@@ -64,17 +65,24 @@ class AuthController extends AdminController
         }
 
         $model = new LoginForm;
-        if ($model->load(Yii::$app->request->post()) && $model->login()) {
-            if (Yii::$app->user->hasExaminerRole()) {
-                return $this->redirect(\yii\helpers\Url::toRoute(['modules/examiner/index']));
+        if (Yii::$app->request->isPost) {
+            $postParams = Yii::$app->request->post();
+            $postParams['LoginForm']['username'] = Security::cryptoAesDecrypt($postParams['LoginForm']['username'], Yii::$app->params['hashKey']);
+            $postParams['LoginForm']['password'] = Security::cryptoAesDecrypt($postParams['LoginForm']['password'], Yii::$app->params['hashKey']);
+            
+            if($model->load($postParams) && $model->login()){
+                if (Yii::$app->user->hasExaminerRole()) {
+                    return $this->redirect(\yii\helpers\Url::toRoute(['modules/examiner/index']));
+                }
+                if (Yii::$app->user->hasExamCenterRole()) {
+                    return $this->redirect(\yii\helpers\Url::toRoute(['modules/exam-center/index']));
+                }
+                if (Yii::$app->user->hasCSCWalletMisRole()) {
+                    return $this->redirect(\yii\helpers\Url::toRoute(['modules/csc-wallet/index']));
+                }
+                return $this->redirect(\Yii::$app->homeUrl);
             }
-            if (Yii::$app->user->hasExamCenterRole()) {
-                return $this->redirect(\yii\helpers\Url::toRoute(['modules/exam-center/index']));
-            }
-            if (Yii::$app->user->hasCSCWalletMisRole()) {
-                return $this->redirect(\yii\helpers\Url::toRoute(['modules/csc-wallet/index']));
-            }
-            return $this->redirect(\Yii::$app->homeUrl);
+            $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
         }
 
         \Yii::$app->view->params['bodyClass'] = 'login__Class';
@@ -533,6 +541,11 @@ class AuthController extends AdminController
         $scParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
         $studyCenterModel = \common\models\StudyCenter::findByCode($code, $scParams);
         $isRequired = $studyCenterModel->renewal_required;
+        $isForeignAI = false;
+        if($studyCenterModel->regional_center_code == \common\models\Regional::REGION_CODE_FOREIGN && 
+                $studyCenterModel->country_code != \common\models\location\Country::INDIA_COUNTRY){
+            $isForeignAI = true;
+        }
         if (!$isRequired) {
             throw new \components\exceptions\AppException("Oops! You are not eligible for this action");
         }
@@ -546,7 +559,7 @@ class AuthController extends AdminController
             if ($model->validate()) {
                 $referenceId = $studyCenterModel->id;
                 $params = [];
-                $renewalFees = \common\models\OtherFee::calculateRenewalFees();
+                $renewalFees = \common\models\OtherFee::calculateRenewalFees($isForeignAI);
                 $otherFeeId = \common\models\OtherFee::addRenewalFees($renewalFees, $studyCenterModel->id);
                 $params['other_fee_id'] = $otherFeeId;
                 $params['no_of_units'] = 1;
@@ -567,7 +580,8 @@ class AuthController extends AdminController
         return $this->render('non-functional-renewal-form', [
                     'model' => $model,
                     'code' => $code,
-                    'aiName' => $studyCenterModel->name
+                    'aiName' => $studyCenterModel->name,
+                    'isForeignAI' => $isForeignAI
         ]);
     }
     

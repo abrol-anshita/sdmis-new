@@ -234,10 +234,10 @@ $form = ActiveForm::begin([
                                         <div class="col-12 document__withdata">
                                             <?php
                                                 if (Yii::$app->student->identity->course_code == \common\models\Course::SECONDARY) {
-                                                    $label = 'School Transfer Certificate';
+                                                    $label = 'Birth certificate';
                                                 }
                                                 else {
-                                                    $label = 'Xth Class Certificate';
+                                                    $label = 'Birth certificate';
                                                 }
                                             ?>
                                             <?php

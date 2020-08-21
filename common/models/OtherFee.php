@@ -339,16 +339,24 @@ class OtherFee extends BaseOtherFee
         return TRUE;
     }
     
-    public static function calculateRenewalFees() {
-        $otherFeeDetails[OtherFeeDetail::RENEWAL_FEE]['totalFee'] = OtherFeeDetail::STUDY_CENTER_RENEWAL_FEES;
-        $otherFeeDetails[OtherFeeDetail::RENEWAL_FEE]['unitRate'] = OtherFeeDetail::STUDY_CENTER_RENEWAL_FEES;
+    public static function calculateRenewalFees($isForeignAI) 
+    {
+        $renewalFee = OtherFeeDetail::STUDY_CENTER_RENEWAL_FEES;
+        $onlineFee = OtherFeeDetail::ONLINE_FEES;
+        if($isForeignAI){
+            $renewalFee = OtherFeeDetail::FOREIGN_STUDY_CENTER_RENEWAL_FEES;
+            $onlineFee = OtherFeeDetail::FOREIGN_ONLINE_FEES;
+        }
+        
+        $otherFeeDetails[OtherFeeDetail::RENEWAL_FEE]['totalFee'] = $renewalFee;
+        $otherFeeDetails[OtherFeeDetail::RENEWAL_FEE]['unitRate'] = $renewalFee;
         $otherFeeDetails[OtherFeeDetail::RENEWAL_FEE]['noOfUnits'] = 1;
         
-        $otherFeeDetails[OtherFeeDetail::APPLICATION_FORM_FEE]['totalFee'] = OtherFeeDetail::ONLINE_FEES;
-        $otherFeeDetails[OtherFeeDetail::APPLICATION_FORM_FEE]['unitRate'] = OtherFeeDetail::ONLINE_FEES;
+        $otherFeeDetails[OtherFeeDetail::APPLICATION_FORM_FEE]['totalFee'] = $onlineFee;
+        $otherFeeDetails[OtherFeeDetail::APPLICATION_FORM_FEE]['unitRate'] = $onlineFee;
         $otherFeeDetails[OtherFeeDetail::APPLICATION_FORM_FEE]['noOfUnits'] = 1;
                 
-        $otherFeeDetails['totalFees'] = OtherFeeDetail::STUDY_CENTER_RENEWAL_FEES + OtherFeeDetail::ONLINE_FEES;
+        $otherFeeDetails['totalFees'] = $renewalFee + $onlineFee;
         return $otherFeeDetails;
     }
     

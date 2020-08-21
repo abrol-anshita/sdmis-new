@@ -6,6 +6,11 @@ use yii\bootstrap\ActiveForm;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
+
+$studentModel = Yii::$app->student->identity;
+$existStudyCentre = \common\models\StudentStudyCenter::findByStudentId($studentModel->id, [
+    'existOnly' => true
+]);
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -20,8 +25,8 @@ $form = ActiveForm::begin([
     <div class="row">
         <div class="col-12">
             <?= $this->render('partials/_tabs.php', ['studyCenter' => 1]) ?>
-            <div class="is__section-head">Online Registration Form For Stream <?= Yii::$app->student->identity->stream_code ?> | 
-            <?= \common\models\Course::getNameByCode(Yii::$app->student->identity->course_code) ?></div>
+            <div class="is__section-head">Online Registration Form For Stream <?= $studentModel->stream_code ?> | 
+            <?= \common\models\Course::getNameByCode($studentModel->course_code) ?></div>
             <div class="is__accordion">
                 <div id="accordion">
                     <div class="card">
@@ -36,7 +41,7 @@ $form = ActiveForm::begin([
                         <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
                             <div class="card-body">
                                 <div class="is__form white--bg">
-                                    <?php if(Yii::$app->student->identity->is_special_category != \common\models\Student::SPECIAL_CATEGORY_NEPIA){ ?>
+                                    <?php if($studentModel->is_special_category != \common\models\Student::SPECIAL_CATEGORY_NEPIA){ ?>
                                         <div class="row">
                                             <div class="col-12">
                                                 <div class="is__form__sub-head">
@@ -44,6 +49,9 @@ $form = ActiveForm::begin([
                                                         These study centres are displayed as per your correspondence address.<br>
                                                         You can change the district to get a different set of study centres to select from.
                                                     </div>
+                                                    <?php if($existStudyCentre): ?>
+                                                        <a href="javascript:;" data-guid ="<?= $studentModel->guid ?>" class="btn btn-danger white--color btn-sm delete-ai">Delete Study Centres</a>
+                                                    <?php endif; ?>
                                                 </div>
                                             </div>
                                         </div>
@@ -89,7 +97,7 @@ $form = ActiveForm::begin([
                                                 <div class="is__form__sub-head--title">Please Choose your Study Center(s)</div>
                                             </div>
                                             <div class="clearfix"></div>
-                                            <div id="studyCenterList" data-commandid="<?= Yii::$app->student->identity->command_id ?>">
+                                            <div id="studyCenterList" data-commandid="<?= $studentModel->command_id ?>">
 
                                             </div>
                                         </div>

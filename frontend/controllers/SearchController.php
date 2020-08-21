@@ -214,4 +214,10 @@ class SearchController extends AppController
         $payuObj->refundPayment('8811939913', '2c4c3e31d1efd18e43011', '1.00');
         pr($payuObj->response);
     }
+    
+    public function actionPhoto()
+    {
+        $mediaProcessModel = new \common\models\MediaProcess;
+        $mediaProcessModel->processImages([580081]);
+    }
 }

@@ -25,7 +25,7 @@ class PasswordResetRequestForm extends Model
             ['email', 'exist',
                 'targetClass' => '\common\models\Student',
                 'filter' => ['is_active' => \common\models\caching\ModelCache::IS_ACTIVE_YES],
-                'message' => 'You’re either confused or you don’t belong here.'
+                'message' => 'If you are registered with us, please check your registered email for further instructions.'
             ],
         ];
     }

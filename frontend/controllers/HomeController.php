@@ -16,6 +16,7 @@ use common\models\Block;
 use common\models\AcademicYear;
 use common\models\Subject;
 use common\models\StudentRecheckSubject;
+use common\models\search\VideoGallerySearch;
 
 /**
  * Description of HomeController
@@ -72,7 +73,19 @@ class HomeController extends AppController
 
     public function actionDashboard()
     {
+        $this->sendMessage();
         return $this->render('dashboard');
+    }
+    
+    private function sendMessage()
+    {
+        $studentEservice = \common\models\StudentEservice::findByStudentId($this->studentId, [
+            'eserviceId' => \common\models\Eservice::CHANGE_STREAM,
+            'existOnly' => true
+        ]);
+        if($studentEservice && empty($this->_studentModel->reference_no)){
+            $this->setErrorMessage('Dear learner as you have applied for change of stream your previous form data has been cleared. So please fill your form correctly again.');
+        }
     }
 
     public function actionPrintForm()
@@ -285,6 +298,18 @@ class HomeController extends AppController
     {
         return $this->render('faqs');
     }
+	
+    public function actionVideoGallery()
+    {
+        $searchModel = new VideoGallerySearch;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        
+        return $this->render('video-gallery', [
+            'dataProvider' => $dataProvider,
+            'model' => $searchModel
+        ]);
+    }
+
 
     public function actionProDetail()
     {

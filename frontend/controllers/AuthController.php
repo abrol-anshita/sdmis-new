@@ -5,6 +5,7 @@ namespace frontend\controllers;
 use Yii;
 use yii\base\InvalidParamException;
 use yii\web\BadRequestHttpException;
+use components\Security;
 
 /**
  * Description of AuthController
@@ -86,15 +87,21 @@ class AuthController extends AppController
             }
         }
 
-        if ($model->load(Yii::$app->request->post()) && $model->login()) {
-            return $this->redirect(['home/dashboard']);
+        if (Yii::$app->request->isPost) {
+            $postParams = Yii::$app->request->post();
+            $postParams['LoginForm']['username'] = Security::cryptoAesDecrypt($postParams['LoginForm']['username'], Yii::$app->params['hashKey']);
+            $postParams['LoginForm']['password'] = Security::cryptoAesDecrypt($postParams['LoginForm']['password'], Yii::$app->params['hashKey']);
+            
+            if($model->load($postParams) && $model->login()){
+                return $this->redirect(['home/dashboard']);
+            }
+            $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
         }
-        else {
-            $model->password = '';
-            return $this->render('login', [
-                        'model' => $model,
-            ]);
-        }
+        
+        $model->password = '';
+        return $this->render('login', [
+                    'model' => $model,
+        ]);
     }
     
     /**
@@ -151,7 +158,7 @@ class AuthController extends AppController
         $model = new \frontend\models\PasswordResetRequestForm();
         if ($model->load(Yii::$app->request->post()) && $model->validate()) {
             if ($model->sendEmail()) {
-                Yii::$app->session->setFlash('success', 'Check your registered email for further instructions.');
+                Yii::$app->session->setFlash('success', 'If you are registered with us, please check your registered email for further instructions.');
             }
             else {
                 Yii::$app->session->setFlash('error', 'Sorry, we are unable to reset password for the provided email address.');

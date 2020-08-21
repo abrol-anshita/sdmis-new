@@ -174,7 +174,80 @@ var RegistrationController = (function ($) {
                     }
                 });
             });
-        }
+        },
+        getSubject: function() {
+            $('.course_code').on('change', function (){
+                var elem = $(this);
+                var courseCode = elem.val();
+                
+                if (typeof courseCode === "undefined" || courseCode === "") {
+                    return;
+                }
+                $.ajax({
+                    type: 'POST',
+                    url: baseHttpPath + '/api/get-subject',
+                    dataType: 'json',
+                    data: {courseCode: courseCode, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $('.subject_code').html(data.template);
+                            $(".subject_code").trigger("chosen:updated");
+                            $(".chzn-search").chosen({width: '100%'});
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+//                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    },
+                    beforeSend: function (jqXHR, settings) {
+//                        $().showScreenLoader();
+                    },
+                    complete: function (jqXHR, textStatus) {
+//                        $().hideScreenLoader();
+                    }
+                });
+            });
+        },
+        deleteStudyCenters: function() {
+            $('.delete-ai').on('click', function (e){
+                e.preventDefault()
+                var elem = $(this);
+                var guid = elem.data('guid');
+                if (typeof guid === "undefined" || guid === "") {
+                    return;
+                }
+                bootbox.confirm({
+                    title: "Confirm",
+                    message: "Are you sure you want to delete your study centres ?",
+                    className: "modal__wrapperV2",
+                    buttons: {
+                        confirm: {
+                            label: 'Yes',
+                            className: 'button button--right-res-full button--small button--radius blue'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button button--right-res-full button--small button--radius grey'
+                        }
+                    },
+                    callback: function (result) {
+                        if(result === true){
+                            $.ajax({
+                                type: 'POST',
+                                url: baseHttpPath + '/registration/delete-study-center',
+                                dataType: 'json',
+                                data: {guid: guid, _csrf: yii.getCsrfToken()},
+                                success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                        window.location = window.location;
+                                    }
+                                }
+                            });
+                        }
+                    }
+                });
+                
+            });
+        },
     };
 }(jQuery));
 RegistrationController.CreateUpdate = (function ($) {
@@ -2109,6 +2182,8 @@ RegistrationController.CreateUpdate = (function ($) {
             attachEvents();
             RegistrationController.changeDetails();
             RegistrationController.getGuidlines();
+            RegistrationController.getSubject();
+            RegistrationController.deleteStudyCenters();
         }
     };
 }(jQuery));
