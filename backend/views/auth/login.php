@@ -8,6 +8,8 @@ use yii\bootstrap\ActiveForm;
 
 $this->title = 'Login';
 $this->params['breadcrumbs'][] = $this->title;
+
+$this->registerJs("AuthController.authenticate()");
 ?>
 
 <!-- Begin Login container -->

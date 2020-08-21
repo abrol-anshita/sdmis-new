@@ -6,6 +6,7 @@ use Yii;
 use backend\models\LoginForm;
 use common\models\caching\ModelCache;
 use common\models\Student;
+use components\Security;
 
 /**
  * Description of AuthController
@@ -64,17 +65,24 @@ class AuthController extends AdminController
         }
 
         $model = new LoginForm;
-        if ($model->load(Yii::$app->request->post()) && $model->login()) {
-            if (Yii::$app->user->hasExaminerRole()) {
-                return $this->redirect(\yii\helpers\Url::toRoute(['modules/examiner/index']));
+        if (Yii::$app->request->isPost) {
+            $postParams = Yii::$app->request->post();
+            $postParams['LoginForm']['username'] = Security::cryptoAesDecrypt($postParams['LoginForm']['username'], Yii::$app->params['hashKey']);
+            $postParams['LoginForm']['password'] = Security::cryptoAesDecrypt($postParams['LoginForm']['password'], Yii::$app->params['hashKey']);
+            
+            if($model->load($postParams) && $model->login()){
+                if (Yii::$app->user->hasExaminerRole()) {
+                    return $this->redirect(\yii\helpers\Url::toRoute(['modules/examiner/index']));
+                }
+                if (Yii::$app->user->hasExamCenterRole()) {
+                    return $this->redirect(\yii\helpers\Url::toRoute(['modules/exam-center/index']));
+                }
+                if (Yii::$app->user->hasCSCWalletMisRole()) {
+                    return $this->redirect(\yii\helpers\Url::toRoute(['modules/csc-wallet/index']));
+                }
+                return $this->redirect(\Yii::$app->homeUrl);
             }
-            if (Yii::$app->user->hasExamCenterRole()) {
-                return $this->redirect(\yii\helpers\Url::toRoute(['modules/exam-center/index']));
-            }
-            if (Yii::$app->user->hasCSCWalletMisRole()) {
-                return $this->redirect(\yii\helpers\Url::toRoute(['modules/csc-wallet/index']));
-            }
-            return $this->redirect(\Yii::$app->homeUrl);
+            $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
         }
 
         \Yii::$app->view->params['bodyClass'] = 'login__Class';

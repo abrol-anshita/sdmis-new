@@ -5,6 +5,7 @@ namespace frontend\controllers;
 use Yii;
 use yii\base\InvalidParamException;
 use yii\web\BadRequestHttpException;
+use components\Security;
 
 /**
  * Description of AuthController
@@ -86,15 +87,21 @@ class AuthController extends AppController
             }
         }
 
-        if ($model->load(Yii::$app->request->post()) && $model->login()) {
-            return $this->redirect(['home/dashboard']);
+        if (Yii::$app->request->isPost) {
+            $postParams = Yii::$app->request->post();
+            $postParams['LoginForm']['username'] = Security::cryptoAesDecrypt($postParams['LoginForm']['username'], Yii::$app->params['hashKey']);
+            $postParams['LoginForm']['password'] = Security::cryptoAesDecrypt($postParams['LoginForm']['password'], Yii::$app->params['hashKey']);
+            
+            if($model->load($postParams) && $model->login()){
+                return $this->redirect(['home/dashboard']);
+            }
+            $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
         }
-        else {
-            $model->password = '';
-            return $this->render('login', [
-                        'model' => $model,
-            ]);
-        }
+        
+        $model->password = '';
+        return $this->render('login', [
+                    'model' => $model,
+        ]);
     }
     
     /**
