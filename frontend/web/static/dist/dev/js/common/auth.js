@@ -8,8 +8,8 @@ var AuthController = (function ($) {
                 var username = $('#loginform-username').val();
                 var password = $('#loginform-password').val();
                 
-                var encryptedUsername = CryptoJS.AES.encrypt(username, "27kozQaXwGuNJ35t").toString();
-                var encryptedPassword = CryptoJS.AES.encrypt(password, "27kozQaXwGuNJ35t").toString();
+                var encryptedUsername = CryptoJS.AES.encrypt(username, encriptionKey).toString();
+                var encryptedPassword = CryptoJS.AES.encrypt(password, encriptionKey).toString();
                 
                 $('#loginform-username').val(encryptedUsername);
                 $('#loginform-password').val(encryptedPassword);
