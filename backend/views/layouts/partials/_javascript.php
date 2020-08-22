@@ -77,4 +77,5 @@
 <script type="text/javascript">
     var baseHttpPath = '<?= \yii\helpers\Url::base(\Yii::$app->params['httpProtocol']) ?>';
     var staticPath = '<?= \Yii::$app->params['staticHttpPath'] ?>';
+    var encriptionKey = '<?= \Yii::$app->params['hashKey'] ?>';
 </script>

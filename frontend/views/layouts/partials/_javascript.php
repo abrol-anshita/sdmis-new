@@ -33,6 +33,7 @@
 <script type="text/javascript">
     var baseHttpPath = '<?= \yii\helpers\Url::base(\Yii::$app->params['httpProtocol']) ?>';
     var staticPath = '<?= \Yii::$app->params['staticHttpPath'] ?>';
+    var encriptionKey = '<?= \Yii::$app->params['hashKey'] ?>';
 </script>
 <script type="text/javascript">var $zoho= $zoho || {};$zoho.salesiq = $zoho.salesiq || {widgetcode:"13a09f931ffe9f87f175a364fd28b556673aacb73900bfdb2f02432250884997", values:{},ready:function(){}};var d=document;s=d.createElement("script");s.type="text/javascript"; s.id="zsiqscript";s.defer=true;s.src="https://salesiq.zoho.in/widget";t=d.getElementsByTagName("script")[0];t.parentNode.insertBefore(s,t);d.write("<div id='zsiqwidget'></div>");</script>
 <!-- Global site tag (gtag.js) - Google Analytics -->
