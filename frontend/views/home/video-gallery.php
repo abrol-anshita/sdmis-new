@@ -47,7 +47,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                             'options' => ['class' => 'form-group'],
                                                             'labelOptions' => ['class' => 'is__form__label']])
-                                                        ->dropDownList([Medium::HINDI => 'Hindi', Medium::ENGLISH => 'English'], ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Medium'])
+                                                        ->dropDownList($mediums, ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Medium'])
                                                         ->label('<span class="is__form__label--title">Medium</span>');
                                                 ?>
                                             </div>
