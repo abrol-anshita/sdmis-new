@@ -6,6 +6,7 @@ use yii\bootstrap\ActiveForm;
 use common\models\Course;
 use common\models\Medium;
 use common\models\Subject;
+use common\models\VideoGallery;
 
 $this->registerJs('ExaminerController.upload()');
 $this->registerJs('CommonStudentController.getSubject()');
@@ -64,7 +65,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        [Medium::HINDI => 'Hindi', Medium::ENGLISH => 'English'], ['class' => 'chzn-select', 'prompt' => 'Select']
+                    Medium::getStudyMediumDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select']
                 )->label('Medium');
         ?>
     </div>
@@ -80,6 +81,16 @@ $form = ActiveForm::begin([
     </div>
 </div>
 <div class="row">
+    <div class="col-md-4 col-sm-12">
+        <?=
+                $form->field($model, 'type', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                VideoGallery::getType(), ['class' => 'chzn-select subject_code']
+                )->label('Content Type');
+        ?>
+    </div>
     <div class="col-md-4 col-sm-12">
         <?=
         $form->field($model, 'is_chapter')->textInput([

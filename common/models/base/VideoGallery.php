@@ -12,6 +12,7 @@ use Yii;
  * @property int $course_code
  * @property int $medium_code
  * @property int $subject_code
+ * @property int $type
  * @property string $title
  * @property int $media_id
  * @property string $url
@@ -46,7 +47,7 @@ class VideoGallery extends \yii\db\ActiveRecord
     {
         return [
             [['course_code', 'medium_code', 'title', 'media_id', 'url'], 'required'],
-            [['course_code', 'medium_code', 'subject_code', 'media_id', 'is_chapter', 'is_active', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['course_code', 'medium_code', 'subject_code', 'type', 'media_id', 'is_chapter', 'is_active', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['guid'], 'string', 'max' => 36],
             [['title'], 'string', 'max' => 100],
             [['url'], 'string', 'max' => 255],
@@ -71,6 +72,7 @@ class VideoGallery extends \yii\db\ActiveRecord
             'course_code' => Yii::t('app', 'Course Code'),
             'medium_code' => Yii::t('app', 'Medium Code'),
             'subject_code' => Yii::t('app', 'Subject Code'),
+            'type' => Yii::t('app', 'Type'),
             'title' => Yii::t('app', 'Title'),
             'media_id' => Yii::t('app', 'Media ID'),
             'url' => Yii::t('app', 'Url'),
