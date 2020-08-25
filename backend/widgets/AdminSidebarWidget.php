@@ -694,6 +694,14 @@ class AdminSidebarWidget extends Widget
                 'name' => 'Transaction Status'
             ],
         ];
+        
+        if(Yii::$app->user->identity->username = "hqverifier_sunish"){
+            $this->menu['video-gallery'] = [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/video-gallery/index']),
+                'name' => 'Video Gallery'
+            ];
+        }
     }
     
     public function nepiaMakerMenu()

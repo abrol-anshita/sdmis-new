@@ -12,6 +12,10 @@ use common\models\base\VideoGallery as BaseVideoGallery;
  */
 class VideoGallery extends BaseVideoGallery
 {
+    const TYPE_VIDEO = 1;
+    const TYPE_AUDIO = 2;
+    const TYPE_PDF = 3;
+    
     public $file;
     
     public function rules()
@@ -151,5 +155,14 @@ class VideoGallery extends BaseVideoGallery
             $queryParams['mediaId'] = $mediaId;
         }
         return self::findByParams($queryParams);
+    }
+    
+    public static function getType()
+    {
+        return [
+            self::TYPE_VIDEO => 'Video',
+            self::TYPE_AUDIO => 'Audio',
+            self::TYPE_PDF => 'PDF'
+        ];
     }
 }

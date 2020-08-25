@@ -2,6 +2,9 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
+use common\models\VideoGallery;
+
+$types = VideoGallery::getType();
 
 $this->title = 'Video Gallery Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
@@ -73,6 +76,14 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function($model){
                                             return !empty($model->mediumCode) ? $model->mediumCode->name : '';
+                                        }
+                                    ],
+                                    [
+                                        'attribute' => 'type',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function($model) use ($types){
+                                            return !empty($types[$model->type]) ? $types[$model->type] : '';
                                         }
                                     ],
                                     [

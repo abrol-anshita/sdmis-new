@@ -83,7 +83,7 @@ class VideoGallerySearch extends Model
     {
         $chapters = VideoGallery::find()->select([
                     new \yii\db\Expression('DISTINCT is_chapter')
-                ])->asArray()->all();
+                ])->orderBy(['is_chapter' => SORT_ASC])->asArray()->all();
         $list = [];
         if (empty($chapters)) {
             return $list;
