@@ -24,7 +24,8 @@ $this->title = 'Admission Report Course Wise';
                                 <?= $this->render('partials/_search-form.php', [
                                     'model' => $model, 
                                     'isExamFee' => true, 
-                                    'isAdmissionReport' => true
+                                    'isAdmissionReport' => true,
+                                    'target' => 'admission-course-wise',
                                     ]) 
                                 ?>
                             </div><div class="table-responsive scrolling">

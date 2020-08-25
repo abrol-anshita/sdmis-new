@@ -348,6 +348,28 @@ class OtherTransaction extends BaseOtherTransaction
         }
         return $transactionData;
     }
+    
+    public static function getAllSuccessfulTransaction($referenceId, $params = [])
+    {
+        $queryParams = [
+            'selectCols' => ['other_transaction.*', 'other_fee.module'],
+            'joinOtherFee' => 'leftJoin',
+            'payStatus' => [self::TYPE_STATUS_PAID, self::TYPE_STATUS_FAILED],
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ];
+        
+        $transactionData = self::findByReferenceId($referenceId, \yii\helpers\ArrayHelper::merge($queryParams, $params));
+        foreach ($transactionData as $key => $value) {
+            $responseMode = json_decode($value['response'], true);
+            if (!empty($responseMode['mode'])) {
+                $transactionData[$key]['payment_mode'] = self::getPaymentModeName($responseMode['mode']);
+            }
+            else {
+                $transactionData[$key]['payment_mode'] = '';
+            }
+        }
+        return $transactionData;
+    }
 
     public static function getFailedTransactionByStudentId($studentId, $params =[])
     {

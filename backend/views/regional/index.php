@@ -97,11 +97,12 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                             ],
                                             [
+                                                'label' => 'Alternate Email',
                                                 'attribute' => 'alternet_email',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                return \components\Helper::emailMasking($model->alternate_email);
+                                                return \components\Helper::emailMasking($model->alternet_email);
                                                 }
                                             ],
                                             [
