@@ -24,6 +24,7 @@ trait StudentResultEntryTrait
 
     public function actionResultEntry($guid)
     {
+        $this->_checkResultEntryOpen();
         $model = new \backend\models\StudentResultForm();
         $stdParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
         $student = Student::findByGuid($guid, $stdParams);
@@ -192,6 +193,17 @@ trait StudentResultEntryTrait
 		//output all remaining data on a file pointer
 		fpassthru($fileObj);
 		exit();
+    }
+    
+    private function _checkResultEntryOpen(){
+        $entryOpen = true;
+        if (Yii::$app->user->hasStudyCenterRole())
+        {       
+            $entryOpen = \common\models\BlockDate::getAIObeValidity();
+        }
+       if(!$entryOpen){
+            throw new \components\exceptions\AppException(Yii::t('app', 'OBE Result Entry have been stopped'));
+        }
     }
      
 }
