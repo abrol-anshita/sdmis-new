@@ -3,7 +3,7 @@
 use yii\helpers\Html;
 use common\models\OtherTransaction;
 
-$centerTransaction = OtherTransaction::getAllSuccessfulTransaction($model->id);
+$centerTransaction = OtherTransaction::getAllTransaction($model->id);
 ?>
 <div class="is__review-section">
     <div class="is__review-section--title"><span class="text">Transaction Details</span></div>
