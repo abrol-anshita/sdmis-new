@@ -400,6 +400,23 @@ class BlockDate extends BaseBlockDate
         return true;
     }
 
-    
+    public static function getAIObeValidity()
+    {
+        $activeAcademicYear = AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_5CODE);
+        $block = self::findByStreamCode(\common\models\Stream::STREAM_5CODE, [
+                    'academicYearCode' => $activeAcademicYear,
+        ]);
+        if(empty($block)){
+            return false;
+        }
+        $currentDateTime = date('Y-m-d H:i:s');
+        $startDateTime =  date('Y-m-d 00:00:00', strtotime($block['exam_valid_from']));
+        $endDateTime = date('Y-m-d 24:00:00', strtotime($block['exam_valid_upto']));
+        if($currentDateTime > $startDateTime && $currentDateTime < $endDateTime){
+            return true;
+        }
+        return false;
+        
+    }
 
 }
