@@ -102,7 +102,7 @@ class LoginForm extends Model
     {
         if ($this->validate()) {
             \Yii::$app->session->set('niosAdmin', 1);
-            return Yii::$app->user->login($this->getUser(), $this->rememberMe ? 3600 * 24 * 30 : 0);
+            return Yii::$app->user->login($this->getUser(), $this->rememberMe ? 1800 : 1800);
         } else {
             return false;
         }

@@ -126,7 +126,7 @@ class LoginForm extends Model
     public function login($otpLogin = FALSE)
     {
         if ($otpLogin || $this->validate()) {
-            return Yii::$app->student->login($this->getStudent(), $this->rememberMe ? 3600 * 24 * 30 : 0);
+            return Yii::$app->student->login($this->getStudent(), $this->rememberMe ? 1800 : 1800);
         }
         else {
             return false;
