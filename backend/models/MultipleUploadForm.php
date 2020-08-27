@@ -41,7 +41,20 @@ class MultipleUploadForm extends Model
             foreach ($this->imageFiles as $file) {
                 $uploadDir = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
                 $filePath = $uploadDir . '/' . $file->baseName . '.' . $file->extension;
+                
+                // checking content type
+                $fileValidator = new \yii\validators\FileValidator(['mimeTypes' => Yii::$app->params['mime.type']]);
+                if (!$fileValidator->validate($file, $error)) {
+                    throw new \components\exceptions\AppException("Invalid file type.");
+                }
+                
                 if ($file->saveAs($filePath)) {
+                    
+                    // checking upload file content
+                    if (!\components\Helper::checkUploadFileContent($filePath)) {
+                        @unlink($filePath);
+                        throw new \components\exceptions\AppException("Invalid File");
+                    }
 
                     $folder = Yii::$app->params['existing_learner.s3.sec_photo'];
                     if (!$this->secondary) {
