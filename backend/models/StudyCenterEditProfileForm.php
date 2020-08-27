@@ -154,7 +154,21 @@ class StudyCenterEditProfileForm extends Model
             $extension = $file->extension;
             $fileName = time() . '_' . $file->baseName;
             $filePath = $uploadDir . '/' . $fileName. '.' . $extension;
+            
+            // checking content type
+            $fileValidator = new \yii\validators\FileValidator(['mimeTypes' => Yii::$app->params['mime.type']]);
+            if (!$fileValidator->validate($file, $error)) {
+                throw new \components\exceptions\AppException("Invalid file type.");
+            }
+            
             if ($file->saveAs($filePath)) {
+                
+                // checking upload file content
+                if (!\components\Helper::checkUploadFileContent($filePath)) {
+                    @unlink($filePath);
+                    throw new \components\exceptions\AppException("Invalid File");
+                }
+                
                 $result = Media::saveOnS3($fileName . '.' . $extension, $extension);
                 if (empty($result['media'])) {
                     throw new AppException('Something went wrong while uploading file');

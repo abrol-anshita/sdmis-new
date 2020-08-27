@@ -49,7 +49,21 @@ class UploadAwardForm extends Model
             $extension = $this->file->extension;
             $fileName = time() . '_' . $this->file->baseName;
             $filePath = $uploadDir . '/' . $fileName. '.' . $extension;
+            
+            // checking content type
+            $fileValidator = new \yii\validators\FileValidator(['mimeTypes' => Yii::$app->params['mime.type']]);
+            if (!$fileValidator->validate($this->file, $error)) {
+                throw new \components\exceptions\AppException("Invalid file type.");
+            }
+            
             if ($this->file->saveAs($filePath)) {
+                
+                // checking upload file content
+                if (!\components\Helper::checkUploadFileContent($filePath)) {
+                    @unlink($filePath);
+                    throw new \components\exceptions\AppException("Invalid File");
+                }
+                
                 $result = $this->saveOnS3($fileName . '.' . $extension, $extension);
                 
                 if (empty($result['media'])) {

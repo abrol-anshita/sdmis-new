@@ -60,10 +60,22 @@ class UploadForm extends \yii\base\Model
                     $uploadDir = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.paperFolderName'];
                     $fileName = time() . '_' . $file->name;
                     $filePath = $uploadDir . '/' . $fileName;
-
+                    
+                    // checking content type
+                    $fileValidator = new \yii\validators\FileValidator(['mimeTypes' => Yii::$app->params['mime.type']]);
+                    if (!$fileValidator->validate($file, $error)) {
+                        throw new \components\exceptions\AppException("Invalid file type.");
+                    }
+                    
                     //saving the file to temporary folder
                     if ($file->saveAs($filePath)) {
-
+                        
+                        // checking upload file content
+                        if (!\components\Helper::checkUploadFileContent($filePath)) {
+                            @unlink($filePath);
+                            throw new \components\exceptions\AppException("Invalid File");
+                        }
+                        
                         $params = [
                             'courseCode' => $this->course_code,
                             'date' => date('Y-m-d'),

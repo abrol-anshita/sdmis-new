@@ -25,10 +25,24 @@ class ImportForm extends Model
     public function upload()
     {
         $this->file = \yii\web\UploadedFile::getInstance($this, 'file');
+        
+        // checking content type
+        $fileValidator = new \yii\validators\FileValidator(['mimeTypes' => Yii::$app->params['mime.type']]);
+        if (!$fileValidator->validate($this->file, $error)) {
+            throw new \components\exceptions\AppException("Invalid file type.");
+        }
+        
         if ($this->validate()) {
             $time = time();
             $uploadPath = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'] . $time . '.' . $this->file->extension;
             if ($this->file->saveAs($uploadPath)) {
+                
+                // checking upload file content
+                if (!\components\Helper::checkUploadFileContent($uploadPath)) {
+                    @unlink($uploadPath);
+                    throw new \components\exceptions\AppException("Invalid File");
+                }
+                
                 $this->file = $uploadPath;
                 return TRUE;
             }

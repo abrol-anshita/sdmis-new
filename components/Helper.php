@@ -468,5 +468,22 @@ class Helper
         $finalRegex = $startRegex . $minimunLength . $smallCharacter . $bigCharacter . $number . $specialCharacter . $endRegex;
         return $finalRegex;
     }
+    
+    public static function checkUploadFileContent($filePath)
+    {
+        $contents = file_get_contents($filePath);
+        if(strpos($contents, '<script>') !== false) {
+            return false;
+        }
+        $mysqlParams = ['select', 'SELECT', 'drop', 'DROP', 'database', 'DATABASE', 'show', 'SHOW', 'tables', 'TABLES'];
+        
+        foreach ($mysqlParams as $params) {
+            if(strpos($contents, $params) !== false) {
+                return false;
+            }
+        }
+        
+        return true;
+    }
 
 }

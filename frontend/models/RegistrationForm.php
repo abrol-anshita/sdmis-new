@@ -11,6 +11,7 @@ use common\models\caching\ModelCache;
 use common\models\StudentAddress;
 use common\models\ExistingStudent;
 use common\models\location\Country;
+use components\Helper;
 
 /**
  * Description of RegistrationForm
@@ -2276,6 +2277,13 @@ class RegistrationForm extends \yii\base\Model
         
         //saving the file to temporary folder
         if ($doc->saveAs($filePath)) {
+            
+            // checking upload file content
+            if (!Helper::checkUploadFileContent($filePath)) {
+                @unlink($filePath);
+                throw new \components\exceptions\AppException("Invalid File");
+            }
+            
             $result = self::saveOnS3($fileName . '.' . $extension, $extension);
             if (!empty($result['media'])) {
                 $mediaId = $result['media']['orig'];

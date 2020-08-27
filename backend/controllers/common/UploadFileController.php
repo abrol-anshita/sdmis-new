@@ -48,10 +48,22 @@ class UploadFileController extends \backend\controllers\AdminController
             $fileName = time() . '_' . $file->name;
             $filePath = $uploadDir . '/' . $fileName;
             $extension = $file->extension;
-
+            
+            // checking content type
+            $fileValidator = new \yii\validators\FileValidator(['mimeTypes' => Yii::$app->params['mime.type']]);
+            if (!$fileValidator->validate($file, $error)) {
+                throw new \components\exceptions\AppException("Invalid file type.");
+            }
+            
             //saving the file to temporary folder
             if ($file->saveAs($filePath)) {
-
+                
+                // checking upload file content
+                if (!\components\Helper::checkUploadFileContent($filePath)) {
+                    @unlink($filePath);
+                    throw new \components\exceptions\AppException("Invalid File");
+                }
+                
                 $options = [
                     'ProcessLocalFile' => true,
                     'RenameFile' => true,
@@ -96,7 +108,21 @@ class UploadFileController extends \backend\controllers\AdminController
             $extension = $file->extension;
             $fileName = time() . '_' . $file->baseName;
             $filePath = $uploadDir . '/' . $fileName;
+            
+            // checking content type
+            $fileValidator = new \yii\validators\FileValidator(['mimeTypes' => Yii::$app->params['mime.type']]);
+            if (!$fileValidator->validate($file, $error)) {
+                throw new \components\exceptions\AppException("Invalid file type.");
+            }
+            
             if ($file->saveAs($filePath)) {
+                
+                // checking upload file content
+                if (!\components\Helper::checkUploadFileContent($filePath)) {
+                    @unlink($filePath);
+                    throw new \components\exceptions\AppException("Invalid File");
+                }
+                
                 $result = \common\models\Media::saveOnS3($fileName . '.' . $extension, $extension);
                 pr($result);
                 $response = ['success' => 1, 'extension' => $extension, 'fileName' => $file->name, 'media' => $result];
