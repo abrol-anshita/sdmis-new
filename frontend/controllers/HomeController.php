@@ -1111,4 +1111,56 @@ class HomeController extends AppController
         return $this->renderPartial('eservice-print-receipt', ['paymentDetails' => $paymentDetails]);
     }
     
+    public function actionOdeConsent($guid)
+    {
+        $studentModel = Student::findByGuid($guid, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if (empty($studentModel)) {
+            throw new \components\exceptions\AppException('No student found!!');
+        }
+        
+        $studentExamSubjects = \common\models\StudentExamSubjectApril20::findByStudentId($studentModel->id, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'resultCount' => ModelCache::RETURN_ALL
+        ]);
+        
+        if (empty($studentExamSubjects)) {
+            throw new \components\exceptions\AppException("You are not allowed to give ODE consent.");
+        }
+
+        if (Yii::$app->request->isPost) {
+            $postData = Yii::$app->request->post();
+            if (empty($postData['OdeForm'])) {
+                throw new \components\exceptions\AppException('Please select atleast one subject.');
+            }
+            
+            if (empty($postData['OdeForm']['declaration'])) {
+                throw new \components\exceptions\AppException('Please select declaration check box');
+            }
+
+            $selectedSubjects = $postData['OdeForm']['subject'];
+            if (empty($selectedSubjects)) {
+                throw new \components\exceptions\AppException('Please select atleast one subject.');
+            }
+            
+            foreach($studentExamSubjects as $studentExamSubject){
+                if(in_array($studentExamSubject->subject_code, $selectedSubjects)){
+                    $studentExamSubject->is_consent = \common\models\StudentExamSubjectApril20::IS_CONSENT_YES;
+                }else{
+                    $studentExamSubject->is_consent = \common\models\StudentExamSubjectApril20::IS_CONSENT_NO;
+                }
+                
+                $studentExamSubject->save(true, ['is_consent']);
+            }
+
+        }
+        
+        return $this->render('ode/_consent_form', [
+                    'studentExamSubjects' => $studentExamSubjects,
+                    'studentModel' => $studentModel
+        ]);
+    }
+    
 }

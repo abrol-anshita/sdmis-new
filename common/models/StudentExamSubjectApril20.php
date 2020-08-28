@@ -1,0 +1,183 @@
+<?php
+
+namespace common\models;
+
+use Yii;
+use common\models\base\StudentExamSubjectApril20 as BaseStudentExamSubjectApril20;
+use common\models\caching\ModelCache;
+use common\models\StudentFee;
+use common\models\Student;
+use common\models\Stream;
+use common\models\Block;
+
+/**
+ * Description of StudentExamSubjectApril20
+ *
+ * @author Nitish
+ */
+class StudentExamSubjectApril20 extends BaseStudentExamSubjectApril20
+{
+    const OCTOBER_EXAM = 12;
+    const APRIL_EXAM = 11;
+    
+    const IS_CONSENT_YES = 1;
+    const IS_CONSENT_NO = 0;
+    
+    /**
+     * @inheritdoc
+     */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
+                ],
+            ],
+        ];
+    }
+
+    private static function findByParams($params = [])
+    {
+        $modelAQ = self::find();
+        $tableName = self::tableName();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        else {
+            $modelAQ->select($tableName . '.*');
+        }
+
+        if (isset($params['studentId'])) {
+            $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
+        }
+
+        if (isset($params['subjectCode'])) {
+            $modelAQ->andWhere($tableName . '.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
+        }
+
+        if (isset($params['blockCode'])) {
+            $modelAQ->andWhere($tableName . '.block_code =:blockCode', [':blockCode' => $params['blockCode']]);
+        }
+
+        if (isset($params['academicYearCode'])) {
+            $modelAQ->andWhere($tableName . '.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
+        }
+
+        if (isset($params['joinWithSubject']) && in_array($params['joinWithSubject'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+            $modelAQ->{$params['joinWithSubject']}('subject', 'subject.code = student_exam_subject.subject_code');
+
+            if (isset($params['isPractical'])) {
+                $modelAQ->andWhere('subject.is_practical =:isPractical', [':isPractical' => $params['isPractical']]);
+            }
+        }
+        
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+
+    public static function findByStudentId($studentId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
+    }
+
+    public static function hasPaymentAccess($studentId)
+    {
+        $studentModel = Student::findById($studentId);
+        if (!in_array($studentModel['stream_code'], [
+                    Stream::STREAM_1CODE,
+                    Stream::STREAM_2CODE])) {
+            return false;
+        }
+        if ($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES) {
+            return false;
+        }
+        if (!in_array($studentModel['application_status'], [
+                    Student::APPLICATION_STATUS_APPROVED,
+                    Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+            return false;
+        }
+        $isEligibleForExam = Student::isEligibleForExam($studentId, [
+            'publicExam' => true
+        ]);
+
+        if ($isEligibleForExam) {
+            return true;
+        }
+
+        return false;
+    }
+
+    public static function getExamSubjectGroups()
+    {
+        return [
+            1 => [312, 315, 339, 346],
+            2 => [313, 317, 335, 348],
+            3 => [314, 320, 338, 345],
+            4 => [330, 331, 333, 347],
+            5 => [303, 304, 305, 307, 310, 341, 342],
+            6 => [225, 246],
+            7 => [222, 248],
+            8 => [214, 245],
+            9 => [215, 247],
+            10 => [204, 205, 207, 208, 210, 228, 231, 232, 233, 235, 236, 237],
+        ];
+    }
+
+    public static function saveData($params)
+    {
+        if (empty($params) || empty($params['selectedSubjects'])) {
+            return;
+        }
+        foreach ($params['selectedSubjects'] as $key => $selectedSubject) {
+            $examSubjects = self::findByParams([
+                        'studentId' => $params['studentId'],
+                        'academicYearCode' => $params['activeExamBlock'][0],
+                        'blockCode' => $params['activeExamBlock'][1],
+                        'subjectCode' => $selectedSubject,
+            ]);
+            if (empty($examSubjects)) {
+                $studentExamSubjectModel = new StudentExamSubject;
+                $studentExamSubjectModel->student_id = $params['studentId'];
+                $studentExamSubjectModel->subject_code = $selectedSubject;
+                $studentExamSubjectModel->academic_year_code = $params['activeExamBlock'][0];
+                $studentExamSubjectModel->block_code = $params['activeExamBlock'][1];
+                if ($studentExamSubjectModel->save()) {
+                    StudentSubject::updateOnExamFee($studentExamSubjectModel->student_id, $selectedSubject);
+                }
+            }
+        }
+        return true;
+    }
+
+    public static function checkExamSubjects($studentId)
+    {
+        $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
+        if (empty($activeExamBlock)) {
+            return false;
+        }
+        $examSubjects = self::findByParams([
+                    'studentId' => $studentId,
+                    'academicYearCode' => $activeExamBlock['academicYearCode'],
+                    'blockCode' => $activeExamBlock['blockCode'],
+                    'resultCount' => ModelCache::RETURN_ALL
+        ]);
+        $subjects = StudentSubject::findByStudentId($studentId, [
+                    'resultCount' => ModelCache::RETURN_ALL
+        ]);
+        if (count($subjects) > count($examSubjects)) {
+            return true;
+        }
+        return false;
+    }
+    
+    public static function getExamMonthArr()
+    {
+        return[
+          self::APRIL_EXAM => 'April',
+          self::OCTOBER_EXAM => 'October'
+        ];
+    }
+}
