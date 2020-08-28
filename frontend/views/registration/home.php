@@ -89,9 +89,9 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
 <!--                            <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/ExamNotification13of2020.JPG" target="_blank">Exam Notice 2</a>
                             </div>-->
-<!--                            <div class="quick__links-items item--main">
-                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/notifica.pdf" target="_blank">Exam Fee Notice</a>
-                            </div>-->
+                            <div class="quick__links-items item--main">
+                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/1598272671373.JPEG" target="_blank">Exam Fee Notice</a>
+                            </div>
                             <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/Notification_Exams_Cancelled_Final_10072020.pdf" target="_blank">Exam Notice</a>
                             </div>
