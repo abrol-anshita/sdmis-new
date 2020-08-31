@@ -47,6 +47,10 @@ $form = ActiveForm::begin([
                                                         <td><strong>Mother's Name</strong></td>  
                                                         <td><?= $studentModel->mother_name; ?></td>  
                                                     </tr>
+                                                    <tr>
+                                                        <td><strong>Exam</strong></td>  
+                                                        <td>April-May 2020</td>  
+                                                    </tr>
                                                 </tbody>
                                             </table>
                                         </div>
@@ -65,7 +69,7 @@ $form = ActiveForm::begin([
                                                             <div class="is__form white--bg">
                                                                 <div class="row mt-3">
                                                                     <div class="is__form--head">
-                                                                        Choose Subjects (Please click against the checkbox for the subject you want to apply for TMA)
+                                                                        Choose Subjects (Please click against the checkbox for the subject you want to apply for OD Exam)
                                                                     </div>
                                                                 </div>
                                                                 <div class="row"> 
