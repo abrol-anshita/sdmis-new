@@ -206,7 +206,15 @@ $this->title = 'Dashboard';
                                             </div>
                                             <div class="counters__wrapper__main--tile__action">
                                                 <ul>
-                                                    <li><a href="<?= Url::toRoute(['/search/hall-ticket']) ?>" target="_blank"><strong>Hall Ticket(Theory & Practical)<span class="new--highlighterV2">New</span></strong></a></li>
+                                                    <?php
+                                                        $studentExamSubjects = \common\models\StudentExamSubjectApril20::findByStudentId($studentModel->id, [
+                                                            'existOnly' => true
+                                                        ])
+                                                    ?>
+                                                    <?php if($studentExamSubjects): ?>
+                                                        <li><a href="<?= Url::toRoute(['home/ode-consent-instructions']) ?>" ><strong>ODE Consent for April-May 2020 Exam<span class="new--highlighterV2">New</span></strong></a></li>
+                                                    <?php endif;?>
+                                                    <!--<li><a href="<?= Url::toRoute(['/search/hall-ticket']) ?>" target="_blank"><strong>Hall Ticket(Theory & Practical)<span class="new--highlighterV2">New</span></strong></a></li>-->
                                                     <?php 
 //                                                    $examFeeStatusPaid = StudentFee::checkStudentFeeStatus([
 //                                                                'studentId' => $studentModel->id,
@@ -214,18 +222,18 @@ $this->title = 'Dashboard';
 //                                                    ]); 
                                                     ?>
                                                     <?php //if($examFeeStatusPaid): ?>
-                                                        <li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet-2020_JULY-AUGUST.pdf" target="_blank"><strong>Date Sheet (India)<span class="new--highlighterV2">New</span></strong></a></li>
+                                                        <!--<li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet-2020_JULY-AUGUST.pdf" target="_blank"><strong>Date Sheet (India)<span class="new--highlighterV2">New</span></strong></a></li>-->
                                                         <!--<li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheetOverseas.pdf" target="_blank"><strong>Date Sheet (Overseas)<span class="new--highlighterV2">New</span></strong></a></li>-->
                                                     <?php //endif;?>
                                                     <?php if(StudentExamSubject::hasPaymentAccess($studentModel->id) 
                                                             && StudentExamSubject::checkExamSubjects($studentModel->id)):  ?>
-                                                        <li><a href="<?php echo Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid])?>"><strong>Pay Public Exam Fee April. 2020 <span class="new--highlighterV2">New</span></strong></a></li>
+                                                        <li><a href="<?php // echo Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid])?>"><strong>Pay Public Exam Fee April. 2020 <span class="new--highlighterV2">New</span></strong></a></li>
                                                     <?php endif; ?>
                                                     <?php if(common\models\StudentRecheckSubject::checkResult($studentModel->enrollment_no, true, false)): ?>
-                                                        <li><a href="<?= Url::toRoute(['/home/view-public-exam-recheck', 'guid' => $studentModel->guid])?>"><strong>Recheck/Revaluation Oct-Nov 2019<span class="new--highlighterV2">New</span></strong></a></li>
+                                                        <!--<li><a href="<?= Url::toRoute(['/home/view-public-exam-recheck', 'guid' => $studentModel->guid])?>"><strong>Recheck/Revaluation Oct-Nov 2019<span class="new--highlighterV2">New</span></strong></a></li>-->
                                                     <?php endif; ?>
                                                     <?php if(common\models\StudentRecheckSubject::checkResult($studentModel->enrollment_no) && Student::isTmaEligible($studentModel->id)): ?>
-                                                        <li><a href="<?php echo Url::toRoute(['/home/pay-tma-fee', 'guid' => $studentModel->guid])?>"><strong>Apply for TMA<span class="new--highlighterV2">New</span></strong></a></li>
+                                                        <li><a href="<?php echo Url::toRoute(['/home/pay-tma-fee', 'guid' => $studentModel->guid])?>"><strong>Apply for TMA<span class="new--">New</span></strong></a></li>
                                                     <?php endif; ?>
                                                 </ul>
                                             </div>

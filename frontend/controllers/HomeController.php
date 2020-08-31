@@ -1111,9 +1111,9 @@ class HomeController extends AppController
         return $this->renderPartial('eservice-print-receipt', ['paymentDetails' => $paymentDetails]);
     }
     
-    public function actionOdeConsent($guid)
+    public function actionOdeConsent()
     {
-        $studentModel = Student::findByGuid($guid, [
+        $studentModel = Student::findByGuid($this->_studentModel->guid, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
 
@@ -1154,13 +1154,21 @@ class HomeController extends AppController
                 
                 $studentExamSubject->save(true, ['is_consent']);
             }
-
+            
+            $this->setSuccessMessage('Your consent for the subjects have been saved successfully');
+            
+            return $this->redirect(['dashboard']);
         }
         
         return $this->render('ode/_consent_form', [
                     'studentExamSubjects' => $studentExamSubjects,
                     'studentModel' => $studentModel
         ]);
+    }
+    
+    public function actionOdeConsentInstructions()
+    {
+        return $this->render('ode/_instructions');
     }
     
 }

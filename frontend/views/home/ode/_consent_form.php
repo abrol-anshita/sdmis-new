@@ -4,7 +4,7 @@ use yii\bootstrap\ActiveForm;
 use yii\helpers\Html;
 use common\models\StudentExamSubjectApril20;
 
-$this->title = 'Give On Demand Exam Consent';
+$this->title = 'Consent for On Demand Exam (Theory)';
 $this->registerJs('ExamFeeController.selectSubject();');
 ?>
 <?php
