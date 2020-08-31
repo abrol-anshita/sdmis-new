@@ -79,8 +79,8 @@ $form = ActiveForm::begin([
                                                                                 <table class="table table-bordered table-striped">
                                                                                     <thead>
                                                                                         <tr>
-                                                                                            <th>Subject Code</th>
-                                                                                            <th>Subject Name</th>
+                                                                                            <th class="text-center">Subject Code</th>
+                                                                                            <th class="text-center">Subject Name</th>
                                                                                             <th>ODE Consent</th>
 
                                                                                         </tr>
@@ -88,8 +88,8 @@ $form = ActiveForm::begin([
                                                                                     <tbody>
                                                                                         <?php foreach ($studentExamSubjects as $studentExamSubject): ?>
                                                                                                 <tr>
-                                                                                                    <td><?= Html::encode($studentExamSubject->subject_code) ?></td>
-                                                                                                    <td><?= Html::encode(strtoupper($studentExamSubject->subjectCode->name)) ?></td>
+                                                                                                    <td class="text-center"><?= Html::encode($studentExamSubject->subject_code) ?></td>
+                                                                                                    <td class="text-center"><?= Html::encode(strtoupper($studentExamSubject->subjectCode->name)) ?></td>
                                                                                                     <td>
                                                                                                         <div class="form-group section__inline">
                                                                                                             <div class="checkbox pull-left">

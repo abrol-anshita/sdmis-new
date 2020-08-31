@@ -1113,6 +1113,10 @@ class HomeController extends AppController
     
     public function actionOdeConsent()
     {
+        if(date('Y-m-d') > Student::ODE_CONSENT_END_DATE){
+            throw new \components\exceptions\AppException('Consent for On Demand Exam (Theory) is closed !!');
+        }
+        
         $studentModel = Student::findByGuid($this->_studentModel->guid, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);

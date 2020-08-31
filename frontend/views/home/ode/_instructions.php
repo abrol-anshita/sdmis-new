@@ -25,7 +25,10 @@ $form = ActiveForm::begin([
                         <div class="inner__wrapper static__inner">
                             <div class="row">
                                 <div class="col-12">
-                                    <div class="inner__wrapper__head text-center"><?= $this->title; ?></div>
+                                    <div class="inner__wrapper__head text-center">
+                                        Registration of Option to appear for On-Demand Examination 
+                                            for learners of March/April 2020 Examinations 
+                                    </div>
                                     <div class="inner__wrapper__main">
                                         <div class="is__accordion">
                                             <div id="accordion">
@@ -41,45 +44,39 @@ $form = ActiveForm::begin([
                                                         <div class="card-body">
                                                             <div class="is__form white--bg">
                                                                 <div class="data--table mb-5">
+                                                                    <div>
+                                                                        <p>
+                                                                            In compliance with the Notification 19 of 2020 dated 10.07.2020, and Circular dated 31.8.2020, the learners may submit consent to appear in On Demand Examination for improvement of performance.
+                                                                        </p>
+                                                                    </div>
                                                                     <table class="table table-bordered table-responsive"> 
                                                                         <tbody>
                                                                             <tr>
                                                                                 <td><strong>1.</strong></td> 
                                                                                 <td> 
-                                                                                    Public exams for Secondary and Sr. Secondary courses were to be 
-                                                                                    held in March/April 2020 but were cancelled due to COVID-19. 
-                                                                                    Result for the examinees was computed based on the Alternative 
-                                                                                    Assessment Scheme.
+                                                                                    1.	The last date to register the consent is 10.09.2020.
                                                                                 </td>  
                                                                             </tr> 
                                                                             <tr>
                                                                                 <td><strong>2.</strong></td>
-                                                                                <td>Further, in order to provide opportunity to the learners who were 
-                                                                                    registered to appear in the above said public exam and wish to 
-                                                                                    appear in the On-Demand Exams to improve their performance, 
-                                                                                    NIOS plans to open the On Demand Examination in a restricted 
-                                                                                    manner due to corona virus pandemic. After thorough deliberations,
-                                                                                    it has been decided to open the link for learners to register 
-                                                                                    their option for improvement of performance by way of On Demand 
-                                                                                    Examination at NIOS Regional centres and Headquarter only. 
-                                                                                    The portal will open from 01st Sept. 2020 to 10th Sept. 2020 for 
-                                                                                    learners to log in and register their consent.   
-                                                                                    This option shall be available to only those learners who 
-                                                                                    registered for March/April 2020 Public examinations. 
-                                                                                    It may also be noted that the examination of only theory part of the subject shall be conducted as of now; and practical shall not be conducted in view of non-opening of schools.</td>
+                                                                                <td>2.	The marks obtained in this examination shall however be taken as final.</td>
                                                                             </tr>   
                                                                             <tr>
                                                                                 <td><strong>3.</strong></td>
                                                                                 <td>
-                                                                                    Learners opting for improvement examination through this special On Demand Examination shall in due course be 
-                                                                                    given the option to choose the exam centre, exam dates and pay the requisite exam fee wherever applicable. 
+                                                                                    3.	Since, the schools are yet to open, only the theory part of the examination shall be conducted. 
                                                                                 </td>
                                                                             </tr>   
                                                                             <tr>
                                                                                 <td><strong>4.</strong></td>
                                                                                 <td>
-                                                                                    The learners intending to improve may register their consent online through their dashboard after logging on to 
-                                                                                    NIOS student portal. 
+                                                                                    4.	The theory examination shall therefore be held at NIOS Headquarter and Regional Centres only. The learner may opt for any of the available  examination centre to appear for examination.  
+                                                                                </td>
+                                                                            </tr>   
+                                                                            <tr>
+                                                                                <td><strong>4.</strong></td>
+                                                                                <td>
+                                                                                    5.	This is the responsibility of the learner to register his/her consent and no further extension shall be entertained.
                                                                                 </td>
                                                                             </tr>   
                                                                         </tbody>
