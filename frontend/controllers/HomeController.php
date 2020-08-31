@@ -1133,13 +1133,23 @@ class HomeController extends AppController
         if (empty($studentExamSubjects)) {
             throw new \components\exceptions\AppException("You are not allowed to give ODE consent.");
         }
-
+        $examCentreCode = NULL;
+        foreach ($studentExamSubjects as $studentExamSubject) {
+            if(!empty($studentExamSubject->regional_centre_code)){
+                $examCentreCode = $studentExamSubject->regional_centre_code;
+                break;
+            }
+        }
+        
         if (Yii::$app->request->isPost) {
             $postData = Yii::$app->request->post();
             if (empty($postData['OdeForm'])) {
                 throw new \components\exceptions\AppException('Please select atleast one subject.');
             }
             
+            if (empty($postData['regional_centre_code'])) {
+                throw new \components\exceptions\AppException('Please select one exam centre');
+            }
             if (empty($postData['OdeForm']['declaration'])) {
                 throw new \components\exceptions\AppException('Please select declaration check box');
             }
@@ -1152,11 +1162,13 @@ class HomeController extends AppController
             foreach($studentExamSubjects as $studentExamSubject){
                 if(in_array($studentExamSubject->subject_code, $selectedSubjects)){
                     $studentExamSubject->is_consent = \common\models\StudentExamSubjectApril20::IS_CONSENT_YES;
+                    $studentExamSubject->regional_centre_code = $postData['regional_centre_code'];
                 }else{
                     $studentExamSubject->is_consent = \common\models\StudentExamSubjectApril20::IS_CONSENT_NO;
+                    $studentExamSubject->regional_centre_code = NULL;
                 }
                 
-                $studentExamSubject->save(true, ['is_consent']);
+                $studentExamSubject->save(true, ['is_consent', 'regional_centre_code']);
             }
             
             $this->setSuccessMessage('Your consent for the subjects have been saved successfully');
@@ -1166,7 +1178,8 @@ class HomeController extends AppController
         
         return $this->render('ode/_consent_form', [
                     'studentExamSubjects' => $studentExamSubjects,
-                    'studentModel' => $studentModel
+                    'studentModel' => $studentModel,
+                    'examCentreCode' => $examCentreCode
         ]);
     }
     

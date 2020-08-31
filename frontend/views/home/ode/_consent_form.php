@@ -3,9 +3,12 @@
 use yii\bootstrap\ActiveForm;
 use yii\helpers\Html;
 use common\models\StudentExamSubjectApril20;
+use common\models\Regional;
 
 $this->title = 'Consent for On Demand Exam (Theory)';
 $this->registerJs('ExamFeeController.selectSubject();');
+
+$regionalCenters = Regional::getRegionalCenterDropdown();
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -67,13 +70,27 @@ $form = ActiveForm::begin([
                                                     <div class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
                                                         <div class="card-body">
                                                             <div class="is__form white--bg">
+                                                                <div class="col-md-12 mt-3">
+                                                                    <div class="col-md-6">
+                                                                        Select Exam Centre
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <?=
+                                                                            yii\bootstrap\Html::dropDownList("regional_centre_code", $examCentreCode, $regionalCenters, [
+                                                                                'class' => 'main__subject_single chznSearchSingle chzn-search',
+                                                                                'prompt' => 'Exam Center',
+                                                                                'required' => TRUE
+                                                                            ]);
+                                                                        ?>
+                                                                    </div>
+                                                                </div>
                                                                 <div class="row mt-3">
                                                                     <div class="is__form--head">
                                                                         Choose Subjects (Please click against the checkbox for the subject you want to apply for OD Exam)
                                                                     </div>
                                                                 </div>
                                                                 <div class="row"> 
-                                                                    <div class="col-12 col-md-12"> 
+                                                                    <div class="col-12 col-md-12">
                                                                         <div class="exam-wrapper__details--result">
                                                                             <div class="table-responsive">
                                                                                 <table class="table table-bordered table-striped">
@@ -82,7 +99,6 @@ $form = ActiveForm::begin([
                                                                                             <th class="text-center">Subject Code</th>
                                                                                             <th class="text-center">Subject Name</th>
                                                                                             <th>ODE Consent</th>
-
                                                                                         </tr>
                                                                                     </thead>
                                                                                     <tbody>
