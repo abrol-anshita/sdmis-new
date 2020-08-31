@@ -2695,6 +2695,44 @@ class Student extends BaseStudent implements IdentityInterface
         }
         return $data;
     }
+    
+    public static function isEligibleForLevelChange($studentId)
+    {
+        if(empty($studentId)){
+            return [
+                'status' => false,
+                'message' => '',
+            ];
+        }
+        
+        $studentModel = self::findById($studentId);
+        $data = [
+            'status' => false,
+            'message' => '',
+        ];
+        
+        $childStudent = self::findByParentChildId($studentId);
+        if (!empty($childStudent)) {
+            $data['message'] = 'You have already registered in '. Course::getNameByCode($childStudent['course_code']).'. with student email -' . $childStudent['email'];
+        }
+        
+        if (!in_array($studentModel['application_status'], [
+                    Student::APPLICATION_STATUS_APPROVED,
+                    Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+            $data['message'] = 'You are not allowed to perform this action. Your application is not approved';
+        }
+        if (!in_array($studentModel['is_result'], [
+                    Student::IS_RESULT_PASS,
+                    Student::IS_RESULT_PASS_ATTEMPTED,
+                ])) {
+            $data['message'] = 'Your are not allowed to perform this action. Your result status is not passed.';
+        }
+        if ($data['status'] == false && empty($data['message'])) {
+            $data['status'] = true;
+        }
+        
+        return $data;
+    }
 
     public static function isChangeAllowed($studentId)
     {
