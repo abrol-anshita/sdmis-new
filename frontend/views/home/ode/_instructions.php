@@ -83,6 +83,15 @@ $form = ActiveForm::begin([
                                                                     </table>
                                                                 </div>
                                                                 <div class="row">
+                                                                    <?php if($isConsent): ?>
+                                                                        <div class="flash--message">
+                                                                                <div class="alert alert-success alert-dismissible in" role="alert" style="width: 94%;margin-left: 35px;">
+                                                                                <p style="margin-bottom:0px;"><i class="fa fa-envelope-o" aria-hidden="true"></i> Your consent has already been saved. Please click on "Select Subjects" to edit your consent.</p>
+                                                                            </div>
+                                                                        </div>
+                                                                    <?php endif;?>
+                                                                </div>
+                                                                <div class="row">
                                                                     <div class="col-12"> 
                                                                         <div class="is__button__container is__button__container--right">
                                                                             <a href="<?= \yii\helpers\Url::toRoute(['home/ode-consent'])?>" class="button button--right-res-full button--small button--radius blue">Select Subjects</a>                                            

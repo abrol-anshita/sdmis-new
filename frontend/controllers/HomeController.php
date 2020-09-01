@@ -1185,7 +1185,21 @@ class HomeController extends AppController
     
     public function actionOdeConsentInstructions()
     {
-        return $this->render('ode/_instructions');
+        $studentExamSubjects = \common\models\StudentExamSubjectApril20::findByStudentId($this->_studentModel->id, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'resultCount' => ModelCache::RETURN_ALL
+        ]);
+        $isConsent = false;
+        foreach ($studentExamSubjects as $studentExamSubject) {
+            if(!empty($studentExamSubject->is_consent)){
+                $isConsent = true;
+                break;
+            }
+        }
+
+        return $this->render('ode/_instructions', [
+            'isConsent' => $isConsent
+        ]);
     }
     
 }
