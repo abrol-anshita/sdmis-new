@@ -166,5 +166,27 @@ class ExamCenter extends BaseExamCenter
         
         return $data['regional_code'];
     }
+    
+    public static function getRcExamCenterDropdown($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                new \yii\db\Expression('distinct regional_code')
+            ],
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => 'all',
+            'forceCache' => true
+        ];
+        $examCenterModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = [];
+        if ($examCenterModel !== NULL) {
+            foreach ($examCenterModel as $examCenter) {
+                $list[$examCenter['regional_code']] = Regional::getName($examCenter['regional_code']);
+            }
+        }
+       
+        return $list;
+    }
 
 }

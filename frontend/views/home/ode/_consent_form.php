@@ -4,11 +4,12 @@ use yii\bootstrap\ActiveForm;
 use yii\helpers\Html;
 use common\models\StudentExamSubjectApril20;
 use common\models\Regional;
+use common\models\ExamCenter;
 
 $this->title = 'Consent for On Demand Exam (Theory)';
 $this->registerJs('ExamFeeController.selectSubject();');
 
-$regionalCenters = Regional::getRegionalCenterDropdown();
+$regionalCenters = ExamCenter::getRcExamCenterDropdown();
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -72,7 +73,7 @@ $form = ActiveForm::begin([
                                                             <div class="is__form white--bg">
                                                                 <div class="col-md-12 mt-3">
                                                                     <div class="col-md-6">
-                                                                        Select Exam Centre
+                                                                        Select Your Preference of Exam Centre
                                                                     </div>
                                                                     <div class="col-md-6">
                                                                         <?=
@@ -86,7 +87,7 @@ $form = ActiveForm::begin([
                                                                 </div>
                                                                 <div class="row mt-3">
                                                                     <div class="is__form--head">
-                                                                        Choose Subjects (Please click against the checkbox for the subject you want to apply for OD Exam)
+                                                                        Choose Subjects (Please click against the checkbox for the subject you want to submit your consent for OD Exam)
                                                                     </div>
                                                                 </div>
                                                                 <div class="row"> 

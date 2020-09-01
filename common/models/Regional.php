@@ -149,5 +149,16 @@ class Regional extends BaseRegional
         }
         return $list;
     }
+    
+    public static function getName($regionalCode)
+    {
+        $data = self::findByCode($regionalCode);
+        
+        if(empty($data)){
+            return '';
+        }
+        
+        return $data['name'];
+    }
 
 }
