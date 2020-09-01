@@ -18,6 +18,7 @@ use common\models\Eservice;
 use common\models\Block;
 use yii\web\UploadedFile;
 use frontend\models\ChangeExamCenterModel;
+use common\models\Course;
 
 /**
  * Trait contains all the functions to migrate student from 10th to 12th.
@@ -29,11 +30,18 @@ trait MigrateStudentTrait
 
     public function actionMigrateStudent()
     {
-        $isEligibleForSrSecondary = \common\models\Student::isEligibleForSrSecondary($this->studentId);
-        if($isEligibleForSrSecondary['status'] == false){
-            throw new \components\exceptions\AppException($isEligibleForSrSecondary['message']);
+        if($this->_studentModel->stream_code == Stream::STREAM_5CODE){
+            $isEligibleForLevelChange = Student::isEligibleForLevelChange($this->_studentModel->id);
+            if($isEligibleForLevelChange['status'] == false){
+                throw new \components\exceptions\AppException($isEligibleForLevelChange['message']);
+            }
+        }else{
+            $isEligibleForSrSecondary = \common\models\Student::isEligibleForSrSecondary($this->studentId);
+            if($isEligibleForSrSecondary['status'] == false){
+                throw new \components\exceptions\AppException($isEligibleForSrSecondary['message']);
+            }
         }
-
+        
         $transaction = Yii::$app->db->beginTransaction();
         try {
             $studentModel = new Student;
@@ -48,7 +56,7 @@ trait MigrateStudentTrait
             $this->_copyDocument($studentModel->id);
             $this->_updateParent($studentModel->id);
             $transaction->commit();
-            $this->setSuccessMessage('Your details have been successfully copied for senior secondary. Please go to your dashboard and fill the other form details');
+            $this->setSuccessMessage('Your details have been successfully copied for '. Course::getNameByCode($studentModel->course_code) .'. Please go to your dashboard and fill the other form details');
             return $this->redirect(['/home/dashboard']);
         }
         catch (\Exception $ex) {
@@ -59,10 +67,26 @@ trait MigrateStudentTrait
 
     private function _copyBasicDetails($studentModel, $studentExistingData, $params = [])
     {
-        $studentModel->academic_year_code = !empty($params['academicYearCode']) ? $params['academicYearCode'] : AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
-        $studentModel->stream_code = !empty($params['streamCode']) ? $params['streamCode'] : Stream::STREAM_1CODE;
-        $studentModel->block_code = !empty($params['blockCode']) ? $params['blockCode'] : \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);
-        $studentModel->course_code = !empty($params['courseCode']) ? $params['courseCode'] : \common\models\Course::SENIOR_SECONDARY;
+        if($studentExistingData->stream_code == Stream::STREAM_5CODE){
+            $nextCourse = Student::getNextObeCourse($studentExistingData->course_code);
+            $streamCode = in_array($nextCourse, [Course::OBE_LEVEL_A, Course::OBE_LEVEL_B, Course::OBE_LEVEL_C]) ? Stream::STREAM_5CODE : Stream::STREAM_1CODE;
+            $blockCode = Block::getActiveBlock($streamCode);
+            
+            if(empty($blockCode)){
+                throw new \components\exceptions\AppException('No active block found for stream-'. $streamCode);
+            }
+            
+            $studentModel->academic_year_code = AcademicYear::getActiveAcademicYearCode($streamCode);
+            $studentModel->stream_code = $streamCode;
+            $studentModel->block_code = $blockCode;
+            $studentModel->course_code = $nextCourse;
+        }else{
+            $studentModel->academic_year_code = !empty($params['academicYearCode']) ? $params['academicYearCode'] : AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
+            $studentModel->stream_code = !empty($params['streamCode']) ? $params['streamCode'] : Stream::STREAM_1CODE;
+            $studentModel->block_code = !empty($params['blockCode']) ? $params['blockCode'] : \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);
+            $studentModel->course_code = !empty($params['courseCode']) ? $params['courseCode'] : \common\models\Course::SENIOR_SECONDARY;
+        }
+        
         $studentModel->regional_code = $studentExistingData->regional_code;
         $studentModel->identity_type = $studentExistingData->identity_type;
         $studentModel->identity_no = $studentExistingData->identity_no;
@@ -162,7 +186,7 @@ trait MigrateStudentTrait
         $studentModel->is_ftl = 1;
         $studentModel->is_result = 0;
         $studentModel->is_jail = 0;
-        $studentModel->is_special_category = 0;
+        $studentModel->is_special_category = $studentExistingData->is_special_category;
         $studentModel->parent_child_id = $studentExistingData->id;
         $studentModel->alternate_email = $studentExistingData->email;
         $studentModel->alternate_mobile = $studentExistingData->mobile_no;

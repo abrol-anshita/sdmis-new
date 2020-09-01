@@ -2731,8 +2731,19 @@ class Student extends BaseStudent implements IdentityInterface
         if ($data['status'] == false && empty($data['message'])) {
             $data['status'] = true;
         }
-        
+
         return $data;
+    }
+    
+    public static function getNextObeCourse($courseCode, $params = [])
+    {
+        if($courseCode == Course::OBE_LEVEL_A){
+            return Course::OBE_LEVEL_B;
+        }elseif($courseCode == Course::OBE_LEVEL_B){
+            return Course::OBE_LEVEL_C;
+        }elseif($courseCode == Course::OBE_LEVEL_C){
+            return Course::SECONDARY;
+        }
     }
 
     public static function isChangeAllowed($studentId)
