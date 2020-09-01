@@ -104,20 +104,22 @@ $form = ActiveForm::begin([
                                                                                     </thead>
                                                                                     <tbody>
                                                                                         <?php foreach ($studentExamSubjects as $studentExamSubject): ?>
-                                                                                                <tr>
-                                                                                                    <td class="text-center"><?= Html::encode($studentExamSubject->subject_code) ?></td>
-                                                                                                    <td class="text-center"><?= Html::encode(strtoupper($studentExamSubject->subjectCode->name)) ?></td>
-                                                                                                    <td>
-                                                                                                        <div class="form-group section__inline">
-                                                                                                            <div class="checkbox pull-left">
-                                                                                                                <label>
-                                                                                                                    <input class="checkbox__subject" name="OdeForm[subject][]" id="<?= 'checkBoxSubject-' . $studentExamSubject->subject_code; ?>" value="<?= $studentExamSubject->subject_code; ?>" type="checkbox" <?= $studentExamSubject->is_consent == StudentExamSubjectApril20::IS_CONSENT_YES ? 'checked' : '' ?>>
-                                                                                                                    <span for="subject"></span>
-                                                                                                                </label>
-                                                                                                            </div>  
-                                                                                                        </div>
-                                                                                                    </td>
-                                                                                                </tr>
+                                                                                                <?php if($studentExamSubject->subjectCode->on_demand): ?>
+                                                                                                    <tr>
+                                                                                                        <td class="text-center"><?= Html::encode($studentExamSubject->subject_code) ?></td>
+                                                                                                        <td class="text-center"><?= Html::encode(strtoupper($studentExamSubject->subjectCode->name)) ?></td>
+                                                                                                        <td>
+                                                                                                            <div class="form-group section__inline">
+                                                                                                                <div class="checkbox pull-left">
+                                                                                                                    <label>
+                                                                                                                        <input class="checkbox__subject" name="OdeForm[subject][]" id="<?= 'checkBoxSubject-' . $studentExamSubject->subject_code; ?>" value="<?= $studentExamSubject->subject_code; ?>" type="checkbox" <?= $studentExamSubject->is_consent == StudentExamSubjectApril20::IS_CONSENT_YES ? 'checked' : '' ?>>
+                                                                                                                        <span for="subject"></span>
+                                                                                                                    </label>
+                                                                                                                </div>  
+                                                                                                            </div>
+                                                                                                        </td>
+                                                                                                    </tr>
+                                                                                                <?php endif;?>
                                                                                         <?php endforeach; ?>
                                                                                     </tbody>
                                                                                 </table>
