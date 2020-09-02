@@ -58,6 +58,8 @@ class StudentSearch extends \common\models\Student
     public $master_name;
     public $e_service_id;
     public $marksheet_received;
+    public $form_step;
+    public $admission_category;
     
     public $paid = FALSE;
     public $approved = FALSE;
@@ -95,7 +97,7 @@ class StudentSearch extends \common\models\Student
             [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 
                 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 
                 'previous_board', 'short_fee','part_admission', 'doc_status', 'admission_type', 'academic_year_code', 
-                'verified_by', 'approved_by', 'applied_eservice', 'result_status', 'e_service_id', 'marksheet_received'], 'integer']
+                'verified_by', 'approved_by', 'applied_eservice', 'result_status', 'e_service_id', 'marksheet_received', 'form_step', 'admission_category'], 'integer']
         ];
     }
 
@@ -159,6 +161,8 @@ class StudentSearch extends \common\models\Student
             'student.verified_by' => $this->verified_by,
             'student.approved_by' => $this->approved_by,
             'student.marksheet_received' => $this->marksheet_received,
+            'student.form_step' => $this->form_step,
+            'student.admission_type' => $this->admission_category,
         ]);
         
         if (!empty($this->stream_code)) {

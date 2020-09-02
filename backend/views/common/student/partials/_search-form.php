@@ -452,6 +452,35 @@ $form = yii\bootstrap\ActiveForm::begin([
                         )->label(FALSE);
                 ?>
             </li>
+            <li data-index='40'>
+                <?=
+                        $form->field($model, 'admission_category', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                                [
+                                Student::ADMISSION_TYPE_DOMESTIC => 'Domestic', 
+                                Student::ADMISSION_TYPE_FOREIGN => 'Foreign'
+                                ], ['class' => 'chzn-select', 'prompt' => 'Admission Category']
+                        )->label(FALSE);
+                ?>
+            </li>
+            <li data-index='41'>
+                <?=
+                        $form->field($model, 'form_step', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                                [
+                                    1 => '1', 
+                                    2 => '2',
+                                    3 => '3',
+                                    4 => '4',
+                                    5 => '5',
+                                ], ['class' => 'chzn-select', 'prompt' => 'Form Step']
+                        )->label(FALSE);
+                ?>
+            </li>
         <?php endif; ?>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
