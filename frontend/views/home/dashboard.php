@@ -212,7 +212,13 @@ $this->title = 'Dashboard';
                                                         ])
                                                     ?>
                                                     <?php if($studentExamSubjects): ?>
-                                                        <li><a href="<?= Url::toRoute(['home/ode-consent-instructions']) ?>" ><strong>ODE Consent<span class="new--highlighterV2">New</span></strong></a></li>
+                                                        <?php
+                                                            $isConsent = \common\models\StudentExamSubjectApril20::findByStudentId($studentModel->id, [
+                                                                'isConsent' => \common\models\StudentExamSubjectApril20::IS_CONSENT_YES,
+                                                                'existOnly' => true
+                                                            ])
+                                                        ?>
+                                                        <li><a href="<?= Url::toRoute(['home/ode-consent-instructions']) ?>" ><strong>ODE Consent <?= $isConsent ? ' (Submitted)' : '';?><span class="new--highlighterV2">New</span></strong></a></li>
                                                     <?php endif;?>
                                                     <!--<li><a href="<?= Url::toRoute(['/search/hall-ticket']) ?>" target="_blank"><strong>Hall Ticket(Theory & Practical)<span class="new--highlighterV2">New</span></strong></a></li>-->
                                                     <?php 

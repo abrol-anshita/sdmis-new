@@ -66,6 +66,10 @@ class StudentExamSubjectApril20 extends BaseStudentExamSubjectApril20
         if (isset($params['academicYearCode'])) {
             $modelAQ->andWhere($tableName . '.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
         }
+        
+        if (isset($params['isConsent'])) {
+            $modelAQ->andWhere($tableName . '.is_consent =:isConsent', [':isConsent' => $params['isConsent']]);
+        }
 
         if (isset($params['joinWithSubject']) && in_array($params['joinWithSubject'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
             $modelAQ->{$params['joinWithSubject']}('subject', 'subject.code = student_exam_subject.subject_code');
@@ -74,7 +78,7 @@ class StudentExamSubjectApril20 extends BaseStudentExamSubjectApril20
                 $modelAQ->andWhere('subject.is_practical =:isPractical', [':isPractical' => $params['isPractical']]);
             }
         }
-        
+
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
