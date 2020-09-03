@@ -512,7 +512,8 @@ $form = ActiveForm::begin([
                                     </div>
                                 </li>
                             </ul>
-                            <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow']) ?>
+                                <?= Html::submitButton('Pay in USD', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow']) ?>
+                                <?= Html::input('submit', 'inr', 'Pay in INR', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow']) ?>
                         </div>
                     <?php else: ?>
                         <div class="is__review-section">

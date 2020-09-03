@@ -56,7 +56,11 @@ class BasePaymentController extends \frontend\controllers\AppController
         if ($this->appModule === StudentFee::MODULE_REGISTRATION) {
             $this->_validateAdmission();
             $data = $this->getStudentFeeIdAndAmount($this->appModule);
-            return $this->__initTransaction($data['id'], $data['total_fee'], $this->appModule, ['csc' => $csc]);
+            $totalFee = $data['total_fee'];
+            if(!empty($this->postParams['inr'])){
+                $totalFee = $this->setParametersForInr($totalFee);
+            }
+            return $this->__initTransaction($data['id'], $totalFee, $this->appModule, ['csc' => $csc]);
         }
         elseif ($this->appModule === StudentFee::MODULE_SHORT_FEE) {
             $data = $this->getStudentFeeIdAndAmount($this->appModule);
@@ -529,6 +533,27 @@ class BasePaymentController extends \frontend\controllers\AppController
 
         return $model;
     }
+    
+    protected function setParametersForInr($totalFee)
+    {
+        $currencyData = file_get_contents(Yii::$app->params['currencyApi']);
+        $currencyDataArr = \yii\helpers\Json::decode($currencyData);
+        
+        if(empty($currencyData) || empty($currencyDataArr['rates']) || empty($currencyDataArr['rates']['INR'])){
+            return $totalFee;
+        }
+        $inrFee = $currencyDataArr['rates']['INR'] * $totalFee;
+        
+        if($this->paymentMethod == StudentFee::PAYMENT_MODE_SYNDICATE){
+            $this->paymentMethod = StudentFee::PAYMENT_MODE_UBI;
+        }else{
+            $this->paymentMethod = StudentFee::PAYMENT_MODE_HDFC;
+        }
+        
+        return round($inrFee, 2);
+    }
+    
+    
 
     protected function getOndemandFeeData()
     {
