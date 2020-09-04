@@ -485,5 +485,17 @@ class Helper
         
         return true;
     }
+    
+    public static function getCurrencyRate()
+    {
+        $currencyData = file_get_contents(Yii::$app->params['currencyApi']);
+        $currencyDataArr = \yii\helpers\Json::decode($currencyData);
+
+        if(empty($currencyData) || empty($currencyDataArr['rates']) || empty($currencyDataArr['rates']['INR'])){
+            return false;
+        }
+        
+        return round($currencyDataArr['rates']['INR'], 2);
+    }
 
 }

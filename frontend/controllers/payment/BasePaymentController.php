@@ -9,6 +9,7 @@ use common\models\Stream;
 use common\models\Student;
 use components\exceptions\AppException;
 use common\models\caching\ModelCache;
+use components\Helper;
 
 /**
  * Description of BasePaymentController
@@ -536,21 +537,15 @@ class BasePaymentController extends \frontend\controllers\AppController
     
     protected function setParametersForInr($totalFee)
     {
-        $currencyData = file_get_contents(Yii::$app->params['currencyApi']);
-        $currencyDataArr = \yii\helpers\Json::decode($currencyData);
+        $currencyRate = Helper::getCurrencyRate();
         
-        if(empty($currencyData) || empty($currencyDataArr['rates']) || empty($currencyDataArr['rates']['INR'])){
-            return $totalFee;
-        }
-        $inrFee = $currencyDataArr['rates']['INR'] * $totalFee;
-        
-        if($this->paymentMethod == StudentFee::PAYMENT_MODE_SYNDICATE){
-            $this->paymentMethod = StudentFee::PAYMENT_MODE_UBI;
-        }else{
-            $this->paymentMethod = StudentFee::PAYMENT_MODE_HDFC;
+        if(empty($currencyRate)){
+            throw new \components\exceptions\AppException('Oops!! currency conversion is not possible. Please pay in USD');
         }
         
-        return round($inrFee, 2);
+        $inrFee = $currencyRate * $totalFee;
+        
+        return $inrFee;
     }
     
     

@@ -513,7 +513,9 @@ $form = ActiveForm::begin([
                                 </li>
                             </ul>
                                 <?= Html::submitButton('Pay in USD', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow']) ?>
-                                <?= Html::input('submit', 'inr', 'Pay in INR', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow']) ?>
+                                <a href="javascript:;" class="button button--right-res-full button--small button--radius blue" data-toggle="modal" data-target="#inrPaymentModal">
+                                    Pay in INR
+                                </a>
                         </div>
                     <?php else: ?>
                         <div class="is__review-section">
@@ -632,3 +634,9 @@ $form = ActiveForm::begin([
     </div>
 </div>
 <?php ActiveForm::end(); ?>
+
+<?= $this->render('partials/_inr_payment_modal.php', [
+    'action' => $action,
+    'studentFees' => $studentFees,
+]);
+?>
