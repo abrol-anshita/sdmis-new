@@ -17,6 +17,9 @@ use Yii;
  * @property string $amount
  * @property string $response_amount
  * @property string $status
+ * @property string $currency
+ * @property string $currency_rate
+ * @property string $inr_amount
  * @property int $is_consumed
  * @property string $response
  * @property string $requested_data
@@ -52,10 +55,10 @@ class Transaction extends \yii\db\ActiveRecord
             [['transaction_id', 'student_id', 'student_fees_id', 'type'], 'required'],
             [['admission_type', 'student_id', 'student_fees_id', 'is_consumed', 'is_processed', 'beanstalk_job_id', 'created_on', 'modified_on'], 'integer'],
             [['type', 'response', 'requested_data', 'failed_msg'], 'string'],
-            [['amount', 'response_amount'], 'number'],
+            [['amount', 'response_amount', 'currency_rate', 'inr_amount'], 'number'],
             [['refund_date'], 'safe'],
             [['gateway_id', 'transaction_id'], 'string', 'max' => 100],
-            [['status'], 'string', 'max' => 50],
+            [['status', 'currency'], 'string', 'max' => 50],
             [['beanstalk_job_id'], 'exist', 'skipOnError' => true, 'targetClass' => BeanstalkJob::className(), 'targetAttribute' => ['beanstalk_job_id' => 'id']],
             [['student_fees_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudentFee::className(), 'targetAttribute' => ['student_fees_id' => 'id']],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
@@ -78,6 +81,9 @@ class Transaction extends \yii\db\ActiveRecord
             'amount' => Yii::t('app', 'Amount'),
             'response_amount' => Yii::t('app', 'Response Amount'),
             'status' => Yii::t('app', 'Status'),
+            'currency' => Yii::t('app', 'Currency'),
+            'currency_rate' => Yii::t('app', 'Currency Rate'),
+            'inr_amount' => Yii::t('app', 'Inr Amount'),
             'is_consumed' => Yii::t('app', 'Is Consumed'),
             'response' => Yii::t('app', 'Response'),
             'requested_data' => Yii::t('app', 'Requested Data'),
