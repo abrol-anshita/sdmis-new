@@ -25,6 +25,7 @@ class BasePaymentController extends \frontend\controllers\AppController
     protected $integration = null; //payu,csc,icici
     protected $paymentMethod = null;
     protected $postParams = null;
+    protected $currencyRate = 1;
     private $obj;
     private $sessionKey = '_payment';
 
@@ -184,6 +185,23 @@ class BasePaymentController extends \frontend\controllers\AppController
             'amount' => $amount,
             'admission_type' => $this->_studentModel->admission_type
         ];
+        
+        if($this->_studentModel->admission_type == Student::ADMISSION_TYPE_DOMESTIC){
+            $transactionData['currency'] = Transaction::CURRENCY_INR;
+            $transactionData['currency_rate'] = $this->currencyRate;
+            $transactionData['inr_amount'] = $this->currencyRate * $amount;
+        }elseif($this->_studentModel->admission_type == Student::ADMISSION_TYPE_FOREIGN){
+            if(!empty($this->postParams['inr'])){
+                $transactionData['currency'] = Transaction::CURRENCY_INR;
+                $transactionData['currency_rate'] = $this->currencyRate;
+                $transactionData['inr_amount'] = $this->currencyRate * $amount;
+            }else{
+                $this->currencyRate = Helper::getCurrencyRate();
+                $transactionData['currency'] = Transaction::CURRENCY_USD;
+                $transactionData['currency_rate'] = $this->currencyRate;
+                $transactionData['inr_amount'] = !empty($this->currencyRate) ? $this->currencyRate * $amount : 73.25 * $amount;
+            }
+        }
         
         if($this->integration === self::GATEWAY_CSC){
             $connectResponseData = Yii::$app->session->get($this->studentId.'_connectResponseData');
@@ -542,7 +560,7 @@ class BasePaymentController extends \frontend\controllers\AppController
         if(empty($currencyRate)){
             throw new \components\exceptions\AppException('Oops!! currency conversion is not possible. Please pay in USD');
         }
-        
+               
         $inrFee = $currencyRate * $totalFee;
         
         return $inrFee;

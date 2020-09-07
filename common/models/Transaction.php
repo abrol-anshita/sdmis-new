@@ -53,6 +53,9 @@ class Transaction extends BaseTransaction
     const IS_CONSUMED_REFUND_REJECTED = 4;
     const IS_CONSUMED_REFUND_FAILED = 5;
     
+    const CURRENCY_INR = 'INR';
+    const CURRENCY_USD = 'USD';
+    
     const LIMIT = 200;
 
     public $error;
