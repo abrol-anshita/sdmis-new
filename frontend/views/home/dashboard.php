@@ -254,6 +254,20 @@ $this->title = 'Dashboard';
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
+                                                <?php
+                                                        $studentExamSubjects = \common\models\StudentExamSubjectApril20::findByStudentId($studentModel->id, [
+                                                            'existOnly' => true
+                                                        ])
+                                                ?>
+                                                <?php if($studentExamSubjects): ?>
+                                                    <?php
+                                                        $isConsent = \common\models\StudentExamSubjectApril20::findByStudentId($studentModel->id, [
+                                                            'isConsent' => \common\models\StudentExamSubjectApril20::IS_CONSENT_YES,
+                                                            'existOnly' => true
+                                                        ])
+                                                    ?>
+                                                    <li><a href="<?= Url::toRoute(['home/ode-consent-instructions']) ?>" ><strong>ODE Consent <?= $isConsent ? ' (Submitted)' : '';?><span class="new--highlighterV2">New</span></strong></a></li>
+                                                <?php endif;?>
                                                 <!--Uncomment for normal ODE EXAM-->
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/registration/exam-dates']) ?>"><span class="fa fa-link"></span>Confirm Dates / Re-Book Seats</a></li> 
                                                 <?php if(Student::isHallTicketEligible($studentModel->id)): ?>
