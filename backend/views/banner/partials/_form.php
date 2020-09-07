@@ -35,6 +35,15 @@ $form = ActiveForm::begin([
     </div>
     <div class="col-md-4 col-sm-12">
         <?=
+        $form->field($model, 'external_link')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'External Link'
+        ]); 
+        ?>
+    </div>
+    <div class="col-md-4 col-sm-12">
+        <?=
                 $form->field($model, 'is_active', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])

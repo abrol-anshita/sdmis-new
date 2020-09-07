@@ -155,7 +155,7 @@ class MstBanner extends BaseMstBanner
     public static function getBannerDropdown($mediaId = NULL, $params = [])
     {
         $queryParams = [
-            'selectCols' => ['media.cdn_path'],
+            'selectCols' => ['mst_banner.external_link','media.cdn_path'],
             'resultCount' => caching\ModelCache::RETURN_ALL,
             'joinMedia' => true,
             'status' => caching\ModelCache::IS_ACTIVE_YES

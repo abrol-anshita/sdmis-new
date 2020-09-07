@@ -11,6 +11,7 @@ use Yii;
  * @property string $guid
  * @property string $name
  * @property int $media_id
+ * @property string $external_link
  * @property int $is_active
  * @property int $created_by
  * @property int $modified_by
@@ -38,7 +39,7 @@ class MstBanner extends \yii\db\ActiveRecord
             [['guid', 'name', 'media_id'], 'required'],
             [['media_id', 'is_active', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
             [['guid'], 'string', 'max' => 36],
-            [['name'], 'string', 'max' => 255],
+            [['name', 'external_link'], 'string', 'max' => 255],
             [['media_id'], 'exist', 'skipOnError' => true, 'targetClass' => Media::className(), 'targetAttribute' => ['media_id' => 'id']],
         ];
     }
@@ -53,6 +54,7 @@ class MstBanner extends \yii\db\ActiveRecord
             'guid' => Yii::t('app', 'Guid'),
             'name' => Yii::t('app', 'Name'),
             'media_id' => Yii::t('app', 'Media ID'),
+            'external_link' => Yii::t('app', 'External Link'),
             'is_active' => Yii::t('app', 'Is Active'),
             'created_by' => Yii::t('app', 'Created By'),
             'modified_by' => Yii::t('app', 'Modified By'),
