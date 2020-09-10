@@ -10,6 +10,9 @@ use common\models\Student;
 
 $this->registerJs('RegistrationController.createUpdate();');
 $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
+
+$academicYearCode = \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
+$academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
 ?>
 <div class="onload__wrapper d-none">
     <div class="onload__wrapper--content text-center">
@@ -232,8 +235,6 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                             <?php endif; ?>
                                         </div>
                                     </div>
-                                    <?php $academicYearCode = \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE); ?>
-                                    <?php $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y'); ?>
                                     <div class="sub-content--area" id="sub13C">
                                         <div class="stream__data">
                                             <h4>Date of admission (Academic Year <?= $academicYearCode. "-". (substr($academicYearCode, -2) + 1)?>)</h4>
@@ -725,7 +726,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                             <div class="is__button--left">
                                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/subjects-available/subjects-available.pdf" target="_blank" class="button orange">Click here to see all Subjects Available</a>
                                             </div>
-                                            <h4>Instructions for online Admission to Secondary and Sr. Secondary courses in NIOS for the year 2018-19</h4>
+                                            <h4>Instructions for online Admission to Secondary and Sr. Secondary courses in NIOS for the year <?= $academicYearCode. "-". (substr($academicYearCode, -2) + 1)?></h4>
                                             <ul class="listview__numerical">
                                                 <li>
                                                     <div class="count">1</div>
@@ -1515,7 +1516,7 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                     <div class="sub-content--area" id="sub43C">
                                         <div class="stream__data">
                                             <h4 class="text-center">Tutor Mark Assignment</h4>
-                                            <h5>Schedule of Submission of TMA for the session 2018-19</h5>
+                                            <h5>Schedule of Submission of TMA for the session <?= $academicYearCode. "-". (substr($academicYearCode, -2) + 1)?></h5>
                                             <div class="data--table">
                                                 <table class="table table-bordered table-responsive">
                                                     <tbody>
@@ -1548,14 +1549,14 @@ $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
                                                 </table>
                                             </div>
                                             <br>
-                                            <h5>Secondary Assignments - 2018-19</h5>
+                                            <h5>Secondary Assignments - <?= $academicYearCode. "-". (substr($academicYearCode, -2) + 1)?></h5>
                                             <div class="stream__data">
                                                 <div class="is__button--left">
                                                     <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/tma/Tutor_Marked_Assignment_(TMA)_Secondary_Course_2018_19.pdf" target="_blank" class="button blue">Assignment of all the Subject of Secondary</a>
                                                 </div>
                                             </div>
                                             <br>
-                                            <h5>Secondary Assignments - 2018-19</h5>
+                                            <h5>Secondary Assignments - <?= $academicYearCode. "-". (substr($academicYearCode, -2) + 1)?></h5>
                                             <div class="stream__data">
                                                 <div class="is__button--left">
                                                     <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/tma/Tutor_Marked_Assignment_(TMA)_SR_Secondary_2018_19.pdf" target="_blank" class="button orange">Assignment of all the Subject of Senior Secondary</a>
