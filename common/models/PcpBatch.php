@@ -73,6 +73,10 @@ class PcpBatch extends BasePcpBatch
             $modelAQ->andWhere($tableName.'.guid =:guid', [':guid' => $params['guid']]);
         }
         
+        if (isset($params['inIds'])) {
+            $modelAQ->andWhere(['IN', $tableName.'.id', $params['inIds']]);
+        }
+        
         if (isset($params['studyCenterId'])) {
             $modelAQ->andWhere($tableName.'.study_center_id =:studyCenterId', [':studyCenterId' => $params['studyCenterId']]);
         }
@@ -166,6 +170,26 @@ class PcpBatch extends BasePcpBatch
                 $list[$regionalCenter['code']] = $regionalCenter['name'].'('.$regionalCenter['code'].')';
             }
         }
+        return $list;
+    }
+    
+    public static function buildPcpBatchData($PcpCalendar)
+    {
+        $list = [];
+        if(empty($PcpCalendar)){
+            return $list;
+        }
+        
+        $pcpBatchIds = array_unique(\yii\helpers\ArrayHelper::getColumn($PcpCalendar, 'pcp_batch_id'));
+        $models = self::findByParams(['inIds' => $pcpBatchIds, 'resultCount' => caching\ModelCache::RETURN_ALL]);
+        
+        foreach ($models as $key => $model) {
+            $list[$model['subject_code']] = [
+                'batchId' => $model['id'],
+                'batchName' => $model['name']
+            ];
+        }
+        
         return $list;
     }
 }

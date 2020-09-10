@@ -5,6 +5,7 @@ namespace api\controllers\service\v1;
 use Yii;
 use common\models\StudyCenter;
 use common\models\PcpCalendar;
+use common\models\PcpBatch;
 
 /**
  * Description of StudyCentreController
@@ -54,10 +55,10 @@ class StudyCentreController extends \api\controllers\service\base\BaseApiControl
         if (empty($PcpCalendar)) {
             return $this->outputResponse($this->badRequest, ['message' => 'No PCP Schedule found for date: ' . date('d-m-Y', strtotime($date))]);
         }
-
-        return $this->outputResponse($this->statusCode, [], [
-                    'message' => 'PCP Schedule found for date: ' . date('d-m-Y', strtotime($date))
-        ]);
+        
+        $batchData = PcpBatch::buildPcpBatchData($PcpCalendar);
+        
+        return $this->outputResponse($this->statusCode, [], $batchData);
     }
 
 }
