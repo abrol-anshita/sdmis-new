@@ -184,7 +184,8 @@ class PcpBatch extends BasePcpBatch
         $models = self::findByParams(['inIds' => $pcpBatchIds, 'resultCount' => caching\ModelCache::RETURN_ALL]);
         
         foreach ($models as $key => $model) {
-            $list[$model['subject_code']] = [
+            $list['batch'][] = [
+                'subjectId' => $model['subject_code'],
                 'batchId' => $model['id'],
                 'batchName' => $model['name']
             ];
