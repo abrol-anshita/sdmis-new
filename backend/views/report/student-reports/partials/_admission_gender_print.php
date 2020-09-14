@@ -134,13 +134,13 @@ $streamList = common\models\Stream::getStreamDropdown();
                     </table>
                     <table style="width:210mm" cellpadding="0" cellspacing="0" border="0">
                         <tr>
-                            <td width="100%" style="border:1px #333 solid; width:100%; padding:2mm; text-align:center; font-weight:bold;">
+                            <td width="100%" style="border:1px #333 solid; width:100%; text-align:center; font-weight:bold;">
                                 <table style="width:100%" cellpadding="0" cellspacing="0" border="0">
                                     <tr>
-                                        <td align="center" width="100%"><strong><?= $this->title; ?> <span></span></strong></td>
+                                        <td width="100%" style="border:1px #333 solid; padding-bottom:1mm;"><strong align="center" style="font-size: 20px;"><?= $this->title; ?> <span></span></strong> <span style="float: right;"><?= date("d M,Y"); ?></span></td>
                                     </tr>
                                     <tr>
-                                        <td align="center" width="100%"><strong><?php
+                                        <td align="center" width="100%" style="border:1px #333 solid;"><strong><?php
                                             if(!empty($paramsVal['selection_type'])){
                                                 echo "Type = ".$type[$paramsVal['selection_type']]."; &emsp;";
                                             }
