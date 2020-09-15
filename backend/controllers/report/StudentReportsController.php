@@ -238,7 +238,7 @@ class StudentReportsController extends \backend\controllers\AdminController
             if($postParams['StudentReports']['selection_type'] == StudentReports::SUBJECT_WISE){
                 $reports = $model->getStudentSubjectWiseReport($postParams);
             }else{
-                if($postParams['StudentReports']['stream_arr'][0] == \common\models\Stream::STREAM_5CODE){
+                if(!empty($postParams['StudentReports']['stream_arr']) && $postParams['StudentReports']['stream_arr'][0] == \common\models\Stream::STREAM_5CODE){
                     $reports = $model->getNewReportObe($postParams);
                 }else{
                     $reports = $model->getNewReport($postParams);
