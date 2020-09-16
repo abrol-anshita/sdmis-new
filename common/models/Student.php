@@ -84,7 +84,7 @@ class Student extends BaseStudent implements IdentityInterface
     const RESULT_NOT_DECLARED = 2;
     const CHANGE_EXAM_CENTER_START_DATE = '2020-03-16';
     const CHANGE_EXAM_CENTER_END_DATE = '2020-04-14';
-    const ODE_CONSENT_END_DATE = '2020-09-10';
+    const ODE_CONSENT_END_DATE = '2020-09-20';
     const YEAR_GAP = 2;
     
     const TMA_CURRENT_SESSION = 1; 
