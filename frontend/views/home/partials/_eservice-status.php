@@ -83,12 +83,12 @@ $printUrl = '/student-eservice/print-form';
             <span><strong>Academic Year</strong>
                 <?php echo isset($eservice->student->academic_year_code) ? $eservice->student->academic_year_code : ''; ?>
             </span>
-             <span><strong>Previous Details</strong>
-                <?php echo isset($prevDetails) ? $prevDetails : ''; ?>
-            </span>
-             <span><strong>Updated Details</strong>
-                <?php echo isset($newDetails) ? $newDetails : ''; ?>
-            </span>
+<!--             <span><strong>Previous Details</strong>
+                <?php //echo isset($prevDetails) ? $prevDetails : ''; ?>
+            </span>-->
+<!--             <span><strong>Updated Details</strong>
+                <?php //echo isset($newDetails) ? $newDetails : ''; ?>
+            </span>-->
             <span><strong>Print</strong>
               <?php echo   Html::a('<i class="fa fa-print"></i>', (isset($printUrl)? yii\helpers\Url::toRoute(['print-eservice-receipt', 'guid' => $eservice->guid]): 'javascript:void(0);' ), [
                     'title' => Yii::t('yii', 'Print'),
