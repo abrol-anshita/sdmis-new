@@ -17,6 +17,7 @@ use common\models\AcademicYear;
 use common\models\Subject;
 use common\models\StudentRecheckSubject;
 use common\models\search\VideoGallerySearch;
+use yii\web\UploadedFile;
 
 /**
  * Description of HomeController
@@ -1140,14 +1141,25 @@ class HomeController extends AppController
                 break;
             }
         }
+
+        $model = new \frontend\models\OdeConsentForm;
+        $model->regional_centre_code = $examCentreCode;
         
         if (Yii::$app->request->isPost) {
             $postData = Yii::$app->request->post();
-            if (empty($postData['OdeForm'])) {
+            $model->load($postData);
+            $model->score_sheet = UploadedFile::getInstance($model, 'score_sheet');
+            $model->student_id = $studentModel->id;
+            
+            if($model->is_nta == \frontend\models\OdeConsentForm::IS_NTA_YES && empty($model->score_sheet)){
+                throw new \components\exceptions\AppException('Please upload your NEET/JEE score sheet.');
+            }
+            
+            if (empty($postData['OdeForm']['subject'])) {
                 throw new \components\exceptions\AppException('Please select atleast one subject.');
             }
             
-            if (empty($postData['regional_centre_code'])) {
+            if (empty($model->regional_centre_code)) {
                 throw new \components\exceptions\AppException('Please select one exam centre');
             }
             if (empty($postData['OdeForm']['declaration'])) {
@@ -1162,13 +1174,15 @@ class HomeController extends AppController
             foreach($studentExamSubjects as $studentExamSubject){
                 if(in_array($studentExamSubject->subject_code, $selectedSubjects)){
                     $studentExamSubject->is_consent = \common\models\StudentExamSubjectApril20::IS_CONSENT_YES;
-                    $studentExamSubject->regional_centre_code = $postData['regional_centre_code'];
+                    $studentExamSubject->regional_centre_code = $model->regional_centre_code;
                 }else{
                     $studentExamSubject->is_consent = \common\models\StudentExamSubjectApril20::IS_CONSENT_NO;
                     $studentExamSubject->regional_centre_code = NULL;
                 }
                 
-                $studentExamSubject->save(true, ['is_consent', 'regional_centre_code']);
+                if($studentExamSubject->save(true, ['is_consent', 'regional_centre_code'])){
+                    $model->save();
+                }
             }
             
             $this->setSuccessMessage('Your consent for the subjects have been saved successfully');
@@ -1179,7 +1193,8 @@ class HomeController extends AppController
         return $this->render('ode/_consent_form', [
                     'studentExamSubjects' => $studentExamSubjects,
                     'studentModel' => $studentModel,
-                    'examCentreCode' => $examCentreCode
+                    'examCentreCode' => $examCentreCode,
+                    'model' => $model
         ]);
     }
     

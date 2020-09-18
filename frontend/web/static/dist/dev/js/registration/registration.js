@@ -1039,6 +1039,16 @@ RegistrationController.CreateUpdate = (function ($) {
             RegistrationController.previewImage(this, 'previous-marksheet-image');
         });
         
+        $('#odeconsentform-score_sheet').on('change', function () {
+            var filename = $("#odeconsentform-score_sheet").val();
+            if (/^\s*$/.test(filename)) {
+                $("#scoreSheetUpload").val('No files selected !!');
+            } else {
+                $("#scoreSheetUpload").val(filename.replace("C:\\fakepath\\", ""));
+            }
+//            RegistrationController.previewImage(this, 'photo-image');
+        });
+        
     };
     
     function getDistrict() {

@@ -5,9 +5,11 @@ use yii\helpers\Html;
 use common\models\StudentExamSubjectApril20;
 use common\models\Regional;
 use common\models\ExamCenter;
+use frontend\models\OdeConsentForm;
 
 $this->title = 'Consent for On Demand Exam (Theory)';
 $this->registerJs('ExamFeeController.selectSubject();');
+$this->registerJs('RegistrationController.createUpdate();');
 
 $regionalCenters = ExamCenter::getRcExamCenterDropdown();
 ?>
@@ -16,7 +18,8 @@ $form = ActiveForm::begin([
             'id' => 'ODEConsentForm',
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
-                'autocomplete' => 'off'
+                'autocomplete' => 'off',
+                'enctype' => 'multipart/form-data'
             ],
         ]);
 ?>
@@ -71,17 +74,44 @@ $form = ActiveForm::begin([
                                                     <div class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
                                                         <div class="card-body">
                                                             <div class="is__form white--bg">
-                                                                <div class="col-md-12 mt-3">
-                                                                    <div class="col-md-6">
-                                                                        Select Your Preference of Exam Centre
-                                                                    </div>
-                                                                    <div class="col-md-6">
+                                                                <div class="row">
+                                                                    <div class="col-12 col-md-4">
                                                                         <?=
-                                                                            yii\bootstrap\Html::dropDownList("regional_centre_code", $examCentreCode, $regionalCenters, [
-                                                                                'class' => 'main__subject_single chznSearchSingle chzn-search',
-                                                                                'prompt' => 'Exam Center',
-                                                                                'required' => TRUE
-                                                                            ]);
+                                                                                $form->field($model, 'regional_centre_code', [
+                                                                                    'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                                                ->dropDownList($regionalCenters, ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select'])
+                                                                                ->label('<span class="is__form__label--title">Select Your Preference of Exam Centre</span>');
+                                                                        ?>
+                                                                    </div>
+                                                                    <div class="col-12 col-md-4">
+                                                                        <?=
+                                                                                $form->field($model, 'is_nta', [
+                                                                                    'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                                                ->dropDownList([OdeConsentForm::IS_NTA_YES => 'Yes', OdeConsentForm::IS_NTA_NO => 'No'], ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select'])
+                                                                                ->label('<span class="is__form__label--title">Have you applied for NEET/JEE?</span>');
+                                                                        ?>
+                                                                    </div>
+                                                                    <div class="col-12 col-md-4">
+                                                                        <?=
+                                                                                $form->field($model, 'enrollment', [
+                                                                                    'template' => "{label}\n {input}\n{hint}\n{error}",
+                                                                                    'labelOptions' => ['class' => 'is__form__label']])
+                                                                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field text-uppercase', 'placeholder' => 'Enrollment No'])
+                                                                                ->label('<span class="is__form__label--title">NEET/JEE Enrollment No</span>');
+                                                                        ?>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-md-12">
+                                                                        <?=
+                                                                                $form->field($model, 'score_sheet', [
+                                                                                    'template' => "{label}\n <div class='custom-upload'><input id='scoreSheetUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span>\n{hint}\n{error}",
+                                                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__with-info']]
+                                                                                )
+                                                                                ->fileInput(['class' => 'd-none upload',])
+                                                                                ->label('<span class="is__form__label--title">JEE/NEET Score Sheet</span>')
                                                                         ?>
                                                                     </div>
                                                                 </div>
