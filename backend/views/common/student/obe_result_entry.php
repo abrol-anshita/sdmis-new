@@ -7,6 +7,7 @@ use yii\helpers\Html;
 use yii\helpers\ArrayHelper;
 use yii\bootstrap\ActiveForm;
 use common\models\StudentResult;
+$this->registerJs('ObeResultController.createUpdate();');
 
 $url = 'student';
 if (Yii::$app->user->hasMakerRole()) {
@@ -79,7 +80,7 @@ $form = ActiveForm::begin([
                                 ?></td>
                         </tr>
                     <?php endforeach; ?>
-                    <tr>
+                    <tr class ='talent1'>
                         <td><?= ++$key; ?></td>
                         <td>Talent 1</td>
                         <td><?=
@@ -90,7 +91,19 @@ $form = ActiveForm::begin([
                                     )->label('');
                             ?></td>                               
                     </tr>
-                    <tr>
+                    <tr class ='other_talent1'>
+                        <td></td>
+                        <td>Other Talent 1</td>
+                        <td><?=
+                                $form->field($model, 'other_talent1')->textInput([
+                                    'class' => 'c9n-ippt txtOtherTalent1',
+                                    'placeholder' => 'Other Talent 1',
+                                    'autocomplete' => 'off'
+                                ])->label(FALSE);
+                            ?>
+                                   </td>                               
+                    </tr>
+                    <tr class ='talent2' >
                         <td><?= ++$key; ?></td>
                         <td>Talent 2</td>
                        
@@ -101,6 +114,18 @@ $form = ActiveForm::begin([
                                     ->dropDownList($talents, ['value' => isset($selectedGrades[StudentResult::TALENT2_CODE])? $selectedGrades[StudentResult::TALENT2_CODE] :'','class' => 'chzn-select', 'prompt' => 'Select Talent 2']
                                     )->label('');
                             ?></td>                               
+                    </tr>
+                    <tr class ='other_talent2'>
+                        <td></td>
+                        <td>Other Talent 2</td>
+                        <td><?=
+                                $form->field($model, 'other_talent2')->textInput([
+                                    'class' => 'c9n-ippt txtOtherTalent2',
+                                    'placeholder' => 'Other Talent 1',
+                                    'autocomplete' => 'off'
+                                ])->label(FALSE);
+                            ?>
+                                   </td>                               
                     </tr>
                      <tr>
                         <td><?= ++$key; ?></td>

@@ -175,7 +175,17 @@ $results = common\models\StudentResult::getResultDropDown();
                             <td align="center" style="text-align: left; border-left: solid 0.264583333mm #000000; font-size:10pt;  font-weight:bold; padding:2mm; font-weight:bold;">Virtue 3</td>
                             <td align="center" style="text-align: left; border-left: solid 0.264583333mm #000000; font-size:10pt;  font-weight:bold; padding:2mm; font-weight:bold;">Result</td>
                         </tr>
-                        <?php $i = 0; foreach($data as $record): $i++; ?>
+                        <?php $i = 0; foreach($data as $record): $i++;  
+                            $other_talent1 = '';$other_talent2 = '';
+                            if(!empty($record['talent1_other'])){
+                                $other_talent1 = " - ". $record['talent1_other'];
+                            }
+                            //unset($record['talent1_other']);
+
+                            if(!empty($record['talent2_other'])){
+                                $other_talent2 = " - ". $record['talent2_other'];
+                            }
+                          //  unset($record['talent2_other']); ?>
                         <tr>
                             <td align="center" style="  font-size:10pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $i; ?></td>
                             <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $record['code']; ?></td>
@@ -198,8 +208,8 @@ $results = common\models\StudentResult::getResultDropDown();
                             <td align="center" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= !empty($record['grade6'])?$grades[$record['grade6']]:''; ?></td>
                             <td align="center" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= !empty($record['subject7'])?$subjects[$record['subject7']]:''; ?></td>
                             <td align="center" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= !empty($record['grade7'])? $grades[$record['grade7']]:''; ?></td>
-                            <td align="center" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= !empty($record['talent1'])? $talents[$record['talent1']]:''; ?></td>
-                            <td align="center" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= !empty($record['talent2'])? $talents[$record['talent2']]:''; ?></td>
+                            <td align="center" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= !empty($record['talent1'])? $talents[$record['talent1']] . $other_talent1:''; ?></td>
+                            <td align="center" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= !empty($record['talent2'])? $talents[$record['talent2']] .$other_talent2:''; ?></td>
                             <td align="center" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= !empty($record['virtue1']) ? $virtues[$record['virtue1']]: ''; ?></td>
                             <td align="center" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= !empty($record['virtue2']) ? $virtues[$record['virtue2']] : ''; ?></td>
                             <td align="center" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:10pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= !empty($record['virtue3']) ? $virtues[$record['virtue3']] : '';?></td>

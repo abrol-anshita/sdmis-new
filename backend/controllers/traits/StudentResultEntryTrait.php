@@ -54,6 +54,13 @@ trait StudentResultEntryTrait
                      $result->subject_code = $key;
                      $result->grade = $val;
                      $result->academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
+                     if($key == StudentResult::TALENT1_CODE && $val == 9){
+                       $result->other_name = $request['StudentResultForm']['other_talent1']  ;
+                     }
+                     if($key == StudentResult::TALENT2_CODE && $val == 9){
+                       $result->other_name = $request['StudentResultForm']['other_talent2']  ;
+                     }
+                    
                      $result->save();
                  }
                  $student = \common\models\Student::findByGuid($guid, $stdParams);
@@ -161,6 +168,18 @@ trait StudentResultEntryTrait
         
         $i = 1;
         foreach($exportData as $data) {
+            $other_talent1 = '';$other_talent2 = '';
+            if(!empty($data['talent1_other'])){
+                $other_talent1 = " - ". $data['talent1_other'];
+            }
+                unset($data['talent1_other']);
+            
+            
+             if(!empty($data['talent2_other'])){
+                $other_talent2 = " - ". $data['talent2_other'];
+            }
+                unset($data['talent2_other']);
+            
             $data['subject1'] = !empty($data['subject1'])? $subjects[$data['subject1']]: '';
             $data['subject2'] = !empty($data['subject2'])? $subjects[$data['subject2']]: '';
             $data['subject3'] = !empty($data['subject3'])? $subjects[$data['subject3']]: '';
@@ -175,8 +194,8 @@ trait StudentResultEntryTrait
             $data['grade5'] = !empty($data['grade5'])? $grades[$data['grade5']]: '';
             $data['grade6'] = !empty($data['grade6'])? $grades[$data['grade6']]: '';
             $data['grade7'] = !empty($data['grade7'])? $grades[$data['grade7']]: '';
-            $data['talent1'] = !empty($data['talent1'])? $talents[$data['talent1']]: '';
-            $data['talent2'] = !empty($data['talent2'])? $talents[$data['talent2']]: '';
+            $data['talent1'] = !empty($data['talent1'])? $talents[$data['talent1']] . $other_talent1: '';
+            $data['talent2'] = !empty($data['talent2'])? $talents[$data['talent2']] . $other_talent2: '';
             $data['virtue1'] = !empty($data['virtue1'])? $virtues[$data['virtue1']]: '';
             $data['virtue2'] = !empty($data['virtue2'])? $virtues[$data['virtue2']]: '';
             $data['virtue3'] = !empty($data['virtue3'])? $virtues[$data['virtue3']]: '';

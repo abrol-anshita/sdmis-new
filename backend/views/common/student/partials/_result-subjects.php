@@ -33,13 +33,16 @@ $studentSubjects = StudentResult::findByStudentId($model->id, $subjectParams);
                     </thead>
                     <tbody>
                         <?php if(!empty($studentSubjects)): ?>
-                            <?php foreach($studentSubjects as $key => $subject): ?>
+                            <?php foreach($studentSubjects as $key => $subject): $other = '';?>
                                 <tr>
                                     <td><?= ++$key; ?></td>
                                     <td><?= $subject->subjectCode->name ?>-<?= $subject->subject_code ?></td>
                                     <td><?php  
                                     if(in_array($subject->subject_code, StudentResult::getTalentSubjectCodes())){
-                                       echo StudentResult::getTalentDropDown()[$subject->grade] ;
+                                        if(isset($subject->other_name) && !empty($subject->other_name)){
+                                            $other = ' -' .$subject->other_name;
+                                        }
+                                       echo StudentResult::getTalentDropDown()[$subject->grade].$other;
                                     }
                                     elseif(in_array($subject->subject_code, StudentResult::getVirtueSubjectCodes())){
                                        echo StudentResult::getVirtueDropDown()[$subject->grade] ;

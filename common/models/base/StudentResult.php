@@ -11,12 +11,13 @@ use Yii;
  * @property int $academic_year_code
  * @property int $student_id
  * @property int $subject_code
+ * @property string|null $other_name
  * @property int $grade
- * @property int $status
- * @property int $created_on
- * @property int $created_by
- * @property int $modified_on
- * @property int $modified_by
+ * @property int|null $status
+ * @property int|null $created_on
+ * @property int|null $created_by
+ * @property int|null $modified_on
+ * @property int|null $modified_by
  *
  * @property AcademicYear $academicYearCode
  * @property Student $student
@@ -40,6 +41,7 @@ class StudentResult extends \yii\db\ActiveRecord
         return [
             [['academic_year_code', 'student_id', 'subject_code', 'grade'], 'required'],
             [['academic_year_code', 'student_id', 'subject_code', 'grade', 'status', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['other_name'], 'string', 'max' => 100],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
             [['subject_code'], 'exist', 'skipOnError' => true, 'targetClass' => Subject::className(), 'targetAttribute' => ['subject_code' => 'code']],
@@ -56,6 +58,7 @@ class StudentResult extends \yii\db\ActiveRecord
             'academic_year_code' => 'Academic Year Code',
             'student_id' => 'Student ID',
             'subject_code' => 'Subject Code',
+            'other_name' => 'Other Name',
             'grade' => 'Grade',
             'status' => 'Status',
             'created_on' => 'Created On',
@@ -66,6 +69,8 @@ class StudentResult extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[AcademicYearCode]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getAcademicYearCode()
@@ -74,6 +79,8 @@ class StudentResult extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[Student]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getStudent()
@@ -82,6 +89,8 @@ class StudentResult extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[SubjectCode]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getSubjectCode()
