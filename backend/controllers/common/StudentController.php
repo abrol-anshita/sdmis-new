@@ -1671,7 +1671,7 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionDeleteSubject()
     {
-        if (!Yii::$app->user->hasAdminRole()) {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
