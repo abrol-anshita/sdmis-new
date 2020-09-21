@@ -17,6 +17,8 @@ class StudentResultForm extends Model
     public $virtue1;
     public $virtue2;
     public $virtue3;
+    public $other_talent1;
+    public $other_talent2;
 
 
     /**

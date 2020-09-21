@@ -84,7 +84,9 @@ class StudentResultSearch extends \common\models\Student
                 new \yii\db\Expression("MAX(case when num = 7 and t.subject_code not in (3144, 3145,3146,3147,3148)then t.subject_code else '' end )as subject7"),
                 new \yii\db\Expression(" MAX(case when num = 7 and t.subject_code not in (3144, 3145,3146,3147,3148)then t.grade else '' end )as grade7"),
                 new \yii\db\Expression("MAX(case when t.subject_code  = 3144   then t.grade else '' end) as talent1"),
+               new \yii\db\Expression("MAX(case when t.subject_code  = 3144 and t.other_name <> ''  then t.other_name else '' end) as talent1_other"),
                 new \yii\db\Expression("MAX(case when t.subject_code  = 3148 then t.grade else '' end) as talent2"),
+                new \yii\db\Expression("MAX(case when t.subject_code  = 3148 and t.other_name <> '' then t.other_name else '' end) as talent2_other"),
                 new \yii\db\Expression("MAX(case when t.subject_code  = 3146 then t.grade else '' end) as virtue1"),
                 new \yii\db\Expression("MAX(case when t.subject_code  = 3147 then t.grade else '' end) as virtue2"),
                 new \yii\db\Expression("MAX(case when t.subject_code  = 3145 then t.grade else '' end) as virtue3"),
@@ -94,7 +96,7 @@ class StudentResultSearch extends \common\models\Student
                     ->select([new \yii\db\Expression(' @student_no:=0,@row_number:=0')]);
             
             $query2 = (new \yii\db\Query());
-            $selectParams2 = ['student_id', 'subject_code', 'grade',
+            $selectParams2 = ['student_id', 'subject_code', 'grade','other_name',
                 new \yii\db\Expression("@row_number:=CASE
                             WHEN @student_no = student_id 
                               THEN 

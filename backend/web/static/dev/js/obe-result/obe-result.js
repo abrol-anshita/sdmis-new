@@ -22,13 +22,43 @@ var ObeResultController = (function ($) {
             });
             
         },
+        
+        otherNames: function() {
+//          $('.other_talent1').hide();
+//          $('.other_talent2').hide();
+          $('.talent1').on('change', function(e) {
+              $val = $('#studentresultform-subjects-3144').val();
+              if($val == 9){
+                  $('.other_talent1').show();
+                  $('.txtOtherTalent1').prop("required", true);
+              }else{
+                  $('.other_talent1').hide();
+                  $('.txtOtherTalent1').prop("required", false);
+              }
+             
+          });
+          $('.talent2').on('change', function(e) {
+              $val = $('#studentresultform-subjects-3148').val();
+              if($val == 9){
+                  $('.other_talent2').show();
+                  $('.txtOtherTalent2').prop("required", true);
+              }else{
+                  $('.other_talent2').hide();
+                  $('.txtOtherTalent2').prop("required", false);
+              }
+             
+          });
+        },
     };
 }(jQuery));
 
 ObeResultController.CreateUpdate = (function ($) {
     var attachEvents = function () {
+        $('.talent1').trigger('change');
+        $('.talent1').trigger('change');
         ObeResultController.exportReport();
         ObeResultController.printReport();
+        ObeResultController.otherNames();
     };
     return {
         init: function () {
