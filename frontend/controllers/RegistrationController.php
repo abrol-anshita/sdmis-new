@@ -77,7 +77,7 @@ class RegistrationController extends AppController
             return $this->redirect(['/registration/exam-dates']);
         }
         if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == Student::PAY_STATUS_PAID && !in_array($action->id, ['basic-detail', 'review', 'hall-ticket', 'id-card', 'document-upload', 'short-fee', 'home', 'locate-study-center',
-                    'check-admission-status', 'resolve', 'exam-dates', 'book-exam-date', 'get-state', 'get-district', 'get-district-for-calendar', 'get-exam-center', 'submit-subject-confirm-date', 'get-exam-center-calendar', 'exam-center-seats', 'get-pincode', 'get-guidlines', 'verify-application'])) {
+                    'check-admission-status', 'resolve', 'exam-dates', 'book-exam-date', 'get-state', 'get-district', 'get-district-for-calendar', 'get-exam-center', 'submit-subject-confirm-date', 'get-exam-center-calendar', 'exam-center-seats', 'get-pincode', 'get-guidlines', 'verify-application', 'recheck-reval', 'public-exam-recheck-reval'])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         return $parentAction;
@@ -1811,6 +1811,10 @@ class RegistrationController extends AppController
 
     public function actionRecheckReval()
     {
+        if(!Yii::$app->student->isGuest){
+            return $this->redirect(['/home/pay-recheck-fee', 'guid' => $this->_studentModel->guid]);
+        }
+        
         $model = new \frontend\models\RegistrationForm;
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         Yii::$app->session->remove('enrollmentNo');
@@ -1834,6 +1838,11 @@ class RegistrationController extends AppController
     public function actionPublicExamRecheckReval()
     {
 //        throw new \components\exceptions\AppException('Recheck/Re-evaluation of public exam is now closed!!');
+        
+        if(!Yii::$app->student->isGuest){
+            return $this->redirect(['/home/pay-public-exam-recheck', 'guid' => $this->_studentModel->guid]);
+        }
+        
         $model = new \frontend\models\RegistrationForm;
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         Yii::$app->session->remove('enrollmentNo');
