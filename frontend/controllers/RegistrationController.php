@@ -1341,6 +1341,17 @@ class RegistrationController extends AppController
         if (!Student::isEligibleForExam($this->_studentModel->id)) {
             throw new \components\exceptions\AppException('You are not eligible for On Demand Examination!!');
         }
+        
+        // Condition for ODE Consent
+        $studentExamSubjects = \common\models\StudentExamSubjectApril20::findByStudentId($this->_studentModel->id, [
+            'isConsent' => \common\models\StudentExamSubjectApril20::IS_CONSENT_YES,
+            'existOnly' => true
+        ]);
+        
+        if(!$studentExamSubjects){
+            throw new \components\exceptions\AppException('You have not provided consent for On Demand Examinations');
+        }
+        // Condition for ODE Consent
 
         $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($this->studentId);
         $existingSubject = $this->_getExistingSubject();
@@ -1396,6 +1407,18 @@ class RegistrationController extends AppController
         if (!Student::isEligibleForExam($this->_studentModel->id)) {
             throw new \components\exceptions\AppException('You are not eligible for On Demand Examination!!');
         }
+        
+        // Condition for ODE Consent
+        $studentExamSubjects = \common\models\StudentExamSubjectApril20::findByStudentId($this->_studentModel->id, [
+            'isConsent' => \common\models\StudentExamSubjectApril20::IS_CONSENT_YES,
+            'subjectCode' => $subjectCode,
+            'existOnly' => true
+        ]);
+
+        if(!$studentExamSubjects){
+            throw new \components\exceptions\AppException('You have not provided consent for On Demand Examinations for '.$subjectCode. "-" . \common\models\Subject::getName($subjectCode));
+        }
+        // Condition for ODE Consent
         
 //        if($this->_studentModel->is_nta){
 //            $publicExamSubjects = StudentExamSubject::findByStudentId($this->studentId, [
