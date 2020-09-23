@@ -1114,7 +1114,7 @@ class HomeController extends AppController
     
     public function actionOdeConsent()
     {
-        if(date('Y-m-d') > Student::ODE_CONSENT_END_DATE){
+        if(date('Y-m-d H:i:s') > Student::ODE_CONSENT_END_DATE){
             throw new \components\exceptions\AppException('Consent for On Demand Exam (Theory) is closed !!');
         }
         
