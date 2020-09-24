@@ -94,6 +94,10 @@ class RegistrationController extends AppController
 
     public function actionIndex()
     {
+        if(Yii::$app->request->get('stream_code') == Stream::STREAM_3CODE){
+            throw new \components\exceptions\AppException('New Registrations for ON Demand is not open yet.');
+        }
+        
         if (empty(Yii::$app->request->get('stream_code')) || empty(Yii::$app->request->get('block_code'))) {
             return $this->redirect(['home']);
         }
@@ -1618,6 +1622,41 @@ class RegistrationController extends AppController
             'studentId' => $this->studentId,
             'currentDatePlusSixDays' => $currentDatePlusSixDays
         ];
+        
+        // Condition for ODE Consent
+        $examOnDemandModels = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
+                    'resultCount' => ModelCache::RETURN_ALL,
+                    'subjectCode' => $postData['subjectCode'],
+                    'confirmDateIsNotNull' => true
+        ]);
+
+        if(!empty($examOnDemandModels)){
+            foreach ($examOnDemandModels as $key => $examOnDemandModel) {
+                if(!empty($examOnDemandModel['confirm_date']) 
+                        && ($examOnDemandModel['confirm_date'] >= '2020-10-01' && $examOnDemandModel['confirm_date'] <= '2020-11-30')){
+                    return [
+                        'status' => 0,
+                        'message' => 'You have already selected this subject on '. $examOnDemandModel['confirm_date']
+                    ];
+                }
+            }
+        }
+        
+        $studentExamSubjects = \common\models\StudentExamSubjectApril20::findByStudentId($this->_studentModel->id, [
+            'isConsent' => \common\models\StudentExamSubjectApril20::IS_CONSENT_YES,
+            'isPaid' => \common\models\StudentExamSubjectApril20::IS_PAID_YES,
+            'subjectCode' => $postData['subjectCode'],
+            
+        ]);
+
+        if(!empty($studentExamSubjects)){
+            \common\models\ExamOnDemand::addReappearRecord($this->_studentModel->id, $params);
+            return [
+                'status' => 0,
+                'message' => 'subject saved !!'
+            ];
+        }
+        // Condition for ODE Consent
 
         if (\yii\helpers\ArrayHelper::isIn($type, [\common\models\ExamOnDemand::TYPE_RE_APPEAR, \common\models\ExamOnDemand::TYPE_ONDEMAND_BOOK])) {
             Yii::$app->session->set($this->studentId . '-' . \common\models\ExamOnDemand::TYPE_ONDEMAND_BOOK . '-data', $params);

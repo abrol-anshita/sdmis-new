@@ -23,6 +23,9 @@ class StudentExamSubjectApril20 extends BaseStudentExamSubjectApril20
     const IS_CONSENT_YES = 1;
     const IS_CONSENT_NO = 0;
     
+    const IS_PAID_YES = 1;
+    const IS_PAID_NO = 0;
+    
     /**
      * @inheritdoc
      */
@@ -69,6 +72,10 @@ class StudentExamSubjectApril20 extends BaseStudentExamSubjectApril20
         
         if (isset($params['isConsent'])) {
             $modelAQ->andWhere($tableName . '.is_consent =:isConsent', [':isConsent' => $params['isConsent']]);
+        }
+        
+        if (isset($params['isPaid'])) {
+            $modelAQ->andWhere($tableName . '.is_paid =:isPaid', [':isPaid' => $params['isPaid']]);
         }
 
         if (isset($params['joinWithSubject']) && in_array($params['joinWithSubject'], ['innerJoin', 'leftJoin', 'rightJoin'])) {

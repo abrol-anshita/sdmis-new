@@ -763,13 +763,15 @@ class StudentFee extends BaseStudentFee
                 $list[$value['fee_type']][] = 1;
                 $totalFees += $amount;
             }
-
-            if ($value['fee_type'] == FeeDetail::PRACTICAL_FEE_PER_SUBJECT && $subject->is_practical == Subject::IS_PRACTICAL_YES) {
-                $list[$value['fee_type']][] = $amount = $value['amount'];
-                $list[$value['fee_type']][] = $value['amount'];
-                $list[$value['fee_type']][] = 1;
-                $totalFees += $amount;
-            }
+            
+//  commented condition for ODE consent only.
+//            if ($value['fee_type'] == FeeDetail::PRACTICAL_FEE_PER_SUBJECT && $subject->is_practical == Subject::IS_PRACTICAL_YES) {
+//                $list[$value['fee_type']][] = $amount = $value['amount'];
+//                $list[$value['fee_type']][] = $value['amount'];
+//                $list[$value['fee_type']][] = 1;
+//                $totalFees += $amount;
+//            }
+//  commented condition for ODE consent only.
 
             if ($value['fee_type'] == FeeDetail::APPLICATION_FORM_FEE) {
                 $list[$value['fee_type']][] = $value['amount'];
