@@ -1068,7 +1068,7 @@ class RegistrationController extends AppController
 
     public function actionHallTicket()
     {
-        throw new \components\exceptions\AppException('Hall ticket will be available on 30-09-2020');
+//        throw new \components\exceptions\AppException('Hall ticket will be available on 30-09-2020');
         if (empty($this->_studentModel->guid)) {
             return $this->redirect(['/auth/login']);
         }
