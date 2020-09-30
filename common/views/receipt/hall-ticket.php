@@ -322,6 +322,10 @@ $params = $encrypt->getData();
                                 <td valign="top" align="left"  style="width:5%; font-size:8pt; padding:0mm; font-weight:bold; text-align:center;">9. </td>
                                 <td valign="middle" align="left" style="width:95%; font-size:8pt; padding:0mm; font-weight:bold; line-height:150%;">On completion of exam, the candidates shall be permitted to move out in an orderly manner – One candidate at a time.</td>
                             </tr>
+                            <tr>
+                                <td valign="top" align="left"  style="width:5%; font-size:8pt; padding:0mm; font-weight:bold; text-align:center;">10. </td>
+                                <td valign="middle" align="left" style="width:95%; font-size:8pt; padding:0mm; font-weight:bold; line-height:150%;">Examination shall commence at 2:00 PM. The candidates will not be allowed to appear in the exam if he/she reports after 2:30 PM.</td>
+                            </tr>
                         </table></td>
                 </tr>
                 <tr>
