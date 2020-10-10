@@ -123,6 +123,8 @@ class PublicExamCenterFaculty extends BasePublicExamCenterFaculty
             $this->auth_token_expiry_at = time() + Yii::$app->params['exam.center.login.time'];
             $this->auth_token = Yii::$app->security->generateRandomString() . '_' . $this->auth_token_expiry_at;
             $this->login_time = time();
+            $this->exam_year = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_3CODE);
+            $this->exam_month = Block::getActiveBlock(Stream::STREAM_3CODE);
             if ($this->save()) {
                 return $this;
             }
