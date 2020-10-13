@@ -247,31 +247,63 @@ class HallTicketForm extends Model
         if(!empty($student['enrollment_no'])){
             $list['enrollmentNo'] = $student['enrollment_no'];
         }
-        if(!empty($student['course_code'])){
-            $list['Course'] = Course::getNameByCode($student['course_code']);
-        }
+        
         if(!empty($student['name'])){
-            $list['Name'] = $student['name'];
+            $list['name'] = $student['name'];
         }
         if(!empty($student['father_name'])){
-            $list['FatherName'] = $student['father_name'];
+            $list['fatherName'] = $student['father_name'];
         }
-        if(!empty($student['exam_center'])){
-            $list['ExamCenterCode'] = $student['exam_center'];
+        if(!empty($student['mother_name'])){
+            $list['motherName'] = $student['mother_name'];
+        }
+        if(!empty($student['gender'])){
+            $list['gender'] = $student['gender'];
+        }
+        if(!empty($student['date_of_birth'])){
+            $list['dob'] = date('d-m-Y', strtotime($student['date_of_birth']));
+        }
+        if(!empty($student['course_code'])){
+            $list['course'] = Course::getNameByCode($student['course_code']);
         }
         if(!empty($studentPhoto)){
             $list['Photo'] = $studentPhoto;
         }
+        
+        $examCentreModel = NULL;
         foreach ($examOnDemandModel as $key => $value){
-            $list['Subject'.++$key] = $value->subject_code.'-'.$value->subjectCode->name;
+            $examCentreModel = $value->examCenterCode;
+            $list['subjects'][] = [
+                'name' => $value->subject_code.'-'.$value->subjectCode->name,
+                'date' => date('d-m-Y', strtotime($value->confirm_date)),
+                'restricted_category' => 0
+            ];
         }
         
-        foreach ($list as $key => $value) {
-            $this->data .= "{$key}={$value}|";
+        if(!empty($examCentreModel)){
+            $list['examCenter'] = [
+                'code' => $examCentreModel->code,
+                'name' => $examCentreModel->name,
+                'address1' => $examCentreModel->address,
+                'address2' => $examCentreModel->address1,
+                'address3' => $examCentreModel->address2,
+                'districtName' => $examCentreModel->stateCode->name,
+                'stateName' => $examCentreModel->stateCode->stateCode->name,
+                'countryName' => $examCentreModel->countryCode->name,
+                'pincode' => $examCentreModel->pincode,
+                'stdCode' => NULL,
+                'phone' => NULL,
+                'mobile' => NULL,
+            ];
         }
         
-        $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $this->data);
-        $this->data = $encrypt->getData();
+//        foreach ($list as $key => $value) {
+//            $this->data .= "{$key}={$value}|";
+//        }
+        
+//        $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $this->data);
+        $this->data = $list;
+        
         return true;
     }
 }
