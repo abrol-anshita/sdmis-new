@@ -18,8 +18,8 @@ return [
     'upload.uploadToS3' => true,
     'staticHttpPath' => $httpProtocol . '://' . $domain . '/static',
 
-    'amazons3.key' => 'AKIAIOH3WGARUAXXFU6A',
-    'amazons3.secret' => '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',
+    'amazons3.key' => 'AKIAYRB2UWTK6SGDTYXI',
+    'amazons3.secret' => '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',
     'amazons3.bucket' => 'nios-result',
     'amazons3.region' => 'ap-south-1',
 ];
