@@ -1,0 +1,94 @@
+<?php
+
+use yii\grid\GridView;
+
+$this->title = 'User Activity';
+$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+?>
+<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
+<div class="page-main-content">
+    <section class="container" >
+        <div class="content-wrap">
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <?= $this->render('/layouts/partials/flash-message.php') ?>
+                    <section class="widget__wrapper">
+                        <div class="table__structure table__structure-scrollable">
+                            <div class="table__structure__head">
+                                <div class="section-head">
+                                    <div class="section-head--title"><?= $this->title?></div>
+                                    <div class="section-head__optionSets">
+                                        <div class="section-head__optionSets--filter" style="flex: none;">Search <i class="icon fa fa-angle-down"></i></div>
+                                    </div>
+                                </div>
+                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+                            </div>
+                            <?php
+                            $gridView = GridView::begin([
+                                'tableOptions' => [
+                                    'class' => 'table'
+                                ],
+                                'dataProvider' => $dataProvider,
+                                'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
+                                'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                                'emptyTextOptions' => ['class' => 'empty text-center'],
+                                'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
+                                'pager' => [
+                                    'prevPageLabel' => 'Previous',
+                                    'nextPageLabel' => 'Next',
+                                ],
+                                'columns' => [
+                                    [
+                                        'class' => 'yii\grid\SerialColumn',
+                                    ],
+                                    [
+                                        'attribute' => 'user_id',
+                                        'filter' => false,
+                                        'label' => 'User Name',
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function($model){
+                                            return (!empty($model->user_id)) ? $model->user->username : ''; 
+                                        }
+                                    ],
+                                    [
+                                        'attribute' => 'student_id',
+                                        'filter' => false,
+                                        'label' => 'Student Name',
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function($model){
+                                            return (!empty($model->student_id)) ? $model->student->name : ''; 
+                                        }
+                                    ],
+                                    [
+                                        'attribute' => 'device_type',
+                                        'filter' => false,
+                                        'label' => 'Device Type',
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function($model){
+                                            return $model->device_type; 
+                                        }
+                                    ],
+                                    [
+                                        'attribute' => 'ip_address',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                    ],
+                                    [
+                                        'attribute' => 'created_on',
+                                        'filter' => false,
+                                        'label' => 'Date',
+                                        'value' => function($model){
+                                            return date('d-m-Y H:i:s', $model->created_on); 
+                                        }
+                                    ],
+                                ],
+                            ]);
+                            $gridView->end();
+                            ?>
+                        </div>
+                    </section>
+                </div> 
+            </div>
+        </div>
+    </section>
+</div>
