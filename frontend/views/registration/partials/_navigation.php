@@ -3,6 +3,7 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 use common\models\Stream;
 use common\models\Block;
+use common\models\AcademicYear;
 use common\models\StudentExamSubject;
 use common\models\Student;
 ?>
@@ -24,8 +25,9 @@ use common\models\Student;
                                                 Academic
                                             </a>
                                             <ul class="sub-sub-menu">
-                                                <?php $blockCode = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);?>
-                                                <?php $blockName = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode) : '';  ?>
+                                                <?php $blockCode = Block::getActiveBlock(Stream::STREAM_1CODE);?>
+                                                <?php $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);?>
+                                                <?php $blockName = !empty($blockCode) ? Block::getNameByCode($blockCode) : '';  ?>
                                                 <li>
                                                     <a href="<?= $blockCode == Block::BLOCK_1CODE ? Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode]) : 'javascript:;'?>"> 
                                                         Stream 1 ( Block 1 <?= $blockCode == Block::BLOCK_1CODE ? 'Open' : 'Closed' ;?> ) 
@@ -37,8 +39,8 @@ use common\models\Student;
                                                     </a>
                                                 </li>
                                                                                                
-                                                <?php $blockCode2 = \common\models\Block::getActiveBlock(Stream::STREAM_2CODE);?>
-                                                <?php $blockName2 = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode2) : '';  ?>
+                                                <?php $blockCode2 = Block::getActiveBlock(Stream::STREAM_2CODE);?>
+                                                <?php $blockName2 = !empty($blockCode) ? Block::getNameByCode($blockCode2) : '';  ?>
                                                 <li>
                                                     <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_2CODE, 'block_code' => $blockCode2])?>"> 
                                                         Stream 2 (<?= !empty($blockCode2) ? 'Open' : 'Closed'?>) 
@@ -56,7 +58,7 @@ use common\models\Student;
                                                 On-Demand
                                             </a>
                                             <ul class="sub-sub-menu">
-                                                <?php $odeblockCode = \common\models\Block::getActiveBlock(Stream::STREAM_3CODE);?>
+                                                <?php $odeblockCode = Block::getActiveBlock(Stream::STREAM_3CODE);?>
                                                 <li>
                                                     <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_3CODE, 'block_code' => $odeblockCode])?>"> 
                                                         Dec 2019 to March 2020
@@ -81,7 +83,7 @@ use common\models\Student;
                                             <ul class="sub-sub-menu">
                                                 <li>
                                                     <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_NEPIA])?>"> 
-                                                        Army Personnel - (OCT. 2020)
+                                                        Army Personnel - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.'?> <?= $academicYearCode+1; ?>)
                                                     </a>
                                                 </li> 
                                             </ul>
@@ -98,12 +100,12 @@ use common\models\Student;
                                                 </li> -->
                                                 <li>
                                                     <a href="#JailInmatesModal" data-toggle="modal"> 
-                                                        Jail Inmates - (OCT. 2020)
+                                                        Jail Inmates - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.'?> <?= $academicYearCode+1; ?>)
                                                     </a>
                                                 </li> 
                                                 <li>
                                                     <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_JAIL])?>"> 
-                                                        Register Inmates (OCT. 2020)
+                                                        Register Inmates (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.'?> <?= $academicYearCode +1; ?>)
                                                     </a>
                                                 </li> 
                                             </ul>
@@ -115,7 +117,7 @@ use common\models\Student;
                                             <ul class="sub-sub-menu">
                                                 <li>
                                                     <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_ITI])?>"> 
-                                                        ITI - (OCT. 2020)
+                                                        ITI - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.'?> <?= $academicYearCode + 1; ?>)
                                                     </a>
                                                 </li> 
                                             </ul>
@@ -127,7 +129,7 @@ use common\models\Student;
                                             <ul class="sub-sub-menu">
                                                 <li>
                                                     <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_SPQEM])?>"> 
-                                                        SPQEM - (OCT. 2020)
+                                                        SPQEM - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.'?> <?= $academicYearCode + 1; ?>)
                                                     </a>
                                                 </li> 
                                             </ul>
