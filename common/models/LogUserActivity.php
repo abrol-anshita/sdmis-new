@@ -13,6 +13,9 @@ use common\models\caching\ModelCache;
  */
 class LogUserActivity extends BaseLogUserActivity
 {
+    const MOBILE_DEVICE = 'Mobile';
+    const DESKTOP_DEVICE = 'Desktop';
+    const TAB_DEVICE = 'Tablet';
 
     const USER_LOGIN = 'LOGIN';
     const USER_RESET_PASSWORD = 'RESET_PASSWORD';
@@ -59,5 +62,18 @@ class LogUserActivity extends BaseLogUserActivity
         }
         $model->save();
         return parent::afterSave($insert, $changedAttributes);
+    }
+    
+    public static function getDeviceType()
+    {
+        if (Yii::$app->mobileDetect->isMobile()) {
+            return self::MOBILE_DEVICE;
+        }
+        else if (Yii::$app->mobileDetect->isTablet()) {
+            return self::TAB_DEVICE;
+        }
+        else {
+            return self::DESKTOP_DEVICE;
+        }
     }
 }

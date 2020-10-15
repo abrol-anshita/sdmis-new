@@ -13,6 +13,9 @@ use Yii;
  * @property int $student_id
  * @property string $type
  * @property int $status
+ * @property string $device_type
+ * @property string $ip_address
+ * @property string $useragent
  * @property int $created_on
  *
  * @property Student $student
@@ -37,6 +40,9 @@ class LogUserActivity extends \yii\db\ActiveRecord
             [['user_id', 'student_id', 'status', 'created_on'], 'integer'],
             [['guid'], 'string', 'max' => 36],
             [['type'], 'string', 'max' => 100],
+            [['device_type'], 'string', 'max' => 20],
+            [['ip_address'], 'string', 'max' => 15],
+            [['useragent'], 'string', 'max' => 255],
             [['guid'], 'unique'],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
             [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['user_id' => 'id']],
@@ -55,6 +61,9 @@ class LogUserActivity extends \yii\db\ActiveRecord
             'student_id' => 'Student ID',
             'type' => 'Type',
             'status' => 'Status',
+            'device_type' => 'Device Type',
+            'ip_address' => 'Ip Address',
+            'useragent' => 'Useragent',
             'created_on' => 'Created On',
         ];
     }

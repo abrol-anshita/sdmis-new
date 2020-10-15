@@ -2,6 +2,7 @@
 
 namespace components\behaviors;
 
+use Yii;
 use common\models\caching\ModelCache;
 use common\models\StudyCenter;
 use yii\db\ActiveRecord;
@@ -96,10 +97,12 @@ class LoginBehavior extends \yii\base\Behavior
         } else {
             $loginModel->user_id = $this->user->id;
         }
-
+        $loginModel->ip_address = \components\Helper::GetUserIp();
+        $loginModel->device_type = LogUserActivity::getDeviceType();
+        $loginModel->useragent = Yii::$app->mobileDetect->getUserAgent();
         $loginModel->status = $status;
         $loginModel->save();
     }
-
+    
 
 }
