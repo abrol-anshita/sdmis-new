@@ -102,7 +102,8 @@ class LoginBehavior extends \yii\base\Behavior
         $loginModel->useragent = Yii::$app->mobileDetect->getUserAgent();
         $loginModel->status = $status;
         $loginModel->save();
-    }
+        $this->owner->ip_address = $loginModel->ip_address;
+        }
     
 
 }

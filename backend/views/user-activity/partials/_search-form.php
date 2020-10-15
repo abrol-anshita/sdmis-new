@@ -39,6 +39,9 @@ $form = \yii\bootstrap\ActiveForm::begin([
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>
+        <li class="action-button">
+            <?= \yii\helpers\Html::a('Reset', [''], ['class' => 'button blue small', 'type' => 'submit']) ?>
+        </li>
     </ul>
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>

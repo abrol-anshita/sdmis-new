@@ -19,6 +19,7 @@ class LoginForm extends Model
     public $rememberMe = true;
     public $captcha;
     public $public_token_id;
+    public $ip_address;
 
     private $_user;
     
@@ -50,6 +51,7 @@ class LoginForm extends Model
             [['username'], 'required','message' => 'Username or email cannot be blank.'],
             [[ 'password'], 'required'],
             [[ 'captcha'], 'required'],
+            [['ip_address'], 'string'],
             [['captcha'], 'captcha', 
                 'captchaAction' => \yii\helpers\Url::toRoute('auth/captcha'),
                 'message' => 'The captcha code is incorrect.', 'caseSensitive' => true],
@@ -102,7 +104,11 @@ class LoginForm extends Model
     {
         if ($this->validate()) {
             \Yii::$app->session->set('niosAdmin', 1);
-            return Yii::$app->user->login($this->getUser(), $this->rememberMe ? 1800 : 1800);
+            $loginDetail = Yii::$app->user->login($this->getUser(), $this->rememberMe ? 1800 : 1800);
+            if(!empty($this->ip_address)){
+                Yii::$app->session->set('ip_address', $this->ip_address);
+            }
+            return $loginDetail;
         } else {
             return false;
         }

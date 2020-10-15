@@ -25,6 +25,7 @@ class LoginForm extends Model
     public $enrollment_no;
     public $date_of_birth;
     public $hasStudentLogin = true;
+    public $ip_address;
     
     const SCENARIO_OTHER_LOGIN = 'other-login';
     
@@ -46,6 +47,7 @@ class LoginForm extends Model
             [['date_of_birth', 'captcha'], 'required', 'on' => self::SCENARIO_OTHER_LOGIN, 'message' => 'Date of Birth cannot be blank.'],
             [['enrollment_no'], 'string'],
             [['reference_no'], 'string'],
+            [['ip_address'], 'string'],
             [['password'], 'required'],
             [['captcha'], 'required'],
             [['captcha'], 'captcha', 
@@ -126,7 +128,10 @@ class LoginForm extends Model
     public function login($otpLogin = FALSE)
     {
         if ($otpLogin || $this->validate()) {
-            return Yii::$app->student->login($this->getStudent(), $this->rememberMe ? 1800 : 1800);
+            $loginDetail = Yii::$app->student->login($this->getStudent(), $this->rememberMe ? 1800 : 1800);
+            if(!empty($this->ip_address)){
+                Yii::$app->session->set('ip_address', $this->ip_address);
+            }
         }
         else {
             return false;
