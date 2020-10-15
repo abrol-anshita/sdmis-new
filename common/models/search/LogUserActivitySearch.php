@@ -56,12 +56,12 @@ class LogUserActivitySearch extends LogUserActivity
             ]
         ]);
         
+        $query->innerJoin('student', 'student.id = log_user_activity.student_id');
+        
         if(!empty($this->enrollment_no)){
-            $query->innerJoin('student', 'student.id = log_user_activity.student_id');
             $query->andWhere('student.enrollment_no =:enrollmentNo', [':enrollmentNo' => $this->enrollment_no]);
         }
         if(!empty($this->name)){
-            $query->innerJoin('student', 'student.id = log_user_activity.student_id');
             $query->andWhere('student.name =:studentName', [':studentName' => $this->name]);
         }
         if(!empty($this->username)){

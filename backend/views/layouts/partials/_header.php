@@ -34,6 +34,9 @@
                         </div>
                     </li>
                     <li>
+                        <a href="javascript:void();"><?php echo (!empty(\Yii::$app->session->get('ip_address'))) ? 'IP : '.\Yii::$app->session->get('ip_address') : '' ;?></a>  
+                    </li>
+                    <li>
                         <a href="<?= yii\helpers\Url::toRoute(['auth/logout']) ?>" class="logoutBtn"><i class="fa fa-power-off"></i></a>
                     </li>
                 </ul>
