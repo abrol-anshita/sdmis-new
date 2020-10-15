@@ -1028,6 +1028,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa fa-key',
                         'url' => Url::toRoute(['/role']),
                         'name' => 'User Groups'
+                    ],
+                    [
+                        'icon' => 'fa fa-list',
+                        'url' => Url::toRoute(['/user-activity/index']),
+                        'name' => 'User Activity'
                     ]
                 ]
             ],
