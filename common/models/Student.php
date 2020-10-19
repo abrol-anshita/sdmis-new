@@ -680,6 +680,14 @@ class Student extends BaseStudent implements IdentityInterface
         if($rawSql == 'SELECT `student`.* FROM `student`'){
             throw new \components\exceptions\AppException('Student Model parameter empty case.');
         }
+        
+        if($rawSql == 'SELECT `student`.* FROM `student` WHERE (student.email =0)'){
+            throw new \components\exceptions\AppException('Student email parameter empty case.');
+        }
+        
+        if($rawSql == "SELECT `student`.* FROM `student` WHERE (student.date_of_birth ='1970-01-01')"){
+            throw new \components\exceptions\AppException('Student dob parameter empty case.');
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
