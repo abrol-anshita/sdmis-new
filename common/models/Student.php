@@ -366,10 +366,10 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
         }
 
-        if (isset($params['emailId'])) {
+        if (!empty($params['emailId'])) {
             $modelAQ->andWhere($tableName . '.email =:emailId', [':emailId' => $params['emailId']]);
         }
-        if (isset($params['mobileNo'])) {
+        if (!empty($params['mobileNo'])) {
             $modelAQ->andWhere($tableName . '.mobile_no =:mobileNo', [':mobileNo' => $params['mobileNo']]);
         }
 
@@ -377,11 +377,11 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere($tableName . '.alternate_mobile =:mobileNo', [':mobileNo' => $params['alternateMobile']]);
         }
 
-        if (isset($params['otpToken'])) {
+        if (!empty($params['otpToken'])) {
             $modelAQ->andWhere($tableName . '.otp_token =:otpToken', [':otpToken' => $params['otpToken']]);
         }
 
-        if (isset($params['enrollmentNumber'])) {
+        if (!empty($params['enrollmentNumber'])) {
             $modelAQ->andWhere($tableName . '.enrollment_no =:enrollmentNumber', [':enrollmentNumber' => $params['enrollmentNumber']]);
         }
 
@@ -409,11 +409,11 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere(['IN', 'student.block_code', $params['inBlockCode']]);
         }
 
-        if (isset($params['courseCode'])) {
+        if (!empty($params['courseCode'])) {
             $modelAQ->andWhere($tableName . '.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
         }
 
-        if (isset($params['parentChildId'])) {
+        if (!empty($params['parentChildId'])) {
             $modelAQ->andWhere($tableName . '.parent_child_id =:parentChildId', [':parentChildId' => $params['parentChildId']]);
         }
 
@@ -491,11 +491,11 @@ class Student extends BaseStudent implements IdentityInterface
             }
         }
 
-        if (isset($params['referenceNo'])) {
+        if (!empty($params['referenceNo'])) {
             $modelAQ->andWhere($tableName . '.reference_no =:referenceNo', [':referenceNo' => $params['referenceNo']]);
         }
 
-        if (isset($params['dateOfBirth'])) {
+        if (!empty($params['dateOfBirth'])) {
             $modelAQ->andWhere($tableName . '.date_of_birth =:dateOfBirth', [':dateOfBirth' => $params['dateOfBirth']]);
         }
 
@@ -681,11 +681,11 @@ class Student extends BaseStudent implements IdentityInterface
             throw new \components\exceptions\AppException('Student Model parameter empty case.');
         }
         
-        if($rawSql == 'SELECT `student`.* FROM `student` WHERE (student.email =0)'){
+        if($rawSql == 'SELECT `student`.* FROM `student` WHERE student.email =0'){
             throw new \components\exceptions\AppException('Student email parameter empty case.');
         }
         
-        if($rawSql == "SELECT `student`.* FROM `student` WHERE (student.date_of_birth ='1970-01-01')"){
+        if($rawSql == "SELECT `student`.* FROM `student` WHERE student.date_of_birth ='1970-01-01'"){
             throw new \components\exceptions\AppException('Student dob parameter empty case.');
         }
 
