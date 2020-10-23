@@ -13,7 +13,7 @@ $this->registerJs('HomeController.uploadResult();');
                     <section class="widget__wrapper">
                         <div class="tabbable__custom">
                             <ul class="nav nav-tabs">
-                                <li class="active"><a href="javascript:void(0);">UPLOAD EXAM</a></li>
+                                <li class="active"><a href="javascript:void(0);">UPLOAD EXAM RESULT</a></li>
                             </ul>
                             <div class="tab-content">
                                 <div class="form-group field-listtype-name has-success">
