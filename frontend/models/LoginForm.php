@@ -132,6 +132,7 @@ class LoginForm extends Model
             if(!empty($this->ip_address)){
                 Yii::$app->session->set('ip_address', $this->ip_address);
             }
+            return $loginDetail;
         }
         else {
             return false;
