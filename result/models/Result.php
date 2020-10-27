@@ -21,6 +21,9 @@ class Result extends BaseResult
     const IS_IMPROVEMENT_YES = 1;
     const IS_IMPROVEMENT_NO = 0;
     
+    const RESULT_TYPE_PUBLIC = 1;
+    const RESULT_TYPE_ONDEMAND = 2;
+    
     public $mediaId = null;
 
     /**
@@ -186,5 +189,15 @@ class Result extends BaseResult
         ];
         
         return isset($list[$key]) ? $list[$key] : null;
-    } 
+    }
+    
+    public static function getResultType($key)
+    {
+        $list = [
+            self::RESULT_TYPE_PUBLIC => "Public Exam",
+            self::RESULT_TYPE_ONDEMAND => 'On Demand'
+        ];
+        
+        return isset($list[$key]) ? $list[$key] : $list;
+    }
 }

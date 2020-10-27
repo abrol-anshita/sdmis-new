@@ -1,4 +1,8 @@
 <?php
+
+use yii\helpers\Html;
+use result\models\Result;
+
 $this->title = 'Upload Exam Result';
 
 $this->registerJs('HomeController.uploadResult();');
@@ -16,13 +20,26 @@ $this->registerJs('HomeController.uploadResult();');
                                 <li class="active"><a href="javascript:void(0);">UPLOAD EXAM RESULT</a></li>
                             </ul>
                             <div class="tab-content">
-                                <div class="form-group field-listtype-name has-success">
-                                    <input type="text" id="result_date" class="c9n-ippt datepicker" name="result_date"  data-date-format="dd-mm-yyyy" placeholder="Result Declared Date">
-                                </div>
-                                <div id="publicExamResult" class="tab-pane fade in active">
-                                    <form action="javascript:void(0);" id="uploadPublicExam"  class="dropzone">
-                                        <input type="hidden" name="_csrf" value="<?= \Yii::$app->request->getCsrfToken() ?>" />
-                                    </form>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="col-md-6">
+                                            <?=
+                                            Html::dropDownList('result_type', NULL, Result::getResultType(NULL), ['class' => 'chzn-select', 'id' => 'result_type', 'prompt' => 'Result Type']);
+                                            ?>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group field-listtype-name has-success">
+                                                <input type="text" id="result_date" class="c9n-ippt datepicker" name="result_date"  data-date-format="dd-mm-yyyy" placeholder="Result Declared Date">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div id="publicExamResult" class="tab-pane fade in active">
+                                            <form action="javascript:void(0);" id="uploadPublicExam"  class="dropzone">
+                                                <input type="hidden" name="_csrf" value="<?= \Yii::$app->request->getCsrfToken() ?>" />
+                                            </form>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>

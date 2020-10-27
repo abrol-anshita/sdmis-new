@@ -39,6 +39,7 @@ class UploadFileController extends \result\controllers\AdminController
     public function actionUpload()
     {
         $resultDate = Yii::$app->request->post('date', NULL);
+        $resultType = Yii::$app->request->post('result_type', NULL);
         $file = \yii\web\UploadedFile::getInstanceByName('file');
 
         $uploadDir = ResultMedia::getMediaUploadDirectory();
@@ -63,6 +64,7 @@ class UploadFileController extends \result\controllers\AdminController
         if (!empty($mediaResponse["orig"])) {
             (new \result\models\ResultStats)->saveResult([
                 'file_name' => $file->name,
+                'result_type' => $resultType,
                 'media_id' => $mediaResponse["orig"],
             ]);
         }
