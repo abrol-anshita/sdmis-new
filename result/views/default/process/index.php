@@ -58,24 +58,24 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
-                                    [
-                                        'attribute' => 'success',
-                                        'label' => 'Success',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                    ],
+//                                    [
+//                                        'attribute' => 'success',
+//                                        'label' => 'Success',
+//                                        'filter' => false,
+//                                        'sortLinkOptions' => ['class' => 'sort'],
+//                                    ],
                                     [
                                         'attribute' => 'processed',
                                         'label' => 'Processed',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
-                                    [
-                                        'attribute' => 'failed',
-                                        'label' => 'Failed',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                    ],
+//                                    [
+//                                        'attribute' => 'failed',
+//                                        'label' => 'Failed',
+//                                        'filter' => false,
+//                                        'sortLinkOptions' => ['class' => 'sort'],
+//                                    ],
                                     [
                                         'label' => 'Result Date',
                                         'filter' => false,
