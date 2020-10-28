@@ -74,8 +74,11 @@ $this->params['breadcrumbs'][] = $this->title;
 <!-- //End Login container -->
 
 <?php $this->registerJs("
+    $('#loginform-captcha').val('');
+    $('#captcha-image').yiiCaptcha('refresh');
     $('#refresh-captcha').on('click', function(e){
         e.preventDefault();
+        $('#loginform-captcha').val('');
         $('#captcha-image').yiiCaptcha('refresh');
     })
 "); ?>
