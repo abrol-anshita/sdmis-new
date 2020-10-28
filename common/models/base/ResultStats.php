@@ -9,6 +9,7 @@ use Yii;
  *
  * @property int $id
  * @property string $guid
+ * @property int $result_type
  * @property int $media_id
  * @property string $file_name
  * @property int $total
@@ -37,7 +38,7 @@ class ResultStats extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['media_id', 'total', 'success', 'processed', 'failed', 'modified_on', 'created_on'], 'integer'],
+            [['result_type', 'media_id', 'total', 'success', 'processed', 'failed', 'modified_on', 'created_on'], 'integer'],
             [['guid'], 'string', 'max' => 36],
             [['file_name'], 'string', 'max' => 255],
             [['guid'], 'unique'],
@@ -53,6 +54,7 @@ class ResultStats extends \yii\db\ActiveRecord
         return [
             'id' => Yii::t('app', 'ID'),
             'guid' => Yii::t('app', 'Guid'),
+            'result_type' => Yii::t('app', 'Result Type'),
             'media_id' => Yii::t('app', 'Media ID'),
             'file_name' => Yii::t('app', 'File Name'),
             'total' => Yii::t('app', 'Total'),
