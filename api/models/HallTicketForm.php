@@ -267,7 +267,7 @@ class HallTicketForm extends Model
             $list['course'] = Course::getNameByCode($student['course_code']);
         }
         if(!empty($studentPhoto)){
-            $list['Photo'] = $studentPhoto;
+            $list['photo'] = $studentPhoto;
         }
         
         $examCentreModel = NULL;
