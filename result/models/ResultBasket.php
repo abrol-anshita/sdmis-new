@@ -318,7 +318,7 @@ class ResultBasket extends BaseResultBasket
                     'father_name' => $resultBasket['fname'],
                     'mother_name' => $resultBasket['mname'],
                     'guardian_name' => $resultBasket['gname'],
-                    'date_of_birth' => $resultBasket['bdate'],
+                    'date_of_birth' => date("Y-m-d", strtotime($resultBasket['bdate'])),
                     'final_result' => empty($finalResult) ? Result::RESULT_FAILED : $finalResult,
                     'exam_year' => (int) $examYear,
                     'exam_month' => $resultExamMonth,
@@ -523,7 +523,7 @@ class ResultBasket extends BaseResultBasket
 
             $list["JAN-{$year}A"] = 101;
             $list["JAN-{$year}B"] = 201;
-            $list["FEB-{$year}A"] = 201;
+            $list["FEB-{$year}A"] = 102;
             $list["FEB-{$year}B"] = 202;
             $list["MAR-{$year}A"] = 103;
             $list["MAR-{$year}B"] = 203;
