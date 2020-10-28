@@ -5,6 +5,7 @@ namespace result\models;
 use Yii;
 use yii\helpers\ArrayHelper;
 use common\models\base\ResultBasket as BaseResultBasket;
+use common\models\Student;
 
 /**
  * Description of ResultBasket
@@ -307,7 +308,7 @@ class ResultBasket extends BaseResultBasket
                 }
 
                 $loadData = [
-                    'type' => 2,
+                    'type' => $resultStats['result_type'],
                     'academic_year_code' => $academicYearCode,
                     'regional_code' => $regionalCode,
                     'exam_center_code' => $examCenterCode,
@@ -471,7 +472,8 @@ class ResultBasket extends BaseResultBasket
     {
         $student = \common\models\Student::findByEnrollment($enrollment);
         if ($student !== null) {
-            \common\models\Student::updateAll(['is_result' => $result], 'id=:id', [':id' => $student['id']]);
+            $finalResult = $result == Result::RESULT_PASS ? Student::IS_RESULT_PASS : Student::IS_RESULT_FAIL;
+            \common\models\Student::updateAll(['is_result' => $finalResult], 'id=:id', [':id' => $student['id']]);
         }
     }
 
