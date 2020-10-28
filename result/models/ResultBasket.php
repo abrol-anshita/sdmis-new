@@ -5,6 +5,7 @@ namespace result\models;
 use Yii;
 use yii\helpers\ArrayHelper;
 use common\models\base\ResultBasket as BaseResultBasket;
+use common\models\Student;
 
 /**
  * Description of ResultBasket
@@ -307,7 +308,7 @@ class ResultBasket extends BaseResultBasket
                 }
 
                 $loadData = [
-                    'type' => 2,
+                    'type' => $resultStats['result_type'],
                     'academic_year_code' => $academicYearCode,
                     'regional_code' => $regionalCode,
                     'exam_center_code' => $examCenterCode,
@@ -317,7 +318,7 @@ class ResultBasket extends BaseResultBasket
                     'father_name' => $resultBasket['fname'],
                     'mother_name' => $resultBasket['mname'],
                     'guardian_name' => $resultBasket['gname'],
-                    'date_of_birth' => $resultBasket['bdate'],
+                    'date_of_birth' => date("Y-m-d", strtotime($resultBasket['bdate'])),
                     'final_result' => empty($finalResult) ? Result::RESULT_FAILED : $finalResult,
                     'exam_year' => (int) $examYear,
                     'exam_month' => $resultExamMonth,
@@ -471,7 +472,8 @@ class ResultBasket extends BaseResultBasket
     {
         $student = \common\models\Student::findByEnrollment($enrollment);
         if ($student !== null) {
-            \common\models\Student::updateAll(['is_result' => $result], 'id=:id', [':id' => $student['id']]);
+            $finalResult = $result == Result::RESULT_PASS ? Student::IS_RESULT_PASS : Student::IS_RESULT_FAIL;
+            \common\models\Student::updateAll(['is_result' => $finalResult], 'id=:id', [':id' => $student['id']]);
         }
     }
 
@@ -521,7 +523,7 @@ class ResultBasket extends BaseResultBasket
 
             $list["JAN-{$year}A"] = 101;
             $list["JAN-{$year}B"] = 201;
-            $list["FEB-{$year}A"] = 201;
+            $list["FEB-{$year}A"] = 102;
             $list["FEB-{$year}B"] = 202;
             $list["MAR-{$year}A"] = 103;
             $list["MAR-{$year}B"] = 203;
