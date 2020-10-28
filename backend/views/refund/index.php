@@ -25,7 +25,7 @@ $this->registerJs("TransactionController.summary()");
                                         <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                                     </div>
                                 </div>
-                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'initiate' => true]) ?>
+                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'initiate' => true, 'export' => '/refund/export-transaction']) ?>
                             </div>
                             <?php
                             $gridView = GridView::begin([

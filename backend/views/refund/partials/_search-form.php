@@ -2,6 +2,7 @@
 use common\models\Transaction;
 use common\models\TransactionRefund;
 use common\models\Regional;
+use yii\helpers\Url;
 
 $searchParams = Yii::$app->request->queryParams;
 $form = yii\bootstrap\ActiveForm::begin([
@@ -127,6 +128,9 @@ if(!empty($initiate)){
         </li>
         <li class="action-button">
             <?= \yii\helpers\Html::a('Reset', [''], ['class' => 'button blue small', 'type' => 'submit']) ?>
+        </li>
+        <li>
+            <input type="submit" class="button blue small" value="Export" formaction="<?= Url::to([$export]); ?>">           
         </li>
     </ul>
 </div>
