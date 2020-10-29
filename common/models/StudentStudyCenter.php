@@ -12,6 +12,10 @@ use common\models\base\StudentStudyCenter As BaseStudentStudyCenter;
  */
 class StudentStudyCenter extends BaseStudentStudyCenter  
 {
+    const PREFERENCE_1 = 1;
+    const PREFERENCE_2 = 2;
+    const PREFERENCE_3 = 3;
+    
     public function saveStudyCenter($data)
     {
         try {

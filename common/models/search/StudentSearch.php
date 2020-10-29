@@ -7,6 +7,7 @@ use yii\base\Model;
 use common\models\Student;
 use yii\data\ActiveDataProvider;
 use common\models\DeletedPaidStudent;
+use common\models\StudentStudyCenter;
 
 /**
  * Description of StudentSearch
@@ -390,7 +391,11 @@ class StudentSearch extends \common\models\Student
         }
         
         if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasNodalCenterRole()) {
-            $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
+            if(!empty($this->unpaid) && Yii::$app->user->hasStudyCenterRole()){
+                $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_UNPAID]);
+            }else{
+                $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
+            }
             
             // check study-center nodal
             if($this->isNodal) {
@@ -409,8 +414,15 @@ class StudentSearch extends \common\models\Student
                 $query->andFilterWhere(['student.stream_code' => \common\models\Stream::STREAM_1CODE]);
             }
             else {
-                $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE, \common\models\Stream::STREAM_5CODE]]);
-                $query->andFilterWhere(['student.study_center_id' => $this->study_center_id]);
+                if(!empty($this->unpaid) && Yii::$app->user->hasStudyCenterRole()){
+                    $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE, \common\models\Stream::STREAM_5CODE]]);
+                    $query->innerJoin('student_study_center', 'student_study_center.student_id = student.id');
+                    $query->andWhere('student_study_center.study_center_id =:studyCenterId', [':studyCenterId' => $this->study_center_id]);
+                    $query->andWhere('student_study_center.perference =:perference', [':perference' => StudentStudyCenter::PREFERENCE_1]);
+                }else{
+                    $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE, \common\models\Stream::STREAM_5CODE]]);
+                    $query->andFilterWhere(['student.study_center_id' => $this->study_center_id]);
+                }
             }
             if ($this->approved) {
                 $query->andFilterWhere(['student.application_status' => Student::APPLICATION_STATUS_APPROVED]);
