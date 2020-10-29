@@ -1787,4 +1787,16 @@ class StudentController extends \backend\controllers\AdminController
         }
      
     }
+    
+    public function actionBulkPayment()
+    {
+        $postParams = Yii::$app->request->post();
+        
+        if(empty($postParams['students'])){
+            throw new \components\exceptions\AppException('You have not selected any students for bulk payment');
+        }
+        $students = explode(',', $postParams['students']);
+//        pr($students);
+        return $this->render('bulk-payment', ['students' => $students]);
+    }
 }

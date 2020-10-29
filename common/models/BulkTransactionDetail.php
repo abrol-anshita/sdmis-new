@@ -1,0 +1,105 @@
+<?php
+
+namespace common\models;
+
+use Yii;
+use common\models\base\BulkTransactionDetail as BaseBulkTransactionDetail;
+/**
+ * Description of BulkTransactionDetail
+ *
+ * @author Nitish
+ */
+class BulkTransactionDetail extends BaseBulkTransactionDetail
+{
+    /**
+     * @inheritdoc
+     */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
+                ],
+            ]
+        ];
+    }
+    
+    private static function findByParams($params = [])
+    {
+        $modelAQ = self::find();
+        $tableName = self::tableName();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        else {
+            $modelAQ->select($tableName . '.*');
+        }
+
+        if (isset($params['id'])) {
+            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+        }
+        
+        if (isset($params['studyCentreId'])) {
+            $modelAQ->andWhere($tableName . '.study_centre_id =:studyCentreId', [':studyCentreId' => $params['studyCentreId']]);
+        }
+        
+        if (isset($params['studentId'])) {
+            $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
+        }
+        
+        if (isset($params['studentFeeId'])) {
+            $modelAQ->andWhere($tableName . '.student_fee_id =:studentFeeId', [':studentFeeId' => $params['studentFeeId']]);
+        }
+        
+        if (isset($params['bulkTransactionId'])) {
+            $modelAQ->andWhere($tableName . '.bulk_transaction_id =:bulkTransactionId', [':bulkTransactionId' => $params['bulkTransactionId']]);
+        }
+        
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+
+    public static function findById($id, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+    }
+    
+    public static function findByStudyCentreId($studyCentreId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studyCentreId' => $studyCentreId], $params));
+    }
+    
+    public static function findByStudentId($studentId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
+    }
+    
+    public static function findByStudentFeeId($studentFeeId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentFeeId' => $studentFeeId], $params));
+    }
+    
+    public static function findByBulkTransactionId($bulkTransactionId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['bulkTransactionId' => $bulkTransactionId], $params));
+    }
+    
+    public function createTransaction($data)
+    {
+        try {
+            $model = new BulkTransactionDetail;
+            $model->isNewRecord = TRUE;
+            $model->setAttributes($data);
+            if (!$model->save()) {
+                return FALSE;
+            }
+        }
+        catch (\Exception $ex) {
+            return FALSE;
+        }
+        return $model->id;
+    }
+}

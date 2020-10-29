@@ -68,8 +68,13 @@ if (Yii::$app->user->hasStudyCenterRole()) {
             . "<select class='chzn-select selectAction'>"
             . "<option value=''>Select Action</option>"
             . "<option value='sendMessage'>Send Message</option>"
-            . "<option value='sendEmail'>Send Email</option>"
-            . "</select>"
+            . "<option value='sendEmail'>Send Email</option>";
+    
+            if(!empty($searchModel->unpaid)){
+                $actionDropdown .= "<option value='bulkPayment'>Bulk Payment</option>";
+            }
+            
+            $actionDropdown .= "</select>"
             . "</div>"
             . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
 }
