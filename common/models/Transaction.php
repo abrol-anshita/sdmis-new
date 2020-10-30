@@ -295,6 +295,16 @@ class Transaction extends BaseTransaction
         return $model->id;
     }
     
+    public function saveRecord($data)
+    {
+        $model = new Transaction;
+        $model->attributes = $data;        
+        if(!$model->save()){
+            throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($model->getErrors()));
+        }
+        return $model;
+    }
+    
     public static function getStudentTransactions($studentId)
     {
         $data = self::find()->where(['student_id' => $studentId, 'status' => self::TYPE_STATUS_PAID])->asArray()->one();
