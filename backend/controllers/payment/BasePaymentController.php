@@ -8,7 +8,7 @@ use common\models\StudentFee;
 use common\models\User;
 use components\exceptions\AppException;
 use common\models\caching\ModelCache;
-use common\models\MstAccountHead;
+use common\models\AccountHead;
 use common\models\UserConnection;
 use common\models\BulkTransactionDetail;
 use common\models\Transaction;
@@ -231,7 +231,7 @@ class BasePaymentController extends \backend\controllers\AdminController
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
             
-            if (empty($studentModel->regional_code) || empty($studentModel->trade_code)) {
+            if (empty($studentModel->regional_code)) {
                 throw new AppException('Oops!! Regional Center can\'t be blank, kindly fill the form correctly for '. $studentModel->name);
             }
 
@@ -326,7 +326,7 @@ class BasePaymentController extends \backend\controllers\AdminController
 
     protected function getStudentFeeAmount()
     {
-        $studentFeeModels = StudentFee::findByAccountHeadCode(MstAccountHead::TYPE_REGISTRATION, [
+        $studentFeeModels = StudentFee::findByAccountHeadCode(AccountHead::TYPE_REGISTRATION, [
             'studentId' => $this->students,
             'payStatus' => StudentFee::STATUS_UNPAID,
             'resultCount' => ModelCache::RETURN_ALL
@@ -352,7 +352,7 @@ class BasePaymentController extends \backend\controllers\AdminController
     protected function addUpdateBulkTransationDetail($bulkTransactionId)
     {
         try{
-            $studentFeeModels = StudentFee::findByAccountHeadCode(MstAccountHead::TYPE_REGISTRATION, [
+            $studentFeeModels = StudentFee::findByAccountHeadCode(AccountHead::TYPE_REGISTRATION, [
                 'studentId' => $this->students,
                 'payStatus' => StudentFee::STATUS_UNPAID,
                 'resultCount' => ModelCache::RETURN_ALL
