@@ -100,6 +100,9 @@ class QueueWorkerController extends \yii\console\Controller
                             case BeanstalkJob::TRANSACTION_REFUND_SCHEDULER:
                                 self::processTransactionRefund($body, $messageId);
                                 break;
+                            case BeanstalkJob::BULK_PAYMENT_SCHEDULER:
+                                self::processBulkPaymentScheduler($body, $messageId);
+                                break;
                             default:
                                 throw new \components\exceptions\LogException("Invalid SQS Queue Message Tube Name : " . $tube);
                         }
@@ -338,6 +341,39 @@ class QueueWorkerController extends \yii\console\Controller
             return self::JOB_ERROR;
         }
 
+        return self::JOB_SUCCESS;
+    }
+    
+    private static function processBulkPaymentScheduler($data, $jobId)
+    {
+        if (empty($data) || empty($jobId)) {
+            return self::JOB_ERROR;
+        }
+
+        if (!isset($data['transactionData']) || empty($data['transactionData'])) {
+            return self::JOB_ERROR;
+        }
+        
+        if (!isset($data['paymentApi']) || empty($data['paymentApi'])) {
+            return self::JOB_ERROR;
+        }
+
+        $sqsJobId = isset($data['SqsJobId']) ? $data['SqsJobId'] : NULL;
+        try {
+            $transactionModel = new \common\models\BulkTransaction;
+            if (!$transactionModel->processScheduler($data['transactionData'], $data['paymentApi'])) {
+                SqsJob::setJobAsError($jobId, $sqsJobId);
+                SqsJob::appendJobLog($jobId, $sqsJobId, $transactionModel->schedulerJobError);
+                return self::JOB_ERROR;
+            }
+            SqsJob::setJobAsCompleted($jobId, $sqsJobId);
+        }
+        catch (\Exception $ex) {
+            SqsJob::appendJobLog($jobId, $sqsJobId, $ex->getMessage());
+            SqsJob::setJobAsError($jobId, $sqsJobId);
+            return self::JOB_ERROR;
+        }
+        
         return self::JOB_SUCCESS;
     }
    

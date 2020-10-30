@@ -28,6 +28,7 @@ class BeanstalkJob extends BaseBeanstalkJob
     const MEDIA_PROCESS_SCHEDULER = 'media-process-scheduler';
     const ODE_AWARD_SCHEDULER = 'ode-award-scheduler';
     const TRANSACTION_REFUND_SCHEDULER = 'transaction-refund-scheduler';
+    const BULK_PAYMENT_SCHEDULER = 'bulk-payment-scheduler';
     
     /**
      * @inheritdoc
@@ -213,5 +214,10 @@ class BeanstalkJob extends BaseBeanstalkJob
     public static function createTransactionRefundJob($data)
     {
         return self::_createJob(self::TRANSACTION_REFUND_SCHEDULER, $data);
+    }
+    
+    public static function createBulkPaymentSchedulerJob($data)
+    {
+        return self::_createJob(self::BULK_PAYMENT_SCHEDULER, $data);
     }
 }

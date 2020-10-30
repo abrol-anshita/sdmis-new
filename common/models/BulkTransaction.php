@@ -381,10 +381,10 @@ class BulkTransaction extends BaseBulkTransaction
             }
             
             foreach ($transactionModel as $transaction) {
-                $sqsJobId = SqsJob::createBulkPaymentSchedulerJob(['transactionData' => $transaction['id'], 'paymentApi' => $paymentGateway]);
+                $beanstalkJobId = BeanstalkJob::createBulkPaymentSchedulerJob(['transactionData' => $transaction['id'], 'paymentApi' => $paymentGateway]);
                 self::updateAll([
                     'is_processed' => self::IS_READY_TO_PROCESS,
-                    'sqs_job_id' => $sqsJobId
+                    'beanstalk_job_id' => $beanstalkJobId
                 ], 'id=:id', [':id' => $transaction['id']]);
             }
         }
