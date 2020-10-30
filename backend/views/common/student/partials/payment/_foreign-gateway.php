@@ -1,0 +1,29 @@
+<?php
+
+use yii\helpers\Html;
+use common\models\StudentFee;
+?>
+
+<div>
+    <label> Choose Payment Method </label>
+    <div class="is__review-section--title"><span class="text">Payment Gateways</span></div>
+    <ul class="is__review-section__payment-mode">
+        <li class="is__form is__form__check-inc">
+            <div class="radio pull-left">
+                <label>
+                    <input name="paymentMethod" id="exampleRadios1" value="<?= StudentFee::PAYMENT_MODE_SYNDICATE ?>" type="radio" checked>
+                    <span for="exampleRadios1">SYNDICATE</span>
+                </label>
+            </div>
+        </li>
+        <li class="is__form is__form__check-inc">
+            <div class="radio pull-left">
+                <label>
+                    <input name="paymentMethod" id="exampleRadios2" value="<?= StudentFee::PAYMENT_MODE_IHDFC ?>" type="radio">
+                    <span for="exampleRadios2">HDFC</span>
+                </label>
+            </div>
+        </li>
+    </ul>
+</div>
+

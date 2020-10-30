@@ -84,7 +84,7 @@ class StudentFee extends BaseStudentFee
 
         if (isset($params['studentId'])) {
             if(is_array($params['studentId'])){
-                $modelAQ->andWhere(['IN', $tableName . '.id', $params['studentId']]);
+                $modelAQ->andWhere(['IN', $tableName . '.student_id', $params['studentId']]);
             }else{
                 $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
             }
