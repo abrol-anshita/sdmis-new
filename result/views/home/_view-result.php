@@ -5,6 +5,32 @@ use yii\bootstrap\ActiveForm;
 
 $photo = \result\models\SearchModel::getPhoto($result['enrollment_no']);
 $resultPenaltyTags = \common\models\ListType::findByListType(\common\models\ListType::RESULT_PENALTY_TAG);
+
+$params = [];
+$totalMarks = 0;
+if (!empty($result['exam_year'])) {
+    $params ['ExamYear'] = $result['exam_year'];
+}
+if (!empty($result['enrollment_no'])) {
+    $params ['EnrollmentNo'] = $result['enrollment_no'];
+}
+if (!empty($result['student_name'])) {
+    $params ['Name'] = $result['student_name'];
+}
+if (!empty($result['mother_name'])) {
+    $params ['MotherName'] = $result['mother_name'];
+}
+if (!empty($result['father_name'])) {
+    $params ['FatherName'] = $result['father_name'];
+}
+foreach ($resultSubjects as $key => $subject){
+    $totalMarks += $subject['total_marks'];
+    $params['sub'.++$key] = $subject['subject_code']."-".$subject['total_marks']."-".\result\models\ResultSubject::getResultOutcome($subject['is_result']);
+}
+$params['totalMarks'] = 'Total-'.$totalMarks;
+$params['result'] = result\models\Result::getFinalResult($result['final_result']);
+$params = serialize($params);
+
 ?>
 <style>
     img.icone {
@@ -33,7 +59,7 @@ $resultPenaltyTags = \common\models\ListType::findByListType(\common\models\List
                     <td style="padding-top:15px; padding-bottom:22px;" width="100%" valign="top" align="left">
                         <table style="width:100%;" cellspacing="0" cellpadding="0">
                             <tbody><tr>
-                                    <td style="width:100%; text-align:center; color:#ffffff; font-size:11pt; padding: 10px 0px; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle">Examination Result</td>
+                                    <td style="width:100%; text-align:center; color:#ffffff; font-size:11pt; padding: 10px 0px; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle">Academic Examination Result</td>
 
                                 </tr>
                             </tbody>
@@ -45,7 +71,7 @@ $resultPenaltyTags = \common\models\ListType::findByListType(\common\models\List
                         <table style="width:100%;" cellspacing="0" cellpadding="0">
                             <tbody>
                                 <tr>
-                                    <td style="width:55%; float: left; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left"><table width="100%" cellspacing="0" cellpadding="0" border="0">
+                                    <td style="width:70%; float: left; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left"><table width="100%" cellspacing="0" cellpadding="0" border="0">
                                             <tbody>
                                                 <tr>
                                                     <td style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;" valign="top">Enrolment No</td>
@@ -147,14 +173,15 @@ $resultPenaltyTags = \common\models\ListType::findByListType(\common\models\List
                                             </tbody>
                                         </table>
                                     </td> 
-                                    <td style="width:18%; float: right; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; color:#000;" valign="top" align="center">
+                                    <td style="width:30%; padding-left:0mm; vertical-align:top; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="right">
                                         <table width="100%" cellspacing="0" cellpadding="0" border="0">
-                                            <tbody>
-                                                <tr>
-                                                    <td style="text-align:center;" width="100%" align="center">
-                                                        <img src="<?= $photo; ?>" class="icone"></td>
-                                                </tr> 
-                                            </tbody>
+                                            <tr>
+                                                <td style="vertical-align:top; text-align:right; ">
+                                                <img src="<?= $photo; ?>" class="icone">
+                                                <img style="margin-bottom: 4px;" src="<?= yii\helpers\Url::toRoute(['home/qrcode', 'params' => $params]); ?>" />
+                                                <span style="font-size: 12px; display:block; font-weight: bold; margin-bottom: 4px;">Do not fold or temper</span>
+                                                </td>
+                                            </tr>
                                         </table>
                                     </td>
                                 </tr>
@@ -223,7 +250,7 @@ $resultPenaltyTags = \common\models\ListType::findByListType(\common\models\List
                 <?php endif; ?>
                 <tr>
                     <td colspan="2" style="text-align: center; font-size: 10pt; ">
-                        <a onclick="location.reload();" style="cursor: pointer;"><strong> Check Another Result </strong></a>
+                        <a href="<?= Yii::$app->request->referrer; ?>" style="cursor: pointer;"><strong> Check Another Result </strong></a>
                     </td>
                 </tr>
                 <tr>
@@ -242,7 +269,7 @@ $resultPenaltyTags = \common\models\ListType::findByListType(\common\models\List
                 <tr>
                     <td style="font-size: 10pt; font-weight: bold;" valign="top">Disclaimer</td>
                     <td style="text-align: center; font-size: 9pt; color: #000000;">
-                        The Result published on the NET is provisional and subject to confirmation by National Institute of Open Schooling (NIOS).NIOS is not responsible for any inadvertent error that may have cept in the Result being published onNET. The details published on NET are for immediate information to the Learners.
+                        The Result published on the website is provisional and subject to confirmation by National Institute of Open Schooling. NIOS is not responsible for any inadvertent error that might have crept in the Result published on the website. The details published on the website are for immediate information only.
                     </td>
                 </tr>
 

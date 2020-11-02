@@ -4,6 +4,7 @@ namespace result\controllers;
 
 use Yii;
 use yii\bootstrap\ActiveForm;
+use components\exceptions\AppException;
 
 /**
  * Description of HomeController
@@ -25,9 +26,10 @@ class HomeController extends \yii\web\Controller
                 'class' => 'yii\web\ErrorAction',
             ],
             'captcha' => [
-                'class' => 'yii\captcha\CaptchaAction',
+                'class' => 'common\components\captcha\CaptchaAction',
                 'width' => 150,
                 'height' => 70,
+                'fontFile' => Yii::getAlias('@webroot') . '/static/dist/deploy/times-new-roman.ttf',
                 'fixedVerifyCode' => YII_ENV_TEST ? 'testme' : null,
             ],
         ];
@@ -45,18 +47,19 @@ class HomeController extends \yii\web\Controller
 
     public function actionIndex()
     {
+        return $this->render('index');
+    }
+    
+    public function actionSearchResult()
+    {
         $model = new \result\models\SearchModel;
-        return $this->render('index', [
+        return $this->render('_search-result', [
                     'model' => $model
         ]);
     }
 
     public function actionSearch()
     {
-        if (!Yii::$app->request->isAjax) {
-            throw new \yii\web\HttpException(400, 'Invalid Request.');
-        }
-
         $postParams = Yii::$app->request->post();
         if (!empty($postParams['SearchModel']['robottoken'])) {
             throw new \yii\web\HttpException(400, 'Invalid Request.');
@@ -66,15 +69,11 @@ class HomeController extends \yii\web\Controller
         if (!isset($postParams['SearchModel']['roll_number']) || empty($postParams['SearchModel']['roll_number'])) {
             throw new \yii\web\HttpException(500, 'Roll number can not be blank.');
         }
-        Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        
         $resultModel = \result\models\Result::findByEnrollment($postParams['SearchModel']['roll_number']);
         if (empty($resultModel)) {
-            return [
-                'status' => 0,
-                'data' => 'Sorry, No result found with Roll Number: ' . $postParams['SearchModel']['roll_number'],
-            ];
+            throw new AppException('Sorry, No result found with Roll Number: ' . $postParams['SearchModel']['roll_number']);
         }
-        
         $resultSubjects = \result\models\ResultSubject::findByResultId($resultModel['id'], [
                     'selectCols' => [
                         'result_subject.*',
@@ -83,14 +82,11 @@ class HomeController extends \yii\web\Controller
                     'joinSubject' => 'innerJoin',
                     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ]);
-
-        return [
-            'status' => 1,
-            'data' => $this->renderAjax('__search-result', [
-                'result' => $resultModel,
-                'resultSubjects' => $resultSubjects
-            ]),
-        ];
+        
+        return $this->render('_view-result', [
+            'result' => $resultModel,
+            'resultSubjects' => $resultSubjects
+        ]);
     }
 
 //    public function actionPrint($rollnumber)
@@ -126,4 +122,23 @@ class HomeController extends \yii\web\Controller
 //        $html2pdf->output($rollNumber . '.pdf', 'I');
 //        exit;
 //    }
+    
+    public function actionQrcode($params)
+    {     
+        if (empty($params)) {
+            return;
+        }
+        $text = "";
+        $getParams = unserialize($params);
+        $text = implode('/', $getParams);
+        $qrcode = Yii::$app->get('qrcode');
+        Yii::$app->response->format = \yii\web\Response::FORMAT_RAW;
+        Yii::$app->response->headers->add('Content-Type', $qrcode->getContentType());
+
+        return $qrcode
+                        ->setText($text)
+                        ->setSize(130)
+                        ->setMargin(5)
+                        ->writeString();
+    }
 }
