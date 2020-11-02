@@ -25,9 +25,10 @@ class HomeController extends \yii\web\Controller
                 'class' => 'yii\web\ErrorAction',
             ],
             'captcha' => [
-                'class' => 'yii\captcha\CaptchaAction',
+                'class' => 'common\components\captcha\CaptchaAction',
                 'width' => 150,
                 'height' => 70,
+                'fontFile' => Yii::getAlias('@webroot') . '/static/dist/deploy/times-new-roman.ttf',
                 'fixedVerifyCode' => YII_ENV_TEST ? 'testme' : null,
             ],
         ];
@@ -53,10 +54,6 @@ class HomeController extends \yii\web\Controller
 
     public function actionSearch()
     {
-        if (!Yii::$app->request->isAjax) {
-            throw new \yii\web\HttpException(400, 'Invalid Request.');
-        }
-
         $postParams = Yii::$app->request->post();
         if (!empty($postParams['SearchModel']['robottoken'])) {
             throw new \yii\web\HttpException(400, 'Invalid Request.');
@@ -66,7 +63,7 @@ class HomeController extends \yii\web\Controller
         if (!isset($postParams['SearchModel']['roll_number']) || empty($postParams['SearchModel']['roll_number'])) {
             throw new \yii\web\HttpException(500, 'Roll number can not be blank.');
         }
-        Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        
         $resultModel = \result\models\Result::findByEnrollment($postParams['SearchModel']['roll_number']);
         if (empty($resultModel)) {
             return [
@@ -84,13 +81,10 @@ class HomeController extends \yii\web\Controller
                     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ]);
 
-        return [
-            'status' => 1,
-            'data' => $this->renderAjax('__search-result', [
-                'result' => $resultModel,
-                'resultSubjects' => $resultSubjects
-            ]),
-        ];
+        return $this->render('__search-result', [
+            'result' => $resultModel,
+            'resultSubjects' => $resultSubjects
+        ]);
     }
 
 //    public function actionPrint($rollnumber)

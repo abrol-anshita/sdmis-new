@@ -223,7 +223,7 @@ $resultPenaltyTags = \common\models\ListType::findByListType(\common\models\List
                 <?php endif; ?>
                 <tr>
                     <td colspan="2" style="text-align: center; font-size: 10pt; ">
-                        <a onclick="location.reload();" style="cursor: pointer;"><strong> Check Another Result </strong></a>
+                        <a href="<?= Yii::$app->request->referrer; ?>" style="cursor: pointer;"><strong> Check Another Result </strong></a>
                     </td>
                 </tr>
                 <tr>

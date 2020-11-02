@@ -3,7 +3,6 @@
 use yii\bootstrap\ActiveForm;
 
 $this->title = 'Result';
-$this->registerJs('ResultController.createUpdate();')
 ?>
 <div class="exam-wrapper">
     <div class="container">
@@ -14,38 +13,45 @@ $this->registerJs('ResultController.createUpdate();')
                         <span class="logo">
                             <img src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/images/logo.png" alt="NIOS logo" class="img-responsive" />
                         </span>
-                        PUBLIC / ON-DEMAND EXAMINATION RESULT
+                        ACADEMIC EXAMINATION RESULT
                     </div>
                     <div class="exam-wrapper__view">
                         <div class="messages"></div>
                         <?php
                         $form = ActiveForm::begin([
+                                    'action' => '/home/search',
                                     'id' => 'resultSearchForm',
-                                    'enableAjaxValidation' => true,
-                                    'validationUrl' => yii\helpers\Url::toRoute(['home/validate']),
+                                    'options' => ['autocomplete' => 'off']
                         ]);
                         ?>
                         <?=
                                 $form->field($model, 'roll_number')
-                                ->textInput(['maxlength' => TRUE, 'autofocus' => FALSE, 'autocomplete' => 'off'])
+                                ->textInput(['maxlength' => TRUE, 'autofocus' => TRUE, 'autocomplete' => 'off'])
                                 ->label('Enrollment Number')
                         ?>
-                        <p style="margin-bottom:10px;">Enter your 12 digit enrollment number to view the result</p>
-                        <?php /**
+                        <?=
                         $form->field($model, 'captcha', [
                             'labelOptions' => ['class' => 'is__form__label fullwidth']
                         ])->widget(yii\captcha\Captcha::className(), [
                             'captchaAction' => yii\helpers\Url::toRoute(['home/captcha']),
                             'template' => '{image}{input}<button type="button" id="refresh-captcha" class="refresh-captcha"><i class="fa fa-refresh"></i></button>',
                             'options' => [
-                                'class' => 'form-control is__form__field'
+                                'class' => 'form-control is__form__field',
+                                'autofocus' => true
                             ],
                             'imageOptions' => [
                                 'id' => 'captcha-image'
                             ]
-                        ])->label(FALSE) **/
+                        ])->label(FALSE)
                         ?>
-                        <?=  \yii\bootstrap\Html::hiddenInput('robottoken', null); ?>
+                        <p style="margin-bottom:10px;">Enter your enrollment number and captcha to view the result</p>
+                        <div class="hide">
+                            <?=
+                                    $form->field($model, 'type')
+                                    ->hiddenInput(['value' => \result\models\SearchModel::TYPE_ONDEMAND])->label('');
+                            ?>
+                        </div>
+
                         <div class="button-set">
                             <button id="submitButton" type="submit" class="button small blue">Submit</button>
                             <button onclick="location.reload();" type="reset" class="button small grey">Reset</button>
@@ -58,3 +64,11 @@ $this->registerJs('ResultController.createUpdate();')
         <div class="row hide result__view"></div>
     </div>
 </div>
+<?php $this->registerJs("
+    $('#searchmodel-captcha').val('');
+    $('#captcha-image').yiiCaptcha('refresh');
+    $('#refresh-captcha').on('click', function(e){
+        e.preventDefault();
+        $('#captcha-image').yiiCaptcha('refresh');
+    })
+"); ?>
