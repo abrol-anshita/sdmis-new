@@ -18,7 +18,7 @@ class SearchModel extends \yii\base\Model
     {
         return [
             [['roll_number',], 'required'],
-            [['roll_number'], 'string', 'max' => 12, 'min' => 12],
+            [['roll_number'], 'string', 'max' => 12],
             [['captcha'], 'captcha', 
                 'captchaAction' => \yii\helpers\Url::toRoute('home/captcha'),
                 'message' => 'The captcha code is incorrect.'],
