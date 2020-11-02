@@ -59,7 +59,7 @@ $params = serialize($params);
                     <td style="padding-top:15px; padding-bottom:22px;" width="100%" valign="top" align="left">
                         <table style="width:100%;" cellspacing="0" cellpadding="0">
                             <tbody><tr>
-                                    <td style="width:100%; text-align:center; color:#ffffff; font-size:11pt; padding: 10px 0px; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle">Examination Result</td>
+                                    <td style="width:100%; text-align:center; color:#ffffff; font-size:11pt; padding: 10px 0px; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle">Academic Examination Result</td>
 
                                 </tr>
                             </tbody>
