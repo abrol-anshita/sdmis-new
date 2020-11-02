@@ -1,0 +1,375 @@
+<?php
+
+namespace backend\controllers\payment;
+
+use Yii;
+use common\models\BulkTransaction;
+use common\models\StudentFee;
+use common\models\User;
+use components\exceptions\AppException;
+use common\models\caching\ModelCache;
+use common\models\MstAccountHead;
+use common\models\UserConnection;
+use common\models\BulkTransactionDetail;
+use common\models\Transaction;
+
+/**
+ * Description of BasePaymentController
+ *
+ * @author Nitish
+ */
+class BasePaymentController extends \backend\controllers\AdminController
+{
+
+    protected $userId = null;
+    protected $_userModel = null;
+    protected $appModule = null;
+    protected $integration = null; //payu,csc,icici
+    protected $paymentMethod = null;
+    protected $postParams = null;
+    protected $students = null;
+    protected $studyCentreId = null;
+    private $obj;
+    private $sessionKey = '_payment';
+
+    const GATEWAY_PAYU = 'payu';
+    const GATEWAY_CSC = 'csc';
+    const GATEWAY_ICICI = 'icici';
+    const ICICI_SUCCESS_CODE = 'E000';
+
+    public function beforeAction($action)
+    {
+        $this->enableCsrfValidation = FALSE;
+        $parentAction = parent::beforeAction($action);
+        if (!Yii::$app->user->isGuest) {
+            $this->userId = Yii::$app->user->identity->id;
+            $this->_userModel = Yii::$app->user->identity;
+            
+            $userConnectionModel = UserConnection::findByUserId($this->userId);
+            $this->studyCentreId = !empty($userConnectionModel) && !empty($userConnectionModel['study_center_id']) ? $userConnectionModel['study_center_id'] : null;
+            
+        } elseif (!empty($this->postParams) && !empty($this->postParams['guid'])) {
+            $userModel = User::findByGuid($this->postParams['guid'], [
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            $this->userId = $userModel->id;
+            $this->_userModel = $userModel;
+            
+            $userConnectionModel = UserConnection::findByUserId($this->userId);
+            $this->studyCentreId = !empty($userConnectionModel) && !empty($userConnectionModel['study_center_id']) ? $userConnectionModel['study_center_id'] : null;
+        }
+        return $parentAction;
+    }
+
+    public function actionRequest($csc = NULL)
+    {
+        if ($this->appModule === StudentFee::BULK_PAYMENT) {
+            $this->_validateAdmission();
+            $totalFee = $this->getStudentFeeAmount();
+            $this->__initTransaction($totalFee, $this->appModule);
+        }
+    }
+
+    public function actionSuccess($postParams = null)
+    {
+        $responseTransactionId = null;
+        $sessionTransaction = $this->getTransaction();
+        try {
+            if ($this->integration === self::GATEWAY_PAYU) {
+                $responseTransactionId = isset($postParams["txnid"]) ? $postParams["txnid"] : null;
+                if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
+                    throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+                }
+                $this->__responseTransaction($responseTransactionId, $postParams['status'], $postParams);
+            }
+        }
+        catch (\Exception $ex) {
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+        }
+
+        return $this->render('thank-you', [
+                    'transactionId' => $responseTransactionId,
+                    'userModel' => $this->_userModel
+        ]);
+    }
+
+    public function actionFailed($postParams = null)
+    {
+        $responseTransactionId = null;
+        $sessionTransaction = $this->getTransaction();
+        try {
+            if ($this->integration === self::GATEWAY_PAYU) {
+                $responseTransactionId = isset($postParams["txnid"]) ? $postParams["txnid"] : null;
+                if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
+                    throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+                }
+                $this->__responseTransaction($responseTransactionId, $postParams['status'], $postParams);
+            }
+        }
+        catch (\Exception $ex) {
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+        }
+
+        return $this->redirect(['/home/index']);
+    }
+
+
+    protected function __initTransaction($amount, $params = [])
+    {
+        $this->__initPaymentClient($this->paymentMethod);
+
+        $transactionModel = new BulkTransaction;
+        $orderId = $transactionModel->createTransactionId();
+
+        // Create Order In Table while generate transaction
+        if($this->integration === self::GATEWAY_PAYU){
+            $requestedParams = [
+                'txnid' => $orderId,
+                'amount' => $amount,
+                'productinfo' => $this->appModule,
+                'firstname' => $this->_userModel->username,
+                'udf1' => $this->_userModel->role_id,
+                'udf2' => implode(',', $this->students)
+            ];
+        }
+
+        $transactionData = [
+            'transaction_id' => $orderId,
+            'bank_type' => $this->paymentMethod,
+            'type' => $this->integration,
+            'status' => BulkTransaction::TYPE_STATUS_FOR_CREATED,
+            'amount' => $amount,
+            'request' => \yii\helpers\Json::encode($requestedParams)
+        ];
+        
+        $transactionId = $transactionModel->createTransaction($transactionData);
+        if (!$transactionId) {
+            throw new AppException("Sorry, While processing payment has been raise error. Please try again.");
+        }
+        
+        if($this->appModule == StudentFee::BULK_PAYMENT){
+            $this->addUpdateBulkTransationDetail($transactionId);
+        }
+
+        // (new \common\models\TransactionDetail)->createTransactionDetails($detailParams);
+        // clear session information
+        $this->clearTransaction();
+        $this->setTransaction([
+            'transactionId' => $orderId
+        ]);
+
+
+        if ($this->integration === self::GATEWAY_PAYU) {
+
+            $requestedParams['key'] = $this->obj->merchantKey;
+            $hash = $this->obj->hashSalt($requestedParams);
+
+            $requestedParams['hash'] = $hash;
+            $requestedParams['surl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/success';
+            $requestedParams['furl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/failed';
+
+            return $this->renderPartial('payu-redirect', [
+                        'action' => Yii::$app->params['payu']['url'],
+                        'paramList' => $requestedParams
+            ]);
+        }
+    }
+
+    private function __responseTransaction($transactionId, $status, $responseParams = [])
+    {
+        $transactionModel = BulkTransaction::findByTransactionId($transactionId, [
+                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if (empty($transactionModel)) {
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+        }
+
+        $transaction = \Yii::$app->db->beginTransaction();
+
+        try {
+
+            $transStatus = BulkTransaction::TYPE_STATUS_FAILED;
+            if ($status == BulkTransaction::PAYMENT_SUCCESS) {
+                $this->setSuccessMessage('Payment has been recieved successfully.');
+                $transStatus = BulkTransaction::TYPE_STATUS_PAID;
+                $transactionModel->is_consumed = BulkTransaction::IS_CONSUMED_YES;
+            }
+            else {
+                $this->setErrorMessage('Payment declined by gateway due to cancelation or some error. please try again.');
+            }
+
+            
+            $transactionModel->status = $transStatus;
+            if ($this->integration == self::GATEWAY_PAYU) {
+                $transactionModel->response_amount = !empty($responseParams['amount']) ? $responseParams['amount'] : NULL;
+                $transactionModel->gateway_id = !empty($responseParams['mihpayid']) ? $responseParams['mihpayid'] : NULL;
+                $transactionModel->failed_msg = !empty($responseParams['error_Message']) ? $responseParams['error_Message'] : NULL;
+            }
+            
+            if ($transactionModel->save()) {
+                $transaction->commit();
+                if ($transactionModel->status == BulkTransaction::TYPE_STATUS_PAID) {
+                    //After Success Payment Perform some action
+                    BulkTransaction::updateAfterPaymentSuccess($transactionModel);
+                }
+            }
+
+            $this->clearTransaction();
+        }
+        catch (Exception $ex) {
+            $transaction->rollBack();
+            $this->clearTransaction();
+            throw new AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
+        }
+    }
+
+    protected function _validateAdmission()
+    {
+        foreach ($this->students as $key => $studentId) {
+            $studentModel = \common\models\Student::findById($studentId, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if (empty($studentModel->regional_code) || empty($studentModel->trade_code)) {
+                throw new AppException('Oops!! Regional Center can\'t be blank, kindly fill the form correctly for '. $studentModel->name);
+            }
+
+            $hasSubjects = \common\models\StudentSubject::findByStudentId($studentId, [
+                'existOnly' => true
+            ]);
+            if(!$hasSubjects){
+                throw new AppException("Please select subjects for ". $studentModel->name);
+            }
+            
+            $hasStudyCenter = \common\models\StudentStudyCenter::findByStudentId($studentId, [
+                'existOnly' => true
+            ]);
+            if(!$hasStudyCenter){
+                throw new AppException("Please select study centres for ". $studentModel->name);
+            }
+        }
+    }
+
+    private function __initPaymentClient($paymentMethod)
+    {
+        if ($this->integration === self::GATEWAY_PAYU) {
+            $this->_setPayuConfig($paymentMethod);
+        } else if ($this->integration === self::GATEWAY_CSC) {
+            $this->_setCscConfig($paymentMethod);
+        } else if ($this->integration === self::GATEWAY_ICICI) {
+            $this->_setIciciConfig($paymentMethod);
+        }
+    }
+    
+    /**
+     * Set ICICI configuration
+     */
+    private function _setIciciConfig($paymentMethod)
+    {
+        $this->obj = new \components\Icici(['paymentMethod' => $paymentMethod]);
+    }
+
+    /**
+     * Set payu configuration
+     */
+    private function _setPayuConfig($paymentMethod)
+    {
+        $this->obj = new \components\PayuMoney(['paymentMethod' => $paymentMethod]);
+    }
+
+    /**
+     * Set csc-wallet configuration
+     */
+//    private function _setCscConfig($paymentMethod)
+//    {
+//        $this->obj = new \components\cscwallet\CscWallet(['paymentMethod' => $paymentMethod]);
+//    }
+
+    protected function findStudentModel($guid)
+    {
+        $studentModel = Student::findByGuid($guid, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if (empty($studentModel)) {
+            throw new \components\exceptions\AppException("Sorry, you are trying to access this student doesn't exist.");
+        }
+
+        return $studentModel;
+    }
+
+    private function clearTransaction()
+    {
+        if (\Yii::$app->session->has($this->sessionKey)) {
+            \Yii::$app->session->remove($this->sessionKey);
+        }
+        return true;
+    }
+
+    public function setTransaction($data)
+    {
+        if (\Yii::$app->session->has($this->sessionKey)) {
+            \Yii::$app->session->remove($this->sessionKey);
+        }
+        \Yii::$app->session->set($this->sessionKey, $data);
+        return true;
+    }
+
+    public function getTransaction()
+    {
+        if (\Yii::$app->session->has($this->sessionKey)) {
+            return \Yii::$app->session->get($this->sessionKey);
+        }
+        return [];
+    }
+
+    protected function getStudentFeeAmount()
+    {
+        $studentFeeModels = StudentFee::findByAccountHeadCode(MstAccountHead::TYPE_REGISTRATION, [
+            'studentId' => $this->students,
+            'payStatus' => StudentFee::STATUS_UNPAID,
+            'resultCount' => ModelCache::RETURN_ALL
+        ]);
+        
+        $totalFee = 0;
+        foreach ($studentFeeModels as $key => $studentFeeModel) {
+            $totalFee += $studentFeeModel['total_fee'];
+        }
+
+        return $totalFee;
+    }
+    
+    protected function getPublicExmaFeeData()
+    {
+        $studentFee = StudentFee::getStudentExamFee($this->postParams['feeId']);
+        if (empty($studentFee)) {
+            throw new AppException('Sorry, No exam fees details found.');
+        }
+        return $studentFee;
+    }
+    
+    protected function addUpdateBulkTransationDetail($bulkTransactionId)
+    {
+        try{
+            $studentFeeModels = StudentFee::findByAccountHeadCode(MstAccountHead::TYPE_REGISTRATION, [
+                'studentId' => $this->students,
+                'payStatus' => StudentFee::STATUS_UNPAID,
+                'resultCount' => ModelCache::RETURN_ALL
+            ]);
+            
+            foreach ($studentFeeModels as $key => $studentFeeModel) {
+                $bulkTransactionDetail = new BulkTransactionDetail;
+                $bulkTransactionDetail->study_centre_id = $this->studyCentreId;
+                $bulkTransactionDetail->student_id = $studentFeeModel['student_id'];
+                $bulkTransactionDetail->student_fee_id = $studentFeeModel['id'];
+                $bulkTransactionDetail->created_by = $this->userId;
+                $bulkTransactionDetail->bulk_transaction_id = $bulkTransactionId;
+                $bulkTransactionDetail->modified_by = $this->userId;
+                $bulkTransactionDetail->save();
+            }
+        } catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+}

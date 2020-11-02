@@ -83,7 +83,11 @@ class StudentFee extends BaseStudentFee
         }
 
         if (isset($params['studentId'])) {
-            $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
+            if(is_array($params['studentId'])){
+                $modelAQ->andWhere(['IN', $tableName . '.student_id', $params['studentId']]);
+            }else{
+                $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
+            }
         }
 
         if (isset($params['streamCode'])) {
@@ -122,6 +126,11 @@ class StudentFee extends BaseStudentFee
     public static function findByStudentId($studentId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
+    }
+    
+    public static function findByAccountHeadCode($accountHead, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['accountHead' => $accountHead], $params));
     }
 
     public static function checkStudentFeeStatus($params)

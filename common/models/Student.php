@@ -2650,7 +2650,19 @@ class Student extends BaseStudent implements IdentityInterface
     public static function isTmaEligible($studentId)
     {
         $studentModel = self::findById($studentId);
-
+        
+        if(in_array($studentModel['stream_code'], [Stream::STREAM_2CODE, Stream::STREAM_3CODE, Stream::STREAM_4CODE, Stream::STREAM_5CODE])){
+            return false;
+        }
+        
+        if(!in_array($studentModel['application_status'], [self::APPLICATION_STATUS_APPROVED, self::APPLICATION_STATUS_PROVISIONAL_APPROVED])){
+            return false;
+        }
+        
+        if (!self::isEligibleForExam($studentModel['id'])) {
+            return false;
+        }
+        
         if ($studentModel['existing_learner'] == Student::IS_EXISTING_LEARNER_YES) {
             $result = substr($studentModel['enrollment_no'], 0, 2);
             if ($result == "92" || $result == "93") {

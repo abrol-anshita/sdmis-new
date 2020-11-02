@@ -1574,6 +1574,51 @@ var CommonStudentController = (function ($) {
                 });
             });
         },
+        bulkPayment: function (students) {
+            if(!students){
+                return false;
+            }
+            
+            bootbox.confirm({
+                title: "Confirm",
+                message: 'Do you want to pay bulk fee?',
+                className: "modal__wrapper",
+                buttons: {
+                    confirm: {
+                        label: 'Yes',
+                        className: 'button blue small'
+                    },
+                    cancel: {
+                        label: 'Cancel',
+                        className: 'button grey small'
+                    }
+                },
+                callback: function (result) {
+                    if (result == true) {
+                        var url = baseHttpPath + '/modules/study-center/bulk-payment';
+                        
+                        var mapForm = document.createElement("form");
+                        mapForm.method = "POST"; // or "post" if appropriate
+                        mapForm.action = url;
+
+                        var mapInput = document.createElement("input");
+                        mapInput.type = "hidden";
+                        mapInput.name = "students";
+                        mapInput.value = students;
+                        mapForm.appendChild(mapInput);
+                        var mapInput = document.createElement("input");
+                        mapInput.type = "hidden";
+                        mapInput.name = "_csrf";
+                        mapInput.value = yii.getCsrfToken();
+                        mapForm.appendChild(mapInput);
+
+                        document.body.appendChild(mapForm);
+                        
+                        mapForm.submit();
+                    }
+                }
+            });
+        },
         
     };
 }(jQuery));
@@ -1622,6 +1667,9 @@ CommonStudentController.Listing = (function ($) {
             }
             else if (selected === 'downloadAddress') {
                 CommonStudentController.downloadAddress(students, selected);
+                
+            }else if(selected === 'bulkPayment'){
+                CommonStudentController.bulkPayment(students, selected);
             }
             
         });

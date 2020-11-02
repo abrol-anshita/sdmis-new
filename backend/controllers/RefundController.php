@@ -3,6 +3,7 @@
 namespace backend\controllers;
 
 use Yii;
+use common\models\AccountHead;
 use common\models\Transaction;
 use common\models\TransactionRefund;
 use common\models\TransactionRefundActivity;
@@ -38,6 +39,53 @@ class RefundController extends AdminController
                     'dataProvider' => $dataProvider,
                     'processRefundForm' => $processRefundForm
         ]);
+    }
+    
+    public function actionExportTransaction()
+    {
+        $searchModel = new TransactionSearch;
+        $searchModel->status = Transaction::TYPE_STATUS_PAID;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        $transactionModel = $dataProvider->getModels();
+        $filename = 'RefundTransaction'.time().'.csv';
+        
+        $headerFields = [
+                0 => 'Date',
+                1 => 'Transaction No',
+                2 => 'Gateway Id',
+                3 => 'Student Name',
+                4 => 'Account Head',
+                5 => 'Bank Name',
+                6 => 'Status',
+                7 => 'Is Consumed',
+                8 => 'Amount',
+            ];
+
+        $output = "";
+        for ($f = 0; $f < count($headerFields); $f++) {
+            $output .= '"' . $headerFields[$f] . '",';
+        }
+        $output .= "\r\n";
+        if(!empty($transactionModel)){
+            $accountHeads = AccountHead::getAccountHeadDropdown();
+            foreach ($transactionModel as $trasaction) {
+                $output .= '"' . date('d-m-Y H:i:s', $trasaction->created_on) . '",' ; 
+                $output .= '"' . (( $trasaction->transaction_id != null ) ? $trasaction->transaction_id : '') . '",' ; 
+                $output .= '"' . (( $trasaction->gateway_id != null ) ? $trasaction->gateway_id : '') . '",' ; 
+                $output .= '"' . strtoupper($trasaction->student->name) . '",' ; 
+                $output .= '"' . (( $accountHeads[$trasaction->studentFees->account_head] != null ) ? $accountHeads[$trasaction->studentFees->account_head] : '') . '",' ; 
+                $output .= '"' . $trasaction->type . '",' ; 
+                $output .= '"' . $trasaction->status . '",' ; 
+                $output .= '"' . (!empty(Transaction::getIsconsumedStatus()[$trasaction->is_consumed]) ? Transaction::getIsconsumedStatus()[$trasaction->is_consumed] : '') . '",' ; 
+                $output .= '"' . $trasaction->amount . '",' ; 
+                $output .= "\r\n";
+            }
+            
+        }
+        $response = Yii::$app->getResponse();
+        $response->setDownloadHeaders($filename);
+        $response->content = $output;
+        
     }
 
     public function actionInitiate()
@@ -93,6 +141,53 @@ class RefundController extends AdminController
                     'dataProvider' => $dataProvider,
                     'processRefundForm' => $processRefundForm
         ]);
+    }
+    
+    public function actionRefundExport()
+    {
+        $searchModel = new TransactionSearch;
+        $dataProvider = $searchModel->refundSearch(\Yii::$app->request->queryParams);
+        $refundModel = $dataProvider->getModels();
+        $filename = 'RefundSummary'.time().'.csv';
+        
+        $headerFields = [
+                0 => 'Created On',
+                1 => 'Transaction No',
+                2 => 'Gateway ID',
+                3 => 'Amount',
+                4 => 'Student Name',
+                5 => 'Refund Reference No',
+                6 => 'Refund Date',
+                7 => 'Bank Name',
+                8 => 'Is Consumed',
+                9 => 'Status',
+            ];
+        
+        $output = "";
+        for ($f = 0; $f < count($headerFields); $f++) {
+            $output .= '"' . $headerFields[$f] . '",';
+        }
+        $output .= "\r\n";
+        if(!empty($refundModel)){
+            foreach ($refundModel as $refund) {
+                $output .= '"' . date('d-m-Y H:i:s', $refund->created_on) . '",' ; 
+                $output .= '"' . $refund->transaction->transaction_id . '",' ; 
+                $output .= '"' . $refund->transaction->gateway_id . '",' ; 
+                $output .= '"' . $refund->amount . '",' ; 
+                $output .= '"' . strtoupper($refund->transaction->student->name) . '",' ; 
+                $output .= '"' . $refund->refund_reference_no . '",' ; 
+                $output .= '"' . ( !empty($refund->refund_date) ? date('d-m-Y H:i:s', $refund->refund_date) : '' ) . '",' ; 
+                $output .= '"' . $refund->transaction->type . '",' ; 
+                $output .= '"' . (!empty(Transaction::getIsconsumedStatus()[$refund->transaction->is_consumed]) ? Transaction::getIsconsumedStatus()[$refund->transaction->is_consumed] : '') . '",' ; 
+                $output .= '"' . (!empty(TransactionRefund::getStatus()[$refund->status]) ? TransactionRefund::getStatus()[$refund->status] : '') . '",' ; 
+                $output .= "\r\n";
+            }
+            
+        }
+        $response = Yii::$app->getResponse();
+        $response->setDownloadHeaders($filename);
+        $response->content = $output;
+
     }
 
     public function actionProcess()
