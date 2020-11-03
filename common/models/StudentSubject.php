@@ -45,6 +45,10 @@ class StudentSubject extends BaseStudentSubject
     const TYPE_THEORY = 1;
     const TYPE_PRACTICAL = 2;
     
+    const TMA_NOT_RECEIVE = 0;
+    const TMA_RECEIVE_AI = 1;
+    const TMA_RECEIVE_RC = 2;
+    
     /**
      * @inheritdoc
      */

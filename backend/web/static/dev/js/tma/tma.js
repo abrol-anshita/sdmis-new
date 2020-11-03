@@ -98,6 +98,71 @@ var TmaController = (function ($) {
 
         },
         
+         bulkReceived : function (students, isMakerRole, existing) {
+            bootbox.confirm({
+                title: "Confirm",
+                message: 'Do you really want to mark TMA received of selected students?',
+                className: "modal__wrapper",
+                buttons: {
+                    confirm: {
+                        label: 'Yes',
+                        className: 'button blue small'
+                    },
+                    cancel: {
+                        label: 'Cancel',
+                        className: 'button grey small'
+                    }
+                },
+                callback: function (result) {
+                    if (result == true) {
+                        var receiveUrl = existing ? '/existing-student/bulk-receive-tma' : '/student/bulk-receive-tma';
+                        var url = baseHttpPath + receiveUrl;
+                                               
+                        $.ajax({
+                            type: 'POST',
+                            url: url,
+                            dataType: 'json',
+                            data: {students: students, _csrf: yii.getCsrfToken()},
+                            success: function (data, textStatus, jqXHR) {
+                                if (data.success == "1") {
+                                    if (data.failedMessages.length <= 0) {
+                                        $.fn.General_ShowErrorMessage({
+                                            title: 'Message',
+                                            message: 'Student(s) TMA Received entered successfully.',
+                                            eventCallback: function () {
+                                                window.location = window.location;
+                                            }
+                                        });
+                                    } else {
+                                        var messages = 'Some Student(s) TMA received entered successfully.</br> TMA received marks raise error below. </br>';
+                                        for (var i in data.failedMessages) {
+                                            messages += data.failedMessages[i] + '</br>';
+                                        }
+                                        $.fn.General_ShowErrorMessage({
+                                            title: 'Alert',
+                                            message: messages,
+                                            eventCallback: function () {
+                                                window.location = window.location;
+                                            }
+                                        });
+                                    }
+                                }
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                $().General_ShowErrorMessage({message: jqXHR.responseText});
+                            },
+                            beforeSend: function (jqXHR, settings) {
+                                $().showScreenLoader();
+                            },
+                            complete: function (jqXHR, textStatus) {
+                                $().hideScreenLoader();
+                            }
+                        });
+                    }
+                }
+            });
+
+        },
         changeSubject: function () {
             $('.course-code').on('change', function (e) {
                 e.preventDefault();
@@ -254,6 +319,10 @@ TmaController.Listing = (function ($) {
             var selected = $('.selectAction :selected').val();
             if (selected === 'freeze') {
                 TmaController.bulkFreeze(students,  isMaker, existing);
+                return;
+            }
+            if (selected === 'received_entry') {
+                TmaController.bulkReceived(students,  isMaker, existing);
                 return;
             }
             

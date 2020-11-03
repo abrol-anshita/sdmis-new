@@ -164,13 +164,14 @@ $academicYearList = \common\models\AcademicYear::getAllAcademicYears([
             $print_class = 'tma_late_report';
         }?>
 
+        <?php if($export){ ?>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Export', ["class" => "button blue small $export_class"]) ?>
         </li>
          <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Print', ["class" => "button blue small $print_class"]) ?>
         </li>
-          
+        <?php }?>  
 
     </ul>
 </div>

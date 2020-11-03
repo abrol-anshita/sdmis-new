@@ -30,6 +30,7 @@ trait StudentTmaTrait
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->study_center_id = $this->studyCenterId;
+        $searchModel->tma_received_status = TRUE;
         //echo "<pre>"; print_r($searchModel);exit;
        // $searchModel->academic_year_code = $current_academic_code - 1;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams, Student::TMA_CURRENT_SESSION);
@@ -48,6 +49,7 @@ trait StudentTmaTrait
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->study_center_id = $this->studyCenterId;
+         $searchModel->tma_received_status = TRUE;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams, Student::TMA_PREVIOUS_YEAR);
         return $this->render('tma_list', [
                     'searchModel' => $searchModel,
@@ -64,6 +66,7 @@ trait StudentTmaTrait
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->study_center_id = $this->studyCenterId;
+        $searchModel->tma_received_status = TRUE;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams, Student::TMA_LATE_FEE);
         return $this->render('tma_list', [
                     'searchModel' => $searchModel,
@@ -73,6 +76,60 @@ trait StudentTmaTrait
         ]);
     }
 
+    public function actionTmaReceivedList()
+    {
+       // $this->_checkTMAEntry();
+        $entryOpen = $this->_checkEntryOpen();
+        $current_academic_code = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
+        $searchModel = new \common\models\search\TmaSearch();
+        $searchModel->regional_code = $this->regionalCode;
+        $searchModel->study_center_id = $this->studyCenterId;
+        $searchModel->tma_received_status = false;
+        //echo "<pre>"; print_r($searchModel);exit;
+       // $searchModel->academic_year_code = $current_academic_code - 1;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams, Student::TMA_CURRENT_SESSION);
+        return $this->render('tma_received', [
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider,
+                    'type' => Student::TMA_CURRENT_SESSION,
+                    'entryOpen' => $entryOpen
+        ]);
+    }
+    
+    public function actionTmaArchivedReceivedList()
+    {
+       // $this->_checkTMAEntry();
+        $entryOpen = $this->_checkEntryOpen();
+        $searchModel = new \common\models\search\TmaSearch();
+        $searchModel->regional_code = $this->regionalCode;
+        $searchModel->study_center_id = $this->studyCenterId;
+        $searchModel->tma_received_status = FALSE;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams, Student::TMA_PREVIOUS_YEAR);
+        return $this->render('tma_received', [
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider,
+                    'type' => Student::TMA_PREVIOUS_YEAR,
+                    'entryOpen' => $entryOpen
+        ]);
+    }
+    
+    public function actionTmaLateFeeReceivedList()
+    {
+      //  $this->_checkTMAEntry();
+        $entryOpen = $this->_checkEntryOpen();
+        $searchModel = new \common\models\search\TmaSearch();
+        $searchModel->regional_code = $this->regionalCode;
+        $searchModel->study_center_id = $this->studyCenterId;
+        $searchModel->tma_received_status = FALSE;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams, Student::TMA_LATE_FEE);
+        return $this->render('tma_received', [
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider,
+                    'type' => Student::TMA_LATE_FEE,
+                    'entryOpen' => $entryOpen
+        ]);
+    }
+    
     public function actionUpdateTmaMarks(){
         // Stopping TMA Entry for AIs for the time being
         $this->_checkTMAEntry();
@@ -209,6 +266,74 @@ trait StudentTmaTrait
         return \components\Helper::outputJsonResponse(['success' => 1, 'failedMessages' => $messages]);
     }
     
+    public function actionBulkReceiveTma()
+    {
+        if (!Yii::$app->user->hasAdminRole()
+                && !Yii::$app->user->hasStudyCenterRole()
+                && !Yii::$app->user->hasRcExaminationRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        
+        //$this->_checkTMAEntry();
+        
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['students']) || empty($postParams['students'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        $messages = [];
+        foreach($postParams['students'] as $student){
+            $temp = json_decode($student);
+            $params = [
+                'resultCount' => ModelCache::RETURN_ONE,
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                'subjectCode' => $temp->subject_code
+            ];
+            
+            $studentSubject = StudentSubject::findByStudentId($temp->student_id, $params);
+            if ($studentSubject == NULL) {
+                $messages[] = "Student Subject -$studentId doesn't exist.";
+                continue;
+            }
+            if($studentSubject ->tma_received != StudentSubject::TMA_NOT_RECEIVE){
+                    $messages[] = "Student Subject -$temp->student_id , Subject Code :- $temp->subject_code can't be received ,already received";
+                    continue;
+            }
+            $status = StudentSubject::TMA_RECEIVE_AI;
+            if( Yii::$app->user->hasRcExaminationRole()){
+                $status = StudentSubject::TMA_RECEIVE_RC;
+                //$tmaMarks = $studentSubject->tma_revised_marks;
+            }
+            
+            $transaction = \Yii::$app->db->beginTransaction();
+            try {
+                
+                //Saving Status in Student Subject Table
+                if(!empty($studentSubject)){
+                    $studentSubject->tma_received = $status;
+                    $studentSubject->modified_by = Yii::$app->user->id;
+                    $studentSubject->save();
+                }
+               
+//                // Saving Logs
+//                (new StudentSubjectTmaLog)->saveLog([
+//                    'student_id' => $temp->student_id,
+//                    'subject_code' => $temp->subject_code,
+//                    'status' =>  StudentSubjectTmaLog::TMA_STATUS_LOCKED,
+//                    'tma_marks' => $tmaMarks,
+//                    'role_id' => Yii::$app->user->identity->role_id,
+//                    'created_by' => Yii::$app->user->id
+//                ]);
+                $transaction->commit();
+            }
+            catch (\Exception $ex) {
+                $transaction->rollBack();
+                $messages[] = "Student Id:- $temp->student_id, Subject Code :- $temp->subject_code raised error:-" . $ex->getMessage();
+                continue;
+            } 
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1, 'failedMessages' => $messages]);
+    }
       /**
     * Exports csv file
     */

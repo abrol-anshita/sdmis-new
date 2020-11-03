@@ -40,7 +40,7 @@ $actionDropdown = "<div class='cog-select'>"
                                         <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                                     </div>
                                 </div>
-                                <?= $this->render('partials/_tma-search-form.php', ['model' => $searchModel, 'type' => $type]) ?>
+                                <?= $this->render('partials/_tma-search-form.php', ['model' => $searchModel, 'type' => $type,'export' => TRUE]) ?>
                             </div>
                             <?php
                             $gridView = GridView::begin([
@@ -119,6 +119,9 @@ $actionDropdown = "<div class='cog-select'>"
                                                 if($data->tma_status == common\models\StudentSubject::TMA_STATUS_RC_FREEZE){
                                                     $disabled = "readOnly = 'true'";
                                                 }
+                                                if($data->tma_received == common\models\StudentSubject::TMA_RECEIVE_AI){
+                                                    $disabled = "readOnly = 'true'";
+                                                }
                                             }
                                             if(Yii::$app->user->hasStudyCenterRole()){
                                                 if(isset($data->tma_revised_marks) && !empty($data->tma_revised_marks)){
@@ -126,6 +129,9 @@ $actionDropdown = "<div class='cog-select'>"
                                                 }
                                                 
                                                 if($data->tma_status != common\models\StudentSubject::TMA_STATUS_PENDING){
+                                                    $disabled = "readOnly = 'true'";
+                                                }
+                                                if($data->tma_received == common\models\StudentSubject::TMA_RECEIVE_RC){
                                                     $disabled = "readOnly = 'true'";
                                                 }
                                                 $marks = $data->tma_marks;
