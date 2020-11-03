@@ -206,7 +206,7 @@ $this->title = 'Dashboard';
                                             </div>
                                             <div class="counters__wrapper__main--tile__action">
                                                 <ul>
-                                                    <?php
+                                              		<?php
                                                         $studentExamSubjects = \common\models\StudentExamSubjectApril20::findByStudentId($studentModel->id, [
                                                             'existOnly' => true
                                                         ])
@@ -511,7 +511,23 @@ $this->title = 'Dashboard';
                                     <tr>
                                         <th scope="row"><?= ++$key; ?></th>
                                         <td><?= $subject['subject_code'].'-'. \common\models\Subject::getName($subject['subject_code']); ?></td>
-                                        <td><?= empty($subject['tma_marks']) ? 'Not Submitted' : 'Submitted';?></td>
+                                        <td>
+                                            <?php if($subject['tma_received']  == \common\models\StudentSubject::TMA_NOT_RECEIVE && empty($subject['tma_marks'])){
+                                                $status = "TMA Submission pending" ;
+                                            }
+                                            if($subject['tma_received'] == common\models\StudentSubject::TMA_RECEIVE_AI && empty($subject['tma_marks'])){
+                                                $status = "TMA submitted at AI , marking pending";
+                                            }
+                                            if($subject['tma_received'] == common\models\StudentSubject::TMA_RECEIVE_RC && empty($subject['tma_marks'])){
+                                                $status = "TMA submitted at RC , marking pending";
+                                            }
+                                            if(!empty($subject['tma_marks'])){
+                                                $status = "TMA Processed";
+                                            }
+                                            
+                                            echo $status; ?>
+                                        </td>
+<!--                                        <td><?= empty($subject['tma_marks']) ? 'Not Submitted' : 'Submitted';?></td>-->
                                     </tr>
                                  <?php endforeach;?>   
                             <?php endif;?>
