@@ -33,7 +33,7 @@ class PayuController extends BasePaymentController
 
     public function actionBulkPayment()
     {
-        $this->appModule = \common\models\StudentFee::BULK_PAYMENT;
+        $this->appModule = StudentFee::BULK_PAYMENT;
         return parent::actionRequest();
     }
 

@@ -381,10 +381,10 @@ class BulkTransaction extends BaseBulkTransaction
             }
             
             foreach ($transactionModel as $transaction) {
-                $sqsJobId = SqsJob::createBulkPaymentSchedulerJob(['transactionData' => $transaction['id'], 'paymentApi' => $paymentGateway]);
+                $beanstalkJobId = BeanstalkJob::createBulkPaymentSchedulerJob(['transactionData' => $transaction['id'], 'paymentApi' => $paymentGateway]);
                 self::updateAll([
                     'is_processed' => self::IS_READY_TO_PROCESS,
-                    'sqs_job_id' => $sqsJobId
+                    'beanstalk_job_id' => $beanstalkJobId
                 ], 'id=:id', [':id' => $transaction['id']]);
             }
         }
@@ -451,18 +451,18 @@ class BulkTransaction extends BaseBulkTransaction
             $studentFeeModel = StudentFee::findById($bulkTransactionDetail['student_fee_id']);
             
             $data = [
+                'gateway_id' => $bulkTransactionDetail['student_id']."_".$bulkTransactionModel->gateway_id,
                 'transaction_id' => $bulkTransactionDetail['student_id']."_".$bulkTransactionModel->transaction_id,
+                'admission_type' => $studentFeeModel['admission_type'],
                 'student_id' => $bulkTransactionDetail['student_id'],
-                'student_fee_id' => $bulkTransactionDetail['student_fee_id'],
-                'bank_type' => $bulkTransactionModel->bank_type,
-                'type' => $bulkTransactionModel->type,
+                'student_fees_id' => $bulkTransactionDetail['student_fee_id'],
+                'type' => $bulkTransactionModel->bank_type,
                 'amount' => $studentFeeModel['total_fee'],
                 'response_amount' => $studentFeeModel['total_fee'],
                 'status' => $bulkTransactionModel->status,
                 'response' => NULL, //$bulkTransactionModel->response,
                 'requested_data' => NULL, //$bulkTransactionModel->request,
                 'requested_data' => NULL, //$bulkTransactionModel->request,
-                'gateway_id' => $bulkTransactionDetail['student_id']."_".$bulkTransactionModel->gateway_id,
                 'is_consumed' => $bulkTransactionModel->is_consumed,
             ];
 

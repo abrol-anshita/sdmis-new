@@ -20,6 +20,7 @@ class StudentFee extends BaseStudentFee
     const MODULE_EXAM_FEE = 'EXAM_FEE';
     const MODULE_RECHECK_FEE = 'RECHECK_FEE';
     const MODULE_TMA_FEE = 'TMA_FEE';
+    const BULK_PAYMENT = 'BULK_PAYMENT';
 
     const STATUS_PAID = 1;
     const STATUS_UNPAID = 0;

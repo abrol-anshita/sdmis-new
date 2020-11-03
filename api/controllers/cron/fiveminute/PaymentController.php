@@ -4,6 +4,9 @@ namespace api\controllers\cron\fiveminute;
 
 use Yii;
 use common\models\Transaction;
+use common\models\BulkTransaction;
+use common\models\StudentFee;
+
 /**
  * Description of PaymentContoller
  *
@@ -19,6 +22,13 @@ class PaymentController extends \api\controllers\cron\CronController
         (new Transaction)->createSchedulerJob(Transaction::PAYMENT_TYPE_HDFC);
         (new Transaction)->createSchedulerJob(Transaction::PAYMENT_TYPE_ICICI);
         (new Transaction)->createSchedulerJob(Transaction::PAYMENT_TYPE_CSC);
+        
+        (new BulkTransaction)->createSchedulerJob(StudentFee::PAYMENT_MODE_UBI);
+        (new BulkTransaction)->createSchedulerJob(StudentFee::PAYMENT_MODE_IDBI);
+        (new BulkTransaction)->createSchedulerJob(StudentFee::PAYMENT_MODE_HDFC);
+        (new BulkTransaction)->createSchedulerJob(StudentFee::PAYMENT_MODE_IHDFC);
+        (new BulkTransaction)->createSchedulerJob(StudentFee::PAYMENT_MODE_SYNDICATE);
+        
         return "SUCCESS";
     }
 }

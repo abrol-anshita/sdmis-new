@@ -70,7 +70,6 @@ $form = ActiveForm::begin([
                                 </tr>
                             </tbody>
                         </table>
-
                     </div>
                 </div>
             </div>
@@ -84,15 +83,17 @@ $form = ActiveForm::begin([
                 </div>
                 <?php if(Yii::$app->user->isForeignStudyCenter()): ?>
                     <?= $this->render('partials\payment\_foreign-gateway');?>
+                
                 <?php else:?>
                     <?= $this->render('partials\payment\_domestic-gateway');?>
-                <?php endif;?>
                 
+                <?php endif;?>
                 
                 <div class="row">
                     <div class="col-md-12 col-xs-12">
                         <div class="form-group">
                             <div class="grouping equal-button grouping__leftAligned">
+                                <?= Html::hiddenInput('students', implode(',', $students), []) ?>
                                 <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full small button--radius blue duplicate-document-submit', 'id' => 'payNow', 'confirm' => 'Are you Sure']) ?>
                                 <a href="<?= Yii::$app->request->referrer; ?>" class="button grey small">Cancel</a>
                             </div>

@@ -70,7 +70,7 @@ if (Yii::$app->user->hasStudyCenterRole()) {
             . "<option value='sendMessage'>Send Message</option>"
             . "<option value='sendEmail'>Send Email</option>";
     
-            if(!empty($searchModel->unpaid)){
+            if(!empty($searchModel->unpaid)&& Yii::$app->user->isForeignStudyCenter()){
                 $actionDropdown .= "<option value='bulkPayment'>Bulk Payment</option>";
             }
             
