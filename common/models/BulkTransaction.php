@@ -314,6 +314,7 @@ class BulkTransaction extends BaseBulkTransaction
                 BulkTransaction::updateAll([
                     'status' => self::TYPE_STATUS_FAILED,
                     'is_processed' => self::IS_PROCESSED,
+                    'response' => !empty($response) ? \yii\helpers\Json::encode($response) : NULL,
                     'gateway_id' => !empty($response['mihpayid']) ? $response['mihpayid'] : NULL,
                 ], 'transaction_id =:transactionId', [':transactionId' => $txnId]);
             }
