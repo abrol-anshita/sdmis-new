@@ -82,10 +82,10 @@ $form = ActiveForm::begin([
                     </div>
                 </div>
                 <?php if(Yii::$app->user->isForeignStudyCenter()): ?>
-                    <?= $this->render('partials\payment\_foreign-gateway');?>
+                    <?= $this->render('@backend/views/common/student/partials/payment/_foreign-gateway');?>
                 
                 <?php else:?>
-                    <?= $this->render('partials\payment\_domestic-gateway');?>
+                    <?= $this->render('@backend/views/common/student/partials/payment/_domestic-gateway');?>
                 
                 <?php endif;?>
                 
