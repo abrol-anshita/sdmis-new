@@ -362,15 +362,15 @@ class QueueWorkerController extends \yii\console\Controller
         try {
             $transactionModel = new \common\models\BulkTransaction;
             if (!$transactionModel->processScheduler($data['transactionData'], $data['paymentApi'])) {
-                SqsJob::setJobAsError($jobId, $sqsJobId);
-                SqsJob::appendJobLog($jobId, $sqsJobId, $transactionModel->schedulerJobError);
+                BeanstalkJob::setJobAsError($jobId, $sqsJobId);
+                BeanstalkJob::appendJobLog($jobId, $sqsJobId, $transactionModel->schedulerJobError);
                 return self::JOB_ERROR;
             }
-            SqsJob::setJobAsCompleted($jobId, $sqsJobId);
+            BeanstalkJob::setJobAsCompleted($jobId, $sqsJobId);
         }
         catch (\Exception $ex) {
-            SqsJob::appendJobLog($jobId, $sqsJobId, $ex->getMessage());
-            SqsJob::setJobAsError($jobId, $sqsJobId);
+            BeanstalkJob::appendJobLog($jobId, $sqsJobId, $ex->getMessage());
+            BeanstalkJob::setJobAsError($jobId, $sqsJobId);
             return self::JOB_ERROR;
         }
         
