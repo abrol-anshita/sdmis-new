@@ -274,7 +274,7 @@ trait StudentTmaTrait
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
         
-        //$this->_checkTMAEntry();
+        $this->_checkTMAEntry();
         
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['students']) || empty($postParams['students'])) {

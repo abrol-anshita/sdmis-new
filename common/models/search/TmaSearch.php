@@ -62,7 +62,6 @@ class TmaSearch extends StudentSubject
     {
         $current_academic_code = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
         $current_block = Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
-
         if ($current_block == Block::STREAM_1BLOCK_1_CODE) {
             $blockCode = Block::STREAM_1BLOCK_1_CODE;
             $academicCode = $current_academic_code;
@@ -73,6 +72,7 @@ class TmaSearch extends StudentSubject
             $academicCode = $current_academic_code + 1;
             $previousAcademicCode = $current_academic_code;
         }
+        //echo $this->academic_year_code;exit;
         $query = StudentSubject::find()
                 ->select('student_subject.student_id,'
                         . ' student_subject.subject_code, student_subject.tma_marks,student_subject.tma_revised_marks,'
@@ -144,6 +144,7 @@ class TmaSearch extends StudentSubject
 
         if ($type == Student::TMA_CURRENT_SESSION) {
             $query->andWhere('student.block_code=:blockCode', [':blockCode' => $blockCode]);
+            $query->andWhere('student.academic_year_code=:academic_year_code', [':academic_year_code' => $previousAcademicCode]);
         }
 
         if ($type == Student::TMA_LATE_FEE) {
@@ -178,14 +179,17 @@ class TmaSearch extends StudentSubject
             //   }
             if ($this->tma_received_status) {
                 $query->andWhere('student_subject.tma_received =:tma_received ', [':tma_received' => StudentSubject::TMA_RECEIVE_AI]);
+                $query->andWhere('student_subject.tma_status =:tma_status ', [':tma_status' => StudentSubject::TMA_STATUS_PENDING]);
             }
         }
 
         if (!$this->tma_received_status){
             if(!(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole())) {
                 $query->andWhere('student_subject.tma_received =:tma_received OR student_subject.tma_received IS NULL', [':tma_received' => StudentSubject::TMA_NOT_RECEIVE]);
+                 $query->andWhere('student_subject.tma_status =:tma_status ', [':tma_status' => StudentSubject::TMA_STATUS_PENDING]);
             }else{
                 $query->andWhere('student_subject.tma_received !=:tma_received AND student_subject.tma_received IS NOT NULL', [':tma_received' => StudentSubject::TMA_NOT_RECEIVE]);
+               
             }
         }
             
@@ -204,8 +208,8 @@ class TmaSearch extends StudentSubject
             return $query->asArray()->all();
         }
         //echo "hi";exit;
-      //echo $query->createCommand()->rawSql;
-      //exit;
+     // echo $query->createCommand()->rawSql;
+     //exit;
         return $dataProvider;
     }
 
