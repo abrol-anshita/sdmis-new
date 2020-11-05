@@ -142,9 +142,9 @@ class TmaSearch extends StudentSubject
             //echo $query->createCommand()->rawSql;exit;
         }
 
-        if ($type == Student::TMA_CURRENT_SESSION) {
-            $query->andWhere('student.block_code=:blockCode', [':blockCode' => $blockCode]);
-        }
+//        if ($type == Student::TMA_CURRENT_SESSION) {
+//            $query->andWhere('student.block_code=:blockCode', [':blockCode' => $blockCode]);
+//        }
 
         if ($type == Student::TMA_LATE_FEE) {
             $query->andWhere('student_subject.is_tma=:isTMA', [':isTMA' => 1]);
@@ -178,14 +178,17 @@ class TmaSearch extends StudentSubject
             //   }
             if ($this->tma_received_status) {
                 $query->andWhere('student_subject.tma_received =:tma_received ', [':tma_received' => StudentSubject::TMA_RECEIVE_AI]);
+              //  $query->andWhere('student_subject.tma_status =:tma_status ', [':tma_status' => StudentSubject::TMA_STATUS_PENDING]);
             }
         }
 
-        if (!$this->tma_received_status){
+         if (!$this->tma_received_status){
             if(!(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole())) {
                 $query->andWhere('student_subject.tma_received =:tma_received OR student_subject.tma_received IS NULL', [':tma_received' => StudentSubject::TMA_NOT_RECEIVE]);
+                 $query->andWhere('student_subject.tma_status =:tma_status ', [':tma_status' => StudentSubject::TMA_STATUS_PENDING]);
             }else{
                 $query->andWhere('student_subject.tma_received !=:tma_received AND student_subject.tma_received IS NOT NULL', [':tma_received' => StudentSubject::TMA_NOT_RECEIVE]);
+               
             }
         }
             
@@ -204,8 +207,8 @@ class TmaSearch extends StudentSubject
             return $query->asArray()->all();
         }
         //echo "hi";exit;
-      //echo $query->createCommand()->rawSql;
-      //exit;
+     //echo $query->createCommand()->rawSql;
+     // exit;
         return $dataProvider;
     }
 

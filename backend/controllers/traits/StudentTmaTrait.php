@@ -79,11 +79,12 @@ trait StudentTmaTrait
     public function actionTmaReceivedList()
     {
        // $this->_checkTMAEntry();
-        $entryOpen = $this->_checkEntryOpen();
-        $current_academic_code = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
+        $entryOpen = $this->_checkTMAEntry();
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->study_center_id = $this->studyCenterId;
+        $searchModel->academic_year_code = $entryOpen['academic_year_code'];
+        $searchModel->block_code = $entryOpen['block_code'];
         $searchModel->tma_received_status = false;
         //echo "<pre>"; print_r($searchModel);exit;
        // $searchModel->academic_year_code = $current_academic_code - 1;
@@ -99,7 +100,7 @@ trait StudentTmaTrait
     public function actionTmaArchivedReceivedList()
     {
        // $this->_checkTMAEntry();
-        $entryOpen = $this->_checkEntryOpen();
+        $entryOpen = $this->_checkTMAEntry();
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->study_center_id = $this->studyCenterId;
@@ -116,7 +117,7 @@ trait StudentTmaTrait
     public function actionTmaLateFeeReceivedList()
     {
       //  $this->_checkTMAEntry();
-        $entryOpen = $this->_checkEntryOpen();
+        $entryOpen = $this->_checkTMAEntry();
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->study_center_id = $this->studyCenterId;
@@ -274,8 +275,7 @@ trait StudentTmaTrait
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
         
-        //$this->_checkTMAEntry();
-        
+        $entryOpen = $this->_checkTMAEntry();
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['students']) || empty($postParams['students'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
@@ -446,28 +446,32 @@ trait StudentTmaTrait
         $entryOpen = true;
         if (Yii::$app->user->hasStudyCenterRole())
         {       
-            $entryOpen = \common\models\BlockDate::getAITMAValidity();
+            $entryOpen = \common\models\BlockDate::getAITmaMarkSession(\common\models\Stream::STREAM_1CODE);
         }
         
         if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasAllRcExaminationRole())
         {
-             $entryOpen = \common\models\BlockDate::getRCTMAValidity();
+             $entryOpen = \common\models\BlockDate::getRCTmaMarkSession(\common\models\Stream::STREAM_1CODE);
         }
         if(!$entryOpen){
             throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
         }
+        return $entryOpen;
     }
     
     private function _checkEntryOpen(){
         $entryOpen = true;
         if (Yii::$app->user->hasStudyCenterRole())
         {       
-            $entryOpen = \common\models\BlockDate::getAITMAValidity();
+            $entryOpen = \common\models\BlockDate::getAITmaMarkSession(\common\models\Stream::STREAM_1CODE);
         }
         
         if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasAllRcExaminationRole())
         {
-             $entryOpen = \common\models\BlockDate::getRCTMAValidity();
+             $entryOpen = \common\models\BlockDate::getRCTmaMarkSession(\common\models\Stream::STREAM_1CODE);
+        }
+        if(!$entryOpen){
+            return false;
         }
         return $entryOpen;
     }
