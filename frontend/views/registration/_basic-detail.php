@@ -226,6 +226,11 @@ $form = ActiveForm::begin([
                             <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion">
                                 <div class="card-body">
                                     <div class="is__form white--bg">
+                                        <?php if($model->stream_code == Stream::STREAM_1CODE) : ?>
+                                                        <div class="alert alert-info" role="alert">
+                                                           NOTE:- Correspondence Address will be used for sending the study material.
+                                                        </div>
+                                        <?php endif; ?>
                                         <div class="row">
                                             <div class="col-12 col-md-6">
                                                 <div class="is__form__sub-head">
