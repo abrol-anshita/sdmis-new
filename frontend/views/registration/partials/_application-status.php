@@ -112,7 +112,7 @@ $eserviceList = \common\models\Eservice::getList();
                                 <span class="is__review-section__list--field">Mother's Name</span>
                                 <span class="is__review-section__list--detail"><?= strtoupper($studentModel['mother_name']); ?></span>
                             </li>
-                            <li>
+<!--                            <li>
                                 <span class="is__review-section__list--field">Email</span>
                                 <span class="is__review-section__list--detail">
                                     <?php if($studentModel['course_code'] == \common\models\Course::SENIOR_SECONDARY 
@@ -129,8 +129,8 @@ $eserviceList = \common\models\Eservice::getList();
                                        }
                                     ?>
                                 </span>
-                            </li> 
-                            <li>
+                            </li> -->
+<!--                            <li>
                                 <span class="is__review-section__list--field">Mobile No</span>
                                 <span class="is__review-section__list--detail">
                                     <?php if($studentModel['course_code'] == \common\models\Course::SENIOR_SECONDARY 
@@ -142,7 +142,7 @@ $eserviceList = \common\models\Eservice::getList();
                                     
                                     <?= !empty($mobile)?  \components\Helper::mask($mobile, 0, 7) : '' ?>
                                 </span>
-                            </li> 
+                            </li> -->
                             <li>
                                 <span class="is__review-section__list--field">Gender</span>
                                 <span class="is__review-section__list--detail">
