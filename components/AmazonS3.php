@@ -61,7 +61,9 @@ class AmazonS3 extends Component
  
         if( $lookupExistingStudent && strpos($mediaPath, Yii::$app->params['existing_learner.bucket'])){
             $this->bucket = Yii::$app->params['existing_learner.bucket'];
-       }
+        }else{
+            $this->bucket = Yii::$app->params['amazons3.bucket'];
+        }
 
         $url_creator = $this->s3Client->getCommand('GetObject', [
             'Bucket' => $this->bucket,
