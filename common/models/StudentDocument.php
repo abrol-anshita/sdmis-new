@@ -357,7 +357,7 @@ class StudentDocument extends BaseStudentDocument
         $photoUrl =  \Yii::$app->params['existing_learner.s3.uri'] . $dir.trim(strtolower($enrollmentNo)).'.jpg';
         
         Yii::$app->amazons3->bucket = Yii::$app->params['existing_learner.bucket'];
-        $photoUrl = Yii::$app->amazons3->getPrivateMediaUrl($photoUrl);
+        $photoUrl = Yii::$app->amazons3->getPrivateMediaUrl($photoUrl, true);
         
         $header_response = get_headers($photoUrl, 1);
         
