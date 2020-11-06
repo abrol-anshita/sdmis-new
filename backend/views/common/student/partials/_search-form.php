@@ -422,15 +422,6 @@ $form = yii\bootstrap\ActiveForm::begin([
             </li>
             <li data-index='37'>
                 <?=
-                $form->field($model, 'master_name')->textInput([
-                    'class' => 'c9n-ippt',
-                    'placeholder' => 'Student Master Name',
-                    'autocomplete' => 'off'
-                ])->label(FALSE);
-                ?>
-            </li>
-            <li data-index='38'>
-                <?=
                         $form->field($model, 'e_service_id', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
@@ -439,7 +430,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                         )->label(FALSE);
                 ?>
             </li>
-            <li data-index='39'>
+            <li data-index='38'>
                 <?=
                         $form->field($model, 'marksheet_received', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -452,7 +443,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                         )->label(FALSE);
                 ?>
             </li>
-            <li data-index='40'>
+            <li data-index='39'>
                 <?=
                         $form->field($model, 'admission_category', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -465,7 +456,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                         )->label(FALSE);
                 ?>
             </li>
-            <li data-index='41'>
+            <li data-index='40'>
                 <?=
                         $form->field($model, 'form_step', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -479,6 +470,17 @@ $form = yii\bootstrap\ActiveForm::begin([
                                     5 => '5',
                                 ], ['class' => 'chzn-select', 'prompt' => 'Form Step']
                         )->label(FALSE);
+                ?>
+            </li>
+        <?php endif; ?>
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasMakerRole()): ?>
+            <li data-index='41'>
+                <?=
+                $form->field($model, 'master_name')->textInput([
+                    'class' => 'c9n-ippt',
+                    'placeholder' => 'Student Master Name',
+                    'autocomplete' => 'off'
+                ])->label(FALSE);
                 ?>
             </li>
         <?php endif; ?>
