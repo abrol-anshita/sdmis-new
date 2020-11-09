@@ -11,6 +11,7 @@ use common\models\Permission;
 use common\models\StudentActivity;
 use components\Security;
 use common\models\AccountHead;
+use common\models\Transaction;
 
 /**
  * Description of StudentController
@@ -1798,5 +1799,30 @@ class StudentController extends \backend\controllers\AdminController
         $students = explode(',', $postParams['students']);
 //        pr($students);
         return $this->render('bulk-payment', ['students' => $students]);
+    }
+    
+    public function actionSchedule($transactionId)
+    {
+        $transactionModel = Transaction::findByTransactionId($transactionId, [
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if(empty($transactionModel)){
+            throw new \components\exceptions\AppException("Invalid Transaction");
+        }
+        
+        try{
+            $transactionObj = new Transaction();
+            $result = $transactionObj->processScheduler($transactionModel->id, $transactionModel->type);
+            if($result == true){
+                $this->setSuccessMessage('Transaction has been updated successfully');
+            }else{
+                $this->setErrorMessage($transactionObj->schedulerJobError);
+            }
+            
+            return $this->redirect(Yii::$app->request->referrer);
+        } catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
     }
 }
