@@ -248,6 +248,67 @@ var RegistrationController = (function ($) {
                 
             });
         },
+        showAlerts: function() {
+            $("#registrationform-category").on('change', function(){
+                if($(this).val() != 1){
+                    bootbox.alert({
+                        message: "Valid caste certificate will be required in case of SC/ST/OBC cagtegory.",
+                    });
+                }
+            });
+            $("#registrationform-disability").on('change', function(){
+                if($(this).val() != 33){
+                    bootbox.alert({
+                        message: "Govt. approved valid Disability certificate will be required in case of disability above 40%.",
+                    });
+                }
+            });
+            $("#registrationform-ex_serviceman").on('change', function(){
+                if($(this).val() != 0){
+                    bootbox.alert({
+                        message: "Ex-serviceman certificate will be required in case of Ex-serviceman.",
+                    });
+                }
+            });
+            $("#registrationform-study_medium").on('change', function(){
+                bootbox.alert({
+                    message: "Study Centre will be listed based on the medium of study. Study material (Stream 1 only) will be provided based on the medium of study.",
+                });
+            });
+            $("#registrationform-orphan").on('change', function(){
+                if($(this).val() != 117){
+                    bootbox.alert({
+                        message: "Guardian's name/Institution name will be required in case of Orphan.",
+                    });
+                }
+            });
+            $("#registrationform-previous_qualification").on('change', function(){
+                if($(this).val() != 122){
+                    bootbox.alert({
+                        message: "Previous Qualification (last studied class) certificate will be required to be uploaded.",
+                    });
+                }
+            });
+            $("#registrationform-previous_qualification_status").on('change', function(){
+                bootbox.alert({
+                    message: "Status (passed/failed) of the last studied class is to be mentioned.",
+                });
+            });
+            $("#registrationform-pursuing_pilot_licence").on('change', function(){
+                if($(this).val() != 0){
+                    bootbox.alert({
+                        message: "This is only for those learners who want to appear for Commercial Pilot Licence.",
+                    });
+                }
+            });
+            $("#registrationform-part_admission").on('change', function(){
+                if($(this).val() != 0){
+                    bootbox.alert({
+                        message: "Part Admission learners are allowed to choose maximum 4 subjects. They will get only marksheet and will not get passing certificate.",
+                    });
+                }
+            });
+        },
     };
 }(jQuery));
 RegistrationController.CreateUpdate = (function ($) {
@@ -2194,6 +2255,7 @@ RegistrationController.CreateUpdate = (function ($) {
             RegistrationController.getGuidlines();
             RegistrationController.getSubject();
             RegistrationController.deleteStudyCenters();
+            RegistrationController.showAlerts();
         }
     };
 }(jQuery));
