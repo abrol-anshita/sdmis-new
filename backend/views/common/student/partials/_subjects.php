@@ -52,7 +52,7 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                                            echo '';      
                                         }
                                     ?></td>
-                                    <td><?= empty($subject->tma_marks) ? 'Not Submitted' : 'Submitted';?></td>
+                                    <td><?= !empty(StudentSubject::getTmsStatus()[$subject->tma_received]) ? StudentSubject::getTmsStatus()[$subject->tma_received] : ''; ?></td>
                                     <?php if ((Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole())
                                             && $subject->result != StudentSubject::IS_RESULT_PASS
                                             && Student::deleteSubjectValidation($model->id)): ?>

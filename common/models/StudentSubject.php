@@ -469,4 +469,13 @@ class StudentSubject extends BaseStudentSubject
             self::TOC_STATUS_REJECTED => 'Rejected'
         ];
     }
+    
+    public static function getTmsStatus()
+    {
+        return [
+            self::TMA_NOT_RECEIVE => 'TMA Submission pending',
+            self::TMA_RECEIVE_AI => 'TMA submitted at AI , marking pending',
+            self::TMA_RECEIVE_RC => 'TMA submitted at RC , marking pending'
+        ];
+    }
 }
