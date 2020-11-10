@@ -1,5 +1,5 @@
 {
-    "name": "National Institute of Open Schooling",
+    "name": "nios/sdmis",
     "description": "The National Institute of Open Schooling, formerly National Open School, is the board of education under the Union Government of India",
     "keywords": [" National Institute of Open Schooling", "NIOS", "OPEN SCHOOL"],
     "homepage": "http://www.nios.ac.in",
@@ -12,7 +12,7 @@
         "irc": "irc://irc.freenode.net/yii",
         "source": "https://github.com/yiisoft/yii2"
     },
-    "minimum-stability":"dev", 
+    "minimum-stability":"stable", 
     "prefer-stable": true,
     "require": {
         "php": ">=5.4.0",
