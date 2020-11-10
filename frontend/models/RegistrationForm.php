@@ -2133,6 +2133,7 @@ class RegistrationForm extends \yii\base\Model
             if (Yii::$app->student->identity->form_step < 4) {
                 $student->form_step = 4;
             }
+            $student->admission_type = $student->study_center_country == Country::INDIA_COUNTRY ? Student::ADMISSION_TYPE_DOMESTIC : Student::ADMISSION_TYPE_FOREIGN;
             $student->save();
         }
     }
