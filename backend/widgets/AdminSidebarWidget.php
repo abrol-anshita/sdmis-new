@@ -365,6 +365,11 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/user/reset-study-center-password']),
                 'name' => 'Reset AI Password'
             ],
+            'otp-log' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/otp-log/index']),
+                'name' => 'OTP Log Summary'
+            ],
         ];
 
         if (Yii::$app->user->hasModulePermission(Permission::STUDENT)) {
@@ -1018,6 +1023,11 @@ class AdminSidebarWidget extends Widget
                 'icon' => 'fa fa-list',
                 'url' => Url::toRoute(['/existing-student/tma-list']),
                 'name' => 'Existing Student TMA'
+            ],
+            'otp-log' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/otp-log/index']),
+                'name' => 'OTP Log Summary'
             ],
             'public-exam' => [
                 'icon' => 'fa fa-list',

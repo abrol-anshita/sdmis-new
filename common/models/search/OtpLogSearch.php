@@ -46,6 +46,7 @@ class OtpLogSearch extends OtpLogs
                 ],
             ],
         ]);
+        $query->orderBy(['id' => SORT_DESC]);
         
         $this->load($params);
         if(isset($this->sent_to) && !empty($this->sent_to)){
