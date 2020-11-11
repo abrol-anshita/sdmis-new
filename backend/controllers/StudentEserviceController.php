@@ -152,6 +152,61 @@ class StudentEserviceController extends AdminController
 
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
+    
+    public function actionMoveToPending()
+    {
+        $postParams = Yii::$app->request->post();
+        
+        if (empty($postParams['requestGuid'])) {
+            throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
+        }
+        
+        if (empty($postParams['reason'])) {
+            throw new \components\exceptions\AppException("Eservice reject request reason can not be empty.");
+        }
+
+        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+
+        $model = $this->findByModel($postParams['requestGuid']);
+        // $this->__validateAccess($model);
+        if ($model->status == StudentEservice::IS_NOT_PROCESS) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already pending state.');
+        }
+
+        $transaction = \Yii::$app->db->beginTransaction();
+
+        try {
+            $model->status = StudentEservice::IS_NOT_PROCESS;
+            if ($model->save(TRUE, ['status'])) {
+                $data = [
+                    'student_id' => $model->student_id,
+                    'student_eservice_id' => $model->id,
+                    'message' => $postParams['reason'],
+                    'type' => \common\models\Notification::TYPE_PENDING_ESERVICE,
+                    'user_created_by' => Yii::$app->user->id
+                ];
+
+                (new \common\models\Notification)->saveNotification($data);
+
+                (new StudentActivity)->saveLog([
+                    'student_id' => $model->student_id,
+                    'application_status' => $model->status,
+                    'student_eservice_id' => $model->id,
+                    'application_type' => StudentActivity::APPLICATION_TYPE_ESERVICE,
+                    'user_by' => Yii::$app->user->id
+                ]);
+            }
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
 
     private function _postRejectionAction($model)
     {

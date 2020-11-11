@@ -52,6 +52,58 @@ var StudentEserviceController = (function($) {
                 });
             });
         },
+        toPendingEservice: function() {
+            $('.toPending').on('click', function(e) {
+                e.preventDefault();
+                var elem = $(this);
+                var url = 'student-eservice';
+                var guid = $(this).data("guid");
+                if (typeof guid === 'undefined' || guid === '') {
+                    var guid = $(elem).closest('ul').data('guid');
+                }
+                if (typeof guid === 'undefined' || guid === '') {
+                    return;
+                }
+
+                $('#eserviceModal').modal('show');
+                $('.notyMessage').html('Do you really want to move this eservice request to pending?');
+                $(".chzn-select").chosen({width: '100%'});
+
+                var init = 0;
+                $('.comments').val('Student eservice request to pending');
+                $('.confirmMessage').off().on('click', function() {
+                    var message = $('.comments').val();
+                    if (message === "undefined" || message === "") {
+                        $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
+                                '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
+                                '<p>Oops! Comments can not be empty.</p>' +
+                                '</div>');
+                        return;
+                    }
+
+                    $.ajax({
+                        type: 'POST',
+                        url: baseHttpPath + '/' + url + '/move-to-pending',
+                        dataType: 'json',
+                        data: {requestGuid: guid, reason: message, _csrf: yii.getCsrfToken()},
+                        success: function(data, textStatus, jqXHR) {
+                            if (data.success == "1") {
+                                window.location = window.location;
+                            }
+                        },
+                        error: function(jqXHR, textStatus, errorThrown) {
+                            $().General_ShowErrorMessage({message: jqXHR.responseText});
+                        },
+                        beforeSend: function(jqXHR, settings) {
+                            $().showScreenLoader();
+                        },
+                        complete: function(jqXHR, textStatus) {
+                            $().hideScreenLoader();
+                        }
+                    });
+                });
+            });
+        },
         confirmEservice: function() {
             $('.confirmEservice').on('click', function(e) {
                 e.preventDefault();

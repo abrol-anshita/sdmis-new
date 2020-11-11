@@ -116,8 +116,17 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                 </li>
            
             <?php endif; ?>
-                
-            
+            <?php if ((Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) 
+                     && in_array($model->status, [StudentEservice::STATUS_REJECTED, StudentEservice::STATUS_SUSPENDED])
+                    ):
+                ?>
+                <li>
+                    <a href="javascript:;" class="toPending">
+                        <i class="icon fa fa-mail-forward"></i>&nbsp;&nbsp;Move to Pending
+                    </a>
+                </li>
+            <?php endif; ?>    
+
         </ul>
     </div>
 <?php endif; ?>

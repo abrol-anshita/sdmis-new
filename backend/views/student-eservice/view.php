@@ -14,6 +14,7 @@ $this->registerJs('StudentEserviceController.verifyEservice();');
 $this->registerJs('StudentEserviceController.rejectEservice();');
 $this->registerJs('StudentEserviceController.confirmEservice();');
 $this->registerJs('StudentEserviceController.forwardEservice();');
+$this->registerJs('StudentEserviceController.toPendingEservice();');
 //$this->registerJs('StudentEserviceController.forwardEvalVerifier();');
 //$this->registerJs('StudentEserviceController.forwardEvalApprover();');
 
