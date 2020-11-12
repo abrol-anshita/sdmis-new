@@ -60,5 +60,43 @@ class StudyCentreController extends \api\controllers\service\base\BaseApiControl
         
         return $this->outputResponse($this->statusCode, [], $batchData);
     }
+    
+    public function actionUpdate()
+    {
+        $postParams = Yii::$app->request->post();
+        
+        if (empty($postParams)) {
+            return $this->outputResponse($this->badRequest, ['message' => 'empty parameters.']);
+        }
+        
+        if (empty($postParams['apiAuthToken']) || ($postParams['apiAuthToken'] != Yii::$app->params['apiAuthToken'])) {
+            return $this->outputResponse($this->badRequest, ['message' => 'Invalid auth token.']);
+        }
+        
+        if (empty($postParams['code'])) {
+            return $this->outputResponse($this->badRequest, ['message' => 'empty study centre code']);
+        }
+        
+        if (empty($postParams['eserviceType'])) {
+            return $this->outputResponse($this->badRequest, ['message' => 'empty study centre e-service type']);
+        }
+        
+        if (empty($postParams['data'])) {
+            return $this->outputResponse($this->badRequest, ['message' => 'empty study centre update data']);
+        }
+
+        $studyCentreModel = StudyCenter::findByCode($postParams['code']);
+        
+        if (empty($studyCentreModel)) {
+            return $this->outputResponse($this->badRequest, ['message' => 'Invalid study centre code.']);
+        }
+        
+        $result = StudyCenter::_updateDetails($postParams['code'], [
+            'eserviceType' => $postParams['eserviceType'],
+            'data' => $postParams['data'],
+        ]);
+        
+        return $this->outputResponse($this->statusCode, [], $result);
+    }
 
 }

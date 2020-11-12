@@ -46,6 +46,9 @@ class StudyCenter extends BaseStudyCenter {
     const STATUS_ACTIVE = 1;
     const STATUS_INACTIVE = 0;
     
+    const AI_NAME_CHANGE = 1;
+    const AI_NAME_CORRECTION = 2;
+    
     public function rules() {
         $baseRules = parent::rules();
         $myRules = [
@@ -922,6 +925,35 @@ class StudyCenter extends BaseStudyCenter {
         ];
 
         return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+    }
+    
+    public static function _updateDetails($code, $params = [])
+    {
+        try {
+            $transaction = Yii::$app->db->beginTransaction();
+            
+            $studyCentreModel = self::findByCode($code, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT 
+            ]);
+            
+            $saveParams = [];
+            if(in_array($params['eserviceType'], [self::AI_NAME_CHANGE, self::AI_NAME_CORRECTION]) ){
+                $studyCentreModel->name = $params['data'];
+                $saveParams[] = 'name';
+            }
+
+            $result = $studyCentreModel->save(true, $saveParams);
+            
+            $transaction->commit();
+            
+            return $result;
+            
+        } catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+        
+
     }
 
 }
