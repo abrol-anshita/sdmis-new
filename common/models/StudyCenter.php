@@ -937,23 +937,25 @@ class StudyCenter extends BaseStudyCenter {
             ]);
             
             $saveParams = [];
+            $prevData;
             if(in_array($params['eserviceType'], [self::AI_NAME_CHANGE, self::AI_NAME_CORRECTION]) ){
+                $prevData = $studyCentreModel->head_name;
                 $studyCentreModel->head_name = $params['data'];
                 $saveParams[] = 'head_name';
             }
 
-            $result = $studyCentreModel->save(true, $saveParams);
-            
+            $studyCentreModel->save(true, $saveParams);
             $transaction->commit();
             
-            return $result;
+            return [
+                'prevData' => $prevData,
+                'data' => $params['data']
+            ];
             
         } catch (\Exception $ex) {
             $transaction->rollBack();
             throw new \components\exceptions\AppException($ex->getMessage());
         }
-        
-
     }
 
 }
