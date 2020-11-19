@@ -95,8 +95,9 @@ class Enrollment
                 $enrollment = $buildStr . '' . $number;
             }
         }
-       
+
         $enrollment = $this->getUniqueEnrollment($studentModel, $enrollment);
+        
         //check enrollment length
         if (strlen($enrollment) < 12 || strlen($enrollment) > 12) {
             throw new AppException('Oops! Server raise error while creating enrollment.');
@@ -182,7 +183,7 @@ class Enrollment
     }
     
     private function buildEnrollment($studentModel, $prefixStr)
-    {
+    {        
        $params = [
             'selectCols' => [
                 new \yii\db\Expression("CONCAT('$prefixStr', LPAD(IFNULL(SUBSTR(MAX(enrollment_no), 8, 5),0)+1, 5, 0) ) AS enrollment")
@@ -194,7 +195,7 @@ class Enrollment
             'notExistingLearner' => TRUE,
             'isNotNullEnrollment' => TRUE,
         ];
-
+        
         $model = Student::findByKeys($params);
         if (empty($model) || empty($model['enrollment'])) {
             throw new AppException("Oops! Something went wrong while generating enrollment number.");
@@ -234,7 +235,7 @@ class Enrollment
         while (true) {
             $params = [
                 'courseCode' => $studentModel->course_code,
-                'regionalCode' => $studentModel->regional_code,
+//                'regionalCode' => $studentModel->regional_code,
                 'streamCode' => $studentModel->stream_code,
                 'academicYearCode' => $studentModel->academic_year_code,
                 'notExistingLearner' => TRUE,
