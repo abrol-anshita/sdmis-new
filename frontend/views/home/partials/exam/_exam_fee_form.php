@@ -11,6 +11,7 @@ $title = '';
 $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
 if(!empty($activeExamBlock)){
     $title = $activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? "April-May ". $activeExamBlock['academicYearCode'] : "Oct-Nov ". $activeExamBlock['academicYearCode'];
+    $title = Yii::$app->params['public.exam.label'];
 }
 ?>
 <?php

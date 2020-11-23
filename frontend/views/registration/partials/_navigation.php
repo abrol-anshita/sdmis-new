@@ -169,11 +169,11 @@ use common\models\Student;
                                                 </a> 
                                             </li> -->
                                             <?php if (Yii::$app->student->isGuest): ?>
-<!--                                                <li class="">
+                                                <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/exam']); ?>"> 
                                                         Pay Exam Fee <?= \Yii::$app->params['public.exam.label'] ?>
                                                     </a> 
-                                                </li>-->
+                                                </li>
                                                 <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/exam-fee-receipt']); ?>"> 
                                                         Download Receipt
@@ -181,11 +181,11 @@ use common\models\Student;
                                                 </li>
                                             <?php endif; ?>
                                             <?php if (!Yii::$app->student->isGuest && StudentExamSubject::hasPaymentAccess(Yii::$app->student->identity->id)): ?>
-<!--                                                <li class="">
+                                                <li class="">
                                                     <a href="<?php echo Url::toRoute(['/home/pay-exam-fee', 'guid' => Yii::$app->student->identity->guid]) ?>"> 
                                                         Pay Exam Fee <?= \Yii::$app->params['public.exam.label'] ?>
                                                     </a> 
-                                                </li>-->
+                                                </li>
                                                 <li class="">
                                                     <a href="<?php echo Url::toRoute(['/home/payment-history']) ?>"> 
                                                         Download Receipt

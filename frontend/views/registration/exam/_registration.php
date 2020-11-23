@@ -9,6 +9,7 @@ if ($type == Student::EXAM_REGISRTATION) {
     if(!empty($activeExamBlock)){
         $title = $activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? "April-May ". $activeExamBlock['academicYearCode'] : "Oct-Nov ". $activeExamBlock['academicYearCode'];
     }
+    $title = Yii::$app->params['public.exam.label'];
     $this->title = !empty($receipt) ? 'Download Fee Receipt' : "Registration for {$title}  Examination ";
 }
 
@@ -78,27 +79,21 @@ $form = ActiveForm::begin([
                                                     <tbody>  
                                                         <tr>
                                                             <td>(1)</td> 
-                                                            <td>For fresh and unsuccessful learners of previous examination </td> 
+                                                            <td>For all learners </td> 
                                                             <td>Without late fee </td> 
-                                                            <td><strong>21st Nov. 2019 to 25th Dec. 2019.</strong></td>  
+                                                            <td><strong>23st Nov. 2020 to 10th Dec. 2020.</strong></td>  
                                                         </tr>
                                                         <tr>
                                                             <td>(2)</td> 
-                                                            <td>For unsuccessful learners of Oct. 2019 examination</td> 
-                                                            <td>Without late fee</td> 
-                                                            <td><strong>13th Dec. 2019 to 25th Dec. 2019.</strong></td>  
+                                                            <td>For all learners</td> 
+                                                            <td>With late fee Rs. 100/- per subject</td> 
+                                                            <td><strong>11th Dec. 2020 to 15th Dec. 2020.</strong></td>  
                                                         </tr>
                                                         <tr>
                                                             <td>(3)</td> 
                                                             <td>For all learners</td> 
-                                                            <td>With late fee Rs. 100/- per subject</td> 
-                                                            <td><strong>26th Dec. 2019 to 02nd Jan. 2020.</strong></td>  
-                                                        </tr>
-                                                        <tr>
-                                                            <td>(4)</td> 
-                                                            <td>For all learners</td> 
                                                             <td>With consolidate late fee Rs. 1500/-</td> 
-                                                            <td><strong>03rd Jan. 2020 to 10th Jan. 2020.</strong></td>  
+                                                            <td><strong>16th Dec. 2020 to 21th Dec. 2020.</strong></td>  
                                                         </tr> 
                                                     </tbody>
                                                 </table>
