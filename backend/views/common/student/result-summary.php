@@ -110,15 +110,15 @@ $this->registerJs('ObeResultController.createUpdate();');
                                         return $model->mobile_no;
                                     },
                                 ],
-                                 [
-                                    'attribute' => 'is_result',
-                                     'label' => 'Result',
-                                    'filter' => false,
-                                    'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        return StudentResult::getResultDropDown()[$model->is_result];
-                                    },
-                                ],            
+//                                 [
+//                                    'attribute' => 'is_result',
+//                                     'label' => 'Result',
+//                                    'filter' => false,
+//                                    'sortLinkOptions' => ['class' => 'sort'],
+//                                    'value' => function ($model) {
+//                                        return StudentResult::getResultDropDown()[$model->is_result];
+//                                    },
+//                                ],            
                              
                                 [
                                     'attribute' => 'result_details',

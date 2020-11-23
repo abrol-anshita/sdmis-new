@@ -90,7 +90,7 @@ class StudentResultSearch extends \common\models\Student
                 new \yii\db\Expression("MAX(case when t.subject_code  = 3146 then t.grade else '' end) as virtue1"),
                 new \yii\db\Expression("MAX(case when t.subject_code  = 3147 then t.grade else '' end) as virtue2"),
                 new \yii\db\Expression("MAX(case when t.subject_code  = 3145 then t.grade else '' end) as virtue3"),
-                'student.is_result',
+               // 'student.is_result',
             ];
             $varsQuery = (new \yii\db\Query())
                     ->select([new \yii\db\Expression(' @student_no:=0,@row_number:=0')]);
