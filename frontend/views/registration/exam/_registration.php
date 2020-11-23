@@ -81,7 +81,7 @@ $form = ActiveForm::begin([
                                                             <td>(1)</td> 
                                                             <td>For all learners </td> 
                                                             <td>Without late fee </td> 
-                                                            <td><strong>23st Nov. 2020 to 10th Dec. 2020.</strong></td>  
+                                                            <td><strong>23rd Nov. 2020 to 10th Dec. 2020.</strong></td>  
                                                         </tr>
                                                         <tr>
                                                             <td>(2)</td> 
