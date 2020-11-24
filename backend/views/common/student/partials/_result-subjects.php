@@ -54,13 +54,13 @@ $studentSubjects = StudentResult::findByStudentId($model->id, $subjectParams);
                                 </tr>
                                  
                             <?php endforeach; ?>
-                                <tr>
+<!--                                <tr>
                                     <td><?= ++$key; ?></td>
                                     <td>Overall Result</td>
-                                    <td><?php echo StudentResult::getResultDropDown()[$subject->student->is_result];
+                                    <td><?php// echo StudentResult::getResultDropDown()[$subject->student->is_result];
                                     ?></td>
                                     
-                                </tr>
+                                </tr>-->
                         <?php else: ?> 
                                 <tr>No subject(s) Found.</tr>   
                     <?php endif; ?>
@@ -69,7 +69,7 @@ $studentSubjects = StudentResult::findByStudentId($model->id, $subjectParams);
         </div>
     </div>   
 </div>
- <div class="is__review-section">
+<!-- <div class="is__review-section">
         <div class="is__review-section--title"><span class="text">Overall Result</span></div>
         <div class="table__structure">
             <div class="table-responsive">
@@ -78,7 +78,7 @@ $studentSubjects = StudentResult::findByStudentId($model->id, $subjectParams);
                         <tr>
                           
                             <th>Overall</th>
-                            <th><?php echo StudentResult::getResultDropDown()[$subject->student->is_result];?></th>
+                            <th><?php //echo StudentResult::getResultDropDown()[$subject->student->is_result];?></th>
                           
                         </tr>
                     </thead>
@@ -86,4 +86,4 @@ $studentSubjects = StudentResult::findByStudentId($model->id, $subjectParams);
             </table>
         </div>
     </div>   
-</div>
+</div>-->

@@ -160,7 +160,7 @@ $form = ActiveForm::begin([
                                     )->label('');
                             ?></td>                               
                     </tr>
-                    <tr>
+<!--                    <tr>
                         <td><?= ++$key; ?></td>
                         <td>Result </td>
                         <td><?=
@@ -175,7 +175,7 @@ $form = ActiveForm::begin([
 //                                            'required' => true   
 //                                        ]);
                             ?></td>                               
-                    </tr>
+                    </tr>-->
                 <?php else: ?> 
                     <tr>No subject(s) Found.</tr>   
                 <?php endif; ?>

@@ -40,7 +40,7 @@ trait StudentResultEntryTrait
         if (Yii::$app->request->isPost) {
             $request = Yii::$app->request->post();
             $subjects = $request['StudentResultForm']['subjects'];
-            $overallResult = $request['StudentResultForm']['result'];
+           // $overallResult = $request['StudentResultForm']['result'];
             $transaction = \Yii::$app->db->beginTransaction();
              try {
                  if(!empty($records)){
@@ -65,7 +65,7 @@ trait StudentResultEntryTrait
                  }
                  $student = \common\models\Student::findByGuid($guid, $stdParams);
 
-                 $student->is_result = $overallResult;
+                 //$student->is_result = $overallResult;
                  $student->modified_by = Yii::$app->user->id;
                  $student->save();
                  $transaction->commit();
@@ -155,7 +155,7 @@ trait StudentResultEntryTrait
         $headerFields = ['S.No.','AI Code','AI Name','AI Address','Enrollment No','Student Name', 'Reference No',
             'Subject 1', 'Grade', 'Subject 2', 'Grade','Subject 3', 'Grade','Subject 4', 'Grade',
             'Subject 5', 'Grade','Subject 6', 'Grade','Subject 7', 'Grade',
-             'Talent 1', 'Talent 2', 'Virtue 1', 'Virtue 2', 'Virtue 3', 'Result'
+             'Talent 1', 'Talent 2', 'Virtue 1', 'Virtue 2', 'Virtue 3'
             ];
        		
 		$delimiter = ",";
@@ -199,7 +199,7 @@ trait StudentResultEntryTrait
             $data['virtue1'] = !empty($data['virtue1'])? $virtues[$data['virtue1']]: '';
             $data['virtue2'] = !empty($data['virtue2'])? $virtues[$data['virtue2']]: '';
             $data['virtue3'] = !empty($data['virtue3'])? $virtues[$data['virtue3']]: '';
-            $data['is_result'] = !empty($data['is_result'])? $results[$data['is_result']]: '';
+            //$data['is_result'] = !empty($data['is_result'])? $results[$data['is_result']]: '';
             array_unshift($data, $i);
             fputcsv($fileObj, $data, $delimiter);
             $i++;
