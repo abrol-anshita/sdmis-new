@@ -498,7 +498,7 @@ $this->title = 'Dashboard';
                               <tr>
                                 <th scope="col">#</th>
                                 <th scope="col">Subject Name</th>
-                                <th scope="col">Status</th>
+                                <th scope="col">Status/Marks</th>
                               </tr>
                             </thead>
                             <?php $subjects = \common\models\StudentSubject::findByStudentId(Yii::$app->student->identity->id, [
@@ -525,7 +525,7 @@ $this->title = 'Dashboard';
                                                 $status = "TMA Processed";
                                             }
                                             
-                                            echo $status; ?>
+                                            echo empty($subject['tma_marks']) ? $status : $subject['tma_marks']; ?>
                                         </td>
 <!--                                        <td><?= empty($subject['tma_marks']) ? 'Not Submitted' : 'Submitted';?></td>-->
                                     </tr>
