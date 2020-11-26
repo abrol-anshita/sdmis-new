@@ -171,9 +171,9 @@ class StudentFee extends BaseStudentFee
         }
 
         //Return late days = 0 if permanent and correspondance state are Kerala
-        if ($studentModel->state_code == \common\models\location\State::KERALA_STATE && $studentModel->cros_state_code == \common\models\location\State::KERALA_STATE) {
-            return $days;
-        }
+//        if ($studentModel->state_code == \common\models\location\State::KERALA_STATE && $studentModel->cros_state_code == \common\models\location\State::KERALA_STATE) {
+//            return $days;
+//        }
 
         $currentDateTimestamp = time();
         $endDateTimestamp = strtotime($blockDateModel['end_date']);
