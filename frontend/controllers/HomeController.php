@@ -516,12 +516,12 @@ class HomeController extends AppController
                 if ($year < Student::YEAR_GAP && $totalSelectedSubject > StudentSubject::MAX_EXAM_SUBJECT_2018) {
                     throw new \components\exceptions\AppException('You can select ' . StudentSubject::MAX_EXAM_SUBJECT_2018 . ' subjects only.');
                 }
-                if (!empty($studentModel->x_passing_month) 
-                        && $year == Student::YEAR_GAP 
-                        && $studentModel->x_passing_month > $activeExamBlock['blockCode'] 
-                        && $totalSelectedSubject > StudentSubject::MAX_EXAM_SUBJECT_2018) {
-                    throw new \components\exceptions\AppException('You can select ' . StudentSubject::MAX_EXAM_SUBJECT_2018 . ' subjects only.');
-                } 
+//                if (!empty($studentModel->x_passing_month) 
+//                        && $year == Student::YEAR_GAP 
+//                        && $studentModel->x_passing_month > $activeExamBlock['blockCode'] 
+//                        && $totalSelectedSubject > StudentSubject::MAX_EXAM_SUBJECT_2018) {
+//                    throw new \components\exceptions\AppException('You can select ' . StudentSubject::MAX_EXAM_SUBJECT_2018 . ' subjects only.');
+//                } 
             }
             $selectedCourseGroups = [];
             $examSubjectGroups = StudentExamSubject::getExamSubjectGroups();
