@@ -24,8 +24,8 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        [\common\models\Student::TYPE_PHOTO => 'Photo',
-                        \common\models\Student::TYPE_SUBJECT => 'Subject',], ['class' => 'chzn-select']
+                        [\backend\models\ExportForm::METHOD_PHOTO => 'Photo',
+                        \backend\models\ExportForm::METHOD_SUBJECT => 'Subject',], ['class' => 'chzn-select']
                 )->label('Method');
             ?>
         </div>
