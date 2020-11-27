@@ -56,6 +56,7 @@ class ExportController extends AdminController
                         5 => 'subject 4',
                         6 => 'subject 5',
                         7 => 'subject 6',
+                        8 => 'subject 7',
                     ];
                     $output = "";
                     for ($f = 0; $f < count($headerFields); $f++) {
