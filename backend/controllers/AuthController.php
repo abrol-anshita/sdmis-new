@@ -7,6 +7,7 @@ use backend\models\LoginForm;
 use common\models\caching\ModelCache;
 use common\models\Student;
 use components\Security;
+use common\models\User;
 
 /**
  * Description of AuthController
@@ -90,6 +91,44 @@ class AuthController extends AdminController
         return $this->render('login', [
                     'model' => $model,
         ]);
+    }
+
+    /**
+     * SSO Login action.
+     *
+     * @return string
+     */
+    public function actionSsoLogin()
+    {
+        if (!Yii::$app->user->isGuest) {
+            \Yii::$app->user->logout();
+        }
+        $getParams = Yii::$app->request->get();
+        if(empty($getParams['code'])){
+            throw new \components\exceptions\AppException("Code can not be empty.");
+        }
+        if(empty($getParams['otp'])){
+            throw new \components\exceptions\AppException("OTP can not be empty.");
+        }
+        
+        $studyCentreModel = \common\models\StudyCenter::findByCode($getParams['code']);
+        if(empty($studyCentreModel)){
+            throw new \components\exceptions\AppException("No study centre found with the code {$getParams['code']}.");
+        }
+        
+        $userConnectionModel = \common\models\UserConnection::findByStudyCenterId($studyCentreModel['id']);
+        if(empty($userConnectionModel)){
+            throw new \components\exceptions\AppException("No user connection found with the code {$getParams['code']}.");
+        }
+        
+        $user = User::findById($userConnectionModel['user_id'], [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if(Yii::$app->user->login($user, 1800)){
+            \common\models\User::updateAll(['sso_token' => $getParams['otp']], 'id=:id', [':id' => $user->id]);
+            return $this->redirect(['home/index']);
+        }        
     }
 
     /**

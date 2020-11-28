@@ -21,6 +21,7 @@ use Yii;
  * @property string $password_reset_token
  * @property string $api_auth_token
  * @property string $api_auth_token_expiry
+ * @property string $sso_token
  * @property string $firstname
  * @property string $lastname
  * @property string $email
@@ -48,6 +49,8 @@ use Yii;
  * @property BlockDate[] $blockDates0
  * @property Board[] $boards
  * @property Board[] $boards0
+ * @property BulkTransactionDetail[] $bulkTransactionDetails
+ * @property BulkTransactionDetail[] $bulkTransactionDetails0
  * @property Course[] $courses
  * @property Course[] $courses0
  * @property CourseExamGroup[] $courseExamGroups
@@ -68,6 +71,7 @@ use Yii;
  * @property ExamDatesheet[] $examDatesheets
  * @property ExamDatesheet[] $examDatesheets0
  * @property ExaminationPaper[] $examinationPapers
+ * @property ExistingStudentSubjectTmaLog[] $existingStudentSubjectTmaLogs
  * @property Fee[] $fees
  * @property Fee[] $fees0
  * @property FeeDetail[] $feeDetails
@@ -106,15 +110,16 @@ use Yii;
  * @property Regional[] $regionals
  * @property Regional[] $regionals0
  * @property Result[] $results
+ * @property ResultArchieve[] $resultArchieves
  * @property State[] $states
  * @property State[] $states0
  * @property Stream[] $streams
  * @property Stream[] $streams0
  * @property Student[] $students
  * @property Student[] $students0
- * @property Student[] $students1
  * @property StudentActivity[] $studentActivities
  * @property StudentAddress[] $studentAddresses
+ * @property StudentConsent[] $studentConsents
  * @property StudentDocument[] $studentDocuments
  * @property StudentDocumentArchive[] $studentDocumentArchives
  * @property StudentFee[] $studentFees
@@ -128,6 +133,8 @@ use Yii;
  * @property Role $role
  * @property UserConnection[] $userConnections
  * @property UserPermission[] $userPermissions
+ * @property VideoGallery[] $videoGalleries
+ * @property VideoGallery[] $videoGalleries0
  * @property VocationalTrade[] $vocationalTrades
  */
 class User extends \yii\db\ActiveRecord
@@ -149,7 +156,7 @@ class User extends \yii\db\ActiveRecord
             [['guid', 'role_id', 'username', 'auth_key', 'password_hash', 'firstname', 'email'], 'required'],
             [['ref_id', 'role_id', 'status', 'student_capacity', 'student_count', 'verifier_clock', 'approver_clock', 'is_overflow', 'is_deleted', 'last_login', 'failed_attempt', 'failed_timestamp', 'created_by', 'modified_by', 'modified_on', 'created_on'], 'integer'],
             [['guid'], 'string', 'max' => 36],
-            [['username', 'password_hash', 'old_password1', 'old_password2', 'old_password3', 'password_reset_token', 'api_auth_token', 'api_auth_token_expiry', 'firstname', 'lastname', 'email'], 'string', 'max' => 255],
+            [['username', 'password_hash', 'old_password1', 'old_password2', 'old_password3', 'password_reset_token', 'api_auth_token', 'api_auth_token_expiry', 'sso_token', 'firstname', 'lastname', 'email'], 'string', 'max' => 255],
             [['auth_key', 'access_token'], 'string', 'max' => 32],
             [['username'], 'unique'],
             [['email'], 'unique'],
@@ -179,6 +186,7 @@ class User extends \yii\db\ActiveRecord
             'password_reset_token' => Yii::t('app', 'Password Reset Token'),
             'api_auth_token' => Yii::t('app', 'Api Auth Token'),
             'api_auth_token_expiry' => Yii::t('app', 'Api Auth Token Expiry'),
+            'sso_token' => Yii::t('app', 'Sso Token'),
             'firstname' => Yii::t('app', 'Firstname'),
             'lastname' => Yii::t('app', 'Lastname'),
             'email' => Yii::t('app', 'Email'),
@@ -269,6 +277,22 @@ class User extends \yii\db\ActiveRecord
     public function getBoards0()
     {
         return $this->hasMany(Board::className(), ['modified_by' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getBulkTransactionDetails()
+    {
+        return $this->hasMany(BulkTransactionDetail::className(), ['created_by' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getBulkTransactionDetails0()
+    {
+        return $this->hasMany(BulkTransactionDetail::className(), ['modified_by' => 'id']);
     }
 
     /**
@@ -429,6 +453,14 @@ class User extends \yii\db\ActiveRecord
     public function getExaminationPapers()
     {
         return $this->hasMany(ExaminationPaper::className(), ['created_by' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getExistingStudentSubjectTmaLogs()
+    {
+        return $this->hasMany(ExistingStudentSubjectTmaLog::className(), ['created_by' => 'id']);
     }
 
     /**
@@ -738,6 +770,14 @@ class User extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
+    public function getResultArchieves()
+    {
+        return $this->hasMany(ResultArchieve::className(), ['modified_by' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
     public function getStates()
     {
         return $this->hasMany(State::className(), ['modified_by' => 'id']);
@@ -780,14 +820,6 @@ class User extends \yii\db\ActiveRecord
      */
     public function getStudents0()
     {
-        return $this->hasMany(Student::className(), ['rejected_by' => 'id']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getStudents1()
-    {
         return $this->hasMany(Student::className(), ['verified_by' => 'id']);
     }
 
@@ -805,6 +837,14 @@ class User extends \yii\db\ActiveRecord
     public function getStudentAddresses()
     {
         return $this->hasMany(StudentAddress::className(), ['modified_by' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentConsents()
+    {
+        return $this->hasMany(StudentConsent::className(), ['created_by' => 'id']);
     }
 
     /**
@@ -909,6 +949,22 @@ class User extends \yii\db\ActiveRecord
     public function getUserPermissions()
     {
         return $this->hasMany(UserPermission::className(), ['user_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getVideoGalleries()
+    {
+        return $this->hasMany(VideoGallery::className(), ['created_by' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getVideoGalleries0()
+    {
+        return $this->hasMany(VideoGallery::className(), ['modified_by' => 'id']);
     }
 
     /**
