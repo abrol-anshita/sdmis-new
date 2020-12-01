@@ -383,6 +383,10 @@ class AuthController extends AdminController
 
     public function actionRcWiseExaminationReport()
     {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $this->layout = false;
         $queryParams = Yii::$app->request->queryParams;
         
