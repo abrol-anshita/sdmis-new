@@ -39,6 +39,11 @@ class ExistingStudent extends BaseExistingStudent
         if (isset($params['enrollmentNo'])) {
             $modelAQ->andWhere($tableName . '.ENROL_N =:enrollmentNo', [':enrollmentNo' => $params['enrollmentNo']]);
         }
+        
+        $rawSql = $modelAQ->createCommand()->getRawSql();
+        if($rawSql == 'SELECT `existing_student`.* FROM `existing_student`'){
+            throw new \components\exceptions\AppException('Existing Student Model parameter empty case.');
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
