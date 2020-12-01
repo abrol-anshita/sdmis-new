@@ -636,7 +636,7 @@ class StudentReports extends Model
             $query->groupBy($groupBy);
         }
         if($this->selection_type == StudentReports::RELIGION_WISE){
-            $groupBy = 'student.religion_id';
+            $groupBy[] = 'student.religion_id';
             $orderBy['student.religion_id'] = SORT_ASC;
             $selectCols[] = 'list_type.name AS addName';
             $query->innerJoin('list_type', 'list_type.id = student.religion_id');
@@ -644,28 +644,32 @@ class StudentReports extends Model
         }
         
         if($this->selection_type == StudentReports::MEDIUM_WISE){
-            $groupBy = 'student.medium_code';
+            $groupBy[] = 'student.medium_code';
             $selectCols[] = 'medium.name AS addName';
             $orderBy['student.medium_code'] = SORT_ASC;
             $query->innerJoin('medium', 'medium.code = student.medium_code');
             $query->groupBy($groupBy);
         }
         if($this->selection_type == StudentReports::INTERNATIONAL_STATE_WISE){
-            $groupBy = 'student.state_code';
+            $groupBy[] = 'student_address.state_code';
+            $orderBy['state.name'] = SORT_ASC;
             $selectCols[] = 'state.name AS addName';
-            $query->innerJoin('state', 'state.code = student.state_code');
+            $query->innerJoin('student_address', 'student_address.student_id = student.id');
+            $query->innerJoin('state', 'state.code = student_address.state_code');
             $query->andWhere('state.country_code <> :national', [":national" => StudentReports::NATIONAL_COUNTRY_CODE]);
             $query->groupBy($groupBy);
         }
         if($this->selection_type == StudentReports::NATIONAL_STATE_WISE){
-            $groupBy = 'student.state_code';
+            $groupBy[] = 'student_address.state_code';
+            $orderBy['state.name'] = SORT_ASC;
             $selectCols[] = 'state.name AS addName';
-            $query->innerJoin('state', 'state.code = student.state_code');
+            $query->innerJoin('student_address', 'student_address.student_id = student.id');
+            $query->innerJoin('state', 'state.code = student_address.state_code');
             $query->andWhere('state.country_code = :national', [":national" => StudentReports::NATIONAL_COUNTRY_CODE]);
             $query->groupBy($groupBy);
         }
         if($this->selection_type == StudentReports::DISABILITY_WISE){
-            $groupBy = 'student.disability_id';
+            $groupBy[] = 'student.disability_id';
             $orderBy['student.disability_id'] = SORT_ASC;
             $selectCols[] = 'list_type.name AS addName';
             $query->innerJoin('list_type', 'list_type.id = student.disability_id');
@@ -673,7 +677,7 @@ class StudentReports extends Model
             $query->groupBy($groupBy);
         }
         if($this->selection_type == StudentReports::AGE_RANGE_WISE){
-            $groupBy = new \yii\db\Expression("CASE WHEN ROUND(DATEDIFF(DATE(FROM_UNIXTIME(student.created_on)), date_of_birth)/365, 0) BETWEEN 0 AND 13 THEN 'upto 13'
+            $groupBy[] = new \yii\db\Expression("CASE WHEN ROUND(DATEDIFF(DATE(FROM_UNIXTIME(student.created_on)), date_of_birth)/365, 0) BETWEEN 0 AND 13 THEN 'upto 13'
                             WHEN ROUND(DATEDIFF(DATE(FROM_UNIXTIME(student.created_on)), date_of_birth)/365, 0) BETWEEN 14 AND 20 THEN '14-20'
                             WHEN ROUND(DATEDIFF(DATE(FROM_UNIXTIME(student.created_on)), date_of_birth)/365, 0) BETWEEN 21 AND 25 THEN '21-25'
                             WHEN ROUND(DATEDIFF(DATE(FROM_UNIXTIME(student.created_on)), date_of_birth)/365, 0) BETWEEN 26 AND 30 THEN '26-30'
