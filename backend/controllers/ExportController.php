@@ -34,6 +34,10 @@ class ExportController extends AdminController
             $postParams = Yii::$app->request->post(); 
             $model->load($postParams);
             $file = UploadedFile::getInstance($model, 'csvFile');
+            $extension = $file->extension;
+            if($extension != 'csv'){
+                throw new \components\exceptions\AppException("Please Upload CSV file.");
+            }
             $file = fopen($file->tempName,"r");
             $studentArr = [];
             while (($line = fgetcsv($file)) !== FALSE) {
@@ -97,8 +101,14 @@ class ExportController extends AdminController
                     # download file
                     $download_file = file_get_contents($file);
 
+                    $file_path = pathinfo($file);
+                    $orgi_name = $file_path["basename"];
+                    $image_arr = explode('?', $orgi_name);
+                    $image_name = reset($image_arr);
+//                    $localpath = \Yii::$app->params['upload.dir.back']. "\temp\image_zip" .'/'. $image_name;
+//                    \components\Helper::DownloadRemoteFile( $file, $localpath);
                     #add it to the zip
-                    $zip->addFromString(basename($file),$download_file);
+                    $zip->addFromString($image_name,$download_file);
 
                 }
 

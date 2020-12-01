@@ -30,8 +30,8 @@ class ExportForm extends Student
     public function rules()
     {
         return [
-            [['csvFile', 'method'], 'required'],
-            [['csvFile'], 'file'],
+            [['method'], 'required'],
+            [['csvFile'], 'file', 'extensions' => 'csv'],
             [['method'], 'string']
         ];
     }
