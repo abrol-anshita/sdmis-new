@@ -82,6 +82,11 @@ class StudentPreviousSubject extends BaseStudentPreviousSubject
         if (isset($params['joinStudent'])) {
             $modelAQ->innerJoin('student', 'student.id = student_previous_subject.student_id');
         }
+        
+        $rawSql = $modelAQ->createCommand()->getRawSql();
+        if($rawSql == 'SELECT `student_previous_subject`.* FROM `student_previous_subject`'){
+            throw new \components\exceptions\AppException('Student Previous Subject Model parameter empty case.');
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }

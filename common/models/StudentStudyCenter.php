@@ -68,6 +68,11 @@ class StudentStudyCenter extends BaseStudentStudyCenter
             $modelAQ->innerJoin('study_center', 'study_center.id = student_study_center.study_center_id');
             $modelAQ->andWhere('study_center.is_active =:isActive', ['isActive' => caching\ModelCache::IS_ACTIVE_YES]);
         }
+        
+        $rawSql = $modelAQ->createCommand()->getRawSql();
+        if($rawSql == 'SELECT `student_study_center`.* FROM `student_study_center`'){
+            throw new \components\exceptions\AppException('Student Study Center Model parameter empty case.');
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }

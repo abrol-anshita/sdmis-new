@@ -226,6 +226,11 @@ class Transaction extends BaseTransaction
         if (isset($params['gatewayId'])) {
             $modelAQ->andWhere($tableName . '.gateway_id =:gatewayId', [':gatewayId' => $params['gatewayId']]);
         }
+        
+        $rawSql = $modelAQ->createCommand()->getRawSql();
+        if($rawSql == 'SELECT `transaction`.* FROM `transaction`'){
+            throw new \components\exceptions\AppException('Transaction Model parameter empty case.');
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
 

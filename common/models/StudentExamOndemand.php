@@ -191,6 +191,11 @@ class StudentExamOndemand extends BaseStudentExamOndemand
         if (isset($params['groupBy'])) {
             $modelAQ->groupBy($params['groupBy']);
         }
+        
+        $rawSql = $modelAQ->createCommand()->getRawSql();
+        if($rawSql == 'SELECT `student_exam_ondemand`.* FROM `student_exam_ondemand`'){
+            throw new \components\exceptions\AppException('Student Exam Ondemand Model parameter empty case.');
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }

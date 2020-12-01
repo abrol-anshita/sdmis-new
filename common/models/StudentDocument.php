@@ -94,6 +94,11 @@ class StudentDocument extends BaseStudentDocument
         if (isset($params['modifiedDate'])) {
             $modelAQ->andWhere($tableName . '.modified_date =:modifiedDate', [':modifiedDate' => $params['modifiedDate']]);
         }
+        
+        $rawSql = $modelAQ->createCommand()->getRawSql();
+        if($rawSql == 'SELECT `student_document`.* FROM `student_document`'){
+            throw new \components\exceptions\AppException('Student Document Model parameter empty case.');
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }

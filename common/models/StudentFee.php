@@ -114,6 +114,11 @@ class StudentFee extends BaseStudentFee
         if (isset($params['createdOn'])) {
             $modelAQ->andWhere(['>=', $tableName . '.created_on', $params['createdOn']]);
         }
+        
+        $rawSql = $modelAQ->createCommand()->getRawSql();
+        if($rawSql == 'SELECT `student_fee`.* FROM `student_fee`'){
+            throw new \components\exceptions\AppException('Student Fee Model parameter empty case.');
+        }
 
 //        echo $modelAQ->createCommand()->rawSql; die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);

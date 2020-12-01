@@ -80,6 +80,11 @@ class StudentAddress extends BaseStudentAddress
         if (isset($params['addressType'])) {
             $modelAQ->andWhere($tableName.'.address_type =:addressType', [':addressType' => $params['addressType']]);
         }
+        
+        $rawSql = $modelAQ->createCommand()->getRawSql();
+        if($rawSql == 'SELECT `student_address`.* FROM `student_address`'){
+            throw new \components\exceptions\AppException('StudentAddress Model parameter empty case.');
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }

@@ -131,6 +131,11 @@ class StudentEservice extends BaseStudentEservice
             $modelAQ->andWhere($tableName . '.student_fees_id IS NULL');
         }
         
+        $rawSql = $modelAQ->createCommand()->getRawSql();
+        if($rawSql == 'SELECT `student_eservice`.* FROM `student_eservice`'){
+            throw new \components\exceptions\AppException('Student Eservice Model parameter empty case.');
+        }
+        
 //        echo $modelAQ->createCommand()->rawSql; die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }

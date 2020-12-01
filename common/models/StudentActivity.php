@@ -140,6 +140,11 @@ class StudentActivity extends BaseStudentActivity
             $toDate = strtotime($params['toDate']);
             $modelAQ->andWhere('student_activity.created_on <= :toDate', [':toDate' => $toDate]);
         }
+        
+        $rawSql = $modelAQ->createCommand()->getRawSql();
+        if($rawSql == 'SELECT `student_activity`.* FROM `student_activity`'){
+            throw new \components\exceptions\AppException('StudentActivity Model parameter empty case.');
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }

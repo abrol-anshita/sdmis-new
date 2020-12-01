@@ -124,6 +124,11 @@ class StudentSubject extends BaseStudentSubject
             $modelAQ->andWhere($tableName . '.transfer_of_credit_status =:tocStatus', [':tocStatus' => $params['tocStatus']]);
         }
         
+        $rawSql = $modelAQ->createCommand()->getRawSql();
+        if($rawSql == 'SELECT `student_subject`.* FROM `student_subject`'){
+            throw new \components\exceptions\AppException('Student Subject Model parameter empty case.');
+        }
+        
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
