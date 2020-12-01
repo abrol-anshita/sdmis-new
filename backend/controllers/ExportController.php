@@ -86,7 +86,7 @@ class ExportController extends AdminController
                 $files = array(); /*Image array*/
                 if(!empty($exportData)){
                     foreach($exportData as $value){
-                        $files[] = Yii::$app->amazons3->getPrivateMediaUrl($value['cdn_path']);
+                        $files[$value['enrollmentNo']] = Yii::$app->amazons3->getPrivateMediaUrl($value['cdn_path']);
                     }
                 }
                 # create new zip opbject
@@ -96,7 +96,7 @@ class ExportController extends AdminController
                 $tmp_file = tempnam('.','');
                 $zip->open($tmp_file, \ZipArchive::CREATE);
                 # loop through each file
-                foreach($files as $file){
+                foreach($files as $enrollmentNo => $file){
 
                     # download file
                     $download_file = file_get_contents($file);
@@ -104,7 +104,8 @@ class ExportController extends AdminController
                     $file_path = pathinfo($file);
                     $orgi_name = $file_path["basename"];
                     $image_arr = explode('?', $orgi_name);
-                    $image_name = reset($image_arr);
+                    $image_ext = explode('.', reset($image_arr));
+                    $image_name = $enrollmentNo. '.' . end($image_ext);
 //                    $localpath = \Yii::$app->params['upload.dir.back']. "\temp\image_zip" .'/'. $image_name;
 //                    \components\Helper::DownloadRemoteFile( $file, $localpath);
                     #add it to the zip

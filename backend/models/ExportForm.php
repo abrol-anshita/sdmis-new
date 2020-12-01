@@ -69,7 +69,7 @@ class ExportForm extends Student
             return $response;
         }
         if($this->method == ExportForm::METHOD_PHOTO){
-            $selectCols = ['student_document.*', 'media.cdn_path', 'media.id AS mediaId', 'media.created_on'];
+            $selectCols = ['student_document.*', 'media.cdn_path', 'media.id AS mediaId', 'media.created_on', 'student.enrollment_no AS enrollmentNo'];
             $query = StudentDocument::find();
             $query->innerJoin('student', 'student.id = student_document.student_id');
             $query->innerJoin('media', 'media.id = student_document.media_id');

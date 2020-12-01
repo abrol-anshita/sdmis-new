@@ -972,6 +972,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['address-export/index']),
                         'name' => 'Address Export',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['export/index']),
+                        'name' => 'Photo/Subject Export',
                     ]
                 ]
             ],
