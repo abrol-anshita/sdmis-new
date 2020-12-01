@@ -85,7 +85,6 @@ class ExportController extends AdminController
                         $files[] = Yii::$app->amazons3->getPrivateMediaUrl($value['cdn_path']);
                     }
                 }
-                $files = ['https://cdn.britannica.com/48/116548-050-3DA31589/India-Gate-New-Delhi.jpg', 'https://static.toiimg.com/thumb/msid-73038741,width-1070,height-580,imgsize-1142390,resizemode-75,overlay-toi_sw,pt-32,y_pad-40/photo.jpg'];
                 # create new zip opbject
                 $zip = new \ZipArchive();
 
