@@ -150,7 +150,7 @@ class StudentSearch extends \common\models\Student
             'student.academic_year_code' => $this->academic_year_code,
             'student.course_code' => $this->course_code,
             'student.block_code' => $this->block_code,
-            'student.state_code' => $this->state_code,
+//            'student.state_code' => $this->state_code,
             'student.medium_code' => $this->medium_code,
             'student.existing_learner' => $this->is_existing_learner,
             'student.is_books_sent' => $this->is_books_sent,
@@ -216,6 +216,11 @@ class StudentSearch extends \common\models\Student
         if(!empty($this->verified_by)) {
 //            $query->innerJoin('student_activity', 'student_activity.student_id = student.id');
 //            $query->andWhere('student_activity.user_by = :userBy', [':userBy' => $this->verified_by]); 
+        }
+        
+        if(!empty($this->state_code)){
+            $query->innerJoin('student_address', 'student_address.student_id = student.id');
+            $query->andWhere('student_address.state_code = :stateCode', [':stateCode' => $this->state_code]);
         }
         
         if(!empty($this->approved_by)) {
