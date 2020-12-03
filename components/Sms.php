@@ -40,7 +40,7 @@ class Sms extends \yii\base\Component
             $this->loadConfig = [
                 'username' => 'Niosotp',
                 'password' => '808675',
-                'senderId' => 'NIOSHQ'
+                'senderId' => 'HQNIOS'
             ];
             return $this->_sendEzysms($mobiles, $message);
         }
