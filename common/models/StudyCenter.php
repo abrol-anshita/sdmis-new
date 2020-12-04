@@ -832,6 +832,7 @@ class StudyCenter extends BaseStudyCenter {
             self::TYPE_IS_JAIL => 'JAIL',
             self::TYPE_IS_SPQEM => 'Madarsa',
             self::TYPE_IS_ARMY => 'NEPIA',
+            self::TYPE_IS_ITI => 'ITI'
         ];
     }
     
