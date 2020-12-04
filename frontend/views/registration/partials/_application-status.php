@@ -4,6 +4,7 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use common\models\Transaction;
+use common\models\StudentSubject;
 
 $this->title = 'Admission Status';
 $eserviceList = \common\models\Eservice::getList();
@@ -256,18 +257,40 @@ $eserviceList = \common\models\Eservice::getList();
                     <?php if (!empty($subjects)) { ?>
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">Subjects</span></div>
-                            <?php $i = 0 ?>
-                                <ul class="is__review-section__list">
-                                    <?php foreach ($subjects as $value): ?>
-                                        <li>
-                                            <span class="is__review-section__list--field">Subject <?= ++$i ?></span>
-                                            <span class="is__review-section__list--detail"><?= $value ?></span>
-                                        </li>
-                                    <?php endforeach; ?>
-                                </ul>
-
+                            <div class="table__structure">
+                                <div class="table-responsive">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Subject</th>
+                                                <th>Result Status</th>
+                                                <th>Applied For TMA</th>
+                                                <th class="text-right">TMA Status/Marks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <?php foreach($subjects as $key => $subject): ?>
+                                                <tr>
+                                                    <td><?= ++$key; ?></td>
+                                                    <td><?= $subject['subject_code']."-".$subject['name']; ?></td>
+                                                    <td><?= $subject['result'] == StudentSubject::IS_RESULT_PASS ? 'Passed' : '';?></td>
+                                                    <td><?= $subject['is_tma'] == StudentSubject::IS_TMA_YES? 'Yes' : '' ?></td>
+                                                    <td class="text-right">
+                                                        <?= empty($subject['tma_marks']) && !empty(StudentSubject::getTmsStatus()[$subject['tma_received']]) ? 
+                                                            StudentSubject::getTmsStatus()[$subject['tma_received']] : 
+                                                            $subject['tma_marks'];
+                                                        ?>
+                                                    </td>
+                                                </tr>
+                                            <?php endforeach; ?>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>   
                         </div>
                     <?php } ?>
+                    <?= $this->render('_public-exam-subhects', ['studentModel' => $studentModel]);?>
                     <?php if (yii\helpers\ArrayHelper::isIn($studentModel['stream_code'], [common\models\Stream::STREAM_1CODE, common\models\Stream::STREAM_2CODE, common\models\Stream::STREAM_5CODE]) && !empty($studentStudyCentes)) { ?>
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">Study Centers</span></div>

@@ -1228,10 +1228,13 @@ class RegistrationController extends AppController
             $studentData['applicationRcComment'] = $studentModel['application_status'] == 0 ? 'Verification is in process' : '';
             $studentData['documentComments'] = \common\models\StudentDocument::getStudentDocumentComment($studentModel['id']);
             $studentData['comments'] = \common\models\Notification::getStudentOtherComments($studentModel['id']);
-            $subjects = \common\models\StudentSubject::getStudentSubject($studentModel['id'], [
-                        'notToc' => 1
+            $subjects = \common\models\StudentSubject::findByStudentId($studentModel['id'], [
+                'selectCols' => ['student_subject.*', 'subject.name'],
+                'notToc' => 1,
+                'joinWithSubject' => 'innerJoin',
+                'resultCount' => ModelCache::RETURN_ALL
             ]);
-
+            
             $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters($studentModel['id']);
             $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($studentModel['id']);
             $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($studentModel['id'], [
