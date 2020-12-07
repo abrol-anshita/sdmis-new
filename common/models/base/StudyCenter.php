@@ -31,6 +31,9 @@ use Yii;
  * @property string $mobile_no
  * @property string $std_code
  * @property string $email
+ * @property string $coordinator_name
+ * @property string $principal_name
+ * @property string $viceprincipal_name
  * @property string $head_name
  * @property string $designation
  * @property int $gender_for
@@ -59,15 +62,16 @@ use Yii;
  * @property int $media_id2
  * @property int $old_rc
  *
+ * @property BulkTransactionDetail[] $bulkTransactionDetails
  * @property PcpBatch[] $pcpBatches
  * @property Result[] $results
  * @property ResultArchieve[] $resultArchieves
  * @property Student[] $students
  * @property StudentStudyCenter[] $studentStudyCenters
- * @property Media $mediaId1
- * @property Media $mediaId2
  * @property Country $countryCode
  * @property District $districtCode
+ * @property Media $mediaId1
+ * @property Media $mediaId2
  * @property Regional $regionalCenterCode
  * @property State $stateCode
  * @property StudyCenterCourse[] $studyCenterCourses
@@ -99,7 +103,7 @@ class StudyCenter extends \yii\db\ActiveRecord
             [['code', 'nodal_center_code', 'pincode'], 'string', 'max' => 6],
             [['ai_code'], 'string', 'max' => 9],
             [['guid'], 'string', 'max' => 36],
-            [['name', 'town_name', 'temp'], 'string', 'max' => 100],
+            [['name', 'coordinator_name', 'principal_name', 'viceprincipal_name', 'town_name', 'temp'], 'string', 'max' => 100],
             [['school'], 'string', 'max' => 150],
             [['address1', 'address2', 'address3', 'bank_account_holder_name', 'bank_name', 'bank_account_number', 'ifsc_code'], 'string', 'max' => 255],
             [['phone_no', 'std_code', 'email', 'head_name', 'designation'], 'string', 'max' => 50],
@@ -107,10 +111,10 @@ class StudyCenter extends \yii\db\ActiveRecord
             [['guid'], 'unique'],
             [['code'], 'unique'],
             [['code', 'country_code', 'state_code', 'district_code'], 'unique', 'targetAttribute' => ['code', 'country_code', 'state_code', 'district_code']],
-            [['media_id1'], 'exist', 'skipOnError' => true, 'targetClass' => Media::className(), 'targetAttribute' => ['media_id1' => 'id']],
-            [['media_id2'], 'exist', 'skipOnError' => true, 'targetClass' => Media::className(), 'targetAttribute' => ['media_id2' => 'id']],
             [['country_code'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['country_code' => 'code']],
             [['district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['district_code' => 'code']],
+            [['media_id1'], 'exist', 'skipOnError' => true, 'targetClass' => Media::className(), 'targetAttribute' => ['media_id1' => 'id']],
+            [['media_id2'], 'exist', 'skipOnError' => true, 'targetClass' => Media::className(), 'targetAttribute' => ['media_id2' => 'id']],
             [['regional_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::className(), 'targetAttribute' => ['regional_center_code' => 'code']],
             [['state_code'], 'exist', 'skipOnError' => true, 'targetClass' => State::className(), 'targetAttribute' => ['state_code' => 'code']],
         ];
@@ -146,6 +150,9 @@ class StudyCenter extends \yii\db\ActiveRecord
             'mobile_no' => Yii::t('app', 'Mobile No'),
             'std_code' => Yii::t('app', 'Std Code'),
             'email' => Yii::t('app', 'Email'),
+            'coordinator_name' => Yii::t('app', 'Coordinator Name'),
+            'principal_name' => Yii::t('app', 'Principal Name'),
+            'viceprincipal_name' => Yii::t('app', 'Viceprincipal Name'),
             'head_name' => Yii::t('app', 'Head Name'),
             'designation' => Yii::t('app', 'Designation'),
             'gender_for' => Yii::t('app', 'Gender For'),
@@ -174,6 +181,14 @@ class StudyCenter extends \yii\db\ActiveRecord
             'media_id2' => Yii::t('app', 'Media Id2'),
             'old_rc' => Yii::t('app', 'Old Rc'),
         ];
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getBulkTransactionDetails()
+    {
+        return $this->hasMany(BulkTransactionDetail::className(), ['study_centre_id' => 'id']);
     }
 
     /**
@@ -219,22 +234,6 @@ class StudyCenter extends \yii\db\ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getMediaId1()
-    {
-        return $this->hasOne(Media::className(), ['id' => 'media_id1']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getMediaId2()
-    {
-        return $this->hasOne(Media::className(), ['id' => 'media_id2']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
     public function getCountryCode()
     {
         return $this->hasOne(Country::className(), ['code' => 'country_code']);
@@ -246,6 +245,22 @@ class StudyCenter extends \yii\db\ActiveRecord
     public function getDistrictCode()
     {
         return $this->hasOne(District::className(), ['code' => 'district_code']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getMediaId1()
+    {
+        return $this->hasOne(Media::className(), ['id' => 'media_id1']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getMediaId2()
+    {
+        return $this->hasOne(Media::className(), ['id' => 'media_id2']);
     }
 
     /**

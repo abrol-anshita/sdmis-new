@@ -940,9 +940,9 @@ class StudyCenter extends BaseStudyCenter {
             $saveParams = [];
             $prevData;
             if(in_array($params['eserviceType'], [self::AI_NAME_CHANGE, self::AI_NAME_CORRECTION]) ){
-                $prevData = $studyCentreModel->head_name;
-                $studyCentreModel->head_name = $params['data'];
-                $saveParams[] = 'head_name';
+                $prevData = $studyCentreModel->principal_name;
+                $studyCentreModel->principal_name = $params['data'];
+                $saveParams[] = 'principal_name';
             }
 
             $studyCentreModel->save(true, $saveParams);
