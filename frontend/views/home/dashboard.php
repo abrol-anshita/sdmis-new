@@ -222,15 +222,15 @@ $this->title = 'Dashboard';
                                                     <?php endif;?>
                                                     <!--<li><a href="<?= Url::toRoute(['/search/hall-ticket']) ?>" target="_blank"><strong>Hall Ticket(Theory & Practical)<span class="new--highlighterV2">New</span></strong></a></li>-->
                                                     <?php 
-//                                                    $examFeeStatusPaid = StudentFee::checkStudentFeeStatus([
-//                                                                'studentId' => $studentModel->id,
-//                                                                'module' => StudentFee::MODULE_EXAM_FEE
-//                                                    ]); 
+                                                    $examFeeStatusPaid = StudentFee::checkStudentFeeStatus([
+                                                                'studentId' => $studentModel->id,
+                                                                'module' => StudentFee::MODULE_EXAM_FEE
+                                                    ]); 
                                                     ?>
-                                                    <?php //if($examFeeStatusPaid): ?>
-                                                        <!--<li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet-2020_JULY-AUGUST.pdf" target="_blank"><strong>Date Sheet (India)<span class="new--highlighterV2">New</span></strong></a></li>-->
-                                                        <!--<li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheetOverseas.pdf" target="_blank"><strong>Date Sheet (Overseas)<span class="new--highlighterV2">New</span></strong></a></li>-->
-                                                    <?php //endif;?>
+                                                    <?php if($examFeeStatusPaid): ?>
+                                                        <li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/Date sheet Jan2021_India.pdf" target="_blank"><strong>Date Sheet (India)<span class="new--highlighterV2">New</span></strong></a></li>
+                                                        <li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/Date sheet Jan 2021_Overseas.pdf" target="_blank"><strong>Date Sheet (Overseas)<span class="new--highlighterV2">New</span></strong></a></li>
+                                                    <?php endif;?>
                                                     <?php if(StudentExamSubject::hasPaymentAccess($studentModel->id) 
                                                             && StudentExamSubject::checkExamSubjects($studentModel->id)):  ?>
                                                         <li><a href="<?= Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid])?>"><strong>Pay Public Exam Fee <?= Yii::$app->params['public.exam.label'] ?> <span class="new--highlighterV2">New</span></strong></a></li>
