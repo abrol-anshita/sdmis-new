@@ -222,6 +222,10 @@ $this->registerJs('CropController.crop();');
                     <span class="is__review-section__list--detail"><?= $model->enrollment_no ?></span>
                 </li>
                 <li>
+                    <span class="is__review-section__list--field">Allocated Study Centre</span>
+                    <span class="is__review-section__list--detail"><?= !empty($model->study_center_id) ?  $model->studyCenter->code. '-'.$model->studyCenter->name : ''?></span>
+                </li>
+                <li>
                     <span class="is__review-section__list--field">Course</span>
                     <span class="is__review-section__list--detail"><?= $model->courseCode->name ?></span>
                 </li>
