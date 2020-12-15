@@ -168,6 +168,13 @@ class HomeController extends AppController
         if(!empty($this->_studentModel->reference_no)){
             return false;
         }
+        $studentModel = Student::findById($this->studentId, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        $studentModel->pay_status = 1;
+        $studentModel->save(true, ['pay_status']);
+        
         Student::generateReferenceNumber($this->studentId);
         $this->setSuccessMessage('Reference No has been generated successfully.');
         return $this->redirect(['dashboard']);
