@@ -46,13 +46,13 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                                 <?= Html::label('New Mobile No', 'mobile_no') ?>
                                                 <?=
                                                     Html::textInput('mobile_no', '',[
-                                                        'autofocus' => true, 'placeholder' => 'Enter New Mobile No', 'maxlength' => 10, 'class' => 'form-control is__form__field mobile-field new-mobile'])
+                                                        'autofocus' => true, 'placeholder' => 'Enter New Mobile No', 'maxlength' => 10, 'class' => 'form-control is__form__field entry-field new-mobile'])
                                                     ;
                                                 ?>
                                                  <?=
-                                                   Html::hiddenInput("mobile_verified", '0', [
+                                                   Html::hiddenInput("otp_verified", '0', [
                                                         'autofocus' => false,
-                                                        'class' => 'c9n-ippt mobile-verified']);
+                                                        'class' => 'c9n-ippt otp-verified']);
                                                     ?>
                                                </div>
                                             </div>
