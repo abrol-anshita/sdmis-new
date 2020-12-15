@@ -9,6 +9,7 @@ use yii\web\UploadedFile;
 use common\models\caching\ModelCache;
 use common\models\StudentEservice;
 use common\models\Student;
+use common\models\OtpLogs;
 
 /**
  * Description of EServiceControoler
@@ -46,6 +47,7 @@ class EserviceController extends AppController
 //        }
        
         $mobileNo = Yii::$app->student->identity->mobile_no;
+        $email = Yii::$app->student->identity->email;
         $eserviceModel = $this->_validateEservice($guid, [Eservice::ADD_SUBJECT]);
         
         $model = new \common\models\Eservice;
@@ -177,7 +179,8 @@ class EserviceController extends AppController
                     'tocSubjects' => $tocSubjects,
                     'subjects' => $studentSubjects,
                     'registeredSubjects' => $registeredSubjects,
-                    'mobile_no' => $mobileNo
+                    'mobile_no' => $mobileNo,
+                    'email' => $email
         ]);
     }
     
@@ -450,7 +453,7 @@ class EserviceController extends AppController
         }
         $previous_name = $this->fetchPreviousDetails($eserviceModel['id']);
         $mobile_no = Yii::$app->student->identity->mobile_no;
-        
+        $email = Yii::$app->student->identity->email;
         // Label for Supporting Document
         $label = "DOB Cerificate / School TC / Any Other Valid Govt ID proof";
         if(Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY 
@@ -533,6 +536,7 @@ class EserviceController extends AppController
                     'previous_name' => $previous_name,
                     'documentLabel' => $label,
                     'mobile_no' => $mobile_no,
+                    'email' => $email
                     
         ]);
     }
@@ -901,6 +905,7 @@ class EserviceController extends AppController
         //Fetching Previous Details
         $previous_dob = $this->fetchPreviousDetails($eserviceId);
         $mobileNo = Yii::$app->student->identity->mobile_no;
+         $email = Yii::$app->student->identity->email;
         $blockCode = Yii::$app->student->identity->block_code;
         $academicYearCode = Yii::$app->student->identity->academic_year_code;
         $courseCode = Yii::$app->student->identity->course_code;
@@ -988,7 +993,8 @@ class EserviceController extends AppController
                     'startDate' => $startDate,
                     'endDate' => $endDate,
                     'documentLabel' => $label,
-                    'mobile_no' => $mobileNo
+                    'mobile_no' => $mobileNo,
+                     'email'=> $email
         ]);
     }
     
@@ -997,6 +1003,7 @@ class EserviceController extends AppController
         $enrollmentNo = Yii::$app->student->identity->enrollment_no;
         $streamCode = Yii::$app->student->identity->stream_code;
         $mobile_no = Yii::$app->student->identity->mobile_no;
+        $email = Yii::$app->student->identity->email;
          
         if(!in_array($streamCode, array( \common\models\Stream::STREAM_1CODE,  \common\models\Stream::STREAM_2CODE, \common\models\Stream::STREAM_5CODE))){
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
@@ -1069,7 +1076,8 @@ class EserviceController extends AppController
                     'model' => $model,
                     'guid' => $guid, 
                     'title' => $title,
-                    'mobile_no' => $mobile_no
+                    'mobile_no' => $mobile_no,
+                    'email'=> $email
         ]);
     }
     
@@ -1335,6 +1343,7 @@ class EserviceController extends AppController
 
         $streamCode = Yii::$app->student->identity->stream_code;
         $mobileNo = Yii::$app->student->identity->mobile_no;
+        $email = Yii::$app->student->identity->email;
         $eserviceModel = $this->_validateEservice($guid, [Eservice::ADD_TOC]);
         $eserviceId = $eserviceModel['id'];
         $model = new \frontend\models\eservices\AddToc;
@@ -1469,6 +1478,7 @@ class EserviceController extends AppController
                     'student' => $student,
                     'registeredSubjects' => $registeredSubjects,
                     'mobile_no' => $mobileNo,
+                    'email' => $email,
                     'rejectedToc' => $rejectedToc
         ]);
     }
@@ -1749,11 +1759,26 @@ class EserviceController extends AppController
     public function actionSendOtp()
     {
         try {
+            $params['name'] = Yii::$app->student->identity->name;
             if(isset($_POST['mobile']) && !empty($_POST['mobile'])){
-                 $sendOtp = $this->generateAndSendOtp($_POST['mobile']);
-            }else{
-                $sendOtp = $this->generateAndSendOtp(Yii::$app->student->identity->mobile_no);
+                 $params['mobile'] = $_POST['mobile'];
+                 $message = 'Otp Send successfully to Mobile: ' . Yii::$app->student->identity->mobile_no;
             }
+            elseif(isset($_POST['email']) && !empty($_POST['email'])){
+                $params['email'] = $_POST['email'];
+                 $message = 'Otp Send successfully to email: ' . Yii::$app->student->identity->email;
+            }else{
+                if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_DOMESTIC){
+                    $params['mobile'] = Yii::$app->student->identity->mobile_no;
+                     $message = 'Otp Send successfully to Mobile: ' . Yii::$app->student->identity->mobile_no;
+                }else{
+                    $params['email'] = Yii::$app->student->identity->email;
+                    
+                    $message = 'Otp Send successfully to email: ' . Yii::$app->student->identity->email;
+                }
+                
+            }
+             $sendOtp = $this->generateAndSendOtp($params);
             
         }
         catch (\Exception $ex) {
@@ -1763,25 +1788,34 @@ class EserviceController extends AppController
         return \components\Helper::outputJsonResponse([
                     'status' => 1,
                     'modal' => $this->renderAjax('partials/_otp_modal'),
-                    'mobileOtpId' => $sendOtp['mobileOtpId'],
-                    'message' => 'Otp Send successfully to Mobile: ' . Yii::$app->student->identity->mobile_no 
+                    'mobileOtpId' => isset($sendOtp['mobileOtpId'])? $sendOtp['mobileOtpId']: '',
+                    'emailOtpId' => isset($sendOtp['emailOtpId'])? $sendOtp['emailOtpId']: '',    
+                    'message' => $message
         ]);
     }
 
-    private function generateAndSendOtp($mobile)
+    private function generateAndSendOtp($params = [])
     {
+        //Send OTP in email
+        if (!empty($params['email'])) {
+            $otpLogModel = \common\models\OtpLogs::generateOtp(OtpLogs::EMAIL_OTP, $params['email']);
+            Yii::$app->email->sendRegistrationOtpEmail($params['email'], $params['name'], $otpLogModel->otp);
+        }
+
         // Send OTP in mobile
-        if ($mobile) {
-            $mobileOtpModel = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP, $mobile);
-            \Yii::$app->sms->send($mobile, ['otp' => $mobileOtpModel->otp]);
+        if (!empty($params['mobile'])) {
+            $mobileOtpModel = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP, $params['mobile']);
+            \Yii::$app->sms->send($params['mobile'], ['otp' => $mobileOtpModel->otp]);
         }
 
         return [
             'status' => 1,
+            'emailOtpId' => !empty($otpLogModel->id) ? $otpLogModel->id : 0,
             'mobileOtpId' => !empty($mobileOtpModel->id) ? $mobileOtpModel->id : 0
         ];
     }
 
+    
     public function actionValidateOtp()
     {
         if (Yii::$app->request->isAjax) {

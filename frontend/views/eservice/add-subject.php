@@ -43,19 +43,36 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
                                         <div class="col-12">
                                             <div class="clearfix"></div>
                                             <div class="col-12 col-md-4">
+                                                <?php if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_DOMESTIC): ?>
                                                 <div class="form-group">
                                                 <?= Html::label('Registered Mobile No', 'mobile_no') ?>
                                                 <?=
                                                     Html::textInput('mobile_no', $mobile_no,[
-                                                        'autofocus' => true, 'placeholder' => 'Enter Mobile No', 'class' => 'form-control is__form__field mobile-field',  'readOnly' => true])
+                                                        'autofocus' => true, 'placeholder' => 'Enter Mobile No', 'class' => 'form-control is__form__field entry-field',  'readOnly' => true])
                                                     ;
                                                 ?>
                                                  <?=
-                                                   Html::hiddenInput("mobile_verified", '0', [
+                                                   Html::hiddenInput("otp_verified", '0', [
                                                         'autofocus' => false,
-                                                        'class' => 'c9n-ippt mobile-verified']);
+                                                        'class' => 'c9n-ippt otp-verified']);
                                                     ?>
                                                </div>
+                                                <?php else: ?>
+                                                <div class="form-group">
+                                                <?= Html::label('Registered Email', 'email') ?>
+                                                <?=
+                                                    Html::textInput('email', $email,[
+                                                        'autofocus' => true, 'placeholder' => 'Enter Mobile No', 'class' => 'form-control is__form__field entry-field',  'readOnly' => true])
+                                                    ;
+                                                ?>
+                                                 <?=
+                                                   Html::hiddenInput("otp_verified", '0', [
+                                                        'autofocus' => false,
+                                                        'class' => 'c9n-ippt otp-verified']);
+                                                    ?>
+                                               </div>
+                                                
+                                                 <?php endif ?>
                                             </div>
                                         </div>
                                         <div class="col-12 col-md-4">

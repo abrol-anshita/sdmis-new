@@ -18,7 +18,9 @@ class DobCorrectionForm extends Model
     public $is_name_correction;
     public $start_date;
     public $end_date;
-    public $mobile_verified;
+    public $mobile_no;
+    public $email;
+    public $otp_verified;
     /**
      * @var \common\models\User
      */
@@ -31,7 +33,7 @@ class DobCorrectionForm extends Model
     public function rules()
     {
         return [
-            [['correction_type', 'previous_details', 'new_details', 'start_date', 'end_date', 'mobile_verified'], 'required'],
+            [['correction_type', 'previous_details', 'new_details', 'start_date', 'end_date', 'otp_verified'], 'required'],
             [['supporting_document'],
                 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
             ['new_details', 'validateCorrection'], 
