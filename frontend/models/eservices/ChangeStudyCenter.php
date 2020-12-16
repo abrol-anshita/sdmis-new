@@ -16,7 +16,8 @@ class ChangeStudyCenter extends Model
     public $study_center_id;
     public $correction_type;
     public $mobile_no;
-    public $mobile_verified;
+    public $email;
+    public $otp_verified;
     public $supporting_document;
 
 
@@ -27,7 +28,7 @@ class ChangeStudyCenter extends Model
     {
         return [
             [['study_center_country', 'study_center_state', 'study_center_district', 'study_center_id', 'correction_type'], 'integer'],
-            [['mobile_no'], 'required'],
+            [['otp_verified'], 'required'],
             [['supporting_document'],
                 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024]
             
