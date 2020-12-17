@@ -1193,6 +1193,7 @@ class StudentFee extends BaseStudentFee
                 }
             }
             $list['id'] = $studentFeeModel['id'];
+            $list['feeIds'][] = $studentFeeModel['id'];
         }
         return $list;
     }

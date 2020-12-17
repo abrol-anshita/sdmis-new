@@ -142,8 +142,22 @@ if ($type == Student::TMA_REGISRTATION) {
                                                     </tr>
                                                     <tr>
                                                         <td><strong>Bank Transaction Ref No(Valid for Online Payment)</strong></td>
-                                                        <?php if (!empty($transaction)): ?>
-                                                            <td><?= !empty($transaction['gateway_id']) ? $transaction['gateway_id'] : $transaction['transaction_id'] ?></td>  
+                                                        <?php if (!empty($transactions)): ?>
+                                                            <td>
+                                                                <table class="table table-bordered table-responsive">
+                                                                    <tbody>
+                                                                    <?php  foreach($transactions as $transaction): ?>
+                                                                        <tr>
+                                                                            <td>
+                                                                                <?= !empty($transaction['gateway_id']) ? $transaction['gateway_id'] : $transaction['transaction_id'] ?>
+                                                                            </td>
+                                                                            <td align="right">
+                                                                                <?=date("Y-m-d h:i:s A",$transaction['created_on']);?>
+                                                                            </td>
+                                                                        </tr>
+                                                                    <?php   endforeach; ?>
+                                                                    </tbody>
+                                                                </table>
                                                         <?php endif; ?>
                                                     </tr>
                                                     <?php if ($type == Student::TMA_REGISRTATION): ?>

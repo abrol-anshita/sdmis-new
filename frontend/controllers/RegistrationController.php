@@ -1854,16 +1854,18 @@ class RegistrationController extends AppController
                 $this->setErrorMessage('No exam fee found.');
                 return $this->refresh();
             }
-            $transaction = \common\models\Transaction::findByStudentId($studentModel['id'], [
-                        'studentFeeId' => $studentExamFee['id'],
-                        'payStatus' => \common\models\Transaction::TYPE_STATUS_PAID,
-            ]);
-
+            foreach($studentExamFee['feeIds'] as $studentFeeId){
+                $transactions[] = \common\models\Transaction::findByStudentId($studentModel['id'], [
+                            'studentFeeId' => $studentFeeId,
+                            'payStatus' => \common\models\Transaction::TYPE_STATUS_PAID,
+                ]);
+            }
+            
             return $this->render('@common/views/receipt/_exam-fee-receipt.php', [
                         'studentModel' => $studentModel,
                         'studentFee' => $studentExamFee,
                         'subjects' => $examSubjects,
-                        'transaction' => $transaction,
+                        'transactions' => $transactions,
                         'type' => Student::EXAM_REGISRTATION
             ]);
         }
