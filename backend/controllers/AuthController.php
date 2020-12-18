@@ -25,10 +25,10 @@ class AuthController extends AdminController
         return [
             'access' => [
                 'class' => \yii\filters\AccessControl::className(),
-                'only' => ['logout', 'rc-wise-examination-report'],
+                'only' => ['logout'],
                 'rules' => [
                     [
-                        'actions' => ['logout', 'rc-wise-examination-report'],
+                        'actions' => ['logout'],
                         'allow' => true,
                         'roles' => ['@'],
                     ],
