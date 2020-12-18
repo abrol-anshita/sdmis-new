@@ -152,7 +152,11 @@ class Transaction extends BaseTransaction
         }
         
         if (isset($params['studentFeeId'])) {
-            $modelAQ->andWhere($tableName . '.student_fees_id =:studentFeeId', [':studentFeeId' => $params['studentFeeId']]);
+            if(is_array($params['studentFeeId'])){
+                $modelAQ->andWhere(['IN' , $tableName . '.student_fees_id' , $params['studentFeeId']]);
+            }else{
+                $modelAQ->andWhere($tableName . '.student_fees_id =:studentFeeId', [':studentFeeId' => $params['studentFeeId']]);
+            }
         }
 
         if (isset($params['type'])) {
