@@ -707,4 +707,15 @@ class StudyCenterController extends AdminController
             'studyCenterModel' => $studyCenterModel
         ]);
     }
+    
+     public function actionOtherLogin($guid)
+    {
+            $studyCentreModel = $this->findByModel($guid);
+            $valid = time() + (5 * 60); //5 min
+            $token = md5(Yii::$app->security->generateRandomString(32)) . '_' . $valid;
+            $redirectUrl =  Yii::$app->params['examDomain'] . '/auth/sso-login?otp=' . $token.'&code='.$studyCentreModel ->code;
+            //echo $redirectUrl;exit;
+            return $this->redirect($redirectUrl);
+    }
+    
 }
