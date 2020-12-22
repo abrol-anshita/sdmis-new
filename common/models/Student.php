@@ -1518,6 +1518,35 @@ class Student extends BaseStudent implements IdentityInterface
 
         return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
     }
+    
+    public static function getStudentExamSubjectGroupByRegion($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [new \yii\db\Expression("regional.code, CONCAT(regional.code,'-',regional.name) AS regional, COUNT(DISTINCT CASE WHEN existing_learner = " . self::IS_EXISTING_LEARNER_YES . " THEN student.`id` END) AS old_student, COUNT(DISTINCT CASE WHEN existing_learner = " . self::IS_EXISTING_LEARNER_NO . " THEN student.`id` END) AS new_student, COUNT(DISTINCT student.`id`) AS total")],
+            'joinRegional' => 'innerJoin',
+            'groupBy' => ["regional.code", "CONCAT(regional.code,'-',regional.name)"],
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'forceCache' => true,
+            'cacheTime' => \common\components\caching\base\Cache::CACHE_FOR_1HR 
+        ];
+
+        if (isset($params['type']) && $params['type'] == 'archieve') {
+            $queryParams['joinStudentExamSubjectArchieveAsSubQuery'] = 'innerJoin';
+        }
+        else {
+            $queryParams['joinStudentExamSubjectAsSubQuery'] = 'innerJoin';
+        }
+        
+        if(isset($params['regionalCode'])){
+            $queryParams['selectCols'] = [new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name) AS studyCenterName, COUNT(DISTINCT CASE WHEN existing_learner = " . self::IS_EXISTING_LEARNER_YES . " THEN student.`id` END) AS old_student, COUNT(DISTINCT CASE WHEN existing_learner = " . self::IS_EXISTING_LEARNER_NO . " THEN student.`id` END) AS new_student, COUNT(DISTINCT student.`id`) AS total")];
+            $queryParams['joinStudyCenter'] = 'innerJoin';
+            $queryParams['groupBy'] = ["study_center.code", "CONCAT(study_center.code,'-',study_center.name)"];
+        }
+
+        unset($params['type']);
+
+        return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+    }
 
     public static function getStudentGroupByStudyCenter($params = [])
     {

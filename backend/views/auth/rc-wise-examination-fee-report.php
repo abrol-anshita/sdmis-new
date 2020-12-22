@@ -284,7 +284,9 @@ $accountHead = common\models\AccountHead::getAccountHeadTitleDropdown(['parentCo
                                                 $grandTotal['totalOldStudent'] = (isset($grandTotal['totalOldStudent'])) ? $grandTotal['totalOldStudent'] + $record['old_student'] : $record['old_student'];
                                                 $grandTotal['totalNewStudent'] = (isset($grandTotal['totalNewStudent'])) ? $grandTotal['totalNewStudent'] + $record['new_student'] : $record['new_student'];
                                             }
-                                            $grandTotal['totalFee'] = (isset($grandTotal['totalFee'])) ? $grandTotal['totalFee'] + $record['total_fee'] : $record['total_fee'];
+                                            if(isset($record['total_fee'])) {
+                                                $grandTotal['totalFee'] = (isset($grandTotal['totalFee'])) ? $grandTotal['totalFee'] + $record['total_fee'] : $record['total_fee'];
+                                            }
                                             ?>
                                             <tr>
                                                 <td align="right"><?= $count++; ?></td>

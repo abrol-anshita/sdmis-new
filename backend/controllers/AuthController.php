@@ -369,10 +369,10 @@ class AuthController extends AdminController
         $records = $activeExamBlock = [];
         if(empty($queryParams)) {
             $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
-            $records = $this->__commonRcWiseActiveReport($activeExamBlock);
+            $records = $this->__commonRcWiseFeeActiveReport($activeExamBlock);
         }
         else {
-            $records = $this->__commonRcWiseReport($queryParams);
+            $records = $this->__commonRcWiseFeeReport($queryParams);
         }
 
         return $this->render('rc-wise-examination-fee-report.php', [
@@ -405,7 +405,7 @@ class AuthController extends AdminController
         ]);
     }
     
-    private function __commonRcWiseActiveReport($activeExamBlock)
+    private function __commonRcWiseFeeActiveReport($activeExamBlock)
     {
         $currentAccountHead = \common\models\AccountHead::getPublicExamAccountHeadData([]);
         
@@ -421,7 +421,7 @@ class AuthController extends AdminController
         return \common\models\Student::getStudentFeeGroupByRegion($params);
     }
 
-    private function __commonRcWiseReport($queryParams = [])
+    private function __commonRcWiseFeeReport($queryParams = [])
     {        
         $params = [];
 
@@ -467,6 +467,49 @@ class AuthController extends AdminController
         $params['StudentFeeModule'] = \common\models\StudentFee::MODULE_EXAM_FEE;
         $params['StudentFeeStatus'] = \common\models\StudentFee::STATUS_PAID;
         return \common\models\Student::getStudentFeeGroupByRegion($params);
+    }
+    
+    private function __commonRcWiseActiveReport($activeExamBlock)
+    {
+        $currentAccountHead = \common\models\AccountHead::getPublicExamAccountHeadData([]);
+        
+        $params = [];
+        $params['type'] = 'current';
+        $params['studentExamSubjectYear'] = $activeExamBlock['academicYearCode'];
+        $params['studentExamSubjectBlock'] = $activeExamBlock['blockCode'];
+        return \common\models\Student::getStudentExamSubjectGroupByRegion($params);
+    }
+
+    private function __commonRcWiseReport($queryParams = [])
+    {        
+        $params = [];
+
+        $params['type'] = isset($queryParams['type']) ? $queryParams['type'] : 'current';
+        if (isset($queryParams['course']) && !empty($queryParams['course'])) {
+            $params['courseCode'] = $queryParams['course'];
+        }
+
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $params['regionalCode'] = $queryParams['regionalCode'];
+        }
+
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['studentExamSubjectYear'] = $queryParams['academicYearCode'];
+        }
+
+        if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+            $params['studentExamSubjectBlock'] = $queryParams['blockCode'];
+        }
+        
+        if (isset($queryParams['column']) && !empty($queryParams['column'])) {
+            $params['orderBy'] = $queryParams['column'];
+            $params['orderDirection'] = ($queryParams['order'] == 'SORT_ASC') ? SORT_ASC : SORT_DESC;
+        }
+        else {
+            $params['orderBy'] = ['regional_code' => SORT_ASC];
+        }
+        
+        return \common\models\Student::getStudentExamSubjectGroupByRegion($params);
     }
 
     /**
