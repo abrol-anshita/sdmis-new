@@ -62,6 +62,7 @@ class TmaSearch extends StudentSubject
     {
         $current_academic_code = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
         $current_block = Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
+        $eligible_year = $current_academic_code - 5;
         if ($current_block == Block::STREAM_1BLOCK_1_CODE) {
             $blockCode = Block::STREAM_1BLOCK_1_CODE;
             $academicCode = $current_academic_code;
@@ -70,7 +71,7 @@ class TmaSearch extends StudentSubject
         if ($current_block == Block::STREAM_1BLOCK_2_CODE) {
             $blockCode = Block::STREAM_1BLOCK_1_CODE;
             $academicCode = $current_academic_code + 1;
-            $previousAcademicCode = $current_academic_code;
+            $previousAcademicCode = $current_academic_code -1;
         }
         $query = StudentSubject::find()
                 ->select('student_subject.student_id,'
@@ -132,9 +133,11 @@ class TmaSearch extends StudentSubject
 
         if ($type == Student::TMA_PREVIOUS_YEAR) {
             $query->innerJoin('student_exam_subject', 'student.id = student_exam_subject.student_id and student_exam_subject.subject_code = student_subject.subject_code');
-            $query->andWhere('student_exam_subject.academic_year_code =:academicYearCode', [':academicYearCode' => $academicCode]);
-            $query->andWhere('student_exam_subject.block_code =:blockCode', [':blockCode' => $blockCode]);
-            //$query->andWhere(new \yii\db\Expression("NOT(student.academic_year_code = " . $previousAcademicCode . " and student.block_code = " . $blockCode . ")"));
+           // $query->andWhere('student_exam_subject.academic_year_code =:academicYearCode', [':academicYearCode' => $academicCode]);
+           // $query->andWhere('student_exam_subject.block_code =:blockCode', [':blockCode' => $blockCode]);
+            $query->andWhere(new \yii\db\Expression("student.academic_year_code between " . $eligible_year . " and  " . $previousAcademicCode));
+            $query->andWhere(new \yii\db\Expression("NOT(student.academic_year_code = " . $previousAcademicCode . " and student.block_code = " . $current_block . ")"));
+            $query->andWhere(new \yii\db\Expression("NOT(student.academic_year_code = " . $eligible_year . " and student.block_code = " . $blockCode . ")"));
         }
 
 
@@ -187,7 +190,7 @@ class TmaSearch extends StudentSubject
         }
         //echo "hi";exit;
     // echo $query->createCommand()->rawSql;
-   //  exit;
+    //exit;
         return $dataProvider;
     }
 
