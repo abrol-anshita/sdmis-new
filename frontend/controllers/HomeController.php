@@ -406,7 +406,11 @@ class HomeController extends AppController
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No student found!!');
         }
-
+        
+        if ($studentModel->is_exam_fee !== 0) {
+            throw new \components\exceptions\AppException('You are not eligible to pay exam fee');
+        }
+        
         $studentId = $studentModel->id;
 //        $result = StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
 //        if (empty($result['data']) && empty($studentModel->test_enrollment_no)) {
@@ -454,6 +458,10 @@ class HomeController extends AppController
 
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No student found!!');
+        }
+        
+        if ($studentModel->is_exam_fee !== 0) {
+            throw new \components\exceptions\AppException('You are not eligible to pay exam fee');
         }
 
         $studentId = $studentModel->id;
