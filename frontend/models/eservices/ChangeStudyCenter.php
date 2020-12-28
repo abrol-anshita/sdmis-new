@@ -28,7 +28,7 @@ class ChangeStudyCenter extends Model
     {
         return [
             [['study_center_country', 'study_center_state', 'study_center_district', 'study_center_id', 'correction_type'], 'integer'],
-            [['otp_verified'], 'required'],
+            //[['otp_verified'], 'required'],
             [['supporting_document'],
                 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024]
             
