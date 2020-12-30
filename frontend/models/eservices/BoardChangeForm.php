@@ -53,7 +53,6 @@ class BoardChangeForm extends Model
                 //saving the file to temporary folder
                 if ($this->supporting_document->saveAs($filePath)) {
                     $result = \common\models\Media::saveOnS3($fileName . '.' . $extension, $extension);
-                    print_r($result);exit;
                     if (!empty($result['media'])) {
                         $mediaId = $result['media']['orig'];
                         return $mediaId;
