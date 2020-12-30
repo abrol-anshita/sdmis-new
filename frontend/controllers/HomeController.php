@@ -18,6 +18,7 @@ use common\models\Subject;
 use common\models\StudentRecheckSubject;
 use common\models\search\VideoGallerySearch;
 use yii\web\UploadedFile;
+use common\models\Transaction;
 
 /**
  * Description of HomeController
@@ -48,7 +49,7 @@ class HomeController extends AppController
                             ],
                             [
                                 'actions' => ['dashboard', 'print-form', 'payment-receipt', 'fees', 'notification'
-                                    , 'view-exam-fee', 'pay-exam-fee', 'generate-reference-no'],
+                                    , 'view-exam-fee', 'pay-exam-fee', 'generate-reference-no', 'payment-scheduler'],
                                 'allow' => true,
                                 'roles' => ['@'],
                             ],
@@ -1230,6 +1231,37 @@ class HomeController extends AppController
         return $this->render('ode/_instructions', [
             'isConsent' => $isConsent
         ]);
+    }
+    
+    public function actionPaymentScheduler($transactionId)
+    {
+        $transactionId = Yii::$app->security->validateData($transactionId, Yii::$app->params['hashKey']);
+        if (!$transactionId) {
+            throw new \components\exceptions\AppException('Invalid payment details');
+        }
+        
+        $transactionModel = Transaction::findById($transactionId, [
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if(empty($transactionModel)){
+            throw new \components\exceptions\AppException("Invalid Transaction");
+        }
+        
+        try{
+            $transactionObj = new Transaction();
+            $result = $transactionObj->processScheduler($transactionModel->id, $transactionModel->type);
+            if($result == true){
+                $this->setSuccessMessage('Transaction has been updated successfully');
+            }else{
+                $this->setErrorMessage($transactionObj->schedulerJobError);
+            }
+            
+            return $this->redirect(Yii::$app->request->referrer);
+        } catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+        
     }
     
 }
