@@ -1,4 +1,5 @@
 <?php
+use common\models\Transaction;
 $this->title = 'Payment History';
 ?>
 <div class="page-bodySection">
@@ -28,10 +29,15 @@ $this->title = 'Payment History';
                                                                             </a>
                                                                         </td>
                                                                     </tr>
-                                                                    <tr class="<?= $paymentDetail['status'] == common\models\Transaction::TYPE_STATUS_PAID ? 'bg-success' : ''?>">
+                                                                    <tr class="<?= $paymentDetail['status'] == Transaction::TYPE_STATUS_PAID ? 'bg-success' : ''?>">
                                                                         <td>Date:<br><strong><?= date('d-m-Y', $paymentDetail['modified_on'])?></strong></td>
                                                                         <td>Amount:<br><strong><?= $studentModel->currencySign($studentModel->admission_type).$paymentDetail['amount']?></strong></td>
-                                                                        <td>Status:<br><strong><?= $paymentDetail['status']?></strong></td>
+                                                                        <td>Status:<br><strong><?= $paymentDetail['status']?></strong><?php if($paymentDetail['status'] == Transaction::TYPE_STATUS_FAILED) :  ?>
+                                                                            <a style="float: right" href="<?= \yii\helpers\Url::toRoute(['/home/payment-scheduler', 'transactionId' => Yii::$app->security->hashData($paymentDetail['id'], Yii::$app->params['hashKey'])])?>" >
+                                                                                <span class="fa fa-clock-o mr-1"></span>Schedule
+                                                                            </a>
+                                                                            <?php   endif;?>
+                                                                        </td>
                                                                     </tr>
                                                                 <?php endforeach; ?>
                                                             <?php endif; ?>
