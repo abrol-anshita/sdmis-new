@@ -19,6 +19,7 @@ else {
                     'existOnly' => true
         ]);
     }
+    $studyCenterModel = \common\models\StudyCenter::findById($userConnectionModel['study_center_id']);
 }
 ?>
 <div class="page-main-content">
@@ -91,6 +92,21 @@ else {
                                         </div>
                                     </div>
                                 </div>
+                                
+                                <?php if (Yii::$app->user->hasStudyCenterRole()): ?>
+                                    <div class="counters__wrapper__main--tile clr1">
+                                        <div class="box">
+                                            <div class="counters__wrapper__main--tile--icon"><span class="fa fa-television"></span></div>
+                                            <div class="counters__wrapper__main--tile--content">
+                                                <span class="counter"> Eservices</span>
+                                                <div class="title__wrap">
+                                                    <span class="title"><a href="<?=  '/study-center/other-login?guid=' . $studyCenterModel['guid']?>" >Click Here</a></span>
+                                                    <a href="javascript:;" class="link hide">View all</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <?php endif; ?>
                             </div>
                         </div>
                     </div> 

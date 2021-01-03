@@ -714,7 +714,7 @@ class StudyCenterController extends AdminController
             $valid = time() + (5 * 60); //5 min
             $token = md5(Yii::$app->security->generateRandomString(32)) . '_' . $valid;
             $redirectUrl =  Yii::$app->params['examDomain'] . '/auth/sso-login?otp=' . $token.'&code='.$studyCentreModel ->code;
-            //echo $redirectUrl;exit;
+            //$redirectUrl =  'http://dev.exam-portal-admin.com' . '/auth/sso-login?otp=' . $token.'&code='.$studyCentreModel ->code;
             return $this->redirect($redirectUrl);
     }
     
