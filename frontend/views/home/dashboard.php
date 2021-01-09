@@ -220,7 +220,7 @@ $this->title = 'Dashboard';
                                                         ?>
                                                         <li><a href="<?= Url::toRoute(['home/ode-consent-instructions']) ?>" ><strong>ODE Consent <?= $isConsent ? ' (Submitted)' : '';?><span class="new--highlighterV2">New</span></strong></a></li>
                                                     <?php endif;?>
-                                                    <!--<li><a href="<?= Url::toRoute(['/search/hall-ticket']) ?>" target="_blank"><strong>Hall Ticket(Theory & Practical)<span class="new--highlighterV2">New</span></strong></a></li>-->
+                                                    <li><a href="<?= Url::toRoute(['/search/hall-ticket']) ?>" target="_blank"><strong>Hall Ticket(Practical)<span class="new--highlighterV2">New</span></strong></a></li>
                                                     <?php 
                                                     $examFeeStatusPaid = StudentFee::checkStudentFeeStatus([
                                                                 'studentId' => $studentModel->id,
