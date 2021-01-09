@@ -31,10 +31,10 @@ else {
                         <?= $this->render('/layouts/partials/flash-message.php') ?>
                         <div class="col-xs-12">
                             <?php if (Yii::$app->user->hasStudyCenterRole()): ?>
-                                <p class="text-center">
+<!--                                <p class="text-center">
                                     Practical Award Entry
                                     <a onclick="return confirm('Dear User, you will be redirected to the Exam Portal for further processing of Practical Awards. Kindly re-login on the exam portal.?');" class="text__cyan" href="https://examsadmin.nios.ac.in/auth/login" target="_blank">Click Here</a> 
-                                </p>
+                                </p>-->
                                 <?php if (Yii::$app->user->isForeignStudyCenter()): ?>
                                     <p class="text-center">
                                         Register Student For Stream 1
