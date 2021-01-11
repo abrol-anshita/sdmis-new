@@ -304,64 +304,6 @@ $params = $encrypt->getData();
                 </tr>
             </table>
         </div>
-        <div style="width:710px; padding:10px;  margin:auto; margin-top:15px; border:1px #000 solid; ">
-                <table width="100%" cellspacing="0" cellpadding="0" style="width:100%">
-
-                      <tr>
-                    <td align="center" style="padding-bottom:5mm; padding-top:10mm; text-align:center; font-size:13pt; font-weight:bold; color:#000">Important Instructions to learners with special reference to Covid-19 Pandemic</td>
-                  </tr>
-
-                   <tr>
-                    <td style="padding-bottom:5mm;"><table  cellspacing="0" style="width:100%;">
-                        <tr>
-                          <td valign="top" align="left"  style="width:5%; font-size:11pt; padding:2mm; text-align:center;">1. </td>
-                          <td valign="top" align="left" style="width:95%; font-size:11pt; padding:2mm; line-height:150%;">Learner must wear face mask and/or hand gloves and may carry a small transparent hand sanitizer bottle. </td>
-                        </tr>
-
-                        <tr>
-                          <td valign="top" align="left"  style="width:5%; font-size:11pt; padding:2mm; text-align:center;">2. </td>
-                          <td valign="top" align="left" style="width:95%; font-size:11pt; padding:2mm; line-height:150%;">At the time of entry into the examination centre, separate queue shall be formed for boys and girls and social distance of 02 meters shall be maintained.  </td>
-                        </tr>
-
-
-                         <tr>
-                          <td valign="top" align="left"  style="width:5%; font-size:11pt; padding:2mm; text-align:center;">3. </td>
-                          <td valign="top" align="left" style="width:95%; font-size:11pt; padding:2mm; line-height:150%;">At the entry gate of examination centre, the temperature of each learner shall be checked by thermal screening and in case a learner fails to meet the criteria of temperature, he/she shall not be permitted to take examination on that day. </td>
-                        </tr>
-
-                         <tr>
-                          <td valign="top" align="left"  style="width:5%; font-size:11pt; padding:2mm; text-align:center;">4. </td>
-                          <td valign="top" align="left" style="width:95%; font-size:11pt; padding:2mm; line-height:150%;">Learner having symptoms of fever, cough and cold shall be either seated in a separate room or shall not be allowed to appear in the exam on that day. </td>
-                        </tr>
-
-                         <tr>
-                          <td valign="top" align="left"  style="width:5%; font-size:11pt; padding:2mm; text-align:center;">5. </td>
-                          <td valign="top" align="left" style="width:95%; font-size:11pt; padding:2mm; line-height:150%;">5.	For entering the examination centre, candidate must bring the original Identity Card issued by NIOS along with Public Examination hall ticket for January-February, 2021 and another valid photo identity proof like Aadhar Card, Passport or PAN card etc.</td>
-                        </tr>
-
-
-                         <tr>
-                          <td valign="top" align="left"  style="width:5%; font-size:11pt; padding:2mm; text-align:center;">6. </td>
-                          <td valign="top" align="left" style="width:95%; font-size:11pt; padding:2mm; line-height:150%;">Carrying Mobile Phones, Cameras, bags, calculators and any other electronic gadgets etc. to the NIOS Examination Centre is prohibited. The learner may carry a personal transparent water bottle. </td>
-                        </tr>
-
-                         <tr>
-                          <td valign="top" align="left"  style="width:5%; font-size:11pt; padding:2mm; text-align:center;">7. </td>
-                          <td valign="top" align="left" style="width:95%; font-size:11pt; padding:2mm; line-height:150%;">The learner is advised to reach the examination centre sufficiently in advance.  </td>
-                        </tr>
-
-                          <tr>
-                          <td valign="top" align="left"  style="width:5%; font-size:11pt; padding:2mm; text-align:center;">8. </td>
-                          <td valign="top" align="left" style="width:95%; font-size:11pt; padding:2mm; line-height:150%;">On completion of exam, the learner should move out in an orderly manner – One candidate at a time.</td>
-                        </tr>
-
-                        </table>
-                        </td>
-                        </tr>
-
-
-                </table>
-              </div>
         <div class="buttonSection" style="width:100%; text-align:center;">
             <a href="javascript:;" class="print">Print</a>
             <a href="<?= yii\helpers\Url::toRoute(['search/index']) ?>" style="background: #db524b none repeat scroll 0 0;" class="">Back</a>
