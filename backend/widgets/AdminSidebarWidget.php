@@ -863,7 +863,8 @@ class AdminSidebarWidget extends Widget
             'practical-attendance' => [
                 'icon' => 'fa fa-file',
                 'url' => 'https://examsadmin.nios.ac.in',
-                'name' => 'Practical Attendance'
+                'name' => 'Practical Attendance',
+                'linkOptions' => ['target'=>'_blank'],
             ],
             'mark-attendance' => [
                 'icon' => 'fa fa-users',
