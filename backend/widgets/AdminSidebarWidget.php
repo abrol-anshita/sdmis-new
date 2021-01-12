@@ -862,8 +862,9 @@ class AdminSidebarWidget extends Widget
             ],
             'practical-attendance' => [
                 'icon' => 'fa fa-file',
-                'url' => Url::toRoute(['/modules/exam-center/practical-attendance']),
-                'name' => 'Practical Attendance'
+                'url' => 'https://examsadmin.nios.ac.in',
+                'name' => 'Practical Attendance',
+                'linkOptions' => ['target'=>'_blank'],
             ],
             'mark-attendance' => [
                 'icon' => 'fa fa-users',
@@ -1058,7 +1059,7 @@ class AdminSidebarWidget extends Widget
             ],
             'practical-Attendance' => [
                 'icon' => 'fa fa-book',
-                'url' => Url::toRoute(['/exam/attendance-sheet/practical']),
+                'url' => 'https://examsadmin.nios.ac.in',
                 'name' => 'Practical Attendance'
             ],
             'regional' => [
@@ -1604,7 +1605,7 @@ class AdminSidebarWidget extends Widget
             ],
             'practical-Attendance' => [
                 'icon' => 'fa fa-book',
-                'url' => Url::toRoute(['/exam/attendance-sheet/practical']),
+                'url' => 'https://examsadmin.nios.ac.in',
                 'name' => 'Practical Attendance'
             ],
             'student-eservices' => [
@@ -2029,7 +2030,7 @@ class AdminSidebarWidget extends Widget
             ],
             'practical-Attendance' => [
                 'icon' => 'fa fa-book',
-                'url' => Url::toRoute(['/exam/attendance-sheet/practical']),
+                'url' => 'https://examsadmin.nios.ac.in',
                 'name' => 'Practical Attendance'
             ],
             'pcp' => [
