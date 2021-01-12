@@ -864,7 +864,7 @@ class AdminSidebarWidget extends Widget
                 'icon' => 'fa fa-file',
                 'url' => 'https://examsadmin.nios.ac.in',
                 'name' => 'Practical Attendance',
-                'linkOptions' => ['target'=>'_blank'],
+                'target'=>'_blank',
             ],
             'mark-attendance' => [
                 'icon' => 'fa fa-users',
@@ -1060,7 +1060,8 @@ class AdminSidebarWidget extends Widget
             'practical-Attendance' => [
                 'icon' => 'fa fa-book',
                 'url' => 'https://examsadmin.nios.ac.in',
-                'name' => 'Practical Attendance'
+                'name' => 'Practical Attendance',
+                'target'=>'_blank',
             ],
             'regional' => [
                 'icon' => 'fa fa-ravelry',
@@ -1606,7 +1607,8 @@ class AdminSidebarWidget extends Widget
             'practical-Attendance' => [
                 'icon' => 'fa fa-book',
                 'url' => 'https://examsadmin.nios.ac.in',
-                'name' => 'Practical Attendance'
+                'name' => 'Practical Attendance',
+                'target'=>'_blank',
             ],
             'student-eservices' => [
                 'icon' => 'fa fa-graduation-cap',
@@ -2031,7 +2033,8 @@ class AdminSidebarWidget extends Widget
             'practical-Attendance' => [
                 'icon' => 'fa fa-book',
                 'url' => 'https://examsadmin.nios.ac.in',
-                'name' => 'Practical Attendance'
+                'name' => 'Practical Attendance',
+                'target'=>'_blank',
             ],
             'pcp' => [
                 'icon' => 'fa fa-list',
