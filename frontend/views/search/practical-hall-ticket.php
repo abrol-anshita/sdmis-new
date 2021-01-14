@@ -125,7 +125,7 @@ $params = $encrypt->getData();
                             <tr>
                                 <td style="width:20%;" valign="middle" align="left"></td>
                                 <td style="width:80%;" valign="middle" align="left">
-                                    <img align="center" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-logo-hall-ticket.png" style="margin-left:10mm;"/>
+                                    <img align="center" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-hall-ticket-logo.png" style="margin-left:10mm;"/>
                                 </td>
                             </tr>
                         </table>
