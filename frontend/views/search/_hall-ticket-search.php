@@ -18,9 +18,9 @@ $this->title = 'Hall Ticket';
     <div class="check__element">
         <div class="check__element-content is__form"> 
             <figure>
-                <img align="center" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-logo-hall-ticket.png" alt="Intimation / Hall Ticket For October 2018 - Secondary & Sr. Secondary Examination" class="img-fluid" />
+                <img align="center" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-hall-ticket-logo.png" alt="Intimation / Hall Ticket For <?= \Yii::$app->params['public.exam.label'] ?> - Secondary & Sr. Secondary Examination" class="img-fluid" />
             </figure> 
-            <h2 class="title">Hall Ticket generation for <?= \Yii::$app->params['public.exam.label'] ?> Examination (Practical)</h2>
+            <h2 class="title">Hall Ticket generation for <?= \Yii::$app->params['public.exam.label'] ?> Examination (Theory & Practical)</h2>
             <?=
                     $form->field($model, 'roll_number', [
                         'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
