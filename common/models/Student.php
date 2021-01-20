@@ -3261,7 +3261,7 @@ class Student extends BaseStudent implements IdentityInterface
                 'message' => 'You have already applied for change of exam centre.'
             ];
         }
-        $subHead = AccountHead::TYPE_PUBLIC_EXAMINATION. '1'. AccountHead::APRIL_PUBLIC_EXAM . AccountHead::SUB_REGISTRATION;
+        $subHead = AccountHead::TYPE_PUBLIC_EXAMINATION. '1'. AccountHead::OCTOBER_PUBLIC_EXAM . AccountHead::SUB_REGISTRATION;
         $params = [
             'module' => StudentFee::MODULE_EXAM_FEE,
             'accountHead' => AccountHead::TYPE_PUBLIC_EXAMINATION,
@@ -3272,7 +3272,7 @@ class Student extends BaseStudent implements IdentityInterface
         if(empty($studentFeeModel)){
             return [
                 'status' => false,
-                'message' => 'You have not paid public exam fee for October examination.'
+                'message' => 'You have not paid public exam fee for Jan/Feb examination.'
             ];
         }
         
