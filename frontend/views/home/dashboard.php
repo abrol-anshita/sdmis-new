@@ -359,7 +359,7 @@ $this->title = 'Dashboard';
                                     <div class="counters__wrapper__main--tile clr9">  
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-slideshare"></span></div>
                                         <div class="counters__wrapper__main--tile--title">
-                                            Personal Contract Programme (PCP) Schedule
+                                            Personal Contact Programme (PCP) Schedule
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
