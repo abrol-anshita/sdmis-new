@@ -279,7 +279,7 @@ $params = $encrypt->getData();
                             </tr>
                             <tr> 
                                 <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">4.</td>
-                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Candidate will not be allowed to appear in the exam if he/she reports after 2:30 PM. </td>
+                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Candidate will not be allowed to appear in the exam if he/she reports after commencement of the exam</td>
                             </tr>
                             <tr>
                                 <td colspan="2" style=""></td>
