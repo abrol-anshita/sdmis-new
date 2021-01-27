@@ -275,7 +275,7 @@ $params = $encrypt->getData();
                             </tr>
                             <tr> 
                                 <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">3.</td>
-                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Examination shall commence at 2:30 PM to 5:30 PM. The candidates must report at 1:30 PM </td>
+                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Theory Examination in INDIA will be from 2:30 PM to 5:30 PM and in other countries from 3:00 PM to 6:00 PM. The candidates must report minimum one hour before the commencement of the exam. </td>
                             </tr>
                             <tr> 
                                 <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">4.</td>
