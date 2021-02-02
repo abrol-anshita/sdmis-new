@@ -45,6 +45,10 @@ $eserviceList = \common\models\Eservice::getList();
                                 <span class="is__review-section__list--field">Academic Year</span>
                                 <span class="is__review-section__list--detail"><?= $studentModel['academic_year_code'] ?></span>
                             </li>
+                            <li>
+                                <span class="is__review-section__list--field">Alloted Study Centre</span>
+                                <span class="is__review-section__list--detail"><?= $studentData['studyCentre'] ?></span>
+                            </li>
                         </ul>    
                     </div>
                     <?php if (!empty($studentData['comments'])) { ?>
@@ -279,7 +283,7 @@ $eserviceList = \common\models\Eservice::getList();
                                                     <td class="text-right">
                                                         <?= empty($subject['tma_marks']) && !empty(StudentSubject::getTmsStatus()[$subject['tma_received']]) ? 
                                                             StudentSubject::getTmsStatus()[$subject['tma_received']] : 
-                                                            $subject['tma_marks'];
+                                                            (($subject['tma_received'] == StudentSubject::TMA_RECEIVE_AI) ? $subject['tma_marks']. "(Submitted by AI)" : (($subject['tma_received'] == StudentSubject::TMA_RECEIVE_RC) ? $subject['tma_revised_marks'] . "(Submitted by RC)" : ''));
                                                         ?>
                                                     </td>
                                                 </tr>
@@ -290,7 +294,7 @@ $eserviceList = \common\models\Eservice::getList();
                             </div>   
                         </div>
                     <?php } ?>
-                    <?= $this->render('_public-exam-subhects', ['studentModel' => $studentModel]);?>
+                    <?php // $this->render('_public-exam-subhects', ['studentModel' => $studentModel]);?>
                     <?php if (yii\helpers\ArrayHelper::isIn($studentModel['stream_code'], [common\models\Stream::STREAM_1CODE, common\models\Stream::STREAM_2CODE, common\models\Stream::STREAM_5CODE]) && !empty($studentStudyCentes)) { ?>
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">Study Centers</span></div>
