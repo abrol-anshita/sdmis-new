@@ -187,7 +187,8 @@ class StudentEserviceSearch extends StudentEservice {
                 || Yii::$app->user->hasStudentEserviceMakerRole() 
                 || Yii::$app->user->hasStudentEserviceVerifierRole()) {
             $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
-            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE, \common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE]]);
+            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE, 
+                \common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE, \common\models\Stream::STREAM_5CODE]]);
             $query->andWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
         }
         
