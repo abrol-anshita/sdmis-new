@@ -1223,7 +1223,8 @@ class RegistrationController extends AppController
             if (empty($studentModel)) {
                 throw new \components\exceptions\AppException('No student found with the given details !!', 404);
             }
-
+            $studyCenter = \common\models\StudyCenter::findById($studentModel['study_center_id']);
+            $studentData['studyCentre'] = (!empty($studyCenter)) ? $studyCenter['code'] . '-' . $studyCenter['name'] : '' ;
             $studentData['applicationStatus'] = \common\models\Student::getApplicationStatusNameById($studentModel);
             $studentData['applicationRcComment'] = $studentModel['application_status'] == 0 ? 'Verification is in process' : '';
             $studentData['documentComments'] = \common\models\StudentDocument::getStudentDocumentComment($studentModel['id']);
@@ -1241,7 +1242,7 @@ class RegistrationController extends AppController
                         'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
             ]);
             $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($studentModel['id']);
-
+//            echo "<pre>"; print_r($subjects); die;
             return $this->render('partials/_application-status', [
                         'studentData' => $studentData,
                         'studentModel' => $studentModel,
