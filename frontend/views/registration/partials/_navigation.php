@@ -146,7 +146,19 @@ use common\models\Student;
                                                     </a>
                                                 </li> 
                                             </ul>
-                                        </li>  
+                                        </li>
+                                        <li class="dropdown">
+                                            <a href="javascript:;"> 
+                                                ORMAS Project (Odisha)
+                                            </a>
+                                            <ul class="sub-sub-menu">
+                                                <li>
+                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_ORMAS])?>"> 
+                                                        ORMAS - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.'?> <?= $academicYearCode + 1; ?>)
+                                                    </a>
+                                                </li> 
+                                            </ul>
+                                        </li>
                                     </ul>
                                 </li>
                             <?php endif;?> 
