@@ -68,6 +68,7 @@ class Student extends BaseStudent implements IdentityInterface
     const SPECIAL_CATEGORY_SPQEM = 3;
     const SPECIAL_CATEGORY_ITI = 4;
     const SPECIAL_CATEGORY_OBE = 5;
+    const SPECIAL_CATEGORY_ORMAS = 6;
     const IS_TOC_YES = 1;
     const IS_TOC_NO = 0;
     const PREVIOS_QUAL_STATUS_PASS = 1;
@@ -2950,6 +2951,9 @@ class Student extends BaseStudent implements IdentityInterface
         elseif (!empty($studentModel->is_special_category) && $studentModel->is_special_category == self::SPECIAL_CATEGORY_OBE) {
             return 'OBE';
         }
+        elseif (!empty($studentModel->is_special_category) && $studentModel->is_special_category == self::SPECIAL_CATEGORY_ORMAS) {
+            return 'ORMAS';
+        }
         else {
             return 'GENERAL';
         }
@@ -2963,7 +2967,8 @@ class Student extends BaseStudent implements IdentityInterface
             self::SPECIAL_CATEGORY_NEPIA => 'NEPIA',
             self::SPECIAL_CATEGORY_SPQEM => 'SPQEM',
             self::SPECIAL_CATEGORY_ITI => 'ITI',
-            self::SPECIAL_CATEGORY_OBE => 'OBE'
+            self::SPECIAL_CATEGORY_OBE => 'OBE',
+            self::SPECIAL_CATEGORY_ORMAS => 'ORMAS'
         ];
     }
 
