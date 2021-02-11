@@ -46,8 +46,15 @@ class StudyCenter extends BaseStudyCenter {
     const STATUS_ACTIVE = 1;
     const STATUS_INACTIVE = 0;
     
-    const AI_NAME_CHANGE = 1;
-    const AI_NAME_CORRECTION = 2;
+    //const AI_NAME_CHANGE = 1;
+    //const AI_NAME_CORRECTION = 2;
+    const AI_COORDINATOR_NAME_CHANGE = 2;
+    const AI_COORDINATOR_NAME_CORRECTION = 26;
+    const AI_CHANGE_SCHOOL_NAME = 14;
+    const AI_PRINCIPAL_NAME_CORRECTION = 18;
+    const AI_VICE_PRINCIPAL_NAME_CORRECTION = 19;
+    const AI_PRINCIPAL_NAME_CHANGE = 24;
+    const AI_VICE_PRINCIPAL_NAME_CHANGE = 25;
     
     public function rules() {
         $baseRules = parent::rules();
@@ -939,12 +946,31 @@ class StudyCenter extends BaseStudyCenter {
             
             $saveParams = [];
             $prevData;
-            if(in_array($params['eserviceType'], [self::AI_NAME_CHANGE, self::AI_NAME_CORRECTION]) ){
+            
+            if(in_array($params['eserviceType'], [self::AI_PRINCIPAL_NAME_CHANGE, self::AI_PRINCIPAL_NAME_CORRECTION]) ){
                 $prevData = $studyCentreModel->principal_name;
                 $studyCentreModel->principal_name = $params['data'];
                 $saveParams[] = 'principal_name';
             }
+            
+            if(in_array($params['eserviceType'], [self::AI_COORDINATOR_NAME_CHANGE, self::AI_COORDINATOR_NAME_CORRECTION]) ){
+                $prevData = $studyCentreModel->coordinator_name;
+                $studyCentreModel->coordinator_name = $params['data'];
+                $saveParams[] = 'coordinator_name';
+            }
+            
+            if(in_array($params['eserviceType'], [self::AI_VICE_PRINCIPAL_NAME_CHANGE, self::AI_VICE_PRINCIPAL_NAME_CORRECTION]) ){
+                $prevData = $studyCentreModel->viceprincipal_name;
+                $studyCentreModel->viceprincipal_name = $params['data'];
+                $saveParams[] = 'viceprincipal_name';
+            }
 
+            if(in_array($params['eserviceType'], [self::AI_CHANGE_SCHOOL_NAME]) ){
+                $prevData = $studyCentreModel->name;
+                $studyCentreModel->name = $params['data'];
+                $saveParams[] = 'name';
+            }
+            
             $studyCentreModel->save(true, $saveParams);
             $transaction->commit();
             
