@@ -38,6 +38,31 @@ class DataController extends \api\controllers\service\base\BaseApiController
         
     }
     
+    public function  actionStudentExist()
+    {
+        $postParams = Yii::$app->request->post();
+        if (empty($postParams['authToken'])) {
+            return $this->outputResponse($this->badRequest, ['message' => 'Auth token can not be blank'], []);
+        }
+        
+        if (empty($postParams['enrollmentNo'])) {
+            return $this->outputResponse($this->badRequest, ['message' => 'Enrollment number can not be blank'], []);
+        }
+        
+        if($postParams['authToken'] != Yii::$app->params['apiAuthToken']){
+            return $this->outputResponse($this->badRequest, ['message' => 'Invalid Auth Token'], []);
+        }
+        
+        $studentModelExist = \common\models\Student::findByEnrollment($postParams['enrollmentNo']);
+
+        if(!$studentModelExist){
+            return $this->outputResponse($this->badRequest, ['message' => 'Invalid enrollment number'], []);
+        }
+        
+        return $this->outputResponse($this->statusCode, [], ['studentExist' => TRUE]);
+        
+        
+    }
     public function getStudentData($enrollmentNo, $preview = false)
     {
         $list = [];
