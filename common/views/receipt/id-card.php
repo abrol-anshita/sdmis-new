@@ -23,7 +23,7 @@ $params = serialize($params);
 $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $params);
 $params = $encrypt->getData();
 $studentAddressModel = common\models\StudentAddress::getStudentAddress($model->id);
-$academicYearList = common\models\AcademicYear::getAllAcademicYears();
+$academicYearList = common\models\AcademicYear::getAllAcademicYears(['streamCode' => $model->stream_code]);
 $blockList = \common\models\Block::getBlockStreamDropdown();
 
 $studentAddress = '';

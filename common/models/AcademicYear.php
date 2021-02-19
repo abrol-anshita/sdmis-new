@@ -174,7 +174,7 @@ class AcademicYear extends BaseAcademicYear
     
     public static function getAllAcademicYears($params = [])
     {
-        $params['currentCode'] = self::ACADEMIC_YEAR_2019; //AcademicYear::getActiveAcademicYearCode();
+        $params['currentCode'] = AcademicYear::getActiveAcademicYearCode($params['streamCode']);
         
         if(isset($params['currentActive']) && $params['currentActive'] == true){
            $params['currentCode'] = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE); 
