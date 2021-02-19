@@ -182,9 +182,9 @@ use common\models\Student;
                                             </li> -->
                                             <?php if (Yii::$app->student->isGuest): ?>
                                                 <li class="">
-                                                    <a href="<?= Url::toRoute(['/registration/exam']); ?>"> 
+<!--                                                    <a href="<?= Url::toRoute(['/registration/exam']); ?>"> 
                                                         Pay Exam Fee <?= \Yii::$app->params['public.exam.label'] ?>
-                                                    </a> 
+                                                    </a> -->
                                                 </li>
                                                 <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/exam-fee-receipt']); ?>"> 
@@ -194,9 +194,9 @@ use common\models\Student;
                                             <?php endif; ?>
                                             <?php if (!Yii::$app->student->isGuest && StudentExamSubject::hasPaymentAccess(Yii::$app->student->identity->id)): ?>
                                                 <li class="">
-                                                    <a href="<?php echo Url::toRoute(['/home/pay-exam-fee', 'guid' => Yii::$app->student->identity->guid]) ?>"> 
-                                                        Pay Exam Fee <?= \Yii::$app->params['public.exam.label'] ?>
-                                                    </a> 
+<!--                                                    <a href="<?php echo Url::toRoute(['/home/pay-exam-fee', 'guid' => Yii::$app->student->identity->guid]) ?>"> 
+                                                        Pay Exam Fee <?= \Yii::$app->params['public.exam.label'] ?> (closed)
+                                                    </a> -->
                                                 </li>
                                                 <li class="">
                                                     <a href="<?php echo Url::toRoute(['/home/payment-history']) ?>"> 
