@@ -69,6 +69,8 @@ class Student extends BaseStudent implements IdentityInterface
     const SPECIAL_CATEGORY_ITI = 4;
     const SPECIAL_CATEGORY_OBE = 5;
     const SPECIAL_CATEGORY_ORMAS = 6;
+    const SPECIAL_CATEGORY_UN_WOMEN = 7;
+    const SPECIAL_CATEGORY_DELHI_GOVT = 8;
     const IS_TOC_YES = 1;
     const IS_TOC_NO = 0;
     const PREVIOS_QUAL_STATUS_PASS = 1;
