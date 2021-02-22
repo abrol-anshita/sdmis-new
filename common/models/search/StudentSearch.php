@@ -568,7 +568,7 @@ class StudentSearch extends \common\models\Student
         return [
             self::IS_NEPIA => 'Is Nepia',
             self::IS_JAIL => 'Is Jail',
-            self::IS_SPQEM => 'Is SPQEM',
+            self::IS_SPQEM => 'Is SPQEM', 
             self::IS_ITI => 'Is ITI',
             self::IS_OBE => 'Is OBE',
             self::IS_APPLIED_ESERVICE => 'Applied E-Service',
