@@ -2956,6 +2956,12 @@ class Student extends BaseStudent implements IdentityInterface
         elseif (!empty($studentModel->is_special_category) && $studentModel->is_special_category == self::SPECIAL_CATEGORY_ORMAS) {
             return 'ORMAS';
         }
+        elseif (!empty($studentModel->is_special_category) && $studentModel->is_special_category == self::SPECIAL_CATEGORY_UN_WOMEN) {
+            return 'UN Women';
+        }
+        elseif (!empty($studentModel->is_special_category) && $studentModel->is_special_category == self::SPECIAL_CATEGORY_DELHI_GOVT) {
+            return 'Delhi Govt';
+        }
         else {
             return 'GENERAL';
         }
@@ -2970,7 +2976,9 @@ class Student extends BaseStudent implements IdentityInterface
             self::SPECIAL_CATEGORY_SPQEM => 'SPQEM',
             self::SPECIAL_CATEGORY_ITI => 'ITI',
             self::SPECIAL_CATEGORY_OBE => 'OBE',
-            self::SPECIAL_CATEGORY_ORMAS => 'ORMAS'
+            self::SPECIAL_CATEGORY_ORMAS => 'ORMAS',
+            self::SPECIAL_CATEGORY_UN_WOMEN => 'UN Women',
+            self::SPECIAL_CATEGORY_DELHI_GOVT => 'Delhi Govt'
         ];
     }
 
