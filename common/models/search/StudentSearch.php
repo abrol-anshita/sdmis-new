@@ -86,6 +86,10 @@ class StudentSearch extends \common\models\Student
     const IS_SPQEM = 5;
     const IS_ITI = 6;
     const IS_OBE = 7;
+    const IS_GENERAL = 8;
+    CONST IS_ORMAS = 9;
+    CONST IS_UN_WOMEN = 10;
+    CONST IS_DELHI_GOVT = 11;
     
 
     /**
@@ -317,6 +321,18 @@ class StudentSearch extends \common\models\Student
             }
             if (!empty($this->admission_type) && $this->admission_type == self::IS_OBE) {
                 $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_OBE]);
+            }
+            if (!empty($this->admission_type) && $this->admission_type == self::IS_GENERAL) {
+                $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_GENERAL]);
+            }
+            if(!empty($this->admission_type) && $this->admission_type == self::IS_ORMAS)    {
+                $query->andwhere('student.is_special_category = :isSpecialCategory', ['::isSpecialCategory' => Student::SPECIAL_CATEGORY_ORMAS]);
+            }
+            if (!empty($this->admission_type) && $this->admission_type == self::IS_UN_WOMEN) {
+                $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_UN_WOMEN]);
+            }
+            if (!empty($this->admission_type) && $this->admission_type == self::IS_DELHI_GOVT) {
+                $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_DELHI_GOVT]);
             }
         }
 
@@ -552,11 +568,15 @@ class StudentSearch extends \common\models\Student
         return [
             self::IS_NEPIA => 'Is Nepia',
             self::IS_JAIL => 'Is Jail',
-            self::IS_SPQEM => 'Is SPQEM',
+            self::IS_SPQEM => 'Is SPQEM', 
             self::IS_ITI => 'Is ITI',
             self::IS_OBE => 'Is OBE',
             self::IS_APPLIED_ESERVICE => 'Applied E-Service',
             self::IS_UPGRADED => 'Upgrated 10 to 12',
+            self::IS_GENERAL => 'Is General',
+            self::IS_ORMAS => 'Is ORMAS',
+            self::IS_UN_WOMEN => 'Is UN Women',
+            self::IS_DELHI_GOVT => 'Is Delhi Govt.'
         ];
     }
     

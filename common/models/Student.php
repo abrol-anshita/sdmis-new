@@ -69,6 +69,8 @@ class Student extends BaseStudent implements IdentityInterface
     const SPECIAL_CATEGORY_ITI = 4;
     const SPECIAL_CATEGORY_OBE = 5;
     const SPECIAL_CATEGORY_ORMAS = 6;
+    const SPECIAL_CATEGORY_UN_WOMEN = 7;
+    const SPECIAL_CATEGORY_DELHI_GOVT = 8;
     const IS_TOC_YES = 1;
     const IS_TOC_NO = 0;
     const PREVIOS_QUAL_STATUS_PASS = 1;
@@ -2954,6 +2956,12 @@ class Student extends BaseStudent implements IdentityInterface
         elseif (!empty($studentModel->is_special_category) && $studentModel->is_special_category == self::SPECIAL_CATEGORY_ORMAS) {
             return 'ORMAS';
         }
+        elseif (!empty($studentModel->is_special_category) && $studentModel->is_special_category == self::SPECIAL_CATEGORY_UN_WOMEN) {
+            return 'UN Women';
+        }
+        elseif (!empty($studentModel->is_special_category) && $studentModel->is_special_category == self::SPECIAL_CATEGORY_DELHI_GOVT) {
+            return 'Delhi Govt';
+        }
         else {
             return 'GENERAL';
         }
@@ -2966,9 +2974,11 @@ class Student extends BaseStudent implements IdentityInterface
             self::SPECIAL_CATEGORY_JAIL => 'Jail',
             self::SPECIAL_CATEGORY_NEPIA => 'NEPIA',
             self::SPECIAL_CATEGORY_SPQEM => 'SPQEM',
-            self::SPECIAL_CATEGORY_ITI => 'ITI',
+            self::SPECIAL_CATEGORY_ITI => 'ITI', 
             self::SPECIAL_CATEGORY_OBE => 'OBE',
-            self::SPECIAL_CATEGORY_ORMAS => 'ORMAS'
+            self::SPECIAL_CATEGORY_ORMAS => 'ORMAS',
+            self::SPECIAL_CATEGORY_UN_WOMEN => 'UN Women',
+            self::SPECIAL_CATEGORY_DELHI_GOVT => 'Delhi Govt'
         ];
     }
 
