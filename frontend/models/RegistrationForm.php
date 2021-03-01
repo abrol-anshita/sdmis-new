@@ -648,8 +648,8 @@ class RegistrationForm extends \yii\base\Model
             $indexList['stream_code'] = Stream::STREAM_3CODE;
         }
 
-        if ($stateList['stream_code'] >= Stream::STREAM_3CODE) {
-            $blockCode = \common\models\Block::getActiveBlock($stateList['stream_code']);
+        if ($indexList['stream_code'] >= Stream::STREAM_3CODE) {
+            $blockCode = \common\models\Block::getActiveBlock($indexList['stream_code']);
             if (empty($blockCode)) {
                 throw new \components\exceptions\AppException('Block Date data not found !!');
             }

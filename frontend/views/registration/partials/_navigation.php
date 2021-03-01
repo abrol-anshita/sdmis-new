@@ -182,9 +182,9 @@ use common\models\Student;
                                             </li> -->
                                             <?php if (Yii::$app->student->isGuest): ?>
                                                 <li class="">
-<!--                                                    <a href="<?= Url::toRoute(['/registration/exam']); ?>"> 
+                                                   <a href="<?= Url::toRoute(['/registration/exam']); ?>"> 
                                                         Pay Exam Fee <?= \Yii::$app->params['public.exam.label'] ?>
-                                                    </a> -->
+                                                    </a>
                                                 </li>
                                                 <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/exam-fee-receipt']); ?>"> 
