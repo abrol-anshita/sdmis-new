@@ -64,9 +64,9 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                 <?php $odeblockCode = \common\models\Block::getActiveBlock(Stream::STREAM_3CODE);?>
                                 <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_3CODE, 'block_code' => $odeblockCode]) ?>">On-Demand ( Dec 2019 to March 2020)</a>
                             </div>-->
-<!--                            <div class="quick__links-items item--main">
-                                <a href="<?= Url::toRoute(['/registration/exam']); ?>" target="_blank">Pay Exam Fee April-May 2020</a>
-                            </div>-->
+                           <div class="quick__links-items item--main">
+                                <a href="<?= Url::toRoute(['/registration/exam']); ?>" target="_blank">Pay Exam Fee June 2021</a>
+                            </div>
                             <div class="quick__links-items item--main">
                                 <a href="<?= Url::toRoute(['/registration/tma']); ?>" target="_blank">TMA Late Fee Submission</a>
                             </div>
