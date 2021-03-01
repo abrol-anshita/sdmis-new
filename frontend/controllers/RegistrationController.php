@@ -1355,14 +1355,14 @@ class RegistrationController extends AppController
         }
         
         // Condition for ODE Consent
-        $studentExamSubjects = \common\models\StudentExamSubjectApril20::findByStudentId($this->_studentModel->id, [
-            'isConsent' => \common\models\StudentExamSubjectApril20::IS_CONSENT_YES,
-            'existOnly' => true
-        ]);
+        // $studentExamSubjects = \common\models\StudentExamSubjectApril20::findByStudentId($this->_studentModel->id, [
+        //     'isConsent' => \common\models\StudentExamSubjectApril20::IS_CONSENT_YES,
+        //     'existOnly' => true
+        // ]);
         
-        if(!$studentExamSubjects){
-            throw new \components\exceptions\AppException('You have not provided consent for On Demand Examinations');
-        }
+        // if(!$studentExamSubjects){
+        //     throw new \components\exceptions\AppException('You have not provided consent for On Demand Examinations');
+        // }
         // Condition for ODE Consent
 
         $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($this->studentId);
