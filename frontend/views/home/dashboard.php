@@ -211,15 +211,15 @@ $this->title = 'Dashboard';
                                                             'existOnly' => true
                                                         ])
                                                     ?>
-                                                    <?php if($studentExamSubjects): ?>
+                                                    <?php  //if($studentExamSubjects): ?>
                                                         <?php
-                                                            $isConsent = \common\models\StudentExamSubjectApril20::findByStudentId($studentModel->id, [
-                                                                'isConsent' => \common\models\StudentExamSubjectApril20::IS_CONSENT_YES,
-                                                                'existOnly' => true
-                                                            ])
+                                                            // $isConsent = \common\models\StudentExamSubjectApril20::findByStudentId($studentModel->id, [
+                                                            //     'isConsent' => \common\models\StudentExamSubjectApril20::IS_CONSENT_YES,
+                                                            //     'existOnly' => true
+                                                            // ])
                                                         ?>
-                                                        <li><a href="<?= Url::toRoute(['home/ode-consent-instructions']) ?>" ><strong>ODE Consent <?= $isConsent ? ' (Submitted)' : '';?><span class="new--highlighterV2">New</span></strong></a></li>
-                                                    <?php endif;?>
+                                                        <!-- <li><a href="<?= Url::toRoute(['home/ode-consent-instructions']) ?>" ><strong>ODE Consent <?= $isConsent ? ' (Submitted)' : '';?><span class="new--highlighterV2">New</span></strong></a></li> -->
+                                                    <?php //endif;?>
                                                     <li><a href="<?= Url::toRoute(['/search/hall-ticket']) ?>" target="_blank"><strong>Hall Ticket(Practical)<span class="new--highlighterV2">New</span></strong></a></li>
                                                     <?php 
                                                     $examFeeStatusPaid = StudentFee::checkStudentFeeStatus([
