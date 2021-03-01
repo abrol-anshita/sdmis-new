@@ -326,7 +326,7 @@ class StudentSearch extends \common\models\Student
                 $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_GENERAL]);
             }
             if(!empty($this->admission_type) && $this->admission_type == self::IS_ORMAS)    {
-                $query->andwhere('student.is_special_category = :isSpecialCategory', ['::isSpecialCategory' => Student::SPECIAL_CATEGORY_ORMAS]);
+                $query->andwhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_ORMAS]);
             }
             if (!empty($this->admission_type) && $this->admission_type == self::IS_UN_WOMEN) {
                 $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_UN_WOMEN]);
