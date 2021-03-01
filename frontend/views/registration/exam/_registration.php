@@ -81,19 +81,19 @@ $form = ActiveForm::begin([
                                                             <td>(1)</td> 
                                                             <td>For all learners </td> 
                                                             <td>Without late fee </td> 
-                                                            <td><strong>23rd Nov. 2020 to 10th Dec. 2020.</strong></td>  
+                                                            <td><strong>01st March 2021 to 31st March 2021.</strong></td>  
                                                         </tr>
                                                         <tr>
                                                             <td>(2)</td> 
                                                             <td>For all learners</td> 
                                                             <td>With late fee Rs. 100/- per subject</td> 
-                                                            <td><strong>11th Dec. 2020 to 15th Dec. 2020.</strong></td>  
+                                                            <td><strong>01st April 2021 to 07th April 2021.</strong></td>  
                                                         </tr>
                                                         <tr>
                                                             <td>(3)</td> 
                                                             <td>For all learners</td> 
                                                             <td>With consolidate late fee Rs. 1500/-</td> 
-                                                            <td><strong>16th Dec. 2020 to 21th Dec. 2020.</strong></td>  
+                                                            <td><strong>08th April 2021 to 13th April 2021.</strong></td>  
                                                         </tr> 
                                                     </tbody>
                                                 </table>

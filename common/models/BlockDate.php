@@ -297,7 +297,7 @@ class BlockDate extends BaseBlockDate
             return false;
         }
         return [
-            'academicYearCode' => $activeBlock['academic_year_code'],
+            'academicYearCode' => $activeBlock['exam_year'],
             'blockCode' => $activeBlock['block_code'],
             'examStartDate' => $activeBlock['exam_fee_start_date'],
             'examEndDate' => $activeBlock['exam_fee_end_date'],
