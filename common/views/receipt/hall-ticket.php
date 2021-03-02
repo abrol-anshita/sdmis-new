@@ -21,6 +21,8 @@ if (!empty($studentModel->exam_center)) {
 if (!empty($photo)) {
     $params ['Photo'] = $photo;
 }
+$activeExamBlock = \common\models\BlockDate::getActiveExamBlock($studentModel->stream_code);
+// print_r($activeExamBlock); die;
 foreach ($examOnDemandModel as $key => $value) {
     $params['Subject' . ++$key] = $value->subject_code . '-' . $value->subjectCode->name;
 }
@@ -205,7 +207,14 @@ $params = $encrypt->getData();
 
                                 if ((!empty($studentModel->confirm_date))) {
                                     $rebook[$studentModel->subject_code] = $studentModel->subject_code;
+                                   
                                     $date = date('d-F-Y', strtotime($studentModel->confirm_date));
+                                    $confirmDate = date('Y-m-d', strtotime($studentModel->confirm_date));
+                                    $startDateTime =  $activeExamBlock['examStartDate'];
+                                    $endDateTime = $activeExamBlock['examExtensionDate'];
+                                    if($confirmDate < $startDateTime || $confirmDate > $endDateTime){
+                                        continue;
+                                    }
                                 }
                                 else {
                                     $date = 'Not-Confirmed';
