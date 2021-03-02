@@ -266,7 +266,7 @@ $this->title = 'Dashboard';
                                                         //     'existOnly' => true
                                                         // ])
                                                     ?>
-                                                    <li><a href="<?= Url::toRoute(['home/ode-consent-instructions']) ?>" ><strong>ODE Consent <?= $isConsent ? ' (Submitted)' : '';?><span class="new--highlighterV2">New</span></strong></a></li>
+                                                    <li><a href="<?php // Url::toRoute(['home/ode-consent-instructions']) ?>" ><strong>ODE Consent <?php // $isConsent ? ' (Submitted)' : '';?><span class="new--highlighterV2">New</span></strong></a></li>
                                                 <?php endif;?> -->
                                                 <!--Uncomment for normal ODE EXAM-->
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/registration/exam-dates']) ?>"><span class="fa fa-link"></span>Confirm Dates / Re-Book Seats</a></li> 
