@@ -20,6 +20,7 @@ class StudentEservice extends BaseStudentEservice
     const STATUS_FORWARDED_EVAL_VERIFIER = 7;
     const STATUS_FORWARDED_EVAL_APPROVER = 8;
     const STATUS_SUSPENDED = 9;
+    const STATUS_HIGHLIGHTED = 10;
 
     /**
      * @inheritdoc
@@ -529,7 +530,8 @@ class StudentEservice extends BaseStudentEservice
             self::STATUS_REVERIFIED => 'Re-Verified',
             self::STATUS_FINALVERIFIED => 'Final Verified',
             self::STATUS_FORWARDED => 'Forwarded to DIR',
-            self::STATUS_SUSPENDED => 'Suspended'
+            self::STATUS_SUSPENDED => 'Suspended',
+            self::STATUS_HIGHLIGHTED =>'Marked Master Name exists'
         ];
     }
 

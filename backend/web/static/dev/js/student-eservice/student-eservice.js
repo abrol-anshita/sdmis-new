@@ -52,6 +52,77 @@ var StudentEserviceController = (function($) {
                 });
             });
         },
+         markMastername: function() {
+            $('.markMastername').on('click', function(e) {
+                e.preventDefault();
+                var elem = $(this);
+                var url = 'student-eservice';
+                var guid = $(this).data("guid");
+                var name = $(this).data("name");
+                if (typeof guid === 'undefined' || guid === '') {
+                    var guid = $(elem).closest('ul').data('guid');
+                }
+                if (typeof guid === 'undefined' || guid === '') {
+                    return;
+                }
+                
+                bootbox.confirm({
+                        title: "Confirm",
+                        message: 'Master name - '+ name +' exists . Do you really want to mark Master Name exist?',
+                        className: "modal__wrapper",
+                        buttons: {
+                            confirm: {
+                                label: 'Yes',
+                                className: 'button blue small'
+                            },
+                            cancel: {
+                                label: 'Cancel',
+                                className: 'button grey small'
+                            }
+                        },
+                        callback: function(result) {
+                            if (result == true) {
+                                var url = baseHttpPath + '/student-eservice/mark-mastername';
+//                        if(isMakerRole) {
+//                            url = baseHttpPath + '/ondemand/maker/bulk-confirm-admission'
+//                        }
+
+                                $.ajax({
+                                    type: 'POST',
+                                    url: url,
+                                    dataType: 'json',
+                                    data: {requestGuid: guid, _csrf: yii.getCsrfToken()},
+                                    success: function(data, textStatus, jqXHR) {
+                                        if (data.success == "1") {
+                                            
+                                            $.fn.General_ShowErrorMessage({
+                                                title: 'Message',
+                                                message: 'Marked successfully.',
+                                                eventCallback: function() {
+                                                    window.location = window.location;
+                                                }
+                                            });
+                                            
+                                        }
+                                    },
+                                    error: function(jqXHR, textStatus, errorThrown) {
+                                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                    },
+                                    beforeSend: function(jqXHR, settings) {
+                                        $().showScreenLoader();
+                                    },
+                                    complete: function(jqXHR, textStatus) {
+                                        $().hideScreenLoader();
+                                    }
+                                });
+                            }
+                        }
+                    });
+            });
+        },
+         
+                    
+                    
         toPendingEservice: function() {
             $('.toPending').on('click', function(e) {
                 e.preventDefault();

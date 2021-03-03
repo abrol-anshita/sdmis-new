@@ -1,6 +1,8 @@
 <?php
 use common\models\StudentEservice;
 use \yii\helpers\Url;
+
+
 $docParams = [
     'selectCols' => ['student_eservice.media_id', 'media.cdn_path'],
     'joinMedia' => TRUE,
@@ -15,6 +17,7 @@ $this->registerJs('StudentEserviceController.rejectEservice();');
 $this->registerJs('StudentEserviceController.confirmEservice();');
 $this->registerJs('StudentEserviceController.forwardEservice();');
 $this->registerJs('StudentEserviceController.toPendingEservice();');
+$this->registerJs('StudentEserviceController.markMastername();');
 //$this->registerJs('StudentEserviceController.forwardEvalVerifier();');
 //$this->registerJs('StudentEserviceController.forwardEvalApprover();');
 
@@ -26,7 +29,7 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
             <?php if (!empty(\Yii::$app->session->has('summaryUrl'))): ?> 
                 <a class="button blue pull-left small" href="<?= \Yii::$app->session->get('summaryUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
             <?php endif; ?>
-            <?= $this->render('partials/_action-btn.php', ['model' => $model, 'actionUrl' => $actionUrl, 'historyUrl' => $historyUrl]) ?>
+            <?= $this->render('partials/_action-btn.php', ['model' => $model, 'actionUrl' => $actionUrl, 'historyUrl' => $historyUrl, 'existMastername' => $existMastername]) ?>
         </div>  
         <?php $metaData = json_decode($model->comments); 
             if(isset($metaData->photo)){

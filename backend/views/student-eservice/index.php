@@ -182,6 +182,9 @@ $this->registerJs('StudentEserviceController.bulkApprove();');
                                             elseif ($model->status === common\models\StudentEService::STATUS_SUSPENDED) {
                                                 return '<div class="check-status green__color">Suspended</div>';
                                             }
+                                            elseif ($model->status === common\models\StudentEService::STATUS_HIGHLIGHTED) {
+                                                return '<div class="check-status green__color">Marked Master Name exists</div>';
+                                            }
                                             else {
                                                 return '<div class="check-status red__color">Pending</div>';
                                             }
