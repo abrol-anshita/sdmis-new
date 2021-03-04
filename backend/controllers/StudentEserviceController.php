@@ -299,7 +299,7 @@ class StudentEserviceController extends AdminController
 
      public function actionApproveEservice()
     {
-        throw new \components\exceptions\AppException('Oops! Not Elegible for change. Unique Name, Mother\'s Name, Father\'s Name, Date of Birth, Gender validation failed - Mastername exists -  ' );
+        
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
             throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
