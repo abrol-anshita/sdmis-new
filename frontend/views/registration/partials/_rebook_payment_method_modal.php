@@ -47,14 +47,7 @@ use yii\bootstrap\ActiveForm;
                                 </label>
                             </div>
                         </li>
-                        <li class="is__form is__form__check-inc">
-                            <div class="radio pull-left">
-                                <label>
-                                    <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_HDFC ?>" type="radio">
-                                    <span for="exampleRadios3">HDFC</span>
-                                </label>
-                            </div>
-                        </li>
+                      
                         <?php if(Yii::$app->student->identity->id == '588408'): ?>
                         <li class="is__form is__form__check-inc">
                             <div class="radio pull-left">
@@ -65,6 +58,14 @@ use yii\bootstrap\ActiveForm;
                             </div>
                         </li>
                         <?php endif; ?>
+                          <li class="is__form is__form__check-inc">
+                            <div class="radio pull-left">
+                                <label>
+                                    <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_HDFC ?>" type="radio">
+                                    <span for="exampleRadios3">HDFC</span>
+                                </label>
+                            </div>
+                        </li>
                     </ul>
                         <p class="info-csc-wallet hide">NOTE: Rs. 55 would be paid by citizen as facilitation charge to VLE.</p>
                         <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow']) ?>

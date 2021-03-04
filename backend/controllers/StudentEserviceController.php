@@ -86,13 +86,17 @@ class StudentEserviceController extends AdminController
         $studentDocuments = \yii\helpers\ArrayHelper::map($data, 'type', 'cdn_path');
         $actionUrl = "/student/view-details";
         $historyUrl = 'history';
+        $existMastername = $this->_checkMasternameExists($model);
         return $this->render('view', [
                     'model' => $model,
                     'studentDocuments' => $studentDocuments,
                     'actionUrl' => $actionUrl,
                     'historyUrl' => $historyUrl,
+                    'existMastername' => $existMastername
         ]);
     }
+    
+   
 
     public function actionRejectEservice()
     {
@@ -237,8 +241,65 @@ class StudentEserviceController extends AdminController
         }
     }
 
-    public function actionApproveEservice()
+    public function actionMarkMastername()
     {
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
+            throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
+        }
+
+        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceApproverRole()
+        // && !Yii::$app->user->hasEvalApproverRole()
+        ) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+
+        $model = $this->findByModel($postParams['requestGuid']);
+        if ($model->status == StudentEservice::STATUS_REJECTED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
+        }
+
+        if ($model->status == StudentEservice::STATUS_APPROVED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not reject this request.');
+        }
+
+        $transaction = \Yii::$app->db->beginTransaction();
+        try {
+
+            $model->status = StudentEservice::STATUS_HIGHLIGHTED;
+            if ($model->save(TRUE, ['status'])) {
+                $data = [
+                    'student_id' => $model->student_id,
+                    'message' => isset($postParams['comments']) ? $postParams['comments'] : 'Request Confirmed',
+                    'student_eservice_id' => $model->id,
+                    'type' => \common\models\Notification::TYPE_CONFIRM_ESERVICE,
+                    'user_created_by' => Yii::$app->user->id
+                ];
+
+                (new \common\models\Notification)->saveNotification($data);
+
+                (new StudentActivity)->saveLog([
+                    'student_id' => $model->student_id,
+                    'application_status' => $model->status,
+                    'student_eservice_id' => $model->id,
+                    'application_type' => StudentActivity::APPLICATION_TYPE_ESERVICE,
+                    'user_by' => Yii::$app->user->id
+                ]);
+
+            }
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+
+     public function actionApproveEservice()
+    {
+        throw new \components\exceptions\AppException('Oops! Not Elegible for change. Unique Name, Mother\'s Name, Father\'s Name, Date of Birth, Gender validation failed - Mastername exists -  ' );
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
             throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
@@ -293,7 +354,7 @@ class StudentEserviceController extends AdminController
 
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
-
+    
     public function actionVerifyEservice()
     {
         $postParams = Yii::$app->request->post();
@@ -577,6 +638,90 @@ class StudentEserviceController extends AdminController
 //        return \components\Helper::outputJsonResponse(['success' => 1]);
 //    }
 
+    private function _checkMasternameExists($model){
+        $studentId = $model->student_id;
+        $studentModel = \common\models\Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        if (in_array($model->eservice_id, array(\common\models\Eservice::NAME_CORRECTION,
+                    \common\models\Eservice::NAME_CHANGE,
+                ))) 
+        {
+
+            $params = [
+                'name' => strtolower($model->updated_details),
+                'motherName' => strtolower($studentModel->mother_name),
+                'fatherName' => strtolower($studentModel->father_name),
+                'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
+                'gender' => strtolower($studentModel->gender),
+            ];
+        }
+        if (in_array($model->eservice_id, array(\common\models\Eservice::FATHER_NAME_CORRECTION,
+                    \common\models\Eservice::FATHER_NAME_CHANGE,
+                ))) 
+        {
+
+            $params = [
+                'name' => strtolower($studentModel->name),
+                'motherName' => strtolower($studentModel->mother_name),
+                'fatherName' => strtolower($model->updated_details),
+                'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
+                'gender' => strtolower($studentModel->gender),
+            ];
+        }
+        
+         if (in_array($model->eservice_id, array(\common\models\Eservice::MOTHER_NAME_CORRECTION,
+                    \common\models\Eservice::MOTHER_NAME_CHANGE,
+                )))
+        {
+
+            $params = [
+                'name' => strtolower($studentModel->name),
+                'motherName' => strtolower($model->updated_details),
+                'fatherName' => strtolower($studentModel->father_name),
+                'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
+                'gender' => strtolower($studentModel->gender),
+            ];
+        }
+        
+        if (in_array($model->eservice_id, array(\common\models\Eservice::DOB_CORRECTION,
+                    \common\models\Eservice::DOB_CHANGE,
+                )))
+        {
+
+            $params = [
+                'name' => strtolower($studentModel->name),
+                'motherName' => strtolower($studentModel->mother_name),
+                'fatherName' => strtolower($studentModel->father_name),
+                'dob' => date('Y-m-d', strtotime($model->updated_details)),
+                'gender' => strtolower($studentModel->gender),
+            ];
+        }
+        
+        if ($model->eservice_id == \common\models\Eservice::GENDER_CHANGE) {
+            $params = [
+                'name' => strtolower($studentModel->name),
+                'motherName' => strtolower($studentModel->mother_name),
+                'fatherName' => strtolower($studentModel->father_name),
+                'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
+                'gender' => strtolower($model->updated_details),
+            ];
+        }
+        
+        if(empty($params)){
+             return false;
+        }
+        $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code, $params);
+
+        $newStudentDataString = \components\Helper::convertParamsToString($params);
+        if ($existMasterName) {
+            return $newStudentDataString;
+            //throw new \components\exceptions\AppException('Oops! Not Elegible for change. Unique Name, Mother\'s Name, Father\'s Name, Date of Birth, Gender validation failed - Mastername exists -  ' . $newStudentDataString);
+        }
+       
+         return false;
+    }
+    
     private function _postApprovalAction($model)
     {
         $studentId = $model->student_id;

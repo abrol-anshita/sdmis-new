@@ -63,6 +63,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                      && $model->status != StudentEservice::STATUS_APPROVED
                     && $model->status != StudentEservice::STATUS_REJECTED
                     && $model->status != StudentEservice::STATUS_FORWARDED
+                    && $model->status != StudentEservice::STATUS_HIGHLIGHTED
                     ):
                 ?>
                 <li>
@@ -76,7 +77,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
             if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()  
                     || Yii::$app->user->hasOnDemandMakerRole() 
                     ||  Yii::$app->user->hasStudentEserviceApproverRole()): 
-            if ($model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED):
+            if ($model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED && !$existMastername):
                 ?>
                 <li>
                     <a href="javascript:;" class="confirmEservice">
@@ -84,6 +85,14 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                     </a>
                 </li>
             <?php endif; endif; ?>
+              <?php   if ($existMastername && $model->status != StudentEservice::STATUS_HIGHLIGHTED):
+                ?>
+                <li>
+                    <a href="javascript:;" class="markMastername" data-name ="<?=$existMastername ?>">
+                        <i class="fa fa fa-diamond"></i>&nbsp;&nbsp;Mark Master Name Exist
+                    </a>
+                </li>
+            <?php endif; ?>
             <?php if ($model->status != common\models\StudentEservice::IS_NOT_PROCESS): ?>
                 <li>
                     <a href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>" target="_blank">
@@ -91,6 +100,8 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                     </a>
                 </li>
             <?php endif; ?>
+                
+           
             <?php if (
                 ((Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()
                         || Yii::$app->user->hasSoSSSRole()|| Yii::$app->user->hasStudentEserviceApproverRole()) && $model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED)

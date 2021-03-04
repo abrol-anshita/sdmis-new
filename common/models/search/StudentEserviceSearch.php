@@ -79,6 +79,7 @@ class StudentEserviceSearch extends StudentEservice {
                     .'WHEN(student_eservice.status = 6) THEN "Forwarded to SSS" '
                     .'WHEN(student_eservice.status = 7) THEN "Forwarded to Eval Verifier" '
                     .'WHEN(student_eservice.status = 8) THEN "Forwarded to Eval Approver" '
+                    .'WHEN(student_eservice.status = 10) THEN "Marked Master Name exists" '
                     . 'ELSE "Pending"  END  as status '
                     );
         }
