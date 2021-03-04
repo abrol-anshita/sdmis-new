@@ -1637,11 +1637,13 @@ class RegistrationController extends AppController
                     'subjectCode' => $postData['subjectCode'],
                     'confirmDateIsNotNull' => true
         ]);
-
+        
+        $activeBlockDate = BlockDate::getActiveExamBlock($this->_studentModel->stream_code);
+        
         if(!empty($examOnDemandModels)){
             foreach ($examOnDemandModels as $key => $examOnDemandModel) {
                 if(!empty($examOnDemandModel['confirm_date']) 
-                        && ($examOnDemandModel['confirm_date'] >= '2020-10-01' && $examOnDemandModel['confirm_date'] <= '2020-11-30')){
+                        && ($examOnDemandModel['confirm_date'] >= $activeBlockDate['examStartDate'] && $examOnDemandModel['confirm_date'] <= $activeBlockDate['examExtensionDate'])){
                     return [
                         'status' => 0,
                         'message' => 'You have already selected this subject on '. $examOnDemandModel['confirm_date']
