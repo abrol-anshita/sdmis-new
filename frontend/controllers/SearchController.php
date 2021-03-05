@@ -6,6 +6,7 @@ use Yii;
 use components\Security;
 use common\models\Student;
 use common\models\StudentDocument;
+use components\exceptions\AppException;
 
 /**
  * Description of SearchController
@@ -103,6 +104,9 @@ class SearchController extends AppController
 
     public function actionHallTicket()
     {
+        //Hall titcket booking is Closed
+        throw new AppException("Hall Ticket is Closed");
+
         $model = new \frontend\models\HallTicketForm;
         if (!\Yii::$app->student->isGuest) {
             $model->roll_number = \Yii::$app->student->identity->enrollment_no;
