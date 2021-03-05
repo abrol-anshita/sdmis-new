@@ -93,6 +93,17 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                     </a>
                 </li>
             <?php endif; ?>
+                
+              <?php   if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()  
+                    ): 
+            if ($model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED ):
+                ?>
+                <li>
+                    <a href="javascript:;" class="checkEserviceSuspension" data-name = "<?= $existMastername?>">
+                        <i class="fa fa fa-diamond"></i>&nbsp;&nbsp;Check Eservice Suspension
+                    </a>
+                </li>
+            <?php endif; endif; ?>
             <?php if ($model->status != common\models\StudentEservice::IS_NOT_PROCESS): ?>
                 <li>
                     <a href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>" target="_blank">

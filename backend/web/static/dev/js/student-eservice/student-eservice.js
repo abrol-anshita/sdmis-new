@@ -52,7 +52,7 @@ var StudentEserviceController = (function($) {
                 });
             });
         },
-         markMastername: function() {
+        markMastername: function() {
             $('.markMastername').on('click', function(e) {
                 e.preventDefault();
                 var elem = $(this);
@@ -121,7 +121,27 @@ var StudentEserviceController = (function($) {
             });
         },
          
-                    
+        checkEserviceSuspension: function() {
+            $('.checkEserviceSuspension').on('click', function(e) {
+                e.preventDefault();
+                var elem = $(this);
+                var url = 'student-eservice';
+                var guid = $(this).data("guid");
+                var name = $(this).data("name");
+                if (typeof guid === 'undefined' || guid === '') {
+                    var guid = $(elem).closest('ul').data('guid');
+                }
+                if (typeof guid === 'undefined' || guid === '') {
+                    return;
+                }
+                if(name != ''){
+                    bootbox.alert('Eservice will be suspended as Master Name ' + name + 'already exists');
+                }else{
+                     bootbox.alert('No Suspension');
+                }
+                
+            });
+        },            
                     
         toPendingEservice: function() {
             $('.toPending').on('click', function(e) {
