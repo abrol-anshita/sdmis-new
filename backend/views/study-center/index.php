@@ -16,7 +16,7 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
 $statusList = ['1' => 'Active', '0' =>'Inactive', '2' => 'Disaccrediated'];
 $actions = '';
 if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()){
-    $actions = '{update}{delete}{logs}{password}';
+    $actions = '{update}{delete}{logs}{comment}{view}{password}';
 }
 if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediationRole()){
     $actions = '{update}';
@@ -275,6 +275,20 @@ if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediatio
                                                     'logs' => function ($url, $model, $key) {
                                                         return Html::a('<i class="fa fa-eye"></i>', Url::toRoute(['study-center/view', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Status Logs'),
+                                                                    'data-pjax' => '0',
+                                                                    'class' => 'update'
+                                                        ]);
+                                                    },
+                                                    'comment' => function ($url, $model, $key) {
+                                                        return Html::a('<i class="fa fa-comment"></i>', Url::toRoute(['study-center/remark', 'guid' => $model->guid]), [
+                                                                    'title' => Yii::t('yii', 'Add Remark'),
+                                                                    'data-pjax' => '0',
+                                                                    'class' => 'update'
+                                                        ]);
+                                                    },
+                                                    'view' => function ($url, $model, $key) {
+                                                        return Html::a('<i class="fa fa-eye"></i>', Url::toRoute(['study-center/viewremark', 'guid' => $model->guid]), [
+                                                                    'title' => Yii::t('yii', 'View Remark'),
                                                                     'data-pjax' => '0',
                                                                     'class' => 'update'
                                                         ]);

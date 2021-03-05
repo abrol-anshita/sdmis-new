@@ -126,6 +126,7 @@ $this->registerJs('CropController.crop();');
                                 </li>
                             <?php endforeach; ?>
                         </ul>
+                        
 
                     <?php endif; ?>
                 <?php else: ?>
