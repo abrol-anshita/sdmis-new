@@ -3165,13 +3165,12 @@ class Student extends BaseStudent implements IdentityInterface
                     return true;
                 }
             }
-            
             // Stream 2 Conditions
             $activeAcademicYear = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
             // if($studentModel['stream_code'] == Stream::STREAM_2CODE && $studentModel['academic_year_code'] == $activeAcademicYear){
-            //     return true;
+            //     return false;
             // }
-            if($studentModel['stream_code'] == Stream::STREAM_1CODE && $studentModel['academic_year_code'] == $activeAcademicYear && $studentModel['block_code'] == Block::BLOCK_2CODE){
+            if($studentModel['stream_code'] == Stream::STREAM_1CODE && $studentModel['academic_year_code'] == $activeAcademicYear && $studentModel['block_code'] != $activeExamBlock['blockCode']){
                 return false;
             }
         }
