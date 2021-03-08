@@ -9,6 +9,7 @@ use common\models\caching\ModelCache;
 use backend\controllers\AdminController;
 use common\models\OtherFee;
 use common\models\OtherFeeDetail;
+use common\models\StudyCenterNotification;
 
 /**
  * Description of RegionalCenterController
@@ -717,5 +718,45 @@ class StudyCenterController extends AdminController
             //$redirectUrl =  'http://dev.exam-portal-admin.com' . '/auth/sso-login?otp=' . $token.'&code='.$studyCentreModel ->code;
             return $this->redirect($redirectUrl);
     }
+
+    public function actionAddRemark($guid)
+   {
+    
+        $model = new StudyCenterNotification; 
+        if ($guid == NULL) {
+            
+            throw new \components\exceptions\AppException(Yii::t('app', 'Invalid Study Center'));
+        }
+        $studyCenterModel = $this->findByModel($guid);
+        // echo $studyCenterModel->id;
+        // die();
+        $model->study_center_id = $studyCenterModel->id;
+        $model->created_by = Yii::$app->user->id;
+
+        if (Yii::$app->request->isPost) {
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage('Remark added successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['study-center/index']));
+            }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
+        
+        return $this->render('add-remark', ['model' => $model]);
+    
+   } 
+
+   public function actionRemark($guid)
+   {
+    $model = new StudyCenterNotification;
+    $studyCenterModel = $this->findByModel($guid);
+    $studyCenterId = $studyCenterModel->id;
+    $dataProvider = $model->GetRemark($studyCenterId);
+        
+    return $this->render('remark.php', [
+                'dataProvider' => $dataProvider,
+                'model' => $model,
+                
+    ]); 
+   }
     
 }
