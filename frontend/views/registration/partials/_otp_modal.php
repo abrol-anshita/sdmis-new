@@ -25,7 +25,7 @@
                                     <span class="is__form__label--title">Mobile OTP</span>
                                     <span id="resendMobile" data-type="2" class="resend__otp is__form__label--additonal-txt cursor--pointer d-none">Resend Mobile OTP</span>
                                 </label>
-                                <input id="mobileOtp" type="text" value =<?= $mobileOtp ?> class="form-control is__form__field" placeholder="Enter mobile OTP" aria-required="true">
+                                <input id="mobileOtp" type="text" value = "<?= $mobileOtp ?>" class="form-control is__form__field" placeholder="Enter mobile OTP" aria-required="true">
                                 <p id="mobileMessage" class="help-block"></p>
                             </div>
                         </div>
