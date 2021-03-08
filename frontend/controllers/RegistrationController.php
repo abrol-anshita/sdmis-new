@@ -491,6 +491,7 @@ class RegistrationController extends AppController
                     'modal' => $this->renderAjax('partials/_otp_modal'),
                     'emailOtpId' => $sendOtp['emailOtpId'],
                     'mobileOtpId' => $sendOtp['mobileOtpId'],
+                    'mobileOtp' => $sendOtp['mobileOtp'],
                     'message' => 'Otp Send successfully to Email: ' . $postData['email'] . ' and Mobile: ' . $postData['mobile']
         ]);
     }
@@ -512,7 +513,8 @@ class RegistrationController extends AppController
         return [
             'status' => 1,
             'emailOtpId' => !empty($otpLogModel->id) ? $otpLogModel->id : 0,
-            'mobileOtpId' => !empty($mobileOtpModel->id) ? $mobileOtpModel->id : 0
+            'mobileOtpId' => !empty($mobileOtpModel->id) ? $mobileOtpModel->id : 0,
+            'mobileOtp'=> $mobileOtpModel->otp
         ];
     }
 
