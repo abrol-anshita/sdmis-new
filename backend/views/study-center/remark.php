@@ -18,9 +18,7 @@ $this->title = 'View Remark';
                             <div class="table__structure__head">
                                 <div class="section-head">
                                     <div class="section-head--title"><?= $this->title?></div>
-                                    
                                 </div>
-                                
                             </div>
                             <?php
                             $gridView = GridView::begin([
@@ -40,16 +38,12 @@ $this->title = 'View Remark';
                                     [
                                         'class' => 'yii\grid\SerialColumn'
                                     ],
-                                    
                                     [
                                         'label' => 'Remarks',
                                         'attribute' => 'message',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
-                                    
-                                    
-                                    
                                 ],
                             ]);
 

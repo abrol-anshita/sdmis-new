@@ -20,9 +20,21 @@ class StudyCenterNotification extends BaseStudyCenterNotification
                     
                 ],
             ],
-            
-            
-            
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['name']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'name' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'name' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
         ];
     }
 
@@ -42,7 +54,6 @@ class StudyCenterNotification extends BaseStudyCenterNotification
             $modelAQ->andWhere($tableName.'.id =:id', [':id' => $params['id']]);
         }
         
-
         if (isset($params['studyCenterId'])) {
             $modelAQ->andWhere($tableName.'.study_center_id =:studyCenterId', [':studyCenterId' => $params['studyCenterId']]);
         }
@@ -56,33 +67,18 @@ class StudyCenterNotification extends BaseStudyCenterNotification
 
    public static function getRemark($study_center_id)
    {
-    $query = StudyCenterNotification::find();
+        $query = StudyCenterNotification::find();
     
-    $dataProvider = new ActiveDataProvider([
-        'query' => $query,
-        
-        'pagination' => [
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'pagination' => [
             'pageSize' => 10,
-        ],
-    ]);
+            ],
+        ]);
         
-    $query->andFilterWhere([
-        'study_center_id' => $study_center_id,         
-        
-    ]); 
-
-    // echo $query->createCommand()->getRawSql();
-    // die();
-    return $dataProvider;
-}
-
-      
-    // $data = self::findByStudyCenterId($study_center_id, ['resultCount' => ModelCache::RETURN_ALL]);
-    // if(!empty($data)){
-    //     return $data;
-    // }
-       
-    // return '';
-   
-
+        $query->andFilterWhere([
+            'study_center_id' => $study_center_id,         
+        ]); 
+        return $dataProvider;
+    }
 }
