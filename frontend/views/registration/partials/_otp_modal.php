@@ -22,7 +22,7 @@
                         <div class="col-12">
                             <div class="form-group">
                                 <label class="is__form__label is__form__label__with-info is__form__label__with-info--widthAuto">
-                                    <span class="is__form__label--title">Mobile OTP</span>
+                                    <span class="is__form__label--title">Mobile Otp</span>
                                     <span id="resendMobile" data-type="2" class="resend__otp is__form__label--additonal-txt cursor--pointer d-none">Resend Mobile OTP</span>
                                 </label>
                                 <input id="mobileOtp" type="text" value = "<?= $mobileOtp ?>" class="form-control is__form__field" placeholder="Enter mobile OTP" aria-required="true">
