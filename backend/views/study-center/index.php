@@ -280,14 +280,14 @@ if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediatio
                                                         ]);
                                                     },
                                                     'comment' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-comment"></i>', Url::toRoute(['study-center/remark', 'guid' => $model->guid]), [
+                                                        return Html::a('<i class="fa fa-comment"></i>', Url::toRoute(['study-center/add-remark', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Add Remark'),
                                                                     'data-pjax' => '0',
                                                                     'class' => 'update'
                                                         ]);
                                                     },
                                                     'view' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-eye"></i>', Url::toRoute(['study-center/viewremark', 'guid' => $model->guid]), [
+                                                        return Html::a('<i class="fa fa-eye"></i>', Url::toRoute(['study-center/remark', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'View Remark'),
                                                                     'data-pjax' => '0',
                                                                     'class' => 'update'

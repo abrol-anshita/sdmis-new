@@ -719,7 +719,7 @@ class StudyCenterController extends AdminController
             return $this->redirect($redirectUrl);
     }
 
-    public function actionRemark($guid)
+    public function actionAddRemark($guid)
    {
     
         $model = new StudyCenterNotification; 
@@ -741,24 +741,21 @@ class StudyCenterController extends AdminController
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
         
-        return $this->render('remark', ['model' => $model]);
+        return $this->render('add-remark', ['model' => $model]);
     
    } 
 
-   public function actionViewremark($guid)
+   public function actionRemark($guid)
    {
     $model = new StudyCenterNotification;
     $studyCenterModel = $this->findByModel($guid);
-    
-   
-
-    $searchModel = new \common\models\search\StudyCenterStatusActivitySearch;
-    $searchModel->message = $studyCenterModel['id'];
-    $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
-    return $this->render('viewremark.php', [
-                'searchModel' => $searchModel,
+    $studyCenterId = $studyCenterModel->id;
+    $dataProvider = $model->GetRemark($studyCenterId);
+        
+    return $this->render('remark.php', [
                 'dataProvider' => $dataProvider,
-                'model' => $model
+                'model' => $model,
+                
     ]); 
    }
     

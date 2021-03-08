@@ -1,5 +1,5 @@
 <?php
-$this->title = 'View Remark';
+$this->title = 'Add Remark';
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -8,7 +8,7 @@ $this->title = 'View Remark';
             <div class="col-md-12 col-xs-12">
                 <?= $this->render('/layouts/partials/flash-message.php') ?>
                 <section class="widget__wrapper">
-                    <?= $this->render('partials/_remark_view-form.php',['model' => $model]) ?>
+                    <?= $this->render('partials/_remark-form.php',['model' => $model]) ?>
                 </section>
             </div>
         </div>
