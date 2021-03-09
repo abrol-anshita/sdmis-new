@@ -21,7 +21,7 @@ $form = ActiveForm::begin([
             'class' => 'c9n-ippt',
             // 'readonly' => !$model->isNewRecord,
             'placeholder' => 'Add Remark'
-        ]);
+        ])->label('Remark');
         ?>
     </div>
 </div>
