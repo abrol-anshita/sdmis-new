@@ -19,7 +19,7 @@
                                 <p id="emailMessage" class="help-block"></p>
                             </div>
                         </div>
-                        <div class="col-12">
+                        <div class="col-12 smsOtp">
                             <div class="form-group">
                                 <label class="is__form__label is__form__label__with-info is__form__label__with-info--widthAuto">
                                     <span class="is__form__label--title">Mobile OTP</span>
