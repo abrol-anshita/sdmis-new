@@ -491,6 +491,7 @@ class RegistrationController extends AppController
                     'modal' => $this->renderAjax('partials/_otp_modal'),
                     'emailOtpId' => $sendOtp['emailOtpId'],
                     'mobileOtpId' => $sendOtp['mobileOtpId'],
+                    'mobileOtp' => $sendOtp['mobileOtp'],
                     'message' => 'Otp Send successfully to Email: ' . $postData['email'] . ' and Mobile: ' . $postData['mobile']
         ]);
     }
@@ -506,13 +507,14 @@ class RegistrationController extends AppController
         // Send OTP in mobile
         if (!empty($params['mobile'])) {
             $mobileOtpModel = OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP, $params['mobile']);
-            \Yii::$app->sms->send($params['mobile'], ['otp' => $mobileOtpModel->otp]);
+            //\Yii::$app->sms->send($params['mobile'], ['otp' => $mobileOtpModel->otp]);
         }
 
         return [
             'status' => 1,
             'emailOtpId' => !empty($otpLogModel->id) ? $otpLogModel->id : 0,
             'mobileOtpId' => !empty($mobileOtpModel->id) ? $mobileOtpModel->id : 0,
+            'mobileOtp' => $mobileOtpModel->otp
         ];
     }
 
