@@ -2560,6 +2560,13 @@ class Student extends BaseStudent implements IdentityInterface
 //            return false;
 //        }
         
+        // Temporarily added for str1, blk 1 , 2020
+        $activeAcademicYear = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
+        if($studentModel['stream_code'] == Stream::STREAM_1CODE && $studentModel['academic_year_code'] == $activeAcademicYear && $studentModel['block_code'] == Block::STREAM_1BLOCK_1_CODE){
+            return false;
+        }
+        // Temporarily added end
+        
         if ($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES) {
             return false;
         }
