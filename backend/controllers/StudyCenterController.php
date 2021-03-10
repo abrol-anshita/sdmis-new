@@ -721,7 +721,6 @@ class StudyCenterController extends AdminController
 
     public function actionAddRemark($guid)
    {
-    
         $model = new StudyCenterNotification; 
         if ($guid == NULL) {
             
@@ -742,21 +741,20 @@ class StudyCenterController extends AdminController
         }
         
         return $this->render('add-remark', ['model' => $model]);
-    
-   } 
+    } 
 
-   public function actionRemark($guid)
-   {
-    $model = new StudyCenterNotification;
-    $studyCenterModel = $this->findByModel($guid);
-    $studyCenterId = $studyCenterModel->id;
-    $dataProvider = $model->GetRemark($studyCenterId);
+    public function actionRemark($guid)
+    {
+         $model = new StudyCenterNotification;
+        $studyCenterModel = $this->findByModel($guid);
+        $studyCenterId = $studyCenterModel->id;
+        $dataProvider = $model->GetRemark($studyCenterId);
         
-    return $this->render('remark.php', [
+        return $this->render('remark.php', [
                 'dataProvider' => $dataProvider,
                 'model' => $model,
                 
-    ]); 
+        ]); 
    }
     
 }
