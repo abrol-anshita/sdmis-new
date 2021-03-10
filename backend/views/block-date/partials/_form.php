@@ -238,6 +238,69 @@ $form = ActiveForm::begin([
         ?>
     </div>
 </div>
+<div class="row">
+    <div class="col-md-4 col-sm-4 col-xs-12">
+        <?=
+        $form->field($model, 'tma_start_date_ai')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt from__date',
+            'placeholder' => 'TMA Start Date Ai'
+        ]);
+        ?>
+    </div>
+    <div class="col-md-4 col-sm-4 col-xs-12">
+        <?=
+        $form->field($model, 'tma_end_date_ai')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt to__date',
+            'placeholder' => 'TMA End Date Ai'
+        ]);
+        ?>
+    </div>
+    
+</div>
+<div class="row">
+    <div class="col-md-4 col-sm-4 col-xs-12">
+        <?=
+        $form->field($model, 'tma_start_date_rc')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt from__date',
+            'placeholder' => 'TMA Start Date Rc'
+        ]);
+        ?>
+    </div>
+    
+    <div class="col-md-4 col-sm-4 col-xs-12">
+        <?=
+        $form->field($model, 'tma_end_date_rc')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt to__date',
+            'placeholder' => 'TMA Extension Date Rc'
+        ]);
+        ?>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-4 col-sm-4 col-xs-12">
+        <?=
+        $form->field($model, 'ondemand_start_date')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt from__date',
+            'placeholder' => 'On Demand Start Date'
+        ]);
+        ?>
+    </div>
+    
+    <div class="col-md-4 col-sm-4 col-xs-12">
+        <?=
+        $form->field($model, 'ondemand_end_date')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt to__date',
+            'placeholder' => 'On End Start Date'
+        ]);
+        ?>
+    </div>
+</div>
 <?php if($isEditable): ?>
 <div class="row">
     
