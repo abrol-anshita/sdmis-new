@@ -45,8 +45,8 @@ $form = ActiveForm::begin([
                                 <div class="is__form white--bg">
                                     
                                     <div class="row">
-                                         <?php if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_DOMESTIC): ?>
-                                        <div class="col-12">
+                                         <?php //if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_DOMESTIC): ?>
+<!--                                        <div class="col-12">
                                             <?=
                                                 $form->field($model, 'mobile_no', [
                                                     'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
@@ -55,8 +55,8 @@ $form = ActiveForm::begin([
                                                 ->label('<label class="is__form__label">Registered Mobile No</label>');
                                             ?>
                                              <?= $form->field($model, 'otp_verified')->hiddenInput(['class' => 'otp-verified'])->label(false); ?>
-                                        </div>
-                                        <?php else: ?>
+                                        </div>-->
+                                        <?php //else: ?>
                                          <div class="col-12">
                                             <?=
                                                 $form->field($model, 'email', [
@@ -67,7 +67,7 @@ $form = ActiveForm::begin([
                                             ?>
                                              <?= $form->field($model, 'otp_verified')->hiddenInput(['class' => 'otp-verified'])->label(false); ?>
                                         </div>
-                                        <?php endif ?>
+                                        <?php //endif ?>
                                          <div class="row vocalBtnAdjust">
                                                 <div class="col-12">
                                                     <?= Html::button('Generate OTP', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'GenerateOTP']) ?>
