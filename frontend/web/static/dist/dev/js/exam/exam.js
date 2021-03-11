@@ -146,6 +146,8 @@ var ExamFeeController = (function ($) {
                             $('#ShowModal').html(data.modal);
                             $('#ShowModal').data('email', data.emailOtpId);
                             $('#ShowModal').data('mobile', data.mobileOtpId);
+                            $("#mobileOtp").val(data.mobileOtp);
+                            $(".smsOtp").hide();
                             $("#otpModal").modal();
                             setTimeout(function() {
                                 $("#resendEmail").removeClass('d-none');
