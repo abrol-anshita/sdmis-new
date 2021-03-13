@@ -247,6 +247,7 @@ class AccountHead extends BaseAccountHead
     {
         $list = [];
         $list['accountHead'] = self::TYPE_E_SERVICES;
+        
         if(strlen($params['eserviceId']) < 2){
             $params['eserviceId'] = '0'.$params['eserviceId'];
         }
@@ -254,6 +255,7 @@ class AccountHead extends BaseAccountHead
         $isSubHeadExist = AccountHead::findByCode($accountSubHeadCode, [
                     'existOnly' => TRUE
         ]);
+        // die($accountSubHeadCode);
         if (!$isSubHeadExist) {
             throw new \components\exceptions\AppException('Oops !! No Sub heads found.');
         }

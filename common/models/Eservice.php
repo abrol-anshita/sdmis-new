@@ -59,6 +59,7 @@ class Eservice extends BaseEservice {
     const TOC_LATE_FEE = 38;
     const TMA_Fee = 44;
     const CHANGE_EXAM_CENTER = 46;
+    const REVISED_MARK_SHEET = 47;
     
     const VALIDATION_TYPE_DURATION = 1;
     const VALIDATION_TYPE_CHANGE = 2;
@@ -263,7 +264,8 @@ class Eservice extends BaseEservice {
             self::MIGRATION_CERTIFICATE => 'Duplicate Migration Certificate',
             self::MARK_SHEET => 'Duplicate Mark Sheet',
             self::IDENTITY_CARD => 'Duplicate Identity Card',
-            self::ORIGINAL_MARKSHEET_PART_ADMISSION => 'Original Marksheet for Part Admission'
+            self::ORIGINAL_MARKSHEET_PART_ADMISSION => 'Original Marksheet for Part Admission',
+            
         ];
     }
 
@@ -402,7 +404,9 @@ class Eservice extends BaseEservice {
             self::IDENTITY_CARD,
             self::MARK_SHEET,
             self::PROVISIONAL_CERTIFICATE,
-            self::ORIGINAL_MARKSHEET_PART_ADMISSION
+            self::ORIGINAL_MARKSHEET_PART_ADMISSION,
+            self::REVISED_MARK_SHEET
+            
         ];
     }
     
@@ -443,7 +447,8 @@ class Eservice extends BaseEservice {
             self::CHANGE_BOARD => "/eservice/board-change?guid=",
             self::APPLY_TRANSCRIPT => "/eservice/apply-transcript?guid=",
             self::ALTERNATE_MOBILE => "/eservice/alternate-mobile?guid=",
-            self::TOC_LATE_FEE => "/eservice/toc-late-fee?guid="
+            self::TOC_LATE_FEE => "/eservice/toc-late-fee?guid=",
+            self::REVISED_MARK_SHEET => "/eservice/duplicate-document?guid="
         ];
     }
     

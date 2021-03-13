@@ -118,7 +118,7 @@ $this->registerJs('StudentEserviceController.bulkApprove();');
                                             return (isset($model->student->courseCode->name)) ? $model->student->courseCode->name : '';
                                         }
                                     ],
-                                     [
+                                    [
                                     'attribute' => 'name',
                                     'label' => 'Student Name', 
                                     'filter' => false,
@@ -127,7 +127,7 @@ $this->registerJs('StudentEserviceController.bulkApprove();');
                                     'value' => function($model) use($actionUrl){
                                      return '<a href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'" class="link-blue">'.strtoupper( $model->student->name ).'</a>'; 
                                     }
-                                ],
+                                    ],
                                     
                                     [
                                         'attribute' => 'reference_no',
@@ -148,7 +148,7 @@ $this->registerJs('StudentEserviceController.bulkApprove();');
                                         }
                                     ], 
                                     ['attribute' => 'request_id','sortLinkOptions' => ['class' => 'sort'],],
-                                     [
+                                        [
                                         'attribute' => 'status',
                                         'label' => 'Request Status',
                                         'format' => 'raw',
