@@ -60,6 +60,8 @@ class Eservice extends BaseEservice {
     const TMA_Fee = 44;
     const CHANGE_EXAM_CENTER = 46;
     const REVISED_MARK_SHEET = 47;
+    const REVISED_PASSING_CERTIFICATE = 48;
+    const REVISED_MIGRATION_CERTIFICATE = 49;
     
     const VALIDATION_TYPE_DURATION = 1;
     const VALIDATION_TYPE_CHANGE = 2;
@@ -405,7 +407,9 @@ class Eservice extends BaseEservice {
             self::MARK_SHEET,
             self::PROVISIONAL_CERTIFICATE,
             self::ORIGINAL_MARKSHEET_PART_ADMISSION,
-            self::REVISED_MARK_SHEET
+            self::REVISED_MARK_SHEET,
+            self::REVISED_PASSING_CERTIFICATE,
+            self::REVISED_MIGRATION_CERTIFICATE
             
         ];
     }
@@ -448,7 +452,9 @@ class Eservice extends BaseEservice {
             self::APPLY_TRANSCRIPT => "/eservice/apply-transcript?guid=",
             self::ALTERNATE_MOBILE => "/eservice/alternate-mobile?guid=",
             self::TOC_LATE_FEE => "/eservice/toc-late-fee?guid=",
-            self::REVISED_MARK_SHEET => "/eservice/duplicate-document?guid="
+            self::REVISED_MARK_SHEET => "/eservice/duplicate-document?guid=",
+            self::REVISED_PASSING_CERTIFICATE => "/eservice/duplicate-document?guid=",
+            self::REVISED_MIGRATION_CERTIFICATE => "/eservice/duplicate-document?guid="
         ];
     }
     
