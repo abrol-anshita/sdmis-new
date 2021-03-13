@@ -38,12 +38,17 @@ $form = ActiveForm::begin([
                                 <div class="is__form white--bg">
                                     <div class="row"> 
                                         <div class="col-12 ">
+                                            <?php
+                                                if($eserviceModel['id'] ==  \common\models\Eservice::REVISED_MARK_SHEET){
+                                                    echo " (Note: The original marksheet (previous) is to be submitted to NIOS before getting the revised marksheet.)";
+                                                }
+                                            ?>
                                             <?=
                                                     $form->field($model, 'document_type', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                     ->dropDownList(\common\models\Eservice::getDocumentList($guid), ['class' => 'chzn-search chznSearchSingle'])
-                                                    ->label('<span class="is__form__label--title">Document Type</span>');
+                                                    ->label('<span class="is__form__label--title">Document Type</span> ');
                                             ?>
                                         </div> 
                                         <div class="col-12">

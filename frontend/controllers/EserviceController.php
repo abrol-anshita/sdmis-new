@@ -238,9 +238,11 @@ class EserviceController extends AppController
             Eservice::MIGRATION_CERTIFICATE,
             Eservice::MARK_SHEET,
             Eservice::PROVISIONAL_CERTIFICATE,
-            Eservice::ORIGINAL_MARKSHEET_PART_ADMISSION
+            Eservice::ORIGINAL_MARKSHEET_PART_ADMISSION,
+            Eservice::REVISED_MARK_SHEET
          
         ]);
+
         
         $validity =  StudentEservice::checkDuplicateDocumentValidation(Yii::$app->student->identity->id, $eserviceModel['id'] );
         if(!$validity){
@@ -296,13 +298,15 @@ class EserviceController extends AppController
             $this->setSession($params);
             if($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI){
                 $this->redirect('/payment/icici/eservice');
-            }else{
+            }
+            else{
                 $this->redirect('/payment/payu/eservice');
             }
         }
         return $this->render('duplicate-document', [
                     'model' => $model,
-                    'guid' => $guid
+                    'guid' => $guid,
+                    'eserviceModel' => $eserviceModel,
         ]);
     }
 
