@@ -11,6 +11,7 @@ $academicYearList = \common\models\AcademicYear::getAllAcademicYears([
                             'forceCache' => TRUE,
                             'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY,
                             'startCode' => date('Y') - 5,
+                            'streamCode' => \common\models\Stream::STREAM_1CODE
                         ]);
 
 

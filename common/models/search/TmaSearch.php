@@ -71,7 +71,7 @@ class TmaSearch extends StudentSubject
         if ($current_block == Block::STREAM_1BLOCK_2_CODE) {
             $blockCode = Block::STREAM_1BLOCK_1_CODE;
             $academicCode = $current_academic_code + 1;
-            $previousAcademicCode = $current_academic_code -1;
+            $previousAcademicCode = $current_academic_code;
         }
         $query = StudentSubject::find()
                 ->select('student_subject.student_id,'
@@ -136,7 +136,7 @@ class TmaSearch extends StudentSubject
            // $query->andWhere('student_exam_subject.academic_year_code =:academicYearCode', [':academicYearCode' => $academicCode]);
            // $query->andWhere('student_exam_subject.block_code =:blockCode', [':blockCode' => $blockCode]);
             $query->andWhere(new \yii\db\Expression("student.academic_year_code between " . $eligible_year . " and  " . $previousAcademicCode));
-            $query->andWhere(new \yii\db\Expression("NOT(student.academic_year_code = " . $previousAcademicCode . " and student.block_code = " . $current_block . ")"));
+            $query->andWhere(new \yii\db\Expression("NOT(student.academic_year_code = " . $previousAcademicCode . " and student.block_code = " . $blockCode . ")"));
             $query->andWhere(new \yii\db\Expression("NOT(student.academic_year_code = " . $eligible_year . " and student.block_code = " . $blockCode . ")"));
         }
 
@@ -189,7 +189,7 @@ class TmaSearch extends StudentSubject
             return $query->asArray()->all();
         }
         //echo "hi";exit;
-    // echo $query->createCommand()->rawSql;
+    //echo $query->createCommand()->rawSql;
     //exit;
         return $dataProvider;
     }
