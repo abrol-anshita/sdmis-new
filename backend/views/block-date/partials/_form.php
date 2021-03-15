@@ -18,15 +18,15 @@ for ($i=1; $i<=12; $i++){
 for ($i=2010; $i<=2026; $i++){
     $year[$i] = $i;
 }
-$isEditable = false;
-if($model->isNewRecord){
+$isEditable = true;
+/*if($model->isNewRecord){
     $isEditable = true;
 }elseif(!empty ($model->academic_year_code)){
     $activeAcademicYear = !empty($model->stream_code) ? AcademicYear::getActiveAcademicYearCode($model->stream_code) : NULL;
     if(($model->academic_year_code == $activeAcademicYear) || ($model->academic_year_code == ($activeAcademicYear - 1))){
         $isEditable = true;
     }
-}
+}*/
 ?>
 <?php
 $form = ActiveForm::begin([
