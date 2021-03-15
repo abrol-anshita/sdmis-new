@@ -38,7 +38,7 @@ $form = ActiveForm::begin([
                                 <div class="is__form white--bg">
                                     <div class="row"> 
                                         <div class="col-12 ">
-                                            <?php
+                                            <?php 
                                                 if($eserviceid ==  \common\models\Eservice::REVISED_MARK_SHEET){
                                                     echo " (Note: The original marksheet (previous) is to be submitted to NIOS before getting the revised marksheet.)";
                                                 }

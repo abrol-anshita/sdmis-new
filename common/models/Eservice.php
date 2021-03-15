@@ -62,6 +62,7 @@ class Eservice extends BaseEservice {
     const REVISED_MARK_SHEET = 47;
     const REVISED_PASSING_CERTIFICATE = 48;
     const REVISED_MIGRATION_CERTIFICATE = 49;
+    const CHANGE_STUDENT_SIGNATURE = 50;
     
     const VALIDATION_TYPE_DURATION = 1;
     const VALIDATION_TYPE_CHANGE = 2;
@@ -305,11 +306,12 @@ class Eservice extends BaseEservice {
             self::FATHER_NAME_CHANGE => 'Father Name Change' , 
             self::MOTHER_NAME_CHANGE => 'Mother Name Change' , 
             self::PHOTOGRAPH_CHANGE => 'Photograph Change' ,
-            self::DOB_CHANGE => 'Date of Birth Change'
+            self::DOB_CHANGE => 'Date of Birth Change',
+            self::CHANGE_STUDENT_SIGNATURE => 'Change Student Signature'
         ];
     }
     
-     public static function getCorrectionType($guid){
+    public static function getCorrectionType($guid){
         $results = self::findByGuid($guid);
         $list = [];
         $list[$results['id']] = $results['title'];
@@ -409,7 +411,8 @@ class Eservice extends BaseEservice {
             self::ORIGINAL_MARKSHEET_PART_ADMISSION,
             self::REVISED_MARK_SHEET,
             self::REVISED_PASSING_CERTIFICATE,
-            self::REVISED_MIGRATION_CERTIFICATE
+            self::REVISED_MIGRATION_CERTIFICATE,
+            self::CHANGE_STUDENT_SIGNATURE,
             
         ];
     }
@@ -454,7 +457,8 @@ class Eservice extends BaseEservice {
             self::TOC_LATE_FEE => "/eservice/toc-late-fee?guid=",
             self::REVISED_MARK_SHEET => "/eservice/duplicate-document?guid=",
             self::REVISED_PASSING_CERTIFICATE => "/eservice/duplicate-document?guid=",
-            self::REVISED_MIGRATION_CERTIFICATE => "/eservice/duplicate-document?guid="
+            self::REVISED_MIGRATION_CERTIFICATE => "/eservice/duplicate-document?guid=",
+            self::CHANGE_STUDENT_SIGNATURE => "/eservice/change-student-signature?guid="
         ];
     }
     
