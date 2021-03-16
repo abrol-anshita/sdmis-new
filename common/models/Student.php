@@ -3140,7 +3140,8 @@ class Student extends BaseStudent implements IdentityInterface
                     'blockCode' => $studentModel['block_code'],
                     'academicYearCode' => $studentModel['academic_year_code'],
         ]);
-         $currentDate = date('Y-m-d');
+        //print_r($blockDateModel);exit;
+        $currentDate = date('Y-m-d');
         if (empty($blockDateModel)) {
             return false;
         }
@@ -3188,9 +3189,10 @@ class Student extends BaseStudent implements IdentityInterface
             }
         }
         
-       
-        $OnDemandValidFrom = date('Y-m-d', strtotime($blockDateModel['on_demand_start_date']));
-        $OnDemandValidUpto = date('Y-m-d', strtotime($blockDateModel['on_demand_end_date']));
+       // echo $currentDate;exit;
+        $OnDemandValidFrom = date('Y-m-d', strtotime($blockDateModel['ondemand_start_date']));
+        $OnDemandValidUpto = date('Y-m-d', strtotime($blockDateModel['ondemand_end_date']));
+        //echo $OnDemandValidFrom; $OnDemandValidUpto; exit;
         if ($currentDate >= $OnDemandValidFrom && $currentDate <= $OnDemandValidUpto) {
             return true;
         }
