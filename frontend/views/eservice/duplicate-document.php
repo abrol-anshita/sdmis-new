@@ -43,6 +43,7 @@ $form = ActiveForm::begin([
                                                     echo " (Note: The original marksheet (previous) is to be submitted to NIOS before getting the revised marksheet.)";
                                                 }
                                             ?>
+                                            
                                             <?=
                                                     $form->field($model, 'document_type', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",

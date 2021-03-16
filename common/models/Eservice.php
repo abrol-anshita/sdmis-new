@@ -268,7 +268,6 @@ class Eservice extends BaseEservice {
             self::MARK_SHEET => 'Duplicate Mark Sheet',
             self::IDENTITY_CARD => 'Duplicate Identity Card',
             self::ORIGINAL_MARKSHEET_PART_ADMISSION => 'Original Marksheet for Part Admission',
-            
         ];
     }
 
