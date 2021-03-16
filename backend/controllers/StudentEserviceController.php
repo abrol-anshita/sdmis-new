@@ -728,6 +728,7 @@ class StudentEserviceController extends AdminController
         $studentModel = \common\models\Student::findById($studentId, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
+        
         $eserviceModel = \common\models\Eservice::findById($model->eservice_id);
         $params['validUpto'] = $eserviceModel['valid_upto'];
         $params['academicCode'] = $studentModel->academic_year_code;
