@@ -3140,6 +3140,7 @@ class Student extends BaseStudent implements IdentityInterface
                     'blockCode' => $studentModel['block_code'],
                     'academicYearCode' => $studentModel['academic_year_code'],
         ]);
+         $currentDate = date('Y-m-d');
         if (empty($blockDateModel)) {
             return false;
         }
@@ -3180,12 +3181,17 @@ class Student extends BaseStudent implements IdentityInterface
             if($studentModel['stream_code'] == Stream::STREAM_1CODE && $studentModel['academic_year_code'] == $activeAcademicYear && $studentModel['block_code'] != $activeExamBlock['blockCode']){
                 return false;
             }
+            $examValidFrom = date('Y-m-d', strtotime($blockDateModel['exam_valid_from']));
+            $examValidUpto = date('Y-m-d', strtotime($blockDateModel['exam_valid_upto']));
+            if ($currentDate >= $examValidFrom && $currentDate <= $examValidUpto) {
+                return true;
+            }
         }
         
-        $currentDate = date('Y-m-d');
-        $examValidFrom = date('Y-m-d', strtotime($blockDateModel['exam_valid_from']));
-        $examValidUpto = date('Y-m-d', strtotime($blockDateModel['exam_valid_upto']));
-        if ($currentDate >= $examValidFrom && $currentDate <= $examValidUpto) {
+       
+        $OnDemandValidFrom = date('Y-m-d', strtotime($blockDateModel['on_demand_start_date']));
+        $OnDemandValidUpto = date('Y-m-d', strtotime($blockDateModel['on_demand_end_date']));
+        if ($currentDate >= $OnDemandValidFrom && $currentDate <= $OnDemandValidUpto) {
             return true;
         }
         return false;
