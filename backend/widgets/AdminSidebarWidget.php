@@ -862,7 +862,7 @@ class AdminSidebarWidget extends Widget
             ],
             'practical-attendance' => [
                 'icon' => 'fa fa-file',
-                'url' => 'https://examsadmin.nios.ac.in',
+                'url' => Url::toRoute(['/modules/exam-center/practical-attendance']),
                 'name' => 'Practical Attendance',
                 'target'=>'_blank',
             ],
