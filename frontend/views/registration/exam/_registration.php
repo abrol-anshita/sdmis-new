@@ -14,7 +14,7 @@ if ($type == Student::EXAM_REGISRTATION) {
 }
 
 if ($type == Student::PE_RECHECK_REGISRTATION) {
-    $this->title = 'Re-check/Re-evaluate public exam result';
+    $this->title = 'Re-check/Re-evaluate result';
 }
 
 if(!empty($onDemand) && $onDemand == true){
