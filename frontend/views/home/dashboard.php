@@ -286,6 +286,9 @@ $this->title = 'Dashboard';
                                             <ul>
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="https://results.nios.ac.in/" target="_blank">Public Exam Results</a></li> 
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="https://results.nios.ac.in/" target="_blank">On Demand Exam Results</a></li> 
+                                                <?php if($studentModel->is_result == Student::IS_RESULT_BLOCKED_YES): ?>
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="https://results.nios.ac.in/home/rw-letter" target="_blank">RW Letter</a></li> 
+                                                <?php endif ?>
                                             </ul>
                                             <a class="counters__wrapper__main--tile__action--item" href="https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx" target="_blank"><span class="fa fa-link"></span>Track Marksheet</a>
                                         </div>
