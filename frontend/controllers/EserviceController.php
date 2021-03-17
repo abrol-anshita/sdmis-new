@@ -913,7 +913,7 @@ class EserviceController extends AppController
         if($previousApprovedRequest >= 1){
             throw new \components\exceptions\AppException('You have already availed this eservice ', 403);
         }
-        $model = new \frontend\models\eservices\PhotographCorrectionForm;
+        $model = new \frontend\models\eservices\SignatureCorrectionForm;
         $title = 'Change Student Signature';
         if (Yii::$app->request->isPost) {
 
@@ -924,7 +924,7 @@ class EserviceController extends AppController
             $model->new_photograph = UploadedFile::getInstance($model, 'new_photograph');
              $validDocument = true; 
             if(empty($model->supporting_document) || empty($model->new_photograph)) {
-                $this->setErrorMessage("Photograph & support document can not be empty.");
+                $this->setErrorMessage("Signature & support document can not be empty.");
                 $validDocument = false;
             }
             
@@ -946,7 +946,7 @@ class EserviceController extends AppController
                     // Save Student Fee & Student Fee Detail
                     $feesData = array();
                     $feesData = $eserviceFees;
-                    $feesData[\common\models\FeeDetail::CHANGE_PHOTOGRAPH] = $eserviceFees['eservice_fee'];
+                    $feesData[\common\models\FeeDetail::CHANGE_SIGNATURE] = $eserviceFees['eservice_fee'];
                     unset($feesData['eservice_fee']);
 
                     $temp = array();

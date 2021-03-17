@@ -90,6 +90,7 @@ class FeeDetail extends BaseFeeDetail
     
     const PUBLIC_EXAM_FEE = 250;
     const PUBLIC_EXAM_PRACTICAL_FEE = 120;
+    const CHANGE_SIGNATURE = 42;
    
     //recheck : 300 : reval - 800
     
@@ -269,7 +270,8 @@ class FeeDetail extends BaseFeeDetail
             self::DIVYANG_FEE => 'Divyang Fee'  ,
             self::CHANGE_BOARD_FEE => 'Change Board Fee',
             self::TRANSCRIPT_FEE => 'Apply Trascript Fee',
-            self::TOC_LATE_FEE => 'TOC Late Fee'     
+            self::TOC_LATE_FEE => 'TOC Late Fee',
+            self::CHANGE_SIGNATURE => 'Change Student Signature'     
         ];
     }
 }

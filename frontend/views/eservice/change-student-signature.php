@@ -51,13 +51,13 @@ $form = ActiveForm::begin([
                                             ?>
                                         </div>
                                        <div class="col-12">                 
-                                             <?php if(!empty($studentDocuments[\common\models\StudentDocument::PHOTO])): ?>
+                                             <?php if(!empty($studentDocuments[\common\models\StudentDocument::CHANGE_SIGNATURE])): ?>
                                             <div class="is__review-section--title"><span class="text">Previous Photograph</span></div>
                                                 <ul class="is__review-section__img-wrap">
                                                      <li>
                                                         <a href="javascript:;">
-                                                            <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::PHOTO]) ?>">
-                                                                <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::PHOTO]) ?>" alt="image" />
+                                                            <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::CHANGE_SIGNATURE]) ?>">
+                                                                <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::CHANGE_SIGNATURE]) ?>" alt="image" />
                                                             </figure>
                                                         </a>
                                                     </li>
@@ -72,7 +72,7 @@ $form = ActiveForm::begin([
                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                                                     )
                                                     ->fileInput(['class' => 'd-none photoUpload',])
-                                                    ->label('<span class="is__form__label--title">New Photograph</span>')
+                                                    ->label('<span class="is__form__label--title">New Signature Photograph</span>')
                                             ?>
                                         </div>
                                         <div class="col-12">
