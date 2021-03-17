@@ -723,7 +723,7 @@ class HomeController extends AppController
     
     public function actionViewPublicExamRecheck($guid, $feeId)
     {
-        throw new \components\exceptions\AppException('Recheck/Re-evaluation of public exam is now closed!!');
+       // throw new \components\exceptions\AppException('Recheck/Re-evaluation of public exam is now closed!!');
         $feeId = Yii::$app->security->validateData($feeId, Yii::$app->params['hashKey']);
         if(empty($feeId)){
             throw new \components\exceptions\AppException('Oops something went wrong while calculating the public exam recheck/re-evaluation fee');
