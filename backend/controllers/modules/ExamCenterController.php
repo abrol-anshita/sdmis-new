@@ -237,6 +237,38 @@ class ExamCenterController extends \backend\controllers\AdminController
      */
     public function actionAttendance()
     {
+       $this->layout = false;
+       $result = $this->_attendance();
+       $unsorted = false;
+       $examCenterModel = $result['examCenterModel'];
+       $examCenterName = $result['examCenterName'];
+       return $this->render('attendance', [
+                    'examCenterModel' => $examCenterModel,
+                    'examCenterName' => $examCenterName,
+                    'unsorted' => $unsorted
+        ]);
+    }
+
+     /**
+     * Action for Unsorted attendacne 
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionUnsortedAttendance()
+    {
+       $this->layout = false;
+       $result = $this->_attendance();
+       $unsorted = true;
+       $examCenterModel = $result['examCenterModel'];
+       $examCenterName = $result['examCenterName'];
+       return $this->render('attendance', [
+                    'examCenterModel' => $examCenterModel,
+                    'examCenterName' => $examCenterName,
+                    'unsorted' => $unsorted
+        ]);
+    }
+    
+    private function _attendance(){
         $this->layout = false;
 
         if (!Yii::$app->user->hasExamCenterRole()) {
@@ -264,12 +296,12 @@ class ExamCenterController extends \backend\controllers\AdminController
         }
 
         $examCenterName = $this->__generateExamCenterName($examCenterModel);
-        return $this->render('attendance', [
-                    'examCenterModel' => $examCenterModel,
-                    'examCenterName' => $examCenterName
-        ]);
+        $result['examCenterModel'] = $examCenterModel;
+        $result['examCenterName'] = $examCenterName;
+        return $result;
+        
     }
-
+    
     /**
      * Action for practical attendance sheet
      * @param type $pdf
@@ -314,7 +346,8 @@ class ExamCenterController extends \backend\controllers\AdminController
                 'examCenterName' => $examCenterName,
                 'isPractical' => $pdf,
                 'startDate' => $start,
-                'toDate' => $end
+                'toDate' => $end,
+                'unsorted' => false
             ]);
 
         }
@@ -330,7 +363,7 @@ class ExamCenterController extends \backend\controllers\AdminController
      * @param type $toDate
      * @return type
      */
-    public function actionAttendanceGetData($page = NULL, $practical = NULL, $startDate = NULL, $toDate = NULL)
+    public function actionAttendanceGetData($page = NULL, $practical = NULL, $startDate = NULL, $toDate = NULL, $unsorted = false)
     {
         if (Yii::$app->request->isAjax) {
             $offset =  ($page == 0) ? $page : ($page * ExamCenter::ATTENDANCE_RECORD_LIMIT);
@@ -347,7 +380,7 @@ class ExamCenterController extends \backend\controllers\AdminController
                 $queryParams['confirmDate'] = date('Y-m-d');
             }
 
-            $examOnDemandModel = $this->_attenanceData($queryParams);
+            $examOnDemandModel = $this->_attenanceData($queryParams, $unsorted);
 
             if(empty($examOnDemandModel) || $examOnDemandModel === NULL) {
                 return \components\Helper::outputJsonResponse(['success' => 0]);
@@ -364,8 +397,7 @@ class ExamCenterController extends \backend\controllers\AdminController
      * @param type $queryParams
      * @return type
      */
-    private function _attenanceData($queryParams = []) {
-        
+    private function _attenanceData($queryParams = [], $unsorted = false) {
         $params = [];
         $params['joinUserConnection'] = true;
         $params['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
@@ -378,10 +410,13 @@ class ExamCenterController extends \backend\controllers\AdminController
         $queryParams['joinSubject'] = 'subject';
         $queryParams['joinCourse'] = 'course';
         $queryParams['examCenterCode'] = $examCenterModel->code;
-        $queryParams['orderBy'] = ['subject.code' => SORT_ASC, 'course.code' => SORT_ASC, 'student.id' => SORT_ASC];
+        if(!$unsorted){
+           $queryParams['orderBy'] = ['subject.code' => SORT_ASC, 'course.code' => SORT_ASC, 'student.id' => SORT_ASC]; 
+        }
         $queryParams['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
         $queryParams['applicationStatus'] = \common\models\Student::APPLICATION_STATUS_APPROVED;;
         $queryParams['enrollmentIsNotNull'] = true;
+        //print_r($queryParams);exit;
 //        $queryParams['groupBy'] = 'exam_on_demand.student_id';
         
         return \common\models\ExamOnDemand::findByExamCenterCode($examCenterModel->code, $queryParams);

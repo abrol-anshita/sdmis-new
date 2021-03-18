@@ -855,6 +855,12 @@ class AdminSidebarWidget extends Widget
                 'name' => 'Attendance (pdf)',
                 'target' => '_blank'
             ],
+            'attendance-unsorted' => [
+                'icon' => 'fa fa-file-pdf-o',
+                'url' => Url::toRoute(['/modules/exam-center/unsorted-attendance']),
+                'name' => 'Unsorted Attendance (pdf)',
+                'target' => '_blank'
+            ],
             'attendance-csv' => [
                 'icon' => 'fa fa-file-excel-o',
                 'url' => Url::toRoute(['/modules/exam-center/csv-attendance']),

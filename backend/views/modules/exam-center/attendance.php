@@ -307,17 +307,17 @@
             var practical = parseInt($('table.data').data('practical'));
             var startDate = $('table.data').data('start');
             var toDate = $('table.data').data('to');
+            var unsorted = '<?php echo $unsorted; ?>';
 
             $('.print').on('click', function() {
                 window.print();
             });
 
-            loading(0, practical, startDate, toDate);
+            loading(0, practical, startDate, toDate, unsorted);
 
-            function loading(count = 0, practical = 0, startDate = 0, toDate = 0) {
+            function loading(count = 0, practical = 0, startDate = 0, toDate = 0, unsorted = 0) {
                 $.ajax({
-                    url: '/modules/exam-center/attendance-get-data?page=' + count + '&practical=' + practical + '&startDate=' + startDate + '&toDate=' + toDate,
-                    type: "GET",
+                    url: '/modules/exam-center/attendance-get-data?page=' + count + '&practical=' + practical + '&startDate=' + startDate + '&toDate=' + toDate + '&unsorted=' + unsorted,
                     dataType: 'html',
                     success: function(data) {
                         var obj = $.parseJSON(data);
