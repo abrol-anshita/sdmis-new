@@ -1774,14 +1774,14 @@ class EserviceController extends AppController
                 $params['email'] = $_POST['email'];
                  $message = 'Otp Send successfully to email: ' . Yii::$app->student->identity->email;
             }else{
-//                if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_DOMESTIC){
-//                    $params['mobile'] = Yii::$app->student->identity->mobile_no;
-//                     $message = 'Otp Send successfully to Mobile: ' . Yii::$app->student->identity->mobile_no;
-//                }else{
+                if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_DOMESTIC){
+                    $params['mobile'] = Yii::$app->student->identity->mobile_no;
+                     $message = 'Otp Send successfully to Mobile: ' . Yii::$app->student->identity->mobile_no;
+                }else{
                     $params['email'] = Yii::$app->student->identity->email;
                     
                     $message = 'Otp Send successfully to email: ' . Yii::$app->student->identity->email;
-               //}
+               }
                 
             }
              $sendOtp = $this->generateAndSendOtp($params);
@@ -1849,22 +1849,22 @@ class EserviceController extends AppController
                 }
             }
 
-//            if (!empty($postData['mobileOtp'])) {
-//                $params = [
-//                    'id' => $postData['mobileOtpId'],
-//                    'otp' => $postData['mobileOtp'],
-//                    'type' => \common\models\OtpLogs::MOBILE_OTP,
-//                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-//                    'isVerified' => \common\models\OtpLogs::NOT_VERIFIED
-//                ];
-//                $validateOtp = \common\models\OtpLogs::validateOtp($params);
-//                if ($validateOtp) {
-//                    $data['mobileValidated'] = 1;
-//                }
-//                else {
-//                    $data['mobileValidated'] = 0;
-//                }
-//            }
+            if (!empty($postData['mobileOtp'])) {
+                $params = [
+                    'id' => $postData['mobileOtpId'],
+                    'otp' => $postData['mobileOtp'],
+                    'type' => \common\models\OtpLogs::MOBILE_OTP,
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'isVerified' => \common\models\OtpLogs::NOT_VERIFIED
+                ];
+                $validateOtp = \common\models\OtpLogs::validateOtp($params);
+                if ($validateOtp) {
+                    $data['mobileValidated'] = 1;
+                }
+                else {
+                    $data['mobileValidated'] = 0;
+                }
+            }
 
             return $data;
         }

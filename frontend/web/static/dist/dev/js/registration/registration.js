@@ -1255,8 +1255,8 @@ RegistrationController.CreateUpdate = (function ($) {
                         $('#ShowModal').html(data.modal);
                         $('#ShowModal').data('email', data.emailOtpId);
                         $('#ShowModal').data('mobile', data.mobileOtpId);
-                        $("#mobileOtp").val(data.mobileOtp);
-                        $(".smsOtp").hide();
+                        //$("#mobileOtp").val(data.mobileOtp);
+                        //$(".smsOtp").hide();
                         $("#otpModal").modal();
                         var time_in_minutes = $('#collapseOne').data('time');
                         var time_in_miliseconds = time_in_minutes*60*1000;

@@ -15,13 +15,13 @@
                                     <span class="is__form__label--title">OTP</span>
                                     
                                 </label>
-                                 <?php ///if(Yii::$app->student->identity->admission_type == common\models\Student::ADMISSION_TYPE_DOMESTIC): ?>
-<!--                                <input id="mobileOtp" type="text" class="form-control is__form__field" placeholder="Enter mobile OTP" aria-required="true">
-                                <p id="mobileMessage" class="help-block"></p>-->
-                                <?php//else: ?>
+                                 <?php if(Yii::$app->student->identity->admission_type == common\models\Student::ADMISSION_TYPE_DOMESTIC): ?>
+                                <input id="mobileOtp" type="text" class="form-control is__form__field" placeholder="Enter mobile OTP" aria-required="true">
+                                <p id="mobileMessage" class="help-block"></p>
+                                <?php else: ?>
                                 <input id="emailOtp" type="text" class="form-control is__form__field" placeholder="Enter email OTP" aria-required="true">
                                 <p id="emailMessage" class="help-block"></p>
-                                <?php //endif ?>
+                                <?php endif ?>
                             </div>
                         </div>
                         <div class="col-12">

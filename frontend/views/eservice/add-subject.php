@@ -43,8 +43,8 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
                                         <div class="col-12">
                                             <div class="clearfix"></div>
                                             <div class="col-12 col-md-4">
-                                                <?php //if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_DOMESTIC): ?>
-<!--                                                <div class="form-group">
+                                                <?php if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_DOMESTIC): ?>
+                                                <div class="form-group">
                                                 <?= Html::label('Registered Mobile No', 'mobile_no') ?>
                                                 <?=
                                                     Html::textInput('mobile_no', $mobile_no,[
@@ -56,8 +56,8 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
                                                         'autofocus' => false,
                                                         'class' => 'c9n-ippt otp-verified']);
                                                     ?>
-                                               </div>-->
-                                                <?php //else: ?>
+                                               </div>
+                                                <?php else: ?>
                                                 <div class="form-group">
                                                 <?= Html::label('Registered Email', 'email') ?>
                                                 <?=
@@ -72,7 +72,7 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
                                                     ?>
                                                </div>
                                                 
-                                                 <?php //endif ?>
+                                                 <?php endif ?>
                                             </div>
                                         </div>
                                         <div class="col-12 col-md-4">

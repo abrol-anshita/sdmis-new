@@ -66,8 +66,8 @@ if($model->is_toc == 1){
                                     <div class="row">
                                         <div class="col-12">
                                             <div class="col-12 col-md-4">
-                                                <?php // if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_DOMESTIC): ?>
-<!--                                                <div class="form-group">
+                                                <?php if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_DOMESTIC): ?>
+                                                <div class="form-group">
                                                 <?= Html::label('Registered Mobile No', 'mobile_no') ?>
                                                 <?=
                                                     Html::textInput('mobile_no', $mobile_no,[
@@ -79,8 +79,8 @@ if($model->is_toc == 1){
                                                         'autofocus' => false,
                                                         'class' => 'c9n-ippt otp-verified']);
                                                     ?>
-                                               </div>-->
-                                                 <?php //else: ?>
+                                               </div>
+                                                 <?php else: ?>
                                                 <div class="form-group">
                                                 <?= Html::label('Registered Email', 'email') ?>
                                                 <?=
@@ -95,7 +95,7 @@ if($model->is_toc == 1){
                                                     ?>
                                                </div>
                                                 
-                                                 <?php //endif ?>
+                                                 <?php endif ?>
                                             </div>
                                         </div>
                                         <div class="col-12 col-md-4">
