@@ -2399,18 +2399,25 @@ class Student extends BaseStudent implements IdentityInterface
      * @return boolean
      * @throws \components\exceptions\AppException
      */
-    public static function checkUniqueStudent($courseCode, $params = [])
+    public static function checkUniqueStudent($courseCode, $params = [], $studentId = null)
     {
         if (empty($params)) {
             return false;
         }
 
         $newStudentDataString = \components\Helper::convertParamsToString($params);
-        
-        return self::findByMasterName($newStudentDataString, [
+        if(empty($studentId)){
+            return self::findByMasterName($newStudentDataString, [
             'courseCode' => $courseCode,
             'existOnly' => true
-        ]);
+            ]);
+        }else{
+            return self::findByMasterName($newStudentDataString, [
+            'courseCode' => $courseCode,
+            'existOnly' => true,
+            'notInIds' => $studentId
+            ]);
+        }
     }
 
     /**

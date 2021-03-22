@@ -248,11 +248,11 @@ class StudentEserviceController extends AdminController
             throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
         }
 
-        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceApproverRole()
-        // && !Yii::$app->user->hasEvalApproverRole()
-        ) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
-        }
+//        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceApproverRole()
+//        // && !Yii::$app->user->hasEvalApproverRole()
+//        ) {
+//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+//        }
 
         $model = $this->findByModel($postParams['requestGuid']);
         if ($model->status == StudentEservice::STATUS_REJECTED) {
@@ -711,7 +711,7 @@ class StudentEserviceController extends AdminController
         if(empty($params)){
              return false;
         }
-        $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code, $params);
+        $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code, $params, $studentModel->id);
 
         $newStudentDataString = \components\Helper::convertParamsToString($params);
         if ($existMasterName) {
@@ -749,7 +749,7 @@ class StudentEserviceController extends AdminController
                 'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
                 'gender' => strtolower($studentModel->gender),
             ];
-            $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code, $params);
+            $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code, $params, $studentModel->id);
 
             $newStudentDataString = \components\Helper::convertParamsToString($params);
             if ($existMasterName) {
@@ -774,7 +774,7 @@ class StudentEserviceController extends AdminController
                 'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
                 'gender' => strtolower($studentModel->gender),
             ];
-            $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code, $params);
+            $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code, $params,  $studentModel->id);
             $newStudentDataString = \components\Helper::convertParamsToString($params);
             if ($existMasterName) {
                 throw new \components\exceptions\AppException('Oops! Not Elegible for change. Unique Name, Mother\'s Name, Father\'s Name, Date of Birth, Gender validation failed - Mastername exists -  ' . $newStudentDataString);
@@ -797,7 +797,7 @@ class StudentEserviceController extends AdminController
                 'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
                 'gender' => strtolower($studentModel->gender),
             ];
-            $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code, $params);
+            $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code, $params , $studentModel->id);
 
             $newStudentDataString = \components\Helper::convertParamsToString($params);
             if ($existMasterName) {
