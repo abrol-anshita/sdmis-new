@@ -869,7 +869,7 @@ class AdminSidebarWidget extends Widget
             'attendance-unsorted-csv' => [
                 'icon' => 'fa fa-file-excel-o',
                 'url' => Url::toRoute(['/modules/exam-center/csv-unsorted-attendance']),
-                'name' => 'Attendance (csv)'
+                'name' => 'Unsorted Attendance (csv)'
             ],
             'practical-attendance' => [
                 'icon' => 'fa fa-file',
