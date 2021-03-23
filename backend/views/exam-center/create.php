@@ -1,7 +1,7 @@
 <?php
 $this->title = (isset($model->code) && $model->code > 0) ? "Update Exam Center" : "Create Exam Center";
 
-$this->registerJs('ExamCenterController.summary()');
+$this->registerJs('AdminExamCenterController.summary()');
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
