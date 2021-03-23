@@ -866,6 +866,11 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/modules/exam-center/csv-attendance']),
                 'name' => 'Attendance (csv)'
             ],
+            'attendance-unsorted-csv' => [
+                'icon' => 'fa fa-file-excel-o',
+                'url' => Url::toRoute(['/modules/exam-center/csv-unsorted-attendance']),
+                'name' => 'Attendance (csv)'
+            ],
             'practical-attendance' => [
                 'icon' => 'fa fa-file',
                 'url' => Url::toRoute(['/modules/exam-center/practical-attendance']),

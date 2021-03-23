@@ -459,42 +459,74 @@ class ExamCenterController extends \backend\controllers\AdminController
                 $queryParams['confirmDate'] = date('Y-m-d');
             }
             
+           
             $examOnDemandModel = $this->_attenanceData($queryParams);
             
-            $output = "";
-            $headerFields = ['SNo','Enrollment No','Name','Medium','Subject Code & Name','AB No.','Signature'];
-
-            for ($f = 0; $f < count($headerFields); $f++):
-                $output .= '"' . $headerFields[$f] . '",';
-            endfor;
-            $output .="\r\n";
-
-            $i = 1;
-            $ids = '';
-            foreach($examOnDemandModel as $data) {
-                
-                $medium = (isset($record->student->medium_code->name)) ? $record->student->medium_code->name : '';
-                
-                $output .= '"'.$i++.'",';
-                $output .= '"'.$data->student->enrollment_no.'",';
-                $output .= '"'.$data->student->name.'",';
-                $output .= '"'.$medium.'",';
-                $output .= '"'.$data->subjectCode->code.'-'.$data->subjectCode->name.'",';
-                $output .= '"",';
-                $output .= '""';
-                
-                $output .= "\r\n";
-            }
-
-            $filename = 'attendance_'.date('d-m-Y'). '_'.date('h_i_s'). '.csv';
-
-            header('Content0-type: text/csv');
-            header('Content-Disposition: attachment; filename='.$filename);
-            echo $output;die;
+            $this->_generateCsv($examOnDemandModel);
         }
         catch (\Exception $ex) { 
            throw new \components\exceptions\AppException($ex->getMessage());
         }
+    }
+    
+   /**
+    * 
+    * @throws \components\exceptions\AppException
+    */
+    public function actionCsvUnsortedAttendance()
+    {
+        if (!Yii::$app->user->hasExamCenterRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
+        try {
+            
+            $queryParams['confirmDate'] = date('Y-m-d');
+           
+            $examOnDemandModel = $this->_attenanceData($queryParams, TRUE);
+            
+            $this->_generateCsv($examOnDemandModel);
+        }
+        catch (\Exception $ex) { 
+           throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    
+    /**
+     * common function for generating csv
+     * @param type $examOnDemandModel
+     */
+    private function _generateCsv($examOnDemandModel){
+        $output = "";
+        $headerFields = ['SNo','Enrollment No','Name','Medium','Subject Code & Name','AB No.','Signature'];
+
+        for ($f = 0; $f < count($headerFields); $f++):
+            $output .= '"' . $headerFields[$f] . '",';
+        endfor;
+        $output .="\r\n";
+
+        $i = 1;
+        $ids = '';
+        foreach($examOnDemandModel as $data) {
+
+            $medium = (isset($record->student->medium_code->name)) ? $record->student->medium_code->name : '';
+
+            $output .= '"'.$i++.'",';
+            $output .= '"'.$data->student->enrollment_no.'",';
+            $output .= '"'.$data->student->name.'",';
+            $output .= '"'.$medium.'",';
+            $output .= '"'.$data->subjectCode->code.'-'.$data->subjectCode->name.'",';
+            $output .= '"",';
+            $output .= '""';
+
+            $output .= "\r\n";
+        }
+
+        $filename = 'attendance_'.date('d-m-Y'). '_'.date('h_i_s'). '.csv';
+
+        header('Content0-type: text/csv');
+        header('Content-Disposition: attachment; filename='.$filename);
+        echo $output;die;
     }
     
     public function actionQrCode()
