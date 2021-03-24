@@ -60,7 +60,7 @@ class Sms extends \yii\base\Component
 
     protected function _sendEzysms($mobiles, $message)
     {
-        $url = "http://push.ezysms.in/api.php?username={$this->loadConfig['username']}&password={$this->loadConfig['password']}&sender={$this->loadConfig['senderId']}&sendto=$mobiles&message=$message&PEID={$this->loadConfig['PEID']}&templateid={$this->loadConfig['templateid']}";
+        $url = "http://push.ezysms.in/api.php?username={$this->loadConfig['username']}&password={$this->loadConfig['password']}&sender={$this->loadConfig['senderId']}&sendto=$mobiles&message=$message";
         $response = \components\Helper::httpGet($url);
         if (!empty($response)) {
             $responseArr = explode('=', $response);
