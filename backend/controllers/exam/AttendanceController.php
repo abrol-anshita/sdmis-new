@@ -19,9 +19,9 @@ class AttendanceController extends \backend\controllers\AdminController
     
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasPublicExamCenterRole() && !Yii::$app->user->hasAdminRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+//        if (!Yii::$app->user->hasPublicExamCenterRole() && !Yii::$app->user->hasAdminRole()) {
+//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+//        }
 
         if (Yii::$app->user->hasPublicExamCenterRole()) {
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
@@ -109,6 +109,9 @@ class AttendanceController extends \backend\controllers\AdminController
      */
     public function actionDownload()
     {
+        if (!Yii::$app->user->hasPublicExamCenterRole() && !Yii::$app->user->hasAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (Yii::$app->request->isPost) {
             $this->layout = false;
             $postParams = Yii::$app->request->post();
@@ -170,6 +173,9 @@ class AttendanceController extends \backend\controllers\AdminController
      */
     public function actionAttendanceGetData($page = NULL, $subExamCenter, $gender = NULL)
     {
+        if (!Yii::$app->user->hasPublicExamCenterRole() && !Yii::$app->user->hasAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (Yii::$app->request->isAjax) {
             $offset = ($page == 0) ? $page : ($page * PublicExamAttendance::ATTENDANCE_RECORD_LIMIT);
 
@@ -211,6 +217,9 @@ class AttendanceController extends \backend\controllers\AdminController
      */
     public function actionGetSubExamCenter()
     {
+        if (!Yii::$app->user->hasPublicExamCenterRole() && !Yii::$app->user->hasAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
             if (empty($postData['regionalCode'])) {
@@ -241,6 +250,9 @@ class AttendanceController extends \backend\controllers\AdminController
 
     public function actionExport()
     {
+        if (!Yii::$app->user->hasPublicExamCenterRole() && !Yii::$app->user->hasAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new \common\models\search\StudentExamAttendanceSearch;
         $searchParams = \Yii::$app->request->queryParams;
         $code = $searchParams['StudentExamAttendanceSearch']['code'];
@@ -256,7 +268,6 @@ class AttendanceController extends \backend\controllers\AdminController
     
     public function actionFreezeAttendance()
     {
-         
         if (!Yii::$app->user->hasPublicExamCenterRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasExamCenterRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }

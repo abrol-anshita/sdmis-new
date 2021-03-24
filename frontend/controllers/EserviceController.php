@@ -585,6 +585,14 @@ class EserviceController extends AppController
                                 Eservice::GENDER_CHANGE,
                                 Eservice::X_PASSING_YEAR_CHANGE
                             ] );
+        
+        // X Passing Year Eservice only one time allowed
+        if($eserviceModel['id'] == Eservice::X_PASSING_YEAR_CHANGE){
+            $previousApprovedRequest = StudentEservice::checkOnceApprovedRequest(Yii::$app->student->identity->id, Eservice::PHOTOGRAPH_CHANGE);
+            if($previousApprovedRequest >= 1){
+                throw new \components\exceptions\AppException('You have already availed this eservice ', 403);
+            }
+        }
         //Fetching Previous Details
         $previous_detail = $this->fetchPreviousOtherDetails($eserviceModel['id']);
         $previous_qualification_status = Yii::$app->student->identity->previous_qualification_status;
