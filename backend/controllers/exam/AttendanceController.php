@@ -256,6 +256,10 @@ class AttendanceController extends \backend\controllers\AdminController
     
     public function actionFreezeAttendance()
     {
+         
+        if (!Yii::$app->user->hasPublicExamCenterRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasExamCenterRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $notMarkedStudents = PublicExamAttendance::findByExamCenterCode($this->publicExamCenterCode, [
             'examDate' => date('Y-m-d'),
             'existOnly' => true,
