@@ -207,5 +207,21 @@ class AcademicYear extends BaseAcademicYear
         }
 
         return $academicYearArr;
+    } 
+    
+    public static function getAcademicYears($params = [])
+    {
+        $params['isAllowFilter'] = caching\ModelCache::IS_ACTIVE_YES;
+        $params['forceCache'] = true;
+        $academicYearModel = self::findByParams(\yii\helpers\ArrayHelper::merge([
+                            'isDeleted' => caching\ModelCache::IS_DELETED_NO,
+                            'resultCount' => caching\ModelCache::RETURN_ALL,
+                        ], $params));
+
+        $academicYearArr = [];
+        foreach ($academicYearModel as $academicYear) {
+            $academicYearArr[$academicYear['code']] = $academicYear['code'];
+        }
+        return $academicYearArr;
     }    
 }

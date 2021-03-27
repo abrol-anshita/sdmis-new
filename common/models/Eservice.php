@@ -307,6 +307,17 @@ class Eservice extends BaseEservice {
         ];
     }
     
+    public static function getMMList(){
+        return [ 
+            self::PASS_CERTIFICATE => 'Duplicate Copy of the Pass Certificate',
+            self::MIGRATION_CERTIFICATE => 'Duplicate Migration Certificate' , 
+            self::MARK_SHEET => 'Duplicate Marksheet' , 
+            self::REVISED_MARK_SHEET => 'Revised Pass Certicate' ,
+            //self::PASS_CERTIFICATE => 'Revised Migration Certificate',
+            //self::PASS_CERTIFICATE => 'Revised Marksheet'
+        ];
+    }
+    
      public static function getCorrectionType($guid){
         $results = self::findByGuid($guid);
         $list = [];

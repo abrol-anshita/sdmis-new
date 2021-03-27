@@ -18,6 +18,11 @@ if(Yii::$app->user->hasEvalVerifierRole()
                 || Yii::$app->user->hasEvalApproverRole()){
     $eserviceList = common\models\Eservice::getChangeList();
 }
+
+if(Yii::$app->user->hasStudentEserviceViewerRole()){
+    $eserviceList = common\models\Eservice::getMMList();
+}
+
 ?>
 <div class="filters-wrapper" <?= (isset($searchParams['StudentEserviceSearch']) && !empty($searchParams['StudentEserviceSearch'])) ? "style='display:block;'": "" ?>>
     <ul>

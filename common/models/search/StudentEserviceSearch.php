@@ -7,6 +7,7 @@ use yii\base\Model;
 use yii\data\ActiveDataProvider;
 use common\models\StudentEservice;
 use common\models\Student;
+use common\models\Eservice;
 
 /**
  * Description of StudentEserviceSearch
@@ -65,7 +66,6 @@ class StudentEserviceSearch extends StudentEservice {
      */
     public function search($params, $options = [], $dataArr = false) {
         $query = StudentEservice::find();
-               
 
         if($dataArr){
             $query->select('eservice.title, student.academic_year_code, student.name, course.name as course_name, student.enrollment_no, '
@@ -122,12 +122,14 @@ class StudentEserviceSearch extends StudentEservice {
             $query->innerJoin('student_activity', 'student_eservice.id = student_activity.student_eservice_id');
             $approvedFromDate = strtotime($this->approved_from_date);
             $query->andWhere('student_activity.created_on >= :approvedFromDate', [':approvedFromDate' => $approvedFromDate]);
+            $query->andWhere('student_activity.application_status =:applicationStatus', [':applicationStatus' => \common\models\StudentEservice::STATUS_APPROVED]);
             $query->andWhere('student_eservice.status =:status', [':status' => StudentEservice::STATUS_APPROVED]);
         }
         
         if(!empty($this->approved_to_date)){
             $approvedToDate = strtotime($this->approved_to_date);
             $query->andWhere('student_activity.created_on <= :approvedToDate', [':approvedToDate' => $approvedToDate]);
+            $query->andWhere('student_activity.application_status =:applicationStatus', [':applicationStatus' => \common\models\StudentEservice::STATUS_APPROVED]);
             $query->andWhere('student_eservice.status =:status', [':status' => StudentEservice::STATUS_APPROVED]);
         }
         
@@ -194,10 +196,11 @@ class StudentEserviceSearch extends StudentEservice {
         }
         
          // Verifier Data Restrictions
-        if (  Yii::$app->user->hasStudentEserviceViewerRole() && !empty($this->regional_code)) {
-            $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
-            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
+        if (  Yii::$app->user->hasStudentEserviceViewerRole() ) {
+            //$query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
+            //$query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
             $query->andWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
+            $query->andWhere(['IN', 'student_eservice.eservice_id',[Eservice::PASS_CERTIFICATE, Eservice::MARK_SHEET, Eservice::MIGRATION_CERTIFICATE, Eservice::REVISED_MARK_SHEET]]);
         }
         
         
@@ -253,7 +256,7 @@ class StudentEserviceSearch extends StudentEservice {
         if($dataArr) {
             return $query->asArray()->all();
         }
-      //print_r($query->createCommand()->getRawSql());exit;
+     // print_r($query->createCommand()->getRawSql());exit;
         return $dataProvider;
     }
 

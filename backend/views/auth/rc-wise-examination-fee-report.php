@@ -22,7 +22,6 @@ if (isset($queryParam['blockCode']) && $queryParam['blockCode'] == \common\model
 elseif (isset($queryParam['blockCode']) && $queryParam['blockCode'] == \common\models\Block::STREAM_1BLOCK_2_CODE) {
     $currentSession = 'Oct-Nov-' . $queryParam['academicYearCode'];
 }
-
 $queryString = '?';
 foreach ($queryParam as $key => $value) {
     $queryString .= $key . '=' . $value . '&';
@@ -188,7 +187,7 @@ $accountHead = common\models\AccountHead::getAccountHeadTitleDropdown(['parentCo
                                     <li>
                                         <div class="form-group">
                                             <select name="academicYearCode" class="form-control" required="required">
-                                                <?php foreach (\common\models\AcademicYear::getAcademicYearsForFilter() as $code => $name): ?>
+                                                <?php foreach (\common\models\AcademicYear::getAcademicYears() as $code => $name): ?>
                                                     <option value="<?= $code ?>" <?= (isset($queryParam['academicYearCode']) && $queryParam['academicYearCode'] == $code) ? 'selected' : '' ?>><?= $name ?></option>
                                                 <?php endforeach; ?>
 
