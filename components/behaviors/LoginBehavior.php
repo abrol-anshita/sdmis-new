@@ -90,19 +90,19 @@ class LoginBehavior extends \yii\base\Behavior
 
     public function saveLoginHistory($status)
     {
-        $loginModel = new LogUserActivity();
-        $loginModel->type = LogUserActivity::USER_LOGIN;
-        if ($this->hasStudent) {
-            $loginModel->student_id = $this->user->id;
-        } else {
-            $loginModel->user_id = $this->user->id;
-        }
-        $loginModel->ip_address = \components\Helper::GetUserIp();
-        $loginModel->device_type = LogUserActivity::getDeviceType();
-        $loginModel->useragent = Yii::$app->mobileDetect->getUserAgent();
-        $loginModel->status = $status;
-        $loginModel->save();
-        $this->owner->ip_address = $loginModel->ip_address;
+//        $loginModel = new LogUserActivity();
+//        $loginModel->type = LogUserActivity::USER_LOGIN;
+//        if ($this->hasStudent) {
+//            $loginModel->student_id = $this->user->id;
+//        } else {
+//            $loginModel->user_id = $this->user->id;
+//        }
+//        $loginModel->ip_address = \components\Helper::GetUserIp();
+//        $loginModel->device_type = LogUserActivity::getDeviceType();
+//        $loginModel->useragent = Yii::$app->mobileDetect->getUserAgent();
+//        $loginModel->status = $status;
+//        $loginModel->save();
+//        $this->owner->ip_address = $loginModel->ip_address;
         }
     
 

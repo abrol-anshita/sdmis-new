@@ -728,6 +728,7 @@ class StudentEserviceController extends AdminController
         $studentModel = \common\models\Student::findById($studentId, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
+        
         $eserviceModel = \common\models\Eservice::findById($model->eservice_id);
         $params['validUpto'] = $eserviceModel['valid_upto'];
         $params['academicCode'] = $studentModel->academic_year_code;
@@ -994,6 +995,10 @@ class StudentEserviceController extends AdminController
                 throw new \components\exceptions\AppException('Oops! Unable to save ' . json_encode($studentModel->errors));
             }
         }
+
+        if ($model->eservice_id == \common\models\Eservice::CHANGE_STUDENT_SIGNATURE) {
+            $this->_updateDocument($model, $studentId);
+        }
     }
 
 //    private function _allocateStudyCenter($model, $studentModel)
@@ -1045,6 +1050,9 @@ class StudentEserviceController extends AdminController
         if ($model->eservice_id == \common\models\Eservice::PHOTOGRAPH_CHANGE) {
             $type = \common\models\StudentDocument::PHOTO;
         }
+        if ($model->eservice_id == \common\models\Eservice::CHANGE_STUDENT_SIGNATURE) {
+            $type = \common\models\StudentDocument::PHOTO;
+        }
         if ($model->eservice_id == \common\models\Eservice::DOB_CORRECTION) {
             $type = \common\models\StudentDocument::BIRTH_CERTIFICATE;
         }
@@ -1079,6 +1087,22 @@ class StudentEserviceController extends AdminController
         }
 
         if ($model->eservice_id == \common\models\Eservice::PHOTOGRAPH_CHANGE) {
+            $new_document = $model->previous_media_id;
+            $model->previous_media_id = $documentModel->media_id;
+            if ($model->save()) {
+                $documentModel->media_id = $new_document;
+                $documentModel->save();
+            }
+        }
+        else {
+            $model->previous_media_id = $documentModel->media_id;
+            if ($model->save()) {
+                $documentModel->media_id = $model->media_id;
+                $documentModel->save();
+            }
+        }
+
+        if ($model->eservice_id == \common\models\Eservice::CHANGE_STUDENT_SIGNATURE) {
             $new_document = $model->previous_media_id;
             $model->previous_media_id = $documentModel->media_id;
             if ($model->save()) {

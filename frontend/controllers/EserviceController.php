@@ -239,7 +239,9 @@ class EserviceController extends AppController
             Eservice::MARK_SHEET,
             Eservice::PROVISIONAL_CERTIFICATE,
             Eservice::ORIGINAL_MARKSHEET_PART_ADMISSION,
-            Eservice::REVISED_MARK_SHEET
+            Eservice::REVISED_MARK_SHEET,
+            Eservice::REVISED_PASSING_CERTIFICATE,
+            Eservice::REVISED_MIGRATION_CERTIFICATE
          
         ]);
 
@@ -306,7 +308,7 @@ class EserviceController extends AppController
         return $this->render('duplicate-document', [
                     'model' => $model,
                     'guid' => $guid,
-                    'eserviceModel' => $eserviceModel,
+                    'eserviceid' => $eserviceModel['id'],
         ]);
     }
 
@@ -904,6 +906,86 @@ class EserviceController extends AppController
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
         return $this->render('photograph_correction', [
+                    'model' => $model,
+                    'guid' => $guid, 
+                    'title' => $title,
+                    'studentDocuments' => $studentDocuments,
+        ]);
+    }
+
+    public function actionChangeStudentSignature($guid){
+        $eserviceModel = $this->_validateEservice($guid, [Eservice::CHANGE_STUDENT_SIGNATURE]);
+        $data = \common\models\StudentDocument::getDocuments(Yii::$app->student->identity->id);
+        $studentDocuments = \yii\helpers\ArrayHelper::map($data, 'type', 'cdn_path');
+        $previousApprovedRequest = StudentEservice::checkOnceApprovedRequest(Yii::$app->student->identity->id, Eservice::CHANGE_STUDENT_SIGNATURE);
+        if($previousApprovedRequest >= 1){
+            throw new \components\exceptions\AppException('You have already availed this eservice ', 403);
+        }
+        $model = new \frontend\models\eservices\SignatureCorrectionForm;
+        $title = 'Change Student Signature';
+        if (Yii::$app->request->isPost) {
+
+
+            $postParams = Yii::$app->request->post();
+            $model->load(Yii::$app->request->post());
+            $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
+            $model->new_photograph = UploadedFile::getInstance($model, 'new_photograph');
+             $validDocument = true; 
+            if(empty($model->supporting_document) || empty($model->new_photograph)) {
+                $this->setErrorMessage("Signature & support document can not be empty.");
+                $validDocument = false;
+            }
+            
+            if ($validDocument && $model->validate()) {
+                $media_id = $model->uploadFile();
+                $photograph_id = $model->uploadPhotograph();
+                if($media_id > 0 && $photograph_id > 0){
+                    $eserviceId = $model->correction_type;
+                    $noOfUnits = 1;
+                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                        'studentModel' => $this->_studentModel
+                    ]);
+                    $params = [];
+                    $studentData = [];
+
+                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                        'studentModel' => $this->_studentModel
+                    ]);
+                    // Save Student Fee & Student Fee Detail
+                    $feesData = array();
+                    $feesData = $eserviceFees;
+                    $feesData[\common\models\FeeDetail::CHANGE_SIGNATURE] = $eserviceFees['eservice_fee'];
+                    unset($feesData['eservice_fee']);
+
+                    $temp = array();
+                    $temp['eservice_id'] = $eserviceId;
+                    $temp['student_id'] = Yii::$app->student->identity->id;
+                    $temp['media_id'] = $media_id;
+                    $temp['previous_media_id'] = $photograph_id;
+                    $studentEservices[] = $temp;
+                    
+                    $feesData['otherDetails'] = json_encode($studentEservices);
+                    $feesData['eserviceId'] = $eserviceId;
+                    $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+                    $params['student_fee_id'] = $studentFeeId;
+                    $params['no_of_units'] = $noOfUnits;
+                    $params['payment_method'] = $postParams['paymentMethod'];
+                    $params['fees'] = $eserviceFees['totalFees'];
+                    $this->setSession($params);
+                    if($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI){
+                        $this->redirect('/payment/icici/eservice');
+                    }else{
+                        $this->redirect('/payment/payu/eservice');
+                    }
+                }else{
+                    $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+                }
+            }
+
+          
+        }
+        
+        return $this->render('change-student-signature', [
                     'model' => $model,
                     'guid' => $guid, 
                     'title' => $title,
@@ -1770,7 +1852,7 @@ class EserviceController extends AppController
         ]);
     }
     
-    public function actionSendOtp()
+   public function actionSendOtp()
     {
         try {
             $params['name'] = Yii::$app->student->identity->name;
