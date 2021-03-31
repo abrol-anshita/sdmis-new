@@ -25,7 +25,18 @@ $actionDropdown = "<div class='cog-select'>"
         . "</select>"
         . "</div>"
         . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
-}else{
+} elseif(Yii::$app->user->hasStudentEserviceViewerRole()){
+    $actionDropdown = "<div class='cog-select'>"
+        . "<select class='chzn-select selectAction' data-role='$role'>"
+        . "<option value='sendMessage'>Send Message</option>"
+        . "<option value='sendEmail'>Send Email</option>"
+        . "<option value='exportAddress'>Export Address</option>"
+        . "</select>"
+        . "</div>"
+        . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
+
+}
+else{
     $actionDropdown = "<div class='cog-select'>"
         . "<select class='chzn-select selectAction' data-role='$role'>"
         . "<option value='sendMessage'>Send Message</option>"

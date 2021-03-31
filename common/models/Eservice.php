@@ -309,6 +309,14 @@ class Eservice extends BaseEservice {
     
     public static function getMMList(){
         return [ 
+            self::NAME_CHANGE => 'Name Change',
+            self::FATHER_NAME_CHANGE => 'Father Name Change' , 
+            self::MOTHER_NAME_CHANGE => 'Mother Name Change' , 
+            self::PHOTOGRAPH_CHANGE => 'Photograph Change' ,
+            self::DOB_CHANGE => 'Date of Birth Change',
+            self::NAME_CORRECTION => 'Name Correction',
+            self::FATHER_NAME_CORRECTION => 'Father Name Correction' , 
+            self::MOTHER_NAME_CORRECTION => 'Mother Name Correction' , 
             self::PASS_CERTIFICATE => 'Duplicate Copy of the Pass Certificate',
             self::MIGRATION_CERTIFICATE => 'Duplicate Migration Certificate' , 
             self::MARK_SHEET => 'Duplicate Marksheet' , 

@@ -148,6 +148,44 @@ class StudentAddress extends BaseStudentAddress
         return $list;
     }
     
+    public static function getPostalAddress($studentId){
+        $address = \common\models\StudentAddress::findByStudentId($studentId, [
+            'addressType' => \common\models\StudentAddress::TYPE_CORRESPONDENCE,
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+        ]);
+
+        if(empty($address)){
+             $address = \common\models\StudentAddress::findByStudentId($studentId, [
+                'addressType' => \common\models\StudentAddress::TYPE_PERMANENT,
+                 'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+            ]);
+        }
+
+        if (!empty($address)) {
+           
+            $addressString = $address->house_number . ', ' .
+                    $address->street . ', ' .
+                    $address->village . ', ' ;
+            
+            if(!empty($address->district_code)){
+                $addressString = $addressString . $address->districtCode->name . ', ' ;
+            }
+            
+            if(!empty($address->state_code)){
+                $addressString = $addressString . $address->stateCode->name . ', ' ;
+            }
+            
+            if(!empty($address->country_code)){
+                $addressString = $addressString . $address->countryCode->name . ', ' ;
+            }
+            
+            $addressString = $addressString . $address->pincode;
+                   
+            return $addressString;
+        }
+    
+    }
+    
     public static function addPermanentAddress($studentId, $stateCode)
     {
         if(empty($studentId) || empty($stateCode)){

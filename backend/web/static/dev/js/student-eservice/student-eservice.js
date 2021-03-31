@@ -449,6 +449,27 @@ var StudentEserviceController = (function($) {
                 window.location = '/student-eservice/export-eservice' + querystring;
             });
         },
+        
+       exportAddressReport: function() {
+            $('.eservice_address_export').click(function(e) {
+                e.preventDefault();
+                var querystring = window.location.search;
+                if(querystring == null || querystring == '' ){
+                    alert("Search Records first");
+                }
+                var arr = ['2','4','5'];
+                var eservice_id = $('#studenteservicesearch-eservice_id').val();
+                if(arr.indexOf(eservice_id) ){
+                    
+                    window.location = '/student-eservice/export-address-eservice' + querystring;
+                }
+                else{
+                    alert("Choose document eservices");
+                }
+               
+               
+            });
+        },
 //        forwardEvalVerifier: function () {
 //            $('.forwardEvalVerifier').on('click', function (e) {
 //                e.preventDefault();
@@ -647,6 +668,9 @@ var StudentEserviceController = (function($) {
                 }
                 else if (selected === 'sendEmail') {
                     StudentEserviceController.sendEmail(students);
+                }
+                else if (selected === 'exportAddress') {
+                    StudentEserviceController.exportAddress(students);
                 }
 
             });
@@ -872,6 +896,7 @@ var StudentEserviceController = (function($) {
                 }
             });
         },
+        
         fromDatePicker: function() {
             $(".from__date").datepicker({
                 format: 'dd-mm-yyyy',
@@ -921,9 +946,11 @@ var StudentEserviceController = (function($) {
 
 StudentEserviceController.CreateUpdate = (function($) {
     var attachEvents = function() {
+         StudentEserviceController.exportAddressReport();
         //StudentEserviceController.fromDatePicker();
         //StudentEserviceController.toDatePicker();
         StudentEserviceController.exportReport();
+       
 
 //        $('.triggerAction').on('click', function(e) {
 //            alert('click');

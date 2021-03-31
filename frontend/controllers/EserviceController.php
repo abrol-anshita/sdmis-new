@@ -359,7 +359,7 @@ class EserviceController extends AppController
         }
     }
    
-     private function _getPostalAddress()
+    private function _getPostalAddress()
     {
         $address = \common\models\StudentAddress::findByStudentId(Yii::$app->student->identity->id, [
             'addressType' => \common\models\StudentAddress::TYPE_CORRESPONDENCE,

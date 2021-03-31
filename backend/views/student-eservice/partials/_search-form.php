@@ -10,6 +10,7 @@ $this->registerJs('StudentEserviceController.toDatePicker();');
 $this->registerJs('StudentEserviceController.approvedFromDatePicker();');
 $this->registerJs('StudentEserviceController.approvedToDatePicker();');
 $this->registerJs('StudentEserviceController.exportReport();');
+$this->registerJs('StudentEserviceController.exportAddressReport();');
 $eserviceList = common\models\Eservice::getList([
                     'forceCache' => TRUE,
                     'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
@@ -220,6 +221,9 @@ if(Yii::$app->user->hasStudentEserviceViewerRole()){
         </li>
          <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Export', ['class' => 'button blue small eservice_export']) ?>
+        </li>
+        <li class="action-button">
+            <?= \yii\helpers\Html::submitButton('Address', ['class' => 'button blue small eservice_address_export']) ?>
         </li>
         <li class="action-button">
             <a href="<?= yii\helpers\Url::toRoute(['/'.Yii::$app->request->getPathInfo()]) ?>" class="button grey small has-margin-left-10">Reset</a>

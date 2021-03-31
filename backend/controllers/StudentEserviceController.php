@@ -1218,6 +1218,59 @@ class StudentEserviceController extends AdminController
         exit();
     }
 
+    /**
+     * Exports csv file
+     */
+    public function actionExportAddressEservice()
+    {
+        if (!Yii::$app->user->hasAdminRole()
+                && !Yii::$app->user->hasSubAdminRole() &&  !Yii::$app->user->hasStudentEserviceViewerRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+
+        ini_set('memory_limit', '-1');
+        set_time_limit(-1);
+        //echo "<pre>";
+        $params = \Yii::$app->request->queryParams;
+       // print_r($params);exit;
+        $searchModel = new \common\models\search\StudentEserviceSearch();
+        $searchModel->regional_code = $this->regionalCode;
+        $exportData = $searchModel->search(\Yii::$app->request->queryParams, [], false, TRUE);
+       // print_r($exportData);exit;
+        foreach ($exportData as $key => $val) {
+            //print_r($data);exit;
+            $address = \common\models\StudentAddress::getpostalAddress($val['student_id']);
+            unset($exportData[$key]['student_id']);
+            $exportData[$key]['address'] = $address;
+        }
+        $headerFields = ['S.No.', 'Eservice', 'Academic Year Code', 'Student Name', 'Course Code', 'Enrollment No', 'Reference No', 'Request Date', 'Request ID',
+            'Address'
+        ];
+
+        $delimiter = ",";
+        $filename = "student_eservices_" . time() . ".csv";
+
+
+        //create a file pointer
+        $fileObj = fopen('php://memory', 'w');
+        fputcsv($fileObj, $headerFields, $delimiter);
+
+        $i = 1;
+        foreach ($exportData as $data) {
+            array_unshift($data, $i);
+            fputcsv($fileObj, $data, $delimiter);
+            $i++;
+        }
+
+        fseek($fileObj, 0);
+        header('Content-Type: text/csv');
+        header('Content-Disposition: attachment; filename="' . $filename . '";');
+
+        //output all remaining data on a file pointer
+        fpassthru($fileObj);
+        exit();
+    }
+    
     public function actionBulkApprove()
     {
         $postParams = Yii::$app->request->post();
@@ -1408,6 +1461,65 @@ class StudentEserviceController extends AdminController
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
 
+    public function actionExportAddress()
+    {
+        ini_set('memory_limit', '-1');
+        set_time_limit(-1);
+//        $postParams = Yii::$app->request->post();
+//        if (empty($postParams['students'])) {
+//            throw new \components\exceptions\AppException("Sorry student(s) can not be empty.");
+//        }
+//
+//        $mobiles = [];
+//        foreach ($postParams['students'] as $student) {
+//            $temp = json_decode($student);
+//            $model = StudentEservice::findById($temp, [
+//                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+//            if ($model === null) {
+//                continue;
+//            }
+//
+//            $mobiles[] = $model->student->mobile_no;
+//
+//        }
+//
+//        try {
+
+           // $searchModel = new \common\models\search\StudentEserviceSearch();
+            //$searchModel->regional_code = $this->regionalCode;
+           // $exportData = $searchModel->search(\Yii::$app->request->queryParams, [], true);
+            $exportData = array();
+            $headerFields = ['S.No.', 'Eservice', 'Academic Year Code', 'Student Name', 'Course Code', 'Enrollment No', 'Reference No', 'Address'];
+            $delimiter = ",";
+            $filename = "student_addresses_" . time() . ".csv";
+
+
+            //create a file pointer
+            $fileObj = fopen('php://memory', 'w');
+            fputcsv($fileObj, $headerFields, $delimiter);
+
+            $i = 1;
+            foreach ($exportData as $data) {
+                array_unshift($data, $i);
+                fputcsv($fileObj, $data, $delimiter);
+                $i++;
+            }
+
+            fseek($fileObj, 0);
+            header('Content-Type: text/csv');
+            header('Content-Disposition: attachment; filename="' . $filename . '";');
+
+            //output all remaining data on a file pointer
+            fpassthru($fileObj);
+            exit();
+//        }
+//        catch (\Exception $ex) {
+//            throw new \components\exceptions\AppException("Server Raise Error:" . $ex->getMessage());
+//        }
+
+        //return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+    
     public function actionSendEmail()
     {
         $postParams = Yii::$app->request->post();

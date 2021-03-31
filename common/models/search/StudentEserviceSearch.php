@@ -9,6 +9,7 @@ use common\models\StudentEservice;
 use common\models\Student;
 use common\models\Eservice;
 
+
 /**
  * Description of StudentEserviceSearch
  *
@@ -38,6 +39,7 @@ class StudentEserviceSearch extends StudentEservice {
     
     
     public $approved = FALSE;
+    
     /**
      * * @inheritdoc
      */
@@ -64,7 +66,9 @@ class StudentEserviceSearch extends StudentEservice {
      *
      * @return ActiveDataProvider
      */
-    public function search($params, $options = [], $dataArr = false) {
+    public function search($params, $options = [], $dataArr = false, $addressArr = FALSE) {
+        $mmlist = array_keys(Eservice::getMMList());
+        //print_r($mmlist);exit;
         $query = StudentEservice::find();
 
         if($dataArr){
@@ -81,6 +85,14 @@ class StudentEserviceSearch extends StudentEservice {
                     .'WHEN(student_eservice.status = 8) THEN "Forwarded to Eval Approver" '
                     .'WHEN(student_eservice.status = 10) THEN "Marked Master Name exists" '
                     . 'ELSE "Pending"  END  as status '
+                   
+                    );
+        }
+        
+         if($addressArr){
+            $query->select('eservice.title, student.academic_year_code, student.name, course.name as course_name, student.enrollment_no, '
+                    . 'student.reference_no, FROM_UNIXTIME(student_eservice.created_on), student_eservice.request_id, '
+                    .', student_id'
                     );
         }
         
@@ -101,11 +113,12 @@ class StudentEserviceSearch extends StudentEservice {
        
         $query->innerJoin('student', 'student_eservice.student_id = student.id');
         
-        if($dataArr){
+        if($dataArr || $addressArr){
             $query->innerJoin('course', 'course.code = student.course_code');
             $query->innerJoin('eservice', 'eservice.id = student_eservice.eservice_id');
         }
        
+        
         $query->andWhere('student_eservice.student_fees_id IS NOT NULL');
         
         if(!empty($this->from_date)){
@@ -167,6 +180,11 @@ class StudentEserviceSearch extends StudentEservice {
             
         ]);
         
+        if($addressArr){
+            $query->andWhere('student_eservice.status !=:status', [':status' => StudentEservice::STATUS_APPROVED]);
+            $query->andWhere('student_eservice.delivery_mode !=:deliveryMode', [':deliveryMode' => Eservice::DELIVERY_BY_POST]);
+        }
+        
         if (!empty($this->stream_code)) {
             if (strlen($this->stream_code) > 1) {
                 $arr = str_split($this->stream_code);
@@ -200,7 +218,7 @@ class StudentEserviceSearch extends StudentEservice {
             //$query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
             //$query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
             $query->andWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
-            $query->andWhere(['IN', 'student_eservice.eservice_id',[Eservice::PASS_CERTIFICATE, Eservice::MARK_SHEET, Eservice::MIGRATION_CERTIFICATE, Eservice::REVISED_MARK_SHEET]]);
+            $query->andWhere(['IN', 'student_eservice.eservice_id',$mmlist]);
         }
         
         
@@ -253,10 +271,10 @@ class StudentEserviceSearch extends StudentEservice {
 //            $query->andWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
 //        }
         
-        if($dataArr) {
+        if($dataArr || $addressArr) {
             return $query->asArray()->all();
         }
-     // print_r($query->createCommand()->getRawSql());exit;
+      //print_r($query->createCommand()->getRawSql());exit;
         return $dataProvider;
     }
 
