@@ -1031,8 +1031,11 @@ class StudentFee extends BaseStudentFee
         $lateDays = 0;
         $list = [];
         $lateFees = 0;
-        $lateDays = self::_calculateExamFeeLateDays();
         
+        
+        if ($studentModel->is_exam_fee == Student::EXAM_FEE_ELIGIBLE) {
+             $lateDays = self::_calculateExamFeeLateDays();
+        }
         // Late fee exemption of studentnts of jammu and kashmir;
 //        $studentAddress = StudentAddress::getStudentAddress($studentId);
 //        if(!empty($studentAddress) && !empty($studentAddress['correspondenceAddress']) && !empty($studentModel->study_center_id)){

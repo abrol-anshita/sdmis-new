@@ -100,6 +100,9 @@ class Student extends BaseStudent implements IdentityInterface
     const MARSHEET_RECEIVED_NO = 0;
     const MARSHEET_RECEIVED_YES = 1;
     
+    const EXAM_FEE_ELIGIBLE = 0;
+    const EXAM_FEE_WO_LATE = 2;
+    const EXAM_FEE_BLOCKED = 1;
     
     public $jobError;
 
@@ -2577,6 +2580,7 @@ class Student extends BaseStudent implements IdentityInterface
         if ($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES) {
             return false;
         }
+        
         if ($studentModel['is_result'] == Student::IS_RESULT_ONDEMAND_BLOCKED) {
             return false;
         }
@@ -2591,6 +2595,11 @@ class Student extends BaseStudent implements IdentityInterface
         }
         if (\yii\helpers\ArrayHelper::isIn($studentModel['stream_code'], [Stream::STREAM_3CODE, Stream::STREAM_4CODE])) {
             return true;
+        }
+        
+        // Temporariy added for RW Result Declared students
+        if ($studentModel['is_exam_fee'] == Student::EXAM_FEE_WO_LATE) {
+            return false;
         }
         elseif (self::isEligibleForExam($studentId)) {
             return true;

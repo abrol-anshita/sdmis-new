@@ -408,7 +408,7 @@ class HomeController extends AppController
             throw new \components\exceptions\AppException('No student found!!');
         }
         
-        if ($studentModel->is_exam_fee !== 0) {
+        if ($studentModel->is_exam_fee == Student::EXAM_FEE_BLOCKED) {
             throw new \components\exceptions\AppException('You are not eligible to pay exam fee');
         }
         
@@ -461,7 +461,7 @@ class HomeController extends AppController
             throw new \components\exceptions\AppException('No student found!!');
         }
         
-        if ($studentModel->is_exam_fee !== 0) {
+        if ($studentModel->is_exam_fee == Student::EXAM_FEE_BLOCKED) {
             throw new \components\exceptions\AppException('You are not eligible to pay exam fee');
         }
 
