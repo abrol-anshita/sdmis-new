@@ -92,7 +92,7 @@ class StudentEserviceSearch extends StudentEservice {
          if($addressArr){
             $query->select('eservice.title, student.academic_year_code, student.name, course.name as course_name, student.enrollment_no, '
                     . 'student.reference_no, FROM_UNIXTIME(student_eservice.created_on), student_eservice.request_id, '
-                    .', student_id'
+                    .', student_eservice.student_id'
                     );
         }
         
@@ -181,8 +181,8 @@ class StudentEserviceSearch extends StudentEservice {
         ]);
         
         if($addressArr){
-            $query->andWhere('student_eservice.status !=:status', [':status' => StudentEservice::STATUS_APPROVED]);
-            $query->andWhere('student_eservice.delivery_mode !=:deliveryMode', [':deliveryMode' => Eservice::DELIVERY_BY_POST]);
+            $query->andWhere('student_eservice.status =:status', [':status' => StudentEservice::STATUS_APPROVED]);
+            $query->andWhere('student_eservice.delivery_mode =:deliveryMode', [':deliveryMode' => Eservice::DELIVERY_BY_POST]);
         }
         
         if (!empty($this->stream_code)) {
@@ -270,11 +270,11 @@ class StudentEserviceSearch extends StudentEservice {
 //            $query->andWhere('student_eservice.status =:status', [':status' => StudentEservice::STATUS_FORWARDED_EVAL_APPROVER]);
 //            $query->andWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
 //        }
-        
+        //print_r($query->createCommand()->getRawSql());exit;
         if($dataArr || $addressArr) {
             return $query->asArray()->all();
         }
-      //print_r($query->createCommand()->getRawSql());exit;
+       
         return $dataProvider;
     }
 
