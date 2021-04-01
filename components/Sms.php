@@ -61,6 +61,7 @@ class Sms extends \yii\base\Component
     protected function _sendEzysms($mobiles, $message)
     {
         $url = "http://push.ezysms.in/api.php?username={$this->loadConfig['username']}&password={$this->loadConfig['password']}&sender={$this->loadConfig['senderId']}&sendto=$mobiles&message=$message&PEID={$this->loadConfig['PEID']}&templateid={$this->loadConfig['templateid']}";
+        echo $url;exit;
         $response = \components\Helper::httpGet($url);
         if (!empty($response)) {
             $responseArr = explode('=', $response);
@@ -71,7 +72,8 @@ class Sms extends \yii\base\Component
 
     public function __otpTemplate($otp)
     {
-        return 'Dear User, Your generated PIN(OTP) is ' . $otp . ' Please validate through this OTP code. From NIOS HQ';
+        //return 'Dear User, Your generated PIN(OTP) is ' . $otp . ' Please validate through this OTP code. From NIOS HQ';
+        return 'Dear User, Your OTP generated PIN(OTP) is ' . $otp . ' . Please validate through this OTP code. NIOS HQ';
     }
 
 }
