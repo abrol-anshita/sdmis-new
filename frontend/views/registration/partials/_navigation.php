@@ -30,14 +30,19 @@ use common\models\Student;
                                                 <?php $blockName = !empty($blockCode) ? Block::getNameByCode($blockCode) : '';  ?>
                                                 <li>
                                                     <a href="<?= $blockCode == Block::BLOCK_1CODE ? Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode]) : 'javascript:;'?>"> 
-                                                        Stream 1 ( Block 1 <?= $blockCode == Block::BLOCK_1CODE ? 'Open' : 'Closed' ;?> ) 
+                                                        Stream 1 (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.'?> <?= $academicYearCode + 1; ?>)
                                                     </a>
                                                 </li>
-                                                <li>
+<!--                                                 <li>
+                                                    <a href="<?= $blockCode == Block::BLOCK_1CODE ? Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode]) : 'javascript:;'?>"> 
+                                                        Stream 1 ( Block 1 <?= $blockCode == Block::BLOCK_1CODE ? 'Open' : 'Closed' ;?> ) 
+                                                    </a>
+                                                </li>-->
+<!--                                                <li>
                                                     <a href="<?= $blockCode == Block::BLOCK_2CODE ? Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode]) : 'javascript:;'?>"> 
                                                         Stream 1 ( Block 2 <?= $blockCode == Block::BLOCK_2CODE ? 'Open' : 'Closed' ;?> ) 
                                                     </a>
-                                                </li>
+                                                </li>-->
                                                                                                
                                                 <?php $blockCode2 = Block::getActiveBlock(Stream::STREAM_2CODE);?>
                                                 <?php $blockName2 = !empty($blockCode) ? Block::getNameByCode($blockCode2) : '';  ?>
@@ -142,7 +147,7 @@ use common\models\Student;
                                             <ul class="sub-sub-menu">
                                                 <li>
                                                     <a href="<?= Url::toRoute(['modules/obe-registration/index', 'stream_code' => Stream::STREAM_5CODE, 'block_code' => $obeBlockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_OBE])?>"> 
-                                                        Apply for OBE Registration
+                                                        Apply for OBE Registration <?= $academicYearCode ; ?> - <?= $academicYearCode + 1; ?>
                                                     </a>
                                                 </li> 
                                             </ul>
