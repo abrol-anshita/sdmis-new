@@ -62,7 +62,7 @@ class FeeDetail extends BaseFeeDetail
     const CHANGE_DETAIL_FEE = 37;
     const CHANGE_BOARD_FEE = 38;
     const TRANSCRIPT_FEE = 39;
-    const ALTERNATE_MOBILE = 40;
+    const CHANGE_MOBILE_NUMBER = 40;
     const TOC_LATE_FEE = 41;
      
     const PUBLIC_EXAM_LATE_FEE_PER_SUBJECT = 100;

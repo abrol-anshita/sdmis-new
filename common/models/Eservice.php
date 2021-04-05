@@ -55,7 +55,7 @@ class Eservice extends BaseEservice {
     const CHANGE_BOARD = 34;
     const ORIGINAL_MARKSHEET_PART_ADMISSION = 35;
     const APPLY_TRANSCRIPT = 36;
-    const ALTERNATE_MOBILE = 37;
+    const CHANGE_MOBILE_NUMBER = 37;
     const TOC_LATE_FEE = 38;
     const TMA_Fee = 44;
     const CHANGE_EXAM_CENTER = 46;
@@ -195,6 +195,7 @@ class Eservice extends BaseEservice {
     public static function getEserviceDropdown($params =[])
     {
         $queryParams = [
+            
             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
             'status' => caching\ModelCache::IS_ACTIVE_YES,
             'resultCount' => caching\ModelCache::RETURN_ALL,
@@ -326,9 +327,7 @@ class Eservice extends BaseEservice {
             self::MARK_SHEET => 'Duplicate Marksheet' , 
             self::REVISED_MARK_SHEET =>   'Revised Marksheet',
             self::REVISED_PASSING_CERTIFICATE => 'Revised Pass Certicate',
-            self::REVISED_MIGRATION_CERTIFICATE => 'Revised Migration Certificate',
-            self::APPLY_TRANSCRIPT => 'Apply Transcript',
-            self::ORIGINAL_MARKSHEET_PART_ADMISSION => 'Original Marksheet for Part Admission'
+            self::REVISED_MIGRATION_CERTIFICATE => 'Revised Migration Certificate'
          
         ];
     }
@@ -407,7 +406,7 @@ class Eservice extends BaseEservice {
             self::DIVYANG,
             self::CHANGE_BOARD,
             self:: APPLY_TRANSCRIPT,
-            self::ALTERNATE_MOBILE
+            self::CHANGE_MOBILE_NUMBER
         ];
     }
     
@@ -476,7 +475,7 @@ class Eservice extends BaseEservice {
             self::ORIGINAL_MARKSHEET_PART_ADMISSION => "/eservice/duplicate-document?guid=" ,
             self::CHANGE_BOARD => "/eservice/board-change?guid=",
             self::APPLY_TRANSCRIPT => "/eservice/apply-transcript?guid=",
-            self::ALTERNATE_MOBILE => "/eservice/alternate-mobile?guid=",
+            self::CHANGE_MOBILE_NUMBER => "/eservice/change-mobile-number?guid=",
             self::TOC_LATE_FEE => "/eservice/toc-late-fee?guid=",
             self::REVISED_MARK_SHEET => "/eservice/duplicate-document?guid=",
             self::REVISED_PASSING_CERTIFICATE => "/eservice/duplicate-document?guid=",
@@ -701,7 +700,7 @@ class Eservice extends BaseEservice {
             Eservice::ADD_SUBJECT,
             Eservice::RELIGION_CHANGE,
             Eservice::MARK_SHEET,
-            Eservice::ALTERNATE_MOBILE
+            Eservice::CHANGE_MOBILE_NUMBER
         ];
     }
     
