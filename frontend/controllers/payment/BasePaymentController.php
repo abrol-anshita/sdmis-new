@@ -196,7 +196,8 @@ class BasePaymentController extends \frontend\controllers\AppController
                 $transactionData['currency_rate'] = $this->currencyRate;
                 $transactionData['inr_amount'] = $this->currencyRate * $amount;
             }else{
-                $this->currencyRate = Helper::getCurrencyRate();
+                //$this->currencyRate = Helper::getCurrencyRate();
+                $this->currencyRate = Yii::$app->params['exchangeRate'];
                 $transactionData['currency'] = Transaction::CURRENCY_USD;
                 $transactionData['currency_rate'] = $this->currencyRate;
                 $transactionData['inr_amount'] = !empty($this->currencyRate) ? $this->currencyRate * $amount : 73.25 * $amount;
