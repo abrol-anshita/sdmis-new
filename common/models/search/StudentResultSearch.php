@@ -52,10 +52,12 @@ class StudentResultSearch extends \common\models\Student
      */
     public function search($params, $dataArr = null)
     {
+        $academicCode = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
         $query = Student::find()
                 ->select('student.id, student.guid, student.email, student.course_code,student.enrollment_no,student.reference_no,student.name,student.mobile_no,student.is_result ')->distinct()
                 ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO])
                 ->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_5CODE])
+                 ->andWhere('student.academic_year_code != :academicCode', [':academicCode' => $academicCode])
         ;
 
         $query->innerJoin('student_result', 'student_result.student_id = student.id');
