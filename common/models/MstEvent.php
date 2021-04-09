@@ -99,9 +99,6 @@ class MstEvent extends BaseMstEvent
             $modelAQ->andWhere('mst_event.end_date >= :currentDate', [':currentDate' => date('Y-m-d')]);
         }
 
-
-// echo $modelAQ->createCommand()->getRawSql(); die();
-
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -132,7 +129,12 @@ class MstEvent extends BaseMstEvent
     public static function findCurrentNews()
     {
 
-        return self::findByParams(['dateRange'=> true, 'resultCount'=> 'all']);
+        $params = [
+            'selectCols' => 'mst_event.*, media.cdn_path',
+            'joinMedia' => true,
+            'dateRange'=> true, 'resultCount'=> 'all'
+        ];
+        return self::findByParams($params);
     }
     
     public function saveMedia()

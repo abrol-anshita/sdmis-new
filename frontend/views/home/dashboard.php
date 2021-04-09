@@ -450,14 +450,19 @@ $this->title = 'Dashboard';
                                             Latest News &amp; Events
 <!--                                            <a href="#">View All</a>-->
                                         </div>
-                                        <div class="portal__wrapper__main--tile--content">
+                                        <div class="portal__wrapper__main--tile--content withImages">
                                             <ul class="newsSlide list__card">
                                             <?php 
                                                     $newsEvent = MstEvent::findCurrentNews(); 
-                                                    // print_r($newsEvent);
+                                                  //  print_r($newsEvent); die();
                                                     foreach($newsEvent as $news):
+                                                        $mediaUrl = Yii::$app->amazons3->getPrivateMediaUrl($news['cdn_path']);
                                             ?>
-                                                <li class="news-item"><a href="javascript:;"><?=$news['name']?><span class="meta--info"><?=$news['start_date']?></span></a></li> 
+                                                <li class="news-item"><a href="javascript:;">
+                                                    <figure class="imagewrap">
+                                                        <img src="<?=$mediaUrl?>"/>
+                                                    </figure>
+                                                    <?=$news['name']?><span class="meta--info"><?=$news['start_date']?></span></a></li> 
                                             <?php endforeach;?>
                                                 <!-- <li class="news-item"><a href="javascript:;">Stream 1 Block-II Online Admissions 2018-19 Secondary and Senior Secondary Courses</a></li> -->
 <!--                                                <li class="news-item"><a href="#">Stream II Hall Ticket October 2018 Examination (Theory & Practical)</a></li>-->

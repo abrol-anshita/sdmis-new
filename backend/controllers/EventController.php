@@ -57,6 +57,7 @@ class EventController extends AdminController
             if(empty($model->media_id)){
                 $this->setSuccessMessage('Media Id can not be blank');
             } 
+            
             $model->start_date= date('Y-m-d', strtotime($model->start_date));
             $model->end_date= date('Y-m-d', strtotime($model->end_date));
 
