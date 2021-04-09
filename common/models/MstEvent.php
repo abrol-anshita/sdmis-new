@@ -86,6 +86,22 @@ class MstEvent extends BaseMstEvent
             $modelAQ->innerJoin('media', 'media.id = mst_event.media_id');
         }
 
+        if (isset($params['startDate'])) {
+            $modelAQ->andWhere('mst_event.created_on >= :startDate', [':startDate' => strtotime(date('Y-m-d H:i:s', strtotime($params['startDate'])))]);
+        }
+
+        if (isset($params['endDate'])) {
+            $modelAQ->andWhere('mst_event.created_on <= :endDate', [':endDate' => strtotime(date('Y-m-d 23:59:59', strtotime($params['endDate'])))]);
+        }
+
+        if (isset($params['dateRange'])) {
+            $modelAQ->andWhere('mst_event.start_date <= :currentDate', [':currentDate' => date('Y-m-d')]);
+            $modelAQ->andWhere('mst_event.end_date >= :currentDate', [':currentDate' => date('Y-m-d')]);
+        }
+
+
+// echo $modelAQ->createCommand()->getRawSql(); die();
+
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -97,9 +113,26 @@ class MstEvent extends BaseMstEvent
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
+    public static function findByName($name, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['name' => $name], $params));
+    }
     public static function findByMediaId($mediaId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['mediaId' => $mediaId], $params));
+    }
+    public static function findByStartDate($startDate, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['startDate' => $startDate], $params));
+    }
+    public static function findByEndDate($endDate, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['endDate' => $endDate], $params));
+    }
+    public static function findCurrentNews()
+    {
+
+        return self::findByParams(['dateRange'=> true, 'resultCount'=> 'all']);
     }
     
     public function saveMedia()

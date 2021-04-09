@@ -8,6 +8,7 @@ use common\models\Stream;
 use common\models\BlockDate;
 use common\models\Eservice;
 use common\models\StudentEservice;
+use common\models\MstEvent;
 
 $icardFlag = true;
 $studentModel = Yii::$app->student->identity;
@@ -451,8 +452,14 @@ $this->title = 'Dashboard';
                                         </div>
                                         <div class="portal__wrapper__main--tile--content">
                                             <ul class="newsSlide list__card">
-                                                <li class="news-item"><a href="javascript:;">On DD-DTH Swayam Prabha CHANNEL-30 inauguration by Sh. Prakash Javadekar, Hon'ble Minister, MHRD, Govt. of India.<span class="meta--info">Tue, 02 Oct , 10:00AM</span></a></li>
-                                                <li class="news-item"><a href="javascript:;">Stream 1 Block-II Online Admissions 2018-19 Secondary and Senior Secondary Courses</a></li>
+                                            <?php 
+                                                    $newsEvent = MstEvent::findCurrentNews(); 
+                                                    // print_r($newsEvent);
+                                                    foreach($newsEvent as $news):
+                                            ?>
+                                                <li class="news-item"><a href="javascript:;"><?=$news['name']?><span class="meta--info"><?=$news['start_date']?></span></a></li> 
+                                            <?php endforeach;?>
+                                                <!-- <li class="news-item"><a href="javascript:;">Stream 1 Block-II Online Admissions 2018-19 Secondary and Senior Secondary Courses</a></li> -->
 <!--                                                <li class="news-item"><a href="#">Stream II Hall Ticket October 2018 Examination (Theory & Practical)</a></li>-->
                                             </ul>
                                         </div>

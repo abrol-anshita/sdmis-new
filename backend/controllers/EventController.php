@@ -48,13 +48,19 @@ class EventController extends AdminController
         if (Yii::$app->request->isPost) {
             $postParms = Yii::$app->request->post();
             $model->load($postParms);
+           
             $model->file = UploadedFile::getInstance($model, 'file');
             if(!empty($model->file)){
                 $model->media_id = $model->saveMedia();
             }
+           
             if(empty($model->media_id)){
                 $this->setSuccessMessage('Media Id can not be blank');
-            }
+            } 
+            $model->start_date= date('Y-m-d', strtotime($model->start_date));
+            $model->end_date= date('Y-m-d', strtotime($model->end_date));
+
+            //print_r($model->start_date);exit();
             if (!empty($model->media_id) && $model->save(false)) {
                 $this->setSuccessMessage('Event Data saved successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['event/index']));
