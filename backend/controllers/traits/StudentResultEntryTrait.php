@@ -24,10 +24,16 @@ trait StudentResultEntryTrait
 
     public function actionResultEntry($guid)
     {
+        $activeAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
         $this->_checkResultEntryOpen();
         $model = new \backend\models\StudentResultForm();
         $stdParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
         $student = Student::findByGuid($guid, $stdParams);
+        
+        // Added temporarily due to Covid 19
+         if($student->academic_year_code == $activeAcademicYear){
+            throw new \components\exceptions\AppException(Yii::t('app', 'OBE Result Entry not allowed'));
+        }
         $studentId = $student->id;
         $selectedGrades = array();
         $records = StudentResult::findByStudentId($studentId, [
