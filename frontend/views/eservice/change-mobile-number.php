@@ -6,7 +6,7 @@ use common\models\Student;
 
 $this->registerJs('EserviceController.createUpdate();');
 $this->title = 'Eservice - Add Alternate Mobile';
-$types = array(\common\models\Eservice::MOBILE_TYPE_PRIMARY => 'Primary', \common\models\Eservice::MOBILE_TYPE_OTHER => 'Other');
+$types = array(\common\models\Eservice::MOBILE_TYPE_PRIMARY => 'Primary');
 ?>
 <?php
 $form = \yii\bootstrap\ActiveForm::begin([
@@ -21,7 +21,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
 <div class="container">
     <div class="row">
         <div class="col-12">
-            <div class="is__section-head">Add Alternate Mobile Form For Stream <?= Yii::$app->student->identity->stream_code ?> | 
+            <div class="is__section-head">Change Mobile Number Form For Stream <?= Yii::$app->student->identity->stream_code ?> | 
                 <?= \common\models\Course::getNameByCode(Yii::$app->student->identity->course_code) ?></div>
             <?= $this->render('/layouts/partials/flash-message.php') ?>
             <div class="is__accordion">

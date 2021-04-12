@@ -2110,10 +2110,10 @@ class EserviceController extends AppController
         ]);
     }
     
-    public function actionAlternateMobile($guid)
+    public function actionChangeMobileNumber($guid)
     {
         $mobileNo = Yii::$app->student->identity->mobile_no;
-        $eserviceModel = $this->_validateEservice($guid, [Eservice::ALTERNATE_MOBILE]);
+        $eserviceModel = $this->_validateEservice($guid, [Eservice::CHANGE_MOBILE_NUMBER]);
         
         // Check if availed this eservice before
         $previousApprovedRequest = StudentEservice::checkOnceApprovedRequest(Yii::$app->student->identity->id, $eserviceModel['id']);
@@ -2131,20 +2131,20 @@ class EserviceController extends AppController
             $mobileType = $postParams['mobile_type'];
             StudentEservice::checkMobileValidation($newMobileNo,$mobileType );
                
-            $eserviceId = Eservice::ALTERNATE_MOBILE;
+            $eserviceId = Eservice::CHANGE_MOBILE_NUMBER;
             if (empty($postParams['paymentMethod'])) {
                 $this->setErrorMessage('Before payment please select a payment method.');
-                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/alternate-mobile?guid='.$guid]));
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-mobile-number?guid='.$guid]));
             }
             
             if (empty($postParams['mobile_no'])) {
                 $this->setErrorMessage('Mobile No cannot be empty');
-                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/alternate-mobile?guid='.$guid]));
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-mobile-number?guid='.$guid]));
             }
             
             if (empty($postParams['mobile_type'])) {
                 $this->setErrorMessage('Mobile No Type cannot be empty');
-                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/alternate-mobile?guid='.$guid]));
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-mobile-number?guid='.$guid]));
             }
            
             $noOfUnits = 1;
@@ -2156,7 +2156,7 @@ class EserviceController extends AppController
             // Save Student Fee & Student Fee Detail
             $feesData = array();
             $feesData['totalFees'] = $eserviceFees['totalFees'];
-            $feesData[\common\models\FeeDetail::ALTERNATE_MOBILE] = $eserviceFees['eservice_fee'];
+            $feesData[\common\models\FeeDetail::CHANGE_MOBILE_NUMBER] = $eserviceFees['eservice_fee'];
             // Saving in EserviceDetails in Session
             $temp = array();
             $temp['eservice_id'] = $eserviceId;
@@ -2183,7 +2183,7 @@ class EserviceController extends AppController
                 $this->redirect('/payment/payu/eservice');
             }
         }
-        return $this->render('alternate-mobile', [
+        return $this->render('change-mobile-number', [
                     'mobile_no' => $mobileNo
         ]);
     }
