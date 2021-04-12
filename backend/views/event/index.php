@@ -63,6 +63,16 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         },
                                     ],
                                     [
+                                        'attribute' => 'start_date',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                    ],
+                                    [
+                                        'attribute' => 'end_date',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                    ],
+                                    [
                                         'attribute' => 'is_active',
                                         'label' => 'Status',
                                         'format' => 'raw',
