@@ -66,11 +66,17 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'attribute' => 'start_date',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function($model) {
+                                            return  (!empty($model->start_date)) ? date("d-m-Y", strtotime($model->start_date)) : "";
+                                        }
                                     ],
                                     [
                                         'attribute' => 'end_date',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function($model) {
+                                            return  (!empty($model->end_date)) ? date("d-m-Y", strtotime($model->end_date)) : "";
+                                        }
                                     ],
                                     [
                                         'attribute' => 'is_active',
