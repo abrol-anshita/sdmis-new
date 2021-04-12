@@ -19,7 +19,7 @@ $form = ActiveForm::begin([
     <div class="col-md-4 col-sm-12">
         <?=
             $form->field($model, 'file', [
-                'template' => "{label}\n<div class='custom-upload'><input  type='text' class='showFile' placeholder='Upload only Image file...' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i>Browse… 
+                'template' => "{label}\n<div class='custom-upload'><input  type='text' class='showFile' placeholder='Upload Image/Pdf file...' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i>Browse… 
             {input}</span></label></div>\n{error}",
             ])->fileInput(['class' => 'hide filepicker'])->label('Select File')
         ?>

@@ -38,7 +38,7 @@ class MstEvent extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['guid', 'name', 'media_id', 'start_date', 'end_date'], 'required'],
+            [['guid', 'name', 'start_date', 'end_date'], 'required'],
             [['media_id', 'is_active', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
             [['start_date', 'end_date'], 'safe'],
             [['guid'], 'string', 'max' => 36],

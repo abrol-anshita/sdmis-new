@@ -17,7 +17,7 @@ class MstEvent extends BaseMstEvent
     {
         $baseRules = parent::rules();
         $myRules = [
-            [['file'], 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
+            [['file'], 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif','pdf'], 'maxSize' => 1024 * 1024],
         ];
         return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
     }
