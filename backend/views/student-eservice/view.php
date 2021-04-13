@@ -2,7 +2,6 @@
 use common\models\StudentEservice;
 use \yii\helpers\Url;
 
-
 $docParams = [
     'selectCols' => ['student_eservice.media_id', 'media.cdn_path'],
     'joinMedia' => TRUE,

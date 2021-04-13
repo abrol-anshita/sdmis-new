@@ -859,28 +859,28 @@ class StudentEserviceController extends AdminController
             }
         }
 
-        if ($model->eservice_id == \common\models\Eservice::ALTERNATE_MOBILE) {
-            $mobileType = $model->comments;
-            StudentEservice::checkMobileValidation($model->updated_details, $mobileType);
-
-            if ($mobileType == \common\models\Eservice::MOBILE_TYPE_PRIMARY) {
-                $oldMobile = $studentModel->mobile_no;
-                $newMobile = $model->updated_details;
-                $studentModel->mobile_no = $newMobile;
-                $studentModel->alternate_mobile = $oldMobile;
-                $studentModel->modified_by = Yii::$app->user->id;
-                if (!$studentModel->save()) {
-                    throw new \components\exceptions\AppException('Oops! Unable to save ' . json_encode($studentModel->errors));
-                }
-            }
-            else {
-                $studentModel->alternate_mobile = $model->updated_details;
-                $studentModel->modified_by = Yii::$app->user->id;
-                if (!$studentModel->save()) {
-                    throw new \components\exceptions\AppException('Oops! Unable to save ' . json_encode($studentModel->errors));
-                }
-            }
-        }
+//        if ($model->eservice_id == \common\models\Eservice::ALTERNATE_MOBILE) {
+//            $mobileType = $model->comments;
+//            StudentEservice::checkMobileValidation($model->updated_details, $mobileType);
+//
+//            if ($mobileType == \common\models\Eservice::MOBILE_TYPE_PRIMARY) {
+//                $oldMobile = $studentModel->mobile_no;
+//                $newMobile = $model->updated_details;
+//                $studentModel->mobile_no = $newMobile;
+//                $studentModel->alternate_mobile = $oldMobile;
+//                $studentModel->modified_by = Yii::$app->user->id;
+//                if (!$studentModel->save()) {
+//                    throw new \components\exceptions\AppException('Oops! Unable to save ' . json_encode($studentModel->errors));
+//                }
+//            }
+//            else {
+//                $studentModel->alternate_mobile = $model->updated_details;
+//                $studentModel->modified_by = Yii::$app->user->id;
+//                if (!$studentModel->save()) {
+//                    throw new \components\exceptions\AppException('Oops! Unable to save ' . json_encode($studentModel->errors));
+//                }
+//            }
+//        }
 
         if ($model->eservice_id == \common\models\Eservice::SOCIAL_CATEGORY_CHANGE) {
             $studentModel->social_class_id = $model->updated_details;
