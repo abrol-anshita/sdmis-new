@@ -24,15 +24,7 @@ $form = ActiveForm::begin([
             ])->fileInput(['class' => 'hide filepicker'])->label('Select File')
         ?>
     </div>
-    <div class="col-md-4 col-sm-12">
-        <?=
-        $form->field($model, 'name')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Name'
-        ]); 
-        ?>
-    </div>
+    
     <div class="col-md-4 col-sm-12">
         <?=
         $form->field($model, 'external_link')->textInput([
@@ -68,6 +60,15 @@ $form = ActiveForm::begin([
             'class'=>'selectdatePicker',
             'placeholder' => 'End Date'
         ]); 
+        ?>
+    </div>
+    <div class="col-md-4 col-sm-12">
+        <?=
+        $form->field($model, 'name')->textarea([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Title'
+        ])->label('Title'); 
         ?>
     </div>
 </div>

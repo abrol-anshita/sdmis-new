@@ -11,7 +11,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
         <li>
             <?=
                 $form->field($model, 'name')->textInput([
-                    'placeholder' => 'Name'
+                    'placeholder' => 'Title'
                 ])->label(FALSE)
             ?>
         </li>
