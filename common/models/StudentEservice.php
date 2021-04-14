@@ -942,7 +942,7 @@ class StudentEservice extends BaseStudentEservice
             self::addSubjects($params['updatedDetails'], $studentId);
         }
 
-        if ($params['eserviceId'] == Eservice::ALTERNATE_MOBILE) {
+        if ($params['eserviceId'] == Eservice::CHANGE_MOBILE_NUMBER) {
             $mobileType = $params['comments'];
             StudentEservice::checkMobileValidation($params['updatedDetails'], $mobileType);
 
