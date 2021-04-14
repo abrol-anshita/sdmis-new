@@ -883,8 +883,8 @@ class StudentEserviceController extends AdminController
 //        }
 
          if ($model->eservice_id == \common\models\Eservice::CHANGE_MOBILE_NUMBER) {
-            $mobileType = $model->comments;
-            StudentEservice::checkMobileValidation($model->updated_details, $mobileType);
+            //$mobileType = $model->comments;
+            StudentEservice::checkMobileValidation($model->updated_details);
 
            // if ($mobileType == \common\models\Eservice::MOBILE_TYPE_PRIMARY) {
             $oldMobile = $studentModel->mobile_no;

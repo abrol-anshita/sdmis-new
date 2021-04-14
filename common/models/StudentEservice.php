@@ -1158,20 +1158,24 @@ class StudentEservice extends BaseStudentEservice
         return FALSE;
     }
 
-    public static function checkMobileValidation($mobileNo, $mobileType)
+    public static function checkMobileValidation($mobileNo)
     {
-        if ($mobileType == Eservice::MOBILE_TYPE_PRIMARY) {
-            $studentCount = \common\models\Student::findByMobileNo($mobileNo, [
+        $studentCount = \common\models\Student::findByMobileNo($mobileNo, [
                         'countOnly' => 1,
                         'resultCount' => 'all'
             ]);
-        }
-        else {
-            $studentCount = \common\models\Student::findByAlernateMobile($mobileNo, [
-                        'countOnly' => 1,
-                        'resultCount' => 'all'
-            ]);
-        }
+//        if ($mobileType == Eservice::MOBILE_TYPE_PRIMARY) {
+//            $studentCount = \common\models\Student::findByMobileNo($mobileNo, [
+//                        'countOnly' => 1,
+//                        'resultCount' => 'all'
+//            ]);
+//        }
+//        else {
+//            $studentCount = \common\models\Student::findByAlernateMobile($mobileNo, [
+//                        'countOnly' => 1,
+//                        'resultCount' => 'all'
+//            ]);
+//        }
 
         if ($studentCount >= 3) {
             throw new \components\exceptions\AppException('Mobile No already registered for 3 times !!', 404);
