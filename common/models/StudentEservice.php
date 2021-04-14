@@ -944,21 +944,13 @@ class StudentEservice extends BaseStudentEservice
 
         if ($params['eserviceId'] == Eservice::CHANGE_MOBILE_NUMBER) {
             $mobileType = $params['comments'];
-            StudentEservice::checkMobileValidation($params['updatedDetails'], $mobileType);
-
-            if ($mobileType == \common\models\Eservice::MOBILE_TYPE_PRIMARY) {
-                $oldMobile = $studentModel->mobile_no;
-                $newMobile = $params['updatedDetails'];
-                $studentModel->mobile_no = $newMobile;
-                $studentModel->alternate_mobile = $oldMobile;
-                $studentModel->modified_by = Yii::$app->user->id;
-                $studentModel->save();
-            }
-            else {
-                $studentModel->alternate_mobile = $params['updatedDetails'];
-                $studentModel->modified_by = Yii::$app->user->id;
-                $studentModel->save();
-            }
+            StudentEservice::checkMobileValidation($params['updatedDetails']);
+            $oldMobile = $studentModel->mobile_no;
+            $newMobile = $params['updatedDetails'];
+            $studentModel->mobile_no = $newMobile;
+            $studentModel->alternate_mobile = $oldMobile;
+            $studentModel->modified_by = Yii::$app->user->id;
+            $studentModel->save();
         }
     }
 
