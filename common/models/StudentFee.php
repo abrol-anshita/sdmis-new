@@ -987,7 +987,6 @@ class StudentFee extends BaseStudentFee
         $studentModel = Student::findById($studentId, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No Student Found with the given Id', 404);
         }
@@ -1068,12 +1067,11 @@ class StudentFee extends BaseStudentFee
                 $list[$value['fee_type']][] = 1;
                 $totalFees += $amount;
             }
-
             if ($lateDays > 0) {
                 if ($lateDays <= FeeDetail::PUBLIC_EXAM_LATE_FEE_DAYS) {
                     if ($lateFees === 0) {
                         $list[FeeDetail::PUBLIC_EXAM_LATE_FEE][] = $amount = (FeeDetail::PUBLIC_EXAM_LATE_FEE_PER_SUBJECT * $totalExamSubjects);
-                        $list[FeeDetail::PUBLIC_EXAM_LATE_FEE][] = FeeDetail::PUBLIC_EXAM_LATE_FEE_PER_SUBJECT;
+                        $list[FeeDetail::PUBLIC_EXAM_LATE_FEE][] = $studentModel->admission_type == Student::ADMISSION_TYPE_DOMESTIC ? FeeDetail::PUBLIC_EXAM_LATE_FEE_PER_SUBJECT : FeeDetail::PUBLIC_EXAM_LATE_FEE_PER_SUBJECT_FOREIGN;
                         $list[FeeDetail::PUBLIC_EXAM_LATE_FEE][] = $totalExamSubjects;
                         $totalFees += $amount;
                         $lateFees = $amount;
@@ -1081,8 +1079,8 @@ class StudentFee extends BaseStudentFee
                 }
                 else {
                     if ($lateFees === 0) {
-                        $list[FeeDetail::PUBLIC_EXAM_LATE_FEE][] = $amount = FeeDetail::PUBLIC_EXAM_LATE_FEE_CONSOLIDATED;
-                        $list[FeeDetail::PUBLIC_EXAM_LATE_FEE][] = FeeDetail::PUBLIC_EXAM_LATE_FEE_CONSOLIDATED;
+                        $list[FeeDetail::PUBLIC_EXAM_LATE_FEE][] = $amount = FeeDetail::PUBLIC_EXAM_LATE_FEE_CONSOLIDATED_FOREIGN;
+                        $list[FeeDetail::PUBLIC_EXAM_LATE_FEE][] = $studentModel->admission_type == Student::ADMISSION_TYPE_DOMESTIC ? FeeDetail::PUBLIC_EXAM_LATE_FEE_CONSOLIDATED : FeeDetail::PUBLIC_EXAM_LATE_FEE_CONSOLIDATED_FOREIGN;
                         $list[FeeDetail::PUBLIC_EXAM_LATE_FEE][] = 1;
                         $totalFees += $amount;
                         $lateFees = $amount;
@@ -1090,6 +1088,7 @@ class StudentFee extends BaseStudentFee
                 }
             }
         }
+       // print_r($list);exit;
         $list['totalFees'] = $totalFees;
         return self::addExamFees($list, $studentModel, $params);
     }
