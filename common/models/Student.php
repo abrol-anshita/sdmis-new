@@ -2609,6 +2609,16 @@ class Student extends BaseStudent implements IdentityInterface
 
     public static function isHallTicketEligible($studentId)
     {
+        $studentFeeModel = StudentFee::findByStudentId($studentId, [
+                    'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT,
+                    'module' => StudentFee::MODULE_SHORT_FEE,
+                    'payStatus' => StudentFee::STATUS_UNPAID
+        ]);
+       
+        // Restricting Hall Ticket of the students who have penfing short fee
+        if(isset($studentFeeModel) && !empty($studentFeeModel)){
+            throw new \components\exceptions\AppException('Short Fee payment is pending. Please pay to download Hall Ticket.',401);
+        }
         $isExamOnDemand = ExamOnDemand::findByStudentId($studentId, [
                     'resultCount' => ModelCache::RETURN_ALL,
                     'confirmDateIsNotNull' => true,
