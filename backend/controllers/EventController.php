@@ -47,6 +47,8 @@ class EventController extends AdminController
         
         if (Yii::$app->request->isPost) {
             $postParms = Yii::$app->request->post();
+            $postParms["MstEvent"]["start_date"] = date("Y-m-d", strtotime($postParms["MstEvent"]["start_date"]));
+            $postParms["MstEvent"]["end_date"] = date("Y-m-d" , strtotime($postParms["MstEvent"]["end_date"]));
             $model->load($postParms);
             $model->file = UploadedFile::getInstance($model, 'file');
             if(!empty($model->file)){
