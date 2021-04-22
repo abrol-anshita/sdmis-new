@@ -8,6 +8,7 @@ use common\models\Stream;
 use common\models\BlockDate;
 use common\models\Eservice;
 use common\models\StudentEservice;
+use common\models\MstEvent;
 
 $icardFlag = true;
 $studentModel = Yii::$app->student->identity;
@@ -449,10 +450,21 @@ $this->title = 'Dashboard';
                                             Latest News &amp; Events
 <!--                                            <a href="#">View All</a>-->
                                         </div>
-                                        <div class="portal__wrapper__main--tile--content">
+                                        <div class="portal__wrapper__main--tile--content withImages">
                                             <ul class="newsSlide list__card">
-                                                <li class="news-item"><a href="javascript:;">On DD-DTH Swayam Prabha CHANNEL-30 inauguration by Sh. Prakash Javadekar, Hon'ble Minister, MHRD, Govt. of India.<span class="meta--info">Tue, 02 Oct , 10:00AM</span></a></li>
-                                                <li class="news-item"><a href="javascript:;">Stream 1 Block-II Online Admissions 2018-19 Secondary and Senior Secondary Courses</a></li>
+                                            <?php 
+                                                    $newsEvent = MstEvent::findCurrentNews(); 
+                                                  //  print_r($newsEvent); die();
+                                                    foreach($newsEvent as $news):
+                                                        $mediaUrl = Yii::$app->amazons3->getPrivateMediaUrl($news['cdn_path']);
+                                            ?>
+                                                <li class="news-item"><a href="javascript:;">
+                                                    <figure class="imagewrap">
+                                                        <img src="<?=$mediaUrl?>"/>
+                                                    </figure>
+                                                    <?=$news['name']?><span class="meta--info"><?=$news['start_date']?></span></a></li> 
+                                            <?php endforeach;?>
+                                                <!-- <li class="news-item"><a href="javascript:;">Stream 1 Block-II Online Admissions 2018-19 Secondary and Senior Secondary Courses</a></li> -->
 <!--                                                <li class="news-item"><a href="#">Stream II Hall Ticket October 2018 Examination (Theory & Practical)</a></li>-->
                                             </ul>
                                         </div>
