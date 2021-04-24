@@ -3,7 +3,9 @@
 namespace common\models;
 
 use Yii;
+use yii\helpers\ArrayHelper;
 use common\models\base\ExamOnDemand as BaseExamOnDemand;
+use common\models\caching\ModelCache;
 
 /**
  * Description of ExamOnDemand
@@ -121,6 +123,10 @@ class ExamOnDemand extends BaseExamOnDemand
             $modelAQ->innerJoin('exam_center', 'exam_center.code = exam_on_demand.exam_center_code');
         }
 
+        if(isset($params['examCenterRegional'])){
+            $modelAQ->andWhere('exam_center.regional_code = :examCenterRegional', [':examCenterRegional' => $params['examCenterRegional']]);
+        }
+
         if (isset($params['isStudentFirstExamBelongTheseDates'])) {
             $subModelAQ = ExamOnDemand::find()
                     ->select(['student_id'])
@@ -217,7 +223,7 @@ class ExamOnDemand extends BaseExamOnDemand
             $modelAQ->groupBy($params['groupBy']);
         }
 
-        //echo $modelAQ->createCommand()->rawSql; die;
+        // echo $modelAQ->createCommand()->rawSql; die;
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -699,6 +705,48 @@ class ExamOnDemand extends BaseExamOnDemand
         }
         
         return $odeRecords['confirm_date'];
+    }
+
+    public static function getExamCentreDropdown($params =[])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'exam_center.code', 
+                'exam_center.name'
+            ],
+            'groupBy' => ['exam_on_demand.exam_center_code'],
+            'joinExamCenter' => true,
+            'orderBy' => ['exam_center.code' => SORT_ASC],
+            'resultCount' => ModelCache::RETURN_ALL
+        ];
+        $examCenterList = [];
+        $examCenterData = self::findByParams(ArrayHelper::merge($params, $queryParams));
+        if(!empty($examCenterData)){
+            foreach($examCenterData as $examCenter)
+            $examCenterList[$examCenter['code']] = $examCenter['code'].'-'.$examCenter['name'];
+        }
+        return $examCenterList;
+    }
+
+    public static function getSubjectDropdown($params =[])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'subject.code', 
+                'subject.name'
+            ],
+            'groupBy' => ['exam_on_demand.subject_code'],
+            'joinSubject' => true,
+            'orderBy' => ['subject.code' => SORT_ASC],
+            'resultCount' => ModelCache::RETURN_ALL
+        ];
+        $subjectList = [];
+        $subjectData = self::findByParams(ArrayHelper::merge($params, $queryParams));
+        if(!empty($subjectData)){
+            foreach($subjectData as $subject)
+            $subjectList[$subject['code']] = $subject['code'].'-'.$subject['name'];
+        }
+        return $subjectList;
     }
 
 }
