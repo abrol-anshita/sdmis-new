@@ -1075,6 +1075,18 @@ class RegistrationController extends AppController
             return $this->redirect(['/auth/login']);
         }
 
+        $studentId = $this->_studentModel->id;
+        $studentFeeModel = StudentFee::findByStudentId($studentId, [
+                    'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT,
+                    'module' => StudentFee::MODULE_SHORT_FEE,
+                    'payStatus' => StudentFee::STATUS_UNPAID
+        ]);
+       
+        // Restricting Hall Ticket of the students who have penfing short fee
+        if(isset($studentFeeModel) && !empty($studentFeeModel)){
+            throw new \components\exceptions\AppException('Short Fee payment is pending. Please pay to download Hall Ticket.',401);
+        }
+        
         $data = Student::hallTicket($this->_studentModel);
         $this->layout = false;
         return $this->render('@common/views/receipt/hall-ticket', [
