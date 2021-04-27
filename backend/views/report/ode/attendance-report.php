@@ -6,7 +6,7 @@ use yii\helpers\Url;
 use yii\data\Pagination;
 
 // print_r($model);
-$this->title = 'ODE Attendance Wise';
+$this->title = 'ODE Attendance Summary';
 $queryParam = Yii::$app->request->queryParams;
 $queryString = '?';
 foreach ($queryParam as $key => $value) {

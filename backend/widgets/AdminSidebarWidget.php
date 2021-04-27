@@ -882,6 +882,12 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/modules/exam-center/mark-attendance']),
                 'name' => 'Mark Attendance'
             ],
+            'ode-attendance' => [
+                'icon' => 'fa fa-file',
+                'url' => Url::toRoute(['/report/ode/attendance']),
+                'name' => 'ODE Attendance Report',
+                'target'=>'_blank',
+            ]
         ];
     }
 
@@ -1060,13 +1066,13 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/student/attendance']),
                         'name' => 'View Attendance',
+                    ],
+                    [
+                        'icon' => 'fa fa-list',
+                        'url' => Url::toRoute(['/modules/regional/public-exam-center']),
+                        'name' => 'Public Exam Attendance'
                     ]
                 ]
-            ],
-            'public-exam-attendance' => [
-                'icon' => 'fa fa-list',
-                'url' => Url::toRoute(['/modules/regional/public-exam-center']),
-                'name' => 'Public Exam Attendance'
             ],
             'practical-Attendance' => [
                 'icon' => 'fa fa-book',
@@ -1108,13 +1114,25 @@ class AdminSidebarWidget extends Widget
             ],
             'examcenter' => [
                 'icon' => 'fa fa-server',
-                'url' => Url::toRoute(['/exam-center/index']),
-                'name' => 'Exam Center'
-            ],
-            'exam-seats' => [
-                'icon' => 'fa fa-server',
-                'url' => Url::toRoute(['/exam-center/exam-seats']),
-                'name' => 'Exam Seats'
+                'url' => 'javascript:void(0);',
+                'name' => 'Exam Center Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-server',
+                        'url' => Url::toRoute(['/exam-center/index']),
+                        'name' => 'Exam Center'
+                    ],
+                    [
+                        'icon' => 'fa fa-server',
+                        'url' => Url::toRoute(['/exam-center/exam-seats']),
+                        'name' => 'Exam Seats'
+                    ],
+                    [
+                        'icon' => 'fa fa-server',
+                        'url' => Url::toRoute(['/report/ode/attendance']),
+                        'name' => 'ODE attendance Report'
+                    ]
+                ]
             ],
             'transaction' => [
                 'icon' => 'fa fa-money',

@@ -1,11 +1,15 @@
-<?php 
+<?php
+
+use common\models\ExamCenter;
 use yii\bootstrap\ActiveForm;
 use yii\helpers\Url;
 use common\models\ExamOnDemand;
+use common\models\Regional;
+use common\models\UserConnection;
 
 $this->registerJs('CommonStudentController.createUpdate();');
 $searchParams = Yii::$app->request->queryParams;
-
+$regionalList = common\models\Regional::getRegionalCenterDropdown();
 $examCenterList = [];
 $subjectList = [];
 if(!empty($model->regional_code) && !empty($model->exam_date)){
@@ -14,6 +18,19 @@ if(!empty($model->regional_code) && !empty($model->exam_date)){
         $subjectList = ExamOnDemand::getSubjectDropdown(['examCenterCode' => $model->exam_center_code,  'confirmDate' => date("Y-m-d", strtotime($model->exam_date))]);
     }
 }
+if(Yii::$app->user->hasExamCenterRole()){
+    $userConnection = UserConnection::findByUserId(Yii::$app->user->id, ['notNullExamCenterCode']);
+    if(!empty($userConnection)){
+        $examCenterCode = $userConnection['exam_center_code'];
+        $examCenterList = ExamCenter::getExamCenterDropdown(['code' => $examCenterCode]);
+        $regionalCode = ExamCenter::findByRegionalCode($examCenterCode);
+        $regionalList = Regional::getRegionalCenterDropdown(['code' => $regionalCode]);
+        $model->exam_center_code = $examCenterCode;
+        $model->regional_code = $regionalCode;
+    }
+}
+
+
 
 $form = \yii\bootstrap\ActiveForm::begin([
             'id' => 'publicExamSearchForm',
@@ -28,7 +45,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
-                            common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
+                      $regionalList  , ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
                     )->label(FALSE);
             ?>
         </li>
@@ -37,7 +54,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     $form->field($model, 'exam_center_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList($examCenterList, ['class' => 'chzn-select', 'prompt' => 'Select Study Centre']
+                    ->dropDownList($examCenterList, ['class' => 'chzn-select', 'prompt' => 'Select Exam Centre']
                     )->label(FALSE);
             ?>
         </li>

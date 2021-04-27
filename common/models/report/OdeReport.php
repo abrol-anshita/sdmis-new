@@ -4,6 +4,8 @@ namespace common\models\report;
 
 use common\models\ExamCenter;
 use common\models\ExamOnDemand;
+use common\models\Regional;
+use common\models\UserConnection;
 use Yii;
 use yii\base\Model;
 use yii\helpers\ArrayHelper;
@@ -30,8 +32,18 @@ class OdeReport extends Model
     public function searchOdeAttendance($params)
     {
         $this->load($params);
+
         if(empty($this->exam_date)){
             return false;
+        }
+        if(Yii::$app->user->hasExamCenterRole()){
+            $userConnection = UserConnection::findByUserId(Yii::$app->user->id, ['notNullExamCenterCode']);
+            if(!empty($userConnection)){
+                $examCenterCode = $userConnection['exam_center_code'];
+                $examCenterRegionalCode = ExamCenter::findByRegionalCode($examCenterCode);
+                $this->exam_center_code = $examCenterCode;
+                $this->regional_code = $examCenterRegionalCode;
+            }
         }
         $query = ExamOnDemand::find();
         $selectCols = [
