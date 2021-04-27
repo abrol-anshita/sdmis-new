@@ -83,7 +83,13 @@ class MstEvent extends BaseMstEvent
         }
         
         if(isset($params['joinMedia'])){
-            $modelAQ->innerJoin('media', 'media.id = mst_event.media_id');
+
+            if($params['joinMedia']=== true){
+                $modelAQ->innerJoin('media', 'media.id = mst_event.media_id');
+            }
+            else{
+                $modelAQ->{$params['joinMedia']}('media', 'media.id = mst_event.media_id');
+            }
         }
 
         if (isset($params['startDate'])) {
@@ -131,7 +137,7 @@ class MstEvent extends BaseMstEvent
 
         $params = [
             'selectCols' => 'mst_event.*, media.cdn_path',
-            'joinMedia' => true,
+            'joinMedia' => 'leftJoin',
             'dateRange'=> true, 'resultCount'=> 'all'
         ];
         return self::findByParams($params);
