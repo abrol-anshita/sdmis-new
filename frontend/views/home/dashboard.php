@@ -458,7 +458,7 @@ $this->title = 'Dashboard';
                                                     foreach($newsEvent as $news):
                                                         
                                             ?>
-                                                <li class="news-item"><a href="javascript:;">
+                                                <li class="news-item"><a href="<?=$news['external_link']?>" target="_blank">
                                                 <?php 
                                                     if(!empty($news['cdn_path'])):
                                                         $mediaUrl = Yii::$app->amazons3->getPrivateMediaUrl($news['cdn_path']);
