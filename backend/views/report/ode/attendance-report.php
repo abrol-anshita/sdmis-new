@@ -60,12 +60,16 @@ foreach ($queryParam as $key => $value) {
                                                 ExamCenter
                                             <?php elseif(isset($reports[0]['subject'])) : ?>
                                                 Subject
+                                            <?php elseif(isset($reports[0]['enrollment_no'])) : ?>
+                                                Student 
                                             <?php endif; ?>
                                             </th>
                                             <th>Present</th>
                                             <th>Absent</th>
                                             <th>Unfair</th>
-                                            <th>Total Count</th>
+                                            <?php if(!isset($reports[0]['enrollment_no'])) : ?>
+                                                <th>Total Count</th>
+                                            <?php endif; ?>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -77,10 +81,21 @@ foreach ($queryParam as $key => $value) {
                                             $absent = 0;
                                             $unfair = 0;
                                             foreach ($reports as $report):
-                                                $total += $report['total'];
-                                                $present += $report['present'];
-                                                $absent += $report['absent'];
-                                                $unfair += $report['unfair'];
+                                                
+                                                if(isset($report['enrollment_no'])){
+                                                    if(!empty($report['present'])){
+                                                        ++$present;
+                                                    }elseif(!empty($report['absent'])){
+                                                        ++$absent;
+                                                    }elseif(!empty($report['unfair'])){
+                                                        ++$unfair;
+                                                    }
+                                                }else{
+                                                    $total += $report['total'];
+                                                    $present += $report['present'];
+                                                    $absent += $report['absent'];
+                                                    $unfair += $report['unfair'];
+                                                }
                                                 ?> 
                                                 <tr>
                                                     <td><?= $i++; ?></td>
@@ -90,15 +105,18 @@ foreach ($queryParam as $key => $value) {
                                                         <?php elseif(isset($report['examCenter'])) : ?>
                                                             <a style="color: #337ab7" href="<?= $queryString . 'OdeReport[exam_center_code]=' . $report['examCenterCode'] ?>"><?= $report['examCenter']; ?></a> 
                                                         <?php elseif(isset($report['subject'])) : ?>
-                                                         <?= $report['subject']; ?>
+                                                            <a style="color: #337ab7" href="<?= $queryString . 'OdeReport[subject_code]=' . $report['subjectCode'] ?>"><?= $report['subject']; ?></a> 
                                                          <?php else: ?>
-                                                            <?= $report['regional'] ?>
+                                                            <?= $report['enrollment_no'].'</br>'. $report['name'] ?>
                                                         <?php endif; ?> 
                                                     </td>
                                                     <td><?= $report['present'] ?></td>
                                                     <td><?= $report['absent'] ?></td>
                                                     <td><?= $report['unfair'] ?></td>
+                                                    <?php if(!isset($report['enrollment_no'])) : ?>
                                                     <td><?= $report['total'] ?></td>
+                                                    <?php endif; ?>
+
                                                 </tr>
                                             <?php endforeach; ?>
                                             <tr>
@@ -114,9 +132,11 @@ foreach ($queryParam as $key => $value) {
                                                 <td>
                                                     <?= $unfair; ?>
                                                 </td>
-                                                <td>
-                                                    <?= $total; ?>
-                                                </td>
+                                                <?php if(!isset($reports[0]['enrollment_no'])) : ?>
+                                                    <td>
+                                                        <?= $total; ?>
+                                                    </td>
+                                                <?php endif; ?>
                                             </tr>
                                         <?php else: ?>
                                             <tr><td colspan="5"><p class="no-data text-center">No data found.</p></td></tr>

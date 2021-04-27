@@ -54,13 +54,12 @@ class OdeReport extends Model
         }elseif(!empty($this->exam_center_code) && empty($this->subject_code)){
             if(empty($this->regional_code)){
                 $this->exam_center_code = '';
-                return false;
+                return $this->searchOdeAttendance($p = []);
             }
             $regionalCode = ExamCenter::findByRegionalCode($this->exam_center_code);
             if($this->regional_code != $regionalCode){
                 $this->exam_center_code = '';
                 $this->subject_code = '';
-                $newParams = [];
                 foreach ($params as $key => $value) {
                     if(!empty($value)) {
                         $att = $this->attributes;
@@ -79,6 +78,30 @@ class OdeReport extends Model
             $query->innerJoin('subject', 'subject.code = exam_on_demand.`subject_code`');
             $orderBY = ['subject.code' =>SORT_ASC];
             $query->andWhere('exam_on_demand.exam_center_code = :examCenterCode', [':examCenterCode' => $this->exam_center_code]);
+        }elseif(!empty($this->subject_code)){
+            if(empty($this->regional_code)){
+                $this->exam_center_code = '';
+                return $this->searchOdeAttendance($p = []);
+            }
+            $regionalCode = ExamCenter::findByRegionalCode($this->exam_center_code);
+            if($this->regional_code != $regionalCode){
+                $this->exam_center_code = '';
+                $this->subject_code = '';
+                foreach ($params as $key => $value) {
+                    if(!empty($value)) {
+                        $att = $this->attributes;
+                        foreach($att as $keyVal => $val){
+                            $params[$key][$keyVal] = $val;
+                        }
+                    }
+                }
+                return $this->searchOdeAttendance($params);
+            }
+            if(empty($this->exam_center_code)){
+                $this->subject_code = '';
+                return $this->searchOdeAttendance($p = []);
+            }
+            return $this->searchOdeAttendanceStudent($this->exam_center_code, $this->exam_date, $this->subject_code);
         }else{
             $queryParams = ['exam_center.`regional_code` AS regionalCode' , 
                             new \yii\db\Expression("CONCAT(regional.code,'-',regional.name) AS regional")
@@ -102,6 +125,26 @@ class OdeReport extends Model
         // echo $query->createCommand()->getRawSql(); die;
 
         return $query->asArray()->all();
+    }
+
+    public function searchOdeAttendanceStudent($exam_center_code, $exam_date, $subject_code)
+    {
+        $query = ExamOnDemand::find()
+                    ->select(['student.name', 'student.enrollment_no', 
+                            new \yii\db\Expression("CASE WHEN exam_on_demand.attendance = '".self::PRESENT."' THEN exam_on_demand.attendance END  AS present"),
+                            new \yii\db\Expression(" CASE WHEN exam_on_demand.attendance = '".self::ABSENT."' THEN exam_on_demand.attendance END  AS absent"),
+                            new \yii\db\Expression("CASE WHEN exam_on_demand.attendance = '".self::UNFAIR."' THEN exam_on_demand.attendance END  AS unfair"),
+                            new \yii\db\Expression("COUNT( exam_on_demand.id) AS total"),
+                            ])
+                    ->innerJoin('student', 'student.id = exam_on_demand.student_id')
+                    ->andWhere('exam_on_demand.confirm_date = :confirmDate', [':confirmDate' => date("Y-m-d", strtotime($this->exam_date))])
+                    ->andWhere('exam_on_demand.exam_center_code = :examCenterCode', [':examCenterCode' => $this->exam_center_code])
+                    ->andWhere('exam_on_demand.subject_code = :subjectCode', [':subjectCode' => $this->subject_code])
+                    ->groupBy(['exam_on_demand.student_id']);
+
+        return $query->asArray()->all(); 
+
+
     }
 
 
