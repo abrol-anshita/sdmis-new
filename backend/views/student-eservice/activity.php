@@ -102,11 +102,11 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function($model){
-                                            if ($model->application_status === common\models\StudentEservice::STATUS_APPROVED) {
-                                                 return 'esapprover_director_sss';
-                                             }else{
+//                                            if ($model->application_status === common\models\StudentEservice::STATUS_APPROVED) {
+//                                                 return 'esapprover_director_sss';
+//                                             }else{
                                             return $model->userBy->username; 
-                                        }
+//                                        }
                                         }
                                     ],
                                     [
@@ -115,11 +115,11 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'label' => 'Role',
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function($model){
-                                            if ($model->application_status === common\models\StudentEservice::STATUS_APPROVED) {
-                                                 return 'Director SSS';
-                                             }else{
+//                                            if ($model->application_status === common\models\StudentEservice::STATUS_APPROVED) {
+//                                                 return 'Director SSS';
+//                                             }else{
                                                  return $model->userBy->role->name; 
-                                             }
+//                                             }
                                             
                                         }
                                     ],
