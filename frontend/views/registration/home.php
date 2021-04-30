@@ -177,7 +177,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                                     <table class="table table-bordered table-responsive">
                                                         <tbody>
                                                             <tr>
-                                                                <td><strong>Secondary:</strong> The minimum age to take admission in the Secondary Course is 14 years as on 31st July 2021 (born on or before 31.07.2006)</td>
+                                                                <td><strong>Secondary:</strong> The minimum age to take admission in the Secondary Course is 14 years as on 31st July of Current year (for details, see prospectus)</td>
                                                             </tr>
                                                             <!--<tr>
                                                                         <td>A learner who has passed class VIII and has valid proof of attaining 14 years of age can apply for registration to the Secondary Course.</td> 
@@ -195,7 +195,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                                     <table class="table table-bordered table-responsive">
                                                         <tbody>
                                                             <tr>
-                                                                <td><strong>Sr. Secondary</strong>: The minimum age to take admission in the Senior Secondary Course is 15 years. As on 31st July, 2021 (born on or before 31.07.2005)</td>
+                                                                <td><strong>Sr. Secondary</strong>: The minimum age to take admission in the Senior Secondary Course is 15 years. As on 31st July of Current year (for details, see prospectus)</td>
                                                             </tr>
                                                             <tr>
                                                                 <td>In order to take admission in the Senior Secondary course, the learner must have passed the Secondary course from a recognised Board.</td>
@@ -209,7 +209,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                                     <table class="table table-bordered table-responsive">
                                                         <tbody>
                                                             <tr>
-                                                                <td><strong>Secondary:</strong> The minimum age to take admission in the Secondary Course is 14 years as on 31st January 2021 (born on or before 31/01/2006)</td>
+                                                                <td><strong>Secondary:</strong> The minimum age to take admission in the Secondary Course is 14 years as on 31st January of Current year (for details, see prospectus)</td>
                                                             </tr>
                                                             <tr>
                                                                 <td>A learner who has passed class VIII and has valid proof of attaining 14 years of age can apply for registration to the Secondary Course.</td>
@@ -227,7 +227,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                                     <table class="table table-bordered table-responsive">
                                                         <tbody>
                                                             <tr>
-                                                                <td><strong>Sr. Secondary</strong>: The minimum age to take admission in the Senior Secondary Course is 15 years as on 31st January 2021 (born on or before 31/01/2005)</td>
+                                                                <td><strong>Sr. Secondary</strong>: The minimum age to take admission in the Senior Secondary Course is 15 years as on 31st January of Current year (for details, see prospectus)</td>
                                                             </tr>
                                                             <tr>
                                                                 <td>In order to take admission in the Senior Secondary course, the learner must have passed the Secondary course from a recognised Board.</td>

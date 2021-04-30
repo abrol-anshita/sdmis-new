@@ -218,7 +218,12 @@ use common\models\Student;
                                         <ul class="sub-sub-menu"> 
                                             <li class="">
                                                 <a href="https://results.nios.ac.in/" target="_blank"> 
-                                                    Check Result (March-April 2020)
+                                                    Check Result (Oct 2020)
+                                                </a> 
+                                            </li>
+                                            <li class="">
+                                                <a href="https://results.nios.ac.in/home/on-demand?type=2" target="_blank"> 
+                                                    Previous Result
                                                 </a> 
                                             </li>
                                             <?php if (Yii::$app->student->isGuest): ?>
