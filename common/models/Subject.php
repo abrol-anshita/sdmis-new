@@ -212,4 +212,18 @@ class Subject extends BaseSubject
             $this->addError('tma_passing','TMA Minimum Marks cannot be greater than TMA Maximum Marks');
         }
     }
+
+    public static  function getExamSubjectDropdown($result)
+    {
+        $subject = [];
+        if(!empty($result)){
+            foreach($result as $list) {
+                $subject[$list['subject_code']] = $list['subject_code']."-".$list['name'];
+            }
+        }
+        else{
+            throw new \components\exceptions\AppException(Yii::t('app', 'No Subject exist for this selection'));
+        }
+        return $subject;
+    }
 }

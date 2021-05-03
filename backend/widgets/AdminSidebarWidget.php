@@ -882,6 +882,11 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/modules/exam-center/mark-attendance']),
                 'name' => 'Mark Attendance'
             ],
+            'practical-award-entry' => [
+                'icon' => 'fa fa-file',
+                'url' => Url::toRoute(['/summative-assessment/index']),
+                'name' => 'Practical Award Entry'
+            ],
             'ode-attendance' => [
                 'icon' => 'fa fa-file',
                 'url' => Url::toRoute(['/report/ode/attendance']),
@@ -1131,7 +1136,12 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-server',
                         'url' => Url::toRoute(['/report/ode/attendance']),
                         'name' => 'ODE attendance Report'
-                    ]
+                    ],
+                    [
+                        'icon' => 'fa fa-file',
+                        'url' => Url::toRoute(['/summative-assessment/index']),
+                        'name' => 'Practical Award Entry'
+                    ],
                 ]
             ],
             'transaction' => [

@@ -94,8 +94,8 @@ class AcademicYear extends BaseAcademicYear
             $modelAQ->select($tableName . '.*');
         }
 
-        if (isset($params['id'])) {
-            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+        if (isset($params['code'])) {
+            $modelAQ->andWhere($tableName . '.code =:code', [':code' => $params['code']]);
         }
 
         if (isset($params['guid'])) {
@@ -117,6 +117,7 @@ class AcademicYear extends BaseAcademicYear
         if (isset($params['startCode'])) {
             $modelAQ->andWhere($tableName . '.code >=:startCode', [':startCode' => $params['startCode']]);
         }
+        // echo $modelAQ->createCommand()->getRawSql(); die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 

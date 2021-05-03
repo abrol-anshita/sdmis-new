@@ -177,4 +177,12 @@ class Stream extends BaseStream
         }
         return $streamList;
     }
+
+    public function getOdeStream()
+    {
+        return [
+            self::STREAM_3CODE => 'Stream 3',
+            self::STREAM_4CODE => 'Stream 4'
+        ];
+    }
 }

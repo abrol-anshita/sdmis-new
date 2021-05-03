@@ -15,6 +15,9 @@ class User extends \yii\web\User
 {
 
     private $_userModules;
+    private $_examCenter;
+    private $_regionalCenter;
+
     
     public function beforeLogin( $identity, $cookieBased, $duration )
     {
@@ -254,6 +257,34 @@ class User extends \yii\web\User
         }
         
         return true;
+    }
+
+    public function getExamCenter ()
+    {
+        if (empty($this->_examCenter)) {
+            $connection = \common\models\UserConnection::findByUserId($this->getId(), [
+                'notNullExamCenterCode' => true,
+            ]);
+
+            if (!empty($connection)) {
+                $this->_examCenter = $connection['exam_center_code'];
+            }
+        }
+        return $this->_examCenter;
+    }
+
+    public function getRegionalCentres ()
+    {
+        if (empty($this->_regionalCenter)) {
+            $connection = \common\models\UserConnection::findByUserId($this->getId(), [
+                'notNullRegionalCode' => true,
+            ]);
+
+            if (!empty($connection)) {
+                $this->_regionalCenter = $connection['regional_code'];
+            }
+        }
+        return $this->_regionalCenter;
     }
 
 }

@@ -99,6 +99,7 @@ module.exports = function (grunt) {
                         "backend/web/static/dev/js/tma/tma.js",
                         "backend/web/static/dev/js/obe-result/obe-result.js",
                         "backend/web/static/dev/js/award-entry/award-entry.js",
+                        "backend/web/static/dev/js/summative-assessment/summative.js",
                         "backend/web/static/dev/js/toc-manager/toc-manager.js",
                         "backend/web/static/dev/js/transaction/transaction.js",
                         "backend/web/static/dev/js/center-registration/center-registration.js"
