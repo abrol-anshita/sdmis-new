@@ -72,6 +72,8 @@
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/award-entry/award-entry.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/toc-manager/toc-manager.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/transaction/transaction.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/summative-assessment/summative.js"></script>
+
 <?php endif; ?>
     
 <script type="text/javascript">

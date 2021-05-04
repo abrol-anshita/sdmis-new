@@ -33,7 +33,7 @@ foreach ($queryParam as $key => $value) {
 
                     </ul>
                     <section class="widget__wrapper">
-                        <div class="table__structure table__structure-scrollable">
+                        <div class="">
                             <div class="table__structure__head">
                                 <div class="section-head">
                                     <div class="section-head--title"><?= $this->title; ?></div>

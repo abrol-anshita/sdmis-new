@@ -75,6 +75,9 @@ class ExamOnDemand extends BaseExamOnDemand
         if (isset($params['id'])) {
             $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
         }
+        if (isset($params['academicYearCode'])) {
+            $modelAQ->andWhere($tableName . '.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
+        }
         if (isset($params['examCenterCode'])) {
             $modelAQ->andWhere($tableName . '.exam_center_code =:examCenterCode', [':examCenterCode' => $params['examCenterCode']]);
         }
@@ -223,6 +226,10 @@ class ExamOnDemand extends BaseExamOnDemand
             $modelAQ->groupBy($params['groupBy']);
         }
 
+        if (isset($params['pagination'])) {
+            return $modelAQ;
+        }
+
         // echo $modelAQ->createCommand()->rawSql; die;
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
@@ -245,6 +252,7 @@ class ExamOnDemand extends BaseExamOnDemand
 
     public static function findBySubjectCode($subjectCode, $params = [])
     {
+        // echo "<pre>"; print_r($params); die;
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['subjectCode' => $subjectCode], $params));
     }
 

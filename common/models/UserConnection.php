@@ -46,6 +46,10 @@ class UserConnection extends BaseUserConnection
         if (isset($params['notNullExamCenterCode'])) {
             $modelAQ->andWhere($tableName . '.exam_center_code IS NOT NULL');
         }
+
+        if (isset($params['notNullRegionalCode'])) {
+            $modelAQ->andWhere($tableName . '.regional_code IS NOT NULL');
+        }
         
         if (isset($params['nullExamCenterCode'])) {
             $modelAQ->andWhere($tableName . '.exam_center_code IS NULL');
