@@ -25,6 +25,7 @@ class BasicDetailForm extends \yii\base\Model
     public $guardian_name;
     public $social_class_id;
     public $disadvantage_group_id;
+    public $part_admission;
     
     /**
      * @inheritdoc
@@ -34,7 +35,7 @@ class BasicDetailForm extends \yii\base\Model
         return [
             [['guid', 'name', 'father_name', 'mother_name', 'date_of_birth', 'gender', 'social_class_id', 'disadvantage_group_id'], 'required'],
             [['name', 'father_name', 'mother_name', 'guardian_name', 'date_of_birth', 'gender'], 'string'],
-            [['social_class_id', 'disadvantage_group_id', 'course_code'], 'integer'],
+            [['social_class_id', 'disadvantage_group_id', 'course_code', 'part_admission'], 'integer'],
             [['name'], 'compare', 'compareAttribute' => 'father_name', 'operator' => '!=', 'message' => 'Name should not exactly match with Father\'s Name.'],
             [['name'], 'compare', 'compareAttribute' => 'mother_name', 'operator' => '!=', 'message' => 'Name should not exactly match with Mother\'s Name.'],
             [['name'], 'compare', 'compareAttribute' => 'guardian_name', 'operator' => '!=', 'message' => 'Name should not exactly match with Guardian\'s Name.'],
