@@ -168,11 +168,11 @@ class TmaSearch extends StudentSubject
             }
         }
 
-         if (!$this->tma_received_status){
-            $query->andWhere('student_subject.tma_received =:tma_received OR student_subject.tma_received IS NULL', [':tma_received' => StudentSubject::TMA_NOT_RECEIVE]);
-            $query->andWhere('student_subject.tma_status =:tma_status ', [':tma_status' => StudentSubject::TMA_STATUS_PENDING]);
+        //  if (!$this->tma_received_status){
+        //     $query->andWhere('student_subject.tma_received =:tma_received OR student_subject.tma_received IS NULL', [':tma_received' => StudentSubject::TMA_NOT_RECEIVE]);
+        //     $query->andWhere('student_subject.tma_status =:tma_status ', [':tma_status' => StudentSubject::TMA_STATUS_PENDING]);
 
-        }
+        // }
             
 
         if ($dataArr && Yii::$app->user->hasStudyCenterRole()) {
@@ -189,8 +189,8 @@ class TmaSearch extends StudentSubject
             return $query->asArray()->all();
         }
         //echo "hi";exit;
-    //echo $query->createCommand()->rawSql;
-    //exit;
+    // echo $query->createCommand()->getRawSql();
+    // exit;
         return $dataProvider;
     }
 
