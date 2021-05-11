@@ -11,6 +11,7 @@ use common\models\Permission;
 use common\models\StudentActivity;
 use components\Security;
 use common\models\AccountHead;
+use common\models\StudentSubject;
 use common\models\Transaction;
 
 /**
@@ -1682,15 +1683,19 @@ class StudentController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 
-        $model = $this->__validateModelAndAccess($postParams['guid']);
-        
+        $model = $this->findByModel($postParams['guid']);
+
         $params = [
             'subjectCode' => $postParams['subjectCode']
         ];
 
         $studentSubject = \common\models\StudentSubject::findByStudentId($model->id, $params);
         if (empty($studentSubject)) {
-            throw new \components\exceptions\AppException("Oops! You trying to delete student subject center doesn't exist.");
+            throw new \components\exceptions\AppException("Oops! You trying to delete student subject doesn't exist.");
+        }
+
+        if($studentSubject['result'] == StudentSubject::IS_RESULT_PASS || $studentSubject['result'] == StudentSubject::IS_ATTEMPTED){
+            throw new \components\exceptions\AppException("Oops! Student is either pass or attempted for the exam.");
         }
 
         try {

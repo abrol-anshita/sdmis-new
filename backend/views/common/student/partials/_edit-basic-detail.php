@@ -5,6 +5,7 @@ use yii\bootstrap\ActiveForm;
 use common\models\Course;
 use common\models\Stream;
 use common\models\Block;
+use common\models\Student;
 
 $this->registerJs('CommonStudentController.createUpdate();');
 
@@ -103,6 +104,18 @@ $form = ActiveForm::begin([
                 ->label('<span class="is__form__label--title">Disadvantaged Group</span>');
         ?>
     </div>
+</div>
+<div class="row">
+    <div class="col-md-6 col-sm-12">
+        <?=
+                $form->field($model, 'part_admission', [
+                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                ->dropDownList([Student::IS_PART_ADMISSION_YES => 'Yes', Student::IS_PART_ADMISSION_NO => 'No'], ['class' => 'chzn-select chznSearchSingle'])
+                ->label('<span class="is__form__label--title">Part Admission</span>');
+        ?>
+    </div>
+   
 </div>
 <div class="row">
     <div class="col-md-12 col-xs-12">
