@@ -632,6 +632,9 @@ class User extends BaseUser implements IdentityInterface
             if(isset($attributes['role_id'])) {
                 $this->setAttribute('role_id', (int)$attributes['role_id']);
             }
+            if(isset($attributes['mobile'])) {
+                $this->setAttribute('mobile', $attributes['mobile']);
+            }
             if(isset($attributes['student_capacity'])) {
                 $this->setAttribute('student_capacity', (int)$attributes['student_capacity']);
             }

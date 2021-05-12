@@ -62,6 +62,16 @@ $form = ActiveForm::begin([
     </div>
     <div class="col-md-6 col-sm-6 col-xs-6">
         <?=
+        $form->field($model, 'mobile')->textInput([
+            'autofocus' => true,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'MObile',
+            'disabled' => $disbled
+        ])
+        ?>
+    </div>
+    <div class="col-md-6 col-sm-6 col-xs-6">
+        <?=
         $form->field($model, 'password')->passwordInput([
             'autofocus' => true,
             'class' => 'c9n-ippt',
