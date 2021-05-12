@@ -11,6 +11,7 @@ use common\models\Permission;
 use common\models\StudentActivity;
 use components\Security;
 use common\models\AccountHead;
+use common\models\StudentFee;
 use common\models\StudentSubject;
 use common\models\Transaction;
 
@@ -1830,7 +1831,7 @@ class StudentController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
-    
+
     public function actionCallStudent()
     {
         $guid = Yii::$app->request->post('guid');
@@ -1853,6 +1854,31 @@ class StudentController extends \backend\controllers\AdminController
        
         $easygo->callUser($params);
         return \components\Helper::outputJsonResponse(['success' => 1]);
+     }
        
+
+
+    public function actionDeleteShortFee($guid, $feeId)
+    {
+        $feeId = Yii::$app->security->validateData($feeId, Yii::$app->params['hashKey']);
+        if(!$feeId){
+            throw new \components\exceptions\AppException('Invalid fee details');
+        }
+
+        if(!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()){
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $shortFee = StudentFee::findById($feeId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+
+        if($shortFee->status == StudentFee::STATUS_UNPAID){
+            if($shortFee->delete()){
+                $this->setSuccessMessage('Short fee Deleted successfully.');
+            }
+        }
+        
+        return $this->redirect('/student/view-details?guid=' . $guid);
+
+
     }
 }

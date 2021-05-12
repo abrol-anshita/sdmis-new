@@ -1,4 +1,7 @@
 <?php
+
+use yii\helpers\Url;
+
 $params = [
     'inModule' =>[
          common\models\StudentFee::MODULE_SHORT_FEE,
@@ -8,6 +11,9 @@ $params = [
     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
 ];
 $studentFeeModel = \common\models\StudentFee::findByStudentId($model->id, $params);
+// echo "<pre>"; print_r($studentFeeModel); die;
+$this->registerJs('commonStudentController.deleteShortFee();');
+
 ?>
 <div class="clearfix"></div>
 <div class="is__review-section--title has-margin-top-10"><span class="text">Other Fee Details</span></div> 
@@ -18,7 +24,8 @@ $studentFeeModel = \common\models\StudentFee::findByStudentId($model->id, $param
                 <th>#</th>
                 <th>Component</th>
                 <th>Payment Status</th>
-                <th class="text-right">Amount</th>
+                <th class="text-center">Amount</th>
+                <th>Action</th>
             </tr>
             <tbody>
                 <?php
@@ -32,7 +39,8 @@ $studentFeeModel = \common\models\StudentFee::findByStudentId($model->id, $param
                             <td>
                               <?= ($studentFee['status'] == common\models\StudentFee::STATUS_PAID) ? '<span class="badge badge-success">Paid</span>' :   '<span class="badge badge-danger">Pending</span>';?>
                             </td>
-                            <td class="text-right"><?= common\models\Student::currencySign($model->admission_type).$studentFee['total_fee'] ?></td>
+                            <td class="text-center"><?= common\models\Student::currencySign($model->admission_type).$studentFee['total_fee'] ?></td>
+                            <td><a href="<?= Url::toRoute(['delete-short-fee' ,'guid' => $model->guid , 'feeId' => Yii::$app->security->hashData($studentFee['id'], Yii::$app->params['hashKey'])]); ?>" class="delete_short-fee"><i class="fa fa-trash"></i></a></td>
                         </tr>
                         <?php
                         $i++;
