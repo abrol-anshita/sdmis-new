@@ -362,11 +362,12 @@ $this->registerJs('CommonStudentController.listing();');
                                         'processPayment' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
                                         'processReference' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() ||  Yii::$app->user->hasOnDemandMakerRole()),
                                          'result_entry' => (Yii::$app->user->hasAdminRole() ||Yii::$app->user->hasStudyCenterRole()) ,
+                                        'call' =>  Yii::$app->user->hasAdminRole() ||Yii::$app->user->hasMakerRole(),
                                     ],
                                     'template' => '<div class="dropdown scrolling__element--dropdown">'
                                     . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
                                     . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
-                                    . '{view}{bookStatus}{hall-ticket}{id-card}{transaction}{print}{login}{processPayment}{processReference}{delete}{result_entry}'
+                                    . '{view}{bookStatus}{hall-ticket}{id-card}{transaction}{print}{login}{call}{processPayment}{processReference}{delete}{result_entry}'
                                     . '</ul>'
                                     . '</div>',
                                     'buttons' => [
@@ -390,6 +391,10 @@ $this->registerJs('CommonStudentController.listing();');
                                                 return '<li><a href="' . yii\helpers\Url::toRoute(['id-card', 'guid' => $model->guid]) . '" target="_blank"><i class="icon fa fa-address-card"></i> I Card</a></li>';
                                             }
                                             return '';
+                                        },
+                                        'call' => function ($url, $model, $key) {
+                                            return '<li><a href="javascript:;" class="callStudent" data-guid="'.$model->guid.'"><i class="icon fa fa-phone"></i>Call Student</a></li>';
+                                            //return '<li><a href="'.yii\helpers\Url::toRoute(['call-student', 'guid' => $model->guid]).'" target="_blank"><i class="icon fa fa-phone"></i> Call Student</a></li>';
                                         },
                                         'print' => function ($url, $model, $key) {
                                             return '<li><a href="' . yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]) . '" target ="_blank"><i class="icon fa fa-print"></i> Print</a></li>';

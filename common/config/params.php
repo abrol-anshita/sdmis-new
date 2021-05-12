@@ -37,7 +37,7 @@ return [
     'email.fromEmail' => 'admin@nios.ac.in',
     
     'applicationEnv' => 'PROD',
-    'cacheBustingTimestamp' => '2019122862', 
+    'cacheBustingTimestamp' => '2019122863', 
     'master.password' => 'ispl@nios!@12',
     
     'paginationLimit' => 100,
@@ -171,5 +171,12 @@ return [
     'public.exam.block' => '11',
     'mime.type' => 'image/jpeg, image/png, image/x-png,image/gif, image/webp, image/tiff, image/svg+xml, application/pdf, application/octet-stream',
     'currencyApi' => 'https://api.exchangeratesapi.io/latest?base=USD',
-    'exchangeRate'=> 75
+    'exchangeRate'=> 75,
+    'easygo_call_api' => [
+        'gentoken_url' => 'https://client.easygoivr.com/masterapi/gentoken',
+        'login_url' => 'https://client.easygoivr.com/easygoapi/request/dial',
+        'userid' => 'mr.nbhatia@gmail.com',
+        'access_token' => '67a5e8dbf1a3358eb0609dd7a0bdd6ab',
+        'unique_id' => '1602669780.149'
+    ],
 ];

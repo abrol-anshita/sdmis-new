@@ -333,6 +333,67 @@ var CommonStudentController = (function ($) {
             });
           });
         },
+        
+         callStudent: function() {
+           
+            $('.callStudent').on('click', function(e) {
+                e.preventDefault();
+                var elem = $(this);
+                var guid = elem.data('guid');
+                if(typeof guid === "undefined" || guid === "") {
+                    return;
+                }
+                
+                bootbox.confirm({
+                  title: "Confirm",
+                  message: 'Do you really want to call the student?',
+                  className: "modal__wrapper",
+                  buttons: {
+                      confirm: {
+                          label: 'Yes',
+                          className: 'button blue small'
+                      },
+                      cancel: {
+                          label: 'Cancel',
+                          className: 'button grey small'
+                      }
+                  },
+                  callback: function (result) {
+                      if (result == true) {
+                          var url = baseHttpPath + '/student/call-student';
+                          $.ajax({
+                              type: 'POST',
+                              url: url,
+                              dataType: 'json',
+                              data: {guid: guid, _csrf: yii.getCsrfToken()},
+                              success: function (data, textStatus, jqXHR) {
+                                      if (data.success == "1") {
+                                          $.fn.ShowFlashMessages({
+                                              type: 'success',
+                                              message: 'Call Dialing.'
+                                          });
+                                      } else {
+                                          $.fn.ShowFlashMessages({
+                                              type: 'error',
+                                              message: 'Call could not be initiated'
+                                          });
+                                      }
+                              },
+                              error: function (jqXHR, textStatus, errorThrown) {
+                                  $().General_ShowErrorMessage({message: jqXHR.responseText});
+                              },
+                              beforeSend: function (jqXHR, settings) {
+                                  $().showScreenLoader();
+                              },
+                              complete: function (jqXHR, textStatus) {
+                                  $().hideScreenLoader();
+                              }
+                          });
+                      }
+                  }
+              });
+            });
+          },
         export: function () {
             $('.moreActionPerform').on('change', function (e) {
                 e.preventDefault();
@@ -1700,7 +1761,7 @@ CommonStudentController.CreateUpdate = (function ($) {
         CommonStudentController.changeIsConsumed();
         CommonStudentController.changeBlock();
         CommonStudentController.getStudyCenter();
-        
+         CommonStudentController.callStudent();
         //Filter Validation
         $.each($('.studentSummaryFilters > li').not('.action-button'), function (index, obj) {
             if (index >= 11) {

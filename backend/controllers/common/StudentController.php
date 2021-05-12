@@ -1830,4 +1830,29 @@ class StudentController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
+    
+    public function actionCallStudent()
+    {
+        $guid = Yii::$app->request->post('guid');
+        if (empty($guid)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+
+        $model = $this->findByModel($guid);
+        $params['call_to'] = str_pad($model->mobile_no,11,"0",STR_PAD_LEFT);
+        if(empty(\Yii::$app->user->identity->mobile) || \Yii::$app->user->identity->mobile == ''){
+            throw new \components\exceptions\AppException('Update Calling No');
+        }
+        $params['calling_no'] = str_pad(\Yii::$app->user->identity->mobile,11,"0",STR_PAD_LEFT);
+       
+        $date = date('Y-m-d h:i:s a', time());
+        $easygo = \components\EasygoCall::getInstance();
+        if($date > \components\EasygoCall::$token_expiry){
+            $easygo->_generateToken();
+        }
+       
+        $easygo->callUser($params);
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+       
+    }
 }
