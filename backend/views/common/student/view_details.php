@@ -384,7 +384,7 @@ $this->registerJs('CropController.crop();');
             <?php if (!\Yii::$app->user->hasStudyCenterRole()): ?>
                 <?= $this->render('partials/_fee-details', ['model' => $model]) ?>
                 <?= $this->render('partials/_short-fee-details', ['model' => $model]) ?>
-                <?= $this->render('partials/_exam-fee-details', ['model' => $model]) ?>
+                <?php // $this->render('partials/_exam-fee-details', ['model' => $model]) ?>
                 <?= $this->render('partials/_recheck-fee-details', ['model' => $model]) ?>
                 <?= $this->render('partials/_transaction-details', ['model' => $model]) ?>
             <?php endif; ?>
