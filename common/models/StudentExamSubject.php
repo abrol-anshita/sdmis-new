@@ -54,6 +54,10 @@ class StudentExamSubject extends BaseStudentExamSubject
             $modelAQ->select($tableName . '.*');
         }
 
+        if(isset($params['distinct'])){
+            $modelAQ->distinct();
+        }
+
         if (isset($params['studentId'])) {
             $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
         }
@@ -186,5 +190,32 @@ class StudentExamSubject extends BaseStudentExamSubject
           self::OCTOBER_EXAM => 'October'
         ];
     }
+
+    public static function getAcademicYearArr()
+    {
+        $params = [
+            'distinct' => true,
+            'selectCols' => [
+                'academic_year_code'
+            ],
+            'resultCount' => ModelCache::RETURN_ALL,
+            'orderBy' => [
+                'academic_year_code' => SORT_DESC
+            ],
+        ];
+        $data = self::findByParams($params);
+        $academicArr = [];
+        $allAcademicYear = AcademicYear::getAllAcademicYears(['streamCode' => Stream::STREAM_1CODE]);
+        if(empty($data)){
+            return $academicArr;
+        }
+
+        foreach($data as $val){
+            $academicArr[$val['academic_year_code']] = $allAcademicYear[$val['academic_year_code']];
+        }
+
+        return $academicArr;
+    }
+
 
 }
