@@ -3,6 +3,7 @@
 use yii\helpers\Url;
 use yii\bootstrap\ActiveForm;
 use common\models\Student;
+use common\models\StudentExamSubject;
 
 $title = '';
 if ($type == Student::EXAM_REGISRTATION) {
@@ -60,7 +61,26 @@ $form = ActiveForm::begin([
                                                     ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field text-uppercase', 'placeholder' => 'Enter Enrollment No'])
                                                     ->label('<span class="is__form__label--title">Enrollment No</span>
                                                 <span class="is__form__label--info" data-toggle="tooltip" title=""><i class="fa fa-question-circle-o"></i></span>');
-                                            ?>         
+                                            ?> 
+                                            <?= 
+                                                $form->field($model, 'academic_year', [
+                                                    'template' => "{label}\n {input}\n {hint}\n{error}",
+                                                    'options' => ['class' => 'form-group '],
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                ->dropDownList(StudentExamSubject::getAcademicYearArr())
+                                                ->label('<span class="is__form__label--title">Academic Year</span>
+                                                <span class="is__form__label--info" data-toggle="tooltip" title=""><i class="fa fa-question-circle-o"></i></span>');  
+                                            ?>
+                                            <?= 
+                                                $form->field($model, 'block_code', [
+                                                    'template' => "{label}\n {input}\n {hint}\n{error}",
+                                                    'options' => ['class' => 'form-group '],
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                ->dropDownList(StudentExamSubject::getExamMonthArr())
+                                                ->label('<span class="is__form__label--title">Block</span>
+                                                <span class="is__form__label--info" data-toggle="tooltip" title=""><i class="fa fa-question-circle-o"></i></span>');  
+                                            ?>
+
                                             <div class="is__button__container">
                                                 <button onClick="window.location.reload()" type="reset" class="button button--right-res-full button--small button--radius blue" name="reset-button" href="">Reset</button>            
                                                 <button type="submit" class="button blue button--small button--block button--radius" name="login-button">Submit</button>        
