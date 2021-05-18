@@ -3,6 +3,7 @@
 use common\models\Student;
 use common\models\Stream;
 use common\models\BlockDate;
+use common\models\StudentExamSubject;
 
 $title = '';
 if ($type == Student::TMA_REGISRTATION) {
@@ -14,6 +15,10 @@ if ($type == Student::TMA_REGISRTATION) {
     if(!empty($activeExamBlock)){
         $title = $activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? "April-May ". $activeExamBlock['academicYearCode'] : "Oct-Nov ". $activeExamBlock['academicYearCode'];
         $title = Yii::$app->params['public.exam.label'];
+    }
+    if(isset($examBlock) && !empty($examBlock)){
+        $examMonths = StudentExamSubject::getExamMonthArr();
+        $title = $examMonths[$examBlock];
     }
     $this->title = 'Exam Fee Receipt';
     $header = 'Exam Fees Receipt for '. $title;

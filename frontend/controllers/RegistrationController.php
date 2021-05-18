@@ -1901,6 +1901,7 @@ class RegistrationController extends AppController
                         'studentFee' => $studentExamFee,
                         'subjects' => $examSubjects,
                         'transactions' => $transactions,
+                        'examBlock' => $formValues['block_code'],
                         'type' => Student::EXAM_REGISRTATION
             ]);
         }
