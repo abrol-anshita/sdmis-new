@@ -5,6 +5,7 @@ use yii\bootstrap\ActiveForm;
 use common\models\Course;
 use common\models\Stream;
 use common\models\Block;
+use common\models\caching\ModelCache;
 use common\models\Student;
 
 $this->registerJs('CommonStudentController.createUpdate();');
@@ -115,7 +116,48 @@ $form = ActiveForm::begin([
                 ->label('<span class="is__form__label--title">Part Admission</span>');
         ?>
     </div>
-   
+    <div class="col-md-6 col-sm-12">
+        <?=
+                $form->field($model, 'persuing_pilot_licence', [
+                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                ->dropDownList([Student::IS_PILOT_YES => 'Yes', Student::IS_PILOT_NO => 'No'], ['class' => 'chzn-select chznSearchSingle'])
+                ->label('<span class="is__form__label--title">Persuing Pilot Licence</span>');
+        ?>
+    </div>
+
+</div>
+<div class="row">
+    <div class="col-md-6 col-sm-12">
+        <?=
+                $form->field($model, 'previous_qualification_id', [
+                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::PREVIOUS_QUAL, ['courseCode' => $model->course_code]), ['class' => 'chzn-select chznSearchSingle'])
+                ->label('<span class="is__form__label--title">Previous Qualification</span>');
+        ?>
+    </div>
+    <div class="col-md-6 col-sm-12">
+        <?=
+                $form->field($model, 'previous_qualification_status', [
+                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                ->dropDownList([Student::PREVIOS_QUAL_STATUS_PASS => 'Passed', ModelCache::IS_ACTIVE_NO => 'Failed/Compartment'], ['class' => 'chzn-select chznSearchSingle'])
+                ->label('<span class="is__form__label--title">Previous Qualification Status</span>');
+        ?>
+    </div>
+</div>
+<div class="row">
+<?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) : ?>
+    <div class="col-md-6 col-sm-12">
+        <?=
+                $form->field($model, 'master_name', [
+                    'labelOptions' => ['class' => 'is__form__label is__form__label__with-info']])
+                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Master Name'])
+                ->label('<span class="is__form__label--title">Master Name</span>');
+        ?>
+    </div>
+<?php endif; ?>
 </div>
 <div class="row">
     <div class="col-md-12 col-xs-12">
