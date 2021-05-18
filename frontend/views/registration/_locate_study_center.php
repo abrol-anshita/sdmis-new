@@ -3,6 +3,7 @@
 /* @var $form yii\bootstrap\ActiveForm */
 /* @var $model \common\models\LoginForm */
 
+use common\models\Regional;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 
@@ -59,6 +60,16 @@ $this->registerJs('RegistrationController.createUpdate();');
                                                                 'isStudyCenterState' => 1
                                                             ]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select State/UT'])
                                                     ->label('<span class="is__form__label--title">State/UT</span>');
+                                            ?>
+                                        </div>
+                                        <div class="col-12 col-md-4">
+                                            <?=
+                                                    $form->field($model, 'regional_code', [
+                                                        'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
+                                                        'options' => ['class' => 'form-group'],
+                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    ->dropDownList(Regional::getRegionalCenterDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Regional Center'])
+                                                    ->label('<span class="is__form__label--title">Regional Center</span>');
                                             ?>
                                         </div>
                                         <div class="col-12 col-md-4">
