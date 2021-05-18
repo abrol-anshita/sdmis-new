@@ -99,6 +99,10 @@ class Regional extends BaseRegional
             $modelAQ->andWhere(self::tableName() . '.code =:code', [':code' => $params['code']]);
         }
 
+        if (isset($params['stateCode'])) {
+            $modelAQ->andWhere(self::tableName() . '.state_code =:stateCode', [':stateCode' => $params['stateCode']]);
+        }
+
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 

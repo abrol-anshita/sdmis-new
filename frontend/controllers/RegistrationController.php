@@ -413,6 +413,31 @@ class RegistrationController extends AppController
         ]);
     }
 
+    public function actionGetRegional()
+    {
+        if (Yii::$app->request->isAjax) {
+            $state = Yii::$app->request->post()['state'];
+            if (empty($state)) {
+                throw new \components\exceptions\AppException('state not found');
+            }
+            $params = [
+                'stateCode' => $state
+            ];
+            $regionals = \common\models\Regional::getRegionalCenterDropdown($params);
+            $str = '';
+            if (!empty($regionals)) {
+                $str .= "<option value=''>Select Regional</option>";
+                foreach ($regionals as $key => $regional) {
+                    $str .= "<option value='" . $key . "'>" . $regional . "</option>";
+                }
+            }
+            else {
+                $str .= "<option value=''>Select Regional</option>";
+            }
+        }
+        return $str;
+    }
+
     public function actionGetDistrict()
     {
         if (Yii::$app->request->isAjax) {
@@ -1174,6 +1199,9 @@ class RegistrationController extends AppController
             }
             if (!empty($model->state_code)) {
                 $params['stateCode'] = $model->state_code;
+            }
+            if (!empty($model->regional_code)) {
+                $params['regionalCenterCode'] = $model->regional_code;
             }
             if (!empty($model->district_code)) {
                 $params['districtCode'] = $model->district_code;

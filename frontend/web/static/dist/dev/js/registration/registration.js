@@ -591,12 +591,27 @@ RegistrationController.CreateUpdate = (function ($) {
         }
         $('#locatestudycenter-state_code').on('change', function () {
             var state = $(this).val();
+            var regional = $('#locatestudycenter-regional_code').val();
             var district = $('#locatestudycenter-district_code').val();
             if (!state) {
+                $('#locatestudycenter-regional_code').html('');
+                $('#locatestudycenter-regional_code').trigger('chosen:updated');
                 $('#locatestudycenter-district_code').html('');
                 $('#locatestudycenter-district_code').trigger('chosen:updated');
                 return false;
             }
+            $.ajax({
+                url: 'get-regional',
+                method: 'post',
+                data: {state: state},
+                success: function (data) {
+                    $('select#locatestudycenter-regional_code').html(data);
+                    if(regional){
+                        $('#locatestudycenter-regional_code').val(regional);
+                    }
+                    $('#locatestudycenter-regional_code').trigger('chosen:updated');
+                }
+            });
             $.ajax({
                 url: 'get-district',
                 method: 'post',
