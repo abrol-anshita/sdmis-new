@@ -93,11 +93,11 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/feeoct2020.pdf" target="_blank">Exam Fee Notice</a>
                             </div>-->
                             <div class="quick__links-items item--main">
-                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/March_April_exam20210001.pdf" target="_blank">Exam fee notification for June 2021 Exams</a>
+                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Exams Notification-19-5-21.pdf" target="_blank">June 2021 Public Exam Notification</a>
                             </div>
-                           <div class="quick__links-items item--main">
+<!--                           <div class="quick__links-items item--main">
                                 <a href="<?= Url::toRoute(['/registration/exam']); ?>" target="_blank">Pay Exam Fee June 2021</a>
-                            </div>
+                            </div>-->
 <!--                            <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/Notification_Exams_Cancelled_Final_10072020.pdf" target="_blank">Exam Notice</a>
                             </div>-->
