@@ -458,7 +458,8 @@ $this->title = 'Dashboard';
                                                     foreach($newsEvent as $news):
                                                         
                                             ?>
-                                                <li class="news-item"><a href="<?=$news['external_link']?>" target="_blank">
+                                                <li class="news-item">
+                                                    <a href="<?=$news['external_link']?>" target="_blank">
                                                 <?php 
                                                     if(!empty($news['cdn_path'])):
                                                         $mediaUrl = Yii::$app->amazons3->getPrivateMediaUrl($news['cdn_path']);
@@ -471,8 +472,7 @@ $this->title = 'Dashboard';
                                                 $date = date("d-m-Y", strtotime($news['start_date']));?>
                                                     <?=$news['name']?><span class="meta--info"><?=$date?></span></a></li> 
                                             <?php endforeach;?>
-                                                <!-- <li class="news-item"><a href="javascript:;">Stream 1 Block-II Online Admissions 2018-19 Secondary and Senior Secondary Courses</a></li> -->
-<!--                                                <li class="news-item"><a href="#">Stream II Hall Ticket October 2018 Examination (Theory & Practical)</a></li>-->
+                                                
                                             </ul>
                                         </div>
                                     </div>
