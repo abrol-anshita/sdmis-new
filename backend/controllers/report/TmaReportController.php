@@ -28,4 +28,15 @@ class TmaReportController extends AdminController
                     'reports' => $dataProvider
         ]);
     }
+
+    public function actionRegionWiseTmaReport()
+    {
+        $queryParams = Yii::$app->request->queryParams;
+        $model = new TmaReports;
+        $dataProvider = $model->searchTmaTotalReport($queryParams);
+        return $this->render('tma-rc-ai-drilldown', [
+            'model' => $model,
+            'reports' => $dataProvider
+]);
+    }
 }

@@ -465,6 +465,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/report/tma-report/tma-recieved-rc-ai']),
                         'name' => 'TMA Recievced And not Mark Report',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/tma-report/region-wise-tma-report']),
+                        'name' => 'RC wise TMA Recievced And not Mark Report',
                     ]
                    
                 ]
@@ -848,6 +853,11 @@ class AdminSidebarWidget extends Widget
                 'icon' => 'fa fa-angle-double-right',
                 'url' => Url::toRoute(['/report/tma-report/tma-recieved-rc-ai']),
                 'name' => 'TMA Recievced And not Mark Report',
+            ],
+            'rc-wise-tma-received-not-marked' => [
+                'icon' => 'fa fa-angle-double-right',
+                'url' => Url::toRoute(['/report/tma-report/region-wise-tma-report']),
+                'name' => 'RC wise TMA Recievced And not Mark Report',
             ]
         ];
     }
@@ -1043,6 +1053,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/report/tma-report/tma-recieved-rc-ai']),
                         'name' => 'TMA Recievced And not Mark Report',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/tma-report/region-wise-tma-report']),
+                        'name' => 'RC wise TMA Recievced And not Mark Report',
                     ]
                 ]
             ],
