@@ -235,7 +235,8 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/report/public-exam/exam-fee-report']),
                         'name' => 'Exam Fee Report',
-                    ]
+                    ],
+                    
                 ]
             ],
             'TMA Receivng' => [
@@ -258,6 +259,11 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/modules/maker/tma-late-fee-received-list']),
                         'name' => 'Late Fee Students',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/tma-report/tma-recieved-rc-ai']),
+                        'name' => 'TMA Recievced And not Mark Report',
+                    ]
                    
                 ]
             ],
@@ -455,6 +461,11 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/student/tma-late-fee-received-list']),
                         'name' => 'Late Fee Students',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/tma-report/tma-recieved-rc-ai']),
+                        'name' => 'TMA Recievced And not Mark Report',
+                    ]
                    
                 ]
             ];
@@ -637,7 +648,7 @@ class AdminSidebarWidget extends Widget
                     'icon' => 'fa fa-angle-double-right',
                     'url' => Url::toRoute(['/report/public-exam/admission-course-wise']),
                     'name' => 'Admission Report',
-                ]
+                ],
             ],
         ];
         
@@ -832,6 +843,11 @@ class AdminSidebarWidget extends Widget
                 'icon' => 'fa fa-list',
                 'url' => Url::toRoute(['/modules/regional/public-exam-center']),
                 'name' => 'Public Exam Attendance'
+            ],
+            'tma-received-not-marked' => [
+                'icon' => 'fa fa-angle-double-right',
+                'url' => Url::toRoute(['/report/tma-report/tma-recieved-rc-ai']),
+                'name' => 'TMA Recievced And not Mark Report',
             ]
         ];
     }
@@ -1023,6 +1039,11 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/student/tma-late-fee-received-list']),
                         'name' => 'Late Fee  Students',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/tma-report/tma-recieved-rc-ai']),
+                        'name' => 'TMA Recievced And not Mark Report',
+                    ]
                 ]
             ],
              'tma-marking' => [

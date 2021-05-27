@@ -1,0 +1,31 @@
+<?php
+
+namespace backend\controllers\report;
+
+use Yii;
+use backend\controllers\AdminController;
+use common\models\report\TmaReports;
+
+class TmaReportController extends AdminController
+{
+
+    public function beforeAction($action)
+	{
+	    if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasRegionalCenterRole()) {
+	        throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+	    }
+
+	    return parent::beforeAction($action);
+	}
+
+    public function actionTmaRecievedRcAi()
+    {
+        $queryParams = Yii::$app->request->queryParams;
+        $model = new TmaReports;
+        $dataProvider = $model->searchTmaAiReport($queryParams);
+        return $this->render('tma-ai-marks-not-uploaded', [
+                    'model' => $model,
+                    'reports' => $dataProvider
+        ]);
+    }
+}
