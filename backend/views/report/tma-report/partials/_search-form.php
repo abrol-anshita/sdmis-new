@@ -4,7 +4,7 @@ use common\models\Regional;
 use common\models\report\TmaReports;
 
 $searchParams = Yii::$app->request->queryParams;
-
+$action = Yii::$app->controller->action->id;
 $form = \yii\bootstrap\ActiveForm::begin([
             'id' => 'TmaReports',
             'method' => 'GET',
@@ -24,6 +24,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 ?>
             </li>
         <?php endif; ?>
+        <?php if($action == 'tma-recieved-rc-ai')  : ?>
         <li>
                 <?=
                         $form->field($model, 'received_by', [
@@ -43,11 +44,12 @@ $form = \yii\bootstrap\ActiveForm::begin([
             ])->label(FALSE);
             ?>
         </li>
+        <?php endif; ?>
             <li class="action-button">
-                <input type="submit" class="button blue small exportStudent" value="Search" formaction="<?php // $link; ?>">
+                <input type="submit" class="button blue small exportStudent" value="Search" >
             </li>
             <li class="action-button">
-               <?= \yii\helpers\Html::a('Reset', $target, ['class' => 'button blue small resetForm', 'type' => 'reset']) ?>
+               <?= \yii\helpers\Html::a('Reset', $action, ['class' => 'button blue small resetForm', 'type' => 'reset']) ?>
            </li>
 
     </ul>

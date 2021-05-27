@@ -332,8 +332,11 @@ class StudentSubject extends BaseStudentSubject
                 'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
             if(!empty($studentSubject) && $studentSubject->is_tma == self::IS_TMA_NO){
+                if($params['tmaLateFees']){
+                    $studentSubject->tma_received = self::TMA_RECEIVE_RC;
+                }
                 $studentSubject->is_tma = self::IS_TMA_YES;
-                $studentSubject->save(true, ['is_tma']);
+                $studentSubject->save(true, ['is_tma', 'tma_received']);
             }
         }
         return true;
