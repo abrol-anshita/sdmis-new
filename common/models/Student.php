@@ -7,6 +7,7 @@ use yii\web\IdentityInterface;
 use common\models\base\Student as BaseStudent;
 use common\models\caching\ModelCache;
 use common\models\StudentAddress;
+use yii\helpers\ArrayHelper;
 
 /**
  * Description of Student
@@ -105,6 +106,7 @@ class Student extends BaseStudent implements IdentityInterface
     const EXAM_FEE_BLOCKED = 1;
     
     public $jobError;
+    public $data = '';
 
     /**
      * @inheritdoc
@@ -2113,7 +2115,7 @@ class Student extends BaseStudent implements IdentityInterface
                     $studentModel->save(true, ['is_result']);
                 }
                 if ($studentFeesModel->module == StudentFee::MODULE_TMA_FEE) {
-                    StudentSubject::updateTma($studentFeesModel->student_id, \yii\helpers\Json::decode($studentFeesModel->other_details));
+                    StudentSubject::updateTma($studentFeesModel->student_id, ArrayHelper::merge(\yii\helpers\Json::decode($studentFeesModel->other_details), ['tmaLateFees' => true]));
                 }
             }
         }
@@ -3395,5 +3397,37 @@ class Student extends BaseStudent implements IdentityInterface
                 self::MARSHEET_RECEIVED_YES =>'Received',
                 self::MARSHEET_RECEIVED_NO => 'Not Received'
         ];
+    }
+
+    public function getStudentAndSubjectData($referenceNo)
+    {
+        $student = Self::findByKeys(['referenceNo' => $referenceNo]);
+        
+        if(empty($student)){
+            return false;
+        }
+
+        $list['studentData'] = [
+            'name' => $student['name'],
+            'fatherName' => $student['father_name'],
+            'motherName' => $student['mother_name'],
+            'gender' => $student['gender'],
+            'enrollmentNo' => $student['enrollment_no'],
+            'dob' => date('d-m-Y', strtotime($student['date_of_birth'])),
+            'course' => Course::getNameByCode($student['course_code']),
+            'isBookSent' => $student['is_books_sent'],
+            'bookStatus' => $student['book_status'],
+            'trackingNo' => $student['tracking_no']
+        ];
+
+        $studentSubject = StudentSubject::getStudentSubject($student['id']);
+
+        if(!empty($studentSubject)){
+            $list['studentSubjects'] = $studentSubject;
+        }
+
+       $this->data = $list;
+
+       return $list;
     }
 }
