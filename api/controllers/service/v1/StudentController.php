@@ -5,6 +5,7 @@ namespace api\controllers\service\v1;
 use Yii;
 use common\models\StudentExamAttendanceForm;
 use api\models\HallTicketForm;
+use common\models\Student;
 
 /**
  * Description of StudentController

@@ -18,6 +18,7 @@ class UserHttpBearerAuth extends HttpBearerAuth
      */
     public $model = [];
     public $publicExamAuthorization = FALSE;
+    public $studentAuthorization = FALSE;
 
     public function authenticate($user, $request, $response)
     {
@@ -37,6 +38,15 @@ class UserHttpBearerAuth extends HttpBearerAuth
             }
 
             $this->model['PublicExamCenterFacultyModel'] = $publicExamCenterFacultyModel;
+        }
+
+        if($this->studentAuthorization){
+            $authToken = Yii::$app->request->post('authToken');
+            if($authToken != Yii::$app->params['apiAuthToken']){
+                $this->handleFailure($response);
+            }
+
+            return true;
         }
 
         return $this->model;
