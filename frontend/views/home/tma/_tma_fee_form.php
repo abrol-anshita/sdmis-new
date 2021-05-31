@@ -139,7 +139,7 @@ $form = ActiveForm::begin([
                                                                 <div class="page__head m-0 mb-4"> 
                                                                     <div class="page__head-detail">
                                                                         <span>
-                                                                            <strong>As per the directions from Director SSS and Director Evaluation, this is to inform that: </strong>
+                                                                            <strong>As per the notification no 31/2021 dated 26th May 2021:  </strong>
                                                                         </span> 
                                                                     </div> 
                                                                 </div> 
@@ -148,12 +148,26 @@ $form = ActiveForm::begin([
                                                                         <tbody>
                                                                             <tr>
                                                                                 <td><strong>1.</strong></td> 
-                                                                                <td> The TMAs submitted (with Late Fee) after declaration of notification dated 10th July 2020 shall not be considered for result calculation for the public examination March/April 2020.</td>  
+                                                                                <td> The result of Secondary Examination June 2021 shall be compiled and declared soon on the
+basis of assessment criteria to enable learners for vertical mobility.</td>  
                                                                             </tr> 
                                                                             <tr>
                                                                                 <td><strong>2.</strong></td>
-                                                                                <td>The TMA submitted after issue of the notification dated 10th July 2020 shall only be reflected as TMA marks as per NIOS norms.</td>
-                                                                            </tr>   
+                                                                                <td>The learners who have not yet submitted their Tutor Marked Assignment (TMAs) may submit
+their original TMAs at their respective Regional Centre only along with the payment receipt of
+TMA late fee which is to be paid online only through their dashboard on the Student Portal
+(<a href = 'https://sdmis.nios.ac.in'>https://sdmis.nios.ac.in</a>).</td>
+                                                                            </tr> 
+                                                                                                                                                        <tr>
+                                                                                <td><strong>3.</strong></td> 
+                                                                                <td> The last date for submission of TMAs along with the TMA late fee is 31st May 2021.</td>  
+                                                                            </tr> 
+                                                                            <tr>
+                                                                                <td><strong>4.</strong></td>
+                                                                                <td> TMA(s) of learners submitted till 31st May 2021 will only be accepted for assessment criteria
+and result computation of learners who have registered for June 2021 Public examinations at
+the Secondary level.</td>
+                                                                            </tr> 
                                                                         </tbody>
                                                                     </table>
                                                                 </div>

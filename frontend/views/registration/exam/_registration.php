@@ -220,11 +220,11 @@ TMA late fee which is to be paid online only through their dashboard on the Stud
 (<a href = 'https://sdmis.nios.ac.in'>https://sdmis.nios.ac.in</a>). </td>
                                                         </tr>  
                                                          <tr>
-                                                            <td><strong>1.</strong></td> 
+                                                            <td><strong>3.</strong></td> 
                                                             <td> The last date for submission of TMAs along with the TMA late fee is 31st May 2021. </td>  
                                                         </tr> 
                                                          <tr>
-                                                            <td><strong>1.</strong></td> 
+                                                            <td><strong>4.</strong></td> 
                                                             <td> TMA(s) of learners submitted till 31st May 2021 will only be accepted for assessment criteria
 and result computation of learners who have registered for June 2021 Public examinations at
 the Secondary level. 
