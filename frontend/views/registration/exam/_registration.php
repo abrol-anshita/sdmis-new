@@ -200,7 +200,7 @@ $form = ActiveForm::begin([
                                             <div class="page__head m-0 mb-4"> 
                                                 <div class="page__head-detail">
                                                     <span>
-                                                        <strong>As per the directions from Director SSS and Director Evaluation, this is to inform that: </strong>
+                                                        <strong>As per the notification no 31/2021 dated 26th May 2021: </strong>
                                                     </span> 
                                                 </div> 
                                             </div> 
