@@ -168,7 +168,7 @@ if ($type == Student::TMA_REGISRTATION) {
                                                     <?php if ($type == Student::TMA_REGISRTATION): ?>
                                                         <tr>
                                                             <td colspan="2">
-                                                                <strong>NOTE:</strong> Learner is suggested to submit the Tutor Marked Assignment (TMA) along with the printed Payment Receipt at the Regional Centre within 10 days from the date of TMA fee payment.
+                                                                <strong>NOTE:</strong> Learner is suggested to submit the Tutor Marked Assignment (TMA) along with the printed Payment Receipt at the Regional Centre.
                                                             </td>
                                                         </tr>
                                                     <?php endif; ?>

@@ -153,7 +153,7 @@ $title = '';
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td align="left" colspan="2" style="width:100%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;"><strong>NOTE:</strong> Learner is suggested to submit the Tutor Marked Assignment (TMA) along with the printed Payment Receipt at the Regional Centre within 10 days from the date of TMA fee payment.</td>
+                                                            <td align="left" colspan="2" style="width:100%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;"><strong>NOTE:</strong> Learner is suggested to submit the Tutor Marked Assignment (TMA) along with the printed Payment Receipt at the Regional Centre.</td>
                                                         </tr>
       
 
