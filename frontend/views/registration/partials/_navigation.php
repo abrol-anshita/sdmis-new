@@ -1,4 +1,5 @@
 <?php
+
 use yii\helpers\Url;
 use yii\helpers\Html;
 use common\models\Stream;
@@ -16,7 +17,7 @@ use common\models\Student;
                     <div class="navigation__wrapper-menu">
                         <div class="navigation__wrapper-menu-icon">Menu <i class="fa fa-bars"></i></div>
                         <ul class="menu-section">
-                            <?php if(Yii::$app->student->isGuest): ?>
+<?php if (Yii::$app->student->isGuest): ?>
                                 <li class="dropdown">
                                     <a href="javascript:;">Admission</a>
                                     <ul class="sub-menu"> 
@@ -25,30 +26,30 @@ use common\models\Student;
                                                 Academic
                                             </a>
                                             <ul class="sub-sub-menu">
-                                                <?php $blockCode = Block::getActiveBlock(Stream::STREAM_1CODE);?>
-                                                <?php $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);?>
-                                                <?php $blockName = !empty($blockCode) ? Block::getNameByCode($blockCode) : '';  ?>
+                                                <?php $blockCode = Block::getActiveBlock(Stream::STREAM_1CODE); ?>
+                                                <?php $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE); ?>
+    <?php $blockName = !empty($blockCode) ? Block::getNameByCode($blockCode) : ''; ?>
                                                 <li>
-                                                    <a href="<?= $blockCode == Block::BLOCK_1CODE ? Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode]) : 'javascript:;'?>"> 
-                                                        Stream 1 (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.'?> <?= $academicYearCode + 1; ?>)
+                                                    <a href="<?= $blockCode == Block::BLOCK_1CODE ? Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode]) : 'javascript:;' ?>"> 
+                                                        Stream 1 (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
                                                     </a>
                                                 </li>
-<!--                                                 <li>
-                                                    <a href="<?= $blockCode == Block::BLOCK_1CODE ? Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode]) : 'javascript:;'?>"> 
-                                                        Stream 1 ( Block 1 <?= $blockCode == Block::BLOCK_1CODE ? 'Open' : 'Closed' ;?> ) 
-                                                    </a>
-                                                </li>-->
-<!--                                                <li>
-                                                    <a href="<?= $blockCode == Block::BLOCK_2CODE ? Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode]) : 'javascript:;'?>"> 
-                                                        Stream 1 ( Block 2 <?= $blockCode == Block::BLOCK_2CODE ? 'Open' : 'Closed' ;?> ) 
-                                                    </a>
-                                                </li>-->
-                                                                                               
-                                                <?php $blockCode2 = Block::getActiveBlock(Stream::STREAM_2CODE);?>
-                                                <?php $blockName2 = !empty($blockCode) ? Block::getNameByCode($blockCode2) : '';  ?>
+                                                <!--                                                 <li>
+                                                                                                    <a href="<?= $blockCode == Block::BLOCK_1CODE ? Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode]) : 'javascript:;' ?>"> 
+                                                                                                        Stream 1 ( Block 1 <?= $blockCode == Block::BLOCK_1CODE ? 'Open' : 'Closed'; ?> ) 
+                                                                                                    </a>
+                                                                                                </li>-->
+                                                <!--                                                <li>
+                                                                                                    <a href="<?= $blockCode == Block::BLOCK_2CODE ? Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode]) : 'javascript:;' ?>"> 
+                                                                                                        Stream 1 ( Block 2 <?= $blockCode == Block::BLOCK_2CODE ? 'Open' : 'Closed'; ?> ) 
+                                                                                                    </a>
+                                                                                                </li>-->
+
+                                                <?php $blockCode2 = Block::getActiveBlock(Stream::STREAM_2CODE); ?>
+    <?php $blockName2 = !empty($blockCode) ? Block::getNameByCode($blockCode2) : ''; ?>
                                                 <li>
-                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_2CODE, 'block_code' => $blockCode2])?>"> 
-                                                        Stream 2 (<?= !empty($blockCode2) ? 'Open' : 'Closed'?>) 
+                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_2CODE, 'block_code' => $blockCode2]) ?>"> 
+                                                        Stream 2 (<?= !empty($blockCode2) ? 'Open' : 'Closed' ?>) 
                                                     </a>
                                                 </li> 
                                                 <li>
@@ -63,14 +64,14 @@ use common\models\Student;
                                                 On-Demand
                                             </a>
                                             <ul class="sub-sub-menu">
-                                                <?php $odeblockCode = Block::getActiveBlock(Stream::STREAM_3CODE);?>
+    <?php $odeblockCode = Block::getActiveBlock(Stream::STREAM_3CODE); ?>
                                                 <li>
-                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_3CODE, 'block_code' => $odeblockCode])?>"> 
+                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_3CODE, 'block_code' => $odeblockCode]) ?>"> 
                                                         March 2021 to May 2021
                                                     </a>
                                                 </li> 
                                                 <li>
-                                                    <a href="<?= Url::toRoute(['/registration/exam-center-seats'])?>"> 
+                                                    <a href="<?= Url::toRoute(['/registration/exam-center-seats']) ?>"> 
                                                         Seat Availability (On-demand)
                                                     </a>
                                                 </li>
@@ -87,8 +88,8 @@ use common\models\Student;
                                             </a>
                                             <ul class="sub-sub-menu">
                                                 <li>
-                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_NEPIA])?>"> 
-                                                        Army Personnel - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.'?> <?= $academicYearCode+1; ?>)
+                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_NEPIA]) ?>"> 
+                                                        Army Personnel - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
                                                     </a>
                                                 </li> 
                                             </ul>
@@ -98,19 +99,19 @@ use common\models\Student;
                                                 JAIL
                                             </a>
                                             <ul class="sub-sub-menu">
-<!--                                                <li>
-                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_JAIL])?>"> 
-                                                        Jail Inmates - (Apr. 2020)
-                                                    </a>
-                                                </li> -->
+                                                <!--                                                <li>
+                                                                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_JAIL]) ?>"> 
+                                                                                                        Jail Inmates - (Apr. 2020)
+                                                                                                    </a>
+                                                                                                </li> -->
                                                 <li>
                                                     <a href="#JailInmatesModal" data-toggle="modal"> 
-                                                        Jail Inmates - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.'?> <?= $academicYearCode+1; ?>)
+                                                        Jail Inmates - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
                                                     </a>
                                                 </li> 
                                                 <li>
-                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_JAIL])?>"> 
-                                                        Register Inmates (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.'?> <?= $academicYearCode +1; ?>)
+                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_JAIL]) ?>"> 
+                                                        Register Inmates (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
                                                     </a>
                                                 </li> 
                                             </ul>
@@ -121,8 +122,8 @@ use common\models\Student;
                                             </a>
                                             <ul class="sub-sub-menu">
                                                 <li>
-                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_ITI])?>"> 
-                                                        ITI - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.'?> <?= $academicYearCode + 1; ?>)
+                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_ITI]) ?>"> 
+                                                        ITI - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
                                                     </a>
                                                 </li> 
                                             </ul>
@@ -133,21 +134,21 @@ use common\models\Student;
                                             </a>
                                             <ul class="sub-sub-menu">
                                                 <li>
-                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_SPQEM])?>"> 
-                                                        SPQEM - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.'?> <?= $academicYearCode + 1; ?>)
+                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_SPQEM]) ?>"> 
+                                                        SPQEM - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
                                                     </a>
                                                 </li> 
                                             </ul>
                                         </li>
-                                        <?php $obeBlockCode = \common\models\Block::getActiveBlock(Stream::STREAM_5CODE);?>
+    <?php $obeBlockCode = \common\models\Block::getActiveBlock(Stream::STREAM_5CODE); ?>
                                         <li class="dropdown">
                                             <a href="javascript:;"> 
                                                 OBE Registrations
                                             </a>
                                             <ul class="sub-sub-menu">
                                                 <li>
-                                                    <a href="<?= Url::toRoute(['modules/obe-registration/index', 'stream_code' => Stream::STREAM_5CODE, 'block_code' => $obeBlockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_OBE])?>"> 
-                                                        Apply for OBE Registration <?= $academicYearCode ; ?> - <?= $academicYearCode + 1; ?>
+                                                    <a href="<?= Url::toRoute(['modules/obe-registration/index', 'stream_code' => Stream::STREAM_5CODE, 'block_code' => $obeBlockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_OBE]) ?>"> 
+                                                        Apply for OBE Registration <?= $academicYearCode; ?> - <?= $academicYearCode + 1; ?>
                                                     </a>
                                                 </li> 
                                             </ul>
@@ -158,15 +159,15 @@ use common\models\Student;
                                             </a>
                                             <ul class="sub-sub-menu">
                                                 <li>
-                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_ORMAS])?>"> 
-                                                        ORMAS - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.'?> <?= $academicYearCode + 1; ?>)
+                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_ORMAS]) ?>"> 
+                                                        ORMAS - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
                                                     </a>
                                                 </li> 
                                             </ul>
                                         </li>
                                     </ul>
                                 </li>
-                            <?php endif;?> 
+<?php endif; ?> 
                             <li class="dropdown">
                                 <a href="javascript:;">Exams &amp; Results</a>
                                 <ul class="sub-menu">  
@@ -180,14 +181,14 @@ use common\models\Student;
                                                     Date Sheet
                                                 </a> 
                                             </li> -->
-<!--                                            <li class="">
-                                                <a href="#feeDetailDateProcess" data-toggle="modal"> 
-                                                    Fee Details/Dates/Process
-                                                </a> 
-                                            </li> -->
-                                            <?php if (Yii::$app->student->isGuest): ?>
+                                            <!--                                            <li class="">
+                                                                                            <a href="#feeDetailDateProcess" data-toggle="modal"> 
+                                                                                                Fee Details/Dates/Process
+                                                                                            </a> 
+                                                                                        </li> -->
+<?php if (Yii::$app->student->isGuest): ?>
                                                 <li class="">
-                                                   <a href="<?= Url::toRoute(['/registration/exam']); ?>"> 
+                                                    <a href="<?= Url::toRoute(['/registration/exam']); ?>"> 
                                                         Pay Exam Fee <?= \Yii::$app->params['public.exam.label'] ?>
                                                     </a>
                                                 </li>
@@ -197,9 +198,9 @@ use common\models\Student;
                                                     </a> 
                                                 </li>
                                             <?php endif; ?>
-                                            <?php if (!Yii::$app->student->isGuest && StudentExamSubject::hasPaymentAccess(Yii::$app->student->identity->id)): ?>
+<?php if (!Yii::$app->student->isGuest && StudentExamSubject::hasPaymentAccess(Yii::$app->student->identity->id)): ?>
                                                 <li class="">
-<!--                                                    <a href="<?php echo Url::toRoute(['/home/pay-exam-fee', 'guid' => Yii::$app->student->identity->guid]) ?>"> 
+    <!--                                                    <a href="<?php echo Url::toRoute(['/home/pay-exam-fee', 'guid' => Yii::$app->student->identity->guid]) ?>"> 
                                                         Pay Exam Fee <?= \Yii::$app->params['public.exam.label'] ?> (closed)
                                                     </a> -->
                                                 </li>
@@ -208,7 +209,7 @@ use common\models\Student;
                                                         Download Receipt
                                                     </a> 
                                                 </li>
-                                            <?php endif; ?>
+<?php endif; ?>
                                         </ul>
                                     </li>
                                     <li class="dropdown">
@@ -226,35 +227,26 @@ use common\models\Student;
                                                     Previous Result
                                                 </a> 
                                             </li>
-                                            <?php if (Yii::$app->student->isGuest): ?>
+<?php if (Yii::$app->student->isGuest): ?>
                                                 <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/recheck-reval']); ?>"> 
                                                         Recheck/Re-evaluation (On Demand Only)
                                                     </a> 
                                                 </li>
-<!--                                                <li class="">
-                                                    <a href="<?= Url::toRoute(['/registration/public-exam-recheck-reval']); ?>"> 
-                                                        Recheck/Re-evaluation (Public Exam Oct-Nov 2019)
-                                                    </a> 
-                                                </li>-->
-                                                <li class="">
-                                                    <a href="<?= Url::toRoute(['/registration/tma']); ?>"> 
-                                                        TMA Late Fee Submission
-                                                    </a> 
-                                                </li>
-                                                <li class="">
-                                                    <a href="<?= Url::toRoute(['/registration/tma-receipt']); ?>"> 
-                                                        TMA Fee Recipt
-                                                    </a> 
-                                                </li>
-                                            <?php endif; ?>
+                                                <!--                                                <li class="">
+                                                                                                    <a href="<?= Url::toRoute(['/registration/public-exam-recheck-reval']); ?>"> 
+                                                                                                        Recheck/Re-evaluation (Public Exam Oct-Nov 2019)
+                                                                                                    </a> 
+                                                                                                </li>-->
+
+<?php endif; ?>
                                         </ul>
                                     </li>
                                 </ul>
                             </li>  
                             <li class="dropdown">
                                 <a href="javascript:;"> E-Services</a>
-                                 <ul class="sub-menu"> 
+                                <ul class="sub-menu"> 
                                     <li class="">
                                         <a href="<?= Url::toRoute(['/registration/existing-eservice-registration']); ?>" target="_blank"> 
                                             Apply for E-Services
@@ -263,7 +255,17 @@ use common\models\Student;
                                     <li class="">
                                         <a href="<?= Url::toRoute(['/home/check-eservice-status']); ?>">Check E-Service Status</a> 
                                     </li> 
-                                 </ul>
+                                    <li class="">
+                                        <a href="<?= Url::toRoute(['/registration/tma']); ?>"> 
+                                            TMA Late Fee Submission
+                                        </a> 
+                                    </li>
+                                    <li class="">
+                                        <a href="<?= Url::toRoute(['/registration/tma-receipt']); ?>"> 
+                                            TMA Fee Recipt
+                                        </a> 
+                                    </li>
+                                </ul>
                             </li>
                             <li>
                                 <a href="<?= Url::toRoute(['/registration/locate-study-center']); ?>" target="_blank">
@@ -311,37 +313,37 @@ use common\models\Student;
                                         <ul class="sub-sub-menu"> 
                                             <li class="">
                                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/Academic_Prospectus_2021_22.pdf" target="_blank"> 
-                                                   2021-22
+                                                    2021-22
                                                 </a> 
                                             </li>
                                             <li class="">
                                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/Academic_Prospectus_2020_21.pdf" target="_blank"> 
-                                                   2020-21
+                                                    2020-21
                                                 </a> 
                                             </li>
                                             <li class="">
                                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/AcademicProspectus-2019_2020.pdf" target="_blank"> 
-                                                   2019-20
+                                                    2019-20
                                                 </a> 
                                             </li>
                                             <li class="">
                                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/AcademicProspectus-2018_2019.pdf" target="_blank"> 
-                                                   2018-19
+                                                    2018-19
                                                 </a> 
                                             </li>
                                             <li class="">
                                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/AcademicProspectus-2017_2018.pdf" target="_blank"> 
-                                                   2017-18
+                                                    2017-18
                                                 </a> 
                                             </li>
                                             <li class="">
                                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/AcademicProspectus-2016_2017.pdf" target="_blank"> 
-                                                   2016-17
+                                                    2016-17
                                                 </a> 
                                             </li>
                                             <li class="">
                                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/AcademicProspectus-2015_2016.pdf" target="_blank"> 
-                                                   2015-16
+                                                    2015-16
                                                 </a> 
                                             </li>
                                         </ul>
@@ -381,17 +383,17 @@ use common\models\Student;
                                             Admission Status
                                         </a> 
                                     </li>
-									<li class="">
+                                    <li class="">
                                         <a href="https://sdmisadmin.nios.ac.in/auth/pcp-batch" target="_blank"> 
                                             PCP Schedule
                                         </a> 
                                     </li>
-                                     <li class="">
+                                    <li class="">
                                         <a href="https://sdmisadmin.nios.ac.in/auth/rc-wise-examination-report" target="_blank"> 
                                             Examination Status
                                         </a> 
                                     </li>
-                                     <li class="">
+                                    <li class="">
                                         <a href="https://sdmisadmin.nios.ac.in/auth/eservice-report" target="_blank" > 
                                             E-Services Status
                                         </a> 
@@ -427,10 +429,10 @@ use common\models\Student;
             <div class="modal-body">
                 <p>No Barriers in Education of Jail Inmates</p>
                 <p>Apart from affiliated schools, NIOS is presently having Study Centres (AAs, AIs, & AVIs ) in Jails of India also. It was observed that more number of jail inmates wanted to join NIOS courses but because of their poor financial
-condition, they were unable to do so. Accordingly, it was felt that if NIOS could offer the courses to jail inmates free of cost, it would enable them join NIOS courses for getting themselves educated. Also, if they are provided quality
-education during their stay  in jails, it would certainly help them in earning their livelihood and bringing them into the mainstream of society after they are released from jails.</p>
+                    condition, they were unable to do so. Accordingly, it was felt that if NIOS could offer the courses to jail inmates free of cost, it would enable them join NIOS courses for getting themselves educated. Also, if they are provided quality
+                    education during their stay  in jails, it would certainly help them in earning their livelihood and bringing them into the mainstream of society after they are released from jails.</p>
             </div>  
-             
+
 
         </div>
     </div>
