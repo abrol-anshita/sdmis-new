@@ -48,22 +48,10 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                     <?php if (Yii::$app->student->isGuest) : ?>
                         <div class="quick__links">
                             <div class="quick__links-items item--caption"> 
-                                <span>Admissions open for</span>
+                                <span>Notifications</span>
                             </div>
-                            <div class="quick__links-items item--main">
-                                <?php $blockCode = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE); ?>
-                                <?php $blockName = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode) : '';  ?>
-                                <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode]) ?>">Stream 1 - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.'?> <?= $academicYearCode + 1; ?>)</a>
-                            </div>
-<!--                            <div class="quick__links-items item--main">
-                                <?php $blockCode2 = \common\models\Block::getActiveBlock(Stream::STREAM_2CODE); ?>
-                                <?php $blockName2 = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode) : '';  ?>
-                                <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_2CODE, 'block_code' => $blockCode2]) ?>">Stream 2 (Oct. 2020)</a>
-                            </div>-->
-<!--                            <div class="quick__links-items item--main">
-                                <?php $odeblockCode = \common\models\Block::getActiveBlock(Stream::STREAM_3CODE);?>
-                                <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_3CODE, 'block_code' => $odeblockCode]) ?>">On-Demand ( Dec 2019 to March 2020)</a>
-                            </div>-->
+                            
+<!--                       
                             <div class="quick__links-items item--main">
                                 <a href="<?= Url::toRoute(['/registration/tma']); ?>" target="_blank">TMA Late Fee Submission</a>
                             </div>
@@ -93,10 +81,22 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/feeoct2020.pdf" target="_blank">Exam Fee Notice</a>
                             </div>-->
                             <div class="quick__links-items item--main">
-                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Exams Notification-19-5-21.pdf" target="_blank">June 2021 Public Exam Notification</a>
+                                <a href="#">June 2021 Public Exam Notification</a>
                             </div>
                             <div class="quick__links-items item--main">
-                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/tma_2605.pdf" target="_blank">TMA Late Fee Notification</a>
+                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Exams Notification-19-5-21.pdf" target="_blank">Secondary</a>
+                            </div>
+                            <div class="quick__links-items item--main">
+                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Notification_Class12_04Jun2021.pdf" target="_blank">Sr. Secondary</a>
+                            </div>
+                            <div class="quick__links-items item--main">
+                                <a href="#">TMA Late Fee Notification</a>
+                            </div>
+                            <div class="quick__links-items item--main">
+                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/tma_2605.pdf" target="_blank">Secondary</a>
+                            </div>
+                            <div class="quick__links-items item--main">
+                                <a href="#">Sr. Secondary</a>
                             </div>
 <!--                           <div class="quick__links-items item--main">
                                 <a href="<?= Url::toRoute(['/registration/exam']); ?>" target="_blank">Pay Exam Fee June 2021</a>
