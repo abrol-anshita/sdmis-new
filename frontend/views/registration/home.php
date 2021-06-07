@@ -93,10 +93,10 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                 <a href="#">TMA Late Fee Notification</a>
                             </div>
                             <div class="quick__links-items item--main">
-                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/tma_2605.pdf" target="_blank">Secondary</a>
+                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/tma_sec.pdf" target="_blank">Secondary</a>
                             </div>
                             <div class="quick__links-items item--main">
-                                <a href="#">Sr. Secondary</a>
+                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/tma_sr_sec.pdf">Sr. Secondary</a>
                             </div>
 <!--                           <div class="quick__links-items item--main">
                                 <a href="<?= Url::toRoute(['/registration/exam']); ?>" target="_blank">Pay Exam Fee June 2021</a>
