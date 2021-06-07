@@ -200,7 +200,7 @@ $form = ActiveForm::begin([
                                             <div class="page__head m-0 mb-4"> 
                                                 <div class="page__head-detail">
                                                     <span>
-                                                        <strong>As per the notification no 31/2021 dated 26th May 2021: </strong>
+                                                        <strong>As per the notification no 50/2021 and 52/2021 dated 07th June 2021:  </strong>
                                                     </span> 
                                                 </div> 
                                             </div> 
