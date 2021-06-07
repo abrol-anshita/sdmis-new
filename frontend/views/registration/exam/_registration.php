@@ -209,27 +209,17 @@ $form = ActiveForm::begin([
                                                     <tbody>
                                                         <tr>
                                                             <td><strong>1.</strong></td> 
-                                                            <td> The result of Secondary Examination June 2021 shall be compiled and declared soon on the
-basis of assessment criteria to enable learners for vertical mobility. </td>  
+                                                            <td> The Senior Secondary and Secondary learners who have not submitted the TMA for 
+any reason but they have already submitted the examination fee for June 2021 public Examination are only being allowed to submit their Original TMAs at their respective   Regional Centre along with the payment receipt of TMA late fee which is to be paid online only through their	dashboard on the student portal
+(<a href = 'https://sdmis.nios.ac.in'>https://sdmis.nios.ac.in</a>) </td>  
                                                         </tr> 
                                                         <tr>
                                                             <td><strong>2.</strong></td>
-                                                            <td>The learners who have not yet submitted their Tutor Marked Assignment (TMAs) may submit
-their original TMAs at their respective Regional Centre only along with the payment receipt of
-TMA late fee which is to be paid online only through their dashboard on the Student Portal
-(<a href = 'https://sdmis.nios.ac.in'>https://sdmis.nios.ac.in</a>). </td>
+                                                            <td>The last date for submission of TMAs along with the TMA late fee at 
+respective Regional Centre is 15th June, 2021 </td>
                                                         </tr>  
-                                                         <tr>
-                                                            <td><strong>3.</strong></td> 
-                                                            <td> The last date for submission of TMAs along with the TMA late fee is 31st May 2021. </td>  
-                                                        </tr> 
-                                                         <tr>
-                                                            <td><strong>4.</strong></td> 
-                                                            <td> TMA(s) of learners submitted till 31st May 2021 will only be accepted for assessment criteria
-and result computation of learners who have registered for June 2021 Public examinations at
-the Secondary level. 
- </td>  
-                                                        </tr> 
+                                                         
+
                                                     </tbody>
                                                 </table>
                                             </div>
