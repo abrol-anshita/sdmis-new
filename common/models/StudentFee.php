@@ -102,6 +102,18 @@ class StudentFee extends BaseStudentFee
             $modelAQ->andWhere(['IN', $tableName . '.module', $params['inModule']]);
         }
 
+        if(isset($params['joinTransactionTable'])){
+            $modelAQ->innerJoin('transaction', 'transaction.student_fees_id = ' . $tableName. '.id');
+        }
+        
+        if(isset($params['transactionStatus'])){
+            $modelAQ->andWhere('transaction.status = :transactionStatus', [':transactionStatus' => $params['transactionStatus']]);
+        }
+
+        if(isset($params['transactionIsConsumend'])){
+            $modelAQ->andWhere('transaction.is_consumed = :transactionIsConsumend', [':transactionIsConsumend' => $params['transactionIsConsumend']]);
+        } 
+        
         if (isset($params['payStatus'])) {
             $modelAQ->andWhere($tableName . '.status =:payStatus', [':payStatus' => $params['payStatus']]);
         }
@@ -143,7 +155,10 @@ class StudentFee extends BaseStudentFee
     {
         $studentFeeModel = self::findByStudentId($params['studentId'], [
                     'module' => $params['module'],
-                    'payStatus' => self::STATUS_PAID
+                    'payStatus' => self::STATUS_PAID,
+                    'joinTransactionTable' => true,
+                    'transactionStatus' => Transaction::TYPE_STATUS_PAID,
+                    'transactionIsConsumend' => Transaction::IS_CONSUMED_YES
         ]);
 
         if (empty($studentFeeModel)) {
