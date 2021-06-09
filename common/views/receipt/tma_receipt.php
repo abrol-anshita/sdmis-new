@@ -106,13 +106,13 @@ $title = '';
                                                         </tr>
                                                           <?php if (!empty($studentFee)): ?>
                                                         <tr>
-                                                            <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Exam Fee Details</strong></td>
+                                                            <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">TMA Fee Details</strong></td>
                                                             <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;">
                                                                 <table width="100%" cellspacing="0" cellpadding="0" style="width:100%">
                                                                     <tbody>
                                                                         <tr>
                                                                             <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">
-                                                                                Total Exam Fee
+                                                                                Total TMA Fee
                                                                             </td>
                                                                             <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;">
                                                                                 <?= !empty($studentFee['fees']) ? Student::currencySign($studentModel['admission_type']) . $studentFee['fees'] : ''; ?>

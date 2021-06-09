@@ -81,7 +81,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/feeoct2020.pdf" target="_blank">Exam Fee Notice</a>
                             </div>-->
                             <div class="quick__links-items item--main">
-                                <a href="#">June 2021 Public Exam Notification</a>
+                                <a href="#">June 2021 Exam Notification</a>
                             </div>
                             <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Exams Notification-19-5-21.pdf" target="_blank">Secondary</a>
@@ -98,6 +98,9 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                             <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/tma_sr_sec.pdf">Sr. Secondary</a>
                             </div>
+                            <!-- <div class="quick__links-items item--main">
+                                <a href="<?= Url::toRoute(['/registration/tma']); ?>">Pay TMA Late Fee</a>
+                            </div> -->
 <!--                           <div class="quick__links-items item--main">
                                 <a href="<?= Url::toRoute(['/registration/exam']); ?>" target="_blank">Pay Exam Fee June 2021</a>
                             </div>-->

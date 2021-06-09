@@ -157,6 +157,10 @@ any reason but they have already submitted the examination fee for June 2021 pub
                                                                                 <td>The last date for submission of TMAs along with the TMA late fee at 
 respective Regional Centre is 15th June, 2021 </td>
                                                                             </tr> 
+                                                                            <tr>
+                                                                                <td><strong>3.</strong></td>
+                                                                                <td>TMA late fee is Rs 1500/- per subject. Rs. 50/- will be charged for each transaction </td>
+                                                                            </tr>
                                                                                                                                                         
                                                                            
                                                                         </tbody>
