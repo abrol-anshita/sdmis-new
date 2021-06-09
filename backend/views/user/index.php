@@ -65,6 +65,17 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 }
                                             ],
                                             [
+                                                'attribute' => 'mobile',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    if(empty($model->mobile)){
+                                                        return '-';
+                                                    }
+                                                    return $model->mobile;
+                                                }
+                                            ],
+                                            [
                                                 'attribute' => 'role_id',
                                                 'label' => 'Role',
                                                 'filter' => false,
