@@ -2,6 +2,7 @@
 
 namespace backend\controllers\traits;
 
+use common\models\MessageTemplate;
 use Yii;
 
 /**
@@ -41,8 +42,20 @@ trait StudentMessageTrait
             ]);
         }
 
+        $messageTemplate = MessageTemplate::findByType(MessageTemplate::TEMPLATE_SMS, ['service' => MessageTemplate::STUDENT_SUMMARY_BULK]);
+        if($messageTemplate == NULL) {
+            throw new \components\exceptions\AppException("Sorry Message template not found.");
+        }
+
+        $template = $messageTemplate['template'];
+        $templateId = $messageTemplate['template_id'];
+
+        $message = str_replace('{{var}}', $postParams['message'], $template);
+
+        // echo $message; die; 
+
         try {
-            \Yii::$app->sms->send($mobiles, ['message' => $postParams['message']]);
+            \Yii::$app->sms->sendMessage($mobiles, $templateId ,['message' => $message]);
         }
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException("Server Raise Error:" . $ex->getMessage());

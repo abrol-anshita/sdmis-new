@@ -49,6 +49,36 @@ class Sms extends \yii\base\Component
         return false;
     }
 
+    public function sendMessage($mobile, $templateId, $params = [])
+    {
+        $message = isset($params['message']) ? $params['message'] : null;
+        if ($message == null && isset($params['otp'])) {
+            $message = $this->__otpTemplate($params['otp']);
+        }
+        $message = str_replace(' ', '%20', trim($message));
+        $mobiles = is_array($mobile) ? implode(',', $mobile) : $mobile;
+        if ($this->type == self::API_SMSBUSINESS) {
+            $this->loadConfig = [
+                'userId' => '922450',
+                'apiKey' => '010Ev2vg0OprA9lLY63canOT3eYvw',
+                'senderId' => 'NIOSHQ'
+            ];
+            return $this->smsBusiness($mobiles, $message);
+        }
+
+        if ($this->type == self::API_EZYSMS) {
+            $this->loadConfig = [
+                'username' => 'Niosotp',
+                'password' => '808675',
+                'senderId' => 'HQNIOS',
+                'PEID' => '1001444940000021775',
+                'templateid' => $templateId
+            ];
+            return $this->_sendEzysms($mobiles, $message);
+        }
+        return false;
+    }
+
     public function smsBusiness($mobiles, $message)
     {
         $url = 'http://smsbusiness.in/api/pushsms.php?usr=' . $this->loadConfig['userId'] . '&key=' . $this->loadConfig['apiKey'] . '&sndr=' . $this->loadConfig['senderId'] . '&ph=' . $mobiles . '&text=' . $message . '&rpt=1';
