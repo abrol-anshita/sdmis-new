@@ -5,6 +5,7 @@ namespace backend\controllers;
 use Yii;
 use common\models\StudentEservice;
 use common\models\caching\ModelCache;
+use common\models\MessageTemplate;
 use common\models\Permission;
 use common\models\StudentActivity;
 
@@ -1498,8 +1499,18 @@ class StudentEserviceController extends AdminController
             ]);
         }
 
+        $messageTemplate = MessageTemplate::findByType(MessageTemplate::TEMPLATE_SMS, ['service' => MessageTemplate::STUDENT_SUMMARY_BULK]);
+        if($messageTemplate == NULL) {
+            throw new \components\exceptions\AppException("Sorry Message template not found.");
+        }
+
+        $template = $messageTemplate['template'];
+        $templateId = $messageTemplate['template_id'];
+
+        $message = str_replace('{{var}}', $postParams['message'], $template);
+
         try {
-            \Yii::$app->sms->send($mobiles, ['message' => $postParams['message']]);
+            \Yii::$app->sms->sendMessage($mobiles, $templateId ,['message' => $message]);
         }
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException("Server Raise Error:" . $ex->getMessage());

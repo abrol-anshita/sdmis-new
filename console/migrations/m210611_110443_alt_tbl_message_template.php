@@ -12,8 +12,8 @@ class m210611_110443_alt_tbl_message_template extends Migration
      */
     public function safeUp()
     {
-        $this->db->createCommand("ALTER TABLE `message_template`   
-        ADD COLUMN `template_id` BIGINT(25) NULL AFTER `service`;
+        $this->db->createCommand("ALTER TABLE `nios_v5_local`.`message_template`   
+        ADD COLUMN `template_id` VARCHAR(25) NULL AFTER `service`;
       ")->execute();
     }
 

@@ -782,6 +782,11 @@ var StudentEserviceController = (function($) {
                             $().General_ShowErrorMessage({message: "Sorry, Message cannot be empty."});
                             return;
                         }
+                        messageLenght = $('.message').val().length;
+                        if(messageLenght > 90) {
+                            $().General_ShowErrorMessage({message: "Sorry, Message cannot be more then 90 characters."}); 
+                            return;
+                        }
 
                         $.ajax({
                             type: 'POST',
