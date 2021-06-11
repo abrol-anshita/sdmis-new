@@ -52,8 +52,6 @@ trait StudentMessageTrait
 
         $message = str_replace('{{var}}', $postParams['message'], $template);
 
-        // echo $message; die; 
-
         try {
             \Yii::$app->sms->sendMessage($mobiles, $templateId ,['message' => $message]);
         }
