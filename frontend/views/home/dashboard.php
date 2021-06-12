@@ -309,6 +309,18 @@ $this->title = 'Dashboard';
                                         </div>
                                     </div>
                                     <?php endif; ?>
+                                     <div class="counters__wrapper__main--tile clr11">  
+                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-edit"></span></div>
+                                        <div class="counters__wrapper__main--tile--title">
+                                            Grievances
+                                        </div>
+                                        <div class="counters__wrapper__main--tile__action">
+                                            <ul>
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="http://nios-grievance.demodevelopment.com/">Submit <span class="new--highlighterV2">New</span></a></li> 
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="http://nios-grievance.demodevelopment.com/">My Grievances <span class="new--highlighterV2">New</span></a></li> 
+                                            </ul> 
+                                        </div>
+                                    </div>
                                     <?php if($studentModel->regional_code == common\models\Regional::REGION_CODE_107 
                                             && $studentModel->stream_code == common\models\Stream::STREAM_1CODE
                                             && $studentModel->pay_status == common\models\Student::PAY_STATUS_PAID): ?>
