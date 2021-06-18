@@ -1286,6 +1286,7 @@ class RegistrationForm extends \yii\base\Model
             self::AddExamSubject($student->enrollment_no);
             self::AddTocSubject($student->enrollment_no);
             self::AddAddress($student->enrollment_no);
+            self::AddTmaSubject($student->enrollment_no);
             Yii::$app->email->sendRegistrationSuccessEmail($student->id, $password);
             return Yii::$app->student->login($student, 3600 * 60 * 60);
         }
@@ -1399,8 +1400,8 @@ class RegistrationForm extends \yii\base\Model
                     $studentSubjectModel->course_group_id = \common\models\CourseGroupSubject::getCode($subjectCode);
                     $studentSubjectModel->created_on = time();
                     $studentSubjectModel->modified_on = time();
-                    $studentSubjectModel->created_by = $studentModel->id;
-                    $studentSubjectModel->modified_by = $studentModel->id;
+                    $studentSubjectModel->created_by = $studentModel['id'];
+                    $studentSubjectModel->modified_by = $studentModel['id'];
                     $studentSubjectModel->is_transfer_of_credit = \common\models\StudentPreviousSubject::IS_TOC_YES;
                     $studentSubjectModel->transfer_of_credit_theory_mark = $subject['Theory'];
                     $studentSubjectModel->transfer_of_credit_practical_mark = $subject['Practical'];
