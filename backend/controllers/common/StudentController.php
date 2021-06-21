@@ -1533,6 +1533,12 @@ class StudentController extends \backend\controllers\AdminController
                 && !\Yii::$app->user->hasMakerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
+        if (Yii::$app->user->hasAdminRole()){
+            $this->renderAjax('partials/_crop-image-modal.php');
+        }
+        else{
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
+        }
 
         $studentModel = $this->findByModel($guid);
         if(empty($studentModel)){

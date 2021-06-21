@@ -9,7 +9,7 @@ use common\models\Transaction;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
-$this->registerJs('CropController.crop();');
+//$this->registerJs('CropController.crop();');
 $studentModel = Yii::$app->student->identity;
 $isExistingLearner = !Yii::$app->student->isGuest && $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES ? true : false;
 $action = $studentModel->admission_type == Student::ADMISSION_TYPE_DOMESTIC ? ['/payment/icici/registration'] : '/payment/payu/registration';
@@ -439,9 +439,9 @@ $form = ActiveForm::begin([
                                         <a href="javascript:;">
                                             <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($value['cdn_path']) ?>">
                                                 <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($value['cdn_path']) ?>" alt="image" />
-                                                <?php if($studentModel->application_status == Student::APPLICATION_STATUS_PENDING): ?>
-                                                    <span class="croppingImages" data-id="<?= $value['mediaId'] ?>" data-studentguid="<?= $studentModel->guid ?>" title="Resize or Crop Media" data-path="<?= Yii::$app->amazons3->getPrivateMediaUrl($value['cdn_path']) ?>" style="height: 25px; width: 25px;background-color: #e73c51;border-radius: 50%;display: inline-block;cursor: pointer;position: absolute; right: 10px; top: 5px;"><i class="fa fa-crop" style="color: #fff;left: 5px;top: 3px;position: relative;"></i></span>
-                                                <?php endif;?>
+                                                <!-- <//?php if($studentModel->application_status == Student::APPLICATION_STATUS_PENDING): ?>
+                                                    <span class="croppingImages" data-id="<//?= $value['mediaId'] ?>" data-studentguid="<//?= $studentModel->guid ?>" title="Resize or Crop Media" data-path="<//?= Yii::$app->amazons3->getPrivateMediaUrl($value['cdn_path']) ?>" style="height: 25px; width: 25px;background-color: #e73c51;border-radius: 50%;display: inline-block;cursor: pointer;position: absolute; right: 10px; top: 5px;"><i class="fa fa-crop" style="color: #fff;left: 5px;top: 3px;position: relative;"></i></span>
+                                                <//?php endif;?> -->
                                                 <figcaption>
                                                     <?= \common\models\StudentDocument::getTypeName($value['type']); ?>
                                                     <br>
