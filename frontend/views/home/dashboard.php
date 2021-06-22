@@ -316,8 +316,8 @@ $this->title = 'Dashboard';
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-                                                <li><a class="counters__wrapper__main--tile__action--item" target='_blank' href="http://nios-grievance.demodevelopment.com/">Submit <span class="new--highlighterV2">New</span></a></li> 
-                                                <li><a class="counters__wrapper__main--tile__action--item" target='_blank' href="http://nios-grievance.demodevelopment.com/">My Grievances <span class="new--highlighterV2">New</span></a></li> 
+                                                <li><a class="counters__wrapper__main--tile__action--item" target='_blank' href="http://grs.nios.ac.in">Submit <span class="new--highlighterV2">New</span></a></li> 
+                                                <li><a class="counters__wrapper__main--tile__action--item" target='_blank' href="http://grs.nios.ac.in">My Grievances <span class="new--highlighterV2">New</span></a></li> 
                                             </ul> 
                                         </div>
                                     </div>
