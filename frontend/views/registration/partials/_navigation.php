@@ -165,6 +165,18 @@ use common\models\Student;
                                                 </li> 
                                             </ul>
                                         </li>
+                                        <li class="dropdown">
+                                            <a href="javascript:;"> 
+                                                SSSLSG Project (Sri Sathya Sai Loka Seva Gurukulam)
+                                            </a>
+                                            <ul class="sub-sub-menu">
+                                                <li>
+                                                    <a href="<?= Url::toRoute(['registration/verify-password','block_code' => $blockCode]) ?>"> 
+                                                        SSSLSG  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                    </a>
+                                                </li> 
+                                            </ul>
+                                        </li>
                                     </ul>
                                 </li>
 <?php endif; ?> 

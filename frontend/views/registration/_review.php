@@ -575,7 +575,14 @@ $form = ActiveForm::begin([
                             </ul>
                             <p class="info-csc-wallet hide">NOTE: Rs. 55 would be paid by citizen as facilitation charge to VLE.</p>
                             <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow']) ?>
-
+                            <?php if(empty($studentModel->reference_no) 
+                            && $studentModel->pay_status == Student::PAY_STATUS_UNPAID 
+                            && $studentModel->form_step != Student::FORM_STEP_FINAL_SUBMITTED 
+                            && $studentModel->is_special_category == Student::SPECIAL_CATEGORY_SSSLSG
+                            ):?>
+                            <span></span>
+                            <?= Html::a('Final Submit', ['/home/final-submit'], ['class' => 'button button--right-res-full button--small button--radius blue']) ?>
+                        <?php endif;?>
                         </div>
                     <?php endif; ?>
                     <?php }else{ ?>
@@ -629,6 +636,7 @@ $form = ActiveForm::begin([
                             <?= Html::a('Final Submit', ['/home/generate-referenc-no'], ['class' => 'button button--right-res-full button--small button--radius blue pull-right']) ?>
                         <?php endif;?>
                     </div>
+                    <br/>
                 </div>
             </div>
         </div>

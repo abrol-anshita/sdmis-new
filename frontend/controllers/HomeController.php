@@ -181,6 +181,19 @@ class HomeController extends AppController
         return $this->redirect(['dashboard']);
     }
 
+     public function actionFinalSubmit()
+    {
+        $studentModel = Student::findById($this->studentId, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        $studentModel->form_step = Student::FORM_STEP_FINAL_SUBMITTED;
+        $studentModel->save(true, ['form_step']);
+        
+        $this->setSuccessMessage('Form has been has been submitted successfully.');
+        return $this->redirect(['dashboard']);
+    }
+    
     public function actionFirst()
     {
         return $this->render('first');

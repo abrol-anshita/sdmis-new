@@ -189,6 +189,7 @@ class RegistrationForm extends \yii\base\Model
     public $form_step;
     public $trade_id;
     public $parent_child_id;
+    public $project_password;
 
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
@@ -201,7 +202,10 @@ class RegistrationForm extends \yii\base\Model
     const SCENARIO_EXAM_REGISTRATION = 'examRegistration';
     const SCENARIO_OBE_REGISTRATION = 'obeRegistration';
     const SCENARIO_OBE_SUBJECT = 'obeSubjact';
+    const SCENARIO_PASSWORD_VERIFICATION = 'passwordVerification';
 
+    const PROJECT_PASSWORD = 'Project@123';
+    
     public function rules()
     {
         return [
@@ -481,6 +485,7 @@ class RegistrationForm extends \yii\base\Model
             [['study_center_country', 'study_center_state', 'study_center_district'], 'integer'],
             [['study_center_country', 'study_center_state', 'study_center_district'], 'required', 'on' => self::SCENARIO_SIXTH_STEP],
             [['enrolment_no'], 'required', 'on' => self::SCENARIO_EXAM_REGISTRATION],
+            [['project_password'], 'required', 'on' => self::SCENARIO_PASSWORD_VERIFICATION],
             [['enrolment_no'], 'string', 'max' => 12, 'on' => self::SCENARIO_EXAM_REGISTRATION],
         ];
     }
@@ -543,6 +548,8 @@ class RegistrationForm extends \yii\base\Model
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'previous_qualification', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
             'guardian_name', 'is_self_certificate', 'declaration', 'form_step', 'enrolment_no', 'study_medium', 'disability'];
+        
+        $scenarios[self::SCENARIO_PASSWORD_VERIFICATION] = ['project_password'];
         
         return $scenarios;
     }
@@ -703,7 +710,8 @@ class RegistrationForm extends \yii\base\Model
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('Invalid guid');
         }
-        $this->state_code = $studentModel['state_code'];
+       
+        $this->state_code = isset($studentModel['state_code']) && !empty($studentModel['state_code'])? $studentModel['state_code']: '';
         $this->stream_code = $studentModel['stream_code'];
         $this->block_code = $studentModel['block_code'];
         $this->course_code = $studentModel['course_code'];

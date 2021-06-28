@@ -18,6 +18,7 @@ use common\models\StudentSubject;
 use common\models\StudentAddress;
 use common\models\Course;
 use common\models\location\State;
+use yii\helpers\Url;
 
 /**
  * Description of RegistrationController
@@ -2127,6 +2128,28 @@ class RegistrationController extends AppController
 
         return false;
     }
+    
+    public function actionVerifyPassword($block_code)
+    {
+        if (empty($block_code)) {
+            throw new \components\exceptions\AppException("Invalid argument passed.", 403);
+        }
+        $model = new \frontend\models\RegistrationForm;
+        $model->scenario = RegistrationForm::SCENARIO_PASSWORD_VERIFICATION;
+        if (Yii::$app->request->isPost) {
+            $model->load(Yii::$app->request->post());
+            if($model->project_password == RegistrationForm::PROJECT_PASSWORD){
+                return $this->redirect(Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $block_code, 'is_special_category' => Student::SPECIAL_CATEGORY_SSSLSG]) );
+            }
+            
+            $this->setErrorMessage('Your Password does not match with Project Registration Password. Please contact the Project Administrator for any queries.');
+        }
+        
+        return $this->render('partials/_verify-password', [
+                    'model' => $model
+        ]);
+    }
+    
     
     public function actionVerifyApplication()
     {

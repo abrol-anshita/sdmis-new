@@ -1181,6 +1181,7 @@ RegistrationController.CreateUpdate = (function ($) {
             var mobile = $('#registrationform-mobile_no').val();
             var existStudentEmail;
             var mobileCount;
+            var specialCategory = $('#registrationform-is_special_category').val();
             
             if (!name.trim() || $('#registrationform-name').closest('div.form-group').hasClass('has-error')) {
                 alert('Enter a valid Name');
@@ -1254,7 +1255,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 $('#registrationform-email').val('');
                 return false;
             }
-            if(mobileCount >= 3){
+            if(mobileCount >= 3 && specialCategory != 10){
                 alert('You can register only 3 time with a single mobile No.');
                 $('#registrationform-mobile_no ').val('');
                 return false;

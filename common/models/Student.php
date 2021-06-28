@@ -72,6 +72,7 @@ class Student extends BaseStudent implements IdentityInterface
     const SPECIAL_CATEGORY_ORMAS = 6;
     const SPECIAL_CATEGORY_UN_WOMEN = 7;
     const SPECIAL_CATEGORY_DELHI_GOVT = 8;
+    const SPECIAL_CATEGORY_SSSLSG = 10;
     const IS_TOC_YES = 1;
     const IS_TOC_NO = 0;
     const PREVIOS_QUAL_STATUS_PASS = 1;
@@ -104,6 +105,8 @@ class Student extends BaseStudent implements IdentityInterface
     const EXAM_FEE_ELIGIBLE = 0;
     const EXAM_FEE_WO_LATE = 2;
     const EXAM_FEE_BLOCKED = 1;
+    
+    const FORM_STEP_FINAL_SUBMITTED = 7;
     
     public $jobError;
     public $data = '';

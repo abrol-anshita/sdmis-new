@@ -18,6 +18,7 @@ class Course extends BaseCourse
     const OBE_LEVEL_A = 11;
     const OBE_LEVEL_B = 21;
     const OBE_LEVEL_C = 31;
+    const CATEGORY_ACADEMIC = 0;
 
     /**
      * @inheritdoc
@@ -81,6 +82,10 @@ class Course extends BaseCourse
             $modelAQ->andWhere($tableName.'.category =:category', [':category' => $params['category']]);
         }
 
+        if (isset($params['inCategory'])) {
+            $modelAQ->andWhere(['IN', 'category', $params['inCategory']]);
+        }
+        
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -131,6 +136,22 @@ class Course extends BaseCourse
     {
         $courses = self::findByParams([
             'category' => self::CATEGORY_OBE,
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'forceCache' => true
+        ]);
+        
+        $course = [];
+        foreach($courses as $list) {
+            $course[$list['code']] = $list['name'];
+        }
+        
+        return $course;
+    }
+    
+    public static function getProjectCourseDropdown($params = [])
+    {
+        $courses = self::findByParams([
+            'inCategory' => [self::CATEGORY_OBE,self::CATEGORY_ACADEMIC],
             'resultCount' => caching\ModelCache::RETURN_ALL,
             'forceCache' => true
         ]);
