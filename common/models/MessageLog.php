@@ -92,4 +92,13 @@ class MessageLog extends BaseMessageLog
         }
     }
 
+    public static function getTypeDropdown()
+    {
+        return [
+            self::TYPE_EMAIL => 'Email',
+            self::TYPE_MESSAGE => 'Message',
+            
+        ];
+    }
+
 }
