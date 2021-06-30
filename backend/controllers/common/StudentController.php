@@ -1879,6 +1879,20 @@ class StudentController extends \backend\controllers\AdminController
         
         return $this->redirect('/student/view-details?guid=' . $guid);
 
+    }
 
+    public function actionVerifyStudentDigiLocker() {        
+        $guid = Yii::$app->request->post('guid');
+        $model = $this->findByModel($guid);
+        $this->__validateAccess($model);
+        $resp = $model->verifyStudentFromDigiLocker(Yii::$app->request->post());
+        if (is_array($resp) && isset($resp['error'])) {
+            $this->setErrorMessage($resp['error'] . ': ' . $resp['errorDescription']);
+            return $this->redirect('/student/view-details?guid=' . $guid);
+        }
+        header("Content-type:application/pdf");
+        header("Content-Disposition:attachment;filename='marksheet.pdf'");
+        return $resp;   
+        // return $this->redirect('/student/view-details?guid=' . $guid);     
     }
 }
