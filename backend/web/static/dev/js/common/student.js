@@ -6,6 +6,42 @@ var CommonStudentController = (function ($) {
         createUpdate: function () {
             CommonStudentController.CreateUpdate.init();
         },
+        verifyStudentFromDigiLocker: function() {
+            $('.submitStudentFromDigiLocker').click(function(){
+                $(this).closest('form').find('input[name="format"]').val($(this).data('format'));
+                if ($(this).data('format') == 'pdf') {
+                    $(this).closest('form').submit();
+                } else {
+                    $.ajax({
+                        type: 'POST',
+                        url: baseHttpPath + '/student/verify-student-digi-locker',
+                        data: $(this).closest('form').serialize(),
+                        dataType: 'json',
+                        success: function (data, textStatus, jqXHR) {
+                            console.log(data);
+                            if (data) {
+                                if (data.success && data.success == 1) {
+                                    $('#studentDigiLockerComparisonModel').html(data.modalHtml);
+                                    $('#studentDigiLockerComparisonModel').modal('show');
+                                } else if(data.error) {
+                                    $().General_ShowErrorMessage({message: data.error});        
+                                }
+                            }
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            $().General_ShowErrorMessage({message: jqXHR.responseText});
+                        },
+                        beforeSend: function (jqXHR, settings) {
+                            $().showScreenLoader();
+                        },
+                        complete: function (jqXHR, textStatus) {
+                            $().hideScreenLoader();
+                        }
+                    });
+                }
+                
+            });
+        },
         getStudyCenter: function() {
             $('#attendancesheetsearch-regional_center_code').on('change', function (){
                 var elem = $(this);
@@ -1766,7 +1802,8 @@ CommonStudentController.CreateUpdate = (function ($) {
         CommonStudentController.changeIsConsumed();
         CommonStudentController.changeBlock();
         CommonStudentController.getStudyCenter();
-         CommonStudentController.callStudent();
+        CommonStudentController.callStudent();
+        CommonStudentController.verifyStudentFromDigiLocker();
         //Filter Validation
         $.each($('.studentSummaryFilters > li').not('.action-button'), function (index, obj) {
             if (index >= 11) {

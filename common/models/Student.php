@@ -3441,7 +3441,7 @@ class Student extends BaseStudent implements IdentityInterface
             'txnId' => \components\Helper::GUIDv4(),
             'consentId' => \components\Helper::GUIDv4(),
             'api' => $postParams['api'],
-            'format' => (($postParams['submit'] == 'download') ? 'pdf' : 'xml'),
+            'format' => (($postParams['format']) ? $postParams['format'] : 'xml'),
             'year' => ($postParams['api'] == 'sscer' ? $postParams['Student']['x_passing_year'] : $postParams['Student']['previous_year_of_passing']),
             'rollno' => ($postParams['api'] == 'sscer' ? $postParams['Student']['x_roll_number'] : $postParams['Student']['previous_roll_number']),
             'FullName' => $postParams['Student']['name'],

@@ -71,15 +71,33 @@ class DigiLocker extends \yii\base\Component
                     'body' => json_encode($this->_getBody()),
                 ]
             );
-
             // echo $res->getStatusCode();
-
-            return $res->getBody();
+            $body =  $res->getBody();
+            return $this->prepareBody($body);
         } catch (\GuzzleHttp\Exception\ClientException $e) {
             $resp = $e->getResponse()->getBody(true)->getContents();
             return json_decode($resp, true);
         }
+    }
 
+    private function prepareBody($body) {        
+        if ($this->format == 'xml') {
+            $data = [];
+            $xmlObj = simplexml_load_string($body);
+            foreach($xmlObj->IssuedTo->Person->attributes() as $key=>$valObject) {
+                $data[$key] = (string) $valObject;
+            }
+            $data['Photo'] = '';
+            // var_dump($xmlObj->IssuedTo->Person->Photo);
+            if (isset($xmlObj->IssuedTo->Person->Photo)) {
+                foreach($xmlObj->IssuedTo->Person->Photo->attributes() as $pk => $pv) {
+                    // $data['Photo'][$pk] = (string) $pv;
+                }
+                $data['Photo'] = (string) $xmlObj->IssuedTo->Person->Photo;
+            }            
+            return $data;
+        }
+        return $body;
     }
 
     private function getHeaders()

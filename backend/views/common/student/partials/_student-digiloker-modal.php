@@ -1,7 +1,7 @@
 <?php
   use yii\helpers\Html;
-  use yii\bootstrap\ActiveForm;
-  ?>
+  use yii\bootstrap\ActiveForm;  
+?>
 <?php if($model->x_board):?>
 <div id="studentDigiLockerModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog" aria-labelledby="gridSystemModalLabel">
   <div class="modal-dialog" role="document">    
@@ -69,8 +69,10 @@
               <div class="col-md-12 col-xs-12">
                 <input type="hidden" name="board" value="cbse">
                 <input type="hidden" name="api" value="sscer">
+                <input type="hidden" name="format" value="pdf">
                 <input type="hidden" name="guid" value="<?=$model->guid?>">
-                <?= Html::submitButton('Download Marksheet', ['class' => 'button blue classSubmitBtn', 'name' => 'submit', 'value' => 'download']) ?>
+                <button type="button" class="button blue submitStudentFromDigiLocker classSubmitBtn" data-format="xml">Compare Data</button>                
+                <button type="button" class="button blue submitStudentFromDigiLocker classSubmitBtn"  data-format="pdf">Download Marksheet</button> 
               </div>
             </div>
             <?php ActiveForm::end(); ?>
@@ -109,7 +111,7 @@
                       'autofocus' => false,
                       'class' => 'form-control ',
                       'placeholder' => 'XII Roll Number',
-                  ])->label(true)
+                  ])->label('XIIth Roll Number')
                   ?>
               </div>
               <div class="col-md-12 col-xs-12">
@@ -127,20 +129,21 @@
                 <input type="hidden" name="board" value="cbse">
                 <input type="hidden" name="api" value="hscer">
                 <input type="hidden" name="guid" value="<?=$model->guid?>">
-                <?= Html::submitButton('Download Marksheet', ['class' => 'button blue classSubmitBtn', 'name' => 'submit', 'value' => 'download']) ?>
+                <input type="hidden" name="format" value="pdf">
+                <button type="button" class="button blue submitStudentFromDigiLocker classSubmitBtn" data-format="xml">Compare Data</button>                
+                <button type="button" class="button blue submitStudentFromDigiLocker classSubmitBtn" data-format="pdf">Download Marksheet</button>             
               </div>
             </div>
             <?php ActiveForm::end(); ?>
           </div>
         </div>
-      </div>
-      <div class="modal-footer">
-        
-      </div>
-    </div>
-   
+      </div>      
+    </div>   
     <!-- /.modal-content -->
   </div>
   <!-- /.modal-dialog -->
 </div>
 <?php endif;?>
+<div id="studentDigiLockerComparisonModel" class="modal modal__wrapper fade" tabindex="2" role="dialog" aria-labelledby="gridSystemModalLabel">
+</div>
+  

@@ -1881,15 +1881,36 @@ class StudentController extends \backend\controllers\AdminController
 
     }
 
-    public function actionVerifyStudentDigiLocker() {        
+    public function actionVerifyStudentDigiLocker() {
         $guid = Yii::$app->request->post('guid');
         $model = $this->findByModel($guid);
         $this->__validateAccess($model);
         $resp = $model->verifyStudentFromDigiLocker(Yii::$app->request->post());
+        if (Yii::$app->request->post('format') == 'xml') {
+            header("Content-type:application/json");
+            if (is_array($resp) && isset($resp['error'])) {
+                echo json_encode([
+                    'success' => 0,
+                    'error' => $resp['error'] . ': ' . $resp['errorDescription']
+                ]);
+                exit;    
+            }
+            $modalHtml = $this->renderPartial('/common/student/partials/_compare-digilocker-modal', [
+                'model' => $model,
+                'data' => $resp
+            ]);
+            
+            echo json_encode([
+                'success' => 1,
+                'modalHtml' => $modalHtml
+            ]);
+            exit;
+        }
         if (is_array($resp) && isset($resp['error'])) {
             $this->setErrorMessage($resp['error'] . ': ' . $resp['errorDescription']);
             return $this->redirect('/student/view-details?guid=' . $guid);
         }
+        
         header("Content-type:application/pdf");
         header("Content-Disposition:attachment;filename='marksheet.pdf'");
         return $resp;   
