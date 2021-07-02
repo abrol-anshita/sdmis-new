@@ -576,7 +576,7 @@ class StudyCenterController extends AdminController
                 }
 
             }
-            catch (Exception $ex) {
+            catch (\Exception $ex) {
                 $errors[] = "Error raise during saving due to following reason : {$ex->getMessage()}.";
                 $failedRecords++;
             }

@@ -4,6 +4,7 @@ namespace backend\controllers\modules;
 
 use Yii;
 use backend\controllers\common\StudentController;
+use common\models\UserConnection;
 use common\models\caching\ModelCache;
 use common\models\OtpLogs;
 use common\models\StudyCenter;
@@ -457,6 +458,77 @@ class StudyCenterController extends StudentController
         }
     }
     
+
+    public function actionPaymentHistory()
+    {
+        //echo $this->studyCenterId;die;
+        
+        $model = new \common\models\search\OtherTransactionSearch;
+        $model->reference_id = $this->studyCenterId;
+        $dataProvider = $model->search(\Yii::$app->request->queryParams);
+        //echo '<pre>';print_r($dataProvider);die;
+        $paymentDetails = \common\models\OtherTransaction::getAllTransaction($this->studyCenterId);
+        //echo '<pre>';print_r($paymentDetails);die;
+        return $this->render('payment-history', [
+                    'paymentDetails' => $paymentDetails,
+                    'studyCenterId' =>$this->studyCenterId,
+                    'searchModel' => $model,
+                    'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionPaymentReceipt($transactionId)
+    {
+        
+        $paymentDetails = \common\models\OtherTransaction::findById($transactionId, [
+            'selectCols' => ['other_transaction.*', 'other_fee.module'],
+            'joinOtherFee' => 'leftJoin'
+        ]);
+        if(empty($paymentDetails)){
+            throw new \components\exceptions\AppException('No paid data found !!');
+        }
+        $responseMode = json_decode($paymentDetails['response'], true);
+        if(!empty($responseMode['mode'])){
+            $paymentDetails['payment_mode'] = \common\models\OtherTransaction::getPaymentModeName($responseMode['mode']);
+        }else{
+            $paymentDetails['payment_mode'] = $paymentDetails['type'];
+        }
+        $studyCenterDetails = StudyCenter::findById($paymentDetails['reference_id'],
+                ['selectCols' => ['code', 'name']]
+        );
+        return $this->renderPartial('@common/views/receipt/_payment-receipt', [
+            'paymentDetails' => $paymentDetails,
+            'studyCenterDetails' => $studyCenterDetails
+        ]);
+    }
+
+    public function actionViewPaymentHistoryDetails($transactionId)
+    {
+        $model = \common\models\OtherTransaction::getTransactionsById($transactionId);
+        return $this->render('view-payment-history-details.php', ['model' => $model]);
+    }
+
+    public function actionUpdateTransaction($transactionId)
+    {
+        $otherTransaction = \common\models\OtherTransaction::findById($transactionId, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if(empty($otherTransaction)){
+            throw new \components\exceptions\AppException('Invalid transaction Id');
+        }
+        
+        try{
+            $otherTransaction->processScheduler($otherTransaction->id, $otherTransaction->type);
+            $this->setSuccessMessage('Transaction has been successfully updated');
+            
+            return $this->redirect(Yii::$app->request->referrer);
+            
+        } catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    
     /**
      * Update country based on guid
      * @param type $guid
@@ -536,7 +608,7 @@ class StudyCenterController extends StudentController
                 $this->setSuccessMessage('PCP Batch deleted successfully.');
             }
         }
-        catch (\bcvException $ex) {
+        catch (\Exception $ex) {
             echo $ex->getMessage();
         }
         

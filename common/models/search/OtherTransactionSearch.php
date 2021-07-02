@@ -12,6 +12,10 @@ use common\models\OtherTransaction;
  */
 class OtherTransactionSearch extends OtherTransaction
 {   
+
+    public $from_date;
+    public $to_date;
+
     /** 
      ** @inheritdoc
      */
@@ -20,6 +24,7 @@ class OtherTransactionSearch extends OtherTransaction
         return [
             [['reference_id', 'created_on', 'modified_on'], 'integer'],
             [['transaction_id', 'type', 'status', 'amount', 'response' ,'requested_data', 'is_processed', 'beanstalk_job_id', 'failed_msg'], 'safe'],
+            [['from_date', 'to_date'], 'string']
         ];
     }
     /**
@@ -41,7 +46,8 @@ class OtherTransactionSearch extends OtherTransaction
     public function search($params)
     {
         $query = OtherTransaction::find()
-                ->where('status != :isCreated', [':isCreated' => OtherTransaction::TYPE_STATUS_FOR_CREATED]);
+                //->where('status != :isCreated', [':isCreated' => OtherTransaction::TYPE_STATUS_FOR_CREATED])
+                ->where('reference_id = :studyCenterId', [':studyCenterId' => $this->reference_id]);
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
@@ -61,7 +67,7 @@ class OtherTransactionSearch extends OtherTransaction
                 ]
             ]
         ]);
-        
+        //print_r($this);die;
         $this->load($params);
         
         $query->andFilterWhere([
@@ -69,9 +75,18 @@ class OtherTransactionSearch extends OtherTransaction
             'type' => $this->type,
             'status' => $this->status,
         ]);
+
+        if(!empty($this->from_date)){
+            $query->andWhere('other_transaction.created_on >=:fromDate', [':fromDate' => strtotime($this->from_date)]);
+        }
+        
+        if(!empty($this->to_date)){
+            $query->andWhere('other_transaction.created_on <=:toDate', [':toDate' => strtotime($this->to_date)]);
+        }
+
         $query->andFilterWhere(['like', 'other_transaction.amount', $this->amount]);
         $query->andFilterWhere(['like', 'other_transaction.transaction_id', $this->transaction_id]);
-        
+        //echo $query->createCommand()->getRawSql(); die;
         return $dataProvider;
     }
 }

@@ -354,7 +354,7 @@ class OtherTransaction extends BaseOtherTransaction
         $queryParams = [
             'selectCols' => ['other_transaction.*', 'other_fee.module'],
             'joinOtherFee' => 'leftJoin',
-            'payStatus' => [self::TYPE_STATUS_PAID, self::TYPE_STATUS_FAILED],
+            'inPayStatus' => [self::TYPE_STATUS_PAID, self::TYPE_STATUS_FAILED],
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ];
         
