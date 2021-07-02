@@ -34,37 +34,25 @@
             ?>
             <div class="row">
               <div class="col-md-12 col-xs-12">
-                <?=
-                  $form->field($model, 'x_passing_year')->textInput([
-                      'template' => "{label}\n{input}\n{hint}\n{error}",
-                      'required' => true,
-                      'autofocus' => false,
-                      'class' => 'form-control ',
-                      'placeholder' => 'X Passing Year',
-                  ])->label(true)
-                  ?>
+                <div class="form-group field-student-x_passing_year">
+                  <label class="control-label" for="student-x_passing_year">X Passing Year</label>
+                  <input type="text" id="student-x_passing_year" class="form-control " name="x_passing_year" value="<?=$model->x_passing_year?>" placeholder="X Passing Year">
+                  <p class="help-block help-block-error"></p>
+                </div>
               </div>
               <div class="col-md-12 col-xs-12">
-                <?=
-                  $form->field($model, 'x_roll_number')->textInput([
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                      'required' => true,
-                      'autofocus' => false,
-                      'class' => 'form-control ',
-                      'placeholder' => 'X Roll Number',
-                  ])->label(true)
-                  ?>
+                <div class="form-group field-student-x_roll_number">
+                  <label class="control-label" for="student-x_roll_number">X Roll No</label>
+                  <input type="text" id="student-x_roll_number" class="form-control " name="x_roll_number" value="<?=$model->x_roll_number?>" placeholder="X Roll No">
+                  <p class="help-block help-block-error"></p>
+                </div>
               </div>
               <div class="col-md-12 col-xs-12">
-                <?=
-                  $form->field($model, 'name')->textInput([
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                      'required' => true,
-                      'autofocus' => false,
-                      'class' => 'form-control ',
-                      'placeholder' => 'X Student Full Name',
-                  ])->label(true)
-                  ?>
+                <div class="form-group field-student-x_name">
+                  <label class="control-label" for="student-x_name">Name</label>
+                  <input type="text" id="student-x_name" class="form-control " name="x_name" value="<?=$model->name?>" placeholder="Name">
+                  <p class="help-block help-block-error"></p>
+                </div>
               </div>
               <div class="col-md-12 col-xs-12">
                 <input type="hidden" name="board" value="cbse">
@@ -93,37 +81,25 @@
             ?>
             <div class="row">
               <div class="col-md-12 col-xs-12">
-                <?=
-                  $form->field($model, 'previous_year_of_passing')->textInput([
-                      'template' => "{label}\n{input}\n{hint}\n{error}",
-                      'required' => true,
-                      'autofocus' => false,
-                      'class' => 'form-control ',
-                      'placeholder' => 'XII Passing Year',
-                  ])->label('XIIth Passing year')
-                  ?>
+                <div class="form-group field-student-previous_year_of_passing">
+                  <label class="control-label" for="student-previous_year_of_passing">XII Passing Year</label>
+                  <input type="text" id="student-previous_year_of_passing" class="form-control " name="previous_year_of_passing" value="<?=$model->previous_year_of_passing?>" placeholder="XII Passing Year">
+                  <p class="help-block help-block-error"></p>
+                </div>
               </div>
               <div class="col-md-12 col-xs-12">
-                <?=
-                  $form->field($model, 'previous_roll_number')->textInput([
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                      'required' => true,
-                      'autofocus' => false,
-                      'class' => 'form-control ',
-                      'placeholder' => 'XII Roll Number',
-                  ])->label('XIIth Roll Number')
-                  ?>
+                <div class="form-group field-student-previous_roll_number">
+                  <label class="control-label" for="student-previous_roll_number">X Roll No</label>
+                  <input type="text" id="student-previous_roll_number" class="form-control " name="previous_roll_number" value="<?=$model->previous_roll_number?>" placeholder="XII Roll No">
+                  <p class="help-block help-block-error"></p>
+                </div>
               </div>
               <div class="col-md-12 col-xs-12">
-                <?=
-                  $form->field($model, 'name')->textInput([
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                      'required' => true,
-                      'autofocus' => false,
-                      'class' => 'form-control ',
-                      'placeholder' => 'X Student Full Name',
-                  ])->label(true)
-                  ?>
+                <div class="form-group field-student-xii_name">
+                  <label class="control-label" for="student-xii_name">Name</label>
+                  <input type="text" id="student-xii_name" class="form-control " name="xii_name" value="<?=$model->name?>" placeholder="Name">
+                  <p class="help-block help-block-error"></p>
+                </div>
               </div>
               <div class="col-md-12 col-xs-12">
                 <input type="hidden" name="board" value="cbse">
