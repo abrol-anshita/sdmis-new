@@ -89,7 +89,7 @@
               </div>
               <div class="col-md-12 col-xs-12">
                 <div class="form-group field-student-previous_roll_number">
-                  <label class="control-label" for="student-previous_roll_number">X Roll No</label>
+                  <label class="control-label" for="student-previous_roll_number">XII Roll No</label>
                   <input type="text" id="student-previous_roll_number" class="form-control " name="previous_roll_number" value="<?=$model->previous_roll_number?>" placeholder="XII Roll No">
                   <p class="help-block help-block-error"></p>
                 </div>
