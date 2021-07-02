@@ -1505,6 +1505,11 @@ class AdminSidebarWidget extends Widget
                     
                 ]
             ],
+            'student-connection' => [
+                'icon' => '',
+                'url' => Url::toRoute(['/student-connection/index']),
+                'name' => 'Message Log'
+            ],
         ];
     }
 
