@@ -2056,6 +2056,11 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/modules/study-center/result-summary']),
                 'name' => 'Result Summary'
             ],
+            'payment-history' => [
+                'icon' => 'fa fa-history',
+                'url' => Url::toRoute(['/modules/study-center/payment-history']),
+                'name' => 'Payment History'
+            ],
              'tma-receiving' => [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
