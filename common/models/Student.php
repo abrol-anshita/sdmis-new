@@ -73,6 +73,7 @@ class Student extends BaseStudent implements IdentityInterface
     const SPECIAL_CATEGORY_UN_WOMEN = 7;
     const SPECIAL_CATEGORY_DELHI_GOVT = 8;
     const SPECIAL_CATEGORY_SSSLSG = 10;
+    const SPECIAL_CATEGORY_SAIED = 11;
     const IS_TOC_YES = 1;
     const IS_TOC_NO = 0;
     const PREVIOS_QUAL_STATUS_PASS = 1;
@@ -2978,6 +2979,9 @@ class Student extends BaseStudent implements IdentityInterface
         elseif (!empty($studentModel->is_special_category) && $studentModel->is_special_category == self::SPECIAL_CATEGORY_ITI) {
             return 'ITI';
         }
+        elseif (!empty($studentModel->is_saied) && $studentModel->is_special_category == self::SPECIAL_CATEGORY_SAIED) {
+            return 'SAIED';
+        }
         elseif (!empty($studentModel->is_special_category) && $studentModel->is_special_category == self::SPECIAL_CATEGORY_OBE) {
             return 'OBE';
         }
@@ -3006,7 +3010,8 @@ class Student extends BaseStudent implements IdentityInterface
             self::SPECIAL_CATEGORY_OBE => 'OBE',
             self::SPECIAL_CATEGORY_ORMAS => 'ORMAS',
             self::SPECIAL_CATEGORY_UN_WOMEN => 'UN Women',
-            self::SPECIAL_CATEGORY_DELHI_GOVT => 'Delhi Govt'
+            self::SPECIAL_CATEGORY_DELHI_GOVT => 'Delhi Govt',
+            self::SPECIAL_CATEGORY_SAIED => 'SAIED',
         ];
     }
 
