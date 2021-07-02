@@ -46,8 +46,8 @@ class OtherTransactionSearch extends OtherTransaction
     public function search($params)
     {
         $query = OtherTransaction::find()
-                ->where('status != :isCreated', [':isCreated' => OtherTransaction::TYPE_STATUS_FOR_CREATED])
-                ->andWhere('reference_id = :studyCenterId', [':studyCenterId' => $this->reference_id]);
+                //->where('status != :isCreated', [':isCreated' => OtherTransaction::TYPE_STATUS_FOR_CREATED])
+                ->where('reference_id = :studyCenterId', [':studyCenterId' => $this->reference_id]);
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [

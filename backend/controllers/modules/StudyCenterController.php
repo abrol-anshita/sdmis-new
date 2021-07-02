@@ -466,8 +466,9 @@ class StudyCenterController extends StudentController
         $model = new \common\models\search\OtherTransactionSearch;
         $model->reference_id = $this->studyCenterId;
         $dataProvider = $model->search(\Yii::$app->request->queryParams);
-
-        $paymentDetails = \common\models\OtherTransaction::getAllSuccessfulTransaction($this->studyCenterId);
+        //echo '<pre>';print_r($dataProvider);die;
+        $paymentDetails = \common\models\OtherTransaction::getAllTransaction($this->studyCenterId);
+        //echo '<pre>';print_r($paymentDetails);die;
         return $this->render('payment-history', [
                     'paymentDetails' => $paymentDetails,
                     'studyCenterId' =>$this->studyCenterId,
