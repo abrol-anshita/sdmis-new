@@ -10,7 +10,7 @@ $studentDocuments = StudentDocument::findByStudentId($model->id, $docParams);
 // print_r($data);
 ?>
 <style>
-td, th {
+#data-comparison-table td, #data-comparison-table th {
   border: 1px solid #ccc !important;
 }
 </style>
@@ -24,7 +24,7 @@ td, th {
     </div>
     <div class="modal-body">
       <div class="table-responsive">
-        <table class="table table-striped">
+        <table id="data-comparison-table" class="table table-striped">
           <thead>
             <tr>
               <th>#</th>
