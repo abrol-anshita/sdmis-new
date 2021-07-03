@@ -9,6 +9,11 @@ $docParams = [
 $studentDocuments = StudentDocument::findByStudentId($model->id, $docParams);
 // print_r($data);
 ?>
+<style>
+td, th {
+  border: 1px solid #ccc !important;
+}
+</style>
 <div class="modal-dialog" role="document">
   <div class="modal-content">
     <div class="modal-header">
@@ -58,28 +63,18 @@ $studentDocuments = StudentDocument::findByStudentId($model->id, $docParams);
             </tr>
             <tr>
               <td>Date of Birth</td>
-              <td><?=$model->date_of_birth?></td>
+              <td><?=date('d-m-Y', strtotime($model->date_of_birth))?></td>
               <td><?=$data['dob']?></td>
             </tr>
             <tr>
               <td>Gender</td>
-              <td><?=$model->gender?></td>
+              <td><?=ucfirst($model->gender)?></td>
               <td><?=$data['gender']?></td>
             </tr>
             <tr>
               <td>Religion</td>
               <td><?=\common\models\ListType::getListTypeName($model->religion_id)?></td>
               <td><?=$data['religion']?></td>
-            </tr>
-            <tr>
-              <td>Phone</td>
-              <td><?=$model->mobile_no?></td>
-              <td><?=$data['phone']?></td>
-            </tr>
-            <tr>
-              <td>Email</td>
-              <td><?=$model->email?></td>
-              <td><?=$data['email']?></td>
             </tr>
           </tbody>
         </table>
