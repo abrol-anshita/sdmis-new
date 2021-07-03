@@ -2,7 +2,7 @@
   use yii\helpers\Html;
   use yii\bootstrap\ActiveForm;  
 ?>
-<?php if($model->x_board):?>
+<?php if($model->x_board == \common\models\Board::CBSE_BOARD_CODE || $model->	previous_board == \common\models\Board::CBSE_BOARD_CODE):?>
 <div id="studentDigiLockerModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog" aria-labelledby="gridSystemModalLabel">
   <div class="modal-dialog" role="document">    
     <div class="modal-content">    
