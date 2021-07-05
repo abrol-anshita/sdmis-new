@@ -1912,7 +1912,7 @@ class StudentController extends \backend\controllers\AdminController
         }
         
         header("Content-type:application/pdf");
-        header("Content-Disposition:attachment;filename='marksheet.pdf'");
+        header("Content-Disposition:attachment;filename=marksheet.pdf");
         return $resp;   
         // return $this->redirect('/student/view-details?guid=' . $guid);     
     }
