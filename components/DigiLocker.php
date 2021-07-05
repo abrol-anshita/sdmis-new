@@ -81,6 +81,24 @@ class DigiLocker extends \yii\base\Component
         } catch(\GuzzleHttp\Exception\ServerException $e) {
             $resp = $e->getResponse()->getBody(true)->getContents();
             return json_decode($resp, true);
+        } catch(\GuzzleHttp\Exception\BadResponseException $e) {
+            $resp = ['error' => 'Bad response', 'errorDescription' => $e->getResponse()->getBody(true)->getContents()];
+            return $resp;
+        } catch(\GuzzleHttp\Exception\ConnectException $e) {
+            $resp = ['error' => 'Connection exception', 'errorDescription' => 'some error establishing exception'];
+            return $resp;
+        } catch(\GuzzleHttp\Exception\TooManyRedirectsException $e) {
+            $resp = ['error' => 'Too many redirects', 'errorDescription' => ''];
+            return $resp;
+        } catch(\GuzzleHttp\Exception\SeekException $e) {
+            $resp = ['error' => 'Seek exception', 'errorDescription' => ''];
+            return $resp;
+        } catch(\GuzzleHttp\Exception\RequestException $e) {
+            $resp = ['error' => 'Bad request', 'errorDescription' => 'not a valid request'];
+            return $resp;
+        } catch(\GuzzleHttp\Exception\InvalidArgumentException $e) {
+            $resp = ['error' => 'Invalid argument exception', 'errorDescription' => 'Argument provided not valid'];
+            return $resp;
         }
     }
 
