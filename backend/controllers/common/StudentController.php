@@ -1896,8 +1896,8 @@ class StudentController extends \backend\controllers\AdminController
         if ($postParams['api'] == 'sscer') {
             if (!isset($postParams['x_passing_year']) || !is_numeric($postParams['x_passing_year'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'Please provide valid xth passing year'));
-            } elseif($postParams['x_passing_year'] < 2000) {
-                throw new \components\exceptions\AppException(Yii::t('app', 'Minimum xth passing year is 2016'));
+            } elseif($postParams['x_passing_year'] < 2004) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'Minimum xth passing year is 2004'));
             }
             if (!isset($postParams['x_roll_number']) || !is_numeric($postParams['x_roll_number'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'Please provide valid xth roll number'));
@@ -1909,7 +1909,7 @@ class StudentController extends \backend\controllers\AdminController
             if (!isset($postParams['previous_year_of_passing']) || !is_numeric($postParams['previous_year_of_passing'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'Please provide valid XIIth passing year'));
             } elseif($postParams['previous_year_of_passing'] < 2004) {
-                throw new \components\exceptions\AppException(Yii::t('app', 'Minimum XIIth passing year is 2016'));
+                throw new \components\exceptions\AppException(Yii::t('app', 'Minimum XIIth passing year is 2004'));
             }
             if (!isset($postParams['previous_roll_number']) || !is_numeric($postParams['previous_roll_number'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'Please provide valid XIIth roll number'));
