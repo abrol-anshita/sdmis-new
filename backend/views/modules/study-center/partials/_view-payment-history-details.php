@@ -3,8 +3,6 @@
 use yii\helpers\Html;
 use common\models\OtherTransaction;
 
-//echo '<pre>';print_r($model);die;
-
 ?>
 
 <div class="row">
