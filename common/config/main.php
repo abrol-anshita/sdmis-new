@@ -96,6 +96,9 @@ return [
         'email' => [
             'class' => 'components\EmailComponent',
         ],
+        'digilocker'=> [
+            'class' => 'components\DigiLocker',
+        ],
         'amazons3' => [
             'class' => 'components\AmazonS3',
             'key' => '',

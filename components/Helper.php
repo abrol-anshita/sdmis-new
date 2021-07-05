@@ -510,4 +510,9 @@ class Helper
         return round($currencyDataArr['rates']['INR'], 2);
     }
 
+    public static function getUTCTimestampFormat($timestamp = '') {
+        $timestamp = $timestamp ?? time();
+        return date('Y-m-d', $timestamp).'T'.date('H:i:s').'.000Z';
+    }
+
 }

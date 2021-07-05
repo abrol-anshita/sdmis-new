@@ -192,6 +192,9 @@ $this->registerJs('CropController.crop();');
                         <li><a href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>"  target="_blank">User Activity</a></li>
                         <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
                             <li><a href="<?= \yii\helpers\Url::toRoute(['student-eservice/history', 'guid' => $model->guid]) ?>">Student Eservices</a></li>
+                            <?php if($model->course_code == \common\models\Course::SENIOR_SECONDARY && $model->x_board == \common\models\Board::CBSE_BOARD_CODE): ?>
+                                <li><a href="javascript:void(0);" onclick="$('#studentDigiLockerModal').modal('show')">Verify Student From CBSE Digilocker</a></li>
+                            <?php endif; ?>
                         <?php endif; ?> 
                     </ul>
                 </div>
@@ -337,7 +340,14 @@ $this->registerJs('CropController.crop();');
             </ul>
             <?php if ($model->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
                 <div class="is__review-section">
-                    <div class="is__review-section--title"><span class="text">Xth Board Exam Details</span></div>
+                    <div class="is__review-section--title">
+                        <span class="text">Xth Board Exam Details</span>
+                        <?php if ($model->x_board == \common\models\Board::CBSE_BOARD_CODE): ?>
+                            <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole() || \Yii::$app->user->hasNodalCenterRole()): ?>
+                                <a class="icon" href="javascript:void(0)" onclick="$('#studentDigiLockerModal').modal('show')"><span class="fa fa-check"></span> Verify</a>
+                            <?php endif; ?>
+                        <?php endif; ?>
+                    </div>
                     <ul class="is__review-section__list">
                         <li>
                             <span class="is__review-section__list--field">Year of Passing</span>
@@ -401,6 +411,9 @@ $this->render('partials/_previous-subjects-modal.php', [
 ]);?>
 <?=$this->render('partials/_toc-marksheet-received-modal.php', [
     'model' => $model
-]);
-            
+]);            
+?>
+<?=$this->render('partials/_student-digiloker-modal.php', [
+    'model' => $model
+]);            
 ?>

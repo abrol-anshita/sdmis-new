@@ -3436,4 +3436,24 @@ class Student extends BaseStudent implements IdentityInterface
 
        return $list;
     }
+
+    public function verifyStudentFromDigiLocker($postParams = []) {
+        // print_r($postParams);die;
+        // print_r(Yii::$app->digilocker);        
+        $config = [
+            'txnId' => \components\Helper::GUIDv4(),
+            'consentId' => \components\Helper::GUIDv4(),
+            'api' => $postParams['api'],
+            'format' => (($postParams['format']) ? $postParams['format'] : 'xml'),
+            'year' => ($postParams['api'] == 'sscer' ? $postParams['x_passing_year'] : $postParams['previous_year_of_passing']),
+            'rollno' => ($postParams['api'] == 'sscer' ? $postParams['x_roll_number'] : $postParams['previous_roll_number']),
+            'FullName' => ($postParams['api'] == 'sscer' ? $postParams['x_name'] : $postParams['xii_name']),
+            "idType" => $this->identity_type,
+            "idNumber" => $this->identity_no,
+            "mobile" => $this->	mobile_no,
+            "email" => $this->email,
+        ];
+        Yii::$app->digilocker->init($config);
+        return Yii::$app->digilocker->getDigiLockerData();
+    }
 }
