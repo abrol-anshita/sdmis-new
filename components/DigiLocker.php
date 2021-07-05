@@ -78,6 +78,9 @@ class DigiLocker extends \yii\base\Component
         } catch (\GuzzleHttp\Exception\ClientException $e) {
             $resp = $e->getResponse()->getBody(true)->getContents();
             return json_decode($resp, true);
+        } catch(\GuzzleHttp\Exception\ServerException $e) {
+            $resp = $e->getResponse()->getBody(true)->getContents();
+            return json_decode($resp, true);
         }
     }
 
