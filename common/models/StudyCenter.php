@@ -32,6 +32,7 @@ class StudyCenter extends BaseStudyCenter {
     const TYPE_IS_DISABLED = 4;
     const TYPE_IS_ITI = 6;
     const TYPE_SSSLSG = 7;
+    const TYPE_IS_SAIED = 5;
     
     const IS_DISABLED_YES = 1;
     const IS_DISABLED_NO = 0;
@@ -758,6 +759,7 @@ class StudyCenter extends BaseStudyCenter {
         if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI){
             $params['studyCenterType'] = self::TYPE_IS_ITI;
         }
+
         if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_SSSLSG){
             $params['studyCenterType'] = self::TYPE_SSSLSG;
         }
@@ -836,7 +838,8 @@ class StudyCenter extends BaseStudyCenter {
             self::TYPE_IS_JAIL => 'JAIL',
             self::TYPE_IS_SPQEM => 'Madarsa',
             self::TYPE_IS_ARMY => 'NEPIA',
-            self::TYPE_IS_ITI => 'ITI'
+            self::TYPE_IS_ITI => 'ITI',
+            self::TYPE_IS_SAIED => 'SAIED',
         ];
     }
     

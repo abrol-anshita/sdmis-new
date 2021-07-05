@@ -88,4 +88,9 @@ class OtherTransaction extends \yii\db\ActiveRecord
     {
         return $this->hasOne(BeanstalkJob::className(), ['id' => 'beanstalk_job_id']);
     }
+
+    public function getOtherFee()
+    {
+        return $this->hasOne(OtherFee::className(), ['id' => 'other_fees_id']);
+    }
 }

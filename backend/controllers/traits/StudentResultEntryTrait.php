@@ -31,7 +31,7 @@ trait StudentResultEntryTrait
         $student = Student::findByGuid($guid, $stdParams);
         
         // Added temporarily due to Covid 19
-         if($student->academic_year_code == $activeAcademicYear){
+         if($student->academic_year_code != $activeAcademicYear - 1){
             throw new \components\exceptions\AppException(Yii::t('app', 'OBE Result Entry not allowed'));
         }
         $studentId = $student->id;

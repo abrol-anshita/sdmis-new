@@ -1505,6 +1505,11 @@ class AdminSidebarWidget extends Widget
                     
                 ]
             ],
+            'student-connection' => [
+                'icon' => '',
+                'url' => Url::toRoute(['/student-connection/index']),
+                'name' => 'Message Log'
+            ],
         ];
     }
 
@@ -2055,6 +2060,11 @@ class AdminSidebarWidget extends Widget
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/modules/study-center/result-summary']),
                 'name' => 'Result Summary'
+            ],
+            'payment-history' => [
+                'icon' => 'fa fa-history',
+                'url' => Url::toRoute(['/modules/study-center/payment-history']),
+                'name' => 'Payment History'
             ],
              'tma-receiving' => [
                 'icon' => 'fa fa-graduation-cap',

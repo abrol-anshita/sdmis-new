@@ -294,7 +294,7 @@ class OtherFee extends BaseOtherFee
 
     public static function processAfterPayment($otherFeeId)
     {
-        $otherFeesModel = OthertFee::findById($otherFeeId, [
+        $otherFeesModel = OtherFee::findById($otherFeeId, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
 

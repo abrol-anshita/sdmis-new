@@ -90,7 +90,7 @@ class StudentSearch extends \common\models\Student
     CONST IS_ORMAS = 9;
     CONST IS_UN_WOMEN = 10;
     CONST IS_DELHI_GOVT = 11;
-    
+    CONST IS_SSSLSG = 12;
 
     /**
      * @inheritdoc
@@ -334,6 +334,9 @@ class StudentSearch extends \common\models\Student
             if (!empty($this->admission_type) && $this->admission_type == self::IS_DELHI_GOVT) {
                 $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_DELHI_GOVT]);
             }
+            if(!empty($this->admission_type) && $this->admission_type == self::IS_SSSLSG)    {
+                $query->andwhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_SSSLSG]);
+            }
         }
 
         if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
@@ -576,7 +579,8 @@ class StudentSearch extends \common\models\Student
             self::IS_GENERAL => 'Is General',
             self::IS_ORMAS => 'Is ORMAS',
             self::IS_UN_WOMEN => 'Is UN Women',
-            self::IS_DELHI_GOVT => 'Is Delhi Govt.'
+            self::IS_DELHI_GOVT => 'Is Delhi Govt.',
+            self::IS_SSSLSG => 'Is SSSLSG.'
         ];
     }
     
