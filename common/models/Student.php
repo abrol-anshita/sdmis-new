@@ -2978,9 +2978,7 @@ class Student extends BaseStudent implements IdentityInterface
         elseif (!empty($studentModel->is_special_category) && $studentModel->is_special_category == self::SPECIAL_CATEGORY_ITI) {
             return 'ITI';
         }
-        elseif (!empty($studentModel->is_saied) && $studentModel->is_special_category == self::SPECIAL_CATEGORY_SAIED) {
-            return 'SAIED';
-        }
+        
         elseif (!empty($studentModel->is_special_category) && $studentModel->is_special_category == self::SPECIAL_CATEGORY_OBE) {
             return 'OBE';
         }

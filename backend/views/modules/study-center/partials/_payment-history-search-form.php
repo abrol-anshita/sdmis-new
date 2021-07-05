@@ -1,7 +1,7 @@
 <?php
 
 $actionId = Yii::$app->controller->action->id;
-$this->registerJs('PcpController.createUpdate();');
+$this->registerJs('AiController.createUpdate();');
 $searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
             'id' => 'OtherTransactionSearchForm',

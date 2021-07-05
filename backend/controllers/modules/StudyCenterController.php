@@ -461,16 +461,10 @@ class StudyCenterController extends StudentController
 
     public function actionPaymentHistory()
     {
-        //echo $this->studyCenterId;die;
-        
         $model = new \common\models\search\OtherTransactionSearch;
         $model->reference_id = $this->studyCenterId;
-        $dataProvider = $model->search(\Yii::$app->request->queryParams);
-        //echo '<pre>';print_r($dataProvider);die;
-        $paymentDetails = \common\models\OtherTransaction::getAllTransaction($this->studyCenterId);
-        //echo '<pre>';print_r($paymentDetails);die;
+        $dataProvider = $model->aiSearch(\Yii::$app->request->queryParams);
         return $this->render('payment-history', [
-                    'paymentDetails' => $paymentDetails,
                     'studyCenterId' =>$this->studyCenterId,
                     'searchModel' => $model,
                     'dataProvider' => $dataProvider

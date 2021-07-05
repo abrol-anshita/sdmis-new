@@ -46,8 +46,48 @@ class OtherTransactionSearch extends OtherTransaction
     public function search($params)
     {
         $query = OtherTransaction::find()
-                //->where('status != :isCreated', [':isCreated' => OtherTransaction::TYPE_STATUS_FOR_CREATED])
+                ->where('status != :isCreated', [':isCreated' => OtherTransaction::TYPE_STATUS_FOR_CREATED]);
+                
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'pagination' => [
+                'pageSize' => Yii::$app->params['paginationLimit']
+            ],
+            'sort' => ['attributes' => [
+                    'transaction_id',
+                    'reference_id',
+                    'type',
+                    'status',
+                    'amount',
+                    'is_processed',
+                    'failed_msg',
+                    'created_on' => [
+                        'default' => SORT_DESC
+                    ]
+                ]
+            ]
+        ]);
+        
+        $this->load($params);
+        
+        $query->andFilterWhere([
+            'reference_id' => $this->reference_id,
+            'type' => $this->type,
+            'status' => $this->status,
+        ]);
+
+        $query->andFilterWhere(['like', 'other_transaction.amount', $this->amount]);
+        $query->andFilterWhere(['like', 'other_transaction.transaction_id', $this->transaction_id]);
+        
+        return $dataProvider;
+    }
+
+    public function aiSearch($params)
+    {
+        $query = OtherTransaction::find()
+                
                 ->where('reference_id = :studyCenterId', [':studyCenterId' => $this->reference_id]);
+                
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
