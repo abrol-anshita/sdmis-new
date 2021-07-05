@@ -27,8 +27,8 @@ class DigiLocker extends \yii\base\Component
     private $body = '';
     private $idType;
     private $idNumber;
-    private $mobile;
-    private $email;
+    private $mobile = '9650960192';
+    private $email = 'insphere.jasbeer@gmail.com';
 
     private static $instance = null;
 
@@ -55,8 +55,9 @@ class DigiLocker extends \yii\base\Component
         $this->FullName = $config['FullName'] ?? '';
         $this->idType = $config['idType'] ?? '';
         $this->idNumber = $config['idNumber'] ?? '';
-        $this->mobile = $config['mobile'] ?? '';
-        $this->email = $config['email'] ?? '';
+        // keep hard coded now
+        // $this->mobile = $config['mobile'] ?? '';
+        // $this->email = $config['email'] ?? '';
     }
 
     public function getDigiLockerData()

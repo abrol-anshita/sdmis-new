@@ -11,7 +11,7 @@ $studentDocuments = StudentDocument::findByStudentId($model->id, $docParams);
 ?>
 <style>
 #data-comparison-table td, #data-comparison-table th {
-  border: 1px solid #ccc !important;
+  border: 1px solid #ccc !important;  
 }
 </style>
 <div class="modal-dialog" role="document">
@@ -35,14 +35,14 @@ $studentDocuments = StudentDocument::findByStudentId($model->id, $docParams);
           <tbody>
             <tr>
               <td>Photo</td>
-              <td>
+              <td style="text-align: center;">
                 <?php foreach($studentDocuments as $studentDocument): ?>
-                <img src="data:image/gif;base64,<?=($studentDocument['cdn_path'])?>">
+                <img width="200px" src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocument['cdn_path']) ?>">
                 <?php endforeach; ?>
               </td>
-              <td>
+              <td style="text-align: center;">
                 <?php if(isset($data['Photo']) && !empty($data['Photo'])): ?>
-                <img src="data:image/gif;base64,<?=($data['Photo'])?>">
+                <img width="225px" src="data:image/gif;base64,<?=($data['Photo'])?>" width="250px">
                 <?php endif;?>
               </td>
             </tr>
