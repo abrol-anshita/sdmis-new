@@ -114,7 +114,7 @@ class AdminSidebarWidget extends Widget
         elseif (Yii::$app->user->hasEvalVerifierRole()) {
             $this->studentEserviceEvalVerifierMenu();
         }
-         elseif (Yii::$app->user->hasEvalApproverRole()) {
+        elseif (Yii::$app->user->hasProjectsManagerRole()) {
             $this->studentEserviceEvalApproverMenu();
         }
     }
@@ -2319,6 +2319,31 @@ class AdminSidebarWidget extends Widget
             
         ];
     }
+
+    public function projectManagerMenu()
+    {
+        $this->menu = [
+            'dashboard' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/home/index']),
+                'name' => 'Dashboard'
+            ],
+            'student' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Student Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/toc-manager/index']),
+                        'name' => 'Summary',
+                    ],
+                ]
+            ],
+            
+        ];
+    }
+
     public function run()
     {
         return $this->render('sidebar', [

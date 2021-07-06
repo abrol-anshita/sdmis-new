@@ -240,6 +240,11 @@ class User extends \yii\web\User
     
     public function hasAccountsMakerRole()
     {
+        return !empty($this->getIdentity()) &&($this->getIdentity()->role_id == Role::ROLE_PROJECT_MANAGER) ? TRUE : FALSE;
+    }
+
+    public function hasProjectsManagerRole()
+    {
         return !empty($this->getIdentity()) &&($this->getIdentity()->role_id == Role::ROLE_ACCOUNTS_MAKER) ? TRUE : FALSE;
     }
     
