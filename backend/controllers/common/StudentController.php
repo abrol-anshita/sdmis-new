@@ -1884,7 +1884,7 @@ class StudentController extends \backend\controllers\AdminController
     public function actionVerifyStudentDigiLocker() {
         $guid = Yii::$app->request->post('guid');
         $model = $this->findByModel($guid);
-        $this->__validateAccess($model);
+       // $this->__validateAccess($model);
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['format'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'Please provide valid format'));
