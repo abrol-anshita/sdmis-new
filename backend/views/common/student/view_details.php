@@ -192,7 +192,7 @@ $this->registerJs('CropController.crop();');
                         <li><a href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>"  target="_blank">User Activity</a></li>
                         <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
                             <li><a href="<?= \yii\helpers\Url::toRoute(['student-eservice/history', 'guid' => $model->guid]) ?>">Student Eservices</a></li>
-                            <?php if($model->course_code == \common\models\Course::SENIOR_SECONDARY && $model->x_board == \common\models\Board::CBSE_BOARD_CODE): ?>
+                            <?php if($model->x_board == \common\models\Board::CBSE_BOARD_CODE || $model->previous_board == \common\models\Board::CBSE_BOARD_CODE): ?>
                                 <li><a href="javascript:void(0);" onclick="$('#studentDigiLockerModal').modal('show')">Verify Student From CBSE Digilocker</a></li>
                             <?php endif; ?>
                         <?php endif; ?> 
