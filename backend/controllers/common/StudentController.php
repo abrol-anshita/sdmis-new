@@ -51,7 +51,7 @@ class StudentController extends \backend\controllers\AdminController
         //This is use in ajax calls
         $allowActions = [];
         if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole()) {
-            $allowActions = ['load-study-center-modal', 'find-study-center', 'save-study-center', 'delete-study-center', 'update-tma-marks','call-student'];
+            $allowActions = ['load-study-center-modal', 'find-study-center', 'save-study-center', 'delete-study-center', 'update-tma-marks','call-student','verify-student-digi-locker'];
         }
 
         if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() ) {
@@ -1884,8 +1884,44 @@ class StudentController extends \backend\controllers\AdminController
     public function actionVerifyStudentDigiLocker() {
         $guid = Yii::$app->request->post('guid');
         $model = $this->findByModel($guid);
-        $this->__validateAccess($model);
-        $resp = $model->verifyStudentFromDigiLocker(Yii::$app->request->post());
+       // $this->__validateAccess($model);
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['format'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'Please provide valid format'));
+        }
+        if (!isset($postParams['api'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'Please provide valid api'));
+        }
+
+        if ($postParams['api'] == 'sscer') {
+            if (!isset($postParams['x_passing_year']) || !is_numeric($postParams['x_passing_year'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'Please provide valid xth passing year'));
+            } elseif($postParams['x_passing_year'] < 2004) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'Minimum xth passing year is 2004'));
+            }
+            if (!isset($postParams['x_roll_number']) || !is_numeric($postParams['x_roll_number'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'Please provide valid xth roll number'));
+            }
+            if (!isset($postParams['x_name']) || empty($postParams['x_name'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'Please provide valid xth name'));
+            }
+        } elseif ($postParams['api'] == 'hscer') {
+            if (!isset($postParams['previous_year_of_passing']) || !is_numeric($postParams['previous_year_of_passing'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'Please provide valid XIIth passing year'));
+            } elseif($postParams['previous_year_of_passing'] < 2004) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'Minimum XIIth passing year is 2004'));
+            }
+            if (!isset($postParams['previous_roll_number']) || !is_numeric($postParams['previous_roll_number'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'Please provide valid XIIth roll number'));
+            }
+            if (!isset($postParams['xii_name']) || empty($postParams['xii_name'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'Please provide valid XIIth name'));
+            }
+        } else {
+            throw new \components\exceptions\AppException(Yii::t('app', 'Please provide valid api'));
+        }
+       
+        $resp = $model->verifyStudentFromDigiLocker($postParams);
         if (Yii::$app->request->post('format') == 'xml') {
             header("Content-type:application/json");
             if (is_array($resp) && isset($resp['error'])) {

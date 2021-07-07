@@ -190,9 +190,9 @@ $this->registerJs('CropController.crop();');
                     <ul class="dropdown-menu" role="menu" data-guid="<?= $model->guid ?>">
                         <li><a href="javascript:;"  class="rejectApprovedAdmission">Permanently  Reject Admission</a></li>
                         <li><a href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>"  target="_blank">User Activity</a></li>
-                        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+                        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole()): ?>
                             <li><a href="<?= \yii\helpers\Url::toRoute(['student-eservice/history', 'guid' => $model->guid]) ?>">Student Eservices</a></li>
-                            <?php if($model->course_code == \common\models\Course::SENIOR_SECONDARY && $model->x_board == \common\models\Board::CBSE_BOARD_CODE): ?>
+                            <?php if($model->x_board == \common\models\Board::CBSE_BOARD_CODE || $model->previous_board == \common\models\Board::CBSE_BOARD_CODE): ?>
                                 <li><a href="javascript:void(0);" onclick="$('#studentDigiLockerModal').modal('show')">Verify Student From CBSE Digilocker</a></li>
                             <?php endif; ?>
                         <?php endif; ?> 

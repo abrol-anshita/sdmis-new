@@ -29,10 +29,15 @@ trait StudentResultEntryTrait
         $model = new \backend\models\StudentResultForm();
         $stdParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
         $student = Student::findByGuid($guid, $stdParams);
-        
+//        echo "<pre>";
+//        print_r($student);exit;
         // Added temporarily due to Covid 19
-         if($student->academic_year_code != $activeAcademicYear - 1){
-            throw new \components\exceptions\AppException(Yii::t('app', 'OBE Result Entry not allowed'));
+         if($student->academic_year_code < $activeAcademicYear - 3 || $student->academic_year_code == $activeAcademicYear){
+            throw new \components\exceptions\AppException(Yii::t('app', 'OBE Result Entry not allowed for this year'));
+        }
+        
+        if($student->is_result == Student::IS_RESULT_PASS ){
+              throw new \components\exceptions\AppException(Yii::t('app', 'OBE Result Entry not allowed as Student is already pass'));
         }
         $studentId = $student->id;
         $selectedGrades = array();
