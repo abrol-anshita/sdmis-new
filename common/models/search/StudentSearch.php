@@ -339,6 +339,10 @@ class StudentSearch extends \common\models\Student
             }
         }
 
+        if (Yii::$app->user->hasProjectManagerRole()) {
+            $query->andwhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_SSSLSG]);
+        }
+
         if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
             $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE, \common\models\Stream::STREAM_5CODE]]);

@@ -1676,11 +1676,14 @@ var CommonStudentController = (function ($) {
                 });
             });
         },
-        bulkPayment: function (students) {
+        bulkPayment: function (students, type) {
             if(!students){
                 return false;
             }
-            
+            var userType = 'study-center';
+            if (type == 'pmBulkPayment') {
+                userType = 'project-manager';
+            }
             bootbox.confirm({
                 title: "Confirm",
                 message: 'Do you want to pay bulk fee?',
@@ -1697,7 +1700,7 @@ var CommonStudentController = (function ($) {
                 },
                 callback: function (result) {
                     if (result == true) {
-                        var url = baseHttpPath + '/modules/study-center/bulk-payment';
+                        var url = baseHttpPath + '/modules/' + userType + '/bulk-payment';
                         
                         var mapForm = document.createElement("form");
                         mapForm.method = "POST"; // or "post" if appropriate
@@ -1770,7 +1773,7 @@ CommonStudentController.Listing = (function ($) {
             else if (selected === 'downloadAddress') {
                 CommonStudentController.downloadAddress(students, selected);
                 
-            }else if(selected === 'bulkPayment'){
+            }else if(selected === 'bulkPayment' || selected == 'pmBulkPayment'){
                 CommonStudentController.bulkPayment(students, selected);
             }
             
