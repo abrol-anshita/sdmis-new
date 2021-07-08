@@ -500,14 +500,14 @@ class Helper
     
     public static function getCurrencyRate()
     {
-        $currencyData = file_get_contents(Yii::$app->params['currencyApi']);
+        $currencyData = file_get_contents(Yii::$app->params['currencyApiNew']);
         $currencyDataArr = \yii\helpers\Json::decode($currencyData);
 
-        if(empty($currencyData) || empty($currencyDataArr['rates']) || empty($currencyDataArr['rates']['INR'])){
+        if(empty($currencyData) || empty($currencyDataArr['USD_INR'])){
             return false;
         }
         
-        return round($currencyDataArr['rates']['INR'], 2);
+        return round($currencyDataArr['USD_INR'], 2);
     }
 
     public static function getUTCTimestampFormat($timestamp = '') {
