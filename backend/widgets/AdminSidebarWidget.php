@@ -2,11 +2,10 @@
 
 namespace backend\widgets;
 
+use common\models\Permission;
 use Yii;
 use yii\base\Widget;
 use yii\helpers\Url;
-use common\models\Permission;
-use common\models\Regional;
 
 /**
  * Description of AdminSidebarWidget
@@ -19,113 +18,86 @@ class AdminSidebarWidget extends Widget
 
     public function init()
     {
-       
+
         parent::init();
         
         if (Yii::$app->user->hasAdminRole()) {
             $this->adminMenu();
-        }
-        else if (Yii::$app->user->hasExamCenterRole()) {
+        } else if (Yii::$app->user->hasExamCenterRole()) {
             $this->examCenterMenu();
-        }
-        else if (Yii::$app->user->hasExaminerRole()) {
+        } else if (Yii::$app->user->hasExaminerRole()) {
             $this->examinerMenu();
-        }
-        else if (Yii::$app->user->hasVerifierRole()) {
+        } else if (Yii::$app->user->hasVerifierRole()) {
             $this->verifierMenu();
-        }
-        else if (Yii::$app->user->hasAdmissionVerifierRole()) {
+        } else if (Yii::$app->user->hasAdmissionVerifierRole()) {
             $this->admissionVerifierMenu();
-        }
-        else if (Yii::$app->user->hasMakerRole()) {
+        } else if (Yii::$app->user->hasMakerRole()) {
             $this->makerMenu();
-        }
-        else if (Yii::$app->user->hasAdmissionApproverRole()) {
+        } else if (Yii::$app->user->hasAdmissionApproverRole()) {
             $this->admissionApproverMenu();
-        }
-        else if (Yii::$app->user->hasAccountantRole()) {
+        } else if (Yii::$app->user->hasAccountantRole()) {
             $this->accountantMenu();
-        }
-        else if (Yii::$app->user->hasAccountsMakerRole()) {
+        } else if (Yii::$app->user->hasAccountsMakerRole()) {
             $this->accountsMakerMenu();
-        }
-        else if (Yii::$app->user->hasMPDDRole()) {
+        } else if (Yii::$app->user->hasMPDDRole()) {
             $this->mpddMenu();
-        }
-        else if (Yii::$app->user->hasRegionalCenterRole()) {
+        } else if (Yii::$app->user->hasRegionalCenterRole()) {
             $this->regionalCenterMenu();
-        }
-        else if (Yii::$app->user->hasOnDemandMakerRole()) {
+        } else if (Yii::$app->user->hasOnDemandMakerRole()) {
             $this->onDemandMenu();
-        }
-        else if (Yii::$app->user->hasOnDemandCheckerRole()) {
+        } else if (Yii::$app->user->hasOnDemandCheckerRole()) {
             $this->onDemandCheckerMenu();
-        }
-        else if (Yii::$app->user->hasCSCWalletMisRole()) {
+        } else if (Yii::$app->user->hasCSCWalletMisRole()) {
             $this->cscWalletMisMenu();
-        }
-        else if (Yii::$app->user->hasSubAdminRole()) {
+        } else if (Yii::$app->user->hasSubAdminRole()) {
             $this->subAdminMenu();
-        }
-        else if (Yii::$app->user->hasStudyCenterRole()) {
+        } else if (Yii::$app->user->hasStudyCenterRole()) {
             $this->studyCenterMenu();
-        }elseif (Yii::$app->user->hasNepiaMakerRole()) {
+        } elseif (Yii::$app->user->hasNepiaMakerRole()) {
             $this->nepiaMakerMenu();
-        }elseif (Yii::$app->user->hasNepiaCheckerRole()) {
+        } elseif (Yii::$app->user->hasNepiaCheckerRole()) {
             $this->nepiaCheckerMenu();
-        }
-        elseif (Yii::$app->user->hasPublicExamCenterRole()) {
+        } elseif (Yii::$app->user->hasPublicExamCenterRole()) {
             $this->publicExamCenterMenu();
-        }
-        elseif (Yii::$app->user->hasStudyCenterAccrediationRole()) {
+        } elseif (Yii::$app->user->hasStudyCenterAccrediationRole()) {
             $this->studyCenterAccrediationMenu();
-        }
-        elseif (Yii::$app->user->hasStudentEserviceMakerRole()) {
+        } elseif (Yii::$app->user->hasStudentEserviceMakerRole()) {
             $this->studentEserviceMakerMenu();
-        }
-        elseif (Yii::$app->user->hasStudentEserviceVerifierRole()) {
+        } elseif (Yii::$app->user->hasStudentEserviceVerifierRole()) {
             $this->studentEserviceVerifierMenu();
-        }elseif(Yii::$app->user->hasRcExaminationRole()){
+        } elseif (Yii::$app->user->hasRcExaminationRole()) {
             $this->rcExaminationMenu();
-        }elseif(Yii::$app->user->hasNodalCenterRole()){
+        } elseif (Yii::$app->user->hasNodalCenterRole()) {
             $this->nodalCenterMenu();
-        }
-        elseif (Yii::$app->user->hasTocManagerRole()) {
+        } elseif (Yii::$app->user->hasTocManagerRole()) {
             $this->tocManagerMenu();
-        }
-        elseif (Yii::$app->user->hasStudentEserviceViewerRole()) {
+        } elseif (Yii::$app->user->hasStudentEserviceViewerRole()) {
             $this->studentEserviceViewerMenu();
-        }
-        elseif (Yii::$app->user->hasStudentEserviceApproverRole()) {
+        } elseif (Yii::$app->user->hasStudentEserviceApproverRole()) {
             $this->studentEserviceApproverMenu();
-        }
-        elseif (Yii::$app->user->hasAllRcExaminationRole()) {
+        } elseif (Yii::$app->user->hasAllRcExaminationRole()) {
             $this->allRcExaminationMenu();
-        }
-        elseif (Yii::$app->user->hasAsstSSSRole()) {
+        } elseif (Yii::$app->user->hasAsstSSSRole()) {
             $this->studentEserviceAsstSSSMenu();
-        }
-        elseif (Yii::$app->user->hasSOSSSRole()) {
+        } elseif (Yii::$app->user->hasSOSSSRole()) {
             $this->studentEserviceSOSSSMenu();
-        }
-        elseif (Yii::$app->user->hasJDSSSRole()) {
+        } elseif (Yii::$app->user->hasJDSSSRole()) {
             $this->studentEserviceJDSSSMenu();
-        }
-        elseif (Yii::$app->user->hasEvalVerifierRole()) {
+        } elseif (Yii::$app->user->hasEvalVerifierRole()) {
             $this->studentEserviceEvalVerifierMenu();
+        } elseif (Yii::$app->user->hasProjectManagerRole()) {
+            $this->projectManagerMenu();
         }
-         elseif (Yii::$app->user->hasEvalApproverRole()) {
-            $this->studentEserviceEvalApproverMenu();
-        }
+
     }
-    
+
     private function allRcExaminationMenu()
     {
         return $this->menu = [
-             'home' => [
+            'home' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/home/index']),
-                'name' => 'Dashboard'
+                'name' => 'Dashboard',
             ],
             'report' => [
                 'icon' => 'fa fa-bar-chart',
@@ -146,8 +118,8 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/report/public-exam/exam-fee-report']),
                         'name' => 'Exam Fee Report',
-                    ]
-                ]
+                    ],
+                ],
             ],
             'TMA Receiving' => [
                 'icon' => 'fa fa-graduation-cap',
@@ -159,7 +131,7 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/modules/maker/tma-received-list']),
                         'name' => 'Current Session Students',
                     ],
-                     [
+                    [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/modules/maker/tma-archived-received-list']),
                         'name' => 'Previous Year Students',
@@ -169,8 +141,8 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/modules/maker/tma-late-fee-received-list']),
                         'name' => 'Late Fee Students',
                     ],
-                   
-                ]
+
+                ],
             ],
             'TMA Marking' => [
                 'icon' => 'fa fa-graduation-cap',
@@ -182,39 +154,39 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/modules/maker/tma-list']),
                         'name' => 'Current Session Students',
                     ],
-                     [
+                    [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/modules/maker/tma-archived-list']),
                         'name' => 'Previous Year Students',
                     ],
-                     [
+                    [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/modules/maker/tma-late-fee-list']),
                         'name' => 'Late Fee Students',
                     ],
-                   
-                ]
+
+                ],
             ],
-              'result-summary' => [
+            'result-summary' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/modules/maker/result-summary']),
-                'name' => 'Result Summary'
+                'name' => 'Result Summary',
             ],
             'public-exam-attendance' => [
                 'icon' => 'fa fa-list',
                 'url' => Url::toRoute(['/modules/regional/public-exam-center']),
-                'name' => 'Public Exam Attendance'
+                'name' => 'Public Exam Attendance',
             ],
         ];
     }
-    
+
     private function rcExaminationMenu()
     {
         return $this->menu = [
-             'home' => [
+            'home' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/home/index']),
-                'name' => 'Dashboard'
+                'name' => 'Dashboard',
             ],
             'report' => [
                 'icon' => 'fa fa-bar-chart',
@@ -236,8 +208,8 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/report/public-exam/exam-fee-report']),
                         'name' => 'Exam Fee Report',
                     ],
-                    
-                ]
+
+                ],
             ],
             'TMA Receivng' => [
                 'icon' => 'fa fa-graduation-cap',
@@ -263,9 +235,9 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/report/tma-report/tma-recieved-rc-ai']),
                         'name' => 'TMA Recievced And not Mark Report',
-                    ]
-                   
-                ]
+                    ],
+
+                ],
             ],
             'TMA Marking' => [
                 'icon' => 'fa fa-graduation-cap',
@@ -287,34 +259,34 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/modules/maker/tma-late-fee-list']),
                         'name' => 'Late Fee Students',
                     ],
-                   
-                ]
+
+                ],
             ],
-              'result-summary' => [
+            'result-summary' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/modules/maker/result-summary']),
-                'name' => 'Result Summary'
+                'name' => 'Result Summary',
             ],
             'public-exam-attendance' => [
                 'icon' => 'fa fa-list',
                 'url' => Url::toRoute(['/modules/regional/public-exam-center']),
-                'name' => 'Public Exam Attendance'
+                'name' => 'Public Exam Attendance',
             ],
         ];
     }
-    
+
     public function publicExamCenterMenu()
     {
         $this->menu = [
             'home' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/home/exam-center']),
-                'name' => 'Dashboard'
+                'name' => 'Dashboard',
             ],
             'attendance' => [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => Url::toRoute(['/exam/attendance']),
-                'name' => 'Mark Attendance'
+                'name' => 'Mark Attendance',
             ],
             'attendance' => [
                 'icon' => 'fa fa-window-restore"',
@@ -340,9 +312,9 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/exam/public-exam-center/calendar']),
                         'name' => 'View Calendar',
-                    ]
-                ]
-            ]
+                    ],
+                ],
+            ],
         ];
     }
 
@@ -352,29 +324,29 @@ class AdminSidebarWidget extends Widget
             'study-center' => [
                 'icon' => 'fa fa-snowflake-o',
                 'url' => Url::toRoute(['/study-center/index']),
-                'name' => 'Study Center'
+                'name' => 'Study Center',
             ],
-            
+
         ];
     }
-    
+
     public function subAdminMenu()
     {
         $this->menu = [
             'dashboard' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/home/index']),
-                'name' => 'Dashboard'
+                'name' => 'Dashboard',
             ],
             'reset-password' => [
                 'icon' => 'fa fa-key',
                 'url' => Url::toRoute(['/user/reset-study-center-password']),
-                'name' => 'Reset AI Password'
+                'name' => 'Reset AI Password',
             ],
             'otp-log' => [
                 'icon' => 'fa fa-list',
                 'url' => Url::toRoute(['/otp-log/index']),
-                'name' => 'OTP Log Summary'
+                'name' => 'OTP Log Summary',
             ],
         ];
 
@@ -433,15 +405,15 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/exam-on-demand/create']),
                         'name' => 'Book OnDemand',
-                    ]
-                ]
+                    ],
+                ],
             ];
             $this->menu['video-gallery'] = [
-                    'icon' => 'fa fa-angle-double-right',
-                    'url' => Url::toRoute(['/video-gallery/index']),
-                    'name' => 'Video Gallery'
+                'icon' => 'fa fa-angle-double-right',
+                'url' => Url::toRoute(['/video-gallery/index']),
+                'name' => 'Video Gallery',
             ];
-             $this->menu['tma-receiving'] = [
+            $this->menu['tma-receiving'] = [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
                 'name' => 'TMA Receiving Manager',
@@ -470,9 +442,9 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/report/tma-report/region-wise-tma-report']),
                         'name' => 'RC wise TMA Recievced And not Mark Report',
-                    ]
-                   
-                ]
+                    ],
+
+                ],
             ];
             $this->menu['tma-marking'] = [
                 'icon' => 'fa fa-graduation-cap',
@@ -494,13 +466,13 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/student/tma-late-fee-list']),
                         'name' => 'Late Fee Students',
                     ],
-                   
-                ]
+
+                ],
             ];
             $this->menu['existing-student-tma'] = [
                 'icon' => 'fa fa-list',
                 'url' => Url::toRoute(['/existing-student/tma-list']),
-                'name' => 'Existing Student TMA'
+                'name' => 'Existing Student TMA',
             ];
             $this->menu['toc-manager'] = [
                 'icon' => 'fa fa-list',
@@ -522,7 +494,7 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/toc-manager/export']),
                         'name' => 'Export (Result Cell)',
                     ],
-                ]
+                ],
             ];
             $this->menu['refund-manager'] = [
                 'icon' => 'fa fa-list',
@@ -533,85 +505,85 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/refund/index']),
                         'name' => 'Transaction Summary',
-                    ]
-                ]
+                    ],
+                ],
             ];
         }
         if (Yii::$app->user->hasModulePermission(Permission::USER)) {
             $this->menu['user'] = [
                 'icon' => 'fa fa-users',
                 'url' => Url::toRoute(['/user/index']),
-                'name' => 'User Manager'
+                'name' => 'User Manager',
             ];
         }
         if (Yii::$app->user->hasModulePermission(Permission::STUDY_CENTER)) {
             $this->menu['study-center'] = [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/study-center/index']),
-                'name' => 'Study Center'
+                'name' => 'Study Center',
             ];
         }
         if (Yii::$app->user->hasModulePermission(Permission::REGIONAL_CENTER)) {
             $this->menu['regional'] = [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/regional/index']),
-                'name' => 'Regional Center'
+                'name' => 'Regional Center',
             ];
         }
         if (Yii::$app->user->hasModulePermission(Permission::EXISTING_STUDENT)) {
             $this->menu['existing-student'] = [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/existing-student/index']),
-                'name' => 'Existing Student'
+                'name' => 'Existing Student',
             ];
         }
         if (Yii::$app->user->hasModulePermission(Permission::EXAM_CENTER)) {
             $this->menu['exam-center'] = [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/exam-center/index']),
-                'name' => 'Exam Center'
+                'name' => 'Exam Center',
             ];
         }
         //if (Yii::$app->user->hasModulePermission(Permission::STUDENT_ESERVICE)) {
-            $this->menu['student-eservice'] = [
-                'icon' => 'fa fa-universal-access',
-                'url' => Url::toRoute(['/student-eservice/index']),
-                'name' => 'Student E-Services'
-            ];
+        $this->menu['student-eservice'] = [
+            'icon' => 'fa fa-universal-access',
+            'url' => Url::toRoute(['/student-eservice/index']),
+            'name' => 'Student E-Services',
+        ];
         //}
         $this->menu['public-exam-attendance'] = [
             'icon' => 'fa fa-list',
             'url' => Url::toRoute(['/modules/regional/public-exam-center']),
-            'name' => 'Public Exam Attendance'
+            'name' => 'Public Exam Attendance',
         ];
         $this->menu['transaction'] = [
-                'icon' => 'fa fa-money',
-                'url' => Url::toRoute(['/transaction/index']),
-                'name' => 'Transaction Status'
+            'icon' => 'fa fa-money',
+            'url' => Url::toRoute(['/transaction/index']),
+            'name' => 'Transaction Status',
         ];
         $this->menu['award-entry'] = [
-                'icon' => 'fa fa-trophy',
-                'url' => 'javascript:void()',
-                'name' => 'Award Entry',
-                'children' => [
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/award-entry/import']),
-                        'name' => 'Import',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/award-entry/index']),
-                        'name' => 'Summary',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/award-entry/media-index']),
-                        'name' => 'Uploaded File Summary',
-                    ],
-                ]
+            'icon' => 'fa fa-trophy',
+            'url' => 'javascript:void()',
+            'name' => 'Award Entry',
+            'children' => [
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/award-entry/import']),
+                    'name' => 'Import',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/award-entry/index']),
+                    'name' => 'Summary',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/award-entry/media-index']),
+                    'name' => 'Uploaded File Summary',
+                ],
+            ],
         ];
-        
+
         $this->menu['report'] = [
             'icon' => 'fa fa-list-alt',
             'url' => 'javascript:void()',
@@ -656,7 +628,7 @@ class AdminSidebarWidget extends Widget
                 ],
             ],
         ];
-        
+
     }
 
     public function onDemandCheckerMenu()
@@ -665,7 +637,7 @@ class AdminSidebarWidget extends Widget
             'dashboard' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/home/index']),
-                'name' => 'Dashboard'
+                'name' => 'Dashboard',
             ],
             'student' => [
                 'icon' => 'fa fa-graduation-cap',
@@ -682,7 +654,7 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/ondemand/checker/approved']),
                         'name' => 'Approved',
                     ],
-                ]
+                ],
             ],
             'student-eservices' => [
                 'icon' => 'fa fa-graduation-cap',
@@ -691,14 +663,14 @@ class AdminSidebarWidget extends Widget
             ],
         ];
     }
-    
+
     public function nepiaCheckerMenu()
     {
         $this->menu = [
             'dashboard' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/home/index']),
-                'name' => 'Dashboard'
+                'name' => 'Dashboard',
             ],
             'student' => [
                 'icon' => 'fa fa-graduation-cap',
@@ -715,18 +687,18 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/nepia/checker/approved']),
                         'name' => 'Approved',
                     ],
-                ]
+                ],
             ],
         ];
     }
-    
+
     public function onDemandMenu()
     {
         $this->menu = [
             'dashboard' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/home/index']),
-                'name' => 'Dashboard'
+                'name' => 'Dashboard',
             ],
             'student' => [
                 'icon' => 'fa fa-graduation-cap',
@@ -748,7 +720,7 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/ondemand/maker/toc']),
                         'name' => 'Export',
                     ],
-                ]
+                ],
             ],
             'student-eservices' => [
                 'icon' => 'fa fa-graduation-cap',
@@ -775,31 +747,31 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/toc-manager/export']),
                         'name' => 'Export (Result Cell)',
                     ],
-                ]
+                ],
             ],
             'transaction' => [
                 'icon' => 'fa fa-money',
                 'url' => Url::toRoute(['/transaction/index']),
-                'name' => 'Transaction Status'
+                'name' => 'Transaction Status',
             ],
         ];
-        
-        if(Yii::$app->user->identity->username = "hqverifier_sunish"){
+
+        if (Yii::$app->user->identity->username = "hqverifier_sunish") {
             $this->menu['video-gallery'] = [
                 'icon' => 'fa fa-list',
                 'url' => Url::toRoute(['/video-gallery/index']),
-                'name' => 'Video Gallery'
+                'name' => 'Video Gallery',
             ];
         }
     }
-    
+
     public function nepiaMakerMenu()
     {
         $this->menu = [
             'dashboard' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/home/index']),
-                'name' => 'Dashboard'
+                'name' => 'Dashboard',
             ],
             'student' => [
                 'icon' => 'fa fa-graduation-cap',
@@ -815,39 +787,39 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/nepia/maker/approved']),
                         'name' => 'Approved',
-                    ]
-                ]
+                    ],
+                ],
             ],
             'transaction' => [
                 'icon' => 'fa fa-money',
                 'url' => Url::toRoute(['/transaction/index']),
-                'name' => 'Transaction Status'
+                'name' => 'Transaction Status',
             ],
         ];
     }
-    
+
     public function regionalCenterMenu()
     {
         $this->menu = [
             'dashboard' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/home/index']),
-                'name' => 'Dashboard'
+                'name' => 'Dashboard',
             ],
             'registraion-dashboard' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/home/registration-dashboard']),
-                'name' => 'Stream Wise Counters'
+                'name' => 'Stream Wise Counters',
             ],
             'summary' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/modules/regional/index']),
-                'name' => 'Summary'
+                'name' => 'Summary',
             ],
             'public-exam-attendance' => [
                 'icon' => 'fa fa-list',
                 'url' => Url::toRoute(['/modules/regional/public-exam-center']),
-                'name' => 'Public Exam Attendance'
+                'name' => 'Public Exam Attendance',
             ],
             'tma-received-not-marked' => [
                 'icon' => 'fa fa-angle-double-right',
@@ -858,7 +830,7 @@ class AdminSidebarWidget extends Widget
                 'icon' => 'fa fa-angle-double-right',
                 'url' => Url::toRoute(['/report/tma-report/region-wise-tma-report']),
                 'name' => 'RC wise TMA Recievced And not Mark Report',
-            ]
+            ],
         ];
     }
 
@@ -868,57 +840,57 @@ class AdminSidebarWidget extends Widget
             'dashboard' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/modules/exam-center/index']),
-                'name' => 'Dashboard'
+                'name' => 'Dashboard',
             ],
             'summary' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/modules/exam-center/summary']),
-                'name' => 'Summary'
+                'name' => 'Summary',
             ],
             'attendance' => [
                 'icon' => 'fa fa-file-pdf-o',
                 'url' => Url::toRoute(['/modules/exam-center/attendance']),
                 'name' => 'Attendance (pdf)',
-                'target' => '_blank'
+                'target' => '_blank',
             ],
             'attendance-unsorted' => [
                 'icon' => 'fa fa-file-pdf-o',
                 'url' => Url::toRoute(['/modules/exam-center/unsorted-attendance']),
                 'name' => 'Unsorted Attendance (pdf)',
-                'target' => '_blank'
+                'target' => '_blank',
             ],
             'attendance-csv' => [
                 'icon' => 'fa fa-file-excel-o',
                 'url' => Url::toRoute(['/modules/exam-center/csv-attendance']),
-                'name' => 'Attendance (csv)'
+                'name' => 'Attendance (csv)',
             ],
             'attendance-unsorted-csv' => [
                 'icon' => 'fa fa-file-excel-o',
                 'url' => Url::toRoute(['/modules/exam-center/csv-unsorted-attendance']),
-                'name' => 'Unsorted Attendance (csv)'
+                'name' => 'Unsorted Attendance (csv)',
             ],
             'practical-attendance' => [
                 'icon' => 'fa fa-file',
                 'url' => Url::toRoute(['/modules/exam-center/practical-attendance']),
                 'name' => 'Practical Attendance',
-                'target'=>'_blank',
+                'target' => '_blank',
             ],
             'mark-attendance' => [
                 'icon' => 'fa fa-users',
                 'url' => Url::toRoute(['/modules/exam-center/mark-attendance']),
-                'name' => 'Mark Attendance'
+                'name' => 'Mark Attendance',
             ],
             'practical-award-entry' => [
                 'icon' => 'fa fa-file',
                 'url' => Url::toRoute(['/summative-assessment/index']),
-                'name' => 'Practical Award Entry'
+                'name' => 'Practical Award Entry',
             ],
             'ode-attendance' => [
                 'icon' => 'fa fa-file',
                 'url' => Url::toRoute(['/report/ode/attendance']),
                 'name' => 'ODE Attendance Report',
-                'target'=>'_blank',
-            ]
+                'target' => '_blank',
+            ],
         ];
     }
 
@@ -928,12 +900,12 @@ class AdminSidebarWidget extends Widget
             'dashboard' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/modules/examiner/index']),
-                'name' => 'Dashboard'
+                'name' => 'Dashboard',
             ],
             'summary' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/modules/examiner/summary']),
-                'name' => 'Summary'
+                'name' => 'Summary',
             ],
         ];
     }
@@ -944,12 +916,12 @@ class AdminSidebarWidget extends Widget
             'dashboard' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/home/index']),
-                'name' => 'Dashboard'
+                'name' => 'Dashboard',
             ],
             'registraion-dashboard' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/home/registration-dashboard']),
-                'name' => 'Stream Wise Counters'
+                'name' => 'Stream Wise Counters',
             ],
             'student' => [
                 'icon' => 'fa fa-graduation-cap',
@@ -974,7 +946,7 @@ class AdminSidebarWidget extends Widget
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/existing-student/index']),
-                        'name' => 'Existing Student'
+                        'name' => 'Existing Student',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
@@ -1006,7 +978,7 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/student/recheck-fee-paid']),
                         'name' => 'Recheck/Re-eval Fee Paid',
                     ],
-                   
+
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/exam-on-demand/create']),
@@ -1026,25 +998,25 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['export/index']),
                         'name' => 'Photo/Subject Export',
-                    ]
-                ]
+                    ],
+                ],
             ],
             'tma-receiving' => [
                 'icon' => 'fa fa-list',
                 'url' => 'javascript:void()',
                 'name' => 'TMA Receiving List',
                 'children' => [
-                     [
+                    [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/student/tma-received-list']),
                         'name' => 'Current Session Students',
                     ],
-                     [
+                    [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/student/tma-archived-received-list']),
                         'name' => 'Previous Year Students',
                     ],
-                     [
+                    [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/student/tma-late-fee-received-list']),
                         'name' => 'Late Fee  Students',
@@ -1058,40 +1030,40 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/report/tma-report/region-wise-tma-report']),
                         'name' => 'RC wise TMA Recievced And not Mark Report',
-                    ]
-                ]
+                    ],
+                ],
             ],
-             'tma-marking' => [
+            'tma-marking' => [
                 'icon' => 'fa fa-list',
                 'url' => 'javascript:void()',
                 'name' => 'TMA Marking',
                 'children' => [
-                     [
+                    [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/student/tma-list']),
                         'name' => 'Current Session Students',
                     ],
-                     [
+                    [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/student/tma-archived-list']),
                         'name' => 'Previous Year Students',
                     ],
-                     [
+                    [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/student/tma-late-fee-list']),
                         'name' => 'Late Fee  Students',
                     ],
-                ]
+                ],
             ],
             'existing-student-tma' => [
                 'icon' => 'fa fa-list',
                 'url' => Url::toRoute(['/existing-student/tma-list']),
-                'name' => 'Existing Student TMA'
+                'name' => 'Existing Student TMA',
             ],
             'otp-log' => [
                 'icon' => 'fa fa-list',
                 'url' => Url::toRoute(['/otp-log/index']),
-                'name' => 'OTP Log Summary'
+                'name' => 'OTP Log Summary',
             ],
             'public-exam' => [
                 'icon' => 'fa fa-list',
@@ -1101,7 +1073,7 @@ class AdminSidebarWidget extends Widget
                     [
                         'icon' => 'fa fa-download',
                         'url' => Url::toRoute(['/exam/attendance/download-attendance']),
-                        'name' => 'Download Sheet'
+                        'name' => 'Download Sheet',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
@@ -1111,20 +1083,20 @@ class AdminSidebarWidget extends Widget
                     [
                         'icon' => 'fa fa-list',
                         'url' => Url::toRoute(['/modules/regional/public-exam-center']),
-                        'name' => 'Public Exam Attendance'
-                    ]
-                ]
+                        'name' => 'Public Exam Attendance',
+                    ],
+                ],
             ],
             'practical-Attendance' => [
                 'icon' => 'fa fa-book',
                 'url' => 'https://examsadmin.nios.ac.in',
                 'name' => 'Practical Attendance',
-                'target'=>'_blank',
+                'target' => '_blank',
             ],
             'regional' => [
                 'icon' => 'fa fa-ravelry',
                 'url' => Url::toRoute(['/regional/index']),
-                'name' => 'Regional Center'
+                'name' => 'Regional Center',
             ],
             'study-center' => [
                 'icon' => 'fa fa-snowflake-o',
@@ -1139,19 +1111,19 @@ class AdminSidebarWidget extends Widget
                     [
                         'icon' => 'fa fa fa-random',
                         'url' => Url::toRoute(['/study-center/shift-students']),
-                        'name' => 'Shift Students'
+                        'name' => 'Shift Students',
                     ],
                     [
                         'icon' => 'fa fa-users',
                         'url' => Url::toRoute(['/study-center/create-user']),
                         'name' => 'Create Users',
                     ],
-                ]
+                ],
             ],
             'eaccr' => [
                 'icon' => 'fa fa-server',
                 'url' => Url::toRoute(['/ai/center-registration/index']),
-                'name' => 'Center Registration'
+                'name' => 'Center Registration',
             ],
             'examcenter' => [
                 'icon' => 'fa fa-server',
@@ -1161,40 +1133,40 @@ class AdminSidebarWidget extends Widget
                     [
                         'icon' => 'fa fa-server',
                         'url' => Url::toRoute(['/exam-center/index']),
-                        'name' => 'Exam Center'
+                        'name' => 'Exam Center',
                     ],
                     [
                         'icon' => 'fa fa-server',
                         'url' => Url::toRoute(['/exam-center/exam-seats']),
-                        'name' => 'Exam Seats'
+                        'name' => 'Exam Seats',
                     ],
                     [
                         'icon' => 'fa fa-server',
                         'url' => Url::toRoute(['/report/ode/attendance']),
-                        'name' => 'ODE attendance Report'
+                        'name' => 'ODE attendance Report',
                     ],
                     [
                         'icon' => 'fa fa-file',
                         'url' => Url::toRoute(['/summative-assessment/index']),
-                        'name' => 'Practical Award Entry'
+                        'name' => 'Practical Award Entry',
                     ],
-                ]
+                ],
             ],
             'transaction' => [
                 'icon' => 'fa fa-money',
                 'url' => Url::toRoute(['/transaction/index']),
-                'name' => 'Transaction Status'
+                'name' => 'Transaction Status',
             ],
             'cache-bust' => [
                 'icon' => 'fa fa-file',
                 'url' => Url::toRoute(['/student/clear-cache']),
-                'name' => 'Clear Cache'
+                'name' => 'Clear Cache',
             ],
-            
+
             'other-transaction' => [
                 'icon' => 'fa fa-money',
                 'url' => Url::toRoute(['/other-transaction/index']),
-                'name' => 'Other Transaction'
+                'name' => 'Other Transaction',
             ],
             'user' => [
                 'icon' => 'fa fa-user-plus',
@@ -1209,14 +1181,14 @@ class AdminSidebarWidget extends Widget
                     [
                         'icon' => 'fa fa fa-key',
                         'url' => Url::toRoute(['/role']),
-                        'name' => 'User Groups'
+                        'name' => 'User Groups',
                     ],
                     [
                         'icon' => 'fa fa-list',
                         'url' => Url::toRoute(['/user-activity/index']),
-                        'name' => 'User Activity'
-                    ]
-                ]
+                        'name' => 'User Activity',
+                    ],
+                ],
             ],
             'location' => [
                 'icon' => 'fa fa-location-arrow',
@@ -1238,17 +1210,17 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/location/district']),
                         'name' => 'District',
                     ],
-                ]
+                ],
             ],
             'eservice' => [
                 'icon' => 'fa fa-universal-access',
                 'url' => Url::toRoute(['/eservice/index']),
-                'name' => 'E-Service'
+                'name' => 'E-Service',
             ],
             'student-eservice' => [
                 'icon' => 'fa fa-universal-access',
                 'url' => Url::toRoute(['/student-eservice/index']),
-                'name' => 'Student E-Services'
+                'name' => 'Student E-Services',
             ],
             'award-entry' => [
                 'icon' => 'fa fa-trophy',
@@ -1270,7 +1242,7 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/award-entry/media-index']),
                         'name' => 'Uploaded File Summary',
                     ],
-                ]
+                ],
             ],
             'toc-manager' => [
                 'icon' => 'fa fa-list',
@@ -1292,7 +1264,7 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/toc-manager/export']),
                         'name' => 'Export (Result Cell)',
                     ],
-                ]
+                ],
             ],
             'refund-manager' => [
                 'icon' => 'fa fa-list',
@@ -1309,7 +1281,7 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/refund/summary']),
                         'name' => 'Refund Summary',
                     ],
-                ]
+                ],
             ],
             'master' => [
                 'icon' => 'fa fa-server',
@@ -1319,59 +1291,59 @@ class AdminSidebarWidget extends Widget
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/course']),
-                        'name' => 'Course'
+                        'name' => 'Course',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/course-group']),
-                        'name' => 'Course Group'
+                        'name' => 'Course Group',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/subject']),
-                        'name' => 'Subject'
+                        'name' => 'Subject',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/course-group-subject']),
-                        'name' => 'Course Group Subject'
+                        'name' => 'Course Group Subject',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/course-medium']),
-                        'name' => 'Course Medium'
+                        'name' => 'Course Medium',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/board']),
-                        'name' => 'Board'
+                        'name' => 'Board',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/medium']),
-                        'name' => 'Medium'
+                        'name' => 'Medium',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/block-date']),
-                        'name' => 'Block Date'
+                        'name' => 'Block Date',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/banner/index']),
-                        'name' => 'Banner'
+                        'name' => 'Banner',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/event/index']),
-                        'name' => 'Event'
+                        'name' => 'Event',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/video-gallery/index']),
-                        'name' => 'Video Gallery'
-                    ]
-                ]
+                        'name' => 'Video Gallery',
+                    ],
+                ],
             ],
             'setup' => [
                 'icon' => 'fa fa-cogs',
@@ -1381,29 +1353,29 @@ class AdminSidebarWidget extends Widget
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/academic-year']),
-                        'name' => 'Academic Year'
+                        'name' => 'Academic Year',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/stream']),
-                        'name' => 'Stream'
+                        'name' => 'Stream',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/block']),
-                        'name' => 'Block'
+                        'name' => 'Block',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/block-date']),
-                        'name' => 'Block Date'
+                        'name' => 'Block Date',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/list-type']),
-                        'name' => 'List Type'
-                    ]
-                ]
+                        'name' => 'List Type',
+                    ],
+                ],
             ],
             'template' => [
                 'icon' => 'fa fa-cogs',
@@ -1413,19 +1385,19 @@ class AdminSidebarWidget extends Widget
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/template/email/index']),
-                        'name' => 'Email'
+                        'name' => 'Email',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/template/sms/index']),
-                        'name' => 'Sms'
+                        'name' => 'Sms',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/template/reason-message/index']),
-                        'name' => 'Document'
-                    ]
-                ]
+                        'name' => 'Document',
+                    ],
+                ],
             ],
             'report' => [
                 'icon' => 'fa fa-bar-chart',
@@ -1474,8 +1446,8 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/auth/sc-wise-dril-down-report']),
                         'name' => 'AI wise students',
                         'target' => '_blank',
-                    ]
-                ]
+                    ],
+                ],
             ],
             'studentreports' => [
                 'icon' => 'fa fa-bar-chart',
@@ -1497,18 +1469,18 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/report/student-reports/rc-wise-students']),
                         'name' => 'Regional Centre wise number of students',
                     ],
-                     [
+                    [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/report/student-reports/subject-wise-examfee']),
                         'name' => 'Student list who paid exam fee with subjects',
                     ],
-                    
-                ]
+
+                ],
             ],
             'student-connection' => [
                 'icon' => '',
                 'url' => Url::toRoute(['/student-connection/index']),
-                'name' => 'Message Log'
+                'name' => 'Message Log',
             ],
         ];
     }
@@ -1516,10 +1488,10 @@ class AdminSidebarWidget extends Widget
     private function accountantMenu()
     {
         return $this->menu = [
-             'home' => [
+            'home' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/home/index']),
-                'name' => 'Dashboard'
+                'name' => 'Dashboard',
             ],
             'student' => [
                 'icon' => 'fa fa-graduation-cap',
@@ -1536,12 +1508,12 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/modules/accountant/unpaid']),
                         'name' => 'Unpaid',
                     ],
-                ]
+                ],
             ],
             'transaction' => [
                 'icon' => 'fa fa-money',
                 'url' => Url::toRoute(['/transaction/index']),
-                'name' => 'Transaction Status'
+                'name' => 'Transaction Status',
             ],
             'refund-manager' => [
                 'icon' => 'fa fa-list',
@@ -1552,10 +1524,10 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/refund/index']),
                         'name' => 'Transaction Summary',
-                    ]
-                ]
+                    ],
+                ],
             ],
-             'report' => [
+            'report' => [
                 'icon' => 'fa fa-bar-chart',
                 'url' => 'javascript:void()',
                 'name' => 'Reports',
@@ -1564,25 +1536,25 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/report/account']),
                         'name' => 'Accounts',
-                    ]
-                ]
+                    ],
+                ],
             ],
-            
+
         ];
     }
-    
+
     private function accountsMakerMenu()
     {
         return $this->menu = [
             'home' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/home/index']),
-                'name' => 'Dashboard'
+                'name' => 'Dashboard',
             ],
             'transaction' => [
                 'icon' => 'fa fa-money',
                 'url' => Url::toRoute(['/transaction/index']),
-                'name' => 'Transaction Status'
+                'name' => 'Transaction Status',
             ],
             'refund-manager' => [
                 'icon' => 'fa fa-list',
@@ -1598,10 +1570,10 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/refund/summary']),
                         'name' => 'Refund Summary',
-                    ]
-                ]
-            ]
-            
+                    ],
+                ],
+            ],
+
         ];
     }
 
@@ -1611,18 +1583,18 @@ class AdminSidebarWidget extends Widget
             'studymaterial' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/modules/mpdd/index']),
-                'name' => 'Study Material Dispatch'
+                'name' => 'Study Material Dispatch',
             ],
         ];
     }
-    
+
     private function makerMenu()
     {
         $this->menu = [
-             'home' => [
+            'home' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/home/index']),
-                'name' => 'Dashboard'
+                'name' => 'Dashboard',
             ],
             'student' => [
                 'icon' => 'fa fa-graduation-cap',
@@ -1645,12 +1617,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Export',
                     ],
 //                    [
-//                        'icon' => 'fa fa-angle-double-right',
-//                        'url' => Url::toRoute(['/modules/maker/tma-list']),
-//                        'name' => 'TMA Marking',
-//                    ],
-                   
-                ]
+                    //                        'icon' => 'fa fa-angle-double-right',
+                    //                        'url' => Url::toRoute(['/modules/maker/tma-list']),
+                    //                        'name' => 'TMA Marking',
+                    //                    ],
+
+                ],
             ],
             'toc-manager' => [
                 'icon' => 'fa fa-list',
@@ -1672,28 +1644,28 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/toc-manager/export']),
                         'name' => 'Export (Result Cell)',
                     ],
-                ]
+                ],
             ],
             'public-exam-attendance' => [
                 'icon' => 'fa fa-list',
                 'url' => Url::toRoute(['/modules/regional/public-exam-center']),
-                'name' => 'Public Exam Attendance'
+                'name' => 'Public Exam Attendance',
             ],
             'transaction' => [
                 'icon' => 'fa fa-money',
                 'url' => Url::toRoute(['/transaction/index']),
-                'name' => 'Transaction Status'
+                'name' => 'Transaction Status',
             ],
             'reset-password' => [
                 'icon' => 'fa fa-key',
                 'url' => Url::toRoute(['/user/reset-study-center-password']),
-                'name' => 'Reset AI Password'
+                'name' => 'Reset AI Password',
             ],
             'practical-Attendance' => [
                 'icon' => 'fa fa-book',
                 'url' => 'https://examsadmin.nios.ac.in',
                 'name' => 'Practical Attendance',
-                'target'=>'_blank',
+                'target' => '_blank',
             ],
             'student-eservices' => [
                 'icon' => 'fa fa-graduation-cap',
@@ -1709,8 +1681,8 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/modules/maker/attendance']),
                         'name' => 'View Attendance',
-                    ]
-                ]
+                    ],
+                ],
             ],
             'study-center' => [
                 'icon' => 'fa fa-snowflake-o',
@@ -1722,9 +1694,9 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/study-center/index']),
                         'name' => 'Summary',
                     ],
-                ]
+                ],
             ],
-             'report' => [
+            'report' => [
                 'icon' => 'fa fa-bar-chart',
                 'url' => 'javascript:void()',
                 'name' => 'Reports',
@@ -1753,36 +1725,36 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/report/public-exam/exam-fee-report']),
                         'name' => 'Public Exam Report',
-                    ]
-                ]
+                    ],
+                ],
             ],
         ];
 //        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-//        if(!empty($userConnectionModel) && !empty($userConnectionModel['regional_code']) && 
-//                in_array($userConnectionModel['regional_code'], [Regional::REGION_CODE_RANCHI, Regional::REGION_CODE_GANDHINAGAR])){
-                $this->menu['award-entry'] = [
-                        'icon' => 'fa fa-trophy',
-                        'url' => 'javascript:void()',
-                        'name' => 'Award Entry',
-                        'children' => [
-                            [
-                                'icon' => 'fa fa-angle-double-right',
-                                'url' => Url::toRoute(['/award-entry/index']),
-                                'name' => 'Summary',
-                            ],
-                        ]
-                ];
+        //        if(!empty($userConnectionModel) && !empty($userConnectionModel['regional_code']) &&
+        //                in_array($userConnectionModel['regional_code'], [Regional::REGION_CODE_RANCHI, Regional::REGION_CODE_GANDHINAGAR])){
+        $this->menu['award-entry'] = [
+            'icon' => 'fa fa-trophy',
+            'url' => 'javascript:void()',
+            'name' => 'Award Entry',
+            'children' => [
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/award-entry/index']),
+                    'name' => 'Summary',
+                ],
+            ],
+        ];
 //        }
         return $this->menu;
     }
-    
+
     private function admissionApproverMenu()
     {
         return $this->menu = [
-             'home' => [
+            'home' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/home/index']),
-                'name' => 'Dashboard'
+                'name' => 'Dashboard',
             ],
             'student' => [
                 'icon' => 'fa fa-graduation-cap',
@@ -1805,89 +1777,89 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Export',
                     ],
 //                    [
-//                        'icon' => 'fa fa-angle-double-right',
-//                        'url' => Url::toRoute(['/modules/maker/tma-list']),
-//                        'name' => 'TMA Marking',
-//                    ],
-                   
-                ]
+                    //                        'icon' => 'fa fa-angle-double-right',
+                    //                        'url' => Url::toRoute(['/modules/maker/tma-list']),
+                    //                        'name' => 'TMA Marking',
+                    //                    ],
+
+                ],
             ],
 //            'public-exam-attendance' => [
-//                'icon' => 'fa fa-list',
-//                'url' => Url::toRoute(['/modules/regional/public-exam-center']),
-//                'name' => 'Public Exam Attendance'
-//            ],
-//            'reset-password' => [
-//                'icon' => 'fa fa-key',
-//                'url' => Url::toRoute(['/user/reset-study-center-password']),
-//                'name' => 'Reset AI Password'
-//            ],
-//            'practical-Attendance' => [
-//                'icon' => 'fa fa-book',
-//                'url' => Url::toRoute(['/exam/attendance-sheet/practical']),
-//                'name' => 'Practical Attendance'
-//            ],
-//            'student-eservices' => [
-//                'icon' => 'fa fa-graduation-cap',
-//                'url' => Url::toRoute(['/modules/eservice-maker']),
-//                'name' => 'Student E-Services',
-//            ],
-//            'public-exam' => [
-//                'icon' => 'fa fa-list',
-//                'url' => 'javascript:void()',
-//                'name' => 'Public Exam',
-//                'children' => [
-//                    [
-//                        'icon' => 'fa fa-angle-double-right',
-//                        'url' => Url::toRoute(['/modules/maker/attendance']),
-//                        'name' => 'View Attendance',
-//                    ]
-//                ]
-//            ],
-//            'study-center' => [
-//                'icon' => 'fa fa-snowflake-o',
-//                'url' => 'javascript:void(0);',
-//                'name' => 'Study Center Manager',
-//                'children' => [
-//                    [
-//                        'icon' => 'fa fa-angle-double-right',
-//                        'url' => Url::toRoute(['/study-center/index']),
-//                        'name' => 'Summary',
-//                    ],
-//                ]
-//            ],
-//             'report' => [
-//                'icon' => 'fa fa-bar-chart',
-//                'url' => 'javascript:void()',
-//                'name' => 'Reports',
-//                'children' => [
-//                    [
-//                        'icon' => 'fa fa-angle-double-right',
-//                        'url' => Url::toRoute(['/report/account']),
-//                        'name' => 'Accounts',
-//                    ],
-//                    [
-//                        'icon' => 'fa fa-angle-double-right',
-//                        'url' => Url::toRoute(['/report/public-exam/recheck-report']),
-//                        'name' => 'Recheck/Re-eval Report',
-//                    ],
-//                    [
-//                        'icon' => 'fa fa-angle-double-right',
-//                        'url' => Url::toRoute(['/report/public-exam/tma']),
-//                        'name' => 'TMA Report',
-//                    ],
-//                    [
-//                        'icon' => 'fa fa-angle-double-right',
-//                        'url' => Url::toRoute(['/report/public-exam/admission-course-wise']),
-//                        'name' => 'Admission Report',
-//                    ],
-//                    [
-//                        'icon' => 'fa fa-angle-double-right',
-//                        'url' => Url::toRoute(['/report/public-exam/exam-fee-report']),
-//                        'name' => 'Public Exam Report',
-//                    ]
-//                ]
-//            ],
+            //                'icon' => 'fa fa-list',
+            //                'url' => Url::toRoute(['/modules/regional/public-exam-center']),
+            //                'name' => 'Public Exam Attendance'
+            //            ],
+            //            'reset-password' => [
+            //                'icon' => 'fa fa-key',
+            //                'url' => Url::toRoute(['/user/reset-study-center-password']),
+            //                'name' => 'Reset AI Password'
+            //            ],
+            //            'practical-Attendance' => [
+            //                'icon' => 'fa fa-book',
+            //                'url' => Url::toRoute(['/exam/attendance-sheet/practical']),
+            //                'name' => 'Practical Attendance'
+            //            ],
+            //            'student-eservices' => [
+            //                'icon' => 'fa fa-graduation-cap',
+            //                'url' => Url::toRoute(['/modules/eservice-maker']),
+            //                'name' => 'Student E-Services',
+            //            ],
+            //            'public-exam' => [
+            //                'icon' => 'fa fa-list',
+            //                'url' => 'javascript:void()',
+            //                'name' => 'Public Exam',
+            //                'children' => [
+            //                    [
+            //                        'icon' => 'fa fa-angle-double-right',
+            //                        'url' => Url::toRoute(['/modules/maker/attendance']),
+            //                        'name' => 'View Attendance',
+            //                    ]
+            //                ]
+            //            ],
+            //            'study-center' => [
+            //                'icon' => 'fa fa-snowflake-o',
+            //                'url' => 'javascript:void(0);',
+            //                'name' => 'Study Center Manager',
+            //                'children' => [
+            //                    [
+            //                        'icon' => 'fa fa-angle-double-right',
+            //                        'url' => Url::toRoute(['/study-center/index']),
+            //                        'name' => 'Summary',
+            //                    ],
+            //                ]
+            //            ],
+            //             'report' => [
+            //                'icon' => 'fa fa-bar-chart',
+            //                'url' => 'javascript:void()',
+            //                'name' => 'Reports',
+            //                'children' => [
+            //                    [
+            //                        'icon' => 'fa fa-angle-double-right',
+            //                        'url' => Url::toRoute(['/report/account']),
+            //                        'name' => 'Accounts',
+            //                    ],
+            //                    [
+            //                        'icon' => 'fa fa-angle-double-right',
+            //                        'url' => Url::toRoute(['/report/public-exam/recheck-report']),
+            //                        'name' => 'Recheck/Re-eval Report',
+            //                    ],
+            //                    [
+            //                        'icon' => 'fa fa-angle-double-right',
+            //                        'url' => Url::toRoute(['/report/public-exam/tma']),
+            //                        'name' => 'TMA Report',
+            //                    ],
+            //                    [
+            //                        'icon' => 'fa fa-angle-double-right',
+            //                        'url' => Url::toRoute(['/report/public-exam/admission-course-wise']),
+            //                        'name' => 'Admission Report',
+            //                    ],
+            //                    [
+            //                        'icon' => 'fa fa-angle-double-right',
+            //                        'url' => Url::toRoute(['/report/public-exam/exam-fee-report']),
+            //                        'name' => 'Public Exam Report',
+            //                    ]
+            //                ]
+            //            ],
         ];
     }
 
@@ -1897,7 +1869,7 @@ class AdminSidebarWidget extends Widget
             'home' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/home/index']),
-                'name' => 'Dashboard'
+                'name' => 'Dashboard',
             ],
             'student' => [
                 'icon' => 'fa fa-location-arrow',
@@ -1915,12 +1887,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Approved',
                     ],
 //                    [
-//                        'icon' => 'fa fa-angle-double-right',
-//                        'url' => Url::toRoute(['/modules/verifier/tma-list']),
-//                        'name' => 'TMA Marking',
-//                    ],
-                   
-                ]
+                    //                        'icon' => 'fa fa-angle-double-right',
+                    //                        'url' => Url::toRoute(['/modules/verifier/tma-list']),
+                    //                        'name' => 'TMA Marking',
+                    //                    ],
+
+                ],
             ],
             'student-eservices' => [
                 'icon' => 'fa fa-graduation-cap',
@@ -1928,38 +1900,38 @@ class AdminSidebarWidget extends Widget
                 'name' => 'Student E-Services',
             ],
 //            'public-exam-attendance' => [
-//                'icon' => 'fa fa-list',
-//                'url' => Url::toRoute(['/modules/regional/public-exam-center']),
-//                'name' => 'Public Exam Attendance'
-//            ],
+            //                'icon' => 'fa fa-list',
+            //                'url' => Url::toRoute(['/modules/regional/public-exam-center']),
+            //                'name' => 'Public Exam Attendance'
+            //            ],
         ];
-        
+
 //        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-//        if(!empty($userConnectionModel) && !empty($userConnectionModel['regional_code']) && 
-//                in_array($userConnectionModel['regional_code'], [Regional::REGION_CODE_RANCHI, Regional::REGION_CODE_GANDHINAGAR])){
-                $this->menu['award-entry'] = [
-                        'icon' => 'fa fa-trophy',
-                        'url' => 'javascript:void()',
-                        'name' => 'Award Entry',
-                        'children' => [
-                            [
-                                'icon' => 'fa fa-angle-double-right',
-                                'url' => Url::toRoute(['/award-entry/index']),
-                                'name' => 'Summary',
-                            ],
-                        ]
-                ];
+        //        if(!empty($userConnectionModel) && !empty($userConnectionModel['regional_code']) &&
+        //                in_array($userConnectionModel['regional_code'], [Regional::REGION_CODE_RANCHI, Regional::REGION_CODE_GANDHINAGAR])){
+        $this->menu['award-entry'] = [
+            'icon' => 'fa fa-trophy',
+            'url' => 'javascript:void()',
+            'name' => 'Award Entry',
+            'children' => [
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/award-entry/index']),
+                    'name' => 'Summary',
+                ],
+            ],
+        ];
 //        }
         return $this->menu;
     }
-    
+
     private function admissionVerifierMenu()
     {
         return $this->menu = [
             'home' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/home/index']),
-                'name' => 'Dashboard'
+                'name' => 'Dashboard',
             ],
             'student' => [
                 'icon' => 'fa fa-location-arrow',
@@ -1977,23 +1949,23 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Approved',
                     ],
 //                    [
-//                        'icon' => 'fa fa-angle-double-right',
-//                        'url' => Url::toRoute(['/modules/verifier/tma-list']),
-//                        'name' => 'TMA Marking',
-//                    ],
-                   
-                ]
+                    //                        'icon' => 'fa fa-angle-double-right',
+                    //                        'url' => Url::toRoute(['/modules/verifier/tma-list']),
+                    //                        'name' => 'TMA Marking',
+                    //                    ],
+
+                ],
             ],
 //            'student-eservices' => [
-//                'icon' => 'fa fa-graduation-cap',
-//                'url' => Url::toRoute(['/modules/eservice-verifier']),
-//                'name' => 'Student E-Services',
-//            ],
-//            'public-exam-attendance' => [
-//                'icon' => 'fa fa-list',
-//                'url' => Url::toRoute(['/modules/regional/public-exam-center']),
-//                'name' => 'Public Exam Attendance'
-//            ],
+            //                'icon' => 'fa fa-graduation-cap',
+            //                'url' => Url::toRoute(['/modules/eservice-verifier']),
+            //                'name' => 'Student E-Services',
+            //            ],
+            //            'public-exam-attendance' => [
+            //                'icon' => 'fa fa-list',
+            //                'url' => Url::toRoute(['/modules/regional/public-exam-center']),
+            //                'name' => 'Public Exam Attendance'
+            //            ],
         ];
     }
 
@@ -2003,12 +1975,12 @@ class AdminSidebarWidget extends Widget
             'studymaterial' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/modules/csc-wallet/index']),
-                'name' => 'MIS CSC Wallet'
+                'name' => 'MIS CSC Wallet',
             ],
             'process-refund' => [
                 'icon' => 'fa fa-money',
                 'url' => Url::toRoute(['/modules/csc-wallet/process-refund']),
-                'name' => 'Process Refund'
+                'name' => 'Process Refund',
             ],
             'refund-summary' => [
                 'icon' => 'fa fa-graduation-cap',
@@ -2025,18 +1997,18 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/modules/csc-wallet/other-refund-summary']),
                         'name' => 'Non Existing Transactions',
                     ],
-                ]
+                ],
             ],
         ];
     }
-    
+
     public function studyCenterMenu()
     {
         $this->menu = [
             'dashboard' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/home/index']),
-                'name' => 'Dashboard'
+                'name' => 'Dashboard',
             ],
             'student' => [
                 'icon' => 'fa fa-graduation-cap',
@@ -2052,21 +2024,21 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/modules/study-center/unpaid']),
                         'name' => 'Unpaid',
-                    ]
-                    
-                ]
+                    ],
+
+                ],
             ],
-             'result-summary' => [
+            'result-summary' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/modules/study-center/result-summary']),
-                'name' => 'Result Summary'
+                'name' => 'Result Summary',
             ],
             'payment-history' => [
                 'icon' => 'fa fa-history',
                 'url' => Url::toRoute(['/modules/study-center/payment-history']),
-                'name' => 'Payment History'
+                'name' => 'Payment History',
             ],
-             'tma-receiving' => [
+            'tma-receiving' => [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
                 'name' => 'TMA Receiving Manager',
@@ -2086,7 +2058,7 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/modules/study-center/tma-late-fee-received-list']),
                         'name' => 'Late Fee Students',
                     ],
-                ]
+                ],
             ],
             'tma-marking' => [
                 'icon' => 'fa fa-graduation-cap',
@@ -2108,23 +2080,23 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/modules/study-center/tma-late-fee-list']),
                         'name' => 'Late Fee Students',
                     ],
-                ]
+                ],
             ],
             'studymaterial' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/modules/study-center/study-material-dispatch']),
-                'name' => 'Study Material Dispatch'
+                'name' => 'Study Material Dispatch',
             ],
             'study-center' => [
                 'icon' => 'fa fa-list',
                 'url' => Url::toRoute(['/modules/study-center/study-center-list']),
-                'name' => 'Study Center List'
+                'name' => 'Study Center List',
             ],
             'practical-Attendance' => [
                 'icon' => 'fa fa-book',
                 'url' => 'https://examsadmin.nios.ac.in',
                 'name' => 'Practical Attendance',
-                'target'=>'_blank',
+                'target' => '_blank',
             ],
             'pcp' => [
                 'icon' => 'fa fa-list',
@@ -2146,29 +2118,29 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/modules/study-center/calendar']),
                         'name' => 'Calendar',
                     ],
-                ]
+                ],
             ],
             'edit-profile' => [
                 'icon' => 'fa fa-edit',
                 'url' => Url::toRoute(['/modules/study-center/edit-profile']),
-                'name' => 'Edit Profile'
+                'name' => 'Edit Profile',
             ],
             'renew-fees' => [
                 'icon' => 'fa fa-edit',
                 'url' => Url::toRoute(['/modules/study-center/renewal']),
-                'name' => 'Renew Fees'
+                'name' => 'Renew Fees',
             ],
-            
+
         ];
     }
-    
+
     public function nodalCenterMenu()
     {
         $this->menu = [
             'dashboard' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/home/index']),
-                'name' => 'Dashboard'
+                'name' => 'Dashboard',
             ],
             'student' => [
                 'icon' => 'fa fa-graduation-cap',
@@ -2180,7 +2152,7 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/modules/nodal-center/approved']),
                         'name' => 'Approved',
                     ],
-                ]
+                ],
             ],
         ];
     }
@@ -2195,7 +2167,7 @@ class AdminSidebarWidget extends Widget
             ],
         ];
     }
-    
+
     private function studentEserviceViewerMenu()
     {
         return $this->menu = [
@@ -2206,7 +2178,7 @@ class AdminSidebarWidget extends Widget
             ],
         ];
     }
-    
+
     private function studentEserviceApproverMenu()
     {
         return $this->menu = [
@@ -2217,7 +2189,7 @@ class AdminSidebarWidget extends Widget
             ],
         ];
     }
-    
+
     private function studentEserviceAsstSSSMenu()
     {
         return $this->menu = [
@@ -2228,7 +2200,7 @@ class AdminSidebarWidget extends Widget
             ],
         ];
     }
-    
+
     private function studentEserviceSOSSSMenu()
     {
         return $this->menu = [
@@ -2239,7 +2211,7 @@ class AdminSidebarWidget extends Widget
             ],
         ];
     }
-    
+
     private function studentEserviceJDSSSMenu()
     {
         return $this->menu = [
@@ -2258,11 +2230,11 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/toc-manager/index']),
                         'name' => 'Summary',
                     ],
-                ]
-            ]
+                ],
+            ],
         ];
     }
-    
+
     private function studentEserviceEvalVerifierMenu()
     {
         return $this->menu = [
@@ -2273,7 +2245,7 @@ class AdminSidebarWidget extends Widget
             ],
         ];
     }
-    
+
     private function studentEserviceEvalApproverMenu()
     {
         return $this->menu = [
@@ -2284,7 +2256,7 @@ class AdminSidebarWidget extends Widget
             ],
         ];
     }
-    
+
     private function studentEserviceMakerMenu()
     {
         return $this->menu = [
@@ -2295,14 +2267,14 @@ class AdminSidebarWidget extends Widget
             ],
         ];
     }
-    
-     public function tocManagerMenu()
+
+    public function tocManagerMenu()
     {
         $this->menu = [
             'dashboard' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/home/index']),
-                'name' => 'Dashboard'
+                'name' => 'Dashboard',
             ],
             'student' => [
                 'icon' => 'fa fa-graduation-cap',
@@ -2314,15 +2286,40 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/modules/toc-manager/index']),
                         'name' => 'Summary',
                     ],
-                ]
+                ],
             ],
-            
+
         ];
     }
+
+    public function projectManagerMenu()
+    {
+        $this->menu = [
+            'dashboard' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/home/index']),
+                'name' => 'Dashboard',
+            ],
+            'student' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Student Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/project-manager/index']),
+                        'name' => 'Summary',
+                    ],
+                ],
+            ],
+
+        ];
+    }
+
     public function run()
     {
         return $this->render('sidebar', [
-                    'menu' => $this->menu
+            'menu' => $this->menu,
         ]);
     }
 

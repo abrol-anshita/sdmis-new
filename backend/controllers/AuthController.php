@@ -81,6 +81,9 @@ class AuthController extends AdminController
                 if (Yii::$app->user->hasCSCWalletMisRole()) {
                     return $this->redirect(\yii\helpers\Url::toRoute(['modules/csc-wallet/index']));
                 }
+                if (Yii::$app->user->hasProjectManagerRole()) {
+                    return $this->redirect(\yii\helpers\Url::toRoute(['modules/project-manager/index']));
+                }
                 return $this->redirect(\Yii::$app->homeUrl);
             }
             $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));

@@ -71,9 +71,17 @@ if (Yii::$app->user->hasStudyCenterRole()) {
             . "<option value='sendEmail'>Send Email</option>";
     
             if(!empty($searchModel->unpaid)&& Yii::$app->user->isForeignStudyCenter()){
-                $actionDropdown .= "<option value='bulkPayment'>Bulk Payment</option>";
+                $actionDropdown .= "<option value='bulkPayment' data-user='studycent'>Bulk Payment</option>";
             }
             
+            $actionDropdown .= "</select>"
+            . "</div>"
+            . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
+}
+if (Yii::$app->user->hasProjectManagerRole()) {
+    $actionDropdown = "<div class='cog-select'>"
+            . "<select class='chzn-select selectAction'>"
+            . "<option value='pmBulkPayment'>Bulk Payment</option>";
             $actionDropdown .= "</select>"
             . "</div>"
             . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
@@ -164,7 +172,9 @@ $this->registerJs('CommonStudentController.listing();');
                                     'class' => 'yii\grid\CheckboxColumn',
                                     'name' => 'id',
                                     'checkboxOptions' => ['class' => 'checkboxMessages', 'label' => '<span></span>', 'labelOptions' => ['class' => 'custom-checkbox']],
-                                    'visible' => (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasNodalCenterRole() || Yii::$app->user->hasStudyCenterRole()),
+                                    'visible' => (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasNodalCenterRole() || 
+                                    Yii::$app->user->hasProjectManagerRole() || 
+                                    Yii::$app->user->hasStudyCenterRole()),
                                     'header' => Html::checkBox('id_all', false, [
                                         'class' => 'select-on-check-all',
                                         'label' => '<span></span>',

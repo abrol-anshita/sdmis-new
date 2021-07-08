@@ -235,12 +235,17 @@ class User extends \yii\web\User
     
     public function hasAdmissionApproverRole()
     {
-        return !empty($this->getIdentity()) &&($this->getIdentity()->role_id == Role::ROLE_ADMISSION_APPROVER) ? TRUE : FALSE;
+        return !empty($this->getIdentity()) &&($this->getIdentity()->role_id == Role::ROLE_ACCOUNTS_MAKER) ? TRUE : FALSE;
     }
     
     public function hasAccountsMakerRole()
     {
         return !empty($this->getIdentity()) &&($this->getIdentity()->role_id == Role::ROLE_ACCOUNTS_MAKER) ? TRUE : FALSE;
+    }
+
+    public function hasProjectManagerRole()
+    {
+        return !empty($this->getIdentity()) &&($this->getIdentity()->role_id == Role::ROLE_PROJECT_MANAGER) ? TRUE : FALSE;
     }
     
     public function isForeignStudyCenter()
