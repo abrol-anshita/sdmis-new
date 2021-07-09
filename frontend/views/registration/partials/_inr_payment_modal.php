@@ -7,7 +7,8 @@ use common\models\Student;
 use components\Helper;
 
 $studentModel = Yii::$app->student->identity;
-$currencyRate = Helper::getCurrencyRate();
+$currencyRate= Yii::$app->params['exchangeRate'];
+//$currencyRate = Helper::getCurrencyRate();
 $inrFee = !empty($studentFees['totalFees']) && $currencyRate ? $currencyRate * $studentFees['totalFees'] : 0;
 ?>
 
