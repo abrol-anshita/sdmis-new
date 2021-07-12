@@ -1117,6 +1117,7 @@ class StudentEserviceController extends AdminController
                 $documentModel->media_id = $new_document;
                 $documentModel->save();
             }
+            return true;
         }
         else {
             $model->previous_media_id = $documentModel->media_id;
