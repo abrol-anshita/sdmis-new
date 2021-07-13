@@ -25,6 +25,7 @@ class BulkTransaction extends BaseBulkTransaction
     const IS_PROCESSED = 1;
     const IS_READY_TO_PROCESS = 2;
     const IS_PROCESSED_FAILED = -1;
+    const IS_PROCESSED_RECHECK = 3;
     
     const IS_CONSUMED_YES = 1;
     const IS_CONSUMED_NO = 0;
@@ -197,6 +198,8 @@ class BulkTransaction extends BaseBulkTransaction
         try {
             $model = new BulkTransaction;
             $model->isNewRecord = TRUE;
+            $model->created_by = Yii::$app->user->id;
+            $model->modified_by = Yii::$app->user->id;
             $model->setAttributes($data);
             if (!$model->save()) {
                 return FALSE;
@@ -292,17 +295,17 @@ class BulkTransaction extends BaseBulkTransaction
                         'status' => self::TYPE_STATUS_PAID,
                         'is_consumed' => self::IS_CONSUMED_YES,
                         'response' => \yii\helpers\Json::encode($response),
-                        'is_processed' => self::IS_PROCESSED
+                        'is_processed' => self::IS_PROCESSED,
+                        'modified_by' => Yii::$app->user->id
                     ];
                     
                     BulkTransaction::updateAll($updateAttr, 'id=:id', [':id' => $model->id]);
                     
                     $updatedModel = BulkTransaction::findById($model->id, [
                         'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
-                    ]);
+                    ]);                    
                     
-                    
-                    BulkTransaction::updateAfterPaymentSuccess($updatedModel);
+                    self::updateAfterPaymentSuccess($updatedModel);
                 }
                 catch (\Exception $ex) {
                     \Yii::error('SQS Transaction Error - ' . $model->id . ':' . $ex->getMessage());
@@ -316,6 +319,7 @@ class BulkTransaction extends BaseBulkTransaction
                     'is_processed' => self::IS_PROCESSED,
                     'response' => !empty($response) ? \yii\helpers\Json::encode($response) : NULL,
                     'gateway_id' => !empty($response['mihpayid']) ? $response['mihpayid'] : NULL,
+                    'modified_by' => Yii::$app->user->id,
                 ], 'transaction_id =:transactionId', [':transactionId' => $txnId]);
             }
         }
@@ -469,8 +473,8 @@ class BulkTransaction extends BaseBulkTransaction
 
             $transactionObj = new Transaction;
             $transactionModel = $transactionObj->saveRecord($data);
-            
-            Transaction::updateStudentFee($transactionModel->student_id, $transactionModel->student_fee_id, $transactionModel->id);
+
+            Transaction::updateStudentFee($transactionModel->student_id, $transactionModel->student_fees_id, $transactionModel->id);
         }
     }
     
