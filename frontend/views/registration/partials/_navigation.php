@@ -171,8 +171,13 @@ use common\models\Student;
                                             </a>
                                             <ul class="sub-sub-menu">
                                                 <li>
-                                                    <a href="<?= Url::toRoute(['registration/verify-password','block_code' => $blockCode]) ?>"> 
-                                                        SSSLSG  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                    <a href="<?= Url::toRoute(['/registration/verify-password','block_code' => $blockCode]) ?>"> 
+                                                        Sec/Sr.Sec  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                    </a>
+                                                </li> 
+                                                 <li>
+                                                    <a href="<?= Url::toRoute(['/modules/obe-registration/verify-password','block_code' => $blockCode]) ?>"> 
+                                                        OBE  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
                                                     </a>
                                                 </li> 
                                             </ul>
