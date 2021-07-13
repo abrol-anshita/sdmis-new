@@ -1110,14 +1110,13 @@ class StudentEserviceController extends AdminController
             $documentModel->media_id = '';
         }
 
-        if ($model->eservice_id == \common\models\Eservice::PHOTOGRAPH_CHANGE) {
+        if (in_array($model->eservice_id, [ \common\models\Eservice::PHOTOGRAPH_CHANGE,\common\models\Eservice::CHANGE_STUDENT_SIGNATURE])) {
             $new_document = $model->previous_media_id;
             $model->previous_media_id = $documentModel->media_id;
             if ($model->save()) {
                 $documentModel->media_id = $new_document;
                 $documentModel->save();
             }
-            return true;
         }
         else {
             $model->previous_media_id = $documentModel->media_id;
@@ -1127,21 +1126,6 @@ class StudentEserviceController extends AdminController
             }
         }
 
-        if ($model->eservice_id == \common\models\Eservice::CHANGE_STUDENT_SIGNATURE) {
-            $new_document = $model->previous_media_id;
-            $model->previous_media_id = $documentModel->media_id;
-            if ($model->save()) {
-                $documentModel->media_id = $new_document;
-                $documentModel->save();
-            }
-        }
-        else {
-            $model->previous_media_id = $documentModel->media_id;
-            if ($model->save()) {
-                $documentModel->media_id = $model->media_id;
-                $documentModel->save();
-            }
-        }
     }
 
     private function __validateAccess($model)
