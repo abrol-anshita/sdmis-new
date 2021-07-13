@@ -40,7 +40,7 @@ class BasePaymentController extends \backend\controllers\AdminController
     public function beforeAction($action)
     {
         $this->enableCsrfValidation = FALSE;
-        $parentAction = parent::beforeAction($action);
+        
         if (!Yii::$app->user->isGuest) {
             $this->userId = Yii::$app->user->identity->id;
             $this->_userModel = Yii::$app->user->identity;
@@ -58,7 +58,8 @@ class BasePaymentController extends \backend\controllers\AdminController
             $userConnectionModel = UserConnection::findByUserId($this->userId);
             $this->studyCentreId = !empty($userConnectionModel) && !empty($userConnectionModel['study_center_id']) ? $userConnectionModel['study_center_id'] : null;
         }
-        return $parentAction;
+
+        return parent::beforeAction($action);
     }
 
     public function actionRequest($csc = NULL)
@@ -94,7 +95,7 @@ class BasePaymentController extends \backend\controllers\AdminController
     }
 
     public function actionFailed($postParams = null)
-    {
+    {       
         $responseTransactionId = null;
         $sessionTransaction = $this->getTransaction();
         try {
@@ -169,8 +170,8 @@ class BasePaymentController extends \backend\controllers\AdminController
             $requestedParams['furl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/failed';
 
             return $this->renderPartial('payu-redirect', [
-                        'action' => Yii::$app->params['payu']['url'],
-                        'paramList' => $requestedParams
+                'action' => Yii::$app->params['payu']['url'],
+                'paramList' => $requestedParams
             ]);
         }
     }

@@ -8,20 +8,20 @@ use Yii;
  * This is the model class for table "bulk_transaction_detail".
  *
  * @property int $id
- * @property int $study_centre_id
+ * @property int|null $study_centre_id
  * @property int $student_id
  * @property int $student_fee_id
  * @property int $bulk_transaction_id
- * @property int $created_on
- * @property int $modified_on
- * @property int $created_by
- * @property int $modified_by
+ * @property int|null $created_on
+ * @property int|null $modified_on
+ * @property int|null $created_by
+ * @property int|null $modified_by
  *
  * @property BulkTransaction $bulkTransaction
  * @property User $createdBy
  * @property User $modifiedBy
- * @property StudentFee $studentFee
  * @property Student $student
+ * @property StudentFee $studentFee
  * @property StudyCenter $studyCentre
  */
 class BulkTransactionDetail extends \yii\db\ActiveRecord
@@ -40,8 +40,8 @@ class BulkTransactionDetail extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['study_centre_id', 'student_id', 'student_fee_id', 'bulk_transaction_id'], 'required'],
             [['study_centre_id', 'student_id', 'student_fee_id', 'bulk_transaction_id', 'created_on', 'modified_on', 'created_by', 'modified_by'], 'integer'],
+            [['student_id', 'student_fee_id', 'bulk_transaction_id'], 'required'],
             [['bulk_transaction_id'], 'exist', 'skipOnError' => true, 'targetClass' => BulkTransaction::className(), 'targetAttribute' => ['bulk_transaction_id' => 'id']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
@@ -57,19 +57,21 @@ class BulkTransactionDetail extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => Yii::t('app', 'ID'),
-            'study_centre_id' => Yii::t('app', 'Study Centre ID'),
-            'student_id' => Yii::t('app', 'Student ID'),
-            'student_fee_id' => Yii::t('app', 'Student Fee ID'),
-            'bulk_transaction_id' => Yii::t('app', 'Bulk Transaction ID'),
-            'created_on' => Yii::t('app', 'Created On'),
-            'modified_on' => Yii::t('app', 'Modified On'),
-            'created_by' => Yii::t('app', 'Created By'),
-            'modified_by' => Yii::t('app', 'Modified By'),
+            'id' => 'ID',
+            'study_centre_id' => 'Study Centre ID',
+            'student_id' => 'Student ID',
+            'student_fee_id' => 'Student Fee ID',
+            'bulk_transaction_id' => 'Bulk Transaction ID',
+            'created_on' => 'Created On',
+            'modified_on' => 'Modified On',
+            'created_by' => 'Created By',
+            'modified_by' => 'Modified By',
         ];
     }
 
     /**
+     * Gets query for [[BulkTransaction]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getBulkTransaction()
@@ -78,6 +80,8 @@ class BulkTransactionDetail extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[CreatedBy]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getCreatedBy()
@@ -86,6 +90,8 @@ class BulkTransactionDetail extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[ModifiedBy]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getModifiedBy()
@@ -94,14 +100,8 @@ class BulkTransactionDetail extends \yii\db\ActiveRecord
     }
 
     /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getStudentFee()
-    {
-        return $this->hasOne(StudentFee::className(), ['id' => 'student_fee_id']);
-    }
-
-    /**
+     * Gets query for [[Student]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getStudent()
@@ -110,6 +110,18 @@ class BulkTransactionDetail extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[StudentFee]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentFee()
+    {
+        return $this->hasOne(StudentFee::className(), ['id' => 'student_fee_id']);
+    }
+
+    /**
+     * Gets query for [[StudyCentre]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getStudyCentre()

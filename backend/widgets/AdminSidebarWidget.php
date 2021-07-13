@@ -1157,6 +1157,18 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/transaction/index']),
                 'name' => 'Transaction Status',
             ],
+            'bulk_transaction' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Bulk Transactions',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/bulk-transaction/index']),
+                        'name' => 'Summary',
+                    ],
+                ],
+            ],
             'cache-bust' => [
                 'icon' => 'fa fa-file',
                 'url' => Url::toRoute(['/student/clear-cache']),
@@ -2312,7 +2324,18 @@ class AdminSidebarWidget extends Widget
                     ],
                 ],
             ],
-
+            'bulk_transaction' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Bulk Transactions',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/bulk-transaction/index']),
+                        'name' => 'Summary',
+                    ],
+                ],
+            ],
         ];
     }
 
