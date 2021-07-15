@@ -13,11 +13,11 @@ class MakerController extends StudentController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasRcExaminationRole() && !Yii::$app->user->hasAllRcExaminationRole()) {
+        if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasRcExaminationRole() && !Yii::$app->user->hasAllRcExaminationRole() && !Yii::$app->user->hasProjectManagerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
-        if(!Yii::$app->user->hasAllRcExaminationRole()) {
+        if(!Yii::$app->user->hasAllRcExaminationRole() && !Yii::$app->user->hasProjectManagerRole()) {
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
             if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));

@@ -2329,6 +2329,52 @@ class AdminSidebarWidget extends Widget
                     ],
                 ],
             ],
+            'TMA Receiving' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'TMA Receiving',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/maker/tma-received-list']),
+                        'name' => 'Current Session Students',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/maker/tma-archived-received-list']),
+                        'name' => 'Previous Year Students',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/maker/tma-late-fee-received-list']),
+                        'name' => 'Late Fee Students',
+                    ],
+
+                ],
+            ],
+            'TMA Marking' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'TMA Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/maker/tma-list']),
+                        'name' => 'Current Session Students',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/maker/tma-archived-list']),
+                        'name' => 'Previous Year Students',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/maker/tma-late-fee-list']),
+                        'name' => 'Late Fee Students',
+                    ],
+
+                ],
+            ],
             'bulk_transaction' => [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
