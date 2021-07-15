@@ -2319,8 +2319,13 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/project-manager/index']),
-                        'name' => 'Summary',
+                        'url' => Url::toRoute(['/modules/project-manager/unpaid']),
+                        'name' => 'Unpaid',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/project-manager/paid']),
+                        'name' => 'Paid',
                     ],
                 ],
             ],

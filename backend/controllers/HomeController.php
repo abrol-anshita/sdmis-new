@@ -21,10 +21,6 @@ class HomeController extends AdminController
         if (Yii::$app->user->hasPublicExamCenterRole()) {
             return $this->redirect(\yii\helpers\Url::toRoute(['home/exam-center']));
         }
-
-        if (Yii::$app->user->hasProjectManagerRole()) {
-            return $this->redirect(\yii\helpers\Url::toRoute(['modules/project-manager/index']));
-        }
         
         $view = 'index.php';
 
@@ -92,6 +88,10 @@ class HomeController extends AdminController
         
         if (Yii::$app->user->hasAllRcExaminationRole()) {
             $params['isNotNullRegional'] = TRUE;
+        }
+
+        if (Yii::$app->user->hasProjectManagerRole()) {
+            $params['isSpecialCategory'] = \common\models\Student::SPECIAL_CATEGORY_SSSLSG;
         }
 
         $totalStudents = \common\models\Student::getTotalStudents($params);

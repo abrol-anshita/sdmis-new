@@ -1390,7 +1390,7 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionAutoLogin($guid)
     {
-        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole()) {
+        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasProjectManagerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
