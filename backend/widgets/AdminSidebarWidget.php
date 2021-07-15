@@ -2355,7 +2355,7 @@ class AdminSidebarWidget extends Widget
             'TMA Marking' => [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
-                'name' => 'TMA Manager',
+                'name' => 'TMA Marking',
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
