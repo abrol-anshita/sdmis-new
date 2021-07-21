@@ -556,7 +556,7 @@ class BasePaymentController extends \frontend\controllers\AppController
     
     protected function setParametersForInr($totalFee)
     {
-        $this->currencyRate = Yii::$app->params['exchangeRate'];
+        $currencyRate = Yii::$app->params['exchangeRate'];
        // $currencyRate = Helper::getCurrencyRate();
         
         if(empty($currencyRate)){
