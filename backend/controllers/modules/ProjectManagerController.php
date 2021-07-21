@@ -33,8 +33,13 @@ class ProjectManagerController extends StudentController
         return parent::beforeAction($action);
     }
 
-    public function actionIndex() {
-        // var_dump(Yii::$app->user->getIsGuest());die;
+    public function actionUnpaid() {
+        $this->unpaid = true;
+        return parent::actionIndex();
+    }
+
+    public function actionPaid() {
+        $this->paid = true;
         return parent::actionIndex();
     }
 }

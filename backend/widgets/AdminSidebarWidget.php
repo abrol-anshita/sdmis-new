@@ -2322,6 +2322,62 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/modules/project-manager/index']),
                         'name' => 'Summary',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/project-manager/unpaid']),
+                        'name' => 'Unpaid',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/project-manager/paid']),
+                        'name' => 'Paid',
+                    ],
+                ],
+            ],
+            'TMA Receiving' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'TMA Receiving',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/project-manager/tma-received-list']),
+                        'name' => 'Current Session Students',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/project-manager/tma-archived-received-list']),
+                        'name' => 'Previous Year Students',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/project-manager/tma-late-fee-received-list']),
+                        'name' => 'Late Fee Students',
+                    ],
+
+                ],
+            ],
+            'TMA Marking' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'TMA Marking',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/project-manager/tma-list']),
+                        'name' => 'Current Session Students',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/project-manager/tma-archived-list']),
+                        'name' => 'Previous Year Students',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/project-manager/tma-late-fee-list']),
+                        'name' => 'Late Fee Students',
+                    ],
+
                 ],
             ],
             'bulk_transaction' => [
