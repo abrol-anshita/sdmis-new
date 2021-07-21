@@ -182,7 +182,8 @@ trait StudentTmaTrait
     {
         if (!Yii::$app->user->hasAdminRole()
                 && !Yii::$app->user->hasStudyCenterRole()
-                && !Yii::$app->user->hasRcExaminationRole()) {
+                && !Yii::$app->user->hasRcExaminationRole()
+                && !Yii::$app->user->hasProjectManagerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
         
@@ -209,7 +210,7 @@ trait StudentTmaTrait
             
             $status = StudentSubject::TMA_STATUS_AI_FREEZE;
             
-            if(Yii::$app->user->hasStudyCenterRole()){
+            if(Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasProjectManagerRole()){
                 if (empty($studentSubject->tma_marks)) {
                     $messages[] = "Student Subject -$temp->student_id , Subject Code :- $temp->subject_code can't be freezed , marks not provided";
                     continue;
@@ -274,7 +275,8 @@ trait StudentTmaTrait
     {
         if (!Yii::$app->user->hasAdminRole()
                 && !Yii::$app->user->hasStudyCenterRole()
-                && !Yii::$app->user->hasRcExaminationRole()) {
+                && !Yii::$app->user->hasRcExaminationRole()
+                && !Yii::$app->user->hasProjectManagerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
         
@@ -430,7 +432,8 @@ trait StudentTmaTrait
         if (!Yii::$app->user->hasAdminRole()
                 && !Yii::$app->user->hasStudyCenterRole()
                 && !Yii::$app->user->hasRcExaminationRole()
-                && !Yii::$app->user->hasSubAdminRole()) {
+                && !Yii::$app->user->hasSubAdminRole()
+                && !Yii::$app->user->hasProjectManagerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
         $this->layout = false;
@@ -447,7 +450,7 @@ trait StudentTmaTrait
     
     private function _checkTMAEntry(){
         $entryOpen = true;
-        if (Yii::$app->user->hasStudyCenterRole())
+        if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasProjectManagerRole())
         {       
             $entryOpen = \common\models\BlockDate::getAITmaMarkSession(\common\models\Stream::STREAM_1CODE);
         }
@@ -464,7 +467,7 @@ trait StudentTmaTrait
     
     private function _checkEntryOpen(){
         $entryOpen = true;
-        if (Yii::$app->user->hasStudyCenterRole())
+        if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasProjectManagerRole())
         {       
             $entryOpen = \common\models\BlockDate::getAITmaMarkSession(\common\models\Stream::STREAM_1CODE);
         }

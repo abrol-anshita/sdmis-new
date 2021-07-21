@@ -2336,17 +2336,17 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/maker/tma-received-list']),
+                        'url' => Url::toRoute(['/modules/project-manager/tma-received-list']),
                         'name' => 'Current Session Students',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/maker/tma-archived-received-list']),
+                        'url' => Url::toRoute(['/modules/project-manager/tma-archived-received-list']),
                         'name' => 'Previous Year Students',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/maker/tma-late-fee-received-list']),
+                        'url' => Url::toRoute(['/modules/project-manager/tma-late-fee-received-list']),
                         'name' => 'Late Fee Students',
                     ],
 
@@ -2359,17 +2359,17 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/maker/tma-list']),
+                        'url' => Url::toRoute(['/modules/project-manager/tma-list']),
                         'name' => 'Current Session Students',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/maker/tma-archived-list']),
+                        'url' => Url::toRoute(['/modules/project-manager/tma-archived-list']),
                         'name' => 'Previous Year Students',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/maker/tma-late-fee-list']),
+                        'url' => Url::toRoute(['/modules/project-manager/tma-late-fee-list']),
                         'name' => 'Late Fee Students',
                     ],
 

@@ -71,7 +71,7 @@ class StudentController extends \backend\controllers\AdminController
             $allowActions = ['view-details'];
         }
         
-        if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasRcExaminationRole()) {
+        if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasProjectManagerRole()) {
             $allowActions = ['update-tma-marks', 'bulk-freeze-tma', 'tma-report', 'export-tma', 'bulk-receive-tma'];
         }
         
@@ -83,7 +83,6 @@ class StudentController extends \backend\controllers\AdminController
             $allowActions[] = 'send-email';
             $allowActions[] = 'send-message';
         }
-        
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
             if (Yii::$app->controller->id == "student" && !\yii\helpers\ArrayHelper::isIn($action->id, $allowActions)) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -395,7 +394,8 @@ class StudentController extends \backend\controllers\AdminController
                 && !\Yii::$app->user->hasSubAdminRole() 
                 && !\Yii::$app->user->hasOnDemandMakerRole()
                 && !\Yii::$app->user->hasMakerRole()
-                && !\Yii::$app->user->hasNodalCenterRole()) {
+                && !\Yii::$app->user->hasNodalCenterRole()
+                && !\Yii::$app->user->hasProjectManagerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 
@@ -792,7 +792,7 @@ class StudentController extends \backend\controllers\AdminController
 
         if (!Yii::$app->user->hasAdminRole()
                 && !Yii::$app->user->hasOnDemandMakerRole()
-                && !Yii::$app->user->hasSubAdminRole()) {
+                && !Yii::$app->user->hasSubAdminRole()  && !Yii::$app->user->hasProjectManagerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 
