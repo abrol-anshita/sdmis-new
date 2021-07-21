@@ -208,6 +208,9 @@ $this->registerJs('CropController.crop();');
              <?= $this->render('partials/_admission-details', ['model' => $model]) ?>
             <div class="clearfix"></div>
             <div class="is__review-section--title has-margin-top-10"><span class="text">Basic Details </span>
+                <?php if ($model->pay_status == \common\models\Student::PAY_STATUS_UNPAID && \Yii::$app->user->hasProjectManagerRole()): ?>
+                        <a class="icon" href="javascript:void(0)" onclick="$('#updateBasicDetailsModal').modal('show')"><span class="fa fa-pencil"></span></a>
+                <?php endif; ?>
                 <?php if ($model->pay_status == \common\models\Student::PAY_STATUS_PAID && $model->existing_learner !== 1): ?>
                     <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole() || \Yii::$app->user->hasNodalCenterRole() || \Yii::$app->user->hasProjectManagerRole()): ?>
                         <a class="icon" href="<?= \yii\helpers\Url::toRoute(['update', 'guid' => $model->guid]) ?>"><span class="fa fa-pencil"></span></a>
@@ -415,5 +418,9 @@ $this->render('partials/_previous-subjects-modal.php', [
 ?>
 <?=$this->render('partials/_student-digiloker-modal.php', [
     'model' => $model
+]);            
+?>
+<?=$this->render('partials/_update-basic-details.php', [
+    'studentModel' => $model
 ]);            
 ?>

@@ -389,7 +389,6 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionUpdate($guid)
     {
-
         if (!\Yii::$app->user->hasAdminRole() 
                 && !\Yii::$app->user->hasSubAdminRole() 
                 && !\Yii::$app->user->hasOnDemandMakerRole()
@@ -422,6 +421,27 @@ class StudentController extends \backend\controllers\AdminController
                     'model' => $model,
                     'studentModel' => $studentModel
         ]);
+    }
+
+    public function actionUpdateStudentBasicDetails($guid)
+    {
+        if (!\Yii::$app->user->hasProjectManagerRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+
+        $studentModel = $this->findByModel($guid);       
+
+        $model = new \backend\models\BasicDetailForm;
+        $model->attributes = $studentModel->attributes;
+        if (Yii::$app->request->isPost) {
+            var_dump($model->validate());
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {                                
+                $this->setSuccessMessage('Student basic details has been updated successfully.');
+                return $this->redirect(['view-details', 'guid' => $guid]);
+            } else {
+                $this->setErrorMessage(Yii::t('app', implode($model->errors)));
+            }
+        }
     }
 
     public function actionDelete($guid)
