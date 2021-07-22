@@ -31,7 +31,7 @@ class HomeController extends AdminController
 
         $dashboardCacheObj = new \frontend\components\caching\DashboardCache(Yii::$app->user->id, $cacheParams);
         if (($data = $dashboardCacheObj->get())) {
-            // return $this->render($view, $data);
+            return $this->render($view, $data);
         }
 
         $params = [];
