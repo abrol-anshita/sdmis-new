@@ -450,6 +450,13 @@ RegistrationController.CreateUpdate = (function ($) {
                 $(this).val('');
             }
         });
+        var userInteracted = false;
+        $(document).on('keydown click tap', function() {
+            if (!userInteracted) {
+                userInteracted = true;
+                document.getElementById('audioplayer1').play();
+            }                
+        });        
     };
     
     function checkAdmissionStatus()
