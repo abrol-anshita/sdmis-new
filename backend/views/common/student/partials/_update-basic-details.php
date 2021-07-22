@@ -24,7 +24,7 @@ if($studentModel->course_code == Course::SECONDARY){
 // $initialDate = '2006-31-07';
 // var_dump($initialDate); die;
 ?>
-<?php if($studentModel->pay_status == \common\models\Student::PAY_STATUS_UNPAID):?>
+<?php if($studentModel->pay_status == \common\models\Student::PAY_STATUS_UNPAID && Yii::$app->user->hasProjectManagerRole()):?>
 <div id="updateBasicDetailsModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog" aria-labelledby="gridSystemModalLabel">
   <div class="modal-dialog" role="document">    
     <div class="modal-content">    

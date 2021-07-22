@@ -662,6 +662,13 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['approverId'])) {
             $modelAQ->andWhere($tableName . '.approved_by =:approverId', [':approverId' => $params['approverId']]);
         }
+
+        if (isset($params['isSpecialCategory'])) {
+            $modelAQ->andWhere($tableName . '.is_special_category =:isSpecialCategory', [':isSpecialCategory' => $params['isSpecialCategory']]);
+        }
+        if (isset($params['formStep'])) {
+            $modelAQ->andWhere($tableName . '.form_step =:formStep', [':formStep' => $params['formStep']]);
+        }
         
         $rawSql = $modelAQ->createCommand()->getRawSql();
         if($rawSql == 'SELECT `student`.* FROM `student`'){

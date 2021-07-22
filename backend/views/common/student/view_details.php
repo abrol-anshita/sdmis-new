@@ -420,7 +420,9 @@ $this->render('partials/_previous-subjects-modal.php', [
     'model' => $model
 ]);            
 ?>
+<?php if($model->pay_status == \common\models\Student::PAY_STATUS_UNPAID && Yii::$app->user->hasProjectManagerRole()):?>
 <?=$this->render('partials/_update-basic-details.php', [
     'studentModel' => $model
 ]);            
 ?>
+<?php endif; ?>
