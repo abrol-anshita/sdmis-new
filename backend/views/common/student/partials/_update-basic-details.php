@@ -24,7 +24,7 @@ if($studentModel->course_code == Course::SECONDARY){
 // $initialDate = '2006-31-07';
 // var_dump($initialDate); die;
 ?>
-<?php if($studentModel->pay_status == \common\models\Student::PAY_STATUS_UNPAID):?>
+<?php if($studentModel->pay_status == \common\models\Student::PAY_STATUS_UNPAID && Yii::$app->user->hasProjectManagerRole()):?>
 <div id="updateBasicDetailsModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog" aria-labelledby="gridSystemModalLabel">
   <div class="modal-dialog" role="document">    
     <div class="modal-content">    
@@ -73,6 +73,23 @@ if($studentModel->course_code == Course::SECONDARY){
                             'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
                         ->textInput(['maxlength' => true, 'class' => 'date_of_birth form-control is__form__field', 'placeholder' => 'dd-mm-yyyy', 'data-course' => $model->course_code, 'data-initial' => date('d-m-Y', strtotime($initialDate))])
                         ->label('<span class="is__form__label--title">Date of Birth</span>');
+                    ?>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <?=
+                            $form->field($model, 'gender', [
+                                'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                            ->dropDownList(\frontend\models\RegistrationForm::getGender(), ['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select Gender'])
+                            ->label('<span class="is__form__label--title">Gender</span>');
+                    ?>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <?=
+                       $form->field($model, 'aadhaar_number', [
+                        'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
+                    ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Aadhaar Number'])
+                    ->label('<span class="is__form__label--title">Aadhaar Number</span>');
                     ?>
                 </div>
             </div>
