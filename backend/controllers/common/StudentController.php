@@ -433,8 +433,7 @@ class StudentController extends \backend\controllers\AdminController
 
         $model = new \backend\models\BasicDetailForm;
         $model->attributes = $studentModel->attributes;
-        if (Yii::$app->request->isPost) {
-            var_dump($model->validate());
+        if (Yii::$app->request->isPost) {            
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {                                
                 $this->setSuccessMessage('Student basic details has been updated successfully.');
                 return $this->redirect(['view-details', 'guid' => $guid]);

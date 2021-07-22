@@ -75,6 +75,23 @@ if($studentModel->course_code == Course::SECONDARY){
                         ->label('<span class="is__form__label--title">Date of Birth</span>');
                     ?>
                 </div>
+                <div class="col-md-6 col-sm-12">
+                    <?=
+                            $form->field($model, 'gender', [
+                                'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                            ->dropDownList(\frontend\models\RegistrationForm::getGender(), ['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select Gender'])
+                            ->label('<span class="is__form__label--title">Gender</span>');
+                    ?>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <?=
+                       $form->field($model, 'aadhaar_number', [
+                        'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
+                    ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Aadhaar Number'])
+                    ->label('<span class="is__form__label--title">Aadhaar Number</span>');
+                    ?>
+                </div>
             </div>
             <div class="row">
                 <div class="col-md-12 col-xs-12">

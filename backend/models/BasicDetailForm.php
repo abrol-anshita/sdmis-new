@@ -30,6 +30,7 @@ class BasicDetailForm extends \yii\base\Model
     public $previous_qualification_status;
     public $previous_qualification_id;
     public $persuing_pilot_licence;
+    public $aadhaar_number;
     
     /**
      * @inheritdoc
@@ -38,7 +39,7 @@ class BasicDetailForm extends \yii\base\Model
     {
         return [
             [['guid', 'name', 'father_name', 'mother_name', 'date_of_birth', 'gender', 'social_class_id', 'disadvantage_group_id'], 'required'],
-            [['name', 'father_name', 'mother_name', 'guardian_name', 'date_of_birth', 'gender'], 'string'],
+            [['name', 'father_name', 'mother_name', 'guardian_name', 'date_of_birth', 'gender', 'aadhaar_number'], 'string'],
             [['social_class_id', 'disadvantage_group_id', 'course_code', 'part_admission', 'previous_qualification_id', 'persuing_pilot_licence', 'previous_qualification_status'], 'integer'],
             [['name'], 'compare', 'compareAttribute' => 'father_name', 'operator' => '!=', 'message' => 'Name should not exactly match with Father\'s Name.'],
             [['name'], 'compare', 'compareAttribute' => 'mother_name', 'operator' => '!=', 'message' => 'Name should not exactly match with Mother\'s Name.'],
@@ -64,6 +65,7 @@ class BasicDetailForm extends \yii\base\Model
             $model->date_of_birth = date('Y-m-d', strtotime($this->date_of_birth));
 
             $attributes = $this->getAttributes();
+            
             unset($attributes['guid']);
             $updateAttrs = array_keys($attributes);
             if (!$model->save(TRUE, $updateAttrs)) {
