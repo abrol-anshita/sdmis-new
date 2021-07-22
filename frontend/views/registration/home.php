@@ -90,7 +90,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Notification_Class12_04Jun2021.pdf" target="_blank">Sr. Secondary</a>
                             </div>
                             <div class="quick__links-items item--main">
-                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/notification 352021.pdf" target="_blank">Notification for Result Calculation for June 2021 Exams</a>
+                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Notification34_2021.pdf" target="_blank">Notification for Result Calculation for June 2021 Exams</a>
                             </div>
                             
                             <!-- <div class="quick__links-items item--main">
