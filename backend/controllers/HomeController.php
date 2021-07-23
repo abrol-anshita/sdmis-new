@@ -161,14 +161,14 @@ class HomeController extends AdminController
     private function getLastTenDaysRegistration($courseCode, $params = [])
     {
         $queryParams = [
+            'fromDate' => date('Y-m-d H:i:s', strtotime('-10 days')),
             'days' => 10,
             'courseCode' => $courseCode,
             'groupBy' => 'createdDate',
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
         ];
 
-        $LastSevenStudents = \common\models\Student::getStudentGraphData(\yii\helpers\ArrayHelper::merge($queryParams, $params));
-        
+        $LastSevenStudents = \common\models\Student::getStudentGraphData(\yii\helpers\ArrayHelper::merge($queryParams, $params));       
         $list = $daysArr = [];
         $sevenDaysArr = \components\Helper::getDaysDates(10);
         foreach ($sevenDaysArr as $days) {
