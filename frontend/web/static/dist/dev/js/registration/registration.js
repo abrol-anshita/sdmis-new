@@ -207,6 +207,44 @@ var RegistrationController = (function ($) {
                 });
             });
         },
+        getPostOffice: function() {
+            $('#registrationform-permanent_pin_code,#registrationform-correspondence_pin_code').on('keyup', function (){
+                var elem = $(this);
+                var pinCode = elem.val();
+                
+                if (typeof pinCode === "undefined" || pinCode === "" || pinCode.length !== 6) {
+                    return;
+                }
+                $('#postOfficeModal').html('');
+                $.ajax({
+                    type: 'POST',
+                    url: baseHttpPath + '/api/get-post-office/' + pinCode,
+                    dataType: 'json',
+                    data: {_csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        $().hideScreenLoader();
+                        if (data.success == "1") {
+                            $('#postOfficeModal').html(data.template);
+                            $('#postOfficeModal').modal('show');
+                        } else {
+                            $().General_ShowErrorMessage({message: 'Not a valid pincode'});     
+                            $('#postOfficeModal').modal('hide');
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $('#postOfficeModal').modal('hide');
+                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    },
+                    beforeSend: function (jqXHR, settings) {                        
+                        $('#postOfficeModal').modal('show');
+                        $().showScreenLoader();
+                    },
+                    complete: function (jqXHR, textStatus) {
+                        $().hideScreenLoader();
+                    }
+                });
+            });
+        },
         deleteStudyCenters: function() {
             $('.delete-ai').on('click', function (e){
                 e.preventDefault()
@@ -451,12 +489,14 @@ RegistrationController.CreateUpdate = (function ($) {
             }
         });
         var userInteracted = false;
-        $(document).on('keydown click tap', function() {
-            if (!userInteracted) {
-                userInteracted = true;
-                document.getElementById('audioplayer1').play();
-            }                
-        });        
+        if (document.getElementById('audioplayer1')) {
+            $(document).on('keydown click tap', function() {
+                if (!userInteracted) {
+                    userInteracted = true;
+                    document.getElementById('audioplayer1').play();
+                }                
+            });
+        }                
     };
     
     function checkAdmissionStatus()
@@ -1996,6 +2036,38 @@ RegistrationController.CreateUpdate = (function ($) {
             });
         });
 
+        $('#postOfficeModal').on('click', '#submitPostOfficeModal', function () {
+            var postoffice = $("input[type='radio'][name='postoffice']:checked").val();            
+            if (!postoffice) {
+                $().General_ShowErrorMessage({message: 'Please select nearest post office'});
+                return false;
+            }
+            $.ajax({
+                url: baseHttpPath + '/registration/save-post-office',
+                method: 'post',
+                data: {postoffice: postoffice},
+                success: function (data) {
+                    if (data.success == 1) {
+                        $('#postOfficeModal').modal('hide');
+                        // location.reload();
+                    }
+                    if(data.success == 0){
+                        $('#postOfficeModal').modal('hide');
+                        $().General_ShowErrorMessage({message: data.message});
+                    }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                },
+                beforeSend: function (jqXHR, settings) {
+                       $().showScreenLoader();
+                },
+                complete: function (jqXHR, textStatus) {
+                       $().hideScreenLoader();
+                }
+            });
+        });
+
         $('.selected__exam__dates').on('click', '.selected__subject', function () {
             var id = $(this).data('id');
             if (!id) {
@@ -2281,6 +2353,7 @@ RegistrationController.CreateUpdate = (function ($) {
             RegistrationController.getSubject();
             RegistrationController.deleteStudyCenters();
             RegistrationController.showAlerts();
+            RegistrationController.getPostOffice();
         }
     };
 }(jQuery));

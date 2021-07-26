@@ -99,6 +99,9 @@ return [
         'digilocker'=> [
             'class' => 'components\DigiLocker',
         ],
+        'postalPincode'=> [
+            'class' => 'components\PostalPincode',
+        ],
         'amazons3' => [
             'class' => 'components\AmazonS3',
             'key' => '',

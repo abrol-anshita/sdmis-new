@@ -29,6 +29,15 @@ $studentAddress = \common\models\StudentAddress::getStudentAddress($model->id);
             <span class="is__review-section__list--field">Telephone</span>
             <span class="is__review-section__list--detail"><?= $studentAddress['correspondenceAddress']['std_code'].' '.$studentAddress['correspondenceAddress']['telephone'] ?></span>
         </li>
-
+        <?php if (!empty($model->nearest_post_office)) :
+            $postOfficeDetail = json_decode($model->nearest_post_office, true);
+            if (is_array($postOfficeDetail) && isset($postOfficeDetail['Name'])):
+        ?>
+            <li class="single">
+                <span class="is__review-section__list--field">Nearest Post Office</span>
+                <span class="is__review-section__list--detail"><?=$postOfficeDetail['Name']?>, <?=$postOfficeDetail['BranchType']?> </span>
+            </li>
+        <?php endif; ?>
+        <?php endif; ?>
     </ul>
 <?php endif; ?>

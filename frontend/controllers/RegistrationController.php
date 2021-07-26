@@ -56,7 +56,7 @@ class RegistrationController extends AppController
                     ],
                     [
                         'actions' => ['home', 'basic-detail', 'optional-detail', 'subject', 'exam-center', 'study-center',
-                            'document-upload', 'review', 'exam-dates', 'book-exam-date', 'get-exam-center-calendar', 'delete-study-center'],
+                            'document-upload', 'review', 'exam-dates', 'book-exam-date', 'get-exam-center-calendar', 'delete-study-center', 'save-post-office'],
                         'allow' => true,
                         'roles' => ['@'],
                     ],
@@ -2206,6 +2206,33 @@ class RegistrationController extends AppController
         
         return \components\Helper::outputJsonResponse([
             'success' => 1
+        ]);
+    }
+
+    public function actionSavePostOffice() 
+    {
+        $postoffice = Yii::$app->request->post('postoffice');
+        $postOfficeDetails = Yii::$app->session->get('postOfficeDetails');
+        
+        if (!is_array($postOfficeDetails)) {
+            throw new \components\exceptions\AppException('Oops! Some error occurred. Please try again');
+        }
+        $postOfficeDetailJSON = '';
+        foreach($postOfficeDetails as $postOfficeDetail) {
+            if ($postOfficeDetail['Name'] == $postoffice) {
+                $postOfficeDetailJSON = json_encode($postOfficeDetail);
+                break;
+            }
+        }
+        
+        if (empty($postOfficeDetailJSON)) {
+            throw new \components\exceptions\AppException('Oops! Post office not found');
+        }
+
+        $resp = Student::updateStudentNearestPostOffice(Yii::$app->student->id, $postOfficeDetailJSON); 
+        
+        return \components\Helper::outputJsonResponse([
+            'success' => $resp
         ]);
     }
 

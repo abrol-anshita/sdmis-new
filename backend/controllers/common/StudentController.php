@@ -410,8 +410,12 @@ class StudentController extends \backend\controllers\AdminController
 
         $model = new \backend\models\BasicDetailForm;
         $model->attributes = $studentModel->attributes;
+
         if (Yii::$app->request->isPost) {
-            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+            $postParams = Yii::$app->request->post();
+            $postParams['BasicDetailForm']['date_of_birth'] = date('Y-m-d', strtotime($postParams['BasicDetailForm']['date_of_birth']));            
+            if ($model->load($postParams) && $model->validate() && $model->save()) {
+                $model->saveStudentActivityLog($studentModel, $postParams['BasicDetailForm']);
                 $this->setSuccessMessage('Student basic details has been updated successfully.');
                 return $this->redirect(['view-details', 'guid' => $guid]);
             }
@@ -432,9 +436,13 @@ class StudentController extends \backend\controllers\AdminController
         $studentModel = $this->findByModel($guid);       
 
         $model = new \backend\models\BasicDetailForm;
-        $model->attributes = $studentModel->attributes;
-        if (Yii::$app->request->isPost) {            
-            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {                                
+        $model->attributes = $studentModel->attributes;       
+
+        if (Yii::$app->request->isPost) {
+            $postParams = Yii::$app->request->post();
+            $postParams['BasicDetailForm']['date_of_birth'] = date('Y-m-d', strtotime($postParams['BasicDetailForm']['date_of_birth']));
+            if ($model->load($postParams) && $model->validate() && $model->save()) {
+                $model->saveStudentActivityLog($studentModel, $postParams['BasicDetailForm']);  
                 $this->setSuccessMessage('Student basic details has been updated successfully.');
                 return $this->redirect(['view-details', 'guid' => $guid]);
             } else {

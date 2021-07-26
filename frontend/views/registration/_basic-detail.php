@@ -9,7 +9,6 @@ use common\models\Stream;
 use common\models\Block;
 use common\models\Course;
 use common\models\Trade;
-
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
 $filled_state = Yii::$app->session->get('filled_state');
@@ -38,6 +37,14 @@ if($model->course_code == Course::SECONDARY){
     $initialDate = '31-07-'. ($model->academic_year - 15);
     if($model->stream_code == Stream::STREAM_1CODE && $model->block_code == Block::STREAM_1BLOCK_2_CODE){
         $initialDate = '31-01-'. ($model->academic_year - 14);
+    }
+}
+$postOfficeSelected = false;
+$postOfficeDetail = [];
+if (!empty($model->nearest_post_office)) {
+    $postOfficeDetail = json_decode($model->nearest_post_office, true);
+    if (is_array($postOfficeDetail) && isset($postOfficeDetail['Name'])) {
+        $postOfficeSelected = true;
     }
 }
 ?>
@@ -289,7 +296,7 @@ $form = ActiveForm::begin([
                                                         <?=
                                                                 $form->field($model, 'permanent_pin_code', [
                                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                                                                ->textInput(['maxlength' => 6, 'class' => 'form-control is__form__field', 'placeholder' => 'Pincode'])
+                                                                ->textInput(['maxlength' => 6, 'class' => 'form-control is__form__field pincode', 'placeholder' => 'Pincode'])
                                                                 ->label('<span class="is__form__label--title">Pincode</span>
                                                         <span class="is__form__label--info" data-toggle="tooltip" title="Enter a valid pincode of 6 digits as per State"><i class="fa fa-question-circle-o"></i></span>');
                                                         ?>
@@ -413,7 +420,7 @@ $form = ActiveForm::begin([
                                                                 ->label('<span class="is__form__label--title">Pincode</span>
                                                         <span class="is__form__label--info" data-toggle="tooltip" title="Enter a valid pincode of 6 digits as per State"><i class="fa fa-question-circle-o"></i></span>');
                                                         ?>
-                                                    </div>
+                                                    </div>                                                    
                                                     <div class="col-12 col-md-12">
                                                         <div class="form-group">
                                                             <label class="is__form__label">
@@ -441,6 +448,22 @@ $form = ActiveForm::begin([
                                                             </div> 
                                                         </div>
                                                     </div>
+                                                    <?php if ($postOfficeSelected) :
+                                                     ?>
+                                                    <div class="col-12 col-md-12">                                                        
+                                                        <label class="is__form__label">
+                                                            <span class="is__form__label--title">Nearest Post Office - <?=$postOfficeDetail['Name']?>, <?=$postOfficeDetail['BranchType']?> &nbsp;
+                                                            <button type="button" class="button button--small button--radius blue" name="button" onclick="$('#registrationform-correspondence_pin_code').trigger('keyup')">Change</button>
+                                                            </span>
+                                                        </label>
+                                                    </div>
+                                                    <?php else: ?>
+                                                        <label class="is__form__label">
+                                                            <span class="is__form__label--title">Nearest Post Office - &nbsp;
+                                                                <button type="button" class="button button--small button--radius blue" name="button" onclick="$('#registrationform-correspondence_pin_code').trigger('keyup')">Choose</button>
+                                                            </span>
+                                                        </label>
+                                                    <?php endif; ?>
                                                     <?= $form->field($model, 'same_as_permanent_address')->hiddenInput()->label(false); ?>
                                                 </div>
                                             </div>
@@ -691,4 +714,5 @@ $form = ActiveForm::begin([
     </div>
 </div>
 <div id="ShowModal" data-email="" data-mobile=""></div>
+<div class="modal" id="postOfficeModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel1" aria-hidden="true"></div>
 <?php ActiveForm::end(); ?>
