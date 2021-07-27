@@ -319,15 +319,15 @@ trait StudentTmaTrait
                     $studentSubject->save();
                 }
                
-                // Saving Logs
-                (new StudentSubjectTmaLog)->saveLog([
-                    'student_id' => $temp->student_id,
-                    'subject_code' => $temp->subject_code,
-                    'status' =>  StudentSubjectTmaLog::TMA_STATUS_LOCKED,
-                    'tma_marks' => $tmaMarks,
-                    'role_id' => Yii::$app->user->identity->role_id,
-                    'created_by' => Yii::$app->user->id
-                ]);
+//                // Saving Logs
+//                (new StudentSubjectTmaLog)->saveLog([
+//                    'student_id' => $temp->student_id,
+//                    'subject_code' => $temp->subject_code,
+//                    'status' =>  StudentSubjectTmaLog::TMA_STATUS_LOCKED,
+//                    'tma_marks' => $tmaMarks,
+//                    'role_id' => Yii::$app->user->identity->role_id,
+//                    'created_by' => Yii::$app->user->id
+//                ]);
                 $transaction->commit();
             }
             catch (\Exception $ex) {

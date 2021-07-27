@@ -82,11 +82,11 @@ class StudentSubjectTmaLog extends BaseStudentSubjectTmaLog
     public function saveLog($data)
     {
         try {
-            $params = \yii\helpers\ArrayHelper::merge($data, [
-                        'ip_address' => \components\Helper::GetUserIp(),
-                        'device_type' => self::getDeviceType(),
-                        'useragent' => Yii::$app->mobileDetect->getUserAgent()
-            ]);
+//            $params = \yii\helpers\ArrayHelper::merge($data, [
+//                        'ip_address' => \components\Helper::GetUserIp(),
+//                        'device_type' => self::getDeviceType(),
+//                        'useragent' => Yii::$app->mobileDetect->getUserAgent()
+//            ]);
             $params = \yii\helpers\ArrayHelper::merge($data, []);
 
             $model = new StudentSubjectTmaLog;
