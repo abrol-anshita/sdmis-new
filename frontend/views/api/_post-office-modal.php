@@ -25,7 +25,7 @@
                             ?>
                         <input name="postoffice" type="radio" id="<?=preg_replace("/\s+/", "", $postOfficeDetail['Name']);?>" value="<?=$postOfficeDetail['Name']?>">
                         <label for="<?=preg_replace("/\s+/", "", $postOfficeDetail['Name']);?>" class="is__form__label">
-                            <span class="is__form__label--title"><?=$postOfficeDetail['Name']?></span>
+                            <span class="is__form__label--title"><?=$postOfficeDetail['Name']?>, <?=$postOfficeDetail['District']?></span>
                         </label><br>
                         <?php endforeach; ?>
                     </div>

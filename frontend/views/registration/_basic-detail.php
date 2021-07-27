@@ -324,6 +324,22 @@ $form = ActiveForm::begin([
                                                             </div> 
                                                         </div>
                                                     </div>
+                                                    <?php if ($postOfficeSelected) :
+                                                     ?>
+                                                    <div class="col-12 col-md-12">                                                        
+                                                        <label class="is__form__label">
+                                                            <span class="is__form__label--title">Nearest Post Office - <?=$postOfficeDetail['Name']?>, <?=$postOfficeDetail['District']?> &nbsp;
+                                                            <button type="button" class="button button--small button--radius blue" name="button" onclick="$('#registrationform-permanent_pin_code').trigger('keyup')">Change</button>
+                                                            </span>
+                                                        </label>
+                                                    </div>
+                                                    <?php else: ?>
+                                                        <label class="is__form__label">
+                                                            <span class="is__form__label--title">Nearest Post Office - &nbsp;
+                                                                <button type="button" class="button button--small button--radius blue" name="button" onclick="$('#registrationform-permanent_pin_code').trigger('keyup')">Choose</button>
+                                                            </span>
+                                                        </label>
+                                                    <?php endif; ?>
                                                 </div>
                                             </div>
                                             <div class="col-12 col-md-6">
@@ -447,23 +463,7 @@ $form = ActiveForm::begin([
                                                                 </div>
                                                             </div> 
                                                         </div>
-                                                    </div>
-                                                    <?php if ($postOfficeSelected) :
-                                                     ?>
-                                                    <div class="col-12 col-md-12">                                                        
-                                                        <label class="is__form__label">
-                                                            <span class="is__form__label--title">Nearest Post Office - <?=$postOfficeDetail['Name']?>, <?=$postOfficeDetail['BranchType']?> &nbsp;
-                                                            <button type="button" class="button button--small button--radius blue" name="button" onclick="$('#registrationform-correspondence_pin_code').trigger('keyup')">Change</button>
-                                                            </span>
-                                                        </label>
-                                                    </div>
-                                                    <?php else: ?>
-                                                        <label class="is__form__label">
-                                                            <span class="is__form__label--title">Nearest Post Office - &nbsp;
-                                                                <button type="button" class="button button--small button--radius blue" name="button" onclick="$('#registrationform-correspondence_pin_code').trigger('keyup')">Choose</button>
-                                                            </span>
-                                                        </label>
-                                                    <?php endif; ?>
+                                                    </div>                                                    
                                                     <?= $form->field($model, 'same_as_permanent_address')->hiddenInput()->label(false); ?>
                                                 </div>
                                             </div>
