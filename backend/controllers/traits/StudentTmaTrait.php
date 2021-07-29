@@ -25,7 +25,8 @@ trait StudentTmaTrait
     public function actionTmaList()
     {
        // $this->_checkTMAEntry();
-        $entryOpen = $this->_checkEntryOpen();
+       // $entryOpen = $this->_checkEntryOpen();
+        throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
         $current_academic_code = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
@@ -45,7 +46,8 @@ trait StudentTmaTrait
     public function actionTmaArchivedList()
     {
        // $this->_checkTMAEntry();
-        $entryOpen = $this->_checkEntryOpen();
+        //$entryOpen = $this->_checkEntryOpen();
+        throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->study_center_id = $this->studyCenterId;
@@ -62,7 +64,8 @@ trait StudentTmaTrait
     public function actionTmaLateFeeList()
     {
       //  $this->_checkTMAEntry();
-        $entryOpen = $this->_checkEntryOpen();
+       // $entryOpen = $this->_checkEntryOpen();
+         throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->study_center_id = $this->studyCenterId;
@@ -78,8 +81,10 @@ trait StudentTmaTrait
 
     public function actionTmaReceivedList()
     {
-         throw new \components\exceptions\AppException(Yii::t('app', 'TMA Receiving Entry have been stopped'));
-       // $this->_checkTMAEntry();
+      // throw new \components\exceptions\AppException(Yii::t('app', 'TMA Receiving Entry have been stopped'));
+      // $this->_checkTMAEntry();
+//        $entryOpen['academic_year_code'] = 2021;
+//        $entryOpen['block_code'] = 11;
         $entryOpen = $this->_checkTMAEntry();
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
@@ -304,6 +309,7 @@ trait StudentTmaTrait
                     continue;
             }
             $status = StudentSubject::TMA_RECEIVE_AI;
+            
             if( Yii::$app->user->hasRcExaminationRole()){
                 $status = StudentSubject::TMA_RECEIVE_RC;
                 //$tmaMarks = $studentSubject->tma_revised_marks;
@@ -320,14 +326,13 @@ trait StudentTmaTrait
                 }
                
 //                // Saving Logs
-//                (new StudentSubjectTmaLog)->saveLog([
-//                    'student_id' => $temp->student_id,
-//                    'subject_code' => $temp->subject_code,
-//                    'status' =>  StudentSubjectTmaLog::TMA_STATUS_LOCKED,
-//                    'tma_marks' => $tmaMarks,
-//                    'role_id' => Yii::$app->user->identity->role_id,
-//                    'created_by' => Yii::$app->user->id
-//                ]);
+                (new StudentSubjectTmaLog)->saveLog([
+                    'student_id' => $temp->student_id,
+                    'subject_code' => $temp->subject_code,
+                    'status' =>  StudentSubjectTmaLog::TMA_STATUS_RECEIVED,
+                    'role_id' => Yii::$app->user->identity->role_id,
+                    'created_by' => Yii::$app->user->id
+                ]);
                 $transaction->commit();
             }
             catch (\Exception $ex) {
@@ -476,8 +481,9 @@ trait StudentTmaTrait
         {
              $entryOpen = \common\models\BlockDate::getRCTmaMarkSession(\common\models\Stream::STREAM_1CODE);
         }
+        
         if(!$entryOpen){
-            return false;
+            throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
         }
         return $entryOpen;
     }

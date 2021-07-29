@@ -15,6 +15,7 @@ class StudentSubjectTmaLog extends BaseStudentSubjectTmaLog
     const TAB_DEVICE = 'Tablet';
     
     const TMA_STATUS_PENDING = 0;
+    const TMA_STATUS_RECEIVED = 3;
     const TMA_STATUS_LOCKED = 1;
     
     /**
@@ -82,12 +83,12 @@ class StudentSubjectTmaLog extends BaseStudentSubjectTmaLog
     public function saveLog($data)
     {
         try {
-//            $params = \yii\helpers\ArrayHelper::merge($data, [
-//                        'ip_address' => \components\Helper::GetUserIp(),
-//                        'device_type' => self::getDeviceType(),
-//                        'useragent' => Yii::$app->mobileDetect->getUserAgent()
-//            ]);
-            $params = \yii\helpers\ArrayHelper::merge($data, []);
+            $params = \yii\helpers\ArrayHelper::merge($data, [
+                        'ip_address' => \components\Helper::GetUserIp(),
+                        'device_type' => self::getDeviceType(),
+                        'useragent' => Yii::$app->mobileDetect->getUserAgent()
+            ]);
+           // $params = \yii\helpers\ArrayHelper::merge($data, []);
 
             $model = new StudentSubjectTmaLog;
             $model->isNewRecord = TRUE;

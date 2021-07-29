@@ -83,6 +83,9 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                             <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Notification-Oct-Nov2021.pdf" target="_blank">Oct-Nov 2021 Exam Fee Notification</a>
                             </div>
+                            <div class="quick__links-items item--main">
+                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Notification_DateExtension_Adm_TMA.pdf" target="_blank">Extension of last date for Admission and TMA submission</a>
+                            </div>
 <!--                            <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Exams Notification-19-5-21.pdf" target="_blank">Secondary</a>
                             </div>
