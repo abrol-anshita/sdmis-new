@@ -1855,16 +1855,23 @@ class RegistrationController extends AppController
         return $this->render('exam/_basic-detail-exam', ['model' => $model, 'courseCode' => Yii::$app->session->get('course_code')]);
     }
 
-    public function actionExamFeeReceipt()
+   public function actionExamFeeReceipt()
     {
-        $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
-
+       $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
+        // $activeExamBlock = [
+        //     'academicYearCode' => 2020,
+        //     'blockCode' => 12,
+        //     'examStartDate' => '2020-11-23',
+        //     'examEndDate' => '2020-12-28',
+        //     'examExtensionDate' => '2020-12-28',
+        // ];
+        if (empty($activeExamBlock)) {
+            throw new \components\exceptions\AppException('Oops!! No active exam block found');
+        }
         $model = new \frontend\models\RegistrationForm;
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
-            $postParams = Yii::$app->request->post();
-            $formValues = $postParams['RegistrationForm']; 
             $studentModel = \common\models\Student::findByKeys([
                         'enrollmentNumber' => $model->enrolment_no
             ]);
@@ -1872,35 +1879,13 @@ class RegistrationController extends AppController
                 $this->setErrorMessage('No student found with the enrollment no- ' . $model->enrolment_no);
                 return $this->refresh();
             }
-
-            if (empty($formValues['academic_year'])) {
-                $this->setErrorMessage('No Academic year Selected');
-                return $this->refresh();
-            }
-
-            if (empty($formValues['block_code'])) {
-                $this->setErrorMessage('No Block Selected');
-                return $this->refresh();
-            }
-            
-
-            // $activeExamBlock = BlockDate::findByAcademicYearCode($formValues['academic_year'], ['blockCode' => $formValues['block_code']]);
-            $activeExamBlock = BlockDate::find()
-                                ->andWhere('block_code = :blockCode', ['blockCode' => $formValues['block_code']])
-                                ->andWhere('exam_fee_start_date LIKE ("%'. $formValues['academic_year'] . '%")')
-                                ->andWhere(['<=', 'exam_fee_start_date', date('Y-m-d')])
-                                ->asArray()->one();
-            if (empty($activeExamBlock)) {
-                throw new \components\exceptions\AppException('Oops!! No active exam block found');
-            }
-            
             $examSubjects = StudentExamSubject::findByStudentId($studentModel['id'], [
                         'selectCols' => ['student_exam_subject.*', 'subject.name as subjectName'],
                         'resultCount' => ModelCache::RETURN_ALL,
                         'joinWithSubject' => 'innerJoin',
                         'orderBy' => ['subject.name' => SORT_ASC],
-                        'academicYearCode' => $formValues['academic_year'],
-                        'blockCode' => $formValues['block_code']
+                        'academicYearCode' => $activeExamBlock['academicYearCode'],
+                        'blockCode' => $activeExamBlock['blockCode']
             ]);
             if (empty($examSubjects)) {
                 $this->setErrorMessage('You have not submitted the exam subjects.');
@@ -1912,7 +1897,7 @@ class RegistrationController extends AppController
                 return $this->refresh();
             }
             $studentExamFee = StudentFee::getStudentExamFeeByStudentId($studentModel['id'], [
-                        'createdOn' => strtotime($activeExamBlock['exam_fee_start_date'])
+                        'createdOn' => strtotime($activeExamBlock['examStartDate'])
             ]);
             if (empty($studentExamFee)) {
                 $this->setErrorMessage('No exam fee found.');
@@ -1930,7 +1915,6 @@ class RegistrationController extends AppController
                         'studentFee' => $studentExamFee,
                         'subjects' => $examSubjects,
                         'transactions' => $transactions,
-                        'examBlock' => $formValues['block_code'],
                         'type' => Student::EXAM_REGISRTATION
             ]);
         }
