@@ -1,13 +1,13 @@
 var HomeController = (function ($) {
     return {
-        secondaryDashboard: function (labels, data, unpaid) {
+        secondaryDashboard: function (labels, data, paid) {
             var chartData = [];
-            var charUnpaidData = [];
+            var charPaidData = [];
             $.each(data, function (index, val) {
                 chartData.push(parseInt(val));
             });
-            $.each(unpaid, function (index, val) {
-                charUnpaidData.push(parseInt(val));
+            $.each(paid, function (index, val) {
+                charPaidData.push(parseInt(val));
             });
             Highcharts.chart('secondaryGraph', {
                 title: {
@@ -17,41 +17,37 @@ var HomeController = (function ($) {
                     categories: labels
                 },
                 tooltip: {
-                    pointFormat: '<span style="color:{series.color}">{series.name}</span>: <b>{point.y}</b> ({point.percentage:.0f}%)<br/>',
+                    pointFormat: '<span style="color:{series.color}">{series.name}</span>: <b>{point.y}</b> <br/>',
                     shared: true
                   },
-                  plotOptions: {
-                    column: {
-                      stacking: 'normal',
-                      dataLabels: {
-                        enabled: true
-                      }
-                    }
-                  },
                 series: [{
-                        name: 'Paid Students',
+                        name: 'Total Students',
                         type: 'column',
-                        colorByPoint: true,
+                        colors: ['#2f7ed8', '#0d233a', '#8bbc21', '#910000', '#1aadce',
+        '#492970', '#f28f43', '#77a1e5', '#c42525', '#a6c96a'],
+        colorByPoint: true,
                         data: chartData,
                         showInLegend: false
                     },
                     {
-                        name: 'Unpaid Students',
+                        name: 'Paid Students',
                         type: 'column',
-                        colorByPoint: true,
-                        data: charUnpaidData,
+                        colors: ['#4572A7','#4572A7',  '#89A54E','#AA4643', '#3D96AE','#80699B', 
+                        '#DB843D', '#92A8CD', '#A47D7C', '#B5CA92'],
+        colorByPoint: true,
+                        data: charPaidData,
                         showInLegend: false
                     }]
             });
         },
-        srSecondaryDashboard: function (labels, data, unpaid) {
+        srSecondaryDashboard: function (labels, data, paid) {
             var chartData = [];
-            var charUnpaidData = [];
+            var charPaidData = [];
             $.each(data, function (index, val) {
                 chartData.push(parseInt(val));
             });
-            $.each(unpaid, function (index, val) {
-                charUnpaidData.push(parseInt(val));
+            $.each(paid, function (index, val) {
+                charPaidData.push(parseInt(val));
             });
             Highcharts.chart('srSecondaryGraph', {
                 title: {
@@ -62,28 +58,24 @@ var HomeController = (function ($) {
                 },
                 tooltip: {
                     headerFormat: '<b>{point.x}</b><br/>',
-                    pointFormat: '<span style="color:{series.color}">{series.name}</span>: <b>{point.y}</b> ({point.percentage:.0f}%)<br/>'
-                  },
-                  plotOptions: {
-                    column: {
-                      stacking: 'normal',
-                      dataLabels: {
-                        enabled: true
-                      }
-                    }
+                    pointFormat: '<span style="color:{series.color}">{series.name}</span>: <b>{point.y}</b><br/>'
                   },
                 series: [{
-                    name: 'Paid Students',
+                    name: 'Total Students',
                     type: 'column',
-                    colorByPoint: true,
+                    colors: ['#2f7ed8', '#0d233a', '#8bbc21', '#910000', '#1aadce',
+    '#492970', '#f28f43', '#77a1e5', '#c42525', '#a6c96a'],
+    colorByPoint: true,
                     data: chartData,
                     showInLegend: false
                 },
                 {
-                    name: 'Unpaid Students',
+                    name: 'Paid Students',
                     type: 'column',
-                    colorByPoint: true,
-                    data: charUnpaidData,
+                    colors: ['#4572A7','#4572A7',  '#89A54E','#AA4643', '#3D96AE','#80699B', 
+                    '#DB843D', '#92A8CD', '#A47D7C', '#B5CA92'],
+    colorByPoint: true,
+                    data: charPaidData,
                     showInLegend: false
                 }]
             });
