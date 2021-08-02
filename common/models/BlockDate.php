@@ -28,9 +28,9 @@ use common\models\base\BlockDate as BaseBlockDate;
 class BlockDate extends BaseBlockDate
 {
 
-    const ON_DEMAND_END_MONTH = 05;
+    const ON_DEMAND_END_MONTH = '09';
     const MAX_MONTH = 12;
-    const ON_DEMAND_CALENDAR_START_MONTH = 03;
+    const ON_DEMAND_CALENDAR_START_MONTH = '08';
     const ON_DEMAND_CALENDAR_START_YEAR = 2021;
 
     public static function primaryKey()
