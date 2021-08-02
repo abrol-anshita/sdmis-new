@@ -1,8 +1,9 @@
 <?php
+
 $curl = curl_init();
 
 curl_setopt_array($curl, array(
-  CURLOPT_URL => "https://sdmisapi.nios.ac.in/service/v1/student/verify",
+  CURLOPT_URL => "https://sdmisapi.nios.ac.in/service/v1/data/verify-student",
   CURLOPT_RETURNTRANSFER => true,
   CURLOPT_ENCODING => "",
   CURLOPT_MAXREDIRS => 10,

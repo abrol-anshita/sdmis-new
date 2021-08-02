@@ -194,13 +194,11 @@ class DataController extends \api\controllers\service\base\BaseApiController
         return $courseCode;
     }
     
-     public function actionVerify(){
+     public function actionVerifyStudent(){
         $postParams = Yii::$app->request->post();
-
         if (empty($postParams)) {
             return $this->outputResponse($this->badRequest, ['message' => 'empty parameters.']);
         }
-        print_r($postParams);exit;
         if (empty($postParams['apiAuthToken']) || ($postParams['apiAuthToken'] != Yii::$app->params['apiAuthToken'])) {
             return $this->outputResponse($this->badRequest, ['message' => 'Invalid auth token.']);
         }
@@ -208,12 +206,15 @@ class DataController extends \api\controllers\service\base\BaseApiController
         if (empty($postParams['studentIdentity'])) {
             return $this->outputResponse($this->badRequest, ['message' => 'Enrollment no / Reference No cannot be empty']);
         }
-        $studentModel = Student::findByEnrollOrRef($postParams['studentIdentity']);
-        
+        $studentModel = Student::findByEnrollOrRef($postParams['studentIdentity'],[
+            'selectCols' => ['name', 'gender', 'social_class_id', 'email', 'mobile_no',
+                'date_of_birth', 'reference_no', 'enrollment_no'],
+            //'resultFormat'=> ModelCache::RETURN_TYPE_OBJECT
+        ]);
         if (empty($studentModel)) {
             return $this->outputResponse($this->badRequest, ['message' => 'Invalid student details']);
         }
         
-        return $this->outputResponse($this->statusCode, [], $studentModel);
+        return $this->outputResponse(200, [], $studentModel);
     }
 }
