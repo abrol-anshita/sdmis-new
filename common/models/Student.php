@@ -670,6 +670,11 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere($tableName . '.form_step =:formStep', [':formStep' => $params['formStep']]);
         }
         
+        if (isset($params['EnrollORRef'])) {
+            $modelAQ->andWhere($tableName . '.enrollment_no =:enrollmentNo', [':enrollmentNo' => $params['EnrollORRef']]);
+            $modelAQ->orWhere($tableName . '.reference_no =:referenceNo', [':referenceNo' => $params['EnrollORRef']]);
+        }
+        
         $rawSql = $modelAQ->createCommand()->getRawSql();
         if($rawSql == 'SELECT `student`.* FROM `student`'){
             throw new \components\exceptions\AppException('Student Model parameter empty case.');
@@ -746,6 +751,11 @@ class Student extends BaseStudent implements IdentityInterface
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['approverId' => $approverId], $params));
     }
 
+    public static function findByEnrollOrRef($keyValue, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['EnrollORRef' => $keyValue], $params));
+    }
+    
     public function assignEnrollment($status, $preview = FALSE)
     {
         try {
@@ -2584,6 +2594,7 @@ class Student extends BaseStudent implements IdentityInterface
         
         // Temporarily added for str1, blk 1 , 2020
         $activeAcademicYear = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
+      //  print_r($activeAcademicYear);exit;
         if($studentModel['stream_code'] == Stream::STREAM_1CODE && $studentModel['academic_year_code'] == $activeAcademicYear && $studentModel['block_code'] == Block::STREAM_1BLOCK_1_CODE){
             return false;
         }
@@ -2613,9 +2624,11 @@ class Student extends BaseStudent implements IdentityInterface
         if ($studentModel['is_exam_fee'] == Student::EXAM_FEE_WO_LATE) {
             return false;
         }
+        
         elseif (self::isEligibleForExam($studentId)) {
             return true;
         }
+        echo "hh";exit;
         return false;
     }
 
@@ -3169,7 +3182,7 @@ class Student extends BaseStudent implements IdentityInterface
                     'blockCode' => $studentModel['block_code'],
                     'academicYearCode' => $studentModel['academic_year_code'],
         ]);
-        //print_r($blockDateModel);exit;
+        
         $currentDate = date('Y-m-d');
         if (empty($blockDateModel)) {
             return false;

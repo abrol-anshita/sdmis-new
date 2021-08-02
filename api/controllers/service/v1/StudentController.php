@@ -102,4 +102,31 @@ class StudentController extends \api\controllers\service\base\BaseApiController
                     'message' => 'Sorry, Invalid enrollment number or type'
         ]);
     }
+    
+    public function verifyStudent(){
+        $postParams = Yii::$app->request->post();
+
+        if (empty($postParams)) {
+            return $this->outputResponse($this->badRequest, ['message' => 'empty parameters.']);
+        }
+        
+        if (empty($postParams['apiAuthToken']) || ($postParams['apiAuthToken'] != Yii::$app->params['apiAuthToken'])) {
+            return $this->outputResponse($this->badRequest, ['message' => 'Invalid auth token.']);
+        }
+        
+        if (empty($postParams['admissionType'])) {
+            return $this->outputResponse($this->badRequest, ['message' => 'Admission Type cannot be empty']);
+        }
+
+        if (empty($postParams['enrollment_no'])) {
+            return $this->outputResponse($this->badRequest, ['message' => 'Enrollment no / Reference No cannot be empty']);
+        }
+        $studentModel = Student::findByEnrollOrRef($postParams['code']);
+        
+        if (empty($studentModel)) {
+            return $this->outputResponse($this->badRequest, ['message' => 'Invalid student details']);
+        }
+        
+        return $this->outputResponse($this->statusCode, [], $studentModel);
+    }
 }
