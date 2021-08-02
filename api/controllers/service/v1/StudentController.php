@@ -103,7 +103,7 @@ class StudentController extends \api\controllers\service\base\BaseApiController
         ]);
     }
     
-    public function verifyStudent(){
+    public function actionVerify(){
         $postParams = Yii::$app->request->post();
 
         if (empty($postParams)) {
