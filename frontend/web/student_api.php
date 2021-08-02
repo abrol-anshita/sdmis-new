@@ -10,7 +10,7 @@ curl_setopt_array($curl, array(
   CURLOPT_FOLLOWLOCATION => true,
   CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
   CURLOPT_CUSTOMREQUEST => "POST",
-  CURLOPT_POSTFIELDS => "apiAuthToken=YgTZdmIXJWuDU22utPNMxm68yhHyuHla&enrollment_no=270495193083",
+  CURLOPT_POSTFIELDS => "apiAuthToken=YgTZdmIXJWuDU22utPNMxm68yhHyuHla&studentIdentity=270495193083",
   CURLOPT_HTTPHEADER => array(
     "Content-Type: application/x-www-form-urlencoded"
   ),

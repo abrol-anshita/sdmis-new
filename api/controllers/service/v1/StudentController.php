@@ -114,14 +114,10 @@ class StudentController extends \api\controllers\service\base\BaseApiController
             return $this->outputResponse($this->badRequest, ['message' => 'Invalid auth token.']);
         }
         
-        if (empty($postParams['admissionType'])) {
-            return $this->outputResponse($this->badRequest, ['message' => 'Admission Type cannot be empty']);
-        }
-
-        if (empty($postParams['enrollment_no'])) {
+        if (empty($postParams['studentIdentity'])) {
             return $this->outputResponse($this->badRequest, ['message' => 'Enrollment no / Reference No cannot be empty']);
         }
-        $studentModel = Student::findByEnrollOrRef($postParams['code']);
+        $studentModel = Student::findByEnrollOrRef($postParams['studentIdentity']);
         
         if (empty($studentModel)) {
             return $this->outputResponse($this->badRequest, ['message' => 'Invalid student details']);
