@@ -20,6 +20,7 @@ use common\models\Course;
 use common\models\location\State;
 use yii\helpers\Url;
 
+
 /**
  * Description of RegistrationController
  *
@@ -1102,16 +1103,16 @@ class RegistrationController extends AppController
         }
 
         $studentId = $this->_studentModel->id;
-        $studentFeeModel = StudentFee::findByStudentId($studentId, [
-                    'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT,
-                    'module' => StudentFee::MODULE_SHORT_FEE,
-                    'payStatus' => StudentFee::STATUS_UNPAID
-        ]);
-       
-        // Restricting Hall Ticket of the students who have penfing short fee
-        if(isset($studentFeeModel) && !empty($studentFeeModel)){
-            throw new \components\exceptions\AppException('Short Fee payment is pending. Please pay to download Hall Ticket.',401);
-        }
+//        $studentFeeModel = StudentFee::findByStudentId($studentId, [
+//                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+//                    'module' => StudentFee::MODULE_SHORT_FEE,
+//                    'payStatus' => StudentFee::STATUS_UNPAID
+//        ]);
+//       
+//        // Restricting Hall Ticket of the students who have penfing short fee
+//        if(isset($studentFeeModel) && !empty($studentFeeModel)){
+//            throw new \components\exceptions\AppException('Short Fee payment is pending. Please pay to download Hall Ticket.',401);
+//        }
         
         $data = Student::hallTicket($this->_studentModel);
         $this->layout = false;
