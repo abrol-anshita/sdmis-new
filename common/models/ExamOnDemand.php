@@ -757,4 +757,99 @@ class ExamOnDemand extends BaseExamOnDemand
         return $subjectList;
     }
 
+    public static function saveFreeSubjects($params)
+    {
+        $feeParams['onDemand'] = \common\models\Subject::IS_ON_DEMAND_YES;
+        $feeParams['moduleType'] = Yii::$app->session->get(Yii::$app->student->identity->id . '-student-fee-module-type');
+        $feeParams['examCenter'] = $params['examCenterCode'];
+        $reAppearFee = StudentFee::calculateReAppearStudentFees($params['subjectCode'], $feeParams);
+        if (empty($reAppearFee)) {
+            throw new \components\exceptions\AppException('Sorry, No student re-appear fees details found.');
+        }
+        $totalFee = $reAppearFee['total_fee'];
+        return self::_initOnDemandTransaction($reAppearFee['id'], $totalFee, StudentFee::MODULE_ONDEMAND_BOOK);
+    }
+
+    protected function _initOnDemandTransaction($studentFeeId, $amount, $module, $params = [])
+    {
+        $transaction = \Yii::$app->db->beginTransaction();
+        try {
+            $transactionModel = new Transaction;
+            $orderId = $transactionModel->createTransactionId();
+
+            // Create Order In Table while generate transaction
+            $transactionData = [
+                'transaction_id' => $orderId,
+                'type' => 'Free',
+                'student_fees_id' => $studentFeeId,
+                'student_id' => Yii::$app->student->identity->id,
+                'status' => Transaction::TYPE_STATUS_PAID,
+                'amount' => 0,
+                'admission_type' => Yii::$app->student->identity->admission_type
+            ];
+
+            if (Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_DOMESTIC) {
+                $transactionData['currency'] = Transaction::CURRENCY_INR;
+               
+            }
+            elseif (Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN) {
+                if (!empty($this->postParams['inr'])) {
+                    $transactionData['currency'] = Transaction::CURRENCY_INR;
+                 
+                }
+            }
+
+
+            $transactionId = $transactionModel->createTransaction($transactionData);
+            if (!$transactionId) {
+                throw new AppException("Sorry, While processing payment has been raise error. Please try again.");
+            }
+
+            if ($module === StudentFee::MODULE_ONDEMAND_BOOK) {
+                $studentFeeModel = StudentFee::findById($studentFeeId, [
+                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                ]);
+                $ondemandData = Yii::$app->session->get(Yii::$app->student->identity->id . '-' . \common\models\ExamOnDemand::TYPE_ONDEMAND_BOOK . '-data');
+                if (empty($ondemandData)) {
+                    throw new AppException('Sorry, No On Demand subject data found please re-apply.');
+                }
+                $studentFeeModel->other_details = \yii\helpers\Json::encode($ondemandData);
+                $studentFeeModel->save(true, ['other_details']);
+            }
+            // Requested Data dump on transaction details Table
+            $detailParams = [
+                'transaction_id' => $transactionId,
+                //'request_data' => \yii\helpers\Json::encode($requestedParams)
+            ];
+            (new \common\models\TransactionDetail)->createTransactionDetails($detailParams);
+
+            // clear session information
+            if (\Yii::$app->session->has('_payment')) {
+                \Yii::$app->session->remove('_payment');
+            }
+          // \Yii::$app->session->set('_payment', $data);
+           
+            $odeData = \yii\helpers\Json::decode($studentFeeModel->other_details);
+            if (!empty($odeData)) {
+                // add record in examOnDemand
+                \common\models\ExamOnDemand::addReappearRecord(Yii::$app->student->identity->id, $odeData);
+            }
+            $transaction->commit();
+
+            return [
+                'status' => 1,
+                'type' => self::TYPE_CONFIRMED,
+                'message' => 'subject saved !!'
+            ];
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+
+            return [
+                'status' => 0,
+                'message' => 'Invalid Exception!!'
+            ];
+        }
+    }
+
 }

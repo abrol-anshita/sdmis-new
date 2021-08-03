@@ -18,6 +18,7 @@ use common\models\StudentSubject;
 use common\models\StudentAddress;
 use common\models\Course;
 use common\models\location\State;
+use common\models\Transaction;
 use yii\helpers\Url;
 
 
@@ -1646,7 +1647,8 @@ class RegistrationController extends AppController
         else {
             $type = \common\models\ExamOnDemand::TYPE_CONFIRMED;
         }
-
+        
+        
         if ($examCenterCalendarData['seats_available'] <= $examCenterCalendarData['seats_consume']) {
             return [
                 'status' => 0,
@@ -1712,6 +1714,18 @@ class RegistrationController extends AppController
         }
         // Condition for ODE Consent
 
+        $studentFreeSubject = \common\models\StudentFreeExamSubject::findByStudentId($this->_studentModel->id, [
+            'subjectCode' => $postData['subjectCode'],
+        ]);
+        
+        if(!empty($studentFreeSubject)){
+            $type = \common\models\ExamOnDemand::TYPE_RE_APPEAR;
+            Yii::$app->session->set($this->studentId . '-' . \common\models\ExamOnDemand::TYPE_ONDEMAND_BOOK . '-data', $params);
+            Yii::$app->session->set($this->studentId . '-student-fee-module-type', $type);
+            return \common\models\ExamOnDemand::saveFreeSubjects($params);
+        }
+         
+         
         if (\yii\helpers\ArrayHelper::isIn($type, [\common\models\ExamOnDemand::TYPE_RE_APPEAR, \common\models\ExamOnDemand::TYPE_ONDEMAND_BOOK])) {
             Yii::$app->session->set($this->studentId . '-' . \common\models\ExamOnDemand::TYPE_ONDEMAND_BOOK . '-data', $params);
             Yii::$app->session->set($this->studentId . '-student-fee-module-type', $type);
@@ -2193,5 +2207,5 @@ class RegistrationController extends AppController
             'success' => 1
         ]);
     }
-
+    
 }

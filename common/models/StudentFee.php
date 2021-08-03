@@ -764,7 +764,8 @@ class StudentFee extends BaseStudentFee
         $params['resultFormat'] = caching\ModelCache::RETURN_TYPE_OBJECT;
         $params['resultCount'] = caching\ModelCache::RETURN_ONE;
         $subject = Subject::findByCode($subjectCode, $params);
-
+        
+       
         if (empty($subject)) {
             throw new \components\exceptions\AppException('Subject Not found !!');
         }
@@ -840,11 +841,17 @@ class StudentFee extends BaseStudentFee
             throw new \components\exceptions\AppException('No fee data found !!');
         }
 
+        // Check for entry in the table
+        $freeSubject = StudentFreeExamSubject::findByStudentId(Yii::$app->student->identity->id, ['subjectCode' => $subjectCode]);
+        $isFree = 0;
+        if(!empty($freeSubject)){
+            $isFree = 1;
+        }
         $model = new StudentFee();
         $model->student_id = Yii::$app->student->identity->id;
         $model->stream_code = Yii::$app->student->identity->stream_code;
         $model->module = (!empty($moduleType)) ? $moduleType : self::MODULE_RE_APPEAR;
-        $model->total_fee = $list['totalFees'];
+        $model->total_fee = $isFree == 1 ? 0: $list['totalFees'];
         
         $accountHeadArr = AccountHead::getOnDemandBookAccountHeadData(Yii::$app->student->identity, [
             'streamCode' => $streamCode
@@ -879,8 +886,8 @@ class StudentFee extends BaseStudentFee
                     $feeDetailsModel = new StudentFeeDetail();
                     $feeDetailsModel->student_fees_id = $model->id;
                     $feeDetailsModel->component_type = (string) $key;
-                    $feeDetailsModel->component_amount = $value[0];
-                    $feeDetailsModel->unit_rate = $value[1];
+                    $feeDetailsModel->component_amount = $isFree == 1 ? 0: $value[0];
+                    $feeDetailsModel->unit_rate = $isFree == 1 ? 0: $value[1];
                     $feeDetailsModel->no_of_unit = $value[2];
                     $feeDetailsModel->save();
                 }
