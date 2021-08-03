@@ -98,7 +98,12 @@ class HomeController extends AdminController
         $totalStudents = \common\models\Student::getTotalStudents($params);
 
         $secondaryGraph = $this->getLastTenDaysRegistration(\common\models\Course::SECONDARY, $params);
+        $secondaryPaidGraph = $this->getLastTenDaysRegistration(\common\models\Course::SECONDARY, \yii\helpers\ArrayHelper::merge(['payStatus' => \common\models\Student::PAY_STATUS_PAID], $params));
+        // $secondaryUnpaidGraph = $this->getLastTenDaysRegistration(\common\models\Course::SECONDARY, \yii\helpers\ArrayHelper::merge(['payStatus' => \common\models\Student::PAY_STATUS_UNPAID], $params));
         $srSecondaryGraph = $this->getLastTenDaysRegistration(\common\models\Course::SENIOR_SECONDARY, $params);
+        $srSecondaryPaidGraph = $this->getLastTenDaysRegistration(\common\models\Course::SENIOR_SECONDARY, \yii\helpers\ArrayHelper::merge(['payStatus' => \common\models\Student::PAY_STATUS_PAID], $params));
+        // $srSecondaryUnpaidGraph = $this->getLastTenDaysRegistration(\common\models\Course::SENIOR_SECONDARY, \yii\helpers\ArrayHelper::merge(['payStatus' => \common\models\Student::PAY_STATUS_UNPAID], $params));
+        // print_r($srSecondaryPaidGraph); die;
 
         $params['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
         $totalPaidStudents = \common\models\Student::getTotalStudents($params);
@@ -140,6 +145,7 @@ class HomeController extends AdminController
                 'graph' => [
                     'xLabels' => \yii\helpers\Json::encode($srSecondaryGraph['xLabels']),
                     'graphData' => \yii\helpers\Json::encode($srSecondaryGraph['graphData']),
+                    'graphPaidData' => \yii\helpers\Json::encode($srSecondaryPaidGraph['graphData']),
                 ],
             ],
             'srSecondary' => [
@@ -149,6 +155,7 @@ class HomeController extends AdminController
                 'graph' => [
                     'xLabels' => \yii\helpers\Json::encode($secondaryGraph['xLabels']),
                     'graphData' => \yii\helpers\Json::encode($secondaryGraph['graphData']),
+                    'graphPaidData' => \yii\helpers\Json::encode($secondaryPaidGraph['graphData']),
                 ],
             ],
         ];
