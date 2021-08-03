@@ -2628,7 +2628,6 @@ class Student extends BaseStudent implements IdentityInterface
         elseif (self::isEligibleForExam($studentId)) {
             return true;
         }
-        echo "hh";exit;
         return false;
     }
 
