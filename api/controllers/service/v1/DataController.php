@@ -206,7 +206,7 @@ class DataController extends \api\controllers\service\base\BaseApiController
         if (empty($postParams['studentIdentity'])) {
             return $this->outputResponse($this->badRequest, ['message' => 'Enrollment no / Reference No cannot be empty']);
         }
-        $studentModel = Student::findByEnrollOrRef($postParams['studentIdentity'],[
+        $studentModel = \common\models\Student::findByEnrollOrRef($postParams['studentIdentity'],[
             'selectCols' => ['name', 'gender', 'social_class_id', 'email', 'mobile_no',
                 'date_of_birth', 'reference_no', 'enrollment_no'],
             //'resultFormat'=> ModelCache::RETURN_TYPE_OBJECT
