@@ -16,7 +16,7 @@ class StudentActivity extends BaseStudentActivity
     
     const APPLICATION_TYPE_ADMISSION = 'Admission';
     const APPLICATION_TYPE_ESERVICE = 'Eservice';
-    const APPLICATION_TYPE_ESERVICE = 'Eservice';
+    const APPLICATION_TYPE_UPDATE = 'Update';
     
     public static function primaryKey()
     {
