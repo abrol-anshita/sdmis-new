@@ -107,7 +107,7 @@ use common\models\Student;
     <?php $odeblockCode = Block::getActiveBlock(Stream::STREAM_3CODE); ?>
                                                 <li>
                                                     <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_3CODE, 'block_code' => $odeblockCode]) ?>"> 
-                                                        March 2021 to May 2021
+                                                        Aug 2021 to Sep 2021
                                                     </a>
                                                 </li> 
                                                 <li>

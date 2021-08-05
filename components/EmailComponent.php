@@ -747,19 +747,33 @@ class EmailComponent extends \yii\base\Component
     
     private function initConfig()
     {
-        if(isset(Yii::$app->params['applicationEnv']) &&  Yii::$app->params['applicationEnv'] !== 'PROD') {
-            return false;
-        }
+//        if(isset(Yii::$app->params['applicationEnv']) &&  Yii::$app->params['applicationEnv'] !== 'PROD') {
+//            return false;
+//        }
+//          \Yii::$app->set('mailer', [
+//            'class' => 'yii\swiftmailer\Mailer',
+//            'viewPath' => '@common/mail',
+//            'useFileTransport' => false,
+//            'transport' => [
+//                'class' => 'Swift_SmtpTransport',
+//                'host' => 'email-smtp.us-east-1.amazonaws.com', // amazon smtp host 
+//                'username' => 'AKIAJ4AP5I7TI5DZGUKQ', // ses user username
+//                'password' => 'BI25Lkb7+hYyCHY3F+TUgV9a5qJj7tLEMthX+ie7Dw30', // ses user password
+//                'port' => '587',
+//                'encryption' => 'tls',
+//            ]
+//        ]);
 
+        
         \Yii::$app->set('mailer', [
             'class' => 'yii\swiftmailer\Mailer',
             'viewPath' => '@common/mail',
             'useFileTransport' => false,
             'transport' => [
                 'class' => 'Swift_SmtpTransport',
-                'host' => 'email-smtp.us-east-1.amazonaws.com', // amazon smtp host 
-                'username' => 'AKIAJ4AP5I7TI5DZGUKQ', // ses user username
-                'password' => 'BI25Lkb7+hYyCHY3F+TUgV9a5qJj7tLEMthX+ie7Dw30', // ses user password
+                'host' => 'email-smtp.ap-south-1.amazonaws.com', // amazon smtp host 
+                'username' => 'AKIAYRB2UWTK6Y2FAANH', // ses user username
+                'password' => 'BPcxeMycC4iyLdPaahYFbfi01yYRVYm83UIQClpxE6J8', // ses user password
                 'port' => '587',
                 'encryption' => 'tls',
             ]

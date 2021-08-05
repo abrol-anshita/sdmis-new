@@ -6,8 +6,8 @@ use yii\helpers\Url;
 
 $this->title = "Dashboard";
 if (!Yii::$app->user->hasStudyCenterRole()) {
-    $this->registerJs("HomeController.secondaryDashboard(" . $secondary['graph']['xLabels'] . ", " . $secondary['graph']['graphData'] . ");");
-    $this->registerJs("HomeController.srSecondaryDashboard(" . $srSecondary['graph']['xLabels'] . ", " . $srSecondary['graph']['graphData'] . ");");
+    $this->registerJs("HomeController.secondaryDashboard(" . $secondary['graph']['xLabels'] . ", " . $secondary['graph']['graphData'] . ", " . $secondary['graph']['graphPaidData'] . ");");
+    $this->registerJs("HomeController.srSecondaryDashboard(" . $srSecondary['graph']['xLabels'] . ", " . $srSecondary['graph']['graphData'] . ", ". $srSecondary['graph']['graphPaidData'] . ");");
 }
 else {
     $hasShortFee = false;

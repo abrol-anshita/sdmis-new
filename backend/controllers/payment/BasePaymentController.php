@@ -361,7 +361,17 @@ class BasePaymentController extends \backend\controllers\AdminController
             
             foreach ($studentFeeModels as $key => $studentFeeModel) {
                 $bulkTransactionDetail = new BulkTransactionDetail;
-                $bulkTransactionDetail->study_centre_id = $this->studyCentreId;
+                if ($this->studyCentreId) {
+                    $bulkTransactionDetail->study_centre_id = $this->studyCentreId;
+                } else {
+                    $studentStudyCenters = \common\models\StudentStudyCenter::getSelectedCenters($studentFeeModel['student_id']);
+                    // echo '<pre>';print_r($studentStudyCenters);die;
+                    if (is_array($studentStudyCenters)) {
+                        $bulkTransactionDetail->study_centre_id  = $studentStudyCenters[0]['study_center_id'];
+                    } else {
+                        $bulkTransactionDetail->study_centre_id  = 999999;
+                    }
+                }                
                 $bulkTransactionDetail->student_id = $studentFeeModel['student_id'];
                 $bulkTransactionDetail->student_fee_id = $studentFeeModel['id'];
                 $bulkTransactionDetail->created_by = $this->userId;

@@ -102,4 +102,5 @@ class StudentController extends \api\controllers\service\base\BaseApiController
                     'message' => 'Sorry, Invalid enrollment number or type'
         ]);
     }
+    
 }

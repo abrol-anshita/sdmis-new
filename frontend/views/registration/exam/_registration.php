@@ -62,7 +62,7 @@ $form = ActiveForm::begin([
                                                     ->label('<span class="is__form__label--title">Enrollment No</span>
                                                 <span class="is__form__label--info" data-toggle="tooltip" title=""><i class="fa fa-question-circle-o"></i></span>');
                                             ?> 
-                                             <?php if ($type == Student::EXAM_REGISRTATION): ?>
+                                             <?php if ($type != Student::EXAM_REGISRTATION): ?>
                                             <?= 
                                                 $form->field($model, 'academic_year', [
                                                     'template' => "{label}\n {input}\n {hint}\n{error}",
@@ -72,6 +72,7 @@ $form = ActiveForm::begin([
                                                 ->label('<span class="is__form__label--title">Academic Year</span>
                                                 <span class="is__form__label--info" data-toggle="tooltip" title=""><i class="fa fa-question-circle-o"></i></span>');  
                                             ?>
+                                           
                                             <?= 
                                                 $form->field($model, 'block_code', [
                                                     'template' => "{label}\n {input}\n {hint}\n{error}",
@@ -81,6 +82,7 @@ $form = ActiveForm::begin([
                                                 ->label('<span class="is__form__label--title">Block</span>
                                                 <span class="is__form__label--info" data-toggle="tooltip" title=""><i class="fa fa-question-circle-o"></i></span>');  
                                             ?>
+                                          
                                             <?php endif; ?>
 
                                             <div class="is__button__container">
@@ -103,19 +105,19 @@ $form = ActiveForm::begin([
                                                             <td>(1)</td> 
                                                             <td>For all learners </td> 
                                                             <td>Without late fee </td> 
-                                                            <td><strong>01st March 2021 to 31st March 2021.</strong></td>  
+                                                            <td><strong>27th July 2021 to 16th August 2021.</strong></td>  
                                                         </tr>
                                                         <tr>
                                                             <td>(2)</td> 
                                                             <td>For all learners</td> 
                                                             <td>With late fee Rs. 100/- per subject</td> 
-                                                            <td><strong>01st April 2021 to 07th April 2021.</strong></td>  
+                                                            <td><strong>17th August 2021 to 26th August 2021.</strong></td>  
                                                         </tr>
                                                         <tr>
                                                             <td>(3)</td> 
                                                             <td>For all learners</td> 
                                                             <td>With consolidate late fee Rs. 1500/-</td> 
-                                                            <td><strong>08th April 2021 to 13th April 2021.</strong></td>  
+                                                            <td><strong>27th August 2021 to 06th September 2021.</strong></td>  
                                                         </tr> 
                                                     </tbody>
                                                 </table>

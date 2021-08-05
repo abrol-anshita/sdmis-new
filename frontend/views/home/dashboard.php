@@ -547,15 +547,17 @@ $this->title = 'Dashboard';
                                                 $status = "TMA Submission pending" ;
                                             }
                                             if($subject['tma_received'] == common\models\StudentSubject::TMA_RECEIVE_AI && empty($subject['tma_marks'])){
-                                                $status = "TMA submitted at AI , marking pending";
+                                                $status = "TMA Received at AI, Evaluation & Marks Pendin";
                                             }
                                             if($subject['tma_received'] == common\models\StudentSubject::TMA_RECEIVE_RC && empty($subject['tma_marks'])){
-                                                $status = "TMA submitted at RC , marking pending";
+                                                $status = "TMA Received at RC, Evaluation & Marks Pending";
                                             }
-                                            if(!empty($subject['tma_marks'])){
-                                                $status = "TMA Processed";
+                                            if(!empty($subject['tma_marks']) && $subject['tma_received'] == common\models\StudentSubject::TMA_RECEIVE_AI){
+                                                $status = "TMA Marks awarded by AI";
                                             }
-                                            
+                                            if(!empty($subject['tma_marks']) && $subject['tma_received'] == common\models\StudentSubject::TMA_RECEIVE_RC){
+                                                $status = "TMA Marks awarded by RC";
+                                            }
                                             echo empty($subject['tma_marks']) ? $status : $subject['tma_marks']; ?>
                                         </td>
 <!--                                        <td><?= empty($subject['tma_marks']) ? 'Not Submitted' : 'Submitted';?></td>-->

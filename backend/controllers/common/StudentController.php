@@ -399,9 +399,10 @@ class StudentController extends \backend\controllers\AdminController
         }
 
         $studentModel = $this->findByModel($guid);
-
-        if ($studentModel->pay_status == Student::PAY_STATUS_UNPAID || $studentModel->existing_learner == 1) {
-            throw new \components\exceptions\AppException("Oops! You cannot update student basic information.");
+        if (!\Yii::$app->user->hasAdminRole() && !\Yii::$app->user->hasSubAdminRole()) {
+            if ($studentModel->pay_status == Student::PAY_STATUS_UNPAID || $studentModel->existing_learner == 1) {
+                throw new \components\exceptions\AppException("Oops! You cannot update student basic information.");
+            }
         }
  
 //        if (in_array($studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED, Student::APPLICATION_STATUS_REJECTED])) {

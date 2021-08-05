@@ -22,7 +22,6 @@ if (!empty($photo)) {
     $params ['Photo'] = $photo;
 }
 $activeExamBlock = \common\models\BlockDate::getActiveExamBlock($studentModel->stream_code);
-// print_r($activeExamBlock); die;
 foreach ($examOnDemandModel as $key => $value) {
     $params['Subject' . ++$key] = $value->subject_code . '-' . $value->subjectCode->name;
 }

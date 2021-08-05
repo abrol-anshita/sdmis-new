@@ -11,8 +11,11 @@ use Yii;
  * @property int $subject_code
  * @property int $tma_marks
  * @property int $status
+ * @property string|null $device_type
+ * @property string|null $ip_address
+ * @property string|null $useragent
  * @property int $role_id
- * @property int $created_on
+ * @property int|null $created_on
  * @property int $created_by
  *
  * @property User $createdBy
@@ -38,6 +41,9 @@ class StudentSubjectTmaLog extends \yii\db\ActiveRecord
         return [
             [['student_id', 'subject_code', 'tma_marks', 'status', 'role_id', 'created_by'], 'required'],
             [['student_id', 'subject_code', 'tma_marks', 'status', 'role_id', 'created_on', 'created_by'], 'integer'],
+            [['device_type'], 'string', 'max' => 20],
+            [['ip_address'], 'string', 'max' => 15],
+            [['useragent'], 'string', 'max' => 255],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['role_id'], 'exist', 'skipOnError' => true, 'targetClass' => Role::className(), 'targetAttribute' => ['role_id' => 'id']],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
@@ -55,6 +61,9 @@ class StudentSubjectTmaLog extends \yii\db\ActiveRecord
             'subject_code' => 'Subject Code',
             'tma_marks' => 'Tma Marks',
             'status' => 'Status',
+            'device_type' => 'Device Type',
+            'ip_address' => 'Ip Address',
+            'useragent' => 'Useragent',
             'role_id' => 'Role ID',
             'created_on' => 'Created On',
             'created_by' => 'Created By',
@@ -62,6 +71,8 @@ class StudentSubjectTmaLog extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[CreatedBy]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getCreatedBy()
@@ -70,6 +81,8 @@ class StudentSubjectTmaLog extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[Role]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getRole()
@@ -78,6 +91,8 @@ class StudentSubjectTmaLog extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[Student]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getStudent()
@@ -86,6 +101,8 @@ class StudentSubjectTmaLog extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[SubjectCode]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getSubjectCode()
