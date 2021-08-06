@@ -8,18 +8,20 @@ use Yii;
  * This is the model class for table "student_activity".
  *
  * @property int $student_id
- * @property int $student_eservice_id
- * @property string $application_type
+ * @property int|null $student_eservice_id
+ * @property string|null $application_type
  * @property int $application_status
- * @property string $comments
- * @property int $user_by
- * @property string $device_type
- * @property string $ip_address
- * @property string $useragent
- * @property int $created_on
+ * @property string|null $comments
+ * @property string|null $old_values
+ * @property string|null $new_values
+ * @property int|null $user_by
+ * @property string|null $device_type
+ * @property string|null $ip_address
+ * @property string|null $useragent
+ * @property int|null $created_on
  *
- * @property StudentEservice $studentEservice
  * @property Student $student
+ * @property StudentEservice $studentEservice
  * @property User $userBy
  */
 class StudentActivity extends \yii\db\ActiveRecord
@@ -42,6 +44,7 @@ class StudentActivity extends \yii\db\ActiveRecord
             [['student_id', 'student_eservice_id', 'application_status', 'user_by', 'created_on'], 'integer'],
             [['application_type', 'device_type'], 'string', 'max' => 20],
             [['comments'], 'string', 'max' => 1000],
+            [['old_values', 'new_values'], 'string', 'max' => 700],
             [['ip_address'], 'string', 'max' => 15],
             [['useragent'], 'string', 'max' => 255],
             [['student_eservice_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudentEservice::className(), 'targetAttribute' => ['student_eservice_id' => 'id']],
@@ -61,6 +64,8 @@ class StudentActivity extends \yii\db\ActiveRecord
             'application_type' => 'Application Type',
             'application_status' => 'Application Status',
             'comments' => 'Comments',
+            'old_values' => 'Old Values',
+            'new_values' => 'New Values',
             'user_by' => 'User By',
             'device_type' => 'Device Type',
             'ip_address' => 'Ip Address',
@@ -70,14 +75,8 @@ class StudentActivity extends \yii\db\ActiveRecord
     }
 
     /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getStudentEservice()
-    {
-        return $this->hasOne(StudentEservice::className(), ['id' => 'student_eservice_id']);
-    }
-
-    /**
+     * Gets query for [[Student]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getStudent()
@@ -86,6 +85,18 @@ class StudentActivity extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[StudentEservice]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentEservice()
+    {
+        return $this->hasOne(StudentEservice::className(), ['id' => 'student_eservice_id']);
+    }
+
+    /**
+     * Gets query for [[UserBy]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getUserBy()

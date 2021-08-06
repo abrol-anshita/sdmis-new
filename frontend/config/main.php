@@ -49,6 +49,7 @@ return [
             'rules' => [
                 '' => 'registration/home',
                 'auth' => 'auth/login',
+                'api/get-post-office/<pincode:\d+>' => 'api/get-post-office',
             ],
         ]
     ],

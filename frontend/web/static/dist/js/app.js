@@ -125,6 +125,49 @@ $(function () {
             $('#' + tabsID + 'C').fadeIn('slow');
         }
     });
+
+    //Show Error Message
+    $.fn.General_ShowErrorMessage = function (options) {
+        var defaults = {
+            message: '',
+            type: 'error',
+            timeout: 2000,
+            title: 'Error',
+            eventCallback: function () {}
+        };
+
+        var opts = $.extend({}, defaults, options);
+
+        bootbox.alert({
+            title: opts.title,
+            message: opts.message || 'error',
+            className: "modal__wrapper",
+            buttons: {
+                ok: {
+                    label: 'Ok',
+                    className: 'button blue small'
+                }
+            },
+            callback: function () {
+                if (opts.eventCallback && typeof opts.eventCallback === 'function') {
+                    opts.eventCallback();
+                }
+            }
+        });
+    };
+
+    $.fn.hideScreenLoader = function (options) {
+        var defaults = {};
+        var opts = $.extend({}, defaults, options);
+        $('#globalLoader').hide();
+    };
+    
+    $.fn.showScreenLoader = function (options) {
+        var defaults = {};
+        var opts = $.extend({}, defaults, options);
+        $('#globalLoader').show();
+    };
+
 });
 
 $(document).ready(function () {

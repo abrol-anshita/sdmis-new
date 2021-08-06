@@ -190,6 +190,7 @@ class RegistrationForm extends \yii\base\Model
     public $trade_id;
     public $parent_child_id;
     public $project_password;
+    public $nearest_post_office;
 
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
@@ -755,6 +756,7 @@ class RegistrationForm extends \yii\base\Model
         $this->academic_year = $studentModel['academic_year_code'];
         $this->study_center_id = $studentModel['study_center_id'];
         $this->parent_child_id = $studentModel['parent_child_id'];
+        $this->nearest_post_office = $studentModel['nearest_post_office'];
     }
 
     public function loadAddressDetails($studentId)

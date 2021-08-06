@@ -3473,4 +3473,18 @@ class Student extends BaseStudent implements IdentityInterface
         Yii::$app->digilocker->init($config);
         return Yii::$app->digilocker->getDigiLockerData();
     }
+
+    public static function updateStudentNearestPostOffice($studentId, $postOffice) 
+    {
+        $studentModel = self::findById($studentId, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        $studentModel->nearest_post_office = $postOffice;
+        if (!$studentModel->save(TRUE, ['nearest_post_office'])) {
+            return FALSE;
+        }
+
+        return TRUE;
+    }
 }

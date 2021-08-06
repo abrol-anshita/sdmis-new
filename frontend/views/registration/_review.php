@@ -96,7 +96,17 @@ $form = ActiveForm::begin([
                                 <li class="single">
                                     <span class="is__review-section__list--field">Telephone</span>
                                     <span class="is__review-section__list--detail"><?= $studentAddress['permanentAddress']['std_code']; ?> <?= $studentAddress['permanentAddress']['telephone']; ?> </span>
-                                </li> 
+                                </li>
+                                <?php if (!empty($studentModel->nearest_post_office)) :
+                                    $postOfficeDetail = json_decode($studentModel->nearest_post_office, true);
+                                    if (is_array($postOfficeDetail) && isset($postOfficeDetail['Name'])):
+                                ?>
+                                <li class="single">
+                                    <span class="is__review-section__list--field">Nearest Post Office</span>
+                                    <span class="is__review-section__list--detail"><?=$postOfficeDetail['Name']?>, <?=$postOfficeDetail['BranchType']?> </span>
+                                </li>
+                                <?php endif; ?>
+                                <?php endif; ?>
                             </ul>    
                         </div>
                     <?php endif; ?>
@@ -123,7 +133,7 @@ $form = ActiveForm::begin([
                                 <li class="single">
                                     <span class="is__review-section__list--field">Pin Code</span>
                                     <span class="is__review-section__list--detail"><?= $studentAddress['correspondenceAddress']['pincode']; ?> </span>
-                                </li> 
+                                </li>                                
                                 <li class="single">
                                     <span class="is__review-section__list--field">Telephone</span>
                                     <span class="is__review-section__list--detail"><?= $studentAddress['correspondenceAddress']['std_code']; ?> <?= $studentAddress['correspondenceAddress']['telephone']; ?> </span>

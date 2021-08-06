@@ -1,5 +1,4 @@
 <?php
-
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +6,8 @@
  */
 
 namespace backend\models;
+
+use Yii;
 
 /**
  * Description of BasicDetailForm
@@ -31,6 +32,7 @@ class BasicDetailForm extends \yii\base\Model
     public $previous_qualification_id;
     public $persuing_pilot_licence;
     public $aadhaar_number;
+    public $post_office_selected;
     
     /**
      * @inheritdoc
@@ -80,6 +82,32 @@ class BasicDetailForm extends \yii\base\Model
         }
 
         return TRUE;
+    }
+
+    public function saveStudentActivityLog($studentModel, $params = []) {
+        if (empty($params)) {
+            return false;
+        }
+        $logParams = [];
+        $oldValues = [];
+        $newValues = [];        
+       
+        foreach($params as $key => $value) {            
+            if ($studentModel->$key  != $value) {
+                $oldValues[$key] = $studentModel->$key;
+                $newValues[$key] = $value;
+            }                    
+        }
+        $logParams = [
+            'student_id' => $studentModel->id,
+            'old_values' => json_encode($oldValues),
+            'new_values' => json_encode($newValues),
+            'application_status' => $studentModel->application_status,
+            'application_type' => \common\models\StudentActivity::APPLICATION_TYPE_UPDATE,
+            'user_by' => Yii::$app->user->id
+        ];
+
+        (new \common\models\StudentActivity)->saveLog($logParams);
     }
 
 }
