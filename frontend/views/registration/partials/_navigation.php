@@ -216,7 +216,7 @@ use common\models\Student;
                                                     </a>
                                                 </li> 
                                                  <li>
-                                                    <a href="<?= Url::toRoute(['/modules/obe-registration/verify-password','block_code' => $blockCode]) ?>"> 
+                                                    <a href="<?= Url::toRoute(['/modules/obe-registration/verify-password','block_code' => $obeBlockCode]) ?>"> 
                                                         OBE  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
                                                     </a>
                                                 </li> 
