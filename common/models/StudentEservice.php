@@ -1107,13 +1107,14 @@ class StudentEservice extends BaseStudentEservice
         $studentCategory = $studentModel->is_special_category;
         $studyCenterType = $studyCenterModel->study_center_type;
         $studyCenterCategory = $studyCenterModel->category;
+        $streamCode = $studentModel->stream_code;
         if (!isset($studyMediumId)) {
-            if (self::_studyCenterAdditionalValidation($studentCategory, $studyCenterType, $studyCenterCategory)) {
+            if (self::_studyCenterAdditionalValidation($studentCategory, $studyCenterType, $studyCenterCategory,$streamCode )) {
                 return TRUE;
             }
         }
         if (in_array($studyMediumId, $list)) {
-            if (self::_studyCenterAdditionalValidation($studentCategory, $studyCenterType, $studyCenterCategory)) {
+            if (self::_studyCenterAdditionalValidation($studentCategory, $studyCenterType, $studyCenterCategory, $streamCode)) {
                 return TRUE;
             }
         }
@@ -1121,7 +1122,7 @@ class StudentEservice extends BaseStudentEservice
         return FALSE;
     }
 
-    private static function _studyCenterAdditionalValidation($studentCategory, $studyCenterType, $studyCenterCategory)
+    private static function _studyCenterAdditionalValidation($studentCategory, $studyCenterType, $studyCenterCategory, $streamCode)
     {
         // Jail to Jail Only
         if ($studentCategory == Student::SPECIAL_CATEGORY_JAIL && $studyCenterType == StudyCenter::TYPE_IS_JAIL) {
@@ -1138,14 +1139,16 @@ class StudentEservice extends BaseStudentEservice
             return TRUE;
         }
 
-        //OBE TO OBE
-        if ($studentCategory == Student::SPECIAL_CATEGORY_OBE && $studyCenterCategory == StudyCenter::CATEGORY_OBE) {
-            return TRUE;
-        }
-
         if ($studentCategory == Student::SPECIAL_CATEGORY_GENERAL && ($studyCenterType == StudyCenter::TYPE_IS_DISABLED || $studyCenterType == 0)) {
             return TRUE;
         }
+        
+        //OBE TO OBE
+        if ($streamCode == Stream::STREAM_5CODE && $studyCenterCategory == StudyCenter::CATEGORY_OBE) {
+            return TRUE;
+        }
+
+        
 
         return FALSE;
     }

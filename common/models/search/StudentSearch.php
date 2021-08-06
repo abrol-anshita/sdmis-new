@@ -319,9 +319,9 @@ class StudentSearch extends \common\models\Student
             if (!empty($this->admission_type) && $this->admission_type == self::IS_ITI) {
                 $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_ITI]);
             }
-            if (!empty($this->admission_type) && $this->admission_type == self::IS_OBE) {
-                $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_OBE]);
-            }
+//            if (!empty($this->admission_type) && $this->admission_type == self::IS_OBE) {
+//                $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_OBE]);
+//            }
             if (!empty($this->admission_type) && $this->admission_type == self::IS_GENERAL) {
                 $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_GENERAL]);
             }
