@@ -8,6 +8,9 @@ $this->title = "Dashboard";
 if (!Yii::$app->user->hasStudyCenterRole()) {
     $this->registerJs("HomeController.secondaryDashboard(" . $secondary['graph']['xLabels'] . ", " . $secondary['graph']['graphData'] . ", " . $secondary['graph']['graphPaidData'] . ");");
     $this->registerJs("HomeController.srSecondaryDashboard(" . $srSecondary['graph']['xLabels'] . ", " . $srSecondary['graph']['graphData'] . ", ". $srSecondary['graph']['graphPaidData'] . ");");
+    $this->registerJs("HomeController.eserviceDashboard(" . $eservice['graph']['xLabels'] . ", " . $eservice['graph']['graphData'] . ", ". $eservice['graph']['graphApprovedData'] . ");");
+    $this->registerJs("HomeController.obeDashboard(" . $obe['graph']['xLabels'] . ", " . $obe['graph']['graphPaidData'] . ", ". $obe['graph']['graphUnpaidData'] . ");");
+    
 }
 else {
     $hasShortFee = false;
@@ -124,6 +127,20 @@ else {
                             <div class="chart__wrapper-main">
                                 <div class="chart__wrapper-main--chart">
                                     <div id="secondaryGraph" style="min-width: 310px; height: 400px; margin: 0 auto"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12 col-xs-12">
+                            <div class="chart__wrapper-main">
+                                <div class="chart__wrapper-main--chart">
+                                    <div id="obeGraph" style="min-width: 310px; height: 400px; margin: 0 auto"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12 col-xs-12">
+                            <div class="chart__wrapper-main">
+                                <div class="chart__wrapper-main--chart">
+                                    <div id="eserviceGraph" style="min-width: 310px; height: 400px; margin: 0 auto"></div>
                                 </div>
                             </div>
                         </div>

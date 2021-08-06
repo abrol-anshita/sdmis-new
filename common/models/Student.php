@@ -397,7 +397,11 @@ class Student extends BaseStudent implements IdentityInterface
         }
 
         if (!empty($params['courseCode'])) {
-            $modelAQ->andWhere($tableName . '.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
+            if(is_array($params['courseCode'])){
+                $modelAQ->andWhere(['IN', $tableName . '.course_code', $params['courseCode']]);
+            }else{
+                $modelAQ->andWhere($tableName . '.course_code =:courseCode', [':courseCode' => $params['courseCode']]);            }
+
         }
 
         if (!empty($params['parentChildId'])) {

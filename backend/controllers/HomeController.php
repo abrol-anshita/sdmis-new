@@ -2,6 +2,8 @@
 
 namespace backend\controllers;
 
+use common\models\Course;
+use common\models\StudentEservice;
 use Yii;
 
 /**
@@ -94,18 +96,21 @@ class HomeController extends AdminController
             $params['isSpecialCategory'] = \common\models\Student::SPECIAL_CATEGORY_SSSLSG;
             $params['formStep'] = \common\models\Student::FORM_STEP_FINAL_SUBMITTED;
         }
+        $grahOrder = ['createdDate' => SORT_DESC]; 
 
         $totalStudents = \common\models\Student::getTotalStudents($params);
         $srSecondaryPaidGraph['graphData'] = '';
         $secondaryPaidGraph['graphData'] = '';
-        $secondaryGraph = $this->getLastTenDaysRegistration(\common\models\Course::SECONDARY, $params);
-        $secondaryPaidGraph = $this->getLastTenDaysRegistration(\common\models\Course::SECONDARY, \yii\helpers\ArrayHelper::merge(['payStatus' => \common\models\Student::PAY_STATUS_PAID], $params));
-        // $secondaryUnpaidGraph = $this->getLastTenDaysRegistration(\common\models\Course::SECONDARY, \yii\helpers\ArrayHelper::merge(['payStatus' => \common\models\Student::PAY_STATUS_UNPAID], $params));
-        $srSecondaryGraph = $this->getLastTenDaysRegistration(\common\models\Course::SENIOR_SECONDARY, $params);
-        $srSecondaryPaidGraph = $this->getLastTenDaysRegistration(\common\models\Course::SENIOR_SECONDARY, \yii\helpers\ArrayHelper::merge(['payStatus' => \common\models\Student::PAY_STATUS_PAID], $params));
-        // $srSecondaryUnpaidGraph = $this->getLastTenDaysRegistration(\common\models\Course::SENIOR_SECONDARY, \yii\helpers\ArrayHelper::merge(['payStatus' => \common\models\Student::PAY_STATUS_UNPAID], $params));
-        // print_r($srSecondaryPaidGraph); die;
+        $secondaryGraph = $this->getLastTenDaysRegistration(\common\models\Course::SECONDARY,\yii\helpers\ArrayHelper::merge(['orderBy' => $grahOrder, 'limit' => 10 ], $params));
+        $secondaryPaidGraph = $this->getLastTenDaysRegistration(\common\models\Course::SECONDARY, \yii\helpers\ArrayHelper::merge(['payStatus' => \common\models\Student::PAY_STATUS_PAID, 'orderBy' => $grahOrder, 'limit' => 10 ], $params));
+        
+        $srSecondaryGraph = $this->getLastTenDaysRegistration(\common\models\Course::SENIOR_SECONDARY, \yii\helpers\ArrayHelper::merge(['orderBy' => $grahOrder, 'limit' => 10 ], $params));
+        $srSecondaryPaidGraph = $this->getLastTenDaysRegistration(\common\models\Course::SENIOR_SECONDARY, \yii\helpers\ArrayHelper::merge(['payStatus' => \common\models\Student::PAY_STATUS_PAID, 'orderBy' => $grahOrder, 'limit' => 10 ], $params));
+        $obePaidGraph = $this->getLastTenDaysRegistration([Course::OBE_LEVEL_A, Course::OBE_LEVEL_B, Course::OBE_LEVEL_C], \yii\helpers\ArrayHelper::merge(['payStatus' => \common\models\Student::PAY_STATUS_PAID, 'orderBy' => $grahOrder, 'limit' => 10 ], $params));
+        $obeUnpaidGraph = $this->getLastTenDaysRegistration([Course::OBE_LEVEL_A, Course::OBE_LEVEL_B, Course::OBE_LEVEL_C], \yii\helpers\ArrayHelper::merge(['payStatus' => \common\models\Student::PAY_STATUS_UNPAID, 'orderBy' => $grahOrder, 'limit' => 10 ], $params));
 
+        $totalEserviceGraph = $this->getLastTenDaysEservice();
+        $approvedEserviceGraph = $this->getLastTenDaysEservice(['requestStatus' => StudentEservice::STATUS_APPROVED]);
         $params['payStatus'] = \common\models\Student::PAY_STATUS_PAID;
         $totalPaidStudents = \common\models\Student::getTotalStudents($params);
 
@@ -159,6 +164,20 @@ class HomeController extends AdminController
                     'graphPaidData' => \yii\helpers\Json::encode($secondaryPaidGraph['graphData']),
                 ],
             ],
+            'eservice' => [
+                'graph' => [
+                    'xLabels' => \yii\helpers\Json::encode($totalEserviceGraph['xLabels']),
+                    'graphData' => \yii\helpers\Json::encode($totalEserviceGraph['graphData']),
+                    'graphApprovedData' => \yii\helpers\Json::encode($approvedEserviceGraph['graphData']),
+                ],
+            ],
+            'obe' => [
+                'graph' => [
+                    'xLabels' => \yii\helpers\Json::encode($obePaidGraph['xLabels']),
+                    'graphPaidData' => \yii\helpers\Json::encode($obePaidGraph['graphData']),
+                    'graphUnpaidData' => \yii\helpers\Json::encode($obeUnpaidGraph['graphData']),
+                ],
+            ],
         ];
 
         //home controller data caching in redis server
@@ -176,6 +195,39 @@ class HomeController extends AdminController
         ];
 
         $LastSevenStudents = \common\models\Student::getStudentGraphData(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        
+        $list = $daysArr = [];
+        $sevenDaysArr = \components\Helper::getDaysDates(10);
+        foreach ($sevenDaysArr as $days) {
+            $daysArr[$days] = date('d M', strtotime($days));
+            $list[$days] = 0;
+        }
+
+        $xLabels = array_values($daysArr);
+        if ($LastSevenStudents !== null) {
+            foreach ($LastSevenStudents as $student) {
+                if (isset($daysArr[$student['createdDate']])) {
+                    $list[$student['createdDate']] = $student['total'];
+                }
+            }
+        }
+        $graphData = array_values($list);        
+        return [
+            'xLabels' => $xLabels,
+            'graphData' => $graphData,
+        ];
+    }
+
+    private function getLastTenDaysEservice($params = [])
+    {
+        $queryParams = [
+            'limit' => 10,
+            'orderBy' => ['createdDate' => SORT_DESC],
+            'groupBy' => 'createdDate',
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+        ];
+
+        $LastSevenStudents = \common\models\StudentEservice::getStudentGraphData(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         
         $list = $daysArr = [];
         $sevenDaysArr = \components\Helper::getDaysDates(10);
