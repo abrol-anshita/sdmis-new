@@ -1242,4 +1242,13 @@ class StudentEservice extends BaseStudentEservice
         }
     }
 
+    public static function getStudentGraphData($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [new \yii\db\Expression("COUNT(student_eservice.id) AS total, FROM_UNIXTIME(student_eservice.created_on, '%Y-%m-%d') AS createdDate")]
+        ];
+
+        return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+    }
+
 }

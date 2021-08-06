@@ -32,7 +32,12 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
                         <tr>
                             <td><?= $i ?></td>
                             <td><?= isset($subject->subjectCode->name) ? $subject->subjectCode->name : $subject->subject_name ?>-<?= $subject->subject_code ?></td>
-                            <td><?= $subject->is_transfer_of_credit ? 'YES' : 'NO' ?></td>
+                            <td>
+                                <select class="toc_subject" data-studentguid="<?= $model->guid ?>" data-subjectcode="<?=$subject->subject_code ?>">
+                                    <option value="1" <?= $subject->is_transfer_of_credit ? 'selected' : '' ?>>Yes</option>
+                                    <option value="0" <?= $subject->is_transfer_of_credit ? '' : 'selected' ?>>No</option>
+                                </select>
+                            </td>
                             <td><?= $subject->is_transfer_of_credit ? $tocStatusList[$subject->transfer_of_credit_status] : '-'; ?></td>
                             <td class="text-right"><?= $subject->transfer_of_credit_thory_mark ?></td>
                             <td class="text-right"><?= $subject->transfer_of_credit_practical_mark ?></td>

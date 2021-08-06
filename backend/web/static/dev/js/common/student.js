@@ -1869,6 +1869,37 @@ CommonStudentController.CreateUpdate = (function ($) {
         }).on('clearDate', function (selected) {
             $('.exam__fromDate').datepicker('setEndDate', null);
         });
+
+        $(".toc_subject").on("change", function() {
+            var elem = $(this);
+            var studentGuid= elem.data("studentguid");
+            var subjectCode = elem.data("subjectcode");
+            var tocType= elem.val();
+            $.ajax({
+                type: 'POST',
+                url: baseHttpPath + '/student/change-subject-toc',
+                // url: "http://sdmisadmin.com/student/change-subject-toc",
+                dataType: 'json',
+                data: {studentGuid: studentGuid,subjectCode: subjectCode , tocType: tocType,_csrf: yii.getCsrfToken()},
+                success: function (data, textStatus, jqXHR) {
+                    if (data.success == "1") {
+                        alert("Subject TOC changed");
+                        window.location = window.location;
+                    }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                },
+                beforeSend: function (jqXHR, settings) {
+                    $().showScreenLoader();
+                },
+                complete: function (jqXHR, textStatus) {
+                    $().hideScreenLoader();
+                }
+            });
+  
+
+        });
     };
     return {
         init: function () {

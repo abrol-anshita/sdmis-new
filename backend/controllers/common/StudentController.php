@@ -12,6 +12,7 @@ use common\models\StudentActivity;
 use components\Security;
 use common\models\AccountHead;
 use common\models\StudentFee;
+use common\models\StudentPreviousSubject;
 use common\models\StudentSubject;
 use common\models\Transaction;
 
@@ -1979,5 +1980,28 @@ class StudentController extends \backend\controllers\AdminController
         header("Content-Disposition:attachment;filename=marksheet.pdf");
         return $resp;   
         // return $this->redirect('/student/view-details?guid=' . $guid);     
+    }
+
+    public function actionChangeSubjectToc()
+    {
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+            $studentGuid = $postData['studentGuid'];
+            $subjectCode = $postData['subjectCode'];
+            $isToc = $postData['tocType'];
+            $studentModel = Student::findByGuid($studentGuid);
+            if(!empty($studentModel)){
+               $studentPrevSubjectModel = StudentPreviousSubject::findByStudentId($studentModel['id'], ['subjectCode' => $subjectCode, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+               if(!empty($studentPrevSubjectModel)){
+                   if($isToc > 0){
+                       $studentPrevSubjectModel->is_transfer_of_credit = StudentPreviousSubject::IS_TOC_YES;
+                   }else{
+                    $studentPrevSubjectModel->is_transfer_of_credit = StudentPreviousSubject::IS_TOC_NO;
+                   }
+                   $studentPrevSubjectModel->save( true, ['is_transfer_of_credit']);
+               }
+            }
+        }
+        return \components\Helper::outputJsonResponse(['success' => 1]);
     }
 }
