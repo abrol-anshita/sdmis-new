@@ -12,6 +12,8 @@ use Yii;
  * @property string|null $application_type
  * @property int $application_status
  * @property string|null $comments
+ * @property string|null $old_values
+ * @property string|null $new_values
  * @property int|null $user_by
  * @property string|null $device_type
  * @property string|null $ip_address
@@ -42,6 +44,7 @@ class StudentActivity extends \yii\db\ActiveRecord
             [['student_id', 'student_eservice_id', 'application_status', 'user_by', 'created_on'], 'integer'],
             [['application_type', 'device_type'], 'string', 'max' => 20],
             [['comments'], 'string', 'max' => 1000],
+            [['old_values', 'new_values'], 'string', 'max' => 700],
             [['ip_address'], 'string', 'max' => 15],
             [['useragent'], 'string', 'max' => 255],
             [['student_eservice_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudentEservice::className(), 'targetAttribute' => ['student_eservice_id' => 'id']],
@@ -61,6 +64,8 @@ class StudentActivity extends \yii\db\ActiveRecord
             'application_type' => 'Application Type',
             'application_status' => 'Application Status',
             'comments' => 'Comments',
+            'old_values' => 'Old Values',
+            'new_values' => 'New Values',
             'user_by' => 'User By',
             'device_type' => 'Device Type',
             'ip_address' => 'Ip Address',
