@@ -1877,13 +1877,14 @@ CommonStudentController.CreateUpdate = (function ($) {
             var tocType= elem.val();
             $.ajax({
                 type: 'POST',
-                // url: baseHttpPath + '/student/change-subject-toc',
-                url: "http://sdmisadmin.com/student/change-subject-toc",
+                url: baseHttpPath + '/student/change-subject-toc',
+                // url: "http://sdmisadmin.com/student/change-subject-toc",
                 dataType: 'json',
                 data: {studentGuid: studentGuid,subjectCode: subjectCode , tocType: tocType,_csrf: yii.getCsrfToken()},
                 success: function (data, textStatus, jqXHR) {
                     if (data.success == "1") {
                         alert("Subject TOC changed");
+                        window.location = window.location;
                     }
                 },
                 error: function (jqXHR, textStatus, errorThrown) {
