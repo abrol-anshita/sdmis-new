@@ -78,7 +78,7 @@ $form = ActiveForm::begin([
                                     </div>
                                     <div id="iti-admission" data-itiadmission="<?= $studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI ? 1 : 0 ?>"> 
                                     </div>
-                                    <?php if ($studentModel->stream_code == Stream::STREAM_5CODE && $studentModel->is_special_category == Student::SPECIAL_CATEGORY_OBE) { ?>
+                                    <?php if ($studentModel->stream_code == Stream::STREAM_5CODE) { ?>
                                         <div class="row">
                                             <?php
                                             if (!empty($courseGroups)) {

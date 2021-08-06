@@ -32,14 +32,29 @@ $form = ActiveForm::begin([
             ?>
             <div id="consentMessage" class="is__section-head">
                 You are registering for  <?= $model->stream_code <= Stream::STREAM_2CODE ? "Stream {$model->stream_code}" : '' ?>
-                <?= $model->stream_code > Stream::STREAM_2CODE ? 'Stream 5' : '' ?>
-                <?= !empty($model->block_code) ? Block::getNameByCode($model->block_code) : '' ?> 
-                <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_NEPIA ? ' under NEPIA registration programme' : '' ?>
-                <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_JAIL ? ' under JAIL inmates registration programme' : '' ?>
-                <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_SPQEM ? ' under SPQEM registration programme' : '' ?>
-                <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_ITI ? ' under ITI registration programme' : '' ?>
-                <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_OBE ? ' under OBE registration programme' : '' ?>
-                <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_SSSLSG ? ' under SSSLSG registration programme' : '' ?>
+                <?php $str = $model->stream_code > Stream::STREAM_2CODE ? 'Stream 5 ' : '' ?>
+                <?php $label2 = ' under OBE registration programme' ;
+                $label1 = ''; 
+                if(!empty($model->block_code)){
+                    $label1 = Block::getNameByCode($model->block_code); 
+                }
+                if(!empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_NEPIA){
+                    $label2 = ' under NEPIA registration programme';
+                }
+                if(!empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_JAIL){
+                    $label2 = ' under JAIL inmates registration programme' ;
+                }
+                if(!empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_SPQEM){
+                    $label2 = ' under SPQEM registration programme';
+                }
+                if(!empty($model->is_special_category) && $model->is_special_category = SPECIAL_CATEGORY_ITI){
+                    $label2 =' under ITI registration programme';
+                }
+                if(!empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_SSSLSG){
+                    $label2 =' under SSSLSG registration programme';
+                }
+                echo  $str . $label1. $label2; 
+                ?>
             </div>
             <div class="is__accordion">
                 <div id="accordion">

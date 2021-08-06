@@ -135,7 +135,7 @@ $this->title = 'Dashboard';
                                             <ul>
                                                 <li>Status : <?= \common\models\Student::getApplicationStatusNameById($studentModel->application_status); ?></li>
                                             </ul>
-                                            <?php if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_OBE): ?>
+                                            <?php if($studentModel->stream_code == Stream::STREAM_5CODE): ?>
                                                 <a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/modules/obe-registration/review']) ?>"><span class="fa fa-eye"></span>Review Form</a>
                                             <?php else: ?>
                                                 <a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/registration/review']) ?>"><span class="fa fa-eye"></span>Review Form</a>
