@@ -70,7 +70,7 @@ $form = ActiveForm::begin([
                 if(!empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_SPQEM){
                     $label2 = ' under SPQEM registration programme';
                 }
-                if(!empty($model->is_special_category) && $model->is_special_category = SPECIAL_CATEGORY_ITI){
+                if(!empty($model->is_special_category) && $model->is_special_category = Student::SPECIAL_CATEGORY_ITI){
                     $label2 =' under ITI registration programme';
                 }
                 if(!empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_SSSLSG){
