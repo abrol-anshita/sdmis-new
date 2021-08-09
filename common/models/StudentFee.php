@@ -277,6 +277,13 @@ class StudentFee extends BaseStudentFee
                     'resultCount' => 'all'
         ]);
 
+        $query = "select student_exam_ondemand.exam_center_code, regional_code from student_exam_ondemand
+                    inner join exam_center on exam_center.code = student_exam_ondemand.exam_center_code
+                     where student_id = {$studentModel->id} group by regional_code
+                    order by id desc";
+    
+        $rcDetail = Yii::$app->db->createCommand($query)->queryAll();
+        $rcChangeCount = count($rcDetail);
         if (empty($subjects)) {
             throw new \components\exceptions\AppException('Subjects Not found !!');
         }
@@ -558,8 +565,15 @@ class StudentFee extends BaseStudentFee
                     $list[$value['fee_type']][] = $changeSubjectCount;
                     $totalFees += $amount;
                 }
-                if ($value['fee_type'] == FeeDetail::CHANGE_EXAMC_ENTER && $countExamCenterChange > 0) {
-                    $list[$value['fee_type']][] = $amount = ($value['amount'] * $countExamCenterChange);
+//                if ($value['fee_type'] == FeeDetail::CHANGE_EXAMC_ENTER && $countExamCenterChange > 0) {
+//                    $list[$value['fee_type']][] = $amount = ($value['amount'] * $countExamCenterChange);
+//                    $list[$value['fee_type']][] = $value['amount'];
+//                    $list[$value['fee_type']][] = $countExamCenterChange;
+//                    $totalFees += $amount;
+//                }
+                
+                 if ($value['fee_type'] == FeeDetail::CHANGE_EXAMC_ENTER && $rcChangeCount > 1) {
+                    $list[$value['fee_type']][] = $amount = ($value['amount'] );
                     $list[$value['fee_type']][] = $value['amount'];
                     $list[$value['fee_type']][] = $countExamCenterChange;
                     $totalFees += $amount;
