@@ -319,6 +319,8 @@ class Eservice extends BaseEservice {
             self::MOTHER_NAME_CHANGE => 'Mother Name Change' , 
             self::PHOTOGRAPH_CHANGE => 'Photograph Change' ,
             self::DOB_CHANGE => 'Date of Birth Change',
+            self::DOB_CORRECTION => 'Date of Birth Correction',
+            self::ADD_TOC => 'Add IOC',
             self::NAME_CORRECTION => 'Name Correction',
             self::FATHER_NAME_CORRECTION => 'Father Name Correction' , 
             self::MOTHER_NAME_CORRECTION => 'Mother Name Correction' , 
