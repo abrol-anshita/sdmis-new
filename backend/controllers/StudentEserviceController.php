@@ -404,14 +404,14 @@ class StudentEserviceController extends AdminController
                         'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
             $eserviceModel = \common\models\Eservice::findById($model->eservice_id);
-            $params['validUpto'] = $eserviceModel['valid_upto'];
-            $params['academicCode'] = $studentModel->academic_year_code;
-            $params['blockCode'] = $studentModel->block_code;
-            $params['streamCode'] = $studentModel->stream_code;
-            $params['result'] = $studentModel->is_result;
-            $params['validationType'] = $eserviceModel['validation_type'];
-            $params['eserviceId'] = $model->eservice_id;
-            \common\models\Eservice::checkValidation($params, $studentId);
+//            $params['validUpto'] = $eserviceModel['valid_upto'];
+//            $params['academicCode'] = $studentModel->academic_year_code;
+//            $params['blockCode'] = $studentModel->block_code;
+//            $params['streamCode'] = $studentModel->stream_code;
+//            $params['result'] = $studentModel->is_result;
+//            $params['validationType'] = $eserviceModel['validation_type'];
+//            $params['eserviceId'] = $model->eservice_id;
+            //\common\models\Eservice::checkValidation($params, $studentId);
 
             $model->status = $status;
             if ($model->save(TRUE, ['status'])) {
