@@ -230,7 +230,7 @@ class DataController extends \api\controllers\service\base\BaseApiController
         
         // Fetching from existing students
         $studentModel = \common\models\ExistingStudent::findByEnrollOrRef($postParams['studentIdentity'],[
-        'selectCols' => ['id','NAME', 'GENDER', 'social_class_id', 'EMAIL', 'MOBILE',
+        'selectCols' => ['id','NAME', 'SEX', 'social_class_id', 'EMAIL', 'MOBILE',
             'BDATE', 'ENROL', 'ENROL_N', 'COURSE','REGION'],
         ]);
         if (empty($studentModel)) {
@@ -243,7 +243,7 @@ class DataController extends \api\controllers\service\base\BaseApiController
         //Mapping of Fields 
         $list['id'] = $studentModel['id'];
         $list['name'] = $studentModel['NAME'];
-        $list['gender'] = $studentModel['GENDER'];
+        $list['gender'] = $studentModel['SEX'] == 1 ? "male": "female";
         $list['social_class_id'] = $studentModel['social_class_id'];
         $list['email'] = $studentModel['EMAIL'];
         $list['mobile_no'] = $studentModel['MOBILE'];
