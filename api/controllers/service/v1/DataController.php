@@ -206,15 +206,26 @@ class DataController extends \api\controllers\service\base\BaseApiController
         if (empty($postParams['studentIdentity'])) {
             return $this->outputResponse($this->badRequest, ['message' => 'Enrollment no / Reference No cannot be empty']);
         }
-        $studentModel = \common\models\Student::findByEnrollOrRef($postParams['studentIdentity'],[
-            'selectCols' => ['name', 'gender', 'social_class_id', 'email', 'mobile_no',
-                'date_of_birth', 'reference_no', 'enrollment_no'],
+         $studentModel = \common\models\Student::findByEnrollOrRef($postParams['studentIdentity'],[
+            'selectCols' => ['id','name', 'gender', 'social_class_id', 'email', 'mobile_no',
+                'date_of_birth', 'reference_no', 'enrollment_no', 'course_code','regional_code'],
             //'resultFormat'=> ModelCache::RETURN_TYPE_OBJECT
         ]);
+        $list = array();
+        $list = $studentModel;
         if (empty($studentModel)) {
             return $this->outputResponse($this->badRequest, ['message' => 'Invalid student details']);
         }
         
-        return $this->outputResponse(200, [], $studentModel);
+        $subjects = \common\models\StudentSubject::findByStudentId($studentModel['id'],
+                ['resultCount' => ModelCache::RETURN_ALL]);
+        //print_r($subjects);exit;
+        if(!empty($subjects)){
+            foreach($subjects as $key => $val){
+                $list['subjects'][] = $val['subject_code'];
+            }
+        }
+      
+        return $this->outputResponse(200, [], $list);
     }
 }
