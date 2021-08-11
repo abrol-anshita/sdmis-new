@@ -40,6 +40,11 @@ class ExistingStudent extends BaseExistingStudent
             $modelAQ->andWhere($tableName . '.ENROL_N =:enrollmentNo', [':enrollmentNo' => $params['enrollmentNo']]);
         }
         
+        if (isset($params['EnrollORRef'])) {
+            $modelAQ->andWhere($tableName . '.ENROL_N =:EnrollORRef', [':EnrollORRef' => $params['EnrollORRef']]);
+            $modelAQ->orWhere($tableName . '.ENROL =:EnrollORRef', [':EnrollORRef' => $params['EnrollORRef']]);
+        }
+        
         $rawSql = $modelAQ->createCommand()->getRawSql();
         if($rawSql == 'SELECT `existing_student`.* FROM `existing_student`'){
             throw new \components\exceptions\AppException('Existing Student Model parameter empty case.');
@@ -51,6 +56,11 @@ class ExistingStudent extends BaseExistingStudent
     public static function findByEnrollmentNo($enrollmentNo, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['enrollmentNo' => $enrollmentNo], $params));
+    }
+    
+    public static function findByEnrollOrRef($keyValue, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['EnrollORRef' => $keyValue], $params));
     }
 
     public static function getSubjects($enrollmentNo = NULL)

@@ -206,20 +206,55 @@ class DataController extends \api\controllers\service\base\BaseApiController
         if (empty($postParams['studentIdentity'])) {
             return $this->outputResponse($this->badRequest, ['message' => 'Enrollment no / Reference No cannot be empty']);
         }
+        
+        // Fetching from current srudents
          $studentModel = \common\models\Student::findByEnrollOrRef($postParams['studentIdentity'],[
             'selectCols' => ['id','name', 'gender', 'social_class_id', 'email', 'mobile_no',
                 'date_of_birth', 'reference_no', 'enrollment_no', 'course_code','regional_code'],
             //'resultFormat'=> ModelCache::RETURN_TYPE_OBJECT
         ]);
-        $list = array();
-        $list = $studentModel;
-        if (empty($studentModel)) {
-            return $this->outputResponse($this->badRequest, ['message' => 'Invalid student details']);
+        
+        if (!empty($studentModel)) {
+            $list = array();
+            $list = $studentModel;
+
+            $subjects = \common\models\StudentSubject::findByStudentId($studentModel['id'],
+                    ['resultCount' => ModelCache::RETURN_ALL]);
+            if(!empty($subjects)){
+                foreach($subjects as $key => $val){
+                    $list['subjects'][] = $val['subject_code'];
+                }
+            }
+           return $this->outputResponse(200, [], $list);
         }
         
-        $subjects = \common\models\StudentSubject::findByStudentId($studentModel['id'],
+        // Fetching from existing students
+        $studentModel = \common\models\ExistingStudent::findByEnrollOrRef($postParams['studentIdentity'],[
+        'selectCols' => ['id','NAME', 'GENDER', 'social_class_id', 'EMAIL', 'MOBILE',
+            'BDATE', 'ENROL', 'ENROL_N', 'COURSE','REGION'],
+        ]);
+        if (empty($studentModel)) {
+             return $this->outputResponse($this->badRequest, ['message' => 'Invalid student details']);
+        }
+       
+        
+        $list = array();
+
+        //Mapping of Fields 
+        $list['id'] = $studentModel['id'];
+        $list['name'] = $studentModel['NAME'];
+        $list['gender'] = $studentModel['GENDER'];
+        $list['social_class_id'] = $studentModel['social_class_id'];
+        $list['email'] = $studentModel['EMAIL'];
+        $list['mobile_no'] = $studentModel['MOBILE'];
+        $list['date_of_birth'] = $studentModel['BDATE'];
+        $list['reference_no'] = $studentModel['ENROL'];
+        $list['enrollment_no'] = $studentModel['ENROL_N'];
+        $list['course_code'] = $studentModel['COURSE'];
+        $list['regional_code'] = $studentModel['REGION'];
+        
+        $subjects = \common\models\ExistingStudentSubject::findByStudentId($studentModel['id'],
                 ['resultCount' => ModelCache::RETURN_ALL]);
-        //print_r($subjects);exit;
         if(!empty($subjects)){
             foreach($subjects as $key => $val){
                 $list['subjects'][] = $val['subject_code'];
