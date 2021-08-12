@@ -48,6 +48,7 @@ class StudentSubject extends BaseStudentSubject
     const TMA_NOT_RECEIVE = 0;
     const TMA_RECEIVE_AI = 1;
     const TMA_RECEIVE_RC = 2;
+    const TMA_FEE_RECEIVED = 3;
     
     /**
      * @inheritdoc
@@ -483,7 +484,8 @@ class StudentSubject extends BaseStudentSubject
         return [
             self::TMA_NOT_RECEIVE => 'TMA Submission pending',
             self::TMA_RECEIVE_AI => 'TMA submitted at AI , marking pending',
-            self::TMA_RECEIVE_RC => 'TMA submitted at RC , marking pending'
+            self::TMA_RECEIVE_RC => 'TMA submitted at RC , marking pending',
+            self::TMA_FEE_RECEIVED => 'TMA Late Fee submitted, TMA submission Pending at RC'
         ];
     }
 }

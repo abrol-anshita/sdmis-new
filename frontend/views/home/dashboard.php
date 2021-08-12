@@ -558,6 +558,9 @@ $this->title = 'Dashboard';
                                             if(!empty($subject['tma_marks']) && $subject['tma_received'] == common\models\StudentSubject::TMA_RECEIVE_RC){
                                                 $status = "TMA Marks awarded by RC";
                                             }
+                                             if($subject['tma_received'] == common\models\StudentSubject::TMA_FEE_RECEIVED && empty($subject['tma_marks'])){
+                                                $status = "TMA Late Fee submitted, TMA submission Pending at RC";
+                                            }
                                             echo empty($subject['tma_marks']) ? $status : $subject['tma_marks']; ?>
                                         </td>
 <!--                                        <td><?= empty($subject['tma_marks']) ? 'Not Submitted' : 'Submitted';?></td>-->
