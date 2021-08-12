@@ -26,7 +26,7 @@ trait StudentTmaTrait
     {
        // $this->_checkTMAEntry();
        // $entryOpen = $this->_checkEntryOpen();
-        throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
+       throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
         $current_academic_code = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
@@ -47,7 +47,7 @@ trait StudentTmaTrait
     {
        // $this->_checkTMAEntry();
         //$entryOpen = $this->_checkEntryOpen();
-        throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
+       throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->study_center_id = $this->studyCenterId;
@@ -65,7 +65,7 @@ trait StudentTmaTrait
     {
       //  $this->_checkTMAEntry();
        // $entryOpen = $this->_checkEntryOpen();
-         throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
+       throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->study_center_id = $this->studyCenterId;
@@ -106,7 +106,7 @@ trait StudentTmaTrait
     public function actionTmaArchivedReceivedList()
     {
        // $this->_checkTMAEntry();
-        throw new \components\exceptions\AppException(Yii::t('app', 'TMA Receiving Entry have been stopped'));
+       // throw new \components\exceptions\AppException(Yii::t('app', 'TMA Receiving Entry have been stopped'));
         $entryOpen = $this->_checkTMAEntry();
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
@@ -124,7 +124,7 @@ trait StudentTmaTrait
     public function actionTmaLateFeeReceivedList()
     {
       //  $this->_checkTMAEntry();
-        throw new \components\exceptions\AppException(Yii::t('app', 'TMA Receiving Entry have been stopped'));
+      //  throw new \components\exceptions\AppException(Yii::t('app', 'TMA Receiving Entry have been stopped'));
         $entryOpen = $this->_checkTMAEntry();
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
