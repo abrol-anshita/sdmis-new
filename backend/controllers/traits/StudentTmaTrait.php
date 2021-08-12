@@ -25,8 +25,8 @@ trait StudentTmaTrait
     public function actionTmaList()
     {
        // $this->_checkTMAEntry();
-       // $entryOpen = $this->_checkEntryOpen();
-       throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
+       $entryOpen = $this->_checkEntryOpen();
+       //throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
         $current_academic_code = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
@@ -46,8 +46,8 @@ trait StudentTmaTrait
     public function actionTmaArchivedList()
     {
        // $this->_checkTMAEntry();
-        //$entryOpen = $this->_checkEntryOpen();
-       throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
+        $entryOpen = $this->_checkEntryOpen();
+       //throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->study_center_id = $this->studyCenterId;
@@ -64,8 +64,8 @@ trait StudentTmaTrait
     public function actionTmaLateFeeList()
     {
       //  $this->_checkTMAEntry();
-       // $entryOpen = $this->_checkEntryOpen();
-       throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
+        $entryOpen = $this->_checkEntryOpen();
+       //throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->study_center_id = $this->studyCenterId;
@@ -324,7 +324,7 @@ trait StudentTmaTrait
                     $studentSubject->modified_by = Yii::$app->user->id;
                     $studentSubject->save();
                 }
-               
+             
 //                // Saving Logs
                 (new StudentSubjectTmaLog)->saveLog([
                     'student_id' => $temp->student_id,

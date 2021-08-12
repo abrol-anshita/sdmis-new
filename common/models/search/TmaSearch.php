@@ -149,28 +149,41 @@ class TmaSearch extends StudentSubject
         if (Yii::$app->user->hasRcExaminationRole()) {
             $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
             if ($this->tma_received_status) {
-                $query->andWhere('student_subject.tma_received =:tma_received AND student_subject.tma_received IS NOT NULL', [':tma_received' => StudentSubject::TMA_RECEIVE_RC]);
+               $query->innerJoin('student_subject_tma_log', 'student_subject_tma_log.student_id = student_subject.student_id');
+               $query->andWhere('student_subject_tma_log.subject_code =student_subject.subject_code'); 
+               $query->andWhere('student_subject_tma_log.status =:status ', [':status' => \common\models\StudentSubjectTmaLog::TMA_STATUS_RECEIVED]);
+               $query->andWhere('student_subject.tma_received =:tma_received AND student_subject.tma_received IS NOT NULL', [':tma_received' => StudentSubject::TMA_RECEIVE_RC]);
             }
         }
 
         if (Yii::$app->user->hasAllRcExaminationRole()) {
             $query->andWhere('student.regional_code IS NOT NULL');
             if ($this->tma_received_status) {
-                $query->andWhere('student_subject.tma_received =:tma_received ', [':tma_received' => StudentSubject::TMA_RECEIVE_RC]);
-                       
+               $query->innerJoin('student_subject_tma_log', 'student_subject_tma_log.student_id = student_subject.student_id');
+               $query->andWhere('student_subject_tma_log.subject_code =student_subject.subject_code'); 
+               $query->andWhere('student_subject_tma_log.status =:status ', [':status' => \common\models\StudentSubjectTmaLog::TMA_STATUS_RECEIVED]);
+               $query->andWhere('student_subject.tma_received =:tma_received ', [':tma_received' => StudentSubject::TMA_RECEIVE_RC]);
             }
         }
 
         if (Yii::$app->user->hasStudyCenterRole()) {
+           
             $query->andWhere('student.study_center_id =:studyCenterId AND student.study_center_id IS NOT NULL', [':studyCenterId' => $this->study_center_id]);
             if ($this->tma_received_status) {
-                $query->andWhere('student_subject.tma_received =:tma_received ', [':tma_received' => StudentSubject::TMA_RECEIVE_AI]);
+               $query->innerJoin('student_subject_tma_log', 'student_subject_tma_log.student_id = student_subject.student_id');
+               $query->andWhere('student_subject_tma_log.subject_code =student_subject.subject_code'); 
+               $query->andWhere('student_subject_tma_log.status =:status ', [':status' => \common\models\StudentSubjectTmaLog::TMA_STATUS_RECEIVED]);
+               $query->andWhere('student_subject.tma_received =:tma_received ', [':tma_received' => StudentSubject::TMA_RECEIVE_AI]);
             }
         }
 
         if (Yii::$app->user->hasProjectManagerRole()) {
             $query->andwhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_SSSLSG]);
             $query->andFilterWhere(['student.form_step' => Student::FORM_STEP_FINAL_SUBMITTED]);            
+        }
+        
+        if(!$this->tma_received_status){
+            $query->andWhere('student_subject.tma_received =:tma_received OR student_subject.tma_received IS NULL', [':tma_received' => StudentSubject::TMA_NOT_RECEIVE]);
         }
 
         //  if (!$this->tma_received_status){
@@ -194,7 +207,7 @@ class TmaSearch extends StudentSubject
             return $query->asArray()->all();
         }
         //echo "hi";exit;
-    //echo $query->createCommand()->rawSql;
+   // echo $query->createCommand()->rawSql;
     //exit;
         return $dataProvider;
     }

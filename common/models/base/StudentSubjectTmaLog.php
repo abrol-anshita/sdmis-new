@@ -9,7 +9,7 @@ use Yii;
  *
  * @property int $student_id
  * @property int $subject_code
- * @property int $tma_marks
+ * @property int|null $tma_marks
  * @property int $status
  * @property string|null $device_type
  * @property string|null $ip_address
@@ -39,7 +39,7 @@ class StudentSubjectTmaLog extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['student_id', 'subject_code', 'tma_marks', 'status', 'role_id', 'created_by'], 'required'],
+            [['student_id', 'subject_code', 'status', 'role_id', 'created_by'], 'required'],
             [['student_id', 'subject_code', 'tma_marks', 'status', 'role_id', 'created_on', 'created_by'], 'integer'],
             [['device_type'], 'string', 'max' => 20],
             [['ip_address'], 'string', 'max' => 15],
