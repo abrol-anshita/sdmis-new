@@ -49,6 +49,7 @@ class StudentSubject extends BaseStudentSubject
     const TMA_RECEIVE_AI = 1;
     const TMA_RECEIVE_RC = 2;
     const TMA_FEE_RECEIVED = 3;
+    const TMA_MARKS_NOT_ENTERED = 0;
     
     /**
      * @inheritdoc
