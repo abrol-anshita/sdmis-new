@@ -283,7 +283,11 @@ class StudentFee extends BaseStudentFee
                     order by id desc";
     
         $rcDetail = Yii::$app->db->createCommand($query)->queryAll();
-        $rcChangeCount = count($rcDetail);
+        $rcChangeCount = 0;
+        if(!empty($rcDetail)){
+            $rcChangeCount = count($rcDetail);
+        }
+        
         if (empty($subjects)) {
             throw new \components\exceptions\AppException('Subjects Not found !!');
         }
@@ -824,12 +828,12 @@ class StudentFee extends BaseStudentFee
                 $list[$value['fee_type']][] = 1;
                 $totalFees += $value['amount'];
             }
-            if ($value['fee_type'] == FeeDetail::CHANGE_EXAMC_ENTER && $countExamCenterChange > 0) {
-                $list[$value['fee_type']][] = $amount = ($value['amount'] * $countExamCenterChange);
-                $list[$value['fee_type']][] = $value['amount'];
-                $list[$value['fee_type']][] = $countExamCenterChange;
-                $totalFees += $amount;
-            }
+//            if ($value['fee_type'] == FeeDetail::CHANGE_EXAMC_ENTER && $countExamCenterChange > 0) {
+//                $list[$value['fee_type']][] = $amount = ($value['amount'] * $countExamCenterChange);
+//                $list[$value['fee_type']][] = $value['amount'];
+//                $list[$value['fee_type']][] = $countExamCenterChange;
+//                $totalFees += $amount;
+//            }
         }
         $list['totalFees'] = $totalFees;
         
