@@ -15,6 +15,10 @@ class LoginForm extends Model
 {
     public $username;
     public $password;
+    public $reference_no;
+    public $enrollment_no;
+    public $date_of_birth;
+    public $rememberMe = true;
 
     private $_student;
 
@@ -29,8 +33,17 @@ class LoginForm extends Model
             [[ 'password'], 'required'],
             // password is validated by validatePassword()
             ['password', 'validatePassword'],
+            [['date_of_birth'], 'required', 'on' => self::SCENARIO_OTHER_LOGIN, 'message' => 'Date of Birth cannot be blank.'],
+            [['enrollment_no'], 'string'],
+            [['reference_no'], 'string'],
             
         ];
+    }
+    
+    public function scenarios() {
+        $scenarios = parent::scenarios();
+        $scenarios[self::SCENARIO_OTHER_LOGIN] = ['date_of_birth', 'captcha', 'enrollment_no', 'reference_no'];
+        return $scenarios;
     }
 
     /**
@@ -77,7 +90,10 @@ class LoginForm extends Model
         if(empty($studentModel)){
             return false;
         }
-        return Yii::$app->student->login($studentModel, $this->rememberMe ? 3600 * 24 * 30 : 0);
+        if( Yii::$app->student->login($studentModel, $this->rememberMe ? 3600 * 24 * 30 : 0)){
+            return $studentModel;
+        }
+        return false;
     }
     
   
@@ -121,9 +137,11 @@ class LoginForm extends Model
         if(!empty($this->enrollment_no)){
             $params['enrollmentNumber'] = $this->enrollment_no;
         }
-        
-        $this->studentModel = Student::findByKeys($params);
-        return $this->studentModel;
+        //$params['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
+        $this->_student = Student::findByKeys($params);
+        $this->_student->auth_key = Yii::$app->security->generateRandomString();
+        $this->_student->save(true, ['auth_key']);
+        return $this->_student;
     }
     
 }
