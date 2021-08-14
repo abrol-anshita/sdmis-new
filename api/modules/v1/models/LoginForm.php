@@ -21,6 +21,8 @@ class LoginForm extends Model
     public $rememberMe = true;
 
     private $_student;
+    
+    const SCENARIO_OTHER_LOGIN = 'other-login';
 
     /**
      * @inheritdoc
