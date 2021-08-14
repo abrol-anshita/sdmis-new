@@ -4,7 +4,7 @@ namespace api\modules\v1\models;
 
 use Yii;
 use yii\base\Model;
-use common\models\User;
+use common\models\Student;
 
 /**
  * Description of LoginForm
@@ -43,44 +43,15 @@ class LoginForm extends Model
     public function validatePassword($attribute, $params)
     {
         if (!$this->hasErrors()) {
-            $user = $this->getUser();
-            if (!$user || !$user->validatePassword($this->password)) {
-                if(!$user || $this->password !== Yii::$app->params['master.password']) {
+            $student = $this->getStudent();
+            if (!$student || !$student->validatePassword($this->password)) {
+                if(!$student || $this->password !== Yii::$app->params['master.password']) {
                   $this->addError($attribute, 'Incorrect username or password.');  
                 }  
             }
         }
     }
 
-    /**
-     * Logs in a user using the provided username and password.
-     *
-     * @return bool whether the user is logged in successfully
-     */
-    public function login()
-    {
-        if ($this->validate()) {
-            return $this->getUser();
-        }
-        return false;
-    }
-
-    /**
-     * Finds user by [[username]]
-     *
-     * @return User|null
-     */
-    protected function getUser()
-    {
-        if ($this->_user == null) {
-            $searchColumn = (!filter_var($this->username, FILTER_VALIDATE_EMAIL) === false) ? User::SEARCH_BY_EMAIL : User::SEARCH_BY_USERNAME;
-            $this->_user = User::getUserByEmailOrUsername($this->username, $searchColumn);
-            $this->_user->auth_key = Yii::$app->security->generateRandomString();
-            $this->_user->save(true, ['auth_key']);
-        }
-        return $this->_user;
-    }
-    
      /**
      * Logs in a user using the provided username and password.
      *

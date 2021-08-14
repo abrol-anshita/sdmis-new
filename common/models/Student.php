@@ -679,6 +679,10 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->orWhere($tableName . '.reference_no =:referenceNo', [':referenceNo' => $params['EnrollORRef']]);
         }
         
+        if (isset($params['authToken'])) {
+            $modelAQ->andWhere($tableName.'.auth_token =:authToken', [':authToken' => $params['authToken']]);
+        }
+        
         $rawSql = $modelAQ->createCommand()->getRawSql();
         if($rawSql == 'SELECT `student`.* FROM `student`'){
             throw new \components\exceptions\AppException('Student Model parameter empty case.');
@@ -735,6 +739,11 @@ class Student extends BaseStudent implements IdentityInterface
         return Student::findByParams(\yii\helpers\ArrayHelper::merge(['alternateMobile' => $mobileNo], $params));
     }
 
+    public static function findByVerificationToken($authToken, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['authToken' => $authToken], $params));
+    }
+    
     public static function findByAadharNo($aadharNo, $params = [])
     {
         return Student::findByParams(\yii\helpers\ArrayHelper::merge(['aadharNo' => $aadharNo], $params));

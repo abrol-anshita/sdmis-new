@@ -16,6 +16,12 @@ return [
             \Yii::$app->end();
         }
     },
+    'modules' => [
+        'v1' => [
+            'basePath' => '@app/modules/v1',
+            'class' => 'api\modules\v1\Module'
+        ]
+    ],
     'components' => [
         'applicationUrl' => 'http://' . $domain,
         'log' => [
