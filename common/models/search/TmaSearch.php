@@ -153,7 +153,7 @@ class TmaSearch extends StudentSubject
              //  $query->andWhere('student_subject_tma_log.subject_code =student_subject.subject_code'); 
              //  $query->andWhere('student_subject_tma_log.status =:status ', [':status' => \common\models\StudentSubjectTmaLog::TMA_STATUS_RECEIVED]);
                $query->andWhere('student_subject.tma_received =:tma_received AND student_subject.tma_received IS NOT NULL', [':tma_received' => StudentSubject::TMA_RECEIVE_RC]);
-               $query->andWhere('student_subject.tma_marks =:tma_marks OR student_subject.tma_marks IS NULL', [':tma_marks' => StudentSubject::TMA_MARKS_NOT_ENTERED]);
+              // $query->andWhere('student_subject.tma_marks =:tma_marks OR student_subject.tma_marks IS NULL', [':tma_marks' => StudentSubject::TMA_MARKS_NOT_ENTERED]);
             }
         }
 
@@ -164,7 +164,7 @@ class TmaSearch extends StudentSubject
               // $query->andWhere('student_subject_tma_log.subject_code =student_subject.subject_code'); 
               // $query->andWhere('student_subject_tma_log.status =:status ', [':status' => \common\models\StudentSubjectTmaLog::TMA_STATUS_RECEIVED]);
                $query->andWhere('student_subject.tma_received =:tma_received ', [':tma_received' => StudentSubject::TMA_RECEIVE_RC]);
-               $query->andWhere('student_subject.tma_marks =:tma_marks OR student_subject.tma_marks IS NULL', [':tma_marks' => StudentSubject::TMA_MARKS_NOT_ENTERED]);
+              // $query->andWhere('student_subject.tma_marks =:tma_marks OR student_subject.tma_marks IS NULL', [':tma_marks' => StudentSubject::TMA_MARKS_NOT_ENTERED]);
             }
         }
 
@@ -176,7 +176,7 @@ class TmaSearch extends StudentSubject
               // $query->andWhere('student_subject_tma_log.subject_code =student_subject.subject_code'); 
               // $query->andWhere('student_subject_tma_log.status =:status ', [':status' => \common\models\StudentSubjectTmaLog::TMA_STATUS_RECEIVED]);
                $query->andWhere('student_subject.tma_received =:tma_received ', [':tma_received' => StudentSubject::TMA_RECEIVE_AI]);
-               $query->andWhere('student_subject.tma_marks =:tma_marks OR student_subject.tma_marks IS NULL', [':tma_marks' => StudentSubject::TMA_MARKS_NOT_ENTERED]);
+             //  $query->andWhere('student_subject.tma_marks =:tma_marks OR student_subject.tma_marks IS NULL', [':tma_marks' => StudentSubject::TMA_MARKS_NOT_ENTERED]);
             }
         }
 
