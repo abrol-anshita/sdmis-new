@@ -80,14 +80,14 @@ var HomeController = (function ($) {
                 }]
             });
         },
-        obeDashboard: function (labels, data, unpaid) {
+        obeDashboard: function (labels, data, paid) {
             var chartData = [];
-            var charUnpaidData = [];
+            var charPaidData = [];
             $.each(data, function (index, val) {
                 chartData.push(parseInt(val));
             });
-            $.each(unpaid, function (index, val) {
-                charUnpaidData.push(parseInt(val));
+            $.each(paid, function (index, val) {
+                charPaidData.push(parseInt(val));
             });
             Highcharts.chart('obeGraph', {
                 title: {
@@ -101,7 +101,7 @@ var HomeController = (function ($) {
                     pointFormat: '<span style="color:{series.color}">{series.name}</span>: <b>{point.y}</b><br/>'
                   },
                 series: [{
-                    name: 'Paid OBE',
+                    name: 'Total OBE',
                     type: 'column',
                     colors: ['#2f7ed8', '#0d233a', '#8bbc21', '#910000', '#1aadce',
     '#492970', '#f28f43', '#77a1e5', '#c42525', '#a6c96a'],
@@ -110,12 +110,12 @@ var HomeController = (function ($) {
                     showInLegend: false
                 },
                 {
-                    name: 'Unpaid OBE',
+                    name: 'Paid OBE',
                     type: 'column',
                     colors: ['#4572A7','#4572A7',  '#89A54E','#AA4643', '#3D96AE','#80699B', 
                     '#DB843D', '#92A8CD', '#A47D7C', '#B5CA92'],
     colorByPoint: true,
-                    data: charUnpaidData,
+                    data: charPaidData,
                     showInLegend: false
                 }]
             });

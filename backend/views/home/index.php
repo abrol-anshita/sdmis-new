@@ -9,7 +9,7 @@ if (!Yii::$app->user->hasStudyCenterRole()) {
     $this->registerJs("HomeController.secondaryDashboard(" . $secondary['graph']['xLabels'] . ", " . $secondary['graph']['graphData'] . ", " . $secondary['graph']['graphPaidData'] . ");");
     $this->registerJs("HomeController.srSecondaryDashboard(" . $srSecondary['graph']['xLabels'] . ", " . $srSecondary['graph']['graphData'] . ", ". $srSecondary['graph']['graphPaidData'] . ");");
     $this->registerJs("HomeController.eserviceDashboard(" . $eservice['graph']['xLabels'] . ", " . $eservice['graph']['graphData'] . ", ". $eservice['graph']['graphApprovedData'] . ");");
-    $this->registerJs("HomeController.obeDashboard(" . $obe['graph']['xLabels'] . ", " . $obe['graph']['graphPaidData'] . ", ". $obe['graph']['graphUnpaidData'] . ");");
+    $this->registerJs("HomeController.obeDashboard(" . $obe['graph']['xLabels'] . ", " .  $obe['graph']['graphData'] . ", ". $obe['graph']['graphPaidData']  . ");");
     
 }
 else {
