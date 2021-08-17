@@ -15,6 +15,7 @@ use common\models\StudentFee;
 use common\models\StudentPreviousSubject;
 use common\models\StudentSubject;
 use common\models\Transaction;
+use yii\data\ActiveDataProvider;
 
 /**
  * Description of StudentController
@@ -2003,5 +2004,34 @@ class StudentController extends \backend\controllers\AdminController
             }
         }
         return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+
+    public function actionStudentVideoScreen()
+    {
+        // echo "asdxfgh";exit;
+        // $model = new \common\models\search\StudentSearch;
+        // $dataProvider = $model->search(\Yii::$app->request->queryParams);
+
+        // $docParams = [
+        //     'joinMedia' => TRUE,
+        //     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        // ];
+        // $video =  \common\models\StudentDocument::getDocumentsByType(\common\models\StudentDocument::APP_VIDEO, $docParams);
+
+        $video = \common\models\StudentDocument::find()
+        ->where('student_document.type = :type', [':type' => \common\models\StudentDocument::APP_VIDEO]);
+        $dataProvider = new ActiveDataProvider([
+            'query' => $video,
+            'pagination' => [
+                'pageSize' => Yii::$app->params['paginationLimit']
+            ],
+            
+        ]);
+        
+        return $this->render('student_video_screen', [
+            'dataProvider' => $dataProvider,
+            // 'model' => $model
+            
+        ]);
     }
 }
