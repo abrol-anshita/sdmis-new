@@ -5,6 +5,7 @@ use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
 use common\models\OtherTransaction;
+use common\models\OtherTransactionRefund;
 /**
  * Description of TransactionSearch
  *
@@ -22,7 +23,7 @@ class OtherTransactionSearch extends OtherTransaction
     public function rules()
     {
         return [
-            [['reference_id', 'created_on', 'modified_on'], 'integer'],
+            [['reference_id', 'created_on', 'modified_on', 'is_consumed'], 'integer'],
             [['transaction_id', 'type', 'status', 'amount', 'response' ,'requested_data', 'is_processed', 'beanstalk_job_id', 'failed_msg'], 'safe'],
             [['from_date', 'to_date'], 'string']
         ];
@@ -78,6 +79,7 @@ class OtherTransactionSearch extends OtherTransaction
 
         $query->andFilterWhere(['like', 'other_transaction.amount', $this->amount]);
         $query->andFilterWhere(['like', 'other_transaction.transaction_id', $this->transaction_id]);
+        $query->andFilterWhere(['is_consumed' => $this->is_consumed]);
         
         return $dataProvider;
     }
@@ -127,6 +129,49 @@ class OtherTransactionSearch extends OtherTransaction
         $query->andFilterWhere(['like', 'other_transaction.amount', $this->amount]);
         $query->andFilterWhere(['like', 'other_transaction.transaction_id', $this->transaction_id]);
         //echo $query->createCommand()->getRawSql(); die;
+        return $dataProvider;
+    }
+
+    public function refundSearch($params)
+    {
+        $query = OtherTransactionRefund::find();
+        $query->innerJoin('other_transaction', 'other_transaction.id = other_transaction_refund.other_transaction_id');
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'pagination' => [
+                'pageSize' => Yii::$app->params['paginationLimit']
+            ],
+            'sort' => [
+                'attributes' => [
+                    'created_on' => [
+                        'default' => SORT_DESC
+                    ]
+                ]
+            ]
+        ]);
+
+        $this->load($params);
+
+        $query->andFilterWhere([
+            // 'transaction.student_id' => $this->student_id,
+            'other_transaction.type' => $this->type,
+            'other_transaction_refund.status' => $this->status,
+            'other_transaction.is_consumed' => $this->is_consumed
+        ]);
+        
+        if(!empty($this->from_date)){
+            $query->andWhere('other_transaction_refund.created_on >=:fromDate', [':fromDate' => strtotime($this->from_date)]);
+        }
+        
+        if(!empty($this->to_date)){
+            $query->andWhere('other_transaction_refund.created_on <=:toDate', [':toDate' => strtotime($this->to_date)]);
+        }
+        
+        $query->andFilterWhere(['like', 'other_transaction.amount', $this->amount]);
+        $query->andFilterWhere(['like', 'other_transaction.other_transaction_id', $this->transaction_id]);
+        $query->andFilterWhere(['like', 'other_transaction.gateway_id', $this->gateway_id]);
+
         return $dataProvider;
     }
 }

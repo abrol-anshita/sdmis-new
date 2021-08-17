@@ -1295,6 +1295,23 @@ class AdminSidebarWidget extends Widget
                     ],
                 ],
             ],
+            'study-center-refund-manager' => [
+                'icon' => 'fa fa-list',
+                'url' => 'javascript:void()',
+                'name' => 'Study Centre Refund Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/study-centre-refund/index']),
+                        'name' => 'Transaction Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/study-centre-refund/summary']),
+                        'name' => 'Refund Summary',
+                    ],
+                ],
+            ],
             'master' => [
                 'icon' => 'fa fa-server',
                 'url' => 'javascript:void()',

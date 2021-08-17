@@ -59,7 +59,7 @@ class EserviceController extends AppController
             'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
         ];
         $registeredSubjects = \common\models\StudentSubject::findByStudentId($this->studentId, $subjectParams);
-        $studentSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
+        $studentSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId, ['notToc' => true]);
         $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($this->studentId);
         $tocSubjects = [];
         if ($previousSubjects !== NULL) {

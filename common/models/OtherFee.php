@@ -364,6 +364,7 @@ class OtherFee extends BaseOtherFee
     {
         return [
             self::STUDY_CENTER_RENEWAL_FEES => 'Renewal Fees',
+            self::ACCREDITATION_REGISTRATION_FEES => "Registration Fees"
         ];
     }
     

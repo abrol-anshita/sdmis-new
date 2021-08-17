@@ -100,6 +100,9 @@ class QueueWorkerController extends \yii\console\Controller
                             case BeanstalkJob::TRANSACTION_REFUND_SCHEDULER:
                                 self::processTransactionRefund($body, $messageId);
                                 break;
+                                case BeanstalkJob::OTHER_TRANSACTION_REFUND_SCHEDULER:
+                                    self::processOtherTransactionRefund($body, $messageId);
+                                    break;
                             case BeanstalkJob::BULK_PAYMENT_SCHEDULER:
                                 self::processBulkPaymentScheduler($body, $messageId);
                                 break;
@@ -269,6 +272,36 @@ class QueueWorkerController extends \yii\console\Controller
         try {
 
             $transactionRefundModel = new \common\models\TransactionRefund;
+            if (!$transactionRefundModel->processRefund($data['refundData'])) {
+                BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
+                BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $transactionRefundModel->schedulerJobError);
+                return self::JOB_ERROR;
+            }
+            BeanstalkJob::setJobAsCompleted($jobId, $beanstalkJobId);
+        }
+        catch (\Exception $ex) {
+            BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $ex->getMessage());
+            BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
+            return self::JOB_ERROR;
+        }
+
+        return self::JOB_SUCCESS;
+    }
+
+    private static function processOtherTransactionRefund($data, $jobId)
+    {
+        if (empty($data) || empty($jobId)) {
+            return self::JOB_ERROR;
+        }
+
+        if (!isset($data['refundData']) || empty($data['refundData'])) {
+            return self::JOB_ERROR;
+        }
+
+        $beanstalkJobId = isset($data['beanstalkJobId']) ? $data['beanstalkJobId'] : NULL;
+        try {
+
+            $transactionRefundModel = new \common\models\OtherTransactionRefund;
             if (!$transactionRefundModel->processRefund($data['refundData'])) {
                 BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
                 BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $transactionRefundModel->schedulerJobError);

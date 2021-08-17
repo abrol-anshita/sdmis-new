@@ -107,7 +107,7 @@ class HomeController extends AdminController
         $srSecondaryGraph = $this->getLastTenDaysRegistration(\common\models\Course::SENIOR_SECONDARY, \yii\helpers\ArrayHelper::merge(['orderBy' => $grahOrder, 'limit' => 10 ], $params));
         $srSecondaryPaidGraph = $this->getLastTenDaysRegistration(\common\models\Course::SENIOR_SECONDARY, \yii\helpers\ArrayHelper::merge(['payStatus' => \common\models\Student::PAY_STATUS_PAID, 'orderBy' => $grahOrder, 'limit' => 10 ], $params));
         $obePaidGraph = $this->getLastTenDaysRegistration([Course::OBE_LEVEL_A, Course::OBE_LEVEL_B, Course::OBE_LEVEL_C], \yii\helpers\ArrayHelper::merge(['payStatus' => \common\models\Student::PAY_STATUS_PAID, 'orderBy' => $grahOrder, 'limit' => 10 ], $params));
-        $obeUnpaidGraph = $this->getLastTenDaysRegistration([Course::OBE_LEVEL_A, Course::OBE_LEVEL_B, Course::OBE_LEVEL_C], \yii\helpers\ArrayHelper::merge(['payStatus' => \common\models\Student::PAY_STATUS_UNPAID, 'orderBy' => $grahOrder, 'limit' => 10 ], $params));
+        $obeGraph = $this->getLastTenDaysRegistration([Course::OBE_LEVEL_A, Course::OBE_LEVEL_B, Course::OBE_LEVEL_C], \yii\helpers\ArrayHelper::merge(['orderBy' => $grahOrder, 'limit' => 10 ], $params));
 
         $totalEserviceGraph = $this->getLastTenDaysEservice();
         $approvedEserviceGraph = $this->getLastTenDaysEservice(['requestStatus' => StudentEservice::STATUS_APPROVED]);
@@ -175,7 +175,7 @@ class HomeController extends AdminController
                 'graph' => [
                     'xLabels' => \yii\helpers\Json::encode($obePaidGraph['xLabels']),
                     'graphPaidData' => \yii\helpers\Json::encode($obePaidGraph['graphData']),
-                    'graphUnpaidData' => \yii\helpers\Json::encode($obeUnpaidGraph['graphData']),
+                    'graphData' => \yii\helpers\Json::encode($obeGraph['graphData']),
                 ],
             ],
         ];
