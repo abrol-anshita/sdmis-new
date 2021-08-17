@@ -12,8 +12,8 @@ use Yii;
  * @property int $academic_year_code
  * @property int $block_code
  * @property int $subject_code
- * @property int $created_on
- * @property int $modified_on
+ * @property int|null $created_on
+ * @property int|null $modified_on
  *
  * @property AcademicYear $academicYearCode
  * @property Block $blockCode
@@ -36,9 +36,10 @@ class StudentExamSubject extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['student_id', 'subject_code'], 'required'],
+            [['student_id', 'academic_year_code', 'block_code', 'subject_code'], 'required'],
             [['student_id', 'academic_year_code', 'block_code', 'subject_code', 'created_on', 'modified_on'], 'integer'],
-            [['student_id', 'subject_code'], 'unique', 'targetAttribute' => ['student_id', 'subject_code']],
+            [['academic_year_code', 'block_code', 'student_id', 'subject_code'], 'unique', 'targetAttribute' => ['academic_year_code', 'block_code', 'student_id', 'subject_code']],
+            [['student_id', 'academic_year_code', 'block_code', 'subject_code'], 'unique', 'targetAttribute' => ['student_id', 'academic_year_code', 'block_code', 'subject_code']],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
             [['block_code'], 'exist', 'skipOnError' => true, 'targetClass' => Block::className(), 'targetAttribute' => ['block_code' => 'code']],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
@@ -52,17 +53,19 @@ class StudentExamSubject extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => Yii::t('app', 'ID'),
-            'student_id' => Yii::t('app', 'Student ID'),
-            'academic_year_code' => Yii::t('app', 'Academic Year Code'),
-            'block_code' => Yii::t('app', 'Block Code'),
-            'subject_code' => Yii::t('app', 'Subject Code'),
-            'created_on' => Yii::t('app', 'Created On'),
-            'modified_on' => Yii::t('app', 'Modified On'),
+            'id' => 'ID',
+            'student_id' => 'Student ID',
+            'academic_year_code' => 'Academic Year Code',
+            'block_code' => 'Block Code',
+            'subject_code' => 'Subject Code',
+            'created_on' => 'Created On',
+            'modified_on' => 'Modified On',
         ];
     }
 
     /**
+     * Gets query for [[AcademicYearCode]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getAcademicYearCode()
@@ -71,6 +74,8 @@ class StudentExamSubject extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[BlockCode]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getBlockCode()
@@ -79,6 +84,8 @@ class StudentExamSubject extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[Student]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getStudent()
@@ -87,6 +94,8 @@ class StudentExamSubject extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[SubjectCode]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getSubjectCode()
