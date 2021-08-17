@@ -1991,6 +1991,22 @@ class StudentController extends \backend\controllers\AdminController
             $isToc = $postData['tocType'];
             $studentModel = Student::findByGuid($studentGuid);
             if(!empty($studentModel)){
+                $studentSubjectModel = StudentSubject::findByStudentId($studentModel['id'], ['subjectCode' => $subjectCode, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+                if(!empty($studentSubjectModel)){
+                    if($studentSubjectModel->result == StudentSubject::IS_RESULT_PASS){
+                        throw new \components\exceptions\AppException("This subject result is already declared");
+                        //  return \components\Helper::outputJsonResponse(['success' => 1, 'message' => ""]);
+                        die("dfshj");
+                    }
+                    if($isToc > 0){
+                     $studentSubjectModel->is_transfer_of_credit = StudentPreviousSubject::IS_TOC_YES;
+                     }else{
+                     $studentSubjectModel->is_transfer_of_credit = StudentPreviousSubject::IS_TOC_NO;
+                     }
+                     $studentSubjectModel->save( true, ['is_transfer_of_credit']);
+ 
+                }
+
                $studentPrevSubjectModel = StudentPreviousSubject::findByStudentId($studentModel['id'], ['subjectCode' => $subjectCode, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
                if(!empty($studentPrevSubjectModel)){
                    if($isToc > 0){
@@ -2000,6 +2016,7 @@ class StudentController extends \backend\controllers\AdminController
                    }
                    $studentPrevSubjectModel->save( true, ['is_transfer_of_credit']);
                }
+               
             }
         }
         return \components\Helper::outputJsonResponse(['success' => 1]);
