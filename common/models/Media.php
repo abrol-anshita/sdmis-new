@@ -124,6 +124,16 @@ class Media extends BaseMedia
                     $mediaModel->width = $image['imageProperties'][0]; // width
                     $mediaModel->height = $image['imageProperties'][1]; // height
                 }
+                if ($image['isVideo']) {
+                    $mediaModel->media_type = self::TYPE_VIDEO;
+                }
+                if ($image['isAudio']) {
+                    $mediaModel->media_type = self::TYPE_AUDIO;
+                }
+
+                if (isset($image['isZip']) && $image['isZip']) {
+                    $mediaModel->media_type = self::TYPE_ZIP;
+                }
                 
                 if (!$mediaModel->save()) {
                     throw new \Exception('Error creating Media record.');
@@ -132,6 +142,7 @@ class Media extends BaseMedia
                 $mediaIds[$imagePrefix] = $mediaModel->id;
                 $mediaIds['uniqueName'] = $image['uniqueFileName'];
                 $mediaIds['cdnPath'] = $mediaModel->cdn_path;
+                $mediaIds['media_type'] = $mediaModel->media_type;
             }
             // lets delete the source files if we are uploading it to CDN
             if (\Yii::$app->params['upload.deletelocalfile.afterUploadToS3'] && Yii::$app->params['upload.uploadToS3']) {

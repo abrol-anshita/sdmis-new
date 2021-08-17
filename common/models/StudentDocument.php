@@ -25,7 +25,7 @@ class StudentDocument extends BaseStudentDocument
     const OTHER_CERTIFICATE = 10;
     const X_CERTIFICATE = 11;
     const PREV_CERTIFICATE = 12;
-    const APP_VIDEO = 13;
+    const APP_VIDEO = 20;
     const IS_APPROVED_NO = 0;
     const IS_APPROVED_YES = 1;
     const IS_REJECTED_YES = 2;

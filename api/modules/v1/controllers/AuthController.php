@@ -12,7 +12,7 @@ class AuthController extends BaseApiController
 
     public function beforeAction($action) {
         $noAuthenticationActions = [
-            'login', 'other-login' 
+            'login', 'other-login', 'get-media' 
         ];
         if (in_array($action->id, $noAuthenticationActions)) {
             $this->roleDetails = FALSE;
@@ -52,7 +52,12 @@ class AuthController extends BaseApiController
            $studentVideo = \common\models\StudentDocument::findByStudentId($student->id, [
                 'selectCols' => ['media_id', 'media.filename','media.filepath', 'media.cdn_path'],
                 'type'=> \common\models\StudentDocument::APP_VIDEO,
+                'resultCount' => ModelCache::RETURN_ALL,
                 'joinMedia' => True]);
+           
+           foreach($studentVideo as $key => $val){
+              $studentVideo[$key]['cdn_path'] = Yii::$app->amazons3->getPrivateMediaUrl($studentVideo[$key]['cdn_path']);
+           }
             
             return $this->successReponse($this->statusCode,  [
                     'authToken' => $student->auth_key,
@@ -109,6 +114,9 @@ class AuthController extends BaseApiController
                 'type'=> \common\models\StudentDocument::APP_VIDEO,
                 'joinMedia' => True]);
             
+           foreach($studentVideo as $key => $val){
+              $studentVideo[$key]['cdn_path'] = Yii::$app->amazons3->getPrivateMediaUrl($studentVideo[$key]['cdn_path']);
+           }
             return $this->successReponse($this->statusCode,  [
                     'authToken' => $student->auth_key,
                     'student_id' => $student->id,
@@ -127,5 +135,31 @@ class AuthController extends BaseApiController
         }
 
         return $this->failedResponse('ERR217');
+    }
+    
+    public function actionGetMedia(){
+        if (!Yii::$app->request->isPost) {
+            return $this->failedResponse('ERR001');
+        }
+
+        $requestedParams = \Yii::$app->request->post();
+
+        if (!isset($requestedParams['media_id']) && empty($requestedParams['media_id'])) {
+            return $this->failedResponse('ERR008');
+        }
+        
+        $media = \common\models\Media::getCdnPathById($requestedParams['media_id']);
+        
+        if(!isset($media) || empty($media)){
+             return $this->failedResponse('ERR009', 'Invalid Media Id');
+        }
+        //print_r($media);exit;
+        $cdn_path = Yii::$app->amazons3->getPrivateMediaUrl($media);
+        return $this->successReponse($this->statusCode,  [
+                    'url' => $cdn_path,
+                    
+                ], 
+                ' Successfully sent'
+            );
     }
 }

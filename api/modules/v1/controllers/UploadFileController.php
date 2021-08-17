@@ -19,6 +19,32 @@ class UploadFileController extends BaseApiController {
         return parent::beforeAction($action);
     }
 
+    public function actionGetMedia(){
+        if (!Yii::$app->request->isPost) {
+            return $this->failedResponse('ERR001');
+        }
+
+        $requestedParams = \Yii::$app->request->post();
+
+        if (!isset($requestedParams['media_id']) && empty($requestedParams['media_id'])) {
+            return $this->failedResponse('ERR008');
+        }
+        
+        $media = \common\models\Media::getCdnPathById($requestedParams['media_id']);
+        
+        if(!isset($media) || empty($media)){
+             return $this->failedResponse('ERR009', 'Invalid Media Id');
+        }
+        //print_r($media);exit;
+        $cdn_path = Yii::$app->amazons3->getPrivateMediaUrl($media);
+        return $this->successReponse($this->statusCode,  [
+                    'url' => $cdn_path,
+                    
+                ], 
+                ' Successfully sent'
+            );
+    }
+    
     public function actionUpload() {
         if (!Yii::$app->request->isPost) {
             return $this->failedResponse('ERR001');
@@ -65,6 +91,7 @@ class UploadFileController extends BaseApiController {
             $model = new \common\models\Media;
             $awsResponse = $model->processLocalFileAndCreateNewMedia($filePath, $options);
             if (!empty($awsResponse)) {
+                \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::APP_VIDEO, $awsResponse['media_id']);
                 @unlink($filePath);
                 $this->encryption = TRUE;
                 return $this->successReponse($this->statusCode, ['id' => $awsResponse['orig']]);
