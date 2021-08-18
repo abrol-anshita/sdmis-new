@@ -612,7 +612,7 @@ class Eservice extends BaseEservice {
         ];
     }
     
-    public static function checkValidation($params, $studentId, $checkChange = TRUE){
+    public static function checkValidation($params, $studentId, $checkChange = TRUE, $checkDuration = TRUE){
         if(empty($params)){
            throw new \components\exceptions\AppException('Invalid Request!! ', 403);
         }
@@ -622,7 +622,7 @@ class Eservice extends BaseEservice {
         $blockCode = $params['blockCode'];
         $streamCode = $params['streamCode'];
         $result = $params['result'];
-        if(!empty($validUpto)){
+        if(!empty($validUpto) && $checkDuration){
             $isDurationValid = Eservice::checkDurationValidity($params);
             if(!$isDurationValid){
                throw new \components\exceptions\AppException('Not Allowed, Duration Expired ', 403);

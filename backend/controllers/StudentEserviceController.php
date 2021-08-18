@@ -738,7 +738,7 @@ class StudentEserviceController extends AdminController
         $params['result'] = $studentModel->is_result;
         $params['validationType'] = $eserviceModel['validation_type'];
         $params['eserviceId'] = $model->eservice_id;
-        \common\models\Eservice::checkValidation($params, $studentId, FALSE);
+        \common\models\Eservice::checkValidation($params, $studentId, FALSE, FALSE);
 
         if (in_array($model->eservice_id, array(\common\models\Eservice::NAME_CORRECTION,
                     \common\models\Eservice::NAME_CHANGE,
