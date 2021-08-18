@@ -21,13 +21,13 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 <div class="section-head">
                                     <div class="section-head--title"><?= $this->title?></div>
                                     <div class="section-head__optionSets">
-                                        <!-- <div class="section-head__optionSets--filter" style="flex: none;">Search <i class="icon fa fa-angle-down"></i></div> -->
+                                        <div class="section-head__optionSets--filter" style="flex: none;">Search <i class="icon fa fa-angle-down"></i></div>
                                         <!-- <div class="section-head__optionSets--addButton">
                                             <a class="" href="</?= yii\helpers\Url::toRoute(['event/save']) ?>"><i class="fa fa-plus"></i> New</a>
                                         </div> -->
                                     </div>
                                 </div>
-                                <!-- </?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?> -->
+                                <?= $this->render('partials/_video-search-form.php', ['model' => $model]) ?>
                             </div>
                             <?php
                             $gridView = GridView::begin([
@@ -58,6 +58,33 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         }
                                     ],
                                     [
+                                        'attribute' => 'course_code',
+                                        'label' => 'Course Code', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return (isset($model->student->courseCode->name)) ? $model->student->courseCode->name : '';
+                                        }
+                                    ],
+                                    [
+                                        'attribute' => 'reference_no',
+                                        'label' => 'Reference No', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return (isset($model->student->reference_no)) ? $model->student->reference_no : '';
+                                        }
+                                    ], 
+                                    [
+                                        'attribute' => 'enrollment_no',
+                                        'label' => 'Enrollment No', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return (isset($model->student->enrollment_no)) ? $model->student->enrollment_no : '';
+                                        }
+                                    ], 
+                                    [
                                         'attribute' => 'media_id',
                                         'label' => 'Video',
                                         'format' => 'raw',
@@ -66,11 +93,41 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'value' => function ($model) {
                                             
                                             if ($model->media_id && !empty($model->media)) {
-                                                return Html::a("<span class='fa fa-image'><span class='title'></span>", Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path), ['class' => 'media', 'title' => $model->media->filename, 'data-fancybox' => '']);
+                                                return Html::a("<span class='fa fa-file-video-o'><span class='title'></span>", Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path), ['class' => 'media', 'title' => $model->media->filename, 'data-fancybox' => '']);
                                             }
                                         },
                                     ],
-                                    
+                                    [
+                                        'attribute' => 'created_on',
+                                        'label' => 'Uploaded Date',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return \components\Helper::convertNetworkTimeZone($model->media->created_on, 'd-m-Y', Yii::$app->timeZone, 'UTC');
+                                        }
+                                    ],
+                                    [
+                                        'attribute' => 'is_approved',
+                                        'label' => 'Status',
+                                        'format' => 'raw',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                           if ($model->is_approved === common\models\StudentDocument::IS_APPROVED_YES) {
+                                                return '<div class="check-status green__color">Approved</div>';
+                                            }
+                                            elseif ($model->is_approved === common\models\StudentDocument::IS_RE_UPLOADED) {
+                                                return '<div class="check-status orange__color">Re Uploaded</div>';
+                                            }
+                                            elseif ($model->is_approved === common\models\StudentDocument::IS_REJECTED_YES) {
+                                                return '<div class="check-status red__color">Rejected</div>';
+                                            }
+                                            elseif ($model->is_approved === common\models\StudentDocument::IS_APPROVED_NO) {
+                                                return '<div class="check-status red__color">Pending</div>';
+                                            }
+                                            return '-';
+                                        },
+                                    ], 
                                     
                                 ],
                             ]);

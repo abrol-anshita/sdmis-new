@@ -2009,8 +2009,10 @@ class StudentController extends \backend\controllers\AdminController
     public function actionStudentVideoScreen()
     {
         // echo "asdxfgh";exit;
-        // $model = new \common\models\search\StudentSearch;
-        // $dataProvider = $model->search(\Yii::$app->request->queryParams);
+        $model = new \common\models\search\StudentDocumentSearch;
+        $model->type = \common\models\StudentDocument::APP_VIDEO;
+        $dataProvider = $model->search(\Yii::$app->request->queryParams);
+        //print_r(\Yii::$app->request->queryParams);exit;
 
         // $docParams = [
         //     'joinMedia' => TRUE,
@@ -2018,19 +2020,13 @@ class StudentController extends \backend\controllers\AdminController
         // ];
         // $video =  \common\models\StudentDocument::getDocumentsByType(\common\models\StudentDocument::APP_VIDEO, $docParams);
 
-        $video = \common\models\StudentDocument::find()
-        ->where('student_document.type = :type', [':type' => \common\models\StudentDocument::APP_VIDEO]);
-        $dataProvider = new ActiveDataProvider([
-            'query' => $video,
-            'pagination' => [
-                'pageSize' => Yii::$app->params['paginationLimit']
-            ],
-            
-        ]);
+        // $video = \common\models\StudentDocument::find()
+        // ->where('student_document.type = :type', [':type' => \common\models\StudentDocument::APP_VIDEO]);
+        // $params = \Yii::$app->request->queryParams;
         
         return $this->render('student_video_screen', [
             'dataProvider' => $dataProvider,
-            // 'model' => $model
+             'model' => $model
             
         ]);
     }
