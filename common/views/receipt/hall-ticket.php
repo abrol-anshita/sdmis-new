@@ -212,7 +212,7 @@ $params = $encrypt->getData();
                                     $confirmDate = date('Y-m-d', strtotime($studentModel->confirm_date));
                                     $startDateTime =  $activeExamBlock['examStartDate'];
                                     $endDateTime = $activeExamBlock['examExtensionDate'];
-                                    if($confirmDate <= $startDateTime || $confirmDate >= $endDateTime){
+                                    if($confirmDate < $startDateTime || $confirmDate > $endDateTime){
                                         continue;
                                     }
                                 }
