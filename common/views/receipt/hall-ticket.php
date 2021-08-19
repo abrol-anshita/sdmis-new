@@ -22,6 +22,7 @@ if (!empty($photo)) {
     $params ['Photo'] = $photo;
 }
 $activeExamBlock = \common\models\BlockDate::getActiveExamBlock($studentModel->stream_code);
+//print_r($activeExamBlock);exit;
 foreach ($examOnDemandModel as $key => $value) {
     $params['Subject' . ++$key] = $value->subject_code . '-' . $value->subjectCode->name;
 }
@@ -211,7 +212,7 @@ $params = $encrypt->getData();
                                     $confirmDate = date('Y-m-d', strtotime($studentModel->confirm_date));
                                     $startDateTime =  $activeExamBlock['examStartDate'];
                                     $endDateTime = $activeExamBlock['examExtensionDate'];
-                                    if($confirmDate < $startDateTime || $confirmDate > $endDateTime){
+                                    if($confirmDate <= $startDateTime || $confirmDate >= $endDateTime){
                                         continue;
                                     }
                                 }
