@@ -56,7 +56,7 @@ class StudentController extends \backend\controllers\AdminController
         }
 
         if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() ) {
-            array_push($allowActions, 'queue-reference');
+            array_push($allowActions, 'queue-reference','verify-student-digi-locker');
         }
         
         if (Yii::$app->user->hasMakerRole() 
@@ -73,7 +73,7 @@ class StudentController extends \backend\controllers\AdminController
         }
         
         if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasProjectManagerRole()) {
-            $allowActions = ['update-tma-marks', 'bulk-freeze-tma', 'tma-report', 'export-tma', 'bulk-receive-tma'];
+            $allowActions = ['update-tma-marks', 'bulk-freeze-tma', 'tma-report', 'export-tma', 'bulk-receive-tma','verify-student-digi-locker'];
         }
         
         if (Yii::$app->user->hasNodalCenterRole()) {
