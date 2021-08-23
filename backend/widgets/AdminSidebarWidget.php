@@ -999,6 +999,11 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['export/index']),
                         'name' => 'Photo/Subject Export',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student/student-video-screen']),
+                        'name' => 'Student Video Screen',
+                    ],
                 ],
             ],
             'tma-receiving' => [

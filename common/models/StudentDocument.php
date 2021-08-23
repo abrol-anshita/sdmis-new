@@ -83,7 +83,7 @@ class StudentDocument extends BaseStudentDocument
         if (isset($params['joinMedia'])) {
             $modelAQ->innerJoin('media', 'media.id = student_document.media_id');
         }
-        if (isset($params['leftJoinMedia'])) {
+        else if(isset($params['leftJoinMedia'])) {
             $modelAQ->leftJoin('media', 'media.id = student_document.media_id');
         }
 
@@ -174,6 +174,19 @@ class StudentDocument extends BaseStudentDocument
             'orderBy' => [
                 'student_document.type' => SORT_ASC
             ]
+        ];
+
+        return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+    }
+
+    public static function getDocumentsByType($type, $params = [])
+    {
+        $queryParams = [
+            'selectCols' => 'student_document.*, media.cdn_path, media.id AS mediaId, media.created_on',
+            'leftJoinMedia' => TRUE,
+            'type' => $type,
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            
         ];
 
         return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
