@@ -16,13 +16,13 @@ class UploadFileController extends BaseApiController {
         $this->encryption = FALSE;
         $this->basicAuthorization = FALSE;
         $this->roleDetails = FALSE;
-         $noAuthenticationActions = [
-            'upload', 'get-media' 
-        ];
-        if (in_array($action->id, $noAuthenticationActions)) {
-            $this->roleDetails = FALSE;
-            $this->basicAuthorization = false;
-        }
+//         $noAuthenticationActions = [
+//            'upload', 'get-media' 
+//        ];
+//        if (in_array($action->id, $noAuthenticationActions)) {
+//            $this->roleDetails = FALSE;
+//            $this->basicAuthorization = false;
+//        }
         return parent::beforeAction($action);
     }
 
