@@ -12,7 +12,7 @@ $params = [
 ];
 $studentFeeModel = \common\models\StudentFee::findByStudentId($model->id, $params);
 // echo "<pre>"; print_r($studentFeeModel); die;
-$this->registerJs('commonStudentController.deleteShortFee();');
+// $this->registerJs('CommonStudentController.deleteShortFee();');
 
 ?>
 <div class="clearfix"></div>
