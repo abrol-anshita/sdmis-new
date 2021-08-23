@@ -127,13 +127,6 @@ class Media extends BaseMedia
                 if ($image['isVideo']) {
                     $mediaModel->media_type = self::TYPE_VIDEO;
                 }
-                if ($image['isAudio']) {
-                    $mediaModel->media_type = self::TYPE_AUDIO;
-                }
-
-                if (isset($image['isZip']) && $image['isZip']) {
-                    $mediaModel->media_type = self::TYPE_ZIP;
-                }
                 
                 if (!$mediaModel->save()) {
                     throw new \Exception('Error creating Media record.');

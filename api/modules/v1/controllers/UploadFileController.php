@@ -16,6 +16,13 @@ class UploadFileController extends BaseApiController {
         $this->encryption = FALSE;
         $this->basicAuthorization = FALSE;
         $this->roleDetails = FALSE;
+         $noAuthenticationActions = [
+            'upload', 'get-media' 
+        ];
+        if (in_array($action->id, $noAuthenticationActions)) {
+            $this->roleDetails = FALSE;
+            $this->basicAuthorization = false;
+        }
         return parent::beforeAction($action);
     }
 
@@ -51,28 +58,25 @@ class UploadFileController extends BaseApiController {
         }
         
         $requestedParams = \Yii::$app->request->post();
-        $encodedFile = $requestedParams['file'];
+        $file = $_FILES['file'];
 
-        if (!isset($encodedFile) || empty($encodedFile)) {
+        if (!isset($file) || empty($file)) {
             return $this->failedResponse('ERR036');
         }
 
-        $imageParts = explode(";base64,", $encodedFile);
-        $imageTypeAux = explode("image/", $imageParts[0]);
-        $extension = $imageTypeAux[1];
-        $fileBase64 = $imageParts[1];
+        $extension = $extension = pathinfo($_FILES['file']['name'], PATHINFO_EXTENSION);
         $uploadDir = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
         $fileName = time() . '.' . $extension;
         $filePath = $uploadDir . '/' . $fileName;
-        $file = base64_decode($fileBase64);
 
         // checking content type
-        $f = finfo_open();
-        $contentType = finfo_buffer($f, $file, FILEINFO_MIME_TYPE);
-        if ($this->mime2ext($contentType) != $extension) {
-            return $this->failedResponse('ERR042');
-        }
-
+//        if (!in_array($extension, $allowed)) {
+//            echo 'error';
+//        }
+//        if ($this->mime2ext($contentType) != $extension) {
+//            return $this->failedResponse('ERR042');
+//        }
+       
         //saving the file to temporary folder
         if (file_put_contents($filePath, $file)) {
 
@@ -85,13 +89,15 @@ class UploadFileController extends BaseApiController {
             $options = [
                 'ProcessLocalFile' => true,
                 'RenameFile' => true,
-                'network_id' => 1 // temporary basis media table not updated
+                'studentId' => 2366775,
+                'type' => $requestedParams['type']// temporary basis media table not updated
             ];
+            $studentId = $requestedParams['student_id'];
             $filePath = \Yii::getAlias('@frontend/web') . \Yii::$app->params['upload.baseHttpPath.relative'] . '/' . \Yii::$app->params['upload.dir.tempFolderName'] . '/' . $fileName;
             $model = new \common\models\Media;
             $awsResponse = $model->processLocalFileAndCreateNewMedia($filePath, $options);
             if (!empty($awsResponse)) {
-                \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::APP_VIDEO, $awsResponse['media_id']);
+                \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::APP_VIDEO, $awsResponse['orig']);
                 @unlink($filePath);
                 $this->encryption = TRUE;
                 return $this->successReponse($this->statusCode, ['id' => $awsResponse['orig']]);
@@ -106,6 +112,7 @@ class UploadFileController extends BaseApiController {
         $mime_map = [
             'image/jpeg' => 'jpeg',
             'image/png' => 'png',
+            'video/mp4' => 'mp4'
         ];
 
         return isset($mime_map[$mime]) ? $mime_map[$mime] : '';

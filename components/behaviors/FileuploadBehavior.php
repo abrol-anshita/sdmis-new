@@ -29,6 +29,7 @@ class FileuploadBehavior extends Behavior
     public $uniqueFileName;
     public $imageProperties;
     public $isImage;
+    public $isVideo;
     public $appendedDir;
     public $dirPath;
     public $s3Result;
@@ -41,6 +42,7 @@ class FileuploadBehavior extends Behavior
         parent::init();
         $this->uploadResponse = [];
         $this->isImage = false;
+        $this->isVideo = false;
 
         if (empty($this->uploadDir)) {
             $this->uploadDir = \Yii::$app->params['upload.dir'];
@@ -189,10 +191,16 @@ class FileuploadBehavior extends Behavior
             'fileSize' => filesize($origLocalAbsFilePath),
             'uploaded' => TRUE,
             'isImage' => 0,
+            'isVideo' => 0,
             'imageProperties' => [],
-            's3Result' => NULL
+            's3Result' => NULL,
+            'isVideo' => 0
         ];
-
+       // print_r($options);exit;    
+        if (is_array($options) && isset($options['type']) && $options['type'] == 'video') {
+            $this->uploadResponse['orig']['isVideo'] = 1;
+        }
+        
         //lets go through all the resize array and create thumbnails
         if (is_array($options) && isset($options['resize']) && is_array($options['resize'])) {
 
@@ -213,6 +221,7 @@ class FileuploadBehavior extends Behavior
                     'fileSize' => filesize($thumbLocalAbsFilePath),
                     'uploaded' => TRUE,
                     'isImage' => 0,
+                     'isVideo' => 0,
                     'imageProperties' => [],
                     's3Result' => NULL
                 ];
