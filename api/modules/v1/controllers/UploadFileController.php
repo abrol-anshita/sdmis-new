@@ -97,7 +97,7 @@ class UploadFileController extends BaseApiController {
             $model = new \common\models\Media;
             $awsResponse = $model->processLocalFileAndCreateNewMedia($filePath, $options);
             if (!empty($awsResponse)) {
-                \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::APP_VIDEO, $awsResponse['orig']);
+                \common\models\StudentDocument::saveVideo($studentId, $awsResponse['orig']);
                 @unlink($filePath);
                 $this->encryption = TRUE;
                 return $this->successReponse($this->statusCode, ['id' => $awsResponse['orig']]);

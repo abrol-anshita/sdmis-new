@@ -137,6 +137,20 @@ class StudentDocument extends BaseStudentDocument
         return false;
     }
     
+     public static function saveVideo($studentId, $mediaId)
+    {
+        $studentModel = Student::findById($studentId);
+        $model = new \common\models\StudentDocument();
+        $model->student_id = $studentId;
+        $model->type = StudentDocument::APP_VIDEO;
+        $model->is_approved = self::IS_APPROVED_NO;
+        $model->media_id = $mediaId;
+        if($model->save()){
+            return true;
+        }
+        return false;
+    }
+    
     public static function isRejectedDocument($studentId, $params = [])
     {
         $params['rejectedOnly'] = TRUE;
