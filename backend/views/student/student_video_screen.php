@@ -91,19 +91,27 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($model) {
-                                            
                                             if ($model->media_id && !empty($model->media)) {
                                                 return Html::a("<span class='fa fa-file-video-o'><span class='title'></span>", Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path), ['class' => 'media', 'title' => $model->media->filename, 'data-fancybox' => '']);
                                             }
                                         },
                                     ],
                                     [
-                                        'attribute' => 'created_on',
-                                        'label' => 'Uploaded Date',
+                                        'attribute' => 'filename',
+                                        'label' => 'Video Name', 
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($model) {
-                                            return \components\Helper::convertNetworkTimeZone($model->media->created_on, 'd-m-Y', Yii::$app->timeZone, 'UTC');
+                                            return (isset($model->media->filename)) ? $model->media->filename : '-';
+                                        }
+                                    ],
+                                    [
+                                        'attribute' => 'created_on',
+                                        'label' => 'Uploaded Date & Time',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return \components\Helper::convertNetworkTimeZone($model->media->created_on, 'd-m-Y H:i:s', Yii::$app->timeZone, 'UTC');
                                         }
                                     ],
                                     [
