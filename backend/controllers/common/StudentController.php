@@ -451,6 +451,7 @@ class StudentController extends \backend\controllers\AdminController
                 $this->setErrorMessage(Yii::t('app', implode($model->errors)));
             }
         }
+        return $this->redirect(['view-details', 'guid' => $guid]);
     }
 
     public function actionDelete($guid)

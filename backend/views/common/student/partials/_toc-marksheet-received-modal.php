@@ -1,7 +1,7 @@
 <?php
 use yii\helpers\Html;
 $form = \yii\bootstrap\ActiveForm::begin([
-    'id' => 'StudentPerviousSubjectForm',
+    'id' => 'TMAStudentPerviousSubjectForm',
     'action' => (isset($url) && !empty($url)) ? yii\helpers\Url::toRoute([$url]) : '',
     'method' => 'GET',
 ]);
