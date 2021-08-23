@@ -89,13 +89,15 @@ class UploadFileController extends BaseApiController {
             $options = [
                 'ProcessLocalFile' => true,
                 'RenameFile' => true,
-                'studentId' => 2366775 // temporary basis media table not updated
+                'studentId' => 2366775,
+                'type' => $requestedParams['type']// temporary basis media table not updated
             ];
+            $studentId = $requestedParams['student_id'];
             $filePath = \Yii::getAlias('@frontend/web') . \Yii::$app->params['upload.baseHttpPath.relative'] . '/' . \Yii::$app->params['upload.dir.tempFolderName'] . '/' . $fileName;
             $model = new \common\models\Media;
             $awsResponse = $model->processLocalFileAndCreateNewMedia($filePath, $options);
             if (!empty($awsResponse)) {
-                \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::APP_VIDEO, $awsResponse['media_id']);
+                \common\models\StudentDocument::SaveDocument($studentId, \common\models\StudentDocument::APP_VIDEO, $awsResponse['orig']);
                 @unlink($filePath);
                 $this->encryption = TRUE;
                 return $this->successReponse($this->statusCode, ['id' => $awsResponse['orig']]);
