@@ -1878,7 +1878,7 @@ CommonStudentController.CreateUpdate = (function ($) {
             $.ajax({
                 type: 'POST',
                 url: baseHttpPath + '/student/change-subject-toc',
-                // url: "http://sdmisadmin.com/student/change-subject-toc",
+                // url: "http://niosadmin.com/student/change-subject-toc",
                 dataType: 'json',
                 data: {studentGuid: studentGuid,subjectCode: subjectCode , tocType: tocType,_csrf: yii.getCsrfToken()},
                 success: function (data, textStatus, jqXHR) {
@@ -1889,6 +1889,7 @@ CommonStudentController.CreateUpdate = (function ($) {
                 },
                 error: function (jqXHR, textStatus, errorThrown) {
                     $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    window.location = window.location;
                 },
                 beforeSend: function (jqXHR, settings) {
                     $().showScreenLoader();
