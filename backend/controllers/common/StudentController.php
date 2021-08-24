@@ -442,14 +442,24 @@ class StudentController extends \backend\controllers\AdminController
         $model->attributes = $studentModel->attributes;       
 
         if (Yii::$app->request->isPost) {
-            $postParams = Yii::$app->request->post();
-            $postParams['BasicDetailForm']['date_of_birth'] = date('Y-m-d', strtotime($postParams['BasicDetailForm']['date_of_birth']));
-            if ($model->load($postParams) && $model->validate() && $model->save()) {
-                $model->saveStudentActivityLog($studentModel, $postParams['BasicDetailForm']);  
-                $this->setSuccessMessage('Student basic details has been updated successfully.');
-                return $this->redirect(['view-details', 'guid' => $guid]);
-            } else {
-                $this->setErrorMessage(Yii::t('app', implode($model->errors)));
+            try{
+               $postParams = Yii::$app->request->post();
+                $postParams['BasicDetailForm']['date_of_birth'] = date('Y-m-d', strtotime($postParams['BasicDetailForm']['date_of_birth']));
+                if ($model->load($postParams) && $model->validate() && $model->save()) {
+                    $model->saveStudentActivityLog($studentModel, $postParams['BasicDetailForm']);  
+                    $this->setSuccessMessage('Student basic details has been updated successfully.');
+                    return $this->redirect(['view-details', 'guid' => $guid]);
+                }else{
+                    $error = '';
+                    foreach($model->errors as $key => $inner){
+                        foreach($inner as $val){
+                            $error.= $val . " ";
+                        }
+                    }
+                    $this->setErrorMessage($error);
+                } 
+            } catch (Exception $ex) {
+                throw new \components\exceptions\AppException($ex->getMessage());
             }
         }
         return $this->redirect(['view-details', 'guid' => $guid]);

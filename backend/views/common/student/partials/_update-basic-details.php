@@ -15,11 +15,19 @@ if($studentModel->course_code == Course::SECONDARY){
     if($studentModel->stream_code == Stream::STREAM_1CODE && $studentModel->block_code == Block::STREAM_1BLOCK_2_CODE){
         $initialDate = '31-01-'. ($model->academic_year_code - 13);
     }
-} else {
+} 
+if($studentModel->course_code == Course::SENIOR_SECONDARY){
     $initialDate = '31-07-'. ($studentModel->academic_year_code - 15);
     if($studentModel->stream_code == Stream::STREAM_1CODE && $studentModel->block_code == Block::STREAM_1BLOCK_2_CODE){
             $initialDate = '31-01-'. ($studentModel->academic_year_code - 14);
     }
+}
+if($studentModel->course_code == Course::OBE_LEVEL_A){
+    $initialDate = '31-03-'. ($studentModel->academic_year_code - 7); 
+}elseif($studentModel->course_code == Course::OBE_LEVEL_B){
+    $initialDate = '31-03-'. ($studentModel->academic_year_code - 9);
+}elseif($studentModel->course_code == Course::OBE_LEVEL_C){
+    $initialDate = '31-03-'. ($studentModel->academic_year_code - 12);
 }
 // $initialDate = '2006-31-07';
 // var_dump($initialDate); die;
