@@ -413,6 +413,7 @@ class StudentController extends \backend\controllers\AdminController
 
         $model = new \backend\models\BasicDetailForm;
         $model->attributes = $studentModel->attributes;
+        $model->scenario = \backend\models\BasicDetailForm::SCENARIO_UPDATE_PAID;
 
         if (Yii::$app->request->isPost) {
             $postParams = Yii::$app->request->post();
@@ -440,7 +441,7 @@ class StudentController extends \backend\controllers\AdminController
 
         $model = new \backend\models\BasicDetailForm;
         $model->attributes = $studentModel->attributes;       
-
+        $model->scenario = \backend\models\BasicDetailForm::SCENARIO_UPDATE_UNPAID;
         if (Yii::$app->request->isPost) {
             try{
                $postParams = Yii::$app->request->post();

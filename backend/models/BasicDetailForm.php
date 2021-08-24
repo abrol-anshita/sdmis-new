@@ -33,7 +33,10 @@ class BasicDetailForm extends \yii\base\Model
     public $persuing_pilot_licence;
     public $aadhaar_number;
     public $post_office_selected;
-    
+
+    const SCENARIO_UPDATE_UNPAID = 'updateUnPaid';
+    const SCENARIO_UPDATE_PAID = 'updatePaid';
+
     /**
      * @inheritdoc
      */
@@ -41,6 +44,7 @@ class BasicDetailForm extends \yii\base\Model
     {
         return [
             [['guid', 'name', 'father_name', 'mother_name', 'date_of_birth', 'gender', 'social_class_id', 'disadvantage_group_id'], 'required'],
+            [['social_class_id', 'disadvantage_group_id'], 'required', 'on' => self::SCENARIO_UPDATE_PAID],
             [['name', 'father_name', 'mother_name', 'guardian_name', 'date_of_birth', 'gender', 'aadhaar_number'], 'string'],
             [['social_class_id', 'disadvantage_group_id', 'course_code', 'part_admission', 'previous_qualification_id', 'persuing_pilot_licence', 'previous_qualification_status'], 'integer'],
             [['name'], 'compare', 'compareAttribute' => 'father_name', 'operator' => '!=', 'message' => 'Name should not exactly match with Father\'s Name.'],
@@ -51,15 +55,23 @@ class BasicDetailForm extends \yii\base\Model
         ];
     }
 
+    public function scenarios()
+    {
+        $scenarios = parent::scenarios();
+        $scenarios[self::SCENARIO_UPDATE_PAID] = ['guid', 'name', 'father_name', 'mother_name', 'date_of_birth', 'gender', 'social_class_id', 'disadvantage_group_id'];
+        $scenarios[self::SCENARIO_UPDATE_UNPAID] = ['guid', 'name', 'father_name', 'mother_name', 'date_of_birth', 'gender', 'aadhaar_number'];
+        return $scenarios;
+    }
+
     public function save()
     {
         $transaction = \Yii::$app->db->beginTransaction();
         try {
             $model = \common\models\Student::findByGuid($this->guid, [
-                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
             ]);
 
-            if ($model === NULL) {
+            if ($model === null) {
                 throw new \components\exceptions\AppException("Oops! You are trying to access this student doesn't exist or deleted.");
             }
 
@@ -67,36 +79,36 @@ class BasicDetailForm extends \yii\base\Model
             $model->date_of_birth = date('Y-m-d', strtotime($this->date_of_birth));
 
             $attributes = $this->getAttributes();
-            
+
             unset($attributes['guid']);
             $updateAttrs = array_keys($attributes);
-            if (!$model->save(TRUE, $updateAttrs)) {
-                return FALSE;
+            if (!$model->save(true, $updateAttrs)) {
+                return false;
             }
 
             $transaction->commit();
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             $transaction->rollBack();
             throw $ex;
         }
 
-        return TRUE;
+        return true;
     }
 
-    public function saveStudentActivityLog($studentModel, $params = []) {
+    public function saveStudentActivityLog($studentModel, $params = [])
+    {
         if (empty($params)) {
             return false;
         }
         $logParams = [];
         $oldValues = [];
-        $newValues = [];        
-       
-        foreach($params as $key => $value) {            
-            if ($studentModel->$key  != $value) {
+        $newValues = [];
+
+        foreach ($params as $key => $value) {
+            if ($studentModel->$key != $value) {
                 $oldValues[$key] = $studentModel->$key;
                 $newValues[$key] = $value;
-            }                    
+            }
         }
         $logParams = [
             'student_id' => $studentModel->id,
@@ -104,7 +116,7 @@ class BasicDetailForm extends \yii\base\Model
             'new_values' => json_encode($newValues),
             'application_status' => $studentModel->application_status,
             'application_type' => \common\models\StudentActivity::APPLICATION_TYPE_UPDATE,
-            'user_by' => Yii::$app->user->id
+            'user_by' => Yii::$app->user->id,
         ];
 
         (new \common\models\StudentActivity)->saveLog($logParams);
