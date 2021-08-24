@@ -1110,8 +1110,12 @@ class StudentFee extends BaseStudentFee
             if ($lateDays > 0) {
                 if ($lateDays <= FeeDetail::PUBLIC_EXAM_LATE_FEE_DAYS) {
                     if ($lateFees === 0) {
-                        $list[FeeDetail::PUBLIC_EXAM_LATE_FEE][] = $amount = (FeeDetail::PUBLIC_EXAM_LATE_FEE_PER_SUBJECT * $totalExamSubjects);
-                        $list[FeeDetail::PUBLIC_EXAM_LATE_FEE][] = $studentModel->admission_type == Student::ADMISSION_TYPE_DOMESTIC ? FeeDetail::PUBLIC_EXAM_LATE_FEE_PER_SUBJECT : FeeDetail::PUBLIC_EXAM_LATE_FEE_PER_SUBJECT_FOREIGN;
+                        $lateFeeAmount = FeeDetail::PUBLIC_EXAM_LATE_FEE_PER_SUBJECT;
+                        if( $studentModel->admission_type == Student::ADMISSION_TYPE_FOREIGN ){
+                            $lateFeeAmount = FeeDetail::PUBLIC_EXAM_LATE_FEE_PER_SUBJECT_FOREIGN;
+                        }
+                        $list[FeeDetail::PUBLIC_EXAM_LATE_FEE][] = $amount = ($lateFeeAmount * $totalExamSubjects);
+                        $list[FeeDetail::PUBLIC_EXAM_LATE_FEE][] = $lateFeeAmount;
                         $list[FeeDetail::PUBLIC_EXAM_LATE_FEE][] = $totalExamSubjects;
                         $totalFees += $amount;
                         $lateFees = $amount;
