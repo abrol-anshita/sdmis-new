@@ -209,8 +209,8 @@ class TmaSearch extends StudentSubject
         if ($dataArr) {
             return $query->asArray()->all();
         }
-    echo $query->createCommand()->rawSql;
-    exit;
+//    echo $query->createCommand()->rawSql;
+//    exit;
         return $dataProvider;
     }
 
