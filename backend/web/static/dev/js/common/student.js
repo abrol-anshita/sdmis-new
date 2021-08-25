@@ -658,6 +658,113 @@ var CommonStudentController = (function ($) {
                 });
             });
         },
+        rejectVideo: function() {
+            $('.rejectVideo').on('click', function(e) {
+                e.preventDefault();
+                var elem = $(this);
+                var url = 'student';
+                var studentGuid = $(this).data("guid");
+                var mediaId = $(this).data("mediaid");
+                if (typeof studentGuid === 'undefined' || studentGuid === '') {
+                    var studentGuid = $(elem).closest('ul').data('guid');
+                }
+                if (typeof mediaId === 'undefined' || mediaId === '') {
+                    var mediaId = $(elem).closest('ul').data('mediaid');
+                }
+                $('#eserviceModal').find('.confirmMessage').data("mediaid", mediaId);
+                $('#eserviceModal').find('.confirmMessage').data("guid", studentGuid);
+                $('#eserviceModal').modal('show');
+                $('.notyMessage').html('Do you really want to reject this Video Request?');
+                $(".chzn-select").chosen({width: '100%'});
+
+                var init = 0;
+                $('.comments').val('Student Video rejected');
+                $('.confirmMessage').off().on('click', function() {
+                    var message = $('.comments').val();
+                    if (message === "undefined" || message === "") {
+                        $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
+                                '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
+                                '<p>Oops! Comments can not be empty.</p>' +
+                                '</div>');
+                        return;
+                    }
+
+                    $.ajax({
+                        type: 'POST',
+                        url: baseHttpPath + '/' + url + '/approve-reject-video',
+                        dataType: 'json',
+                        data: {studentGuid: studentGuid, mediaId: mediaId, reason: message, _csrf: yii.getCsrfToken()},
+                        success: function(data, textStatus, jqXHR) {
+                            if (data.success == "1") {
+                                window.location = window.location;
+                            }
+                        },
+                        error: function(jqXHR, textStatus, errorThrown) {
+                            $().General_ShowErrorMessage({message: jqXHR.responseText});
+                        },
+                        beforeSend: function(jqXHR, settings) {
+                            $().showScreenLoader();
+                        },
+                        complete: function(jqXHR, textStatus) {
+                            $().hideScreenLoader();
+                        }
+                    });
+                });
+            });
+        },
+        confirmVideo: function () {
+            $('.confirmVideo').on('click', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var url = 'student';
+                var studentGuid = $(this).data("guid");
+                var mediaId = $(this).data("mediaid");
+                if (typeof studentGuid === 'undefined' || studentGuid === '') {
+                    var studentGuid = $(elem).closest('ul').data('guid');
+                }
+                if (typeof mediaId === 'undefined' || mediaId === '') {
+                    var mediaId = $(elem).closest('ul').data('mediaid');
+                }
+                $('#eserviceModal').find('.confirmMessage').data("mediaid", mediaId);
+                $('#eserviceModal').find('.confirmMessage').data("guid", studentGuid);
+                $('#eserviceModal').modal('show');
+                $('.notyMessage').html('Do you really want to approve this Video Request?');
+                $(".chzn-select").chosen({width: '100%'});
+
+                var init = 0;
+                $('.comments').val('Student Video approved');
+                $('.confirmMessage').off().on('click', function() {
+                    var message = $('.comments').val();
+                    if (message === "undefined" || message === "") {
+                        $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
+                                '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
+                                '<p>Oops! Comments can not be empty.</p>' +
+                                '</div>');
+                        return;
+                    }
+                    $.ajax({
+                        type: 'POST',
+                        url: baseHttpPath + '/' + url + '/approve-reject-video',
+                        dataType: 'json',
+                        data: {studentGuid: studentGuid, mediaId: mediaId, approved: 1, reason: message, _csrf: yii.getCsrfToken()},
+                        success: function(data, textStatus, jqXHR) {
+                            if (data.success == "1") {
+                                window.location = window.location;
+                            }
+                        },
+                        error: function(jqXHR, textStatus, errorThrown) {
+                            $().General_ShowErrorMessage({message: jqXHR.responseText});
+                        },
+                        beforeSend: function(jqXHR, settings) {
+                            $().showScreenLoader();
+                        },
+                        complete: function(jqXHR, textStatus) {
+                            $().hideScreenLoader();
+                        }
+                    });
+                });
+            });
+        },
         markToc: function () {
             $('.markTOC').on('click', function (e) {
                 //alert("click");
@@ -1800,13 +1907,15 @@ CommonStudentController.CreateUpdate = (function ($) {
         CommonStudentController.updateStudyCenterPostition();
         CommonStudentController.deleteStudyCenter();
         CommonStudentController.deleteSubject();
-        
+        CommonStudentController.rejectVideo();
+        CommonStudentController.confirmVideo();
         CommonStudentController.rejectApprovedAdmission();
         CommonStudentController.changeIsConsumed();
         CommonStudentController.changeBlock();
         CommonStudentController.getStudyCenter();
         CommonStudentController.callStudent();
         CommonStudentController.verifyStudentFromDigiLocker();
+        
         //Filter Validation
         $.each($('.studentSummaryFilters > li').not('.action-button'), function (index, obj) {
             if (index >= 11) {
