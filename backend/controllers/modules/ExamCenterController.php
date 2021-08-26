@@ -242,11 +242,21 @@ class ExamCenterController extends \backend\controllers\AdminController
        $unsorted = false;
        $examCenterModel = $result['examCenterModel'];
        $examCenterName = $result['examCenterName'];
-       return $this->render('attendance', [
-                    'examCenterModel' => $examCenterModel,
-                    'examCenterName' => $examCenterName,
-                    'unsorted' => $unsorted
-        ]);
+       if (Yii::$app->request->isPost) {
+           $course  = Yii::$app->request->post("course");
+           if(empty($course)){
+                throw new \components\exceptions\AppException(Yii::t('app', 'Please Select Course'));
+           }
+            return $this->render('attendance', [
+                'examCenterModel' => $examCenterModel,
+                'examCenterName' => $examCenterName,
+                'unsorted' => $unsorted,
+                'course' => $course
+            ]);
+        }
+       
+
+        return $this->render('exam-centre-attendance');
     }
 
      /**
@@ -310,7 +320,7 @@ class ExamCenterController extends \backend\controllers\AdminController
      * @return type
      * @throws \components\exceptions\AppException
      */
-    public function actionPracticalAttendance($pdf = NULL, $start = NULL, $end = NULL)
+    public function actionPracticalAttendance($pdf = NULL, $start = NULL, $end = NULL, $course = NULL)
     {
         if (!Yii::$app->user->hasExamCenterRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -319,7 +329,7 @@ class ExamCenterController extends \backend\controllers\AdminController
         if(isset($pdf) && !empty($pdf)) {
 
             $this->layout = false;
-            if(empty($start) || empty($end)) {
+            if(empty($start) || empty($end) || empty($course)) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'From and To date are required!'));
             }
             else if(strtotime($start) > strtotime($end)) {
@@ -347,6 +357,7 @@ class ExamCenterController extends \backend\controllers\AdminController
                 'isPractical' => $pdf,
                 'startDate' => $start,
                 'toDate' => $end,
+                'course' => $course,
                 'unsorted' => false
             ]);
 
@@ -363,7 +374,7 @@ class ExamCenterController extends \backend\controllers\AdminController
      * @param type $toDate
      * @return type
      */
-    public function actionAttendanceGetData($page = NULL, $practical = NULL, $startDate = NULL, $toDate = NULL, $unsorted = false)
+    public function actionAttendanceGetData($page = NULL, $practical = NULL, $startDate = NULL, $toDate = NULL, $course = NULL, $unsorted = false)
     {
         if (Yii::$app->request->isAjax) {
             $offset =  ($page == 0) ? $page : ($page * ExamCenter::ATTENDANCE_RECORD_LIMIT);
@@ -378,6 +389,10 @@ class ExamCenterController extends \backend\controllers\AdminController
             }
             else {
                 $queryParams['confirmDate'] = date('Y-m-d');
+            }
+
+            if(isset($course)){
+                $queryParams['course'] = $course;
             }
 
             $examOnDemandModel = $this->_attenanceData($queryParams, $unsorted);
