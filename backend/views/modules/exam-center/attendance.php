@@ -245,7 +245,7 @@
                 <tr>
                     <td class="report-content-cell">
                         <div class="main avoid--pagebreak">
-                            <table cellspacing="0" cellpadding="0" style="width: 100%; border: solid 0.264583333mm #000000;" align="center" class="data" data-practical="<?= isset($isPractical) ? $isPractical : '' ?>" data-start="<?= isset($startDate) ? $startDate : '' ?>" data-to="<?= isset($toDate) ? $toDate : '' ?>">
+                            <table cellspacing="0" cellpadding="0" style="width: 100%; border: solid 0.264583333mm #000000;" align="center" class="data" data-practical="<?= isset($isPractical) ? $isPractical : '' ?>" data-start="<?= isset($startDate) ? $startDate : '' ?>" data-to="<?= isset($toDate) ? $toDate : '' ?>" data-course="<?= isset($course) ? $course : '' ?>">
                                 <tbody>
                                     <tr>
                                         <td valign="middle" align="center" style="width:5%; font-size:9.2pt; font-weight:bold; padding:2mm; text-align:center;">S No</td>
@@ -307,6 +307,7 @@
             var practical = parseInt($('table.data').data('practical'));
             var startDate = $('table.data').data('start');
             var toDate = $('table.data').data('to');
+            var course = $('table.data').data('course');
             var unsorted = '<?php echo $unsorted; ?>';
 
             $('.print').on('click', function() {
@@ -317,7 +318,7 @@
 
             function loading(count = 0, practical = 0, startDate = 0, toDate = 0, unsorted = 0) {
                 $.ajax({
-                    url: '/modules/exam-center/attendance-get-data?page=' + count + '&practical=' + practical + '&startDate=' + startDate + '&toDate=' + toDate + '&unsorted=' + unsorted,
+                    url: '/modules/exam-center/attendance-get-data?page=' + count + '&practical=' + practical + '&startDate=' + startDate + '&toDate=' + toDate + '&course=' + course + '&unsorted=' + unsorted,
                     dataType: 'html',
                     success: function(data) {
                         var obj = $.parseJSON(data);

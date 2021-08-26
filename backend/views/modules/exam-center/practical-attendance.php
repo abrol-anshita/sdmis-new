@@ -37,6 +37,13 @@ $this->registerJs('ExamCenterController.attendance();');
                                 <div class="col-md-4 col-sm-6 has-margin-bottom-15">
                                     <input type="text" name="end" value="" class="end__date" required="required" placeholder="TO DATE" autocomplete ="off"  />
                                 </div>
+                                <div  class="col-md-4 col-sm-6 has-margin-bottom-15">
+                                    <select name="course" required="required">
+                                    <option>Select Course</option>
+                                    <option value="2">SECONDARY</option>
+                                    <option value="3"> SENIOR SECONDARY</option>
+                                    </select>
+                                </div>
                                 <div class="col-md-4 col-sm-6 has-margin-bottom-15">
                                     <button type="submit" class="button blue small">EXPORT PDF</button>
                                     <button class="button blue small export-csv">EXPORT CSV</button>
