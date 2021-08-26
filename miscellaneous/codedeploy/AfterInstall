@@ -63,9 +63,9 @@ mkdir -p \
     result/web/uploads/temp
 
 mkdir -p \
-    ai/web/uploads
+    api/web/uploads
 mkdir -p \
-    ai/web/uploads/temp
+    api/web/uploads/temp
 
 #Frontend Folder Permissions
 chown apache \
@@ -75,14 +75,15 @@ chown apache \
 #Backend Folder Permissions
 chown apache \
     backend/runtime backend/web/assets backend/web/uploads backend/web/uploads/temp backend/web/uploads/paper
+    
 
 #Result folder permissions
 chown apache \
     result/runtime result/web/assets result/web/uploads result/web/uploads/temp
 
-#ai folder permissions
+#api folder permissions
 chown apache \
-    ai/runtime ai/web/assets ai/web/uploads ai/web/uploads/temp
+    api/runtime api/web/assets api/web/uploads api/web/uploads/temp
 
 echo "END: Create Directories & fix permissions:" `date +'%H:%M:%S'`
 
