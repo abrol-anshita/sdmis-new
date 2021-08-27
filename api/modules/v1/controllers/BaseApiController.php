@@ -46,7 +46,7 @@ class BaseApiController extends \yii\rest\Controller {
         
         //   echo $this->encryption(['username' => 'anshitaabrol@gmail.com', 'password' => 'Ansh@123']);die;
          //echo $this->encryption(['enrollment_no' => '0234569871', 'date_of_birth' => '2014-03-22']);die;
-        //echo $this->encryption(['media_id' => '13321239']);die;
+       // echo $this->encryption(['media_id' => '13321239']);die;
         \Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
 //        $request = Yii::$app->request;
 //        $secretAuthToken = $request->getHeaders()->get('X-Secret-Token');
@@ -85,7 +85,6 @@ class BaseApiController extends \yii\rest\Controller {
            // echo $this->encryption(['username' => 'anshitaabrol@gmail.com', 'password' => 'Ansh@123']);die;
             //echo $this->encryption(['enrollment_no' => '0234569871', 'date_of_birth' => '2014-03-22']);die;
             $postdata = $this->decryption($string);
-            //echo '<pre>'; print_r($postdata);die;
             Yii::$app->request->setBodyParams($postdata);
         }
 
