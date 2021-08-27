@@ -140,7 +140,7 @@ class UploadFileController extends BaseApiController {
         $extension = $file->extension;
 
         if (!\yii\helpers\ArrayHelper::isIn($extension, $this->extensions)) {
-            throw new \components\exceptions\AppException("File type should be mp4 or avi");
+            return $this->failedResponse('ERR016', "Only MP4 or AVI is valid");
         }
 
         //saving the file to temporary folder
