@@ -18,13 +18,13 @@ class UploadFileController extends BaseApiController {
         $this->encryption = FALSE;
         $this->basicAuthorization = FALSE;
         $this->roleDetails = FALSE;
-         $noAuthenticationActions = [
-            'upload', 'get-media' ,'upload-new'
-        ];
-        if (in_array($action->id, $noAuthenticationActions)) {
-            $this->roleDetails = FALSE;
-            $this->basicAuthorization = false;
-        }
+//         $noAuthenticationActions = [
+//            'upload', 'get-media' ,'upload-new'
+//        ];
+//        if (in_array($action->id, $noAuthenticationActions)) {
+//            $this->roleDetails = FALSE;
+//            $this->basicAuthorization = false;
+//        }
         return parent::beforeAction($action);
     }
 
@@ -35,7 +35,7 @@ class UploadFileController extends BaseApiController {
 
         $requestedParams = \Yii::$app->request->post();
 
-        if (!isset($requestedParams['media_id']) && empty($requestedParams['media_id'])) {
+        if (!isset($requestedParams['media_id']) || empty($requestedParams['media_id'])) {
             return $this->failedResponse('ERR008');
         }
         
