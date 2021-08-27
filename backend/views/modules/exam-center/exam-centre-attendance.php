@@ -6,7 +6,7 @@ use \yii\helpers\Url;
 use yii\widgets\Pjax;
 
 $this->title = 'Attendance Manager';
-$this->params['breadcrumbs'][] = ['label' => 'Practical Attendance'];
+$this->params['breadcrumbs'][] = ['label' => 'Attendance'];
 $this->registerJs('ExamCenterController.attendance();');
 ?>
 <div class="page__bar">
@@ -29,7 +29,9 @@ $this->registerJs('ExamCenterController.attendance();');
                     <!-- Begin calendar view -->
                     <div class="is__calendar examcenter">
                         <div class="row has-margin-bottom-20">
-                            <form id="practicalAttendanceForm" action="<?= \yii\helpers\Url::toRoute(['modules/exam-center/attendance']) ?>" method="post">
+                            <form id="practicalAttendanceForm" action="<?= \yii\helpers\Url::toRoute(['modules/exam-center/attendance']) ?>" method="post" >
+                            <?=yii\helpers\Html::hiddenInput(Yii::$app->request->csrfParam, Yii::$app->request->csrfToken)?>
+
                                 <div  class="col-md-4 col-sm-6 has-margin-bottom-15">
                                     <select name="course" required="required">
                                     <option>Select Course</option>
