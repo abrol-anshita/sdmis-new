@@ -113,7 +113,7 @@ class ExamOnDemand extends BaseExamOnDemand
                 $modelAQ->innerJoin('course', 'course.code = subject.course_code');
             }
 
-            if(isset($params['course'])){
+            if(isset($params['course']) && !empty($params['course'])){
                 $modelAQ->andWhere('course.code = :course', [':course' => $params['course']]);
             }
 
