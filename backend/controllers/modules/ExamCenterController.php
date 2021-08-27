@@ -235,6 +235,30 @@ class ExamCenterController extends \backend\controllers\AdminController
      * @return type
      * @throws \components\exceptions\AppException
      */
+    // public function actionAttendance()
+    // {
+    //    $this->layout = false;
+    //    $result = $this->_attendance();
+    //    $unsorted = false;
+    //    $examCenterModel = $result['examCenterModel'];
+    //    $examCenterName = $result['examCenterName'];
+    //    if (Yii::$app->request->isPost) {
+    //        $course  = Yii::$app->request->post("course");
+    //        if(empty($course)){
+    //             throw new \components\exceptions\AppException(Yii::t('app', 'Please Select Course'));
+    //        }
+    //         return $this->render('attendance', [
+    //             'examCenterModel' => $examCenterModel,
+    //             'examCenterName' => $examCenterName,
+    //             'unsorted' => $unsorted,
+    //             'course' => $course
+    //         ]);
+    //     }
+       
+
+    //     return $this->render('exam-centre-attendance');
+    // }
+
     public function actionAttendance()
     {
        $this->layout = false;
@@ -242,21 +266,11 @@ class ExamCenterController extends \backend\controllers\AdminController
        $unsorted = false;
        $examCenterModel = $result['examCenterModel'];
        $examCenterName = $result['examCenterName'];
-       if (Yii::$app->request->isPost) {
-           $course  = Yii::$app->request->post("course");
-           if(empty($course)){
-                throw new \components\exceptions\AppException(Yii::t('app', 'Please Select Course'));
-           }
-            return $this->render('attendance', [
-                'examCenterModel' => $examCenterModel,
-                'examCenterName' => $examCenterName,
-                'unsorted' => $unsorted,
-                'course' => $course
-            ]);
-        }
-       
-
-        return $this->render('exam-centre-attendance');
+       return $this->render('attendance', [
+                    'examCenterModel' => $examCenterModel,
+                    'examCenterName' => $examCenterName,
+                    'unsorted' => $unsorted
+        ]);
     }
 
      /**
