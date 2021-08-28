@@ -1688,11 +1688,11 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                 </div>
             </div>
         </div>
-        <div>
+        <!-- <div>
             <audio controls autoplay loop id="audioplayer1"> 
                 <source src="Ed4All_BLEAPforNIOS_AVPromotion_1.mp3" type="audio/mp3">
             </audio>
-        </div>
+        </div> -->
     </div>
     
 </div>
