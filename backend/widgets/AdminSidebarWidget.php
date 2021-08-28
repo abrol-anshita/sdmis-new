@@ -849,7 +849,7 @@ class AdminSidebarWidget extends Widget
             ],
             'attendance' => [
                 'icon' => 'fa fa-file-pdf-o',
-                'url' => Url::toRoute(['/modules/exam-center/attendance']),
+                'url' => Url::toRoute(['/modules/exam-center/ode-attendance']),
                 'name' => 'Attendance (pdf)',
                 'target' => '_blank',
             ],
