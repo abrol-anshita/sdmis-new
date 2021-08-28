@@ -7,7 +7,7 @@ use Yii;
 /**
  * Description of UploadFileController
  *
- * @author Pawan Kumar
+ * @author Anshita
  */
 class MediaController extends BaseApiController {
 

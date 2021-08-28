@@ -9,7 +9,7 @@ use common\models\Student;
 /**
  * Description of LoginForm
  *
- * @author Nitish
+ * @author Anshita
  */
 class LoginForm extends Model
 {

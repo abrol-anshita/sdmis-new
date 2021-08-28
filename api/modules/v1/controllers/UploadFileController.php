@@ -8,7 +8,7 @@ use Yii;
 /**
  * Description of UploadFileController
  *
- * @author Pawan Kumar
+ * @author Anshita
  */
 class UploadFileController extends BaseApiController {
 
@@ -70,7 +70,7 @@ class UploadFileController extends BaseApiController {
         }
         
         if (!isset($requestedParams['type']) || empty($requestedParams['type'])) {
-            return $this->failedResponse('ERR015', "Format cannot be empty");
+            return $this->failedResponse('ERR015', "Type cannot be empty");
         }
         
        

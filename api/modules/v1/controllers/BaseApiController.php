@@ -13,7 +13,7 @@ use Yii;
 /**
  * Description of BaseApiController
  *
- * @author Pawan Kumar
+ * @author Anshita
  */
 class BaseApiController extends \yii\rest\Controller {
 
