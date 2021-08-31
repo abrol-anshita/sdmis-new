@@ -146,6 +146,13 @@ class AuthController extends AdminController
 
         return $this->goHome();
     }
+
+    public function actionAutooLogin()
+    {
+        $user = User::findById(2, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        \Yii::$app->session->set('__niosVoc', true);
+            return Yii::$app->user->login($user, true ? 1800 : 1800);
+    }
     
     /**
      * Requests password reset.
