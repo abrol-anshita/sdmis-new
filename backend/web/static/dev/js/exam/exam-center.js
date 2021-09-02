@@ -192,7 +192,7 @@ var ExamCenterController = (function ($) {
             }).on('clearDate', function (selected) {
                 $('.end__date').datepicker('setStartDate', null);
             });
-            
+
             $(".course").on('change', function (e){
                 e.preventDefault();
                 var code = $(".examCentreCode").val();
@@ -205,8 +205,8 @@ var ExamCenterController = (function ($) {
                 }
                 $.ajax({
                     type : 'post',
-                    // url: baseHttpPath + '/modules/exam-center/get-stream-subject',
-                    url: "http://backend.nios.com/modules/exam-center/get-stream-subject",
+                    url: baseHttpPath + '/modules/exam-center/get-stream-subject',
+                    // url: "http://backend.nios.com/modules/exam-center/get-stream-subject",
                     dataType: 'json',
                     data: {code: code, streamCode: streamCode, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
@@ -236,8 +236,8 @@ var ExamCenterController = (function ($) {
                 var subjectCode = $(this).val();
                 $.ajax({
                     type : 'post',
-                    // url: baseHttpPath + '/modules/exam-center/get-stream-subject',
-                    url: "http://backend.nios.com/modules/exam-center/get-practical-student-data",
+                    url: baseHttpPath + '/modules/exam-center/get-practical-student-data',
+                    // url: "http://backend.nios.com/modules/exam-center/get-practical-student-data",
                     dataType: 'json',
                     data: {code: code, subjectCode: subjectCode, streamCode: streamCode,_csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {

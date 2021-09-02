@@ -1,5 +1,11 @@
 <?php
+
+use common\models\ExamCentrePracticalSubject;
+use common\models\Subject;
+
 $this->title = 'View Exam Center';
+$subjectsList = ExamCentrePracticalSubject::getSubjectList($model->code);
+$subjectsDropdown = Subject::getSubjectDropdown(NULL, ['isPractical' => 1, 'onDemand' => 1]);
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php', ['backUrl' => \yii\helpers\Url::toRoute(['exam-center-practical/index'])]) ?>
 <div class="page-main-content">
@@ -44,6 +50,25 @@ $this->title = 'View Exam Center';
                                     <span class="is__review-section__list--detail"><?= $model->district_code ?></span>
                                 </li>
                             </ul> 
+                            <div class="is__review-section--title"><span class="text">Subjects</span></div>
+                            <?php
+                                if(!empty($subjectsList)) :
+                            ?>
+                                <ul class="is__review-section__list">
+                                    <?php
+                                        foreach($subjectsList as $subject): 
+                                    ?>
+                                        <li class="fourth vertical">
+                                            <span class="is__review-section__list--detail"><?= $subjectsDropdown[$subject] ?></span>
+                                        </li>
+                                    <?php
+                                        endforeach;
+                                    ?>
+                                </ul>  
+
+                            <?php
+                                endif;
+                            ?>
                         </div>
                     </div>
                 </section>
