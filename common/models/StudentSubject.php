@@ -335,7 +335,7 @@ class StudentSubject extends BaseStudentSubject
             ]);
             if(!empty($studentSubject) && $studentSubject->is_tma == self::IS_TMA_NO){
                 if($params['tmaLateFees']){
-                    $studentSubject->tma_received = self::TMA_RECEIVE_RC;
+                    $studentSubject->tma_received = self::TMA_FEE_RECEIVED;
                 }
                 $studentSubject->is_tma = self::IS_TMA_YES;
                 $studentSubject->save(true, ['is_tma', 'tma_received']);

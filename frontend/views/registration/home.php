@@ -92,13 +92,20 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                             <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Notification_Class12_04Jun2021.pdf" target="_blank">Sr. Secondary</a>
                             </div>-->
-                            <div class="quick__links-items item--main">
-                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Notification34_2021.pdf" target="_blank">Notification for Result Calculation for June 2021 Exams</a>
-                            </div>
+                           
 
                             <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Notification37_ODE2021.pdf" target="_blank">Notification for On-Demand Exams</a>
                             </div>
+
+                             <div class="quick__links-items item--main">
+                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/tma_notification.pdf" target="_blank">Notification for TMA marks uploading dates</a>
+                            </div>
+
+                             <div class="quick__links-items item--main">
+                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/academic_date_extension.pdf" target="_blank">Notification for Academic Date Extension</a>
+                            </div>
+
                             <!-- <div class="quick__links-items item--main">
                                 <a href="<?= Url::toRoute(['/registration/tma']); ?>">Pay TMA Late Fee</a>
                             </div> -->
