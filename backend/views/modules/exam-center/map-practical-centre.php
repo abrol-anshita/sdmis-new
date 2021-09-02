@@ -1,7 +1,6 @@
 <?php
-$this->title = 'Create Calender';
-
-$this->registerJs('ExamCenterController.summary()');
+$this->title = "Map Practical Center";
+$this->registerJs('RegionalController.summary();');
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -10,7 +9,7 @@ $this->registerJs('ExamCenterController.summary()');
             <div class="col-md-12 col-xs-12">
                 <?= $this->render('/layouts/partials/flash-message.php') ?>
                 <section class="widget__wrapper">
-                    <?= $this->render('partials/_calendar_form.php',['model' => $model, 'examCenterModel' => $examCenterModel]) ?>
+                    <?= $this->render('partials/_map-practical-centre-form.php',['model' => $model]) ?>
                 </section>
             </div>
         </div>

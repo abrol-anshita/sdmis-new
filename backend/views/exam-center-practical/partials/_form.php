@@ -1,5 +1,8 @@
 <?php
 
+use common\models\ExamCentrePracticalSubject;
+use common\models\caching\ModelCache;
+use common\models\Subject;
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
@@ -8,11 +11,16 @@ $stateList = $districtList = [];
 if ($model->code > 0) {
     $stateList = \common\models\location\State::getStateDropdown(['countryCode' => $model->country_code]);
     $districtList = \common\models\location\District::getDistrictDropdown(['stateCode' => $model->state_code]);
+    $model->subject = ExamCentrePracticalSubject::getSubjectList($model->code);
 }
+// echo "<pre>"; print_r($model); die;
+$subjectList = Subject::getSubjectDropdown(NULL, ['isPractical'=> ModelCache::IS_ACTIVE_YES, 'onDemand' => ModelCache::IS_ACTIVE_YES]);
+
 ?>
+
 <?php
 $form = ActiveForm::begin([
-            'id' => 'examCenterForm',
+            'id' => 'ExamCenterPracticalForm',
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off'
@@ -47,7 +55,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        \common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Country']
+                        \common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Region']
                 )->label('Regional');
         ?>
     </div>
@@ -115,12 +123,23 @@ $form = ActiveForm::begin([
         <?=
         $form->field($model, 'pincode')->textInput([
             'autofocus' => false,
+            'maxlength'=>6,
             'class' => 'c9n-ippt',
             'placeholder' => 'Pin code'
         ]);
         ?>
     </div> 
-</div>
+    <div class="col-md-6 col-sm-6 col-xs-12">
+    <?=
+                $form->field($model, 'subject', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        $subjectList, ['class' => 'chzn-select', 'prompt' => 'Select Subjects', 'multiple' => 'multiple']
+                )->label('Subjects');
+        ?>
+    </div> 
+    
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'is_active', [
@@ -137,7 +156,7 @@ $form = ActiveForm::begin([
         <div class="form-group">
             <div class="grouping equal-button grouping__leftAligned">
                 <?= Html::submitButton((isset($model->guid) && !empty($model->guid)) ? 'Update' : 'Create', ['class' => 'button blue small', 'name' => 'button']) ?>
-                <a href="<?= Url::toRoute(['exam-center-prcatical/index']) ?>" class="button grey small">Cancel</a>            
+                <a href="<?= Url::toRoute(['exam-center-practical/index']) ?>" class="button grey small">Cancel</a>            
             </div>
         </div>
     </div>

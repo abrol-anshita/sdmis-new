@@ -48,7 +48,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    return '<a href="'.\yii\helpers\Url::toRoute(['exam-center/view', 'guid' => $model->guid]).'" class="link-blue" target="_blank">'.$model->code.'</a>';
+                                                    return '<a href="'.\yii\helpers\Url::toRoute(['exam-center-practical/view', 'guid' => $model->guid]).'" class="link-blue" target="_blank">'.$model->code.'</a>';
                                                 }
                                             ],
                                             [
@@ -75,14 +75,14 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                                 'attribute' => 'state_code',
                                                 'label' => 'State',
                                                 'value' => function ($model) {
-                                                    return !empty($model->stateCode) ? $model->stateCode->name : '';
+                                                    return !empty($model->stateCode) ? $model->stateCode->stateCode->name : '';
                                                 }
                                             ],
                                             [
                                                 'attribute' => 'district_code',
                                                 'label' => 'District',
                                                 'value' => function ($model) {
-                                                    return !empty($model->districtCode) ? $model->districtCode->name : ' ';
+                                                    return !empty($model->stateCode) ? $model->stateCode->name : ' ';
                                                 }
                                             ],
                                             [

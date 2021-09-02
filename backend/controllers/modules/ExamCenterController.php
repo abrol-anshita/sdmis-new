@@ -2,9 +2,14 @@
 
 namespace backend\controllers\modules;
 
+use backend\models\MapPracticalCentreForm;
+use common\models\Block;
 use Yii;
 use common\models\ExamCenter;
 use common\models\caching\ModelCache;
+use common\models\ExamCentrePractical;
+use common\models\ExamCentrePracticalSubject;
+use common\models\ExamOnDemand;
 
 /**
  * Description of ExamCenterController
@@ -395,7 +400,7 @@ class ExamCenterController extends \backend\controllers\AdminController
                 $queryParams['confirmDate'] = date('Y-m-d');
             }
 
-            if(isset($course)){
+            if((isset($course) && !empty($course )) || ($course != ModelCache::RETURN_ALL)){
                 $queryParams['course'] = $course;
             }
 
@@ -623,5 +628,83 @@ class ExamCenterController extends \backend\controllers\AdminController
         }
 
         return $this->redirect(\yii\helpers\Url::toRoute(['/modules/exam-center/mark-attendance']));
+    }
+
+    public function actionGetStreamSubject()
+    {
+        if (Yii::$app->request->isAjax) {
+            $code = $this->examCenterCode;
+            $streamCode = Yii::$app->request->post('streamCode');
+
+            if(empty($code) || empty($streamCode)){
+                return \components\Helper::outputJsonResponse(['success' => 0]);
+            }
+
+            $activeBlockDate = Block::getActiveBlockDate($streamCode);
+            $queryParams = [
+                'academicYearCode' => $activeBlockDate['academic_year_code'],
+                'examCenterCode' => $code,
+                'blockCode' => $activeBlockDate['block_code'],
+                'subjectIsPractical' => 1
+            ];
+            $subjectList = ExamOnDemand::getSubjectDropdown($queryParams);
+            if(!empty($subjectList)){
+                $subjectDropdown = $this->renderPartial('/common/dropdown-list/_dropdown.php', ['dropdownArr' => $subjectList, 'prompt' => 'Select Subject']);
+                return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $subjectDropdown]); 
+            }
+
+            return \components\Helper::outputJsonResponse(['success' => 0]); 
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 0]); 
+    }
+
+    public function actionGetPracticalStudentData()
+    {
+        if (Yii::$app->request->isAjax) {
+            $code = $this->examCenterCode;
+            $subjectCode = Yii::$app->request->post('subjectCode');
+            $streamCode = Yii::$app->request->post('streamCode');
+            if(empty($code) || empty($subjectCode) || empty($streamCode)){
+                return \components\Helper::outputJsonResponse(['success' => 0]);
+            }
+            $activeBlockDate = Block::getActiveBlockDate($streamCode);
+            $queryParams = [
+                'academicYearCode' => $activeBlockDate['academic_year_code'],
+                'examCenterCode' => $code,
+                'blockCode' => $activeBlockDate['block_code'],
+                'subjectCode' => $subjectCode,
+                'isNotPracticalAssign' => true,
+            ];
+            $studentList = ExamOnDemand::getStudentDropdown($queryParams);
+            if(!empty($studentList)){
+                $studentDropdown = $this->renderPartial('/common/dropdown-list/_dropdown.php', ['dropdownArr' => $studentList, 'prompt' => 'Select Student']);
+            }
+
+            $examCentreData = ExamCenter::findByCode($this->examCenterCode);
+            $practicalCetreList = ExamCentrePractical::getExamCenterDropdown(['regionalCode' => $examCentreData['regional_code'],'joinExamCentrePracticalSubject' => true ,'subjectCode' => $subjectCode]);
+            if(!empty($practicalCetreList)){
+                $practicalDropdown = $this->renderPartial('/common/dropdown-list/_dropdown.php', ['dropdownArr' => $practicalCetreList, 'prompt' => 'Select Practical Centre']);
+            }
+
+            return \components\Helper::outputJsonResponse(['success' => 1, 'practicalCentre' => $practicalDropdown, 'studentList' => $studentDropdown]); 
+
+        }
+        return \components\Helper::outputJsonResponse(['success' => 0]); 
+    }
+
+    public function actionMapPracticalCentre()
+    {
+        $model = new MapPracticalCentreForm;
+        $model->examCentreCode = $this->examCenterCode;
+
+        if(Yii::$app->request->isPost){
+            $postParams = Yii::$app->request->post();
+            if($model->load($postParams) && $model->validate() && $model->save()){
+                $this->setSuccessMessage('Practical Exam Center added successfully.');
+            }
+        }
+
+        return $this->render('map-practical-centre', ['model' => $model]);
     }
 }

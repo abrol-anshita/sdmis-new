@@ -853,6 +853,12 @@ class AdminSidebarWidget extends Widget
                 'name' => 'Attendance (pdf)',
                 'target' => '_blank',
             ],
+            'map-practical-center' => [
+                'icon' => 'fa fa-users',
+                'url' => Url::toRoute(['/modules/exam-center/map-practical-centre']),
+                'name' => 'Map Practical Centre',
+                'target' => '_blank',
+            ],
             'attendance-unsorted' => [
                 'icon' => 'fa fa-file-pdf-o',
                 'url' => Url::toRoute(['/modules/exam-center/unsorted-attendance']),

@@ -86,6 +86,10 @@ class ExamOnDemand extends BaseExamOnDemand
             $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
         }
 
+        if (isset($params['inStudentId'])) {
+            $modelAQ->andWhere(['IN', $tableName . '.student_id', $params['inStudentId']]);
+        }
+
         if (isset($params['subjectCode'])) {
             $modelAQ->andWhere($tableName . '.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
         }
@@ -104,6 +108,10 @@ class ExamOnDemand extends BaseExamOnDemand
 
         if (isset($params['lsEqToDate'])) {
             $modelAQ->andWhere($tableName . '.confirm_date <= :lsEqToDate', [':lsEqToDate' => $params['lsEqToDate']]);
+        }
+
+        if(isset($params['isNotPracticalAssign'])){
+            $modelAQ->andWhere($tableName . '.practical_centre_code IS NULL');
         }
 
         if (isset($params['joinSubject'])) {
@@ -759,6 +767,28 @@ class ExamOnDemand extends BaseExamOnDemand
             $subjectList[$subject['code']] = $subject['code'].'-'.$subject['name'];
         }
         return $subjectList;
+    }
+
+    public static function getStudentDropdown($params =[])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'student.id', 
+                'student.enrollment_no',
+                'student.name'
+            ],
+            // 'groupBy' => ['exam_on_demand.subject_code'],
+            'joinStudent' => true,
+            'orderBy' => ['student.id' => SORT_ASC],
+            'resultCount' => ModelCache::RETURN_ALL
+        ];
+        $studentList = [];
+        $studentData = self::findByParams(ArrayHelper::merge($params, $queryParams));
+        if(!empty($studentData)){
+            foreach($studentData as $student)
+            $studentList[$student['id']] = $student['enrollment_no'].'-'.$student['name'];
+        }
+        return $studentList;
     }
 
     public static function saveFreeSubjects($params)

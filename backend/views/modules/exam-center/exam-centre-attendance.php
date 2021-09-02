@@ -37,6 +37,7 @@ $this->registerJs('ExamCenterController.attendance();');
                                     <option>Select Course</option>
                                     <option value="2">SECONDARY</option>
                                     <option value="3"> SENIOR SECONDARY</option>
+                                    <option value = "all">All</option>
                                     </select>
                                 </div>
                                 <div class="col-md-4 col-sm-6 has-margin-bottom-15">
