@@ -182,6 +182,86 @@ var ExamCenterController = (function ($) {
                 });
             });
         },
+        getAllExamCenterSubject: function () {
+            $(".start__date").datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true,
+            }).on('changeDate', function (selected) {
+                var startDate = new Date(selected.date.valueOf());
+                $('.end__date').datepicker('setStartDate', startDate);
+            }).on('clearDate', function (selected) {
+                $('.end__date').datepicker('setStartDate', null);
+            });
+            
+            $(".course").on('change', function (e){
+                e.preventDefault();
+                var code = $(".examCentreCode").val();
+                var streamCode = $(this).val();
+                if(code === ''){
+                    alert('Please Login As a Exam Centre');
+                }
+                if(streamCode === ''){
+                    alert("please Select the Course");
+                }
+                $.ajax({
+                    type : 'post',
+                    // url: baseHttpPath + '/modules/exam-center/get-stream-subject',
+                    url: "http://backend.nios.com/modules/exam-center/get-stream-subject",
+                    dataType: 'json',
+                    data: {code: code, streamCode: streamCode, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $('.subject').html(data.template);
+                            $(".subject").trigger("chosen:updated");
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $().ShowFlashMessages({type: 'error', message: jqXHR.responseText});
+                    },
+                    beforeSend: function (jqXHR, settings) {
+                         $().showScreenLoader();
+                    },
+                    complete: function (jqXHR, textStatus) {
+                        $().hideScreenLoader();
+                    }
+                });
+
+            });
+        },
+        getPracticalCenterNStudents: function () {
+            $(".subject").on("change", function (e) {
+                e.preventDefault();
+                var code = $(".examCentreCode").val();
+                var streamCode = $('.course').val();
+                var subjectCode = $(this).val();
+                $.ajax({
+                    type : 'post',
+                    // url: baseHttpPath + '/modules/exam-center/get-stream-subject',
+                    url: "http://backend.nios.com/modules/exam-center/get-practical-student-data",
+                    dataType: 'json',
+                    data: {code: code, subjectCode: subjectCode, streamCode: streamCode,_csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $('.practicalCentre').html(data.practicalCentre);
+                            $(".practicalCentre").trigger("chosen:updated");
+                            $('.student').html(data.studentList);
+                            $(".student").trigger("chosen:updated");
+                            
+                            
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $().ShowFlashMessages({type: 'error', message: jqXHR.responseText});
+                    },
+                    beforeSend: function (jqXHR, settings) {
+                         $().showScreenLoader();
+                    },
+                    complete: function (jqXHR, textStatus) {
+                        $().hideScreenLoader();
+                    }
+                });
+            });
+        },
         attendance: function () {
             $(".start__date").datepicker({
                 format: 'dd-mm-yyyy',

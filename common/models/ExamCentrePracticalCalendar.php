@@ -4,7 +4,7 @@ namespace common\models;
 
 use Yii;
 use common\models\caching\ModelCache;
-use common\models\base\ExamCentrePractical AS BaseExamCentrePracticalCalendar;
+use common\models\base\ExamCentrePracticalCalendar AS BaseExamCentrePracticalCalendar;
 
 class ExamCentrePracticalCalendar extends BaseExamCentrePracticalCalendar
 {
@@ -37,7 +37,7 @@ class ExamCentrePracticalCalendar extends BaseExamCentrePracticalCalendar
         }
 
         if (isset($params['examCenterCode'])) {
-            $modelAQ->andWhere($tableName . '.exam_center_code =:examCenterCode', [':examCenterCode' => $params['examCenterCode']]);
+            $modelAQ->andWhere($tableName . '.exam_centre_code =:examCenterCode', [':examCenterCode' => $params['examCenterCode']]);
         }
 
         if (isset($params['date'])) {

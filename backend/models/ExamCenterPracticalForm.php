@@ -5,6 +5,7 @@ namespace backend\models;
 use Yii;
 use common\models\caching\ModelCache;
 use common\models\ExamCentrePractical;
+use common\models\ExamCentrePracticalSubject;
 use yii\base\Model;
 
 class ExamCenterPracticalForm extends Model
@@ -20,6 +21,7 @@ class ExamCenterPracticalForm extends Model
     public $state_code;
     public $district_code;
     public $pincode;
+    public $subject;
     // public $seats_available;
     public $is_active;
     public $modified_by;
@@ -28,19 +30,20 @@ class ExamCenterPracticalForm extends Model
     public function rules()
     {
         return [
-            [['name', 'code', 'address', 'regional_code', 'country_code', 'state_code', 'district_code', 'pincode'], 'required'],
+            [['name', 'code', 'address', 'regional_code', 'country_code', 'state_code', 'district_code', 'pincode', 'subject'], 'required'],
             [['regional_code', 'country_code', 'state_code', 'district_code', 'pincode', 'is_active', 'modified_by', 'created_by'], 'integer'],
             [['name', 'address', 'address1', 'address2'], 'string'],
             [['guid'], 'string', 'max' => 36],
+            [['subject'], 'safe'],
          ];
     }
 
     public function save()
     {
-
         $transaction = \Yii::$app->db->beginTransaction();
         try {
-            if ($this->guid > 0) {
+            if (!empty($this->guid)) {
+               
                 $model = ExamCentrePractical::findByGuid($this->guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
                 if ($model === NULL) {
                     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -64,6 +67,29 @@ class ExamCenterPracticalForm extends Model
                 $this->addErrors($model->getErrors());
                 $transaction->rollBack();
                 return FALSE;
+            }else{
+                if(!empty($this->subject)){
+                    $oldSubjectRecords = ExamCentrePracticalSubject::findByExamCenterCode($model->code);
+                    if(!empty($oldSubjectRecords)){
+                        foreach($oldSubjectRecords as $oldSubject){
+                            $oldSubject->delete();
+                        }
+                    }
+
+                    $subjectList = $this->subject;
+                    foreach($subjectList as $subject){
+                        $examCenterPracticalModel = new ExamCentrePracticalSubject;
+                        $examCenterPracticalModel->exam_centre_code = $model->code;
+                        $examCenterPracticalModel->subject_code = $subject;
+                        $examCenterPracticalModel->created_by = Yii::$app->user->id;
+                        if (!$examCenterPracticalModel->save()) {
+                            $this->addErrors($examCenterPracticalModel->getErrors());
+                            $transaction->rollBack();
+                            return FALSE;
+                        }
+
+                    }
+                }
             }
 
             $transaction->commit();

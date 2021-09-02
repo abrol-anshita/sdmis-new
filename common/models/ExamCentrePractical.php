@@ -70,10 +70,19 @@ class ExamCentrePractical extends BaseExamCentrePractical
         if (isset($params['regionalCode'])) {
             $modelAQ->andWhere($tableName . '.regional_code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
         }
+
+        if(isset($params['joinExamCentrePracticalSubject'])){
+            $modelAQ->innerJoin('exam_centre_practical_subject', 'exam_centre_practical_subject.exam_centre_code = exam_centre_practical.code');
+
+            if(isset($params['subjectCode'])){
+                $modelAQ->andWhere('exam_centre_practical_subject.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
+            }
+        }
         
         if (isset($params['districtCode'])) {
             $modelAQ->andWhere($tableName . '.district_code =:districtCode', [':districtCode' => $params['districtCode']]);
         }
+        
         
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }

@@ -63,6 +63,8 @@ class PracticalCalenderForm extends \yii\base\Model
                 }
             }
 
+            // echo "<pre>"; print_r($dateRange); die;
+
             if (!empty($dateRange)) {
                 foreach ($dateRange as $date) {
                     $params = [
@@ -72,8 +74,11 @@ class PracticalCalenderForm extends \yii\base\Model
                     if($examCalModel == NULL) {
                         $examCalModel = new \common\models\ExamCentrePracticalCalendar;
                         $examCalModel->isNewRecord = TRUE;
-                        $examCalModel->exam_center_code = $this->exam_center_code;
+                        $examCalModel->exam_centre_code = $this->exam_center_code;
                         $examCalModel->date = $date;
+                        $examCalModel->subject_code = 121;
+                        $examCalModel->seats_available = 20;
+                        // echo "<pre>"; print_r($examCalModel); die;
                         $examCalModel->save();
                     }
                 }

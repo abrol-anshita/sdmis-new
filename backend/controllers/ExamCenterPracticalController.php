@@ -110,6 +110,36 @@ class ExamCenterPracticalController extends AdminController
         return $this->render('calendar', ['model' => $model, 'examCenterModel' => $examCenterModel]);
     }
 
+    public function actionCalendar($guid)
+    {
+        $examCenterModel = $this->__validateExamCenterModel(['guid' => $guid]);
+        $currentMonth = date('m-Y');
+        $nextMonth = date('m-Y', strtotime('+1 month', time()));
+        if (Yii::$app->request->isAjax) {
+            $postDate = Yii::$app->request->post('date');
+            $action = Yii::$app->request->post('action');
+            if (empty($postDate) || empty($action)) {
+                throw new \components\exceptions\AppException("Invalid Request.");
+            }
+
+            $currentMonth = date('m-Y', strtotime($postDate));
+            $nextMonth = ($action == 'next') ? date('m-Y', strtotime('+1 month', strtotime($postDate))) : date('m-Y', strtotime('-1 month', strtotime($postDate)));
+        }
+
+        $params = [
+            'resultCount' => ModelCache::RETURN_ALL
+        ];
+        $calendarExamDates = \common\models\ExamCentrePracticalCalendar::findByExamCenterCode($examCenterModel['code'], $params);
+
+        $queryParams = [$currentMonth, $nextMonth];
+        sort($queryParams);
+        if (Yii::$app->request->isAjax) {
+            $calendar = $this->renderPartial('partials/_calendar.php', ['dates' => $queryParams, 'calendarDates' => $calendarExamDates, 'code' => $examCenterModel['code']]);
+            return \components\Helper::outputJsonResponse(['success' => 1, 'calendar' => $calendar]);
+        }
+        
+    }
+
     private function __validateExamCenterModel($params = [], $isObject = FALSE)
     {
         $model = NULL;

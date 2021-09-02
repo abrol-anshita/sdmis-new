@@ -14,13 +14,15 @@ use Yii;
  * @property int $student_id
  * @property int $subject_code
  * @property string $proposed_date
- * @property string $confirm_date
- * @property string $attendance
- * @property int $qr_attendance
- * @property int $unfair_type
- * @property string $remarks
- * @property int $created_on
- * @property int $modified_on
+ * @property string|null $confirm_date
+ * @property string|null $attendance
+ * @property int|null $qr_attendance
+ * @property int|null $unfair_type
+ * @property int|null $practical_centre_code
+ * @property string|null $practical_date
+ * @property string|null $remarks
+ * @property int|null $created_on
+ * @property int|null $modified_on
  *
  * @property AcademicYear $academicYearCode
  * @property Block $blockCode
@@ -46,10 +48,11 @@ class ExamOnDemand extends \yii\db\ActiveRecord
     {
         return [
             [['academic_year_code', 'block_code', 'exam_center_code', 'student_id', 'subject_code', 'proposed_date'], 'required'],
-            [['academic_year_code', 'block_code', 'exam_center_code', 'student_id', 'subject_code', 'qr_attendance', 'unfair_type', 'created_on', 'modified_on'], 'integer'],
-            [['proposed_date', 'confirm_date'], 'safe'],
+            [['academic_year_code', 'block_code', 'exam_center_code', 'student_id', 'subject_code', 'qr_attendance', 'unfair_type', 'practical_centre_code', 'created_on', 'modified_on'], 'integer'],
+            [['proposed_date', 'confirm_date', 'practical_date'], 'safe'],
             [['attendance'], 'string'],
             [['remarks'], 'string', 'max' => 255],
+            [['exam_center_code', 'student_id', 'subject_code', 'proposed_date'], 'unique', 'targetAttribute' => ['exam_center_code', 'student_id', 'subject_code', 'proposed_date']],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
             [['block_code'], 'exist', 'skipOnError' => true, 'targetClass' => Block::className(), 'targetAttribute' => ['block_code' => 'code']],
             [['exam_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => ExamCenter::className(), 'targetAttribute' => ['exam_center_code' => 'code']],
@@ -65,24 +68,28 @@ class ExamOnDemand extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => Yii::t('app', 'ID'),
-            'academic_year_code' => Yii::t('app', 'Academic Year Code'),
-            'block_code' => Yii::t('app', 'Block Code'),
-            'exam_center_code' => Yii::t('app', 'Exam Center Code'),
-            'student_id' => Yii::t('app', 'Student ID'),
-            'subject_code' => Yii::t('app', 'Subject Code'),
-            'proposed_date' => Yii::t('app', 'Proposed Date'),
-            'confirm_date' => Yii::t('app', 'Confirm Date'),
-            'attendance' => Yii::t('app', 'Attendance'),
-            'qr_attendance' => Yii::t('app', 'Qr Attendance'),
-            'unfair_type' => Yii::t('app', 'Unfair Type'),
-            'remarks' => Yii::t('app', 'Remarks'),
-            'created_on' => Yii::t('app', 'Created On'),
-            'modified_on' => Yii::t('app', 'Modified On'),
+            'id' => 'ID',
+            'academic_year_code' => 'Academic Year Code',
+            'block_code' => 'Block Code',
+            'exam_center_code' => 'Exam Center Code',
+            'student_id' => 'Student ID',
+            'subject_code' => 'Subject Code',
+            'proposed_date' => 'Proposed Date',
+            'confirm_date' => 'Confirm Date',
+            'attendance' => 'Attendance',
+            'qr_attendance' => 'Qr Attendance',
+            'unfair_type' => 'Unfair Type',
+            'practical_centre_code' => 'Practical Centre Code',
+            'practical_date' => 'Practical Date',
+            'remarks' => 'Remarks',
+            'created_on' => 'Created On',
+            'modified_on' => 'Modified On',
         ];
     }
 
     /**
+     * Gets query for [[AcademicYearCode]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getAcademicYearCode()
@@ -91,6 +98,8 @@ class ExamOnDemand extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[BlockCode]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getBlockCode()
@@ -99,6 +108,8 @@ class ExamOnDemand extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[ExamCenterCode]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getExamCenterCode()
@@ -107,6 +118,8 @@ class ExamOnDemand extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[ProposedDate]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getProposedDate()
@@ -115,6 +128,8 @@ class ExamOnDemand extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[Student]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getStudent()
@@ -123,6 +138,8 @@ class ExamOnDemand extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[SubjectCode]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getSubjectCode()
