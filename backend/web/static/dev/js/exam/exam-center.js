@@ -186,7 +186,7 @@ var ExamCenterController = (function ($) {
             $(".start__date").datepicker({
                 format: 'dd-mm-yyyy',
                 autoclose: true,
-                minDate: 0,
+                startDate: new Date(),
             }).on('changeDate', function (selected) {
                 var startDate = new Date(selected.date.valueOf());
                 $('.end__date').datepicker('setStartDate', startDate);
