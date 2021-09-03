@@ -93,10 +93,10 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     if ($model->is_active) {
-                                                        return Html::a("<span class='badge badge-success'><span class='title'>Active</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active', 'data-url' => yii\helpers\Url::toRoute(['exam-center/status', 'guid' => $model->guid])]);
+                                                        return Html::a("<span class='badge badge-success'><span class='title'>Active</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active', 'data-url' => yii\helpers\Url::toRoute(['exam-center-practical/status', 'guid' => $model->guid])]);
                                                     }
                                                     else {
-                                                        return Html::a("<span class='badge badge-danger'><span class='title'>Inactive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive', 'data-url' => yii\helpers\Url::toRoute(['exam-center/status', 'guid' => $model->guid])]);
+                                                        return Html::a("<span class='badge badge-danger'><span class='title'>Inactive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive', 'data-url' => yii\helpers\Url::toRoute(['exam-center-practical/status', 'guid' => $model->guid])]);
                                                     }
                                                 },
                                             ],
@@ -105,12 +105,6 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                                 'class' => 'yii\grid\ActionColumn',
                                                 'template' => '{calendar}{update} {delete}',
                                                 'buttons' => [
-                                                    'calendar' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-calendar"></i>', yii\helpers\Url::toRoute(['exam-center-practical/calendar', 'guid' => $model->guid]), [
-                                                                    'title' => Yii::t('yii', 'calendar'),
-                                                                    'class' => 'view'
-                                                        ]);
-                                                    },
                                                     'update' => function ($url, $model, $key) {
                                                         return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['exam-center-practical/edit', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Update'),

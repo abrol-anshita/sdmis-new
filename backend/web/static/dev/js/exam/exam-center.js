@@ -186,6 +186,7 @@ var ExamCenterController = (function ($) {
             $(".start__date").datepicker({
                 format: 'dd-mm-yyyy',
                 autoclose: true,
+                minDate: 0,
             }).on('changeDate', function (selected) {
                 var startDate = new Date(selected.date.valueOf());
                 $('.end__date').datepicker('setStartDate', startDate);
@@ -246,8 +247,6 @@ var ExamCenterController = (function ($) {
                             $(".practicalCentre").trigger("chosen:updated");
                             $('.student').html(data.studentList);
                             $(".student").trigger("chosen:updated");
-                            
-                            
                         }
                     },
                     error: function (jqXHR, textStatus, errorThrown) {
