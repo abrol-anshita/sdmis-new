@@ -153,6 +153,10 @@ class BulkTransaction extends BaseBulkTransaction
             $modelAQ->andWhere(['>=', $tableName.'.created_on', $params['greaterCreatedOn']]);
         }
         
+        if (isset($params['inEqualCreatedOn'])) {
+            $modelAQ->andWhere(['IN', $tableName.'.created_on', $params['inEqualCreatedOn']]);
+        }
+        
         if (isset($params['isProcessed'])) {
             $modelAQ->andWhere($tableName . '.is_processed =:isProcessed', [':isProcessed' => $params['isProcessed']]);
         }
@@ -364,9 +368,9 @@ class BulkTransaction extends BaseBulkTransaction
                 'isProcessed' => self::IS_NOT_PROCESS,
                 'inPayStatus' => [
                     self::TYPE_STATUS_FOR_CREATED,
-                    self::TYPE_STATUS_PENDING,
-                    self::TYPE_STATUS_FAILED,
-                    self::TYPE_STATUS_FOR_APPROVAL
+//                    self::TYPE_STATUS_PENDING,
+//                    self::TYPE_STATUS_FAILED,
+//                    self::TYPE_STATUS_FOR_APPROVAL
                 ],
                 'bankType' => $paymentGateway,
                 'limit' => self::LIMIT,
@@ -374,8 +378,85 @@ class BulkTransaction extends BaseBulkTransaction
                     'id' => SORT_DESC
                 ],
 //                'greaterCreatedOn' => strtotime('-2 months'),
-//                'lessCreatedOn' => strtotime('-4 hours'),
+                'lessCreatedOn' => strtotime('-15 mins'),
                 
+                'resultCount' => caching\ModelCache::RETURN_ALL,
+            ];
+            
+            $transactionModel = self::findByParams($params);
+            
+            if ($transactionModel == NULL) {
+                return FALSE;
+            }
+            
+            foreach ($transactionModel as $transaction) {
+                $beanstalkJobId = BeanstalkJob::createBulkPaymentSchedulerJob(['transactionData' => $transaction['id'], 'paymentApi' => $paymentGateway]);
+                self::updateAll([
+                    'is_processed' => self::IS_READY_TO_PROCESS,
+                    'beanstalk_job_id' => $beanstalkJobId
+                ], 'id=:id', [':id' => $transaction['id']]);
+            }
+        }
+        catch (\Exception $ex) {
+            \Yii::error('Transaction Scheduler Job Error - ' . $ex->getMessage());
+        }
+        return TRUE;
+    }
+    
+      public function createFailedSchedulerJob($paymentGateway)
+    {
+        try {
+            $params = [
+                'selectCols' => 'bulk_transaction.id',
+                'isProcessed' => self::IS_NOT_PROCESS,
+                'inPayStatus' => [
+                    self::TYPE_STATUS_FAILED,
+                ],
+                'bankType' => $paymentGateway,
+                'limit' => self::LIMIT,
+                'orderBy' => [
+                    'id' => SORT_DESC
+                ],
+                'greaterCreatedOn' => strtotime('-4 hours'),
+                'lessCreatedOn' => strtotime('-15 mins'),
+                'resultCount' => caching\ModelCache::RETURN_ALL,
+            ];
+            
+            $transactionModel = self::findByParams($params);
+            
+            if ($transactionModel == NULL) {
+                return FALSE;
+            }
+            
+            foreach ($transactionModel as $transaction) {
+                $beanstalkJobId = BeanstalkJob::createBulkPaymentSchedulerJob(['transactionData' => $transaction['id'], 'paymentApi' => $paymentGateway]);
+                self::updateAll([
+                    'is_processed' => self::IS_READY_TO_PROCESS,
+                    'beanstalk_job_id' => $beanstalkJobId
+                ], 'id=:id', [':id' => $transaction['id']]);
+            }
+        }
+        catch (\Exception $ex) {
+            \Yii::error('Transaction Scheduler Job Error - ' . $ex->getMessage());
+        }
+        return TRUE;
+    }
+    
+      public function createFailedSchedulerJobDaily($paymentGateway)
+    {
+        try {
+            $params = [
+                'selectCols' => 'bulk_transaction.id',
+                'isProcessed' => self::IS_NOT_PROCESS,
+                'inPayStatus' => [
+                    self::TYPE_STATUS_FAILED,
+                ],
+                'bankType' => $paymentGateway,
+                'limit' => self::LIMIT,
+                'orderBy' => [
+                    'id' => SORT_DESC
+                ],
+               'InEqualCreatedOn' => [strtotime('-2 days'),strtotime('-7 days'),strtotime('-15 days')],
                 'resultCount' => caching\ModelCache::RETURN_ALL,
             ];
             

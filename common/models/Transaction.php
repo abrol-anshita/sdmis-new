@@ -215,6 +215,14 @@ class Transaction extends BaseTransaction
             $modelAQ->andWhere(['>=', $tableName.'.created_on', $params['greaterCreatedOn']]);
         }
         
+             
+        if (isset($params['inEqualCreatedOn'])) {
+            $modelAQ->andWhere(['IN', $tableName.'.created_on', $params['inEqualCreatedOn']]);
+        }
+        
+        if (isset($params['equalCreatedOn'])) {
+            $modelAQ->andWhere(['=', $tableName.'.created_on', $params['equalCreatedOn']]);
+        }
         if (isset($params['isProcessed'])) {
             $modelAQ->andWhere($tableName . '.is_processed =:isProcessed', [':isProcessed' => $params['isProcessed']]);
         }
@@ -513,9 +521,9 @@ class Transaction extends BaseTransaction
               //  'notRecheckProcessed' => self::IS_PROCESSED_RECHECK,
                 'inPayStatus' => [
                     self::TYPE_STATUS_FOR_CREATED,
-                    self::TYPE_STATUS_PENDING,
-                    self::TYPE_STATUS_FAILED,
-                    self::TYPE_STATUS_FOR_APPROVAL
+//                    self::TYPE_STATUS_PENDING,
+//                    self::TYPE_STATUS_FAILED,
+//                    self::TYPE_STATUS_FOR_APPROVAL
                 ],
                 'type' => $paymentGateway,
                 'joinStudentFee' => 'innerJoin',
@@ -531,8 +539,8 @@ class Transaction extends BaseTransaction
                 'orderBy' => [
                     'id' => SORT_DESC
                 ],
-                'greaterCreatedOn' => strtotime('-2 months'),
-                'lessCreatedOn' => strtotime('-4 hours'),
+               // 'greaterCreatedOn' => strtotime('-2 months'),
+                'lessCreatedOn' => strtotime('-15 mins'),
                 
                 'resultCount' => caching\ModelCache::RETURN_ALL,
 
@@ -558,6 +566,107 @@ class Transaction extends BaseTransaction
         return TRUE;
     }
 
+     public function createFailedSchedulerJob($paymentGateway)
+    {
+        try {
+            $params = [
+                'selectCols' => 'transaction.id',
+                'isProcessed' => self::IS_NOT_PROCESS,
+              //  'notRecheckProcessed' => self::IS_PROCESSED_RECHECK,
+                'inPayStatus' => [
+                    self::TYPE_STATUS_FAILED,
+                ],
+                'type' => $paymentGateway,
+                'joinStudentFee' => 'innerJoin',
+                'inModule' => [
+                    StudentFee::MODULE_REGISTRATION,
+                    StudentFee::MODULE_SHORT_FEE,
+                    StudentFee::MODULE_RE_APPEAR,
+                    StudentFee::MODULE_ONDEMAND_BOOK,
+                    StudentFee::MODULE_EXAM_FEE,
+                    StudentFee::MODULE_RECHECK_FEE
+                ],
+                'limit' => self::LIMIT,
+                'orderBy' => [
+                    'id' => SORT_DESC
+                ],
+                'greaterCreatedOn' => strtotime('-4 hours'),
+                'lessCreatedOn' => strtotime('-15 mins'),
+                
+                'resultCount' => caching\ModelCache::RETURN_ALL,
+
+            ];
+
+            $transactionModel = self::findByParams($params);
+            if ($transactionModel == NULL) {
+                return FALSE;
+            }
+
+            foreach ($transactionModel as $transaction) {
+
+                $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob(['transactionData' => $transaction['id'], 'paymentApi' => $paymentGateway]);
+                Transaction::updateAll([
+                    'is_processed' => self::IS_READY_TO_PROCESS,
+                    'beanstalk_job_id' => $beanstalkJobId
+                ], 'id=:id', [':id' => $transaction['id']]);
+            }
+        }
+        catch (\Exception $ex) {
+            \Yii::error('Transaction Scheduler Job Error - ' . $ex->getMessage());
+        }
+        return TRUE;
+    }
+    
+     public function createFailedSchedulerJobDaily($paymentGateway)
+    {
+        try {
+            $params = [
+                'selectCols' => 'transaction.id',
+                'isProcessed' => self::IS_NOT_PROCESS,
+              //  'notRecheckProcessed' => self::IS_PROCESSED_RECHECK,
+                'inPayStatus' => [
+                    self::TYPE_STATUS_FAILED,
+                ],
+                'type' => $paymentGateway,
+                'joinStudentFee' => 'innerJoin',
+                'inModule' => [
+                    StudentFee::MODULE_REGISTRATION,
+                    StudentFee::MODULE_SHORT_FEE,
+                    StudentFee::MODULE_RE_APPEAR,
+                    StudentFee::MODULE_ONDEMAND_BOOK,
+                    StudentFee::MODULE_EXAM_FEE,
+                    StudentFee::MODULE_RECHECK_FEE
+                ],
+                'limit' => self::LIMIT,
+                'orderBy' => [
+                    'id' => SORT_DESC
+                ],
+                'InEqualCreatedOn' => [strtotime('-2 days'),strtotime('-7 days'),strtotime('-15 days')],
+                
+                'resultCount' => caching\ModelCache::RETURN_ALL,
+
+            ];
+
+            $transactionModel = self::findByParams($params);
+            if ($transactionModel == NULL) {
+                return FALSE;
+            }
+
+            foreach ($transactionModel as $transaction) {
+
+                $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob(['transactionData' => $transaction['id'], 'paymentApi' => $paymentGateway]);
+                Transaction::updateAll([
+                    'is_processed' => self::IS_READY_TO_PROCESS,
+                    'beanstalk_job_id' => $beanstalkJobId
+                ], 'id=:id', [':id' => $transaction['id']]);
+            }
+        }
+        catch (\Exception $ex) {
+            \Yii::error('Failed Transaction Scheduler Job Error - ' . $ex->getMessage());
+        }
+        return TRUE;
+    }
+    
     public function processScheduler($transactionIds, $paymentApi)
     {
         if (empty($transactionIds) || empty($paymentApi)) {

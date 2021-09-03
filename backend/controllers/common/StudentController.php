@@ -70,7 +70,7 @@ class StudentController extends \backend\controllers\AdminController
         if (Yii::$app->user->hasStudentEserviceMakerRole() || Yii::$app->user->hasStudentEserviceVerifierRole() || Yii::$app->user->hasStudentEserviceApproverRole()
             || Yii::$app->user->hasAsstSSSRole()
             || Yii::$app->user->hasSOSSSRole()  || Yii::$app->user->hasJDSSSRole()) {
-            $allowActions = ['view-details'];
+            $allowActions = ['view-details','verify-student-digi-locker'];
         }
         
         if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasProjectManagerRole()) {

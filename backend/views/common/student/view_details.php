@@ -192,10 +192,11 @@ $this->registerJs('CropController.crop();');
                         <li><a href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>"  target="_blank">User Activity</a></li>
                         <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole()): ?>
                             <li><a href="<?= \yii\helpers\Url::toRoute(['student-eservice/history', 'guid' => $model->guid]) ?>">Student Eservices</a></li>
-                            <?php if($model->x_board == \common\models\Board::CBSE_BOARD_CODE || $model->previous_board == \common\models\Board::CBSE_BOARD_CODE): ?>
-                                <li><a href="javascript:void(0);" onclick="$('#studentDigiLockerModal').modal('show')">Verify Student From CBSE Digilocker</a></li>
-                            <?php endif; ?>
+                            
                         <?php endif; ?> 
+                        <?php if($model->x_board == \common\models\Board::CBSE_BOARD_CODE || $model->previous_board == \common\models\Board::CBSE_BOARD_CODE): ?>
+                                <li><a href="javascript:void(0);" onclick="$('#studentDigiLockerModal').modal('show')">Verify Student From CBSE Digilocker</a></li>
+                        <?php endif; ?>    
                     </ul>
                 </div>
 
@@ -350,9 +351,7 @@ $this->registerJs('CropController.crop();');
                     <div class="is__review-section--title">
                         <span class="text">Xth Board Exam Details</span>
                         <?php if ($model->x_board == \common\models\Board::CBSE_BOARD_CODE): ?>
-                            <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole() || \Yii::$app->user->hasNodalCenterRole()): ?>
-                                <a class="icon" href="javascript:void(0)" onclick="$('#studentDigiLockerModal').modal('show')"><span class="fa fa-check"></span> Verify</a>
-                            <?php endif; ?>
+                            <a class="icon" href="javascript:void(0)" onclick="$('#studentDigiLockerModal').modal('show')"><span class="fa fa-check"></span> Verify</a>
                         <?php endif; ?>
                     </div>
                     <ul class="is__review-section__list">
