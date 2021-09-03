@@ -1148,6 +1148,11 @@ class AdminSidebarWidget extends Widget
                     ],
                     [
                         'icon' => 'fa fa-server',
+                        'url' => Url::toRoute(['/exam-center-practical/index']),
+                        'name' => 'Exam Center Practical',
+                    ],
+                    [
+                        'icon' => 'fa fa-server',
                         'url' => Url::toRoute(['/exam-center/exam-seats']),
                         'name' => 'Exam Seats',
                     ],

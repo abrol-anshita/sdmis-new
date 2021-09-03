@@ -678,7 +678,7 @@ class ExamCenterController extends \backend\controllers\AdminController
             ];
             $studentList = ExamOnDemand::getStudentDropdown($queryParams);
             if(!empty($studentList)){
-                $studentDropdown = $this->renderPartial('/common/dropdown-list/_dropdown.php', ['dropdownArr' => $studentList, 'prompt' => 'Select Student']);
+                $studentDropdown = $this->renderPartial('partials/_student_list_for_practical.php', ['list' => $studentList, 'prompt' => 'Select Student']);
             }
 
             $examCentreData = ExamCenter::findByCode($this->examCenterCode);
@@ -700,6 +700,7 @@ class ExamCenterController extends \backend\controllers\AdminController
 
         if(Yii::$app->request->isPost){
             $postParams = Yii::$app->request->post();
+            echo "<pre>"; print_r($postParams); die;
             if($model->load($postParams) && $model->validate() && $model->save()){
                 $this->setSuccessMessage('Practical Exam Center added successfully.');
             }

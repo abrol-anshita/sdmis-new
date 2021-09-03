@@ -49,15 +49,6 @@ $form = ActiveForm::begin([
         ?>
     </div>
     <div class="col-md-6 col-sm-6 col-xs-12">
-        <?=
-            $form->field($model, 'student', [
-                'template' => "{label}\n{input}\n{hint}\n{error}",
-            ])
-            ->dropDownList([], ['class' => 'chzn-select student', 'prompt' => 'Select Students', 'multiple' => 'multiple']
-            )->label('Students');
-        ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
             <?=
                 $form->field($model, 'date')->textInput([
                     'autofocus' => false,
@@ -66,6 +57,15 @@ $form = ActiveForm::begin([
                 ])->label("Practical Date");
             ?>
     </div>
+    <div class="col-md-12 col-sm-12 col-xs-12">
+        <div class="form-group field-mappracticalcentreform-student">
+            <label class="control-label" for="mappracticalcentreform-student">Students</label>
+            <div class="student">
+
+            </div>
+        </div>        
+    </div>
+    
 </div>
 <div class="row">
     <div class="col-md-12 col-xs-12">
