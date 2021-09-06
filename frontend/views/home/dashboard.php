@@ -465,7 +465,7 @@ $this->title = 'Dashboard';
                                         <div class="portal__wrapper__main--tile--content withImages">
                                             <ul class="newsSlide list__card">
                                             <?php 
-                                                    $newsEvent = MstEvent::findCurrentNews(); 
+                                                    $newsEvent = MstEvent::findCurrentNews(MstEvent::STUDENT_NOTIFICATION); 
                                                    //print_r($newsEvent); die();
                                                     foreach($newsEvent as $news):
                                                         

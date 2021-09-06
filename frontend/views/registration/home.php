@@ -7,6 +7,7 @@ use common\models\Stream;
 use common\models\Block;
 use common\models\StudentExamSubject;
 use common\models\Student;
+use common\models\MstEvent;
 
 $this->registerJs('RegistrationController.createUpdate();');
 $this->title = 'Home: The National Institute of Open Schooling (NIOS)';
@@ -80,25 +81,37 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
 <!--                            <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/feeoct2020.pdf" target="_blank">Exam Fee Notice</a>
                             </div>-->
+                            <?php 
+                                $newsEvent = MstEvent::findCurrentNews(\common\models\MstEvent::CMS_NOTIFICATION); 
+                                //print_r($newsEvent); die();
+                                foreach($newsEvent as $news):
+                                                        
+                            ?>
                             <div class="quick__links-items item--main">
-                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Notification-Oct-Nov2021.pdf" target="_blank">Oct-Nov 2021 Exam Fee Notification</a>
+                                <?php 
+                                if(!empty($news['cdn_path'])):
+                                    $mediaUrl = Yii::$app->amazons3->getPrivateMediaUrl($news['cdn_path']);
+                                    ?>
+                                    <a href="<?=$mediaUrl?>" target="_blank"><?=$news['name']?></a>
+                                <?php endif; ?>
                             </div>
-                            <div class="quick__links-items item--main">
+                            <?php endforeach;?>
+                            <!-- <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Notification_DateExtension_Adm_TMA.pdf" target="_blank">Extension of last date for Admission and TMA submission</a>
-                            </div>
+                            </div> -->
 <!--                            <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Exams Notification-19-5-21.pdf" target="_blank">Secondary</a>
                             </div>
                             <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Notification_Class12_04Jun2021.pdf" target="_blank">Sr. Secondary</a>
                             </div>-->
-                            <div class="quick__links-items item--main">
+                            <!-- <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Notification34_2021.pdf" target="_blank">Notification for Result Calculation for June 2021 Exams</a>
                             </div>
 
                             <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Notification37_ODE2021.pdf" target="_blank">Notification for On-Demand Exams</a>
-                            </div>
+                            </div> -->
                             <!-- <div class="quick__links-items item--main">
                                 <a href="<?= Url::toRoute(['/registration/tma']); ?>">Pay TMA Late Fee</a>
                             </div> -->

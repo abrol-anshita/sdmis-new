@@ -46,6 +46,16 @@ $form = ActiveForm::begin([
     </div>
     <div class="col-md-4 col-sm-12">
         <?=
+                $form->field($model, 'type', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        \common\models\MstEvent::getNotificationType(), ['class' => 'chzn-select']
+                )->label('Notification Type');
+        ?>
+    </div>
+    <div class="col-md-4 col-sm-12">
+        <?=
         $form->field($model, 'start_date')->textInput([
             'autofocus' => false,
             'class'=>'selectdatePicker',
