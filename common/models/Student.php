@@ -3171,6 +3171,65 @@ class Student extends BaseStudent implements IdentityInterface
         ];
     }
 
+    public static function practicalHallTicket($model)
+    {
+        if (!$model) {
+            throw new \components\exceptions\AppException('Sorry, Invalid request.');
+        }
+
+        if ($model->pay_status !== self::PAY_STATUS_PAID ||
+                !in_array($model->application_status, [self::APPLICATION_STATUS_APPROVED, self::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action', 401);
+        }
+
+        if (!self::isHallTicketEligible($model->id)) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action', 401);
+        }
+
+        $option['type'] = StudentDocument::PHOTO;
+        $photo = StudentDocument::getStudentPhotoForAttendance($model->id, $option, false);
+        if (!\components\Helper::isUrlExist($photo)) {
+            throw new \components\exceptions\AppException('Hall ticket can not be printed as no photo found');
+        }
+        $streamCode = $model->stream_code;
+        if ($model->stream_code < Stream::STREAM_3CODE) {
+            $streamCode = $model->course_code == Course::SECONDARY ? Stream::STREAM_3CODE : Stream::STREAM_4CODE;
+        }
+
+        $activeBlockDate = Block::getActiveBlockDate($streamCode);
+        if (empty($activeBlockDate )) {
+            throw new \components\exceptions\AppException('On demand examination is closed now.', 401);
+        }
+        $queryParams = [
+            'joinExamCentrePractical' => true,
+            'academicYearCode' => $activeBlockDate['academic_year_code'],
+            'blockCode' => $activeBlockDate['block_code'],
+            'orderBy' => [
+                'practical_date' => SORT_ASC,
+                'student_id' => SORT_ASC
+            ],
+            'isPracticalAssign' => true,
+            'resultCount' => ModelCache::RETURN_ALL,
+        ];
+        
+        $queryParams['resultCount'] = ModelCache::RETURN_ALL;
+        $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
+        $queryParams['joinStudent'] = 'student';
+        $queryParams['payStatus'] = self::PAY_STATUS_PAID;
+        $queryParams['applicationStatus'] = self::APPLICATION_STATUS_APPROVED;
+        $queryParams['enrollmentIsNotNull'] = TRUE;
+        $queryParams['orderBy'] = ['exam_on_demand.proposed_date' => SORT_ASC];
+        $examOnDemandModel = ExamOnDemand::findByStudentId($model->id, $queryParams);
+        if (empty($examOnDemandModel)) {
+            throw new \components\exceptions\AppException('Hall ticket can not be printed as no on-demand exam details found');
+        }
+
+        return [
+            'photo' => $photo,
+            'onDemand' => $examOnDemandModel
+        ];
+    }
+
     public static function getExamAppearedDropdown()
     {
         return [

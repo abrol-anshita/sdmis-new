@@ -146,4 +146,9 @@ class ExamOnDemand extends \yii\db\ActiveRecord
     {
         return $this->hasOne(Subject::className(), ['code' => 'subject_code']);
     }
+
+    public function getPracticalCentreCode()
+    {
+        return $this->hasOne(ExamCentrePractical::className(), ['code' => 'practical_centre_code']);
+    }
 }

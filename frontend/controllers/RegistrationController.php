@@ -80,7 +80,7 @@ class RegistrationController extends AppController
             return $this->redirect(['/registration/exam-dates']);
         }
         if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == Student::PAY_STATUS_PAID && !in_array($action->id, ['basic-detail', 'review', 'hall-ticket', 'id-card', 'document-upload', 'short-fee', 'home', 'locate-study-center',
-                    'check-admission-status', 'resolve', 'exam-dates', 'book-exam-date', 'get-state', 'get-district', 'get-district-for-calendar', 'get-exam-center', 'submit-subject-confirm-date', 'get-exam-center-calendar', 'exam-center-seats', 'get-pincode', 'get-guidlines', 'verify-application', 'recheck-reval', 'public-exam-recheck-reval'])) {
+                    'check-admission-status', 'resolve', 'exam-dates', 'book-exam-date', 'get-state', 'get-district', 'get-district-for-calendar', 'get-exam-center', 'submit-subject-confirm-date', 'get-exam-center-calendar', 'exam-center-seats', 'get-pincode', 'get-guidlines', 'verify-application', 'recheck-reval', 'public-exam-recheck-reval', 'practical-hall-ticket'])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         return $parentAction;
@@ -1118,6 +1118,22 @@ class RegistrationController extends AppController
         $data = Student::hallTicket($this->_studentModel);
         $this->layout = false;
         return $this->render('@common/views/receipt/hall-ticket', [
+                    'examOnDemandModel' => $data['onDemand'],
+                    'photo' => $data['photo'],
+                    'studentModel' => $this->_studentModel,
+                    'qrAction' => '/search/qrcode'
+        ]);
+    }
+
+    public function actionPracticalHallTicket()
+    {
+        if (empty($this->_studentModel->guid)) {
+            return $this->redirect(['/auth/login']);
+        }
+
+        $data = Student::practicalHallTicket($this->_studentModel);
+        $this->layout = false;
+        return $this->render('@common/views/receipt/practical-hall-ticket', [
                     'examOnDemandModel' => $data['onDemand'],
                     'photo' => $data['photo'],
                     'studentModel' => $this->_studentModel,
