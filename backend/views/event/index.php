@@ -52,6 +52,12 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'label' => 'Title',
                                     ],
                                     [
+                                        'attribute' => 'type',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'label' => 'Type',
+                                    ],
+                                    [
                                         'attribute' => 'media_id',
                                         'label' => 'File',
                                         'format' => 'raw',

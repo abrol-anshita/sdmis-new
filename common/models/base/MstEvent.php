@@ -9,8 +9,9 @@ use Yii;
  *
  * @property int $id
  * @property string $guid
+ * @property int|null $type
  * @property string $name
- * @property int $media_id
+ * @property int|null $media_id
  * @property string|null $external_link
  * @property string $start_date
  * @property string $end_date
@@ -39,7 +40,7 @@ class MstEvent extends \yii\db\ActiveRecord
     {
         return [
             [['guid', 'name', 'start_date', 'end_date'], 'required'],
-            [['media_id', 'is_active', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
+            [['type', 'media_id', 'is_active', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
             [['start_date', 'end_date'], 'safe'],
             [['guid'], 'string', 'max' => 36],
             [['name', 'external_link'], 'string', 'max' => 255],
@@ -55,6 +56,7 @@ class MstEvent extends \yii\db\ActiveRecord
         return [
             'id' => 'ID',
             'guid' => 'Guid',
+            'type' => 'Type',
             'name' => 'Name',
             'media_id' => 'Media ID',
             'external_link' => 'External Link',

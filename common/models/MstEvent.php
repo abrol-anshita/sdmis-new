@@ -12,6 +12,9 @@ use common\models\Media;
 class MstEvent extends BaseMstEvent
 {
     public $file;
+
+    const STUDENT_NOTIFICATION = 1;
+    const CMS_NOTIFICATION = 2;
     
     public function rules()
     {
@@ -105,6 +108,10 @@ class MstEvent extends BaseMstEvent
             $modelAQ->andWhere('mst_event.end_date >= :currentDate', [':currentDate' => date('Y-m-d')]);
         }
 
+        if (isset($params['type'])) {
+            $modelAQ->andWhere('mst_event.type =:type', [':type' => $params['type']]);
+        }
+
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -132,15 +139,25 @@ class MstEvent extends BaseMstEvent
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['endDate' => $endDate], $params));
     }
-    public static function findCurrentNews()
+    public static function findCurrentNews($type)
     {
 
         $params = [
             'selectCols' => 'mst_event.*, media.cdn_path',
             'joinMedia' => 'leftJoin',
-            'dateRange'=> true, 'resultCount'=> 'all'
+            'dateRange'=> true, 'resultCount'=> 'all',
+            'type' => $type,
         ];
         return self::findByParams($params);
+    }
+
+    public static function getNotificationType()
+    {
+        return [
+            self::STUDENT_NOTIFICATION => 'Student Notification',
+            self::CMS_NOTIFICATION => 'CMS Notification',
+            
+        ];
     }
     
     public function saveMedia()
@@ -167,7 +184,7 @@ class MstEvent extends BaseMstEvent
                 
                 $result = $this->saveOnS3($fileName . '.' . $extension, $extension);
                 if (empty($result['media'])) {
-                    throw new AppException('Something went wrong while uploading file');
+                    throw new \components\exceptions\AppException('Something went wrong while uploading file');
                 }
                 return $result['media']['orig'];
             }
