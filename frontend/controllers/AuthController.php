@@ -83,6 +83,7 @@ class AuthController extends AppController
             $model->otpToken = $getParams['otp'];
             if ((!\Yii::$app->student->isGuest && Yii::$app->student->identity->email == $model->username) || $model->loginWithOtp()) {
                 \common\models\Student::updateAll(['otp_token' => NULL], 'id=:id', [':id' => \Yii::$app->student->id]);
+                Yii::$app->session->set('student_logged_in_dashboard_notification', true);
                 return $this->redirect(['home/dashboard']);
             }
         }
@@ -93,6 +94,7 @@ class AuthController extends AppController
             $postParams['LoginForm']['password'] = Security::cryptoAesDecrypt($postParams['LoginForm']['password'], Yii::$app->params['hashKey']);
             
             if($model->load($postParams) && $model->login()){
+                Yii::$app->session->set('student_logged_in_dashboard_notification', true);
                 return $this->redirect(['home/dashboard']);
             }
             $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));

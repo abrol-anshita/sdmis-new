@@ -44,6 +44,17 @@ $changeExamCentreFeeEligible = StudentEservice::findByStudentId($studentModel->i
 
 $this->registerJs("RegistrationController.changeDetails()");
 
+
+if( Yii::$app->session->has('student_logged_in_dashboard_notification') && Yii::$app->session['student_logged_in_dashboard_notification']){
+$js =<<<JS
+    $(document).ready(function(){
+        $('#dashboardImageModal').modal('show');
+   });
+JS;
+$this->registerJs($js, $this::POS_END);
+Yii::$app->session->remove('student_logged_in_dashboard_notification');
+}
+
 $this->title = 'Dashboard';
 ?>
 <div class="student-dashboard">
@@ -575,3 +586,4 @@ $this->title = 'Dashboard';
         </div>
     </div>
 </div>
+<?= $this->render('partials/image_modal.php') ?>
