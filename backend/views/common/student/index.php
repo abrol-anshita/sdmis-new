@@ -73,6 +73,10 @@ if (Yii::$app->user->hasStudyCenterRole()) {
             if(!empty($searchModel->unpaid)&& Yii::$app->user->isForeignStudyCenter()){
                 $actionDropdown .= "<option value='bulkPayment' data-user='studycent'>Bulk Payment</option>";
             }
+
+            if(!empty($searchModel->ooscUnpaid)){
+                $actionDropdown .= "<option value='bulkPayment' data-user='studycent'>Bulk Payment</option>";
+            }
             
             $actionDropdown .= "</select>"
             . "</div>"

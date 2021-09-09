@@ -68,6 +68,7 @@ class StudentSearch extends \common\models\Student
     public $examFeePaid = FALSE;
     public $isNodal = FALSE;
     public $recheckFeePaid = FALSE;
+    public $ooscUnpaid = FALSE;
     
     
     const SHORT_FEE_PAID = 1;
@@ -349,6 +350,12 @@ class StudentSearch extends \common\models\Student
             if ($this->unpaid) {
                 $query->andWhere('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_UNPAID]);
             }
+        }
+
+        if ($this->ooscUnpaid == true) {
+            $query->andwhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_OOSC]);
+            $query->andFilterWhere(['student.form_step' => Student::FORM_STEP_FINAL_SUBMITTED]);            
+            $query->andWhere('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_UNPAID]);
         }
 
         if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
