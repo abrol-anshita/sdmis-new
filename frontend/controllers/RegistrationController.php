@@ -2111,7 +2111,7 @@ class RegistrationController extends AppController
             
             $studyCenterModel = \common\models\StudyCenter::findById($connection['study_center_id']);
             
-            if($studyCenterModel['country_code'] == \common\models\location\Country::INDIA_COUNTRY){
+            if($studyCenterModel['country_code'] == \common\models\location\Country::INDIA_COUNTRY && $studyCenterModel['type'] != \common\models\StudyCenter::TYPE_OOSC){
                 throw new \components\exceptions\AppException("Study Center country code is India.", 403);
             }
 
