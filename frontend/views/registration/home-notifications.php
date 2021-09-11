@@ -15,6 +15,23 @@ $this->title = 'Notifications';
                                     <div class="inner__wrapper__head text-center">
                                         Notifications                   
                                     </div> 
+									<ul class="c-natification">
+										<li class="c-natification__item"><a href="javascript:;" target="_blank" class="link">
+										<div class="icon">Icon</div>
+										<div class="date">03-01-2021</div>
+										Content One
+										</a></li>
+										<li class="c-natification__item"><a href="javascript:;" target="_blank" class="link">
+										<div class="icon">Icon</div>
+										<div class="date">03-01-2021</div>
+										Content Two
+										</a></li>
+										<li class="c-natification__item"><a href="javascript:;" target="_blank" class="link">
+										<div class="icon">Icon</div>
+										<div class="date">03-01-2021</div>
+										Content Three
+										</a></li>
+									</ul>
                                     <div class="inner__wrapper__main">
 
                                     <?php 
@@ -23,6 +40,7 @@ $this->title = 'Notifications';
                                         foreach($newsEvent as $news):
                                                                 
                                     ?>
+									
                                         <div class="stream__data"> 
                                         <?php 
                                             if(!empty($news['cdn_path'])):
