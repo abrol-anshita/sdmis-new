@@ -20,7 +20,8 @@ $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->id
                 'tradeIsNull' => TRUE
     ]);
 $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown(); 
-if(Yii::$app->student->identity->existing_learner == 1 && Yii::$app->student->identity->stream_code >= 3) {
+if((Yii::$app->student->identity->existing_learner == 1 && Yii::$app->student->identity->stream_code >= 3) 
+    || in_array(Yii::$app->student->identity->stream_code, [3,4])) {
     $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code, [
                 'onDemand' => 1,
                 'tradeIsNull' => TRUE

@@ -132,7 +132,7 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
         </div>
         <div class="clearfix"></div>
         <div class="is__review-section has-margin-top-20">
-            <?php if(!empty($studentDocuments[\common\models\StudentDocument::PHOTO]) && $model->eservice_id == \common\models\Eservice::PHOTOGRAPH_CHANGE): ?>
+            <?php if(!empty($studentDocuments[\common\models\StudentDocument::PHOTO]) && in_array($model->eservice_id, array(\common\models\Eservice::PHOTOGRAPH_CHANGE, \common\models\Eservice::IDENTITY_CARD ))): ?>
             <div class="is__review-section--title"><span class="text">Student Photograph</span></div>
                 <ul class="is__review-section__img-wrap">
                      <li>
