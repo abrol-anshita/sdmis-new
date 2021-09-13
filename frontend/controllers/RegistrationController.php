@@ -130,7 +130,7 @@ class RegistrationController extends AppController
         $model->scenario = RegistrationForm::SCENARIO_FIRST_STEP;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
-            echo "jj";exit;
+         
             if ($model->validate()) {
                 $stateModel = State::findByCode($model->state_code);
                 if(!empty($token) && $stateModel['country_code'] != $countryCode){
@@ -2192,9 +2192,10 @@ class RegistrationController extends AppController
             }
             
             $studyCenterModel = \common\models\StudyCenter::findById($connection['study_center_id']);
-            
-            if($studyCenterModel['country_code'] == \common\models\location\Country::INDIA_COUNTRY){
-                //throw new \components\exceptions\AppException("Study Center country code is India.", 403);
+
+            if($studyCenterModel['country_code'] == \common\models\location\Country::INDIA_COUNTRY && $studyCenterModel['type'] != \common\models\StudyCenter::TYPE_OOSC){
+                throw new \components\exceptions\AppException("Study Center country code is India.", 403);
+
             }
 
             return [

@@ -33,8 +33,10 @@ class StudentController extends \backend\controllers\AdminController
     protected $approved = FALSE;
     protected $unpaid = FALSE;
     protected $examFeePaid = FALSE;
+    protected $ooscUnpaid = FALSE;
     protected $isNodal = FALSE;
     protected $recheckFeePaid = FALSE;
+    protected $isSpecialCategory = '';
 
 
     use \backend\controllers\traits\StudentTrait;
@@ -104,6 +106,7 @@ class StudentController extends \backend\controllers\AdminController
             $model->approved = $this->approved;
             $model->unpaid = $this->unpaid;
             $model->examFeePaid = $this->examFeePaid;
+            $model->ooscUnpaid = $this->ooscUnpaid;
             $model->isNodal = $this->isNodal;
             $model->recheckFeePaid = $this->recheckFeePaid;
             $model->verified_by = $this->verifierId;
@@ -136,6 +139,16 @@ class StudentController extends \backend\controllers\AdminController
 
     public function actionUnpaid()
     {
+        $this->unpaid = TRUE;
+        return $this->actionIndex();
+    }
+
+    public function actionOoscUnpaid()
+    {
+        if (!Yii::$app->user->hasOoscManagerRole()) {            
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $this->ooscUnpaid = TRUE;
         $this->unpaid = TRUE;
         return $this->actionIndex();
     }

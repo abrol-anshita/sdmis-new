@@ -33,7 +33,9 @@ class StudyCenter extends BaseStudyCenter {
     const TYPE_IS_ITI = 6;
     const TYPE_SSSLSG = 7;
     const TYPE_IS_SAIED = 5;
-    const TYPE_OOSG = 8;
+
+    const TYPE_OOSC = 8;
+
     
     const IS_DISABLED_YES = 1;
     const IS_DISABLED_NO = 0;
@@ -328,8 +330,12 @@ class StudyCenter extends BaseStudyCenter {
         if (isset($params['idNotInUserConnection'])) {
             $modelAQ->andWhere(self::tableName() . '.id not in(select study_center_id from user_connection inner join user on user.id = user_connection.user_id where user.role_id = '.Role::ROLE_STUDYCENTER.')');
         }
+
+        if (isset($params['isOoscCenter'])) {
+            $modelAQ->andWhere(self::tableName() . '.type =:isOoscCenter', [':isOoscCenter' => self::TYPE_OOSC]);
+        }
         
-//         var_dump($modelAQ->createCommand()->getRawSql());die;
+        // var_dump($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 

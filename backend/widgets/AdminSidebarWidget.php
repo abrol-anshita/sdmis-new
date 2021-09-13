@@ -2070,6 +2070,11 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/modules/study-center/unpaid']),
                         'name' => 'Unpaid',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/study-center/oosc-unpaid']),
+                        'name' => 'OOSC Unpaid',
+                    ],
 
                 ],
             ],
@@ -2082,7 +2087,7 @@ class AdminSidebarWidget extends Widget
                 'icon' => 'fa fa-history',
                 'url' => Url::toRoute(['/modules/study-center/payment-history']),
                 'name' => 'Payment History',
-            ],
+            ],            
             'tma-receiving' => [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
@@ -2175,8 +2180,21 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/modules/study-center/renewal']),
                 'name' => 'Renew Fees',
             ],
-
         ];
+        if (Yii::$app->user->hasOoscManagerRole()) {
+            $this->menu['bulk_transaction'] = [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Bulk Transactions',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/bulk-transaction/index']),
+                        'name' => 'Summary',
+                    ],
+                ],
+            ];
+        }
     }
 
     public function nodalCenterMenu()
