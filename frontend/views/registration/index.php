@@ -21,11 +21,12 @@ $courseDropdown =   \common\models\Course::getCourseDropdown();
 //} else{
 //  $courseDropdown =   \common\models\Course::getCourseDropdown();
 //}
-
+//echo components\Helper::buildUrl("registration/index", ['token' => $token]);exit;
 ?>
 <?php
 $form = ActiveForm::begin([
             'id' => 'StateSelection',
+            'action' => components\Helper::buildUrl("registration/index", ['token' => $token]),
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off'

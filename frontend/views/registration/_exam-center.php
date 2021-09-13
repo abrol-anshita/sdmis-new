@@ -11,6 +11,7 @@ $this->registerJs('RegistrationController.createUpdate();');
 <?php
 $form = ActiveForm::begin([
             'id' => 'ExamCenterForm',
+            'action' => components\Helper::buildUrl("registration/exam-center", ['token' => $token]),
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off'

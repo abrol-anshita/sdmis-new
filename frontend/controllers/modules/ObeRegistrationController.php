@@ -709,7 +709,7 @@ class ObeRegistrationController extends AppController
         ]);
     }
     
-    public function actionVerifyPassword($block_code)
+    public function actionVerifyPassword($block_code, $special_category)
     {
         if (empty($block_code)) {
             throw new \components\exceptions\AppException("Invalid argument passed.", 403);
@@ -719,7 +719,7 @@ class ObeRegistrationController extends AppController
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             if($model->project_password == RegistrationForm::PROJECT_PASSWORD){
-                return $this->redirect(Url::toRoute(['/modules/obe-registration/index', 'stream_code' => Stream::STREAM_5CODE, 'block_code' => $block_code, 'is_special_category' => Student::SPECIAL_CATEGORY_SSSLSG]) );
+                return $this->redirect(Url::toRoute(['/modules/obe-registration/index', 'stream_code' => Stream::STREAM_5CODE, 'block_code' => $block_code, 'is_special_category' => $special_category]) );
             }
             
             $this->setErrorMessage('Your Password does not match with Project Registration Password. Please contact the Project Administrator for any queries.');

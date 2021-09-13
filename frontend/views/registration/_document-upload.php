@@ -33,6 +33,7 @@ $studentAppStatus = [
 <?php
 $form = ActiveForm::begin([
             'id' => 'DocumentUploadForm',
+            'action' => components\Helper::buildUrl("registration/document-upload", ['token' => $token]),
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off',

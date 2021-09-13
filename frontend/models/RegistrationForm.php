@@ -191,6 +191,7 @@ class RegistrationForm extends \yii\base\Model
     public $parent_child_id;
     public $project_password;
     public $nearest_post_office;
+    public $validate_otp ;
 
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
@@ -271,10 +272,10 @@ class RegistrationForm extends \yii\base\Model
                     return $('#registrationform-identity_type').val() === 'aadhar';
                 }"],
             // Second Step validation 'permanent_house_no', 'permanent_street', 'correspondence_house_no', 'correspondence_street', 
-            [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender', 'course_code',
+            [['name', 'father_name', 'mother_name', 'date_of_birth',  'gender', 'course_code',
             'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code',
             'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code'], 'required', 'on' => self::SCENARIO_SECOND_STEP],
-            [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender',
+            [['name', 'father_name', 'mother_name', 'date_of_birth',  'gender',
             'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code',
             'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code'], 'required', 'on' => self::SCENARIO_OBE_REGISTRATION],
             ['is_self_certificate', 'required', 'when' => function ($model) {
@@ -289,6 +290,20 @@ class RegistrationForm extends \yii\base\Model
                 }, 'message' => 'Please select one trade'
                 , 'on' => self::SCENARIO_SECOND_STEP
             ],
+            ['email', 'required', 'when' => function ($model) {
+                    return $model->validate_otp == 1;
+                },'whenClient' => "function (attribute, value) {
+                return $('#registrationform-validate-otp').val() == '1';
+                }", 'message' => 'Email cannot be blank'
+                , 'on' => self::SCENARIO_SECOND_STEP
+            ],  
+            ['mobile_no', 'required', 'when' => function ($model) {
+                    return $model->validate_otp == 1;
+                },'whenClient' => "function (attribute, value) {
+                return $('#registrationform-validate-otp').val() == '1';
+                }", 'message' => 'Mobile No cannot be blank'
+                , 'on' => self::SCENARIO_SECOND_STEP
+            ],  
             [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender'], 'required', 'on' => self::SCENARIO_EXISTING_LEARNER],
             [['email'], 'email'],
             [['study_center_id'], 'integer'],
@@ -300,7 +315,12 @@ class RegistrationForm extends \yii\base\Model
             [['name'], 'compare', 'compareAttribute' => 'mother_name', 'operator' => '!=', 'message' => 'Name should not exactly match with Mother\'s Name.'],
             [['name'], 'compare', 'compareAttribute' => 'guardian_name', 'operator' => '!=', 'message' => 'Name should not exactly match with Guardian\'s Name.'],
             [['father_name'], 'compare', 'compareAttribute' => 'mother_name', 'operator' => '!=', 'message' => 'Father\'s name should not exactly match with Mother\'s Name.'],
-            [['mobile_no'], 'match', 'pattern' => '/[6789][0-9]{9}/'],
+            [['mobile_no'], 'match', 'pattern' => '/[6789][0-9]{9}/', 'when' => function ($model) {
+                    return $model->validate_otp == 1;
+                },'whenClient' => "function (attribute, value) {
+                return $('#registrationform-validate-otp').val() == '1';
+                }", 'message' => 'Mobile No is invalid'
+                , 'on' => self::SCENARIO_SECOND_STEP],
             [['aadhaar_no'], 'match', 'pattern' => '/^[2-9]\d{11}$/'],
             [['name', 'father_name', 'mother_name'], 'match', 'pattern' => '/^[^-\s][a-zA-Z_\s-]+$/'],
             [['permanent_house_no', 'permanent_street', 'permanent_village', 'correspondence_house_no', 'correspondence_street', 'correspondence_village'], 'string', 'max' => 255],
@@ -938,11 +958,11 @@ class RegistrationForm extends \yii\base\Model
 
     public function validateBasicDetail()
     {
+       
         $student = \common\models\Student::findByUsername($this->email);
         if (Yii::$app->student->isGuest && !empty($student)) {
             throw new \components\exceptions\AppException('This email is already registered. Please register from a different email', 501);
         }
-
         $studentCount = Student::findByMobileNo($this->mobile_no, [
                     'countOnly' => 1,
                     'resultCount' => 'all'
@@ -971,7 +991,7 @@ class RegistrationForm extends \yii\base\Model
             }
         }
 
-
+ 
         return true;
     }
 
@@ -991,6 +1011,11 @@ class RegistrationForm extends \yii\base\Model
         $student->block_code = $this->block_code;
         $student->course_code = $this->course_code;
         if (empty($student->guid)) {
+//            if($this->validate_otp == 0){
+//                //$this->mobile_no = Student::generateMobileNumber($this->is_special_category);
+//                $this->mobile_no = '1111111111';
+//                $this->email = $this->mobile_no.'@nios.ac.in';
+//            }
             $student->name = $this->name;
             $student->father_name = $this->father_name;
             $student->mother_name = $this->mother_name;
@@ -2229,6 +2254,18 @@ class RegistrationForm extends \yii\base\Model
         }
     }
 
+    public static function checkSkipOtp(){
+        return [
+            Student::SPECIAL_CATEGORY_OOSC
+        ];
+    }
+    
+    public static function mobileNoSeries(){
+        return [
+            Student::SPECIAL_CATEGORY_OOSC => 1111111110
+        ];
+    }
+    
     public function UploadFiles()
     {
         $studentId = Yii::$app->student->identity->id;

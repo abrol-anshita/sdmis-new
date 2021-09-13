@@ -76,6 +76,9 @@ $form = ActiveForm::begin([
                 if(!empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_SSSLSG){
                     $label2 =' under SSSLSG registration programme';
                 }
+                if(!empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_OOSC){
+                    $label2 =' under OoSC registration programme';
+                }
                 echo  $str . $label1. $label2; 
                 ?>
             </div>

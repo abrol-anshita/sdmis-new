@@ -330,6 +330,28 @@ RegistrationController.CreateUpdate = (function ($) {
         updateOnDemandFormUrl();
 
         var studentData;
+        
+        $(document).ready(function(){
+           var validateOtp = $('#collapseOne').data('validate-otp');
+           if(!validateOtp){
+                $('.field-registrationform-email').addClass('d-none');
+                $('#registrationform-email').attr('aria-required', false);
+                
+                $('.field-registrationform-mobile_no').addClass('d-none');
+                $('#registrationform-mobile_no').attr('required', false); ;
+                
+                $('#registrationform-email_verified').val(2);
+                $('#registrationform-mobile_verified').val(2);
+                
+                $('#GenerateOTP').addClass('d-none');
+                
+                $("#accordion .collapse").each(function (index, value) {
+                    if (!$(this).hasClass('show')) {
+                        $(this).addClass('show');
+                    }
+                });
+           }
+        });
         $('#registrationform-previous_qualification').on('change', function(){
             var val = $(this).val();
             if (val == 122) {
@@ -1414,7 +1436,7 @@ RegistrationController.CreateUpdate = (function ($) {
             }
         });
         $('#basicSubmitButton').on('click', function (e) {
-            if ($('#registrationform-email_verified').val() != 1 || $('#registrationform-mobile_verified').val() != 1) {
+            if ($('#registrationform-email_verified').val() == 0 || $('#registrationform-mobile_verified').val() == 0) {
                 e.preventDefault();
                 e.stopPropagation();
             }

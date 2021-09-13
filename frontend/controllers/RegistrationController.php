@@ -20,6 +20,7 @@ use common\models\Course;
 use common\models\location\State;
 use common\models\Transaction;
 use yii\helpers\Url;
+use components\Helper;
 
 
 /**
@@ -97,10 +98,11 @@ class RegistrationController extends AppController
 
     public function actionIndex()
     {
+        
         if(Yii::$app->request->get('stream_code') == Stream::STREAM_3CODE){
             // throw new \components\exceptions\AppException('New Registrations for ON Demand is not open yet.');
         }
-        
+       // print_r(Yii::$app->request->get());exit;
         if (empty(Yii::$app->request->get('stream_code')) || empty(Yii::$app->request->get('block_code'))) {
             return $this->redirect(['home']);
         }
@@ -119,20 +121,22 @@ class RegistrationController extends AppController
         
         $token = null;
         $countryCode = null;
-        $aviUserInfo = $this->_validateAiRegistration();
-        if (!empty($aviUserInfo)) {
-            $token = $aviUserInfo['token'];
-            $countryCode = $aviUserInfo['country_code'];
+        $aiUserInfo = $this->_validateAiRegistration();
+        if (!empty($aiUserInfo)) {
+            $token = $aiUserInfo['token'];
+            $countryCode = $aiUserInfo['country_code'];
         }
 
         $model->scenario = RegistrationForm::SCENARIO_FIRST_STEP;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
+            echo "jj";exit;
             if ($model->validate()) {
                 $stateModel = State::findByCode($model->state_code);
                 if(!empty($token) && $stateModel['country_code'] != $countryCode){
                     throw new \components\exceptions\AppException('Invalid state selected');
                 }
+              
                 $model->setIndexData();
                 return $this->redirect(['basic-detail']);
             }
@@ -144,7 +148,6 @@ class RegistrationController extends AppController
     public function actionBasicDetail()
     {
         $indexList = Yii::$app->session->get('indexList');
-        
         if (Yii::$app->student->isGuest && empty($indexList['stream_code'])) {
             return $this->redirect(['home']);
         }
@@ -155,7 +158,13 @@ class RegistrationController extends AppController
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         
+        
         $model = new \frontend\models\RegistrationForm;
+        $skipOtpCategories = $model->checkSkipOtp();
+        $model->validate_otp = 1;
+       
+       
+        
         if (!empty($this->_studentModel->guid)) {
             $model->loadBasicDetails();
             $model->loadAddressDetails($this->studentId);
@@ -163,20 +172,44 @@ class RegistrationController extends AppController
             $model->setBasicDetailAttributes($indexList);
         }
         
+         // Basic Check for AI registration
+        $token = null;
+        $aiUserInfo = $this->_validateAiRegistration();
+        if (!empty($aviUserInfo)) {
+            $token = $aviUserInfo['token'];
+            $model->is_ai_register = Student::IS_AI_REGISTER_YES;
+            $userConnection = \common\models\UserConnection::findByStudyCenterId($aiUserInfo['studyCenterId']);
+            if(!empty($userConnection)) {
+                $model->created_by = $userConnection['user_id'];
+            }
+        }
+        
         if ($model->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
             $model->scenario = RegistrationForm::SCENARIO_EXISTING_LEARNER;
         }else {
             $model->scenario = RegistrationForm::SCENARIO_SECOND_STEP;
         }
-        
+        if(in_array($indexList['is_special_category'], $skipOtpCategories)){
+            $params['is_special_category'] = $indexList['is_special_category'];
+            $model->validate_otp = 0;
+        }
+       
         $model->form_step = !Yii::$app->student->isGuest ? $this->_studentModel->form_step : 0;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
+            if (empty($model->guid)) {
+                if($model->validate_otp == 0){
+                    $model->mobile_no = Student::generateMobileNumber($model->is_special_category);
+                    //$model->mobile_no = '1111111110';
+                    $model->email = $model->mobile_no.'@nios.ac.in';
+                }
+            }
             if ($model->validate() && $model->validateBasicDetail()) {
                 $model->postBasicDetails();
-                if (!Yii::$app->student->isGuest && $this->_studentModel->pay_status == Student::PAY_STATUS_PAID && Student::isAppliedForChange($this->_studentModel->id)) {
-                    return $this->redirect(['review']);
-                }
+               
+//                if (!Yii::$app->student->isGuest && $this->_studentModel->pay_status == Student::PAY_STATUS_PAID && Student::isAppliedForChange($this->_studentModel->id)) {
+//                    return $this->redirect(['review']);
+//                }
                 if ($model->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
                     return $this->redirect(['exam-center']);
                 }
@@ -184,11 +217,16 @@ class RegistrationController extends AppController
             }
             $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
         }
-        return $this->render('_basic-detail', ['model' => $model, 'courseCode' => $indexList['course_code']]);
+        return $this->render('_basic-detail', ['model' => $model, 'courseCode' => $indexList['course_code'], 'validateOtp' => $model->validate_otp, 'token' => $token]);
     }
 
     public function actionOptionalDetail()
     {
+        $token = null;
+        $aiUserInfo = $this->_validateAiRegistration();
+        if (!empty($aiUserInfo) && !empty($this->_studentModel)) {
+            $token = $aiUserInfo['token'];
+        }
         if ($this->_studentModel->form_step < 1) {
             return $this->redirect(['basic-detail']);
         }
@@ -214,17 +252,24 @@ class RegistrationController extends AppController
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
 
-        return $this->render('_optional-detail', ['model' => $model]);
+        return $this->render('_optional-detail', ['model' => $model, 'token' => $token]);
     }
 
     public function actionSubject()
     {
+        $token = null;
+        $aiUserInfo = $this->_validateAiRegistration();
+        if (!empty($aiUserInfo) && !empty($this->_studentModel)) {
+            $token = $aiUserInfo['token'];
+        }
         if ($this->_studentModel->form_step < 2) {
-            return $this->redirect(['optional-detail']);
+            //return $this->redirect(['optional-detail']);
+            return $this->redirect(\components\Helper::buildUrl('optional-detail', ['token' => $token]));
         }
         $StudentGuid = $this->_studentModel->guid;
         if (empty($StudentGuid)) {
-            return $this->redirect(['optional-detail']);
+            return $this->redirect(\components\Helper::buildUrl('optional-detail', ['token' => $token]));
+           // return $this->redirect(['optional-detail']);
         }
         $model = new \frontend\models\RegistrationForm;
         if (!empty($StudentGuid)) {
@@ -246,21 +291,32 @@ class RegistrationController extends AppController
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
-        return $this->render('_subject', ['model' => $model]);
+        return $this->render('_subject', ['model' => $model, 'token'=> $token]);
     }
 
     public function actionResolve()
     {
+        $token = null;
+        $aiUserInfo = $this->_validateAiRegistration();
+        if (!empty($aiUserInfo) && !empty($this->_studentModel)) {
+            $token = $aiUserInfo['token'];
+        }
         if ($this->_studentModel->stream_code >= 3) {
             return $this->redirect(['exam-center']);
         }
         else {
-            return $this->redirect(['study-center']);
+            return $this->redirect(\components\Helper::buildUrl('study-center', ['token' => $token]));
+           // return $this->redirect(['study-center']);
         }
     }
 
     public function actionExamCenter()
     {
+        $token = null;
+        $aiUserInfo = $this->_validateAiRegistration();
+        if (!empty($aiUserInfo) && !empty($this->_studentModel)) {
+            $token = $aiUserInfo['token'];
+        }
         if (!Student::isOndemandEligible($this->studentId)) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
@@ -268,7 +324,8 @@ class RegistrationController extends AppController
             throw new \components\exceptions\AppException('You are not eligible for On Demand Examination !!');
         }
         if ($this->_studentModel->form_step < 3) {
-            return $this->redirect(['subject']);
+           // return $this->redirect(['subject']);
+            return $this->redirect(\components\Helper::buildUrl('subject', ['token' => $token]));
         }
         $StudentGuid = $this->_studentModel->guid;
 
@@ -281,28 +338,37 @@ class RegistrationController extends AppController
             if ($model->validate()) {
                 $model->postExamCenter();
                 if ($this->_studentModel->existing_learner == 1) {
-                    return $this->redirect(['review']);
+                    //return $this->redirect(['review']);
+                    return $this->redirect(\components\Helper::buildUrl('review', ['token' => $token]));
                 }
-                return $this->redirect(['document-upload']);
+                //return $this->redirect(['document-upload']);
+                return $this->redirect(\components\Helper::buildUrl('document-upload', ['token' => $token]));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
-        return $this->render('_exam-center', ['model' => $model]);
+        return $this->render('_exam-center', ['model' => $model, 'token' => $token]);
     }
 
     public function actionStudyCenter()
     {
+        $token = null;
+        $aiUserInfo = $this->_validateAiRegistration();
+        if (!empty($aiUserInfo) && !empty($this->_studentModel)) {
+            $token = $aiUserInfo['token'];
+        }
         if ($this->_studentModel->stream_code > 2) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action !!');
         }
         if ($this->_studentModel->form_step < 3) {
-            return $this->redirect(['subject']);
+           // return $this->redirect(['subject']);
+            return $this->redirect(\components\Helper::buildUrl('subject', ['token' => $token]));
         }
 
         $model = new \frontend\models\RegistrationForm;
         $studentAddress = StudentAddress::getStudentAddress($this->studentId);
         if (empty($studentAddress)) {
-            return $this->redirect(['basic-detail']);
+            return $this->redirect(\components\Helper::buildUrl('basic-detail', ['token' => $token]));
+            //return $this->redirect(['basic-detail']);
         }
         $model->loadStudyCenter($this->studentId);
         $model->scenario = RegistrationForm::SCENARIO_SIXTH_STEP;
@@ -316,21 +382,29 @@ class RegistrationController extends AppController
                 if ($this->_studentModel->is_special_category != Student::SPECIAL_CATEGORY_NEPIA) {
                     \common\models\StudentStudyCenter::checkStudyCenterData();
                 }
-                return $this->redirect(['document-upload']);
+               // return $this->redirect(['document-upload']);
+                return $this->redirect(\components\Helper::buildUrl('document-upload', ['token' => $token]));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
-        return $this->render('_study-center', ['model' => $model]);
+        return $this->render('_study-center', ['model' => $model, 'token' => $token]);
     }
 
     public function actionDocumentUpload()
     {
+        $token = null;
+        $aiUserInfo = $this->_validateAiRegistration();
+        if (!empty($aiUserInfo) && !empty($this->_studentModel)) {
+            $token = $aiUserInfo['token'];
+        }
         if ($this->_studentModel->form_step < 4) {
-            return $this->redirect(['resolve']);
+            //return $this->redirect(['resolve']);
+            return $this->redirect(\components\Helper::buildUrl('resolve', ['token' => $token]));
         }
 
         if ($this->_studentModel->existing_learner == 1) {
-            return $this->redirect(['exam-center']);
+            //return $this->redirect(['exam-center']);
+            return $this->redirect(\components\Helper::buildUrl('exam-center', ['token' => $token]));
         }
 
         $model = new \frontend\models\RegistrationForm;
@@ -365,7 +439,8 @@ class RegistrationController extends AppController
 
             if ($model->validate() && $model->validateUploads() && $model->UploadFiles()) {
                 $model->postDocumentUpload();
-                return $this->redirect(['review']);
+                //return $this->redirect(['review']);
+                return $this->redirect(\components\Helper::buildUrl('review', ['token' => $token]));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
@@ -373,12 +448,18 @@ class RegistrationController extends AppController
                     'model' => $model,
                     'studentDocuments' => $studentDocuments,
                     'documentComments' => $documentComments,
-                    'docStatus' => $docStatus
+                    'docStatus' => $docStatus,
+                    'token' => $token
         ]);
     }
 
     public function actionReview()
     {
+        $token = null;
+        $aiUserInfo = $this->_validateAiRegistration();
+        if (!empty($aiUserInfo) && !empty($this->_studentModel)) {
+            $token = $aiUserInfo['token'];
+        }
         if ($this->_studentModel->form_step < 5) {
             return $this->redirect(['document-upload']);
         }
@@ -412,7 +493,8 @@ class RegistrationController extends AppController
                     'studentDocuments' => $studentDocuments,
                     'studentFees' => $studentFees,
                     'studentTransaction' => $studentTransaction,
-                    'studentAddress' => $studentAddress
+                    'studentAddress' => $studentAddress,
+                    'token' => $token
         ]);
     }
 
@@ -2112,7 +2194,7 @@ class RegistrationController extends AppController
             $studyCenterModel = \common\models\StudyCenter::findById($connection['study_center_id']);
             
             if($studyCenterModel['country_code'] == \common\models\location\Country::INDIA_COUNTRY){
-                throw new \components\exceptions\AppException("Study Center country code is India.", 403);
+                //throw new \components\exceptions\AppException("Study Center country code is India.", 403);
             }
 
             return [
@@ -2128,17 +2210,22 @@ class RegistrationController extends AppController
         return false;
     }
     
-    public function actionVerifyPassword($block_code)
+    public function actionVerifyPassword($block_code,$special_category)
     {
         if (empty($block_code)) {
             throw new \components\exceptions\AppException("Invalid argument passed.", 403);
         }
         $model = new \frontend\models\RegistrationForm;
+        $token = null;
+        $aiUserInfo = $this->_validateAiRegistration();
+        if (!empty($aiUserInfo)) {
+            $token = $aiUserInfo['token'];
+        }
         $model->scenario = RegistrationForm::SCENARIO_PASSWORD_VERIFICATION;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             if($model->project_password == RegistrationForm::PROJECT_PASSWORD){
-                return $this->redirect(Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $block_code, 'is_special_category' => Student::SPECIAL_CATEGORY_SSSLSG]) );
+                return $this->redirect(Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $block_code, 'is_special_category' => $special_category,'token' => $token]) );
             }
             
             $this->setErrorMessage('Your Password does not match with Project Registration Password. Please contact the Project Administrator for any queries.');

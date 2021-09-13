@@ -510,6 +510,20 @@ class Helper
         return round($currencyDataArr['USD_INR'], 2);
     }
 
+    public static function buildUrl($url, $params = [])
+    {
+        $temp[] = $url;
+        if(!empty($params)) {
+            foreach($params as $key => $data) {
+                if(!empty($data)) {
+                    $temp[$key] = $data;
+                }
+            }
+        }
+
+        return \yii\helpers\Url::toRoute($temp);
+    }
+    
     public static function getUTCTimestampFormat($timestamp = '') {
         $timestamp = $timestamp ?? time();
         return date('Y-m-d', $timestamp).'T'.date('H:i:s').'.000Z';

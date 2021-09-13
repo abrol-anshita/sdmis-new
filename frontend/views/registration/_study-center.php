@@ -15,6 +15,7 @@ $existStudyCentre = \common\models\StudentStudyCenter::findByStudentId($studentM
 <?php
 $form = ActiveForm::begin([
             'id' => 'StudyCenterForm',
+            'action' => components\Helper::buildUrl("registration/study-center", ['token' => $token]),
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off'
