@@ -216,23 +216,23 @@ use common\models\Student;
                                                         </li> 
                                                     </ul>
                                                 </li>
-                                                <li class="dropdown">
+                                                <!-- <li class="dropdown">
                                                     <a href="javascript:;"> 
                                                         OoSC
                                                     </a>
                                                     <ul class="sub-sub-sub-menu">
                                                         <li>
                                                             <a href="javascript:;"> 
-                                                                Sec/Sr.Sec  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                                Sec/Sr.Sec  - (</?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> </?= $academicYearCode + 1; ?>)
                                                             </a>
                                                         </li> 
                                                         <li>
                                                             <a href="javascript:;"> 
-                                                                OBE  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                                OBE  - (</?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> </?= $academicYearCode + 1; ?>)
                                                             </a>
                                                         </li> 
                                                     </ul>
-                                                </li>
+                                                </li> -->
                                             </ul>
                                         </li>
                                         <!-- <li class="dropdown">
