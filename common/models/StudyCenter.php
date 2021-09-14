@@ -771,7 +771,7 @@ class StudyCenter extends BaseStudyCenter {
             $params['studyCenterType'] = self::TYPE_SSSLSG;
         }
         if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_OOSC){
-            $params['studyCenterType'] = self::TYPE_OOSG;
+            $params['studyCenterType'] = self::TYPE_OOSC;
         }
         if($studentModel->stream_code == Stream::STREAM_5CODE){
             $params['studyCenterCategory'] = self::CATEGORY_OBE;
