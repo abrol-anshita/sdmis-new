@@ -332,7 +332,7 @@ class StudyCenter extends BaseStudyCenter {
         }
 
         if (isset($params['isOoscCenter'])) {
-            $modelAQ->andWhere(self::tableName() . '.type =:isOoscCenter', [':isOoscCenter' => self::TYPE_OOSC]);
+            $modelAQ->andWhere(self::tableName() . '.study_center_type =:isOoscCenter', [':isOoscCenter' => self::TYPE_OOSC]);
         }
         
         // var_dump($modelAQ->createCommand()->getRawSql());die;

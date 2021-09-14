@@ -192,6 +192,8 @@ class RegistrationForm extends \yii\base\Model
     public $project_password;
     public $nearest_post_office;
     public $validate_otp ;
+    public $is_ai_register;
+    public $created_by;
 
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
@@ -306,6 +308,7 @@ class RegistrationForm extends \yii\base\Model
             ],  
             [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender'], 'required', 'on' => self::SCENARIO_EXISTING_LEARNER],
             [['email'], 'email'],
+            [['is_ai_register'], 'integer'],
             [['study_center_id'], 'integer'],
             [['mobile_no'], 'string', 'max' => 10],
             [['aadhaar_no', 'enrollment_no'], 'string', 'max' => 12],
@@ -996,7 +999,7 @@ class RegistrationForm extends \yii\base\Model
     }
 
     public function postBasicDetails()
-    {
+    {        
         if (!Yii::$app->student->isGuest && !empty(Yii::$app->student->identity->guid)) {
             $student = \common\models\Student::findByGuid(Yii::$app->student->identity->guid, [
                         'resultFormat' => 'object'
@@ -1023,7 +1026,7 @@ class RegistrationForm extends \yii\base\Model
             $student->gender = $this->gender;
             $student->aadhaar_number = $this->aadhaar_no;
             $student->mobile_no = $this->mobile_no;
-            $student->email = $this->email;
+            $student->email = $this->email;            
             $student->master_name = \components\Helper::convertParamsToString([
                 'name' => strtolower($this->name),
                 'motherName' => strtolower($this->mother_name),
@@ -1073,7 +1076,7 @@ class RegistrationForm extends \yii\base\Model
         $student->academic_year_code = $this->academic_year;
         $student->study_center_id = $this->study_center_id;
         $student->trade_id = $this->trade_id;
-        
+        $student->is_ai_register = $this->is_ai_register;
         
         if (empty($student->other_docname)) {
             $student->other_docname = NULL;
@@ -1180,7 +1183,6 @@ class RegistrationForm extends \yii\base\Model
             }
             \common\models\Student::UpdateOnCourseChange($student->id);
         }
-      
         $result = $student->save();
         if ($result) {
             $this->postAddressDetails($student->id);

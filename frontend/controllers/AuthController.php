@@ -236,7 +236,7 @@ class AuthController extends AppController
             throw new \components\exceptions\AppException("Oops! You trying to access user doesn't exists.");
         }
         
-        $token = \common\models\User::setApiAuthToken($user['id']);
+        $token = \common\models\User::setApiAuthToken($user['id']);     
         
         Yii::$app->student->logout();
         if (!empty($studentguid)) {
@@ -255,6 +255,17 @@ class AuthController extends AppController
         
         if(empty($blockCode)){
             throw new \components\exceptions\AppException('No Active block found for stream 1');
+        }
+
+        $userConnectionModel = \common\models\UserConnection::findByUserId($user['id']); 
+        if (isset($userConnectionModel)  && !empty($userConnectionModel)) {
+            if(!empty($userConnectionModel['study_center_id'])){
+                $studyCenterModel = \common\models\StudyCenter::findById($userConnectionModel['study_center_id']);
+                if ($studyCenterModel['study_center_type'] == \common\models\StudyCenter::TYPE_OOSC) {
+                    $redirectUrl = Yii::$app->params['domain'] . "/registration/verify-password?stream_code=$streamCode&block_code=$blockCode&special_category=" . \common\models\Student::SPECIAL_CATEGORY_OOSC . "&token=$token";
+                    return $this->redirect($redirectUrl);            
+                }
+            }
         }
 
         $redirectUrl = Yii::$app->params['domain'] . "/registration/index?stream_code=$streamCode&block_code=$blockCode&token=$token";

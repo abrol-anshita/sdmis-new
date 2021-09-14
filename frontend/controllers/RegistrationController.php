@@ -98,7 +98,6 @@ class RegistrationController extends AppController
 
     public function actionIndex()
     {
-        
         if(Yii::$app->request->get('stream_code') == Stream::STREAM_3CODE){
             // throw new \components\exceptions\AppException('New Registrations for ON Demand is not open yet.');
         }
@@ -106,7 +105,7 @@ class RegistrationController extends AppController
         if (empty(Yii::$app->request->get('stream_code')) || empty(Yii::$app->request->get('block_code'))) {
             return $this->redirect(['home']);
         }
-
+        
         $blockCode = \common\models\Block::getActiveBlock(Yii::$app->request->get('stream_code'));
         if (empty($blockCode) || $blockCode != Yii::$app->request->get('block_code')) {
             throw new \components\exceptions\AppException('Registration for Stream ' . Yii::$app->request->get('stream_code') . ' Block ' . substr(Yii::$app->request->get('block_code'), -1) . ' is closed now!!');
@@ -129,6 +128,7 @@ class RegistrationController extends AppController
 
         $model->scenario = RegistrationForm::SCENARIO_FIRST_STEP;
         if (Yii::$app->request->isPost) {
+            
             $model->load(Yii::$app->request->post());
          
             if ($model->validate()) {
@@ -138,7 +138,7 @@ class RegistrationController extends AppController
                 }
               
                 $model->setIndexData();
-                return $this->redirect(['basic-detail']);
+                return $this->redirect(\components\Helper::buildUrl('basic-detail', ['token' => $token]));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
@@ -162,8 +162,6 @@ class RegistrationController extends AppController
         $model = new \frontend\models\RegistrationForm;
         $skipOtpCategories = $model->checkSkipOtp();
         $model->validate_otp = 1;
-       
-       
         
         if (!empty($this->_studentModel->guid)) {
             $model->loadBasicDetails();
@@ -175,8 +173,9 @@ class RegistrationController extends AppController
          // Basic Check for AI registration
         $token = null;
         $aiUserInfo = $this->_validateAiRegistration();
-        if (!empty($aviUserInfo)) {
-            $token = $aviUserInfo['token'];
+        $model->is_ai_register = Student::IS_AI_REGISTER_NO;
+        if (!empty($aiUserInfo)) {
+            $token = $aiUserInfo['token'];
             $model->is_ai_register = Student::IS_AI_REGISTER_YES;
             $userConnection = \common\models\UserConnection::findByStudyCenterId($aiUserInfo['studyCenterId']);
             if(!empty($userConnection)) {
@@ -212,11 +211,12 @@ class RegistrationController extends AppController
 //                }
                 if ($model->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
                     return $this->redirect(['exam-center']);
-                }
-                return $this->redirect(['optional-detail']);
+                }               
+                return $this->redirect(\components\Helper::buildUrl('optional-detail', ['token' => $token]));
             }
             $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
         }
+        // var_dump($token);die;
         return $this->render('_basic-detail', ['model' => $model, 'courseCode' => $indexList['course_code'], 'validateOtp' => $model->validate_otp, 'token' => $token]);
     }
 
@@ -247,7 +247,7 @@ class RegistrationController extends AppController
             $model->load(Yii::$app->request->post());
             if ($model->validate()) {
                 $model->postOptionalDetail();
-                return $this->redirect(['subject']);
+                return $this->redirect(\components\Helper::buildUrl('subject', ['token' => $token]));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
@@ -286,8 +286,8 @@ class RegistrationController extends AppController
             $model->load(Yii::$app->request->post());
             $model->previous_marksheet = UploadedFile::getInstance($model, 'previous_marksheet');
             if ($model->validate() && $model->validateSubject($this->_studentModel)) {
-                $model->postSubjectDetail($this->studentId);
-                return $this->redirect(['resolve']);
+                $model->postSubjectDetail($this->studentId);               
+                return $this->redirect(\components\Helper::buildUrl('resolve', ['token' => $token]));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }

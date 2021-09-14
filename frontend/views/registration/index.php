@@ -22,11 +22,13 @@ $courseDropdown =   \common\models\Course::getCourseDropdown();
 //  $courseDropdown =   \common\models\Course::getCourseDropdown();
 //}
 //echo components\Helper::buildUrl("registration/index", ['token' => $token]);exit;
+$getParams = Yii::$app->request->get();
+$getParams['token'] = $token;
 ?>
 <?php
 $form = ActiveForm::begin([
             'id' => 'StateSelection',
-            'action' => components\Helper::buildUrl("registration/index", ['token' => $token]),
+            'action' => components\Helper::buildUrl("registration/index", $getParams),
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off'

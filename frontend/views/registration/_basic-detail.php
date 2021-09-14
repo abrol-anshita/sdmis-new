@@ -53,7 +53,7 @@ if (!empty($model->nearest_post_office)) {
 <?php
 $form = ActiveForm::begin([
             'id' => 'BasicDetailForm',
-            //'action' => components\Helper::buildUrl("registration/basic-detail", ['token' => $token]),
+            'action' => components\Helper::buildUrl("registration/basic-detail", ['token' => $token]),
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off',
