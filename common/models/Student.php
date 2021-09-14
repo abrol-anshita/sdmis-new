@@ -3136,7 +3136,7 @@ class Student extends BaseStudent implements IdentityInterface
         $option['type'] = StudentDocument::PHOTO;
         $photo = StudentDocument::getStudentPhotoForAttendance($model->id, $option, false);
         if (!\components\Helper::isUrlExist($photo)) {
-            throw new \components\exceptions\AppException('Hall ticket can not be printed as no photo found');
+            throw new \components\exceptions\AppException('Hall ticket cannot be printed as no photo found');
         }
 
         $queryParams = [];
@@ -3156,6 +3156,7 @@ class Student extends BaseStudent implements IdentityInterface
             $streamCode = $model->course_code == Course::SECONDARY ? Stream::STREAM_3CODE : Stream::STREAM_4CODE;
         }
         $blockCode = Block::getActiveBlock($streamCode);
+       
         if (empty($blockCode)) {
             throw new \components\exceptions\AppException('On demand examination is closed now.', 401);
         }
@@ -3228,7 +3229,7 @@ class Student extends BaseStudent implements IdentityInterface
                     return true;
                 }
             }
-            // Stream 2 Conditions
+            // Stream 2 Conditions  
             $activeAcademicYear = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
             // if($studentModel['stream_code'] == Stream::STREAM_2CODE && $studentModel['academic_year_code'] == $activeAcademicYear){
             //     return false;
