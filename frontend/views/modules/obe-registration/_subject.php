@@ -26,6 +26,7 @@ if ($studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI) {
 <?php
 $form = ActiveForm::begin([
             'id' => 'SubjectDetailForm',
+            'action' => components\Helper::buildUrl("/modules/obe-registration/subject", ['token' => $token]),
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off'

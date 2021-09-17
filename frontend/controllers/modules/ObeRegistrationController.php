@@ -17,6 +17,7 @@ use common\models\ExamBlockDate;
 use common\models\StudentSubject;
 use frontend\controllers\AppController;
 use yii\helpers\Url;
+use components\Helper;
 
 /**
  * Description of ObeRegistrationController
@@ -95,27 +96,40 @@ class ObeRegistrationController extends AppController
 
         $model = new \frontend\models\RegistrationForm;
         $model->setStateData();
-        
+
         if (Yii::$app->session->has('indexList')) {
             Yii::$app->session->remove('indexList');
         }
-        
+
+
+        $token = null;
+        $countryCode = null;
+        $aiUserInfo = $this->_validateAiRegistration();
+        if (!empty($aiUserInfo)) {
+            $token = $aiUserInfo['token'];
+            $countryCode = $aiUserInfo['country_code'];
+        }
+
         $model->scenario = RegistrationForm::SCENARIO_FIRST_STEP;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             if ($model->validate()) {
+                $stateModel = State::findByCode($model->state_code);
+                if (!empty($token) && $stateModel['country_code'] != $countryCode) {
+                    throw new \components\exceptions\AppException('Invalid state selected');
+                }
                 $model->setIndexData();
                 return $this->redirect(['basic-detail']);
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
-        return $this->render('index', ['model' => $model]);
+        return $this->render('index', ['model' => $model, 'token' => $token]);
     }
 
     public function actionBasicDetail()
     {
         $indexList = Yii::$app->session->get('indexList');
-        
+
         if (Yii::$app->student->isGuest && empty($indexList['stream_code'])) {
             return $this->redirect(['home']);
         }
@@ -127,6 +141,8 @@ class ObeRegistrationController extends AppController
         }
 
         $model = new \frontend\models\RegistrationForm;
+        $skipOtpCategories = $model->checkSkipOtp();
+        $model->validate_otp = 1;
         if (!empty($this->_studentModel->guid)) {
             $model->loadBasicDetails();
             $model->loadAddressDetails($this->studentId);
@@ -134,39 +150,69 @@ class ObeRegistrationController extends AppController
         else {
             $model->setBasicDetailAttributes($indexList);
         }
+        
+           // Basic Check for AI registration
+        $token = null;
+        $aiUserInfo = $this->_validateAiRegistration();
+        $model->is_ai_register = Student::IS_AI_REGISTER_NO;
+        if (!empty($aiUserInfo)) {
+            $token = $aiUserInfo['token'];
+            $model->is_ai_register = Student::IS_AI_REGISTER_YES;
+            $userConnection = \common\models\UserConnection::findByStudyCenterId($aiUserInfo['studyCenterId']);
+            if(!empty($userConnection)) {
+                $model->created_by = $userConnection['user_id'];
+            }
+        }
         if ($model->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
             $model->scenario = RegistrationForm::SCENARIO_EXISTING_LEARNER;
         }
         else {
             $model->scenario = RegistrationForm::SCENARIO_OBE_REGISTRATION;
         }
+        if(in_array($indexList['is_special_category'], $skipOtpCategories)){
+            $params['is_special_category'] = $indexList['is_special_category'];
+            $model->validate_otp = 0;
+        }
         $model->form_step = !Yii::$app->student->isGuest ? $this->_studentModel->form_step : 0;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
+            if (empty($model->guid)) {
+                if($model->validate_otp == 0){
+                    $model->mobile_no = Student::generateMobileNumber($model->is_special_category);
+                    //$model->mobile_no = '1111111110';
+                    $model->email = $model->mobile_no.'@nios.ac.in';
+                }
+            }
             $isCourseChanged = !empty($this->_studentModel) && ($model->course_code != $this->_studentModel->course_code) ? true : false;
-            
+
             $redirectUrl = 'subject';
-            if($isCourseChanged && $model->course_code == \common\models\Course::SECONDARY){
+            if ($isCourseChanged && $model->course_code == \common\models\Course::SECONDARY) {
                 $model->stream_code = Stream::STREAM_1CODE;
                 $model->block_code = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);
                 $model->is_special_category = 0;
+               
                 $redirectUrl = '/registration/optional-detail';
             }
-            
+
             if ($model->validate() && $model->validateBasicDetail()) {
                 $model->postBasicDetails();
-                return $this->redirect([$redirectUrl]);
+                return $this->redirect(\components\Helper::buildUrl('optional-detail', ['token' => $token]));
             }
             $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
         }
-        return $this->render('_basic-detail', ['model' => $model, 'courseCode' => Yii::$app->session->get('course_code')]);
+        return $this->render('_basic-detail', ['model' => $model, 'token' => $token, 'courseCode' => Yii::$app->session->get('course_code')]);
     }
-    
+
     public function actionSubject()
     {
+        $token = null;
+        $aiUserInfo = $this->_validateAiRegistration();
+        if (!empty($aiUserInfo) && !empty($this->_studentModel)) {
+            $token = $aiUserInfo['token'];
+        }
         $StudentGuid = $this->_studentModel->guid;
         if (empty($StudentGuid)) {
-            return $this->redirect(['optional-detail']);
+            return $this->redirect(\components\Helper::buildUrl('optional-detail', ['token' => $token]));
         }
         $model = new \frontend\models\RegistrationForm;
         if (!empty($StudentGuid)) {
@@ -185,17 +231,22 @@ class ObeRegistrationController extends AppController
             $model->previous_marksheet = UploadedFile::getInstance($model, 'previous_marksheet');
             if ($model->validate() && $model->validateSubject($this->_studentModel)) {
                 $model->postSubjectDetail($this->studentId);
-                return $this->redirect(['study-center']);
+                 return $this->redirect(\components\Helper::buildUrl('study-center', ['token' => $token]));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
-        return $this->render('_subject', ['model' => $model]);
+        return $this->render('_subject', ['model' => $model, 'token' => $token]);
     }
 
     public function actionStudyCenter()
     {
+        $token = null;
+        $aiUserInfo = $this->_validateAiRegistration();
+        if (!empty($aiUserInfo) && !empty($this->_studentModel)) {
+            $token = $aiUserInfo['token'];
+        }
         if ($this->_studentModel->form_step < 3) {
-            return $this->redirect(['subject']);
+            return $this->redirect(\components\Helper::buildUrl('subject', ['token' => $token]));
         }
 
         $model = new \frontend\models\RegistrationForm;
@@ -211,17 +262,22 @@ class ObeRegistrationController extends AppController
                 if ($this->_studentModel->is_special_category != Student::SPECIAL_CATEGORY_NEPIA) {
                     \common\models\StudentStudyCenter::checkStudyCenterData();
                 }
-                return $this->redirect(['document-upload']);
+                return $this->redirect(\components\Helper::buildUrl('document-upload', ['token' => $token]));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
-        return $this->render('_study-center', ['model' => $model]);
+        return $this->render('_study-center', ['model' => $model, 'token' => $token]);
     }
 
     public function actionDocumentUpload()
     {
+        $token = null;
+        $aiUserInfo = $this->_validateAiRegistration();
+        if (!empty($aiUserInfo) && !empty($this->_studentModel)) {
+            $token = $aiUserInfo['token'];
+        }
         if ($this->_studentModel->form_step < 4) {
-            return $this->redirect(['study-center']);
+            return $this->redirect(\components\Helper::buildUrl('study-center', ['token' => $token]));
         }
 
         $model = new \frontend\models\RegistrationForm;
@@ -252,7 +308,7 @@ class ObeRegistrationController extends AppController
 
             if ($model->validate() && $model->validateUploads() && $model->UploadFiles()) {
                 $model->postDocumentUpload();
-                return $this->redirect(['review']);
+                return $this->redirect(\components\Helper::buildUrl('review', ['token' => $token]));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
@@ -260,12 +316,18 @@ class ObeRegistrationController extends AppController
                     'model' => $model,
                     'studentDocuments' => $studentDocuments,
                     'documentComments' => $documentComments,
-                    'docStatus' => $docStatus
+                    'docStatus' => $docStatus,
+                     'token' => $token
         ]);
     }
 
     public function actionReview()
     {
+        $token = null;
+        $aiUserInfo = $this->_validateAiRegistration();
+        if (!empty($aiUserInfo) && !empty($this->_studentModel)) {
+            $token = $aiUserInfo['token'];
+        }
         if ($this->_studentModel->form_step < 5) {
             return $this->redirect(['document-upload']);
         }
@@ -292,10 +354,11 @@ class ObeRegistrationController extends AppController
                     'studentDocuments' => $studentDocuments,
                     'studentFees' => $studentFees,
                     'studentTransaction' => $studentTransaction,
-                    'studentAddress' => $studentAddress
+                    'studentAddress' => $studentAddress,
+                     'token' => $token
         ]);
     }
-    
+
     public function actionGetDistrict()
     {
         if (Yii::$app->request->isAjax) {
@@ -320,7 +383,7 @@ class ObeRegistrationController extends AppController
         }
         return $str;
     }
-    
+
     public function actionCheckStudentData()
     {
         if (Yii::$app->request->isAjax) {
@@ -348,7 +411,7 @@ class ObeRegistrationController extends AppController
             ];
         }
     }
-    
+
     public function actionSendOtp()
     {
         $postData = Yii::$app->request->post();
@@ -474,7 +537,7 @@ class ObeRegistrationController extends AppController
             ];
         }
     }
-    
+
     public function actionAddStudent()
     {
         if (Yii::$app->request->isAjax) {
@@ -511,7 +574,7 @@ class ObeRegistrationController extends AppController
             }
         }
     }
-    
+
     public function actionGetPincode()
     {
         if (Yii::$app->request->isAjax) {
@@ -526,7 +589,7 @@ class ObeRegistrationController extends AppController
             return '';
         }
     }
-    
+
     public function actionGetStudyCenter()
     {
         if (Yii::$app->request->isAjax) {
@@ -548,7 +611,7 @@ class ObeRegistrationController extends AppController
             ];
         }
     }
-    
+
     public function actionSubmitStudyCenter()
     {
         if (Yii::$app->request->isAjax) {
@@ -668,45 +731,79 @@ class ObeRegistrationController extends AppController
             ];
         }
     }
-    
+
     public function actionDeleteStudyCenter()
     {
         $postData = Yii::$app->request->post();
-        if(empty($postData['guid'])){
+        if (empty($postData['guid'])) {
             throw new \components\exceptions\AppException('guid can\'t be empty');
         }
-        
+
         $studentModel = Student::findByGuid($postData['guid'], [
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-        
-        if(empty($studentModel)){
+
+        if (empty($studentModel)) {
             throw new \components\exceptions\AppException('invalid guid');
         }
-        
+
         $studentStudyCenters = \common\models\StudentStudyCenter::findByStudentId($studentModel->id, [
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-            'resultCount' => ModelCache::RETURN_ALL
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => ModelCache::RETURN_ALL
         ]);
-        
-        if(empty($studentStudyCenters)){
+
+        if (empty($studentStudyCenters)) {
             return \components\Helper::outputJsonResponse([
-                'success' => 0
+                        'success' => 0
             ]);
         }
-        
+
         foreach ($studentStudyCenters as $key => $studentStudyCenter) {
             $studentStudyCenter->delete();
         }
-        
+
         $studentModel->study_center_country = NULL;
         $studentModel->study_center_state = NULL;
         $studentModel->study_center_district = NULL;
         $studentModel->save(true, ['study_center_country', 'study_center_state', 'study_center_district']);
-        
+
         return \components\Helper::outputJsonResponse([
-            'success' => 1
+                    'success' => 1
         ]);
+    }
+
+     private function _validateAiRegistration()
+    {
+        $token = Yii::$app->request->get('token');
+        if (!empty($token)) {
+
+            $userModel = \common\models\User::findByToken($token);
+            if (empty($userModel) || $userModel['api_auth_token_expiry'] < time()) {
+                throw new \components\exceptions\AppException('Sorry, Token has been exipred. Please try again', 403);
+            }
+
+            $connection = \common\models\UserConnection::findByUserId($userModel['id'], ['notNullstudyCenterId' => true]);
+            if (empty($connection)) {
+                throw new \components\exceptions\AppException("Invalid argument passed.", 403);
+            }
+            
+            $studyCenterModel = \common\models\StudyCenter::findById($connection['study_center_id']);
+            
+            if($studyCenterModel['country_code'] == \common\models\location\Country::INDIA_COUNTRY){
+                //throw new \components\exceptions\AppException("Study Center country code is India.", 403);
+            }
+
+            return [
+                'id' => $userModel['id'],
+                'guid' => $userModel['guid'],
+                'token' => $userModel['api_auth_token'],
+                'expiry' => $userModel['api_auth_token_expiry'],
+                'studyCenterId' => $connection['study_center_id'],
+                'country_code' => $studyCenterModel['country_code'],
+            ];
+        }
+
+        return false;
     }
     
     public function actionVerifyPassword($block_code, $special_category)
@@ -715,20 +812,24 @@ class ObeRegistrationController extends AppController
             throw new \components\exceptions\AppException("Invalid argument passed.", 403);
         }
         $model = new \frontend\models\RegistrationForm;
+        $token = null;
+        $aiUserInfo = $this->_validateAiRegistration();
+        if (!empty($aiUserInfo)) {
+            $token = $aiUserInfo['token'];
+        }
         $model->scenario = RegistrationForm::SCENARIO_PASSWORD_VERIFICATION;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
-            if($model->project_password == RegistrationForm::PROJECT_PASSWORD){
-                return $this->redirect(Url::toRoute(['/modules/obe-registration/index', 'stream_code' => Stream::STREAM_5CODE, 'block_code' => $block_code, 'is_special_category' => $special_category]) );
+            if ($model->project_password == RegistrationForm::PROJECT_PASSWORD) {
+                return $this->redirect(Url::toRoute(['/modules/obe-registration/index', 'stream_code' => Stream::STREAM_5CODE, 'block_code' => $block_code,  'is_special_category' => $special_category,'token' => $token]) );
             }
-            
+
             $this->setErrorMessage('Your Password does not match with Project Registration Password. Please contact the Project Administrator for any queries.');
         }
-        
+
         return $this->render('partials/_verify-password', [
                     'model' => $model
         ]);
     }
-    
 
 }
