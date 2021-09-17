@@ -62,7 +62,7 @@ $form = ActiveForm::begin([
                                                     ->label('<span class="is__form__label--title">Enrollment No</span>
                                                 <span class="is__form__label--info" data-toggle="tooltip" title=""><i class="fa fa-question-circle-o"></i></span>');
                                             ?> 
-                                             <?php if ($type != Student::EXAM_REGISRTATION || $type!=  Student::TMA_REGISRTATION): ?>
+                                             <?php if ($type != Student::EXAM_REGISRTATION && $type!=  Student::TMA_REGISRTATION): ?>
                                             <?= 
                                                 $form->field($model, 'academic_year', [
                                                     'template' => "{label}\n {input}\n {hint}\n{error}",
@@ -209,7 +209,7 @@ $form = ActiveForm::begin([
                                                         </tr> 
                                                         <tr>
                                                             <td><strong>2.</strong></td>
-                                                            <td>The last date for submission of TMAs along with the TMA late fee at respective Regional Centre is 15th June, 2021 </td>
+                                                            <td>The last date for submission of TMAs along with the TMA late fee at respective Regional Centre is 28th Sept, 2021 </td>
                                                         </tr>  
                                                         <tr>
                                                                                 <td><strong>3.</strong></td>
