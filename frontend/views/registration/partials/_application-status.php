@@ -5,9 +5,29 @@ use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use common\models\Transaction;
 use common\models\StudentSubject;
+use common\models\StudentExamSubject;
+use common\models\caching\ModelCache;
+use common\models\StudentFee;
 
 $this->title = 'Admission Status';
 $eserviceList = \common\models\Eservice::getList();
+$studentExamFee = StudentFee::getStudentExamFee($studentModel['id']);
+$activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
+$examSubjects = StudentExamSubject::findByStudentId($studentModel['id'], [
+    'selectCols' => ['student_exam_subject.*', 'subject.name as subjectName'],
+    'resultCount' => ModelCache::RETURN_ALL,
+    'joinWithSubject' => 'innerJoin',
+    'orderBy' => ['subject.code' => SORT_ASC],
+    'academicYearCode' => $activeExamBlock['academicYearCode'],
+    'blockCode' => $activeExamBlock['blockCode']
+]);
+
+$examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId($studentModel['id'], [
+    'selectCols' => ['student_exam_subject_archieve.*', 'subject.name as subjectName'],
+    'resultCount' => ModelCache::RETURN_ALL,
+    'joinWithSubject' => 'innerJoin',
+    'orderBy' => ['subject.code' => SORT_ASC]
+]);
 ?>
 <div class="container">
     <div class="row">
@@ -348,7 +368,58 @@ $eserviceList = \common\models\Eservice::getList();
                             </div>   
                         </div>
                     <?php } ?>
-                    
+                    <?php if (!empty($examSubjects)) { ?>    
+                        <div class="is__review-section">
+                            <div class="is__review-section--title"><span class="text">Public Exam Subjects</span></div>
+                            <div class="table__structure">
+                                <div class="table-responsive">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Subject Name</th>
+                                                
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <?php foreach($examSubjects as $key => $subject): ?>
+                                                <tr>
+                                                    <td><?= ++$key; ?></td>
+                                                    <td><?= $subject['subjectName']."-".$subject['subject_code']; ?></td>
+                                                </tr>
+                                            <?php endforeach; ?>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>   
+                        </div>
+                    <?php } ?>
+                    <?php if (!empty($examSubjectsArchive)) { ?>    
+                        <div class="is__review-section">
+                            <div class="is__review-section--title"><span class="text">Archived Public Exam Subjects</span></div>
+                            <div class="table__structure">
+                                <div class="table-responsive">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Subject Name</th>
+                                                
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <?php foreach($examSubjectsArchive as $key => $subject): ?>
+                                                <tr>
+                                                    <td><?= ++$key; ?></td>
+                                                    <td><?= $subject['subjectName']."-".$subject['subject_code']; ?></td>
+                                                </tr>
+                                            <?php endforeach; ?>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>   
+                        </div>
+                    <?php } ?>
                     <?php if(!empty($studentTransaction)): ?>
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">Transaction Details</span></div>
