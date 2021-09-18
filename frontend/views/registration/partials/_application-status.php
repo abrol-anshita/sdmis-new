@@ -8,6 +8,7 @@ use common\models\StudentSubject;
 use common\models\StudentExamSubject;
 use common\models\caching\ModelCache;
 use common\models\StudentFee;
+use common\models\Stream;
 
 $this->title = 'Admission Status';
 $eserviceList = \common\models\Eservice::getList();
@@ -291,6 +292,7 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                                                 <th>Result Status</th>
                                                 <th>Applied For TMA</th>
                                                 <th class="text-right">TMA Status/Marks</th>
+                                                
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -300,12 +302,14 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                                                     <td><?= $subject['subject_code']."-".$subject['name']; ?></td>
                                                     <td><?= $subject['result'] == StudentSubject::IS_RESULT_PASS ? 'Passed' : '';?></td>
                                                     <td><?= $subject['is_tma'] == StudentSubject::IS_TMA_YES? 'Yes' : '' ?></td>
+                                                    <?php if($studentModel['stream_code'] == Stream::STREAM_1CODE): ?>
                                                     <td class="text-right">
                                                         <?= empty($subject['tma_marks']) && !empty(StudentSubject::getTmsStatus()[$subject['tma_received']]) ? 
                                                             StudentSubject::getTmsStatus()[$subject['tma_received']] : 
                                                             (($subject['tma_received'] == StudentSubject::TMA_RECEIVE_AI) ? $subject['tma_marks']. "(Submitted by AI)" : (($subject['tma_received'] == StudentSubject::TMA_RECEIVE_RC) ? $subject['tma_revised_marks'] . "(Submitted by RC)" : ''));
                                                         ?>
                                                     </td>
+                                                    <?php endif; ?>
                                                 </tr>
                                             <?php endforeach; ?>
                                         </tbody>
