@@ -29,8 +29,9 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                             <th>#</th>
                             <th>Subject</th>
                             <th>Result Status</th>
+                             <?php if($model->stream_code == Stream::STREAM_1CODE): ?>
                             <th>Applied For TMA</th>
-                            <?php if($model->stream_code == Stream::STREAM_1CODE): ?>
+                           
                             <th>TMA Status/Marks</th>
                             <?php endif; ?>
                         </tr>
@@ -48,6 +49,7 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                                            echo '';      
                                         }
                                     ?></td>
+                                     <?php if($model->stream_code == Stream::STREAM_1CODE): ?>
                                     <td><?php
                                         if($subject->is_tma == StudentSubject::IS_TMA_YES){
                                            echo 'Yes';
@@ -55,7 +57,7 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                                            echo '';      
                                         }
                                     ?></td>
-                                     <?php if($model->stream_code == Stream::STREAM_1CODE): ?>
+                                    
                                     <td><?= empty($subject->tma_marks) && !empty(StudentSubject::getTmsStatus()[$subject->tma_received]) ? 
                                         StudentSubject::getTmsStatus()[$subject->tma_received] : 
                                         $subject->tma_marks; ?>

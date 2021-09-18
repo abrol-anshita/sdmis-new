@@ -290,9 +290,10 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                                                 <th>#</th>
                                                 <th>Subject</th>
                                                 <th>Result Status</th>
+                                                <?php if($studentModel['stream_code'] == Stream::STREAM_1CODE): ?>
                                                 <th>Applied For TMA</th>
                                                 <th class="text-right">TMA Status/Marks</th>
-                                                
+                                                  <?php endif; ?>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -301,8 +302,9 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                                                     <td><?= ++$key; ?></td>
                                                     <td><?= $subject['subject_code']."-".$subject['name']; ?></td>
                                                     <td><?= $subject['result'] == StudentSubject::IS_RESULT_PASS ? 'Passed' : '';?></td>
-                                                    <td><?= $subject['is_tma'] == StudentSubject::IS_TMA_YES? 'Yes' : '' ?></td>
                                                     <?php if($studentModel['stream_code'] == Stream::STREAM_1CODE): ?>
+                                                    <td><?= $subject['is_tma'] == StudentSubject::IS_TMA_YES? 'Yes' : '' ?></td>
+                                                    
                                                     <td class="text-right">
                                                         <?= empty($subject['tma_marks']) && !empty(StudentSubject::getTmsStatus()[$subject['tma_received']]) ? 
                                                             StudentSubject::getTmsStatus()[$subject['tma_received']] : 
