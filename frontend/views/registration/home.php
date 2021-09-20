@@ -39,10 +39,10 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                         <a href="http://voc.nios.ac.in/search" target="_blank">Voc. Hall Ticket</a>  
                     </div>-->
 
-                    <!-- <div class="marquee__wrapper-action">
+                     <!-- <div class="marquee__wrapper-action">
                         <a href="<?= Url::toRoute(['/search']) ?>" target="_blank">Public Exam Hall Ticket (Theory & Practical) March-May-2019</a> 
-                    </div>
-                    <div class="marquee__wrapper-action">
+                    </div> -->
+              <!--      <div class="marquee__wrapper-action">
                         <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet-2019(Aprtil-May)revised.pdf" target="_blank">Date Sheet for Secondary/SR.Secondary Examinations, March-May-2019</a> 
                     </div> -->
                     <?php if (Yii::$app->student->isGuest) : ?>
@@ -65,9 +65,9 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
 <!--                            <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/Date sheet Jan 2021_Overseas.pdf" target="_blank">Datesheet Jan/Feb 2021(Overseas)</a>
                             </div>-->
-<!--                            <div class="quick__links-items item--main">
-                                <a href="<?= Url::toRoute(['/search/hall-ticket']) ?>" target="_blank">Public Exam Hall Ticket (Theory & Practical) <?= \Yii::$app->params['public.exam.label'] ?></a>
-                            </div>-->
+                           <div class="quick__links-items item--main">
+                                <a href="<?= Url::toRoute(['/search']) ?>" target="_blank">Public Exam Hall Ticket (Theory & Practical) <?= \Yii::$app->params['public.exam.label'] ?></a>
+                            </div>
 <!--                            <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/Uninterrupted_teaching_learning_for_learners_CM.JPG" target="_blank">Uninterrupted Teaching</a>
                             </div>-->

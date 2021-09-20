@@ -8,6 +8,7 @@
 
 namespace frontend\models;
 
+use Yii;
 /**
  * Description of HallTicketForm
  *
