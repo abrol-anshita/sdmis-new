@@ -43,7 +43,7 @@ $this->title = 'Hall Ticket';
             ?>
 
             <?= Html::submitButton('Submit', ['class' => 'button blue button--small button--block button--radius', 'name' => 'search-button']) ?>
-            <p class="mt-2"><a href="<?=Yii::$app->params['staticHttpPath']?>/dist/Instructions_for exam_in_Covid-19_Pandemic.pdf" class="text-warning"><i class="fa fa-download"></i>Download Instrustions for Practical and Theory Exams during Covid-19</a></p>
+            <p class="mt-2"><a href="<?=Yii::$app->params['staticHttpPath']?>/dist/Instructions_for exam_in_Covid-19_Pandemic.pdf" class="text-warning"><i class="fa fa-download"></i>Download Instructions for Practical and Theory Exams during Covid-19</a></p>
             <div class="check__element-content-note">
                 <p>Enter the 12 digit roll number and select hall ticket type then click submit to get the hall ticket.</p> 
             </div>
