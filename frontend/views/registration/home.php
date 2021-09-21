@@ -66,9 +66,9 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
 <!--                            <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/Date sheet Jan 2021_Overseas.pdf" target="_blank">Datesheet Jan/Feb 2021(Overseas)</a>
                             </div>-->
-                           <div class="quick__links-items item--main">
+                           <!-- <div class="quick__links-items item--main">
                                 <a href="<?= Url::toRoute(['/search']) ?>" target="_blank">Public Exam Hall Ticket (Theory & Practical) <?= \Yii::$app->params['public.exam.label'] ?></a>
-                            </div>
+                            </div> -->
 <!--                            <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/Uninterrupted_teaching_learning_for_learners_CM.JPG" target="_blank">Uninterrupted Teaching</a>
                             </div>-->
