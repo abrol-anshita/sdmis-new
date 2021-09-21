@@ -859,6 +859,12 @@ class AdminSidebarWidget extends Widget
                 'name' => 'Map Practical Centre',
                 'target' => '_blank',
             ],
+            'ode-practical-list' => [
+                'icon' => 'fa fa-users',
+                'url' => Url::toRoute(['/modules/exam-center/ode-practical-list']),
+                'name' => 'ODE Practical List',
+                'target' => '_blank',
+            ],
             'attendance-unsorted' => [
                 'icon' => 'fa fa-file-pdf-o',
                 'url' => Url::toRoute(['/modules/exam-center/unsorted-attendance']),

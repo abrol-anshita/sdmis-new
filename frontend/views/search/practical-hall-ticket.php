@@ -276,7 +276,7 @@ $params = $encrypt->getData();
                             </tr>
                             <tr> 
                                 <td valign="top" align="left" style="width:15px; font-size:8pt; padding:1mm; line-height:150%;">3.</td>
-                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">All the Practical Examinations will be held at the respective AIs where candidates is enrolled during his/her admission unless otherwise (cancelled/non functional AIs) notified by the concerned Regional Center.</td>
+                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">All the Practical Examinations will be held at the Practical Examination Centre notified by the concerned Regional Center.</td>
                             </tr>
                             <tr> 
                                 <td valign="top" align="left" style="width:15px; font-size:8pt; padding:1mm; line-height:150%;">4.</td>
