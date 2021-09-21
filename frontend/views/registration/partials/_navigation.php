@@ -255,6 +255,11 @@ use common\models\Student;
                                                         Download Receipt
                                                     </a> 
                                                 </li>
+                                                <li>
+                                                    <a href="<?= Url::toRoute(['/search']) ?>" target="_blank">
+                                                    Public Exam Hall Ticket (Practical) <?= \Yii::$app->params['public.exam.label'] ?>
+                                                    </a>
+                                                </li>
                                             <?php endif; ?>
 <?php if (!Yii::$app->student->isGuest && StudentExamSubject::hasPaymentAccess(Yii::$app->student->identity->id)): ?>
                                                 <li class="">
