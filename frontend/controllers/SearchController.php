@@ -25,7 +25,7 @@ class SearchController extends AppController
 
     public function actionIndex()
     {
-       return $this->redirect(['hall-ticket']);
+       //return $this->redirect(['hall-ticket']);
 
         $model = new \frontend\models\HallTicketForm;
         if (!\Yii::$app->student->isGuest) {
@@ -107,7 +107,7 @@ class SearchController extends AppController
     public function actionHallTicket()
     {
         //Hall titcket booking is Closed
-        throw new AppException("Hall Ticket is Closed");
+       // throw new AppException("Hall Ticket is Closed");
 
         $model = new \frontend\models\HallTicketForm;
         if (!\Yii::$app->student->isGuest) {
@@ -137,7 +137,7 @@ class SearchController extends AppController
                 $studentModel = Student::findByEnrollment($model->roll_number);
                 
                 // Added temporarily for Bhopal & Gandhi Nagar RC
-                if($studentModel['regional_code'] ==118 ){
+                if($studentModel['regional_code'] ==105 ){
                     throw new AppException("Hall Ticket is Closed");
                 }
                 if (!empty($studentModel)) {
