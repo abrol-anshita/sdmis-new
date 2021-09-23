@@ -81,9 +81,9 @@ class HallTicketForm extends \yii\base\Model
         $studentModel = \common\models\Student::findByEnrollment($rollNumber);
        
         // Added temporary
-        if($studentModel['regional_code'] ==105 ){
-                    throw new AppException("Hall Ticket is Closed");
-        }
+//        if($studentModel['regional_code'] ==105 ){
+//                    throw new AppException("Hall Ticket is Closed");
+//        }
         if ($studentModel !== NULL) {
             $params = [
                 'selectCols' => ['media.cdn_path'],

@@ -137,9 +137,9 @@ class SearchController extends AppController
                 $studentModel = Student::findByEnrollment($model->roll_number);
                 
                 // Added temporarily for Bhopal & Gandhi Nagar RC
-                if($studentModel['regional_code'] ==105 ){
-                    throw new AppException("Hall Ticket is Closed");
-                }
+//                if($studentModel['regional_code'] ==105 ){
+//                    throw new AppException("Hall Ticket is Closed");
+//                }
                 if (!empty($studentModel)) {
                     $studentPhoto = StudentDocument::getStudentPhotoForAttendance($studentModel['id'], [
                                 'type' => StudentDocument::PHOTO
