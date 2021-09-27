@@ -114,7 +114,7 @@ class ObeRegistrationController extends AppController
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             if ($model->validate()) {
-                $stateModel = State::findByCode($model->state_code);
+                $stateModel = \common\models\location\State::findByCode($model->state_code);
                 if (!empty($token) && $stateModel['country_code'] != $countryCode) {
                     throw new \components\exceptions\AppException('Invalid state selected');
                 }
@@ -196,7 +196,7 @@ class ObeRegistrationController extends AppController
 
             if ($model->validate() && $model->validateBasicDetail()) {
                 $model->postBasicDetails();
-                return $this->redirect(\components\Helper::buildUrl('optional-detail', ['token' => $token]));
+                return $this->redirect(\components\Helper::buildUrl($redirectUrl, ['token' => $token]));
             }
             $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
         }
