@@ -11,10 +11,23 @@ $studentModel = Yii::$app->student->identity;
 $existStudyCentre = \common\models\StudentStudyCenter::findByStudentId($studentModel->id, [
     'existOnly' => true
 ]);
+$studyCenterGuid = "";
+if (!empty($token)) {
+    $user = \common\models\User::findByToken($token);
+    if (!empty($user)) {
+        $connection = \common\models\UserConnection::findByUserId($user['id'], ['notNullstudyCenterId' => true]);
+        if (!empty($connection)) {
+            $studyCenter = common\models\StudyCenter::findById($connection['study_center_id']);
+            $model->study_center_district = $studyCenter['district_code'];
+            $studyCenterGuid = $studyCenter['guid'];
+        }
+    }
+}
 ?>
 <?php
 $form = ActiveForm::begin([
             'id' => 'StudyCenterForm',
+            'action' => components\Helper::buildUrl("/modules/obe-registration/study-center", ['token' => $token]),
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off'
@@ -84,7 +97,8 @@ $form = ActiveForm::begin([
                                                             'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                             'labelOptions' => ['class' => 'is__form__label']])
                                                         ->dropDownList(\common\models\location\District::getDistrictDropdown([
-                                                                    'isStudyCenterDistrict' => 1
+                                                                    'isStudyCenterDistrict' => 1,
+                                                             'data-study-center-guid' => $studyCenterGuid
                                                                 ]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select District'])
                                                         ->label('<span class="is__form__label--title">District</span>');
                                                 ?>

@@ -42,6 +42,7 @@ if($model->course_code == Course::OBE_LEVEL_A){
 <?php
 $form = ActiveForm::begin([
             'id' => 'BasicDetailForm',
+            'action' => components\Helper::buildUrl("/modules/obe-registration/basic-detail", ['token' => $token]),
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off',
