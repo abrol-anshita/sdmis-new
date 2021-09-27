@@ -1269,6 +1269,7 @@ class RegistrationController extends AppController
 
             $params = [];
             $studentData = [];
+            $params['isDeleted'] = 0;
             if ($model->reference_no) {
                 $params['referenceNo'] = $model->reference_no;
             }
