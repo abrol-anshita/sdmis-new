@@ -47,6 +47,12 @@ else {
                                         Register Student For Stream 2
                                         <a class="text__cyan" href="<?= Yii::$app->params['domain'] . '/auth/impersonate?guid=' . Yii::$app->user->identity->guid . '&studentguid=&streamCode=' . Stream::STREAM_2CODE ?>" target="_blank">Click Here</a> 
                                     </p>
+                                    <?php if (Yii::$app->user->hasOoscManagerRole()): ?>
+                                        <p class="text-center">
+                                            Register Student For Stream 5
+                                            <a class="text__cyan" href="<?= Yii::$app->params['domain'] . '/auth/impersonate?guid=' . Yii::$app->user->identity->guid . '&studentguid=&streamCode=' . Stream::STREAM_5CODE ?>" target="_blank">Click Here</a> 
+                                        </p>
+                                    <?php endif; ?>
                                 <?php endif; ?>
                                 <?php if($hasShortFee): ?>
                                     <p class="text-center">
