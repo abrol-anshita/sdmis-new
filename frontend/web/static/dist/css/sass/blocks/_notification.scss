@@ -1,0 +1,43 @@
+/* Begin Vocal 
+   ================================ */  
+.c-natification {
+    $notification: &;
+    @include flexbox();
+    @include flex-direction(column, vertical);
+    &__item {
+        width: 100%;
+        
+        margin-bottom: 15px;
+        & .link {
+            width: 100%;
+            display: block;
+            padding:12px;
+            padding-right:30px;
+            padding-top: 17px;
+            position: relative;
+            box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.3);
+            @include font-size(15);
+            @extend .font-bold;
+            & .icon {
+                width: 30px;
+                height: 40px;
+                position:absolute;
+                right: 8px;
+                top: -17px;
+                background: url(../images/icons/pdf.png) no-repeat ;
+                font-size:0px;  
+            }
+            & .date {
+                padding:6px;
+                @include font-size(12);
+                @extend .font-regular;
+                position:absolute;
+                left: 8px;
+                top: -15px;
+                color:white;
+                @include border-radius(4px);
+                background-color: #df6f1c;
+            }
+        }
+    }
+}

@@ -139,16 +139,17 @@ class MstEvent extends BaseMstEvent
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['endDate' => $endDate], $params));
     }
-    public static function findCurrentNews($type)
+    public static function findCurrentNews($type, $params=[])
     {
 
-        $params = [
+        $queryparams = [
             'selectCols' => 'mst_event.*, media.cdn_path',
             'joinMedia' => 'leftJoin',
             'dateRange'=> true, 'resultCount'=> 'all',
             'type' => $type,
         ];
-        return self::findByParams($params);
+        return self::findByParams(\yii\helpers\ArrayHelper::merge( $queryparams, $params));
+        // return self::findByParams($params);
     }
 
     public static function getNotificationType()

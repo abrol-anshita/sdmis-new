@@ -259,6 +259,11 @@ class RegistrationController extends AppController
         }
     }
 
+    public function actionHomeNotifications()
+    {
+        return $this->render('home-notifications');
+    }
+
     public function actionExamCenter()
     {
         if (!Student::isOndemandEligible($this->studentId)) {

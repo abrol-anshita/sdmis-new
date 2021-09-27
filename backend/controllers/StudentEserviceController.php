@@ -313,6 +313,10 @@ class StudentEserviceController extends AdminController
         }
 
         $model = $this->findByModel($postParams['requestGuid']);
+        $studentModal= \common\models\Student::findById($model->student_id);
+        if($studentModal['is_deleted'] == 1){
+            throw new \components\exceptions\AppException('Oops! This student doesn\'t exist.');
+        }
         if ($model->status == StudentEservice::STATUS_REJECTED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
         }
@@ -359,6 +363,7 @@ class StudentEserviceController extends AdminController
     public function actionVerifyEservice()
     {
         $postParams = Yii::$app->request->post();
+        
 
         if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
             throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
@@ -371,6 +376,10 @@ class StudentEserviceController extends AdminController
         }
 
         $model = $this->findByModel($postParams['requestGuid']);
+        $studentModal= \common\models\Student::findById($model->student_id);
+        if($studentModal['is_deleted'] == 1){
+            throw new \components\exceptions\AppException('Oops! This student doesn\'t exist.');
+        }
         //$this->__validateAccess($model);
         if ($model->status == StudentEservice::STATUS_REJECTED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');

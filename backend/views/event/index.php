@@ -5,6 +5,7 @@ use yii\grid\GridView;
 
 $this->title = 'Event Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+$notificationType = \common\models\MstEvent::getNotificationType();
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -25,7 +26,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         </div>
                                     </div>
                                 </div>
-                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'notificationType' => $notificationType]) ?>
                             </div>
                             <?php
                             $gridView = GridView::begin([
@@ -56,6 +57,9 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'label' => 'Type',
+                                        'value' => function ($model) use($notificationType) {
+                                            return (!empty($notificationType[$model->type])) ? $notificationType[$model->type] : "N.A";
+                                        },
                                     ],
                                     [
                                         'attribute' => 'media_id',
