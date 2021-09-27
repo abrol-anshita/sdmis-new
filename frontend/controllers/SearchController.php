@@ -2,10 +2,12 @@
 
 namespace frontend\controllers;
 
+use common\models\caching\ModelCache;
 use Yii;
 use components\Security;
 use common\models\Student;
 use common\models\StudentDocument;
+use common\models\StudentFee;
 use components\exceptions\AppException;
 
 /**
@@ -23,7 +25,7 @@ class SearchController extends AppController
 
     public function actionIndex()
     {
-        return $this->redirect(['hall-ticket']);
+       //return $this->redirect(['hall-ticket']);
 
         $model = new \frontend\models\HallTicketForm;
         if (!\Yii::$app->student->isGuest) {
@@ -71,7 +73,7 @@ class SearchController extends AppController
                 }
             }
         }
-        return $this->render('index', [
+        return $this->render('_hall-ticket-search', [
                     'model' => $model
         ]);
     }
@@ -105,7 +107,7 @@ class SearchController extends AppController
     public function actionHallTicket()
     {
         //Hall titcket booking is Closed
-        throw new AppException("Hall Ticket is Closed");
+       // throw new AppException("Hall Ticket is Closed");
 
         $model = new \frontend\models\HallTicketForm;
         if (!\Yii::$app->student->isGuest) {
@@ -114,7 +116,7 @@ class SearchController extends AppController
         }
         $studentId = \Yii::$app->student->identity->id;
         $studentFeeModel = \common\models\StudentFee::findByStudentId($studentId, [
-                    'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT,
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                     'module' => StudentFee::MODULE_SHORT_FEE,
                     'payStatus' => StudentFee::STATUS_UNPAID
         ]);
@@ -133,6 +135,11 @@ class SearchController extends AppController
                 }
                 $studentPhoto = '';
                 $studentModel = Student::findByEnrollment($model->roll_number);
+                
+                // Added temporarily for Bhopal & Gandhi Nagar RC
+//                if($studentModel['regional_code'] ==105 ){
+//                    throw new AppException("Hall Ticket is Closed");
+//                }
                 if (!empty($studentModel)) {
                     $studentPhoto = StudentDocument::getStudentPhotoForAttendance($studentModel['id'], [
                                 'type' => StudentDocument::PHOTO

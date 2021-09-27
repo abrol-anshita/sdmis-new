@@ -1,6 +1,7 @@
 <?php
 use common\models\StudentSubject;
 use common\models\Student;
+use common\models\Stream;
 
 $url = 'student';
 if (Yii::$app->user->hasMakerRole()) {
@@ -28,8 +29,11 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                             <th>#</th>
                             <th>Subject</th>
                             <th>Result Status</th>
+                             <?php if($model->stream_code == Stream::STREAM_1CODE): ?>
                             <th>Applied For TMA</th>
+                           
                             <th>TMA Status/Marks</th>
+                            <?php endif; ?>
                         </tr>
                     </thead>
                     <tbody>
@@ -45,6 +49,7 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                                            echo '';      
                                         }
                                     ?></td>
+                                     <?php if($model->stream_code == Stream::STREAM_1CODE): ?>
                                     <td><?php
                                         if($subject->is_tma == StudentSubject::IS_TMA_YES){
                                            echo 'Yes';
@@ -52,10 +57,12 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                                            echo '';      
                                         }
                                     ?></td>
+                                    
                                     <td><?= empty($subject->tma_marks) && !empty(StudentSubject::getTmsStatus()[$subject->tma_received]) ? 
                                         StudentSubject::getTmsStatus()[$subject->tma_received] : 
                                         $subject->tma_marks; ?>
                                     </td>
+                                    <?php endif; ?>
                                     <?php if ((Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole())
                                             && $subject->result != StudentSubject::IS_RESULT_PASS
                                             && Student::deleteSubjectValidation($model->id)): ?>

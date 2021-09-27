@@ -83,7 +83,7 @@ class ExamCentrePractical extends BaseExamCentrePractical
             $modelAQ->andWhere($tableName . '.district_code =:districtCode', [':districtCode' => $params['districtCode']]);
         }
         
-        
+        // echo $modelAQ->createCommand()->getRawSql(); die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 

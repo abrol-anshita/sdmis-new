@@ -7,7 +7,9 @@
  */
 
 namespace frontend\models;
+use components\exceptions\AppException;
 
+use Yii;
 /**
  * Description of HallTicketForm
  *
@@ -77,6 +79,11 @@ class HallTicketForm extends \yii\base\Model
     public static function findStudentPhoto($rollNumber)
     {
         $studentModel = \common\models\Student::findByEnrollment($rollNumber);
+       
+        // Added temporary
+//        if($studentModel['regional_code'] ==105 ){
+//                    throw new AppException("Hall Ticket is Closed");
+//        }
         if ($studentModel !== NULL) {
             $params = [
                 'selectCols' => ['media.cdn_path'],

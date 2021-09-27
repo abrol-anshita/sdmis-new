@@ -62,7 +62,7 @@ $form = ActiveForm::begin([
                                                     ->label('<span class="is__form__label--title">Enrollment No</span>
                                                 <span class="is__form__label--info" data-toggle="tooltip" title=""><i class="fa fa-question-circle-o"></i></span>');
                                             ?> 
-                                             <?php if ($type != Student::EXAM_REGISRTATION): ?>
+                                             <?php if ($type != Student::EXAM_REGISRTATION && $type!=  Student::TMA_REGISRTATION): ?>
                                             <?= 
                                                 $form->field($model, 'academic_year', [
                                                     'template' => "{label}\n {input}\n {hint}\n{error}",
@@ -199,26 +199,17 @@ $form = ActiveForm::begin([
                                         <?php endif; ?>
                                             
                                         <?php if ($type == Student::TMA_REGISRTATION): ?>
-                                            <div class="page__head m-0 mb-4"> 
-                                                <div class="page__head-detail">
-                                                    <span>
-                                                        <strong>As per the notification no 50/2021 and 52/2021 dated 07th June 2021:  </strong>
-                                                    </span> 
-                                                </div> 
-                                            </div> 
                                             <div class="data--table mb-5">
                                                 <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
                                                             <td><strong>1.</strong></td> 
-                                                            <td> The Senior Secondary and Secondary learners who have not submitted the TMA for 
-any reason but they have already submitted the examination fee for June 2021 public Examination are only being allowed to submit their Original TMAs at their respective   Regional Centre along with the payment receipt of TMA late fee which is to be paid online only through their	dashboard on the student portal
+                                                            <td> The Senior Secondary and Secondary learners who have not submitted the TMA for any reason but they have already submitted the examination fee for Oct/Nov 2021 public Examination are only being allowed to submit their Original TMAs at their respective Regional Centre along with the payment receipt of TMA late fee which is to be paid online only through their dashboard on the student portal 
 (<a href = 'https://sdmis.nios.ac.in'>https://sdmis.nios.ac.in</a>) </td>  
                                                         </tr> 
                                                         <tr>
                                                             <td><strong>2.</strong></td>
-                                                            <td>The last date for submission of TMAs along with the TMA late fee at 
-respective Regional Centre is 15th June, 2021 </td>
+                                                            <td>The last date for submission of TMAs along with the TMA late fee at respective Regional Centre is 28th Sept, 2021 </td>
                                                         </tr>  
                                                         <tr>
                                                                                 <td><strong>3.</strong></td>

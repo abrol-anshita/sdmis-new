@@ -20,7 +20,7 @@ $this->title = 'Hall Ticket';
             <figure>
                 <img align="center" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-hall-ticket-logo.png" alt="Intimation / Hall Ticket For <?= \Yii::$app->params['public.exam.label'] ?> - Secondary & Sr. Secondary Examination" class="img-fluid" />
             </figure> 
-            <h2 class="title">Hall Ticket generation for <?= \Yii::$app->params['public.exam.label'] ?> Examination (Theory & Practical)</h2>
+            <h2 class="title">Hall Ticket generation for <?= \Yii::$app->params['public.exam.label'] ?> Examination (Practical)</h2>
             <?=
                     $form->field($model, 'roll_number', [
                         'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
@@ -36,14 +36,14 @@ $this->title = 'Hall Ticket';
                         'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                     ->dropDownList([
-                        frontend\models\HallTicketForm::TYPE_THEORY => 'Hall Ticket for Theory Examination',
+                        // frontend\models\HallTicketForm::TYPE_THEORY => 'Hall Ticket for Theory Examination',
                         frontend\models\HallTicketForm::TYPE_PRACTICAL => 'Hall Ticket for Practical Examination',
                             ], ['class' => 'chzn-search chznSearchSingle']
                     )->label('<span class="is__form__label--title">Hall Ticket Type</span>');
             ?>
 
             <?= Html::submitButton('Submit', ['class' => 'button blue button--small button--block button--radius', 'name' => 'search-button']) ?>
-            <p class="mt-2"><a href="<?=Yii::$app->params['staticHttpPath']?>/dist/Instructions_for exam_in_Covid-19_Pandemic.pdf" class="text-warning"><i class="fa fa-download"></i>Download Instrustions for Practical and Theory Exams during Covid-19</a></p>
+            <p class="mt-2"><a href="<?=Yii::$app->params['staticHttpPath']?>/dist/Instructions_for exam_in_Covid-19_Pandemic.pdf" class="text-warning"><i class="fa fa-download"></i>Download Instructions for Practical and Theory Exams during Covid-19</a></p>
             <div class="check__element-content-note">
                 <p>Enter the 12 digit roll number and select hall ticket type then click submit to get the hall ticket.</p> 
             </div>

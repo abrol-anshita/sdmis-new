@@ -700,12 +700,69 @@ class ExamCenterController extends \backend\controllers\AdminController
 
         if(Yii::$app->request->isPost){
             $postParams = Yii::$app->request->post();
-            echo "<pre>"; print_r($postParams); die;
             if($model->load($postParams) && $model->validate() && $model->save()){
                 $this->setSuccessMessage('Practical Exam Center added successfully.');
             }
         }
 
         return $this->render('map-practical-centre', ['model' => $model]);
+    }
+
+    public function actionOdePracticalList()
+    {
+        $model = new ExamOnDemand;
+        $model->exam_center_code = $this->examCenterCode;
+        if(Yii::$app->request->isPost){
+            $postParams = Yii::$app->request->post();
+            $subjectCode = $postParams['ExamOnDemand']['subject_code'];
+            $streamCode = $postParams['ExamOnDemand']['block_code'];
+            if(!empty($streamCode)){
+                $activeBlockDate = Block::getActiveBlockDate($streamCode);
+                $queryParams = [
+                    'selectCols' => [
+                        'exam_on_demand.*',
+                        'exam_centre_practical.code',
+                        'exam_centre_practical.name as pracName',
+                        'exam_centre_practical.address as pracAdd',
+                        'exam_centre_practical.address1 as pracAdd1',
+                        'exam_centre_practical.address2 as pracAdd2',
+                    ],
+                    'joinExamCentrePractical' => true,
+                    'academicYearCode' => $activeBlockDate['academic_year_code'],
+                    'blockCode' => $activeBlockDate['block_code'],
+                    'subjectCode' => $subjectCode,
+                    'orderBy' => [
+                        'practical_centre_code' => SORT_ASC,
+                        'student_id' => SORT_ASC
+                    ],
+                    'isPracticalAssign' => true,
+                    'resultCount' => ModelCache::RETURN_ALL,
+                ];
+                $qParams = [
+                    'academicYearCode' => $activeBlockDate['academic_year_code'],
+                    'examCenterCode' => $this->examCenterCode,
+                    'blockCode' => $activeBlockDate['block_code'],
+                    'subjectIsPractical' => 1
+                ];
+                $subjectList = ExamOnDemand::getSubjectDropdown($qParams);
+                $examOnDemandModel = ExamOnDemand::findByExamCenterCode($this->examCenterCode, $queryParams);
+                $queryParams['examCenterCode'] = $this->examCenterCode;
+                $studentList = ExamOnDemand::getStudentDropdown($queryParams);
+                $examCentreData = ExamCenter::findByCode($this->examCenterCode);
+                $practicalCetreList = ExamCentrePractical::getExamCenterDropdown(['regionalCode' => $examCentreData['regional_code'],'joinExamCentrePracticalSubject' => true ,'subjectCode' => $subjectCode]);
+                return $this->renderPartial('@common/views/exam-center/student-practical-list',[
+                    'list' => $examOnDemandModel,
+                    'practicalCenter' => $practicalCetreList,
+                    'studentList' => $studentList,
+                    'subjectList' => $subjectList
+                ]);
+
+            }else{
+                $this->setErrorMessage("Sorry, Please Select the Course.");
+            }
+            
+            
+        }
+        return $this->render('exam-practical-list', ['model' => $model]);
     }
 }

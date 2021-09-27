@@ -16,12 +16,14 @@ class EventSearch extends Model
 {
     public $name;
     public $status;
+    public $type;
     
     public function rules()
     {
         return [
             ['status', 'integer'],
-            ['name', 'integer']
+            ['name', 'string'],
+            ['type', 'string']
         ];
     }
     /**
@@ -57,6 +59,7 @@ class EventSearch extends Model
             'is_active' => $this->status
         ]);
         $query->andFilterWhere(['like', 'mst_event.name', $this->name]);
+        $query->andFilterWhere(['mst_event.type' => $this->type]);
         
         return $dataProvider;
     }

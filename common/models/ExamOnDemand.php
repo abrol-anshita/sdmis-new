@@ -82,6 +82,10 @@ class ExamOnDemand extends BaseExamOnDemand
             $modelAQ->andWhere($tableName . '.exam_center_code =:examCenterCode', [':examCenterCode' => $params['examCenterCode']]);
         }
 
+        if (isset($params['practicalCentreCode'])) {
+            $modelAQ->andWhere($tableName . '.practical_centre_code =:practicalCentreCode', [':practicalCentreCode' => $params['practicalCentreCode']]);
+        }
+
         if (isset($params['studentId'])) {
             $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
         }
@@ -114,6 +118,10 @@ class ExamOnDemand extends BaseExamOnDemand
             $modelAQ->andWhere($tableName . '.practical_centre_code IS NULL');
         }
 
+        if(isset($params['isPracticalAssign'])){
+            $modelAQ->andWhere($tableName . '.practical_centre_code IS NOT NULL');
+        }
+
         if (isset($params['joinSubject'])) {
             $modelAQ->innerJoin('subject', 'subject.code = exam_on_demand.subject_code');
 
@@ -136,6 +144,10 @@ class ExamOnDemand extends BaseExamOnDemand
 
         if (isset($params['joinExamCenter'])) {
             $modelAQ->innerJoin('exam_center', 'exam_center.code = exam_on_demand.exam_center_code');
+        }
+
+        if (isset($params['joinExamCentrePractical'])) {
+            $modelAQ->innerJoin('exam_centre_practical', 'exam_centre_practical.code = exam_on_demand.practical_centre_code');
         }
 
         if(isset($params['examCenterRegional'])){

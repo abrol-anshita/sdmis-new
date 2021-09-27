@@ -81,7 +81,7 @@ class RegistrationController extends AppController
             return $this->redirect(['/registration/exam-dates']);
         }
         if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == Student::PAY_STATUS_PAID && !in_array($action->id, ['basic-detail', 'review', 'hall-ticket', 'id-card', 'document-upload', 'short-fee', 'home', 'locate-study-center',
-                    'check-admission-status', 'resolve', 'exam-dates', 'book-exam-date', 'get-state', 'get-district', 'get-district-for-calendar', 'get-exam-center', 'submit-subject-confirm-date', 'get-exam-center-calendar', 'exam-center-seats', 'get-pincode', 'get-guidlines', 'verify-application', 'recheck-reval', 'public-exam-recheck-reval'])) {
+                    'check-admission-status', 'resolve', 'exam-dates', 'book-exam-date', 'get-state', 'get-district', 'get-district-for-calendar', 'get-exam-center', 'submit-subject-confirm-date', 'get-exam-center-calendar', 'exam-center-seats', 'get-pincode', 'get-guidlines', 'verify-application', 'recheck-reval', 'public-exam-recheck-reval', 'practical-hall-ticket'])) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         return $parentAction;
@@ -308,6 +308,11 @@ class RegistrationController extends AppController
             return $this->redirect(\components\Helper::buildUrl('study-center', ['token' => $token]));
            // return $this->redirect(['study-center']);
         }
+    }
+
+    public function actionHomeNotifications()
+    {
+        return $this->render('home-notifications');
     }
 
     public function actionExamCenter()
@@ -1207,6 +1212,22 @@ class RegistrationController extends AppController
         ]);
     }
 
+    public function actionPracticalHallTicket()
+    {
+        if (empty($this->_studentModel->guid)) {
+            return $this->redirect(['/auth/login']);
+        }
+
+        $data = Student::practicalHallTicket($this->_studentModel);
+        $this->layout = false;
+        return $this->render('@common/views/receipt/practical-hall-ticket', [
+                    'examOnDemandModel' => $data['onDemand'],
+                    'photo' => $data['photo'],
+                    'studentModel' => $this->_studentModel,
+                    'qrAction' => '/search/qrcode'
+        ]);
+    }
+
     public function actionIdCard()
     {
         if (empty($this->_studentModel->guid)) {
@@ -1335,6 +1356,7 @@ class RegistrationController extends AppController
 
             $params = [];
             $studentData = [];
+            $params['isDeleted'] = 0;
             if ($model->reference_no) {
                 $params['referenceNo'] = $model->reference_no;
             }
@@ -1954,14 +1976,14 @@ class RegistrationController extends AppController
 
    public function actionExamFeeReceipt()
     {
-       $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
-        // $activeExamBlock = [
-        //     'academicYearCode' => 2020,
-        //     'blockCode' => 12,
-        //     'examStartDate' => '2020-11-23',
-        //     'examEndDate' => '2020-12-28',
-        //     'examExtensionDate' => '2020-12-28',
-        // ];
+      // $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
+         $activeExamBlock = [
+             'academicYearCode' => 2021,
+             'blockCode' => 12,
+             'examStartDate' => '2020-07-27',
+             'examEndDate' => '2020-10-28',
+             'examExtensionDate' => '2020-10-28',
+         ];
         if (empty($activeExamBlock)) {
             throw new \components\exceptions\AppException('Oops!! No active exam block found');
         }

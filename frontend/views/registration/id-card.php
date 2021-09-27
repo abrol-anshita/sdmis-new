@@ -146,7 +146,7 @@ size:portrait;
                               <tr>
                                 <td valign="top" align="left"><div style="width:49px; font-size: 8.5pt; color:#000000;">Name</div></td>
                                 <td valign="top" align="left"><div style="width:10px;">&nbsp;:&nbsp;</div></td>
-                                <td valign="top" colspan="4" align="left"><div style="width:231px; font-size: 8.5pt; color:#000000; text-decoration:none;"><strong style="font-size: 8.5pt; color:#000000; text-decoration:none;"><?= $model->name ?></strong></div></td>
+                                <td valign="top" colspan="4" align="left"><div style="width:231px; font-size: 8.5pt; color:#000000; text-decoration:none;"><strong style="font-size: 8.5pt; color:#000000; text-decoration:none; text-transform:uppercase;"><?= $model->name ?></strong></div></td>
                               </tr>
                               <tr>
                                 <td valign="top" colspan="6"><div style="height:1mm"></div></td>
@@ -154,7 +154,7 @@ size:portrait;
                               <tr>
                                 <td valign="top" align="left"><div style="width:49px; font-size: 8.5pt; color:#000000;">F/Name</div></td>
                                 <td valign="top" align="left"><div style="width:10px;">&nbsp;:&nbsp;</div></td>
-                                <td valign="top" colspan="4" align="left"><div style="width:231px; font-size: 8.5pt; color:#000000; text-decoration:none;"><strong style="font-size: 8.5pt; color:#000000; text-decoration:none;"><?= $model->father_name ?></strong></div></td>
+                                <td valign="top" colspan="4" align="left"><div style="width:231px; font-size: 8.5pt; color:#000000; text-decoration:none;"><strong style="font-size: 8.5pt; color:#000000; text-decoration:none; text-transform:uppercase;"><?= $model->father_name ?></strong></div></td>
                               </tr>
                               <tr>
                                 <td valign="top" colspan="6"><div style="height:1mm"></div></td>
@@ -162,7 +162,7 @@ size:portrait;
                               <tr>
                                 <td valign="top" align="left"><div style="width:49px; font-size: 8.5pt; color:#000000;">M/Name</div></td>
                                 <td valign="top" align="left"><div style="width:10px;">&nbsp;:&nbsp;</div></td>
-                                <td valign="top" colspan="4" align="left"><div style="width:231px; font-size: 8.5pt; color:#000000; text-decoration:none;"><strong style="font-size: 8.5pt; color:#000000; text-decoration:none;"><?= $model->mother_name ?></strong></div></td>
+                                <td valign="top" colspan="4" align="left"><div style="width:231px; font-size: 8.5pt; color:#000000; text-decoration:none;"><strong style="font-size: 8.5pt; color:#000000; text-decoration:none; text-transform:uppercase;"><?= $model->mother_name ?></strong></div></td>
                               </tr>
                               <tr>
                                 <td valign="top" colspan="6"><div style="height:1mm"></div></td>

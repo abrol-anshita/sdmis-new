@@ -211,7 +211,16 @@ $this->registerJs('StudentEserviceController.bulkApprove();');
                                         'value' => function ($model) {
                                             return \components\Helper::convertNetworkTimeZone($model->created_on, 'd-m-Y', Yii::$app->timeZone, 'UTC');
                                         }
-                                    ],  
+                                    ],
+                                    [
+                                        'attribute' => 'modified_on',
+                                        'label' => 'Approval Date',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return \components\Helper::convertNetworkTimeZone($model->modified_on, 'd-m-Y', Yii::$app->timeZone, 'UTC');
+                                        }
+                                    ],    
                                     
                                     
                                     [
@@ -235,7 +244,7 @@ $this->registerJs('StudentEserviceController.bulkApprove();');
                                     'template' => '<div class="dropdown scrolling__element--dropdown">'
                                     . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
                                     . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
-                                    . '{view}{print}{view-eservices}{approveRequest}{rejectRequest}'
+                                    . '{view}{print}{view-eservices}{approveRequest}{rejectRequest}{result}'
                                     . '</ul>'
                                     . '</div>',
                                     'buttons' => [
@@ -260,7 +269,10 @@ $this->registerJs('StudentEserviceController.bulkApprove();');
                                                     ||  Yii::$app->user->hasStudentEserviceApproverRole()): 
                                             if ($model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED):
                                                 return '<li><a href="javascript:;" class="rejectEservice" data-guid="'.$model->guid.'"><i class="fa fa fa-thumbs-o-down"></i>Reject Request</a></li>';
-                                         endif; endif;   return ''; } 
+                                         endif; endif;   return ''; } ,
+                                         'result' => function ($url, $model, $key) {
+                                            return '<li><a href="https://results.nios.ac.in/" target ="_blank"><i class="icon fa fa-eye"></i> View Result</a></li>';
+                                        },
                                            // return '';
                                        // },
                                         
