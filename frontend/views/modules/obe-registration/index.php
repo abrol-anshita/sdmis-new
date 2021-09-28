@@ -12,10 +12,13 @@ $this->registerJs('RegistrationController.createUpdate();');
 $filled_state = Yii::$app->session->get('filled_state');
 $streamCode = Yii::$app->session->get('stream_code');
 $blockCode = Yii::$app->session->get('block_code');
+$getParams = Yii::$app->request->get();
+$getParams['token'] = $token;
 ?>
 <?php
 $form = ActiveForm::begin([
             'id' => 'StateSelection',
+           'action' => components\Helper::buildUrl("/modules/obe-registration/index", $getParams),
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off'

@@ -12,6 +12,7 @@ $filled_state = Yii::$app->session->get('filled_state');
 <?php
 $form = ActiveForm::begin([
             'id' => 'OPtionalDetailForm',
+           'action' => components\Helper::buildUrl("registration/optional-detail", ['token' => $token]),
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off'

@@ -47,10 +47,13 @@ if (!empty($model->nearest_post_office)) {
         $postOfficeSelected = true;
     }
 }
+
+
 ?>
 <?php
 $form = ActiveForm::begin([
             'id' => 'BasicDetailForm',
+            'action' => components\Helper::buildUrl("registration/basic-detail", ['token' => $token]),
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off',
@@ -70,6 +73,7 @@ $form = ActiveForm::begin([
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_JAIL ? ' under JAIL inmates registration programme' : '' ?>
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_SPQEM ? ' under SPQEM registration programme' : '' ?>
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_ITI ? ' under ITI registration programme' : '' ?>
+                <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_OOSC ? ' under OoSC programme' : '' ?>
                 | <?= Course::getNameByCode($courseCode) ?>
             </div>
             <?= $this->render('/layouts/partials/flash-message.php') ?>
@@ -85,7 +89,7 @@ $form = ActiveForm::begin([
                                 </button>
                             </h5>
                         </div>
-                        <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion" data-time="<?= common\models\OtpLogs::VALIDATION_TIME?>">
+                        <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion" data-validate-otp ="<?= $validateOtp ?>"  data-time="<?= common\models\OtpLogs::VALIDATION_TIME?>">
                             <div class="card-body">
                                 <div class="is__form white--bg">
                                     <div class="row">
@@ -193,6 +197,7 @@ $form = ActiveForm::begin([
                                         <?php } ?>
                                         <?= $form->field($model, 'email_verified')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'mobile_verified')->hiddenInput()->label(false); ?>
+                                        <?= $form->field($model, 'validate_otp')->hiddenInput()->label(false); ?>
                                         <?php if (Yii::$app->student->isGuest): ?>
                                             <?= $form->field($model, 'stream_code')->hiddenInput()->label(false); ?>
                                             <?= $form->field($model, 'block_code')->hiddenInput()->label(false); ?>

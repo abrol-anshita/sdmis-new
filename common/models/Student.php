@@ -73,6 +73,7 @@ class Student extends BaseStudent implements IdentityInterface
     const SPECIAL_CATEGORY_UN_WOMEN = 7;
     const SPECIAL_CATEGORY_DELHI_GOVT = 8;
     const SPECIAL_CATEGORY_SSSLSG = 10;
+    const SPECIAL_CATEGORY_OOSC = 11;
     const IS_TOC_YES = 1;
     const IS_TOC_NO = 0;
     const PREVIOS_QUAL_STATUS_PASS = 1;
@@ -107,6 +108,8 @@ class Student extends BaseStudent implements IdentityInterface
     const EXAM_FEE_BLOCKED = 1;
     
     const FORM_STEP_FINAL_SUBMITTED = 7;
+    const IS_AI_REGISTER_YES = 1;
+    const IS_AI_REGISTER_NO = 0;
     
     public $jobError;
     public $data = '';
@@ -1713,6 +1716,52 @@ class Student extends BaseStudent implements IdentityInterface
         }
 
         return TRUE;
+    }
+    
+    public static function generateMobileNumber($specialCategory)
+    {
+        $buildStr = '';
+        try {
+            $series = self::getMobileNoSeries();
+            $buildStr = $series[$specialCategory];
+            $queryParams = [
+                'isSpecialCategory' => $specialCategory,
+            ];
+            $queryParams['selectCols'] = [
+                    new \yii\db\Expression("CONCAT(IFNULL(max(mobile_no), '$buildStr')+1)  AS newMobileNo"),
+            ];
+            $studentData = self::findByParams($queryParams);
+            if (empty($studentData) || empty($studentData['newMobileNo'])) {
+                return;
+            }
+            $newMobileNo = $studentData['newMobileNo'];
+
+            while (true) {
+                $isExists = self::findByKeys([
+                            'mobileNo' => $newMobileNo,
+                            'existOnly' => true
+                ]);
+                if (!$isExists) {
+                    break;
+                }
+                $number = (int)$newMobileNo;
+                $number += 1;
+                $number = sprintf("%05s", $number);
+                $newMobileNo = "$number";
+            }
+          return $newMobileNo;
+        }
+        catch (\Exception $ex) {
+            throw $ex;
+        }
+
+        return TRUE;
+    }
+    
+    public static function getMobileNoSeries(){
+        return[
+            self::SPECIAL_CATEGORY_OOSC => 1111111110
+        ];
     }
     
     public static function generateReferenceNumberCopy($studentId)

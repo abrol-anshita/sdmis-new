@@ -216,23 +216,23 @@ use common\models\Student;
                                                         </li> 
                                                     </ul>
                                                 </li>
-                                                <!-- <li class="dropdown">
+                                                <li class="dropdown">
                                                     <a href="javascript:;"> 
                                                         OoSC
                                                     </a>
-                                                    <ul class="sub-sub-sub-menu">
+                                                    <ul class="sub-sub-sub-menu">                                                       
                                                         <li>
-                                                            <a href="javascript:;"> 
-                                                                Sec/Sr.Sec  - (</?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> </?= $academicYearCode + 1; ?>)
+                                                            <a href="<?= Url::toRoute(['/registration/verify-password','block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_OOSC]) ?>"> 
+                                                                Sec/Sr.Sec  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
                                                             </a>
                                                         </li> 
                                                         <li>
-                                                            <a href="javascript:;"> 
-                                                                OBE  - (</?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> </?= $academicYearCode + 1; ?>)
+                                                            <a href="<?= Url::toRoute(['/modules/obe-registration/verify-password','block_code' => $obeBlockCode, 'special_category' => Student::SPECIAL_CATEGORY_OOSC]) ?>"> 
+                                                                OBE  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
                                                             </a>
-                                                        </li> 
+                                                        </li>
                                                     </ul>
-                                                </li> -->
+                                                </li>
                                             </ul>
                                         </li>
                                         <!-- <li class="dropdown">
@@ -331,6 +331,23 @@ use common\models\Student;
                                                  <li>
                                                     <a href="</?= Url::toRoute(['/modules/obe-registration/verify-password','block_code' => $obeBlockCode]) ?>"> 
                                                         OBE  - (</?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> </?= $academicYearCode + 1; ?>)
+                                                    </a>
+                                                </li> 
+                                            </ul>
+                                        </li>
+                                        <li class="dropdown">
+                                            <a href="javascript:;"> 
+                                                OoSC Project (School Children)
+                                            </a>
+                                            <ul class="sub-sub-menu">
+                                                <li>
+                                                    <a href="<?= Url::toRoute(['/registration/verify-password','block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_OOSC]) ?>"> 
+                                                        Sec/Sr.Sec  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                    </a>
+                                                </li> 
+                                                 <li>
+                                                    <a href="<?= Url::toRoute(['/modules/obe-registration/verify-password','block_code' => $obeBlockCode, 'special_category' => Student::SPECIAL_CATEGORY_OOSC]) ?>"> 
+                                                        OBE  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
                                                     </a>
                                                 </li> 
                                             </ul>
