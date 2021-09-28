@@ -484,6 +484,18 @@ $form = yii\bootstrap\ActiveForm::begin([
                 ?>
             </li>
         <?php endif; ?>
+        
+        <li data-index='42'>
+            <div class="cog-select">
+                <?=
+                        $form->field($model, 'is_deleted', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList([0 => 'Is Deleted No', 1 => 'Is Deleted Yes',], ['class' => 'chzn-select', 'prompt' => 'Select Is Deleted Status']
+                        )->label(FALSE);
+                ?>
+            </div>
+        </li>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>
