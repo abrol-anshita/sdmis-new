@@ -2784,7 +2784,7 @@ class Student extends BaseStudent implements IdentityInterface
             return false;
         }
         
-        if (!self::isEligibleForExam($studentModel['id'])) {
+        if (!self::isEligibleForTma($studentModel['id'])) {
             return false;
         }
         
@@ -3370,6 +3370,26 @@ class Student extends BaseStudent implements IdentityInterface
         return false;
     }
 
+    public static function isEligibleForTma($studentId, $params = [])
+    {
+        $studentModel = self::findById($studentId);
+        $blockDateModel = BlockDate::findByStreamCode($studentModel['stream_code'], [
+                    'blockCode' => $studentModel['block_code'],
+                    'academicYearCode' => $studentModel['academic_year_code'],
+        ]);
+        $currentDate = date('Y-m-d');
+        if (empty($blockDateModel)) {
+            return false;
+        }
+      
+        $examValidFrom = date('Y-m-d', strtotime($blockDateModel['exam_valid_from']));
+        $examValidUpto = date('Y-m-d', strtotime($blockDateModel['exam_valid_upto']));
+        if ($currentDate >= $examValidFrom && $currentDate <= $examValidUpto) {
+            return true;
+        }
+        return false;
+    }
+    
     /**
      * processAfterReappearPayment
      * @param type $params
