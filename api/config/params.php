@@ -5,4 +5,5 @@ return [
    'hashKey' => "27kozQaXwGuNJ35t",
     'security-iv' => 'appsec7539508624',
     'security-key' => '7413690528pprrbb7413690528secapp',
+    'X-Mpdd-Token' => 'U8IlOg6elW7C8dBaarZQm92setv4WDcd9VCPPALL'
 ];

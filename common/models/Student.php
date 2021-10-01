@@ -486,7 +486,11 @@ class Student extends BaseStudent implements IdentityInterface
         }
 
         if (!empty($params['referenceNo'])) {
-            $modelAQ->andWhere($tableName . '.reference_no =:referenceNo', [':referenceNo' => $params['referenceNo']]);
+            if(is_array($params['referenceNo'])){
+                $modelAQ->andWhere(['IN', $tableName . '.reference_no', $params['referenceNo']]);
+            }else{
+                $modelAQ->andWhere($tableName . '.reference_no =:referenceNo', [':referenceNo' => $params['referenceNo']]);           
+            }
         }
 
         if (!empty($params['dateOfBirth'])) {
@@ -706,7 +710,7 @@ class Student extends BaseStudent implements IdentityInterface
         if($rawSql == "SELECT `student`.* FROM `student` WHERE student.date_of_birth ='1970-01-01'"){
             throw new \components\exceptions\AppException('Student dob parameter empty case.');
         }
-
+        
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
