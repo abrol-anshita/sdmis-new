@@ -3,6 +3,7 @@
 namespace backend\widgets;
 
 use common\models\Permission;
+use common\models\StudyCenter;
 use Yii;
 use yii\base\Widget;
 use yii\helpers\Url;
@@ -2055,6 +2056,16 @@ class AdminSidebarWidget extends Widget
 
     public function studyCenterMenu()
     {
+        $urlAdd = 'https://examsadmin.nios.ac.in';
+        $studyCenterId = Yii::$app->user->getStudyCenter();
+        if(!empty($studyCenterId)){
+            $studyCenterCode = StudyCenter::getCode($studyCenterId);
+            if(!empty($studyCenterCode)){
+                $valid = time() + (5 * 60); //5 min
+                $token = md5(Yii::$app->security->generateRandomString(32)) . '_' . $valid;
+                $urlAdd = 'https://examsadmin.nios.ac.in/auth/study-centre-login'.'?code='.$studyCenterCode.'&otp='. $token;
+            }
+        }
         $this->menu = [
             'dashboard' => [
                 'icon' => 'fa fa-tachometer',
@@ -2150,7 +2161,7 @@ class AdminSidebarWidget extends Widget
             ],
             'practical-Attendance' => [
                 'icon' => 'fa fa-book',
-                'url' => 'https://examsadmin.nios.ac.in',
+                'url' => 'https://examsadmin.nios.ac.in/auth/sso-login',
                 'name' => 'Practical Attendance',
                 'target' => '_blank',
             ],
