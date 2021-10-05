@@ -2161,7 +2161,7 @@ class AdminSidebarWidget extends Widget
             ],
             'practical-Attendance' => [
                 'icon' => 'fa fa-book',
-                'url' => 'https://examsadmin.nios.ac.in/auth/sso-login',
+                'url' => $urlAdd,
                 'name' => 'Practical Attendance',
                 'target' => '_blank',
             ],
