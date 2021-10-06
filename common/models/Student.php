@@ -695,10 +695,6 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere($tableName . '.is_deleted =:isDeleted', [':isDeleted' => $params['isDeleted']]);
         }
         
-        if (isset($params['isDeleted'])) {
-            $modelAQ->andWhere($tableName . '.is_deleted =:isDeleted', [':isDeleted' => $params['isDeleted']]);
-        }
-        
         $rawSql = $modelAQ->createCommand()->getRawSql();
         if($rawSql == 'SELECT `student`.* FROM `student`'){
             throw new \components\exceptions\AppException('Student Model parameter empty case.');
@@ -2509,13 +2505,15 @@ class Student extends BaseStudent implements IdentityInterface
         if(empty($studentId)){
             return self::findByMasterName($newStudentDataString, [
             'courseCode' => $courseCode,
-            'existOnly' => true
+            'existOnly' => true,
+            'is_deleted' => false,
             ]);
         }else{
             return self::findByMasterName($newStudentDataString, [
             'courseCode' => $courseCode,
             'existOnly' => true,
-            'notInIds' => $studentId
+            'notInIds' => $studentId,
+            'is_deleted' => false,
             ]);
         }
     }

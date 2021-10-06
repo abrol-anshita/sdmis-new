@@ -61,6 +61,7 @@ class StudentSearch extends \common\models\Student
     public $marksheet_received;
     public $form_step;
     public $admission_category;
+    public $is_deleted;
     
     public $paid = FALSE;
     public $approved = FALSE;
@@ -100,7 +101,7 @@ class StudentSearch extends \common\models\Student
     {
         return [
             [['name', 'father_name', 'mother_name', 'email', 'reference_no', 'enrollment_no', 'mobile_no', 'from_date', 'to_date', 'publisher_download_date', 'exam_from_date', 'exam_to_date', 'aadhaar_number', 'transaction_id', 'transaction_date', 'master_name'], 'string'],
-            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'status', 
+            [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'is_deleted', 'status', 
                 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 
                 'previous_board', 'short_fee','part_admission', 'doc_status', 'admission_type', 'academic_year_code', 
                 'verified_by', 'approved_by', 'applied_eservice', 'result_status', 'e_service_id', 'marksheet_received', 'form_step', 'admission_category'], 'integer']
@@ -530,6 +531,12 @@ class StudentSearch extends \common\models\Student
             ['like', 'student.father_name', $this->father_name],
             ['like', 'student.mother_name', $this->mother_name]
         ]);
+
+        if(isset($this->is_deleted)) {
+            $query->andWhere('student.is_deleted = :isDeleted', [':isDeleted' => $this->is_deleted ]); 
+        }
+
+        // echo $query->createCommand()->getRawSql();
 
         if(isset($isArray) && !empty($isArray)) {
             return $query->asArray()->all();
