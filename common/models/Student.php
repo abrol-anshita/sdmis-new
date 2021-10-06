@@ -8,6 +8,7 @@ use common\models\base\Student as BaseStudent;
 use common\models\caching\ModelCache;
 use common\models\StudentAddress;
 use yii\helpers\ArrayHelper;
+use DateTime;
 
 /**
  * Description of Student
@@ -2860,6 +2861,8 @@ class Student extends BaseStudent implements IdentityInterface
             'status' => false,
             'message' => '',
         ];
+
+        
         
         $childStudent = self::findByParentChildId($studentId);
         if (!empty($childStudent)) {
@@ -2878,10 +2881,35 @@ class Student extends BaseStudent implements IdentityInterface
             $data['message'] = 'Your are not allowed to perform this action. Your result status is not passed.';
         }
         if ($data['status'] == false && empty($data['message'])) {
-            $data['status'] = true;
+            if(self::checkAgeValidation($studentModel)){
+                $data['status'] = true;
+            }else{
+                $data['message'] = 'Under age for Course Upgradation';
+            }
         }
 
         return $data;
+    }
+
+    public function checkAgeValidation($student)
+    {
+        $studentDob = $student['date_of_birth'];
+        $dob = new DateTime($studentDob);
+        $limit = "31-03-". date("Y");
+        $now = new DateTime($limit);
+        $difference = $now->diff($dob);
+        $age = $difference->y;
+        $nextCourse = self::getNextObeCourse($student['course_code']);
+        if($nextCourse == Course::OBE_LEVEL_B AND $age >= 9){
+            return true;
+        }
+        if($nextCourse == Course::OBE_LEVEL_C AND $age >= 12){
+            return true;
+        }
+        if($nextCourse == Course::SECONDARY AND $age >= 14){
+            return true;
+        }    
+        return false;
     }
     
     public static function getNextObeCourse($courseCode, $params = [])
