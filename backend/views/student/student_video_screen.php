@@ -156,20 +156,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                             'class' => 'delete deleteRecord'
                                                 ]);
                                             },
-                                            'approve' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-check"></i>', 'javascript:void(0);', [
-                                                            'title' => Yii::t('yii', 'Approve'),
-                                                            
-                                                            'class' => 'update'
-                                                ]);
-                                            },
-                                            'reject' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-times"></i>', 'javascript:void(0);', [
-                                                            'title' => Yii::t('yii', 'Reject'),
-                                                            
-                                                            'class' => ''
-                                                ]);
-                                            },
+                                            
                                             
                                             ],
                                             'headerOptions' => [
