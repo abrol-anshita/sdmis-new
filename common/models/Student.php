@@ -2506,14 +2506,14 @@ class Student extends BaseStudent implements IdentityInterface
             return self::findByMasterName($newStudentDataString, [
             'courseCode' => $courseCode,
             'existOnly' => true,
-            'is_deleted' => false,
+            'isDeleted' => false,
             ]);
         }else{
             return self::findByMasterName($newStudentDataString, [
             'courseCode' => $courseCode,
             'existOnly' => true,
             'notInIds' => $studentId,
-            'is_deleted' => false,
+            'isDeleted' => false,
             ]);
         }
     }
