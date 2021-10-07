@@ -75,6 +75,29 @@ class AmazonS3 extends Component
         return (string) $request->getUri();
     }
 
+    public function getDownloadMediaUrl($mediaPath, $filename, $lookupExistingStudent = false)
+    {
+        $parseUrl = parse_url($mediaPath, PHP_URL_PATH);
+        $key = ltrim($parseUrl, "/");
+ 
+        if( $lookupExistingStudent && strpos($mediaPath, Yii::$app->params['existing_learner.bucket'])){
+            $this->bucket = Yii::$app->params['existing_learner.bucket'];
+        }else{
+            $this->bucket = Yii::$app->params['amazons3.bucket'];
+        }
+
+        $url_creator = $this->s3Client->getCommand('GetObject', [
+            'Bucket' => $this->bucket,
+            'Key' => $key,
+            'ResponseContentType' => 'application/octet-stream',
+            'ResponseContentDisposition' => 'attachment; filename="'.$filename.'"'
+        ]);
+
+        $minutes  = Yii::$app->params['aws.url.validity.minutes'];
+        $request = $this->s3Client->createPresignedRequest($url_creator, "+$minutes minutes");
+        return (string) $request->getUri();
+    }
+
     public function getS3DocumentObject($mediaPath, $lookupExistingStudent = false)
     {
         $parseUrl = parse_url($mediaPath, PHP_URL_PATH);

@@ -2,6 +2,7 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
+use \yii\helpers\Url;
 
 $this->title = 'Student video Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
@@ -127,6 +128,57 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                             }
                                             return '-';
                                         },
+                                    ],
+                                    [
+                                        'header' => 'Action',
+                                        'class' => 'yii\grid\ActionColumn',
+                                        'template' => '{view}{download} {delete} {approve}{reject}',
+                                        'buttons' => [
+                                            'view' => function ($url, $model, $key) {
+                                                return Html::a('<i class="fa fa-eye"></i>', Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path), [
+                                                    'data-fancybox' => '',        
+                                                    'title' => Yii::t('yii', 'view'),
+                                                            'data-pjax' => '0',
+                                                            'class' => 'update media'
+                                                ]);
+                                            },
+                                            'download' => function ($url, $model, $key) {
+                                                return Html::a('<i class="fa fa-download"></i>', Yii::$app->amazons3->getDownloadMediaUrl($model->media->cdn_path, $model->media->filename), [
+                                                    'title' => Yii::t('yii', 'download'),
+                                                            
+                                                            
+                                                ]);
+                                            },
+                                            'delete' => function ($url, $model, $key) {
+                                                return Html::a('<i class="fa fa-trash"></i>', 'javascript:void(0);', [
+                                                            'title' => Yii::t('yii', 'Delete'),
+                                                            'data-url' => Url::toRoute(['student/delete-student-video-screen', 'guid' => $model->guid ,]),
+                                                            'class' => 'delete deleteRecord'
+                                                ]);
+                                            },
+                                            'approve' => function ($url, $model, $key) {
+                                                return Html::a('<i class="fa fa-check"></i>', 'javascript:void(0);', [
+                                                            'title' => Yii::t('yii', 'Approve'),
+                                                            
+                                                            'class' => 'update'
+                                                ]);
+                                            },
+                                            'reject' => function ($url, $model, $key) {
+                                                return Html::a('<i class="fa fa-times"></i>', 'javascript:void(0);', [
+                                                            'title' => Yii::t('yii', 'Reject'),
+                                                            
+                                                            'class' => ''
+                                                ]);
+                                            },
+                                            
+                                            ],
+                                            'headerOptions' => [
+                                                'width' => '15%',
+                                                'class' => 'scrolling__element head'
+                                            ],
+                                            'contentOptions' => [
+                                                'class' => 'scrolling__element'
+                                            ]
                                     ], 
                                     
                                 ],
