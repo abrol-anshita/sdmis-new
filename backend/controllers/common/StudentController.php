@@ -2129,7 +2129,7 @@ class StudentController extends \backend\controllers\AdminController
     }
 
 
-    public function actionDeleteStudentVideoScreen($guid)
+   /* public function actionDeleteStudentVideoScreen($guid)
     {
        $model = $this->findByModel($guid);
             
@@ -2145,7 +2145,7 @@ class StudentController extends \backend\controllers\AdminController
         }
         
         return $this->redirect(\yii\helpers\Url::toRoute(['student/student-video-screen']));
-    }
+    }*/
 
     
 }
