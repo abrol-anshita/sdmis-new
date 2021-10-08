@@ -2072,6 +2072,7 @@ class StudentController extends \backend\controllers\AdminController
             
         ]);
     }
+
     public function actionApproveRejectVideo()
     {
         $postParams = Yii::$app->request->post();
@@ -2125,6 +2126,25 @@ class StudentController extends \backend\controllers\AdminController
             (new \common\models\Notification)->saveNotification($data);
         }
         return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+
+
+    public function actionDeleteStudentVideoScreen($guid)
+    {
+       $model = $this->findByModel($guid);
+            
+        try {
+            
+            $model->is_deleted = ModelCache::IS_DELETED_YES;
+            $model->modified_by = Yii::$app->user->id;
+            $model->save(TRUE, ['is_deleted', 'modified_by']);
+            $this->setSuccessMessage('Student Video has been deleted successfully.');
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+        
+        return $this->redirect(\yii\helpers\Url::toRoute(['student/student-video-screen']));
     }
 
     
