@@ -2129,23 +2129,25 @@ class StudentController extends \backend\controllers\AdminController
     }
 
 
-   /* public function actionDeleteStudentVideoScreen($guid)
-    {
-       $model = $this->findByModel($guid);
+    // public function actionDeleteStudentVideoScreen($studentId, $mediaId)
+    // {
+    //     $queryParams = [
+    //         'mediaId' => $mediaId,
+    //         'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+    //     ];
+    //     $videoModel = \common\models\StudentDocument::findByStudentId($studentId, $queryParams);
             
-        try {
-            
-            $model->is_deleted = ModelCache::IS_DELETED_YES;
-            $model->modified_by = Yii::$app->user->id;
-            $model->save(TRUE, ['is_deleted', 'modified_by']);
-            $this->setSuccessMessage('Student Video has been deleted successfully.');
-        }
-        catch (\Exception $ex) {
-            throw new \components\exceptions\AppException($ex->getMessage());
-        }
+    //     try {
+    //         if(!empty($videoModel) && $videoModel->delete()){
+    //             $this->setSuccessMessage('Student Video has been deleted successfully.');
+    //         }
+    //     }
+    //     catch (\Exception $ex) {
+    //         throw new \components\exceptions\AppException($ex->getMessage());
+    //     }
         
-        return $this->redirect(\yii\helpers\Url::toRoute(['student/student-video-screen']));
-    }*/
+    //     return $this->redirect(\yii\helpers\Url::toRoute(['student/student-video-screen']));
+    // }
 
     
 }
