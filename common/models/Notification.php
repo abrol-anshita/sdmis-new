@@ -32,7 +32,8 @@ class Notification extends BaseNotification
     const TYPE_PENDING_ESERVICE = 'ESERVICE_PENDING';
     const TYPE_MARKSHEET_RECEVIED = 'MARKSHEET_RECEVIED';
     const TYPE_TOC_UPDATE = 'TOC_UPDATE';
-    
+    const TYPE_VIDEO_REJECTED = 'VIDEO_REJECTED';
+    const TYPE_VIDEO_APPROVED = 'VIDEO_APPROVED';
     
       /**
      * @inheritdoc

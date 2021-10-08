@@ -2,11 +2,12 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
+use common\models\StudentDocument;
 
 $this->title = 'Student video Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 
-
+$this->registerJs('CommonStudentController.createUpdate();');
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -91,19 +92,27 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($model) {
-                                            
                                             if ($model->media_id && !empty($model->media)) {
                                                 return Html::a("<span class='fa fa-file-video-o'><span class='title'></span>", Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path), ['class' => 'media', 'title' => $model->media->filename, 'data-fancybox' => '']);
                                             }
                                         },
                                     ],
                                     [
-                                        'attribute' => 'created_on',
-                                        'label' => 'Uploaded Date',
+                                        'attribute' => 'filename',
+                                        'label' => 'Video Name', 
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($model) {
-                                            return \components\Helper::convertNetworkTimeZone($model->media->created_on, 'd-m-Y', Yii::$app->timeZone, 'UTC');
+                                            return (isset($model->media->filename)) ? $model->media->filename : '-';
+                                        }
+                                    ],
+                                    [
+                                        'attribute' => 'created_on',
+                                        'label' => 'Uploaded Date & Time',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return \components\Helper::convertNetworkTimeZone($model->media->created_on, 'd-m-Y H:i:s', Yii::$app->timeZone, 'UTC');
                                         }
                                     ],
                                     [
@@ -116,9 +125,6 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                            if ($model->is_approved === common\models\StudentDocument::IS_APPROVED_YES) {
                                                 return '<div class="check-status green__color">Approved</div>';
                                             }
-                                            elseif ($model->is_approved === common\models\StudentDocument::IS_RE_UPLOADED) {
-                                                return '<div class="check-status orange__color">Re Uploaded</div>';
-                                            }
                                             elseif ($model->is_approved === common\models\StudentDocument::IS_REJECTED_YES) {
                                                 return '<div class="check-status red__color">Rejected</div>';
                                             }
@@ -128,7 +134,43 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                             return '-';
                                         },
                                     ], 
-                                    
+                                    [
+                                        'header' => 'Action',
+                                        'class' => 'yii\grid\ActionColumn',
+                                        'visibleButtons'=>[
+                                            'approveRequest' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() ),
+                                            'rejectRequest' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() ),
+                                        ],
+                                        'template' => '<div class="dropdown scrolling__element--dropdown">'
+                                        . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
+                                        . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
+                                        . '{approveRequest}{rejectRequest}'
+                                        . '</ul>'
+                                        . '</div>',
+                                        'buttons' => [
+                                            
+                                            'approveRequest' => function ($url, $model, $key) {
+                                                if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): 
+                                                if ($model->is_approved != StudentDocument::IS_APPROVED_YES && $model->is_approved != StudentDocument::IS_REJECTED_YES):
+                                                    return '<li><a href="javascript:;" class=" confirmVideo" data-guid="'.$model->student->guid.'" data-mediaid="'.$model->media_id.'"><i class="fa fa fa-diamond"></i>Approve Request</a></li>';
+                                             endif; endif;  return ''; } ,
+                                            'rejectRequest' => function ($url, $model, $key) {
+                                                if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): 
+                                                if ($model->is_approved != StudentDocument::IS_APPROVED_YES && $model->is_approved != StudentDocument::IS_REJECTED_YES):
+                                                    return '<li><a href="javascript:;" class=" rejectVideo" data-guid="'.$model->student->guid.'" data-mediaid="'.$model->media_id.'"><i class="fa fa fa-thumbs-o-down"></i>Reject Request</a></li>';
+                                             endif; endif;   return ''; } 
+                                               // return '';
+                                           // },
+                                            
+                                        ],
+                                        'headerOptions' => [
+                                            'width' => '15%',
+                                            'class' => 'scrolling__element head'
+                                        ],
+                                        'contentOptions' => [
+                                            'class' => 'scrolling__element no-padding'
+                                        ]
+                                    ],
                                 ],
                             ]);
 
@@ -141,3 +183,4 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
         </div>
     </section>
 </div>
+<?= $this->render('partials/_video-modal') ?>
