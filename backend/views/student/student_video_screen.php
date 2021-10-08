@@ -3,6 +3,7 @@
 use yii\helpers\Html;
 use yii\grid\GridView;
 use common\models\StudentDocument;
+use \yii\helpers\Url;
 
 $this->title = 'Student video Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
@@ -144,7 +145,7 @@ $this->registerJs('CommonStudentController.createUpdate();');
                                         'template' => '<div class="dropdown scrolling__element--dropdown">'
                                         . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
                                         . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
-                                        . '{approveRequest}{rejectRequest}'
+                                        . '{approveRequest}{rejectRequest}{view}{download}'
                                         . '</ul>'
                                         . '</div>',
                                         'buttons' => [
@@ -158,9 +159,20 @@ $this->registerJs('CommonStudentController.createUpdate();');
                                                 if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): 
                                                 if ($model->is_approved != StudentDocument::IS_APPROVED_YES && $model->is_approved != StudentDocument::IS_REJECTED_YES):
                                                     return '<li><a href="javascript:;" class=" rejectVideo" data-guid="'.$model->student->guid.'" data-mediaid="'.$model->media_id.'"><i class="fa fa fa-thumbs-o-down"></i>Reject Request</a></li>';
-                                             endif; endif;   return ''; } 
+                                             endif; endif;   return ''; } ,
                                                // return '';
-                                           // },
+                                            
+                                            'view' => function ($url, $model, $key)  {
+                                                return '<li><a href="'.Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path).'" data-fancybox><i class="icon fa fa-eye"></i> View Video</a></li>';
+                                            },
+                                            
+                                            'download' => function ($url, $model, $key)  {
+                                                return '<li><a href="'.Yii::$app->amazons3->getDownloadMediaUrl($model->media->cdn_path, $model->media->filename).'"><i class="icon fa fa-download"></i> Download</a></li>';
+                                            },
+                                            // 'delete' => function ($url, $model, $key) {
+                                            //     return '<li class="red"><a href="' . yii\helpers\Url::toRoute(['student/delete-student-video-screen', 'studentId' => $model->student_id, 'mediaId' => $model->media_id]) . '" class ="deleteRecord"><i class="icon fa fa-trash"></i> Delete</a></li>';
+                                            // },
+
                                             
                                         ],
                                         'headerOptions' => [
