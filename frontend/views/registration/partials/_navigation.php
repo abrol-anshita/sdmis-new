@@ -374,7 +374,7 @@ use common\models\Student;
                                                                                                 Fee Details/Dates/Process
                                                                                             </a> 
                                                                                         </li> -->
-<?php if (Yii::$app->student->isGuest): ?>
+                                            <?php if (Yii::$app->student->isGuest): ?>
                                                 <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/exam']); ?>"> 
                                                         Pay Exam Fee <?= \Yii::$app->params['public.exam.label'] ?>
@@ -391,9 +391,9 @@ use common\models\Student;
                                                     </a>
                                                 </li>
                                             <?php endif; ?>
-<?php if (!Yii::$app->student->isGuest && StudentExamSubject::hasPaymentAccess(Yii::$app->student->identity->id)): ?>
+                                            <?php if (!Yii::$app->student->isGuest && StudentExamSubject::hasPaymentAccess(Yii::$app->student->identity->id)): ?>
                                                 <li class="">
-    <!--                                                    <a href="<?php echo Url::toRoute(['/home/pay-exam-fee', 'guid' => Yii::$app->student->identity->guid]) ?>"> 
+                                                    <!--    <a href="<?php echo Url::toRoute(['/home/pay-exam-fee', 'guid' => Yii::$app->student->identity->guid]) ?>"> 
                                                         Pay Exam Fee <?= \Yii::$app->params['public.exam.label'] ?> (closed)
                                                     </a> -->
                                                 </li>
@@ -402,7 +402,7 @@ use common\models\Student;
                                                         Download Receipt
                                                     </a> 
                                                 </li>
-<?php endif; ?>
+                                        <?php endif; ?>
                                         </ul>
                                     </li>
                                     <li class="dropdown">
@@ -420,8 +420,8 @@ use common\models\Student;
                                                     Previous Result
                                                 </a> 
                                             </li>
-<?php if (Yii::$app->student->isGuest): ?>
-<!--                                                <li class="">
+                                            <?php if (Yii::$app->student->isGuest): ?>
+                                            <!--  <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/recheck-reval']); ?>"> 
                                                         Recheck/Re-evaluation (On Demand Only)
                                                     </a> 
@@ -465,17 +465,17 @@ use common\models\Student;
                                     Study Centres
                                 </a>
                             </li>
-                            <li class="dropdown">
-                                <a href="javascript:;">Contact Us</a>
-                                <ul class="sub-menu"> 
-                                    <li class="">
-                                        <a href="<?= Url::toRoute(['/home/headquarter']); ?>" target="_blank"> 
+                            <li>
+                                <a href="<?= Url::toRoute(['/registration/home-notifications']); ?>">Notifications</a>
+                                <!-- <ul class="sub-menu">  -->
+                                    <!-- <li class="">
+                                        <a href="</?= Url::toRoute(['/home/headquarter']); ?>" target="_blank"> 
                                             Headquarter
                                         </a> 
-                                    </li>
-                                    <li class="">
-                                        <a href="<?= Url::toRoute(['/home/regional-center']); ?>">Regional Centres</a> 
-                                    </li> 
+                                    </li> -->
+                                    <!-- <li class="">
+                                        <a href="</?= Url::toRoute(['/home/regional-center']); ?>">Regional Centres</a> 
+                                    </li>  -->
                                     <!--<li class="dropdown">
                                         <a href="javascript:;">Study Centres</a>
                                         <ul class="sub-sub-menu"> 
@@ -486,8 +486,8 @@ use common\models\Student;
                                             </li>
                                         </ul>
                                     </li>-->
-                                    <li class="">
-                                        <a href="<?= Url::toRoute(['/home/query-related']); ?>" target="_blank"> 
+                                    <!-- <li class="">
+                                        <a href="</?= Url::toRoute(['/home/query-related']); ?>" target="_blank"> 
                                             For Books / Study Material
                                         </a> 
                                     </li>
@@ -495,8 +495,8 @@ use common\models\Student;
                                         <a href="Javascript:;"> 
                                             Learner Support Centre
                                         </a> 
-                                    </li>
-                                </ul>
+                                    </li> -->
+                                <!-- </ul> -->
                             </li>
                             <li class="dropdown">
                                 <a href="javascript:;">Important Links</a>
@@ -526,6 +526,22 @@ use common\models\Student;
                                         <a href="<?= Url::toRoute(['/home/faqs']); ?>" target="_blank"> 
                                             FAQ's
                                         </a> 
+                                    </li>
+                                    <li class="">
+                                        <a href="<?= Url::toRoute(['/home/headquarter']); ?>" target="_blank"> 
+                                            Headquarter
+                                        </a> 
+                                    </li>
+                                    <li class="">
+                                        <a href="<?= Url::toRoute(['/home/regional-center']); ?>">Regional Centres</a> 
+                                    </li> 
+                                    <li class="">
+                                        <a href="<?= Url::toRoute(['/home/query-related']); ?>" target="_blank"> 
+                                            For Books / Study Material
+                                        </a> 
+                                    </li>
+                                    <li class="">
+                                        <a href="Javascript:;"> Learner Support Centre</a> 
                                     </li>
                                 </ul>
                             </li>

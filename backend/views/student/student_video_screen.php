@@ -153,12 +153,12 @@ $this->registerJs('CommonStudentController.createUpdate();');
                                             'approveRequest' => function ($url, $model, $key) {
                                                 if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): 
                                                 if ($model->is_approved != StudentDocument::IS_APPROVED_YES && $model->is_approved != StudentDocument::IS_REJECTED_YES):
-                                                    return '<li><a href="javascript:;" class=" confirmVideo" data-guid="'.$model->student->guid.'" data-mediaid="'.$model->media_id.'"><i class="fa fa fa-diamond"></i>Approve Request</a></li>';
+                                                    return '<li><a href="javascript:;" class=" confirmVideo" data-guid="'.$model->student->guid.'" data-mediaid="'.$model->media_id.'"><i class="fa fa fa-diamond"></i>Approve Video</a></li>';
                                              endif; endif;  return ''; } ,
                                             'rejectRequest' => function ($url, $model, $key) {
                                                 if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): 
                                                 if ($model->is_approved != StudentDocument::IS_APPROVED_YES && $model->is_approved != StudentDocument::IS_REJECTED_YES):
-                                                    return '<li><a href="javascript:;" class=" rejectVideo" data-guid="'.$model->student->guid.'" data-mediaid="'.$model->media_id.'"><i class="fa fa fa-thumbs-o-down"></i>Reject Request</a></li>';
+                                                    return '<li><a href="javascript:;" class=" rejectVideo" data-guid="'.$model->student->guid.'" data-mediaid="'.$model->media_id.'"><i class="fa fa fa-thumbs-o-down"></i>Reject Video</a></li>';
                                              endif; endif;   return ''; } ,
                                                // return '';
                                             
@@ -167,7 +167,7 @@ $this->registerJs('CommonStudentController.createUpdate();');
                                             },
                                             
                                             'download' => function ($url, $model, $key)  {
-                                                return '<li><a href="'.Yii::$app->amazons3->getDownloadMediaUrl($model->media->cdn_path, $model->media->filename).'"><i class="icon fa fa-download"></i> Download</a></li>';
+                                                return '<li><a href="'.Yii::$app->amazons3->getDownloadMediaUrl($model->media->cdn_path, $model->media->filename).'"><i class="icon fa fa-download"></i> Download Video</a></li>';
                                             },
                                             // 'delete' => function ($url, $model, $key) {
                                             //     return '<li class="red"><a href="' . yii\helpers\Url::toRoute(['student/delete-student-video-screen', 'studentId' => $model->student_id, 'mediaId' => $model->media_id]) . '" class ="deleteRecord"><i class="icon fa fa-trash"></i> Delete</a></li>';
