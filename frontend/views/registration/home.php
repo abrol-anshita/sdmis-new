@@ -53,29 +53,28 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                 <span>All Notifications</span>
                             </div></a>
 
-                            <div class="marquee-content">
-                            <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();" scrolldelay="100">
-                            <p class="text">Detailed Medical Examination of AC-LDCE... <span class="textlink"><a href="javascript:;">Read More</a></span> </p>
-                            <p class="text">Allocation of Central Pool MBBS and BDS Seats for the year 2020-21... <span class="textlink"><a href="javascript:;">Read More</a></span></p>
-                            <p class="text">Schedule to conduct Review Medical Examination of Medically unfit candidates for the post of... <span class="textlink"><a href="javascript:;">Read More</a></span></p>
-                            </marquee>
-                            </div>
-                          
                             <?php 
-                                $newsEvent = MstEvent::findCurrentNews(\common\models\MstEvent::CMS_NOTIFICATION, 
-                                ['limit' => 5, 'orderBy' => ['start_date' => SORT_DESC]]); 
+                                $newsEvent = MstEvent::findCurrentNews(\common\models\MstEvent::MARQUEE_NOTIFICATION, 
+                                ['limit' => 1, 'orderBy' => ['start_date' => SORT_DESC]]); 
                                 //print_r($newsEvent); die();
                                 foreach($newsEvent as $news):
                                                         
                             ?>
-                            <div class="quick__links-items item--main">
-                                <?php 
+
+                            <div class="marquee-content">
+                                <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();" scrolldelay="100">
+                                <p class="text"><?=$news['name']?> <span class="textlink"><a href="<?=$news['external_link']?>">Read More</a></span> </p>
+                                
+                                </marquee>
+                            </div>
+                            <!-- <div class="quick__links-items item--main">
+                                </?php 
                                 if(!empty($news['cdn_path'])):
                                     $mediaUrl = Yii::$app->amazons3->getPrivateMediaUrl($news['cdn_path']);
                                     ?>
-                                    <a href="<?=$mediaUrl?>" target="_blank"><?=$news['name']?></a>
-                                <?php endif; ?>
-                            </div>
+                                    <a href="</?=$mediaUrl?>" target="_blank"></?=$news['name']?></a>
+                                </?php endif; ?>
+                            </div> -->
                             <?php endforeach;?>
                             <!-- <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Notification_DateExtension_Adm_TMA.pdf" target="_blank">Extension of last date for Admission and TMA submission</a>
