@@ -93,7 +93,11 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                             ?>
                             <div class="quick__links-items item--main">
                                 <?php 
-                                if(!empty($news['cdn_path'])):
+                                if(!empty($news['external_link'])):
+                                    ?>
+                                    <a href="<?=$news['external_link']?>" target="_blank"><?=$news['name']?></a> 
+                                <?php
+                                elseif(!empty($news['cdn_path'])):
                                     $mediaUrl = Yii::$app->amazons3->getPrivateMediaUrl($news['cdn_path']);
                                     ?>
                                     <a href="<?=$mediaUrl?>" target="_blank"><?=$news['name']?></a>
