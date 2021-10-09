@@ -797,12 +797,46 @@
         color: $white !important;
         text-transform: uppercase;
         @include font-size(14);
+        width: 209px;
 
         @media #{$media-desktop} {
             font-size: 13px;
         }
 
     }
+    .marquee-content {
+        width:calc(100% - 209px);
+        height:100%;
+        display: flex;
+        align-items: center;
+        padding:0px 15px;
+        p.text {
+            margin: 0px;
+            padding: 0px;
+            display: inline-block;
+            color: #fff;
+            padding: 0px 20px;
+            letter-spacing: 1px;
+            position: relative;
+            .textlink {
+                color: #fff;
+            }
+            &:before{
+                position: absolute;
+                content: "/";
+                color: #fff;
+                left: -6px;
+                top: 1px;
+
+            }
+            &:first-child{
+                &:before{
+                    display:none; 
+                }
+            }
+        }
+    }
+    
 }
 
 /* Quick Links section begin */
