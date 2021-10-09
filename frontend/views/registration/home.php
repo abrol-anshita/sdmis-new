@@ -54,24 +54,27 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                             </div></a>
                             
                             <?php 
-                                $newsEvent = MstEvent::findCurrentNews(\common\models\MstEvent::CMS_NOTIFICATION, 
-                                ['limit' => 5, 'orderBy' => ['start_date' => SORT_DESC]]); 
+                                $newsEvent = MstEvent::findCurrentNews(\common\models\MstEvent::MARQUEE_NOTIFICATION, 
+                                ['limit' => 1, 'orderBy' => ['start_date' => SORT_DESC]]); 
                                 //print_r($newsEvent); die();
                                 foreach($newsEvent as $news):
                                                         
                             ?>
-                            <div class="quick__links-items item--main">
-                                <?php 
-                                if(!empty($news['external_link'])):
-                                    ?>
-                                    <a href="<?=$news['external_link']?>" target="_blank"><?=$news['name']?></a> 
-                                <?php
-                                elseif(!empty($news['cdn_path'])):
+
+                            <div class="marquee-content">
+                                <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();" scrolldelay="100">
+                                <a href="<?=$news['external_link']?>" target="_blank"><p class="text"><?=$news['name']?> <span class="textlink"></span> </p></a>
+                                
+                                </marquee>
+                            </div>
+                            <!-- <div class="quick__links-items item--main">
+                                </?php 
+                                if(!empty($news['cdn_path'])):
                                     $mediaUrl = Yii::$app->amazons3->getPrivateMediaUrl($news['cdn_path']);
                                     ?>
-                                    <a href="<?=$mediaUrl?>" target="_blank"><?=$news['name']?></a>
-                                <?php endif; ?>
-                            </div>
+                                    <a href="</?=$mediaUrl?>" target="_blank"></?=$news['name']?></a>
+                                </?php endif; ?>
+                            </div> -->
                             <?php endforeach;?>
                             <!-- <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Notification_DateExtension_Adm_TMA.pdf" target="_blank">Extension of last date for Admission and TMA submission</a>
