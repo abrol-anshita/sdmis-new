@@ -56,8 +56,8 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                             <div class="marquee-content">
                             <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();" scrolldelay="100">
                             <p class="text">Detailed Medical Examination of AC-LDCE... <span class="textlink"><a href="javascript:;">Read More</a></span> </p>
-              <p class="text">Allocation of Central Pool MBBS and BDS Seats for the year 2020-21... <span class="textlink"><a href="javascript:;">Read More</a></span></p>
-              <p class="text">Schedule to conduct Review Medical Examination of Medically unfit candidates for the post of... <span class="textlink"><a href="javascript:;">Read More</a></span></p>
+                            <p class="text">Allocation of Central Pool MBBS and BDS Seats for the year 2020-21... <span class="textlink"><a href="javascript:;">Read More</a></span></p>
+                            <p class="text">Schedule to conduct Review Medical Examination of Medically unfit candidates for the post of... <span class="textlink"><a href="javascript:;">Read More</a></span></p>
                             </marquee>
                             </div>
                           
