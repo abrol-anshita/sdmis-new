@@ -52,38 +52,15 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                             <div class="quick__links-items item--caption"> 
                                 <span>All Notifications</span>
                             </div></a>
-                            <!-- <div class="quick__links-items item--main">
-                                <a href="</?= Url::toRoute(['/registration/home-notifications']); ?>">Click Here To See The Updates</a>
-                            </div> -->
-<!--                       
-                            <div class="quick__links-items item--main">
-                                <a href="<?= Url::toRoute(['/registration/tma']); ?>" target="_blank">TMA Late Fee Submission</a>
-                            </div>
-<!--                            <div class="quick__links-items item--main">
-                                <a href="https://www.mygov.in/task/pariksha-pe-charcha-2020" target="_blank">Pariksha Pe Charcha 2.0</a>
-                            </div>-->
-<!--                            <div class="quick__links-items item--main">
-                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/Date sheet Jan2021_India.pdf" target="_blank">Datesheet Jan/Feb 2021(India)</a>
-                            </div>-->
 
-<!--                            <div class="quick__links-items item--main">
-                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/Date sheet Jan 2021_Overseas.pdf" target="_blank">Datesheet Jan/Feb 2021(Overseas)</a>
-                            </div>-->
-                           <!-- <div class="quick__links-items item--main">
-                                <a href="<?= Url::toRoute(['/search']) ?>" target="_blank">Public Exam Hall Ticket (Theory & Practical) <?= \Yii::$app->params['public.exam.label'] ?></a>
-                            </div> -->
-<!--                            <div class="quick__links-items item--main">
-                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/Uninterrupted_teaching_learning_for_learners_CM.JPG" target="_blank">Uninterrupted Teaching</a>
-                            </div>-->
-<!--                            <div class="quick__links-items item--main">
-                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/Notification_Exam-2.jpg" target="_blank">Exam Notice 1</a>
-                            </div>-->
-<!--                            <div class="quick__links-items item--main">
-                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/ExamNotification13of2020.JPG" target="_blank">Exam Notice 2</a>
-                            </div>-->
-<!--                            <div class="quick__links-items item--main">
-                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/feeoct2020.pdf" target="_blank">Exam Fee Notice</a>
-                            </div>-->
+                            <div class="marquee-content">
+                            <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();" scrolldelay="100">
+                            <p class="text">Detailed Medical Examination of AC-LDCE... <span class="textlink"><a href="javascript:;">Read More</a></span> </p>
+              <p class="text">Allocation of Central Pool MBBS and BDS Seats for the year 2020-21... <span class="textlink"><a href="javascript:;">Read More</a></span></p>
+              <p class="text">Schedule to conduct Review Medical Examination of Medically unfit candidates for the post of... <span class="textlink"><a href="javascript:;">Read More</a></span></p>
+                            </marquee>
+                            </div>
+                          
                             <?php 
                                 $newsEvent = MstEvent::findCurrentNews(\common\models\MstEvent::CMS_NOTIFICATION, 
                                 ['limit' => 5, 'orderBy' => ['start_date' => SORT_DESC]]); 
