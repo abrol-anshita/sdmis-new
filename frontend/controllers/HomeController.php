@@ -1289,8 +1289,13 @@ class HomeController extends AppController
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
-        
-        return $this->render('receive-response', ['model' => $model]);
+
+        $html = $this->renderPartial('receive-response', ['model' => $model]);
+
+        return \components\Helper::outputJsonResponse([
+            'status' => 1,
+            'html' => $html
+        ]);
 
     }
     

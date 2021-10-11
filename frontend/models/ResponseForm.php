@@ -21,7 +21,8 @@ class ResponseForm extends Model
     public function rules()
     {
         return [
-            [['is_books_received', 'books_received_response_date'], 'required'],
+            [['is_books_received'], 'required'],
+            [['books_received_response_date'],'safe']
             
         ];
     }

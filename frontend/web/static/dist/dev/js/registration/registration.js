@@ -117,6 +117,46 @@ var RegistrationController = (function ($) {
                 }
             });
         },
+        studentResponse: function(){
+            // js-studentResponse
+            $('.js-studentResponse').on('click', function (e) {
+                e.preventDefault();
+
+                $.ajax({
+                    url: '/home/receive-response',
+                    method: 'get',
+                    success: function (data) {
+                        if(data.status == 1){
+                            $('.js-content').html(data.html);
+                            $("#myResponse").modal();
+                            $(".datePicker").datepicker({
+                                format: 'dd-mm-yyyy',
+                                autoclose: true
+                            });
+
+                            $("#ResponseForm").on('submit', function(e){
+                                var select = $("#ResponseForm").find('#responseform-is_books_received'); 
+                                if(select.val() == ''){
+                                    $('.field-responseform-is_books_received').addClass('has-error')
+                                    $('.field-responseform-is_books_received').find('.help-block-error').html('Please Select an option ');
+                                    return false;
+                                }
+                
+                            });
+                        }
+                    }
+                });
+            });
+
+            $("#responseform-is_books_received").on('change', function(){
+                var select = $(this); 
+                if(select.val() != ''){
+                    $('.field-responseform-is_books_received').removeClass('has-error')
+                    $('.field-responseform-is_books_received').find('.help-block-error').html('');
+                }
+            });
+
+        },
         otpClock: function(){
             if ($('#clockdiv').length > 0) {
                 // 10 minutes from now

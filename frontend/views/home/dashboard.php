@@ -43,6 +43,7 @@ $changeExamCentreFeeEligible = StudentEservice::findByStudentId($studentModel->i
 ]);
 
 $this->registerJs("RegistrationController.changeDetails()");
+$this->registerJs("RegistrationController.studentResponse()");
 
 
 if( Yii::$app->session->has('student_logged_in_dashboard_notification') && Yii::$app->session['student_logged_in_dashboard_notification']){
@@ -410,10 +411,34 @@ $this->title = 'Dashboard';
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="https://www.nios.ac.in/online-course-material.aspx" target="_blank">Download Study Material</a></li>
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="https://nios.ac.in/student-information-section/question-paper-of-previous-year-examination-academic.aspx" target="_blank">Sample Question Papers</a></li>
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/price-listV2.pdf" target="_blank">Book Price List</a></li> 
+                                                <?php if($studentModel->stream_code == Stream::STREAM_1CODE): ?>
+                                                    <li><a class="counters__wrapper__main--tile__action--item js-studentResponse" href="javascript:;"  data-toggle="modal" data-target="#myResponse">Submit Book Received Response</a></li> 
+                                                <?php endif; ?> 
+                                                
                                             </ul>
                                             <?php if($studentModel->stream_code == Stream::STREAM_1CODE): ?>
                                                 <a class="counters__wrapper__main--tile__action--item" href="https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx" target="_blank"><span class="fa fa-link"></span>Track Here</a>
                                             <?php endif; ?>
+                                        </div>
+                                    </div>
+
+                                    <div class="modal__wrapper">
+                                        <!-- The Modal -->
+                                        <div class="modal" id="myResponse">
+                                            <div class="modal-dialog">
+                                                <div class="modal-content"> 
+                                                    <button type="button" class="close" data-dismiss="modal">&times;</button> 
+                                                    <!-- Modal body -->
+                                                    <!-- <h2 class="title">Submit Your Response</h2> -->
+                                                    <div class="modal-body">
+                                        
+                                                        <div class="centre__content js-content"> 
+                                                        
+                                                            
+                                                        </div>
+                                                    </div> 
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                     <?php if($studentModel->stream_code == Stream::STREAM_1CODE): ?>
