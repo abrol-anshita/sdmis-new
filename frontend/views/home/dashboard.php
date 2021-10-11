@@ -94,7 +94,10 @@ $this->title = 'Dashboard';
                                         <?php if (($reRegister['status'] === true && empty($reRegister['message']) && empty($studentModel->parent_child_id))): ?>
                                             <a class="btn btn-info white--color btn-sm" href="<?= \yii\helpers\Url::toRoute(['/home/re-register']) ?>">Re-Register</a>
                                         <?php endif; ?>
-                                        <a href="javascript:;" class="btn btn-danger white--color btn-sm" data-toggle="modal" data-target="#myDetail">My Details</a>  
+                                        <?php if($studentModel->stream_code == Stream::STREAM_1CODE): ?>
+                                        <a href="/home/receive-response" class="btn btn-primary white--color btn-sm">Submit Your Response</a>
+                                        <?php endif; ?> 
+                                        <a href="javascript:;" class="btn btn-danger white--color btn-sm" data-toggle="modal" data-target="#myDetail">My Details</a>
                                     </div>
                                     <div class="modal__wrapper">
                                         <!-- The Modal -->
@@ -135,6 +138,7 @@ $this->title = 'Dashboard';
                                             </div>
                                         </div>
                                     </div>
+
                                 </div>
                                 <div class="counters__wrapper__main">
                                     <div class="counters__wrapper__main--tile clr1"> 

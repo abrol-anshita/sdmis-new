@@ -81,6 +81,8 @@ use Yii;
  * @property int|null $study_center_state
  * @property int|null $study_center_district
  * @property int $is_books_sent
+ * @property int|null $is_books_received
+ * @property string|null $books_received_response_date
  * @property string|null $publisher_download_date
  * @property string|null $publishers_comments
  * @property string|null $dispatch_date
@@ -215,9 +217,9 @@ class Student extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['admission_type', 'academic_year_code', 'stream_code', 'block_code', 'course_code', 'trade_id', 'regional_code', 'study_center_id', 'existing_learner', 'medium_code', 'same_as_permanent_address', 'social_class_id', 'is_exserviceman', 'disability_id', 'disadvantage_group_id', 'orphan_id', 'mother_tongue_id', 'nationality_id', 'religion_id', 'previous_qualification_id', 'part_admission', 'father_educational_qualification_id', 'mother_educational_qualification_id', 'residence_place_id', 'geographical_area_id', 'employment_id', 'extra_curricular_id', 'annual_family_income_id', 'economically_backward_class_id', 'persuing_pilot_licence', 'is_toc', 'marksheet_received', 'previous_qualification_status', 'previous_board', 'x_passing_year', 'x_passing_month', 'x_board', 'is_enrolled_in_science', 'is_email_verified', 'is_mobile_verified', 'exam_center', 'exam_center_country', 'exam_center_state', 'exam_center_district', 'study_center_country', 'study_center_state', 'study_center_district', 'is_books_sent', 'form_step', 'application_status', 'pay_status', 'is_ai_register', 'is_nepia', 'command_id', 'is_army_ward', 'is_active', 'is_deleted', 'is_ftl', 'is_processed', 'beanstalk_job_id', 'is_result', 'modified_by', 'created_by', 'modified_on', 'created_on', 'is_nta', 'is_self_certificate', 'is_jail', 'is_exam_fee', 'is_toc_fee_due', 'is_special_category', 'parent_child_id', 'alternate_mobile', 'failed_attempt', 'failed_timestamp', 'approved_by', 'verified_by'], 'integer'],
+            [['admission_type', 'academic_year_code', 'stream_code', 'block_code', 'course_code', 'trade_id', 'regional_code', 'study_center_id', 'existing_learner', 'medium_code', 'same_as_permanent_address', 'social_class_id', 'is_exserviceman', 'disability_id', 'disadvantage_group_id', 'orphan_id', 'mother_tongue_id', 'nationality_id', 'religion_id', 'previous_qualification_id', 'part_admission', 'father_educational_qualification_id', 'mother_educational_qualification_id', 'residence_place_id', 'geographical_area_id', 'employment_id', 'extra_curricular_id', 'annual_family_income_id', 'economically_backward_class_id', 'persuing_pilot_licence', 'is_toc', 'marksheet_received', 'previous_qualification_status', 'previous_board', 'x_passing_year', 'x_passing_month', 'x_board', 'is_enrolled_in_science', 'is_email_verified', 'is_mobile_verified', 'exam_center', 'exam_center_country', 'exam_center_state', 'exam_center_district', 'study_center_country', 'study_center_state', 'study_center_district', 'is_books_sent', 'is_books_received', 'form_step', 'application_status', 'pay_status', 'is_ai_register', 'is_nepia', 'command_id', 'is_army_ward', 'is_active', 'is_deleted', 'is_ftl', 'is_processed', 'beanstalk_job_id', 'is_result', 'modified_by', 'created_by', 'modified_on', 'created_on', 'is_nta', 'is_self_certificate', 'is_jail', 'is_exam_fee', 'is_toc_fee_due', 'is_special_category', 'parent_child_id', 'alternate_mobile', 'failed_attempt', 'failed_timestamp', 'approved_by', 'verified_by'], 'integer'],
             [['stream_code', 'course_code', 'name', 'father_name', 'mother_name', 'date_of_birth', 'gender', 'mobile_no', 'master_name'], 'required'],
-            [['date_of_birth', 'publisher_download_date', 'registration_date'], 'safe'],
+            [['date_of_birth', 'books_received_response_date', 'publisher_download_date', 'registration_date'], 'safe'],
             [['gender', 'publishers_comments'], 'string'],
             [['guid'], 'string', 'max' => 40],
             [['reference_no', 'nta_application_no'], 'string', 'max' => 12],
@@ -355,6 +357,8 @@ class Student extends \yii\db\ActiveRecord
             'study_center_state' => 'Study Center State',
             'study_center_district' => 'Study Center District',
             'is_books_sent' => 'Is Books Sent',
+            'is_books_received' => 'Is Books Received',
+            'books_received_response_date' => 'Books Received Response Date',
             'publisher_download_date' => 'Publisher Download Date',
             'publishers_comments' => 'Publishers Comments',
             'dispatch_date' => 'Dispatch Date',
