@@ -200,7 +200,7 @@ class ObeRegistrationController extends AppController
             }
             $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
         }
-        return $this->render('_basic-detail', ['model' => $model, 'token' => $token, 'courseCode' => Yii::$app->session->get('course_code')]);
+        return $this->render('_basic-detail', ['model' => $model, 'token' => $token,  'validateOtp' => $model->validate_otp,'courseCode' => Yii::$app->session->get('course_code')]);
     }
 
     public function actionSubject()

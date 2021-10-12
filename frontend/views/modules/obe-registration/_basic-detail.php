@@ -96,7 +96,7 @@ $form = ActiveForm::begin([
                                 </button>
                             </h5>
                         </div>
-                        <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion" data-time="<?= common\models\OtpLogs::VALIDATION_TIME?>">
+                        <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion" data-validate-otp ="<?= $validateOtp ?>" data-time="<?= common\models\OtpLogs::VALIDATION_TIME?>">
                             <div class="card-body">
                                 <div class="is__form white--bg">
                                     <div class="row">
