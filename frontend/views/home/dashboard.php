@@ -411,7 +411,7 @@ $this->title = 'Dashboard';
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="https://www.nios.ac.in/online-course-material.aspx" target="_blank">Download Study Material</a></li>
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="https://nios.ac.in/student-information-section/question-paper-of-previous-year-examination-academic.aspx" target="_blank">Sample Question Papers</a></li>
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/price-listV2.pdf" target="_blank">Book Price List</a></li> 
-                                                <?php if($studentModel->stream_code == Stream::STREAM_1CODE): ?>
+                                                <?php if(($studentModel->stream_code == Stream::STREAM_1CODE) && ($studentModel->is_books_received != Student::IS_BOOKS_RECEIVED_YES)): ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item js-studentResponse" href="javascript:;"  data-toggle="modal" data-target="#myResponse">Submit Book Received Response</a></li> 
                                                 <?php endif; ?> 
                                                 
