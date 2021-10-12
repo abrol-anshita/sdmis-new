@@ -111,6 +111,9 @@ class Student extends BaseStudent implements IdentityInterface
     const FORM_STEP_FINAL_SUBMITTED = 7;
     const IS_AI_REGISTER_YES = 1;
     const IS_AI_REGISTER_NO = 0;
+
+    const IS_BOOKS_RECEIVED_YES = 1;
+    const IS_BOOKS_RECEIVED_NO = 0;
     
     public $jobError;
     public $data = '';
@@ -3666,5 +3669,13 @@ class Student extends BaseStudent implements IdentityInterface
         }
 
         return TRUE;
+    }
+
+    public static function isBooksReceivedDropdown()
+    {
+        return [
+            self::IS_BOOKS_RECEIVED_YES => 'Books Reveived',
+            self::IS_BOOKS_RECEIVED_NO => 'Books Not Received',
+        ];
     }
 }

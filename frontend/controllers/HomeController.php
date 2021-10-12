@@ -1276,5 +1276,27 @@ class HomeController extends AppController
         }
         
     }
+
+    public function actionReceiveResponse()
+    {
+        $model = new \frontend\models\ResponseForm;
+        $model->getStudent();
+
+        if (Yii::$app->request->isPost) {
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage('Your Response Send successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['home/dashboard']));
+            }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
+
+        $html = $this->renderPartial('receive-response', ['model' => $model]);
+
+        return \components\Helper::outputJsonResponse([
+            'status' => 1,
+            'html' => $html
+        ]);
+
+    }
     
 }
