@@ -38,7 +38,7 @@ $form = ActiveForm::begin([
                                             'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']
                                         ])
-                                            ->dropDownList(Student::isBooksReceivedDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Delivery Type'])
+                                            ->dropDownList(Student::isBooksReceivedDropdown(), ['class' => 'chzn-search chznSearchSingle form-control is__form__field', 'prompt' => 'Please Select'])
                                             ->label('<span class="is__form__label--title">Is Books Received</span>');
                                         ?>
                                     </div>
