@@ -205,12 +205,12 @@ use common\models\Student;
                                                     </a>
                                                     <ul class="sub-sub-sub-menu">
                                                         <li>
-                                                            <a href="<?= Url::toRoute(['/registration/verify-password','block_code' => $blockCode]) ?>"> 
+                                                            <a href="<?= Url::toRoute(['/registration/verify-password','block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_SSSLSG]) ?>"> 
                                                                 Sec/Sr.Sec  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
                                                             </a>
                                                         </li> 
                                                         <li>
-                                                            <a href="<?= Url::toRoute(['/modules/obe-registration/verify-password','block_code' => $obeBlockCode]) ?>"> 
+                                                            <a href="<?= Url::toRoute(['/modules/obe-registration/verify-password','block_code' => $obeBlockCode, 'special_category' => Student::SPECIAL_CATEGORY_SSSLSG]) ?>"> 
                                                                 OBE  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
                                                             </a>
                                                         </li> 
