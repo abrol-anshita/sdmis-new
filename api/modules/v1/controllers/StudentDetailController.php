@@ -32,7 +32,8 @@ class StudentDetailController extends BaseApiController
             return $this->failedResponse('ERR001', 'No Argument Passed');
         }
 
-        $referenceNos = \Yii::$app->request->post('referenceNumbers');
+        $referenceNosJson = \Yii::$app->request->post('referenceNumbers');
+        $referenceNos = json_decode($referenceNosJson);
         if(empty($referenceNos) && !is_array($referenceNos)){
             return $this->failedResponse('ERR001', 'No Reference No found');;
             // add error msg here
@@ -54,7 +55,7 @@ class StudentDetailController extends BaseApiController
         $studentData = Student::findByKeys($queryParams);
 
         if(empty($studentData)){
-            return $this->failedResponse('ERR001', 'Invalid reference nos.');;
+            return $this->failedResponse('ERR002', 'Invalid reference nos.');;
             // invalid reference nos
         }
         $j = 0;
@@ -63,7 +64,7 @@ class StudentDetailController extends BaseApiController
             if(!empty($studentSubjects)){
                 $i = 1;
                 foreach($studentSubjects as $studentSubject){
-                    $studentData[$j]['subject' . $i] = $studentSubject['subject_code'];
+                    $studentData[$j]['subjects'][$i] = $studentSubject['subject_code'];
                     $i++;
                 }
             }
