@@ -198,14 +198,14 @@ class DataController extends \api\controllers\service\base\BaseApiController
         $postParams = Yii::$app->request->post();
         
         if (empty($postParams)) {
-            return $this->outputResponse($this->badRequest, ['message' => 'empty parameters.']);
+            return $this->outputResponse($this->badRequest, ['message' => 'empty parameters.'], null);
         }
         if (empty($postParams['apiAuthToken']) || ($postParams['apiAuthToken'] != Yii::$app->params['apiAuthToken'] && $postParams['apiAuthToken'] != Yii::$app->params['bleapAuthToken'])) {
-            return $this->outputResponse($this->badRequest, ['message' => 'Invalid auth token.']);
+            return $this->outputResponse($this->badRequest, ['message' => 'Invalid auth token.'], null);
         }
         
         if (empty($postParams['studentIdentity'])) {
-            return $this->outputResponse($this->badRequest, ['message' => 'Enrollment no / Reference No cannot be empty']);
+            return $this->outputResponse($this->badRequest, ['message' => 'Enrollment no / Reference No cannot be empty'], null);
         }        
         
         // Fetching from current srudents
@@ -222,7 +222,7 @@ class DataController extends \api\controllers\service\base\BaseApiController
         }
 
         if (empty($studentModel)) {
-            return $this->outputResponse($this->badRequest, ['message' => 'Invalid student details']);
+            return $this->outputResponse($this->badRequest, ['message' => 'Invalid student details'], null);
         }
             
         $list = array();
