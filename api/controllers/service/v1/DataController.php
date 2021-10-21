@@ -199,7 +199,7 @@ class DataController extends \api\controllers\service\base\BaseApiController
         if (empty($postParams)) {
             return $this->outputResponse($this->badRequest, ['message' => 'empty parameters.']);
         }
-        if (empty($postParams['apiAuthToken']) || ($postParams['apiAuthToken'] != Yii::$app->params['apiAuthToken'])) {
+        if (empty($postParams['apiAuthToken']) || ($postParams['apiAuthToken'] != Yii::$app->params['apiAuthToken'] && $postParams['apiAuthToken'] != Yii::$app->params['bleapAuthToken'])) {
             return $this->outputResponse($this->badRequest, ['message' => 'Invalid auth token.']);
         }
         
@@ -209,29 +209,29 @@ class DataController extends \api\controllers\service\base\BaseApiController
         
         // Fetching from current srudents
          $studentModel = \common\models\Student::findByEnrollOrRef($postParams['studentIdentity'],[
-            'selectCols' => ['id','name', 'gender', 'social_class_id', 'email', 'mobile_no',
-                'date_of_birth', 'reference_no', 'enrollment_no', 'course_code','regional_code'],
+            'selectCols' => ['id','name', 'reference_no', 'enrollment_no', 'course_code','regional_code'],
             //'resultFormat'=> ModelCache::RETURN_TYPE_OBJECT
         ]);
-        
+            
         if (!empty($studentModel)) {
             $list = array();
             $list = $studentModel;
 
             $subjects = \common\models\StudentSubject::findByStudentId($studentModel['id'],
                     ['resultCount' => ModelCache::RETURN_ALL]);
+            
             if(!empty($subjects)){
                 foreach($subjects as $key => $val){
                     $list['subjects'][] = $val['subject_code'];
                 }
             }
+            unset($list['id']);
            return $this->outputResponse(200, [], $list);
         }
         
         // Fetching from existing students
         $studentModel = \common\models\ExistingStudent::findByEnrollOrRef($postParams['studentIdentity'],[
-        'selectCols' => ['id','NAME', 'SEX', 'social_class_id', 'EMAIL', 'MOBILE',
-            'BDATE', 'ENROL', 'ENROL_N', 'COURSE','REGION'],
+        'selectCols' => ['id','NAME', 'ENROL', 'ENROL_N', 'COURSE','REGION'],
         ]);
         if (empty($studentModel)) {
              return $this->outputResponse($this->badRequest, ['message' => 'Invalid student details']);
@@ -241,13 +241,13 @@ class DataController extends \api\controllers\service\base\BaseApiController
         $list = array();
 
         //Mapping of Fields 
-        $list['id'] = $studentModel['id'];
+        // $list['id'] = $studentModel['id'];
         $list['name'] = $studentModel['NAME'];
-        $list['gender'] = $studentModel['SEX'] == 1 ? "male": "female";
-        $list['social_class_id'] = $studentModel['social_class_id'];
-        $list['email'] = $studentModel['EMAIL'];
-        $list['mobile_no'] = $studentModel['MOBILE'];
-        $list['date_of_birth'] = $studentModel['BDATE'];
+        // $list['gender'] = $studentModel['SEX'] == 1 ? "male": "female";
+        // $list['social_class_id'] = $studentModel['social_class_id'];
+        // $list['email'] = $studentModel['EMAIL'];
+        // $list['mobile_no'] = $studentModel['MOBILE'];
+        // $list['date_of_birth'] = $studentModel['BDATE'];
         $list['reference_no'] = $studentModel['ENROL'];
         $list['enrollment_no'] = $studentModel['ENROL_N'];
         $list['course_code'] = $studentModel['COURSE'];
