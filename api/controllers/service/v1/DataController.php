@@ -196,7 +196,7 @@ class DataController extends \api\controllers\service\base\BaseApiController
     
      public function actionVerifyStudent(){
         $postParams = Yii::$app->request->post();
-        $resp = null;
+        
         if (empty($postParams)) {
             return $this->outputResponse($this->badRequest, ['message' => 'empty parameters.']);
         }
