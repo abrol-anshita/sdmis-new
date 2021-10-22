@@ -106,29 +106,18 @@ class StudyCentreController extends \api\controllers\service\base\BaseApiControl
             // print_r($postParams);die;
 
             if (empty($postParams)) {
-                return $this->outputResponse($this->badRequest, ['message' => 'empty parameters.']);
+                return $this->outputResponse($this->badRequest, ['message' => 'empty parameters.'], null);
             }
 
             if (empty($postParams['apiAuthToken']) || ($postParams['apiAuthToken'] != Yii::$app->params['apiAuthToken'])) {
-                return $this->outputResponse($this->badRequest, ['message' => 'Invalid auth token.']);
-            }
-
-            if (empty($postParams['code'])) {
-                return $this->outputResponse($this->badRequest, ['message' => 'empty study centre code']);
+                return $this->outputResponse($this->badRequest, ['message' => 'Invalid auth token.'], null);
             }
 
             if (empty($postParams['data'])) {
-                return $this->outputResponse($this->badRequest, ['message' => 'empty study centre update data']);
+                return $this->outputResponse($this->badRequest, ['message' => 'empty study centre update data'], null);
             }
 
-            $studyCentreModel = StudyCenter::findByCode($postParams['code']);
-
-            if (!empty($studyCentreModel)) {
-                return $this->outputResponse($this->badRequest, ['message' => 'Study centre exist with this code.']);
-
-            }
             $model = new StudyCenter;
-            $model->code = $postParams['code'];
             $model->created_by = 1;
             $model->modified_by = 1;
             $postData = ['StudyCenter' => $postParams['data']] ?? [];
@@ -141,14 +130,13 @@ class StudyCentreController extends \api\controllers\service\base\BaseApiControl
                     $this->__saveUser($model);
                     $this->setSuccessMessage('Study center saved successfully.');
                     $result = ['guid' => $model->guid];
-                    return $this->outputResponse($this->statusCode, [], $result);
-                    // return $this->redirect(\yii\helpers\Url::toRoute(['study-center/index']));
+                    return $this->outputResponse($this->statusCode, null, $result);
                 }
             }
-            return $this->outputResponse($this->badRequest, ['message' => json_encode($model->errors)]);
+            return $this->outputResponse($this->badRequest, ['message' => json_encode($model->errors)], null);
 
         } catch (Exception $e) {
-            return $this->outputResponse($this->badRequest, ['message' => $e->getMessage()]);
+            return $this->outputResponse($this->badRequest, ['message' => $e->getMessage()], null);
         }
 
     }
