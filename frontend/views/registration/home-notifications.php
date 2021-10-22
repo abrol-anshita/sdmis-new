@@ -23,7 +23,15 @@ $this->title = 'Notifications';
                                                                 
                                     ?>
                                     <?php 
-                                            if(!empty($news['cdn_path'])):
+                                        if(!empty($news['external_link'])):
+                                    ?>
+                                        <li class="c-natification__item"><a href="<?=$news['external_link']?>" target="_blank" class="link">
+										<div class="icon">Icon</div>
+										<div class="date"><?= date('d-m-Y', $news['created_on']); ?></div>
+										<?=$news['name']?>
+										</a></li>
+                                    <?php 
+                                            elseif(!empty($news['cdn_path'])):
                                                 $mediaUrl = Yii::$app->amazons3->getPrivateMediaUrl($news['cdn_path']);
                                                 ?>
 										<li class="c-natification__item"><a href="<?=$mediaUrl?>" target="_blank" class="link">

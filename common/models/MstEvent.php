@@ -15,6 +15,7 @@ class MstEvent extends BaseMstEvent
 
     const STUDENT_NOTIFICATION = 1;
     const CMS_NOTIFICATION = 2;
+    const MARQUEE_NOTIFICATION = 3;
     
     public function rules()
     {
@@ -157,6 +158,7 @@ class MstEvent extends BaseMstEvent
         return [
             self::STUDENT_NOTIFICATION => 'Student Notification',
             self::CMS_NOTIFICATION => 'CMS Notification',
+            self::MARQUEE_NOTIFICATION => 'Marquee Notification',
             
         ];
     }

@@ -90,6 +90,15 @@ $notificationType = \common\models\MstEvent::getNotificationType();
                                         }
                                     ],
                                     [
+                                        'attribute' => 'created_on',
+                                        'label' => 'Event Uploaded Date',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return \components\Helper::convertNetworkTimeZone($model->created_on, 'd F Y', Yii::$app->timeZone, 'UTC');
+                                        }
+                                    ],
+                                    [
                                         'attribute' => 'is_active',
                                         'label' => 'Status',
                                         'format' => 'raw',

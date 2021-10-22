@@ -17,6 +17,7 @@ class User extends \yii\web\User
     private $_userModules;
     private $_examCenter;
     private $_regionalCenter;
+    private $_studyCentre;
 
     
     public function beforeLogin( $identity, $cookieBased, $duration )
@@ -312,6 +313,21 @@ class User extends \yii\web\User
             }
         }
         return $this->_regionalCenter;
+    }
+
+    public function getStudyCenter()
+    {
+        if (empty($this->_studyCentre)) {
+            $connection = \common\models\UserConnection::findByUserId($this->getId(), [
+                'notNullstudyCenterId' => true,
+            ]);
+
+            if (!empty($connection)) {
+                $this->_studyCentre = $connection['study_center_id'];
+            }
+        }
+        
+        return $this->_studyCentre;
     }
 
 }

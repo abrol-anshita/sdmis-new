@@ -2072,4 +2072,82 @@ class StudentController extends \backend\controllers\AdminController
             
         ]);
     }
+
+    public function actionApproveRejectVideo()
+    {
+        $postParams = Yii::$app->request->post();
+        if ((!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) || (!isset($postParams['mediaId']) || empty($postParams['mediaId']))) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+
+        if (isset($postParams['approved']) && !$postParams['approved'] && empty($postParams['reason'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        
+        
+
+        $model = $this->findByModel($postParams['studentGuid']);
+        $this->__validateAccess($model);
+        
+         
+        $mediaModel = \common\models\Media::findById($postParams['mediaId']);
+        if ($mediaModel === NULL) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $queryParams = [
+            'mediaId' => $mediaModel['id'],
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ];
+
+        $documentModel = \common\models\StudentDocument::findByStudentId($model->id, $queryParams);
+        if ($documentModel === NULL) {
+            throw new \components\exceptions\AppException("Oops! You are trying to access student video doesn't exist or deleted.");
+        }
+        
+        if ($documentModel->is_approved == \common\models\StudentDocument::IS_REJECTED_YES) {
+            
+            throw new \components\exceptions\AppException("Oops! You are trying to access video already rejected.");
+        }
+
+        $documentModel->is_approved = (isset($postParams['approved']) && $postParams['approved']) ? \common\models\StudentDocument::IS_APPROVED_YES : \common\models\StudentDocument::IS_REJECTED_YES;
+        $documentModel->modified_by = Yii::$app->user->id;
+        $documentModel->modified_date = time();
+        if ($documentModel->save(TRUE, ['is_approved', 'modified_by', 'modified_date'])) {
+            $notificationType = $documentModel->is_approved == \common\models\StudentDocument::IS_APPROVED_YES ? \common\models\Notification::TYPE_VIDEO_APPROVED : \common\models\Notification::TYPE_VIDEO_REJECTED;
+            $data = [
+                'student_id' => $model->id,
+                'student_document_id' => $documentModel['id'],
+                'message' => $postParams['reason'],
+                'type' => $notificationType,
+                'user_created_by' => Yii::$app->user->id
+            ];
+
+            (new \common\models\Notification)->saveNotification($data);
+        }
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+
+
+    // public function actionDeleteStudentVideoScreen($studentId, $mediaId)
+    // {
+    //     $queryParams = [
+    //         'mediaId' => $mediaId,
+    //         'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+    //     ];
+    //     $videoModel = \common\models\StudentDocument::findByStudentId($studentId, $queryParams);
+            
+    //     try {
+    //         if(!empty($videoModel) && $videoModel->delete()){
+    //             $this->setSuccessMessage('Student Video has been deleted successfully.');
+    //         }
+    //     }
+    //     catch (\Exception $ex) {
+    //         throw new \components\exceptions\AppException($ex->getMessage());
+    //     }
+        
+    //     return $this->redirect(\yii\helpers\Url::toRoute(['student/student-video-screen']));
+    // }
+
+    
 }

@@ -37,7 +37,7 @@ return [
     'email.fromEmail' => 'admin@nios.ac.in',
     
     'applicationEnv' => 'PROD',
-    'cacheBustingTimestamp' => '2019122871', 
+    'cacheBustingTimestamp' => '2019122872', 
     'master.password' => 'ispl@nios!@12',
     
     'paginationLimit' => 100,
@@ -159,6 +159,7 @@ return [
         ],
     ],
     'apiAuthToken' => 'YgTZdmIXJWuDU22utPNMxm68yhHyuHla',
+    'bleapAuthToken' => '8GMJyVgK8E4jUdWehSa5p3wXbAZ6B61n',
     'secondary.dob' => '31-07-2006',
     'sr.secondary.dob' => '31-07-2005',
     'block2.secondary.dob' => '31-01-2007',

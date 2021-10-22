@@ -341,6 +341,31 @@ $this->registerJs('CommonStudentController.listing();');
                                     },
                                 ],
                                 [
+                                    'attribute' => 'is_books_received',
+                                    'label' => 'Is Book Received',
+                                    'format' => 'raw',
+                                    'filter' => false,
+                                    'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMPDDRole()),
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        if ($model->is_books_received == common\models\Student::IS_BOOKS_RECEIVED_YES) {
+                                            return '<div class="check-status"><i class="fa fa-check green__color"></i></div>';
+                                        }
+                                        return '<div class="check-status"><i class="fa fa-close red__color"></i></div>';
+                                    },
+                                ],
+                                [
+                                    'attribute' => 'books_received_response_date',
+                                    'label' => 'Books Received Date',
+                                    'format' => 'raw',
+                                    'filter' => false,
+                                    'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMPDDRole()),
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        return !empty($model->books_received_response_date) ? $model->books_received_response_date : '';
+                                    },
+                                ],
+                                [
                                     'attribute' => 'tracking_no',
                                     'label' => 'Book Tracking No',
                                     'format' => 'raw',

@@ -17,13 +17,16 @@ class EventSearch extends Model
     public $name;
     public $status;
     public $type;
+    public $start_date;
+    public $end_date;
     
     public function rules()
     {
         return [
             ['status', 'integer'],
             ['name', 'string'],
-            ['type', 'string']
+            ['type', 'string'],
+            [['created_on','start_date', 'end_date'], 'safe']
         ];
     }
     /**
@@ -52,7 +55,8 @@ class EventSearch extends Model
                 'pageSize' => Yii::$app->params['paginationLimit']
             ]
         ]);
-
+        
+        
         $this->load($params);
         
         $query->andFilterWhere([
@@ -60,6 +64,16 @@ class EventSearch extends Model
         ]);
         $query->andFilterWhere(['like', 'mst_event.name', $this->name]);
         $query->andFilterWhere(['mst_event.type' => $this->type]);
+
+        if(!empty($this->start_date)){
+            $startDate = date("Y-m-d", strtotime($this->start_date));
+            $query->andWhere('mst_event.start_date >= :startDate', [':startDate' => $startDate]);
+        }
+        
+        if(!empty($this->end_date)){
+            $endDate = date("Y-m-d", strtotime($this->end_date));
+            $query->andWhere('mst_event.end_date <= :endDate', [':endDate' => $endDate]);
+        }
         
         return $dataProvider;
     }

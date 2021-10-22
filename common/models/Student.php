@@ -8,6 +8,7 @@ use common\models\base\Student as BaseStudent;
 use common\models\caching\ModelCache;
 use common\models\StudentAddress;
 use yii\helpers\ArrayHelper;
+use DateTime;
 
 /**
  * Description of Student
@@ -110,6 +111,9 @@ class Student extends BaseStudent implements IdentityInterface
     const FORM_STEP_FINAL_SUBMITTED = 7;
     const IS_AI_REGISTER_YES = 1;
     const IS_AI_REGISTER_NO = 0;
+
+    const IS_BOOKS_RECEIVED_YES = 1;
+    const IS_BOOKS_RECEIVED_NO = 0;
     
     public $jobError;
     public $data = '';
@@ -486,7 +490,11 @@ class Student extends BaseStudent implements IdentityInterface
         }
 
         if (!empty($params['referenceNo'])) {
-            $modelAQ->andWhere($tableName . '.reference_no =:referenceNo', [':referenceNo' => $params['referenceNo']]);
+            if(is_array($params['referenceNo'])){
+                $modelAQ->andWhere(['IN', $tableName . '.reference_no', $params['referenceNo']]);
+            }else{
+                $modelAQ->andWhere($tableName . '.reference_no =:referenceNo', [':referenceNo' => $params['referenceNo']]);           
+            }
         }
 
         if (!empty($params['dateOfBirth'])) {
@@ -690,10 +698,6 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere($tableName . '.is_deleted =:isDeleted', [':isDeleted' => $params['isDeleted']]);
         }
         
-        if (isset($params['isDeleted'])) {
-            $modelAQ->andWhere($tableName . '.is_deleted =:isDeleted', [':isDeleted' => $params['isDeleted']]);
-        }
-        
         $rawSql = $modelAQ->createCommand()->getRawSql();
         if($rawSql == 'SELECT `student`.* FROM `student`'){
             throw new \components\exceptions\AppException('Student Model parameter empty case.');
@@ -706,7 +710,7 @@ class Student extends BaseStudent implements IdentityInterface
         if($rawSql == "SELECT `student`.* FROM `student` WHERE student.date_of_birth ='1970-01-01'"){
             throw new \components\exceptions\AppException('Student dob parameter empty case.');
         }
-
+        
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -2504,13 +2508,15 @@ class Student extends BaseStudent implements IdentityInterface
         if(empty($studentId)){
             return self::findByMasterName($newStudentDataString, [
             'courseCode' => $courseCode,
-            'existOnly' => true
+            'existOnly' => true,
+            'isDeleted' => false,
             ]);
         }else{
             return self::findByMasterName($newStudentDataString, [
             'courseCode' => $courseCode,
             'existOnly' => true,
-            'notInIds' => $studentId
+            'notInIds' => $studentId,
+            'isDeleted' => false,
             ]);
         }
     }
@@ -2784,7 +2790,7 @@ class Student extends BaseStudent implements IdentityInterface
             return false;
         }
         
-        if (!self::isEligibleForExam($studentModel['id'])) {
+        if (!self::isEligibleForTma($studentModel['id'])) {
             return false;
         }
         
@@ -2856,6 +2862,8 @@ class Student extends BaseStudent implements IdentityInterface
             'status' => false,
             'message' => '',
         ];
+
+        
         
         $childStudent = self::findByParentChildId($studentId);
         if (!empty($childStudent)) {
@@ -2874,10 +2882,35 @@ class Student extends BaseStudent implements IdentityInterface
             $data['message'] = 'Your are not allowed to perform this action. Your result status is not passed.';
         }
         if ($data['status'] == false && empty($data['message'])) {
-            $data['status'] = true;
+            if(self::checkAgeValidation($studentModel)){
+                $data['status'] = true;
+            }else{
+                $data['message'] = 'Under age for Course Upgradation';
+            }
         }
 
         return $data;
+    }
+
+    public function checkAgeValidation($student)
+    {
+        $studentDob = $student['date_of_birth'];
+        $dob = new DateTime($studentDob);
+        $limit = "31-03-". date("Y");
+        $now = new DateTime($limit);
+        $difference = $now->diff($dob);
+        $age = $difference->y;
+        $nextCourse = self::getNextObeCourse($student['course_code']);
+        if($nextCourse == Course::OBE_LEVEL_B AND $age >= 9){
+            return true;
+        }
+        if($nextCourse == Course::OBE_LEVEL_C AND $age >= 12){
+            return true;
+        }
+        if($nextCourse == Course::SECONDARY AND $age >= 14){
+            return true;
+        }    
+        return false;
     }
     
     public static function getNextObeCourse($courseCode, $params = [])
@@ -3370,6 +3403,26 @@ class Student extends BaseStudent implements IdentityInterface
         return false;
     }
 
+    public static function isEligibleForTma($studentId, $params = [])
+    {
+        $studentModel = self::findById($studentId);
+        $blockDateModel = BlockDate::findByStreamCode($studentModel['stream_code'], [
+                    'blockCode' => $studentModel['block_code'],
+                    'academicYearCode' => $studentModel['academic_year_code'],
+        ]);
+        $currentDate = date('Y-m-d');
+        if (empty($blockDateModel)) {
+            return false;
+        }
+      
+        $examValidFrom = date('Y-m-d', strtotime($blockDateModel['exam_valid_from']));
+        $examValidUpto = date('Y-m-d', strtotime($blockDateModel['exam_valid_upto']));
+        if ($currentDate >= $examValidFrom && $currentDate <= $examValidUpto) {
+            return true;
+        }
+        return false;
+    }
+    
     /**
      * processAfterReappearPayment
      * @param type $params
@@ -3616,5 +3669,13 @@ class Student extends BaseStudent implements IdentityInterface
         }
 
         return TRUE;
+    }
+
+    public static function isBooksReceivedDropdown()
+    {
+        return [
+            self::IS_BOOKS_RECEIVED_YES => 'Books Reveived',
+            self::IS_BOOKS_RECEIVED_NO => 'Books Not Received',
+        ];
     }
 }

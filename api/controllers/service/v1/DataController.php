@@ -196,71 +196,60 @@ class DataController extends \api\controllers\service\base\BaseApiController
     
      public function actionVerifyStudent(){
         $postParams = Yii::$app->request->post();
+        
         if (empty($postParams)) {
-            return $this->outputResponse($this->badRequest, ['message' => 'empty parameters.']);
+            return $this->outputResponse($this->badRequest, ['message' => 'empty parameters.'], null);
         }
-        if (empty($postParams['apiAuthToken']) || ($postParams['apiAuthToken'] != Yii::$app->params['apiAuthToken'])) {
-            return $this->outputResponse($this->badRequest, ['message' => 'Invalid auth token.']);
+        if (empty($postParams['apiAuthToken']) || ($postParams['apiAuthToken'] != Yii::$app->params['apiAuthToken'] && $postParams['apiAuthToken'] != Yii::$app->params['bleapAuthToken'])) {
+            return $this->outputResponse($this->badRequest, ['message' => 'Invalid auth token.'], null);
         }
         
         if (empty($postParams['studentIdentity'])) {
-            return $this->outputResponse($this->badRequest, ['message' => 'Enrollment no / Reference No cannot be empty']);
-        }
+            return $this->outputResponse($this->badRequest, ['message' => 'Enrollment no / Reference No cannot be empty'], null);
+        }        
         
         // Fetching from current srudents
          $studentModel = \common\models\Student::findByEnrollOrRef($postParams['studentIdentity'],[
-            'selectCols' => ['id','name', 'gender', 'social_class_id', 'email', 'mobile_no',
-                'date_of_birth', 'reference_no', 'enrollment_no', 'course_code','regional_code'],
+            'selectCols' => ['id','name', 'reference_no', 'enrollment_no', 'course_code','regional_code'],
             //'resultFormat'=> ModelCache::RETURN_TYPE_OBJECT
         ]);
-        
-        if (!empty($studentModel)) {
-            $list = array();
-            $list = $studentModel;
 
-            $subjects = \common\models\StudentSubject::findByStudentId($studentModel['id'],
-                    ['resultCount' => ModelCache::RETURN_ALL]);
-            if(!empty($subjects)){
-                foreach($subjects as $key => $val){
-                    $list['subjects'][] = $val['subject_code'];
-                }
-            }
-           return $this->outputResponse(200, [], $list);
-        }
-        
-        // Fetching from existing students
-        $studentModel = \common\models\ExistingStudent::findByEnrollOrRef($postParams['studentIdentity'],[
-        'selectCols' => ['id','NAME', 'SEX', 'social_class_id', 'EMAIL', 'MOBILE',
-            'BDATE', 'ENROL', 'ENROL_N', 'COURSE','REGION'],
-        ]);
         if (empty($studentModel)) {
-             return $this->outputResponse($this->badRequest, ['message' => 'Invalid student details']);
+            // Fetching from existing students
+            $studentModel = \common\models\ExistingStudent::findByEnrollOrRef($postParams['studentIdentity'],[
+                'selectCols' => ['id','NAME as name', 'ENROL as enrollment_no', 'ENROL_N as reference_no', 'COURSE as course_code','REGION as regional_code'],
+                ]);
         }
-       
-        
-        $list = array();
 
-        //Mapping of Fields 
-        $list['id'] = $studentModel['id'];
-        $list['name'] = $studentModel['NAME'];
-        $list['gender'] = $studentModel['SEX'] == 1 ? "male": "female";
-        $list['social_class_id'] = $studentModel['social_class_id'];
-        $list['email'] = $studentModel['EMAIL'];
-        $list['mobile_no'] = $studentModel['MOBILE'];
-        $list['date_of_birth'] = $studentModel['BDATE'];
-        $list['reference_no'] = $studentModel['ENROL'];
-        $list['enrollment_no'] = $studentModel['ENROL_N'];
-        $list['course_code'] = $studentModel['COURSE'];
-        $list['regional_code'] = $studentModel['REGION'];
-        
-        $subjects = \common\models\ExistingStudentSubject::findByStudentId($studentModel['id'],
+        if (empty($studentModel)) {
+            return $this->outputResponse($this->badRequest, ['message' => 'Invalid student details'], null);
+        }
+            
+        $list = array();
+        $list = $studentModel;
+
+        $subjects = \common\models\StudentSubject::findByStudentId($studentModel['id'],
                 ['resultCount' => ModelCache::RETURN_ALL]);
+        
         if(!empty($subjects)){
             foreach($subjects as $key => $val){
                 $list['subjects'][] = $val['subject_code'];
             }
         }
-      
-        return $this->outputResponse(200, [], $list);
+        unset($list['id']);
+
+        $bleapStudentLogModel = new \common\models\BleapStudentLog();
+        $bleapStudentLogModel->student_id = $studentModel['id'];
+        $bleapStudentLogModel->type = \common\models\BleapStudentLog::TYPE_PULL;
+        if ($postParams['apiAuthToken'] == Yii::$app->params['bleapAuthToken']) {
+            $bleapStudentLogModel->source = \common\models\BleapStudentLog::SOURCE_BLEAP;
+        } else {
+            $bleapStudentLogModel->source = \common\models\BleapStudentLog::SOURCE_VIRTUAL;
+        }
+        $bleapStudentLogModel->request = json_encode($postParams);
+        $bleapStudentLogModel->response = json_encode($list);
+        $bleapStudentLogModel->save();
+
+        return $this->outputResponse(200, null, $list);
     }
 }
