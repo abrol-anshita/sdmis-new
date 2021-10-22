@@ -111,6 +111,7 @@ class BleapApi
         return [
             'accept' => 'application/json',
             'Content-Type' => 'application/json',
+            'ApiKey' => 'OTN4JjZnKUguO3IjdWNbcCJ3SkM='
         ];
     }
 
