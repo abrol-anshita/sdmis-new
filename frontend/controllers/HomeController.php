@@ -49,7 +49,7 @@ class HomeController extends AppController
                             ],
                             [
                                 'actions' => ['dashboard', 'print-form', 'payment-receipt', 'fees', 'notification'
-                                    , 'view-exam-fee', 'pay-exam-fee', 'generate-reference-no', 'payment-scheduler'],
+                                    , 'view-exam-fee', 'pay-exam-fee', 'generate-reference-no', 'payment-scheduler', 'push-bleap-data'],
                                 'allow' => true,
                                 'roles' => ['@'],
                             ],
@@ -1297,6 +1297,15 @@ class HomeController extends AppController
             'html' => $html
         ]);
 
+    }
+
+    public function actionPushBleapData()
+    {
+        if (!in_array(Yii::$app->student->identity->course_code,[\common\models\Course::SECONDARY, \common\models\Course::SENIOR_SECONDARY])) {
+            throw new \components\exceptions\AppException('Invalid course');
+        }
+        Yii::$app->bleapApi->registerStudent(Yii::$app->student->id);
+        return $this->redirect(['home/dashboard']);
     }
     
 }

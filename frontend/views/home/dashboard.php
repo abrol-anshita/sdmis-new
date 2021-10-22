@@ -95,7 +95,9 @@ $this->title = 'Dashboard';
                                         <?php if (($reRegister['status'] === true && empty($reRegister['message']) && empty($studentModel->parent_child_id))): ?>
                                             <a class="btn btn-info white--color btn-sm" href="<?= \yii\helpers\Url::toRoute(['/home/re-register']) ?>">Re-Register</a>
                                         <?php endif; ?>
-                                       
+                                        <?php if ($studentModel->pay_status == Student::PAY_STATUS_PAID && !empty($studentModel->reference_no)): ?>
+                                            <a class="btn btn-info white--color btn-sm" href="<?= \yii\helpers\Url::toRoute(['/home/push-bleap-data']) ?>">Push Bleap Data</a>
+                                        <?php endif; ?>
                                         <a href="javascript:;" class="btn btn-danger white--color btn-sm" data-toggle="modal" data-target="#myDetail">My Details</a>
                                     </div>
                                     <div class="modal__wrapper">
