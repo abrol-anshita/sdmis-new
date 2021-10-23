@@ -131,5 +131,8 @@ return [
          'webserviceSecure' => [
             'class' => 'common\components\SecurityComponent',
         ],
+        'bleapApi' => [
+            'class' => 'components\BleapApi',
+        ],
     ]
 ];

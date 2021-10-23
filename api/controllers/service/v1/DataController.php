@@ -235,8 +235,7 @@ class DataController extends \api\controllers\service\base\BaseApiController
             foreach($subjects as $key => $val){
                 $list['subjects'][] = $val['subject_code'];
             }
-        }
-        unset($list['id']);
+        }        
 
         $bleapStudentLogModel = new \common\models\BleapStudentLog();
         $bleapStudentLogModel->student_id = $studentModel['id'];
@@ -250,6 +249,7 @@ class DataController extends \api\controllers\service\base\BaseApiController
         $bleapStudentLogModel->response = json_encode($list);
         $bleapStudentLogModel->save();
 
+        unset($list['id']);
         return $this->outputResponse(200, null, $list);
     }
 }
