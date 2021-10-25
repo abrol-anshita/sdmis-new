@@ -123,17 +123,17 @@ class BleapApi
         ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
 
         if (!in_array($this->_studentModel->course_code, [\common\models\Course::SECONDARY, \common\models\Course::SENIOR_SECONDARY])) {
-            throw new \components\exceptions\AppException('Invalid course');
+            // throw new \components\exceptions\AppException('Invalid course');
             return;
         }
 
         if ($this->_studentModel->pay_status != \common\models\Student::PAY_STATUS_PAID) {
-            throw new \components\exceptions\AppException('Please pay fee first');
+            // throw new \components\exceptions\AppException('Please pay fee first');
             return;
         }
 
         if (empty($this->_studentModel->reference_no) && empty($this->_studentModel->enrollment_no)) {
-            throw new \components\exceptions\AppException('Invalid reference no/ enrollment no');
+            // throw new \components\exceptions\AppException('Invalid reference no/ enrollment no');
             return;
         }
 
