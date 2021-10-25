@@ -5,6 +5,8 @@ namespace components;
 use GuzzleHttp\Client;
 use Yii;
 
+use common\models\caching\ModelCache;
+
 /**
  * Description of DigiLocker
  *
@@ -150,7 +152,7 @@ class BleapApi
                'enrollmentNo' => $this->_studentModel->enrollment_no,
                'referenceId' => $this->_studentModel->reference_no,
                'rCCode' => $this->_studentModel->regional_code,
-               'grade' => \common\models\Course::getNameByCode($this->_studentModel->course_code),
+               'grade' => \common\models\Course::getBleapCourseNameByCode($this->_studentModel->course_code),
                'subjects' => $this->_getSubjects($subjects)
             ];
         }
@@ -159,8 +161,8 @@ class BleapApi
         return $this->body;
     }
 
-    private function _getSubjects($subjects) {
-        $subArr = json_decode($subjects, true);
+    private function _getSubjects($subArr) {
+        // $subArr = json_decode($subjects, true);
         $respArr = [];
         if (is_array($subArr)) {
             foreach($subArr as $subjectCode) {
