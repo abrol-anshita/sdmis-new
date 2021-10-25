@@ -128,7 +128,6 @@ class StudyCentreController extends \api\controllers\service\base\BaseApiControl
                 $model->study_center_type = empty($model->study_center_type) ? 0 : $model->study_center_type;
                 if ($model->save()) {
                     $this->__saveUser($model);
-                    $this->setSuccessMessage('Study center saved successfully.');
                     $result = ['guid' => $model->guid];
                     return $this->outputResponse($this->statusCode, null, $result);
                 }
