@@ -101,10 +101,10 @@ class BleapApi
         $bleapStudentLogModel->response = json_encode($body);
         $bleapStudentLogModel->save();
 
-        // if (is_array($body) && isset($body['data']) && !empty($body['data'])) {
-        //     $this->_studentModel->bleap_email = $body['data'];
-        // }
-        // $this->_studentModel->save(true, ['bleap_email']);
+        if (is_array($body) && isset($body['data']) && !empty($body['data'])) {
+            $this->_studentModel->bleap_email = $body['data'];
+        }
+        $this->_studentModel->save(true, ['bleap_email']);
         
     }
 
