@@ -123,6 +123,7 @@ use Yii;
  * @property int|null $parent_child_id
  * @property string|null $alternate_email
  * @property int|null $alternate_mobile
+ * @property string|null $bleap_email
  * @property int|null $failed_attempt
  * @property int|null $failed_timestamp
  * @property int|null $approved_by
@@ -132,6 +133,7 @@ use Yii;
  * @property ListType $annualFamilyIncome
  * @property User $approvedBy
  * @property BeanstalkJob $beanstalkJob
+ * @property BleapStudentLog[] $bleapStudentLogs
  * @property Block $blockCode
  * @property BulkTransactionDetail[] $bulkTransactionDetails
  * @property Course $courseCode
@@ -225,7 +227,7 @@ class Student extends \yii\db\ActiveRecord
             [['reference_no', 'nta_application_no'], 'string', 'max' => 12],
             [['identity_type', 'identity_no', 'enrollment_no', 'dispatch_date'], 'string', 'max' => 50],
             [['auth_key'], 'string', 'max' => 32],
-            [['api_auth_token', 'password_hash', 'old_password1', 'old_password2', 'old_password3', 'password_reset_token', 'name', 'father_name', 'mother_name', 'email', 'guardian_name', 'other_docname', 'alternate_email'], 'string', 'max' => 255],
+            [['api_auth_token', 'password_hash', 'old_password1', 'old_password2', 'old_password3', 'password_reset_token', 'name', 'father_name', 'mother_name', 'email', 'guardian_name', 'other_docname', 'alternate_email', 'bleap_email'], 'string', 'max' => 255],
             [['aadhaar_number', 'previous_roll_number', 'x_roll_number', 'device_type'], 'string', 'max' => 20],
             [['mobile_no'], 'string', 'max' => 10],
             [['application_for', 'previous_year_of_passing', 'book_status', 'post_office', 'tracking_no'], 'string', 'max' => 100],
@@ -399,6 +401,7 @@ class Student extends \yii\db\ActiveRecord
             'parent_child_id' => 'Parent Child ID',
             'alternate_email' => 'Alternate Email',
             'alternate_mobile' => 'Alternate Mobile',
+            'bleap_email' => 'Bleap Email',
             'failed_attempt' => 'Failed Attempt',
             'failed_timestamp' => 'Failed Timestamp',
             'approved_by' => 'Approved By',
@@ -444,6 +447,16 @@ class Student extends \yii\db\ActiveRecord
     public function getBeanstalkJob()
     {
         return $this->hasOne(BeanstalkJob::className(), ['id' => 'beanstalk_job_id']);
+    }
+
+    /**
+     * Gets query for [[BleapStudentLogs]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getBleapStudentLogs()
+    {
+        return $this->hasMany(BleapStudentLog::className(), ['student_id' => 'id']);
     }
 
     /**
