@@ -20,6 +20,9 @@ class Course extends BaseCourse
     const OBE_LEVEL_C = 31;
     const CATEGORY_ACADEMIC = 0;
 
+    const BLEAP_SECONDARY = 'Secondary';
+    const BLEAP_SENIOR_SECONDARY = 'Sr.Secondary';
+
     /**
      * @inheritdoc
      */
@@ -174,6 +177,16 @@ class Course extends BaseCourse
         $data = self::findByCode($code, []);
         if(!empty($data)){
             return $data['name'];
+        }
+        return '';
+    }
+
+    public static function getBleapCourseNameByCode($code)
+    {
+        if ($code == self::SECONDARY) {
+            return self::BLEAP_SECONDARY;
+        } elseif($code == self::SENIOR_SECONDARY) {
+            return self::BLEAP_SENIOR_SECONDARY;
         }
         return '';
     }

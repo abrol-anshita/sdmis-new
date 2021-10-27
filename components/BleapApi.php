@@ -5,6 +5,8 @@ namespace components;
 use GuzzleHttp\Client;
 use Yii;
 
+use common\models\caching\ModelCache;
+
 /**
  * Description of DigiLocker
  *
@@ -99,10 +101,10 @@ class BleapApi
         $bleapStudentLogModel->response = json_encode($body);
         $bleapStudentLogModel->save();
 
-        // if (is_array($body) && isset($body['data']) && !empty($body['data'])) {
-        //     $this->_studentModel->bleap_email = $body['data'];
-        // }
-        // $this->_studentModel->save(true, ['bleap_email']);
+        if (is_array($body) && isset($body['data']) && !empty($body['data'])) {
+            $this->_studentModel->bleap_email = $body['data'];
+        }
+        $this->_studentModel->save(true, ['bleap_email']);
         
     }
 
@@ -121,17 +123,17 @@ class BleapApi
         ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
 
         if (!in_array($this->_studentModel->course_code, [\common\models\Course::SECONDARY, \common\models\Course::SENIOR_SECONDARY])) {
-            throw new \components\exceptions\AppException('Invalid course');
+            // throw new \components\exceptions\AppException('Invalid course');
             return;
         }
 
         if ($this->_studentModel->pay_status != \common\models\Student::PAY_STATUS_PAID) {
-            throw new \components\exceptions\AppException('Please pay fee first');
+            // throw new \components\exceptions\AppException('Please pay fee first');
             return;
         }
 
         if (empty($this->_studentModel->reference_no) && empty($this->_studentModel->enrollment_no)) {
-            throw new \components\exceptions\AppException('Invalid reference no/ enrollment no');
+            // throw new \components\exceptions\AppException('Invalid reference no/ enrollment no');
             return;
         }
 
@@ -150,7 +152,7 @@ class BleapApi
                'enrollmentNo' => $this->_studentModel->enrollment_no,
                'referenceId' => $this->_studentModel->reference_no,
                'rCCode' => $this->_studentModel->regional_code,
-               'grade' => \common\models\Course::getNameByCode($this->_studentModel->course_code),
+               'grade' => \common\models\Course::getBleapCourseNameByCode($this->_studentModel->course_code),
                'subjects' => $this->_getSubjects($subjects)
             ];
         }
@@ -159,8 +161,8 @@ class BleapApi
         return $this->body;
     }
 
-    private function _getSubjects($subjects) {
-        $subArr = json_decode($subjects, true);
+    private function _getSubjects($subArr) {
+        // $subArr = json_decode($subjects, true);
         $respArr = [];
         if (is_array($subArr)) {
             foreach($subArr as $subjectCode) {
