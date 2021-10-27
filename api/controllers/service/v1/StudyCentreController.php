@@ -127,7 +127,7 @@ class StudyCentreController extends \api\controllers\service\base\BaseApiControl
                 $model->is_disabled = empty($model->is_disabled) ? 0 : $model->is_disabled;
                 $model->study_center_type = empty($model->study_center_type) ? 0 : $model->study_center_type;
                 if ($model->save()) {
-                    $this->__saveUser($model);
+                    $model->createStudyCenterUser($model);
                     $result = ['guid' => $model->guid];
                     return $this->outputResponse($this->statusCode, null, $result);
                 }
@@ -137,48 +137,6 @@ class StudyCentreController extends \api\controllers\service\base\BaseApiControl
         } catch (Exception $e) {
             return $this->outputResponse($this->badRequest, ['message' => $e->getMessage()], null);
         }
-
-    }
-
-    /**
-     * save user
-     * @param type $studyCenter
-     * @return boolean
-     */
-    private function __saveUser($studyCenter)
-    {
-        $userConnectionExist = \common\models\UserConnection::find()
-            ->where(['study_center_id' => $studyCenter->id])
-            ->asArray()
-            ->one();
-
-        if (!empty($userConnectionExist)) {
-            return false;
-        }
-
-        $prefix = 'AI';
-        if ($studyCenter->category == StudyCenter::CATEGORY_OBE) {
-            $prefix = 'AA';
-        } else if ($studyCenter->category == StudyCenter::CATEGORUY_VOCATIONAL) {
-            $prefix = 'AVI';
-        }
-        $model = new \frontend\modules\admin\models\UserForm;
-        $model->username = $prefix . $studyCenter->code;
-        $model->firstname = (!empty($studyCenter->name)) ? $studyCenter->name : 'N/A';
-        $model->lastname = 'N/A';
-        $model->email = $studyCenter->email;
-        $model->status = \common\models\caching\ModelCache::IS_ACTIVE_YES;
-        $model->password = $prefix . $studyCenter->id . '@2019';
-        $model->verifypassword = $model->password;
-        $model->role_id = \common\models\Role::ROLE_STUDYCENTER;
-        $model->study_center_id = $studyCenter->id;
-
-        if ($model->validate() && $model->save()) {
-            Yii::$app->email->sendStudyCenterRegistrationSuccessEmail($model);
-            return true;
-        }
-
-        return false;
     }
 
 }

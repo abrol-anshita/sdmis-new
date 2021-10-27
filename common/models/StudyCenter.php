@@ -976,4 +976,39 @@ class StudyCenter extends BaseStudyCenter {
         }
     }
 
+    public function createStudyCenterUser() {
+        $userConnectionExist = \common\models\UserConnection::find()
+            ->where(['study_center_id' => $this->id])
+            ->asArray()
+            ->one();
+
+        if (!empty($userConnectionExist)) {
+            return false;
+        }
+
+        $prefix = 'AI';
+        if ($this->category == self::CATEGORY_OBE) {
+            $prefix = 'AA';
+        } else if ($this->category == self::CATEGORUY_VOCATIONAL) {
+            $prefix = 'AVI';
+        }
+        $userModel = new \frontend\modules\admin\models\UserForm;
+        $userModel->username = $prefix . $this->code;
+        $userModel->firstname = (!empty($this->name)) ? $this->name : 'N/A';
+        $userModel->lastname = 'N/A';
+        $userModel->email = $this->email;
+        $userModel->status = \common\models\caching\ModelCache::IS_ACTIVE_YES;
+        $userModel->password = $prefix . $this->id . '@2019';
+        $userModel->verifypassword = $model->password;
+        $userModel->role_id = \common\models\Role::ROLE_STUDYCENTER;
+        $userModel->study_center_id = $this->id;
+
+        if ($userModel->validate() && $userModel->save()) {
+            Yii::$app->email->sendStudyCenterRegistrationSuccessEmail($userModel);
+            return true;
+        }
+
+        return false;
+    }
+
 }
