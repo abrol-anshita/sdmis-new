@@ -64,11 +64,13 @@ class SearchController extends AppController
                 }
                 if (!empty($studentHallTicket)) {
                     if ($model->type == \frontend\models\HallTicketForm::TYPE_THEORY) {
-                        $this->layout = FALSE;
-                        return $this->render('hall-ticket', [
-                                    'student' => $studentHallTicket,
-                                    'studentPhoto' => $studentPhoto
-                        ]);
+                        
+                        throw new AppException("Hall Ticket is Closed");
+//                        $this->layout = FALSE;
+//                        return $this->render('hall-ticket', [
+//                                    'student' => $studentHallTicket,
+//                                    'studentPhoto' => $studentPhoto
+//                        ]);
                     }
                     else {
                         $this->layout = FALSE;
@@ -161,11 +163,12 @@ class SearchController extends AppController
                 }
                 if (!empty($studentHallTicket)) {
                     if ($model->type == \frontend\models\HallTicketForm::TYPE_THEORY) {
-                        $this->layout = FALSE;
-                        return $this->render('hall-ticket', [
-                                    'student' => $studentHallTicket,
-                                    'studentPhoto' => $studentPhoto
-                        ]);
+                        throw new AppException("Hall Ticket is Closed");
+//                        $this->layout = FALSE;
+//                        return $this->render('hall-ticket', [
+//                                    'student' => $studentHallTicket,
+//                                    'studentPhoto' => $studentPhoto
+//                        ]);
                     }
                     else {
                         $this->layout = FALSE;
