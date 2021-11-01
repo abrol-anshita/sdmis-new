@@ -53,7 +53,7 @@ class HallTicketForm extends \yii\base\Model
     public function search()
     {
         if ($this->type == self::TYPE_THEORY) {
-            throw new AppException("Hall Ticket is Closed");
+            throw new AppException("Hall Ticket will be available soon");
             $queryData = $this->actionGetData(self::HALL_TICKET_URL, [
                 'enrollmentNo' => $this->roll_number,
                 'type' => $this->type

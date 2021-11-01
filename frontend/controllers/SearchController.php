@@ -65,7 +65,7 @@ class SearchController extends AppController
                 if (!empty($studentHallTicket)) {
                     if ($model->type == \frontend\models\HallTicketForm::TYPE_THEORY) {
                         
-                        throw new AppException("Hall Ticket is Closed");
+                        throw new AppException("Hall Ticket will be available soon");
 //                        $this->layout = FALSE;
 //                        return $this->render('hall-ticket', [
 //                                    'student' => $studentHallTicket,
@@ -163,7 +163,7 @@ class SearchController extends AppController
                 }
                 if (!empty($studentHallTicket)) {
                     if ($model->type == \frontend\models\HallTicketForm::TYPE_THEORY) {
-                        throw new AppException("Hall Ticket is Closed");
+                        throw new AppException("Hall Ticket will be available soon");
 //                        $this->layout = FALSE;
 //                        return $this->render('hall-ticket', [
 //                                    'student' => $studentHallTicket,
