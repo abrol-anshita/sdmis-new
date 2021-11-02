@@ -30,7 +30,7 @@ class SearchController extends AppController
         $model = new \frontend\models\HallTicketForm;
         if (!\Yii::$app->student->isGuest) {
             $model->roll_number = \Yii::$app->student->identity->enrollment_no;
-            $model->type = \frontend\models\HallTicketForm::TYPE_PRACTICAL;
+            $model->type = \frontend\models\HallTicketForm::TYPE_THEORY;
         }
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate()) {
@@ -123,7 +123,7 @@ class SearchController extends AppController
         $model = new \frontend\models\HallTicketForm;
         if (!\Yii::$app->student->isGuest) {
             $model->roll_number = \Yii::$app->student->identity->enrollment_no;
-            $model->type = \frontend\models\HallTicketForm::TYPE_PRACTICAL;
+            $model->type = \frontend\models\HallTicketForm::TYPE_THEORY;
         }
         $studentId = \Yii::$app->student->identity->id;
         $studentFeeModel = \common\models\StudentFee::findByStudentId($studentId, [
