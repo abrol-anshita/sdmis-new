@@ -65,12 +65,11 @@ class SearchController extends AppController
                 if (!empty($studentHallTicket)) {
                     if ($model->type == \frontend\models\HallTicketForm::TYPE_THEORY) {
                         
-                        throw new AppException("Hall Ticket will be available soon");
-//                        $this->layout = FALSE;
-//                        return $this->render('hall-ticket', [
-//                                    'student' => $studentHallTicket,
-//                                    'studentPhoto' => $studentPhoto
-//                        ]);
+                        $this->layout = FALSE;
+                        return $this->render('hall-ticket', [
+                                    'student' => $studentHallTicket,
+                                    'studentPhoto' => $studentPhoto
+                        ]);
                     }
                     else {
                         $this->layout = FALSE;
@@ -149,9 +148,9 @@ class SearchController extends AppController
                 $studentModel = Student::findByEnrollment($model->roll_number);
                 
                 // Added temporarily for Bhopal & Gandhi Nagar RC
-//                if($studentModel['regional_code'] ==105 ){
-//                    throw new AppException("Hall Ticket is Closed");
-//                }
+                if($studentModel['regional_code'] ==105 || $studentModel['district_code'] == 912409 ){
+                    throw new AppException("Hall Ticket is Closed");
+                }
                 if (!empty($studentModel)) {
                     $studentPhoto = StudentDocument::getStudentPhotoForAttendance($studentModel['id'], [
                                 'type' => StudentDocument::PHOTO

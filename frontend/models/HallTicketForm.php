@@ -53,7 +53,6 @@ class HallTicketForm extends \yii\base\Model
     public function search()
     {
         if ($this->type == self::TYPE_THEORY) {
-            throw new AppException("Hall Ticket will be available soon");
             $queryData = $this->actionGetData(self::HALL_TICKET_URL, [
                 'enrollmentNo' => $this->roll_number,
                 'type' => $this->type
@@ -82,9 +81,9 @@ class HallTicketForm extends \yii\base\Model
         $studentModel = \common\models\Student::findByEnrollment($rollNumber);
        
         // Added temporary
-//        if($studentModel['regional_code'] ==105 ){
-//                    throw new AppException("Hall Ticket is Closed");
-//        }
+        if($studentModel['regional_code'] ==105 || $studentModel['district_code'] == 912409  ){
+                    throw new AppException("Hall Ticket is Closed");
+        }
         if ($studentModel !== NULL) {
             $params = [
                 'selectCols' => ['media.cdn_path'],
