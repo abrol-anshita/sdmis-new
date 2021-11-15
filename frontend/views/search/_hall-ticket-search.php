@@ -20,7 +20,8 @@ $this->title = 'Hall Ticket';
             <figure>
                 <img align="center" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-hall-ticket-logo.png" alt="Intimation / Hall Ticket For <?= \Yii::$app->params['public.exam.label'] ?> - Secondary & Sr. Secondary Examination" class="img-fluid" />
             </figure> 
-            <h2 class="title">Hall Ticket generation for <?= \Yii::$app->params['public.exam.label'] ?> Examination (Practical)</h2>
+            <h2 class="title">Hall Ticket for Secondary and Senior Secondary courses for <?= \Yii::$app->params['public.exam.label'] ?>  Public Exams
+</h2>
             <?=
                     $form->field($model, 'roll_number', [
                         'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
@@ -36,8 +37,8 @@ $this->title = 'Hall Ticket';
                         'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                     ->dropDownList([
-                        // frontend\models\HallTicketForm::TYPE_THEORY => 'Hall Ticket for Theory Examination',
-                        frontend\models\HallTicketForm::TYPE_PRACTICAL => 'Hall Ticket for Practical Examination',
+                        frontend\models\HallTicketForm::TYPE_THEORY => 'Hall Ticket for Theory Examination',
+                        // frontend\models\HallTicketForm::TYPE_PRACTICAL => 'Hall Ticket for Practical Examination',
                             ], ['class' => 'chzn-search chznSearchSingle']
                     )->label('<span class="is__form__label--title">Hall Ticket Type</span>');
             ?>

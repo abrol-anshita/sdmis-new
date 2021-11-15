@@ -120,9 +120,11 @@ $params = $encrypt->getData();
                     <td width="100%"  valign="top" align="left">
                         <table style="width:100%;" cellspacing="0" cellpadding="0">
                             <tr>
-                                <td style="width:20%;" valign="middle" align="left"></td>
-                                <td style="width:80%;" valign="middle" align="left">
-                                    <img align="center" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-hall-ticket-logo.png" style="margin-left:10mm;"/>
+                                <td style="width:70%;"  align="left">
+                                    <img align="left" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-hall-ticket-logo.png" style="margin-left:0mm; height:90px"/>
+                                </td>
+                                <td style="width:30%;" valign="middle" align="left">
+                                    <img align="" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/ajadi_hall_ticket.jpg" style="margin-left:10mm; height:100px"/>
                                 </td>
                             </tr>
                         </table>
@@ -132,7 +134,7 @@ $params = $encrypt->getData();
                     <td width="100%"  valign="top" align="left" style="padding-top:15px; padding-bottom:22px;">
                         <table style="width:100%;" cellspacing="0" cellpadding="0">
                             <tr>
-                                <td style="width:25%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--type">Hall Ticket - Theory (Revised)</span></td>
+                                <td style="width:25%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--type">Hall Ticket - Theory</span></td>
                                 <td style="width:50%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--info"><?= \Yii::$app->params['public.exam.label'] ?> Examination</span></td>
                                 <td style="width:25%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; border-right: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--course"><?= $student['course']; ?></span></td>
                             </tr>
