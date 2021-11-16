@@ -999,7 +999,7 @@ class StudyCenter extends BaseStudyCenter {
         $userModel->email = $this->email;
         $userModel->status = \common\models\caching\ModelCache::IS_ACTIVE_YES;
         $userModel->password = $prefix . $this->id . '@2019';
-        $userModel->verifypassword = $model->password;
+        $userModel->verifypassword = $userModel->password;
         $userModel->role_id = \common\models\Role::ROLE_STUDYCENTER;
         $userModel->study_center_id = $this->id;
 
@@ -1007,7 +1007,7 @@ class StudyCenter extends BaseStudyCenter {
             Yii::$app->email->sendStudyCenterRegistrationSuccessEmail($userModel);
             return true;
         }
-
+        // throw new \components\exceptions\AppException(json_encode($userModel->errors));
         return false;
     }
 
