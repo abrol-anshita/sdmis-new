@@ -10,7 +10,7 @@ $this->title = 'Regional Centers';
                         <div class="inner__wrapper">
                             <div class="row">
                                 <div class="col-12">
-                                    <div class="inner__wrapper__head">Regional Centers</div>
+                                    <div class="inner__wrapper__head">Regional Centres</div>
                                     <div class="inner__wrapper__main">
                                         <div class="center__view"> 
                                             <ul>
