@@ -271,7 +271,7 @@ class DataController extends \api\controllers\service\base\BaseApiController
 
         // Fetching from current srudents
         $studentModel = Student::findByEnrollOrRef($postParams['studentIdentity'], [
-            'selectCols' => ['id', 'name', 'reference_no', 'enrollment_no', 'course_code', 'regional_code'],
+            'selectCols' => ['id', 'name', 'reference_no', 'enrollment_no', 'course_code', 'block_code', 'stream_code', 'academic_year_code'],
             'payStatus' => Student::PAY_STATUS_PAID,
             'isNotNullEnrollment' => true,
             'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
@@ -280,14 +280,7 @@ class DataController extends \api\controllers\service\base\BaseApiController
             'academicYearCode' => \common\models\AcademicYear::ACADEMIC_YEAR_2021,
 
             //'resultFormat'=> ModelCache::RETURN_TYPE_OBJECT
-        ]);
-
-        if (empty($studentModel)) {
-            // Fetching from existing students
-            $studentModel = \common\models\ExistingStudent::findByEnrollOrRef($postParams['studentIdentity'], [
-                'selectCols' => ['id', 'NAME as name', 'ENROL as enrollment_no', 'ENROL_N as reference_no', 'COURSE as course_code', 'REGION as regional_code'],
-            ]);
-        }
+        ]);     
 
         if (empty($studentModel)) {
             return $this->outputResponse($this->badRequest, ['message' => 'Invalid student details'], null);
