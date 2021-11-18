@@ -125,6 +125,14 @@ class StudentSubject extends BaseStudentSubject
         if(isset($params['tocStatus'])){
             $modelAQ->andWhere($tableName . '.transfer_of_credit_status =:tocStatus', [':tocStatus' => $params['tocStatus']]);
         }
+
+        if (isset($params['isNullTMAMarks'])) {
+            $modelAQ->andWhere($tableName . ".tma_marks IS NULL");
+        }
+
+        if (isset($params['isNullTMAReceived'])) {
+            $modelAQ->andWhere($tableName . ".tma_received IS NULL");
+        }
         
         $rawSql = $modelAQ->createCommand()->getRawSql();
         if($rawSql == 'SELECT `student_subject`.* FROM `student_subject`'){
