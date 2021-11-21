@@ -16,6 +16,7 @@ class AcademicYear extends BaseAcademicYear
     const ACADEMIC_YEAR_2019 = 2019;
     const ACADEMIC_YEAR_2018 = 2018;
     const ACADEMIC_YEAR_2001 = 2001;
+    const ACADEMIC_YEAR_2021 = 2021;
 
     public function rules()
     {
