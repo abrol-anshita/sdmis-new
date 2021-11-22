@@ -271,19 +271,38 @@ class DataController extends \api\controllers\service\base\BaseApiController
 
         // Fetching from current srudents
         $studentModel = Student::findByEnrollOrRef($postParams['studentIdentity'], [
-            'selectCols' => ['id', 'name', 'reference_no', 'enrollment_no', 'course_code', 'block_code', 'stream_code', 'academic_year_code'],
-            'payStatus' => Student::PAY_STATUS_PAID,
-            'isNotNullEnrollment' => true,
-            'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
-            'blockCode' => \common\models\Block::BLOCK_1CODE,
-            'streamCode' => \common\models\Stream::STREAM_1CODE,
-            'academicYearCode' => \common\models\AcademicYear::ACADEMIC_YEAR_2021,
-
+            'selectCols' => ['id', 'name', 'reference_no', 'enrollment_no', 'course_code', 'block_code', 'stream_code', 'academic_year_code', 'pay_status', 'application_status'],
+            // 'payStatus' => Student::PAY_STATUS_PAID,
+            // 'isNotNullEnrollment' => true,
+            // 'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
+            // 'blockCode' => \common\models\Block::BLOCK_1CODE,
+            // 'streamCode' => \common\models\Stream::STREAM_1CODE,
+            // 'academicYearCode' => \common\models\AcademicYear::ACADEMIC_YEAR_2021,
             //'resultFormat'=> ModelCache::RETURN_TYPE_OBJECT
-        ]);     
+        ]);
 
         if (empty($studentModel)) {
             return $this->outputResponse($this->badRequest, ['message' => 'Invalid student details'], null);
+        }
+
+        if ($studentModel['application_status'] != Student::APPLICATION_STATUS_APPROVED) {
+            return $this->outputResponse($this->badRequest, ['message' => 'Invalid payment status - '. Student::getApplicationStatusNameById($studentModel)], null);
+        }
+
+        if ($studentModel['pay_status'] != Student::PAY_STATUS_PAID) {
+            return $this->outputResponse($this->badRequest, ['message' => 'Invalid payment status - '. Student::getPaymentStatus($studentModel['pay_status'])], null);
+        }
+
+        if ($studentModel['academic_year_code'] != \common\models\AcademicYear::ACADEMIC_YEAR_2021) {
+            return $this->outputResponse($this->badRequest, ['message' => 'Invalid academic year code - ' . $studentModel['academic_year_code']], null);
+        }
+
+        if ($studentModel['stream_code'] != \common\models\Stream::STREAM_1CODE) {
+            return $this->outputResponse($this->badRequest, ['message' => 'Invalid stream code - ' . $studentModel['stream_code']], null);
+        }
+
+        if ($studentModel['block_code'] != \common\models\Block::BLOCK_1CODE) {
+            return $this->outputResponse($this->badRequest, ['message' => 'Invalid block code - ' . $studentModel['block_code']], null);
         }
 
         $list = array();
@@ -299,6 +318,8 @@ class DataController extends \api\controllers\service\base\BaseApiController
             foreach ($subjects as $key => $val) {
                 $list['subjects'][] = $val['subject_code'];
             }
+        } else {
+            return $this->outputResponse($this->badRequest, ['message' => 'No subject available for TMA'], null);
         }
 
         $bleapStudentLogModel = new \common\models\BleapStudentLog();

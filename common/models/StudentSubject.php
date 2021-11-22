@@ -131,7 +131,7 @@ class StudentSubject extends BaseStudentSubject
         }
 
         if (isset($params['isNullTMAReceived'])) {
-            $modelAQ->andWhere($tableName . ".tma_received IS NULL");
+            $modelAQ->andWhere($tableName . ".tma_received IS NULL OR " . $tableName . ".tma_received = 0");
         }
         
         $rawSql = $modelAQ->createCommand()->getRawSql();
