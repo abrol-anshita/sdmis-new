@@ -686,8 +686,9 @@ class Student extends BaseStudent implements IdentityInterface
         }
         
         if (isset($params['EnrollORRef'])) {
-            $modelAQ->andWhere($tableName . '.enrollment_no =:enrollmentNo', [':enrollmentNo' => $params['EnrollORRef']]);
-            $modelAQ->orWhere($tableName . '.reference_no =:referenceNo', [':referenceNo' => $params['EnrollORRef']]);
+            // $modelAQ->andWhere(['or', );
+            $modelAQ->andWhere(''.$tableName . '.enrollment_no =:enrollmentNo OR '.$tableName . '.reference_no =:referenceNo', [':enrollmentNo' => $params['EnrollORRef'],':referenceNo' => $params['EnrollORRef']]);
+            // $modelAQ->orWhere($tableName . '.reference_no =:referenceNo', [':referenceNo' => $params['EnrollORRef']]);
         }
         
         if (isset($params['authToken'])) {
