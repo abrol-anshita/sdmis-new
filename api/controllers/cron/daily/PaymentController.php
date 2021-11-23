@@ -1,6 +1,6 @@
 <?php
 
-namespace api\controllers\cron\fiveminute;
+namespace api\controllers\cron\daily;
 
 use Yii;
 use common\models\Transaction;
