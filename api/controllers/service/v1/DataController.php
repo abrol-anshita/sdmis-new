@@ -286,14 +286,18 @@ class DataController extends \api\controllers\service\base\BaseApiController
         }
 
         if ($studentModel['application_status'] != Student::APPLICATION_STATUS_APPROVED) {
-            return $this->outputResponse($this->badRequest, ['message' => 'Invalid payment status - '. Student::getApplicationStatusNameById($studentModel)], null);
+            return $this->outputResponse($this->badRequest, ['message' => 'Invalid payment status - ' . Student::getApplicationStatusNameById($studentModel)], null);
         }
 
         if ($studentModel['pay_status'] != Student::PAY_STATUS_PAID) {
-            return $this->outputResponse($this->badRequest, ['message' => 'Invalid payment status - '. Student::getPaymentStatus($studentModel['pay_status'])], null);
+            return $this->outputResponse($this->badRequest, ['message' => 'Invalid payment status - ' . Student::getPaymentStatus($studentModel['pay_status'])], null);
         }
-
-        if ($studentModel['academic_year_code'] != \common\models\AcademicYear::ACADEMIC_YEAR_2021) {
+        if (!in_array($studentModel['academic_year_code'], [
+            \common\models\AcademicYear::ACADEMIC_YEAR_2017,
+            \common\models\AcademicYear::ACADEMIC_YEAR_2018,
+            \common\models\AcademicYear::ACADEMIC_YEAR_2019,
+            \common\models\AcademicYear::ACADEMIC_YEAR_2020, \common\models\AcademicYear::ACADEMIC_YEAR_2021,
+        ])) {
             return $this->outputResponse($this->badRequest, ['message' => 'Invalid academic year code - ' . $studentModel['academic_year_code']], null);
         }
 
@@ -301,7 +305,7 @@ class DataController extends \api\controllers\service\base\BaseApiController
             return $this->outputResponse($this->badRequest, ['message' => 'Invalid stream code - ' . $studentModel['stream_code']], null);
         }
 
-        if ($studentModel['block_code'] != \common\models\Block::BLOCK_1CODE) {
+        if (!in_array($studentModel['block_code'], [\common\models\Block::BLOCK_1CODE, \common\models\Block::BLOCK_2CODE])) {
             return $this->outputResponse($this->badRequest, ['message' => 'Invalid block code - ' . $studentModel['block_code']], null);
         }
 
@@ -311,7 +315,7 @@ class DataController extends \api\controllers\service\base\BaseApiController
         $subjects = \common\models\StudentSubject::findByStudentId($studentModel['id'], [
             'isNullTMAMarks' => true,
             'isNullTMAReceived' => true,
-            'resultCount' => ModelCache::RETURN_ALL
+            'resultCount' => ModelCache::RETURN_ALL,
         ]);
         $list['subjects'] = null;
         if (!empty($subjects)) {
