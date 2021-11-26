@@ -271,7 +271,8 @@ class DataController extends \api\controllers\service\base\BaseApiController
 
         // Fetching from current srudents
         $studentModel = Student::findByEnrollOrRef($postParams['studentIdentity'], [
-            'selectCols' => ['id', 'name', 'reference_no', 'enrollment_no', 'course_code', 'block_code', 'stream_code', 'academic_year_code', 'pay_status', 'application_status'],
+            'selectCols' => ['student.id', 'student.name', 'student.reference_no', 'student.enrollment_no', 'student.course_code', 'student.block_code', 'student.stream_code', 'student.academic_year_code', 'student.pay_status', 'student.application_status', 'study_center.code as study_centre_code'],
+            'joinStudyCenter' => 'innerJoin',
             // 'payStatus' => Student::PAY_STATUS_PAID,
             // 'isNotNullEnrollment' => true,
             // 'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
