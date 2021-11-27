@@ -491,6 +491,125 @@ $this->title = 'Dashboard';
                                             </ul> 
                                         </div>
                                     </div>
+                                    <div class="counters__wrapper__main--tile clr10">  
+                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-download"></span></div>
+                                        <div class="counters__wrapper__main--tile--title">
+                                            Mobile App
+                                        </div>
+                                        <div class="counters__wrapper__main--tile__action">
+                                            <ul>
+                                                <li><a class="counters__wrapper__main--tile__action--item " href="javascript:;"  data-toggle="modal" data-target="#appDownloadAkam">AKAM (Azadi Ka Amrit Mahotsav) <span class="new--highlighterV2">New</span></a></li> 
+                                                <li><a class="counters__wrapper__main--tile__action--item " href="javascript:;"  data-toggle="modal" data-target="#appDownloadNios">Nios Mobile App <span class="new--highlighterV2">New</span></a></li> 
+                                            </ul> 
+                                        </div>
+                                    </div>
+                                    <!-- The Modal for AKAM Mobile App -->
+                                    <div class="modal__wrapper">
+                                        <!-- The Modal -->
+                                        <div class="modal" id="appDownloadAkam">
+                                            <div class="modal-dialog">
+                                                <div class="modal-content"> 
+                                                    <button type="button" class="close" data-dismiss="modal">&times;</button> 
+                                                    <!-- Modal body -->
+                                                    <div class="modal-body">
+                                        
+                                                        <div class="centre__content"> 
+                                                            <div class="row">
+                                                                <div class="col-12">
+
+                                                                    <div class="is__accordion">
+                                                                        <div id="accordion">
+                                                                            <div class="card">
+                                                                                <div class="card-header is__accordion__header" id="headingOne">
+                                                                                    <h5 class="pt-3 pb-3">
+                                                                                    AKAM Mobile App
+                                                                                    </h5>
+                                                                                </div>
+
+                                                                                <div aria-labelledby="headingOne" data-parent="#accordion">
+                                                                                    <div class="card-body">
+                                                                                        <div class="is__form white--bg">
+                                                                                            <div class="row">
+                                                                                                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 
+                                                                                                    1500s, when an unknown printer took a galley of type and scrambled 
+                                                                                                    it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of
+                                                                                                     Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
+                                                                                                
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="is__accordion__paging white--bg ">
+                                                                                <a href="https://sdmis-static.s3.ap-south-1.amazonaws.com/akam.apk" class="btn btn-danger white--color btn-sm">Download</a>
+                                                                                </div>
+                                                                            </div>
+
+
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div> 
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- The Modal for AKAM Mobile App End -->
+                                    
+                                    <!-- The Modal for NIOS Mobile App -->
+                                    <div class="modal__wrapper">
+                                        <!-- The Modal -->
+                                        <div class="modal" id="appDownloadNios">
+                                            <div class="modal-dialog">
+                                                <div class="modal-content"> 
+                                                    <button type="button" class="close" data-dismiss="modal">&times;</button> 
+                                                    <!-- Modal body -->
+                                                    <div class="modal-body">
+                                        
+                                                        <div class="centre__content"> 
+                                                            <div class="row">
+                                                                <div class="col-12">
+
+                                                                    <div class="is__accordion">
+                                                                        <div id="accordion">
+                                                                            <div class="card">
+                                                                                <div class="card-header is__accordion__header" id="headingOne">
+                                                                                    <h5 class="pt-3 pb-3">
+                                                                                    Nios Mobile App
+                                                                                    </h5>
+                                                                                </div>
+
+                                                                                <div aria-labelledby="headingOne" data-parent="#accordion">
+                                                                                    <div class="card-body">
+                                                                                        <div class="is__form white--bg">
+                                                                                            <div class="row">
+                                                                                                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 
+                                                                                                    1500s, when an unknown printer took a galley of type and scrambled 
+                                                                                                    it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of
+                                                                                                     Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
+                                                                                                
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="is__accordion__paging white--bg ">
+                                                                                <a href="javascript:;" class="btn btn-danger white--color btn-sm">Download</a>
+                                                                                </div>
+                                                                            </div>
+
+
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div> 
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- The Modal for NIOS Mobile App End-->
                                 </div>
                             </div> 
                         </div> 
@@ -530,7 +649,7 @@ $this->title = 'Dashboard';
                                             </ul>
                                         </div>
                                     </div>
-                                    <div class="portal__wrapper__main--tile">
+                                    <!-- <div class="portal__wrapper__main--tile">
                                         <div class="portal__wrapper__main--tile--content mobile__app">
                                             <a href="javascript:;">
                                                 <div class="mobileapp--content">
@@ -545,7 +664,7 @@ $this->title = 'Dashboard';
                                                 </div>
                                             </a>
                                         </div>
-                                    </div>
+                                    </div> -->
                                 </div>
                             </div> 
                         </div>
