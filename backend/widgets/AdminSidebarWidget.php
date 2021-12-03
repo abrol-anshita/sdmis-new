@@ -1019,6 +1019,23 @@ class AdminSidebarWidget extends Widget
                     ],
                 ],
             ],
+            'tma-upload' => [
+                'icon' => 'fa fa-list',
+                'url' => 'javascript:void()',
+                'name' => 'TMA Upload',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/tma/index']),
+                        'name' => 'Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/tma/upload-tma']),
+                        'name' => 'Tma Upload',
+                    ],
+                ],
+            ],
             'tma-receiving' => [
                 'icon' => 'fa fa-list',
                 'url' => 'javascript:void()',

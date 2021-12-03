@@ -1,0 +1,117 @@
+<?php
+
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+namespace backend\models;
+
+use Yii;
+use common\models\Tma;
+
+/**
+ * Description of UploadForm
+ *
+ * @author Hp
+ */
+class UploadTmaForm extends \yii\base\Model
+{
+
+    
+    public $file;
+    //public $subjectId;
+    public $subject_code;
+    public $course_code;
+    public $medium;
+    //public $tmaPaperId;
+    public $media_id;
+    public $academic_year_code;
+    public $mediun_code;
+    public $tma_papers;
+    public $tma;
+
+    /**
+     * @return array the validation rules.
+     */
+    public function rules()
+    {
+        return [
+
+            [['file'], 'file', 'extensions' => 'pdf', 'maxSize' => 5242880, 'tooBig' => 'The file size is too big. its size cannot exceed 5 mb.'],
+            [['medium','subject_code','academic_year_code','mediun_code','course_code'], 'integer'],
+            [['media_id'], 'integer'],
+            [['tma_papers',], 'safe']
+        ];
+    }
+
+    public function save()
+    {
+        
+        $transaction = \Yii::$app->db->beginTransaction();
+         try {
+            $this->tma_papers = array_keys($this->file);
+            //echo '<pre>';print_r($this->tma_papers);die;
+            foreach ($this->tma_papers as $tma_paper) {
+                 $this->subject_code = $tma_paper;
+
+                if (is_array($this->file[$tma_paper])) {
+                    $mediums = array_keys($this->file[$tma_paper]);
+                    // print_r($mediums);die;
+                    foreach ($mediums as $medium) {
+                        $this->tma = \yii\web\UploadedFile::getInstances($this, "file[$this->subject_code][$medium]");
+                        // print_r($this->tma);die;
+                        foreach ($this->tma as $file) {
+                            $uploadDir = \Yii::$app->params['upload.dir.back'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
+                            $extension = $file->extension;
+                            $fileName = time() . '_' . $file->baseName;
+                            $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
+                            // checking content type
+                            $fileValidator = new \yii\validators\FileValidator(['mimeTypes' => Yii::$app->params['mime.type']]);
+                            if (!$fileValidator->validate($file, $error)) {
+                                throw new \components\exceptions\AppException("Invalid file type.");
+                            }
+                            //saving the file to temporary folder
+                            if ($file->saveAs($filePath)) {
+                                // checking upload file content
+                                // if (!\components\Helper::checkUploadFileContent($filePath)) {
+                                //     @unlink($filePath);
+                                //     throw new \components\exceptions\AppException("Invalid File");
+                                // }
+
+                                $result = \common\models\Media::saveOnS3($fileName . '.' . $extension, $extension);
+                                if (!empty($result['media'])) {
+                                    $media_id = $result['media']['orig'];
+                                    // return $media_id;
+                                }
+                                
+
+                                $model = new Tma;
+                                $model->isNewRecord = TRUE;
+                                
+                                $model->medium_code = $medium;
+                                $model->academic_year_code = $this->academic_year_code;
+                                $model->subject_code = $this->subject_code;
+                                $model->media_id = $media_id;
+                                $model->created_by = Yii::$app->user->id;
+                                if (!$model->save()) {
+                                    throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($model->errors));
+                                }
+                            }
+                        }
+                    }
+                }
+                
+            }
+            $transaction->commit();
+            return TRUE;
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            return false;
+        }
+    }
+    
+
+}

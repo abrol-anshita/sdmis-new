@@ -112,8 +112,8 @@ class AcademicYear extends BaseAcademicYear
             $modelAQ->andWhere($tableName . '.code <=:currentCode', [':currentCode' => $params['currentCode']]);
         }
         
-        if (isset($params['isAllowFilter'])) {
-            $modelAQ->andWhere($tableName . '.is_allow_filter =:isAllowFilter', [':isAllowFilter' => $params['isAllowFilter']]);
+        if (isset($params['isActive'])) {
+            $modelAQ->andWhere($tableName . '.is_active =:isActive', [':isActive' => $params['isActive']]);
         }
         
         if (isset($params['startCode'])) {
