@@ -758,6 +758,7 @@ class AuthController extends AdminController
                         ->where(['pay_status' => 1, 'existing_learner' => 0])
                         ->andWhere('reference_no IS NULL')
                         ->andWhere('regional_code is NOT NULL')
+                        ->andWhere(['academic_year_code' => 2021])
 //                        ->andWhere('regional_code = 105')
 //                ->andWhere(['>', 'id', 436482])
 //                ->orderBy(['stream_code' => SORT_ASC])
