@@ -91,18 +91,18 @@ class TmaController extends AdminController
             throw new \components\exceptions\AppException('No Academic Year currently active.');
         }
      
-        $languageSubjects = \common\models\Subject::getSubjectDropdown($course, $params);
-        // echo "<pre>";
-        // print_r();die;
+        //$languageSubjects = \common\models\Subject::getSubjectDropdown($course, $params);
         
+        $languageSubjects = \common\models\Subject::getLanguageSubject($params);
+        $mediumSubjects = \common\models\Subject::getMediumSubject($params);
         $mediums = $this->getCourseMediums($course);
-        //print_r($mediumSubjects);die;
+        
         $model = new \backend\models\UploadTmaForm;
-        //echo '<pre>';print_r($model);die;
+        
         if (Yii::$app->request->isPost) {
             
             if ($model->load(Yii::$app->request->post()) ) {
-                 //echo '<pre>';print_r($model);die;
+                
                 $model->academic_year_code = array_values($academicYear)[0];
                 if($model->save()){
                     $this->setSuccessMessage('Tma uploaded successfully.');
@@ -115,6 +115,7 @@ class TmaController extends AdminController
         return $this->render('upload-tma', [
                     'model' => $model,
                     'languageSubjects' => $languageSubjects,
+                    'mediumSubjects' => $mediumSubjects,
                     'mediums' => $mediums,
                     'course' => $course,
         ]);

@@ -91,5 +91,14 @@ class Tma extends BaseTma
             
         ];
     }
+
+    public static function getAllTmaPapers( $params = [])
+    {
+        
+        return self::findByParams(\yii\helpers\ArrayHelper::merge([
+            'resultCount' => 'all',
+            'resultFormat' => 'object'
+        ], $params));
+    }
     
 }

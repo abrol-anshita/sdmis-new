@@ -45,41 +45,64 @@ $this->registerJs('ExaminerController.summary()');
                 <div class="c-table__structure hover--table scrollable c-table__structure-lg c-table__structure-md c-table__structure-sm c-table__structure-xs">
                 <?php if(!empty($course)): ?>
                     <div class="c-accordion c-accordion--withicon c-accordion--titlebg c-accordion--titlebg-danger" id="accordion2">
-                        <?php foreach ($languageSubjects as $tmaPaperId => $name): ?>
-                            <div class="c-accordion__panel">
-                                <div class="c-accordion__panel-header" id="heading-1">
-                                    <a role="button" data-toggle="collapse" href="#collapse-4" aria-expanded="true" aria-controls="collapse-1"> <?= ucfirst($name) ?> </a> 
-                                </div>
-                                <div id="collapse-4" class="collapse show" data-parent="#accordion2" aria-labelledby="heading-1">
-                                    <div class="c-accordion__panelbody"> 
-                                        <!-- <div class="row">
-                                            <div class="col-12">
-                                                <div class="c-alerts c-alerts-info">
-                                                    <p>Content Come Here...</p>
-                                                    <div class="crossicon"><i class="fa fa-times" aria-hidden="true"></i></div>
+                        <?php if(!empty($languageSubjects)): ?>
+                            <?php foreach ($languageSubjects as $tmaPaperId => $name): ?>
+                                <div class="c-accordion__panel">
+                                    <div class="c-accordion__panel-header" id="heading-1">
+                                        <a role="button" data-toggle="collapse" href="#collapse-4" aria-expanded="true" aria-controls="collapse-1"> <?= ucfirst($name) ?> </a> 
+                                    </div>
+                                    <div id="collapse-4" class="collapse show" data-parent="#accordion2" aria-labelledby="heading-1">
+                                        <div class="c-accordion__panelbody"> 
+                                            
+                                            <div class="row">
+                                                <div class="col-sm-12 col-md-6 col-lg-4 mb-3 ">
+                                                    <?= 
+                                                        $form->field($model, "file[$tmaPaperId]", [
+                                                            'template' => "{label}\n<div class='fileuploadsection'><div class='file-upload-wrapper'>
+                                                                    {input} \n
+                                                                    </div></div>\n{error}\n{hint}",
+                                                            ])
+                                                            ->fileInput(['class' => ' file-upload-field'])
+                                                        ->label("<p class='mb-0' aria-hidden='true'>Upload In $name</p>");
+                                                    ?>
                                                 </div>
                                             </div>
-                                        </div> -->
-                                        <div class="row">
-                                        
-                                        <?php foreach($mediums as $code => $name) :?>
-                                            <div class="col-sm-12 col-md-6 col-lg-4 mb-3 ">
-                                                <?= 
-                                                    $form->field($model, "file[$tmaPaperId][$code]", [
-                                                        'template' => "{label}\n<div class='fileuploadsection'><div class='file-upload-wrapper'>
-                                                                {input} \n
-                                                                </div></div>\n{error}\n{hint}",
-                                                        ])
-                                                        ->fileInput(['class' => ' file-upload-field'])
-                                                    ->label("<p class='mb-0' aria-hidden='true'>Upload In $name</p>");
-                                                ?>
-                                                <?= yii\bootstrap\Html::hiddenInput("medium[$tmaPaperId]", $code); ?>
-                                            </div>
-                                        <?php endforeach; ?>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        <?php endforeach; ?>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                        <?php if(!empty($mediumSubjects)): ?>
+                            <?php foreach ($mediumSubjects as $tmaPaperId => $name): ?>
+                                <div class="c-accordion__panel">
+                                    <div class="c-accordion__panel-header" id="heading-1">
+                                        <a role="button" data-toggle="collapse" href="#collapse-4" aria-expanded="true" aria-controls="collapse-1"> <?= ucfirst($name) ?> </a> 
+                                    </div>
+                                    <div id="collapse-4" class="collapse show" data-parent="#accordion2" aria-labelledby="heading-1">
+                                        <div class="c-accordion__panelbody"> 
+                                            
+                                            <div class="row">
+                                            
+                                                <?php foreach($mediums as $code => $name) :?>
+                                                    <div class="col-sm-12 col-md-6 col-lg-4 mb-3 ">
+                                                        <?= 
+                                                            $form->field($model, "file[$tmaPaperId][$code]", [
+                                                                'template' => "{label}\n<div class='fileuploadsection'><div class='file-upload-wrapper'>
+                                                                        {input} \n
+                                                                        </div></div>\n{error}\n{hint}",
+                                                                ])
+                                                                ->fileInput(['class' => ' file-upload-field'])
+                                                            ->label("<p class='mb-0' aria-hidden='true'>Upload In $name</p>");
+                                                        ?>
+                                                        <?= yii\bootstrap\Html::hiddenInput("medium[$tmaPaperId]", $code); ?>
+                                                    </div>
+                                                <?php endforeach; ?>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
                     </div>
                     <div class="row">
                         <div class="col-md-12 col-xs-12">

@@ -6,7 +6,7 @@ use \yii\helpers\Url;
 use common\models\Tma;
 use common\models\Permission;
 
-$this->title = 'Tma Summary';
+$this->title = 'Tma Upload Summary';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 
 $this->registerJs('TmaController.createUpdate()');

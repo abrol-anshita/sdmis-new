@@ -4,6 +4,7 @@ namespace common\models;
 
 use Yii;
 use common\models\base\Subject as BaseSubject;
+use yii\helpers\ArrayHelper;
 
 /**
  * Description of Subject
@@ -100,6 +101,10 @@ class Subject extends BaseSubject
         if(isset($params['isPractical'])){
             $modelAQ->andWhere($tableName.'.is_practical =:isPractical', [':isPractical' => $params['isPractical']]);
         }
+
+        if(isset($params['isLanguage'])){
+            $modelAQ->andWhere($tableName.'.is_language =:isLanguage', [':isLanguage' => $params['isLanguage']]);
+        }
         
         if(isset($params['isPilot'])){
             $modelAQ->andWhere($tableName.'.is_pilot =:isPilot', [':isPilot' => $params['isPilot']]);
@@ -176,6 +181,45 @@ class Subject extends BaseSubject
             $subjectArr[$list['code']] = $list['code']. '-'.$list['name'];
         }
         return $subjectArr;
+    }
+
+    public static function getLanguageSubject($params = [])
+    {
+        $selectCols = array('subject.code', 'subject.name');
+        $queryParams = [
+            'isDeleted' => caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'isPractical' => 0,
+            'isLanguage' => 1,
+            'selectCols' => $selectCols
+        ];
+        $languageSubjectList = self::findByParams(ArrayHelper::merge($queryParams, $params));
+        $subjects = [];
+        foreach ($languageSubjectList as $subject) {
+            $subjects[$subject['code']] = $subject['code'] . '-' . $subject['name'] ;
+        }
+        return $subjects;
+        
+    }
+
+    public static function getMediumSubject($params = [])
+    {
+        $selectCols = array('subject.code', 'subject.name');
+        $queryParams = [
+            'isDeleted' => caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'isPractical' => 0,
+            'isLanguage' => 0,
+            'selectCols' => $selectCols
+        ];
+        
+        $mediumSubjects = self::findByParams(ArrayHelper::merge($queryParams, $params));
+        $subjects = [];
+        foreach ($mediumSubjects as $subject) {
+            $subjects[$subject['code']] = $subject['code'] . '-' . $subject['name'] ;
+        }
+        return $subjects;
+        
     }
     
     public static function getExistingLearnerSubject($params = [])
