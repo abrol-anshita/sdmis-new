@@ -275,6 +275,19 @@ class StudentSearch extends \common\models\Student
             }
         }
 
+        if (Yii::$app->user->hasRegionalCenterRole()) {
+            if (!empty($this->regional_code)) {
+                $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
+            }
+
+            if ($this->unpaid) {
+                $query->andWhere('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_UNPAID]);
+            }
+            else {
+               $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);  
+            }
+        }
+
         if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
             if (!empty($this->regional_code)) {
                 $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
@@ -536,7 +549,7 @@ class StudentSearch extends \common\models\Student
             $query->andWhere('student.is_deleted = :isDeleted', [':isDeleted' => $this->is_deleted ]); 
         }
 
-        // echo $query->createCommand()->getRawSql();
+        // echo $query->createCommand()->getRawSql();die;
 
         if(isset($isArray) && !empty($isArray)) {
             return $query->asArray()->all();
