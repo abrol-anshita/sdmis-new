@@ -81,5 +81,11 @@ class TmaController extends AppController
         // $response->content = base64_decode($model['filecontent']);
         
     }
+	
+	 public function actionSingleTma()
+    {
+        return $this->render('single-tma');
+        
+    }
     
 }

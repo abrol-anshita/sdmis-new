@@ -1,0 +1,173 @@
+/* Begin Vocal 
+   ================================ */  
+.tma-wrapper {
+    width:100%;
+    &__contentsection {
+        width: 100%;
+        &-head {
+            @include font-size(20);
+            color: $zblack;
+            font-family: $primary-fonts-exBold;    
+            border-bottom:1px #ccc solid;
+            padding-bottom:12px;
+            margin-bottom:12px;
+        }
+        &-subhead {
+            @include font-size(18);
+            font-family: $primary-fonts-exBold;    
+            color:$orange;
+            margin-bottom: 12px;
+            &.mb-0 {
+                margin-bottom: 0px; 
+            }
+        }
+        & .steplist {
+            width: 100%;
+            margin-bottom: 12px;
+            .item {
+                width: 100%;
+                @include font-size(14);
+                margin-bottom: 7px;
+                font-family: $primary-fonts-regular;
+                span {
+                    font-family: $primary-fonts-exBold;    
+                    color:$darkBlue2;
+                }
+            }
+        }
+        & .text {
+            margin-bottom:12px;
+            @include font-size(14);
+            line-height: 20px;
+            font-family: $primary-fonts-regular;
+        }
+    }
+    &__tmalist {
+        width:100%;
+        margin-top:8px;
+        margin-bottom: 20px;
+        display:flex;
+        flex-wrap:wrap;
+        margin-left:-10px;
+        margin-right:-10px;
+        @media #{$media-tablet} {
+            margin-left:0px;
+            margin-right:0px;
+        }
+        &-list {
+            width:calc(100% / 3 - 20px);
+            margin-left:10px;
+            margin-right:10px;
+            background-color: #f0f1f3;
+            padding: 20px;
+            border-radius: 10px;
+            -moz-border-radius: 10px;
+            -webkit-border-radius: 10px;
+            -ms-border-radius: 10px;
+            margin-bottom: 20px;
+            @media #{$media-ipadPortrait} {
+                width:calc(100% / 2 - 20px);
+            }
+            @media #{$media-tablet} {
+                width:calc(100% / 1 - 0px);
+                margin-left:0px;
+                margin-right:0px;
+            }
+            & .date {
+                font-family: $primary-fonts-semiBold;
+                @include font-size(12);
+                margin-bottom: 8px;
+            }
+            & .title {
+                width: 100%;
+                @include font-size(18);
+                font-family: $primary-fonts-bold;
+                min-height: 60px;
+                margin-bottom: 8px;
+            }
+            & .link {
+                width:100%;
+                display: block;
+                background-color: #ffa800;
+                text-align: center;
+                border-radius: 10px;
+                -moz-border-radius: 10px;
+                -webkit-border-radius: 10px;
+                -ms-border-radius: 10px;
+                @include font-size(14);
+                color:white;
+                padding-top:4px;
+                padding-bottom:4px;
+                margin-bottom: 8px; 
+            }
+        }
+    }
+    &__downloadsection {
+        width:100%;
+        margin-top:20px;
+        padding-bottom:15px;
+        border-bottom:1px #ccc solid;
+        margin-bottom:15px;
+        background-color: #f3f3f3;
+        border-radius: 7px;
+        -moz-border-radius: 7px;
+        -webkit-border-radius: 7px;
+        -ms-border-radius: 7px;
+        padding:10px;
+        display:flex;
+        &-section {
+            padding:0px 15px;
+            border-left:1px #ccc solid;
+            width:50%;
+            text-align: center;
+            &.download {
+                border:none;
+            }
+            & .head {
+                border-bottom:1px #ccc solid;
+                text-align: center;
+                padding-bottom: 12px; 
+                width: 280px;
+                margin:auto;
+                margin-bottom: 12px;
+                @include font-size(18);
+                font-family: $primary-fonts-bold;
+            }
+            & .downlodwrap {
+                width:280px;
+                border:1px #bfbfbf solid;
+                border-radius: 3px;
+                -moz-border-radius: 3px;
+                -webkit-border-radius: 3px;
+                -ms-border-radius: 3px;
+                background-color: #fff;
+                display:flex;
+                margin: auto;
+                & .downlaod {
+                    display:flex;
+                    align-items: center;
+                    justify-content: center;
+                    width:55px;
+                    border-left:1px #bfbfbf solid;
+                }
+                & .downloadtext {
+                    display:flex;
+                    align-items: center;
+                    width:calc(100% - 55px);
+                    padding:10px;
+                    span {
+                        @include font-size(14);
+                        font-family: $primary-fonts-light; 
+                    }
+                     & .u-img {
+                         width:20px;
+                         height: auto;
+                         display: inline-block;
+                         margin-right:12px; 
+                     }
+                }
+            }
+        }
+
+    }
+} 
