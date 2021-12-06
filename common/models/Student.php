@@ -2678,6 +2678,10 @@ class Student extends BaseStudent implements IdentityInterface
         if($studentModel['stream_code'] == Stream::STREAM_1CODE && $studentModel['academic_year_code'] == $activeAcademicYear && $studentModel['block_code'] == Block::STREAM_1BLOCK_1_CODE){
             return false;
         }
+        
+        if($studentModel['stream_code'] == Stream::STREAM_1CODE && $studentModel['academic_year_code'] == $activeAcademicYear && $studentModel['block_code'] == Block::STREAM_1BLOCK_2_CODE){
+            return false;
+        }
         // Temporarily added end
         
         if ($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES) {
