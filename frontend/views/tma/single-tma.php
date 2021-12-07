@@ -79,16 +79,20 @@ use yii\helpers\Url;
                             ->fileInput(['class' => 'd-none photoUpload',])
                             ->label('<span class="is__form__label--title">New Photograph</span>')
                     ?> -->
-                    <div class="custom-upload">
-                      <form class="form">
-                        <div class="file-upload-wrapper" data-text="Select your file!">
-                          <input name="file-upload-field" type="file" class="form-control is__form__field inputUpload" value="">
-                          <!-- <label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…</span></label> -->
-                        </div>
-                        <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span>
-                      </form>
+                    <div class= "is__form">
+                    <div class="form-group ">
+                      
+                      <div class="custom-upload">
+                        <input type="text" class="form-control is__form__field inputUpload" placeholder="Upload your file">
+                          <label><span class="custom-upload--button"><i class="fa fa-upload"></i> Browse…<input type="hidden" name="" value="">
+                            <input type="file" class="d-none photoUpload" name=""></span>
+                          </label>
+                      </div> 
+                      <span class="upload-info">(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> 
+
+                      <p class="help-block help-block-error"></p>
                     </div>
-                    
+                            </div> 
                     
                   </div>
               </div>
