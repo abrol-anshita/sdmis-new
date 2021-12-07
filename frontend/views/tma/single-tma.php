@@ -27,7 +27,7 @@ use yii\helpers\Url;
               </ul>
              
               <div class="row" style="margin-top:50px;">
-                  <div class="col-lg-6">
+                  <div class="col-lg-4">
                   
                     
                     <!-- </?=
@@ -79,6 +79,7 @@ use yii\helpers\Url;
                             ->fileInput(['class' => 'd-none photoUpload',])
                             ->label('<span class="is__form__label--title">New Photograph</span>')
                     ?> -->
+                    <div class="uploadsection">
                     <div class= "is__form">
                     <div class="form-group ">
                       
@@ -93,6 +94,7 @@ use yii\helpers\Url;
                       <p class="help-block help-block-error"></p>
                     </div>
                             </div> 
+                            </div>
                     
                   </div>
               </div>
