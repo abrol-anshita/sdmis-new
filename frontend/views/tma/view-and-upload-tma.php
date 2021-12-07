@@ -2,6 +2,9 @@
 
 use yii\helpers\Html;
 use yii\helpers\Url;
+
+$this->registerJs('TmaController.createUpdate()');
+
 ?>
 <div class="student-dashboard">
 <div class="container">
@@ -29,29 +32,19 @@ use yii\helpers\Url;
               <div class="row" style="margin-top:50px;">
                   <div class="col-lg-4">
                   
-                    
-                    <!-- </?=
-                            $form->field($model, 'correction_type', [
-                                'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                                'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                            ->dropDownList(\common\models\Eservice::getCorrectionType($guid), ['class' => 'chzn-search chznSearchSingle'])
-                            ->label('<span class="is__form__label--title">E-Service Type</span>');
-                    ?> -->
-
-                    
                     <div class="is__form__label is__form__label__required">
                       <div class="is__form__label--title">Select Medium</div>
                     </div>
                     <div class="chsn-noSearch">
                       <div class="cop-form--container">
                         <div class="dropdowns-customized chosen fs14__regular">
-                          <select data-placeholder="Choose a Country..." class="chzn-search chznSearchSingle">
-                            <option value="1" selected="">AGRICULTURE &amp; HUSBANDRY</option>
-                            <option value="2">BUSINESS AND COMMERCE</option>
-                            <option value="3">HOSPITALITY COURSES WITH INDIA TOURISM DEVELOPMENT CORPORATION (ITDC)</option>
-                            <option value="4">COMPUTER AND INFORMATION TECHNOLOGY</option>
-                            <option value="5">ENGINEERING AND TECHNOLOGY</option>
-                            
+                          <select data-placeholder="Choose medium" class="chzn-search chznSearchSingle medium-code">
+                          <?php
+                          foreach ($tmaPapers as $key => $medium) :
+                            $codeKey = !empty($medium->medium_code) ?  $medium->medium_code : $medium->subject_code ;
+                            ?>
+                            <option value="<?= $codeKey ?>"><?php echo !empty($medium->mediumCode) ? $medium->mediumCode->name : $medium->subjectCode->name ; ?></option>
+                          <?php endforeach; ?>  
                           </select>
                         </div>
                         
@@ -64,10 +57,22 @@ use yii\helpers\Url;
               <div class="tma-wrapper__downloadsection">
                   <div class="tma-wrapper__downloadsection-section download">
                       <div class="head">Download TMA</div>
-                      <div class="downlodwrap">
-                          <div class="downloadtext"><img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/icons/pdf.png"/> <span>English TMA</span> </div>
-                          <div class="downlaod"><a href="javascript:;"><img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/download-icon.svg"/></a></div>
+                      <?php foreach ($tmaPapers as $key => $tmaMedium) : 
+                        $url = Yii::$app->amazons3->getDownloadMediaUrl($tmaMedium->media->cdn_path, $tmaMedium->media->filename);
+                        $codeKey = !empty($tmaMedium->medium_code) ?  $tmaMedium->medium_code : $tmaMedium->subject_code ;
+                      ?>
+                      <div class="downlodwrap <?= $key ? 'd-none' : ''?>  js-tmaMediums js-tmaMedium<?= $codeKey ?>">
+                          <div class="downloadtext">
+                            <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/icons/pdf.png"/> 
+                            <span><?php echo !empty($tmaMedium->mediumCode) ? $tmaMedium->mediumCode->name : $tmaMedium->subjectCode->name ; ?></span> 
+                          </div>
+                          <div class="downlaod">
+                              <a href="<?= $url ?>">
+                                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/download-icon.svg"/>
+                              </a>
+                          </div>
                       </div>
+                      <?php endforeach;?>
                   </div>
                   <div class="tma-wrapper__downloadsection-section">
                      <div class="head">Upload Files</div>

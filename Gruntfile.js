@@ -130,7 +130,8 @@ module.exports = function (grunt) {
                         "frontend/web/static/dist/dev/js/common/yii.gridView.js",
                         "frontend/web/static/dist/dev/js/common/jquery.pjax.js",
                         "frontend/web/static/dist/dev/js/common/yii.validation.js",
-                        "frontend/web/static/dist/dev/js/common/yii.activeForm.js"
+                        "frontend/web/static/dist/dev/js/common/yii.activeForm.js",
+                        "frontend/web/static/dist/dev/js/tma/tma.js",
                     ],
                     'result/web/static/default/dist/deploy/app.min.js': [
                         "result/web/static/default/dist/js/jquery.min.js",

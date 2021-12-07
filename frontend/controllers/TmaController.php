@@ -36,7 +36,8 @@ class TmaController extends AppController
 
     public function actionIndex()
     {
-        
+        //$studentSubject = \common\models\StudentSubject::getStudentSubject($this->_studentModel->id);
+        //print_r($studentSubject);die;
         $params = [
             
             'joinStudentSubject' => true,
@@ -46,10 +47,11 @@ class TmaController extends AppController
             ]),
             'isVerified' => \common\models\Tma::IS_VERIFIED_YES,
             'courseCode' => $this->_studentModel->course_code,
+            //'studentSubject' => $studentSubject
         ];
 
         $model = \common\models\Tma::getAllTmaPapers($params);
-        
+        //echo '<pre>';print_r($model);die;
         if(empty($model)) {
            $this->setErrorMessage("Sorry, You canot download Tma as there is no Assignments Available");
            return $this->redirect(\yii\helpers\Url::toRoute(['/home/dashboard']));
@@ -64,27 +66,25 @@ class TmaController extends AppController
 
         return $this->render('index', [
             'tma' => $result,
-            'old' => $model
+            'model' => $model
                     
         ]);
     }
 
-    public function actionDownload($guid)
-    {
-        $model = \common\models\Tma::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-        if ($model == NULL) {
-            throw new \components\exceptions\AppException("Invalid Request.");
-        }
-        $response = Yii::$app->amazons3->getDownloadMediaUrl($model->media->cdn_path, $model->media->filename);
-        // $response = Yii::$app->getResponse();
-        // $response->setDownloadHeaders($model['filename'], 'application/pdf', false);
-        // $response->content = base64_decode($model['filecontent']);
-        
-    }
+    
 	
-	 public function actionSingleTma()
+	 public function actionViewAndUploadTma($subjectCode)
     {
-        return $this->render('single-tma');
+        
+        $tmaPapers = \common\models\Tma::findBySubjectCode($subjectCode, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT, 
+            'resultCount' => 'all'
+        ]);
+        //echo '<pre>';print_r($tmaPapers);die;
+    
+        return $this->render('view-and-upload-tma',[
+            'tmaPapers' => $tmaPapers
+        ]);
         
     }
     

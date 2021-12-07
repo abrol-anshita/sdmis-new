@@ -20,27 +20,18 @@
                    </div>
 
                     <div class="tma-wrapper__tmalist">
-                        <div class="tma-wrapper__tmalist-list">
-                            <div class="date">DUE DATE - 31/1/2022</div>
-                            <h3 class="title">Business Studies TMA(319)</h3>
-                            <a class="link" href="javascript:;">View and Upload TMA</a>
-                        </div>
-                        <div class="tma-wrapper__tmalist-list">
-                            <div class="date">DUE DATE - 31/1/2022</div>
-                            <h3 class="title">Business Studies TMA(319)</h3>
-                            <a class="link" href="javascript:;">View and Upload TMA</a>
-                        </div>
-                        <div class="tma-wrapper__tmalist-list">
-                            <div class="date">DUE DATE - 31/1/2022</div>
-                            <h3 class="title">Business Studies TMA(319)</h3>
-                            <a class="link" href="javascript:;">View and Upload TMA</a>
-                        </div>
-
-                        <div class="tma-wrapper__tmalist-list">
-                            <div class="date">DUE DATE - 31/1/2022</div>
-                            <h3 class="title">Business Studies TMA(319)</h3>
-                            <a class="link" href="javascript:;">View and Upload TMA</a>
-                        </div>
+                    <?php
+                                       
+                        foreach ($tma as $tmaPapers) :
+                            // echo '<pre>';print_r($tma);die;
+                        ?>
+                            <div class="tma-wrapper__tmalist-list">
+                                <div class="date">DUE DATE - 31/1/2022</div>
+                                <h3 class="title"><?php echo $tmaPapers[0]->subjectCode->name; ?> - <?php echo $tmaPapers[0]->subjectCode->code; ?></h3>
+                                <a class="link" href="<?= \yii\helpers\Url::toRoute(['/tma/view-and-upload-tma', 'subjectCode' => $tmaPapers[0]->subject_code ]) ?>">View and Upload TMA</a>
+                            </div>
+                        <?php endforeach; ?>
+                        
                     </div>
 
 

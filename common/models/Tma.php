@@ -66,9 +66,19 @@ class Tma extends BaseTma
         if (isset($params['guid'])) {
             $modelAQ->andWhere($tableName.'.guid =:guid', [':guid' => $params['guid']]);
         }
+
+        if (isset($params['subjectCode'])) {
+            $modelAQ->andWhere($tableName.'.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
+        }
         
-        
-        
+        if (isset($params['joinStudentSubject'])) {
+            $modelAQ->innerJoin('student_subject', 'student_subject.subject_code = tma.subject_code ');
+            
+            if (isset($params['studentId'])) {
+                $modelAQ->andWhere('student_subject.student_id =:studentId', [':studentId' => $params['studentId']]);
+            }
+        }
+        //echo $modelAQ->createCommand()->getRawSql();exit;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -80,6 +90,11 @@ class Tma extends BaseTma
     public static function findById($id, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+    }
+
+    public static function findBySubjectCode($subjectCode, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['subjectCode' => $subjectCode], $params));
     }
 
     public static function getStatusDropdown()
@@ -97,7 +112,8 @@ class Tma extends BaseTma
         
         return self::findByParams(\yii\helpers\ArrayHelper::merge([
             'resultCount' => 'all',
-            'resultFormat' => 'object'
+            'resultFormat' => 'object',
+            'joinStudentSubject' =>true
         ], $params));
     }
     
