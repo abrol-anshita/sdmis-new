@@ -27,7 +27,38 @@ use yii\helpers\Url;
               </ul>
              
               <div class="row" style="margin-top:50px;">
-                  <div class="col-lg-6">swdfsfs</div>
+                  <div class="col-lg-6">
+                  
+                    
+                    <!-- </?=
+                            $form->field($model, 'correction_type', [
+                                'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                            ->dropDownList(\common\models\Eservice::getCorrectionType($guid), ['class' => 'chzn-search chznSearchSingle'])
+                            ->label('<span class="is__form__label--title">E-Service Type</span>');
+                    ?> -->
+
+                    
+                    <div class="is__form__label is__form__label__required">
+                      <div class="is__form__label--title">Select Medium</div>
+                    </div>
+                    <div class="chsn-noSearch">
+                      <div class="cop-form--container">
+                        <div class="dropdowns-customized chosen fs14__regular">
+                          <select data-placeholder="Choose a Country..." class="chzn-search chznSearchSingle">
+                            <option value="1" selected="">AGRICULTURE &amp; HUSBANDRY</option>
+                            <option value="2">BUSINESS AND COMMERCE</option>
+                            <option value="3">HOSPITALITY COURSES WITH INDIA TOURISM DEVELOPMENT CORPORATION (ITDC)</option>
+                            <option value="4">COMPUTER AND INFORMATION TECHNOLOGY</option>
+                            <option value="5">ENGINEERING AND TECHNOLOGY</option>
+                            
+                          </select>
+                        </div>
+                        
+                      </div>
+                    </div>
+                  </div>
+
               </div>
 
               <div class="tma-wrapper__downloadsection">
@@ -40,6 +71,25 @@ use yii\helpers\Url;
                   </div>
                   <div class="tma-wrapper__downloadsection-section">
                      <div class="head">Upload Files</div>
+                     <!-- <//?=
+                            $form->field('', [
+                            'template' => "{label}\n <div class='custom-upload'><input id='newPhotograph' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                            'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
+                            )
+                            ->fileInput(['class' => 'd-none photoUpload',])
+                            ->label('<span class="is__form__label--title">New Photograph</span>')
+                    ?> -->
+                    <div class="custom-upload">
+                      <form class="form">
+                        <div class="file-upload-wrapper" data-text="Select your file!">
+                          <input name="file-upload-field" type="file" class="form-control is__form__field inputUpload" value="">
+                          <!-- <label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…</span></label> -->
+                        </div>
+                        <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span>
+                      </form>
+                    </div>
+                    
+                    
                   </div>
               </div>
 
