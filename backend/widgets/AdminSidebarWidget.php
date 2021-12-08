@@ -832,10 +832,17 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/report/tma-report/region-wise-tma-report']),
                 'name' => 'RC wise TMA Recievced And not Mark Report',
             ],
+
             'rc-wise-unpaid-student' => [
                 'icon' => 'fa fa-angle-double-right',
                 'url' => Url::toRoute(['/student/unpaid']),
                 'name' => 'RC wise Unpaid Student',
+
+            'pcp_allocation' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/modules/pcp-allocation/index']),
+                'name' => 'PCP Centre Allocation ',
+
             ],
         ];
     }

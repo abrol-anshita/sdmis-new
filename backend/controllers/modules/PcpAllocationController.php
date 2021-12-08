@@ -1,0 +1,130 @@
+<?php
+
+namespace backend\controllers\modules;
+
+use backend\controllers\AdminController;
+use backend\models\PcpCentreAllocation;
+use common\models\Course;
+use common\models\PcpStudyCentreAllocation;
+use common\models\Regional;
+use common\models\search\PcpAllocationSearch;
+use common\models\Stream;
+use common\models\StudyCenter;
+use Yii;
+
+class PcpAllocationController extends AdminController
+{
+    private $regionalCenterCode;
+    public function beforeAction($action)
+    {
+        if (Yii::$app->user->hasRegionalCenterRole()) {
+            $userConnection = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            if ($userConnection == NULL || empty($userConnection['regional_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+
+            $this->regionalCenterCode = $userConnection['regional_code'];
+        }
+        
+        return parent::beforeAction($action);
+    }
+
+    public function actionIndex()
+    {
+        if(!Yii::$app->user->hasAdminRole()){
+            // $blockDateData = \common\models\Block::getActivePracticalAllocationBlockDate();
+            $blockDateData = \common\models\Block::getActiveBlockDate(Stream::STREAM_1CODE);
+            
+            if(empty($blockDateData)){
+                throw new \components\exceptions\AppException("There is no acive Block");
+            }
+
+            $searchModel = new PcpAllocationSearch();
+            // $searchModel->regional_center_code = $this->regionalCenterCode;
+            // $searchModel->block_code;
+            $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+
+            return $this->render('index', [
+                        'searchModel' => $searchModel,
+                        'dataProvider' => $dataProvider,
+            ]);
+
+
+
+        }
+
+    }
+
+    public function actionBulkAssign($guid, $course)
+    {
+        $model = new PcpCentreAllocation();
+        
+        $studyCentre = StudyCenter::findByGuid($guid);
+        $params = [
+            'studyCentreId' => $studyCentre['id'],
+        ];
+        
+        // $allocationModel = \common\models\PcpStudyCentreAllocation::findByStudyCentreId($studyCentre['id'], [
+        //             'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
+        //             'blockCode' => \common\models\Block::getActiveBlock(Stream::STREAM_1CODE),
+        //             'courseCode' => $course,
+        // ]);
+        // if (!empty($allocationModel)) {
+        //     // $model->loadModelData($params);
+        // }
+
+        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
+            $model->bulkSave($params);
+            if (!empty($model->url)) {
+                return $this->redirect($model->url);
+            }
+            return $this->redirect(['index']);
+        }
+        return $this->render('partials/_bulk-form', [
+                    'model' => $model,
+                    'studyCentre' => $studyCentre,
+                    'course' => $course,
+        ]);
+    }
+
+    public function actionGetStudyCentre()
+    {
+        $postParams = Yii::$app->request->post();
+
+        if (empty($postParams) || empty($postParams['guid']) || empty($postParams['districtCode'])) {
+            throw new \components\exceptions\AppException('Invalid Parameters passed');
+        }
+        $studyCentre = StudyCenter::findByGuid($postParams['guid'],
+                            [
+
+                            ]);
+        $params = [
+            'category' => 1,
+            'status' => 1,
+            'districtCode' => $postParams['districtCode']
+        ];
+        if (!empty($postParams['courseCode'])) {
+            $params['joinWithStudyCenterCourse'] = 'innerJoin';
+            $params['course'] = $postParams['courseCode'];
+        }
+
+        if (!empty($studyCentre['is_science']) && $postParams['courseCode'] == Course::SENIOR_SECONDARY) {
+            $params['isScience'] = 1;
+        } 
+        if (!empty($studyCentre['jail'])) {
+            $params['isJail'] = 1;
+        }
+        $studyCenters = StudyCenter::getStudyCenterDropdown($params);
+        if (empty($studyCenters)) {
+            return \components\Helper::outputJsonResponse(['success' => 0]);
+        }
+
+//        if(!empty($studyCentre['is_active'])){
+//            $studyCenters = [$studyCentre['id'] => 'Self'] + $studyCenters;
+//        }
+
+        $templates = $this->renderPartial('partials/_drop_down.php', ['data' => $studyCenters, 'prompt' => 'Select Assessment Center']);
+        return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $templates]);
+    }
+
+}
