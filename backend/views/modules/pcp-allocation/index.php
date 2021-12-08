@@ -87,26 +87,26 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                                 ),
                                                 'filter' => array('1' => 'Active', '0' => 'Inactive'),
                                             ],
-                                            [
-                                                'attribute' => 'sec',
-                                                'label' => '10th ',
-                                                'filter' => false,
-                                                'format' => 'raw',
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                    return !empty($model->sec) ? StudyCenter::getCode($model->sec) : '';
-                                                },
-                                            ],
-                                            [
-                                                'attribute' => 'sr_sec',
-                                                'label' => '12th ',
-                                                'filter' => false,
-                                                'format' => 'raw',
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                    return !empty($model->sr_sec) ? StudyCenter::getCode($model->sr_sec) : '';
-                                                },
-                                            ],
+                                            // [
+                                            //     'attribute' => 'sec',
+                                            //     'label' => '10th ',
+                                            //     'filter' => false,
+                                            //     'format' => 'raw',
+                                            //     'sortLinkOptions' => ['class' => 'sort'],
+                                            //     'value' => function ($model) {
+                                            //         return !empty($model->sec) ? StudyCenter::getCode($model->sec) : '';
+                                            //     },
+                                            // ],
+                                            // [
+                                            //     'attribute' => 'sr_sec',
+                                            //     'label' => '12th ',
+                                            //     'filter' => false,
+                                            //     'format' => 'raw',
+                                            //     'sortLinkOptions' => ['class' => 'sort'],
+                                            //     'value' => function ($model) {
+                                            //         return !empty($model->sr_sec) ? StudyCenter::getCode($model->sr_sec) : '';
+                                            //     },
+                                            // ],
                                             [
                                                 'header' => 'Action',
                                                 'class' => 'yii\grid\ActionColumn',
