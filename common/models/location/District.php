@@ -99,6 +99,10 @@ class District extends BaseDistrict
         if (isset($params['isStudyCenterDistrict'])) {
             $modelAQ->andWhere('district.is_study_center_district = :isStudyCenterDistrict', [':isStudyCenterDistrict' => $params['isStudyCenterDistrict']]);
         }
+
+        if (isset($params['regionalCentreCode'])) {
+            $modelAQ->andWhere('district.regional_centre_code = :regionalCentreCode', [':regionalCentreCode' => $params['regionalCentreCode']]);
+        }
         
         if (isset($params['isPermanent'])) {
             $modelAQ->andWhere('district.is_permanent = :isPermanent', [':isPermanent' => $params['isPermanent']]);

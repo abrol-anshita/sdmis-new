@@ -832,6 +832,11 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/report/tma-report/region-wise-tma-report']),
                 'name' => 'RC wise TMA Recievced And not Mark Report',
             ],
+            'pcp_allocation' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/modules/pcp-allocation/index']),
+                'name' => 'PCP Centre Allocation ',
+            ],
         ];
     }
 

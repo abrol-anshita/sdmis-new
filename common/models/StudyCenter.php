@@ -201,6 +201,15 @@ class StudyCenter extends BaseStudyCenter {
         if (isset($params['joinWithStudyCenterCourse']) && in_array($params['joinWithStudyCenterCourse'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
             $modelAQ->{$params['joinWithStudyCenterCourse']}('study_center_course', 'study_center.id = study_center_course.study_center_id');
         }
+
+        if (isset($params['courseCode'])) {
+            if (is_array($params['courseCode'])) {
+                $modelAQ->andWhere(['IN', 'study_center_course' . '.course_code', $params['courseCode']]);
+            }
+            else {
+                $modelAQ->andWhere('study_center_course' . '.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
+            }
+        }
         
         if (isset($params['course'])) {
             $modelAQ->andWhere('study_center_course' . '.course_code =:course', [':course' => $params['course']]);

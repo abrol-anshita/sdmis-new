@@ -103,7 +103,8 @@ module.exports = function (grunt) {
                         "backend/web/static/dev/js/summative-assessment/summative.js",
                         "backend/web/static/dev/js/toc-manager/toc-manager.js",
                         "backend/web/static/dev/js/transaction/transaction.js",
-                        "backend/web/static/dev/js/center-registration/center-registration.js"
+                        "backend/web/static/dev/js/center-registration/center-registration.js",
+                        "backend/web/static/dev/js/pcp-allocation/pcp-allocation.js"
                     ],
                     'frontend/web/static/dist/deploy/app.min.js': [
                         "frontend/web/static/dist/plugins/jquery/js/jquery.min.js",
