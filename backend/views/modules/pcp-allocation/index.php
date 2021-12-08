@@ -2,6 +2,7 @@
 
 use common\models\Course;
 use common\models\location\State;
+use common\models\Student;
 use common\models\StudyCenter;
 use yii\helpers\Html;
 use yii\grid\GridView;
@@ -87,26 +88,28 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                                 ),
                                                 'filter' => array('1' => 'Active', '0' => 'Inactive'),
                                             ],
-                                            // [
-                                            //     'attribute' => 'sec',
-                                            //     'label' => '10th ',
-                                            //     'filter' => false,
-                                            //     'format' => 'raw',
-                                            //     'sortLinkOptions' => ['class' => 'sort'],
-                                            //     'value' => function ($model) {
-                                            //         return !empty($model->sec) ? StudyCenter::getCode($model->sec) : '';
-                                            //     },
-                                            // ],
-                                            // [
-                                            //     'attribute' => 'sr_sec',
-                                            //     'label' => '12th ',
-                                            //     'filter' => false,
-                                            //     'format' => 'raw',
-                                            //     'sortLinkOptions' => ['class' => 'sort'],
-                                            //     'value' => function ($model) {
-                                            //         return !empty($model->sr_sec) ? StudyCenter::getCode($model->sr_sec) : '';
-                                            //     },
-                                            // ],
+                                            [
+                                                'attribute' => 'sec',
+                                                'label' => '10th ',
+                                                'filter' => false,
+                                                'format' => 'raw',
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    $studentCount = Student::getCountForStudyCentre(['studyCenterId' => $model->id, 'courseCode' => Course::SECONDARY]);
+                                                    return $studentCount;
+                                                },
+                                            ],
+                                            [
+                                                'attribute' => 'sr_sec',
+                                                'label' => '12th ',
+                                                'filter' => false,
+                                                'format' => 'raw',
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    $studentCount = Student::getCountForStudyCentre(['studyCenterId' => $model->id, 'courseCode' => Course::SENIOR_SECONDARY]);
+                                                    return $studentCount;
+                                                },
+                                            ],
                                             [
                                                 'header' => 'Action',
                                                 'class' => 'yii\grid\ActionColumn',

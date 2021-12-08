@@ -45,6 +45,55 @@ class PcpCentreAllocation extends Model
         ];
     }
 
+    public function loadModelData($params)
+    {
+        $academicYearCode = \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
+        $blockCode = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);
+
+        $sec = PcpStudyCentreAllocation::findByStudyCentreId($params['studyCentreId'], [
+                    'academicYearCode' => $academicYearCode,
+                    'blockCode' => $blockCode,
+                    'courseCode' => Course::SECONDARY
+        ]);
+
+        if (!empty($sec)) {
+            if ($sec['study_centre_id'] == $sec['pcp_centre_id']) {
+                $this->sec_type = 1;
+            }
+            else {
+                $this->sec_type = 2;
+            }
+            $this->sec_ai = $sec['pcp_centre_id'];
+            if ($this->sec_type == 2) {
+                $pcpStudyCentre = StudyCenter::findById($sec['pcp_centre_id']);
+                $this->sec_district = $pcpStudyCentre['district_code'];
+            }
+        }
+
+        $srSec = PcpStudyCentreAllocation::findByStudyCentreId($params['studyCentreId'], [
+                            'academicYearCode' => $academicYearCode,
+                            'blockCode' => $blockCode,
+                            'courseCode' => Course::SENIOR_SECONDARY
+                ]);
+
+        if (!empty($srSec)) {
+            if ($srSec['study_centre_id'] == $srSec['pcp_centre_id']) {
+                $this->sr_sec_type = 1;
+            }
+            else {
+                $this->sr_sec_type = 2;
+            }
+            if (!empty($sec) && $sec['pcp_centre_id'] == $srSec['pcp_centre_id']) {
+                $this->same_as_sec = 1;
+            }
+            $this->sr_sec_ai = $srSec['pcp_centre_id'];
+            if ($this->sr_sec_type == 2) {
+                $pcpStudyCentre = StudyCenter::findById($srSec['pcp_centre_id']);
+                $this->sr_sec_district = $pcpStudyCentre['district_code'];
+            }
+        }
+    }
+
     public function bulkSave($params)
     {
         if(!Yii::$app->user->hasAdminRole()){

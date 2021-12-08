@@ -8,7 +8,7 @@ var PcpAllocationController = (function ($) {
             $('.ai_district').on('change', function (){
                 var elem = $(this);
                 var districtCode = elem.val();
-                var courseCode = elem.data('courseCode');
+                var courseCode = elem.data('coursecode');
                 if (typeof districtCode === "undefined" || districtCode === "") {
                     return;
                 }

@@ -17,7 +17,7 @@ class PcpAllocationController extends AdminController
     private $regionalCenterCode;
     public function beforeAction($action)
     {
-        if (Yii::$app->user->hasRegionalCenterRole()) {
+        if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasMakerRole()) {
             $userConnection = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
             if ($userConnection == NULL || empty($userConnection['regional_code'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -32,7 +32,6 @@ class PcpAllocationController extends AdminController
     public function actionIndex()
     {
         if(!Yii::$app->user->hasAdminRole()){
-            // $blockDateData = \common\models\Block::getActivePracticalAllocationBlockDate();
             $blockDateData = \common\models\Block::getActiveBlockDate(Stream::STREAM_1CODE);
             
             if(empty($blockDateData)){
@@ -64,14 +63,14 @@ class PcpAllocationController extends AdminController
             'studyCentreId' => $studyCentre['id'],
         ];
         
-        // $allocationModel = \common\models\PcpStudyCentreAllocation::findByStudyCentreId($studyCentre['id'], [
-        //             'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
-        //             'blockCode' => \common\models\Block::getActiveBlock(Stream::STREAM_1CODE),
-        //             'courseCode' => $course,
-        // ]);
-        // if (!empty($allocationModel)) {
-        //     // $model->loadModelData($params);
-        // }
+        $allocationModel = \common\models\PcpStudyCentreAllocation::findByStudyCentreId($studyCentre['id'], [
+                    'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
+                    'blockCode' => \common\models\Block::getActiveBlock(Stream::STREAM_1CODE),
+                    'courseCode' => $course,
+        ]);
+        if (!empty($allocationModel)) {
+            $model->loadModelData($params);
+        }
 
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
             $model->bulkSave($params);
@@ -99,7 +98,7 @@ class PcpAllocationController extends AdminController
 
                             ]);
         $params = [
-            'category' => 1,
+            'studyCenterCategory' => 1,
             'status' => 1,
             'districtCode' => $postParams['districtCode']
         ];
