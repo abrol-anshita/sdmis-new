@@ -837,7 +837,7 @@ class AdminSidebarWidget extends Widget
                 'icon' => 'fa fa-angle-double-right',
                 'url' => Url::toRoute(['/student/unpaid']),
                 'name' => 'RC wise Unpaid Student',
-
+             ],   
             'pcp_allocation' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/modules/pcp-allocation/index']),
