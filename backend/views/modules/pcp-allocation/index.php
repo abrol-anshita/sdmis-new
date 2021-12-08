@@ -28,7 +28,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                         
                                     </div>
                                 </div>
-                                <?php // $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
                             </div>
                             <?php
                             $gridView = GridView::begin([
@@ -55,6 +55,8 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                             [
                                                 'attribute' => 'state_code',
                                                 'label' => 'State',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function($model) {
                                                     return State::getName($model->state_code);
                                                 }
@@ -62,6 +64,8 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                             [
                                                 'attribute' => 'district_code',
                                                 'label' => 'District',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function($model) {
                                                     return !empty($model->districtCode) ? $model->districtCode->name : '-';
                                                 }

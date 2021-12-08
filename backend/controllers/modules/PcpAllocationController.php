@@ -38,8 +38,9 @@ class PcpAllocationController extends AdminController
                 throw new \components\exceptions\AppException("There is no acive Block");
             }
 
-            $searchModel = new PcpAllocationSearch();
-            // $searchModel->regional_center_code = $this->regionalCenterCode;
+            $searchModel = new PcpAllocationSearch;
+            // print_r(); die;
+            $searchModel->regional_center_code = $this->regionalCenterCode;
             // $searchModel->block_code;
             $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 

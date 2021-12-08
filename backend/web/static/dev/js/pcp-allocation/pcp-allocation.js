@@ -4,6 +4,76 @@ var PcpAllocationController = (function ($) {
         createUpdate: function () {
             PcpAllocationController.CreateUpdate.init();
         },
+        locationUpdate: function () {
+            $('.state').on('change', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var statecode = elem.val();
+                if (statecode === "") {
+                    $(".regional").val('');
+                    $(".district").val('');
+                    $(".regional").trigger("chosen:updated");
+                    $(".district").trigger("chosen:updated");
+                    return;
+                }
+
+                $.ajax({type: 'post',
+                    // url: 'http://sdmisadmin.com/api/get-regional',
+                    url: baseHttpPath + '/api/get-regional',
+                    dataType: 'json',
+                    data: {statecode: statecode, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $(".regional").html(data.template);
+                            $(".regional").trigger("chosen:updated");
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $.fn.ShowFlashMessages({type: 'error', message: jqXHR.responseText});
+                    },
+                    beforeSend: function (jqXHR, settings) {
+                        $.fn.showScreenLoader();
+                    },
+                    complete: function (jqXHR, textStatus) {
+                        $.fn.hideScreenLoader();
+                    }
+                });
+            });
+
+
+            $('.regional').on('change', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var regional = elem.val();
+                if (regional === "") {
+                    $(".district").val('');
+                    $(".district").trigger("chosen:updated");
+                    return;
+                }
+
+                $.ajax({type: 'post',
+                    // url: 'http://sdmisadmin.com/api/get-district-by-regional',
+                    url: baseHttpPath + '/api/get-district-by-regional',
+                    dataType: 'json',
+                    data: {regional: regional, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $(".district").html(data.template);
+                            $(".district").trigger("chosen:updated");
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $.fn.ShowFlashMessages({type: 'error', message: jqXHR.responseText});
+                    },
+                    beforeSend: function (jqXHR, settings) {
+                        $.fn.showScreenLoader();
+                    },
+                    complete: function (jqXHR, textStatus) {
+                        $.fn.hideScreenLoader();
+                    }
+                });
+            });
+        },
         getStudyCenter: function() {
             $('.ai_district').on('change', function (){
                 var elem = $(this);
