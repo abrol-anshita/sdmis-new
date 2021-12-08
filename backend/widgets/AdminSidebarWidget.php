@@ -833,11 +833,11 @@ class AdminSidebarWidget extends Widget
                 'name' => 'RC wise TMA Recievced And not Mark Report',
             ],
 
-            'rc-wise-unpaid-student' => [
-                'icon' => 'fa fa-angle-double-right',
-                'url' => Url::toRoute(['/student/unpaid']),
-                'name' => 'RC wise Unpaid Student',
-             ],   
+            // 'rc-wise-unpaid-student' => [
+            //     'icon' => 'fa fa-angle-double-right',
+            //     'url' => Url::toRoute(['/student/unpaid']),
+            //     'name' => 'RC wise Unpaid Student',
+            //  ],   
             'pcp_allocation' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/modules/pcp-allocation/index']),
@@ -1688,6 +1688,11 @@ class AdminSidebarWidget extends Widget
 
                 ],
             ],
+            'rc-wise-unpaid-student' => [
+                'icon' => 'fa fa-angle-double-right',
+                'url' => Url::toRoute(['/student/unpaid']),
+                'name' => 'RC wise Unpaid Student',
+             ], 
             'toc-manager' => [
                 'icon' => 'fa fa-list',
                 'url' => 'javascript:void()',
@@ -1958,6 +1963,11 @@ class AdminSidebarWidget extends Widget
 
                 ],
             ],
+            'rc-wise-unpaid-student' => [
+                'icon' => 'fa fa-angle-double-right',
+                'url' => Url::toRoute(['/student/unpaid']),
+                'name' => 'RC wise Unpaid Student',
+             ],  
             'student-eservices' => [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => Url::toRoute(['/modules/eservice-verifier']),
