@@ -17,8 +17,8 @@ var PcpAllocationController = (function ($) {
                 var assessmentcenter = $(this).data('assessmentcenter');
                 $.ajax({
                     type: 'POST',
-                    url: 'http://sdmisadmin.com/modules/pcp-allocation/get-study-centre',
-                    // url: baseHttpPath + '/modules/pcp-allocation/get-study-centre',
+                    // url: 'http://sdmisadmin.com/modules/pcp-allocation/get-study-centre',
+                    url: baseHttpPath + '/modules/pcp-allocation/get-study-centre',
                     dataType: 'json',
                     data: {districtCode: districtCode, courseCode: courseCode ,guid: guid, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
