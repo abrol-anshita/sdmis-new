@@ -1672,6 +1672,11 @@ class AdminSidebarWidget extends Widget
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/maker/unpaid']),
+                        'name' => 'Unpaid',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/modules/maker/approved']),
                         'name' => 'Approved',
                     ],
@@ -1688,11 +1693,7 @@ class AdminSidebarWidget extends Widget
 
                 ],
             ],
-            'rc-wise-unpaid-student' => [
-                'icon' => 'fa fa-angle-double-right',
-                'url' => Url::toRoute(['/student/unpaid']),
-                'name' => 'RC wise Unpaid Student',
-             ], 
+           
             'toc-manager' => [
                 'icon' => 'fa fa-list',
                 'url' => 'javascript:void()',
@@ -1952,6 +1953,11 @@ class AdminSidebarWidget extends Widget
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/verifier/unpaid']),
+                        'name' => 'Unpaid',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/modules/verifier/approved']),
                         'name' => 'Approved',
                     ],
@@ -1963,11 +1969,7 @@ class AdminSidebarWidget extends Widget
 
                 ],
             ],
-            'rc-wise-unpaid-student' => [
-                'icon' => 'fa fa-angle-double-right',
-                'url' => Url::toRoute(['/student/unpaid']),
-                'name' => 'RC wise Unpaid Student',
-             ],  
+           
             'student-eservices' => [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => Url::toRoute(['/modules/eservice-verifier']),
