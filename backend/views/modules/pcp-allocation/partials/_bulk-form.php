@@ -113,7 +113,7 @@ $form = ActiveForm::begin([
                                                             'guid' => $studyCentre['guid'],
                                                             'updateid' => 'pcpcentreallocation-sec_ai',
                                                             'assessmentcenter' => 'sec_ac',
-                                                            'courseCode' => Course::SECONDARY
+                                                            'coursecode' => Course::SECONDARY
                                                         ]
                                                     ])->label('Select District')
                                             ?>
@@ -179,7 +179,7 @@ $form = ActiveForm::begin([
                                                             'guid' => $studyCentre['guid'],
                                                             'updateid' => 'pcpcentreallocation-sr_sec_ai',
                                                             'assessmentcenter' => 'sr_sec_ac',
-                                                            'courseCode' => Course::SENIOR_SECONDARY
+                                                            'coursecode' => Course::SENIOR_SECONDARY
                                                         ]
                                                     ])->label('Select District')
                                             ?>

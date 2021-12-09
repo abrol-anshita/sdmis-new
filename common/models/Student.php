@@ -2733,6 +2733,23 @@ class Student extends BaseStudent implements IdentityInterface
      * @param type $params
      * @return type
      */
+    public static function getCountForStudyCentre($params = [])
+    {
+        $queryParams  = [
+            'selectCols' => ['count(Student.id) AS total'],
+            'academicYearCode' => AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
+            'blockCode' => Block::getActiveBlock(Stream::STREAM_1CODE),
+            'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
+        ]; 
+
+        $record = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        if(!empty($record)){
+            return $record['total'];
+        }else{
+            return 0;
+        }
+    }
+
     public static function getStudentsCountForPcp($params = [])
     {
         $academicYearModel = \common\models\AcademicYear::findOngoingAcademicYear();

@@ -15,15 +15,19 @@ use yii\data\ActiveDataProvider;
 class PcpAllocationSearch extends Model
 {
 
-    private $academic_year_code;
-    private $block_code;
-    private $regional_center_code;
+    public $academic_year_code;
+    public $block_code;
+    public $regional_center_code;
+    public $district;
+    public $state;
+    public $code;
+    public $name;
 
     public function rules()
     {
         return [
-            [[ 'academic_year_code', 'block_code'], 'integer'],
-            [[ 'regional_center_code'], 'integer'],
+            [[ 'academic_year_code', 'block_code',  'regional_center_code', 'district', 'state', 'code'], 'integer'],
+            [['name'], 'string']
         ];
     }
 
@@ -46,7 +50,7 @@ class PcpAllocationSearch extends Model
                 'pageSize' => Yii::$app->params['paginationLimit']
             ],
             'sort' => [
-                'attributes' => []
+                'attributes' => ['state_code', 'district_code']
             ]
         ]);
 
@@ -60,12 +64,32 @@ class PcpAllocationSearch extends Model
         $query->leftJoin('(SELECT academic_year_code, block_code, study_centre_id, 
             MAX(CASE WHEN pcp_study_centre_allocation.course_code = 2  THEN pcp_centre_id END) sec,
             MAX(CASE WHEN pcp_study_centre_allocation.course_code = 3 THEN pcp_centre_id END) sr_sec
-            FROM pcp_study_centre_allocation
+            FROM pcp_study_centre_allocation where  academic_year_code = '. $this->academic_year_code .' and block_code = ' . $this->block_code .'
             GROUP BY academic_year_code, block_code, study_centre_id) pcp_centre', 'pcp_centre.study_centre_id = study_center.id');
         $query->groupBy(['study_center.id']);
         $query->orderBy([
             'study_center.regional_center_code' => SORT_ASC
         ]);
+
+        if(!empty($this->name)){
+            $query->andFilterWhere(['like', 'study_center.name', $this->name]);
+        }
+
+        if(!empty($this->code)){
+            $query->andFilterWhere(['code' => $this->code]);
+        }
+
+        if(!empty($this->state)){
+            $query->andFilterWhere(['state_code' => $this->state]);
+        }
+
+        if(!empty($this->district)){
+            $query->andFilterWhere(['district_code' => $this->district_code]);
+        }
+
+        if(!empty($this->regional_center_code)){
+            $query->andFilterWhere(['regional_center_code' => $this->regional_center_code]);
+        }
 
 
         if($report){
