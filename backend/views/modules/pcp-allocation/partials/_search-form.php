@@ -7,7 +7,7 @@ use common\models\Regional;
 $searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
     'id' => 'PcpAllocationForm',
-    'action' => \yii\helpers\Url::toRoute(['medium/index']),
+    'action' => \yii\helpers\Url::toRoute(['modules/pcp-allocation/index']),
     'method' => 'GET',
 ]);
 
@@ -15,7 +15,7 @@ $this->registerJs("PcpAllocationController.locationUpdate()");
 ?>
 <div class="filters-wrapper" <?= (isset($searchParams['PcpAllocationSearch']) && !empty($searchParams['PcpAllocationSearch'])) ? "style='display:block;'": "" ?>>
     <ul>
-    <?php if(!Yii::$app->user->hasAdminRole()): ?>
+    <?php if(Yii::$app->user->hasAdminRole()): ?>
         <li>
             <?=
                 $form->field($model, 'state', [
