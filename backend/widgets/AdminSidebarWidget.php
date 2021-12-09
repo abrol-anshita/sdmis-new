@@ -1441,6 +1441,12 @@ class AdminSidebarWidget extends Widget
                     ],
                 ],
             ],
+            'pcp_allocation' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/modules/pcp-allocation/index']),
+                'name' => 'PCP Centre Allocation ',
+
+            ],
             'template' => [
                 'icon' => 'fa fa-cogs',
                 'url' => 'javascript:void()',
@@ -1798,6 +1804,13 @@ class AdminSidebarWidget extends Widget
                     ],
                 ],
             ],
+            'pcp_allocation' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/modules/pcp-allocation/index']),
+                'name' => 'PCP Centre Allocation ',
+
+            ],
+            
         ];
 //        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
         //        if(!empty($userConnectionModel) && !empty($userConnectionModel['regional_code']) &&
