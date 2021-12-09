@@ -6,6 +6,7 @@ use Yii;
 use common\models\Student;
 use common\models\StudentSubject;
 use common\models\caching\ModelCache;
+use yii\web\UploadedFile;
 
 /**
  * Description of TmaController
@@ -76,14 +77,29 @@ class TmaController extends AppController
 	 public function actionViewAndUploadTma($subjectCode)
     {
         
+        $model = new \frontend\models\UploadTmaForm;
         $tmaPapers = \common\models\Tma::findBySubjectCode($subjectCode, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT, 
             'resultCount' => 'all'
         ]);
-        //echo '<pre>';print_r($tmaPapers);die;
+        // echo '<pre>';
+        // print_r($tmaPapers);die;
+
+        if (Yii::$app->request->isPost && !empty($subjectCode) &&  $model->load(Yii::$app->request->post()) ) {
+            $model->subject_code = $subjectCode;
+            $model->tma_papers = UploadedFile::getInstance($model, 'tma_papers');
+            $model->studentId = $this->_studentModel->id;
+             
+            if ($model->validate() && $model->save()) {               
+                $this->setSuccessMessage("Tma uploaded successfully.");
+            } else {
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));    
+            }
+        } 
     
         return $this->render('view-and-upload-tma',[
-            'tmaPapers' => $tmaPapers
+            'tmaPapers' => $tmaPapers,
+            'model' => $model
         ]);
         
     }
