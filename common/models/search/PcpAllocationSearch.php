@@ -26,8 +26,8 @@ class PcpAllocationSearch extends Model
     public function rules()
     {
         return [
-            [[ 'academic_year_code', 'block_code',  'regional_center_code', 'district', 'state', 'code'], 'integer'],
-            [['name'], 'string']
+            [[ 'academic_year_code', 'block_code',  'regional_center_code', 'district', 'state'], 'integer'],
+            [['name', 'code'], 'string']
         ];
     }
 

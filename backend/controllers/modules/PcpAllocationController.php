@@ -19,7 +19,7 @@ class PcpAllocationController extends AdminController
     {
         if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasMakerRole()) {
             $userConnection = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-            if ($userConnection == NULL || empty($userConnection['regional_code'])) {
+            if (!Yii::$app->user->hasAdminRole() && ($userConnection == NULL || empty($userConnection['regional_code']))) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
 
@@ -39,7 +39,6 @@ class PcpAllocationController extends AdminController
             }
 
             $searchModel = new PcpAllocationSearch;
-            // print_r(); die;
             $searchModel->regional_center_code = $this->regionalCenterCode;
             // $searchModel->block_code;
             $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
