@@ -1817,17 +1817,17 @@ class RegistrationController extends AppController
             ];
         }
         // Condition for ODE Consent
-
-        $studentFreeSubject = \common\models\StudentFreeExamSubject::findByStudentId($this->_studentModel->id, [
-            'subjectCode' => $postData['subjectCode'],
-        ]);
-        
-        if(!empty($studentFreeSubject)){
-            $type = \common\models\ExamOnDemand::TYPE_RE_APPEAR;
-            Yii::$app->session->set($this->studentId . '-' . \common\models\ExamOnDemand::TYPE_ONDEMAND_BOOK . '-data', $params);
-            Yii::$app->session->set($this->studentId . '-student-fee-module-type', $type);
-            return \common\models\ExamOnDemand::saveFreeSubjects($params);
-        }
+//
+//        $studentFreeSubject = \common\models\StudentFreeExamSubject::findByStudentId($this->_studentModel->id, [
+//            'subjectCode' => $postData['subjectCode'],
+//        ]);
+//        
+//        if(!empty($studentFreeSubject)){
+//            $type = \common\models\ExamOnDemand::TYPE_RE_APPEAR;
+//            Yii::$app->session->set($this->studentId . '-' . \common\models\ExamOnDemand::TYPE_ONDEMAND_BOOK . '-data', $params);
+//            Yii::$app->session->set($this->studentId . '-student-fee-module-type', $type);
+//            return \common\models\ExamOnDemand::saveFreeSubjects($params);
+//        }
          
          
         if (\yii\helpers\ArrayHelper::isIn($type, [\common\models\ExamOnDemand::TYPE_RE_APPEAR, \common\models\ExamOnDemand::TYPE_ONDEMAND_BOOK])) {
