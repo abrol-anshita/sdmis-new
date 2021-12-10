@@ -2735,10 +2735,16 @@ class Student extends BaseStudent implements IdentityInterface
      */
     public static function getCountForStudyCentre($params = [])
     {
+        $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
+        if($activeBlock == Block::STREAM_1BLOCK_2_CODE){
+            $blockCode = Block::STREAM_1BLOCK_1_CODE;
+        }else{
+            $blockCode = Block::STREAM_1BLOCK_2_CODE;
+        }
         $queryParams  = [
             'selectCols' => ['count(student.id) AS total'],
             'academicYearCode' => AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
-            'blockCode' => Block::getActiveBlock(Stream::STREAM_1CODE),
+            'blockCode' => $blockCode,
             'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
         ]; 
 

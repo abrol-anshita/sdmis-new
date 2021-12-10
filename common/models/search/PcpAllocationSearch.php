@@ -38,11 +38,16 @@ class PcpAllocationSearch extends Model
         }
 
         if(empty($this->block_code)){
-            $this->block_code = Block::getActiveBlock(Stream::STREAM_1CODE);
+           
+            $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
+            $this->block_code = Block::STREAM_1BLOCK_2_CODE;
+            if($activeBlock == Block::STREAM_1BLOCK_2_CODE){
+                 $this->block_code = Block::STREAM_1BLOCK_1_CODE;
+            }
+          
         }
 
-
-        $query = StudyCenter::find();
+        $query = StudyCenter::find()->where(['category' => StudyCenter::CATEGORY_ACADEMIC]);
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,

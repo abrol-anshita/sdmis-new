@@ -31,7 +31,7 @@ class PcpAllocationController extends AdminController
 
     public function actionIndex()
     {
-        if(!Yii::$app->user->hasAdminRole()){
+        //if(!Yii::$app->user->hasAdminRole()){
             $blockDateData = \common\models\Block::getActiveBlockDate(Stream::STREAM_1CODE);
             
             if(empty($blockDateData)){
@@ -50,7 +50,7 @@ class PcpAllocationController extends AdminController
 
 
 
-        }
+       // }
 
     }
 
