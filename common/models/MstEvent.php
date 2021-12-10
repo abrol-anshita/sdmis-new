@@ -148,6 +148,7 @@ class MstEvent extends BaseMstEvent
             'joinMedia' => 'leftJoin',
             'dateRange'=> true, 'resultCount'=> 'all',
             'type' => $type,
+            'orderBy'=>['created_on' => SORT_DESC]
         ];
         return self::findByParams(\yii\helpers\ArrayHelper::merge( $queryparams, $params));
         // return self::findByParams($params);
