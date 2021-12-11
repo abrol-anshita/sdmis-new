@@ -89,7 +89,7 @@ class PcpAllocationSearch extends Model
         }
 
         if(!empty($this->district)){
-            $query->andFilterWhere(['district_code' => $this->district_code]);
+            $query->andFilterWhere(['district_code' => $this->district]);
         }
 
         if(!empty($this->regional_center_code)){

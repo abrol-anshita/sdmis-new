@@ -93,6 +93,60 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                                 'filter' => array('1' => 'Active', '0' => 'Inactive'),
                                             ],
                                             [
+                                                'attribute' => 'is_science',
+                                                'label' => 'Science',
+                                                'format' => 'html',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($data) {
+                                                    return (($data->is_science) == 1) ? "<div class='check-status'><span class='badge badge-success'>Yes</span></div>" : "<div class='check-status'><span class='badge badge-danger'>No</span></div>";
+                                                },
+                                                'headerOptions' => array(
+                                                    'width' => '10%'
+                                                ),
+                                                'filter' => array('1' => 'Yes', '0' => 'No'),
+                                            ],
+                                            [
+                                                'attribute' => 'is_disabled',
+                                                'label' => 'Disabled',
+                                                'format' => 'html',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($data) {
+                                                    return (($data->is_disabled) == 1) ? "<div class='check-status'><span class='badge badge-success'>Yes</span></div>" : "<div class='check-status'><span class='badge badge-danger'>No</span></div>";
+                                                },
+                                                'headerOptions' => array(
+                                                    'width' => '10%'
+                                                ),
+                                                'filter' => array('1' => 'Yes', '0' => 'No'),
+                                            ],
+                                            [
+                                                'attribute' => 'jail',
+                                                'label' => 'Jail',
+                                                'format' => 'html',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($data) {
+                                                    return (($data->jail) == 1) ? "<div class='check-status'><span class='badge badge-success'>Yes</span></div>" : "<div class='check-status'><span class='badge badge-danger'>No</span></div>";
+                                                },
+                                                'headerOptions' => array(
+                                                    'width' => '10%'
+                                                ),
+                                                'filter' => array('1' => 'Yes', '0' => 'No'),
+                                            ],
+                                            [
+                                                'attribute' => 'sec_total',
+                                                'label' => 'Counts',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    $secCount = !empty($model->sec) ? 'S-' . $model->sec : '';
+                                                    $srSecCount = !empty($model->sr_sec) ? 'SS-' . $model->sr_sec : '';
+                                                    //$total = !empty($model->total_student) ? 'T-' . $model->total_student : '';
+                                                    return $secCount . ' ' . $srSecCount . ' ' ;
+                                                },
+                                            ],
+                                            [
                                                 'attribute' => 'sec',
                                                 'label' => '10th ',
                                                 'filter' => false,
