@@ -10,6 +10,7 @@ use common\models\Regional;
 use common\models\search\PcpAllocationSearch;
 use common\models\Stream;
 use common\models\StudyCenter;
+use common\models\Block;
 use Yii;
 
 class PcpAllocationController extends AdminController
@@ -62,10 +63,15 @@ class PcpAllocationController extends AdminController
         $params = [
             'studyCentreId' => $studyCentre['id'],
         ];
-        
+        $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
+        $blockCode = Block::STREAM_1BLOCK_2_CODE;
+        if($activeBlock == Block::STREAM_1BLOCK_2_CODE){
+             $blockCode = Block::STREAM_1BLOCK_1_CODE;
+        }
+            
         $allocationModel = \common\models\PcpStudyCentreAllocation::findByStudyCentreId($studyCentre['id'], [
                     'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
-                    'blockCode' => \common\models\Block::getActiveBlock(Stream::STREAM_1CODE),
+                    'blockCode' => $blockCode,
                     'courseCode' => $course,
         ]);
         if (!empty($allocationModel)) {
@@ -113,6 +119,7 @@ class PcpAllocationController extends AdminController
         if (!empty($studyCentre['jail'])) {
             $params['isJail'] = 1;
         }
+        $params['studyCenterCategory'] = StudyCenter::CATEGORY_ACADEMIC;
         $studyCenters = StudyCenter::getStudyCenterDropdown($params);
         if (empty($studyCenters)) {
             return \components\Helper::outputJsonResponse(['success' => 0]);
@@ -122,7 +129,7 @@ class PcpAllocationController extends AdminController
 //            $studyCenters = [$studyCentre['id'] => 'Self'] + $studyCenters;
 //        }
 
-        $templates = $this->renderPartial('partials/_drop_down.php', ['data' => $studyCenters, 'prompt' => 'Select Assessment Center']);
+        $templates = $this->renderPartial('partials/_drop_down.php', ['data' => $studyCenters, 'prompt' => 'Select PCP Centre']);
         return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $templates]);
     }
 

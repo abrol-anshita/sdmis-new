@@ -61,9 +61,23 @@ class PcpAllocationSearch extends Model
 
         $this->load($params);
         $selectCols = [
-            'study_center.*', 'pcp_centre.study_centre_id',
+            'study_center.id', 
+            'study_center.guid', 
+            'study_center.code',
+            'study_center.regional_center_code',
+            'study_center.state_code',
+            'study_center.district_code',
+            'study_center.name',
+            'study_center.is_active',
+             'study_center.is_science',
+            'study_center.is_disabled',
+            'study_center.jail',
+            'pcp_centre.study_centre_id',
             'pcp_centre.sec',
             'pcp_centre.sr_sec',
+            'student.sec_student',
+            'student.sr_sec_student',
+            'student.total_student'
         ];
         $query->select($selectCols);
         $query->leftJoin('(SELECT academic_year_code, block_code, study_centre_id, 
@@ -71,6 +85,19 @@ class PcpAllocationSearch extends Model
             MAX(CASE WHEN pcp_study_centre_allocation.course_code = 3 THEN pcp_centre_id END) sr_sec
             FROM pcp_study_centre_allocation where  academic_year_code = '. $this->academic_year_code .' and block_code = ' . $this->block_code .'
             GROUP BY academic_year_code, block_code, study_centre_id) pcp_centre', 'pcp_centre.study_centre_id = study_center.id');
+        
+        $query->leftJoin('(SELECT academic_year_code, block_code, study_center_id, 
+            count(CASE
+                WHEN student.course_code = 2 THEN student.id
+            END) sec_student,
+             count(CASE
+                WHEN student.course_code = 3 THEN student.id
+            END) sr_sec_student,
+            count( student.id)total_student
+             
+            FROM student where  academic_year_code = '. $this->academic_year_code .' and block_code = ' . $this->block_code .'
+            GROUP BY academic_year_code, block_code, study_center_id) student', 'student.study_center_id = study_center.id');
+        
         $query->groupBy(['study_center.id']);
         $query->orderBy([
             'study_center.regional_center_code' => SORT_ASC
@@ -95,8 +122,9 @@ class PcpAllocationSearch extends Model
         if(!empty($this->regional_center_code)){
             $query->andFilterWhere(['regional_center_code' => $this->regional_center_code]);
         }
-
-
+//        echo "<pre>";
+//        print_r($dataProvider);exit;
+//       echo $query->createCommand()->getRawSql(); die;
         if($report){
             return $query->asArray()->all();
         }

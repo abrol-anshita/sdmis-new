@@ -103,9 +103,14 @@ class PcpCentreAllocation extends Model
                 throw new \components\exceptions\AppException("There is no acive Block");
             }
         }
+        $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
+        $blockCode = Block::STREAM_1BLOCK_2_CODE;
+        if($activeBlock == Block::STREAM_1BLOCK_2_CODE){
+             $blockCode = Block::STREAM_1BLOCK_1_CODE;
+        }
         $queryParams = [
             'academic_year_code' => \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
-            'block_code' => Block::getActiveBlock(Stream::STREAM_1CODE)
+            'block_code' => $blockCode
         ];
         $model = new PcpStudyCentreAllocation();
 

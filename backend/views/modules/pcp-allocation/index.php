@@ -30,7 +30,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                 </div>
                                 <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
                             </div>
-                            <?php
+                            <?php 
                             $gridView = GridView::begin([
                                         'tableOptions' => [
                                             'class' => 'table'
@@ -135,37 +135,36 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                                 'filter' => array('1' => 'Yes', '0' => 'No'),
                                             ],
                                             [
-                                                'attribute' => 'sec_total',
+                                                'attribute' => 'total_student',
                                                 'label' => 'Counts',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    $secCount = !empty($model->sec) ? 'S-' . $model->sec : '';
-                                                    $srSecCount = !empty($model->sr_sec) ? 'SS-' . $model->sr_sec : '';
-                                                    //$total = !empty($model->total_student) ? 'T-' . $model->total_student : '';
-                                                    return $secCount . ' ' . $srSecCount . ' ' ;
+                                                    $secCount = !empty($model->sec_student) ? 'S-' . $model->sec_student : '';
+                                                    $srSecCount = !empty($model->sr_sec_student) ? 'SS-' . $model->sr_sec_student : '';
+                                                    $total = !empty($model->total_student) ? 'T-' . $model->total_student : '';
+                                                    return $secCount . ' ' . $srSecCount . ' ' . $total;
                                                 },
                                             ],
+                                           
                                             [
                                                 'attribute' => 'sec',
-                                                'label' => '10th ',
+                                                'label' => '10th Allocated',
                                                 'filter' => false,
                                                 'format' => 'raw',
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    $studentCount = Student::getCountForStudyCentre(['studyCenterId' => $model->id, 'courseCode' => Course::SECONDARY]);
-                                                    return $studentCount;
+                                                    return !empty($model->sec) ? StudyCenter::getCode($model->sec) : '';
                                                 },
                                             ],
                                             [
                                                 'attribute' => 'sr_sec',
-                                                'label' => '12th ',
+                                                'label' => '12th Allocated',
                                                 'filter' => false,
                                                 'format' => 'raw',
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    $studentCount = Student::getCountForStudyCentre(['studyCenterId' => $model->id, 'courseCode' => Course::SENIOR_SECONDARY]);
-                                                    return $studentCount;
+                                                    return !empty($model->sr_sec) ? StudyCenter::getCode($model->sr_sec) : '';
                                                 },
                                             ],
                                             [

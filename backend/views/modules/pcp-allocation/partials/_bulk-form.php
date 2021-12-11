@@ -123,7 +123,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'sec_ai', [
                                                         'template' => "{label}\n{input}\n{hint}\n{error}",
                                                     ])
-                                                    ->dropDownList([], ['class' => 'chosen-select', 'prompt' => 'Select Study Centre']
+                                                    ->dropDownList([], ['class' => 'chosen-select', 'prompt' => 'Select PCP Centre']
                                                     )->label('Select Pcp centre')
                                             ?>
                                         </div>
@@ -189,7 +189,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'sr_sec_ai', [
                                                         'template' => "{label}\n{input}\n{hint}\n{error}",
                                                     ])
-                                                    ->dropDownList([], ['class' => 'chosen-select', 'prompt' => 'Select Study Centre']
+                                                    ->dropDownList([], ['class' => 'chosen-select', 'prompt' => 'Select PCP Centre']
                                                     )->label('Select Pcp centre')
                                             ?>
                                         </div>
