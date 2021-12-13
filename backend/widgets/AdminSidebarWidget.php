@@ -1517,6 +1517,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'AI wise students',
                         'target' => '_blank',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/notification/pcp-centre']),
+                        'name' => 'PCP Centre Allocation Report',
+                        'target' => '_blank',
+                    ],
                 ],
             ],
             'studentreports' => [

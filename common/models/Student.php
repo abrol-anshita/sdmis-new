@@ -3709,4 +3709,26 @@ class Student extends BaseStudent implements IdentityInterface
             self::IS_BOOKS_RECEIVED_NO => 'Books Not Received',
         ];
     }
+    
+    public static function getSubjectWiseCount($studyCentreId, $params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                new \yii\db\Expression('count(student_subject.subject_code) total_student'),
+                new \yii\db\Expression("concat (student_subject.subject_code, '-', subject.name) subject_name"),
+            ],
+            'studyCenterId' => $studyCentreId,
+            'joinStudentSubject' => 'innerjoin',
+            'joinSubject' => 'innerjoin',
+            'blockCode' => Block::STREAM_1BLOCK_1_CODE,
+           
+            
+            'groupBy' => ['student.academic_year_code', 'student.block_code', 'student_subject.subject_code'],
+            'orderBy' => ['student_subject.subject_code' => SORT_ASC],
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+        $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        
+        return $records;
+    }
 }

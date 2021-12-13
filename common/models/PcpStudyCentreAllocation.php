@@ -119,18 +119,18 @@ class PcpStudyCentreAllocation extends BasePcpStudyCentreAllocation
     public static function getPcpStudyCentre($studyCentre, $params = [])
     {
         $queryParams = [
-            'selectCols' => 'pcp_study_centre_allocation.pcp_centre_id,study_centre.name,study_centre.code',
+            'selectCols' => 'pcp_study_centre_allocation.pcp_centre_id,study_center.name,study_center.code',
             'joinPcpCentre' => 'innerJoin',
-            'examYear' => \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
-            'examBlock' => \common\models\Block::getActiveBlock(Stream::STREAM_1CODE),
+            'academicYear' => \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
+            'blockCode' => \common\models\Block::getActiveBlock(Stream::STREAM_1CODE),
             'distinct' => 'distinct',
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
-            'orderBy' => ['study_centre.code' => SORT_ASC]
+            'orderBy' => ['study_center.code' => SORT_ASC]
         ];
 
-        $assessmentCentre = self::findByPcpCentreId($studyCentre, \yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $pcpCentre = self::findByPcpCentreId($studyCentre, \yii\helpers\ArrayHelper::merge($queryParams, $params));
 
-        return $assessmentCentre;
+        return $pcpCentre;
     }
 
 
