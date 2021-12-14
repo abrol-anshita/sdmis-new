@@ -33,4 +33,10 @@ class MakerController extends StudentController
         $this->approved = TRUE;
         return parent::actionIndex();
     }
+    
+    public function actionUnpaid()
+    {
+        $this->unpaid = TRUE;
+        return parent::actionIndex();
+    }
 }

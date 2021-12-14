@@ -8,6 +8,7 @@
 
 namespace backend\controllers\common;
 
+use common\models\location\District;
 use Yii;
 
 /**
@@ -36,6 +37,24 @@ class ApiController extends \backend\controllers\AdminController
         $courseCode = Yii::$app->request->post('courseCode');
         $subjects = \common\models\Subject::getSubjectDropdown($courseCode);
         $template = $this->renderPartial('/common/api/_dropdown.php', ['dropdownArr' => $subjects, 'prompt' => 'Select Subject']);
+        return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
+    }
+
+    public function actionGetRegional()
+    {
+        $params = [];
+        $state = Yii::$app->request->post('statecode');
+        $regionalList = \common\models\Regional::getRegionalCenterDropdown(['stateCode' => $state]);
+        $template = $this->renderPartial('/common/api/_dropdown.php', ['dropdownArr' => $regionalList, 'prompt' => 'Select Regional Centre']);
+        return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
+    }
+
+    public function actionGetDistrictByRegional()
+    {
+        $params = [];
+        $regional = Yii::$app->request->post('regional');
+        $district = District::getDistrictDropdown(['regionalCentreCode' => $regional]);
+        $template = $this->renderPartial('/common/api/_dropdown.php', ['dropdownArr' => $district, 'prompt' => 'Select District']);
         return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
     }
     

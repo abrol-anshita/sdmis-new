@@ -832,6 +832,18 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/report/tma-report/region-wise-tma-report']),
                 'name' => 'RC wise TMA Recievced And not Mark Report',
             ],
+
+            // 'rc-wise-unpaid-student' => [
+            //     'icon' => 'fa fa-angle-double-right',
+            //     'url' => Url::toRoute(['/student/unpaid']),
+            //     'name' => 'RC wise Unpaid Student',
+            //  ],   
+            'pcp_allocation' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/modules/pcp-allocation/index']),
+                'name' => 'PCP Centre Allocation ',
+
+            ],
         ];
     }
 
@@ -1429,6 +1441,12 @@ class AdminSidebarWidget extends Widget
                     ],
                 ],
             ],
+            'pcp_allocation' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/modules/pcp-allocation/index']),
+                'name' => 'PCP Centre Allocation ',
+
+            ],
             'template' => [
                 'icon' => 'fa fa-cogs',
                 'url' => 'javascript:void()',
@@ -1497,6 +1515,12 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/sc-wise-dril-down-report']),
                         'name' => 'AI wise students',
+                        'target' => '_blank',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/notification/pcp-centre']),
+                        'name' => 'PCP Centre Allocation Report',
                         'target' => '_blank',
                     ],
                 ],
@@ -1660,6 +1684,11 @@ class AdminSidebarWidget extends Widget
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/maker/unpaid']),
+                        'name' => 'Unpaid',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/modules/maker/approved']),
                         'name' => 'Approved',
                     ],
@@ -1676,6 +1705,7 @@ class AdminSidebarWidget extends Widget
 
                 ],
             ],
+           
             'toc-manager' => [
                 'icon' => 'fa fa-list',
                 'url' => 'javascript:void()',
@@ -1780,6 +1810,13 @@ class AdminSidebarWidget extends Widget
                     ],
                 ],
             ],
+            'pcp_allocation' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/modules/pcp-allocation/index']),
+                'name' => 'PCP Centre Allocation ',
+
+            ],
+            
         ];
 //        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
         //        if(!empty($userConnectionModel) && !empty($userConnectionModel['regional_code']) &&
@@ -1935,6 +1972,11 @@ class AdminSidebarWidget extends Widget
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/verifier/unpaid']),
+                        'name' => 'Unpaid',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/modules/verifier/approved']),
                         'name' => 'Approved',
                     ],
@@ -1946,6 +1988,7 @@ class AdminSidebarWidget extends Widget
 
                 ],
             ],
+           
             'student-eservices' => [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => Url::toRoute(['/modules/eservice-verifier']),

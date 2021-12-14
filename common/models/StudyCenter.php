@@ -17,6 +17,11 @@ class StudyCenter extends BaseStudyCenter {
     public $study_medium_code;
     public $seat;
     public $is_user;
+    public $sec;
+    public $sr_sec;
+    public $total_student;
+    public $sec_student;
+    public $sr_sec_student;
     
     const IS_NODAL_CENTER_YES = 1; 
     const IS_NODAL_CENTER_NO = 0; 
@@ -218,6 +223,15 @@ class StudyCenter extends BaseStudyCenter {
         
         if (isset($params['joinWithStudyCenterCourse']) && in_array($params['joinWithStudyCenterCourse'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
             $modelAQ->{$params['joinWithStudyCenterCourse']}('study_center_course', 'study_center.id = study_center_course.study_center_id');
+        }
+
+        if (isset($params['courseCode'])) {
+            if (is_array($params['courseCode'])) {
+                $modelAQ->andWhere(['IN', 'study_center_course' . '.course_code', $params['courseCode']]);
+            }
+            else {
+                $modelAQ->andWhere('study_center_course' . '.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
+            }
         }
         
         if (isset($params['course'])) {

@@ -2678,6 +2678,10 @@ class Student extends BaseStudent implements IdentityInterface
         if($studentModel['stream_code'] == Stream::STREAM_1CODE && $studentModel['academic_year_code'] == $activeAcademicYear && $studentModel['block_code'] == Block::STREAM_1BLOCK_1_CODE){
             return false;
         }
+        
+        if($studentModel['stream_code'] == Stream::STREAM_1CODE && $studentModel['academic_year_code'] == $activeAcademicYear && $studentModel['block_code'] == Block::STREAM_1BLOCK_2_CODE){
+            return false;
+        }
         // Temporarily added end
         
         if ($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES) {
@@ -2729,6 +2733,29 @@ class Student extends BaseStudent implements IdentityInterface
      * @param type $params
      * @return type
      */
+    public static function getCountForStudyCentre($params = [])
+    {
+        $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
+        if($activeBlock == Block::STREAM_1BLOCK_2_CODE){
+            $blockCode = Block::STREAM_1BLOCK_1_CODE;
+        }else{
+            $blockCode = Block::STREAM_1BLOCK_2_CODE;
+        }
+        $queryParams  = [
+            'selectCols' => ['count(student.id) AS total'],
+            'academicYearCode' => AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
+            'blockCode' => $blockCode,
+            'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
+        ]; 
+
+        $record = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        if(!empty($record)){
+            return $record['total'];
+        }else{
+            return 0;
+        }
+    }
+
     public static function getStudentsCountForPcp($params = [])
     {
         $academicYearModel = \common\models\AcademicYear::findOngoingAcademicYear();
@@ -3681,5 +3708,27 @@ class Student extends BaseStudent implements IdentityInterface
             self::IS_BOOKS_RECEIVED_YES => 'Books Reveived',
             self::IS_BOOKS_RECEIVED_NO => 'Books Not Received',
         ];
+    }
+    
+    public static function getSubjectWiseCount($studyCentreId, $params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                new \yii\db\Expression('count(student_subject.subject_code) total_student'),
+                new \yii\db\Expression("concat (student_subject.subject_code, '-', subject.name) subject_name"),
+            ],
+            'studyCenterId' => $studyCentreId,
+            'joinStudentSubject' => 'innerjoin',
+            'joinSubject' => 'innerjoin',
+            'blockCode' => Block::STREAM_1BLOCK_1_CODE,
+           
+            
+            'groupBy' => ['student.academic_year_code', 'student.block_code', 'student_subject.subject_code'],
+            'orderBy' => ['student_subject.subject_code' => SORT_ASC],
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+        $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        
+        return $records;
     }
 }

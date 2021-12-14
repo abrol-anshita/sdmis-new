@@ -96,9 +96,9 @@ class AuthController extends \api\controllers\service\base\BaseApiController
             return $this->outputResponse($this->badRequest, ['message' => 'Invalid Qr code token.']);
         }
 
-        if (empty($postParams['imei'])) {
-            return $this->outputResponse($this->badRequest, ['message' => 'Invalid IMEI Number.']);
-        }
+//        if (empty($postParams['imei'])) {
+//            return $this->outputResponse($this->badRequest, ['message' => 'Invalid IMEI Number.']);
+//        }
 
         if (empty($postParams['examCenterCode'])) {
             return $this->outputResponse($this->badRequest, ['message' => 'Invalid Exam Center Code.']);
@@ -134,14 +134,14 @@ class AuthController extends \api\controllers\service\base\BaseApiController
             
             // Add User Information To Public exam center faculty table
             $model = \common\models\PublicExamCenterFaculty::findByExamCenterCode($postParams['examCenterCode'], [
-                        'imeiNo' => $postParams['imei'],
+                     //   'imeiNo' => $postParams['imei'],
                         'email' => $postParams['email'],
                         'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
             
             $dataParams = [
                 'public_exam_center_code' => $postParams['examCenterCode'],
-                'imei' => $postParams['imei'],
+               // 'imei' => $postParams['imei'],
                 'firstname' => $postParams['firstname'],
                 'email' => $postParams['email']
             ];

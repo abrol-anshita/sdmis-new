@@ -119,7 +119,15 @@ class StudentController extends \backend\controllers\AdminController
                     $requestParams['StudentSearch']['academic_year_code'] =  $academicYearModel['code'];
                 }
             }
-               
+
+            if(Yii::$app->user->hasRegionalCenterRole()){
+                $model->regional_code = Yii::$app->user->getRegionalCentres();
+                 
+                if (!empty($model->regional_code)) {
+                    $requestParams['StudentSearch']['regional_code'] =  $model->regional_code;
+                }
+            }
+               //print_r($requestParams);die;
             $dataProvider = $model->search($requestParams); 
             
             return $this->render((!$this->approved ? 'index' : 'approved'), [
