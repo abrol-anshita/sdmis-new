@@ -37,7 +37,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                         ],
                                         'dataProvider' => $dataProvider,
                                         'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                        'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                                        'layout' => "<div class='table__bottom-section table__bottom-section--border-bottom'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>\n<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
                                         'filterSelector' => "input[name='ListTypeSearch[name]'],input[name='ListTypeSearch[type]']",
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
                                         'pager' => [
@@ -135,18 +135,26 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                                 'filter' => array('1' => 'Yes', '0' => 'No'),
                                             ],
                                             [
-                                                'attribute' => 'total_student',
+                                                'attribute' => 'student_count',
                                                 'label' => 'Counts',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     $secCount = !empty($model->sec_student) ? 'S-' . $model->sec_student : '';
                                                     $srSecCount = !empty($model->sr_sec_student) ? 'SS-' . $model->sr_sec_student : '';
-                                                    $total = !empty($model->total_student) ? 'T-' . $model->total_student : '';
-                                                    return $secCount . ' ' . $srSecCount . ' ' . $total;
+                                                    return $secCount . ' ' . $srSecCount ;
                                                 },
                                             ],
                                            
+                                            [
+                                                'attribute' => 'total_student',
+                                                'label' => 'Total Student',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return !empty($model->total_student) ?  $model->total_student : '';
+                                                },
+                                            ],
                                             [
                                                 'attribute' => 'sec',
                                                 'label' => '10th Allocated',

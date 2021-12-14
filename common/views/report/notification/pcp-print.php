@@ -1,5 +1,10 @@
 <?php 
-$regionalList = \common\models\Regional::getRegionalCenterList()
+$regionalList = \common\models\Regional::getRegionalCenterDropdown();
+ $activeBlock = common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
+            $block_code = common\models\Block::STREAM_1BLOCK_2_CODE;
+            if($activeBlock == common\models\Block::STREAM_1BLOCK_2_CODE){
+                 $block_code = common\models\Block::STREAM_1BLOCK_1_CODE;
+            }        
 ?>
 <!doctype html>
 <html>
@@ -176,7 +181,7 @@ $regionalList = \common\models\Regional::getRegionalCenterList()
                                         <table style="width:100%" cellpadding="0" cellspacing="0" border="0">
                                             <tr>
                                                 <td align="left" width="20%"><strong>Region:</strong> <?= !empty($regionalList[$searchModel['regional_center_code']]) ? $regionalList[$searchModel['regional_center_code']] : '' ?></td>
-                                                <td align="center" width="60%"><strong>PCP CENTRE NOTIFICATION <?= strtoupper(\Yii::$app->params['public.exam.label'])?> ACADEMIC EXAMINATIONS</strong></td>
+                                                <td align="center" width="60%"><strong>PCP CENTRE NOTIFICATION STREAM 1 Block<?= strtoupper($block_code)?> </strong></td>
                                                 <td align="right"  width="20%"><strong><?= date('d-m-Y') ?></strong></td>
                                             </tr>
                                         </table>
@@ -203,11 +208,6 @@ $regionalList = \common\models\Regional::getRegionalCenterList()
                                                 </td>
                                                 <td width="30%" align="center"  style="padding:0; border:none;">
                                                     <strong>AI_NO</strong>
-                                                </td>
-                                                <td width="30%" colspan="2" align="right"  style="padding:0; border:none;">
-                                                    <strong>Cent_nox <br/>
-                                                        Cent_noxii 
-                                                    </strong>
                                                 </td>
                                             </tr>
                                         </table>

@@ -838,11 +838,23 @@ class AdminSidebarWidget extends Widget
             //     'url' => Url::toRoute(['/student/unpaid']),
             //     'name' => 'RC wise Unpaid Student',
             //  ],   
-            'pcp_allocation' => [
-                'icon' => 'fa fa-tachometer',
-                'url' => Url::toRoute(['/modules/pcp-allocation/index']),
-                'name' => 'PCP Centre Allocation ',
-
+            'pcp-allocation' => [
+                'icon' => 'fa fa-list',
+                'url' => 'javascript:void()',
+                'name' => 'PCP Centre Allocation',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                         'url' => Url::toRoute(['/modules/pcp-allocation/index']),
+                        'name' => 'Allocation Process',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                         'url' => Url::toRoute(['/report/notification/pcp-centre']),
+                        'name' => 'Allocation Report',
+                    ],
+                  
+                ],
             ],
         ];
     }
@@ -1441,12 +1453,30 @@ class AdminSidebarWidget extends Widget
                     ],
                 ],
             ],
-            'pcp_allocation' => [
-                'icon' => 'fa fa-tachometer',
-                'url' => Url::toRoute(['/modules/pcp-allocation/index']),
-                'name' => 'PCP Centre Allocation ',
-
+            'pcp-allocation' => [
+                'icon' => 'fa fa-list',
+                'url' => 'javascript:void()',
+                'name' => 'PCP Centre Allocation',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                         'url' => Url::toRoute(['/modules/pcp-allocation/index']),
+                        'name' => 'Allocation Process',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                         'url' => Url::toRoute(['/report/notification/pcp-centre']),
+                        'name' => 'Allocation Report',
+                    ],
+                  
+                ],
             ],
+//            'pcp_allocation' => [
+//                'icon' => 'fa fa-tachometer',
+//                'url' => Url::toRoute(['/modules/pcp-allocation/index']),
+//                'name' => 'PCP Centre Allocation ',
+//
+//            ],
             'template' => [
                 'icon' => 'fa fa-cogs',
                 'url' => 'javascript:void()',
@@ -1517,12 +1547,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'AI wise students',
                         'target' => '_blank',
                     ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/report/notification/pcp-centre']),
-                        'name' => 'PCP Centre Allocation Report',
-                        'target' => '_blank',
-                    ],
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/report/notification/pcp-centre']),
+//                        'name' => 'PCP Centre Allocation Report',
+//                        'target' => '_blank',
+//                    ],
                 ],
             ],
             'studentreports' => [
@@ -1810,12 +1840,25 @@ class AdminSidebarWidget extends Widget
                     ],
                 ],
             ],
-            'pcp_allocation' => [
-                'icon' => 'fa fa-tachometer',
-                'url' => Url::toRoute(['/modules/pcp-allocation/index']),
-                'name' => 'PCP Centre Allocation ',
-
+            'pcp-allocation' => [
+                'icon' => 'fa fa-list',
+                'url' => 'javascript:void()',
+                'name' => 'PCP Centre Allocation',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                         'url' => Url::toRoute(['/modules/pcp-allocation/index']),
+                        'name' => 'Allocation Process',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                         'url' => Url::toRoute(['/report/notification/pcp-centre']),
+                        'name' => 'Allocation Report',
+                    ],
+                  
+                ],
             ],
+          
             
         ];
 //        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);

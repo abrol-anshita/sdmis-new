@@ -61,9 +61,19 @@ $this->registerJs("PcpAllocationController.locationUpdate()");
                 ])->label(FALSE)
             ?>
         </li>
+         <li>
+            <?=
+                $form->field($model, 'is_active', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList([1 => 'Active',0 => 'Inactive'], ['class' => 'chosen-select', 'prompt' => 'Status']
+                )->label(False)
+            ?>
+        </li>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>
+        
     </ul>
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>

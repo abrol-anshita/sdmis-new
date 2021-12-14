@@ -22,11 +22,12 @@ class PcpAllocationSearch extends Model
     public $state;
     public $code;
     public $name;
+    public $is_active;
 
     public function rules()
     {
         return [
-            [[ 'academic_year_code', 'block_code',  'regional_center_code', 'district', 'state'], 'integer'],
+            [[ 'academic_year_code', 'block_code',  'regional_center_code', 'district', 'state','is_active'], 'integer'],
             [['name', 'code'], 'string']
         ];
     }
@@ -55,7 +56,8 @@ class PcpAllocationSearch extends Model
                 'pageSize' => Yii::$app->params['paginationLimit']
             ],
             'sort' => [
-                'attributes' => ['state_code', 'district_code']
+                'attributes' => ['state_code', 'district_code', 'name','regional_centre_code', 'is_active',
+                    'is_science','is_disabled','jail','total_student']
             ]
         ]);
 
@@ -122,9 +124,13 @@ class PcpAllocationSearch extends Model
         if(!empty($this->regional_center_code)){
             $query->andFilterWhere(['regional_center_code' => $this->regional_center_code]);
         }
+        
+        if(isset($this->is_active)){
+            $query->andFilterWhere(['study_center.is_active' => $this->is_active]);
+        }
 //        echo "<pre>";
 //        print_r($dataProvider);exit;
-//       echo $query->createCommand()->getRawSql(); die;
+     // echo $query->createCommand()->getRawSql(); die;
         if($report){
             return $query->asArray()->all();
         }
