@@ -74,10 +74,22 @@ class TmaController extends AppController
 
     
 	
-	 public function actionViewAndUploadTma($subjectCode)
+	public function actionViewAndUploadTma($subjectCode)
     {
         
         $model = new \frontend\models\UploadTmaForm;
+
+        // $requestHeaders = Yii::$app->request->headers->toArray();
+        // $user_ip = \components\Helper::GetUserIp();
+
+        $model->status = \common\models\StudentSubjectTmaLog::TMA_UPLOAD;
+        // /$model->roleId = Yii::$app->user->identity->role_id;
+        $model->subject_code = $subjectCode;
+        $model->studentId = $this->_studentModel->id;
+        // $model->useragent = $requestHeaders['user-agent'][0];
+        // $model->ipaddress = $user_ip;
+        //$model->created_by = Yii::$app->user->id;
+        
         $tmaPapers = \common\models\Tma::findBySubjectCode($subjectCode, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT, 
             'resultCount' => 'all'
@@ -89,7 +101,7 @@ class TmaController extends AppController
             $model->subject_code = $subjectCode;
             $model->tma_papers = UploadedFile::getInstance($model, 'tma_papers');
             $model->studentId = $this->_studentModel->id;
-             
+            
             if ($model->validate() && $model->save()) {               
                 $this->setSuccessMessage("Tma uploaded successfully.");
             } else {
@@ -103,5 +115,29 @@ class TmaController extends AppController
         ]);
         
     }
+    
+    // private function logTmaActivity($studentId, $status)
+    // {
+    //     try {
+    //         // $requestHeaders = Yii::$app->request->headers->toArray();
+    //         // $user_ip = \components\Helper::GetUserIp();
+
+    //         $loggingParams = [
+    //             'student_id' => $studentId,
+    //             'status' => $status,
+    //             'role_id' =>  Yii::$app->user->identity->role_id,
+    //             //'ip_address' => $user_ip,
+    //             //'datetime' => date('Y-m-d H:i:s'),
+    //             //'useragent' => $requestHeaders['user-agent'][0],
+                
+    //         ];
+
+    //         (new \common\models\StudentSubjectTmaLog)->saveLog($loggingParams);
+    //     }
+    //     catch (\Exception $ex) {
+    //         return FALSE;
+    //     }
+    //     return TRUE;
+    // }
     
 }

@@ -17,6 +17,8 @@ class StudentSubjectTmaLog extends BaseStudentSubjectTmaLog
     const TMA_STATUS_PENDING = 0;
     const TMA_STATUS_RECEIVED = 3;
     const TMA_STATUS_LOCKED = 1;
+
+    const TMA_UPLOAD = 2;
     
     /**
      * @inheritdoc
@@ -97,7 +99,7 @@ class StudentSubjectTmaLog extends BaseStudentSubjectTmaLog
                 return $model->student_id;
             }
         }
-        catch (Exception $ex) {
+        catch (\Exception $ex) {
             throw $ex;
         }
         return false;

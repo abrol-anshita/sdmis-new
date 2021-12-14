@@ -1034,6 +1034,11 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/tma/upload-tma']),
                         'name' => 'Tma Upload',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student-subject-tma-log/index']),
+                        'name' => 'Tma Uploaded By Student Activity',
+                    ],
                 ],
             ],
             'tma-receiving' => [

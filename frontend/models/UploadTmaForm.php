@@ -25,6 +25,8 @@ class UploadTmaForm extends \yii\base\Model
     public $tma_papers;
     public $subject_code;
     public $studentId;
+    public $status;
+    
 
     /**
      * @return array the validation rules.
@@ -91,8 +93,19 @@ class UploadTmaForm extends \yii\base\Model
 
             $oldTmaMedia = $studentSubjectModal->tma_media_id;
             $studentSubjectModal->tma_media_id = $tma_media_id;
-            if(!$studentSubjectModal->save(true,['tma_media_id'])){
-                throw new \Exception('Opps! An error has occured. Tma not uploaded.');
+            if($studentSubjectModal->save(true,['tma_media_id'])){
+                //echo 'asdfghjk';die;
+                $loggingParams = [
+                    'student_id' => $this->studentId,
+                    'status' => $this->status,
+                    'subject_code' => $this->subject_code,
+                    //'role_id' => $this->roleId,
+                    //'ip_address' => $this->ipaddress,
+                    //'datetime' => date('Y-m-d H:i:s'),
+                    //'useragent' => $this->useragent,
+                    
+                ];
+                \common\models\StudentSubjectTmaLog::saveLog($loggingParams);
             }
            
             if(!empty($oldTmaMedia)){
