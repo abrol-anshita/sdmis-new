@@ -53,6 +53,24 @@ class StudyCenter extends BaseStudyCenter {
     
     const AI_NAME_CHANGE = 1;
     const AI_NAME_CORRECTION = 2;
+    const AI_COORDINATOR_NAME_CHANGE = 2;
+    const AI_ADD_TRADE = 5;
+    const AI_INCREASE_SEATS = 6;
+    const AI_CHANGE_COURSE = 8;
+    const AI_CHANGE_AFFILIATION = 9;
+    const AI_CHANGE_GEO_COORDINATES = 10;
+    const AI_ADDRESS_DETAILS = 12;
+    const AI_CHANGE_EMAIL = 13;    
+    const AI_CHANGE_SCHOOL_NAME = 14;
+    const AI_CHANGE_MOBILE_NUMBER = 15;
+    const AI_PRINCIPAL_NAME_CORRECTION = 18;
+    const AI_VICE_PRINCIPAL_NAME_CORRECTION = 19;
+    const AI_PRINCIPAL_NAME_CHANGE = 24;
+    const AI_VICE_PRINCIPAL_NAME_CHANGE = 25;
+    const AI_COORDINATOR_NAME_CORRECTION = 26;
+    const AI_TRUST_DETAILS = 27;
+    const AI_ADD_MEDIUM = 28;
+    const AI_INCREASE_TRADE_SEATS = 29;
     
     public function rules() {
         $baseRules = parent::rules();
@@ -950,19 +968,99 @@ class StudyCenter extends BaseStudyCenter {
         try {
             $transaction = Yii::$app->db->beginTransaction();
             
-            $studyCentreModel = self::findByCode($code, [
+            $studyCenterModel = self::findByCode($code, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT 
             ]);
             
             $saveParams = [];
-            $prevData;
-            if(in_array($params['eserviceType'], [self::AI_NAME_CHANGE, self::AI_NAME_CORRECTION]) ){
-                $prevData = $studyCentreModel->principal_name;
-                $studyCentreModel->principal_name = $params['data'];
+            $prevData = null;
+            // if(in_array($params['eserviceType'], [self::AI_NAME_CHANGE, self::AI_NAME_CORRECTION]) ){
+            //     $prevData = $studyCenterModel->principal_name;
+            //     $studyCenterModel->principal_name = $params['data'];
+            //     $saveParams[] = 'principal_name';
+            // }
+            if(in_array($params['eserviceType'], [self::AI_COORDINATOR_NAME_CHANGE, self::AI_COORDINATOR_NAME_CORRECTION]) ){
+                $prevData = $studyCenterModel->coordinator_name;
+                $studyCenterModel->coordinator_name = $params['data'];
+                $saveParams[] = 'coordinator_name';
+            }
+
+            if($params['eserviceType']==self::AI_CHANGE_EMAIL){
+                $prevData = $studyCenterModel->email;
+                $studyCenterModel->email = $params['data'];
+                $saveParams[] = 'email';
+            }
+
+            if($params['eserviceType']==self::AI_CHANGE_MOBILE_NUMBER){
+                $prevData = $studyCenterModel->mobile_no;
+                $studyCenterModel->mobile_no = $params['data'];
+                $saveParams[] = 'mobile_no';
+            }
+
+            if($params['eserviceType']==self::AI_INCREASE_SEATS){
+                $prevData = $studyCenterModel->type;
+                $studyCenterModel->type = $params['data'];
+                $saveParams[] = 'type';
+            }
+
+            if(in_array($params['eserviceType'], [self::AI_PRINCIPAL_NAME_CHANGE, self::AI_PRINCIPAL_NAME_CORRECTION]) ){
+                $prevData = $studyCenterModel->principal_name;
+                $studyCenterModel->principal_name = $params['data'];
                 $saveParams[] = 'principal_name';
             }
 
-            $studyCentreModel->save(true, $saveParams);
+            if(in_array($params['eserviceType'], [self::AI_VICE_PRINCIPAL_NAME_CHANGE, self::AI_VICE_PRINCIPAL_NAME_CORRECTION]) ){
+                $prevData = $studyCenterModel->viceprincipal_name;
+                $studyCenterModel->viceprincipal_name = $params['data'];
+                $saveParams[] = 'viceprincipal_name';
+            }
+
+            if($params['eserviceType']==self::AI_CHANGE_SCHOOL_NAME){
+                $prevData = $studyCenterModel->school;
+                $studyCenterModel->school = $params['data'];
+                $saveParams[] = 'school';
+            }
+
+            if($params['eserviceType']==self::AI_ADDRESS_DETAILS){
+                $prevData = [
+                    'address1' => $studyCenterModel->address1,
+                    'address2' => $studyCenterModel->address2,
+                    'address3' => $studyCenterModel->address3,
+                    'pincode' => $studyCenterModel->pincode,
+                    'district_code' => $studyCenterModel->district_code,
+                    'state_code' => $studyCenterModel->state_code,
+                    'country_code' => $studyCenterModel->country_code,
+                ];
+                $addressData = json_decode($params['data'], true);
+                $studyCenterModel->address1 = $addressData['address1'] ?? $studyCenterModel->address1;
+                $studyCenterModel->address2 = $addressData['address2'] ?? $studyCenterModel->address2;
+                $studyCenterModel->address3 = $addressData['address3'] ?? $studyCenterModel->address3;
+                $studyCenterModel->pincode = $addressData['pincode'];
+                $studyCenterModel->district_code = $addressData['district_code'];
+                $studyCenterModel->state_code = $addressData['state_code'];
+                $studyCenterModel->country_code = $addressData['country_code'];
+                $saveParams = ['address1', 'address2', 'address3', 'pincode', 'district_code', 'state_code', 'country_code'];
+            }
+            
+            if($params['eserviceType']==self::AI_CHANGE_COURSE){
+                // var_dump($params);die;
+                $scCourses = \common\models\StudyCenterCourse::getCourseByStudyCenterId($studyCenterModel->id);
+                $scCourses[] = $params['data'];
+                $scCourses = array_unique($scCourses);
+                $scCourseModel = new \common\models\StudyCenterCourse();
+                $scCourseModel->saveStudyCenterCode($studyCenterModel->id, $scCourses);
+            }           
+
+    // const AI_INCREASE_SEATS = 6;
+    // const AI_CHANGE_COURSE = 8;
+    // const AI_CHANGE_AFFILIATION = 9;
+    // const AI_CHANGE_GEO_COORDINATES = 10;
+    // const AI_ADDRESS_DETAILS = 12;
+    // const AI_TRUST_DETAILS = 27;
+    // const AI_ADD_MEDIUM = 28;
+            if (count($saveParams) > 0) {
+                $studyCenterModel->save(true, $saveParams);
+            }            
             $transaction->commit();
             
             return [
