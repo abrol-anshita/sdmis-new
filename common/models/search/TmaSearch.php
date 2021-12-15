@@ -30,6 +30,7 @@ class TmaSearch extends StudentSubject
     public $reference_no;
     public $tma_status;
     public $tma_received_status;
+    public $is_tma_checked;
 
     /**
      * @inheritdoc
@@ -38,7 +39,7 @@ class TmaSearch extends StudentSubject
     {
         return [
             [['name', 'created_on', 'reference_no', 'enrollment_no', 'subject_name', 'father_name', 'mother_name', 'reference_no'], 'string'],
-            [['academic_year_code', 'application_status', 'stream_code', 'course_code', 'subject_code', 'block_code', 'regional_code', 'study_center_id', 'tma_status'], 'integer'],
+            [['academic_year_code', 'application_status', 'stream_code', 'course_code', 'subject_code', 'block_code', 'regional_code', 'study_center_id', 'tma_status','is_tma_checked'], 'integer'],
         ];
     }
 
@@ -75,8 +76,8 @@ class TmaSearch extends StudentSubject
         }
         $query = StudentSubject::find()
                 ->select('student_subject.student_id,'
-                        . ' student_subject.subject_code, student_subject.tma_marks,student_subject.tma_revised_marks,'
-                        . '  student_subject.tma_status')
+                        . ' student_subject.subject_code, student_subject.tma_marks,student_subject.tma_revised_marks,student_subject.tma_media_id, student_subject.is_tma_checked,'
+                        . '  student_subject.tma_status, student.guid as studentGuid')
                 ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO])
                 ->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED])
                 ->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_1CODE])

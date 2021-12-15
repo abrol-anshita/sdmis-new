@@ -99,21 +99,18 @@ class UploadTmaForm extends \yii\base\Model
                     'student_id' => $this->studentId,
                     'status' => $this->status,
                     'subject_code' => $this->subject_code,
-                    //'role_id' => $this->roleId,
-                    //'ip_address' => $this->ipaddress,
-                    //'datetime' => date('Y-m-d H:i:s'),
-                    //'useragent' => $this->useragent,
+                    'media_id' => $tma_media_id,
                     
                 ];
                 \common\models\StudentSubjectTmaLog::saveLog($loggingParams);
             }
            
-            if(!empty($oldTmaMedia)){
-                $media = \common\models\Media::findById($oldTmaMedia,[
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-                ]);
-                $media->delete();
-            }
+            // if(!empty($oldTmaMedia)){
+            //     $media = \common\models\Media::findById($oldTmaMedia,[
+            //         'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            //     ]);
+            //     $media->delete();
+            // }
             $transaction->commit();
             return true;
         } catch(\Exception $e){

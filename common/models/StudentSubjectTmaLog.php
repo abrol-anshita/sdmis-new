@@ -130,4 +130,9 @@ class StudentSubjectTmaLog extends BaseStudentSubjectTmaLog
         }
     }
 
+    public static function primaryKey()
+    {
+        return ['student_id', 'media_id','created_on'];
+    }
+
 }

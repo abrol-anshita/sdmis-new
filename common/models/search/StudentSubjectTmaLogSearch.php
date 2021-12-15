@@ -1,7 +1,7 @@
 <?php
 
 namespace common\models\search;
-
+use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
 use common\models\StudentSubjectTmaLog;
@@ -55,6 +55,9 @@ class StudentSubjectTmaLogSearch extends StudentSubjectTmaLog
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'pagination' => [
+                'pageSize' => Yii::$app->params['paginationLimit']
+            ],
             'sort' => [
             'attributes' => [
                 'created_on',
@@ -86,9 +89,7 @@ class StudentSubjectTmaLogSearch extends StudentSubjectTmaLog
         ]);
 
         $query->andFilterWhere(['like', 'student.name', $this->name]);
-        //$query->andFilterWhere(['like', 'student_subject_tma_log.subject_code', $this->subject_code]);
         
-
         return $dataProvider;
     }
 }

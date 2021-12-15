@@ -51,6 +51,9 @@ class StudentSubject extends BaseStudentSubject
     const TMA_FEE_RECEIVED = 3;
     const TMA_MARKS_NOT_ENTERED = 0;
     
+    const IS_TMA_CHECKED_YES = 1;
+    const IS_TMA_CHECKED_NO = 0;
+    
     /**
      * @inheritdoc
      */
@@ -495,6 +498,15 @@ class StudentSubject extends BaseStudentSubject
             self::TMA_RECEIVE_AI => 'TMA submitted at AI , marking pending',
             self::TMA_RECEIVE_RC => 'TMA submitted at RC , marking pending',
             self::TMA_FEE_RECEIVED => 'TMA Late Fee submitted, TMA submission Pending at RC'
+        ];
+    }
+
+    public static function getIsTmaChecked()
+    {
+        return [
+            self::IS_TMA_CHECKED_YES => 'TMA Checked',
+            self::IS_TMA_CHECKED_NO => 'TMA Not Checked',
+            
         ];
     }
 }

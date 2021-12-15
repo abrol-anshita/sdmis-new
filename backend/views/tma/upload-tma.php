@@ -7,7 +7,7 @@ use common\models\Permission;
 use yii\widgets\Pjax;
 use yii\bootstrap\ActiveForm;
 
-$this->title = 'Examination Paper Upload';
+$this->title = 'Tma Upload';
 $this->registerJs('ExaminerController.summary()');
 
 ?>

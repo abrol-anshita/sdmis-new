@@ -16,19 +16,98 @@ var TmaController = (function ($) {
                     return;
                 }
 
+                var  message = '<div class="form-group has-margin-top-20">'+
+                    
+                '</div>';
+
+                bootbox.confirm({
+                    title: "Are You Sure You Want To Verify This TMA",
+                    message: message,
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Verify',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            var message = $('.message').val();
+                            $.ajax({
+                                type: 'GET',
+                                url: url,
+                                dataType: 'json',
+                                data: {message: message, _csrf: yii.getCsrfToken()},
+                                success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                        window.location = window.location;
+                                    }
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                    elem.find('.badge').removeClass('badge--spins');
+                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                },
+                                beforeSend: function (jqXHR, settings) {
+                                    elem.find('.badge').addClass('badge--spins');
+                                },
+                                complete: function (jqXHR, textStatus) {
+                                    elem.find('.badge').removeClass('badge--spins');
+                                }
+                            });
+                        }
+                    }
+                });
+
+                
+            });
+        },
+        tmaChecked: function () {
+            $('.checkTma').on('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var elem = $(this);
+                var url = elem.data('url');
+                if (typeof url === 'undefined' || url === '') {
+                    return;
+                }
+
+                var guid = elem.data('guid');
+                if (typeof guid === 'undefined' || guid === '') {
+                    return;
+                }
+                var subjectCode = elem.data('subject-code');
+                if (typeof subjectCode === 'undefined' || subjectCode === '') {
+                    return;
+                }
+
+                var postData = {
+                    guid: guid,
+                    subjectCode: subjectCode,
+                    _csrf: yii.getCsrfToken()
+                };
+
                 $.ajax({
-                    type: 'GET',
+                    type: 'POST',
                     url: url,
                     dataType: 'json',
+                    data: postData,
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             if (data.status == "1") {
                                 elem.attr('title', 'Verified');
-                                elem.removeClass('updateTma');
-                                elem.html("<span class='badge badge-success'><span class='title'>Verified</span> <i class='fa fa-spin fa-spinner spinner'></i></span>");
+                                elem.removeClass('checkTma');
+                                elem.html("<span class='badge badge-success'><span class='title'>TMA Checked</span> <i class='fa fa-spin fa-spinner spinner'></i></span>");
+                                $.fn.ShowFlashMessages({
+                                    type: 'success',
+                                    message: 'Tma checked successfully'
+                                })
                             } else {
                                 elem.attr('title', 'Pending');
-                                elem.html("<span class='badge badge-danger'><span class='title'>Pending</span> <i class='fa fa-spin fa-spinner spinner'></i></span>");
+                                elem.html("<span class='badge badge-danger'><span class='title'>Tma Not Checked</span> <i class='fa fa-spin fa-spinner spinner'></i></span>");
                             }
                         }
                     },
@@ -382,6 +461,7 @@ TmaController.CreateUpdate = (function ($) {
         TmaController.exportReport();
         TmaController.printReport();
         TmaController.updateStatus();
+        TmaController.tmaChecked();
     };
     return {
         init: function () {

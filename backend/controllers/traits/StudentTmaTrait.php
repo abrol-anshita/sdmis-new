@@ -32,7 +32,6 @@ trait StudentTmaTrait
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->study_center_id = $this->studyCenterId;
         $searchModel->tma_received_status = TRUE;
-        //echo "<pre>"; print_r($searchModel);exit;
        // $searchModel->academic_year_code = $current_academic_code - 1;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams, Student::TMA_CURRENT_SESSION);
         return $this->render('tma_list', [
@@ -138,7 +137,43 @@ trait StudentTmaTrait
                     'entryOpen' => $entryOpen
         ]);
     }
-    
+
+    public function actionIsTmaChecked()
+    {
+        $this->_checkTMAEntry();
+        try {
+            $postParams = Yii::$app->request->post();
+            $studentGuid = isset($postParams['guid']) ? $postParams['guid'] : null;
+            $subjectCode = isset($postParams['subjectCode']) ? $postParams['subjectCode'] : null;
+
+            if( empty($studentGuid) || empty($subjectCode) ){
+                throw new \components\exceptions\AppException("Invalid Request.");
+            }
+
+            $student = \common\models\Student::findByGuid($studentGuid);
+            if(empty($student)){
+                throw new \components\exceptions\AppException("Invalid Request. Student not found.");
+            }
+            
+            $params = [
+                'resultCount' => ModelCache::RETURN_ONE,
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                'subjectCode' => $subjectCode
+            ];
+         
+            $studentSubject = \common\models\StudentSubject::findByStudentId($student['id'], $params);
+            $status = ($studentSubject->is_tma_checked == \common\models\StudentSubject::IS_TMA_CHECKED_YES) ? \common\models\StudentSubject::IS_TMA_CHECKED_NO : \common\models\StudentSubject::IS_TMA_CHECKED_YES;
+            $studentSubject->is_tma_checked = $status;
+            $studentSubject->save(TRUE, ['is_tma_checked']);
+
+            // $this->setSuccessMessage('Tma Checked successfully.');
+            return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+
     public function actionUpdateTmaMarks(){
         // Stopping TMA Entry for AIs for the time being
         $this->_checkTMAEntry();

@@ -1,5 +1,6 @@
 <?php
 
+use yii\helpers\Html;
 use yii\grid\GridView;
 
 $this->title = 'TMA Upload By Student Activity';
@@ -61,6 +62,29 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         }
                                     ],
                                     [
+                                        'attribute' => 'media_id',
+                                        'label' => 'TMA File',
+                                        'format' => 'raw',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            if ($model->media_id && !empty($model->media)) {
+                                                return Html::a("<span class='fa fa-file-pdf-o'><span class='title'></span>", Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path), ['class' => 'media', 'title' => $model->media->filename, 'data-fancybox' => '']);
+                                            }
+                                        },
+                                    ],
+                                    [
+                                        'attribute' => 'media_id',
+                                        'label' => 'Filename', 
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function($model){
+                                            return (!empty($model->media_id)) ?  $model->media->filename : '-'; 
+                                            return $model->media->filename;
+                                        }
+                                        
+                                    ],
+                                    [
                                         'attribute' => 'status',
                                         'label' => 'Status',
                                         'format' => 'raw',
@@ -74,6 +98,14 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
     
                                         return '-';
                                         },
+                                    ],
+                                    [
+                                        'attribute' => 'created_on',
+                                        'filter' => false,
+                                        'label' => 'Date',
+                                        'value' => function($model){
+                                            return date('d-m-Y H:i:s', $model->created_on); 
+                                        }
                                     ],
                                     [
                                         'attribute' => 'device_type',
@@ -94,13 +126,14 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         }
                                     ],
                                     [
-                                        'attribute' => 'created_on',
+                                        'attribute' => 'useragent',
                                         'filter' => false,
-                                        'label' => 'Date',
+                                        'label' => 'Useragent',
+                                        'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function($model){
-                                            return date('d-m-Y H:i:s', $model->created_on); 
+                                            return $model->useragent; 
                                         }
-                                    ],
+                                    ],  
                                 ],
                             ]);
                             $gridView->end();
