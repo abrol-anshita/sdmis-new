@@ -569,6 +569,10 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['studyCenterId'])) {
             $modelAQ->andWhere($tableName . '.study_center_id =:studyCenterId', [':studyCenterId' => $params['studyCenterId']]);
         }
+        
+        if (isset($params['inStudyCentreIds'])) {
+            $modelAQ->andWhere(['IN', $tableName . '.study_center_id', $params['inStudyCentreIds']]);
+        }
 
         if (isset($params['fromDate'])) {
             $modelAQ->andWhere('student.created_on >= :fromDate', [':fromDate' => strtotime(date('Y-m-d H:i:s', strtotime($params['fromDate'])))]);
@@ -711,7 +715,6 @@ class Student extends BaseStudent implements IdentityInterface
         if($rawSql == "SELECT `student`.* FROM `student` WHERE student.date_of_birth ='1970-01-01'"){
             throw new \components\exceptions\AppException('Student dob parameter empty case.');
         }
-        
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 

@@ -4,6 +4,7 @@ namespace common\models;
 
 use Yii;
 use common\models\base\PcpStudyCentreAllocation as BasePcpStudyCentreAllocation;
+use yii\helpers\ArrayHelper;
 
 class PcpStudyCentreAllocation extends BasePcpStudyCentreAllocation
 {
@@ -75,10 +76,10 @@ class PcpStudyCentreAllocation extends BasePcpStudyCentreAllocation
             $modelAQ->{$params['joinStudyCentre']}('study_center', 'study_center.id = pcp_study_centre_allocation.study_centre_id');
         }
 
-        if (isset($params['joinPracticalCentre'])) {
-            $modelAQ->{$params['joinPracticalCentre']}('study_center', 'study_center.id = pcp_study_centre_allocation.pcp_centre_id');
+        if (isset($params['joinPcpCentre'])) {
+            $modelAQ->{$params['joinPcpCentre']}('study_center', 'study_center.id = pcp_study_centre_allocation.pcp_centre_id');
         }
-    
+        //echo $modelAQ->createCommand()->getRawSql();exit;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -118,21 +119,46 @@ class PcpStudyCentreAllocation extends BasePcpStudyCentreAllocation
     
     public static function getPcpStudyCentre($studyCentre, $params = [])
     {
+        $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
+        $blockCode = Block::STREAM_1BLOCK_2_CODE;
+        if($activeBlock == Block::STREAM_1BLOCK_2_CODE){
+             $blockCode = Block::STREAM_1BLOCK_1_CODE;
+        }
         $queryParams = [
             'selectCols' => 'pcp_study_centre_allocation.pcp_centre_id,study_center.name,study_center.code',
             'joinPcpCentre' => 'innerJoin',
             'academicYear' => \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
-            'blockCode' => \common\models\Block::getActiveBlock(Stream::STREAM_1CODE),
+            'blockCode' => $blockCode,
             'distinct' => 'distinct',
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
             'orderBy' => ['study_center.code' => SORT_ASC]
         ];
 
         $pcpCentre = self::findByPcpCentreId($studyCentre, \yii\helpers\ArrayHelper::merge($queryParams, $params));
-
+        
         return $pcpCentre;
     }
 
 
+     public static function getStudyCentreByPcp($studyCentre, $params = [])
+    {
+        $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
+        $blockCode = Block::STREAM_1BLOCK_2_CODE;
+        if($activeBlock == Block::STREAM_1BLOCK_2_CODE){
+             $blockCode = Block::STREAM_1BLOCK_1_CODE;
+        }
+        $queryParams = [
+            'selectCols' => 'pcp_study_centre_allocation.study_centre_id',
+           // 'joinPcpCentre' => 'innerJoin',
+            'academicYear' => \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
+            'blockCode' => $blockCode,
+            'distinct' => 'distinct',
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+        ];
+
+        $pcpCentre = self::findByPcpCentreId($studyCentre, \yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $nonFunctionCentres = ArrayHelper::getColumn($pcpCentre, 'study_centre_id');
+        return $nonFunctionCentres;
+    }
 
 }

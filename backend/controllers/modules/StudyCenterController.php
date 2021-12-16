@@ -641,20 +641,10 @@ class StudyCenterController extends StudentController
      * @return type
      */
     public function actionAddPcpStudent($guid) {
-
         $pcpBatchModel = $this->__validatePcpBatchModel(['guid' => $guid], TRUE);
         $studyCenterModel = StudyCenter::findById($this->studyCenterId);
         
-        $params = [
-            'studyCenterId' => $pcpBatchModel->study_center_id,
-            'studyCenterCode' => $studyCenterModel['code'],
-            'regionalCode' => $studyCenterModel['regional_center_code'],
-            'blockCode' => $pcpBatchModel->block_code,
-            'courseCode' => $pcpBatchModel->course_code,
-            'mediumCode' => $pcpBatchModel->medium_code,
-            'subjectCode' => $pcpBatchModel->subject_code,
-            'academicYearCode' => $pcpBatchModel->academic_year_code
-        ];
+      
         
         $model = new \backend\models\PcpBatchStudentForm;
         $model->pcp_batch_id = $pcpBatchModel->id;
@@ -668,8 +658,21 @@ class StudyCenterController extends StudentController
             return \components\Helper::outputJsonResponse(['success' => 0, 'errors' => $errors]);
         }
         
+        $nonFunctionalCentres = \common\models\PcpStudyCentreAllocation::getStudyCentreByPcp($this->studyCenterId, ['courseCode' => $pcpBatchModel->course_code]);
+        $nonFunctionalCentres[] = $this->studyCenterId;
+        
+        $params = [
+            'inStudyCentreIds' => $nonFunctionalCentres,
+            'regionalCode' => $studyCenterModel['regional_center_code'],
+            'blockCode' => $pcpBatchModel->block_code,
+            'courseCode' => $pcpBatchModel->course_code,
+            'mediumCode' => $pcpBatchModel->medium_code,
+            'subjectCode' => $pcpBatchModel->subject_code,
+            'academicYearCode' => $pcpBatchModel->academic_year_code
+        ];
         $totalStudents = \common\models\Student::getStudentsIdsForPcp($params);
         
+      // print_r($totalStudents);exit;
         $pcpBatchParams['blockCode'] = $pcpBatchModel->block_code;
         $pcpBatchParams['courseCode'] = $pcpBatchModel->course_code;
         $pcpBatchParams['mediumCode'] = $pcpBatchModel->medium_code;
