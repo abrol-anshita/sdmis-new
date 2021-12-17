@@ -715,6 +715,8 @@ class Student extends BaseStudent implements IdentityInterface
         if($rawSql == "SELECT `student`.* FROM `student` WHERE student.date_of_birth ='1970-01-01'"){
             throw new \components\exceptions\AppException('Student dob parameter empty case.');
         }
+      
+       
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -2783,7 +2785,38 @@ class Student extends BaseStudent implements IdentityInterface
 
         return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
     }
-
+    
+    
+     public static function getMappedStudentsCountForPcp($params = [])
+    {
+        $academicYearModel = \common\models\AcademicYear::findOngoingAcademicYear();
+        $queryParams = [
+            'selectCols' => [new \yii\db\Expression("study_center.id study_center_id, "
+                    . "student.academic_year_code, study_center.code study_center_code, student.course_code, "
+                    . "student.medium_code, student.block_code,"
+                    . " (CASE WHEN student.course_code = " . Course::SECONDARY . " THEN 'Secondary' WHEN student.course_code = " . Course::SENIOR_SECONDARY . " THEN 'Sr Secondary' END) course,"
+                    . " subject.code subject_code, subject.name, COUNT(student_subject.student_id) Totalstudents ")],
+            'payStatus' => Student::PAY_STATUS_PAID,
+            'isNotNullRefNumber' => TRUE,
+            'notExistingLearner' => TRUE,
+            'blockCode' => Block::STREAM_1BLOCK_1_CODE,
+            'academicYearCode' => (isset($academicYearModel['code'])) ? $academicYearModel['code'] : date('Y'),
+            'joinMedium' => 'innerJoin',
+            'joinStudyCenter' => 'innerJoin',
+            'joinStudentSubject' => 'innerJoin',
+            'joinSubject' => 'innerJoin',
+            'groupBy' => "study_center.code, (CASE WHEN student.course_code = " . Course::SECONDARY . " THEN 'Secondary' WHEN student.course_code = " . Course::SENIOR_SECONDARY . " THEN 'Sr Secondary' END), subject.code, subject.name ",
+           // 'resultCount' => caching\ModelCache::RETURN_ALL,
+            'orderBy' => [
+                'student.course_code' => SORT_ASC,
+                'subject.code' => SORT_ASC
+            ],
+        ];
+//        $p = \yii\helpers\ArrayHelper::merge($queryParams, $params);
+//        print_r($p);exit;
+        return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+    }
+    
     /**
      * 
      * @param type $params

@@ -79,6 +79,11 @@ class PcpStudyCentreAllocation extends BasePcpStudyCentreAllocation
         if (isset($params['joinPcpCentre'])) {
             $modelAQ->{$params['joinPcpCentre']}('study_center', 'study_center.id = pcp_study_centre_allocation.pcp_centre_id');
         }
+        
+        if (isset($params['notStudyCentreId'])) {
+                $modelAQ->andWhere($tableName.'.study_centre_id !=:notStudyCentreId', [':notStudyCentreId' => $params['notStudyCentreId']]);
+        }
+            
         //echo $modelAQ->createCommand()->getRawSql();exit;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -140,7 +145,7 @@ class PcpStudyCentreAllocation extends BasePcpStudyCentreAllocation
     }
 
 
-     public static function getStudyCentreByPcp($studyCentre, $params = [])
+     public static function getStudyCentreByPcp($pcpCentreId, $params = [])
     {
         $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
         $blockCode = Block::STREAM_1BLOCK_2_CODE;
@@ -154,9 +159,11 @@ class PcpStudyCentreAllocation extends BasePcpStudyCentreAllocation
             'blockCode' => $blockCode,
             'distinct' => 'distinct',
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'groupBy' => "pcp_study_centre_allocation.study_centre_id",
+            'notStudyCentreId' => $pcpCentreId
         ];
 
-        $pcpCentre = self::findByPcpCentreId($studyCentre, \yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $pcpCentre = self::findByPcpCentreId($pcpCentreId, \yii\helpers\ArrayHelper::merge($queryParams, $params));
         $nonFunctionCentres = ArrayHelper::getColumn($pcpCentre, 'study_centre_id');
         return $nonFunctionCentres;
     }

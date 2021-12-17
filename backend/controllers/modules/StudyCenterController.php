@@ -100,7 +100,39 @@ class StudyCenterController extends StudentController
             'studyCenterCode' => $studyCenterModel['code'],
             'regionalCode' => $studyCenterModel['regional_center_code'],
         ];
+       
         $totalStudents = \common\models\Student::getStudentsCountForPcp($params);
+        
+        $nonFunctionalCentres = \common\models\PcpStudyCentreAllocation::getStudyCentreByPcp($this->studyCenterId);
+       
+        foreach($totalStudents as $key => $val){
+                $mappedParams = [
+                'inStudyCentreIds' => $nonFunctionalCentres,
+                'regionalCode' => $studyCenterModel['regional_center_code'],
+                'subjectCode' => $val['subject_code'],
+                'mediumCode' => $val['medium_code'],
+                'courseCode' => $val['course_code']
+                ];
+                $mappedStudents = \common\models\Student::getMappedStudentsCountForPcp($mappedParams);
+                if(empty($mappedStudents)){
+                     $totalStudents[$key]['mappedStudents'] = 0;
+                }else{
+                    $totalStudents[$key]['mappedStudents'] = $mappedStudents['Totalstudents'];
+                }
+           
+           
+        }
+        
+//        $params = [
+//            'inStudyCentreIds' => $nonFunctionalCentres,
+//            'regionalCode' => $studyCenterModel['regional_center_code'],
+//            'blockCode' => $pcpBatchModel->block_code,
+//            'courseCode' => $pcpBatchModel->course_code,
+//            'mediumCode' => $pcpBatchModel->medium_code,
+//            'subjectCode' => $pcpBatchModel->subject_code,
+//            'academicYearCode' => $pcpBatchModel->academic_year_code
+//        ];
+//        $totalStudents = \common\models\Student::getStudentsIdsForPcp($params);
         
         return $this->render('pcp-student-count', [
             'totalStudents' => $totalStudents

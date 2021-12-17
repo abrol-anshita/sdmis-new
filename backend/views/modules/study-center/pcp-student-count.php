@@ -27,6 +27,7 @@ $this->registerJs('PcpController.createBatch();');
                                                 <th>Subject Code</th>
                                                 <th>Subject Name</th>
                                                 <th>Total Students</th>
+                                                <th>Mapped Students</th>
                                                 <th>Action</th>
                                             </tr>
                                         </thead>
@@ -43,6 +44,8 @@ $this->registerJs('PcpController.createBatch();');
                                                     <td><?= $record['subject_code']; ?></td>
                                                     <td><?= $record['name']; ?></td>
                                                     <td><?= $record['Totalstudents']; ?></td>
+                                                    <td><?= $record['mappedStudents']; ?></td>
+                                                    
                                                     <td>
                                                         <a class="createBatchClass button blue small" data-url="<?= $url ?>" href="javascript:;" title="Create Batch">Create Batch</a>
                                                     </td>
