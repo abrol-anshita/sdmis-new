@@ -75,7 +75,7 @@ var PcpAllocationController = (function ($) {
             });
         },
         updateStatus: function () {
-            $('.updateTma').on('click', function (e) {
+            $('.autoAllocate').on('click', function (e) {
                 e.preventDefault();
                 e.stopPropagation();
                 var elem = $(this);
@@ -94,7 +94,7 @@ var PcpAllocationController = (function ($) {
                     className: "modal__wrapper",
                     buttons: {
                         confirm: {
-                            label: 'Verify',
+                            label: 'Yes',
                             className: 'button blue small'
                         },
                         cancel: {
