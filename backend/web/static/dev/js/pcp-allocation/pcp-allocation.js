@@ -74,6 +74,65 @@ var PcpAllocationController = (function ($) {
                 });
             });
         },
+        updateStatus: function () {
+            $('.updateTma').on('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var elem = $(this);
+                var url = elem.data('url');
+                if (typeof url === 'undefined' || url === '') {
+                    return;
+                }
+
+                var  message = '<div class="form-group has-margin-top-20">'+
+                    
+                '</div>';
+
+                bootbox.confirm({
+                    title: "Are You Sure You Want To Allocate",
+                    message: message,
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Verify',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            var message = $('.message').val();
+                            $.ajax({
+                                type: 'GET',
+                                url: url,
+                                dataType: 'json',
+                                data: {message: message, _csrf: yii.getCsrfToken()},
+                                success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                        window.location = window.location;
+                                    }
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                    elem.find('.badge').removeClass('badge--spins');
+                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                },
+                                beforeSend: function (jqXHR, settings) {
+                                    elem.find('.badge').addClass('badge--spins');
+                                },
+                                complete: function (jqXHR, textStatus) {
+                                    elem.find('.badge').removeClass('badge--spins');
+                                }
+                            });
+                        }
+                    }
+                });
+
+                
+            });
+        },
         getStudyCenter: function() {
             $('.ai_district').on('change', function (){
                 var elem = $(this);
@@ -154,6 +213,7 @@ PcpAllocationController.CreateUpdate = (function ($) {
     var attachEvents = function () {        
         PcpAllocationController.changeType();
         PcpAllocationController.getStudyCenter();
+        PcpAllocationController.updateStatus();
     };
     return {
         init: function () {
