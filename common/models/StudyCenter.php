@@ -673,6 +673,41 @@ class StudyCenter extends BaseStudyCenter {
         return $list;
     }
     
+    
+      /**
+     * get list
+     * @param type $params
+     * @return type
+     */
+    public static function getStudyCenterWithAddressDropdown($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'study_center.id', 'study_center.name', 'study_center.code',  'study_center.address1','study_center.address2','study_center.address3'
+            ],
+            'orderBy' => [
+                'study_center.code' => SORT_ASC
+            ],
+            'status' => caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+        ];
+        $studyCenterModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = [];
+        if ($studyCenterModel !== NULL) {
+            foreach ($studyCenterModel as $studyCenter) {
+                if (isset($params['groupByCode'])) {
+                    $list[$studyCenter['id']] = isset($studyCenter['code']) ? $studyCenter['code'] : '';
+                }
+                else {
+                    $list[$studyCenter['id']] = $studyCenter['code'].'-'.$studyCenter['name'].'-'.$studyCenter['address1']. ','.$studyCenter['address2']. ','.$studyCenter['address3'];
+                }
+            }
+        }
+
+        return $list;
+    }
+    
      public static function getCode($id)
     {
         $data = self::findById($id);

@@ -120,7 +120,7 @@ class PcpAllocationController extends AdminController
             $params['isJail'] = 1;
         }
         $params['studyCenterCategory'] = StudyCenter::CATEGORY_ACADEMIC;
-        $studyCenters = StudyCenter::getStudyCenterDropdown($params);
+        $studyCenters = StudyCenter::getStudyCenterWithAddressDropdown($params);
         if (empty($studyCenters)) {
             return \components\Helper::outputJsonResponse(['success' => 0]);
         }

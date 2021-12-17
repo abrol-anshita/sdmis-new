@@ -26,7 +26,7 @@ $this->registerJs('PcpController.createBatch();');
                                                 <th>Course</th>
                                                 <th>Subject Code</th>
                                                 <th>Subject Name</th>
-                                                <th>Total Students</th>
+                                                <th>Self Students</th>
                                                 <th>Mapped Students</th>
                                                 <th>Action</th>
                                             </tr>

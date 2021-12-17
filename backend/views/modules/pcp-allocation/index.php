@@ -79,6 +79,20 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                                 },
                                             ],
                                             [
+                                                'attribute' => 'address',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return strtoupper($model->address1 . ','.$model->address2. ','. $model->address3);
+                                                },
+                                            ],
+                                            [
+                                                'attribute' => 'pincode',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                
+                                            ],
+                                            [
                                                 'attribute' => 'is_active',
                                                 'label' => 'Status',
                                                 'format' => 'html',

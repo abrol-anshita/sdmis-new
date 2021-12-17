@@ -22,6 +22,7 @@ class PcpAllocationSearch extends Model
     public $state;
     public $code;
     public $name;
+    public $address1;
     public $is_active;
 
     public function rules()
@@ -56,7 +57,7 @@ class PcpAllocationSearch extends Model
                 'pageSize' => Yii::$app->params['paginationLimit']
             ],
             'sort' => [
-                'attributes' => ['state_code', 'district_code', 'name','regional_centre_code', 'is_active',
+                'attributes' => ['state_code', 'district_code', 'name','regional_centre_code', 'is_active','pincode',
                     'is_science','is_disabled','jail','total_student']
             ]
         ]);
@@ -70,6 +71,10 @@ class PcpAllocationSearch extends Model
             'study_center.state_code',
             'study_center.district_code',
             'study_center.name',
+            'study_center.address1',
+            'study_center.address2',
+            'study_center.address3',
+            'study_center.pincode',
             'study_center.is_active',
              'study_center.is_science',
             'study_center.is_disabled',
