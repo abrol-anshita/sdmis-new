@@ -133,4 +133,16 @@ class PcpAllocationController extends AdminController
         return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $templates]);
     }
 
+    public function actionAutoAllocate()
+    {
+        try {
+            
+            $this->setSuccessMessage('Auto Allocate successfully.');
+            return \components\Helper::outputJsonResponse(['success' => 1,]);
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+
 }

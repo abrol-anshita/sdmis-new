@@ -10,7 +10,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
     'action' => \yii\helpers\Url::toRoute(['modules/pcp-allocation/index']),
     'method' => 'GET',
 ]);
-
+$this->registerJs("PcpAllocationController.createUpdate()");
 $this->registerJs("PcpAllocationController.locationUpdate()");
 ?>
 <div class="filters-wrapper" <?= (isset($searchParams['PcpAllocationSearch']) && !empty($searchParams['PcpAllocationSearch'])) ? "style='display:block;'": "" ?>>
@@ -73,7 +73,11 @@ $this->registerJs("PcpAllocationController.locationUpdate()");
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>
-        
+        <li class="action-button">
+        <?= \yii\helpers\Html::a("<span class='button grey small'><span class='title'>Auto Allocate</span></span>",
+         'javascript:;', ['class' => 'autoAllocate', 'title' => 'Pending', 'data-url' => yii\helpers\Url::toRoute(['/modules/pcp-allocation/auto-allocate'])]);
+             ?>
+        </li>
     </ul>
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>
