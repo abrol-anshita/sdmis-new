@@ -87,6 +87,14 @@ class PcpCalendar extends BasePcpCalendar
             if (isset($params['subjectCode'])) {
                 $modelAQ->andWhere('pcp_batch.subject_code = :subjectCode', [':subjectCode' => $params['subjectCode']]);
             }
+
+            if (isset($params['blockCode'])) {
+                $modelAQ->andWhere('pcp_batch.block_code =:blockCode', [':blockCode' => $params['blockCode']]);
+            }
+
+            if (isset($params['academicYearCode'])) {
+                $modelAQ->andWhere('pcp_batch.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
+            }
         }
 
         if (isset($params['joinPcpBatchStudent']) && in_array($params['joinPcpBatchStudent'],['innerJoin','leftJoin','rightJoin'])) {
@@ -100,7 +108,7 @@ class PcpCalendar extends BasePcpCalendar
                 $modelAQ->{$params['joinStudent']}('student', 'pcp_batch_student.student_id = student.id');
             }
         }
-
+// echo $modelAQ->createCommand()->rawSql; die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -130,10 +138,16 @@ class PcpCalendar extends BasePcpCalendar
         if (!\components\Helper::isUrlExist($photo)) {
             throw new \components\exceptions\AppException('Hall ticket can not be printed as no photo found');
         }
-        
+        $activeBlock = Block::getActiveBlockDate(Stream::STREAM_1CODE);
+        $blockCode = Block::STREAM_1BLOCK_2_CODE;
+        if($activeBlock == Block::STREAM_1BLOCK_2_CODE){
+             $blockCode = Block::STREAM_1BLOCK_1_CODE;
+        }
         $queryParams = [
             'joinPcpBatchStudent' => 'innerJoin',
-            // 'joinStudent' => 'innerJoin',
+            'academicYearCode' => $activeBlock['academic_year_code'],
+            'blockCode' => $activeBlock['block_code'],
+             'joinPcpBatch' => 'innerJoin',
             'pcpBatchStudentId' => $model->id,
             'sortBy' => [
                 'pcp_calendar.date' 
@@ -142,7 +156,7 @@ class PcpCalendar extends BasePcpCalendar
             'resultCount' => ModelCache::RETURN_ALL,
             // 'print' => $model['id'],
         ];
-       
+      // print_r($queryParams);die;
         $list = self::findByParams($queryParams);
         
         return [
