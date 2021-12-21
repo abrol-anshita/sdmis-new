@@ -178,6 +178,7 @@ $params = $encrypt->getData();
                             <tr>
                                 <td align="center" style="width:12%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold; text-align:center;">Date</td>
                                 <td align="center" style="width:15%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold;">Tutor Name</td>
+                                <td align="center" style="width:15%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold;">Study Center</td>
                                 <td align="center" style="width:22%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold;">Subject Code & Name</td>
                                 <td align="center" style="width:12%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold;">Medium</td>
                                 <td align="center" style="width:12%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold; text-align:center;">Class Start Time</td>
@@ -187,6 +188,7 @@ $params = $encrypt->getData();
                                 <tr>
                                     <td align="center" style="font-size:11pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= date('m-d-Y',strtotime($item->date))?></td>
                                     <td align="center" style="font-size:11pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;border-left: solid 0.264583333mm #000000;"><?= $item->tutor_name; ?></td>
+                                    <td align="center" style="font-size:11pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;border-left: solid 0.264583333mm #000000;"><?= $item->pcpBatch->studyCenter->name; ?></td>
                                     <td align="center" style="font-size:11pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;border-left: solid 0.264583333mm #000000;"><?= $item->pcpBatch->subjectCode->code . " - " . $item->pcpBatch->subjectCode->name; ?></td>
                                     <td align="left" style="border-top: solid 0.264583333mm #000000; font-size:11pt; padding:2mm; border-left: solid 0.264583333mm #000000;text-align:center;"><?= $item->pcpBatch->mediumCode->name; ?></td>
                                     <td align="center" style="border-top: solid 0.264583333mm #000000; font-size:11pt;  text-align:center; padding:2mm; border-left: solid 0.264583333mm #000000; "><?= $item->start_time; ?></td>
