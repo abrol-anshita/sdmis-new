@@ -94,6 +94,28 @@ class SearchController extends AppController
         ]);
     }
 
+    public function actionPcpHallTicket()
+    {
+        $model = \common\models\Student::findByGuid(\Yii::$app->student->identity->guid,[
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+        ]);
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
+        
+        $data = \common\models\PcpCalendar::hallTicket($model);
+        // echo '<pre>';
+        // print_r($data['list']);die;
+        $this->layout = false;
+        return $this->render('@common/views/receipt/pcp-hall-ticket', [
+                    'modal' => $model,
+                    'photo' => $data['photo'],
+                    'list' => $data['list']
+        ]);
+    }
+
+
     public function actionQrcode($params)
     {
         if (empty($params)) {

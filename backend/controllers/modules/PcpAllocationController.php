@@ -11,6 +11,7 @@ use common\models\search\PcpAllocationSearch;
 use common\models\Stream;
 use common\models\StudyCenter;
 use common\models\Block;
+use common\models\PcpCalendar;
 use Yii;
 
 class PcpAllocationController extends AdminController
@@ -143,6 +144,27 @@ class PcpAllocationController extends AdminController
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
+    }
+
+    public function actionHallTicket($guid)
+    {
+        $model = \common\models\Student::findByGuid($guid,[
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+        ]);
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
+        
+        $data = PcpCalendar::hallTicket($model);
+        // echo '<pre>';
+        // print_r($data['list']);die;
+        $this->layout = false;
+        return $this->render('@common/views/receipt/pcp-hall-ticket', [
+                    'modal' => $model,
+                    'photo' => $data['photo'],
+                    'list' => $data['list']
+        ]);
     }
 
 }

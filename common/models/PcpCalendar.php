@@ -5,6 +5,7 @@ namespace common\models;
 use Yii;
 use common\models\base\PcpCalendar as BasePcpCalendar;
 use common\models\Block;
+use common\models\caching\ModelCache;
 
 /**
  * Description of PcpCalendar
@@ -88,6 +89,18 @@ class PcpCalendar extends BasePcpCalendar
             }
         }
 
+        if (isset($params['joinPcpBatchStudent']) && in_array($params['joinPcpBatchStudent'],['innerJoin','leftJoin','rightJoin'])) {
+            $modelAQ->{$params['joinPcpBatchStudent']}('pcp_batch_student', 'pcp_batch_student.pcp_batch_id = pcp_calendar.pcp_batch_id');
+
+            if (isset($params['pcpBatchStudentId']) && !empty($params['pcpBatchStudentId'])) {
+                $modelAQ->andWhere('pcp_batch_student.student_id =:pcpBatchStudentId', [':pcpBatchStudentId' => $params['pcpBatchStudentId']]);
+            }
+
+            if (isset($params['joinStudent']) && in_array($params['joinStudent'],['innerJoin','leftJoin','rightJoin'])) {
+                $modelAQ->{$params['joinStudent']}('student', 'pcp_batch_student.student_id = student.id');
+            }
+        }
+
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -104,6 +117,41 @@ class PcpCalendar extends BasePcpCalendar
     public static function findByDate($date, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['date' => $date], $params));
+    }
+
+    public static function hallTicket($model)
+    {
+        if (!$model) {
+            throw new \components\exceptions\AppException('Sorry, Invalid request.');
+        }
+
+        $option['type'] = StudentDocument::PHOTO;
+        $photo = StudentDocument::getStudentPhotoForAttendance($model->id, $option, false);
+        if (!\components\Helper::isUrlExist($photo)) {
+            throw new \components\exceptions\AppException('Hall ticket can not be printed as no photo found');
+        }
+        
+        $queryParams = [
+            'joinPcpBatchStudent' => 'innerJoin',
+            // 'joinStudent' => 'innerJoin',
+            'pcpBatchStudentId' => $model->id,
+            'sortBy' => [
+                'pcp_calendar.date' 
+            ],
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'resultCount' => ModelCache::RETURN_ALL,
+            // 'print' => $model['id'],
+        ];
+       
+        $list = self::findByParams($queryParams);
+        
+        return [
+            'modal' => $model,
+            'photo' => $photo,
+            'list' => $list,
+           
+
+        ];
     }
     
 }
