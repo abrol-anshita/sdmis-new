@@ -80,22 +80,15 @@ $params = $encrypt->getData();
                     <td width="100%"  valign="top" align="left"><table style="width:100%;" cellspacing="0" cellpadding="0">
                             <tr>
                                 <td style="width:20%;" valign="middle" align="left"></td>
-                                <td style="width:80%;" valign="middle" align="left"><img align="center" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-logo-hall-ticket.png" style="margin-left:10mm;"
-                                                                                         /></td>
+                                <td style="width:50%;" valign="middle" align="left"><img align="center" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/images/logo.png" style="margin-left:10mm;"/></td>
+                                <td style="width:30%;" valign="middle" align="left"><img align="center" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/images/ajadi_hall_ticket.jpg" style="margin-left:10mm; height: 100px;"/></td>
                             </tr>
                         </table></td>
                 </tr>
                 <tr>
                     <td width="100%"  valign="top" align="left" style="padding-top:15px; padding-bottom:22px;"><table style="width:100%;" cellspacing="0" cellpadding="0">
                             <tr>
-                  <!--            <td style="width:71%; padding:3mm; background:#bbbbbb;" valign="top" align="left"><table width="100%" border="0" cellspacing="0" cellpadding="0">
-                                  <tr>
-                                    <td valign="top" style="width:21%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:11pt; font-weight:bold;">Examination</td>
-                                    <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:11pt; font-weight:bold;"> </?= $modal->academic_year_code; ?></td>
-                                    <td valign="top"  style="width:75%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:11pt; line-height:140%;"></td>
-                                  </tr>
-                                </table></td>
-                              <td style="width:1%; background:#fff;" valign="top" align="left"></td>-->
+                  
                                 <td style="width:62%; text-align:right; color:#fff; font-size:11pt; padding: 10px 0px; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"> Hall Ticket (PCP Batch)</td>
                                 <td style="width:38%; text-align:right; color:#fff; font-size:11pt; padding: 10px 15px; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><?= date('d-F-Y h:m:s') ?></td>
                             </tr>
@@ -137,18 +130,43 @@ $params = $encrypt->getData();
                                         <tr>
                                             <td valign="top" colspan="3"><div style="height:3mm"></div></td>
                                         </tr>
+                                        
                                         <tr>
-                                            <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Guardian's Name</td>
+                                            <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Course</td>
                                             <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
-                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $modal->guardian_name ? $modal->guardian_name : 'N/A'; ?></td>
+                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $modal->courseCode->name; ?></td>
                                         </tr>
                                         <tr>
                                             <td valign="top" colspan="3"><div style="height:3mm"></div></td>
                                         </tr>
                                         <tr>
-                                            <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Course</td>
+                                            <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Stream</td>
                                             <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
-                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $modal->courseCode->name; ?></td>
+                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $modal->streamCode->name; ?></td>
+                                        </tr>
+                                        <tr>
+                                            <td valign="top" colspan="3"><div style="height:3mm"></div></td>
+                                        </tr>
+                                        <tr>
+                                            <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Block</td>
+                                            <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
+                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $modal->blockCode->name; ?></td>
+                                        </tr>
+                                        <tr>
+                                            <td valign="top" colspan="3"><div style="height:3mm"></div></td>
+                                        </tr>
+                                        <tr>
+                                            <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Academic Year</td>
+                                            <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
+                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $modal->academicYearCode->name; ?></td>
+                                        </tr>
+                                        <tr>
+                                            <td valign="top" colspan="3"><div style="height:3mm"></div></td>
+                                        </tr>
+                                        <tr>
+                                            <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">PCP Centre</td>
+                                            <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
+                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $modal->studyCenter->name; ?></td>
                                         </tr>
                                         <!--<tr>
                                           <td valign="top" colspan="3"  align="left"><div style="text-align:center; padding-top:4mm;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img align="center" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/qr-code-big.png" /></div></td>
@@ -156,7 +174,7 @@ $params = $encrypt->getData();
                                     </table>
                                 </td>
                                 <td style="width: 18%; background:#fff; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left">
-                                    <!-- <img style="margin-bottom: 4px;" align="center" src="</?= yii\helpers\Url::toRoute([$qrAction, 'params' => $params]); ?>" /> -->
+                                    <img style="margin-bottom: 4px;" align="center" src="<?= yii\helpers\Url::toRoute([$qrAction, 'params' => $params]); ?>" />
                                     <span style="font-size: 12px; font-weight: bold; padding-left:4px;">Do not fold or temper</span>
                                 </td>
                                 <td style="width:18%;  padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; color:#000;" align="center" valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0">
@@ -176,23 +194,31 @@ $params = $encrypt->getData();
                 <tr>
                     <td style="padding-top:5mm; padding-bottom:4mm"><table  cellspacing="0" style="width:100%;  border: solid 0.264583333mm #000000;">
                             <tr>
-                                <td align="center" style="width:14%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold; text-align:center;">Date</td>
-                                <td align="center" style="width:15%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold;">Tutor Name</td>
-                                <td align="center" style="width:15%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold;">Study Center</td>
+                                
+                                
                                 <td align="center" style="width:20%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold;">Subject Code & Name</td>
-                                <td align="center" style="width:12%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold;">Medium</td>
-                                <td align="center" style="width:12%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold; text-align:center;">Class Start Time</td>
-                                <td align="center" style="width:12%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold; text-align:center;">Class End Time</td>
+                                <td align="center" style="width:25%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold;">Tutor Name</td>
+                                <td align="center" style="width:55%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold; text-align:center;">PCP Dates</td>
+                                
+                                
                             </tr>
+                            <?php 
+                                function date_sort($a, $b) {
+                                    return strtotime($a) - strtotime($b);
+                                }
+                            ?>
                             <?php foreach ($list as $key => $item):?>
                                 <tr>
-                                    <td align="center" style="font-size:11pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= date('m-d-Y',strtotime($item->date))?></td>
+                                    <?php
+                                    $arr = explode(',',$item->batchDates);    
+                                    
+                                    usort($arr, "date_sort"); 
+                                    $dates = implode(',',$arr);
+                                    ?>
+                                   
+                                    <td align="center" style="font-size:11pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?= $item->pcpBatch->subjectCode->code . " - " . $item->pcpBatch->subjectCode->name; ?></td>
                                     <td align="center" style="font-size:11pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;border-left: solid 0.264583333mm #000000;"><?= $item->tutor_name; ?></td>
-                                    <td align="center" style="font-size:11pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;border-left: solid 0.264583333mm #000000;"><?= $item->pcpBatch->studyCenter->name; ?></td>
-                                    <td align="center" style="font-size:11pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;border-left: solid 0.264583333mm #000000;"><?= $item->pcpBatch->subjectCode->code . " - " . $item->pcpBatch->subjectCode->name; ?></td>
-                                    <td align="left" style="border-top: solid 0.264583333mm #000000; font-size:11pt; padding:2mm; border-left: solid 0.264583333mm #000000;text-align:center;"><?= $item->pcpBatch->mediumCode->name; ?></td>
-                                    <td align="center" style="border-top: solid 0.264583333mm #000000; font-size:11pt;  text-align:center; padding:2mm; border-left: solid 0.264583333mm #000000; "><?= $item->start_time; ?></td>
-                                    <td align="center" style="border-top: solid 0.264583333mm #000000; font-size:11pt;  text-align:center; padding:2mm; border-left: solid 0.264583333mm #000000; "><?= $item->end_time; ?></td>
+                                    <td align="center" style="font-size:11pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center; border-left: solid 0.264583333mm #000000;"><?= $dates?></td>
                                 </tr>
                             <?php endforeach; ?>
                         </table></td>

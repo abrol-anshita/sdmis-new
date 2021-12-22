@@ -14,7 +14,7 @@ use common\models\caching\ModelCache;
  */
 class PcpCalendar extends BasePcpCalendar
 {
-    
+    public $batchDates = '';
     /**
      * @inheritdoc
      */
@@ -51,6 +51,15 @@ class PcpCalendar extends BasePcpCalendar
         ];
     }
     
+    public function rules()
+    {
+        $baseRules = parent::rules();
+        $myRules = [
+            [['batchDates'], 'safe'],
+        ];
+        return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
+    }
+
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -138,19 +147,26 @@ class PcpCalendar extends BasePcpCalendar
         if (!\components\Helper::isUrlExist($photo)) {
             throw new \components\exceptions\AppException('Hall ticket can not be printed as no photo found');
         }
-        $activeBlock = Block::getActiveBlockDate(Stream::STREAM_1CODE);
-        $blockCode = Block::STREAM_1BLOCK_2_CODE;
-        if($activeBlock == Block::STREAM_1BLOCK_2_CODE){
-             $blockCode = Block::STREAM_1BLOCK_1_CODE;
-        }
+        $streamCode = $model->stream_code;
+        $activeBlock = Block::getActiveBlockDate($streamCode);
+        $activeBlockCode = isset($activeBlock['block_code']) ? $activeBlock['block_code'] : $activeBlock;
+        $blockCode = ($activeBlockCode == Block::STREAM_1BLOCK_2_CODE) ?  Block::STREAM_1BLOCK_1_CODE : Block::STREAM_1BLOCK_2_CODE;
+
         $queryParams = [
+            'selectCols' => [
+                'pcp_calendar.*',
+                new \yii\db\Expression('GROUP_CONCAT( DATE_FORMAT(`date`, "%d-%m-%Y") SEPARATOR ", ") as batchDates ') 
+            ],
             'joinPcpBatchStudent' => 'innerJoin',
             'academicYearCode' => $activeBlock['academic_year_code'],
-            'blockCode' => $activeBlock['block_code'],
-             'joinPcpBatch' => 'innerJoin',
+            'blockCode' => $blockCode,
+            'joinPcpBatch' => 'innerJoin',
             'pcpBatchStudentId' => $model->id,
             'sortBy' => [
-                'pcp_calendar.date' 
+                'pcp_calendar.date' => SORT_ASC 
+            ],
+            'groupBy' => [
+                'pcp_batch.subject_code' 
             ],
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
             'resultCount' => ModelCache::RETURN_ALL,

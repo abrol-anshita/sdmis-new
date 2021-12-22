@@ -111,7 +111,8 @@ class SearchController extends AppController
         return $this->render('@common/views/receipt/pcp-hall-ticket', [
                     'modal' => $model,
                     'photo' => $data['photo'],
-                    'list' => $data['list']
+                    'list' => $data['list'],
+                    'qrAction' => '/search/qrcode'
         ]);
     }
 
