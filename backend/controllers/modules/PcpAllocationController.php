@@ -179,7 +179,7 @@ class PcpAllocationController extends AdminController {
                     if($model->saveRecord($sec)){
                         // Saving PCP Centre ID in Student Table
                          Yii::$app->db->createCommand()
-                        ->update('student', ['pcp_centre_id' => $studyCentre['id']], 
+                        ->update('student', ['pcp_centre_id' => $studyCentreId], 
                                 ['study_center_id' => $studyCentreId, 
                                  'course_code' => Course::SECONDARY,
                                  'academic_year_code' => \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
@@ -198,7 +198,7 @@ class PcpAllocationController extends AdminController {
                     if($model->saveRecord($srSecFormative)){
                         // Saving PCP Centre ID in Student Table
                          Yii::$app->db->createCommand()
-                        ->update('student', ['pcp_centre_id' => $studyCentre['id']], 
+                        ->update('student', ['pcp_centre_id' => $studyCentreId], 
                                 ['study_center_id' => $studyCentreId, 
                                    'course_code' => Course::SENIOR_SECONDARY,
                                    'academic_year_code' => \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
