@@ -11,13 +11,14 @@ use common\models\search\PcpAllocationSearch;
 use common\models\Stream;
 use common\models\StudyCenter;
 use common\models\Block;
+use common\models\caching\ModelCache;
 use Yii;
 
-class PcpAllocationController extends AdminController
-{
+class PcpAllocationController extends AdminController {
+
     private $regionalCenterCode;
-    public function beforeAction($action)
-    {
+
+    public function beforeAction($action) {
         if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasMakerRole()) {
             $userConnection = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
             if (!Yii::$app->user->hasAdminRole() && ($userConnection == NULL || empty($userConnection['regional_code']))) {
@@ -26,49 +27,44 @@ class PcpAllocationController extends AdminController
 
             $this->regionalCenterCode = $userConnection['regional_code'];
         }
-        
+
         return parent::beforeAction($action);
     }
 
-    public function actionIndex()
-    {
+    public function actionIndex() {
         //if(!Yii::$app->user->hasAdminRole()){
-            $blockDateData = \common\models\Block::getActiveBlockDate(Stream::STREAM_1CODE);
-            
-            if(empty($blockDateData)){
-                throw new \components\exceptions\AppException("There is no acive Block");
-            }
+        $blockDateData = \common\models\Block::getActiveBlockDate(Stream::STREAM_1CODE);
 
-            $searchModel = new PcpAllocationSearch;
-            $searchModel->regional_center_code = $this->regionalCenterCode;
-            // $searchModel->block_code;
-            $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        if (empty($blockDateData)) {
+            throw new \components\exceptions\AppException("There is no acive Block");
+        }
 
-            return $this->render('index', [
-                        'searchModel' => $searchModel,
-                        'dataProvider' => $dataProvider,
-            ]);
+        $searchModel = new PcpAllocationSearch;
+        $searchModel->regional_center_code = $this->regionalCenterCode;
+        // $searchModel->block_code;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
+        return $this->render('index', [
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider,
+        ]);
 
-
-       // }
-
+        // }
     }
 
-    public function actionBulkAssign($guid, $course)
-    {
+    public function actionBulkAssign($guid, $course) {
         $model = new PcpCentreAllocation();
-        
+
         $studyCentre = StudyCenter::findByGuid($guid);
         $params = [
             'studyCentreId' => $studyCentre['id'],
         ];
         $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
         $blockCode = Block::STREAM_1BLOCK_2_CODE;
-        if($activeBlock == Block::STREAM_1BLOCK_2_CODE){
-             $blockCode = Block::STREAM_1BLOCK_1_CODE;
+        if ($activeBlock == Block::STREAM_1BLOCK_2_CODE) {
+            $blockCode = Block::STREAM_1BLOCK_1_CODE;
         }
-            
+
         $allocationModel = \common\models\PcpStudyCentreAllocation::findByStudyCentreId($studyCentre['id'], [
                     'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
                     'blockCode' => $blockCode,
@@ -92,19 +88,15 @@ class PcpAllocationController extends AdminController
         ]);
     }
 
-    public function actionGetStudyCentre()
-    {
+    public function actionGetStudyCentre() {
         $postParams = Yii::$app->request->post();
 
         if (empty($postParams) || empty($postParams['guid']) || empty($postParams['districtCode'])) {
             throw new \components\exceptions\AppException('Invalid Parameters passed');
         }
-        $studyCentre = StudyCenter::findByGuid($postParams['guid'],
-                            [
-
-                            ]);
+        $studyCentre = StudyCenter::findByGuid($postParams['guid']);
         $params = [
-            'studyCenterCategory' => 1,
+            'studyCenterCategory' => StudyCenter::CATEGORY_ACADEMIC,
             'status' => 1,
             'districtCode' => $postParams['districtCode']
         ];
@@ -115,7 +107,7 @@ class PcpAllocationController extends AdminController
 
         if (!empty($studyCentre['is_science']) && $postParams['courseCode'] == Course::SENIOR_SECONDARY) {
             $params['isScience'] = 1;
-        } 
+        }
         if (!empty($studyCentre['jail'])) {
             $params['isJail'] = 1;
         }
@@ -133,14 +125,90 @@ class PcpAllocationController extends AdminController
         return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $templates]);
     }
 
-    public function actionAutoAllocate()
-    {
+    public function actionAutoAllocate() {
+        $transaction = \Yii::$app->db->beginTransaction();
         try {
             
+            // Get Jail & Saied AIs
+            $params['selectCols'] = ['id', 'guid', 'study_center_type', 'code', 'course_code'];
+            $params['joinWithStudyCenterCourse'] = 'innerJoin';
+            if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasMakerRole()) {
+                $params['regionalCenterCode'] = $this->regionalCenterCode;
+            }
+            $studyCenterTypes = [StudyCenter::TYPE_IS_JAIL, StudyCenter::TYPE_IS_SAIED];
+            $specialStudyCentres = StudyCenter::findByStudyCenterType($studyCenterTypes, $params);
+            $specialStudyCentres = \yii\helpers\ArrayHelper::getColumn($specialStudyCentres, 'id');
+            
+            //Getting Active Study Centres with Strength > 50
+            $activeStudyCentres = PcpStudyCentreAllocation::getActiveStudyCentres();
+            $activeStudyCentres = \yii\helpers\ArrayHelper::getColumn($activeStudyCentres, 'id');
+            $eligibleStudyCentres = \yii\helpers\ArrayHelper::merge($specialStudyCentres, $activeStudyCentres);
+            //print_r($eligibleStudyCentres);exit;
+           // $eligibleStudyCentres = [ 52355 , 52382, 376];
+            foreach ($eligibleStudyCentres as $studyCentreId) {
+                
+                //Get Previous block for PCP Allocation
+                $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
+                $blockCode = Block::STREAM_1BLOCK_2_CODE;
+                if ($activeBlock == Block::STREAM_1BLOCK_2_CODE) {
+                    $blockCode = Block::STREAM_1BLOCK_1_CODE;
+                }
+                $queryParams = [
+                    'academic_year_code' => \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
+                    'block_code' => $blockCode
+                ];
+                
+                $allocationModel = \common\models\PcpStudyCentreAllocation::findByStudyCentreId($studyCentreId, [
+                            'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
+                            'blockCode' => $blockCode,
+                           
+                ]);
+              
+                if(empty($allocationModel)){
+                     $model = new PcpStudyCentreAllocation();
+
+                    //10th Auto Allocation
+                    $sec = $queryParams;
+                    $sec['study_centre_id'] = $studyCentreId;
+                    $sec['pcp_centre_id'] = $studyCentreId;
+                    $sec['course_code'] = Course::SECONDARY;
+                    if($model->saveRecord($sec)){
+                        // Saving PCP Centre ID in Student Table
+                         Yii::$app->db->createCommand()
+                        ->update('student', ['pcp_centre_id' => $studyCentre['id']], 
+                                ['study_center_id' => $studyCentreId, 
+                                 'course_code' => Course::SECONDARY,
+                                 'academic_year_code' => \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
+                                  'block_code' => $blockCode,
+                                    'stream_code' => Stream::STREAM_1CODE])
+                        ->execute();
+                    }
+
+                    // 12th Auto Allocate
+                    $srSecFormative = $queryParams;
+
+                    $srSecFormative['study_centre_id'] = $studyCentreId;
+                    $srSecFormative['pcp_centre_id'] = $studyCentreId;
+                    $srSecFormative['course_code'] = Course::SENIOR_SECONDARY;
+
+                    if($model->saveRecord($srSecFormative)){
+                        // Saving PCP Centre ID in Student Table
+                         Yii::$app->db->createCommand()
+                        ->update('student', ['pcp_centre_id' => $studyCentre['id']], 
+                                ['study_center_id' => $studyCentreId, 
+                                   'course_code' => Course::SENIOR_SECONDARY,
+                                   'academic_year_code' => \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
+                                  'block_code' => $blockCode,
+                                    'stream_code' => Stream::STREAM_1CODE])
+                        ->execute();
+                    }
+                }
+            }
+            $transaction->commit();
             $this->setSuccessMessage('Auto Allocate successfully.');
             return \components\Helper::outputJsonResponse(['success' => 1,]);
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
+            $transaction->rollBack();
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }

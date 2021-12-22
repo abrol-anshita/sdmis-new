@@ -780,6 +780,11 @@ class Student extends BaseStudent implements IdentityInterface
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['verifierId' => $verifierId], $params));
     }
     
+    public static function findByStudyCenterId($studyCenterId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studyCenterId' => $studyCenterId], $params));
+    }
+    
     public static function findByApproverId($approverId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['approverId' => $approverId], $params));

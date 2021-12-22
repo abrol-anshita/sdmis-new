@@ -282,7 +282,11 @@ class StudyCenter extends BaseStudyCenter {
         }
         
         if (isset($params['studyCenterType'])) {
+            if(is_array($params['studyCenterType'])){
+                $modelAQ->andWhere(['IN', self::tableName() . '.study_center_type', $params['studyCenterType']]);
+            }else{
             $modelAQ->andWhere(self::tableName() . '.study_center_type =:studyCenterType', [':studyCenterType' => $params['studyCenterType']]);
+            }
         }
         
         if (isset($params['isArmy'])) {
@@ -349,7 +353,7 @@ class StudyCenter extends BaseStudyCenter {
             $modelAQ->andWhere(self::tableName() . '.study_center_type =:isOoscCenter', [':isOoscCenter' => self::TYPE_OOSC]);
         }
         
-        // var_dump($modelAQ->createCommand()->getRawSql());die;
+        //var_dump($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -379,6 +383,12 @@ class StudyCenter extends BaseStudyCenter {
     {
         $params['resultCount'] = caching\ModelCache::RETURN_ALL;
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['nodalCenterCode' => $nodalCenterCode], $params));
+    }
+    
+    public static function findByStudyCenterType($studyCenterType, $params = [])
+    {
+        $params['resultCount'] = caching\ModelCache::RETURN_ALL;
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studyCenterType' => $studyCenterType], $params));
     }
     
     public static function buildStudyCenterData($params = [])
