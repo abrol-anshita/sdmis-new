@@ -147,8 +147,8 @@ class PcpCalendar extends BasePcpCalendar
         if (!\components\Helper::isUrlExist($photo)) {
             throw new \components\exceptions\AppException('Hall ticket can not be printed as no photo found');
         }
-        $streamCode = $model->stream_code;
-        $activeBlock = Block::getActiveBlockDate($streamCode);
+       
+        $activeBlock = Block::getActiveBlockDate(Stream::STREAM_1CODE);
         $activeBlockCode = isset($activeBlock['block_code']) ? $activeBlock['block_code'] : $activeBlock;
         $blockCode = ($activeBlockCode == Block::STREAM_1BLOCK_2_CODE) ?  Block::STREAM_1BLOCK_1_CODE : Block::STREAM_1BLOCK_2_CODE;
 
@@ -174,7 +174,9 @@ class PcpCalendar extends BasePcpCalendar
         ];
       // print_r($queryParams);die;
         $list = self::findByParams($queryParams);
-        
+        if (empty ($list)) {
+            throw new \components\exceptions\AppException('Sorry, Your Batch Is Not Created By Your Study Centre Till Yet.');
+        }
         return [
             'modal' => $model,
             'photo' => $photo,
