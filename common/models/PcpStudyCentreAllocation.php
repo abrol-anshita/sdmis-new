@@ -169,22 +169,29 @@ class PcpStudyCentreAllocation extends BasePcpStudyCentreAllocation
         return $nonFunctionCentres;
     }
     
-    public static function getActiveStudyCentres(){
+    public static function getActiveStudyCentres($regionalCode){
         $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
         $blockCode = Block::STREAM_1BLOCK_2_CODE;
         if($activeBlock == Block::STREAM_1BLOCK_2_CODE){
              $blockCode = Block::STREAM_1BLOCK_1_CODE;
         }
+        $regionalQuery = '';
+        $regionalHaving = '';
+        if( !empty($regionalCode)){
+             $regionalQuery = ' , study_center.regional_center_code';
+             $regionalHaving = ' and study_center.regional_center_code = ' . $regionalCode;
+        }
+       
         $academicYear = \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
         $category = \common\models\StudyCenter::CATEGORY_ACADEMIC;
         $streamCode = Stream::STREAM_1CODE;
         $query = "SELECT academic_year_code, block_code, study_center.code study_center_code, study_center.id, COUNT(*)
                         FROM student
                         JOIN study_center ON study_center.id = study_center_id
-                        GROUP BY academic_year_code, block_code, study_center.code, study_center.is_active, study_center.study_center_type, study_center.category, student.stream_code
-                        HAVING COUNT(*) >50 and academic_year_code = $academicYear and block_code = $blockCode and study_center.is_active = 1 and study_center.category = $category  and student.stream_code = $streamCode and study_center.study_center_type not in (1,5)";
+                        GROUP BY academic_year_code, block_code, study_center.code, study_center.is_active, study_center.study_center_type, study_center.category, student.stream_code $regionalQuery
+                        HAVING COUNT(*) >50 and academic_year_code = $academicYear and block_code = $blockCode and study_center.is_active = 1 and study_center.category = $category  and student.stream_code = $streamCode and study_center.study_center_type not in (1,5) $regionalHaving";
         
-        //echo $query;exit;
+        echo $query;exit;
          $records = Yii::$app->db->createCommand($query)->queryAll();
          return $records;
     }

@@ -128,19 +128,21 @@ class PcpAllocationController extends AdminController {
     public function actionAutoAllocate() {
         $transaction = \Yii::$app->db->beginTransaction();
         try {
-            
+            $regionalCode = '';
             // Get Jail & Saied AIs
             $params['selectCols'] = ['id', 'guid', 'study_center_type', 'code', 'course_code'];
             $params['joinWithStudyCenterCourse'] = 'innerJoin';
             if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasMakerRole()) {
                 $params['regionalCenterCode'] = $this->regionalCenterCode;
+                $regionalCode = $this->regionalCenterCode;
             }
             $studyCenterTypes = [StudyCenter::TYPE_IS_JAIL, StudyCenter::TYPE_IS_SAIED];
             $specialStudyCentres = StudyCenter::findByStudyCenterType($studyCenterTypes, $params);
             $specialStudyCentres = \yii\helpers\ArrayHelper::getColumn($specialStudyCentres, 'id');
             
             //Getting Active Study Centres with Strength > 50
-            $activeStudyCentres = PcpStudyCentreAllocation::getActiveStudyCentres();
+           
+            $activeStudyCentres = PcpStudyCentreAllocation::getActiveStudyCentres($regionalCode);
             $activeStudyCentres = \yii\helpers\ArrayHelper::getColumn($activeStudyCentres, 'id');
             $eligibleStudyCentres = \yii\helpers\ArrayHelper::merge($specialStudyCentres, $activeStudyCentres);
             //print_r($eligibleStudyCentres);exit;
