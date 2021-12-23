@@ -120,10 +120,12 @@ var PcpAllocationController = (function ($) {
                                     $().General_ShowErrorMessage({message: jqXHR.responseText});
                                 },
                                 beforeSend: function (jqXHR, settings) {
-                                    elem.find('.badge').addClass('badge--spins');
+                                    //elem.find('.badge').addClass('badge--spins');
+                                    $.fn.showScreenLoader();
                                 },
                                 complete: function (jqXHR, textStatus) {
-                                    elem.find('.badge').removeClass('badge--spins');
+                                   // elem.find('.badge').removeClass('badge--spins');
+                                    $.fn.hideScreenLoader();
                                 }
                             });
                         }
