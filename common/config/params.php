@@ -174,11 +174,27 @@ return [
     'currencyApi' => 'https://api.exchangeratesapi.io/latest?base=USD',
     'currencyApiNew' => 'https://free.currconv.com/api/v7/convert?q=USD_INR&compact=ultra&apiKey=7e4d06d28143165018d0',
     'exchangeRate'=> 75,
-    'easygo_call_api' => [
-        'gentoken_url' => 'https://client.easygoivr.com/masterapi/gentoken',
-        'login_url' => 'https://client.easygoivr.com/easygoapi/request/dial',
-        'userid' => 'mr.nbhatia@gmail.com',
-        'access_token' => '67a5e8dbf1a3358eb0609dd7a0bdd6ab',
-        'unique_id' => '1602669780.149'
+    // 'easygo_call_api' => [
+    //     'gentoken_url' => 'https://client.easygoivr.com/masterapi/gentoken',
+    //     'login_url' => 'https://client.easygoivr.com/easygoapi/request/dial',
+    //     'userid' => 'mr.nbhatia@gmail.com',
+    //     'access_token' => '67a5e8dbf1a3358eb0609dd7a0bdd6ab',
+    //     'unique_id' => '1602669780.149'
+    // ],
+    'c2c_call_api' => [
+        'url' => 'http://125.16.147.178/VoicenSMS/webresources/CreateSMSCampaignPost',
+        'sourcetype' => '0',
+        'customivr' => true,
+        'credittype' => '2',
+        'filetype' => '2',
+        'ukey' =>'Itu7DaiyPYs80PguC9bfWVy9T',
+        'serviceno' => '4839428',
+        'ivrtemplateid' => '152',
+        'agentretryatmpt' => 0,
+        'retryduration' => 5,
+        'custretryatmpt' => 0,
+        'custcli' => '4839428',
+        'isrefno' => true,
     ],
+   
 ];

@@ -1903,19 +1903,22 @@ class StudentController extends \backend\controllers\AdminController
         }
 
         $model = $this->findByModel($guid);
-        $params['call_to'] = str_pad($model->mobile_no,11,"0",STR_PAD_LEFT);
+        // $params['call_to'] = str_pad($model->mobile_no,11,"0",STR_PAD_LEFT);
+        $params['call_to'] = "919876302545";
         if(empty(\Yii::$app->user->identity->mobile) || \Yii::$app->user->identity->mobile == ''){
             throw new \components\exceptions\AppException('Update Calling No');
         }
-        $params['calling_no'] = str_pad(\Yii::$app->user->identity->mobile,11,"0",STR_PAD_LEFT);
-       
+        // $params['calling_no'] = str_pad(\Yii::$app->user->identity->mobile,11,"0",STR_PAD_LEFT);
+        $params['calling_no'] = "919391943264";
         $date = date('Y-m-d h:i:s a', time());
-        $easygo = \components\EasygoCall::getInstance();
-        if($date > \components\EasygoCall::$token_expiry){
-            $easygo->_generateToken();
-        }
+        $c2ccall = \components\C2CCall::getInstance();
+        $c2ccall->callUser($params);
+        // $easygo = \components\EasygoCall::getInstance();
+        // if($date > \components\EasygoCall::$token_expiry){
+        //     $easygo->_generateToken();
+        // }
        
-        $easygo->callUser($params);
+        // $easygo->callUser($params);
         return \components\Helper::outputJsonResponse(['success' => 1]);
      }
        
