@@ -23,7 +23,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
-                            common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
+                            $regionalCentres, ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
                     )->label(FALSE);
             ?>
         </li>

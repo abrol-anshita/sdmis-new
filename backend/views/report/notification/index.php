@@ -25,7 +25,7 @@ $this->title = 'PCP Report';
                                 </div>
                                 <?=
                                 $this->render('partials/_search-form.php', [
-                                   'searchModel' => $searchModel, 'action' => $action])
+                                   'searchModel' => $searchModel, 'action' => $action, 'regionalCentres' => $regionalCentres])
                                 ?>
                             </div>
                            
