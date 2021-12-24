@@ -72,15 +72,15 @@ class StudentController extends \backend\controllers\AdminController
         if (Yii::$app->user->hasStudentEserviceMakerRole() || Yii::$app->user->hasStudentEserviceVerifierRole() || Yii::$app->user->hasStudentEserviceApproverRole()
             || Yii::$app->user->hasAsstSSSRole()
             || Yii::$app->user->hasSOSSSRole()  || Yii::$app->user->hasJDSSSRole()) {
-            $allowActions = ['view-details','verify-student-digi-locker'];
+            $allowActions = ['view-details','verify-student-digi-locker', 'call-student'];
         }
         
         if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasProjectManagerRole()) {
-            $allowActions = ['update-tma-marks', 'bulk-freeze-tma', 'tma-report', 'export-tma', 'bulk-receive-tma','verify-student-digi-locker'];
+            $allowActions = ['update-tma-marks', 'bulk-freeze-tma', 'tma-report', 'export-tma', 'bulk-receive-tma','verify-student-digi-locker', 'call-student'];
         }
         
         if (Yii::$app->user->hasNodalCenterRole()) {
-            $allowActions = ['bulk-id-card', 'qrcode'];
+            $allowActions = ['bulk-id-card', 'qrcode','call-student'];
         }
         
         if (Yii::$app->user->hasNodalCenterRole() || Yii::$app->user->hasStudyCenterRole()) {
@@ -1903,14 +1903,14 @@ class StudentController extends \backend\controllers\AdminController
         }
 
         $model = $this->findByModel($guid);
-        // $params['call_to'] = str_pad($model->mobile_no,11,"0",STR_PAD_LEFT);
-        $params['call_to'] = "919876302545";
+        $params['call_to'] = str_pad($model->mobile_no,11,"0",STR_PAD_LEFT);
+       // $params['call_to'] = "919876302545";
         if(empty(\Yii::$app->user->identity->mobile) || \Yii::$app->user->identity->mobile == ''){
             throw new \components\exceptions\AppException('Update Calling No');
         }
-        // $params['calling_no'] = str_pad(\Yii::$app->user->identity->mobile,11,"0",STR_PAD_LEFT);
-        $params['calling_no'] = "919391943264";
-        $date = date('Y-m-d h:i:s a', time());
+        $params['calling_no'] = str_pad(\Yii::$app->user->identity->mobile,11,"0",STR_PAD_LEFT);
+        
+        //$date = date('Y-m-d h:i:s a', time());
         $c2ccall = \components\C2CCall::getInstance();
         $c2ccall->callUser($params);
         // $easygo = \components\EasygoCall::getInstance();

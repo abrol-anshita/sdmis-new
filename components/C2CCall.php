@@ -64,7 +64,7 @@ class C2CCall extends \yii\base\Component
     public function callUser($params)
     {
         if (!isset($params['call_to']) || empty($params['call_to'])) {
-            throw new exceptions\AppException("Invalid Calling No provided.");
+            throw new exceptions\AppException("Invalid Call To No provided.");
         }
 
         if (!isset($params['calling_no']) || empty($params['calling_no'])) {
@@ -95,7 +95,7 @@ class C2CCall extends \yii\base\Component
             ]
         ];
         $postFields = json_encode($postparams);
-
+       // print_r($postFields);exit;
         $curl = curl_init();
 
         curl_setopt_array($curl, array(
@@ -119,11 +119,7 @@ class C2CCall extends \yii\base\Component
         if ($err) {
             echo "cURL Error #:" . $err;
         }
-        echo "<pre>";
-        print_R($postFields);
-die;
-        // print_R($response);
-        // die;
+       
         $result = json_decode($response);
         if($result->status != 'success'){
             throw new exceptions\AppException($result->status);

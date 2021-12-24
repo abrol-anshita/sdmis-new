@@ -182,7 +182,7 @@ return [
     //     'unique_id' => '1602669780.149'
     // ],
     'c2c_call_api' => [
-        'url' => 'http://125.16.147.178/VoicenSMS/webresources/CreateSMSCampaignPost',
+        'url' => 'http://125.16.147.178/C2CAPI/webresources/Click2CallPost',
         'sourcetype' => '0',
         'customivr' => true,
         'credittype' => '2',
