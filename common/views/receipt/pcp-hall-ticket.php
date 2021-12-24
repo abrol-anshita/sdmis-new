@@ -31,9 +31,9 @@ $params = $encrypt->getData();
 .avoid {
 	page-break-inside: avoid;
 }
-.header-space,  .footer-space {
+/* .header-space,  .footer-space {
 	height: 0px;
-}
+} */
 .header {
 	position: relative;
 	top: 0;
@@ -45,7 +45,8 @@ $params = $encrypt->getData();
 	bottom: 0;
 	background: #fff;
 	width: 100%;
-	height: 100px;
+	height: 42px;
+    margin-top: 30px;
 }
 .content {
 	padding-bottom: 100px;	 /* DIN A4 standard, Europe */
@@ -111,8 +112,11 @@ table.dataview th.dataview-head span.edit-bt {
 	background: #fff;
 	width: 100%;
 }
-.header-space, .footer-space {
+.header-space {
 	height: 170px;
+}
+.footer-space {
+	height: 270px;
 }
 }
 </style>
@@ -352,11 +356,31 @@ table.dataview th.dataview-head span.edit-bt {
   </tbody>
 </table>
 
-
 </page>
- <div class="buttonSection" style="width:100%; text-align:center;">
-            <a href="javascript:;" class="print">Print</a>
-        </div>
+<div class="buttonSection" style="width:100%; text-align:center;">
+    <a href="javascript:;" class="print">Print</a>
+</div>
+<table>
+    <tr>
+    <td style="height:5mm">&nbsp;</td>
+    </tr>
+</table>
+<div class="footer" style="width:100%; color:#fff; margin-top:5mm; font-size:11pt; padding: 10px 0px; background:#3e3e3e none repeat scroll 0 0 !important;">
+    <div style=" margin:auto;"   >
+        <table cellpadding="0" cellspacing="0" class="maintable marginauto maintable__v2">
+            <tbody>
+                <tr>
+                    <td style="color:#fff; text-align:center;"  valign="middle">© 2021 The National Institute of Open Schooling. All Rights Reserved. </td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                <td><div class="footer-space">&nbsp;</div></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
 <?= $this->render('/layouts/partials/_javascript.php') ?>
 <script type="text/javascript">
             $('.print').on('click', function () {
