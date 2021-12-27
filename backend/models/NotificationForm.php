@@ -120,7 +120,6 @@ class NotificationForm extends \yii\base\Model
                 'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
             ];
             
-           echo "<pre>";
            //print_r($record);
             $allocations = PcpStudyCentreAllocation::findByPcpCentreId($record['pcp_centre_id'], $queryParams);
            // print_r($allocations);
