@@ -89,7 +89,68 @@ var PcpAllocationController = (function ($) {
                 '</div>';
 
                 bootbox.confirm({
-                    title: "Are You Sure You Want To Allocate",
+                    title: "Are You Sure You Want To Allocate ?",
+                    message: message,
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Yes',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            var message = $('.message').val();
+                            $.ajax({
+                                type: 'GET',
+                                url: url,
+                                dataType: 'json',
+                                data: {message: message, _csrf: yii.getCsrfToken()},
+                                success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                        window.location = window.location;
+                                    }
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                    elem.find('.badge').removeClass('badge--spins');
+                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                },
+                                beforeSend: function (jqXHR, settings) {
+                                    //elem.find('.badge').addClass('badge--spins');
+                                    $.fn.showScreenLoader();
+                                },
+                                complete: function (jqXHR, textStatus) {
+                                   // elem.find('.badge').removeClass('badge--spins');
+                                    $.fn.hideScreenLoader();
+                                }
+                            });
+                        }
+                    }
+                });
+
+                
+            });
+            
+            $('.updateStudentCentre').on('click', function (e) {
+                alert("clicked");
+                e.preventDefault();
+                e.stopPropagation();
+                var elem = $(this);
+                var url = elem.data('url');
+                if (typeof url === 'undefined' || url === '') {
+                    return;
+                }
+
+                var  message = '<div class="form-group has-margin-top-20">'+
+                    
+                '</div>';
+
+                bootbox.confirm({
+                    title: "Are you sure you want to update Student PCP Centre",
                     message: message,
                     className: "modal__wrapper",
                     buttons: {

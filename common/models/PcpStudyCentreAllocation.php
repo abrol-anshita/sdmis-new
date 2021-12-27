@@ -169,12 +169,8 @@ class PcpStudyCentreAllocation extends BasePcpStudyCentreAllocation
         return $nonFunctionCentres;
     }
     
-    public static function getActiveStudyCentres($regionalCode){
-        $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
-        $blockCode = Block::STREAM_1BLOCK_2_CODE;
-        if($activeBlock == Block::STREAM_1BLOCK_2_CODE){
-             $blockCode = Block::STREAM_1BLOCK_1_CODE;
-        }
+    public static function getActiveStudyCentres($academicYear, $blockCode,$regionalCode){
+        
         $regionalQuery = '';
         $regionalHaving = '';
         if( !empty($regionalCode)){
@@ -182,7 +178,6 @@ class PcpStudyCentreAllocation extends BasePcpStudyCentreAllocation
              $regionalHaving = ' and study_center.regional_center_code = ' . $regionalCode;
         }
        
-        $academicYear = \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
         $category = \common\models\StudyCenter::CATEGORY_ACADEMIC;
         $streamCode = Stream::STREAM_1CODE;
         $query = "SELECT academic_year_code, block_code, study_center.code study_center_code, study_center.id, COUNT(*)

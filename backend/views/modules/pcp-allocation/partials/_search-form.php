@@ -78,6 +78,11 @@ $this->registerJs("PcpAllocationController.locationUpdate()");
          'javascript:;', ['class' => 'autoAllocate', 'title' => 'Pending', 'data-url' => yii\helpers\Url::toRoute(['/modules/pcp-allocation/auto-allocate'])]);
              ?>
         </li>
+         <li class="action-button">
+        <?= \yii\helpers\Html::a("<span class='button grey small'><span class='title'>Update Student Centre</span></span>",
+         'javascript:;', ['class' => 'updateStudentCentre', 'title' => 'Pending', 'data-url' => yii\helpers\Url::toRoute(['/modules/pcp-allocation/update-student'])]);
+             ?>
+        </li>
     </ul>
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>

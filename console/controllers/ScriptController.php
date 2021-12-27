@@ -471,15 +471,26 @@ class ScriptController extends \yii\console\Controller
     
     public function actionUpdatePcpCentre($eligibleCentres, $blockCode)
     {
+       $academicYear = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
        foreach($eligibleCentres as $studyCentreId){
-        
               Yii::$app->db->createCommand()
                   ->update('student', ['pcp_centre_id' => $studyCentreId], 
                           ['study_center_id' => $studyCentreId, 
-                           //'course_code' => Course::SENIOR_SECONDARY,
-                             'academic_year_code' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE),
+                           'course_code' => \common\models\Course::SENIOR_SECONDARY,
+                            'academic_year_code' => $academicYear,
                             'block_code' => $blockCode,
-                            'stream_code' => \common\models\Stream::STREAM_1CODE])
+                            'stream_code' => \common\models\Stream::STREAM_1CODE,
+                             'pcp_centre_id' => null])
+                  ->execute();
+              
+              Yii::$app->db->createCommand()
+                  ->update('student', ['pcp_centre_id' => $studyCentreId], 
+                          ['study_center_id' => $studyCentreId, 
+                           'course_code' => \common\models\Course::SECONDARY,
+                            'academic_year_code' => $academicYear,
+                            'block_code' => $blockCode,
+                            'stream_code' => \common\models\Stream::STREAM_1CODE,
+                             'pcp_centre_id' => null])
                   ->execute();
        }
     }
