@@ -468,5 +468,20 @@ class ScriptController extends \yii\console\Controller
         $mediaProcessModel = new \common\models\MediaProcess;
         $mediaProcessModel->processImages([2037144]);
     }
+    
+    public function actionUpdatePcpCentre($eligibleCentres, $blockCode)
+    {
+       foreach($eligibleCentres as $studyCentreId){
+        
+              Yii::$app->db->createCommand()
+                  ->update('student', ['pcp_centre_id' => $studyCentreId], 
+                          ['study_center_id' => $studyCentreId, 
+                           //'course_code' => Course::SENIOR_SECONDARY,
+                             'academic_year_code' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE),
+                            'block_code' => $blockCode,
+                            'stream_code' => \common\models\Stream::STREAM_1CODE])
+                  ->execute();
+       }
+    }
 
 }

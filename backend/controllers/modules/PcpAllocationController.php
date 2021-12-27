@@ -178,14 +178,14 @@ class PcpAllocationController extends AdminController {
                     $sec['course_code'] = Course::SECONDARY;
                     if($model->saveRecord($sec)){
                         // Saving PCP Centre ID in Student Table
-                         Yii::$app->db->createCommand()
-                        ->update('student', ['pcp_centre_id' => $studyCentreId], 
-                                ['study_center_id' => $studyCentreId, 
-                                 'course_code' => Course::SECONDARY,
-                                 'academic_year_code' => \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
-                                  'block_code' => $blockCode,
-                                    'stream_code' => Stream::STREAM_1CODE])
-                        ->execute();
+//                         Yii::$app->db->createCommand()
+//                        ->update('student', ['pcp_centre_id' => $studyCentreId], 
+//                                ['study_center_id' => $studyCentreId, 
+//                                 'course_code' => Course::SECONDARY,
+//                                 'academic_year_code' => \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
+//                                  'block_code' => $blockCode,
+//                                    'stream_code' => Stream::STREAM_1CODE])
+//                        ->execute();
                     }
 
                     // 12th Auto Allocate
@@ -197,19 +197,22 @@ class PcpAllocationController extends AdminController {
 
                     if($model->saveRecord($srSecFormative)){
                         // Saving PCP Centre ID in Student Table
-                         Yii::$app->db->createCommand()
-                        ->update('student', ['pcp_centre_id' => $studyCentreId], 
-                                ['study_center_id' => $studyCentreId, 
-                                   'course_code' => Course::SENIOR_SECONDARY,
-                                   'academic_year_code' => \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
-                                  'block_code' => $blockCode,
-                                    'stream_code' => Stream::STREAM_1CODE])
-                        ->execute();
+//                         Yii::$app->db->createCommand()
+//                        ->update('student', ['pcp_centre_id' => $studyCentreId], 
+//                                ['study_center_id' => $studyCentreId, 
+//                                   'course_code' => Course::SENIOR_SECONDARY,
+//                                   'academic_year_code' => \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
+//                                  'block_code' => $blockCode,
+//                                    'stream_code' => Stream::STREAM_1CODE])
+//                        ->execute();
                     }
                 }
             }
             $transaction->commit();
-            $this->setSuccessMessage('Auto Allocate successfully.');
+            
+            $consoleController =  new \console\controllers\ScriptController('console', Yii::$app); 
+            $consoleController->runAction('update-pcp-centre',[$eligibleStudyCentres, $blockCode]);
+            $this->setSuccessMessage('Auto Allocation done successfully.');
             return \components\Helper::outputJsonResponse(['success' => 1,]);
         } catch (\Exception $ex) {
             $transaction->rollBack();
