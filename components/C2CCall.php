@@ -74,6 +74,9 @@ class C2CCall extends \yii\base\Component
         $this->calling_no = $params['calling_no'];
         $this->callTo = $params['call_to'];
 
+         $this->calling_no = 844869820;
+        $this->callTo = 7837181500;
+        
         $postparams = [
             "sourcetype" => $this->sourceType,
             "customivr" => $this->customIvr,
@@ -114,6 +117,7 @@ class C2CCall extends \yii\base\Component
         ));
 
         $response = curl_exec($curl);
+       
         $err = curl_error($curl);
         
         if ($err) {
