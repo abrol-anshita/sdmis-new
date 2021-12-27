@@ -210,8 +210,8 @@ class PcpAllocationController extends AdminController {
             }
             $transaction->commit();
             
-            $consoleController =  new \console\controllers\ScriptController('console', Yii::$app); 
-            $consoleController->runAction('update-pcp-centre',[$eligibleStudyCentres, $blockCode]);
+//            $consoleController =  new \console\controllers\ScriptController('console', Yii::$app); 
+//            $consoleController->runAction('update-pcp-centre',[$eligibleStudyCentres, $blockCode]);
             $this->setSuccessMessage('Auto Allocation done successfully.');
             return \components\Helper::outputJsonResponse(['success' => 1,]);
         } catch (\Exception $ex) {
