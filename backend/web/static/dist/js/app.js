@@ -228,5 +228,9 @@ $(document).ready(function () {
     $('.is__calendar-view__list--days-count ul li.active').click(function () {
         $('.is__calendar-view__list--days-count ul li.active').removeClass('date--selected'); 
         $(this).addClass('date--selected');
-   });  
+   }); 
+   
+   $("form").on("change", ".file-upload-field", function(){ 
+    $(this).parent(".file-upload-wrapper").attr("data-text",         $(this).val().replace(/.*(\/|\\)/, '') );
+});
 });  

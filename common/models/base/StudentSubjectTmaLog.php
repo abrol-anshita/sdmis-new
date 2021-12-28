@@ -14,11 +14,13 @@ use Yii;
  * @property string|null $device_type
  * @property string|null $ip_address
  * @property string|null $useragent
- * @property int $role_id
+ * @property int|null $media_id
+ * @property int|null $role_id
  * @property int|null $created_on
- * @property int $created_by
+ * @property int|null $created_by
  *
  * @property User $createdBy
+ * @property Media $media
  * @property Role $role
  * @property Student $student
  * @property Subject $subjectCode
@@ -39,11 +41,12 @@ class StudentSubjectTmaLog extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['student_id', 'subject_code', 'status', 'role_id', 'created_by'], 'required'],
-            [['student_id', 'subject_code', 'tma_marks', 'status', 'role_id', 'created_on', 'created_by'], 'integer'],
+            [['student_id', 'subject_code', 'status'], 'required'],
+            [['student_id', 'subject_code', 'tma_marks', 'status', 'media_id', 'role_id', 'created_on', 'created_by'], 'integer'],
             [['device_type'], 'string', 'max' => 20],
             [['ip_address'], 'string', 'max' => 15],
             [['useragent'], 'string', 'max' => 255],
+            [['media_id'], 'exist', 'skipOnError' => true, 'targetClass' => Media::className(), 'targetAttribute' => ['media_id' => 'id']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['role_id'], 'exist', 'skipOnError' => true, 'targetClass' => Role::className(), 'targetAttribute' => ['role_id' => 'id']],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
@@ -64,6 +67,7 @@ class StudentSubjectTmaLog extends \yii\db\ActiveRecord
             'device_type' => 'Device Type',
             'ip_address' => 'Ip Address',
             'useragent' => 'Useragent',
+            'media_id' => 'Media ID',
             'role_id' => 'Role ID',
             'created_on' => 'Created On',
             'created_by' => 'Created By',
@@ -78,6 +82,16 @@ class StudentSubjectTmaLog extends \yii\db\ActiveRecord
     public function getCreatedBy()
     {
         return $this->hasOne(User::className(), ['id' => 'created_by']);
+    }
+
+    /**
+     * Gets query for [[Media]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getMedia()
+    {
+        return $this->hasOne(Media::className(), ['id' => 'media_id']);
     }
 
     /**
