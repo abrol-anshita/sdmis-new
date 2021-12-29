@@ -36,7 +36,9 @@ $this->registerJs("PcpAllocationController.locationUpdate()");
                 )->label(FALSE);
             ?>
         </li>
-        <li>
+       
+    <?php endif; ?>
+         <li>
             <?=
                 $form->field($model, 'district', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -46,7 +48,6 @@ $this->registerJs("PcpAllocationController.locationUpdate()");
                 )->label(FALSE);
             ?>
         </li>
-    <?php endif; ?>
         <li>
             <?=
                 $form->field($model, 'code')->textInput([

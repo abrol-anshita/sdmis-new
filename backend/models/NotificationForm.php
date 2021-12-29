@@ -111,7 +111,9 @@ class NotificationForm extends \yii\base\Model
         foreach ($records as $key => $record) {
             $queryParams = [
                 'selectCols' => [
-                    'pcp_study_centre_allocation.*',
+                    'pcp_study_centre_allocation.study_centre_id',
+                    'pcp_study_centre_allocation.pcp_centre_id' ,
+                    'pcp_study_centre_allocation.course_code' ,
                     'study_center.code'
                 ],
                 'joinStudyCentre' => 'innerJoin',
@@ -120,7 +122,6 @@ class NotificationForm extends \yii\base\Model
                 'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
             ];
             
-           //print_r($record);
             $allocations = PcpStudyCentreAllocation::findByPcpCentreId($record['pcp_centre_id'], $queryParams);
            // print_r($allocations);
             $studyCentres = [];
