@@ -87,7 +87,8 @@ class TmaController extends AppController
         
         $tmaPapers = \common\models\Tma::findBySubjectCode($subjectCode, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT, 
-            'resultCount' => 'all'
+            'resultCount' => 'all',
+            'isVerified' => \common\models\Tma::IS_VERIFIED_YES,
         ]);
         // echo '<pre>';
         // print_r($tmaPapers);die;
