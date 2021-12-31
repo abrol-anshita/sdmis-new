@@ -1730,7 +1730,7 @@ class Student extends BaseStudent implements IdentityInterface
             throw $ex;
         }
         if ($studentModel->pay_status == Student::PAY_STATUS_PAID && !empty($studentModel->reference_no) && in_array($studentModel->course_code,[\common\models\Course::SECONDARY, \common\models\Course::SENIOR_SECONDARY])) {
-            Yii::$app->bleapApi->registerStudent($studentModel->id);
+            // Yii::$app->bleapApi->registerStudent($studentModel->id);
         }
 
         return TRUE;

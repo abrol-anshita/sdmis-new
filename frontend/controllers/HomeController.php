@@ -1304,7 +1304,7 @@ class HomeController extends AppController
         if (!in_array(Yii::$app->student->identity->course_code,[\common\models\Course::SECONDARY, \common\models\Course::SENIOR_SECONDARY])) {
             throw new \components\exceptions\AppException('Invalid course');
         }
-        Yii::$app->bleapApi->registerStudent(Yii::$app->student->id);
+        // Yii::$app->bleapApi->registerStudent(Yii::$app->student->id);
         return $this->redirect(['home/dashboard']);
     }
     
