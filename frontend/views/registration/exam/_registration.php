@@ -93,6 +93,13 @@ $form = ActiveForm::begin([
                                                 <a href="/registration/check-admission-status">Click here to check Enrollment No</a>        </div>
                                         </div>
                                         <?php if ($type == Student::EXAM_REGISRTATION): ?>
+                                        <div class="page__head m-0 mb-4"> 
+                                                <div class="page__head-detail">
+                                                    <span>Dear Learners of Senior Secondary Course (Class 12th),</span></br>
+
+<span>Kindly note that there should be minimum two year gap between passing 10th and passing 12th class hence, it is the responsibility of the learners (who have passed class 10th in 2021 and are registered to appear in class 12th) to submit the exam fee for not more than 4 subjects for the public exams for Senior Secondary courses to be held in April 2022 session. Result of the learners who submit the fee for more then 4 subjects will not be declared if the mandatory gap of two years as mentioned above is not completed. For details, you may refere the Prospectus available on the website.</span> 
+                                                </div> 
+                                            </div> 
                                             <div class="page__head m-0 mb-4"> 
                                                 <div class="page__head-detail">
                                                     <span>The schedule for registration and payment of examination fee for Secondary and Senior Secondary examination to be conducted during <?= $title; ?> is as under:</span> 
@@ -105,19 +112,20 @@ $form = ActiveForm::begin([
                                                             <td>(1)</td> 
                                                             <td>For all learners </td> 
                                                             <td>Without late fee </td> 
-                                                            <td><strong>27th July 2021 to 16th August 2021.</strong></td>  
+                                                            <td><strong>1st Jan, 2022 to 31st Jan, 2022.</strong></td>  
                                                         </tr>
+                                                        
                                                         <tr>
                                                             <td>(2)</td> 
                                                             <td>For all learners</td> 
                                                             <td>With late fee Rs. 100/- per subject</td> 
-                                                            <td><strong>17th August 2021 to 26th August 2021.</strong></td>  
+                                                            <td><strong>1st Feb, 2022 to 10th Feb, 2022.</strong></td>  
                                                         </tr>
                                                         <tr>
                                                             <td>(3)</td> 
                                                             <td>For all learners</td> 
                                                             <td>With consolidate late fee Rs. 1500/-</td> 
-                                                            <td><strong>27th August 2021 to 06th September 2021.</strong></td>  
+                                                            <td><strong>11th Feb, 2022 to 20th, Feb 2022.</strong></td>  
                                                         </tr> 
                                                     </tbody>
                                                 </table>
