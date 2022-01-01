@@ -303,10 +303,12 @@ class Transaction extends BaseTransaction
             $model->isNewRecord = TRUE;
             $model->setAttributes($data);
             if (!$model->save()) {
+                echo '<pre>';print_r($model);die;
                 return FALSE;
             }
         }
         catch (\Exception $ex) {
+            echo $ex->getMessage();die;die;
             return FALSE;
         }
         return $model->id;

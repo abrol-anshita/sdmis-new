@@ -156,6 +156,16 @@ class BleapApi
                'subjects' => $this->_getSubjects($subjects)
             ];
         }
+
+        if ($transactionId) {
+            $transactionModel = \common\models\Transaction::findById($transactionId);
+            $this->body['paymentDetails'] = [
+                'sourceTxnId' => $transactionModel['transaction_id'],            
+                'pGTxnId' => $transactionModel['gateway_id'],
+                'amount' => $transactionModel['amount'],
+                'txnDate' => date('Y-m-d', $transactionModel['created_on']),
+            ];
+        }   
         
         $this->body = json_encode($this->body);
         return $this->body;

@@ -1307,5 +1307,45 @@ class HomeController extends AppController
         // Yii::$app->bleapApi->registerStudent(Yii::$app->student->id);
         return $this->redirect(['home/dashboard']);
     }
+
+    public function actionPayVirtualRegistrationFee()
+    {
+        $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
+
+        if (empty($activeExamBlock)) {
+            // throw new \components\exceptions\AppException('Oops!! No active exam block found');
+        }
+        $studentModel = Student::findById(Yii::$app->student->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if (empty($studentModel)) {
+            throw new \components\exceptions\AppException('No student found!!');
+        }
+
+        if ($studentModel->pay_status == Student::PAY_STATUS_UNPAID) {
+            throw new \components\exceptions\AppException('Only paid student can register on Virtual NIOS');
+        }
+
+        if (empty($studentModel->reference_no)) {
+            throw new \components\exceptions\AppException('Student reference no can not be empty');
+        }
+        
+        if ($studentModel->vos_pay_status == Student::VOS_PAY_STATUS_PAID) {
+            throw new \components\exceptions\AppException('Fee is already paid');
+        }
+
+        $studentId = $studentModel->id;        
+        
+        $model = new ExamFeeForm;
+        
+        $feeId = StudentFee::calculateVirutalRegistrationFee($studentId, []);
+
+        return $this->render('virtual/_registration_form', [
+            'model' => $model,
+            'studentModel' => $studentModel,
+            'feeId' => $feeId
+        ]);
+    }
     
 }

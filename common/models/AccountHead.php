@@ -18,6 +18,7 @@ class AccountHead extends BaseAccountHead
     const TYPE_PUBLIC_EXAMINATION = 13;
     const TYPE_RESULT = 14;
     const TYPE_E_SERVICES = 15;
+    const TYPE_VIRTUAL_REGISTRATION = 16;
     const SUB_REGISTRATION = 1;
     const DOMESTIC_SHORT_FEE = 1;
     const FOREIGN_SHORT_FEE = 3;
@@ -46,6 +47,8 @@ class AccountHead extends BaseAccountHead
     const RECHECK_ON_DEMAND_AUG_B_SHORT_FEE = 142082;
     const RECHECK_ON_DEMAND_SEP_B_SHORT_FEE = 142092;
     const RECHECK_ON_DEMAND_DEC_B_SHORT_FEE = 142122;
+    const VIRTUAL_REGISTRATION_STREAM1_BLOCK1 = 161111;
+    const VIRTUAL_REGISTRATION_STREAM1_BLOCK2 = 161211;
 
     public function behaviors()
     {
@@ -236,6 +239,40 @@ class AccountHead extends BaseAccountHead
         $isSubHeadExist = AccountHead::findByCode($accountSubHeadCode, [
                     'existOnly' => TRUE
         ]);
+        if (!$isSubHeadExist) {
+            throw new \components\exceptions\AppException('Oops !! No Sub heads found.');
+        }
+        $list['accountSubHead'] = $accountSubHeadCode;
+        return $list;
+    }
+
+    public static function getVirtualAccountHeadData($studentModel, $params = [])
+    {
+        $list = [];
+        $list['accountHead'] = self::TYPE_VIRTUAL_REGISTRATION;
+        
+        // if(!isset($params['publicBlock'])) {
+        //     $publicBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
+        //     if(empty($publicBlock)){
+        //         throw new \components\exceptions\AppException('Oops !! No public exam active block found.');
+        //     }
+        // }
+        // else {
+        //     $publicBlock = $params['publicBlock'];
+        // }
+        
+        // $examFor = NULL;
+        // if($publicBlock == Block::BLOCK_1CODE){
+        //     $examFor = self::OCTOBER_PUBLIC_EXAM;
+        // }else{
+        //     $examFor = self::APRIL_PUBLIC_EXAM;
+        // }
+        // $accountSubHeadCode = $list['accountHead'] . 1. . $examFor. self::SUB_REGISTRATION;
+        $accountSubHeadCode = 161111;
+        $isSubHeadExist = AccountHead::findByCode($accountSubHeadCode, [
+                    'existOnly' => TRUE
+        ]);
+        
         if (!$isSubHeadExist) {
             throw new \components\exceptions\AppException('Oops !! No Sub heads found.');
         }
