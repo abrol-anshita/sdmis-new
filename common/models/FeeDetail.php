@@ -189,6 +189,8 @@ class FeeDetail extends BaseFeeDetail
             $modelAQ->andWhere($tableName.'.fee_type_id =:feeTypeId', [':feeTypeId' => $params['feeTypeId']]);
         }
 
+        // echo $modelAQ->createCommand()->getRawSql();die;
+
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     

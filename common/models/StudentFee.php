@@ -1196,6 +1196,8 @@ class StudentFee extends BaseStudentFee
             throw new \components\exceptions\AppException('Fees data Not found !!');
         }
 
+        // echo '<pre>'; print_r($fees);die;
+
         $feeDetail = \common\models\FeeDetail::findByFeeId($fees['id'], [
             'resultCount' => 'all',
         ]);
@@ -1207,13 +1209,15 @@ class StudentFee extends BaseStudentFee
         $totalFees = 0;
         $list = [];
 
+        // echo '<pre>'; print_r($feeDetail);die;
+
         foreach ($feeDetail as $value) {
             if ($studentModel->social_class_id == \common\models\ListType::GENERAL_CATEGORY && $studentModel->gender == Student::GENDER_MALE && $value['fee_type'] == FeeDetail::TYPE_VIRTUAL_GEN_MALE) {
                 $list[$value['fee_type']][] = $value['amount'];
                 $list[$value['fee_type']][] = $value['amount'];
                 $list[$value['fee_type']][] = 1;
                 $totalFees += $value['amount'];
-            } elseif ($studentModel->social_class_id !== \common\models\ListType::GENERAL_CATEGORY && $studentModel->gender !== Student::GENDER_MALE && $value['fee_type'] == FeeDetail::TYPE_VIRTUAL_ALL) {
+            } elseif (!($studentModel->social_class_id == \common\models\ListType::GENERAL_CATEGORY && $studentModel->gender == Student::GENDER_MALE) && $value['fee_type'] == FeeDetail::TYPE_VIRTUAL_ALL) {
                 $list[$value['fee_type']][] = $value['amount'];
                 $list[$value['fee_type']][] = $value['amount'];
                 $list[$value['fee_type']][] = 1;
