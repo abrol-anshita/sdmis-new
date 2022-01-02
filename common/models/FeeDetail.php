@@ -93,6 +93,12 @@ class FeeDetail extends BaseFeeDetail
     const PUBLIC_EXAM_FEE = 250;
     const PUBLIC_EXAM_PRACTICAL_FEE = 120;
     const CHANGE_SIGNATURE = 42;
+
+    const TYPE_VIRTUAL_GEN_MALE = 43;
+    const TYPE_VIRTUAL_ALL = 44;
+    
+    const AMOUNT_VIRTUAL_GEN_MALE = 1500;
+    const AMOUNT_VIRTUAL_ALL = 500;
    
     //recheck : 300 : reval - 800
     
@@ -243,7 +249,9 @@ class FeeDetail extends BaseFeeDetail
             self::CHANGE_DETAIL_FEE => 'Change Detail Fee',
             self::CHANGE_BOARD_FEE => 'Change Board Fee',
             self::TRANSCRIPT_FEE => 'Transript Fee',
-            self::TOC_LATE_FEE => 'TOC Late Fee'
+            self::TOC_LATE_FEE => 'TOC Late Fee',
+            self::TYPE_VIRTUAL_GEN_MALE => 'Type Virtual General Male',
+            self::TYPE_VIRTUAL_ALL => 'Type Virtual All'
                 
         ];
     }

@@ -114,6 +114,9 @@ class Student extends BaseStudent implements IdentityInterface
 
     const IS_BOOKS_RECEIVED_YES = 1;
     const IS_BOOKS_RECEIVED_NO = 0;
+
+    const VOS_PAY_STATUS_UNPAID = 0;
+    const VOS_PAY_STATUS_PAID = 1;
     
     public $jobError;
     public $data = '';
@@ -2192,6 +2195,29 @@ class Student extends BaseStudent implements IdentityInterface
                 $studentModel->application_status = Student::APPLICATION_STATUS_APPROVED;
                 $studentModel->save(TRUE, ['application_status']);
             }
+        }
+
+        return TRUE;
+    }
+
+    public static function processAfterVirtualRegistrationPayment($params = [])
+    {
+        $studentModel = Student::findById($params['studentId'], [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        $studentModel->vos_pay_status = Student::VOS_PAY_STATUS_PAID;
+        if (!$studentModel->save(TRUE, ['vos_pay_status'])) {
+            return FALSE;
+        }
+        
+        $studentFeesModel = StudentFee::findById($params['studentFeeId'], [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if (!empty($studentFeesModel)) {
+            $studentFeesModel->status = StudentFee::STATUS_PAID;            
+            $studentFeesModel->save(TRUE, ['status']);
         }
 
         return TRUE;

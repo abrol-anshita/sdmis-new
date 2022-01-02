@@ -196,5 +196,16 @@ return [
         'custcli' => '4839428',
         'isrefno' => true,
     ],
-   
+    "payu" => [
+        'url' => 'https://secure.payu.in/_payment',        
+        'BLEAP' => [
+            'merchantKey' => '9umek189',
+            'merchantSalt' => 'V8WRWMMQTK',
+            'parentMerchantId' => '7459740',
+            'childMerchantId' => '7460477',
+            'parentSplitPercent' => .75,
+            'childSplitPercent' => .25,
+            'transactionFee' => 50,
+        ]
+    ]
 ];
