@@ -6,6 +6,7 @@ use yii\helpers\Url;
 use common\models\ExamOnDemand;
 use common\models\Stream;
 use common\models\BlockDate;
+use common\models\Block;
 use common\models\Eservice;
 use common\models\StudentEservice;
 use common\models\MstEvent;
@@ -45,15 +46,16 @@ $changeExamCentreFeeEligible = StudentEservice::findByStudentId($studentModel->i
 $this->registerJs("RegistrationController.changeDetails()");
 $this->registerJs("RegistrationController.studentResponse()");
 
-
-if( Yii::$app->session->has('student_logged_in_dashboard_notification') && Yii::$app->session['student_logged_in_dashboard_notification']){
-$js =<<<JS
-    $(document).ready(function(){
-        $('#dashboardImageModal').modal('show');
-   });
-JS;
-$this->registerJs($js, $this::POS_END);
-Yii::$app->session->remove('student_logged_in_dashboard_notification');
+if($studentModel->stream_code == Stream::STREAM_1CODE && $studentModel->block_code == Block::BLOCK_1CODE  && $studentModel->pay_status == Student::PAY_STATUS_PAID){
+    if( Yii::$app->session->has('student_logged_in_dashboard_notification') && (Yii::$app->session['student_logged_in_dashboard_notification'])){
+    $js =<<<JS
+        $(document).ready(function(){
+            $('#dashboardImageModal').modal('show');
+    });
+    JS;
+    $this->registerJs($js, $this::POS_END);
+    Yii::$app->session->remove('student_logged_in_dashboard_notification');
+    }
 }
 
 $this->title = 'Dashboard';
