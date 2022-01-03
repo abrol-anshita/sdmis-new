@@ -88,6 +88,13 @@ $this->registerJs('ExamCenterController.moreActionPerform()');
                                         }
                                     ],
                                     [
+                                        'attribute' => 'hash_password',
+                                        'header' => 'Password for Qp',
+                                        'value' => function ($model) {
+                                            return base64_decode($model->hash_password);
+                                        },
+                                    ],
+                                    [
                                         'header' => 'Download',
                                         'format' => 'raw',
                                         'filter' => false,

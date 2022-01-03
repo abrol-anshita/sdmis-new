@@ -26,6 +26,7 @@ class UploadForm extends \yii\base\Model
     public $subject_id;
     public $subjects;
     public $course_code;
+    public $hash_password;
 
     /**
      * @return array the validation rules.
@@ -33,10 +34,10 @@ class UploadForm extends \yii\base\Model
     public function rules()
     {
         return [
-            [['course_code'], 'required'],
+            [['course_code','hash_password'], 'required'],
             [['file'], 'file', 'extensions' => 'pdf', 'maxSize' => 5242880, 'tooBig'=>'The file size is too big. its size cannot exceed 5 mb.'],
             [['subject_id', 'course_code'], 'integer'],
-            [['subjects'], 'safe']
+            [['subjects','hash_password'], 'safe']
         ];
     }
 
@@ -100,6 +101,7 @@ class UploadForm extends \yii\base\Model
                         $model->date = date('Y-m-d');
                         $model->filename = $courseModel['name'] . '-' . $subjectModel['name'] . '-' . $subjectModel['code'] . '.pdf';
                         $model->filecontent = base64_encode(file_get_contents($filePath));
+                        $model->hash_password = base64_encode($this->hash_password);
                         $model->created_by = Yii::$app->user->id;
                         $model->save();
 
