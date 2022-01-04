@@ -68,6 +68,20 @@ $this->registerJs("RegistrationController.studentResponse()");
 //        }
 //}
 
+if( Yii::$app->session->has('student_logged_in_dashboard_notification') 
+        && Yii::$app->session['student_logged_in_dashboard_notification']
+        && $studentModel->stream_code == Stream::STREAM_1CODE 
+        && $studentModel->block_code == Block::BLOCK_1CODE 
+        && $studentModel->pay_status == Student::PAY_STATUS_PAID
+        ){
+$js =<<<JS
+    $(document).ready(function(){
+        $('#dashboardImageModal1').modal('show');
+   });
+JS;
+$this->registerJs($js, $this::POS_END);
+Yii::$app->session->remove('student_logged_in_dashboard_notification');
+}
 
 if( Yii::$app->session->has('student_logged_in_dashboard_notification') && Yii::$app->session['student_logged_in_dashboard_notification']){
 $js =<<<JS
