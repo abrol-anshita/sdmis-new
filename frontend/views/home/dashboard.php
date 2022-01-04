@@ -6,6 +6,7 @@ use yii\helpers\Url;
 use common\models\ExamOnDemand;
 use common\models\Stream;
 use common\models\BlockDate;
+use common\models\Block;
 use common\models\Eservice;
 use common\models\StudentEservice;
 use common\models\MstEvent;
@@ -45,15 +46,26 @@ $changeExamCentreFeeEligible = StudentEservice::findByStudentId($studentModel->i
 $this->registerJs("RegistrationController.changeDetails()");
 $this->registerJs("RegistrationController.studentResponse()");
 
-
-if( Yii::$app->session->has('student_logged_in_dashboard_notification') && Yii::$app->session['student_logged_in_dashboard_notification']){
-$js =<<<JS
-    $(document).ready(function(){
-        $('#dashboardImageModal').modal('show');
-   });
-JS;
-$this->registerJs($js, $this::POS_END);
-Yii::$app->session->remove('student_logged_in_dashboard_notification');
+if($studentModel->stream_code == Stream::STREAM_1CODE && $studentModel->block_code == Block::BLOCK_1CODE  && $studentModel->pay_status == Student::PAY_STATUS_PAID){
+    if( Yii::$app->session->has('student_logged_in_dashboard_notification') && (Yii::$app->session['student_logged_in_dashboard_notification'])){
+    $js =<<<JS
+        $(document).ready(function(){
+            $('#dashboardImageModal').modal('show');
+    });
+    JS;
+    $this->registerJs($js, $this::POS_END);
+    Yii::$app->session->remove('student_logged_in_dashboard_notification');
+    }
+}else{
+    if( Yii::$app->session->has('student_logged_in_dashboard_notification') && (Yii::$app->session['student_logged_in_dashboard_notification'])){
+        $js =<<<JS
+            $(document).ready(function(){
+                $('#dashboardImageModal1').modal('show');
+        });
+        JS;
+        $this->registerJs($js, $this::POS_END);
+        Yii::$app->session->remove('student_logged_in_dashboard_notification');
+        }
 }
 
 $this->title = 'Dashboard';
@@ -89,11 +101,7 @@ $this->title = 'Dashboard';
                                         <?php endif;?>
                                     </div>
                                     <?php if ($studentModel->pay_status == Student::PAY_STATUS_PAID && !empty($studentModel->reference_no) && in_array($studentModel->course_code,[\common\models\Course::SECONDARY, \common\models\Course::SENIOR_SECONDARY])): ?>
-                                    <?php if ($studentModel->vos_pay_status == Student::VOS_PAY_STATUS_PAID): ?>                            
                                         <a style="margin-right:20%" class="btn btn-danger white--color btn-sm" href=" https://www.bleap.app?refId=<?=$studentModel->reference_no?>" target="_blank">Visit Virtual Open School</a>
-                                    <?php else: ?>
-                                        <button style="margin-right:20%" type="button" class="btn btn-danger white--color btn-sm" onclick="$('#checkStudentModal').modal('show');"> Visit Virtual Open School </button>
-                                    <?php endif; ?>
                                     <?php endif; ?>
                                     <div class="page__head-action">
                                         <?php if (($result['status'] === true && empty($result['message'])) || (($resultChangeStream['status'] === true && empty($resultChangeStream['message'])))): ?>
@@ -495,6 +503,22 @@ $this->title = 'Dashboard';
                                             </ul> 
                                         </div>
                                     </div>
+                                    <!-- <div class="counters__wrapper__main--tile clr11">  
+                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-edit"></span></div>
+                                        <div class="counters__wrapper__main--tile--title">
+                                            TMA Download
+                                        </div>
+                                        <div class="counters__wrapper__main--tile__action">
+                                            <ul>
+                                                <li>
+                                                    <a class="counters__wrapper__main--tile__action--item" href="</?= \yii\helpers\Url::toRoute(['/tma/index' ]) ?>">
+                                                    Click Here To Download Your TMA(Tutor Marked Assignments)
+                                                    </a>
+                                                </li> 
+                                                
+                                            </ul> 
+                                        </div>
+                                    </div> -->
                                     <div class="counters__wrapper__main--tile clr10">  
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-download"></span></div>
                                         <div class="counters__wrapper__main--tile--title">
@@ -740,51 +764,3 @@ $this->title = 'Dashboard';
     </div>
 </div>
 <?= $this->render('partials/image_modal.php') ?>
-<!-- Modal -->
-<div id="checkStudentModal" class="modal fade big-modal" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="checkStudentModal" aria-hidden="true" data-keyboard="false" role="dialog">
-    <div class="modal-dialog" style="max-width:80%">
-        <!-- Modal content-->
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title">Submit your Consent</h4>
-                <div class="pull-right" id="clockdiv"></div>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-12">
-                    <p>NIOS Virtual Open School platform is optional for the learners of NIOS. </p>
-                    <!-- <p>The fee applicable to join the Virtual Open School platform powered by BLEAP for NIOS shall be paid by the learner.</p> -->
-                    <p>Learners interested to join NIOS Virtual Open School shall submit the consent before paying the registration fee</p>
-                    <p>The Fee applicable to join NIOS Virtual Open School shall be paid by the learner on the Student Portal of NIOS.</p>
-                    <p><a href="https://sdmis.nios.ac.in" target="_blank">(https://sdmis.nios.ac.in)</a></p><br>
-                    </div>
-                    <div class="col-12 table-responsive">
-                    <table class="table table-bordered table-lg">
-                        <tr>
-                        <th colspan="2" style="text-align:center">MALE</th>
-                        <th rowspan="2" style="text-align:center;vertical-align:middle">FEMALE</th>                                  
-                        </tr>
-                        <tr>
-                        <td>General Category</td>
-                        <td>OBC/SC/ST/Ex-Service Men/Divyangjan Category</td>
-                        </tr>
-                        <tr>
-                        <td>Rs. 1500/-</td>
-                        <td>Rs. 500/-</td>
-                        <td>Rs. 500/-</td>
-                        </tr>
-                    </table>
-                    <p>In addition to above fee Rs. 50 will be charged as one-time online registration fee.</p>
-                    </div>                    
-                    <div class="col-12">
-                        <div class="is__button__container is__button__container--right">
-                            <button type="button" id="state-reset" class="button button--right-res-full button--small button--radius orange resend__otp" name="button" data-dismiss="modal" aria-label="Close">Cancel</button> 
-                            <a href="<?=Url::toRoute(['/home/pay-virtual-registration-fee'])?>" class="button button--right-stateButtonres-full button--small button--radius blue">I Agree</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</div>
