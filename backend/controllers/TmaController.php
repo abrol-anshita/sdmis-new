@@ -79,7 +79,7 @@ class TmaController extends AdminController
             $course = $searchParam['TmaSearch']['course_code'];
         }
         $params = [
-            'isPractical' => \common\models\Subject::IS_PRACTICAL_NO,
+            // 'isPractical' => \common\models\Subject::IS_PRACTICAL_NO,
             'courseCode' => $course
         ];
 

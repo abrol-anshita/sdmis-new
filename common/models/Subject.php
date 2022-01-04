@@ -189,7 +189,7 @@ class Subject extends BaseSubject
         $queryParams = [
             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
             'resultCount' => caching\ModelCache::RETURN_ALL,
-            'isPractical' => 0,
+            // 'isPractical' => 0,
             'isLanguage' => 1,
             'selectCols' => $selectCols
         ];
@@ -208,7 +208,7 @@ class Subject extends BaseSubject
         $queryParams = [
             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
             'resultCount' => caching\ModelCache::RETURN_ALL,
-            'isPractical' => 0,
+            // 'isPractical' => 0,
             'isLanguage' => 0,
             'selectCols' => $selectCols
         ];
