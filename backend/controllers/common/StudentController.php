@@ -1905,13 +1905,13 @@ class StudentController extends \backend\controllers\AdminController
         }
 
         $model = $this->findByModel($guid);
-        $params['call_to'] = str_pad($model->mobile_no,11,"0",STR_PAD_LEFT);
-       // $params['call_to'] = "919876302545";
+       // $params['call_to'] = str_pad($model->mobile_no,11,"0",STR_PAD_LEFT);
+        $params['call_to'] = $model->mobile_no;
         if(empty(\Yii::$app->user->identity->mobile) || \Yii::$app->user->identity->mobile == ''){
             throw new \components\exceptions\AppException('Update Calling No');
         }
-        $params['calling_no'] = str_pad(\Yii::$app->user->identity->mobile,11,"0",STR_PAD_LEFT);
-        
+       // $params['calling_no'] = str_pad(\Yii::$app->user->identity->mobile,11,"0",STR_PAD_LEFT);
+        $params['calling_no'] = \Yii::$app->user->identity->mobile;
         //$date = date('Y-m-d h:i:s a', time());
         $c2ccall = \components\C2CCall::getInstance();
         $c2ccall->callUser($params);
