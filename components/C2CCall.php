@@ -75,8 +75,8 @@ class C2CCall extends \yii\base\Component
         $this->callTo = $params['call_to'];
 
          
-        $this->calling_no = 7837181500;
-        $this->callTo = 8837846214;
+       // $this->calling_no = 7837181500;
+        //$this->callTo = 8837846214;
         
         $postparams = [
             "sourcetype" => $this->sourceType,
