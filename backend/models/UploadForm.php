@@ -34,7 +34,7 @@ class UploadForm extends \yii\base\Model
     public function rules()
     {
         return [
-            [['course_code','hash_password'], 'required'],
+            [['course_code'], 'required'],
             [['file'], 'file', 'extensions' => 'pdf', 'maxSize' => 5242880, 'tooBig'=>'The file size is too big. its size cannot exceed 5 mb.'],
             [['subject_id', 'course_code'], 'integer'],
             [['subjects','hash_password'], 'safe']
@@ -94,6 +94,9 @@ class UploadForm extends \yii\base\Model
                             throw new \components\exceptions\AppException("Invalid Subject.");
                         }
 
+                        $password = !empty($this->hash_password[ $this->subject_id ]) ? $this->hash_password[ $this->subject_id ] : '';
+                        
+
                         $model = new ExaminationPaper;
                         $model->isNewRecord = TRUE;
                         $model->course_code = $this->course_code;
@@ -101,7 +104,7 @@ class UploadForm extends \yii\base\Model
                         $model->date = date('Y-m-d');
                         $model->filename = $courseModel['name'] . '-' . $subjectModel['name'] . '-' . $subjectModel['code'] . '.pdf';
                         $model->filecontent = base64_encode(file_get_contents($filePath));
-                        $model->hash_password = base64_encode($this->hash_password);
+                        $model->hash_password = base64_encode($password);
                         $model->created_by = Yii::$app->user->id;
                         $model->save();
 

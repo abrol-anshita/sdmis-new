@@ -56,6 +56,16 @@ if($studentModel->stream_code == Stream::STREAM_1CODE && $studentModel->block_co
     $this->registerJs($js, $this::POS_END);
     Yii::$app->session->remove('student_logged_in_dashboard_notification');
     }
+}else{
+    if( Yii::$app->session->has('student_logged_in_dashboard_notification') && (Yii::$app->session['student_logged_in_dashboard_notification'])){
+        $js =<<<JS
+            $(document).ready(function(){
+                $('#dashboardImageModal1').modal('show');
+        });
+        JS;
+        $this->registerJs($js, $this::POS_END);
+        Yii::$app->session->remove('student_logged_in_dashboard_notification');
+        }
 }
 
 $this->title = 'Dashboard';
