@@ -28,12 +28,22 @@ $this->registerJs('ExaminerController.upload()');
                                 ]);
                                 ?>
                                 <?= yii\bootstrap\Html::hiddenInput('course_code', $model->course_code); ?>
-                               
+                                <div class="row">
+                                    <div class="col-md-4 col-xs-12">
+                                        <?=
+                                            $form->field($model, 'hash_password')->passwordInput([
+                                                'autofocus' => true,
+                                                'class' => 'c9n-ippt',
+                                                'placeholder' => 'Password for QP'
+                                            ])->label('Password')
+                                        ?>
+                                    </div>
+                                </div>
                                 <div class="row">
                                     <?php foreach ($subjects as $subjectId => $name): ?>
                                        <div class="col-md-12 col-sm-12 col-xs-12">
                                             <div class="row">
-                                                <div class="col-md-4 col-sm-12">
+                                                <div class="col-md-6 col-sm-12">
                                                     <?=
                                                     $form->field($model, "file[$subjectId]", [
                                                         'template' => "{label}\n<div class='custom-upload'><input class='showFile'  type='text' placeholder='Upload only pdf file...' readonly='readonly' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i>Browse… 
@@ -41,21 +51,12 @@ $this->registerJs('ExaminerController.upload()');
                                                     ])->fileInput(['class' => 'hide filepicker',])->label(ucfirst($name))
                                                     ?>
                                                 </div>
-                                                <div class="col-md-4 col-sm-12">
+                                                <div class="col-md-6 col-sm-12">
                                                     <label>&nbsp;</label>
                                                     <?php if (\yii\helpers\ArrayHelper::keyExists($subjectId, $examinationPapers)): ?>
                                                         <p><?= $examinationPapers[$subjectId] ?></p>
                                                     <?php endif; ?>
                                                 </div>
-                                            </div>
-                                            <div class="col-md-4 col-xs-12">
-                                                <?=
-                                                    $form->field($model, "hash_password[$subjectId]")->passwordInput([
-                                                        'autofocus' => true,
-                                                        'class' => 'c9n-ippt',
-                                                        'placeholder' => 'Password for QP'
-                                                    ])->label('Password')
-                                                ?>
                                             </div>
                                         </div>
                                     <?php endforeach; ?>
