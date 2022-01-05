@@ -13,7 +13,7 @@ $title = '';
 $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
 if (!empty($activeExamBlock)) {
     $title = $activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? "April-May " . $activeExamBlock['academicYearCode'] : "Oct-Nov " . $activeExamBlock['academicYearCode'];
-    $title = Yii::$app->params['public.exam.label'];
+   // $title = Yii::$app->params['public.exam.label'];
 }
 $this->registerJs('RegistrationController.createUpdate();');
 ?>
@@ -203,6 +203,13 @@ $form = ActiveForm::begin([
                                                 </ul>
                                                 <p class="info-csc-wallet-exam hide">NOTE: Rs. 30 would be paid by citizen as facilitation charge to VLE.</p>
                                             </div>
+                                                                                <div class="page__head m-0 mb-4"> 
+                                                <div class="page__head-detail">
+                                                    <span>Dear Learners of Senior Secondary Course (Class 12th),</span></br></br>
+
+<span>Kindly note that there should be minimum two year gap between passing 10th and passing 12th class hence, it is the responsibility of the learners (who have passed class 10th in 2021 and are registered to appear in class 12th) to submit the exam fee for not more than 4 subjects for the public exams for Senior Secondary courses to be held in April 2022 session. Result of the learners who submit the fee for more then 4 subjects will not be declared if the mandatory gap of two years as mentioned above is not completed. For details, you may refer the Prospectus available on the website.</span> 
+                                                </div> 
+                                            </div> 
                                         <?php endif; ?>
                                         <input type="hidden" id="guid" name="guid" value="<?= $studentModel->guid; ?>">
                                         <input type="hidden" id="guid" name="feeId" value="<?= $studentFeeModel['id']; ?>">

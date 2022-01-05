@@ -7,9 +7,18 @@ $this->title = 'Exam Center Paper';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 
 $showDownload = FALSE;
+$showPassword = FALSE;
 $networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'H:i', Yii::$app->timeZone, 'UTC');
 if ($networkCurrentTime >= Yii::$app->params['paper.downloading.time']) {
     $showDownload = TRUE;
+}
+
+if ($examCentreCode == 10000 && $networkCurrentTime >= Yii::$app->params['hq.paper.downloading.time']) {
+    $showPassword = TRUE;
+}
+
+if ($examCentreCode != 10000 && $networkCurrentTime >= Yii::$app->params['other.paper.downloading.time']) {
+    $showPassword = TRUE;
 }
 
 $this->registerJs('ExamCenterController.moreActionPerform()');
@@ -86,6 +95,14 @@ $this->registerJs('ExamCenterController.moreActionPerform()');
                                         'value' => function ($data) {
                                             return $data->totalStudent;
                                         }
+                                    ],
+                                    [
+                                        'header' => 'Password for Qp',
+                                        'visible' => $showPassword,
+                                        'value' => function ($data) {
+                                            return 
+                                        base64_decode($data->hash_password);
+                                        },
                                     ],
                                     [
                                         'header' => 'Download',

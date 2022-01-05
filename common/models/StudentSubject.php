@@ -125,6 +125,10 @@ class StudentSubject extends BaseStudentSubject
             $modelAQ->andWhere($tableName . '.result =:resultStatus', [':resultStatus' => $params['resultStatus']]);
         }
         
+        if(isset($params['inResultStatus'])){
+            $modelAQ->andWhere(['IN', $tableName. '.result', $params['inResultStatus']]);
+        }
+        
         if(isset($params['tocStatus'])){
             $modelAQ->andWhere($tableName . '.transfer_of_credit_status =:tocStatus', [':tocStatus' => $params['tocStatus']]);
         }

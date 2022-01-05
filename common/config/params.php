@@ -46,6 +46,8 @@ return [
     'aws.url.validity.minutes' => 10,
     
     'paper.downloading.time' => '10:00',
+    'hq.paper.downloading.time' => '11:00',
+    'other.paper.downloading.time' => '13:30',
     'ondemand.confirm.date.allow' => '10:00',
 
     'student.default.photo' => $httpProtocol.'://'.$domain.'/static/dist/pdf/images/student-img-blank.jpg',
@@ -167,9 +169,9 @@ return [
     'practical.attendance.url' => "https://examsapi.nios.ac.in/v1/student/get-attendance",
     'update.examai.password' => "https://examsapi.nios.ac.in/v1/user/update-password",
     'exam.centre.details' => "https://examsapi.nios.ac.in/v1/exam-center/get-name",
-    'public.exam.label' => 'Oct - Nov 2021',
+    'public.exam.label' => 'Apr - May 2022',
     'public.exam.year' => '2021',
-    'public.exam.block' => '11',
+    'public.exam.block' => '12',
     'mime.type' => 'image/jpeg, image/png, image/x-png,image/gif, image/webp, image/tiff, image/svg+xml, application/pdf, application/octet-stream',
     'currencyApi' => 'https://api.exchangeratesapi.io/latest?base=USD',
     'currencyApiNew' => 'https://free.currconv.com/api/v7/convert?q=USD_INR&compact=ultra&apiKey=7e4d06d28143165018d0',

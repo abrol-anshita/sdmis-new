@@ -70,6 +70,10 @@ class Tma extends BaseTma
         if (isset($params['subjectCode'])) {
             $modelAQ->andWhere($tableName.'.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
         }
+
+        if (isset($params['isVerified'])) {
+            $modelAQ->andWhere($tableName.'.is_verified =:isVerified', [':isVerified' => $params['isVerified']]);
+        }
         
         if (isset($params['joinStudentSubject'])) {
             $modelAQ->innerJoin('student_subject', 'student_subject.subject_code = tma.subject_code ');

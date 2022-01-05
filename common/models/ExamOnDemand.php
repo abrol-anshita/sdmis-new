@@ -16,6 +16,7 @@ class ExamOnDemand extends BaseExamOnDemand
 {
 
     public $totalStudent;
+    public $hash_password;
 
     const TYPE_CONFIRMED = 'confirmed';
     const TYPE_RE_APPEAR = 'RE_APPEAR';

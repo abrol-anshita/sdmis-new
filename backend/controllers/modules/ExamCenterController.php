@@ -130,7 +130,8 @@ class ExamCenterController extends \backend\controllers\AdminController
 
         return $this->render('summary', [
                     'searchModel' => $searchModel,
-                    'dataProvider' => $dataProvider
+                    'dataProvider' => $dataProvider,
+                    'examCentreCode' => $this->examCenterCode
         ]);
     }
     

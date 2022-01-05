@@ -51,7 +51,7 @@ class ExamOnDemandSearch extends ExamOnDemand
     public function examCenterSearch($params)
     {
         $query = ExamOnDemand::find()
-                ->select(['exam_on_demand.*', 'COUNT(exam_on_demand.student_id) AS totalStudent'])
+                ->select(['exam_on_demand.*', 'COUNT(exam_on_demand.student_id) AS totalStudent', 'examination_paper.hash_password AS hash_password' ])
                 ->innerJoin('subject', 'subject.code = exam_on_demand.subject_code')
                 ->innerJoin('examination_paper', 'examination_paper.subject_code = exam_on_demand.subject_code')
                 ->groupBy('exam_on_demand.subject_code', 'exam_on_demand.confirm_date');
