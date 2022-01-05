@@ -29,6 +29,17 @@ $this->registerJs('ExaminerController.upload()');
                                 ?>
                                 <?= yii\bootstrap\Html::hiddenInput('course_code', $model->course_code); ?>
                                 <div class="row">
+                                    <div class="col-md-4 col-xs-12">
+                                        <?=
+                                            $form->field($model, 'hash_password')->passwordInput([
+                                                'autofocus' => true,
+                                                'class' => 'c9n-ippt',
+                                                'placeholder' => 'Password for QP'
+                                            ])->label('Password')
+                                        ?>
+                                    </div>
+                                </div>
+                                <div class="row">
                                     <?php foreach ($subjects as $subjectId => $name): ?>
                                        <div class="col-md-12 col-sm-12 col-xs-12">
                                             <div class="row">
