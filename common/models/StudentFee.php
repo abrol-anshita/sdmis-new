@@ -8,6 +8,7 @@ use common\models\FeeDetail;
 use common\models\Stream;
 use common\models\Student;
 use common\models\StudentRecheckSubject;
+use common\models\ListType;
 use Yii;
 
 class StudentFee extends BaseStudentFee
@@ -1210,14 +1211,14 @@ class StudentFee extends BaseStudentFee
         $list = [];
 
         // echo '<pre>'; print_r($feeDetail);die;
-
+        
         foreach ($feeDetail as $value) {
-            if ($studentModel->social_class_id == \common\models\ListType::GENERAL_CATEGORY && $studentModel->gender == Student::GENDER_MALE && $value['fee_type'] == FeeDetail::TYPE_VIRTUAL_GEN_MALE) {
+            if ($studentModel->social_class_id == ListType::GENERAL_CATEGORY && $studentModel->gender == Student::GENDER_MALE && $value['fee_type'] == FeeDetail::TYPE_VIRTUAL_GEN_MALE && (!$studentModel->disability_id || $studentModel->disability_id == ListType::DISABILITY_NOT_APPLICABLE)) {
                 $list[$value['fee_type']][] = $value['amount'];
                 $list[$value['fee_type']][] = $value['amount'];
                 $list[$value['fee_type']][] = 1;
                 $totalFees += $value['amount'];
-            } elseif (!($studentModel->social_class_id == \common\models\ListType::GENERAL_CATEGORY && $studentModel->gender == Student::GENDER_MALE) && $value['fee_type'] == FeeDetail::TYPE_VIRTUAL_ALL) {
+            } elseif (!($studentModel->social_class_id == ListType::GENERAL_CATEGORY && $studentModel->gender == Student::GENDER_MALE && (!$studentModel->disability_id || $studentModel->disability_id == ListType::DISABILITY_NOT_APPLICABLE)) && $value['fee_type'] == FeeDetail::TYPE_VIRTUAL_ALL) {
                 $list[$value['fee_type']][] = $value['amount'];
                 $list[$value['fee_type']][] = $value['amount'];
                 $list[$value['fee_type']][] = 1;

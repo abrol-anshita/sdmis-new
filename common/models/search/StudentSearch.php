@@ -63,14 +63,14 @@ class StudentSearch extends \common\models\Student
     public $admission_category;
     public $is_deleted;
     
-    public $paid = FALSE;
+    public $paid = FALSE;    
     public $approved = FALSE;
     public $unpaid = FALSE;
     public $examFeePaid = FALSE;
     public $isNodal = FALSE;
     public $recheckFeePaid = FALSE;
     public $ooscUnpaid = FALSE;
-    
+    public $vos_pay_status = FALSE;
     
     const SHORT_FEE_PAID = 1;
     const SHORT_FEE_UNPAID = 2;
@@ -104,7 +104,7 @@ class StudentSearch extends \common\models\Student
             [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'is_deleted', 'status', 
                 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 
                 'previous_board', 'short_fee','part_admission', 'doc_status', 'admission_type', 'academic_year_code', 
-                'verified_by', 'approved_by', 'applied_eservice', 'result_status', 'e_service_id', 'marksheet_received', 'form_step', 'admission_category'], 'integer']
+                'verified_by', 'approved_by', 'applied_eservice', 'result_status', 'e_service_id', 'marksheet_received', 'form_step', 'admission_category', 'vos_pay_status'], 'integer']
         ];
     }
 
@@ -213,7 +213,7 @@ class StudentSearch extends \common\models\Student
                $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);  
             }  
         }
-        
+
         if(isset($this->short_fee) && $this->short_fee == self::SHORT_FEE_PAID) {
             $query->innerJoin('student_fee', 'student_fee.student_id = student.id');
             $query->andWhere('student_fee.status != :feeStatus', [':feeStatus' => \common\models\StudentFee::STATUS_UNPAID]);
@@ -544,6 +544,11 @@ class StudentSearch extends \common\models\Student
             ['like', 'student.father_name', $this->father_name],
             ['like', 'student.mother_name', $this->mother_name]
         ]);
+
+        if ($this->vos_pay_status) {
+            $query->andWhere('student.vos_pay_status = :vosPaid', [':vosPaid' => $this->vos_pay_status]);
+        }
+        
 
         if(isset($this->is_deleted)) {
             $query->andWhere('student.is_deleted = :isDeleted', [':isDeleted' => $this->is_deleted ]); 
