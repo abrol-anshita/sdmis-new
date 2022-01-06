@@ -79,6 +79,37 @@ class Sms extends \yii\base\Component
         return false;
     }
 
+    public function sendMsg($mobile, $templateId, $params = [])
+    {
+        $message = isset($params['message']) ? $params['message'] : null;
+        if ($message == null && isset($params['otp'])) {
+            $message = $this->__otpTemplate($params['otp']);
+        }
+        $message = str_replace(' ', '%20', trim($message));
+        $mobiles = is_array($mobile) ? implode(',', $mobile) : $mobile;
+        if ($this->type == self::API_SMSBUSINESS) {
+            $this->loadConfig = [
+                'userId' => '922450',
+                'apiKey' => '010Ev2vg0OprA9lLY63canOT3eYvw',
+                'senderId' => 'NIOSHQ'
+            ];
+            return $this->smsBusiness($mobiles, $message);
+        }
+
+        if ($this->type == self::API_EZYSMS) {
+            $this->loadConfig = [
+                'ukey' => 'Itu7DaiyPYs80PguC9bfWVy9T',
+                'language' => '0',
+                'credittype' => '2',
+                'senderid'=> 'HQNIOS',
+                'PEID' => '1001444940000021775',
+                'templateid' => $templateId
+            ];
+            return $this->_sendEzysms($mobiles, $message);
+        }
+        return false;
+    }
+
     public function smsBusiness($mobiles, $message)
     {
         $url = 'http://smsbusiness.in/api/pushsms.php?usr=' . $this->loadConfig['userId'] . '&key=' . $this->loadConfig['apiKey'] . '&sndr=' . $this->loadConfig['senderId'] . '&ph=' . $mobiles . '&text=' . $message . '&rpt=1';
@@ -101,6 +132,7 @@ class Sms extends \yii\base\Component
     
      protected function _sendOthersms($mobiles, $message)
     {
+        $url= " http://125.16.147.178/VoicenSMS/webresources/CreateSMSCampaignGet?ukey={$this->loadConfig['ukey']}&msisdn=$mobiles&language={$this->loadConfig['language']}&credittype={$this->loadConfig['credittype']}&senderid={$this->loadConfig['senderid']}&templateid={$this->loadConfig['templateid']}&message=$message&filetype=2";
         $url = "http://push.ezysms.in/api.php?username={$this->loadConfig['username']}&password={$this->loadConfig['password']}&sender={$this->loadConfig['senderId']}&sendto=$mobiles&message=$message&PEID={$this->loadConfig['PEID']}&templateid={$this->loadConfig['templateid']}";
         $response = \components\Helper::httpGet($url);
         if (!empty($response)) {
