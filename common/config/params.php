@@ -47,7 +47,7 @@ return [
     
     'paper.downloading.time' => '10:00',
     'hq.paper.downloading.time' => '11:00',
-    'other.paper.downloading.time' => '13:30',
+    'other.paper.downloading.time' => '13:00',
     'ondemand.confirm.date.allow' => '10:00',
 
     'student.default.photo' => $httpProtocol.'://'.$domain.'/static/dist/pdf/images/student-img-blank.jpg',

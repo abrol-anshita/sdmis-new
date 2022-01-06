@@ -120,7 +120,7 @@ return [
         ],
         'sms' => [
             'class' => 'components\Sms',
-            'type' => components\Sms::API_EZYSMS
+            'type' => components\Sms::API_C2C
         ],
         'qrcode' => [
             'class' => '\Da\QrCode\Component\QrCodeComponent'
