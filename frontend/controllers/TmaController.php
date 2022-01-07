@@ -125,6 +125,7 @@ class TmaController extends AppController
             
             if ($model->validate() && $model->save()) {               
                 $this->setSuccessMessage("Tma uploaded successfully.");
+                return $this->redirect(\yii\helpers\Url::toRoute(['/home/dashboard']));
             } else {
                 $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));    
             }
