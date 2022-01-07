@@ -7,6 +7,7 @@ use common\models\Student;
 use common\models\StudentSubject;
 use common\models\caching\ModelCache;
 use yii\web\UploadedFile;
+use common\models\Block;
 
 /**
  * Description of TmaController
@@ -37,18 +38,19 @@ class TmaController extends AppController
 
     public function actionIndex()
     {
+        $eligible = $this->_checkTmaUploadEligibility();
+        if(!$eligible){
+           throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }  
         //$studentSubject = \common\models\StudentSubject::getStudentSubject($this->_studentModel->id);
         //print_r($studentSubject);die;
         $params = [
-            
-            'joinStudentSubject' => true,
+            'inTmaReceived' => [StudentSubject::TMA_NOT_RECEIVE, StudentSubject::TMA_FEE_RECEIVED],
             'studentId' => $this->_studentModel->id,
-            'academicYearCode' => \common\models\AcademicYear::getAcademicYears([
-                'isActive' => 1
-            ]),
+            'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE),
             'isVerified' => \common\models\Tma::IS_VERIFIED_YES,
-            'courseCode' => $this->_studentModel->course_code,
-            //'studentSubject' => $studentSubject
+            'isDeleted' => \common\models\Tma::IS_DELETED_NO,
+            'joinWithStudentSubject' => 'innerJoin'
         ];
 
         $model = \common\models\Tma::getAllTmaPapers($params);
@@ -74,8 +76,25 @@ class TmaController extends AppController
 
     
 	
-	public function actionViewAndUploadTma($subjectCode)
+    public function actionViewAndUploadTma($subjectCode)
     {
+     
+        $eligible = $this->_checkTmaUploadEligibility();
+        if(!$eligible){
+           throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }  
+       
+        $subjectModel = StudentSubject::findByStudentId($this->_studentModel->id, [
+            'subjectCode' => $subjectCode,
+            'isToc' => StudentSubject::IS_TOC_NO,
+            'inTmaReceived' => [StudentSubject::TMA_FEE_RECEIVED, StudentSubject::TMA_NOT_RECEIVE],
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT, 
+          
+        ]);
+        
+        if(empty($subjectModel)){
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
         
         $model = new \frontend\models\UploadTmaForm;
 
@@ -87,9 +106,15 @@ class TmaController extends AppController
         
         $tmaPapers = \common\models\Tma::findBySubjectCode($subjectCode, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT, 
-            'resultCount' => 'all',
+            'resultCount' => ModelCache::RETURN_ALL,
             'isVerified' => \common\models\Tma::IS_VERIFIED_YES,
+            'isDeleted' => \common\models\Tma::IS_DELETED_NO,
         ]);
+        
+        if(empty($tmaPapers)){
+            throw new \components\exceptions\AppException('No TMA available', 403);
+        }
+        
         // echo '<pre>';
         // print_r($tmaPapers);die;
 
@@ -110,6 +135,44 @@ class TmaController extends AppController
             'model' => $model
         ]);
         
+    }
+    
+    private function _checkTmaUploadEligibility(){
+        $eligible = false;
+        $student_block = $this->_studentModel->block_code;
+        $student_academic_year = $this->_studentModel->academic_year_code;
+        $current_academic_code = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
+        $current_block = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
+        $eligible_year = $current_academic_code - 5;
+        if ($current_block == Block::STREAM_1BLOCK_1_CODE) {
+            $blockCode = Block::STREAM_1BLOCK_1_CODE;
+            $previousAcademicCode = $current_academic_code - 1;
+        }
+        if ($current_block == Block::STREAM_1BLOCK_2_CODE) {
+            $blockCode = Block::STREAM_1BLOCK_1_CODE;
+            $previousAcademicCode = $current_academic_code;
+        }
+        
+        if($student_academic_year == $current_academic_code && $student_block == $blockCode ){
+            $eligible = true;
+        }
+        
+        if($student_academic_year < $current_academic_code && $student_academic_year > $eligible_year){
+            $eligible = true;
+        }
+        
+        if($student_academic_year == $eligible_year && $student_block == $current_block){
+            $eligible = true;
+        }
+        
+        if($this->_studentModel->stream_code != \common\models\Stream::STREAM_1CODE){
+            $eligible = false;
+        }
+        if($this->_studentModel->application_status != Student::APPLICATION_STATUS_APPROVED){
+            $eligible = false;
+        }
+        
+        return $eligible;
     }
     
 }

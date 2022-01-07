@@ -92,9 +92,14 @@ class UploadTmaForm extends \yii\base\Model
             }
 
             $oldTmaMedia = $studentSubjectModal->tma_media_id;
+            $oldTmaReceived = $studentSubjectModal->tma_received;
             $studentSubjectModal->tma_media_id = $tma_media_id;
+            if($oldTmaReceived == StudentSubject::TMA_FEE_RECEIVED){
+                $studentSubjectModal->tma_received = StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE;
+            }else{
+                $studentSubjectModal->tma_received = StudentSubject::TMA_UPLOADED_ONLINE;
+            }
             if($studentSubjectModal->save(true,['tma_media_id'])){
-                //echo 'asdfghjk';die;
                 $loggingParams = [
                     'student_id' => $this->studentId,
                     'status' => $this->status,
@@ -103,6 +108,9 @@ class UploadTmaForm extends \yii\base\Model
                     
                 ];
                 \common\models\StudentSubjectTmaLog::saveLog($loggingParams);
+            }else
+            {
+                print_r($studentSubjectModal->errors);exit;
             }
            
             // if(!empty($oldTmaMedia)){

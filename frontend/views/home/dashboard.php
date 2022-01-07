@@ -10,7 +10,6 @@ use common\models\Block;
 use common\models\Eservice;
 use common\models\StudentEservice;
 use common\models\MstEvent;
-use common\models\Block;
 use common\models\AcademicYear;
 
 $icardFlag = true;
@@ -498,10 +497,8 @@ $this->title = 'Dashboard';
                                             </div>
                                             <div class="counters__wrapper__main--tile__action">
                                                 <ul>
+                                                    <li class="secondary_course"><a class="counters__wrapper__main--tile__action--item" href="/tma/index" ><span class="fa fa-book"></span>Download / Upload TMA<span class="new--highlighterV2">New</span></a></li> 
                                                     <li class="secondary_course"><a class="counters__wrapper__main--tile__action--item" href="javascript:;" data-toggle="modal" data-target="#tmaStatus"><span class="fa fa-book"></span>TMA Status</a></li> 
-                                                    <li class="secondary_course"><a class="counters__wrapper__main--tile__action--item" href="https://nios.ac.in/student-information-section/tutor-mark-assignment-status.aspx" target="_blank"><span class="fa fa-book"></span>TMA for Secondary Course</a></li> 
-                                                    <li class="sr_secondary_course"><a class="counters__wrapper__main--tile__action--item" href="https://nios.ac.in/student-information-section/tutor-mark-assignment-status.aspx" target="_blank"><span class="fa fa-book"></span>TMA for Sr. Secondary Course</a></li> 
-                                                    <li class="sr_secondary_course"><a class="counters__wrapper__main--tile__action--item" href="https://nios.ac.in/student-information-section/tutor-mark-assignment-status.aspx" target="_blank"><span class="fa fa-book"></span>Tutor Mark Assignment Info</a></li> 
                                                 </ul>
                                             </div>
                                         </div>
@@ -771,7 +768,10 @@ $this->title = 'Dashboard';
                                                 $status = "TMA Submission pending" ;
                                             }
                                             if($subject['tma_received'] == common\models\StudentSubject::TMA_RECEIVE_AI && empty($subject['tma_marks'])){
-                                                $status = "TMA Received at AI, Evaluation & Marks Pendin";
+                                                $status = "TMA Received at AI, Evaluation & Marks Pending";
+                                            }
+                                            if($subject['tma_received'] == common\models\StudentSubject::TMA_UPLOADED_ONLINE && empty($subject['tma_marks'])){
+                                                $status = "TMA Uploaded Online, Evaluation & Marks Pending";
                                             }
                                             if($subject['tma_received'] == common\models\StudentSubject::TMA_RECEIVE_RC && empty($subject['tma_marks'])){
                                                 $status = "TMA Received at RC, Evaluation & Marks Pending";
@@ -782,8 +782,11 @@ $this->title = 'Dashboard';
                                             if(!empty($subject['tma_marks']) && $subject['tma_received'] == common\models\StudentSubject::TMA_RECEIVE_RC){
                                                 $status = "TMA Marks awarded by RC";
                                             }
-                                             if($subject['tma_received'] == common\models\StudentSubject::TMA_FEE_RECEIVED && empty($subject['tma_marks'])){
+                                            if($subject['tma_received'] == common\models\StudentSubject::TMA_FEE_RECEIVED && empty($subject['tma_marks'])){
                                                 $status = "TMA Late Fee submitted, TMA submission Pending at RC";
+                                            }
+                                            if($subject['tma_received'] == common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE && empty($subject['tma_marks'])){
+                                                $status = "TMA Uploaded Online with Late Fee, Evaluation & Marks Pending";
                                             }
                                             echo empty($subject['tma_marks']) ? $status : $subject['tma_marks']; ?>
                                         </td>

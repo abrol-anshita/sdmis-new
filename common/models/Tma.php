@@ -14,6 +14,10 @@ class Tma extends BaseTma
 {
     const IS_VERIFIED_NO = 0;
     const IS_VERIFIED_YES = 1;
+    
+    const IS_DELETED_NO = 0;
+    const IS_DELETED_YES = 1;
+    
 
     
     
@@ -70,15 +74,35 @@ class Tma extends BaseTma
         if (isset($params['subjectCode'])) {
             $modelAQ->andWhere($tableName.'.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
         }
-
+        
+        if (isset($params['academicYearCode'])) {
+            $modelAQ->andWhere($tableName.'.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
+        }
+        
         if (isset($params['isVerified'])) {
             $modelAQ->andWhere($tableName.'.is_verified =:isVerified', [':isVerified' => $params['isVerified']]);
+        }
+        
+        if (isset($params['isDeleted'])) {
+            $modelAQ->andWhere($tableName.'.is_deleted =:isDeleted', [':isDeleted' => $params['isDeleted']]);
         }
         
         if (isset($params['joinStudentSubject'])) {
             $modelAQ->innerJoin('student_subject', 'student_subject.subject_code = tma.subject_code ');
             
             if (isset($params['studentId'])) {
+                $modelAQ->andWhere('student_subject.student_id =:studentId', [':studentId' => $params['studentId']]);
+            }
+        }
+        
+         if (isset($params['joinWithStudentSubject']) && in_array($params['joinWithStudentSubject'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+            $modelAQ->{$params['joinWithStudentSubject']}('student_subject', 'tma.subject_code = student_subject.subject_code');
+            
+            $modelAQ ->andWhere('student_subject.is_transfer_of_credit = :toc', [':toc' => \common\models\StudentSubject::IS_TOC_NO]);
+            if (isset($params['inTmaReceived'])) {
+                $modelAQ->andWhere(['IN', 'student_subject'. '.tma_received', $params['inTmaReceived']]);
+            }
+             if (isset($params['studentId'])) {
                 $modelAQ->andWhere('student_subject.student_id =:studentId', [':studentId' => $params['studentId']]);
             }
         }
@@ -113,11 +137,9 @@ class Tma extends BaseTma
 
     public static function getAllTmaPapers( $params = [])
     {
-        
         return self::findByParams(\yii\helpers\ArrayHelper::merge([
-            'resultCount' => 'all',
-            'resultFormat' => 'object',
-            'joinStudentSubject' =>true
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
         ], $params));
     }
     
