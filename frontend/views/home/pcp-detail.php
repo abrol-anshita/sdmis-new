@@ -18,7 +18,7 @@ use \yii\helpers\Url;
                     <div class="inner__wrapper">
                         <div class="row">
                             <div class="col-12">
-                                <div class="inner__wrapper__head">PCP DETAILS 2018-19</div>
+                                <div class="inner__wrapper__head">PCP DETAILS 2021-22</div>
                                 <div class="inner__wrapper__main">
                                     <div class="document__wrapper fees__wrapper">
                                         <div class="fees__wrapper__block">
