@@ -39,7 +39,7 @@ class PcpBatchStudent extends BasePcpBatchStudent
             $modelAQ->select($tableName . '.*');
         }
 
-        if (isset($params['studentId'])) {
+        if (isset($params['studentId']) && !empty($params['studentId'])) {
             $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
         }
 
@@ -53,6 +53,18 @@ class PcpBatchStudent extends BasePcpBatchStudent
         
         if (isset($params['pcpCalendarId'])) {
             $modelAQ->andWhere($tableName . '.pcp_calendar_id =:pcpCalendarId', [':pcpCalendarId' => $params['pcpCalendarId']]);
+        }
+
+        if (isset($params['joinPcpBatch']) && in_array($params['joinPcpBatch'],['innerJoin','leftJoin','rightJoin'])) {
+            $modelAQ->{$params['joinPcpBatch']}('pcp_batch', 'pcp_batch_student.pcp_batch_id = pcp_batch.id');
+        }
+
+        if (isset($params['joinPcpCalendar']) && in_array($params['joinPcpCalendar'],['innerJoin','leftJoin','rightJoin'])) {
+            $modelAQ->{$params['joinPcpCalendar']}('pcp_calendar', 'pcp_batch_student.pcp_batch_id = pcp_calendar.pcp_batch_id');
+        }
+
+        if (isset($params['joinStudent']) && in_array($params['joinStudent'],['innerJoin','leftJoin','rightJoin'])) {
+            $modelAQ->{$params['joinStudent']}('student', 'pcp_batch_student.student_id = student.id');
         }
         
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
