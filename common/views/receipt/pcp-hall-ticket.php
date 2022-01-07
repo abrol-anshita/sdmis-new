@@ -280,29 +280,26 @@ table.dataview th.dataview-head span.edit-bt {
             <table  cellspacing="0" style="width:100%;">
               <tr>
                 <td valign="top" align="left"  style="width:5%; font-size:8pt; padding:0mm; font-weight:bold;  text-align:center;">1. </td>
-                <td valign="middle" align="left" style="width:95%; font-size:8pt; padding:0mm; font-weight:bold; line-height:150%;">For getting entry into the hall, candidate must bring the original Identity Card issued by NIOS along with the
-                  PCP Batch hall ticket and a valid photo identity proof like Aadhaar Card, Passport or PAN card etc. </td>
+                <td valign="middle" align="left" style="width:95%; font-size:8pt; padding:0mm; font-weight:bold; line-height:150%;">For getting entry into the study centre, candidate must bring the original Identity Card issued by NIOS along with the PCP Hall Ticket and a valid photo identity proof like Aadhaar Card, Passport or PAN card etc.  </td>
               </tr>
               <tr>
                 <td colspan="2" style="height: 6px;"></td>
               </tr>
               <tr>
                 <td valign="top" align="left"  style="width:5%; font-size:8pt; padding:0mm; font-weight:bold; text-align:center;">2. </td>
-                <td valign="middle" align="left" style="width:95%; font-size:8pt; padding:0mm; font-weight:bold; line-height:150%;">Carrying Mobile Phones, Cameras, bags, calculators and any other electronic gadgets etc. are not allowed in the NIOS
-                  Examination Center. The learners may carry a personal transparent water bottle
-                  .</td>
+                <td valign="middle" align="left" style="width:95%; font-size:8pt; padding:0mm; font-weight:bold; line-height:150%;">The learners shall report at the study centre as per the PCP schedule (date and time) specified by the study centre.</td>
               </tr>
               <tr>
                 <td colspan="2" style="height: 6px;"></td>
               </tr>
               <tr>
                 <td valign="top" align="left"  style="width:5%; font-size:8pt; padding:0mm; font-weight:bold; text-align:center;">3. </td>
-                <td valign="middle" align="left" style="width:95%; font-size:8pt; padding:0mm; font-weight:bold; line-height:150%;">All the On-Demand Examinations will be held at the designated Regional Center only.</td>
+                <td valign="middle" align="left" style="width:95%; font-size:8pt; padding:0mm; font-weight:bold; line-height:150%;">The study centre and the learners should follow the COVID protocols as laid down by the States/UTs/Centre.</td>
               </tr>
               <tr>
                 <td colspan="2" style="height: 6px;"></td>
               </tr>
-              <tr>
+              <!-- <tr>
                 <td valign="top" align="left"  style="width:5%; font-size:8pt; padding:0mm; font-weight:bold; text-align:center;">4. </td>
                 <td valign="middle" align="left" style="width:95%; font-size:8pt; padding:0mm;  font-weight:bold; line-height:150%;">At the time of entry into the exam centre, separate queue shall be formed for boys and girls and shall maintain social distance.</td>
               </tr>
@@ -327,15 +324,15 @@ table.dataview th.dataview-head span.edit-bt {
               <tr>
                 <td valign="top" align="left"  style="width:5%; font-size:8pt; padding:0mm; font-weight:bold; text-align:center;">8. </td>
                 <td valign="middle" align="left" style="width:95%; font-size:8pt; padding:0mm; font-weight:bold; line-height:150%;">The learners must cooperate the invigilation staff while doing identity verification.</td>
-              </tr>
-              <tr>
+              </tr> -->
+              <!-- <tr>
                 <td valign="top" align="left"  style="width:5%; font-size:8pt; padding:0mm; font-weight:bold; text-align:center;">9. </td>
                 <td valign="middle" align="left" style="width:95%; font-size:8pt; padding:0mm; font-weight:bold; line-height:150%;">On completion of exam, the candidates shall be permitted to move out in an orderly manner – One candidate at a time.</td>
               </tr>
               <tr>
                 <td valign="top" align="left"  style="width:5%; font-size:8pt; padding:0mm; font-weight:bold; text-align:center;">10. </td>
                 <td valign="middle" align="left" style="width:95%; font-size:8pt; padding:0mm; font-weight:bold; line-height:150%;">Examination shall commence at 2:00 PM. The candidates will not be allowed to appear in the exam if he/she reports after 2:30 PM.</td>
-              </tr>
+              </tr> -->
             </table>
             <table>
               <tr>
@@ -347,7 +344,7 @@ table.dataview th.dataview-head span.edit-bt {
                 <td align="center" style="padding-bottom:2mm; text-align:center; font-size:13pt; font-weight:bold; color:#000"> Disclaimer </td>
               </tr>
               <tr>
-                <td valign="middle" align="left" style="width:95%; font-size:8pt; padding:0mm; font-weight:bold; line-height:150%;">National Institute of Open Schooling (NIOS) is not responsible for any inadvertent error that may have crept in the Hall Ticket. </td>
+                <td valign="middle" align="left" style="width:95%; font-size:8pt; padding:0mm; font-weight:bold; line-height:150%;">National Institute of Open Schooling (NIOS) is not responsible for any inadvertent error that may have crept in the PCP Hall Ticket. </td>
               </tr>
             </table>
           </div>
