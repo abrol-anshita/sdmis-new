@@ -99,7 +99,7 @@ class UploadTmaForm extends \yii\base\Model
             }else{
                 $studentSubjectModal->tma_received = StudentSubject::TMA_UPLOADED_ONLINE;
             }
-            if($studentSubjectModal->save(true,['tma_media_id'])){
+            if($studentSubjectModal->save(true,['tma_media_id', 'tma_received'])){
                 $loggingParams = [
                     'student_id' => $this->studentId,
                     'status' => $this->status,
