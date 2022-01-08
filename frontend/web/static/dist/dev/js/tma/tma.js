@@ -7,9 +7,10 @@ var TmaController = (function ($) {
             $('.medium-code').on('change', function (e) {
                 var elem = $(this);
                 var mediumCode = elem.val();
+                var subjectTmaContainer = elem.closest('.js-tmaSubjectSection');
                 if(typeof mediumCode != 'undefined' && mediumCode != ''){
-                    $(".js-tmaMediums").addClass('d-none');
-                    $(".js-tmaMedium" + mediumCode).removeClass('d-none');
+                    subjectTmaContainer.find(".js-tmaMediums").addClass('d-none');
+                    subjectTmaContainer.find(".js-tmaMedium" + mediumCode).removeClass('d-none');
                 }
             });
         },
