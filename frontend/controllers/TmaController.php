@@ -87,11 +87,10 @@ class TmaController extends AppController
         $subjectModel = StudentSubject::findByStudentId($this->_studentModel->id, [
             'subjectCode' => $subjectCode,
             'isToc' => StudentSubject::IS_TOC_NO,
-            'inTmaReceived' => [StudentSubject::TMA_FEE_RECEIVED, StudentSubject::TMA_NOT_RECEIVE],
+            'inTmaReceived' => [StudentSubject::TMA_FEE_RECEIVED, StudentSubject::TMA_NOT_RECEIVE, null],
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT, 
           
         ]);
-        
         if(empty($subjectModel)){
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }

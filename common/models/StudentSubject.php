@@ -132,7 +132,7 @@ class StudentSubject extends BaseStudentSubject
         }
         
         if(isset($params['inTmaReceived'])){
-            $modelAQ->andWhere(['IN', $tableName. '.result', $params['inTmaReceived']]);
+            $modelAQ->andWhere(['IN', $tableName. '.tma_received', $params['inTmaReceived']]);
         }
         if(isset($params['tocStatus'])){
             $modelAQ->andWhere($tableName . '.transfer_of_credit_status =:tocStatus', [':tocStatus' => $params['tocStatus']]);
@@ -150,7 +150,7 @@ class StudentSubject extends BaseStudentSubject
         if($rawSql == 'SELECT `student_subject`.* FROM `student_subject`'){
             throw new \components\exceptions\AppException('Student Subject Model parameter empty case.');
         }
-        
+       // print_r($rawSql);exit;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
