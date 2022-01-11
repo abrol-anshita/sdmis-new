@@ -1569,6 +1569,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'AI wise students',
                         'target' => '_blank',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/rc-wise-tma-report']),
+                        'name' => 'TMA Submission Report',
+                        'target' => '_blank',
+                    ],
 //                    [
 //                        'icon' => 'fa fa-angle-double-right',
 //                        'url' => Url::toRoute(['/report/notification/pcp-centre']),
