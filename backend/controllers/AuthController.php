@@ -770,4 +770,99 @@ class AuthController extends AdminController
         }
     }
 
+    public function actionRcWiseTmaReport()
+    {
+        // throw new \components\exceptions\AppException('this report is closed for now');
+        $this->layout = "tma-report";
+
+        $queryParams = Yii::$app->request->queryParams;
+        $params = [];
+
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = $queryParams['academicYearCode'];
+        }
+
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+        $records = \common\models\Student::getStudentTmaRcWise();
+
+        return $this->render('rc-wise-tma-report.php', [
+                    'records' =>  $records
+        ]);
+    }
+
+    public function actionScWiseTmaReport()
+    {
+        // throw new \components\exceptions\AppException('this report is closed for now');
+        $this->layout = "tma-report";
+
+        $queryParams = Yii::$app->request->queryParams;
+        $params = [];
+
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $regionalCode = $queryParams['regionalCode'];
+        }
+
+        if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
+            $params['studyCenterCode'] = $queryParams['studyCenterCode'];
+        }
+
+        if (isset($queryParams['studyCenterName']) && !empty($queryParams['studyCenterName'])) {
+            $params['studyCenterName'] = $queryParams['studyCenterName'];
+        }
+
+        if (isset($queryParams['stateName']) && !empty($queryParams['stateName'])) {
+            $params['stateName'] = $queryParams['stateName'];
+        }
+
+        if (isset($queryParams['districtName']) && !empty($queryParams['districtName'])) {
+            $params['districtName'] = $queryParams['districtName'];
+        }
+
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = $queryParams['academicYearCode'];
+        }
+
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+        $records = \common\models\Student::getStudentTmaScWise($regionalCode, $params);
+
+        return $this->render('sc-wise-tma-report.php', [
+                    'records' =>  $records
+        ]);
+    }
+
+    public function actionStudentWiseTmaReport()
+    {
+        // throw new \components\exceptions\AppException('this report is closed for now');
+        $this->layout = "tma-report";
+
+        $queryParams = Yii::$app->request->queryParams;
+        $params = [];
+
+        if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
+            $studyCenterCode = $queryParams['studyCenterCode'];
+        }
+        
+        if (isset($queryParams['studentName']) && !empty($queryParams['studentName'])) {
+            $params['studentName'] = $queryParams['studentName'];
+        }
+
+        if (isset($queryParams['enrolmentNo']) && !empty($queryParams['enrolmentNo'])) {
+            $params['enrolmentNo'] = $queryParams['enrolmentNo'];
+        }
+
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = $queryParams['academicYearCode'];
+        }
+
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+        $records = \common\models\Student::getTmaStudentWise($studyCenterCode, $params);
+
+        return $this->render('student-wise-tma-report.php', [
+                    'records' =>  $records
+        ]);
+    }
+
 }
