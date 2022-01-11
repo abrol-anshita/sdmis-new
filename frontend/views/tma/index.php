@@ -67,6 +67,7 @@ $this->registerJs('TmaController.createUpdate()');
                                 <a class="link <?= $key ? 'd-none' : ''?>  js-tmaMediums js-tmaMedium<?= $codeKey ?>" href="<?= $url ?>">Download Tma In <?php echo !empty($tmaMedium->mediumCode) ? $tmaMedium->mediumCode->name : $tmaMedium->subjectCode->name ; ?></a>
                                 
                                 <?php endforeach;?>
+                                <a class="link" href="<?= \yii\helpers\Url::toRoute(['/tma/view-and-upload-tma', 'subjectCode' => $tmaPapers[0]->subject_code ]) ?>">Upload TMA</a>
                             </div>
                         <?php endforeach; ?>
                         
