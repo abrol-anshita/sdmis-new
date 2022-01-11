@@ -578,6 +578,11 @@ use common\models\Student;
                                             AI Wise Students
                                         </a> 
                                     </li>
+                                    <li class="">
+                                        <a href="https://sdmisadmin.nios.ac.in/auth/rc-wise-tma-report" target="_blank" > 
+                                            TMA Submission Report
+                                        </a> 
+                                    </li>
                                 </ul>
                             </li>
                         </ul>
