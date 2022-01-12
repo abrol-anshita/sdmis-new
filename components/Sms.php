@@ -14,7 +14,8 @@ class Sms extends \yii\base\Component
 
     const API_SMSBUSINESS = 'smsbusiness';
     const API_EZYSMS = 'ezysms';
-
+    const API_C2C = 'c2c';
+    
     public $type;
     protected $loadConfig = [];
     public $response = [];
@@ -46,6 +47,17 @@ class Sms extends \yii\base\Component
             ];
             return $this->_sendEzysms($mobiles, $message);
         }
+         if ($this->type == self::API_C2C) {
+            $this->loadConfig = [
+                'ukey' => 'Itu7DaiyPYs80PguC9bfWVy9T',
+                'language' => '0',
+                'credittype' => '2',
+                'senderid'=> 'HQNIOS',
+                'PEID' => '1001444940000021775',
+                'templateid' => 0
+            ];
+            return $this->_sendC2Csms($mobiles, $message);
+        }
         return false;
     }
 
@@ -76,6 +88,18 @@ class Sms extends \yii\base\Component
             ];
             return $this->_sendEzysms($mobiles, $message);
         }
+        
+        if ($this->type == self::API_C2C) {
+            $this->loadConfig = [
+                'ukey' => 'Itu7DaiyPYs80PguC9bfWVy9T',
+                'language' => '0',
+                'credittype' => '2',
+                'senderid'=> 'HQNIOS',
+                'PEID' => '1001444940000021775',
+                'templateid' => 0
+            ];
+            return $this->_sendC2Csms($mobiles, $message);
+        }
         return false;
     }
 
@@ -99,15 +123,14 @@ class Sms extends \yii\base\Component
         return false;
     }
     
-     protected function _sendOthersms($mobiles, $message)
+     protected function _sendC2Csms($mobiles, $message)
     {
-        $url = "http://push.ezysms.in/api.php?username={$this->loadConfig['username']}&password={$this->loadConfig['password']}&sender={$this->loadConfig['senderId']}&sendto=$mobiles&message=$message&PEID={$this->loadConfig['PEID']}&templateid={$this->loadConfig['templateid']}";
+        $url= "http://125.16.147.178/VoicenSMS/webresources/CreateSMSCampaignGet?ukey={$this->loadConfig['ukey']}&msisdn=$mobiles&language={$this->loadConfig['language']}&credittype={$this->loadConfig['credittype']}&senderid={$this->loadConfig['senderid']}&templateid={$this->loadConfig['templateid']}&message=$message&filetype=2";
+        //echo $url;exit;
+        //$url = "http://push.ezysms.in/api.php?username={$this->loadConfig['username']}&password={$this->loadConfig['password']}&sender={$this->loadConfig['senderId']}&sendto=$mobiles&message=$message&PEID={$this->loadConfig['PEID']}&templateid={$this->loadConfig['templateid']}";
         $response = \components\Helper::httpGet($url);
-        if (!empty($response)) {
-            $responseArr = explode('=', $response);
-            return (!empty($responseArr[1])) ? true : false;
-        }
-        return false;
+        $decodeResponse = json_decode($response, TRUE);
+        return ($decodeResponse['status'] === 'failure') ? false : true;
     }
     
     public function __otpTemplate($otp)

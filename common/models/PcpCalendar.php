@@ -5,6 +5,7 @@ namespace common\models;
 use Yii;
 use common\models\base\PcpCalendar as BasePcpCalendar;
 use common\models\Block;
+use common\models\caching\ModelCache;
 
 /**
  * Description of PcpCalendar
@@ -13,7 +14,7 @@ use common\models\Block;
  */
 class PcpCalendar extends BasePcpCalendar
 {
-    
+    public $batchDates = '';
     /**
      * @inheritdoc
      */
@@ -50,6 +51,15 @@ class PcpCalendar extends BasePcpCalendar
         ];
     }
     
+    public function rules()
+    {
+        $baseRules = parent::rules();
+        $myRules = [
+            [['batchDates'], 'safe'],
+        ];
+        return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
+    }
+
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -86,8 +96,28 @@ class PcpCalendar extends BasePcpCalendar
             if (isset($params['subjectCode'])) {
                 $modelAQ->andWhere('pcp_batch.subject_code = :subjectCode', [':subjectCode' => $params['subjectCode']]);
             }
+
+            if (isset($params['blockCode'])) {
+                $modelAQ->andWhere('pcp_batch.block_code =:blockCode', [':blockCode' => $params['blockCode']]);
+            }
+
+            if (isset($params['academicYearCode'])) {
+                $modelAQ->andWhere('pcp_batch.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
+            }
         }
 
+        if (isset($params['joinPcpBatchStudent']) && in_array($params['joinPcpBatchStudent'],['innerJoin','leftJoin','rightJoin'])) {
+            $modelAQ->{$params['joinPcpBatchStudent']}('pcp_batch_student', 'pcp_batch_student.pcp_batch_id = pcp_calendar.pcp_batch_id');
+
+            if (isset($params['pcpBatchStudentId']) && !empty($params['pcpBatchStudentId'])) {
+                $modelAQ->andWhere('pcp_batch_student.student_id =:pcpBatchStudentId', [':pcpBatchStudentId' => $params['pcpBatchStudentId']]);
+            }
+
+            if (isset($params['joinStudent']) && in_array($params['joinStudent'],['innerJoin','leftJoin','rightJoin'])) {
+                $modelAQ->{$params['joinStudent']}('student', 'pcp_batch_student.student_id = student.id');
+            }
+        }
+// echo $modelAQ->createCommand()->rawSql; die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -104,6 +134,56 @@ class PcpCalendar extends BasePcpCalendar
     public static function findByDate($date, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['date' => $date], $params));
+    }
+
+    public static function hallTicket($model)
+    {
+        if (!$model) {
+            throw new \components\exceptions\AppException('Sorry, Invalid request.');
+        }
+
+        $option['type'] = StudentDocument::PHOTO;
+        $photo = StudentDocument::getStudentPhotoForAttendance($model->id, $option, false);
+        if (!\components\Helper::isUrlExist($photo)) {
+            throw new \components\exceptions\AppException('Hall ticket can not be printed as no photo found');
+        }
+       
+        $activeBlock = Block::getActiveBlockDate(Stream::STREAM_1CODE);
+        $activeBlockCode = isset($activeBlock['block_code']) ? $activeBlock['block_code'] : $activeBlock;
+        $blockCode = ($activeBlockCode == Block::STREAM_1BLOCK_2_CODE) ?  Block::STREAM_1BLOCK_1_CODE : Block::STREAM_1BLOCK_2_CODE;
+
+        $queryParams = [
+            'selectCols' => [
+                'pcp_calendar.*',
+                new \yii\db\Expression('GROUP_CONCAT( DATE_FORMAT(`date`, "%d-%m-%Y") SEPARATOR ", ") as batchDates ') 
+            ],
+            'joinPcpBatchStudent' => 'innerJoin',
+            'academicYearCode' => $activeBlock['academic_year_code'],
+            'blockCode' => $blockCode,
+            'joinPcpBatch' => 'innerJoin',
+            'pcpBatchStudentId' => $model->id,
+            'sortBy' => [
+                'pcp_calendar.date' => SORT_ASC 
+            ],
+            'groupBy' => [
+                'pcp_batch.subject_code' 
+            ],
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'resultCount' => ModelCache::RETURN_ALL,
+            // 'print' => $model['id'],
+        ];
+      // print_r($queryParams);die;
+        $list = self::findByParams($queryParams);
+        if (empty ($list)) {
+            throw new \components\exceptions\AppException('Sorry, Your Batch Is Not Created By Your Study Centre Till Yet.');
+        }
+        return [
+            'modal' => $model,
+            'photo' => $photo,
+            'list' => $list,
+           
+
+        ];
     }
     
 }

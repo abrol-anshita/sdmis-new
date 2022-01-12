@@ -49,6 +49,8 @@ class StudentSubject extends BaseStudentSubject
     const TMA_RECEIVE_AI = 1;
     const TMA_RECEIVE_RC = 2;
     const TMA_FEE_RECEIVED = 3;
+    const TMA_UPLOADED_ONLINE = 4;
+    const TMA_UPLOADED_ONLINE_WITH_LATE_FEE = 5;
     const TMA_MARKS_NOT_ENTERED = 0;
     
     const IS_TMA_CHECKED_YES = 1;
@@ -129,6 +131,9 @@ class StudentSubject extends BaseStudentSubject
             $modelAQ->andWhere(['IN', $tableName. '.result', $params['inResultStatus']]);
         }
         
+        if(isset($params['inTmaReceived'])){
+            $modelAQ->andWhere(['IN', $tableName. '.tma_received', $params['inTmaReceived']]);
+        }
         if(isset($params['tocStatus'])){
             $modelAQ->andWhere($tableName . '.transfer_of_credit_status =:tocStatus', [':tocStatus' => $params['tocStatus']]);
         }
@@ -145,7 +150,7 @@ class StudentSubject extends BaseStudentSubject
         if($rawSql == 'SELECT `student_subject`.* FROM `student_subject`'){
             throw new \components\exceptions\AppException('Student Subject Model parameter empty case.');
         }
-        
+       // print_r($rawSql);exit;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -501,7 +506,9 @@ class StudentSubject extends BaseStudentSubject
             self::TMA_NOT_RECEIVE => 'TMA Submission pending',
             self::TMA_RECEIVE_AI => 'TMA submitted at AI , marking pending',
             self::TMA_RECEIVE_RC => 'TMA submitted at RC , marking pending',
-            self::TMA_FEE_RECEIVED => 'TMA Late Fee submitted, TMA submission Pending at RC'
+            self::TMA_FEE_RECEIVED => 'TMA Late Fee submitted, TMA submission Pending at RC',
+            self::TMA_UPLOADED_ONLINE => 'TMA Uploaded Online',
+            self::TMA_UPLOADED_ONLINE_WITH_LATE_FEE => 'TMA Uploaded Online With Late Fee'
         ];
     }
 

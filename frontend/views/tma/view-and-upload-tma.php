@@ -22,14 +22,22 @@ $this->registerJs('TmaController.createUpdate()');
 
                 <h3 class="tma-wrapper__contentsection-subhead">Instructions</h3>
                 <ul class="steplist">
-                  <li class="item"><span>Step 1</span> - Select the language in which you want to submit TMA from the Dropdown.</li>
-                  <li class="item"><span>Step 2</span> - Download TMA files using download icon <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/download-icon.svg"/></li>
-                  <li class="item"><span>Step 3</span> - Scan you handwritten or typed TMA pages and Click on "Browse files" button to upload TMA response We accept only *.jpg and *.png file formats. The maximum file size is 2MB</li>
-                  <li class="item"><span>Step 4</span> - Please ensure uploaded files are in correct order. You can drag the files Up/Down to change the order.</li>
-                  <li class="item"><span>Step 5</span> - Please ensure uploaded files are readable. Use the preview button to verify the quality of the uploaded files</li>
-                  <li class="item"><span>Step 6</span> - Please ensure uploaded files do not contain any personal information like Name, phone, Reference No or Enrollment No</li>
-                  <li class="item"><span>Step 7</span> - Once the files are selected, upload TMA files by clicking on the Submit button. You can update TMA response and re-submit it until an Evaluator is assigned or due date has passed.</li>
-                </ul>
+                  <li class="item"><span>Step 1</span> - Uploading of TMA will be available only as per the TMA uploading schedule mentioned by NIOS for each session.</li>
+                  <li class="item"><span>Step 2</span> - Submitting/Uploading TMA is applicable only for the learners/students of Stream 1</li>
+                  <li class="item"><span>Step 3</span> - TMA(s) can be uploaded only for the subject for which the learner/student is registered in NIOS. TMA(s) of subjects selected for Transfer of Credit (ToC) can’t be uploaded.</li>
+                  <li class="item"><span>Step 4</span> - Once the due date for submitting/uploading TMA is over, Learner/student will be able to upload the TMA only after paying the TMA late fee online through the Student Portal. </li>
+                  <li class="item"><span>Step 5</span> - Before uploading the TMA, please ensure that the correct TMA is selected for upload. TMA once submitted cannot be submitted/uploaded again. </li>
+                  <li class="item"><span>Step 6</span> - TMA status can be seen from the TMA Status on TMA Tile on the Student Dashboard </li>
+                  <li class="item"><span>Step 7</span> - There are four steps in the process of uploading the TMA(s): </li>
+                  <li class="item"><span>Step-I</span> - Download TMA(s)1</li>
+                  <li class="item"><span>Step-II</span> - Prepare hand written TMA(s) with marking each page with page number</li>
+                  <li class="item"><span>Step-III</span> - Scan the hand written TMA(s) into .PDF for each subject separately </li>
+                  <li class="item"><span>Step-IV</span> - Upload the TMA(s) saved into .PDF file</li>
+                  
+              </ul>
+              <p class="text">
+                <strong>(Note: Each online activity of the learner/student will be tracked and monitored on the portal starting from login till logout IP address and system environment of the device/laptop/computer/mobile IMEI will be monitored for security reasons and for further analysis to improve the system.)</strong>
+              </p>
               
                 <div class="row" style="margin-top:50px;">
                     <div class="col-lg-4">

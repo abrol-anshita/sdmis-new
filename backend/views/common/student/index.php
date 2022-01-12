@@ -406,7 +406,7 @@ $this->registerJs('CommonStudentController.listing();');
                                     'template' => '<div class="dropdown scrolling__element--dropdown">'
                                     . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
                                     . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
-                                    . '{view}{bookStatus}{hall-ticket}{id-card}{transaction}{print}{login}{call}{processPayment}{processReference}{delete}{result_entry}'
+                                    . '{view}{bookStatus}{pcp-hall-ticket}{hall-ticket}{id-card}{transaction}{print}{login}{call}{processPayment}{processReference}{delete}{result_entry}'
                                     . '</ul>'
                                     . '</div>',
                                     'buttons' => [
@@ -416,6 +416,12 @@ $this->registerJs('CommonStudentController.listing();');
                                         'bookStatus' => function ($url, $model, $key) use($studyCenterIsNodal) {
                                             if((Yii::$app->user->identity->role_id == \common\models\Role::ROLE_MPDD) || (Yii::$app->user->identity->role_id == \common\models\Role::ROLE_STUDYCENTER && !empty($studyCenterIsNodal))) {
                                                 return '<li><a href="javascript:;" class="bookStatusClass" data-url="'.Url::toRoute(['common/student/update-book-status', 'guid' => $model->guid]).'"><i class="icon fa fa-bandcamp"></i> Update Books Status</a></li>';
+                                            }
+                                            return '';
+                                        },
+                                        'pcp-hall-ticket' => function ($url, $model, $key) {
+                                            if($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED){
+                                                return '<li><a href="' . yii\helpers\Url::toRoute(['/modules/pcp-allocation/hall-ticket', 'guid' => $model->guid]) . '" target="_blank"><i class="icon fa fa-ticket"></i>PCP Hall Ticket</a></li>';
                                             }
                                             return '';
                                         },
