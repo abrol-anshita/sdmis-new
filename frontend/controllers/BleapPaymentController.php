@@ -155,7 +155,8 @@ class BleapPaymentController extends PaymentController
             $hash = $this->payuObj->hashSaltv2($requestedParams);
             // $hash = 'a8a64731c18cb1cf83b51128b2eb230e7617d658858f846781a11048b249e335322c24a8051bab3a1bb16727dd60a62d808ef63a8e1a46ce397eb5bfe631f35e';
 
-            $requestedParams['hash'] = $hash;
+            // payment stopped
+            // $requestedParams['hash'] = $hash;
             $requestedParams['surl'] = Yii::$app->params['rootHttpPath'] . '/bleap-payment/payu-register-success'; //Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-success', Yii::$app->params['httpProtocol']]);
             $requestedParams['furl'] = Yii::$app->params['rootHttpPath'] . '/bleap-payment/payu-register-failed'; //Yii::$app->urlManager->createAbsoluteUrl(['/payment/payu-failed', Yii::$app->params['httpProtocol']]);
             $requestedParams['service_provider'] = 'payu_paisa';
