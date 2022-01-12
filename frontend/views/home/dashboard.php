@@ -497,8 +497,8 @@ $this->title = 'Dashboard';
                                             </div>
                                             <div class="counters__wrapper__main--tile__action">
                                                 <ul>
-                                                    <li class="secondary_course"><a class="counters__wrapper__main--tile__action--item" href="/tma/index" ><span class="fa fa-book"></span>Download TMA<span class="new--highlighterV2">New</span></a></li>
-                                                    <!-- <li class="secondary_course"><a class="counters__wrapper__main--tile__action--item" href="/tma/view-and-upload-tma" ><span class="fa fa-book"></span>Upload TMA<span class="new--highlighterV2">New</span></a></li>   -->
+                                                    <li class="secondary_course"><a class="counters__wrapper__main--tile__action--item" href="/tma/download" ><span class="fa fa-book"></span>Download TMA<span class="new--highlighterV2">New</span></a></li>
+                                                    <li class="secondary_course"><a class="counters__wrapper__main--tile__action--item" href="/tma/index" ><span class="fa fa-book"></span>Upload TMA<span class="new--highlighterV2">New</span></a></li>  
                                                     <li class="secondary_course"><a class="counters__wrapper__main--tile__action--item" href="javascript:;" data-toggle="modal" data-target="#tmaStatus"><span class="fa fa-book"></span>TMA Status</a></li> 
                                                 </ul>
                                             </div>
