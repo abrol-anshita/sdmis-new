@@ -3,6 +3,8 @@
 namespace frontend\controllers;
 
 use Yii;
+use common\models\OtpLogs;
+use common\models\caching\ModelCache;
 
 /**
  * Description of ApiController
@@ -122,6 +124,131 @@ class ApiController extends AppController
         // echo '<pre>'; print_r(Yii::$app->session->get('postOfficeData')); die;
         $template = $this->renderAjax('/api/_post-office-modal.php', ['postOfficeDetails' => $resp['PostOffice']]);
         return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
+    }
+
+    public function actionSendSubjectExpertOtp()
+    {
+        $postData = Yii::$app->request->post();
+
+        if (empty($postData['mobile'])) {
+            throw new \components\exceptions\AppException('Oops! Mobile number can not be empty.');
+        }
+
+        if (empty($postData['email'])) {
+            throw new \components\exceptions\AppException('Oops! Email can not be empty.');
+        }
+
+        try {
+            $sendOtp = $this->generateAndSendOtp($postData);
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException("While sending email or otp raise error.");
+        }
+
+        return \components\Helper::outputJsonResponse([
+                    'status' => 1,
+                    'modal' => $this->renderAjax('_otp_modal'),
+                    'emailOtpId' => $sendOtp['emailOtpId'],
+                    'mobileOtpId' => $sendOtp['mobileOtpId'],
+                    'mobileOtp' => $sendOtp['mobileOtp'],
+                    'message' => 'Otp Send successfully to Email: ' . $postData['email'] . ' and Mobile: ' . $postData['mobile']
+        ]);
+    }
+
+    private function generateAndSendOtp($params = [])
+    {
+        //Send OTP in email
+        if (!empty($params['email'])) {
+            $otpLogModel = OtpLogs::generateOtp(OtpLogs::EMAIL_OTP, $params['email']);
+            Yii::$app->email->sendRegistrationOtpEmail($params['email'], $params['name'], $otpLogModel->otp);
+        }
+
+        // Send OTP in mobile
+        if (!empty($params['mobile'])) {
+            $mobileOtpModel = OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP, $params['mobile']);
+            \Yii::$app->sms->send($params['mobile'], ['otp' => $mobileOtpModel->otp]);
+        }
+
+        return [
+            'status' => 1,
+            'emailOtpId' => !empty($otpLogModel->id) ? $otpLogModel->id : 0,
+            'mobileOtpId' => !empty($mobileOtpModel->id) ? $mobileOtpModel->id : 0,
+            'mobileOtp' => $mobileOtpModel->otp
+        ];
+    }
+
+    public function actionValidateOtp()
+    {
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+            if (empty($postData)) {
+                throw new \components\exceptions\AppException('Invalid Args supplied !!');
+            }
+
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            $data = [];
+            if (!empty($postData['emailOtp'])) {
+                $params = [
+                    'id' => $postData['emailOtpId'],
+                    'otp' => $postData['emailOtp'],
+                    'type' => \common\models\OtpLogs::EMAIL_OTP,
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'isVerified' => \common\models\OtpLogs::NOT_VERIFIED
+                ];
+                $validateOtp = \common\models\OtpLogs::validateOtp($params);
+                if ($validateOtp) {
+                    $data['emailValidated'] = 1;
+                }
+                else {
+                    $data['emailValidated'] = 0;
+                }
+            }
+
+            if (!empty($postData['mobileOtp'])) {
+                $params = [
+                    'id' => $postData['mobileOtpId'],
+                    'otp' => $postData['mobileOtp'],
+                    'type' => \common\models\OtpLogs::MOBILE_OTP,
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'isVerified' => \common\models\OtpLogs::NOT_VERIFIED
+                ];
+                $validateOtp = \common\models\OtpLogs::validateOtp($params);
+                if ($validateOtp) {
+                    $data['mobileValidated'] = 1;
+                }
+                else {
+                    $data['mobileValidated'] = 0;
+                }
+            }
+
+            return $data;
+        }
+    }
+
+    public function actionReSendOtp()
+    {
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+            if (empty($postData)) {
+                throw new \components\exceptions\AppException('Invalid Args supplied !!');
+            }
+
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            $sendOtp = $this->generateAndSendOtp($postData);
+            if ($sendOtp['status'] == 1) {
+                return [
+                    'status' => 1,
+                    'emailOtpId' => $sendOtp['emailOtpId'],
+                    'mobileOtpId' => $sendOtp['mobileOtpId'],
+                    'message' => 'Otp Send successfully !!'
+                ];
+            }
+
+            return [
+                'status' => 0,
+                'message' => 'Oops!! can\'t sent OTP right now. Please try after sometimes'
+            ];
+        }
     }
 
 }

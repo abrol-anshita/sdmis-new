@@ -1,0 +1,180 @@
+<?php
+
+namespace common\models\base;
+
+use Yii;
+
+/**
+ * This is the model class for table "subject_expert".
+ *
+ * @property int $id
+ * @property int $user_id
+ * @property string $guid
+ * @property string $name
+ * @property string $designation
+ * @property string $date_of_birth
+ * @property int $gender
+ * @property string $email
+ * @property int $mobile
+ * @property int|null $level
+ * @property int|null $aadhaar_no
+ * @property int|null $is_working
+ * @property string|null $retirement_date
+ * @property int|null $experience_year
+ * @property int|null $application_status
+ * @property int|null $same_as_permanent
+ * @property int $form_step
+ * @property int $status
+ * @property int|null $created_on
+ * @property int|null $modified_on
+ * @property int|null $created_by
+ *
+ * @property User $createdBy
+ * @property SubjectExpertAddress[] $subjectExpertAddresses
+ * @property SubjectExpertApplication[] $subjectExpertApplications
+ * @property SubjectExpertEmployment[] $subjectExpertEmployments
+ * @property SubjectExpertQualification[] $subjectExpertQualifications
+ * @property SubjectExpertSubject[] $subjectExpertSubjects
+ * @property SubjectExpertYear[] $subjectExpertYears
+ * @property User $user
+ */
+class SubjectExpert extends \yii\db\ActiveRecord
+{
+    /**
+     * {@inheritdoc}
+     */
+    public static function tableName()
+    {
+        return 'subject_expert';
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function rules()
+    {
+        return [
+            [['user_id', 'guid', 'name', 'designation', 'date_of_birth', 'gender', 'email', 'mobile'], 'required'],
+            [['user_id', 'gender', 'mobile', 'level', 'aadhaar_no', 'is_working', 'experience_year', 'application_status', 'same_as_permanent', 'form_step', 'status', 'created_on', 'modified_on', 'created_by'], 'integer'],
+            [['date_of_birth', 'retirement_date'], 'safe'],
+            [['guid'], 'string', 'max' => 36],
+            [['name', 'designation', 'email'], 'string', 'max' => 255],
+            [['guid'], 'unique'],
+            [['email'], 'unique'],
+            [['mobile'], 'unique'],
+            [['user_id'], 'unique'],
+            [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['user_id' => 'id']],
+            [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
+        ];
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function attributeLabels()
+    {
+        return [
+            'id' => 'ID',
+            'user_id' => 'User ID',
+            'guid' => 'Guid',
+            'name' => 'Name',
+            'designation' => 'Designation',
+            'date_of_birth' => 'Date Of Birth',
+            'gender' => 'Gender',
+            'email' => 'Email',
+            'mobile' => 'Mobile',
+            'level' => 'Level',
+            'aadhaar_no' => 'Aadhaar No',
+            'is_working' => 'Is Working',
+            'retirement_date' => 'Retirement Date',
+            'experience_year' => 'Experience Year',
+            'application_status' => 'Application Status',
+            'same_as_permanent' => 'Same As Permanent',
+            'form_step' => 'Form Step',
+            'status' => 'Status',
+            'created_on' => 'Created On',
+            'modified_on' => 'Modified On',
+            'created_by' => 'Created By',
+        ];
+    }
+
+    /**
+     * Gets query for [[CreatedBy]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCreatedBy()
+    {
+        return $this->hasOne(User::className(), ['id' => 'created_by']);
+    }
+
+    /**
+     * Gets query for [[SubjectExpertAddresses]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjectExpertAddresses()
+    {
+        return $this->hasMany(SubjectExpertAddress::className(), ['subject_expert_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[SubjectExpertApplications]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjectExpertApplications()
+    {
+        return $this->hasMany(SubjectExpertApplication::className(), ['subject_expert_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[SubjectExpertEmployments]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjectExpertEmployments()
+    {
+        return $this->hasMany(SubjectExpertEmployment::className(), ['subject_expert_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[SubjectExpertQualifications]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjectExpertQualifications()
+    {
+        return $this->hasMany(SubjectExpertQualification::className(), ['subject_expert_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[SubjectExpertSubjects]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjectExpertSubjects()
+    {
+        return $this->hasMany(SubjectExpertSubject::className(), ['subject_expert_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[SubjectExpertYears]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjectExpertYears()
+    {
+        return $this->hasMany(SubjectExpertYear::className(), ['subject_expert_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[User]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getUser()
+    {
+        return $this->hasOne(User::className(), ['id' => 'user_id']);
+    }
+}

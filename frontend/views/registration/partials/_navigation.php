@@ -545,6 +545,9 @@ use common\models\Student;
                                     </li>
                                 </ul>
                             </li>
+                            <li class="">
+                                <a href="<?= Url::toRoute(['/subject-expert/basic-details']); ?>">Subject Expert Registration</a>
+                            </li>
                             <li class="dropdown">
                                 <a href="javascript:;">Reports</a>
                                 <ul class="sub-menu"> 

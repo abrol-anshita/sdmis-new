@@ -127,6 +127,8 @@ class Block extends BaseBlock
                 $modelAQ->andWhere(['IN', 'stream_code', $params['inStreamCode']]);
         }
 
+        // echo $modelAQ->createCommand()->getRawSql();
+
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
 
     }

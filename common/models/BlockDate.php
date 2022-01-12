@@ -215,6 +215,7 @@ class BlockDate extends BaseBlockDate
         if (isset($params['academicYearCode'])) {
             $modelAQ->andWhere($tableName . '.academic_year_code =:academic_year_code', [':academic_year_code' => $params['academicYearCode']]);
         }
+        // echo $modelAQ->createCommand()->getRawSql();;die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
