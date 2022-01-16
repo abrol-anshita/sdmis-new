@@ -782,9 +782,17 @@ class AuthController extends AdminController
             $params['academicYearCode'] = $queryParams['academicYearCode'];
         }
 
+        if (isset($queryParams['regionalStateName']) && !empty($queryParams['regionalStateName'])) {
+            $params['regionalStateName'] = $queryParams['regionalStateName'];
+        }
+
+        if (isset($queryParams['regionalDistrictName']) && !empty($queryParams['regionalDistrictName'])) {
+            $params['regionalDistrictName'] = $queryParams['regionalDistrictName'];
+        }
+
         $params['forceCache'] = true;
         $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
-        $records = \common\models\Student::getStudentTmaRcWise();
+        $records = \common\models\Student::getStudentTmaRcWise($params);
 
         return $this->render('rc-wise-tma-report.php', [
                     'records' =>  $records

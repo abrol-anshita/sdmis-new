@@ -15,7 +15,8 @@ foreach ($queryParam as $key => $value) {
 }
 $queryString =  substr($queryString, 0, -1);
 
-$academicList = common\models\AcademicYear::getAcademicYearsForFilter();
+// $academicList = common\models\AcademicYear::getAcademicYears();
+$academicList = ['2021' => 2021];
 $this->title = "Regional Centre Wise Tma Status";
 
 $this->registerJs("$(document).ready(function () {
@@ -43,7 +44,16 @@ $this->registerJs("$(document).ready(function () {
                                     </select>                
                                 </div>
                             </li>
-                            
+                            <li>
+                                <div class="form-group">
+                                <input type="text" value="<?=!empty($queryParam['regionalDistrictName']) ? $queryParam['regionalDistrictName']:''?>" name="regionalDistrictName" placeholder="District">
+                                </div>
+                            </li>
+                            <li>
+                                <div class="form-group">
+                                <input type="text" value="<?=!empty($queryParam['regionalStateName']) ? $queryParam['regionalStateName']:''?>" name="regionalStateName" placeholder="State">
+                                </div>
+                            </li>
                             
                             <?php
                                 $route = ['auth/rc-wise-tma-report'];

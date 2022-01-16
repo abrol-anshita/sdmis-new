@@ -15,7 +15,8 @@ foreach ($queryParam as $key => $value) {
 }
 $queryString =  substr($queryString, 0, -1);
 
-$academicList = common\models\AcademicYear::getAcademicYearsForFilter();
+// $academicList = common\models\AcademicYear::getAcademicYears();
+$academicList = ['2021' => 2021];
 $regionalCentre = \common\models\Regional::getRegionalCenterDropdown();
 $this->title = "Study Centre Wise Tma Data Status";
 
@@ -35,16 +36,16 @@ $this->registerJs("$(document).ready(function () {
                         <input type="hidden" value="<?=!empty($queryParam['regionalCode']) ? $queryParam['regionalCode']:''?>" name="regionalCode">
                         
                         <ul>
-                            <li>
+                            <!-- <li>
                                 <div class="form-group">
                                     <select name="regionalCode" class="form-control" required="required">
                                         <option value="">Please Select</option>
-                                        <?php foreach ($regionalCentre as $key => $value): ?>
-                                            <option value="<?= $key ?>" <?= (isset($queryParam['regionalCode']) && $queryParam['regionalCode'] == $key) ? 'selected' : '' ?>><?= $key.'-'.$value ?></option>
-                                        <?php endforeach; ?>
+                                        </?php foreach ($regionalCentre as $key => $value): ?>
+                                            <option value="</?= $key ?>" </?= (isset($queryParam['regionalCode']) && $queryParam['regionalCode'] == $key) ? 'selected' : '' ?>></?= $key.'-'.$value ?></option>
+                                        </?php endforeach; ?>
                                     </select>                
                                 </div>
-                            </li>
+                            </li> -->
                             <li>
                                 <div class="form-group">
                                     <select name="academicYearCode" class="form-control">
