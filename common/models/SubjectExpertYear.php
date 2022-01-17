@@ -109,7 +109,7 @@ class SubjectExpertYear extends BaseSubjectExpertYear
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
     }
 
-    public static function findByCentreId($subjectExpertId, $params = [])
+    public static function findBySubjectExpertId($subjectExpertId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['subjectExpertId' => $subjectExpertId], $params));
     }

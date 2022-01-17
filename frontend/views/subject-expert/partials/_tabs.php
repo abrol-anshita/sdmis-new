@@ -29,7 +29,7 @@ $isGuestUser = !Yii::$app->user->isGuest ? true : false;
             $otherDetailClass = 'completed';
         }
         ?>
-        <li class="<?= $otherDetailClass; ?> <?= $isGuestUser == true ? 'd-none' : ''?>">
+        <li class="<?= $otherDetailClass; ?> ">
             <a>
                 <span class="is__steps--icon"><i class="fa fa-columns"></i></span>
                 <span class="is__steps--title">Qualification/Employment</span>
@@ -41,11 +41,11 @@ $isGuestUser = !Yii::$app->user->isGuest ? true : false;
         $docClass = '';
         if (!empty($doc)) {
             $docClass = 'selected';
-        } elseif (!Yii::$app->student->isGuest && Yii::$app->student->identity->form_step >= 5) {
+        } elseif (!Yii::$app->user->isGuest) {
             $docClass = 'completed';
         }
         ?>
-        <li class="<?= $docClass; ?> <?= $isGuestUser == true ? 'd-none' : ''?>">
+        <li class="<?= $docClass; ?> ">
             <a>
                 <span class="is__steps--icon"><i class="fa fa-file"></i></span>
                 <span class="is__steps--title">Document Upload</span>

@@ -234,8 +234,8 @@ $form = ActiveForm::begin([
                                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                                 ->dropDownList(\common\models\location\Country::getCountryDropdown([
                                                                             'isPermanent' => 1
-                                                                        ]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select State/UT'])
-                                                                ->label('<span class="is__form__label--title">State/UT</span>');
+                                                                        ]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Country'])
+                                                                ->label('<span class="is__form__label--title">Country</span>');
                                                         ?>
                                                     </div>
                                                     <div class="col-12 col-md-12">
@@ -243,8 +243,8 @@ $form = ActiveForm::begin([
                                                                 $form->field($model, 'state_code', [
                                                                     'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                                ->dropDownList(\common\models\location\State::getStateDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select District'])
-                                                                ->label('<span class="is__form__label--title">District</span>');
+                                                                ->dropDownList(\common\models\location\State::getStateDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select State'])
+                                                                ->label('<span class="is__form__label--title">State/UT</span>');
                                                         ?>
                                                     </div>
                                                     <div class="col-12 col-md-12">
@@ -271,16 +271,12 @@ $form = ActiveForm::begin([
                                                 <div class="is__form__sub-head">
                                                     <div class="is__form__sub-head--title">Correspondence Address</div>
                                                         <div class="is__form__sub-head--optionSet">
-                                                        <div class="c-formhead">
-                                                            <h2>Correspondence Address  <label for="same_as_permanent" style="float:right;">
-                                                            <input type="checkbox" id="same_as_permanent" class="sqare permission-checkbox" name="SubjectExpertForm[same_as_permanent]" value="1" <?= ($model->same_as_permanent) ? "checked" : "" ?>>same as permanent</label>
-                                                            </h2></div> 
-                                                            <!-- <div class="checkbox pull-left field-RememberMe">                                                                
+                                                            <div class="checkbox pull-left field-RememberMe">                                                                
                                                                 <label>
-                                                                    <input id="same_as_permanent_address" name="SubjectExpertForm[same_as_permanent]" value="1" type="checkbox">
+                                                                    <input class="sqare permission-checkbox" id="same_as_permanent" name="SubjectExpertForm[same_as_permanent]" value="1" type="checkbox">
                                                                     <span for="RememberMe">Same as Permanent Address</span>
                                                                 </label>
-                                                            </div> -->
+                                                            </div>
                                                         </div>
                                                 </div>
                                                 <div class="row">

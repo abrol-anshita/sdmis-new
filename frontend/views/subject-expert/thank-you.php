@@ -9,7 +9,7 @@ $this->title = "Thank You";
     </figure>
     <div class="msg__theme__content">
         <h2>Success</h2>
-        <p>Your Member form has been submitted successfully. </p>
+        <p>Your Subject Expert form has been submitted successfully. </p>
     </div>
     <div class="msg__theme__action">
         <a href="<?= Yii::$app->homeUrl; ?>">Back to Home</a>

@@ -2,14 +2,15 @@
 
 namespace frontend\models;
 
-use common\models\SubjectExpertAddress;
 use common\models\caching\ModelCache;
-use common\models\SubjectExpertQualification;
-use Yii;
 use common\models\SubjectExpert;
+use common\models\SubjectExpertAddress;
 use common\models\SubjectExpertApplication;
 use common\models\SubjectExpertDocument;
 use common\models\SubjectExpertEmployment;
+use common\models\SubjectExpertQualification;
+use common\models\SubjectExpertSubject;
+use Yii;
 use yii\base\Model;
 
 class SubjectExpertForm extends Model
@@ -28,7 +29,7 @@ class SubjectExpertForm extends Model
     public $state_code;
     public $district_code;
     public $pincode;
-    public $same_as_permanent = 0; 
+    public $same_as_permanent = 0;
     public $cores_address1;
     public $cores_address2;
     public $cores_address3;
@@ -57,6 +58,7 @@ class SubjectExpertForm extends Model
     public $email_verified;
     public $mobile_verified;
     public $subject_code;
+    public $subjects;
     public $level;
 
     const FORM_STEP_1 = 1;
@@ -71,21 +73,22 @@ class SubjectExpertForm extends Model
     public function rules()
     {
         return [
-            [['type', 'name', 'date_of_birth', 'gender', 'mobile', 'email', 'designation', 'experience_year', 'aadhaar_no',  'address1', 'address2', 'address3', 'country_code', 'state_code', 'district_code', 'cores_address1', 'cores_address2', 'cores_address3', 'cores_country_code', 'cores_state_code', 'cores_district_code', 'cores_pincode', 'level',], 'required', 'on' => [self::SCENARIO_BASIC_DETAILS, self::SCENARIO_REVIEW]],
-            [['qualifications', 'employments'], 'required', 'on' => [self::SCENARIO_OTHER_DETAILS, self::SCENARIO_REVIEW]],
-            [['profile_media', 'aadhaar_media', 'document_media', 'employment_media'], 'file', 'skipOnEmpty' => true, 'extensions' => ['png', 'jpg', 'jpeg'], 'on' => [self::SCENARIO_UPLOAD_DOCUMENT, self::SCENARIO_REVIEW] ],
+            [['type', 'name', 'date_of_birth', 'gender', 'mobile', 'email', 'designation', 'experience_year', 'aadhaar_no', 'address1', 'address2', 'address3', 'country_code', 'state_code', 'district_code', 'cores_address1', 'cores_address2', 'cores_address3', 'cores_country_code', 'cores_state_code', 'cores_district_code', 'cores_pincode', 'level'], 'required', 'on' => [self::SCENARIO_BASIC_DETAILS, self::SCENARIO_REVIEW]],
+            [['subjects', 'qualifications', 'employments'], 'required', 'on' => [self::SCENARIO_OTHER_DETAILS, self::SCENARIO_REVIEW]],
+            [['profile_media', 'aadhaar_media', 'document_media', 'employment_media'], 'file', 'skipOnEmpty' => true, 'extensions' => ['png', 'jpg', 'jpeg'], 'on' => [self::SCENARIO_UPLOAD_DOCUMENT, self::SCENARIO_REVIEW]],
             [['mobile'], 'match', 'pattern' => '/[6789][0-9]{9}/'],
             // [['aadhaar_no'], 'match', 'pattern' => '/^[2-9]\d{11}$/'],
             [['guid'], 'string', 'max' => 40],
-            [['id', 'profile_media_id', 'aadhaar_media_id', 'gender', 'experience_year', 'status', 'pincode', 'country_code', 'district_code', 'state_code', 'document_media_id','form_step', 'application_status', 'same_as_permanent', 'level', 'subject_code'], 'integer'],
+            [['id', 'profile_media_id', 'aadhaar_media_id', 'gender', 'experience_year', 'status', 'pincode', 'country_code', 'district_code', 'state_code', 'document_media_id', 'form_step', 'application_status', 'same_as_permanent', 'level'], 'integer'],
             [['name', 'designation', 'date_of_birth', 'address1', 'address2', 'address3', 'retirement_date', 'aadhaar_no', 'cores_address1', 'cores_address2', 'cores_address3', 'cores_country_code', 'cores_state_code', 'cores_district_code', 'cores_pincode'], 'string'],
             [['email'], 'email'],
             [['mobile'], 'string', 'max' => 10],
+            [['subjects'], 'safe'],
             [['qualifications'], 'safe'],
             [['employments', 'type'], 'safe'],
             [['date_of_birth', 'retirement_date'], 'date', 'format' => 'php:Y-m-d'],
-            [['date_of_birth', 'retirement_date'],  'compare', 'compareValue' => date("Y-m-d"), 'operator' => '<', 'message' => 'Date cannot be greater then today'],
-            [['date_of_birth'], 'compare', 'compareValue' => date('Y-m-d', strtotime(' -65 year')), 'operator' => '>', 'message' => 'Age cannot be greater then 65']
+            [['date_of_birth', 'retirement_date'], 'compare', 'compareValue' => date("Y-m-d"), 'operator' => '<', 'message' => 'Date cannot be greater then today'],
+            [['date_of_birth'], 'compare', 'compareValue' => date('Y-m-d', strtotime(' -65 year')), 'operator' => '>', 'message' => 'Age cannot be greater then 65'],
 
         ];
     }
@@ -96,86 +99,101 @@ class SubjectExpertForm extends Model
         try {
             $subjectExpertModel = SubjectExpert::findById($this->id, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
             $subjectExpertModel->attributes = $this->attributes;
-            if($subjectExpertModel->save()){
+            if ($subjectExpertModel->save()) {
                 $subjectExpertId = $subjectExpertModel->id;
                 if (\yii\helpers\ArrayHelper::isIn($this->getScenario(), [self::SCENARIO_BASIC_DETAILS])) {
 
-                    if(!empty($this->type)){
+                    if (!empty($this->type)) {
                         $subjectExpertTypeModel = SubjectExpertApplication::findBySubjectExpertId($subjectExpertId, ['resultCount' => ModelCache::RETURN_ALL, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-                        if(!empty($subjectExpertTypeModel)){
-                            foreach($subjectExpertTypeModel as $subjectExpertType){
+                        if (!empty($subjectExpertTypeModel)) {
+                            foreach ($subjectExpertTypeModel as $subjectExpertType) {
                                 $subjectExpertType->delete();
                             }
                         }
-        
+
                         $subjectExpertTypes = $this->type;
-                        foreach($subjectExpertTypes as $subjectExpertType){
+                        foreach ($subjectExpertTypes as $subjectExpertType) {
                             $subjectExpertTypeModel = new SubjectExpertApplication;
                             $subjectExpertTypeModel->subject_expert_id = $subjectExpertId;
                             $subjectExpertTypeModel->type = $subjectExpertType;
-                            if(!$subjectExpertTypeModel->save()){
-                                throw new \components\exceptions\AppException("Sorry, SubjectExpert cannot be save -" );
+                            if (!$subjectExpertTypeModel->save()) {
+                                throw new \components\exceptions\AppException("Sorry, SubjectExpert cannot be save -");
                             }
                         }
                     }
                     $this->saveAddress($subjectExpertId);
                 }
                 if (\yii\helpers\ArrayHelper::isIn($this->getScenario(), [self::SCENARIO_OTHER_DETAILS])) {
-                    if(!empty($this->qualifications)) {
+                    if (!empty($this->subjects)) {
+                        $prevSubjectModel = SubjectExpertSubject::findBySubjectExpertId($subjectExpertModel->id, ['resultCount' => ModelCache::RETURN_ALL, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+                        if (!empty($prevSubjectModel)) {
+                            foreach ($prevSubjectModel as $prevSubject) {
+                                $prevSubject->delete();
+                            }
+                        }
+                        $subjects = $this->subjects;
+                        foreach ($subjects as $subject) {
+                            $subjectsModel = new SubjectExpertSubject;
+                            $subjectsModel->subject_expert_id = $subjectExpertModel->id;
+                            $subjectsModel->subject_code = $subject["subject_code"];
+                            $subjectsModel->medium_code = $subject["medium_code"];
+                            if (!$subjectsModel->save(false)) {
+                                throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($subjectsModel->getErrors()));
+                            }
+                        }
+                    }
+                    if (!empty($this->qualifications)) {
                         $prevQualificationModel = SubjectExpertQualification::findBySubjectExpertId($subjectExpertModel->id, ['resultCount' => ModelCache::RETURN_ALL, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-                        if(!empty($prevQualificationModel)){
-                            foreach($prevQualificationModel as $prevQualification){
+                        if (!empty($prevQualificationModel)) {
+                            foreach ($prevQualificationModel as $prevQualification) {
                                 $prevQualification->delete();
                             }
                         }
                         $qualifications = $this->qualifications;
-                        foreach($qualifications as $qualification) {
+                        foreach ($qualifications as $qualification) {
                             $qualificationModel = new SubjectExpertQualification;
                             $qualificationModel->subject_expert_id = $subjectExpertModel->id;
-                            $qualificationModel->qualification_degree_id  = $qualification["qualification_degree_id"];
+                            $qualificationModel->qualification_degree_id = $qualification["qualification_degree_id"];
                             $qualificationModel->board_university_id = $qualification['board_university_id'];
                             $qualificationModel->division = $qualification['division'];
                             $qualificationModel->subject = $qualification['subject'];
-        
-                            if(!$qualificationModel->save(false)){
+
+                            if (!$qualificationModel->save(false)) {
                                 throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($qualificationModel->getErrors()));
-                                // throw new \components\exceptions\AppException("Sorry, SubjectExpert cannot be save -" . $ex->getMessage());
                             }
                         }
                     }
-        
-                    if(!empty($this->employments)) {
+
+                    if (!empty($this->employments)) {
                         $prevEmploymentModel = SubjectExpertEmployment::findBySubjectExpertId($subjectExpertModel->id, ['resultCount' => ModelCache::RETURN_ALL, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-                        if(!empty($prevEmploymentModel)){
-                            foreach($prevEmploymentModel as $prevEmployment){
+                        if (!empty($prevEmploymentModel)) {
+                            foreach ($prevEmploymentModel as $prevEmployment) {
                                 $prevEmployment->delete();
                             }
                         }
-        
+
                         $employments = $this->employments;
-                        foreach($employments as $employment) {
+                        foreach ($employments as $employment) {
                             $employmentModel = new SubjectExpertEmployment;
                             $employmentModel->subject_expert_id = $subjectExpertModel->id;
                             $employmentModel->office_name = $employment['office_name'];
                             $employmentModel->designation = $employment['designation'];
                             $employmentModel->start_date = $employment['start_date'];
                             $employmentModel->end_date = $employment['end_date'];
-        
-                            if(!$employmentModel->save()){
-                                throw new \components\exceptions\AppException("Sorry, SubjectExpert cannot be save -" );
+
+                            if (!$employmentModel->save()) {
+                                throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($employmentModel->getErrors()));
                             }
                         }
-                        
+
                     }
                 }
-            }
-            else {
+            } else {
                 throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($subjectExpertModel->getErrors()));
             }
             $transaction->commit();
 
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception$ex) {
             $transaction->rollBack();
             throw new \components\exceptions\AppException($ex->getMessage());
         }
@@ -184,76 +202,66 @@ class SubjectExpertForm extends Model
 
     public function uploadDocuments($subjectExpertId)
     {
-        if(!empty($this->profile_media)){
+        if (!empty($this->profile_media)) {
             $this->profile_media_id = $this->uploadFile($this->profile_media)['orig'];
         }
-        if(!empty($this->aadhaar_media)){
+        if (!empty($this->aadhaar_media)) {
             $this->aadhaar_media_id = $this->uploadFile($this->aadhaar_media)['orig'];
         }
-        if(!empty($this->document_media)){
+        if (!empty($this->document_media)) {
             $this->document_media_id = $this->uploadFile($this->document_media)['orig'];
         }
-        if(!empty($this->employment_media)){
+        if (!empty($this->employment_media)) {
             $this->employment_media_id = $this->uploadFile($this->employment_media)['orig'];
         }
 
         $documents = [];
-            $uploadedDocuments = SubjectExpertDocument::findBySubjectExpertId($subjectExpertId, [
-                                                    'resultCount' => ModelCache::RETURN_ALL,
-                                        ]);
-            if(!empty($uploadedDocuments)) {
-                foreach($uploadedDocuments as $document) {
-                    $documents[$document['type']] = $document['id'];
-                }
-            }
-
-        
-        if(!empty($this->profile_media_id)){
-            if(!$this->saveDocument(SubjectExpertDocument::TYPE_PHOTO, $subjectExpertId, $this->profile_media_id))
-            {
-                return false;
+        $uploadedDocuments = SubjectExpertDocument::findBySubjectExpertId($subjectExpertId, [
+            'resultCount' => ModelCache::RETURN_ALL]);
+        if (!empty($uploadedDocuments)) {
+            foreach ($uploadedDocuments as $document) {
+                $documents[$document['type']] = $document['id'];
             }
         }
-        else {
+
+        if (!empty($this->profile_media_id)) {
+            if (!$this->saveDocument(SubjectExpertDocument::TYPE_PHOTO, $subjectExpertId, $this->profile_media_id)) {
+                return false;
+            }
+        } else {
             if (empty($documents[SubjectExpertDocument::TYPE_PHOTO])) {
                 $this->addError('photo_media', 'Please upload principal photo.');
                 return false;
             }
         }
 
-        if(!empty($this->aadhaar_media_id)){
-            if(!$this->saveDocument(SubjectExpertDocument::TYPE_AADHAAR, $subjectExpertId, $this->aadhaar_media_id))
-            {
+        if (!empty($this->aadhaar_media_id)) {
+            if (!$this->saveDocument(SubjectExpertDocument::TYPE_AADHAAR, $subjectExpertId, $this->aadhaar_media_id)) {
                 return false;
             }
-        }
-        else {
+        } else {
             if (empty($documents[SubjectExpertDocument::TYPE_AADHAAR])) {
                 $this->addError('aadhaar_media', 'Please upload aadhaar.');
                 return false;
             }
         }
 
-        if(!empty($this->document_media_id)){
-            if(!$this->saveDocument(SubjectExpertDocument::TYPE_DOCUMENT, $subjectExpertId, $this->document_media_id))
-            {
+        if (!empty($this->document_media_id)) {
+            if (!$this->saveDocument(SubjectExpertDocument::TYPE_DOCUMENT, $subjectExpertId, $this->document_media_id)) {
                 return false;
             }
-        }
-        else {
+        } else {
             if (empty($documents[SubjectExpertDocument::TYPE_DOCUMENT])) {
                 $this->addError('document_media', 'Please upload Highest Qualification Certificate.');
                 return false;
             }
         }
 
-        if(!empty($this->employment_media_id)){
-            if(!$this->saveDocument(SubjectExpertDocument::TYPE_EMPLOYMENT, $subjectExpertId, $this->employment_media_id))
-            {
+        if (!empty($this->employment_media_id)) {
+            if (!$this->saveDocument(SubjectExpertDocument::TYPE_EMPLOYMENT, $subjectExpertId, $this->employment_media_id)) {
                 return false;
             }
-        }
-        else {
+        } else {
             if (empty($documents[SubjectExpertDocument::TYPE_EMPLOYMENT])) {
                 $this->addError('employment_media', 'Please upload Last Employment media.');
                 return false;
@@ -267,27 +275,27 @@ class SubjectExpertForm extends Model
     public function saveDocument($type, $subjectExpertId, $mediaId)
     {
         $profileModel = SubjectExpertDocument::findBySubjectExpertId($subjectExpertId, ['type' => $type, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-        
-        if(empty($profileModel)){
+
+        if (empty($profileModel)) {
             $profileModel = new SubjectExpertDocument;
-            $profileModel->loadDefaultValues(TRUE);
+            $profileModel->loadDefaultValues(true);
             $profileModel->subject_expert_id = $subjectExpertId;
             $profileModel->media_id = $mediaId;
             $profileModel->type = $type;
-        }else{
+        } else {
             $profileModel->media_id = $mediaId;
         }
         // echo "<pre>"; print_r($profileModel); die;
-        if($profileModel->save()){
+        if ($profileModel->save()) {
             return true;
         }
         return false;
-    } 
+    }
 
     public function loadSubjectExpertDetail()
     {
         $subjectExpertData = SubjectExpert::findByUserId(Yii::$app->user->id);
-        if(empty($subjectExpertData)){
+        if (empty($subjectExpertData)) {
             throw new \components\exceptions\AppException('Invalid guid');
         }
         $this->id = $subjectExpertData['id'];
@@ -296,8 +304,8 @@ class SubjectExpertForm extends Model
         $this->designation = $subjectExpertData['designation'];
         $this->date_of_birth = $subjectExpertData['date_of_birth'];
         $this->gender = $subjectExpertData['gender'];
-        $this->email = $subjectExpertData['email'];
-        $this->mobile = $subjectExpertData['mobile'];
+        $this->email = Yii::$app->user->identity->email;
+        $this->mobile = Yii::$app->user->identity->mobile;
         $this->retirement_date = $subjectExpertData['retirement_date'];
         $this->experience_year = $subjectExpertData['experience_year'];
         $this->aadhaar_no = $subjectExpertData['aadhaar_no'];
@@ -312,26 +320,31 @@ class SubjectExpertForm extends Model
         $this->loadAddressData();
         $this->loadSubjectExpertType();
 
-        $qualifications = SubjectExpertQualification::findBySubjectExpertId($subjectExpertData['id'], ['resultCount' =>ModelCache::RETURN_ALL]);
-        if(!empty($qualifications)){
+        $qualifications = SubjectExpertQualification::findBySubjectExpertId($subjectExpertData['id'], ['resultCount' => ModelCache::RETURN_ALL]);
+        if (!empty($qualifications)) {
             $this->qualifications = $qualifications;
         }
 
-        $employments = SubjectExpertEmployment::findBySubjectExpertId($subjectExpertData['id'], ['resultCount' =>ModelCache::RETURN_ALL]);
-        if(!empty($employments)){
+        $employments = SubjectExpertEmployment::findBySubjectExpertId($subjectExpertData['id'], ['resultCount' => ModelCache::RETURN_ALL]);
+        if (!empty($employments)) {
             $this->employments = $employments;
-        } 
+        }
+
+        $subjects = SubjectExpertSubject::findBySubjectExpertId($subjectExpertData['id'], ['resultCount' => ModelCache::RETURN_ALL]);
+        if (!empty($subjects)) {
+            $this->subjects = $subjects;
+        }
     }
 
     public function loadAddressData()
     {
         $addressData = SubjectExpertAddress::findBySubjectExpertId($this->id, ['resultCount' => ModelCache::RETURN_ALL]);
-        if(empty($addressData)){
+        if (empty($addressData)) {
             return false;
         }
 
-        foreach($addressData as $address){
-            if($address['address_type'] == SubjectExpertAddress::ADDRESS_TYPE_PERMANENT){
+        foreach ($addressData as $address) {
+            if ($address['address_type'] == SubjectExpertAddress::ADDRESS_TYPE_PERMANENT) {
                 $this->address1 = $address['address1'];
                 $this->address2 = $address['address2'];
                 $this->address3 = $address['address3'];
@@ -341,7 +354,7 @@ class SubjectExpertForm extends Model
                 $this->pincode = $address['pincode'];
             }
 
-            if($address['address_type'] == SubjectExpertAddress::ADDRESS_TYPE_CORRESPONDENCE){
+            if ($address['address_type'] == SubjectExpertAddress::ADDRESS_TYPE_CORRESPONDENCE) {
                 $this->cores_address1 = $address['address1'];
                 $this->cores_address2 = $address['address2'];
                 $this->cores_address3 = $address['address3'];
@@ -350,20 +363,20 @@ class SubjectExpertForm extends Model
                 $this->cores_district_code = $address['district_code'];
                 $this->cores_pincode = $address['pincode'];
             }
-            
+
         }
     }
 
     public function loadSubjectExpertType()
     {
         $subjectExpertTypes = SubjectExpertApplication::findBySubjectExpertId($this->id, ['resultCount' => ModelCache::RETURN_ALL]);
-        if(empty($subjectExpertTypes)){
+        if (empty($subjectExpertTypes)) {
             return false;
         }
 
-        if(!empty($subjectExpertTypes)){
+        if (!empty($subjectExpertTypes)) {
             $i = 0;
-            foreach($subjectExpertTypes as $subjectExpertType){
+            foreach ($subjectExpertTypes as $subjectExpertType) {
                 $this->type[$i] = $subjectExpertType['type'];
                 $i++;
             }
@@ -372,7 +385,7 @@ class SubjectExpertForm extends Model
 
     public function uploadFile($file)
     {
-        $uploadDir = \Yii::$app->params['upload.dir.accr'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
+        $uploadDir = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
         $fileName = time() . '_' . $file->name;
         $filePath = $uploadDir . '/' . $fileName;
 
@@ -388,21 +401,21 @@ class SubjectExpertForm extends Model
             $model = new \common\models\Media;
             return $model->processLocalFileAndCreateNewMedia($filePath, $options);
         }
-        
+
         return false;
     }
 
     public function saveAddress($subjectExpertId = null)
     {
-        if(empty($subjectExpertId)){
+        if (empty($subjectExpertId)) {
             throw new \components\exceptions\AppException("Some thing went wrong while saving member!");
         }
 
         $permanentAddressModel = SubjectExpertAddress::findBySubjectExpertId($subjectExpertId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT, 'type' => SubjectExpertAddress::ADDRESS_TYPE_PERMANENT]);
-        if(empty($permanentAddressModel)){
+        if (empty($permanentAddressModel)) {
             $permanentAddressModel = new SubjectExpertAddress;
-            $permanentAddressModel->loadDefaultValues(TRUE);
-            $permanentAddressModel->subject_expert_id  = $subjectExpertId;
+            $permanentAddressModel->loadDefaultValues(true);
+            $permanentAddressModel->subject_expert_id = $subjectExpertId;
             $permanentAddressModel->address_type = SubjectExpertAddress::ADDRESS_TYPE_PERMANENT;
         }
 
@@ -416,14 +429,14 @@ class SubjectExpertForm extends Model
         $permanentAddressModel->save();
 
         $coresspondAddressModel = $permanentAddressModel = SubjectExpertAddress::findBySubjectExpertId($subjectExpertId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT, 'type' => SubjectExpertAddress::ADDRESS_TYPE_CORRESPONDENCE]);
-        if(empty($coresspondAddressModel)){
+        if (empty($coresspondAddressModel)) {
             $coresspondAddressModel = new SubjectExpertAddress;
-            $coresspondAddressModel->loadDefaultValues(TRUE);
-            $coresspondAddressModel->subject_expert_id  = $subjectExpertId;
+            $coresspondAddressModel->loadDefaultValues(true);
+            $coresspondAddressModel->subject_expert_id = $subjectExpertId;
             $coresspondAddressModel->address_type = SubjectExpertAddress::ADDRESS_TYPE_CORRESPONDENCE;
         }
-        if($this->same_as_permanent == true){
-            
+        if ($this->same_as_permanent == true) {
+
             $coresspondAddressModel->address1 = $this->address1;
             $coresspondAddressModel->address2 = $this->address2;
             $coresspondAddressModel->address3 = $this->address3;
@@ -431,8 +444,8 @@ class SubjectExpertForm extends Model
             $coresspondAddressModel->state_code = $this->state_code;
             $coresspondAddressModel->district_code = $this->district_code;
             $coresspondAddressModel->pincode = $this->pincode;
-                
-        }else{
+
+        } else {
             $coresspondAddressModel->address1 = $this->cores_address1;
             $coresspondAddressModel->address2 = $this->cores_address2;
             $coresspondAddressModel->address3 = $this->cores_address3;
@@ -458,7 +471,5 @@ class SubjectExpertForm extends Model
         }
         return $list;
     }
-
-    
 
 }

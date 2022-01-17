@@ -290,13 +290,45 @@ SubjectExpertController.CreateUpdate = (function ($) {
             });
         });
 
+        $('.add-subject').off('click', '.add-subject').on('click', function (e) {
+            e.stopPropagation();
+            e.preventDefault();
+            e.stopImmediatePropagation();
+
+            var addForm = true;
+            var divClone = $("#template-subject").clone();
+            divClone.find('.row').append('<div class="col-12 col-md-3 col-lg-3"><span style="margin: 10%" class="button button--left-res-full button--small button--radius orange deleteRow" onclick="$(this).closest(\'.row\').remove();">Delete</span></div>');
+            var divData = divClone.html();
+            var formNo = $("#template-subject").clone().data("form");
+            var newFormNo = formNo + 1;
+            $("#template-subject").attr("data-form", newFormNo);
+            $(".subject-data").append(divData);
+            $(".subject-data").children("#subjectRow_0").attr("id", "subjectRow" + newFormNo);
+            $("#subjectRow" + newFormNo).find("#subject_code-input").attr("id", "subject_code-input" + newFormNo);
+            $("#subjectRow" + newFormNo).find("#medium_code-input").attr("id", "medium_code-input" + newFormNo);
+            
+            $("#subject_code-input" + newFormNo).attr("name", "SubjectExpertForm[subjects]["+ newFormNo  +"][subject_code]");
+            $("#medium_code-input" + newFormNo).attr("name", "SubjectExpertForm[subjects]["+ newFormNo  +"][medium_code]");
+            
+            $("#subjectRow" + newFormNo).find("select").addClass("chosen-select" + newFormNo);
+            $("#subjectRow" + newFormNo).find("select").removeClass("chosen-select");
+            $("#subjectRow" + newFormNo).find(".chosen-container-single").remove();
+            $(".chosen-select" + newFormNo).chosen();
+            $("#subjectRow" + newFormNo).find("#subject_input_chosen").attr("id", "subject_input" + newFormNo + "_chosen");
+            $(".chosen-select" + newFormNo).trigger("chosen");
+            return;
+        });
+
         $('.add-qualification').off('click', '.add-qualification').on('click', function (e) {
             e.stopPropagation();
             e.preventDefault();
             e.stopImmediatePropagation();
 
             var addForm = true;
-            var divData = $("#template-university").clone().html();
+            // var divData = $("#template-university").clone().html();
+            var divClone = $("#template-university").clone();
+            divClone.find('.row').append('<div class="col-12 col-md-3 col-lg-3"><span style="margin: 10%" class="button button--left-res-full button--small button--radius orange deleteRow" onclick="$(this).closest(\'.row\').remove();">Delete</span></div>');
+            var divData = divClone.html();
             var formNo = $("#template-university").clone().data("form");
             var newFormNo = formNo + 1;
             $("#template-university").attr("data-form", newFormNo);
@@ -327,7 +359,10 @@ SubjectExpertController.CreateUpdate = (function ($) {
             e.stopImmediatePropagation();
 
             var addForm = true;
-            var divData = $("#template-employment").clone().html();
+            // var divData = $("#template-employment").clone().html();
+            var divClone = $("#template-employment").clone();
+            divClone.find('.row').append('<div class="col-12 col-md-3 col-lg-3"><span style="margin: 10%" class="button button--left-res-full button--small button--radius orange deleteRow" onclick="$(this).closest(\'.row\').remove();">Delete</span></div>');
+            var divData = divClone.html();
             var formNo = $("#template-employment").clone().data("form");
             var newFormNo = formNo + 1;
             $("#template-employment").attr("data-form", newFormNo);
@@ -580,7 +615,7 @@ SubjectExpertController.CreateUpdate = (function ($) {
                 return;
             }
             $.ajax({
-                url: '/api/add-subject-expert',
+                url: '/subject-expert/add-subject-expert',
                 method: 'post',
                 data: subjectExpertData,
                 success: function (data) {

@@ -2,12 +2,9 @@
 
 namespace frontend\controllers;
 
-use frontend\models\SubjectExpertForm;
 use common\models\caching\ModelCache;
 use common\models\SubjectExpert;
-use common\models\CentreRegistration;
-use common\models\CentreActivity;
-use common\models\CentreRegistrationDocument;
+use frontend\models\SubjectExpertForm;
 use Yii;
 use yii\web\UploadedFile;
 
@@ -18,8 +15,8 @@ class SubjectExpertController extends AppController
     private $subjectExpertId = 0;
     private $subjectExpertGuid;
     private $step = 0;
-    private $_subjectExpertModel = NULL;
-    private $_userModel = NULL;
+    private $_subjectExpertModel = null;
+    private $_userModel = null;
     private $applicationStatus = 0;
 
     public function behaviors()
@@ -55,7 +52,7 @@ class SubjectExpertController extends AppController
             $this->userGuid = Yii::$app->user->identity->guid;
             $this->_subjectExpertModel = SubjectExpert::findByUserId($this->userId, [
                 'resultCount' => ModelCache::RETURN_ONE,
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
             ]);
             $this->subjectExpertId = $this->_subjectExpertModel->id;
             $this->subjectExpertGuid = $this->_subjectExpertModel->guid;
@@ -67,9 +64,14 @@ class SubjectExpertController extends AppController
                 exit;
             }
         }
-        
 
         return $parentAction;
+    }
+
+    public function actionDashboard()
+    {
+        // $this->sendMessage();
+        return $this->render('dashboard');
     }
 
     public function actionCheckSubjectExpertData()
@@ -81,21 +83,21 @@ class SubjectExpertController extends AppController
             }
             $aiRecord = \common\models\SubjectExpert::findByUsername($postData['email']);
             $mobileCount = \common\models\SubjectExpert::findByMobile($postData['mobile'], [
-                        'countOnly' => 1,
-                        'resultCount' => 'all'
+                'countOnly' => 1,
+                'resultCount' => 'all',
             ]);
             $data = [];
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             if (!empty($aiRecord)) {
                 $data = [
                     'existEmail' => 1,
-                    'mobileCount' => $mobileCount
+                    'mobileCount' => $mobileCount,
                 ];
                 return $data;
             }
             return $data = [
                 'existEmail' => 0,
-                'mobileCount' => $mobileCount
+                'mobileCount' => $mobileCount,
             ];
         }
     }
@@ -118,32 +120,31 @@ class SubjectExpertController extends AppController
             if ($result == 0) {
                 return [
                     'status' => $result,
-                    'message' => 'Something Went wrong while saving the data'
+                    'message' => 'Something Went wrong while saving the data',
                 ];
             }
             if ($result == 1) {
                 return [
                     'status' => $result,
-                    'message' => 'This email is already registered. Please register by using a different email address'
+                    'message' => 'This email is already registered. Please register by using a different email address',
                 ];
             }
             if ($result == 2) {
                 $this->setSuccessMessage('Login details sent to your registered email. Add others details now');
                 return [
                     'status' => $result,
-                    'message' => ''
+                    'message' => '',
                 ];
             }
 
         }
     }
 
-
     public function actionBasicDetails()
     {
         $model = new SubjectExpertForm;
         $model->setScenario(SubjectExpertForm::SCENARIO_BASIC_DETAILS);
-        if(!empty($this->subjectExpertId)){
+        if (!empty($this->subjectExpertId)) {
             $model->id = $this->subjectExpertId;
             $model->guid = $this->subjectExpertGuid;
             $model->loadSubjectExpertDetail();
@@ -164,9 +165,8 @@ class SubjectExpertController extends AppController
             $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
         }
 
-
         return $this->render('subject-expert-form', [
-            'model' => $model
+            'model' => $model,
         ]);
 
     }
@@ -193,7 +193,7 @@ class SubjectExpertController extends AppController
         }
 
         return $this->render('subject-expert-form', [
-            'model' => $model
+            'model' => $model,
         ]);
     }
 
@@ -213,17 +213,17 @@ class SubjectExpertController extends AppController
             $model->aadhaar_media = UploadedFile::getInstance($model, 'aadhaar_media');
             $model->document_media = UploadedFile::getInstance($model, 'document_media');
             $model->employment_media = UploadedFile::getInstance($model, 'employment_media');
-            
+
             if ($model->validate() && $model->save() && $model->uploadDocuments($this->subjectExpertId)) {
-                return $this->redirect(\yii\helpers\Url::toRoute(['review']));
+                // return $this->redirect(\yii\helpers\Url::toRoute(['review']));
             }
             $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
 
         }
 
         return $this->render('subject-expert-form', [
-            'model' => $model
-]);
+            'model' => $model,
+        ]);
 
     }
 
@@ -238,21 +238,23 @@ class SubjectExpertController extends AppController
         if ($this->step < SubjectExpertForm::FORM_STEP_3) {
             return $this->redirect(\yii\helpers\Url::toRoute(['upload-document']));
         }
-        
 
         $model = new SubjectExpertForm();
         $model->setScenario(SubjectExpertForm::SCENARIO_UPLOAD_DOCUMENT);
         $model->loadSubjectExpertDetail();
-
+        // print_r(Yii::$app->request->post());die;
         if (Yii::$app->request->isPost) {
             $postData = Yii::$app->request->post();
-            if(!empty($postData['accept'])){
-                $subjectExpertModel =  SubjectExpert::findById($this->subjectExpertId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-                if(!empty($subjectExpertModel)){
+            // print_r($postData);die;
+            if (!empty($postData['accept'])) {
+                $subjectExpertModel = SubjectExpert::findById($this->subjectExpertId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+                if (!empty($subjectExpertModel)) {
                     $subjectExpertModel->form_step = SubjectExpertForm::FORM_STEP_4;
-                    if($subjectExpertModel->save()){
+                    $subjectExpertModel->application_no = $subjectExpertModel->createApplicationNo();
+                    $subjectExpertModel->saveSubjectExpertYear();
+                    if ($subjectExpertModel->save()) {
                         return $this->redirect(\yii\helpers\Url::toRoute(['thank-you']));
-                    }else{
+                    } else {
                         $this->setErrorMessage(\components\Helper::convertModelErrorsToString($subjectExpertModel->getErrors()));
                     }
 
@@ -261,10 +263,10 @@ class SubjectExpertController extends AppController
             }
             $this->setErrorMessage("Please accept the form");
 
-        }  
-        
+        }
+
         return $this->render('subject-expert-form', [
-            'model' => $model
+            'model' => $model,
         ]);
     }
 

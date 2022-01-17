@@ -10,12 +10,11 @@ use Yii;
  * @property int $id
  * @property int $user_id
  * @property string $guid
+ * @property string|null $application_no
  * @property string $name
  * @property string $designation
  * @property string $date_of_birth
  * @property int $gender
- * @property string $email
- * @property int $mobile
  * @property int|null $level
  * @property int|null $aadhaar_no
  * @property int|null $is_working
@@ -32,6 +31,7 @@ use Yii;
  * @property User $createdBy
  * @property SubjectExpertAddress[] $subjectExpertAddresses
  * @property SubjectExpertApplication[] $subjectExpertApplications
+ * @property SubjectExpertDocument[] $subjectExpertDocuments
  * @property SubjectExpertEmployment[] $subjectExpertEmployments
  * @property SubjectExpertQualification[] $subjectExpertQualifications
  * @property SubjectExpertSubject[] $subjectExpertSubjects
@@ -54,14 +54,13 @@ class SubjectExpert extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['user_id', 'guid', 'name', 'designation', 'date_of_birth', 'gender', 'email', 'mobile'], 'required'],
-            [['user_id', 'gender', 'mobile', 'level', 'aadhaar_no', 'is_working', 'experience_year', 'application_status', 'same_as_permanent', 'form_step', 'status', 'created_on', 'modified_on', 'created_by'], 'integer'],
+            [['user_id', 'guid', 'name', 'designation', 'date_of_birth', 'gender'], 'required'],
+            [['user_id', 'gender', 'level', 'aadhaar_no', 'is_working', 'experience_year', 'application_status', 'same_as_permanent', 'form_step', 'status', 'created_on', 'modified_on', 'created_by'], 'integer'],
             [['date_of_birth', 'retirement_date'], 'safe'],
             [['guid'], 'string', 'max' => 36],
-            [['name', 'designation', 'email'], 'string', 'max' => 255],
+            [['application_no'], 'string', 'max' => 16],
+            [['name', 'designation'], 'string', 'max' => 255],
             [['guid'], 'unique'],
-            [['email'], 'unique'],
-            [['mobile'], 'unique'],
             [['user_id'], 'unique'],
             [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['user_id' => 'id']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
@@ -77,12 +76,11 @@ class SubjectExpert extends \yii\db\ActiveRecord
             'id' => 'ID',
             'user_id' => 'User ID',
             'guid' => 'Guid',
+            'application_no' => 'Application No',
             'name' => 'Name',
             'designation' => 'Designation',
             'date_of_birth' => 'Date Of Birth',
             'gender' => 'Gender',
-            'email' => 'Email',
-            'mobile' => 'Mobile',
             'level' => 'Level',
             'aadhaar_no' => 'Aadhaar No',
             'is_working' => 'Is Working',
@@ -126,6 +124,16 @@ class SubjectExpert extends \yii\db\ActiveRecord
     public function getSubjectExpertApplications()
     {
         return $this->hasMany(SubjectExpertApplication::className(), ['subject_expert_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[SubjectExpertDocuments]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjectExpertDocuments()
+    {
+        return $this->hasMany(SubjectExpertDocument::className(), ['subject_expert_id' => 'id']);
     }
 
     /**

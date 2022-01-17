@@ -22,6 +22,8 @@ class SubjectExpert extends BaseSubjectExpert implements IdentityInterface
     const STATUS_FINAL_VERIFIED = 5;
     const STATUS_REJECTED = 3;
 
+    const APPLICATION_NO_PREFIX = 'SE';
+
     public function behaviors()
     {
         return [
@@ -37,8 +39,6 @@ class SubjectExpert extends BaseSubjectExpert implements IdentityInterface
                 'attributes' => ['name',
                     'designation',
                     'date_of_birth',
-                    'email',
-                    'mobile',
                     'aadhaar_no',
                 ],
             ],
@@ -49,16 +49,12 @@ class SubjectExpert extends BaseSubjectExpert implements IdentityInterface
                         'name' => 'cleanEncodeUTF8',
                         'designation' => 'cleanEncodeUTF8',
                         'date_of_birth' => 'cleanEncodeUTF8',
-                        'email' => 'cleanEncodeUTF8',
-                        'mobile' => 'cleanEncodeUTF8',
                         'aadhaar_no' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'name' => 'cleanEncodeUTF8',
                         'designation' => 'cleanEncodeUTF8',
                         'date_of_birth' => 'cleanEncodeUTF8',
-                        'email' => 'cleanEncodeUTF8',
-                        'mobile' => 'cleanEncodeUTF8',
                         'aadhaar_no' => 'cleanEncodeUTF8',
                     ],
                 ],
@@ -141,6 +137,10 @@ class SubjectExpert extends BaseSubjectExpert implements IdentityInterface
         $modelAQ = self::find();
         $tableName = self::tableName();
 
+        if (isset($params['email']) || isset($params['mobile'])) {
+            $params['joinUserTable'] = true;
+        }
+
         if (isset($params['selectCols']) && !empty($params['selectCols'])) {
             $modelAQ->select($params['selectCols']);
         } else {
@@ -159,12 +159,16 @@ class SubjectExpert extends BaseSubjectExpert implements IdentityInterface
             $modelAQ->andWhere($tableName . '.user_id =:userId', [':userId' => $params['userId']]);
         }
 
+        if (isset($params['joinUserTable'])) {
+            $modelAQ->innerJoin('user', 'user.id = ' . $tableName . '.user_id');
+        }
+
         if (isset($params['email'])) {
-            $modelAQ->andWhere($tableName . '.email =:email', [':email' => $params['email']]);
+            $modelAQ->andWhere('user.email =:email', [':email' => $params['email']]);
         }
 
         if (isset($params['mobile'])) {
-            $modelAQ->andWhere($tableName . '.mobile =:mobile', [':mobile' => $params['mobile']]);
+            $modelAQ->andWhere('user.mobile =:mobile', [':mobile' => $params['mobile']]);
         }
 
         if (isset($params['search'])) {
@@ -260,8 +264,8 @@ class SubjectExpert extends BaseSubjectExpert implements IdentityInterface
         $subjectExpertModel->designation = $subjectExpertData['designation'];
         $subjectExpertModel->date_of_birth = $subjectExpertData['date_of_birth'];
         $subjectExpertModel->gender = $subjectExpertData['gender'];
-        $subjectExpertModel->email = $subjectExpertData['email'];
-        $subjectExpertModel->mobile = $subjectExpertData['mobile'];
+        // $subjectExpertModel->email = $subjectExpertData['email'];
+        // $subjectExpertModel->mobile = $subjectExpertData['mobile'];
         $subjectExpertModel->level = $subjectExpertData['level'] ?? 1;
         // if (!empty($subjectExpertData['subject_code'])) {
         //     $subjectExpertModel->subject_code = $subjectExpertData['subject_code'];
@@ -309,4 +313,46 @@ class SubjectExpert extends BaseSubjectExpert implements IdentityInterface
         $user = self::findById($id, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
         Yii::$app->user->login($user, 3600 * 60 * 60);
     }
+
+    public function createApplicationNo()
+    {
+        $applicationNo = '';
+        while (true) {
+            $applicationNo = self::APPLICATION_NO_PREFIX . date('Ymd') . rand(1000, 9999);
+            $exists = self::find()->where('application_no = :applicationNo ', [':applicationNo' => $applicationNo])->exists();
+            if (!$exists) {
+                break;
+            }
+        }
+        return $applicationNo;
+    }
+
+    public function saveSubjectExpertYear()
+    {
+        $activeBlock = Block::getActiveBlockDate(Stream::STREAM_1CODE);
+        $activeBlockCode = isset($activeBlock['block_code']) ? $activeBlock['block_code'] : $activeBlock;
+        $subjectExpertBlock = ($activeBlockCode == Block::STREAM_1BLOCK_2_CODE) ?  Block::STREAM_1BLOCK_1_CODE : Block::STREAM_1BLOCK_2_CODE;
+        $subjectExpertYear = $activeBlock['academic_year_code'];        
+
+        $subjectExpertYearModel = SubjectExpertYear::findBySubjectExpertId($this->id, [
+            'subjectExpertYear' => $subjectExpertYear,
+            'subjectExpertBlock' => $subjectExpertBlock,
+            'resultCount' => ModelCache::RETURN_ALL, 
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if (!$subjectExpertYearModel) {
+            $subjectExpertYearModel = new SubjectExpertYear();
+            $subjectExpertYearModel->subject_expert_id = $this->id;
+            $subjectExpertYearModel->subject_expert_year = $subjectExpertYear;
+            $subjectExpertYearModel->subject_expert_block = $subjectExpertBlock;
+            $subjectExpertYearModel->application_status = $this->application_status;
+            if (!$subjectExpertYearModel->save()) {
+                throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($subjectExpertYearModel->errors));
+            }
+        }
+
+        return true;
+    }
+
 }
