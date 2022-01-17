@@ -50,6 +50,8 @@ trait StudentTmaTrait
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->study_center_id = $this->studyCenterId;
+         $searchModel->current_year = $entryOpen['academic_year_code'];
+        $searchModel->current_block = $entryOpen['block_code'];
          $searchModel->tma_received_status = TRUE;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams, Student::TMA_PREVIOUS_YEAR);
         return $this->render('tma_list', [
@@ -110,6 +112,9 @@ trait StudentTmaTrait
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->study_center_id = $this->studyCenterId;
+        $searchModel->current_year = $entryOpen['academic_year_code'];
+        $searchModel->current_block = $entryOpen['block_code'];
+        $searchModel->tma_received_status = FALSE;
         $searchModel->tma_received_status = FALSE;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams, Student::TMA_PREVIOUS_YEAR);
         return $this->render('tma_received', [

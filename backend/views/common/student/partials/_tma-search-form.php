@@ -42,6 +42,7 @@ $academicYearList = \common\models\AcademicYear::getAllAcademicYears([
                 ?>
             </li>
         <?php endif; ?>
+         <?php if($type != \common\models\Student::TMA_CURRENT_SESSION): ?>
         <li>
             <?=
                 $form->field($model, 'block_code', [
@@ -57,6 +58,7 @@ $academicYearList = \common\models\AcademicYear::getAllAcademicYears([
                 )->label(FALSE);
             ?>
         </li>
+         <?php endif; ?>
         <li>
             <?=
                 $form->field($model, 'course_code', [

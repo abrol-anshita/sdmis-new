@@ -31,6 +31,8 @@ class TmaSearch extends StudentSubject
     public $tma_status;
     public $tma_received_status;
     public $is_tma_checked;
+    public $current_year;
+    public $current_block;
 
     /**
      * @inheritdoc
@@ -61,19 +63,15 @@ class TmaSearch extends StudentSubject
      */
     public function search($params, $type, $options = [], $dataArr = false)
     {
-        $current_academic_code = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
-        $current_block = Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
-        $eligible_year = $current_academic_code - 5;
-        if ($current_block == Block::STREAM_1BLOCK_1_CODE) {
-            $blockCode = Block::STREAM_1BLOCK_1_CODE;
-            $academicCode = $current_academic_code;
-            $previousAcademicCode = $current_academic_code - 1;
+        $blockCode = $this->current_block;
+        if($this->current_block == Block::STREAM_1BLOCK_1_CODE){
+            $previousAcademicCode = $this->current_year - 1;
         }
-        if ($current_block == Block::STREAM_1BLOCK_2_CODE) {
-            $blockCode = Block::STREAM_1BLOCK_1_CODE;
-            $academicCode = $current_academic_code + 1;
-            $previousAcademicCode = $current_academic_code;
+        if($this->current_block == Block::STREAM_1BLOCK_2_CODE){
+            $previousAcademicCode = $this->current_year;
         }
+        $eligible_year = $this->current_year - 5;
+       
         $query = StudentSubject::find()
                 ->select('student_subject.student_id,'
                         . ' student_subject.subject_code, student_subject.tma_marks,student_subject.tma_revised_marks,student_subject.tma_media_id, student_subject.is_tma_checked,'
@@ -210,8 +208,8 @@ class TmaSearch extends StudentSubject
         if ($dataArr) {
             return $query->asArray()->all();
         }
-//    echo $query->createCommand()->rawSql;
-//    exit;
+    //echo $query->createCommand()->rawSql;
+    //exit;
         return $dataProvider;
     }
 
