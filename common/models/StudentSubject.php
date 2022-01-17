@@ -138,6 +138,10 @@ class StudentSubject extends BaseStudentSubject
             $modelAQ->andWhere($tableName . '.transfer_of_credit_status =:tocStatus', [':tocStatus' => $params['tocStatus']]);
         }
 
+        if(isset($params['tmaMediumCode']) && !empty($params['tmaMediumCode'])){
+            $modelAQ->andWhere($tableName . '.tma_medium_code =:tmaMediumCode', [':tmaMediumCode' => $params['tmaMediumCode']]);
+        }
+
         if (isset($params['isNullTMAMarks'])) {
             $modelAQ->andWhere($tableName . ".tma_marks IS NULL");
         }

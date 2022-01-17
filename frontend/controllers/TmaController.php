@@ -119,6 +119,9 @@ class TmaController extends AppController
         // print_r($tmaPapers);die;
 
         if (Yii::$app->request->isPost && !empty($subjectCode) &&  $model->load(Yii::$app->request->post()) ) {
+          
+            $mediumCode = Yii::$app->request->post('mediumCode');
+            $model->mediumCode = !empty($mediumCode) ? $mediumCode : ''; 
             $model->subject_code = $subjectCode;
             $model->tma_papers = UploadedFile::getInstance($model, 'tma_papers');
             $model->studentId = $this->_studentModel->id;

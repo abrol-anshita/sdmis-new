@@ -26,6 +26,7 @@ class UploadTmaForm extends \yii\base\Model
     public $subject_code;
     public $studentId;
     public $status;
+    public $mediumCode;
     
 
     /**
@@ -36,7 +37,7 @@ class UploadTmaForm extends \yii\base\Model
         return [
             [['subject_code','studentId','tma_papers'], 'required'],
             [['tma_papers'], 'file', 'extensions' => 'pdf', 'maxSize' => 5242880, 'tooBig' => 'The file size is too big. its size cannot exceed 5 mb.'],
-            [['tma_media_id'], 'integer'],
+            [['tma_media_id','mediumCode'], 'integer'],
             
         ];
     }
@@ -81,11 +82,13 @@ class UploadTmaForm extends \yii\base\Model
             if(empty($tma_media_id)){
                 return false;
             }
-            
-            $studentSubjectModal = \common\models\StudentSubject::findByStudentId($this->studentId, [
+
+            $subjectModelParams =[
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                 'subjectCode' => $this->subject_code
-            ]);
+            ]; 
+
+            $studentSubjectModal = \common\models\StudentSubject::findByStudentId($this->studentId, $subjectModelParams);
     
             if(empty($studentSubjectModal)){
                 throw new \Exception('Opps! An error has occured. Tma not uploaded.');
@@ -94,12 +97,14 @@ class UploadTmaForm extends \yii\base\Model
             $oldTmaMedia = $studentSubjectModal->tma_media_id;
             $oldTmaReceived = $studentSubjectModal->tma_received;
             $studentSubjectModal->tma_media_id = $tma_media_id;
+            $studentSubjectModal->tma_medium_code  = $this->mediumCode;
+
             if($oldTmaReceived == StudentSubject::TMA_FEE_RECEIVED){
                 $studentSubjectModal->tma_received = StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE;
             }else{
                 $studentSubjectModal->tma_received = StudentSubject::TMA_UPLOADED_ONLINE;
             }
-            if($studentSubjectModal->save(true,['tma_media_id', 'tma_received'])){
+            if($studentSubjectModal->save(true,['tma_media_id', 'tma_received','tma_medium_code'])){
                 $loggingParams = [
                     'student_id' => $this->studentId,
                     'status' => $this->status,

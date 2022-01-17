@@ -15,7 +15,7 @@ $this->registerJs('TmaController.createUpdate()');
         <div class="student-dashboard__content mb-4">
           <div class="col-lg-12 pt-4 pb-4">
             <div class="tma-wrapper">
-              <div class="tma-wrapper__contentsection">
+              <div class="tma-wrapper__contentsection js-tmaSubjectSection">
                 <h2 class="tma-wrapper__contentsection-head">View and Upload TMA</h2>
                 <h3 class="tma-wrapper__contentsection-subhead mb-0"><?= $tmaPapers[0]->subjectCode->name ?> TMA</h3>
                 <p class="text">Due Date - 31/1/2022, 11:59 PM</p>
@@ -30,7 +30,16 @@ $this->registerJs('TmaController.createUpdate()');
                   <li class="item"><span>Step 6</span> - Please ensure uploaded files do not contain any personal information like Name, phone, Reference No or Enrollment No</li>
                   <li class="item"><span>Step 7</span> - Once the files are selected, upload TMA files by clicking on the Submit button. You can update TMA response and re-submit it until an Evaluator is assigned or due date has passed.</li>
                 </ul>
-              
+                <?php
+                    $form = ActiveForm::begin([
+                        'id' => 'TmaForm',
+                        'options' => [
+                            'class' => 'widget__wrapper-searchFilter is__form',
+                            'autocomplete' => 'off',
+                            'enctype' => 'multipart/form-data'
+                        ],
+                    ]);
+                  ?>
                 <div class="row" style="margin-top:50px;">
                     <div class="col-lg-4">
                     
@@ -40,7 +49,7 @@ $this->registerJs('TmaController.createUpdate()');
                       <div class="chsn-noSearch">
                         <div class="cop-form--container">
                           <div class="dropdowns-customized chosen fs14__regular">
-                            <select data-placeholder="Choose medium" class="chzn-search chznSearchSingle medium-code">
+                            <select name="mediumCode" data-placeholder="Choose medium" class="chzn-search chznSearchSingle medium-code">
                             <?php
                             foreach ($tmaPapers as $key => $medium) :
                               $codeKey = !empty($medium->medium_code) ?  $medium->medium_code : $medium->subject_code ;
@@ -77,14 +86,14 @@ $this->registerJs('TmaController.createUpdate()');
                       <?php endforeach;?>
                   </div>
                   <?php
-                    $form = ActiveForm::begin([
-                        'id' => 'TmaForm',
-                        'options' => [
-                            'class' => 'widget__wrapper-searchFilter is__form',
-                            'autocomplete' => 'off',
-                            'enctype' => 'multipart/form-data'
-                        ],
-                    ]);
+                    // $form = ActiveForm::begin([
+                    //     'id' => 'TmaForm',
+                    //     'options' => [
+                    //         'class' => 'widget__wrapper-searchFilter is__form',
+                    //         'autocomplete' => 'off',
+                    //         'enctype' => 'multipart/form-data'
+                    //     ],
+                    // ]);
                   ?>
                   <div class="tma-wrapper__downloadsection-section">
                     <div class="head">Upload Files</div>
