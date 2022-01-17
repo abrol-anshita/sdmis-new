@@ -113,6 +113,16 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         },
                                     ],
                                     [
+                                        'attribute' => 'is_vocational',
+                                        'label' => 'Is Vocational',
+                                        'format' => 'raw',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return ($model->is_vocational) ? 'Yes' : 'No';
+                                        },
+                                    ],
+                                    [
                                         'attribute' => 'is_active',
                                         'label' => 'Status',
                                         'format' => 'raw',

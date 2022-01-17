@@ -14,6 +14,7 @@ class DuplicateDocumentForm extends Model
     public $document_type;
     public $delivery_type;
     public $enrollment_no;
+    public $supporting_document;
     /**
      * @var \common\models\User
      */
@@ -33,6 +34,8 @@ class DuplicateDocumentForm extends Model
                 'filter' => ['is_active' => \common\models\caching\ModelCache::IS_ACTIVE_YES],
                 'message' => 'There is no student with this Enrollment No.'
             ],
+            [['supporting_document'],
+                'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
         ];
     }
 

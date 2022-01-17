@@ -179,42 +179,42 @@ $actionDropdown = "<div class='cog-select'>"
                                 return (isset($data->tma_revised_marks)) ? $data->tma_revised_marks : '-';
                             }
                         ],
-                        [
-                            'attribute' => 'tma_media_id',
-                            'label' => 'TMA File',
-                            'format' => 'raw',
-                            'filter' => false,
-                            'sortLinkOptions' => ['class' => 'sort'],
-                            'value' => function ($data) {
+                        // [
+                        //     'attribute' => 'tma_media_id',
+                        //     'label' => 'TMA File',
+                        //     'format' => 'raw',
+                        //     'filter' => false,
+                        //     'sortLinkOptions' => ['class' => 'sort'],
+                        //     'value' => function ($data) {
 
-                                if ($data->tma_media_id && !empty($data->tmaMedia)) {
+                        //         if ($data->tma_media_id && !empty($data->tmaMedia)) {
                                     
-                                    return Html::a("<span class='fa fa-file-pdf-o'><span class='title'></span>", Yii::$app->amazons3->getPrivateMediaUrl($data->tmaMedia->cdn_path), ['class' => 'media', 'title' => $data->tmaMedia->filename, 'data-fancybox' => '']);
-                                }
-                                return "-";
-                            },
-                        ],
-                        [
-                            'attribute' => 'is_tma_checked',
-                            'label' => 'Is Tma Checked', 
-                            'format' => 'raw',
-                            'filter' => false,
-                            'sortLinkOptions' => ['class' => 'sort'],
-                            'value' => function ($data) {
-                                if ($data->is_tma_checked) {
-                                    return Html::a("<span class='badge badge-success'><span class='title'>TMA Checked</span></span>", "javascript:;", ['title' => 'Verified']);
-                                }
-                                else {
-                                    return Html::a("<span class='badge badge-danger'><span class='title'>Tma Not Checked</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', [
-                                        'class' => 'checkTma', 
-                                        'title' => 'Pending', 
-                                        'data-guid' => $data->student->guid,
-                                        'data-subject-code' => $data->subject_code,
-                                        'data-url' => yii\helpers\Url::toRoute(['/student/is-tma-checked'])
-                                    ]);
-                                }
-                            },
-                        ], 
+                        //             return Html::a("<span class='fa fa-file-pdf-o'><span class='title'></span>", Yii::$app->amazons3->getPrivateMediaUrl($data->tmaMedia->cdn_path), ['class' => 'media', 'title' => $data->tmaMedia->filename, 'data-fancybox' => '']);
+                        //         }
+                        //         return "-";
+                        //     },
+                        // ],
+                        // [
+                        //     'attribute' => 'is_tma_checked',
+                        //     'label' => 'Is Tma Checked', 
+                        //     'format' => 'raw',
+                        //     'filter' => false,
+                        //     'sortLinkOptions' => ['class' => 'sort'],
+                        //     'value' => function ($data) {
+                        //         if ($data->is_tma_checked) {
+                        //             return Html::a("<span class='badge badge-success'><span class='title'>TMA Checked</span></span>", "javascript:;", ['title' => 'Verified']);
+                        //         }
+                        //         else {
+                        //             return Html::a("<span class='badge badge-danger'><span class='title'>Tma Not Checked</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', [
+                        //                 'class' => 'checkTma', 
+                        //                 'title' => 'Pending', 
+                        //                 'data-guid' => $data->student->guid,
+                        //                 'data-subject-code' => $data->subject_code,
+                        //                 'data-url' => yii\helpers\Url::toRoute(['/student/is-tma-checked'])
+                        //             ]);
+                        //         }
+                        //     },
+                        // ], 
                         [
                             'attribute' => 'tma_status',
                             'label' => 'TMA Status', 
