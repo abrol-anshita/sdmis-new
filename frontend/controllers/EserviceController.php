@@ -254,55 +254,60 @@ class EserviceController extends AppController
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
             $postParams = Yii::$app->request->post();
             $postal_address = $postParams['DuplicateDocumentForm']['postal_address'];
-           
-            $paymentType = $postParams['paymentMethod'];
-            $eserviceId = $model->document_type;
-            $noOfUnits = 1;
-            $params = [];
-            $studentData = [];
+            $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
+            $media_id = Eservice::uploadFile($model);
+            if($media_id > 0){
+                $paymentType = $postParams['paymentMethod'];
+                $eserviceId = $model->document_type;
+                $noOfUnits = 1;
+                $params = [];
+                $studentData = [];
 
-            if ($model->enrollment_no) {
-                $params['enrollmentNumber'] = $model->enrollment_no;
-            }
+                if ($model->enrollment_no) {
+                    $params['enrollmentNumber'] = $model->enrollment_no;
+                }
 
-            $studentModel = \common\models\Student::findByKeys($params);
+                $studentModel = \common\models\Student::findByKeys($params);
 
-            if (empty($studentModel)) {
-                throw new \components\exceptions\AppException('No student found with the given details !!', 404);
-            }
+                if (empty($studentModel)) {
+                    throw new \components\exceptions\AppException('No student found with the given details !!', 404);
+                }
 
-            $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, $model->delivery_type, [
-                        'studentModel' => $this->_studentModel
-                    ]);
-            // Save Student Fee & Student Fee Detail
-            $feesData = array();
-            $feesData = $eserviceFees;
-            $feesData[\common\models\FeeDetail::DUPLICATE_DOCUMENT] = $eserviceFees['eservice_fee'];
-            unset($feesData['eservice_fee']);
+                $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, $model->delivery_type, [
+                            'studentModel' => $this->_studentModel
+                        ]);
+                // Save Student Fee & Student Fee Detail
+                $feesData = array();
+                $feesData = $eserviceFees;
+                $feesData[\common\models\FeeDetail::DUPLICATE_DOCUMENT] = $eserviceFees['eservice_fee'];
+                unset($feesData['eservice_fee']);
 
-            $temp = array();
-            $temp['eservice_id'] = $eserviceId;
-            $temp['student_id'] = Yii::$app->student->identity->id;
-            $temp['delivery_mode'] = $model->delivery_type;
-            $temp['document'] = $model->document_type;
-            if(isset($postal_address) && !empty($postal_address)){
-                $temp['comments'] = $postal_address;   
-            }
-            $studentEservices[] = $temp;
+                $temp = array();
+                $temp['eservice_id'] = $eserviceId;
+                $temp['student_id'] = Yii::$app->student->identity->id;
+                $temp['delivery_mode'] = $model->delivery_type;
+                $temp['document'] = $model->document_type;
+                if(isset($postal_address) && !empty($postal_address)){
+                    $temp['comments'] = $postal_address;   
+                }
+                $studentEservices[] = $temp;
 
-            $feesData['otherDetails'] = json_encode($studentEservices);
-            $feesData['eserviceId'] = $eserviceId;
-            $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
-            $params['student_fee_id'] = $studentFeeId;
-            $params['no_of_units'] = $noOfUnits;
-            $params['payment_method'] = $postParams['paymentMethod'];
-            $params['fees'] = $eserviceFees['totalFees'];
-            $this->setSession($params);
-            if($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI){
-                $this->redirect('/payment/icici/eservice');
-            }
-            else{
-                $this->redirect('/payment/payu/eservice');
+                $feesData['otherDetails'] = json_encode($studentEservices);
+                $feesData['eserviceId'] = $eserviceId;
+                $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+                $params['student_fee_id'] = $studentFeeId;
+                $params['no_of_units'] = $noOfUnits;
+                $params['payment_method'] = $postParams['paymentMethod'];
+                $params['fees'] = $eserviceFees['totalFees'];
+                $this->setSession($params);
+                if($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI){
+                    $this->redirect('/payment/icici/eservice');
+                }
+                else{
+                    $this->redirect('/payment/payu/eservice');
+                }
+            }else{
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
         }
         return $this->render('duplicate-document', [

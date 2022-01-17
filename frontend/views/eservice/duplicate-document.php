@@ -40,7 +40,12 @@ $form = ActiveForm::begin([
                                         <div class="col-12 ">
                                             <?php 
                                                 if($eserviceid ==  \common\models\Eservice::REVISED_MARK_SHEET){
-                                                    echo " (Note: The original marksheet (previous) is to be submitted to NIOS before getting the revised marksheet.)";
+                                                    echo " (Note: The original marksheet (previous) is to be submitted to RC/NIOS HQ before getting the revised marksheet.)";
+                                                }
+                                            ?>
+                                            <?php 
+                                                if($eserviceid ==  \common\models\Eservice::MARK_SHEET){
+                                                    echo " (Note: Please upload the affidavit of Rs 10                                                    .)";
                                                 }
                                             ?>
                                             <?=
@@ -69,6 +74,18 @@ $form = ActiveForm::begin([
                                                     ->label('<label class="is__form__label">Enrollment No</label>');
                                             ?>
                                         </div>
+                                        <?php if($eserviceid ==  \common\models\Eservice::MARK_SHEET){ ?>
+                                        <div class="col-12">
+                                            <?=
+                                                    $form->field($model, 'supporting_document', [
+                                                    'template' => "{label}\n <div class='custom-upload'><input id='supportDocument' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
+                                                    )
+                                                    ->fileInput(['class' => 'd-none upload',])
+                                                    ->label("<span class='is__form__label--title'>Supporting Document</span>")
+                                            ?>
+                                        </div>
+                                        <?php } ?>
                                         <?=
                                             $form->field($model, 'postal_address') 
                                             ->hiddenInput(['class' => 'form-control is__form__field corres_address','value' => '', 'readOnly'=>true])
