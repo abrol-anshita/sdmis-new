@@ -15,13 +15,14 @@ $this->registerJs('TmaController.createUpdate()');
         <div class="student-dashboard__content mb-4">
           <div class="col-lg-12 pt-4 pb-4">
             <div class="tma-wrapper">
-              <div class="tma-wrapper__contentsection">
+              <div class="tma-wrapper__contentsection js-tmaSubjectSection">
                 <h2 class="tma-wrapper__contentsection-head">View and Upload TMA</h2>
                 <h3 class="tma-wrapper__contentsection-subhead mb-0"><?= $tmaPapers[0]->subjectCode->name ?> TMA</h3>
                 <p class="text">Due Date - 31/1/2022, 11:59 PM</p>
 
                 <h3 class="tma-wrapper__contentsection-subhead">Instructions</h3>
                 <ul class="steplist">
+
                   <li class="item"><span>Step 1</span> - Uploading of TMA will be available only as per the TMA uploading schedule mentioned by NIOS for each session.</li>
                   <li class="item"><span>Step 2</span> - Submitting/Uploading TMA is applicable only for the learners/students of Stream 1</li>
                   <li class="item"><span>Step 3</span> - TMA(s) can be uploaded only for the subject for which the learner/student is registered in NIOS. TMA(s) of subjects selected for Transfer of Credit (ToC) can’t be uploaded.</li>
@@ -39,6 +40,19 @@ $this->registerJs('TmaController.createUpdate()');
                 <strong>(Note: Each online activity of the learner/student will be tracked and monitored on the portal starting from login till logout IP address and system environment of the device/laptop/computer/mobile IMEI will be monitored for security reasons and for further analysis to improve the system.)</strong>
               </p>
               
+
+                </ul>
+                <?php
+                    $form = ActiveForm::begin([
+                        'id' => 'TmaForm',
+                        'options' => [
+                            'class' => 'widget__wrapper-searchFilter is__form',
+                            'autocomplete' => 'off',
+                            'enctype' => 'multipart/form-data'
+                        ],
+                    ]);
+                  ?>
+
                 <div class="row" style="margin-top:50px;">
                     <div class="col-lg-4">
                     
@@ -48,7 +62,7 @@ $this->registerJs('TmaController.createUpdate()');
                       <div class="chsn-noSearch">
                         <div class="cop-form--container">
                           <div class="dropdowns-customized chosen fs14__regular">
-                            <select data-placeholder="Choose medium" class="chzn-search chznSearchSingle medium-code">
+                            <select name="mediumCode" data-placeholder="Choose medium" class="chzn-search chznSearchSingle medium-code">
                             <?php
                             foreach ($tmaPapers as $key => $medium) :
                               $codeKey = !empty($medium->medium_code) ?  $medium->medium_code : $medium->subject_code ;
@@ -85,14 +99,14 @@ $this->registerJs('TmaController.createUpdate()');
                       <?php endforeach;?>
                   </div>
                   <?php
-                    $form = ActiveForm::begin([
-                        'id' => 'TmaForm',
-                        'options' => [
-                            'class' => 'widget__wrapper-searchFilter is__form',
-                            'autocomplete' => 'off',
-                            'enctype' => 'multipart/form-data'
-                        ],
-                    ]);
+                    // $form = ActiveForm::begin([
+                    //     'id' => 'TmaForm',
+                    //     'options' => [
+                    //         'class' => 'widget__wrapper-searchFilter is__form',
+                    //         'autocomplete' => 'off',
+                    //         'enctype' => 'multipart/form-data'
+                    //     ],
+                    // ]);
                   ?>
                   <div class="tma-wrapper__downloadsection-section">
                     <div class="head">Upload Files</div>

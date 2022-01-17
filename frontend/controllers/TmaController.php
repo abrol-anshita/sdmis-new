@@ -118,6 +118,9 @@ class TmaController extends AppController
         // print_r($tmaPapers);die;
 
         if (Yii::$app->request->isPost && !empty($subjectCode) &&  $model->load(Yii::$app->request->post()) ) {
+          
+            $mediumCode = Yii::$app->request->post('mediumCode');
+            $model->mediumCode = !empty($mediumCode) ? $mediumCode : ''; 
             $model->subject_code = $subjectCode;
             $model->tma_papers = UploadedFile::getInstance($model, 'tma_papers');
             $model->studentId = $this->_studentModel->id;
@@ -173,6 +176,44 @@ class TmaController extends AppController
         }
         
         return $eligible;
+    }
+
+    public function actionDownload()
+    {
+        $eligible = $this->_checkTmaUploadEligibility();
+        if(!$eligible){
+           throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }  
+        //$studentSubject = \common\models\StudentSubject::getStudentSubject($this->_studentModel->id);
+        //print_r($studentSubject);die;
+        $params = [
+            'inTmaReceived' => [StudentSubject::TMA_NOT_RECEIVE, StudentSubject::TMA_FEE_RECEIVED],
+            'studentId' => $this->_studentModel->id,
+            'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE),
+            'isVerified' => \common\models\Tma::IS_VERIFIED_YES,
+            'isDeleted' => \common\models\Tma::IS_DELETED_NO,
+            'joinWithStudentSubject' => 'innerJoin'
+        ];
+
+        $model = \common\models\Tma::getAllTmaPapers($params);
+        //echo '<pre>';print_r($model);die;
+        if(empty($model)) {
+           $this->setErrorMessage("Sorry, You canot download Tma as there is no Assignments Available");
+           return $this->redirect(\yii\helpers\Url::toRoute(['/home/dashboard']));
+        }
+
+        $result = [];
+        foreach($model as $tma){
+            $subjectCode = $tma->subjectCode->code;
+            $result[$subjectCode][] = $tma;
+            
+        }
+
+        return $this->render('download', [
+            'tma' => $result,
+            'model' => $model
+                    
+        ]);
     }
     
 }

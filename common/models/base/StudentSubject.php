@@ -12,10 +12,6 @@ use Yii;
  * @property int $result
  * @property int $course_group_id
  * @property int|null $is_tma
- * @property int|null $created_on
- * @property int|null $modified_on
- * @property int|null $created_by
- * @property int|null $modified_by
  * @property int|null $is_transfer_of_credit
  * @property float|null $transfer_of_credit_theory_mark
  * @property float|null $transfer_of_credit_practical_mark
@@ -26,11 +22,23 @@ use Yii;
  * @property int|null $is_tma_checked
  * @property int $tma_status
  * @property int|null $tma_received
+ * @property int|null $tma_medium_code
+ * @property int|null $tma_q1_mark
+ * @property int|null $tma_q2_mark
+ * @property int|null $tma_q3_mark
+ * @property int|null $tma_q4_mark
+ * @property int|null $tma_q5_mark
+ * @property int|null $tma_q6_mark
+ * @property int|null $created_on
+ * @property int|null $modified_on
+ * @property int|null $created_by
+ * @property int|null $modified_by
  *
  * @property CourseGroup $courseGroup
  * @property Student $student
  * @property Subject $subjectCode
  * @property Media $tmaMedia
+ * @property Medium $tmaMediumCode
  */
 class StudentSubject extends \yii\db\ActiveRecord
 {
@@ -49,9 +57,10 @@ class StudentSubject extends \yii\db\ActiveRecord
     {
         return [
             [['student_id', 'subject_code', 'course_group_id'], 'required'],
-            [['student_id', 'subject_code', 'result', 'course_group_id', 'is_tma', 'created_on', 'modified_on', 'created_by', 'modified_by', 'is_transfer_of_credit', 'transfer_of_credit_status', 'tma_media_id', 'tma_marks', 'tma_revised_marks', 'is_tma_checked', 'tma_status', 'tma_received'], 'integer'],
+            [['student_id', 'subject_code', 'result', 'course_group_id', 'is_tma', 'is_transfer_of_credit', 'transfer_of_credit_status', 'tma_media_id', 'tma_marks', 'tma_revised_marks', 'is_tma_checked', 'tma_status', 'tma_received', 'tma_medium_code', 'tma_q1_mark', 'tma_q2_mark', 'tma_q3_mark', 'tma_q4_mark', 'tma_q5_mark', 'tma_q6_mark', 'created_on', 'modified_on', 'created_by', 'modified_by'], 'integer'],
             [['transfer_of_credit_theory_mark', 'transfer_of_credit_practical_mark'], 'number'],
             [['student_id', 'subject_code'], 'unique', 'targetAttribute' => ['student_id', 'subject_code']],
+            [['tma_medium_code'], 'exist', 'skipOnError' => true, 'targetClass' => Medium::className(), 'targetAttribute' => ['tma_medium_code' => 'code']],
             [['course_group_id'], 'exist', 'skipOnError' => true, 'targetClass' => CourseGroup::className(), 'targetAttribute' => ['course_group_id' => 'id']],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
             [['subject_code'], 'exist', 'skipOnError' => true, 'targetClass' => Subject::className(), 'targetAttribute' => ['subject_code' => 'code']],
@@ -70,10 +79,6 @@ class StudentSubject extends \yii\db\ActiveRecord
             'result' => 'Result',
             'course_group_id' => 'Course Group ID',
             'is_tma' => 'Is Tma',
-            'created_on' => 'Created On',
-            'modified_on' => 'Modified On',
-            'created_by' => 'Created By',
-            'modified_by' => 'Modified By',
             'is_transfer_of_credit' => 'Is Transfer Of Credit',
             'transfer_of_credit_theory_mark' => 'Transfer Of Credit Theory Mark',
             'transfer_of_credit_practical_mark' => 'Transfer Of Credit Practical Mark',
@@ -84,6 +89,17 @@ class StudentSubject extends \yii\db\ActiveRecord
             'is_tma_checked' => 'Is Tma Checked',
             'tma_status' => 'Tma Status',
             'tma_received' => 'Tma Received',
+            'tma_medium_code' => 'Tma Medium Code',
+            'tma_q1_mark' => 'Tma Q1 Mark',
+            'tma_q2_mark' => 'Tma Q2 Mark',
+            'tma_q3_mark' => 'Tma Q3 Mark',
+            'tma_q4_mark' => 'Tma Q4 Mark',
+            'tma_q5_mark' => 'Tma Q5 Mark',
+            'tma_q6_mark' => 'Tma Q6 Mark',
+            'created_on' => 'Created On',
+            'modified_on' => 'Modified On',
+            'created_by' => 'Created By',
+            'modified_by' => 'Modified By',
         ];
     }
 
@@ -125,5 +141,15 @@ class StudentSubject extends \yii\db\ActiveRecord
     public function getTmaMedia()
     {
         return $this->hasOne(Media::className(), ['id' => 'tma_media_id']);
+    }
+
+    /**
+     * Gets query for [[TmaMediumCode]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTmaMediumCode()
+    {
+        return $this->hasOne(Medium::className(), ['code' => 'tma_medium_code']);
     }
 }
