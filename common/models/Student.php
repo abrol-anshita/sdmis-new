@@ -477,6 +477,23 @@ class Student extends BaseStudent implements IdentityInterface
 
         if (isset($params['joinRegional'])) {
             $modelAQ->{$params['joinRegional']}('regional', 'regional.code = student.regional_code');
+
+            if (isset($params['joinStateByRegional'])) {
+                $modelAQ->{$params['joinStateByRegional']}('state regionalState', 'regionalState.code = regional.state_code');
+
+                if (isset($params['regionalStateName'])) {
+                    $modelAQ->andWhere(['like', 'regionalState.name', $params['regionalStateName']]);
+                }
+            }
+
+            if (isset($params['joinDistrictByRegional'])) {
+                $modelAQ->{$params['joinDistrictByRegional']}('district regionalDistrict', 'regionalDistrict.code = regional.district_code');
+
+                
+                if (isset($params['regionalDistrictName'])) {
+                    $modelAQ->andWhere(['like', 'regionalDistrict.name', $params['regionalDistrictName']]);
+                }
+            }
         }
 
         if (isset($params['joinStudentFee'])) {
@@ -3836,13 +3853,18 @@ class Student extends BaseStudent implements IdentityInterface
             'selectCols' => [
                 new \yii\db\Expression('DISTINCT student.regional_code'),
                 'regional.name RCName',
+                'regionalDistrict.name DistName', 
+                'regionalState.name StateName', 
                 new \yii\db\Expression('count(DISTINCT student.enrollment_no) TotStudents'),
                 new \yii\db\Expression("count(student_subject.subject_code) TotSubjects"),
+                
             ],
             'joinStudentSubject' => 'innerjoin',
             'joinRegional' => 'innerjoin',
+            'joinStateByRegional' => 'innerjoin',
+            'joinDistrictByRegional' => 'innerjoin',
             'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
-            'groupBy' => ['student.regional_code', 'regional.name'],
+            'groupBy' => ['student.regional_code', 'regional.name','regionalDistrict.name', 'regionalState.name'],
             'resultCount' => caching\ModelCache::RETURN_ALL
         ];
         $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
