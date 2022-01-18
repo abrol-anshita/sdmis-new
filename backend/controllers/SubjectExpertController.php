@@ -5,6 +5,7 @@ use Yii;
 use common\models\SubjectExpert;
 use common\models\caching\ModelCache;
 use common\models\Permission;
+use yii\web\UploadedFile;
 /**
  * Description of SubjectExpertController
  *
@@ -39,10 +40,33 @@ class SubjectExpertController extends AdminController
         $model = new \backend\models\SubjectExpertForm;
         
         if (Yii::$app->request->isPost) {
-            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
-                $this->setSuccessMessage('SubjectExpert has been added successfully.');
-                return $this->redirect(\yii\helpers\Url::toRoute(['user/index']));
+            $model->load(Yii::$app->request->post());
+            $model->profile_media = UploadedFile::getInstance($model, 'profile_media');
+            $model->aadhaar_media = UploadedFile::getInstance($model, 'aadhaar_media');
+            $model->document_media = UploadedFile::getInstance($model, 'document_media');
+            $model->employment_media = UploadedFile::getInstance($model, 'employment_media');
+            try {    
+                $model->validate();
+                if(!empty($model->profile_media)){
+                    $model->profile_media_id = $model->uploadFile($model->profile_media)['orig'];
+                }
+                if(!empty($model->aadhaar_media)){
+                    $model->aadhaar_media_id = $model->uploadFile($model->aadhaar_media)['orig'];
+                }
+                if(!empty($model->document_media)){
+                    $model->document_media_id = $model->uploadFile($model->document_media)['orig'];
+                }
+                if(!empty($model->employment_media)){
+                    $model->employment_media_id = $model->uploadFile($model->employment_media)['orig'];
+                }
+                // echo "<pre>"; print_r($model); die;
+                // $model->validate();
+                $model->save();
             }
+            catch (\Exception $ex){
+                throw new \components\exceptions\AppException("Sorry, Subject Expert cannot be save -" . $ex->getMessage());
+            }
+
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
         return $this->render('create', ['model' => $model]);
