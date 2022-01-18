@@ -2,6 +2,10 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
+use common\models\Course;
+use \yii\helpers\Url;
+
+Yii::$app->session->set('backUrl', Url::current([], TRUE));
 
 $this->title = 'SubjectExpert Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
@@ -61,6 +65,15 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                  },
                                             ],
                                             [
+                                                'attribute' => 'application_no',
+                                                'label' => 'Application No',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                   return !empty($model->application_no) ? $model->application_no : '-';
+                                                },
+                                            ],
+                                            [
                                                 'attribute' => 'email',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
@@ -79,6 +92,48 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                     return $model->user->mobile;
                                                 }
                                             ],
+                                            [
+                                                'attribute' => 'experience_year',
+                                                'label' => 'Years Of Experience',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return $model->experience_year;
+                                                 },
+                                            ],
+                                            [
+                                                'attribute' => 'level',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return !empty($model->level) ? Course::getSubjectExpertCourseDropDown()[$model->level] : '';
+                                                 },
+                                            ],
+                                            [
+                                                'attribute' => 'designation',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return $model->designation;
+                                                 },
+                                            ],
+                                            
+                                            // [
+                                            //     'attribute' => 'id',
+                                            //     'header' => 'Photo',
+                                            //     'format' => 'raw',
+                                            //     'value' => function ($model) {
+                                            //         $mDocuments = $model->memberDocuments;
+                                            //         if(!empty($mDocuments)){
+                                            //             foreach($mDocuments as $document){
+                                            //                 if($document->type == \common\models\SubjectExpertDocument::TYPE_PHOTO){
+                                            //                     return '<i class="fa fa-check text-success"></i>';
+                                            //                 }
+                                            //             }
+                                            //         }
+                                            //         return '<i class="fa fa-close text-danger" ></i>';
+                                            //     }
+                                            // ],   
                                             [
                                                 'attribute' => 'role_id',
                                                 'label' => 'Role',
@@ -114,10 +169,17 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 'template' => '<div class="dropdown scrolling__element--dropdown">'
                                                 . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
                                                 . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
-                                                . '{update} {autoLogin} {delete} {changePassword}'
+                                                . '{view}{update} {autoLogin} {delete} {changePassword}'
                                                 . '</ul>'
                                                 . '</div>',
                                                 'buttons' => [
+                                                    
+                                                    'view' => function ($url, $model, $key) {
+                                                        return '<li>'.Html::a('<i class="icon fa fa-eye"></i> View Details', yii\helpers\Url::toRoute(['subject-expert/view-details', 'guid' => $model->guid]), [
+                                                                    'title' => Yii::t('yii', 'View Details'),
+//                                                                    'class' => 'update'
+                                                        ]).'</li>';
+                                                    },
                                                     'update' => function ($url, $model, $key) {
                                                         return '<li>'.Html::a('<i class="fa fa-pencil"></i> update', yii\helpers\Url::toRoute(['user/edit', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Update'),
