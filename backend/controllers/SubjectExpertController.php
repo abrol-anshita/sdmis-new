@@ -260,4 +260,13 @@ class SubjectExpertController extends AdminController
         Yii::$app->user->login($user, 3600 * 24 * 30);
         return $this->redirect(\Yii::$app->homeUrl);
     }
+
+    public function actionViewDetails($guid)
+    {
+        $model = $this->findByModel($guid);
+        
+        return $this->render('view_details', [
+                    'model' => $model
+        ]);
+    }
 }

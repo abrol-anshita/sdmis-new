@@ -93,4 +93,55 @@ class SubjectExpertAddress extends BaseSubjectExpertAddress
     {
         return self:: findByParams(\yii\helpers\ArrayHelper::merge(['subjectExpertId' => $subjectExpertId], $params));
     }
+
+    public static function getSubjectExpertAddress($subjectExpertId)
+    {
+        $list = [];
+        $subjectExpertModel = \common\models\SubjectExpert::findById($subjectExpertId);
+        if(empty($subjectExpertModel)){
+            return $list;
+        }
+        
+        $permanentAddress = self::findBySubjectExpertId($subjectExpertId, [
+            'addressType' => self::ADDRESS_TYPE_PERMANENT
+        ]);
+        
+        if(!empty($permanentAddress)){
+            $list['permanentAddress'] = [
+                'address1' => $permanentAddress['address1'],
+                'address2' => $permanentAddress['address2'],
+                'address3' => $permanentAddress['address3'],
+                'country_code' => $permanentAddress['country_code'],
+                'district_code' => $permanentAddress['district_code'],
+                'state_code' => $permanentAddress['state_code'],
+                'pincode' => $permanentAddress['pincode'],
+            ];
+            if($subjectExpertModel['same_as_permanent']){
+                $list['correspondenceAddress'] = [
+                    'address1' => $permanentAddress['address1'],
+                    'address2' => $permanentAddress['address2'],
+                    'address3' => $permanentAddress['address3'],
+                    'country_code' => $permanentAddress['country_code'],
+                    'district_code' => $permanentAddress['district_code'],
+                    'state_code' => $permanentAddress['state_code'],
+                    'pincode' => $permanentAddress['pincode'],
+                ];
+            }else{
+                $correspondenceAddress = self::findBySubjectExpertId($subjectExpertId, [
+                    'addressType' => self::ADDRESS_TYPE_CORRESPONDENCE
+                ]);
+                
+                $list['correspondenceAddress'] = [
+                    'address1' => $correspondenceAddress['address1'],
+                    'address2' => $correspondenceAddress['address2'],
+                    'address3' => $correspondenceAddress['address3'],
+                    'country_code' => $correspondenceAddress['country_code'],
+                    'district_code' => $correspondenceAddress['district_code'],
+                    'state_code' => $correspondenceAddress['state_code'],
+                    'pincode' => $correspondenceAddress['pincode'],
+                ];
+            }
+        }
+        return $list;
+    }
 }
