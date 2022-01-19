@@ -104,7 +104,8 @@ module.exports = function (grunt) {
                         "backend/web/static/dev/js/toc-manager/toc-manager.js",
                         "backend/web/static/dev/js/transaction/transaction.js",
                         "backend/web/static/dev/js/center-registration/center-registration.js",
-                        "backend/web/static/dev/js/pcp-allocation/pcp-allocation.js"
+                        "backend/web/static/dev/js/pcp-allocation/pcp-allocation.js",
+                        "backend/web/static/dev/js/subject-expert/subject-expert.js",
                     ],
                     'frontend/web/static/dist/deploy/app.min.js': [
                         "frontend/web/static/dist/plugins/jquery/js/jquery.min.js",
@@ -133,6 +134,7 @@ module.exports = function (grunt) {
                         "frontend/web/static/dist/dev/js/common/yii.validation.js",
                         "frontend/web/static/dist/dev/js/common/yii.activeForm.js",
                         "frontend/web/static/dist/dev/js/tma/tma.js",
+                        "frontend/web/static/dist/dev/js/subject-expert/subject-expert.js",
                     ],
                     'result/web/static/default/dist/deploy/app.min.js': [
                         "result/web/static/default/dist/js/jquery.min.js",
