@@ -51,13 +51,13 @@ $memberTypes = SubjectExpertApplication::findBySubjectExpertId($model->id, ['res
                 </li>
                 <li>
                     <span class="is__review-section__list--field">Mobile</span>
-                    <span class="is__review-section__list--detail"> <?= Yii::$app->user->identity->mobile; ?></span>
+                    <span class="is__review-section__list--detail"> <?= $model->user->mobile; ?></span>
                 </li>
                 
                 <li>
                     <span class="is__review-section__list--field">Email</span>
                     <span class="is__review-section__list--detail">
-                        <?= \components\Helper::emailMasking(Yii::$app->user->identity->email); ?>
+                        <?= \components\Helper::emailMasking($model->user->email); ?>
                     </span>
                 </li>
                 
