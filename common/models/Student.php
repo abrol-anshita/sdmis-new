@@ -635,6 +635,10 @@ class Student extends BaseStudent implements IdentityInterface
 
             if (isset($params['joinSubject'])) {
                 $modelAQ->{$params['joinStudentSubject']}('subject', 'student_subject.subject_code = subject.code');
+
+                if (isset($params['SubName'])) {
+                    $modelAQ->andWhere(['like', 'subject.name', $params['SubName']]);
+                }
             }
 
             if (isset($params['subjectCode'])) {
@@ -3927,6 +3931,36 @@ class Student extends BaseStudent implements IdentityInterface
             'joinDistrict' => 'innerjoin',
             'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
             'groupBy' => ['student.enrollment_no', 'student.name','student.regional_code', 'regional.name', 'study_center.code', 'study_center.name', 'district.name', 'state.name'],
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+
+        $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        
+        return $records;
+    }
+
+    public static function getTmaReportAiWise($studyCenterCode, $params = [])
+    {
+        
+        $queryParams = [
+            'selectCols' => [
+                new \yii\db\Expression('DISTINCT regional.code RCCode'),
+                'regional.name RCName',
+                'study_center.code AICode',
+                'study_center.name AIName',
+                'student_subject.subject_code',
+                'subject.name SubName',
+                
+                new \yii\db\Expression("count(student_subject.student_id) TotStudents"),
+                
+            ],
+            'studyCenterCode' => $studyCenterCode,
+            'joinStudentSubject' => 'innerjoin',
+            'joinStudyCenter' => 'innerJoin',
+            'joinRegional' => 'innerjoin',
+            'joinSubject' => 'innerjoin',
+            'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
+            'groupBy' => ['regional.code', 'study_center.code', 'student_subject.subject_code', 'subject.name'],
             'resultCount' => caching\ModelCache::RETURN_ALL
         ];
 

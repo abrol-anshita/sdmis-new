@@ -2285,6 +2285,11 @@ class AdminSidebarWidget extends Widget
                     ],
                 ],
             ],
+            'tmareport' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/modules/study-center/tma-report-subject-wise']),
+                'name' => 'Tma Report Subject Wise',
+            ],
             'studymaterial' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/modules/study-center/study-material-dispatch']),
