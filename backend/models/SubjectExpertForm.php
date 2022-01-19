@@ -118,7 +118,7 @@ class SubjectExpertForm extends Model
                 $subjectExpertModel = new SubjectExpert();
                 $subjectExpertModel->isNewRecord = true;
                 $userModel = new User();
-                $userModel->saveUser([
+                $userCreated = $userModel->saveUser([
                     'role_id' => \common\models\Role::ROLE_TMA_EVALUATOR,
                     'firstname' => $this->name,
                     'lastname' => '',
@@ -126,6 +126,9 @@ class SubjectExpertForm extends Model
                     'mobile' => $this->mobile,
                     'password' => $this->password ?? $this->mobile,
                 ]);
+                if (!$userCreated) {
+                    throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($userModel->getErrors()));
+                }
             } else {
                 $subjectExpertModel->isNewRecord = false;
                 $userModel = User::findById($subjectExpertModel->user_id, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
