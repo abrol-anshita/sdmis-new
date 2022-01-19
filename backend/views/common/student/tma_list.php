@@ -122,9 +122,7 @@ $actionDropdown = "<div class='cog-select'>"
                                     if($data->tma_received == common\models\StudentSubject::TMA_RECEIVE_AI){
                                         $disabled = "readOnly = 'true'";
                                     }
-                                    if($data->is_tma_checked == common\models\StudentSubject::IS_TMA_CHECKED_NO){
-                                        $disabled = "readOnly = 'true'";
-                                    }
+                                   
                                 }
                                 if(Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasProjectManagerRole()){
                                     if(isset($data->tma_revised_marks) && !empty($data->tma_revised_marks)){
@@ -133,9 +131,7 @@ $actionDropdown = "<div class='cog-select'>"
                                     if($data->tma_status != common\models\StudentSubject::TMA_STATUS_PENDING){
                                         $disabled = "readOnly = 'true'";
                                     }
-                                    if($data->is_tma_checked == common\models\StudentSubject::IS_TMA_CHECKED_NO){
-                                        $disabled = "readOnly = 'true'";
-                                    }
+                                   
                                     if($data->tma_received == common\models\StudentSubject::TMA_RECEIVE_RC){
                                         $disabled = "readOnly = 'true'";
                                     }
