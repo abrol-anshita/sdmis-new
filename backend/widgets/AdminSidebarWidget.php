@@ -1621,11 +1621,23 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/student-connection/index']),
                 'name' => 'Message Log',
             ],
-            // 'subject-expert' => [
-            //     'icon' => 'fa fa-user',
-            //     'url' => Url::toRoute(['/subject-expert/index']),
-            //     'name' => 'Subject Expert',
-            // ]
+            'subject-expert' => [
+                'icon' => 'fa fa-user',
+                'url' => 'javascript:void(0)',
+                'name' => 'Subject Expert',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/subject-expert/index']),
+                        'name' => 'Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/subject-expert/index']),
+                        'name' => 'Add',
+                    ]
+                ],
+            ]
         ];
     }
 

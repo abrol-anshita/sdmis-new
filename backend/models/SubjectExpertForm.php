@@ -261,7 +261,6 @@ class SubjectExpertForm extends Model
 
         } catch (\Exception$ex) {
             $transaction->rollBack();
-            die('sdfs');
             throw new \components\exceptions\AppException($ex->getMessage());
         }
         return true;
