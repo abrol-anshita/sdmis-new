@@ -274,4 +274,19 @@ class Subject extends BaseSubject
         }
         return $subject;
     }
+
+    public static function getAllSubjectDropdown($params = [])
+    {
+        $queryParams = [
+            'isDeleted' => caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+        $courses = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams,$params));
+        
+        $subject = [];
+        foreach($courses as $list) {
+            $subject[$list['code']] = $list['code']."-".$list['name'];
+        }
+        return $subject;
+    }
 }

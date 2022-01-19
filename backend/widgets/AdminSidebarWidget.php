@@ -856,6 +856,11 @@ class AdminSidebarWidget extends Widget
                   
                 ],
             ],
+            // 'subject-expert' => [
+            //     'icon' => 'fa fa-user',
+            //     'url' => Url::toRoute(['/subject-expert/index']),
+            //     'name' => 'Subject Expert',
+            // ]
         ];
     }
 
@@ -1616,6 +1621,11 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/student-connection/index']),
                 'name' => 'Message Log',
             ],
+            // 'subject-expert' => [
+            //     'icon' => 'fa fa-user',
+            //     'url' => Url::toRoute(['/subject-expert/index']),
+            //     'name' => 'Subject Expert',
+            // ]
         ];
     }
 
@@ -2311,6 +2321,11 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/modules/study-center/renewal']),
                 'name' => 'Renew Fees',
             ],
+            // 'subject-expert' => [
+            //     'icon' => 'fa fa-user',
+            //     'url' => Url::toRoute(['/subject-expert/index']),
+            //     'name' => 'Subject Expert',
+            // ]
         ];
         if (Yii::$app->user->hasOoscManagerRole()) {
             $this->menu['bulk_transaction'] = [

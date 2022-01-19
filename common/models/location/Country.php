@@ -102,4 +102,17 @@ class Country extends BaseCountry
         $list = \yii\helpers\ArrayHelper::map($countryModel, 'code', 'name');
         return $list;
     }
+
+    public static function findByCode($code, $params =[])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
+    }
+
+    public static function getName($code, $params = [])
+    {
+        $data = self::findByCode($code, $params);
+        if (!empty($data)) {
+            return $data['name'];
+        }
+    }
 }

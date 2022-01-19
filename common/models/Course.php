@@ -230,4 +230,9 @@ class Course extends BaseCourse
             self::SECONDARY => 'Secondary',
         ];
     }
+
+    public static function getSubjectExpertCourseDropDown()
+    {
+        return [ '1' => 'Not Applicable', '2' => 'Secondary', '3' => 'Sr Secondary'];
+    }
 }

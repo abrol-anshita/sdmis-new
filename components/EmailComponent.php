@@ -2,38 +2,39 @@
 
 namespace components;
 
-use Yii;
-use common\models\MessageTemplate;
 use common\models\caching\ModelCache;
+use common\models\MessageTemplate;
+use Yii;
 
 /**
  * Description of EmailComponent
  *
- * @author Ravi 
+ * @author Ravi
  */
 class EmailComponent extends \yii\base\Component
+
 {
     private $fromName = 'NIOS TEAM';
     private $fromEmail = 'admin@nios.ac.in';
     private $apiKey = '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';
     private $staticPath = 'https://sdmis.nios.ac.in/static';
-    
+
     const EMAIL_SENDGRID_API = 'sendGrid';
     const EMAIL_AWS_SES_API = 'awsSes';
 
     public function sendWelcomeStudentEmail($studentId, $password)
     {
         $studentModel = $this->findStudentModel($studentId);
-        if ($studentModel === FALSE) {
-            return FALSE;
+        if ($studentModel === false) {
+            return false;
         }
 
         $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
-                    'service' => MessageTemplate::SERVICE_LOGIN_DETAIL
+            'service' => MessageTemplate::SERVICE_LOGIN_DETAIL,
         ]);
 
-        if ($templateModel === NULL) {
-            return FALSE;
+        if ($templateModel === null) {
+            return false;
         }
 
         $templateParams = [
@@ -41,8 +42,8 @@ class EmailComponent extends \yii\base\Component
             'username' => $studentModel->email,
             'password' => $password,
             'staticPath' => $this->staticPath,
-            'siteUrl' => \yii\helpers\Url::base(TRUE),
-            'content' => $templateModel['template']
+            'siteUrl' => \yii\helpers\Url::base(true),
+            'content' => $templateModel['template'],
         ];
 
         $emailParams = [
@@ -50,7 +51,7 @@ class EmailComponent extends \yii\base\Component
             'toEmail' => $studentModel->email,
             'template' => $this->_buildTemplate($templateParams),
             'subject' => $templateModel['title'], //'Login Details'
-            'bccEmail' => $templateModel['bcc_email']
+            'bccEmail' => $templateModel['bcc_email'],
         ];
 
         return $this->__sendEmail($emailParams);
@@ -59,16 +60,16 @@ class EmailComponent extends \yii\base\Component
     public function resetPasswordEmail($studentId)
     {
         $studentModel = $this->findStudentModel($studentId);
-        if ($studentModel === FALSE) {
-            return FALSE;
+        if ($studentModel === false) {
+            return false;
         }
 
         $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
-                    'service' => MessageTemplate::SERVICE_RESET_PASSWORD
+            'service' => MessageTemplate::SERVICE_RESET_PASSWORD,
         ]);
 
-        if ($templateModel === NULL) {
-            return FALSE;
+        if ($templateModel === null) {
+            return false;
         }
 
         $resetPasswordLink = Yii::$app->urlManager->createAbsoluteUrl(['/auth/reset-password', 'token' => $studentModel->password_reset_token]);
@@ -76,7 +77,7 @@ class EmailComponent extends \yii\base\Component
             'name' => $studentModel->name,
             'staticPath' => $this->staticPath,
             'content' => $templateModel['template'],
-            'resetLink' => $resetPasswordLink
+            'resetLink' => $resetPasswordLink,
         ];
 
         $emailParams = [
@@ -84,25 +85,25 @@ class EmailComponent extends \yii\base\Component
             'toEmail' => $studentModel->email,
             'template' => $this->_buildTemplate($templateParams),
             'subject' => $templateModel['title'],
-            'bccEmail' => $templateModel['bcc_email']
+            'bccEmail' => $templateModel['bcc_email'],
         ];
 
         return $this->__sendEmail($emailParams);
     }
-    
+
     public function resetAdminPasswordEmail($userId)
     {
         $userModel = $this->findUserModel($userId);
-        if ($userModel === FALSE) {
-            return FALSE;
+        if ($userModel === false) {
+            return false;
         }
 
         $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
-                    'service' => MessageTemplate::SERVICE_RESET_PASSWORD
+            'service' => MessageTemplate::SERVICE_RESET_PASSWORD,
         ]);
 
-        if ($templateModel === NULL) {
-            return FALSE;
+        if ($templateModel === null) {
+            return false;
         }
 
         $resetPasswordLink = Yii::$app->urlManager->createAbsoluteUrl(['/auth/reset-password', 'token' => $userModel->password_reset_token]);
@@ -110,7 +111,7 @@ class EmailComponent extends \yii\base\Component
             'name' => $userModel->firstname,
             'staticPath' => $this->staticPath,
             'content' => $templateModel['template'],
-            'resetLink' => $resetPasswordLink
+            'resetLink' => $resetPasswordLink,
         ];
 
         $emailParams = [
@@ -118,7 +119,7 @@ class EmailComponent extends \yii\base\Component
             'toEmail' => $userModel->email,
             'template' => $this->_buildTemplate($templateParams),
             'subject' => $templateModel['title'],
-            'bccEmail' => $templateModel['bcc_email']
+            'bccEmail' => $templateModel['bcc_email'],
         ];
 
         return $this->__sendEmail($emailParams);
@@ -127,19 +128,19 @@ class EmailComponent extends \yii\base\Component
     public function sendRegistrationOtpEmail($email, $studentName, $otp)
     {
         $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
-                    'service' => MessageTemplate::SERVICE_OTP
+            'service' => MessageTemplate::SERVICE_OTP,
         ]);
 
-        if ($templateModel === NULL) {
-            return FALSE;
+        if ($templateModel === null) {
+            return false;
         }
 
         $templateParams = [
             'name' => $studentName,
             'otp' => $otp,
             'staticPath' => Yii::$app->params['staticHttpPath'],
-            'siteUrl' => \yii\helpers\Url::base(TRUE),
-            'content' => $templateModel['template']
+            'siteUrl' => \yii\helpers\Url::base(true),
+            'content' => $templateModel['template'],
         ];
 
         $emailParams = [
@@ -147,7 +148,7 @@ class EmailComponent extends \yii\base\Component
             'toEmail' => $email,
             'template' => $this->_buildTemplate($templateParams),
             'subject' => $templateModel['title'], //'OTP for verification'
-            'bccEmail' => $templateModel['bcc_email']
+            'bccEmail' => $templateModel['bcc_email'],
         ];
 
         $this->__sendEmail($emailParams);
@@ -156,28 +157,28 @@ class EmailComponent extends \yii\base\Component
     public function sendRejectAdmissionEmail($studentId, $commentId)
     {
         $studentModel = $this->findStudentModel($studentId);
-        if ($studentModel === FALSE) {
-            return FALSE;
+        if ($studentModel === false) {
+            return false;
         }
 
         $notificationModel = $this->findNotificationModel($commentId);
-        if ($notificationModel === FALSE) {
-            return FALSE;
+        if ($notificationModel === false) {
+            return false;
         }
 
         $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
-                    'service' => MessageTemplate::SERVICE_REGISTRATION_REJECT
+            'service' => MessageTemplate::SERVICE_REGISTRATION_REJECT,
         ]);
 
-        if ($templateModel === NULL) {
-            return FALSE;
+        if ($templateModel === null) {
+            return false;
         }
 
         $templateParams = [
             'name' => $studentModel->name,
             'comment' => !empty($notificationModel->message) ? $notificationModel->message : 'Registration has been cancelled due to criteria mismatch.',
             'staticPath' => $this->staticPath,
-            'content' => $templateModel['template']
+            'content' => $templateModel['template'],
         ];
 
         $emailParams = [
@@ -185,7 +186,7 @@ class EmailComponent extends \yii\base\Component
             'toEmail' => $studentModel->email,
             'template' => $this->_buildTemplate($templateParams),
             'subject' => $templateModel['title'],
-            'bccEmail' => $templateModel['bcc_email']
+            'bccEmail' => $templateModel['bcc_email'],
         ];
 
         return $this->__sendEmail($emailParams);
@@ -194,8 +195,8 @@ class EmailComponent extends \yii\base\Component
     public function sendDocumentRejectEmail($studentId, $commentId = 0)
     {
         $studentModel = $this->findStudentModel($studentId);
-        if ($studentModel === FALSE) {
-            return FALSE;
+        if ($studentModel === false) {
+            return false;
         }
 
         $comment = 'Document Rejected.';
@@ -205,7 +206,7 @@ class EmailComponent extends \yii\base\Component
         }
 
         $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
-                    'service' => MessageTemplate::SERVICE_DOCUMENT_REQUIRED
+            'service' => MessageTemplate::SERVICE_DOCUMENT_REQUIRED,
         ]);
 
         if (empty($templateModel)) {
@@ -216,7 +217,7 @@ class EmailComponent extends \yii\base\Component
             'name' => $studentModel->name,
             'comment' => $comment,
             'staticPath' => $this->staticPath,
-            'content' => $templateModel['template']
+            'content' => $templateModel['template'],
         ];
 
         $emailParams = [
@@ -224,7 +225,7 @@ class EmailComponent extends \yii\base\Component
             'toEmail' => $studentModel->email,
             'template' => $this->_buildTemplate($templateParams),
             'subject' => $templateModel['title'],
-            'bccEmail' => $templateModel['bcc_email']
+            'bccEmail' => $templateModel['bcc_email'],
         ];
 
         return $this->__sendEmail($emailParams);
@@ -233,17 +234,17 @@ class EmailComponent extends \yii\base\Component
     public function sendProvisonalApprovedEmail($studentId, $commentId)
     {
         $studentModel = $this->findStudentModel($studentId);
-        if ($studentModel === FALSE) {
-            return FALSE;
+        if ($studentModel === false) {
+            return false;
         }
 
         $notificationModel = $this->findNotificationModel($commentId);
-        if ($notificationModel === FALSE) {
-            return FALSE;
+        if ($notificationModel === false) {
+            return false;
         }
 
         $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
-                    'service' => MessageTemplate::SERVICE_PROVISIONAL_APPROVE
+            'service' => MessageTemplate::SERVICE_PROVISIONAL_APPROVE,
         ]);
 
         if (empty($templateModel)) {
@@ -255,14 +256,14 @@ class EmailComponent extends \yii\base\Component
             'enrollmentNo' => $studentModel->enrollment_no,
             'comment' => $notificationModel->message,
             'staticPath' => $this->staticPath,
-            'content' => $templateModel['template']
+            'content' => $templateModel['template'],
         ];
         $emailParams = [
             'toName' => $studentModel->name,
             'toEmail' => $studentModel->email,
             'template' => $this->_buildTemplate($templateParams),
             'subject' => $templateModel['title'],
-            'bccEmail' => $templateModel['bcc_email']
+            'bccEmail' => $templateModel['bcc_email'],
         ];
 
         return $this->__sendEmail($emailParams);
@@ -271,12 +272,12 @@ class EmailComponent extends \yii\base\Component
     public function sendConfirmAdmissionEmail($studentId)
     {
         $studentModel = $this->findStudentModel($studentId);
-        if ($studentModel === FALSE) {
-            return FALSE;
+        if ($studentModel === false) {
+            return false;
         }
 
         $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
-                    'service' => MessageTemplate::SERVICE_CONFIRM_ADMISSION
+            'service' => MessageTemplate::SERVICE_CONFIRM_ADMISSION,
         ]);
 
         if (empty($templateModel)) {
@@ -287,7 +288,7 @@ class EmailComponent extends \yii\base\Component
             'name' => $studentModel->name,
             'enrollmentNo' => $studentModel->enrollment_no,
             'staticPath' => $this->staticPath,
-            'content' => $templateModel['template']
+            'content' => $templateModel['template'],
         ];
 
         $emailParams = [
@@ -295,7 +296,7 @@ class EmailComponent extends \yii\base\Component
             'toEmail' => $studentModel->email,
             'template' => $this->_buildTemplate($templateParams),
             'subject' => $templateModel['title'],
-            'bccEmail' => $templateModel['bcc_email']
+            'bccEmail' => $templateModel['bcc_email'],
         ];
 
         return $this->__sendEmail($emailParams);
@@ -304,29 +305,29 @@ class EmailComponent extends \yii\base\Component
     public function sendPaymentSuccessEmail($studentId)
     {
         $studentModel = $this->findStudentModel($studentId);
-        if ($studentModel === FALSE) {
-            return FALSE;
+        if ($studentModel === false) {
+            return false;
         }
 
         $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
-                    'service' => MessageTemplate::SERVICE_PAYMENT_SUCCESS
+            'service' => MessageTemplate::SERVICE_PAYMENT_SUCCESS,
         ]);
 
         if (empty($templateModel)) {
-            return FALSE;
+            return false;
         }
 
         $transParams = [
             'joinStudentFee' => 'innerJoin',
             'module' => \common\models\StudentFee::MODULE_REGISTRATION,
             'orderBy' => [
-                'transaction.is_consumed' => SORT_DESC
+                'transaction.is_consumed' => SORT_DESC,
             ],
-            'limit' => 1
+            'limit' => 1,
         ];
         $transactionModel = \common\models\Transaction::findByStudentId($studentId, $transParams);
         if (empty($transactionModel)) {
-            return FALSE;
+            return false;
         }
 
         $templateParams = [
@@ -336,7 +337,7 @@ class EmailComponent extends \yii\base\Component
             'amount' => $transactionModel['amount'],
             'date' => date('d-m-Y H:i:s', $transactionModel['created_on']),
             'staticPath' => $this->staticPath,
-            'content' => $templateModel['template']
+            'content' => $templateModel['template'],
         ];
 
         $emailParams = [
@@ -344,7 +345,7 @@ class EmailComponent extends \yii\base\Component
             'toEmail' => $studentModel->email,
             'template' => $this->_buildTemplate($templateParams),
             'subject' => $templateModel['title'],
-            'bccEmail' => $templateModel['bcc_email']
+            'bccEmail' => $templateModel['bcc_email'],
         ];
 
         return $this->__sendEmail($emailParams);
@@ -353,29 +354,29 @@ class EmailComponent extends \yii\base\Component
     public function sendTransactionSuccessEmail($transactionId)
     {
         $model = \common\models\Transaction::findById($transactionId);
-        if ($model === FALSE) {
-            return FALSE;
+        if ($model === false) {
+            return false;
         }
-        
-        if($model['status'] != \common\models\Transaction::TYPE_STATUS_PAID){
-            return FALSE;
+
+        if ($model['status'] != \common\models\Transaction::TYPE_STATUS_PAID) {
+            return false;
         }
 
         $studentModel = $this->findStudentModel($model['student_id']);
-        if ($studentModel === FALSE) {
-            return FALSE;
+        if ($studentModel === false) {
+            return false;
         }
 
         $studentFeeModel = \common\models\StudentFee::findById($model['student_fees_id']);
-        if ($studentFeeModel === FALSE) {
-            return FALSE;
+        if ($studentFeeModel === false) {
+            return false;
         }
 
         $service = '';
         if ($studentFeeModel['module'] == \common\models\StudentFee::MODULE_SHORT_FEE) {
             $service = MessageTemplate::SERVICE_SHORT_FEE_TRANSACTION;
         }
-        
+
         if ($studentFeeModel['module'] == \common\models\StudentFee::MODULE_EXAM_FEE) {
             $service = MessageTemplate::SERVICE_SHORT_FEE_TRANSACTION;
         }
@@ -385,15 +386,15 @@ class EmailComponent extends \yii\base\Component
         }
 
         if (empty($service)) {
-            return FALSE;
+            return false;
         }
 
         $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
-                    'service' => $service
+            'service' => $service,
         ]);
 
         if (empty($templateModel)) {
-            return FALSE;
+            return false;
         }
 
         $templateParams = [
@@ -403,14 +404,14 @@ class EmailComponent extends \yii\base\Component
             'date' => date('d-m-Y H:i:s', $model['created_on']),
             'staticPath' => $this->staticPath,
             'content' => $templateModel['template'],
-            'bccEmail' => $templateModel['bcc_email']
+            'bccEmail' => $templateModel['bcc_email'],
         ];
 
         $emailParams = [
             'toName' => $studentModel->name,
             'toEmail' => $studentModel->email,
             'template' => $this->_buildTemplate($templateParams),
-            'subject' => $templateModel['title']
+            'subject' => $templateModel['title'],
         ];
 
         return $this->__sendEmail($emailParams);
@@ -419,26 +420,26 @@ class EmailComponent extends \yii\base\Component
     private function findStudentModel($studentId)
     {
         if (empty($studentId)) {
-            return FALSE;
+            return false;
         }
 
         $studentModel = \common\models\Student::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-        if ($studentModel == NULL) {
-            return FALSE;
+        if ($studentModel == null) {
+            return false;
         }
 
         return $studentModel;
     }
-    
+
     private function findUserModel($userId)
     {
         if (empty($userId)) {
-            return FALSE;
+            return false;
         }
 
         $userModel = \common\models\User::findById($userId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-        if ($userModel == NULL) {
-            return FALSE;
+        if ($userModel == null) {
+            return false;
         }
 
         return $userModel;
@@ -447,12 +448,12 @@ class EmailComponent extends \yii\base\Component
     private function findNotificationModel($commentId)
     {
         if (empty($commentId)) {
-            return FALSE;
+            return false;
         }
 
         $notificationModel = \common\models\Notification::findById($commentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-        if ($notificationModel == NULL) {
-            return FALSE;
+        if ($notificationModel == null) {
+            return false;
         }
 
         return $notificationModel;
@@ -474,17 +475,15 @@ class EmailComponent extends \yii\base\Component
             $emailParams['fromEmail'] = $this->fromEmail;
             if (Yii::$app->params['enabled.email.api'] == self::EMAIL_AWS_SES_API) {
                 $this->_sendSesEmail($emailParams);
-            }
-            else {
+            } else {
                 $this->_sendGridEmail($emailParams);
             }
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception$ex) {
             \Yii::error('Email Client Error : ' . $ex->getMessage());
-            return FALSE;
+            return false;
         }
 
-        return TRUE;
+        return true;
     }
 
     public function _sendSesEmail($params)
@@ -492,10 +491,10 @@ class EmailComponent extends \yii\base\Component
         try {
             $this->initConfig();
             $emailAQ = Yii::$app->mailer->compose()
-                    ->setFrom([$params['fromEmail'] => $params['fromName']])
-                    ->setTo($params['toEmail'])
-                    ->setHtmlBody($params['template'])
-                    ->setSubject($params['subject']);
+                ->setFrom([$params['fromEmail'] => $params['fromName']])
+                ->setTo($params['toEmail'])
+                ->setHtmlBody($params['template'])
+                ->setSubject($params['subject']);
 
             if (isset($params['cc']) && !empty($params['cc'])) {
                 $emailAQ->setCc($params['cc']);
@@ -503,11 +502,10 @@ class EmailComponent extends \yii\base\Component
             if (isset($params['bccEmail']) && !empty($params['bccEmail'])) {
                 $emailAQ->setBcc($params['bccEmail']);
             }
-            
+
             return $emailAQ->send();
-        }
-        catch (\Exception $ex) {
-           \Yii::error($ex->getMessage());
+        } catch (\Exception$ex) {
+            \Yii::error($ex->getMessage());
         }
         return false;
     }
@@ -515,7 +513,7 @@ class EmailComponent extends \yii\base\Component
     private function _sendGridEmail($params)
     {
         $options = [
-            'turn_off_ssl_verification' => TRUE
+            'turn_off_ssl_verification' => true,
         ];
 
         $sendgrid = new \SendGrid($this->apiKey, $options);
@@ -530,45 +528,42 @@ class EmailComponent extends \yii\base\Component
             if (is_array($params['toEmail']) && count($params['toEmail']) > 0) {
                 $email->addTos($params['toEmail']);
                 $email->addContent("text/html", $params['template']);
-            }
-            else {
+            } else {
                 $email->addTo($params['toEmail'], $params['toName']);
                 $email->addContent("text/html", $params['template']);
             }
             return $sendgrid->send($email);
-        }
-        catch (\SendGrid\Exception $e) {
+        } catch (\SendGrid\Exception$e) {
             throw new exceptions\AppException($e->getMessage());
-        }
-        catch (\Exception $e) {
+        } catch (\Exception$e) {
             throw new exceptions\AppException($e->getMessage());
         }
 
-        return FALSE;
+        return false;
     }
 
     public function sendRegistrationSuccessEmail($studentId, $password)
     {
         $studentModel = $this->findStudentModel($studentId);
-        if ($studentModel === FALSE) {
-            return FALSE;
+        if ($studentModel === false) {
+            return false;
         }
-        
+
         $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
-                    'service' => \common\models\MessageTemplate::SERVICE_LOGIN_DETAIL
+            'service' => \common\models\MessageTemplate::SERVICE_LOGIN_DETAIL,
         ]);
-        
-        if ($templateModel === FALSE) {
-            return FALSE;
+
+        if ($templateModel === false) {
+            return false;
         }
-        
+
         $templateParams = [
             'name' => $studentModel->name,
             'username' => $studentModel->email,
             'password' => $password,
             'staticPath' => Yii::$app->params['staticHttpPath'],
-            'siteUrl' => \yii\helpers\Url::base(TRUE),
-            'content' => $templateModel['template']
+            'siteUrl' => \yii\helpers\Url::base(true),
+            'content' => $templateModel['template'],
         ];
         $emailParams = [
             'fromName' => 'NIOS TEAM',
@@ -576,38 +571,38 @@ class EmailComponent extends \yii\base\Component
             'toName' => $studentModel['name'],
             'toEmail' => $studentModel['email'],
             'template' => !empty($templateModel['template']) ? Yii::$app->template->GenerateTemplate($templateParams) : Yii::$app->template->LoginDetailsMail($studentModel->name, $studentModel->email, $password),
-            'subject' => 'Login Details'
+            'subject' => 'Login Details',
         ];
         return $this->__sendEmail($emailParams);
     }
-    
+
     public function sendDuplicateDocumentSuccessEmail($studentEserviceId)
     {
         $eserviceDetail = \common\models\StudentEservice::findById($studentEserviceId);
         $studentModel = $this->findStudentModel($eserviceDetail['student_id']);
-        if ($studentModel === FALSE) {
-            return FALSE;
+        if ($studentModel === false) {
+            return false;
         }
 
         $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
-                    'service' => MessageTemplate::SERVICE_DUPLICATE_DOCUMENT
+            'service' => MessageTemplate::SERVICE_DUPLICATE_DOCUMENT,
         ]);
 
         if (empty($templateModel)) {
-            return FALSE;
+            return false;
         }
 
         $transParams = [
             'joinStudentFee' => 'innerJoin',
             'module' => \common\models\StudentFee::MODULE_E_SERVICES,
             'orderBy' => [
-                'transaction.is_consumed' => SORT_DESC
+                'transaction.is_consumed' => SORT_DESC,
             ],
-            'limit' => 1
+            'limit' => 1,
         ];
         $transactionModel = \common\models\Transaction::findByStudentFeeId($eserviceDetail['student_fees_id'], $transParams);
         if (empty($transactionModel)) {
-            return FALSE;
+            return false;
         }
 
         $documentTypes = \common\models\Eservice::getDuplicateDocuments();
@@ -619,10 +614,10 @@ class EmailComponent extends \yii\base\Component
             'transactionId' => $transactionModel['transaction_id'],
             'amount' => $transactionModel['amount'],
             'date' => date('d-m-Y H:i:s', $transactionModel['created_on']),
-            'delivery_type' => isset($eserviceDetail['delivery_mode']) ? $deliveryTypes[$eserviceDetail['delivery_mode']]: '',
+            'delivery_type' => isset($eserviceDetail['delivery_mode']) ? $deliveryTypes[$eserviceDetail['delivery_mode']] : '',
             'document_type' => $documentTypes[$eserviceDetail['document']],
             'staticPath' => $this->staticPath,
-            'content' => $templateModel['template']
+            'content' => $templateModel['template'],
         ];
 
         $emailParams = [
@@ -630,42 +625,41 @@ class EmailComponent extends \yii\base\Component
             'toEmail' => $studentModel->email,
             'template' => $this->_buildTemplate($templateParams),
             'subject' => $templateModel['title'],
-            'bccEmail' => $templateModel['bcc_email']
+            'bccEmail' => $templateModel['bcc_email'],
         ];
 
         return $this->__sendEmail($emailParams);
     }
-    
-    
+
     public function sendCorrectionChangeSuccessEmail($studentEserviceId)
     {
         $params['joinEservice'] = true;
-        $params['selectCols'] = array('student_id', 'eservice_id', 'eservice.title', 'previous_details', 'updated_details','request_id', 'student_fees_id' );
+        $params['selectCols'] = array('student_id', 'eservice_id', 'eservice.title', 'previous_details', 'updated_details', 'request_id', 'student_fees_id');
         $eserviceDetail = \common\models\StudentEservice::findById($studentEserviceId, $params);
         $studentModel = $this->findStudentModel($eserviceDetail['student_id']);
-        if ($studentModel === FALSE) {
-            return FALSE;
+        if ($studentModel === false) {
+            return false;
         }
 
         $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
-                    'service' => MessageTemplate::CORRECTION_CHANGE_PAYMENT
+            'service' => MessageTemplate::CORRECTION_CHANGE_PAYMENT,
         ]);
 
         if (empty($templateModel)) {
-            return FALSE;
+            return false;
         }
 
         $transParams = [
             'joinStudentFee' => 'innerJoin',
             'module' => \common\models\StudentFee::MODULE_E_SERVICES,
             'orderBy' => [
-                'transaction.is_consumed' => SORT_DESC
+                'transaction.is_consumed' => SORT_DESC,
             ],
-            'limit' => 1
+            'limit' => 1,
         ];
         $transactionModel = \common\models\Transaction::findByStudentFeeId($eserviceDetail['student_fees_id'], $transParams);
         if (empty($transactionModel)) {
-            return FALSE;
+            return false;
         }
 
         $templateParams = [
@@ -677,61 +671,61 @@ class EmailComponent extends \yii\base\Component
             'date' => date('d-m-Y H:i:s', $transactionModel['created_on']),
             'eservice_type' => $eserviceDetail['title'],
             'request_id' => $eserviceDetail['request_id'],
-            'previous_details' => isset($eserviceDetail['previous_details'])? $eserviceDetail['previous_details']: '',
-            'new_details' => isset($eserviceDetail['updated_details'])? $eserviceDetail['updated_details'] : '',
+            'previous_details' => isset($eserviceDetail['previous_details']) ? $eserviceDetail['previous_details'] : '',
+            'new_details' => isset($eserviceDetail['updated_details']) ? $eserviceDetail['updated_details'] : '',
             'staticPath' => $this->staticPath,
-            'content' => $templateModel['template']
+            'content' => $templateModel['template'],
         ];
-        
-        if(in_array($eserviceDetail['eservice_id'], array(
-                                        \common\models\Eservice::RELIGION_CHANGE,
-                                        \common\models\Eservice::PREV_QUALIFICATION_CHANGE,
-                                        \common\models\Eservice::SOCIAL_CATEGORY_CHANGE,
-                                        \common\models\Eservice::DISABILITY_CHANGE))){
+
+        if (in_array($eserviceDetail['eservice_id'], array(
+            \common\models\Eservice::RELIGION_CHANGE,
+            \common\models\Eservice::PREV_QUALIFICATION_CHANGE,
+            \common\models\Eservice::SOCIAL_CATEGORY_CHANGE,
+            \common\models\Eservice::DISABILITY_CHANGE))) {
             $templateParams['previous_details'] = \common\models\ListType::getListTypeName($eserviceDetail['previous_details']);
             $templateParams['new_details'] = \common\models\ListType::getListTypeName($eserviceDetail['updated_details']);
         }
 
-        if($eserviceDetail['eservice_id'] == \common\models\Eservice::STUDY_MEDIUM_CHANGE){
-            $templateParams['previous_details'] = \common\models\Medium::getName($eserviceDetail['previous_details']);;
-            $templateParams['new_details'] =  \common\models\Medium::getName($eserviceDetail['updated_details']);
+        if ($eserviceDetail['eservice_id'] == \common\models\Eservice::STUDY_MEDIUM_CHANGE) {
+            $templateParams['previous_details'] = \common\models\Medium::getName($eserviceDetail['previous_details']);
+            $templateParams['new_details'] = \common\models\Medium::getName($eserviceDetail['updated_details']);
         }
-        
+
         $emailParams = [
             'toName' => $studentModel->name,
             'toEmail' => $studentModel->email,
             'template' => $this->_buildTemplate($templateParams),
             'subject' => $templateModel['title'],
-            'bccEmail' => $templateModel['bcc_email']
+            'bccEmail' => $templateModel['bcc_email'],
         ];
         return $this->__sendEmail($emailParams);
     }
-    
+
     public function sendStudentEmail($studentId, $messageLogId)
     {
         $studentModel = $this->findStudentModel($studentId);
-        if ($studentModel === FALSE) {
-            return FALSE;
+        if ($studentModel === false) {
+            return false;
         }
 
         $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
-                    'service' => MessageTemplate::SERVICE_GENERAL_TEMPLATE
+            'service' => MessageTemplate::SERVICE_GENERAL_TEMPLATE,
         ]);
 
         if (empty($templateModel)) {
             return false;
         }
-        
+
         $messageLogModel = \common\models\MessageLog::findById($messageLogId);
         if (empty($messageLogModel)) {
             return false;
         }
-        
+
         $templateParams = [
             'name' => $studentModel->name,
             'staticPath' => $this->staticPath,
             'emailBody' => $messageLogModel['message'],
-            'content' => $templateModel['template']
+            'content' => $templateModel['template'],
         ];
 
         $emailParams = [
@@ -739,12 +733,12 @@ class EmailComponent extends \yii\base\Component
             'toEmail' => $studentModel->email,
             'template' => $this->_buildTemplate($templateParams),
             'subject' => $messageLogModel['subject'],
-            'bccEmail' => $templateModel['bcc_email']
+            'bccEmail' => $templateModel['bcc_email'],
         ];
 
         return $this->__sendEmail($emailParams);
     }
-    
+
     private function initConfig()
     {
 //        if(isset(Yii::$app->params['applicationEnv']) &&  Yii::$app->params['applicationEnv'] !== 'PROD') {
@@ -756,7 +750,7 @@ class EmailComponent extends \yii\base\Component
 //            'useFileTransport' => false,
 //            'transport' => [
 //                'class' => 'Swift_SmtpTransport',
-//                'host' => 'email-smtp.us-east-1.amazonaws.com', // amazon smtp host 
+//                'host' => 'email-smtp.us-east-1.amazonaws.com', // amazon smtp host
 //                'username' => 'AKIAJ4AP5I7TI5DZGUKQ', // ses user username
 //                'password' => 'BI25Lkb7+hYyCHY3F+TUgV9a5qJj7tLEMthX+ie7Dw30', // ses user password
 //                'port' => '587',
@@ -764,51 +758,49 @@ class EmailComponent extends \yii\base\Component
 //            ]
 //        ]);
 
-        
         \Yii::$app->set('mailer', [
             'class' => 'yii\swiftmailer\Mailer',
             'viewPath' => '@common/mail',
             'useFileTransport' => false,
             'transport' => [
                 'class' => 'Swift_SmtpTransport',
-                'host' => 'email-smtp.ap-south-1.amazonaws.com', // amazon smtp host 
+                'host' => 'email-smtp.ap-south-1.amazonaws.com', // amazon smtp host
                 'username' => 'AKIAYRB2UWTK6Y2FAANH', // ses user username
                 'password' => 'BPcxeMycC4iyLdPaahYFbfi01yYRVYm83UIQClpxE6J8', // ses user password
                 'port' => '587',
                 'encryption' => 'tls',
-            ]
+            ],
         ]);
     }
-    
-    
+
     public function sendTocApprovalEmail($email, $name, $message)
     {
         $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
-                    'service' => MessageTemplate::SERVICE_GENERAL_TEMPLATE
+            'service' => MessageTemplate::SERVICE_GENERAL_TEMPLATE,
         ]);
 
         if (empty($templateModel)) {
             return false;
         }
-        
+
         $templateParams = [
             'name' => $name,
             'staticPath' => $this->staticPath,
             'emailBody' => $message,
-            'content' => $templateModel['template']
+            'content' => $templateModel['template'],
         ];
-        
+
         $emailParams = [
             'toName' => $name,
             'toEmail' => $email,
             'template' => $this->_buildTemplate($templateParams),
             'subject' => 'Add TOC Approved',
-            'bccEmail' => $templateModel['bcc_email']
+            'bccEmail' => $templateModel['bcc_email'],
         ];
-        
+
         return $this->__sendEmail($emailParams);
     }
-    
+
     /**
      * AI-Registration
      * @param type $centerRegistrationId
@@ -818,25 +810,25 @@ class EmailComponent extends \yii\base\Component
     public function sendAiRegistrationSuccessEmail($centerRegistrationId)
     {
         $centerRegistrationModel = $this->findCenterRegistrationModel($centerRegistrationId);
-        if ($centerRegistrationModel === FALSE) {
-            return FALSE;
+        if ($centerRegistrationModel === false) {
+            return false;
         }
-        
+
         $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
-                    'service' => \common\models\MessageTemplate::SERVICE_AI_LOGIN_DETAIL
+            'service' => \common\models\MessageTemplate::SERVICE_AI_LOGIN_DETAIL,
         ]);
-        
-        if ($templateModel === FALSE) {
-            return FALSE;
+
+        if ($templateModel === false) {
+            return false;
         }
-        
+
         $templateParams = [
             'name' => $centerRegistrationModel->principal_name,
             'username' => $centerRegistrationModel->email,
             'password' => $centerRegistrationModel->mobile_no,
             'staticPath' => Yii::$app->params['staticHttpPath'],
-            'siteUrl' => \yii\helpers\Url::base(TRUE),
-            'content' => $templateModel['template']
+            'siteUrl' => \yii\helpers\Url::base(true),
+            'content' => $templateModel['template'],
         ];
         $emailParams = [
             'fromName' => 'NIOS TEAM',
@@ -845,11 +837,11 @@ class EmailComponent extends \yii\base\Component
             'toEmail' => $centerRegistrationModel->email,
             'bccEmail' => (isset($templateModel['bcc_email']) && !empty($templateModel['bcc_email'])) ? $templateModel['bcc_email'] : 'sap.nios@gmail.com',
             'template' => !empty($templateModel['template']) ? Yii::$app->template->GenerateTemplate($templateParams) : Yii::$app->template->LoginDetailsMail($centerRegistrationModel->principal_name, $centerRegistrationModel->email, $centerRegistrationModel->mobile_no),
-            'subject' => 'Login Details'
+            'subject' => 'Login Details',
         ];
         return $this->__sendEmail($emailParams);
     }
-    
+
     /**
      * get modal
      * @param type $centerRegistrationId
@@ -858,17 +850,17 @@ class EmailComponent extends \yii\base\Component
     private function findCenterRegistrationModel($centerRegistrationId)
     {
         if (empty($centerRegistrationId)) {
-            return FALSE;
+            return false;
         }
 
         $centerRegistrationModel = \common\models\CenterRegistration::findById($centerRegistrationId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-        if ($centerRegistrationModel == NULL) {
-            return FALSE;
+        if ($centerRegistrationModel == null) {
+            return false;
         }
 
         return $centerRegistrationModel;
     }
-    
+
     /**
      * centerRegistrationResetPasswordEmail
      * @param type $centerRegistrationId
@@ -877,16 +869,16 @@ class EmailComponent extends \yii\base\Component
     public function centerRegistrationResetPasswordEmail($centerRegistrationId)
     {
         $centerRegistrationModel = $this->findCenterRegistrationModel($centerRegistrationId);
-        if ($centerRegistrationModel === FALSE) {
-            return FALSE;
+        if ($centerRegistrationModel === false) {
+            return false;
         }
 
         $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
-                    'service' => MessageTemplate::SERVICE_RESET_PASSWORD
+            'service' => MessageTemplate::SERVICE_RESET_PASSWORD,
         ]);
 
-        if ($templateModel === NULL) {
-            return FALSE;
+        if ($templateModel === null) {
+            return false;
         }
 
         $resetPasswordLink = Yii::$app->urlManager->createAbsoluteUrl(['/auth/reset-password', 'token' => $centerRegistrationModel->password_reset_token]);
@@ -894,7 +886,7 @@ class EmailComponent extends \yii\base\Component
             'name' => $centerRegistrationModel->principal_name,
             'staticPath' => $this->staticPath,
             'content' => $templateModel['template'],
-            'resetLink' => $resetPasswordLink
+            'resetLink' => $resetPasswordLink,
         ];
 
         $emailParams = [
@@ -902,12 +894,12 @@ class EmailComponent extends \yii\base\Component
             'toEmail' => $centerRegistrationModel->email,
             'template' => $this->_buildTemplate($templateParams),
             'subject' => $templateModel['title'],
-            'bccEmail' => $templateModel['bcc_email']
+            'bccEmail' => $templateModel['bcc_email'],
         ];
 
         return $this->__sendEmail($emailParams);
     }
-    
+
     /**
      * AI-Registration
      * @param type $studyCenterId
@@ -915,22 +907,22 @@ class EmailComponent extends \yii\base\Component
      * @return boolean
      */
     public function sendStudyCenterRegistrationSuccessEmail($userModel)
-    {        
+    {
         $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
-                    'service' => \common\models\MessageTemplate::SERVICE_LOGIN_DETAIL
+            'service' => \common\models\MessageTemplate::SERVICE_LOGIN_DETAIL,
         ]);
-        
-        if ($templateModel === FALSE) {
-            return FALSE;
+
+        if ($templateModel === false) {
+            return false;
         }
-        
+
         $templateParams = [
             'name' => $userModel->firstname,
             'username' => $userModel->username,
             'password' => $userModel->password,
             'staticPath' => Yii::$app->params['staticHttpPath'],
-            'siteUrl' => \yii\helpers\Url::base(TRUE),
-            'content' => $templateModel['template']
+            'siteUrl' => \yii\helpers\Url::base(true),
+            'content' => $templateModel['template'],
         ];
         $emailParams = [
             'fromName' => 'NIOS TEAM',
@@ -939,7 +931,37 @@ class EmailComponent extends \yii\base\Component
             'toName' => $userModel->firstname,
             'toEmail' => $userModel->email,
             'template' => !empty($templateModel['template']) ? Yii::$app->template->GenerateTemplate($templateParams) : Yii::$app->template->LoginDetailsMail($userModel->firstname, $userModel->username, $userModel->password),
-            'subject' => 'Login Details'
+            'subject' => 'Login Details',
+        ];
+        return $this->__sendEmail($emailParams);
+    }
+
+    public function sendSubjectExpertRegistrationSuccessEmail($userModel)
+    {
+        $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
+            'service' => \common\models\MessageTemplate::SERVICE_LOGIN_DETAIL,
+        ]);
+
+        if ($templateModel === false) {
+            return false;
+        }
+
+        $templateParams = [
+            'name' => $userModel->firstname,
+            'username' => $userModel->username,
+            'password' => $userModel->password,
+            'staticPath' => Yii::$app->params['staticHttpPath'],
+            'siteUrl' => Yii::$app->params['adminDomain'],
+            'content' => $templateModel['template'],
+        ];
+        $emailParams = [
+            'fromName' => 'NIOS TEAM',
+            'fromEmail' => 'admin@nios.ac.in',
+            'bccEmail' => 'mr.nbhatia@gmail.com',
+            'toName' => $userModel->firstname,
+            'toEmail' => $userModel->email,
+            'template' => !empty($templateModel['template']) ? Yii::$app->template->GenerateTemplate($templateParams) : Yii::$app->template->LoginDetailsMail($userModel->firstname, $userModel->username, $userModel->password),
+            'subject' => 'Login Details',
         ];
         return $this->__sendEmail($emailParams);
     }

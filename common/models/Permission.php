@@ -56,6 +56,10 @@ class Permission extends BasePermission
     const AWARD_ENTRY = 'AWARD_ENTRY';
     const IMPORT_AWARD_ENTRY = 'IMPORT_AWARD_ENTRY';
 
+    const SUBJECT_EXPERT = 'SUBJECT_EXPERT';
+    const ADD_EDIT_SUBJECT_EXPERT = 'ADD_EDIT_SUBJECT_EXPERT';
+    const DELETE_SUBJECT_EXPERT = 'DELETE_SUBJECT_EXPERT';
+
    
    
     private static function findByParams($params = [])
