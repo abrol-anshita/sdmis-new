@@ -65,7 +65,7 @@ $this->registerJs('TmaController.createUpdate()');
                             <select name="mediumCode" data-placeholder="Choose medium" class="chzn-search chznSearchSingle medium-code">
                             <?php
                             foreach ($tmaPapers as $key => $medium) :
-                              $codeKey = !empty($medium->medium_code) ?  $medium->medium_code : $medium->subject_code ;
+                              $codeKey = !empty($medium->medium_code) ?  $medium->medium_code : NULL ;
                               ?>
                               <option value="<?= $codeKey ?>"><?php echo !empty($medium->mediumCode) ? $medium->mediumCode->name : $medium->subjectCode->name ; ?></option>
                             <?php endforeach; ?>  

@@ -97,7 +97,7 @@ class UploadTmaForm extends \yii\base\Model
             $oldTmaMedia = $studentSubjectModal->tma_media_id;
             $oldTmaReceived = $studentSubjectModal->tma_received;
             $studentSubjectModal->tma_media_id = $tma_media_id;
-            $studentSubjectModal->tma_medium_code  = $this->mediumCode;
+            $studentSubjectModal->tma_medium_code  = !empty($this->mediumCode) ? $this->mediumCode : "" ;
 
             if($oldTmaReceived == StudentSubject::TMA_FEE_RECEIVED){
                 $studentSubjectModal->tma_received = StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE;

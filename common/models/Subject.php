@@ -102,6 +102,10 @@ class Subject extends BaseSubject
             $modelAQ->andWhere($tableName.'.is_practical =:isPractical', [':isPractical' => $params['isPractical']]);
         }
 
+        if(isset($params['isvocational'])){
+            $modelAQ->andWhere($tableName.'.is_vocational =:isvocational', [':isvocational' => $params['isvocational']]);
+        }
+
         if(isset($params['isLanguage'])){
             $modelAQ->andWhere($tableName.'.is_language =:isLanguage', [':isLanguage' => $params['isLanguage']]);
         }

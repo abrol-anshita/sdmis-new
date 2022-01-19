@@ -43,6 +43,15 @@ $form = \yii\bootstrap\ActiveForm::begin([
         </li>
         <li>
             <?=
+               $form->field($model, 'is_vocational', [
+                   'template' => "{label}\n{input}\n{hint}\n{error}",
+               ])
+               ->dropDownList([0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Is Vocational']
+               )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
                $form->field($model, 'on_demand', [
                    'template' => "{label}\n{input}\n{hint}\n{error}",
                ])
@@ -52,6 +61,9 @@ $form = \yii\bootstrap\ActiveForm::begin([
         </li>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
+        </li>
+        <li class="action-button">
+            <a href="<?= yii\helpers\Url::toRoute(['/subject/index']) ?>" class="button grey small">Reset</a>
         </li>
     </ul>
 </div>
