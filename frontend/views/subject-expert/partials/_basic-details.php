@@ -283,7 +283,7 @@ $form = ActiveForm::begin([
                                                     <div class="col-12 col-md-12">
                                                         <?=
                                                                 $form->field($model, 'cores_address1', [
-                                                                    'options' => ['class' => 'form-group ' . $disableClass],
+                                                                    'options' => ['class' => 'form-group '],
                                                                     'labelOptions' => ['class' => 'is__form__label']])
                                                                 ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'House/Door/Flat No'])
                                                                 ->label('<span class="is__form__label--title">House/Door/Flat No</span>
@@ -293,7 +293,7 @@ $form = ActiveForm::begin([
                                                     <div class="col-12 col-md-12">
                                                         <?=
                                                                 $form->field($model, 'cores_address2', [
-                                                                    'options' => ['class' => 'form-group ' . $disableClass],
+                                                                    'options' => ['class' => 'form-group '],
                                                                     'labelOptions' => ['class' => 'is__form__label']])
                                                                 ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Street'])
                                                                 ->label('<span class="is__form__label--title">Street/Locality/Area Name</span>
@@ -303,7 +303,7 @@ $form = ActiveForm::begin([
                                                     <div class="col-12 col-md-12">
                                                         <?=
                                                                 $form->field($model, 'cores_address3', [
-                                                                    'options' => ['class' => 'form-group ' . $disableClass],
+                                                                    'options' => ['class' => 'form-group '],
                                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                                 ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Village/Ward No/Landmark'])
                                                                 ->label('<span class="is__form__label--title">Village/Ward No/Landmark</span>
@@ -313,17 +313,17 @@ $form = ActiveForm::begin([
                                                     <div class="col-12 col-md-12">                                                        
                                                         <?=
                                                                 $form->field($model, 'cores_country_code', [
-                                                                    'options' => ['class' => 'form-group ' . $disableClass],
+                                                                    'options' => ['class' => 'form-group '],
                                                                     'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                                ->dropDownList(\common\models\location\Country::getCountryDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select State/UT'])
-                                                                ->label('<span class="is__form__label--title">State/UT</span>');
+                                                                ->dropDownList(\common\models\location\Country::getCountryDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Country'])
+                                                                ->label('<span class="is__form__label--title">Country</span>');
                                                         ?>
                                                     </div>
                                                     <div class="col-12 col-md-12">                                                        
                                                         <?=
                                                                 $form->field($model, 'cores_state_code', [
-                                                                    'options' => ['class' => 'form-group ' . $disableClass],
+                                                                    'options' => ['class' => 'form-group '],
                                                                     'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                                 ->dropDownList(\common\models\location\State::getStateDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select State/UT'])
@@ -333,7 +333,7 @@ $form = ActiveForm::begin([
                                                     <div class="col-12 col-md-12">                                                       
                                                         <?=
                                                                 $form->field($model, 'cores_district_code', [
-                                                                    'options' => ['class' => 'form-group ' . $disableClass],
+                                                                    'options' => ['class' => 'form-group ' ],
                                                                     'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                                 ->dropDownList(\common\models\location\District::getDistrictDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select District'])
@@ -343,7 +343,7 @@ $form = ActiveForm::begin([
                                                     <div class="col-12 col-md-12">
                                                         <?=
                                                                 $form->field($model, 'cores_pincode', [
-                                                                    'options' => ['class' => 'form-group ' . $disableClass],
+                                                                    'options' => ['class' => 'form-group '],
                                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
                                                                 ->textInput(['maxlength' => 6, 'class' => 'form-control is__form__field', 'placeholder' => 'Pincode'])
                                                                 ->label('<span class="is__form__label--title">Pincode</span>

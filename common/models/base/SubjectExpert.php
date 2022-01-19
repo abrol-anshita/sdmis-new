@@ -11,6 +11,8 @@ use Yii;
  * @property int $user_id
  * @property string $guid
  * @property string|null $application_no
+ * @property int|null $regional_code
+ * @property int|null $study_center_id
  * @property string $name
  * @property string $designation
  * @property string $date_of_birth
@@ -21,6 +23,8 @@ use Yii;
  * @property string|null $retirement_date
  * @property int|null $experience_year
  * @property int|null $application_status
+ * @property int $is_email_verified
+ * @property int $is_mobile_verified
  * @property int|null $same_as_permanent
  * @property int $form_step
  * @property int $status
@@ -29,6 +33,8 @@ use Yii;
  * @property int|null $created_by
  *
  * @property User $createdBy
+ * @property Regional $regionalCode
+ * @property StudyCenter $studyCenter
  * @property SubjectExpertAddress[] $subjectExpertAddresses
  * @property SubjectExpertApplication[] $subjectExpertApplications
  * @property SubjectExpertDocument[] $subjectExpertDocuments
@@ -55,7 +61,7 @@ class SubjectExpert extends \yii\db\ActiveRecord
     {
         return [
             [['user_id', 'guid', 'name', 'designation', 'date_of_birth', 'gender'], 'required'],
-            [['user_id', 'gender', 'level', 'aadhaar_no', 'is_working', 'experience_year', 'application_status', 'same_as_permanent', 'form_step', 'status', 'created_on', 'modified_on', 'created_by'], 'integer'],
+            [['user_id', 'regional_code', 'study_center_id', 'gender', 'level', 'aadhaar_no', 'is_working', 'experience_year', 'application_status', 'is_email_verified', 'is_mobile_verified', 'same_as_permanent', 'form_step', 'status', 'created_on', 'modified_on', 'created_by'], 'integer'],
             [['date_of_birth', 'retirement_date'], 'safe'],
             [['guid'], 'string', 'max' => 36],
             [['application_no'], 'string', 'max' => 16],
@@ -63,7 +69,9 @@ class SubjectExpert extends \yii\db\ActiveRecord
             [['guid'], 'unique'],
             [['user_id'], 'unique'],
             [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['user_id' => 'id']],
+            [['regional_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::className(), 'targetAttribute' => ['regional_code' => 'code']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
+            [['study_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_id' => 'id']],
         ];
     }
 
@@ -77,6 +85,8 @@ class SubjectExpert extends \yii\db\ActiveRecord
             'user_id' => 'User ID',
             'guid' => 'Guid',
             'application_no' => 'Application No',
+            'regional_code' => 'Regional Code',
+            'study_center_id' => 'Study Center ID',
             'name' => 'Name',
             'designation' => 'Designation',
             'date_of_birth' => 'Date Of Birth',
@@ -87,6 +97,8 @@ class SubjectExpert extends \yii\db\ActiveRecord
             'retirement_date' => 'Retirement Date',
             'experience_year' => 'Experience Year',
             'application_status' => 'Application Status',
+            'is_email_verified' => 'Is Email Verified',
+            'is_mobile_verified' => 'Is Mobile Verified',
             'same_as_permanent' => 'Same As Permanent',
             'form_step' => 'Form Step',
             'status' => 'Status',
@@ -104,6 +116,26 @@ class SubjectExpert extends \yii\db\ActiveRecord
     public function getCreatedBy()
     {
         return $this->hasOne(User::className(), ['id' => 'created_by']);
+    }
+
+    /**
+     * Gets query for [[RegionalCode]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getRegionalCode()
+    {
+        return $this->hasOne(Regional::className(), ['code' => 'regional_code']);
+    }
+
+    /**
+     * Gets query for [[StudyCenter]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudyCenter()
+    {
+        return $this->hasOne(StudyCenter::className(), ['id' => 'study_center_id']);
     }
 
     /**

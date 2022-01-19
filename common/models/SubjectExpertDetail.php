@@ -3,9 +3,9 @@
 namespace common\models;
 
 use Yii;
-use common\models\base\SubjectExpertSubject as BaseSubjectExpertSubject;
+use common\models\base\SubjectExpertDetail as BaseSubjectExpertDetail;
 
-class SubjectExpertSubject extends BaseSubjectExpertSubject
+class SubjectExpertDetail extends BaseSubjectExpertDetail
 {
     public function behaviors()
     {

@@ -1,6 +1,6 @@
 <?php 
 use common\models\caching\ModelCache;
-$subjectExpertSubject = \common\models\SubjectExpertSubject::findBySubjectExpertId($model->id, ['resultCount' => ModelCache::RETURN_ALL]);
+$subjectExpertSubject = \common\models\SubjectExpertDetail::findBySubjectExpertId($model->id, ['resultCount' => ModelCache::RETURN_ALL]);
 ?>
 <?php if(!empty($subjectExpertSubject)): ?>
     <div class="clearfix"></div>

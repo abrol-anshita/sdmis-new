@@ -86,7 +86,6 @@ class Media extends BaseMedia
                     $this->uploadFile($file, $options);
                 }
             }
-
             foreach ($this->uploadResponse as $imagePrefix => $image) {
 
                 if (isset($options['mediaModel']) && $options['mediaModel'] instanceof Media) {

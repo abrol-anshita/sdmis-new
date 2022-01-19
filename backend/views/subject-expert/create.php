@@ -1,41 +1,20 @@
 <?php
 
-$this->title = (isset($model->id) && $model->id > 0) ? "Edit User" : "Create User";
-$this->registerJs("UserController.permission()");
-$this->registerJs("UserController.getRole()");
+$this->title = (isset($model->id) && $model->id > 0) ? "Edit Subject Expert" : "Create Subject Expert";
+$this->registerJs("SubjectExpertController.createUpdate()");
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
     <div class="container">
         <div class="row">
             <div class="col-md-12 col-xs-12">
-                <?= $this->render('/layouts/partials/flash-message.php') ?>
-                <!-- Begin tabbing section -->
-                <?php if ((isset($model->id) && $model->id > 0)): ?>
-                    <div class="tabbable__custom">
-                        <ul class="nav nav-tabs">
-                            <li class="<?= (isset($tab) && $tab === 'user') ? 'active' : ((!isset($tab)) ? 'active' : '') ?>"><a data-toggle="tab" href="#addUpdateUser"><?= (isset($model->id) && $model->id > 0) ? "Edit" : "Create" ?> User</a></li>
-                            <?php if (\Yii::$app->user->hasAdminRole()): ?>
-                                <li class="<?= (isset($tab) && $tab === 'permission') ? 'active' : '' ?>"><a data-toggle="tab" href="#userPermission">Core Module</a></li>
-                                <li class="<?= (isset($tab) && $tab === 'permission') ? 'active' : '' ?>"><a data-toggle="tab" href="#studentPermission">Student Permission</a></li>
-                            <?php endif;?>
-                        </ul>
-                        <div class="tab-content">                            
-                            <?php if (\Yii::$app->user->hasAdminRole() && (isset($model->id) && $model->id > 0)): ?>
-                                <div id="userPermission" class="tab-pane fade <?= (isset($tab) && $tab === 'permission') ? 'active in' : '' ?>">
-                                    <?= $this->render('partials/_permission.php', ['model' => $model]) ?>
-                                </div>
-                                <div id="studentPermission" class="tab-pane fade">
-                                    <?= $this->render('partials/_student-permission.php', ['model' => $model]) ?>
-                                </div>
-                            <?php endif; ?>
-                        </div>
-                    </div>
-                <?php else : ?>
+                <?= $this->render('/layouts/partials/flash-message.php') ?> 
+                    <div class="fullwidth">
+                    <a class="button blue pull-right small" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
+                    </div>               
                     <section class="widget__wrapper">
                         <?= $this->render('partials/_form.php', ['model' => $model, 'profile' => (isset($profile) ? $profile : FALSE)]) ?>
                     </section>  
-                <?php endif; ?>
                 <!-- End tabbing section -->
             </div>
         </div>

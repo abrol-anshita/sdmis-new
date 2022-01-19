@@ -458,10 +458,10 @@ SubjectExpertController.CreateUpdate = (function ($) {
                     date_of_birth: date_of_birth,
                     gender:gender,
                     level: level,
-                    designation: designation,
-                    experience_year: experience_year,
                     mobile: mobile,
                     email: email,
+                    designation: designation,
+                    experience_year: experience_year,                    
                     aadhaar_no: aadhaar_no,
                     retirement_date: retirement_date
                 };

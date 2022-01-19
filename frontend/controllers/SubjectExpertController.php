@@ -60,8 +60,8 @@ class SubjectExpertController extends AppController
             $this->_userModel = Yii::$app->user->identity;
             $this->applicationStatus = $this->_subjectExpertModel->application_status;
             if ($this->step == 3 && $action->id !== "review" && $action->id !== "thank-you") {
-                Yii::$app->response->redirect('/subject-expert/review', 301)->send();
-                exit;
+                // Yii::$app->response->redirect('/subject-expert/review', 301)->send();
+                // exit;
             }
         }
 
@@ -215,7 +215,7 @@ class SubjectExpertController extends AppController
             $model->employment_media = UploadedFile::getInstance($model, 'employment_media');
 
             if ($model->validate() && $model->save() && $model->uploadDocuments($this->subjectExpertId)) {
-                // return $this->redirect(\yii\helpers\Url::toRoute(['review']));
+                return $this->redirect(\yii\helpers\Url::toRoute(['review']));
             }
             $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
 
@@ -227,10 +227,9 @@ class SubjectExpertController extends AppController
 
     }
 
-    public function actionAutoLogin()
-    {
-        $model = SubjectExpert::autoLogin(18);
-
+    public function actionLogout() {
+        Yii::$app->user->logout();
+        return $this->redirect(\yii\helpers\Url::toRoute(['/']));
     }
 
     public function actionReview()

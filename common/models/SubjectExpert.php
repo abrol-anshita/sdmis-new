@@ -236,7 +236,7 @@ class SubjectExpert extends BaseSubjectExpert implements IdentityInterface
         ];
     }
 
-    public static function registerSubjectExpert($subjectExpertData)
+    public static function registerSubjectExpert($subjectExpertData, $retModel = false)
     {
         if (empty($subjectExpertData) || empty($subjectExpertData['type']) || empty($subjectExpertData['name']) || empty($subjectExpertData['gender']) || empty($subjectExpertData['email']) || empty($subjectExpertData['mobile']) || empty($subjectExpertData['aadhaar_no']) || empty($subjectExpertData['designation']) || empty($subjectExpertData['experience_year']) || empty($subjectExpertData['date_of_birth'])) {
             return 0;
@@ -253,7 +253,7 @@ class SubjectExpert extends BaseSubjectExpert implements IdentityInterface
             'lastname' => '',
             'email' => $subjectExpertData['email'],
             'mobile' => $subjectExpertData['mobile'],
-            'password' => $subjectExpertData['mobile'],
+            'password' => $subjectExpertData['password'] ?? $subjectExpertData['mobile'],
         ]);
 
         $subjectExpertModel = new SubjectExpert;
@@ -270,11 +270,11 @@ class SubjectExpert extends BaseSubjectExpert implements IdentityInterface
         // if (!empty($subjectExpertData['subject_code'])) {
         //     $subjectExpertModel->subject_code = $subjectExpertData['subject_code'];
         // }
-        // $subjectExpertModel->aadhaar_no = $subjectExpertData['aadhaar_no'];
+        $subjectExpertModel->aadhaar_no = $subjectExpertData['aadhaar_no'];
         $subjectExpertModel->retirement_date = $subjectExpertData['retirement_date'];
         $subjectExpertModel->experience_year = $subjectExpertData['experience_year'];
-        // $subjectExpertModel->is_mobile_verified = $subjectExpertData['emailVerified'];
-        // $subjectExpertModel->is_email_verified = $subjectExpertData['mobileVerified'];
+        $subjectExpertModel->is_mobile_verified = 1;
+        $subjectExpertModel->is_email_verified = 1;
         // $subjectExpertModel->setPassword($subjectExpertData['mobile']);
         // $subjectExpertModel->generateAuthKey();
         // echo "<pre>"; print_r($subjectExpertModel); die;
@@ -288,18 +288,22 @@ class SubjectExpert extends BaseSubjectExpert implements IdentityInterface
                     }
                 }
 
-                $memberTypes = $subjectExpertData['type'];
-                foreach ($memberTypes as $membertype) {
-                    $memberTypeModel = new SubjectExpertApplication;
-                    $memberTypeModel->subject_expert_id = $subjectExpertModel->id;
-                    $memberTypeModel->type = $membertype;
-                    if (!$memberTypeModel->save()) {
+                $subjectExpertTypes = $subjectExpertData['type'];
+                foreach ($subjectExpertTypes as $subjectExpertType) {
+                    $subjectExpertTypeModel = new SubjectExpertApplication;
+                    $subjectExpertTypeModel->subject_expert_id = $subjectExpertModel->id;
+                    $subjectExpertTypeModel->type = $subjectExpertType;
+                    if (!$subjectExpertTypeModel->save()) {
                         throw new \components\exceptions\AppException("Sorry, SubjectExpert cannot be save -");
                     }
                 }
             }
+            if ($retModel) {
+                return $subjectExpertModel;                
+            }
             Yii::$app->email->sendSubjectExpertRegistrationSuccessEmail($userModel);
             Yii::$app->user->login($userModel, 3600 * 60 * 60);
+            
         } else {
             throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($subjectExpertModel->errors));
         }

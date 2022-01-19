@@ -5,7 +5,7 @@ namespace common\models\base;
 use Yii;
 
 /**
- * This is the model class for table "subject_expert_subject".
+ * This is the model class for table "subject_expert_detail".
  *
  * @property int $id
  * @property int $subject_expert_id
@@ -20,14 +20,14 @@ use Yii;
  * @property Subject $subjectCode
  * @property SubjectExpert $subjectExpert
  */
-class SubjectExpertSubject extends \yii\db\ActiveRecord
+class SubjectExpertDetail extends \yii\db\ActiveRecord
 {
     /**
      * {@inheritdoc}
      */
     public static function tableName()
     {
-        return 'subject_expert_subject';
+        return 'subject_expert_detail';
     }
 
     /**

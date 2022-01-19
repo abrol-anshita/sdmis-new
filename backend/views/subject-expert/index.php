@@ -172,8 +172,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 . '{view}{update} {autoLogin} {delete} {changePassword}'
                                                 . '</ul>'
                                                 . '</div>',
-                                                'buttons' => [
-                                                    
+                                                'buttons' => [                                                    
                                                     'view' => function ($url, $model, $key) {
                                                         return '<li>'.Html::a('<i class="icon fa fa-eye"></i> View Details', yii\helpers\Url::toRoute(['subject-expert/view-details', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'View Details'),
@@ -181,7 +180,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                         ]).'</li>';
                                                     },
                                                     'update' => function ($url, $model, $key) {
-                                                        return '<li>'.Html::a('<i class="fa fa-pencil"></i> update', yii\helpers\Url::toRoute(['user/edit', 'guid' => $model->guid]), [
+                                                        return '<li>'.Html::a('<i class="fa fa-pencil"></i> update', yii\helpers\Url::toRoute(['subject-expert/create', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Update'),
 //                                                                    'class' => 'update'
                                                         ]).'</li>';
@@ -193,7 +192,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                         ]).'</li>';
                                                     },
                                                     'autoLogin' => function ($url, $model, $key) {
-                                                        return '<li>'.Html::a('<i class="fa fa-key"></i> Auto Login', yii\helpers\Url::toRoute(['user/auto-login', 'guid' => $model->guid]), [
+                                                        return '<li>'.Html::a('<i class="fa fa-key"></i> Auto Login', yii\helpers\Url::toRoute(['user/auto-login', 'guid' => $model->user->guid]), [
                                                                     'title' => Yii::t('yii', 'Auto Login'),
 //                                                                    'class' => 'update'
                                                         ]).'</li>';

@@ -18,6 +18,8 @@ class SubjectExpertSearch extends SubjectExpert
     public $email;
     public $role_id;
     public $status;
+    public $regionalCenterCode;
+    public $studyCenterId;
 
     /**
      * @inheritdoc
@@ -50,7 +52,15 @@ class SubjectExpertSearch extends SubjectExpert
                 ->innerJoin('role', 'role.id = user.role_id')
                 // ->select(['user.*'])
                 ->where('user.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
+        
+        if ($this->regionalCenterCode) {
+            $query->andWhere('subject_expert.regional_code = :regionalCenterCode', [':regionalCenterCode' => $this->regionalCenterCode]);
+        }
 
+        if ($this->studyCenterId) {
+            $query->andWhere('subject_expert.study_center_id = :studyCenterId', [':studyCenterId' => $this->studyCenterId]);
+        }
+    
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [

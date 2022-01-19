@@ -44,7 +44,7 @@ use yii\helpers\Url;
                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                 <?= Html::a('<span class="fa fa-home"></span> Dashboard', ['/subject-expert/dashboard']) ?>
                                 <?= Html::a('<span class="fa fa-key"></span> Change Password', ['/subject-expert-auth/change-password']) ?>
-                                <?= Html::a('<span class="fa fa-sign-out"></span> Logout', ['/subject-expert-auth/logout'], ['data-method' => 'POST', 'data-params' => []]) ?>
+                                <?= Html::a('<span class="fa fa-sign-out"></span> Logout', ['/subject-expert/logout'], ['data-method' => 'POST', 'data-params' => []]) ?>
                             </div>
                             <?php } else { ?>
                             <div class="user-info user-info--loggedIn dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">

@@ -256,7 +256,7 @@ echo Html::activeHiddenInput($model, 'guid');
                             <?php endforeach; ?>
                         </div>
                         <div class="is__review-section">
-                            <div class="is__review-section--title"><span class="text">Documents</span> <a class="icon" href="<?= Url::toRoute(['document-upload']) ?>"><span class="fa fa-pencil"></span></a></div> 
+                            <div class="is__review-section--title"><span class="text">Documents</span> <a class="icon" href="<?= Url::toRoute(['upload-document']) ?>"><span class="fa fa-pencil"></span></a></div> 
                                 <ul class="is__review-section__img-wrap">
                                     <?php if (!empty($documents)): ?>
                                         <?php foreach ($documents as $value): ?>

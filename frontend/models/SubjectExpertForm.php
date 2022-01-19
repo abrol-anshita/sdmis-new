@@ -9,7 +9,7 @@ use common\models\SubjectExpertApplication;
 use common\models\SubjectExpertDocument;
 use common\models\SubjectExpertEmployment;
 use common\models\SubjectExpertQualification;
-use common\models\SubjectExpertSubject;
+use common\models\SubjectExpertDetail;
 use Yii;
 use yii\base\Model;
 
@@ -125,7 +125,7 @@ class SubjectExpertForm extends Model
                 }
                 if (\yii\helpers\ArrayHelper::isIn($this->getScenario(), [self::SCENARIO_OTHER_DETAILS])) {
                     if (!empty($this->subjects)) {
-                        $prevSubjectModel = SubjectExpertSubject::findBySubjectExpertId($subjectExpertModel->id, ['resultCount' => ModelCache::RETURN_ALL, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+                        $prevSubjectModel = SubjectExpertDetail::findBySubjectExpertId($subjectExpertModel->id, ['resultCount' => ModelCache::RETURN_ALL, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
                         if (!empty($prevSubjectModel)) {
                             foreach ($prevSubjectModel as $prevSubject) {
                                 $prevSubject->delete();
@@ -133,7 +133,7 @@ class SubjectExpertForm extends Model
                         }
                         $subjects = $this->subjects;
                         foreach ($subjects as $subject) {
-                            $subjectsModel = new SubjectExpertSubject;
+                            $subjectsModel = new SubjectExpertDetail;
                             $subjectsModel->subject_expert_id = $subjectExpertModel->id;
                             $subjectsModel->subject_code = $subject["subject_code"];
                             $subjectsModel->medium_code = $subject["medium_code"];
@@ -314,8 +314,8 @@ class SubjectExpertForm extends Model
         $this->status = $subjectExpertData['status'];
         $this->same_as_permanent = $subjectExpertData['same_as_permanent'];
         $this->form_step = $subjectExpertData['form_step'];
-        // $this->email_verified = $subjectExpertData['is_email_verified'];
-        // $this->mobile_verified = $subjectExpertData['is_mobile_verified'];
+        $this->email_verified = $subjectExpertData['is_email_verified'];
+        $this->mobile_verified = $subjectExpertData['is_mobile_verified'];
         $this->application_status = $subjectExpertData['application_status'];
         $this->loadAddressData();
         $this->loadSubjectExpertType();
@@ -330,7 +330,7 @@ class SubjectExpertForm extends Model
             $this->employments = $employments;
         }
 
-        $subjects = SubjectExpertSubject::findBySubjectExpertId($subjectExpertData['id'], ['resultCount' => ModelCache::RETURN_ALL]);
+        $subjects = SubjectExpertDetail::findBySubjectExpertId($subjectExpertData['id'], ['resultCount' => ModelCache::RETURN_ALL]);
         if (!empty($subjects)) {
             $this->subjects = $subjects;
         }
