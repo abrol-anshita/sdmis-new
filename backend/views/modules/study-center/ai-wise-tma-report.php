@@ -62,8 +62,8 @@ $this->title = 'Subject Wise Tma Data Status';
                                             <thead>
                                                 <tr>
                                                     <th>SR NO.</th>
-                                                    <th>REGIONAL CENTRE</th>
-                                                    <th>AI NAME</th>
+                                                    <!-- <th>REGIONAL CENTRE</th>
+                                                    <th>AI NAME</th> -->
                                                     <th>SUBJECT CODE</th>
                                                     <th>SUBJECT NAME</th>
                                                     <th>TOTAL STUDENTS</th>
@@ -84,8 +84,8 @@ $this->title = 'Subject Wise Tma Data Status';
                                                         ?>
                                                         <tr>
                                                             <td align="right"><?= $count++; ?></td>
-                                                            <td><?= $record['RCCode']. "-" . $record['RCName']; ?></td>
-                                                            <td><?= $record['AICode']. "-" . $record['AIName']; ?></td>
+                                                            <!-- <td></?= $record['RCCode']. "-" . $record['RCName']; ?></td>
+                                                            <td></?= $record['AICode']. "-" . $record['AIName']; ?></td> -->
                                                             <td align="right"><?= $record['subject_code']; ?></td>
                                                             <td align="right"><?= $record['SubName']; ?></td>
                                                             <td align="right"><?= $record['TotStudents']; ?></td>
@@ -98,7 +98,7 @@ $this->title = 'Subject Wise Tma Data Status';
                                                     ?>
                                                     
                                                     <tr>
-                                                        <td colspan="5" align="center" class="total-highlight"><strong>TOTAL</strong></td>
+                                                        <td colspan="3" align="center" class="total-highlight"><strong>TOTAL</strong></td>
                                                         <td align="right" class="total-highlight"><?= $grandTotal['TotStudents'] ?></td>
                                                         
                                                         
