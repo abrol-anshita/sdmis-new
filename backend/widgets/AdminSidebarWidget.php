@@ -1580,6 +1580,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'TMA Submission Report',
                         'target' => '_blank',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/tma-report-subject-wise']),
+                        'name' => 'TMA Report Subject Wise',
+                        'target' => '_blank',
+                    ],
 //                    [
 //                        'icon' => 'fa fa-angle-double-right',
 //                        'url' => Url::toRoute(['/report/notification/pcp-centre']),
@@ -2090,7 +2096,7 @@ class AdminSidebarWidget extends Widget
 
             'rc-wise-tma-received-not-marked' => [
                 'icon' => 'fa fa-angle-double-right',
-                'url' => Url::toRoute(['/modules/regional/tma-report-subject-wise']),
+                'url' => Url::toRoute(['/auth/tma-report-subject-wise']),
                 'name' => 'TMA Report Subject Wise',
             ],
 //            'public-exam-attendance' => [
@@ -2293,7 +2299,7 @@ class AdminSidebarWidget extends Widget
             ],
             'tmareport' => [
                 'icon' => 'fa fa-list',
-                'url' => Url::toRoute(['/modules/study-center/tma-report-subject-wise']),
+                'url' => Url::toRoute(['/auth/tma-report-subject-wise']),
                 'name' => 'Tma Report Subject Wise',
             ],
             'studymaterial' => [

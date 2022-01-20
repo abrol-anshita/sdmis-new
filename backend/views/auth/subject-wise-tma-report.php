@@ -32,9 +32,27 @@ $this->title = 'Subject Wise Tma Data Status';
                                         
                                     </div>
                                     <div class="filters">
-                                        <form action="<?= \yii\helpers\Url::toRoute(['modules/regional/tma-report-subject-wise']) ?>" method="get" id="subject-wise-report">
+                                        <form action="<?= \yii\helpers\Url::toRoute(['/auth/tma-report-subject-wise']) ?>" method="get" id="subject-wise-report">
                                             
                                             <ul>
+                                            <?php if (Yii::$app->user->hasAdminRole()) { ?>
+                                            <div class="col-md-3 col-sm-3 col-xs-3">
+                                                <li>
+                                                    <div class="form-group">
+                                                    <input type="text" value="<?=!empty($queryParam['RCName']) ? $queryParam['RCName']:''?>" name="RCName" placeholder="RC Name">
+                                                    </div>
+                                                </li>
+                                            </div>
+                                            <?php } ?>
+                                            <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
+                                            <div class="col-md-3 col-sm-3 col-xs-3">
+                                                <li>
+                                                    <div class="form-group">
+                                                    <input type="text" value="<?=!empty($queryParam['studyCenterName']) ? $queryParam['studyCenterName']:''?>" name="studyCenterName" placeholder="AI Name">
+                                                    </div>
+                                                </li>
+                                            </div>
+                                            <?php } ?>
                                             <div class="col-md-3 col-sm-3 col-xs-3">
                                                 <li>
                                                     <div class="form-group">
@@ -49,17 +67,9 @@ $this->title = 'Subject Wise Tma Data Status';
                                                     </div>
                                                 </li>
                                             </div>
-                                            <div class="col-md-3 col-sm-3 col-xs-3">
-                                                <li>
-                                                    <div class="form-group">
-                                                    <input type="text" value="<?=!empty($queryParam['studyCenterName']) ? $queryParam['studyCenterName']:''?>" name="studyCenterName" placeholder="AI Name">
-                                                    </div>
-                                                </li>
-                                            </div>
-                                            
                                             <div class="col-md-2 col-sm-2 col-xs-2">
                                                 <?php
-                                                    $route = ['modules/regional/tma-report-subject-wise'];
+                                                    $route = ['/auth/tma-report-subject-wise'];
                                                     
                                                 ?> 
                                                 <li class="action-btn" style="float: right;"><input type="submit" value="Search" class="btn button" /></li>
@@ -75,8 +85,13 @@ $this->title = 'Subject Wise Tma Data Status';
                                             <thead>
                                                 <tr>
                                                     <th>SR NO.</th>
-                                                    <th>REGIONAL CENTRE</th>
-                                                    <th>AI NAME</th>
+                                                    <?php if (Yii::$app->user->hasAdminRole()) { ?>
+                                                        <th>REGIONAL CENTRE</th>
+                                                    <?php } ?>
+
+                                                    <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
+                                                        <th>AI NAME</th>
+                                                    <?php } ?>
                                                     <th>SUBJECT CODE</th>
                                                     <th>SUBJECT NAME</th>
                                                     <th>TOTAL STUDENTS</th>
@@ -97,8 +112,12 @@ $this->title = 'Subject Wise Tma Data Status';
                                                         ?>
                                                         <tr>
                                                             <td align="right"><?= $count++; ?></td>
+                                                            <?php if (Yii::$app->user->hasAdminRole()) { ?>
                                                             <td><?= $record['RCCode']. "-" . $record['RCName']; ?></td>
+                                                            <?php } ?>
+                                                            <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
                                                             <td><?= $record['AICode']. "-" . $record['AIName']; ?></td>
+                                                            <?php } ?>
                                                             <td align="right"><?= $record['subject_code']; ?></td>
                                                             <td align="left"><?= $record['SubName']; ?></td>
                                                             <td align="right"><?= $record['TotStudents']; ?></td>
@@ -111,7 +130,13 @@ $this->title = 'Subject Wise Tma Data Status';
                                                     ?>
                                                     
                                                     <tr>
-                                                        <td colspan="5" align="center" class="total-highlight"><strong>TOTAL</strong></td>
+                                                        <td colspan="3" align="center" class="total-highlight"><strong>TOTAL</strong></td>
+                                                        <?php if (Yii::$app->user->hasAdminRole()) { ?>
+                                                        <td align="right" class="total-highlight"></td>
+                                                        <?php } ?>
+                                                        <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
+                                                        <td align="right" class="total-highlight"></td>
+                                                        <?php } ?>
                                                         <td align="right" class="total-highlight"><?= $grandTotal['TotStudents'] ?></td>
                                                         
                                                         

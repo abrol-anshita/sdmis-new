@@ -875,31 +875,5 @@ class StudyCenterController extends StudentController
             'otherFeeModel' => $otherFeeModel
         ]);
     }
-
-    public function actionTmaReportSubjectWise()
-    {
-        $queryParams = Yii::$app->request->queryParams;
-        $params = [];
-        if (isset($queryParams['subjectCode']) && !empty($queryParams['subjectCode'])) {
-            $params['subjectCode'] = $queryParams['subjectCode'];
-        }
-
-        if (isset($queryParams['SubName']) && !empty($queryParams['SubName'])) {
-            $params['SubName'] = $queryParams['SubName'];
-        }
-
-        $params['forceCache'] = true;
-        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
-
-        $studyCenterModel = StudyCenter::findById($this->studyCenterId);
-        //print_r($studyCenterModel);die;
-        $studyCenterCode = $studyCenterModel['code'];
-        $records = \common\models\Student::getTmaReportAiWise($studyCenterCode, $params);
-        // echo "<pre>";
-        // print_r($records);die;
-        return $this->render('ai-wise-tma-report.php', [
-                    'records' =>  $records
-        ]);
-    }
     
 }
