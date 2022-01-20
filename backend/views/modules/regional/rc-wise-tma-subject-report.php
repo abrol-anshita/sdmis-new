@@ -1,0 +1,140 @@
+<?php
+
+$queryParam = Yii::$app->request->queryParams;
+$queryString = "";
+
+foreach ($queryParam as $key => $value) {
+    $queryString .= $key . "=" . $value . "&";
+}
+$queryString =  substr($queryString, 0, -1);
+
+$this->title = 'Subject Wise Tma Data Status';
+?>
+<div class="page-main-content">
+    <section class="container" >
+        <div class="content-wrap">
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <?= $this->render('/layouts/partials/flash-message.php') ?>
+                    <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
+                    <div class="row">
+                        <div class="col-md-12 col-sm-12 col-xs-12">
+                            <?= $this->render('/layouts/partials/flash-message.php') ?>
+                            <section class="widget__wrapper">
+                                <div class="table__structure table__structure-scrollable">
+                                    <div class="table__structure__head">
+                                        <div class="section-head">
+                                            <div class="section-head--title">
+                                                <br/>
+                                            </div>
+                                            
+                                        </div>
+                                        
+                                    </div>
+                                    <div class="filters">
+                                        <form action="<?= \yii\helpers\Url::toRoute(['modules/regional/tma-report-subject-wise']) ?>" method="get" id="subject-wise-report">
+                                            
+                                            <ul>
+                                            <div class="col-md-3 col-sm-3 col-xs-3">
+                                                <li>
+                                                    <div class="form-group">
+                                                    <input type="text" value="<?=!empty($queryParam['subjectCode']) ? $queryParam['subjectCode']:''?>" name="subjectCode" placeholder="Subject Code">
+                                                    </div>
+                                                </li>
+                                            </div>
+                                            <div class="col-md-3 col-sm-3 col-xs-3">
+                                                <li>
+                                                    <div class="form-group">
+                                                    <input type="text" value="<?=!empty($queryParam['SubName']) ? $queryParam['SubName']:''?>" name="SubName" placeholder="Subject Name">
+                                                    </div>
+                                                </li>
+                                            </div>
+                                            <div class="col-md-3 col-sm-3 col-xs-3">
+                                                <li>
+                                                    <div class="form-group">
+                                                    <input type="text" value="<?=!empty($queryParam['studyCenterName']) ? $queryParam['studyCenterName']:''?>" name="studyCenterName" placeholder="AI Name">
+                                                    </div>
+                                                </li>
+                                            </div>
+                                            
+                                            <div class="col-md-2 col-sm-2 col-xs-2">
+                                                <?php
+                                                    $route = ['modules/regional/tma-report-subject-wise'];
+                                                    
+                                                ?> 
+                                                <li class="action-btn" style="float: right;"><input type="submit" value="Search" class="btn button" /></li>
+                                            </div>
+                                            <div class="col-md-1 col-sm-1 col-xs-1">
+                                                <li class="action-btn"><a href="<?= \yii\helpers\Url::toRoute($route) ?>" class="btn button blue">Reset</a></li>
+                                            </div>
+                                            </ul>
+                                        </form>
+                                    </div>
+                                    <div class="table-responsive" style="width: 100%;">
+                                        <table class="table-customized table-bordered table table-striped">
+                                            <thead>
+                                                <tr>
+                                                    <th>SR NO.</th>
+                                                    <th>REGIONAL CENTRE</th>
+                                                    <th>AI NAME</th>
+                                                    <th>SUBJECT CODE</th>
+                                                    <th>SUBJECT NAME</th>
+                                                    <th>TOTAL STUDENTS</th>
+                                                    
+                                                    
+                                                    
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+
+                                                <?php
+                                                if (!empty($records)):
+                                                    $count = 1;
+                                                    $grandTotal = [];
+                                                    foreach ($records as $key => $record):
+                                                        $grandTotal['TotStudents'] = (isset($grandTotal['TotStudents'])) ? $grandTotal['TotStudents'] + $record['TotStudents'] : $record['TotStudents'];
+                                                        
+                                                        ?>
+                                                        <tr>
+                                                            <td align="right"><?= $count++; ?></td>
+                                                            <td><?= $record['RCCode']. "-" . $record['RCName']; ?></td>
+                                                            <td><?= $record['AICode']. "-" . $record['AIName']; ?></td>
+                                                            <td align="right"><?= $record['subject_code']; ?></td>
+                                                            <td align="left"><?= $record['SubName']; ?></td>
+                                                            <td align="right"><?= $record['TotStudents']; ?></td>
+                                                        
+                                                            
+                                                            
+                                                        </tr>
+                                                        <?php
+                                                    endforeach;
+                                                    ?>
+                                                    
+                                                    <tr>
+                                                        <td colspan="5" align="center" class="total-highlight"><strong>TOTAL</strong></td>
+                                                        <td align="right" class="total-highlight"><?= $grandTotal['TotStudents'] ?></td>
+                                                        
+                                                        
+                                                        
+                                                    </tr>
+                                                <?php else: ?>
+                                                    <tr>
+                                                        <td colspan="6" align="center" class="total-highlight"><strong>No Record Found!</strong></td>
+                                                    </tr>
+                                                <?php endif; ?>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </section>
+                        </div> 
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<script type="text/javascript">
+    var baseHttpPath = '<?= \yii\helpers\Url::base(TRUE) ?>';
+    var staticPath = '<?= \Yii::$app->params['staticHttpPath'] ?>';
+</script>

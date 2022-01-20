@@ -2087,6 +2087,12 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/modules/eservice-verifier']),
                 'name' => 'Student E-Services',
             ],
+
+            'rc-wise-tma-received-not-marked' => [
+                'icon' => 'fa fa-angle-double-right',
+                'url' => Url::toRoute(['/modules/regional/tma-report-subject-wise']),
+                'name' => 'TMA Report Subject Wise',
+            ],
 //            'public-exam-attendance' => [
             //                'icon' => 'fa fa-list',
             //                'url' => Url::toRoute(['/modules/regional/public-exam-center']),

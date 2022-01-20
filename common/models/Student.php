@@ -3968,4 +3968,34 @@ class Student extends BaseStudent implements IdentityInterface
         
         return $records;
     }
+
+    public static function getTmaSubjectReportRcWise($regionalCode, $params = [])
+    {
+        
+        $queryParams = [
+            'selectCols' => [
+                new \yii\db\Expression('DISTINCT regional.code RCCode'),
+                'regional.name RCName',
+                'study_center.code AICode',
+                'study_center.name AIName',
+                'student_subject.subject_code',
+                'subject.name SubName',
+                
+                new \yii\db\Expression("count(student_subject.student_id) TotStudents"),
+                
+            ],
+            'regionalCode' => $regionalCode,
+            'joinStudentSubject' => 'innerjoin',
+            'joinStudyCenter' => 'innerJoin',
+            'joinRegional' => 'innerjoin',
+            'joinSubject' => 'innerjoin',
+            'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
+            'groupBy' => ['regional.code', 'study_center.code', 'student_subject.subject_code', 'subject.name'],
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+
+        $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        
+        return $records;
+    }
 }

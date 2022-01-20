@@ -200,4 +200,45 @@ class RegionalController extends \backend\controllers\AdminController
             return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);
         }
     }
+
+    public function actionTmaReportSubjectWise()
+    {
+        $userConnection = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+        if ($userConnection == NULL || empty($userConnection['regional_code'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $this->regionalCenterCode = $userConnection['regional_code'];
+
+        $queryParams = Yii::$app->request->queryParams;
+        $params = [];
+        if (isset($queryParams['subjectCode']) && !empty($queryParams['subjectCode'])) {
+            $params['subjectCode'] = $queryParams['subjectCode'];
+        }
+
+        if (isset($queryParams['SubName']) && !empty($queryParams['SubName'])) {
+            $params['SubName'] = $queryParams['SubName'];
+        }
+
+        if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
+            $params['studyCenterCode'] = $queryParams['studyCenterCode'];
+        }
+
+        if (isset($queryParams['studyCenterName']) && !empty($queryParams['studyCenterName'])) {
+            $params['studyCenterName'] = $queryParams['studyCenterName'];
+        }
+
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+        
+        $regionalCenterCode = $this->regionalCenterCode;
+        //print_r($regionalCenterCode);die;
+        $records = \common\models\Student::getTmaSubjectReportRcWise($regionalCenterCode, $params);
+        // echo "<pre>";
+        // print_r($records);die;
+        return $this->render('rc-wise-tma-subject-report.php', [
+                    'records' =>  $records
+        ]);
+    }
 }
