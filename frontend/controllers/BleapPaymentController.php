@@ -140,7 +140,9 @@ class BleapPaymentController extends PaymentController
                     ],
                 ]),
                 'firstname' => $this->_studentModel->name,
-                'email' => $this->_studentModel->email,
+                // 'email' => $this->_studentModel->email,
+                // email will not be sent as it is private data 
+                'email' => '',
                 // 'udf1' => $this->_studentModel->stream_code,
                 'udf1' => '',
                 'udf2' => $this->_studentModel->course_code,
