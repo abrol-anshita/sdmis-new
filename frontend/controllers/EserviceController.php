@@ -247,9 +247,9 @@ class EserviceController extends AppController
 
         
         $validity =  StudentEservice::checkDuplicateDocumentValidation(Yii::$app->student->identity->id, $eserviceModel['id'] );
-        // if(!$validity){
-        //    throw new \components\exceptions\AppException('Not Allowed!!', 403);
-        // }
+        if(!$validity){
+           throw new \components\exceptions\AppException('Not Allowed!!', 403);
+        }
         $model = new \frontend\models\DuplicateDocumentForm;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
             $postParams = Yii::$app->request->post();
