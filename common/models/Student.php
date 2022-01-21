@@ -478,6 +478,10 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['joinRegional'])) {
             $modelAQ->{$params['joinRegional']}('regional', 'regional.code = student.regional_code');
 
+            if (isset($params['RCName'])) {
+                $modelAQ->andWhere('regional.name =:RCName', [':RCName' => $params['RCName']]);
+            }
+
             if (isset($params['joinStateByRegional'])) {
                 $modelAQ->{$params['joinStateByRegional']}('state regionalState', 'regionalState.code = regional.state_code');
 
@@ -3939,7 +3943,7 @@ class Student extends BaseStudent implements IdentityInterface
         return $records;
     }
 
-    public static function getTmaReportAiWise($studyCenterCode, $params = [])
+    public static function getTmaReportSubjectWise($studyCenterCode = null, $regionalCode = null, $params = [])
     {
         
         $queryParams = [
@@ -3954,7 +3958,6 @@ class Student extends BaseStudent implements IdentityInterface
                 new \yii\db\Expression("count(student_subject.student_id) TotStudents"),
                 
             ],
-            'studyCenterCode' => $studyCenterCode,
             'joinStudentSubject' => 'innerjoin',
             'joinStudyCenter' => 'innerJoin',
             'joinRegional' => 'innerjoin',
@@ -3964,8 +3967,16 @@ class Student extends BaseStudent implements IdentityInterface
             'resultCount' => caching\ModelCache::RETURN_ALL
         ];
 
+        if(!empty($studyCenterCode)){
+            $queryParams['studyCenterCode'] = $studyCenterCode;
+        }
+        if(!empty($regionalCode)){
+            $queryParams['regionalCode'] = $regionalCode;
+        }
+
         $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         
         return $records;
     }
+
 }
