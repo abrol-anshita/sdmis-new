@@ -78,7 +78,7 @@ class SubjectExpertSearch extends SubjectExpert
 
         $this->load($params);
         $query->andFilterWhere([
-            'status' => $this->status,
+            'user.status' => $this->status,
             'role_id' => $this->role_id,
             'email' => $this->email
         ]);
