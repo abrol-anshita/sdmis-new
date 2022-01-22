@@ -882,38 +882,19 @@ class StudyCenterController extends StudentController
      */
     public function actionTmaStudentSubjectList()
     {
-        $studyCenterModel = StudyCenter::findById($this->studyCenterId);
-        
-        $params = [
-            'studyCenterCode' => $studyCenterModel['code'],
-            'regionalCode' => $studyCenterModel['regional_center_code'],
-        ];
-       
-        $totalStudents = \common\models\Student::getStudentsCountForPcp($params);
-        
-        $nonFunctionalCentres = \common\models\PcpStudyCentreAllocation::getStudyCentreByPcp($this->studyCenterId);
-       
-        foreach($totalStudents as $key => $val){
-                $mappedParams = [
-                'inStudyCentreIds' => $nonFunctionalCentres,
-                'regionalCode' => $studyCenterModel['regional_center_code'],
-                'subjectCode' => $val['subject_code'],
-                'mediumCode' => $val['medium_code'],
-                'courseCode' => $val['course_code']
-                ];
-                $mappedStudents = \common\models\Student::getMappedStudentsCountForPcp($mappedParams);
-                if(empty($mappedStudents)){
-                     $totalStudents[$key]['mappedStudents'] = 0;
-                }else{
-                    $totalStudents[$key]['mappedStudents'] = $mappedStudents['Totalstudents'];
-                }
+         try {
+            $model = new \common\models\search\TmaAllocationSearch;
+            $model->study_center_id = $this->studyCenterId;
+            $dataProvider = $model->search(\Yii::$app->request->queryParams);
            
-           
+            return $this->render('batch', [
+                'searchModel' => $model,
+                'dataProvider' => $dataProvider
+            ]);
         }
-        
-        return $this->render('pcp-student-count', [
-            'totalStudents' => $totalStudents
-        ]);
+        catch (\Exception $ex) { 
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
     }
     
 }
