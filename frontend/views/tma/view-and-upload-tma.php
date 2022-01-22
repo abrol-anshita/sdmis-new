@@ -42,44 +42,41 @@ $this->registerJs('TmaController.createUpdate()');
               
 
                 </ul>
-                <?php
-                    $form = ActiveForm::begin([
-                        'id' => 'TmaForm',
-                        'options' => [
-                            'class' => 'widget__wrapper-searchFilter is__form',
-                            'autocomplete' => 'off',
-                            'enctype' => 'multipart/form-data'
-                        ],
-                    ]);
-                  ?>
+                
 
                 <div class="row" style="margin-top:50px;">
                     <div class="col-lg-4">
                     
-                      <div class="is__form__label is__form__label__required">
-                        <div class="is__form__label--title">Select Medium</div>
-                      </div>
-                      <div class="chsn-noSearch">
-                        <div class="cop-form--container">
-                          <div class="dropdowns-customized chosen fs14__regular">
-                            <select name="mediumCode" data-placeholder="Choose medium" class="chzn-search chznSearchSingle medium-code">
-                            <?php
-                            foreach ($tmaPapers as $key => $medium) :
-                              $codeKey = !empty($medium->medium_code) ?  $medium->medium_code : NULL ;
-                              ?>
-                              <option value="<?= $codeKey ?>"><?php echo !empty($medium->mediumCode) ? $medium->mediumCode->name : $medium->subjectCode->name ; ?></option>
-                            <?php endforeach; ?>  
-                            </select>
-                          </div>
-                          
-                        </div>
-                      </div>
+                      
                     </div>
 
                 </div>
 
                 <div class="tma-wrapper__downloadsection">
                   <div class="tma-wrapper__downloadsection-section download">
+                    <div class="row" style="margin-bottom:50px;">
+                      <div class="col-lg-6">
+                        <div class="is__form__label is__form__label__required">
+                          <div class="is__form__label--title">Select Medium </div>
+                        </div>
+                        <div class="chsn-noSearch">
+                          <div class="cop-form--container">
+                            <div class="dropdowns-customized chosen fs14__regular">
+                              <select name="mediumCode" data-placeholder="Choose medium" class="chzn-search chznSearchSingle medium-code">
+                              <?php
+                              foreach ($tmaPapers as $key => $medium) :
+                                $codeKey = !empty($medium->medium_code) ?  $medium->medium_code : NULL ;
+                                ?>
+                                <option value="<?= $codeKey ?>"><?php echo !empty($medium->mediumCode) ? $medium->mediumCode->name : $medium->subjectCode->name ; ?></option>
+                              <?php endforeach; ?>  
+                              </select>
+                            </div>
+                            
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
                       <div class="head">Download TMA</div>
                       <?php foreach ($tmaPapers as $key => $tmaMedium) : 
                         $url = Yii::$app->amazons3->getDownloadMediaUrl($tmaMedium->media->cdn_path, $tmaMedium->media->filename);
@@ -99,16 +96,41 @@ $this->registerJs('TmaController.createUpdate()');
                       <?php endforeach;?>
                   </div>
                   <?php
-                    // $form = ActiveForm::begin([
-                    //     'id' => 'TmaForm',
-                    //     'options' => [
-                    //         'class' => 'widget__wrapper-searchFilter is__form',
-                    //         'autocomplete' => 'off',
-                    //         'enctype' => 'multipart/form-data'
-                    //     ],
-                    // ]);
+                    $form = ActiveForm::begin([
+                        'id' => 'TmaForm',
+                        'options' => [
+                            'class' => 'widget__wrapper-searchFilter is__form',
+                            'autocomplete' => 'off',
+                            'enctype' => 'multipart/form-data'
+                        ],
+                    ]);
                   ?>
+                    
+                      
                   <div class="tma-wrapper__downloadsection-section">
+                    <div class="row uploadsection" style="margin-bottom:50px;">
+                      <div class="col-lg-12">
+                        <div class="is__form__label is__form__label__required">
+                          <div class="is__form__label--title">Select Medium To Upload</div>
+                        </div>
+                        <div class="chsn-noSearch">
+                          <div class="cop-form--container">
+                            <div class="dropdowns-customized chosen fs14__regular">
+                              <select name="mediumCode" data-placeholder="Choose medium" class="chzn-search chznSearchSingle ">
+                              <?php
+                              $mediumOptions =  common\models\Medium::getStudyMediumDropdown();
+                              foreach ($mediumOptions as $key => $medium) :
+                                
+                                ?>
+                                <option value="<?= $key ?>"><?= $medium; ?></option>
+                              <?php endforeach; ?>  
+                              </select>
+                            </div>
+                            
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                     <div class="head">Upload Files</div>
                       <div class="uploadsection">
                         <div class="form-group ">
