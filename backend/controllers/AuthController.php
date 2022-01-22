@@ -938,4 +938,56 @@ class AuthController extends AdminController
         ]);
     }
 
+    public function actionStudentTmaSubjectWise($subjectCode, $regionalCode = null, $studyCenterCode = null)
+    {
+        
+        $queryParams = Yii::$app->request->queryParams;
+        $params = [];
+
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $regionalCode = $queryParams['regionalCode'];
+        }
+
+        if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
+            $studyCenterCode = $queryParams['studyCenterCode'];
+        }
+        
+        if (isset($queryParams['subjectCode']) && !empty($queryParams['subjectCode'])) {
+            $params['subjectCode'] = $queryParams['subjectCode'];
+        }
+
+        if (isset($queryParams['SubName']) && !empty($queryParams['SubName'])) {
+            $params['SubName'] = $queryParams['SubName'];
+        }
+
+        if (isset($queryParams['studyCenterName']) && !empty($queryParams['studyCenterName'])) {
+            $params['studyCenterName'] = $queryParams['studyCenterName'];
+        }
+
+        if (isset($queryParams['RCName']) && !empty($queryParams['RCName'])) {
+            $params['RCName'] = $queryParams['RCName'];
+        }
+
+        if (isset($queryParams['EnrolNo']) && !empty($queryParams['EnrolNo'])) {
+            $params['EnrollORRef'] = $queryParams['EnrolNo'];
+        }
+
+        if (isset($queryParams['StuName']) && !empty($queryParams['StuName'])) {
+            $params['studentName'] = $queryParams['StuName'];
+        }
+
+
+        
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+        
+        $records = \common\models\Student::getStudentTmaSubjectWise($subjectCode, $regionalCode, $studyCenterCode, $params);
+        // echo "<pre>";
+        // print_r($records);die;
+        return $this->render('student-tma-subject-wise.php', [
+                    'records' =>  $records
+        ]);
+    }
+
 }

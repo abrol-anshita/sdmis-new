@@ -773,7 +773,9 @@ class Student extends BaseStudent implements IdentityInterface
             throw new \components\exceptions\AppException('Student dob parameter empty case.');
         }
       
-        // print_R($rawSql);die;
+        // if (isset($params['printQ'])) {
+        //     print_R($rawSql);die;
+        // }
        
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -3964,6 +3966,40 @@ class Student extends BaseStudent implements IdentityInterface
             'joinSubject' => 'innerjoin',
             'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
             'groupBy' => ['regional.code', 'study_center.code', 'student_subject.subject_code', 'subject.name'],
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+
+        if(!empty($studyCenterCode)){
+            $queryParams['studyCenterCode'] = $studyCenterCode;
+        }
+        if(!empty($regionalCode)){
+            $queryParams['regionalCode'] = $regionalCode;
+        }
+
+        $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        
+        return $records;
+    }
+    
+    public static function getStudentTmaSubjectWise($subjectCode = null , $regionalCode = null, $studyCenterCode = null, $params = [])
+    {
+        
+        $queryParams = [
+            'selectCols' => [
+                new \yii\db\Expression('DISTINCT student.enrollment_no EnrolNo'),
+                'student.name StuName',
+                'student_subject.subject_code',
+                'subject.name SubName'
+              
+            ],
+            'subjectCode' => $subjectCode,
+            'joinStudentSubject' => 'innerjoin',
+            'joinSubject' => 'innerjoin',
+            'joinStudyCenter' => 'innerJoin',
+            'joinRegional' => 'innerjoin',
+            // 'printQ' => 1,
+            'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
+            'groupBy' => ['student.enrollment_no', 'student.name','regional.code', 'study_center.code', 'student_subject.subject_code'],
             'resultCount' => caching\ModelCache::RETURN_ALL
         ];
 
