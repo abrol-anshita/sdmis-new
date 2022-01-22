@@ -56,14 +56,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                    return $model->name;
                                                 },
                                             ],
-                                            [
-                                                'attribute' => 'username',
-                                                'filter' => false,
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                    return $model->user->username;
-                                                 },
-                                            ],
+                                            
                                             [
                                                 'attribute' => 'application_no',
                                                 'label' => 'Application No',
@@ -71,6 +64,24 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                    return !empty($model->application_no) ? $model->application_no : '-';
+                                                },
+                                            ],
+                                            [
+                                                'attribute' => 'regional_code',
+                                                'label' => 'Regional Center',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                   return !empty($model->regional_code) ? $model->regionalCode->name : '-';
+                                                },
+                                            ],
+                                            [
+                                                'attribute' => 'study_center_id',
+                                                'label' => 'Study Center',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                   return !empty($model->study_center_id) ? $model->studyCenter->name : '-';
                                                 },
                                             ],
                                             [
@@ -117,32 +128,16 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                     return $model->designation;
                                                  },
                                             ],
-                                            
+
                                             // [
-                                            //     'attribute' => 'id',
-                                            //     'header' => 'Photo',
-                                            //     'format' => 'raw',
+                                            //     'attribute' => 'subject_code',
+                                            //     'label' => 'Subject',
+                                            //     'filter' => false,
+                                            //     'sortLinkOptions' => ['class' => 'sort'],
                                             //     'value' => function ($model) {
-                                            //         $mDocuments = $model->memberDocuments;
-                                            //         if(!empty($mDocuments)){
-                                            //             foreach($mDocuments as $document){
-                                            //                 if($document->type == \common\models\SubjectExpertDocument::TYPE_PHOTO){
-                                            //                     return '<i class="fa fa-check text-success"></i>';
-                                            //                 }
-                                            //             }
-                                            //         }
-                                            //         return '<i class="fa fa-close text-danger" ></i>';
-                                            //     }
-                                            // ],   
-                                            [
-                                                'attribute' => 'role_id',
-                                                'label' => 'Role',
-                                                'filter' => false,
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                   return $model->user->role->name;
-                                                },
-                                            ],
+                                            //        return $model->subjectExpertDetails->subjectCode->name;
+                                            //     },
+                                            // ],
                                             [
                                                 'attribute' => 'status',
                                                 'label' => 'Status',
