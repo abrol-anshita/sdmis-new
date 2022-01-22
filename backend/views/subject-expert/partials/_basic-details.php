@@ -57,7 +57,7 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'c9n-ippt',
             'placeholder' => 'Email',
-            'disabled' => $disbled
+            // 'disabled' => $disbled
         ])
         ?>
     </div>
@@ -69,7 +69,7 @@ $form = ActiveForm::begin([
             'minlength' => 10,
             'class' => 'c9n-ippt',
             'placeholder' => 'Mobile',
-            'disabled' => $disbled
+            // 'disabled' => $disbled
         ])
         ?>
     </div>
