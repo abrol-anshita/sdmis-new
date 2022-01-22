@@ -7,20 +7,13 @@ var SubjectExpertController = (function ($) {
             var subjectCodeEle = $(ele).closest('.row').find('.subject-code');
             subjectCodeEle.html('');
             var subjectCodeString = $(ele).val();
-            console.log(subjectCodeString);
             if (subjectCodeString != '') {
                 var subjectCodeArr = subjectCodeString.split('|');
-                console.log(subjectCodeArr);
                 if (subjectCodeArr.length > 0) {
-                    subjectCodeArr.map((scStr) => {
-                        let scStrArr = scStr.split('-');
-                        console.log(scStrArr[0]);
-                        console.log(scStrArr[1]);
-                        // console.log($(ele).closest('.row').length);
-                        // console.log($(ele).closest('.row').find('.subject-code').length);
+                    subjectCodeArr.map(function(scStr){
+                        var scStrArr = scStr.split('-');
                         subjectCodeEle.append('<option value="'+scStrArr[0]+'" selected>'+scStrArr[1]+'</option>');
                         subjectCodeEle.trigger("chosen:updated");
-                        // console.log($(ele).closest('.row').find('.subject-code').html());
                     })
                 }
             }
