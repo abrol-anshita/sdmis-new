@@ -16,11 +16,14 @@ class TmaAllocationSearch extends \common\models\StudentSubject
     public $regional_code;
     public $study_center_id;
     public $course_code;
-    public $name;
-    public $father_name;
-    public $mother_name;
-    public $email;
-    public $mobile_no;
+    public $total_students;
+    public $total_teachers;
+    public $subject_name;
+    public $medium_name;
+    public $medium_code;
+    public $subject_code;
+    public $allocation_status;
+  
 
     /**
      * @inheritdoc
@@ -28,11 +31,11 @@ class TmaAllocationSearch extends \common\models\StudentSubject
     public function rules()
     {
         return [
-            [['name', 'father_name', 'mother_name', 'email', 'reference_no', 'enrollment_no', 'mobile_no', 'enrollment_no'], 'string'],
-            [['course_code', 'stream_code',
+            [['subject_name', 'medium_name'], 'string'],
+            [['course_code', 'medium_code',
             'regional_code', 'study_center_id',
-            'academic_year_code',
-            'result_status'], 'integer']
+            'subject_code',
+            'allocation_status'], 'integer']
         ];
     }
 
@@ -46,12 +49,18 @@ class TmaAllocationSearch extends \common\models\StudentSubject
     public function search($params, $dataArr = null)
     {
         $academicCode = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
-        $query = Student::find()
-                ->select('student.id, student.guid, student.email, student.course_code,student.enrollment_no,student.reference_no,student.name,student.mobile_no,student.is_result ')->distinct()
+        
+         $query = StudentSubject::find()
+                ->select('student_subject.student_id,'
+                        . ' student_subject.subject_code, student_subject.medium_code,student_subject.tma_allocation_status,student_subject.tma_media_id, student_subject.is_tma_checked,'
+                        . '  student_subject.tma_status, student.guid as studentGuid')
                 ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO])
-                ->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_5CODE])
-                 ->andWhere('student.academic_year_code != :academicCode', [':academicCode' => $academicCode])
-        ;
+                ->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED])
+                ->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_1CODE])
+                ->andWhere('student_subject.is_transfer_of_credit = :toc', [':toc' => \common\models\StudentSubject::IS_TOC_NO])
+                ->innerJoin('student', 'student.id = student_subject.student_id');
+         
+        
 
         $query->innerJoin('student_result', 'student_result.student_id = student.id');
        
